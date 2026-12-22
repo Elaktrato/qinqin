@@ -1,0 +1,3136 @@
+{
+ "version": 1,
+ "language": "de",
+ "title": {
+  "en": "German from the first sounds to ≈ B2",
+  "hr": "Njemački od prvih glasova do ≈ B2"
+ },
+ "levels": {
+  "scheme": "de-levels"
+ },
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 30,
+   "passPercent": 75
+  }
+ },
+ "sections": [
+  {
+   "id": "de-start",
+   "level": null,
+   "title": {
+    "en": "Before the words",
+    "hr": "Prije riječi"
+   },
+   "units": [
+    {
+     "id": "de-start-welcome",
+     "title": {
+      "en": "Welcome to German",
+      "hr": "Dobro došli u njemački"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "alphabet",
+       "title": {
+        "en": "The German alphabet",
+        "hr": "Njemačka abeceda"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "German is spoken in Germany, Austria, most of Switzerland, Liechtenstein and parts of Luxembourg, Belgium and northern Italy. This course teaches the standard German of Germany and says where Austria or Switzerland differ.\n\nGerman is written in the Latin alphabet: the 26 letters you know, plus ä, ö, ü and ß. German spelling is fairly regular: once you know how the letters and letter groups sound and where a word is stressed, you can read most words aloud. This section teaches the sounds in small steps.",
+          "hr": "Njemački se govori u Njemačkoj, Austriji, većem dijelu Švicarske, Lihtenštajnu te u dijelovima Luksemburga, Belgije i sjeverne Italije. Ovaj tečaj uči standardni njemački kakav se govori u Njemačkoj i kaže gdje se Austrija ili Švicarska razlikuju.\n\nNjemački se piše latinicom: to su 26 slova koja već poznaješ te ä, ö, ü i ß. Njemački pravopis prilično je pravilan: kad znaš kako se čitaju slova i skupine slova i gdje je naglasak, većinu riječi možeš pročitati naglas. Ovaj dio uči glasove korak po korak."
+         },
+         "examples": [
+          {
+           "text": "Deutsch",
+           "reading": "",
+           "translation": {
+            "en": "German (the language)",
+            "hr": "njemački (jezik)"
+           }
+          },
+          {
+           "text": "Deutschland, Österreich, die Schweiz",
+           "reading": "",
+           "translation": {
+            "en": "Germany, Austria, Switzerland",
+            "hr": "Njemačka, Austrija, Švicarska"
+           }
+          },
+          {
+           "text": "Guten Tag!",
+           "reading": "",
+           "translation": {
+            "en": "Hello! (Good day!)",
+            "hr": "Dobar dan!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Croatian writes one letter for one sound. German often writes one sound with a group of letters, and it has no č, ć, š, ž or đ: š is written sch, č is written tsch. Croatian c is German z, and Croatian v is German w.\n\nTwo more rules you see at once: every noun starts with a capital letter, wherever it stands in the sentence (das Haus, die Stadt), and so does Sie when it means the polite you.",
+          "hr": "Hrvatski za jedan glas piše jedno slovo. Njemački jedan glas često piše skupinom slova i nema č, ć, š, ž ni đ: š se piše sch, a č se piše tsch. Hrvatsko c u njemačkom je z, a hrvatsko v je w.\n\nJoš dva pravila vidiš odmah: svaka imenica piše se velikim početnim slovom, gdje god stajala u rečenici (das Haus, die Stadt), a tako i Sie kad znači pristojno Vi."
+         },
+         "examples": [
+          {
+           "text": "die Schule",
+           "reading": "",
+           "translation": {
+            "en": "the school",
+            "hr": "škola"
+           }
+          },
+          {
+           "text": "Deutsch",
+           "reading": "",
+           "translation": {
+            "en": "German",
+            "hr": "njemački"
+           }
+          },
+          {
+           "text": "die Zeit",
+           "reading": "",
+           "translation": {
+            "en": "time",
+            "hr": "vrijeme"
+           }
+          },
+          {
+           "text": "das Wasser",
+           "reading": "",
+           "translation": {
+            "en": "water",
+            "hr": "voda"
+           }
+          },
+          {
+           "text": "Ich wohne in der Stadt.",
+           "reading": "",
+           "translation": {
+            "en": "I live in the city.",
+            "hr": "Živim u gradu."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "ä, ö and ü are vowels of their own (the umlauts); the next units teach how they sound. ß (eszett, or scharfes s) is a sharp s: Straße. It is never written at the start of a word. Switzerland and Liechtenstein do not use ß; they write ss.\n\nWithout a German keyboard you can type ae, oe, ue and ss. This app accepts them in typed answers: Strasse for Straße, schoen for schön. On a phone, hold a, o, u or s down to get the German letter.",
+          "hr": "ä, ö i ü zasebni su samoglasnici (prijeglasi, njem. Umlaut); sljedeće jedinice uče kako se izgovaraju. ß (eszett ili scharfes s) je oštro s: Straße. Nikad ne stoji na početku riječi. U Švicarskoj i Lihtenštajnu ß se ne koristi, nego se piše ss.\n\nBez njemačke tipkovnice možeš pisati ae, oe, ue i ss. Ova aplikacija to prihvaća u upisanim odgovorima: Strasse za Straße, schoen za schön. Na mobitelu drži pritisnuto a, o, u ili s da dobiješ njemačko slovo."
+         },
+         "examples": [
+          {
+           "text": "die Straße",
+           "reading": "",
+           "translation": {
+            "en": "the street",
+            "hr": "ulica"
+           }
+          },
+          {
+           "text": "schön",
+           "reading": "",
+           "translation": {
+            "en": "beautiful, nice",
+            "hr": "lijep"
+           }
+          },
+          {
+           "text": "Grüß Gott!",
+           "reading": "",
+           "translation": {
+            "en": "Hello! (in Austria and southern Germany)",
+            "hr": "Dobar dan! (u Austriji i južnoj Njemačkoj)"
+           }
+          },
+          {
+           "text": "über",
+           "reading": "",
+           "translation": {
+            "en": "over, about",
+            "hr": "preko, o"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which is written correctly?",
+          "hr": "Što je točno napisano?"
+         },
+         "answer": {
+          "en": "Wir haben ein Haus.",
+          "hr": "Wir haben ein Haus."
+         },
+         "wrong": [
+          {
+           "en": "Wir haben ein haus.",
+           "hr": "Wir haben ein haus."
+          },
+          {
+           "en": "wir Haben ein Haus.",
+           "hr": "wir Haben ein Haus."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you type ß without a German keyboard?",
+          "hr": "Kako upisuješ ß bez njemačke tipkovnice?"
+         },
+         "answer": {
+          "en": "ss",
+          "hr": "ss"
+         },
+         "wrong": [
+          {
+           "en": "sz",
+           "hr": "sz"
+          },
+          {
+           "en": "b",
+           "hr": "b"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How does German write the sound of Croatian š?",
+          "hr": "Kako njemački piše glas koji je u hrvatskom š?"
+         },
+         "answer": {
+          "en": "sch",
+          "hr": "sch"
+         },
+         "wrong": [
+          {
+           "en": "sh",
+           "hr": "sh"
+          },
+          {
+           "en": "s",
+           "hr": "s"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "spelling",
+       "title": {
+        "en": "Spelling your name",
+        "hr": "Sricanje imena"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At a hotel desk or on the phone you will be asked: Wie schreibt man das? (How do you spell that?). Most letter names are easy; these differ from Croatian:\n\nH is ha, J is jot, Q is ku, V is fau, W is we, Y is üpsilon, Z is tset, ß is eszett. E is said like a long Croatian e, I like a long i.\n\nÄ, Ö, Ü are spelled as a-Umlaut, o-Umlaut, u-Umlaut, and a capital letter is groß: Ivić is I, V, I, C mit Akzent; Šimić is S mit Haken. Germans rarely know these Croatian letters, so say what they look like.",
+          "hr": "Na recepciji hotela ili telefonom pitat će te: Wie schreibt man das? (Kako se to piše?). Većina imena slova je jednostavna, a ova se razlikuju od hrvatskih:\n\nH je ha, J je jot, Q je ku, V je fau, W je ve, Y je üpsilon, Z je tset, ß je eszett. E se izgovara kao dugo hrvatsko e, a I kao dugo i.\n\nÄ, Ö, Ü sričeš kao a-Umlaut, o-Umlaut, u-Umlaut. Nijemci rijetko poznaju hrvatska slova, pa reci kako izgledaju: Ivić je I, V, I, C mit Akzent (s naglaskom), a Šimić je S mit Haken (s kvačicom)."
+         },
+         "examples": [
+          {
+           "text": "Wie schreibt man das?",
+           "reading": "",
+           "translation": {
+            "en": "How do you spell that?",
+            "hr": "Kako se to piše?"
+           }
+          },
+          {
+           "text": "Wie ist Ihr Name?",
+           "reading": "",
+           "translation": {
+            "en": "What is your name?",
+            "hr": "Kako se zovete?"
+           }
+          },
+          {
+           "text": "V wie Vogel",
+           "reading": "",
+           "translation": {
+            "en": "V as in Vogel (bird)",
+            "hr": "V kao Vogel (ptica)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is the letter V named in German?",
+          "hr": "Kako se u njemačkom zove slovo V?"
+         },
+         "answer": {
+          "en": "fau",
+          "hr": "fau"
+         },
+         "wrong": [
+          {
+           "en": "ve",
+           "hr": "ve"
+          },
+          {
+           "en": "vau",
+           "hr": "vau"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is the letter W named in German?",
+          "hr": "Kako se u njemačkom zove slovo W?"
+         },
+         "answer": {
+          "en": "we (said like Croatian ve)",
+          "hr": "we (izgovara se kao hrvatsko ve)"
+         },
+         "wrong": [
+          {
+           "en": "dabl-ve",
+           "hr": "dabl-ve"
+          },
+          {
+           "en": "fau",
+           "hr": "fau"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "de-start-vowels",
+     "title": {
+      "en": "Long and short vowels",
+      "hr": "Dugi i kratki samoglasnici"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "length",
+       "title": {
+        "en": "Long or short",
+        "hr": "Dugo ili kratko"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Every German vowel is either long or short, and the difference changes the meaning: der Staat (the state) and die Stadt (the city), die Miete (the rent) and die Mitte (the middle). A long vowel is held longer and is more tense; a short vowel is quick, and a short i, u, ü and o are also a little more open.\n\nThe spelling tells you which: a vowel is long when it is doubled (das Meer, der Tee), followed by h (die Bahn, sehr, der Sohn), or, for i, written ie (die Liebe). A vowel is usually short before a double consonant or ck (der Mann, das Bett, kommen, der Zucker), and often before two different consonants (die Hand, der Kopf).",
+          "hr": "Svaki njemački samoglasnik je ili dug ili kratak, a razlika mijenja značenje: der Staat (država) i die Stadt (grad), die Miete (najamnina) i die Mitte (sredina). Dugi samoglasnik traje duže i napetiji je, a kratki je brz; kratki i, u, ü i o pritom su malo otvoreniji.\n\nPravopis ti kaže koji je koji: samoglasnik je dug kad je udvostručen (das Meer, der Tee), kad iza njega stoji h (die Bahn, sehr, der Sohn) ili, za i, kad se piše ie (die Liebe). Samoglasnik je obično kratak ispred udvostručenog suglasnika ili ck (der Mann, das Bett, kommen, der Zucker), a često i ispred dva različita suglasnika (die Hand, der Kopf)."
+         },
+         "examples": [
+          {
+           "text": "der Staat – die Stadt",
+           "reading": "",
+           "translation": {
+            "en": "the state – the city",
+            "hr": "država – grad"
+           }
+          },
+          {
+           "text": "die Miete – die Mitte",
+           "reading": "",
+           "translation": {
+            "en": "the rent – the middle",
+            "hr": "najamnina – sredina"
+           }
+          },
+          {
+           "text": "der Sohn – die Sonne",
+           "reading": "",
+           "translation": {
+            "en": "the son – the sun",
+            "hr": "sin – sunce"
+           }
+          },
+          {
+           "text": "das Meer, der Tee, sehr",
+           "reading": "",
+           "translation": {
+            "en": "the sea, the tea, very",
+            "hr": "more, čaj, vrlo"
+           }
+          },
+          {
+           "text": "der Mann, das Bett, kommen",
+           "reading": "",
+           "translation": {
+            "en": "the man, the bed, to come",
+            "hr": "muškarac, krevet, doći"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The h after a vowel is not said: it only shows that the vowel is long. sehen is se-en, gehen is ge-en, die Uhr has a long u and no h sound.\n\nA single consonant after a stressed vowel usually means a long vowel: der Name, gut, das Brot, der Tag. There are short exceptions among small words: in, an, mit, das, was, ob.",
+          "hr": "h iza samoglasnika ne izgovara se: samo pokazuje da je samoglasnik dug. sehen se čita se-en, gehen ge-en, a die Uhr ima dugo u i nema glasa h.\n\nJedan suglasnik iza naglašenog samoglasnika obično znači da je samoglasnik dug: der Name, gut, das Brot, der Tag. Iznimke s kratkim samoglasnikom česte su među kratkim riječima: in, an, mit, das, was, ob."
+         },
+         "examples": [
+          {
+           "text": "sehen, gehen, die Uhr",
+           "reading": "",
+           "translation": {
+            "en": "to see, to go, the clock",
+            "hr": "vidjeti, ići, sat"
+           }
+          },
+          {
+           "text": "der Name, gut, das Brot",
+           "reading": "",
+           "translation": {
+            "en": "the name, good, the bread",
+            "hr": "ime, dobar, kruh"
+           }
+          },
+          {
+           "text": "in, mit, das, was",
+           "reading": "",
+           "translation": {
+            "en": "in, with, the/that, what",
+            "hr": "u, s, taj/to, što"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "In which word is the a long?",
+          "hr": "U kojoj je riječi a dugo?"
+         },
+         "answer": {
+          "en": "die Bahn",
+          "hr": "die Bahn"
+         },
+         "wrong": [
+          {
+           "en": "der Mann",
+           "hr": "der Mann"
+          },
+          {
+           "en": "die Hand",
+           "hr": "die Hand"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In which word is the o short?",
+          "hr": "U kojoj je riječi o kratko?"
+         },
+         "answer": {
+          "en": "kommen",
+          "hr": "kommen"
+         },
+         "wrong": [
+          {
+           "en": "der Sohn",
+           "hr": "der Sohn"
+          },
+          {
+           "en": "das Boot",
+           "hr": "das Boot"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does the h in sehen do?",
+          "hr": "Što radi h u riječi sehen?"
+         },
+         "answer": {
+          "en": "It is not said; the e before it is long.",
+          "hr": "Ne izgovara se; e ispred njega je dugo."
+         },
+         "wrong": [
+          {
+           "en": "It is said like Croatian h.",
+           "hr": "Izgovara se kao hrvatsko h."
+          },
+          {
+           "en": "It makes the e short.",
+           "hr": "Skraćuje e."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "hr": "Što si čuo?"
+         },
+         "say": "die Stadt",
+         "answer": {
+          "en": "die Stadt",
+          "hr": "die Stadt"
+         },
+         "wrong": [
+          {
+           "en": "der Staat",
+           "hr": "der Staat"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "weak-e",
+       "title": {
+        "en": "The weak e and -er",
+        "hr": "Slabo e i -er"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In unstressed endings (-e, -en, -el, -em) the e is weak and short, like the a in English about: die Tasche, haben, der Apfel. Do not give it a full Croatian e. In -en it often almost disappears: haben sounds like hab'n.\n\n-er at the end of a word is not said with an r: it sounds like a short, dark a. der Lehrer ends like Croatian a in Lehra, and so do der Vater, aber and die Butter.",
+          "hr": "U nenaglašenim nastavcima (-e, -en, -el, -em) e je slabo i kratko, gotovo nečujno, kao a u engleskom about: die Tasche, haben, der Apfel. Ne izgovaraj ga kao puno hrvatsko e. U -en često gotovo nestane: haben zvuči kao hab'n.\n\n-er na kraju riječi ne izgovara se s r: zvuči kao kratko, tamno a. der Lehrer završava kao da piše Lehra, a tako i der Vater, aber i die Butter."
+         },
+         "examples": [
+          {
+           "text": "die Tasche, haben, der Apfel",
+           "reading": "",
+           "translation": {
+            "en": "the bag, to have, the apple",
+            "hr": "torba, imati, jabuka"
+           }
+          },
+          {
+           "text": "der Lehrer, der Vater, aber",
+           "reading": "",
+           "translation": {
+            "en": "the teacher, the father, but",
+            "hr": "učitelj, otac, ali"
+           }
+          },
+          {
+           "text": "Ich habe eine Tasche.",
+           "reading": "",
+           "translation": {
+            "en": "I have a bag.",
+            "hr": "Imam torbu."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How does -er sound at the end of der Lehrer?",
+          "hr": "Kako zvuči -er na kraju riječi der Lehrer?"
+         },
+         "answer": {
+          "en": "like a short, dark a",
+          "hr": "kao kratko, tamno a"
+         },
+         "wrong": [
+          {
+           "en": "like Croatian er",
+           "hr": "kao hrvatsko er"
+          },
+          {
+           "en": "like a long e",
+           "hr": "kao dugo e"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "hr": "Što si čuo?"
+         },
+         "say": "der Vater",
+         "answer": {
+          "en": "der Vater",
+          "hr": "der Vater"
+         },
+         "wrong": [
+          {
+           "en": "die Vase",
+           "hr": "die Vase"
+          },
+          {
+           "en": "das Wetter",
+           "hr": "das Wetter"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "de-start-umlauts",
+     "title": {
+      "en": "ä, ö, ü",
+      "hr": "ä, ö, ü"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "umlauts",
+       "title": {
+        "en": "Three new vowels",
+        "hr": "Tri nova samoglasnika"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "ä is an e: short ä is a short open e (die Äpfel, kälter), long ä is a long open e (der Käse, spät). Many Germans say long ä like long e.\n\nö and ü are new for a Croatian speaker. For ö, say e and round your lips as for o: schön, hören, können. For ü, say i and round your lips as for u: über, die Tür, müde. Keep the tongue where it was for e or i; only the lips move. y in words from Greek is said like ü: typisch, die Physik.",
+          "hr": "ä je e: kratko ä je kratko otvoreno e (die Äpfel, kälter), a dugo ä dugo otvoreno e (der Käse, spät). Mnogi Nijemci dugo ä izgovaraju kao dugo e.\n\nö i ü novi su za govornika hrvatskog. Za ö izgovori e i zaokruži usne kao za o: schön, hören, können. Za ü izgovori i i zaokruži usne kao za u: über, die Tür, müde. Jezik ostaje gdje je bio za e ili i; pomiču se samo usne. y u riječima grčkog podrijetla izgovara se kao ü: typisch, die Physik."
+         },
+         "examples": [
+          {
+           "text": "der Käse, spät",
+           "reading": "",
+           "translation": {
+            "en": "the cheese, late",
+            "hr": "sir, kasno"
+           }
+          },
+          {
+           "text": "schön, hören, können",
+           "reading": "",
+           "translation": {
+            "en": "beautiful, to hear, can",
+            "hr": "lijep, slušati, moći"
+           }
+          },
+          {
+           "text": "über, die Tür, müde",
+           "reading": "",
+           "translation": {
+            "en": "over, the door, tired",
+            "hr": "preko, vrata, umoran"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Umlauts change meanings: schon (already) and schön (beautiful), die Mutter (the mother) and die Mütter (the mothers), lesen (to read) and lösen (to solve). Many plurals and verb forms get an umlaut: der Apfel, die Äpfel; ich fahre, du fährst. If you say u, o or a instead, you may say another word.",
+          "hr": "Prijeglasi mijenjaju značenje: schon (već) i schön (lijep), die Mutter (majka) i die Mütter (majke), lesen (čitati) i lösen (riješiti). Mnoge množine i glagolski oblici dobivaju prijeglas: der Apfel, die Äpfel; ich fahre, du fährst. Ako umjesto toga kažeš u, o ili a, možda ćeš reći drugu riječ."
+         },
+         "examples": [
+          {
+           "text": "schon – schön",
+           "reading": "",
+           "translation": {
+            "en": "already – beautiful",
+            "hr": "već – lijep"
+           }
+          },
+          {
+           "text": "die Mutter – die Mütter",
+           "reading": "",
+           "translation": {
+            "en": "the mother – the mothers",
+            "hr": "majka – majke"
+           }
+          },
+          {
+           "text": "der Apfel – die Äpfel",
+           "reading": "",
+           "translation": {
+            "en": "the apple – the apples",
+            "hr": "jabuka – jabuke"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you make the sound ü?",
+          "hr": "Kako izgovaraš ü?"
+         },
+         "answer": {
+          "en": "Say i and round your lips as for u.",
+          "hr": "Izgovori i i zaokruži usne kao za u."
+         },
+         "wrong": [
+          {
+           "en": "Say u, then i.",
+           "hr": "Izgovori u pa i."
+          },
+          {
+           "en": "Say i with spread lips.",
+           "hr": "Izgovori i s razvučenim usnama."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does schön mean?",
+          "hr": "Što znači schön?"
+         },
+         "answer": {
+          "en": "beautiful",
+          "hr": "lijep"
+         },
+         "wrong": [
+          {
+           "en": "already",
+           "hr": "već"
+          },
+          {
+           "en": "sun",
+           "hr": "sunce"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "hr": "Što si čuo?"
+         },
+         "say": "schön",
+         "answer": {
+          "en": "schön",
+          "hr": "schön"
+         },
+         "wrong": [
+          {
+           "en": "schon",
+           "hr": "schon"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "hr": "Što si čuo?"
+         },
+         "say": "die Mütter",
+         "answer": {
+          "en": "die Mütter",
+          "hr": "die Mütter"
+         },
+         "wrong": [
+          {
+           "en": "die Mutter",
+           "hr": "die Mutter"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "de-start-diphthongs",
+     "title": {
+      "en": "ei, ie, eu, au",
+      "hr": "ei, ie, eu, au"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "ei-ie",
+       "title": {
+        "en": "ei or ie?",
+        "hr": "ei ili ie?"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Two vowels together often make one sound:\n\nei (also ai) is said like Croatian aj: mein, drei, der Wein, der Mai. ie is a long i: die, vier, das Bier, lieben. A trick: say the second letter. In ei you hear an i at the end, in ie you hear only a long i.\n\neu and äu are said like Croatian oj: neu, heute, die Häuser. au is said like Croatian au: das Haus, die Frau, auch.",
+          "hr": "Dva samoglasnika zajedno često daju jedan glas:\n\nei (a i ai) izgovara se kao hrvatsko aj: mein, drei, der Wein, der Mai. ie je dugo i: die, vier, das Bier, lieben. Trik: izgovori drugo slovo. U ei na kraju čuješ i, a u ie čuješ samo dugo i.\n\neu i äu izgovaraju se kao hrvatsko oj: neu, heute, die Häuser. au se izgovara kao hrvatsko au: das Haus, die Frau, auch."
+         },
+         "examples": [
+          {
+           "text": "mein, drei, der Wein",
+           "reading": "",
+           "translation": {
+            "en": "my, three, the wine",
+            "hr": "moj, tri, vino"
+           }
+          },
+          {
+           "text": "die, vier, das Bier",
+           "reading": "",
+           "translation": {
+            "en": "the, four, the beer",
+            "hr": "ta, četiri, pivo"
+           }
+          },
+          {
+           "text": "neu, heute, die Häuser",
+           "reading": "",
+           "translation": {
+            "en": "new, today, the houses",
+            "hr": "nov, danas, kuće"
+           }
+          },
+          {
+           "text": "das Haus, die Frau, auch",
+           "reading": "",
+           "translation": {
+            "en": "the house, the woman, also",
+            "hr": "kuća, žena, također"
+           }
+          },
+          {
+           "text": "Ich wohne in Wien.",
+           "reading": "",
+           "translation": {
+            "en": "I live in Vienna.",
+            "hr": "Živim u Beču."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word has the sound of Croatian aj?",
+          "hr": "Koja riječ ima glas kao hrvatsko aj?"
+         },
+         "answer": {
+          "en": "drei",
+          "hr": "drei"
+         },
+         "wrong": [
+          {
+           "en": "die",
+           "hr": "die"
+          },
+          {
+           "en": "das Haus",
+           "hr": "das Haus"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which word has the sound of Croatian oj?",
+          "hr": "Koja riječ ima glas kao hrvatsko oj?"
+         },
+         "answer": {
+          "en": "heute",
+          "hr": "heute"
+         },
+         "wrong": [
+          {
+           "en": "die Haut",
+           "hr": "die Haut"
+          },
+          {
+           "en": "der Wein",
+           "hr": "der Wein"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say ie in vier?",
+          "hr": "Kako izgovaraš ie u riječi vier?"
+         },
+         "answer": {
+          "en": "as a long i",
+          "hr": "kao dugo i"
+         },
+         "wrong": [
+          {
+           "en": "as i, then e",
+           "hr": "kao i pa e"
+          },
+          {
+           "en": "as Croatian aj",
+           "hr": "kao hrvatsko aj"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "hr": "Što si čuo?"
+         },
+         "say": "Wien",
+         "answer": {
+          "en": "Wien",
+          "hr": "Wien"
+         },
+         "wrong": [
+          {
+           "en": "Wein",
+           "hr": "Wein"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "de-start-consonants",
+     "title": {
+      "en": "Consonants",
+      "hr": "Suglasnici"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "letters",
+       "title": {
+        "en": "Letters that sound different",
+        "hr": "Slova koja se drukčije čitaju"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most consonants sound as in Croatian. These do not:\n\nz and tz are Croatian c: die Zeit, zehn, die Katze. w is Croatian v: das Wasser, wie. v is usually f: der Vater, viel (but v in many foreign words: die Vase, das Klavier). j is Croatian j: ja. s before a vowel is Croatian z: die Sonne, sie, die Hose. ss and ß are always a sharp s: das Wasser, die Straße.",
+          "hr": "Većina suglasnika izgovara se kao u hrvatskom. Ovi ne:\n\nz i tz su hrvatsko c: die Zeit, zehn, die Katze. w je hrvatsko v: das Wasser, wie. v je obično f: der Vater, viel (ali v u mnogim stranim riječima: die Vase, das Klavier). j je hrvatsko j: ja. s ispred samoglasnika je hrvatsko z: die Sonne, sie, die Hose. ss i ß uvijek su oštro s: das Wasser, die Straße."
+         },
+         "examples": [
+          {
+           "text": "die Zeit, zehn, die Katze",
+           "reading": "",
+           "translation": {
+            "en": "time, ten, the cat",
+            "hr": "vrijeme, deset, mačka"
+           }
+          },
+          {
+           "text": "das Wasser, wie",
+           "reading": "",
+           "translation": {
+            "en": "water, how",
+            "hr": "voda, kako"
+           }
+          },
+          {
+           "text": "der Vater, viel",
+           "reading": "",
+           "translation": {
+            "en": "the father, much",
+            "hr": "otac, mnogo"
+           }
+          },
+          {
+           "text": "die Sonne, sie",
+           "reading": "",
+           "translation": {
+            "en": "the sun, she",
+            "hr": "sunce, ona"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "sch is š: die Schule, der Tisch. tsch is č: Deutsch, tschüss. At the start of a word or a word part, sp and st are said šp and št: der Sport, die Straße, verstehen. Elsewhere they are sp and st: die Wespe, das Fenster, ist.\n\npf is p and f together: der Apfel, das Pferd. qu is kv: die Qualität. ck is k: der Zucker. h at the start of a word or word part is a soft breath, softer than Croatian h: das Haus, hier.",
+          "hr": "sch je š: die Schule, der Tisch. tsch je č: Deutsch, tschüss. Na početku riječi ili dijela riječi sp i st izgovaraju se šp i št: der Sport, die Straße, verstehen. Drugdje su sp i st: die Wespe, das Fenster, ist.\n\npf je p i f zajedno: der Apfel, das Pferd. qu je kv: die Qualität. ck je k: der Zucker. h na početku riječi ili dijela riječi lagan je izdah, mekši od hrvatskog h: das Haus, hier."
+         },
+         "examples": [
+          {
+           "text": "die Schule, der Tisch",
+           "reading": "",
+           "translation": {
+            "en": "the school, the table",
+            "hr": "škola, stol"
+           }
+          },
+          {
+           "text": "Deutsch, tschüss",
+           "reading": "",
+           "translation": {
+            "en": "German, bye",
+            "hr": "njemački, bok"
+           }
+          },
+          {
+           "text": "der Sport, die Straße, verstehen",
+           "reading": "",
+           "translation": {
+            "en": "sport, the street, to understand",
+            "hr": "sport, ulica, razumjeti"
+           }
+          },
+          {
+           "text": "das Fenster, ist",
+           "reading": "",
+           "translation": {
+            "en": "the window, is",
+            "hr": "prozor, je"
+           }
+          },
+          {
+           "text": "der Apfel, das Pferd",
+           "reading": "",
+           "translation": {
+            "en": "the apple, the horse",
+            "hr": "jabuka, konj"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word starts with the sound š?",
+          "hr": "Koja riječ počinje glasom š?"
+         },
+         "answer": {
+          "en": "die Straße",
+          "hr": "die Straße"
+         },
+         "wrong": [
+          {
+           "en": "die Sonne",
+           "hr": "die Sonne"
+          },
+          {
+           "en": "die Zeit",
+           "hr": "die Zeit"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say the w in das Wasser?",
+          "hr": "Kako izgovaraš w u das Wasser?"
+         },
+         "answer": {
+          "en": "like Croatian v",
+          "hr": "kao hrvatsko v"
+         },
+         "wrong": [
+          {
+           "en": "like Croatian u",
+           "hr": "kao hrvatsko u"
+          },
+          {
+           "en": "like f",
+           "hr": "kao f"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say the z in zehn?",
+          "hr": "Kako izgovaraš z u zehn?"
+         },
+         "answer": {
+          "en": "like Croatian c",
+          "hr": "kao hrvatsko c"
+         },
+         "wrong": [
+          {
+           "en": "like Croatian z",
+           "hr": "kao hrvatsko z"
+          },
+          {
+           "en": "like s",
+           "hr": "kao s"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say the v in der Vater?",
+          "hr": "Kako izgovaraš v u der Vater?"
+         },
+         "answer": {
+          "en": "like f",
+          "hr": "kao f"
+         },
+         "wrong": [
+          {
+           "en": "like Croatian v",
+           "hr": "kao hrvatsko v"
+          },
+          {
+           "en": "like w",
+           "hr": "kao w"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ch",
+       "title": {
+        "en": "Two kinds of ch",
+        "hr": "Dvije vrste ch"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "After a, o, u and au, ch is a hard sound at the back of the mouth, like Croatian h in kruh, only stronger: das Buch, acht, auch, noch.\n\nEverywhere else (after e, i, ä, ö, ü, ei, eu, after a consonant, and in -chen) ch is soft: put your tongue as for j and breathe out hard, as if you whispered a j. It is not š: ich, nicht, die Milch, das Mädchen. Practise ich: if it sounds like iš, push the tongue towards j.",
+          "hr": "Iza a, o, u i au ch je tvrdi glas straga u ustima, kao hrvatsko h u kruh, samo jači: das Buch, acht, auch, noch.\n\nSvugdje drugdje (iza e, i, ä, ö, ü, ei, eu, iza suglasnika i u -chen) ch je meko: postavi jezik kao za j i snažno izdahni, kao da šapćeš j. To nije š: ich, nicht, die Milch, das Mädchen. Vježbaj ich: ako zvuči kao iš, pomakni jezik prema j."
+         },
+         "examples": [
+          {
+           "text": "das Buch, acht, auch",
+           "reading": "",
+           "translation": {
+            "en": "the book, eight, also",
+            "hr": "knjiga, osam, također"
+           }
+          },
+          {
+           "text": "ich, nicht, die Milch",
+           "reading": "",
+           "translation": {
+            "en": "I, not, the milk",
+            "hr": "ja, ne, mlijeko"
+           }
+          },
+          {
+           "text": "das Mädchen",
+           "reading": "",
+           "translation": {
+            "en": "the girl",
+            "hr": "djevojčica"
+           }
+          },
+          {
+           "text": "die Kirche – die Kirsche",
+           "reading": "",
+           "translation": {
+            "en": "the church – the cherry",
+            "hr": "crkva – trešnja"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "chs is ks: sechs, wachsen. -ig at the end of a word is said like ich in the standard of Germany (zwanzig, der König, richtig); in southern Germany, Austria and Switzerland you hear -ik, and both are right.",
+          "hr": "chs je ks: sechs, wachsen. -ig na kraju riječi u standardu Njemačke izgovara se kao ich (zwanzig, der König, richtig); u južnoj Njemačkoj, Austriji i Švicarskoj čuješ -ik, i oboje je točno."
+         },
+         "examples": [
+          {
+           "text": "sechs",
+           "reading": "",
+           "translation": {
+            "en": "six",
+            "hr": "šest"
+           }
+          },
+          {
+           "text": "zwanzig, richtig",
+           "reading": "",
+           "translation": {
+            "en": "twenty, right",
+            "hr": "dvadeset, točno"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "In which word is ch the hard sound, like a strong Croatian h?",
+          "hr": "U kojoj je riječi ch tvrd glas, kao jako hrvatsko h?"
+         },
+         "answer": {
+          "en": "das Buch",
+          "hr": "das Buch"
+         },
+         "wrong": [
+          {
+           "en": "ich",
+           "hr": "ich"
+          },
+          {
+           "en": "die Milch",
+           "hr": "die Milch"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say chs in sechs?",
+          "hr": "Kako izgovaraš chs u sechs?"
+         },
+         "answer": {
+          "en": "ks",
+          "hr": "ks"
+         },
+         "wrong": [
+          {
+           "en": "š",
+           "hr": "š"
+          },
+          {
+           "en": "hs",
+           "hr": "hs"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "hr": "Što si čuo?"
+         },
+         "say": "die Kirsche",
+         "answer": {
+          "en": "die Kirsche",
+          "hr": "die Kirsche"
+         },
+         "wrong": [
+          {
+           "en": "die Kirche",
+           "hr": "die Kirche"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "r-and-endings",
+       "title": {
+        "en": "r, ng and word endings",
+        "hr": "r, ng i krajevi riječi"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "German r is usually made at the back of the mouth, close to where you say the hard ch, but softer and voiced: rot, die Reise. A rolled r like the Croatian one is also heard in the south and in Austria, and it is understood everywhere. After a long vowel, and in -er, the r turns into a short a: der, hier, die Uhr, der Lehrer.\n\nng is one sound, as in English sing, with no g after it: singen, lang, die Zeitung. Say sing-en, not sin-gen.",
+          "hr": "Njemačko r obično se tvori straga u ustima, blizu mjesta gdje izgovaraš tvrdo ch, ali mekše i zvučno: rot, die Reise. Kotrljano r kao hrvatsko čuje se i na jugu i u Austriji i svugdje se razumije. Iza dugog samoglasnika i u -er r prelazi u kratko a: der, hier, die Uhr, der Lehrer.\n\nng je jedan glas, kao n u hrvatskom banka, ali bez g iza njega: singen, lang, die Zeitung. Izgovori sing-en, a ne sin-gen."
+         },
+         "examples": [
+          {
+           "text": "rot, die Reise",
+           "reading": "",
+           "translation": {
+            "en": "red, the journey",
+            "hr": "crven, putovanje"
+           }
+          },
+          {
+           "text": "hier, die Uhr",
+           "reading": "",
+           "translation": {
+            "en": "here, the clock",
+            "hr": "ovdje, sat"
+           }
+          },
+          {
+           "text": "singen, lang, die Zeitung",
+           "reading": "",
+           "translation": {
+            "en": "to sing, long, the newspaper",
+            "hr": "pjevati, dug, novine"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At the end of a word or of a word part, b, d, g and s are said voiceless, as p, t, k and s: der Hund (hunt), gelb (gelp), der Tag (tak), das Haus. When an ending follows, the voiced sound comes back: die Hunde (hunde), die Tage.\n\nCroatian keeps the d in grad; German does not: das Rad and der Rat (the wheel and the advice) sound the same.",
+          "hr": "Na kraju riječi ili dijela riječi b, d, g i s izgovaraju se bezvučno, kao p, t, k i s: der Hund (hunt), gelb (gelp), der Tag (tak), das Haus. Kad slijedi nastavak, zvučni glas se vraća: die Hunde (hunde), die Tage.\n\nHrvatski u riječi grad zadržava d; njemački ne: das Rad i der Rat (kotač i savjet) zvuče isto."
+         },
+         "examples": [
+          {
+           "text": "der Hund – die Hunde",
+           "reading": "",
+           "translation": {
+            "en": "the dog – the dogs",
+            "hr": "pas – psi"
+           }
+          },
+          {
+           "text": "der Tag – die Tage",
+           "reading": "",
+           "translation": {
+            "en": "the day – the days",
+            "hr": "dan – dani"
+           }
+          },
+          {
+           "text": "gelb, das Rad",
+           "reading": "",
+           "translation": {
+            "en": "yellow, the wheel",
+            "hr": "žut, kotač"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How does the d at the end of der Hund sound?",
+          "hr": "Kako zvuči d na kraju der Hund?"
+         },
+         "answer": {
+          "en": "like t",
+          "hr": "kao t"
+         },
+         "wrong": [
+          {
+           "en": "like d",
+           "hr": "kao d"
+          },
+          {
+           "en": "it is not said",
+           "hr": "ne izgovara se"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say ng in singen?",
+          "hr": "Kako izgovaraš ng u singen?"
+         },
+         "answer": {
+          "en": "as one sound, with no g",
+          "hr": "kao jedan glas, bez g"
+         },
+         "wrong": [
+          {
+           "en": "as n and then g",
+           "hr": "kao n pa g"
+          },
+          {
+           "en": "as nk",
+           "hr": "kao nk"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How does the r sound at the end of hier?",
+          "hr": "Kako zvuči r na kraju hier?"
+         },
+         "answer": {
+          "en": "like a short a",
+          "hr": "kao kratko a"
+         },
+         "wrong": [
+          {
+           "en": "like a rolled r",
+           "hr": "kao kotrljano r"
+          },
+          {
+           "en": "like ch",
+           "hr": "kao ch"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "de-start-stress",
+     "title": {
+      "en": "Stress",
+      "hr": "Naglasak"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "stress",
+       "title": {
+        "en": "Where the stress goes",
+        "hr": "Gdje je naglasak"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "German has stress, not rising and falling tones: one syllable is louder, longer and clearer, and the others are weaker. Most German words are stressed on the first syllable: der Vater, die Sprache, arbeiten, Deutschland.\n\nThese prefixes are never stressed: be-, ge-, er-, ver-, zer-, ent-, emp-: bezahlen, verstehen, das Geschenk. Prefixes that can split from the verb are stressed: anrufen, aufstehen, einkaufen. In a compound noun the first part is stressed: die Haustür, der Kühlschrank.",
+          "hr": "Njemački ima naglasak, a ne uzlazne i silazne tonove kao hrvatski: jedan je slog glasniji, dulji i jasniji, a ostali su slabiji. Većina njemačkih riječi naglašena je na prvom slogu: der Vater, die Sprache, arbeiten, Deutschland.\n\nOvi prefiksi nikad nisu naglašeni: be-, ge-, er-, ver-, zer-, ent-, emp-: bezahlen, verstehen, das Geschenk. Prefiksi koji se mogu odvojiti od glagola naglašeni su: anrufen, aufstehen, einkaufen. U složenoj imenici naglašen je prvi dio: die Haustür, der Kühlschrank."
+         },
+         "examples": [
+          {
+           "text": "der Vater, arbeiten, Deutschland",
+           "reading": "",
+           "translation": {
+            "en": "the father, to work, Germany",
+            "hr": "otac, raditi, Njemačka"
+           }
+          },
+          {
+           "text": "bezahlen, verstehen",
+           "reading": "",
+           "translation": {
+            "en": "to pay, to understand",
+            "hr": "platiti, razumjeti"
+           }
+          },
+          {
+           "text": "anrufen, aufstehen",
+           "reading": "",
+           "translation": {
+            "en": "to call, to get up",
+            "hr": "nazvati, ustati"
+           }
+          },
+          {
+           "text": "die Haustür",
+           "reading": "",
+           "translation": {
+            "en": "the front door",
+            "hr": "ulazna vrata"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Many words from other languages keep the stress at the end: der Student, die Musik, die Universität, das Restaurant, and verbs in -ieren: studieren, telefonieren. Words in -ei are stressed on -ei: die Bäckerei.\n\nA word that begins with a vowel starts with a short catch in the throat; it is not joined to the word before: ein | Apfel, am | Abend. This keeps German words clearly apart.",
+          "hr": "Mnoge riječi iz drugih jezika zadržavaju naglasak na kraju: der Student, die Musik, die Universität, das Restaurant, i glagoli na -ieren: studieren, telefonieren. Riječi na -ei naglašene su na -ei: die Bäckerei.\n\nRiječ koja počinje samoglasnikom počinje kratkim zastojem u grlu; ne spaja se s riječi ispred: ein | Apfel, am | Abend. Tako se njemačke riječi jasno odvajaju."
+         },
+         "examples": [
+          {
+           "text": "der Student, die Musik",
+           "reading": "",
+           "translation": {
+            "en": "the student, the music",
+            "hr": "student, glazba"
+           }
+          },
+          {
+           "text": "studieren, die Bäckerei",
+           "reading": "",
+           "translation": {
+            "en": "to study, the bakery",
+            "hr": "studirati, pekara"
+           }
+          },
+          {
+           "text": "ein Apfel, am Abend",
+           "reading": "",
+           "translation": {
+            "en": "an apple, in the evening",
+            "hr": "jabuka, navečer"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which syllable of verstehen is stressed?",
+          "hr": "Koji je slog u riječi verstehen naglašen?"
+         },
+         "answer": {
+          "en": "ste",
+          "hr": "ste"
+         },
+         "wrong": [
+          {
+           "en": "ver",
+           "hr": "ver"
+          },
+          {
+           "en": "hen",
+           "hr": "hen"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which syllable of die Musik is stressed?",
+          "hr": "Koji je slog u riječi die Musik naglašen?"
+         },
+         "answer": {
+          "en": "sik",
+          "hr": "sik"
+         },
+         "wrong": [
+          {
+           "en": "Mu",
+           "hr": "Mu"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which syllable of anrufen is stressed?",
+          "hr": "Koji je slog u riječi anrufen naglašen?"
+         },
+         "answer": {
+          "en": "an",
+          "hr": "an"
+         },
+         "wrong": [
+          {
+           "en": "ru",
+           "hr": "ru"
+          },
+          {
+           "en": "fen",
+           "hr": "fen"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "de-start-greetings",
+     "title": {
+      "en": "First words",
+      "hr": "Prve riječi"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "du-sie",
+       "title": {
+        "en": "Hello: du and Sie",
+        "hr": "Pozdrav: du i Sie"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "German has two words for you, as Croatian has ti and Vi. du is for family, friends, children and, often, colleagues and young people; Sie (always with a capital S) is for adults you don't know, shop staff, officials and teachers. Sie takes the verb of they: Sind Sie Frau Horvat? ihr is you for several people you call du.\n\nWith Sie, use the family name: Guten Tag, Frau Weber! Guten Tag, Herr Novak! With du, the first name.",
+          "hr": "Njemački ima dvije riječi za ti i Vi, kao i hrvatski. du je za obitelj, prijatelje, djecu i često za kolege i mlade ljude; Sie (uvijek s velikim S) za odrasle koje ne poznaješ, prodavače, službenike i nastavnike. Uz Sie glagol stoji u obliku za oni: Sind Sie Frau Horvat? ihr je vi kad se obraćaš većem broju ljudi s kojima si na ti.\n\nUz Sie koristiš prezime: Guten Tag, Frau Weber! Guten Tag, Herr Novak! Uz du ime."
+         },
+         "examples": [
+          {
+           "text": "Hallo!",
+           "reading": "",
+           "translation": {
+            "en": "Hi!",
+            "hr": "Bok!"
+           }
+          },
+          {
+           "text": "Guten Morgen!",
+           "reading": "",
+           "translation": {
+            "en": "Good morning!",
+            "hr": "Dobro jutro!"
+           }
+          },
+          {
+           "text": "Guten Tag!",
+           "reading": "",
+           "translation": {
+            "en": "Hello! (during the day)",
+            "hr": "Dobar dan!"
+           }
+          },
+          {
+           "text": "Guten Abend!",
+           "reading": "",
+           "translation": {
+            "en": "Good evening!",
+            "hr": "Dobra večer!"
+           }
+          },
+          {
+           "text": "Gute Nacht!",
+           "reading": "",
+           "translation": {
+            "en": "Good night! (going to bed)",
+            "hr": "Laku noć!"
+           }
+          },
+          {
+           "text": "Tschüss!",
+           "reading": "",
+           "translation": {
+            "en": "Bye! (to someone you call du)",
+            "hr": "Bok! (na rastanku, s kim si na ti)"
+           }
+          },
+          {
+           "text": "Auf Wiedersehen!",
+           "reading": "",
+           "translation": {
+            "en": "Goodbye!",
+            "hr": "Doviđenja!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Greetings differ by region. In Austria and southern Germany you hear Grüß Gott! (hello, to anyone) and Servus! (hi and bye, to friends); in Switzerland Grüezi! and Salü! In northern Germany, Moin! is hello at any time of day.\n\nGute Nacht! is only for going to bed. In the evening you say Guten Abend! when you arrive and Schönen Abend! or Auf Wiedersehen! when you leave.",
+          "hr": "Pozdravi se razlikuju po krajevima. U Austriji i južnoj Njemačkoj čuješ Grüß Gott! (dobar dan, svima) i Servus! (bok, pri susretu i na rastanku, prijateljima); u Švicarskoj Grüezi! i Salü! U sjevernoj Njemačkoj Moin! je pozdrav u bilo koje doba dana.\n\nGute Nacht! kažeš samo kad se ide spavati. Navečer pri dolasku kažeš Guten Abend!, a na odlasku Schönen Abend! ili Auf Wiedersehen!"
+         },
+         "examples": [
+          {
+           "text": "Grüß Gott!",
+           "reading": "",
+           "translation": {
+            "en": "Hello! (Austria, southern Germany)",
+            "hr": "Dobar dan! (Austrija, južna Njemačka)"
+           }
+          },
+          {
+           "text": "Servus!",
+           "reading": "",
+           "translation": {
+            "en": "Hi! / Bye! (Austria, southern Germany)",
+            "hr": "Bok! (Austrija, južna Njemačka)"
+           }
+          },
+          {
+           "text": "Schönen Abend!",
+           "reading": "",
+           "translation": {
+            "en": "Have a nice evening!",
+            "hr": "Ugodna večer!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You meet your teacher, Frau Weber, at 9 in the morning. What do you say?",
+          "hr": "U 9 ujutro sretneš svoju nastavnicu, gospođu Weber. Što kažeš?"
+         },
+         "answer": {
+          "en": "Guten Morgen, Frau Weber!",
+          "hr": "Guten Morgen, Frau Weber!"
+         },
+         "wrong": [
+          {
+           "en": "Gute Nacht, Frau Weber!",
+           "hr": "Gute Nacht, Frau Weber!"
+          },
+          {
+           "en": "Tschüss, Frau Weber!",
+           "hr": "Tschüss, Frau Weber!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who do you say du to?",
+          "hr": "Kome kažeš du?"
+         },
+         "answer": {
+          "en": "a friend",
+          "hr": "prijatelju"
+         },
+         "wrong": [
+          {
+           "en": "a police officer",
+           "hr": "policajcu"
+          },
+          {
+           "en": "a shop assistant you don't know",
+           "hr": "nepoznatom prodavaču"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When do you say Gute Nacht?",
+          "hr": "Kada kažeš Gute Nacht?"
+         },
+         "answer": {
+          "en": "when someone goes to bed",
+          "hr": "kad netko ide spavati"
+         },
+         "wrong": [
+          {
+           "en": "when you arrive in the evening",
+           "hr": "kad navečer dolaziš"
+          },
+          {
+           "en": "at lunch",
+           "hr": "za ručak"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "please-thanks",
+       "title": {
+        "en": "Please, thank you, my name is",
+        "hr": "Molim, hvala, zovem se"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "bitte is please, and also you're welcome after danke, and here you are when you hand something over. Bitte? with a rising voice is sorry, what did you say?\n\nYour name: Ich heiße … or Mein Name ist … Ask Wie heißen Sie? (Sie) or Wie heißt du? (du). Wie geht's? is for people you know; the answer is short: Gut, danke. Und dir? (du) or Und Ihnen? (Sie).",
+          "hr": "bitte je molim, a i nema na čemu nakon danke, te izvoli kad nekome nešto pružaš. Bitte? s uzlaznom intonacijom znači molim? (nisam čuo).\n\nIme: Ich heiße … ili Mein Name ist … Pitaš Wie heißen Sie? (Sie) ili Wie heißt du? (du). Wie geht's? pitaš poznanike; odgovor je kratak: Gut, danke. Und dir? (du) ili Und Ihnen? (Sie)."
+         },
+         "examples": [
+          {
+           "text": "Danke! – Bitte!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you! – You're welcome!",
+            "hr": "Hvala! – Nema na čemu!"
+           }
+          },
+          {
+           "text": "Danke schön!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you very much!",
+            "hr": "Hvala lijepa!"
+           }
+          },
+          {
+           "text": "Entschuldigung!",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me! / Sorry!",
+            "hr": "Oprostite! / Oprosti!"
+           }
+          },
+          {
+           "text": "Ich heiße Ana.",
+           "reading": "",
+           "translation": {
+            "en": "My name is Ana.",
+            "hr": "Zovem se Ana."
+           }
+          },
+          {
+           "text": "Wie heißen Sie?",
+           "reading": "",
+           "translation": {
+            "en": "What is your name?",
+            "hr": "Kako se zovete?"
+           }
+          },
+          {
+           "text": "Ich komme aus Kroatien.",
+           "reading": "",
+           "translation": {
+            "en": "I come from Croatia.",
+            "hr": "Dolazim iz Hrvatske."
+           }
+          },
+          {
+           "text": "Wie geht's? – Gut, danke. Und dir?",
+           "reading": "",
+           "translation": {
+            "en": "How are you? – Fine, thanks. And you?",
+            "hr": "Kako si? – Dobro, hvala. A ti?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Someone says Danke! to you. What do you answer?",
+          "hr": "Netko ti kaže Danke! Što odgovaraš?"
+         },
+         "answer": {
+          "en": "Bitte!",
+          "hr": "Bitte!"
+         },
+         "wrong": [
+          {
+           "en": "Danke!",
+           "hr": "Danke!"
+          },
+          {
+           "en": "Tschüss!",
+           "hr": "Tschüss!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask an adult you don't know for their name?",
+          "hr": "Kako pitaš nepoznatu odraslu osobu kako se zove?"
+         },
+         "answer": {
+          "en": "Wie heißen Sie?",
+          "hr": "Wie heißen Sie?"
+         },
+         "wrong": [
+          {
+           "en": "Wie heißt du?",
+           "hr": "Wie heißt du?"
+          },
+          {
+           "en": "Wie geht's?",
+           "hr": "Wie geht's?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "hr": "Što si čuo?"
+         },
+         "say": "Danke",
+         "answer": {
+          "en": "Thank you",
+          "hr": "Hvala"
+         },
+         "wrong": [
+          {
+           "en": "Please",
+           "hr": "Molim"
+          },
+          {
+           "en": "Hello",
+           "hr": "Dobar dan"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "de-start-numbers",
+     "title": {
+      "en": "Numbers",
+      "hr": "Brojevi"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "to-twenty",
+       "title": {
+        "en": "0 to 20",
+        "hr": "0 do 20"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Counting: eins, zwei, drei … Before a noun, one is ein or eine: ein Kaffee, eine Cola. On the phone and when it could be confused with drei, people say zwo for zwei.\n\n13 to 19 put the unit first, then -zehn: dreizehn, vierzehn. Two of them lose a letter: sechzehn (not sechszehn) and siebzehn (not siebenzehn).",
+          "hr": "Brojanje: eins, zwei, drei … Ispred imenice jedan je ein ili eine: ein Kaffee, eine Cola. Telefonom i kad bi se moglo zamijeniti s drei, kaže se zwo umjesto zwei.\n\nOd 13 do 19 jedinica dolazi prva, a zatim -zehn: dreizehn, vierzehn. Dva broja gube slovo: sechzehn (ne sechszehn) i siebzehn (ne siebenzehn)."
+         },
+         "examples": [
+          {
+           "text": "null, eins, zwei, drei, vier, fünf",
+           "reading": "",
+           "translation": {
+            "en": "0, 1, 2, 3, 4, 5",
+            "hr": "0, 1, 2, 3, 4, 5"
+           }
+          },
+          {
+           "text": "sechs, sieben, acht, neun, zehn",
+           "reading": "",
+           "translation": {
+            "en": "6, 7, 8, 9, 10",
+            "hr": "6, 7, 8, 9, 10"
+           }
+          },
+          {
+           "text": "elf, zwölf, dreizehn, vierzehn, fünfzehn",
+           "reading": "",
+           "translation": {
+            "en": "11, 12, 13, 14, 15",
+            "hr": "11, 12, 13, 14, 15"
+           }
+          },
+          {
+           "text": "sechzehn, siebzehn, achtzehn, neunzehn, zwanzig",
+           "reading": "",
+           "translation": {
+            "en": "16, 17, 18, 19, 20",
+            "hr": "16, 17, 18, 19, 20"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you write 16?",
+          "hr": "Kako se piše 16?"
+         },
+         "answer": {
+          "en": "sechzehn",
+          "hr": "sechzehn"
+         },
+         "wrong": [
+          {
+           "en": "sechszehn",
+           "hr": "sechszehn"
+          },
+          {
+           "en": "zehnsechs",
+           "hr": "zehnsechs"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you write 17?",
+          "hr": "Kako se piše 17?"
+         },
+         "answer": {
+          "en": "siebzehn",
+          "hr": "siebzehn"
+         },
+         "wrong": [
+          {
+           "en": "siebenzehn",
+           "hr": "siebenzehn"
+          },
+          {
+           "en": "siebzig",
+           "hr": "siebzig"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "hr": "Što si čuo?"
+         },
+         "say": "zwölf",
+         "answer": {
+          "en": "12",
+          "hr": "12"
+         },
+         "wrong": [
+          {
+           "en": "20",
+           "hr": "20"
+          },
+          {
+           "en": "2",
+           "hr": "2"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "tens",
+       "title": {
+        "en": "21 and up",
+        "hr": "Od 21 nadalje"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "From 21 on, German says the unit first, then und, then the tens, all in one word: einundzwanzig (one-and-twenty), siebenunddreißig (37). Listen for the end of the number: that is the tens.\n\nThe tens: zwanzig, dreißig (with ß, not z), vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig, hundert. 100 is hundert or einhundert, 1000 is tausend. Years: 1990 is neunzehnhundertneunzig, 2025 is zweitausendfünfundzwanzig.",
+          "hr": "Od 21 nadalje njemački najprije kaže jedinicu, zatim und, a onda desetice, sve u jednoj riječi: einundzwanzig (jedan-i-dvadeset), siebenunddreißig (37). Slušaj kraj broja: to su desetice.\n\nDesetice: zwanzig, dreißig (s ß, ne z), vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig, hundert. 100 je hundert ili einhundert, 1000 je tausend. Godine: 1990. je neunzehnhundertneunzig, 2025. je zweitausendfünfundzwanzig."
+         },
+         "examples": [
+          {
+           "text": "einundzwanzig",
+           "reading": "",
+           "translation": {
+            "en": "21",
+            "hr": "21"
+           }
+          },
+          {
+           "text": "siebenunddreißig",
+           "reading": "",
+           "translation": {
+            "en": "37",
+            "hr": "37"
+           }
+          },
+          {
+           "text": "achtundvierzig",
+           "reading": "",
+           "translation": {
+            "en": "48",
+            "hr": "48"
+           }
+          },
+          {
+           "text": "hundertzwei",
+           "reading": "",
+           "translation": {
+            "en": "102",
+            "hr": "102"
+           }
+          },
+          {
+           "text": "zweitausendfünfundzwanzig",
+           "reading": "",
+           "translation": {
+            "en": "2025",
+            "hr": "2025."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "German writes a decimal comma and a thousands point, the same as Croatian: 1,5 is eins Komma fünf, 1.000 is tausend. Prices: 2,50 € is zwei Euro fünfzig. Phone numbers are often read in pairs: 34 56 is vierunddreißig sechsundfünfzig.",
+          "hr": "Njemački piše decimalni zarez i točku za tisuće, kao i hrvatski: 1,5 je eins Komma fünf, 1.000 je tausend. Cijene: 2,50 € je zwei Euro fünfzig. Telefonski brojevi često se čitaju u parovima: 34 56 je vierunddreißig sechsundfünfzig."
+         },
+         "examples": [
+          {
+           "text": "zwei Euro fünfzig",
+           "reading": "",
+           "translation": {
+            "en": "2.50 euros",
+            "hr": "2,50 eura"
+           }
+          },
+          {
+           "text": "Das kostet neun Euro neunzig.",
+           "reading": "",
+           "translation": {
+            "en": "That costs 9.90 euros.",
+            "hr": "To košta 9,90 eura."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say 37?",
+          "hr": "Kako se kaže 37?"
+         },
+         "answer": {
+          "en": "siebenunddreißig",
+          "hr": "siebenunddreißig"
+         },
+         "wrong": [
+          {
+           "en": "dreißigundsieben",
+           "hr": "dreißigundsieben"
+          },
+          {
+           "en": "siebendreißig",
+           "hr": "siebendreißig"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you write 30?",
+          "hr": "Kako se piše 30?"
+         },
+         "answer": {
+          "en": "dreißig",
+          "hr": "dreißig"
+         },
+         "wrong": [
+          {
+           "en": "dreizig",
+           "hr": "dreizig"
+          },
+          {
+           "en": "dreizehn",
+           "hr": "dreizehn"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "hr": "Što si čuo?"
+         },
+         "say": "achtundvierzig",
+         "answer": {
+          "en": "48",
+          "hr": "48"
+         },
+         "wrong": [
+          {
+           "en": "84",
+           "hr": "84"
+          },
+          {
+           "en": "408",
+           "hr": "408"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "level": 1,
+   "title": {
+    "en": "≈ A1",
+    "hr": "≈ A1"
+   },
+   "units": [
+    {
+     "id": "a1-hello",
+     "title": {
+      "en": "Hello!",
+      "hr": "Bok!"
+     },
+     "topics": [
+      "greetings",
+      "people"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-sein",
+      "de-grammar-hr:a1-w-questions",
+      "de-grammar-hr:a1-sie-sie-sie"
+     ],
+     "text": {
+      "title": "Hallo!",
+      "body": "— Hallo! Ich bin Ana. Und wer bist du?\n— Ich bin Jonas. Bist du neu hier?\n— Ja. Ich bin aus Kroatien, aus Split.\n— Und wo ist Split?\n— In Dalmatien, am Meer.",
+      "translation": {
+       "en": "“Hi! I'm Ana. And who are you?”\n“I'm Jonas. Are you new here?”\n“Yes. I'm from Croatia, from Split.”\n“And where is Split?”\n“In Dalmatia, by the sea.”",
+       "hr": "„Bok! Ja sam Ana. A tko si ti?”\n„Ja sam Jonas. Jesi li nova ovdje?”\n„Jesam. Iz Hrvatske sam, iz Splita.”\n„A gdje je Split?”\n„U Dalmaciji, na moru.”"
+      }
+     }
+    },
+    {
+     "id": "a1-about-me",
+     "title": {
+      "en": "About me",
+      "hr": "O meni"
+     },
+     "topics": [
+      "language",
+      "geography",
+      "people",
+      "work"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-present-regular",
+      "de-grammar-hr:a1-v2-statement",
+      "de-grammar-hr:a1-yes-no-questions",
+      "de-grammar-hr:a1-nicht"
+     ],
+     "text": {
+      "title": "Ich lerne Deutsch",
+      "body": "Ich heiße Marko und ich wohne in Zagreb. Ich arbeite in einem Büro. Jetzt lerne ich Deutsch. Mein Kollege Tom kommt aus Wien. Er spricht nicht Kroatisch, aber er lernt es auch.",
+      "translation": {
+       "en": "My name is Marko and I live in Zagreb. I work in an office. Now I'm learning German. My colleague Tom comes from Vienna. He doesn't speak Croatian, but he is learning it too.",
+       "hr": "Zovem se Marko i živim u Zagrebu. Radim u uredu. Sada učim njemački. Moj kolega Tom dolazi iz Beča. Ne govori hrvatski, ali i on ga uči."
+      }
+     }
+    },
+    {
+     "id": "a1-things",
+     "title": {
+      "en": "What is that?",
+      "hr": "Što je to?"
+     },
+     "topics": [
+      "home",
+      "technology",
+      "school"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-gender-definite",
+      "de-grammar-hr:a1-indefinite",
+      "de-grammar-hr:a1-plural",
+      "de-grammar-hr:a1-compounds"
+     ],
+     "text": {
+      "title": "Was ist das?",
+      "body": "— Was ist das?\n— Das ist ein Handy.\n— Und das?\n— Das ist eine Lampe. Die Lampe ist neu.\n— Und die Bücher hier?\n— Das sind Deutschbücher. Sie sind gut!",
+      "translation": {
+       "en": "“What's that?”\n“That's a mobile phone.”\n“And that?”\n“That's a lamp. The lamp is new.”\n“And the books here?”\n“Those are German books. They're good!”",
+       "hr": "„Što je to?”\n„To je mobitel.”\n„A to?”\n„To je svjetiljka. Svjetiljka je nova.”\n„A ove knjige ovdje?”\n„To su knjige za njemački. Dobre su!”"
+      }
+     }
+    },
+    {
+     "id": "a1-family",
+     "title": {
+      "en": "My family",
+      "hr": "Moja obitelj"
+     },
+     "topics": [
+      "family",
+      "relationships"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-haben",
+      "de-grammar-hr:a1-possessives"
+     ],
+     "text": {
+      "title": "Meine Familie",
+      "body": "Das ist meine Familie. Mein Vater ist Lehrer und meine Mutter ist Ärztin. Ich habe einen Bruder und eine Schwester. Mein Bruder hat zwei Kinder. Unsere Oma wohnt bei uns. Wir haben auch einen Hund.",
+      "translation": {
+       "en": "This is my family. My father is a teacher and my mother is a doctor. I have a brother and a sister. My brother has two children. Our grandma lives with us. We also have a dog.",
+       "hr": "Ovo je moja obitelj. Moj otac je učitelj, a moja majka liječnica. Imam brata i sestru. Moj brat ima dvoje djece. Naša baka živi s nama. Imamo i psa."
+      }
+     }
+    },
+    {
+     "id": "a1-food",
+     "title": {
+      "en": "Food and drink",
+      "hr": "Hrana i piće"
+     },
+     "topics": [
+      "food",
+      "drink"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-accusative-articles",
+      "de-grammar-hr:a1-kein",
+      "de-grammar-hr:a1-moechten"
+     ],
+     "text": {
+      "title": "Im Café",
+      "body": "— Guten Tag! Was möchten Sie?\n— Ich möchte einen Kaffee, bitte.\n— Mit Milch?\n— Nein, ohne Milch. Und haben Sie Kuchen?\n— Nein, leider haben wir keinen Kuchen. Aber wir haben Brot mit Käse.\n— Gut, dann ein Brot, bitte.",
+      "translation": {
+       "en": "“Hello! What would you like?”\n“I'd like a coffee, please.”\n“With milk?”\n“No, without milk. And do you have cake?”\n“No, I'm afraid we have no cake. But we have bread with cheese.”\n“Fine, then a bread, please.”",
+       "hr": "„Dobar dan! Što želite?”\n„Htio bih kavu, molim.”\n„S mlijekom?”\n„Ne, bez mlijeka. A imate li kolač?”\n„Nažalost nemamo kolača. Ali imamo kruh sa sirom.”\n„Dobro, onda kruh, molim.”"
+      }
+     }
+    },
+    {
+     "id": "a1-shopping",
+     "title": {
+      "en": "Shopping",
+      "hr": "Kupovina"
+     },
+     "topics": [
+      "shopping",
+      "money",
+      "clothing",
+      "colours"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-accusative-pronouns"
+     ],
+     "text": {
+      "title": "Die Jacke",
+      "body": "— Wie findest du die Jacke?\n— Ich finde sie schön. Aber sie ist teuer.\n— Was kostet sie?\n— Neunzig Euro.\n— Und der Pullover hier? Er kostet nur zwanzig Euro.\n— Den kaufe ich!",
+      "translation": {
+       "en": "“How do you like the jacket?”\n“I think it's nice. But it's expensive.”\n“How much is it?”\n“Ninety euros.”\n“And this jumper here? It only costs twenty euros.”\n“I'll buy that one!”",
+       "hr": "„Kako ti se sviđa jakna?”\n„Lijepa je. Ali skupa je.”\n„Koliko košta?”\n„Devedeset eura.”\n„A ovaj pulover? Košta samo dvadeset eura.”\n„Njega kupujem!”"
+      }
+     }
+    },
+    {
+     "id": "a1-day",
+     "title": {
+      "en": "My day",
+      "hr": "Moj dan"
+     },
+     "topics": [
+      "routine",
+      "time"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-separable",
+      "de-grammar-hr:a1-time-prepositions"
+     ],
+     "text": {
+      "title": "Mein Tag",
+      "body": "Am Montag stehe ich um sechs Uhr auf. Ich frühstücke und um sieben fahre ich zur Arbeit. Ich arbeite bis vier. Am Abend kaufe ich ein und koche. Um elf Uhr gehe ich ins Bett.",
+      "translation": {
+       "en": "On Monday I get up at six o'clock. I have breakfast, and at seven I go to work. I work until four. In the evening I go shopping and cook. At eleven o'clock I go to bed.",
+       "hr": "U ponedjeljak ustajem u šest sati. Doručkujem, a u sedam idem na posao. Radim do četiri. Navečer idem u kupovinu i kuham. U jedanaest sati idem u krevet."
+      }
+     }
+    },
+    {
+     "id": "a1-free-time",
+     "title": {
+      "en": "Free time",
+      "hr": "Slobodno vrijeme"
+     },
+     "topics": [
+      "hobbies",
+      "sports"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-gern",
+      "de-grammar-hr:a1-stem-change",
+      "de-grammar-hr:a1-und-aber-oder"
+     ],
+     "text": {
+      "title": "Am Wochenende",
+      "body": "Lena spielt gern Fußball, aber ihr Freund Paul liest lieber. Am Samstag fährt Lena mit dem Rad in den Park. Paul sieht oft fern oder er trifft Freunde. Am Sonntag schwimmen sie zusammen.",
+      "translation": {
+       "en": "Lena likes playing football, but her boyfriend Paul prefers reading. On Saturday Lena rides her bike to the park. Paul often watches TV or meets friends. On Sunday they go swimming together.",
+       "hr": "Lena rado igra nogomet, ali njezin dečko Paul radije čita. U subotu Lena vozi bicikl do parka. Paul često gleda televiziju ili se nalazi s prijateljima. U nedjelju zajedno plivaju."
+      }
+     }
+    },
+    {
+     "id": "a1-town",
+     "title": {
+      "en": "In town",
+      "hr": "U gradu"
+     },
+     "topics": [
+      "city",
+      "transport",
+      "position"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-place-in-nach-zu",
+      "de-grammar-hr:a1-imperative",
+      "de-grammar-hr:a1-man"
+     ],
+     "text": {
+      "title": "Wo ist der Bahnhof?",
+      "body": "— Entschuldigung, wo ist der Bahnhof?\n— Gehen Sie hier geradeaus und dann links.\n— Ist das weit?\n— Nein, zehn Minuten. Oder nehmen Sie den Bus. Da kauft man das Ticket im Bus.\n— Danke schön!",
+      "translation": {
+       "en": "“Excuse me, where is the station?”\n“Go straight on here and then left.”\n“Is it far?”\n“No, ten minutes. Or take the bus. You buy the ticket on the bus.”\n“Thank you very much!”",
+       "hr": "„Oprostite, gdje je kolodvor?”\n„Idite ovdje ravno, a zatim lijevo.”\n„Je li daleko?”\n„Nije, deset minuta. Ili uzmite autobus. Kartu se kupuje u autobusu.”\n„Hvala lijepa!”"
+      }
+     }
+    },
+    {
+     "id": "a1-home",
+     "title": {
+      "en": "Where I live",
+      "hr": "Gdje živim"
+     },
+     "topics": [
+      "home"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-es-gibt"
+     ],
+     "text": {
+      "title": "Meine Wohnung",
+      "body": "Meine Wohnung ist klein, aber schön. Es gibt ein Zimmer, eine Küche und ein Bad. Im Zimmer gibt es ein Bett, einen Tisch und zwei Stühle. Die Küche ist sehr hell. Es gibt leider keinen Balkon.",
+      "translation": {
+       "en": "My flat is small but nice. There is one room, a kitchen and a bathroom. In the room there is a bed, a table and two chairs. The kitchen is very bright. Sadly there is no balcony.",
+       "hr": "Moj stan je malen, ali lijep. Ima jednu sobu, kuhinju i kupaonicu. U sobi su krevet, stol i dvije stolice. Kuhinja je vrlo svijetla. Nažalost, nema balkona."
+      }
+     }
+    },
+    {
+     "id": "a1-work",
+     "title": {
+      "en": "Work and school",
+      "hr": "Posao i škola"
+     },
+     "topics": [
+      "work",
+      "school"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-modal-koennen-muessen"
+     ],
+     "text": {
+      "title": "Heute kann ich nicht",
+      "body": "— Kannst du heute Abend ins Kino kommen?\n— Nein, leider nicht. Ich muss lange arbeiten.\n— Und morgen?\n— Morgen muss ich lernen. Ich habe am Freitag eine Prüfung.\n— Schade! Dann am Samstag?\n— Ja, am Samstag kann ich.",
+      "translation": {
+       "en": "“Can you come to the cinema tonight?”\n“No, I'm afraid not. I have to work late.”\n“And tomorrow?”\n“Tomorrow I have to study. I have an exam on Friday.”\n“Pity! Saturday, then?”\n“Yes, on Saturday I can.”",
+       "hr": "„Možeš li večeras doći u kino?”\n„Nažalost ne mogu. Moram dugo raditi.”\n„A sutra?”\n„Sutra moram učiti. U petak imam ispit.”\n„Šteta! Onda u subotu?”\n„Može, u subotu mogu.”"
+      }
+     }
+    },
+    {
+     "id": "a1-weekend",
+     "title": {
+      "en": "Last weekend",
+      "hr": "Prošli vikend"
+     },
+     "topics": [
+      "travel",
+      "hobbies",
+      "time"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-perfekt-haben",
+      "de-grammar-hr:a1-partizip",
+      "de-grammar-hr:a1-perfekt-sein"
+     ],
+     "text": {
+      "title": "Was hast du gemacht?",
+      "body": "— Was hast du am Wochenende gemacht?\n— Ich bin nach Graz gefahren. Dort habe ich meine Tante besucht.\n— Und was habt ihr gemacht?\n— Wir haben gekocht und viel geredet. Am Sonntag sind wir in die Stadt gegangen.",
+      "translation": {
+       "en": "“What did you do at the weekend?”\n“I went to Graz. I visited my aunt there.”\n“And what did you do?”\n“We cooked and talked a lot. On Sunday we went into town.”",
+       "hr": "„Što si radio za vikend?”\n„Išao sam u Graz. Tamo sam posjetio tetu.”\n„A što ste radili?”\n„Kuhali smo i puno razgovarali. U nedjelju smo otišli u grad.”"
+      }
+     }
+    },
+    {
+     "id": "a1-how",
+     "title": {
+      "en": "How are you?",
+      "hr": "Kako si?"
+     },
+     "topics": [
+      "health",
+      "feelings",
+      "body"
+     ],
+     "grammar": [
+      "de-grammar-hr:a1-war-hatte",
+      "de-grammar-hr:a1-dative-pronouns"
+     ],
+     "text": {
+      "title": "Wie geht es dir?",
+      "body": "— Hallo, Sara! Wie geht es dir?\n— Jetzt gut, danke. Aber letzte Woche war ich krank. Ich hatte Fieber.\n— Oh! Und wie geht es deiner Mutter?\n— Ihr geht es auch gut.",
+      "translation": {
+       "en": "“Hi, Sara! How are you?”\n“Fine now, thanks. But last week I was ill. I had a fever.”\n“Oh! And how is your mother?”\n“She's fine too.”",
+       "hr": "„Bok, Sara! Kako si?”\n„Sada dobro, hvala. Ali prošli tjedan bila sam bolesna. Imala sam temperaturu.”\n„O! A kako je tvoja mama?”\n„I ona je dobro.”"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "level": 2,
+   "title": {
+    "en": "≈ A2",
+    "hr": "≈ A2"
+   },
+   "units": [
+    {
+     "id": "a2-help",
+     "title": {
+      "en": "Who helps whom?",
+      "hr": "Tko kome pomaže?"
+     },
+     "topics": [
+      "relationships",
+      "people",
+      "family"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-dative-articles",
+      "de-grammar-hr:a2-dative-verbs"
+     ],
+     "text": {
+      "title": "Nachbarn",
+      "body": "Frau Klein wohnt neben mir. Sie ist schon achtzig. Ich helfe ihr oft: Ich trage ihr die Taschen. Sie dankt mir immer und gibt mir Kuchen. Der Kuchen schmeckt mir sehr. Mit dem Mann im dritten Stock spreche ich nie.",
+      "translation": {
+       "en": "Mrs Klein lives next door to me. She's already eighty. I often help her: I carry her bags. She always thanks me and gives me cake. I like the cake very much. I never talk to the man on the third floor.",
+       "hr": "Gospođa Klein živi pokraj mene. Već ima osamdeset godina. Često joj pomažem: nosim joj torbe. Uvijek mi zahvali i daje mi kolač. Kolač mi je jako fin. S muškarcem s trećeg kata nikad ne razgovaram."
+      }
+     }
+    },
+    {
+     "id": "a2-gifts",
+     "title": {
+      "en": "Presents",
+      "hr": "Pokloni"
+     },
+     "topics": [
+      "festivals",
+      "shopping",
+      "family"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-dative-accusative",
+      "de-grammar-hr:a2-welcher"
+     ],
+     "text": {
+      "title": "Ein Geschenk für Oma",
+      "body": "— Was schenken wir Oma zum Geburtstag?\n— Vielleicht ein Buch? Sie liest gern.\n— Welches Buch denn?\n— Einen Roman. Ich zeige dir den Laden. Er ist gleich um die Ecke.\n— Gut, und ich kaufe ihr Blumen.",
+      "translation": {
+       "en": "“What shall we give Grandma for her birthday?”\n“Maybe a book? She likes reading.”\n“Which book, then?”\n“A novel. I'll show you the shop. It's just round the corner.”\n“Good, and I'll buy her flowers.”",
+       "hr": "„Što ćemo pokloniti baki za rođendan?”\n„Možda knjigu? Voli čitati.”\n„Koju knjigu?”\n„Roman. Pokazat ću ti dućan. Odmah je iza ugla.”\n„Dobro, a ja ću joj kupiti cvijeće.”"
+      }
+     }
+    },
+    {
+     "id": "a2-flat",
+     "title": {
+      "en": "The new flat",
+      "hr": "Novi stan"
+     },
+     "topics": [
+      "home",
+      "position"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-two-way-prepositions",
+      "de-grammar-hr:a2-stellen-stehen"
+     ],
+     "text": {
+      "title": "Wohin damit?",
+      "body": "Wir sind umgezogen. Jetzt steht das Sofa im Wohnzimmer, und der Fernseher steht an der Wand. Die Bücher liegen noch auf dem Boden. Ich stelle sie gleich ins Regal. Wohin hängen wir das Bild? Über das Sofa!",
+      "translation": {
+       "en": "We have moved. Now the sofa is in the living room, and the TV is against the wall. The books are still lying on the floor. I'll put them on the shelf right away. Where shall we hang the picture? Above the sofa!",
+       "hr": "Preselili smo se. Sada je kauč u dnevnoj sobi, a televizor stoji uz zid. Knjige još leže na podu. Odmah ću ih staviti na policu. Kamo ćemo objesiti sliku? Iznad kauča!"
+      }
+     }
+    },
+    {
+     "id": "a2-way",
+     "title": {
+      "en": "On the way",
+      "hr": "Na putu"
+     },
+     "topics": [
+      "city",
+      "transport",
+      "movement"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-dative-prepositions",
+      "de-grammar-hr:a2-accusative-prepositions"
+     ],
+     "text": {
+      "title": "Mein Weg zur Arbeit",
+      "body": "Ich fahre jeden Tag mit der Straßenbahn zur Arbeit. Seit einem Monat gehe ich aber zu Fuß, durch den Park. Ohne Auto ist es billiger, und ich bin um acht beim Büro. Nach der Arbeit gehe ich zum Supermarkt.",
+      "translation": {
+       "en": "Every day I take the tram to work. For a month, though, I've been walking, through the park. Without a car it's cheaper, and I'm at the office at eight. After work I go to the supermarket.",
+       "hr": "Svaki dan idem tramvajem na posao. Ali već mjesec dana idem pješice, kroz park. Bez auta je jeftinije, a u osam sam kod ureda. Poslije posla idem u supermarket."
+      }
+     }
+    },
+    {
+     "id": "a2-morning",
+     "title": {
+      "en": "In the morning",
+      "hr": "Ujutro"
+     },
+     "topics": [
+      "routine",
+      "body"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-reflexive",
+      "de-grammar-hr:a2-reflexive-dative"
+     ],
+     "text": {
+      "title": "Jeden Morgen",
+      "body": "Jeden Morgen beeile ich mich. Ich dusche mich, ich putze mir die Zähne und ich ziehe mich schnell an. Mein Bruder steht später auf. Er setzt sich in die Küche und trinkt in Ruhe Kaffee. Ich ärgere mich oft über ihn.",
+      "translation": {
+       "en": "Every morning I'm in a hurry. I shower, brush my teeth and get dressed quickly. My brother gets up later. He sits down in the kitchen and drinks his coffee in peace. I'm often annoyed with him.",
+       "hr": "Svako jutro žurim. Tuširam se, perem zube i brzo se oblačim. Moj brat ustaje kasnije. Sjedne u kuhinju i u miru pije kavu. Često se ljutim na njega."
+      }
+     }
+    },
+    {
+     "id": "a2-health",
+     "title": {
+      "en": "At the doctor's",
+      "hr": "Kod liječnika"
+     },
+     "topics": [
+      "health",
+      "body"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-sollen-duerfen",
+      "de-grammar-hr:a2-weil"
+     ],
+     "text": {
+      "title": "Beim Arzt",
+      "body": "— Was fehlt Ihnen?\n— Mir tut der Kopf weh, weil ich schlecht schlafe.\n— Sie sollen weniger Kaffee trinken. Und Sie dürfen nicht so lange am Computer sitzen.\n— Darf ich Sport machen?\n— Ja, das ist sogar gut.",
+      "translation": {
+       "en": "“What's the matter?”\n“I have a headache, because I sleep badly.”\n“You should drink less coffee. And you mustn't sit at the computer for so long.”\n“May I do sport?”\n“Yes, that's actually good.”",
+       "hr": "„Što vas muči?”\n„Boli me glava jer loše spavam.”\n„Trebali biste piti manje kave. I ne smijete toliko dugo sjediti za računalom.”\n„Smijem li se baviti sportom?”\n„Da, to je čak dobro.”"
+      }
+     }
+    },
+    {
+     "id": "a2-opinion",
+     "title": {
+      "en": "What do you think?",
+      "hr": "Što misliš?"
+     },
+     "topics": [
+      "thinking",
+      "communication"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-dass",
+      "de-grammar-hr:a2-indirect-questions"
+     ],
+     "text": {
+      "title": "Ich glaube, dass …",
+      "body": "— Weißt du, ob Petra heute kommt?\n— Ich glaube, dass sie krank ist.\n— Schade. Ich weiß nicht, wann wir das Projekt fertig machen.\n— Ich denke, dass wir es auch ohne sie schaffen.",
+      "translation": {
+       "en": "“Do you know if Petra is coming today?”\n“I think she's ill.”\n“Pity. I don't know when we'll finish the project.”\n“I think we'll manage it without her, too.”",
+       "hr": "„Znaš li dolazi li Petra danas?”\n„Mislim da je bolesna.”\n„Šteta. Ne znam kada ćemo završiti projekt.”\n„Mislim da ćemo uspjeti i bez nje.”"
+      }
+     }
+    },
+    {
+     "id": "a2-weather",
+     "title": {
+      "en": "Weather and nature",
+      "hr": "Vrijeme i priroda"
+     },
+     "topics": [
+      "weather",
+      "nature",
+      "plants",
+      "animals"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-wenn",
+      "de-grammar-hr:a2-futur"
+     ],
+     "text": {
+      "title": "Morgen wird es regnen",
+      "body": "Morgen wird es regnen, sagt der Wetterbericht. Wenn es regnet, bleibe ich zu Hause und lese. Aber am Wochenende wird es warm und sonnig. Dann fahren wir in die Berge. Wenn das Wetter gut ist, wandern wir den ganzen Tag.",
+      "translation": {
+       "en": "Tomorrow it will rain, says the weather forecast. When it rains, I stay at home and read. But at the weekend it will be warm and sunny. Then we'll go to the mountains. If the weather is good, we'll hike all day.",
+       "hr": "Sutra će padati kiša, kaže vremenska prognoza. Kad pada kiša, ostajem kod kuće i čitam. Ali za vikend će biti toplo i sunčano. Tada idemo u planine. Ako bude lijepo vrijeme, planinarit ćemo cijeli dan."
+      }
+     }
+    },
+    {
+     "id": "a2-compare",
+     "title": {
+      "en": "Comparing",
+      "hr": "Uspoređivanje"
+     },
+     "topics": [
+      "qualities",
+      "geography",
+      "city"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-comparative",
+      "de-grammar-hr:a2-als-wie"
+     ],
+     "text": {
+      "title": "Berlin oder Wien?",
+      "body": "Berlin ist größer als Wien, aber Wien ist nicht so laut wie Berlin. In Wien ist das Leben teurer. Der Kaffee schmeckt mir in Wien am besten. Und Zagreb? Zagreb ist kleiner, aber genauso schön!",
+      "translation": {
+       "en": "Berlin is bigger than Vienna, but Vienna isn't as loud as Berlin. Life is more expensive in Vienna. I like the coffee in Vienna best. And Zagreb? Zagreb is smaller, but just as beautiful!",
+       "hr": "Berlin je veći od Beča, ali Beč nije tako bučan kao Berlin. U Beču je život skuplji. Kava mi je najbolja u Beču. A Zagreb? Zagreb je manji, ali jednako lijep!"
+      }
+     }
+    },
+    {
+     "id": "a2-clothes",
+     "title": {
+      "en": "Clothes",
+      "hr": "Odjeća"
+     },
+     "topics": [
+      "clothing",
+      "colours",
+      "shopping"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-adj-definite",
+      "de-grammar-hr:a2-adj-indefinite",
+      "de-grammar-hr:a2-dieser-jeder"
+     ],
+     "text": {
+      "title": "Im Kleidergeschäft",
+      "body": "— Ich suche einen warmen Mantel.\n— Wie gefällt Ihnen dieser blaue Mantel?\n— Er ist schön, aber haben Sie ihn auch in Schwarz?\n— Ja, hier ist der schwarze Mantel.\n— Den nehme ich. Und jeden Winter brauche ich auch eine neue Mütze!",
+      "translation": {
+       "en": "“I'm looking for a warm coat.”\n“How do you like this blue coat?”\n“It's nice, but do you also have it in black?”\n“Yes, here's the black coat.”\n“I'll take that one. And every winter I need a new hat, too!”",
+       "hr": "„Tražim topli kaput.”\n„Kako vam se sviđa ovaj plavi kaput?”\n„Lijep je, ali imate li ga i u crnoj boji?”\n„Imamo, evo crnog kaputa.”\n„Njega uzimam. A svake zime trebam i novu kapu!”"
+      }
+     }
+    },
+    {
+     "id": "a2-cooking",
+     "title": {
+      "en": "Cooking",
+      "hr": "Kuhanje"
+     },
+     "topics": [
+      "food",
+      "drink",
+      "measures"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-adj-no-article",
+      "de-grammar-hr:a2-indefinite-pronouns"
+     ],
+     "text": {
+      "title": "Wir kochen",
+      "body": "Heute kochen wir zusammen. Wir brauchen frisches Gemüse, frischen Fisch und gutes Olivenöl. Hat jemand Salz gekauft? Nein, niemand. Egal, wir haben noch etwas zu Hause. Alle helfen, und am Ende essen wir viel und trinken kaltes Wasser.",
+      "translation": {
+       "en": "Today we're cooking together. We need fresh vegetables, fresh fish and good olive oil. Did anyone buy salt? No, no one. Never mind, we still have some at home. Everyone helps, and in the end we eat a lot and drink cold water.",
+       "hr": "Danas kuhamo zajedno. Trebamo svježe povrće, svježu ribu i dobro maslinovo ulje. Je li netko kupio sol? Nije, nitko. Nema veze, imamo još nešto kod kuće. Svi pomažu, a na kraju puno jedemo i pijemo hladnu vodu."
+      }
+     }
+    },
+    {
+     "id": "a2-childhood",
+     "title": {
+      "en": "When I was little",
+      "hr": "Kad sam bio malen"
+     },
+     "topics": [
+      "family",
+      "school",
+      "time"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-modal-past",
+      "de-grammar-hr:a2-seit-vor"
+     ],
+     "text": {
+      "title": "Früher",
+      "body": "Vor zwanzig Jahren habe ich auf dem Land gewohnt. Als Kind durfte ich jeden Tag draußen spielen, aber ich musste auch viel helfen. Ich wollte immer in der Stadt wohnen. Seit zehn Jahren lebe ich jetzt in Zagreb.",
+      "translation": {
+       "en": "Twenty years ago I lived in the country. As a child I was allowed to play outside every day, but I also had to help a lot. I always wanted to live in the city. I've been living in Zagreb for ten years now.",
+       "hr": "Prije dvadeset godina živio sam na selu. Kao dijete smio sam se svaki dan igrati vani, ali sam i morao mnogo pomagati. Uvijek sam htio živjeti u gradu. Sada već deset godina živim u Zagrebu."
+      }
+     }
+    },
+    {
+     "id": "a2-travel",
+     "title": {
+      "en": "Travelling",
+      "hr": "Putovanje"
+     },
+     "topics": [
+      "travel",
+      "transport",
+      "geography"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-partizip-separable",
+      "de-grammar-hr:a2-tekamolo"
+     ],
+     "text": {
+      "title": "Die Reise nach München",
+      "body": "Wir sind am Freitag wegen des Konzerts mit dem Zug nach München gefahren. Um sieben sind wir angekommen und haben im Hotel eingecheckt. Am Abend haben wir eingekauft und in einem Biergarten gegessen. Ich habe nicht alles verstanden, aber es war toll.",
+      "translation": {
+       "en": "On Friday we went to Munich by train because of the concert. We arrived at seven and checked in at the hotel. In the evening we did some shopping and ate in a beer garden. I didn't understand everything, but it was great.",
+       "hr": "U petak smo zbog koncerta išli vlakom u München. Stigli smo u sedam i prijavili se u hotel. Navečer smo kupovali i jeli u pivnici na otvorenom. Nisam sve razumio, ali bilo je super."
+      }
+     }
+    },
+    {
+     "id": "a2-restaurant",
+     "title": {
+      "en": "At the restaurant",
+      "hr": "U restoranu"
+     },
+     "topics": [
+      "food",
+      "drink",
+      "money"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-wuerde-polite"
+     ],
+     "text": {
+      "title": "Im Restaurant",
+      "body": "— Ich hätte gern die Suppe, bitte.\n— Und was möchten Sie trinken?\n— Ein Glas Wein, bitte. Könnten Sie mir auch etwas Brot bringen?\n— Natürlich.\n— Und würden Sie mir später die Rechnung bringen? Ich muss um neun gehen.",
+      "translation": {
+       "en": "“I'd like the soup, please.”\n“And what would you like to drink?”\n“A glass of wine, please. Could you bring me some bread too?”\n“Of course.”\n“And would you bring me the bill later? I have to leave at nine.”",
+       "hr": "„Ja bih juhu, molim.”\n„A što želite piti?”\n„Čašu vina, molim. Biste li mi mogli donijeti i malo kruha?”\n„Naravno.”\n„I biste li mi kasnije donijeli račun? Moram otići u devet.”"
+      }
+     }
+    },
+    {
+     "id": "a2-work",
+     "title": {
+      "en": "At work",
+      "hr": "Na poslu"
+     },
+     "topics": [
+      "work",
+      "business",
+      "communication"
+     ],
+     "grammar": [
+      "de-grammar-hr:a2-deshalb-trotzdem",
+      "de-grammar-hr:a2-genitive-names"
+     ],
+     "text": {
+      "title": "Ein langer Tag",
+      "body": "Heute hatte ich viel Arbeit, deshalb bin ich erst um acht nach Hause gekommen. Ich war müde, trotzdem habe ich noch Annas Mail gelesen. Annas Projekt ist sehr wichtig. Dann habe ich gegessen, und danach bin ich sofort eingeschlafen.",
+      "translation": {
+       "en": "Today I had a lot of work, so I only got home at eight. I was tired, but I still read Anna's email. Anna's project is very important. Then I ate, and after that I fell asleep at once.",
+       "hr": "Danas sam imao puno posla, zato sam tek u osam došao kući. Bio sam umoran, ali sam ipak pročitao Annin mail. Annin projekt je vrlo važan. Onda sam jeo, a nakon toga sam odmah zaspao."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "level": 3,
+   "title": {
+    "en": "≈ B1",
+    "hr": "≈ B1"
+   },
+   "units": [
+    {
+     "id": "b1-stories",
+     "title": {
+      "en": "Telling stories",
+      "hr": "Pričanje priča"
+     },
+     "topics": [
+      "arts",
+      "culture"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-praeteritum",
+      "de-grammar-hr:b1-plusquamperfekt"
+     ]
+    },
+    {
+     "id": "b1-people",
+     "title": {
+      "en": "People I know",
+      "hr": "Ljudi koje poznajem"
+     },
+     "topics": [
+      "people",
+      "character"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-relative-nom-acc",
+      "de-grammar-hr:b1-relative-dat-prep"
+     ]
+    },
+    {
+     "id": "b1-how-made",
+     "title": {
+      "en": "How is it made?",
+      "hr": "Kako se to radi?"
+     },
+     "topics": [
+      "technology",
+      "science"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-passive-present",
+      "de-grammar-hr:b1-passive-modal"
+     ]
+    },
+    {
+     "id": "b1-plans",
+     "title": {
+      "en": "Plans and goals",
+      "hr": "Planovi i ciljevi"
+     },
+     "topics": [
+      "work",
+      "thinking"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-zu-infinitive",
+      "de-grammar-hr:b1-um-zu-damit",
+      "de-grammar-hr:b1-statt-ohne-zu"
+     ]
+    },
+    {
+     "id": "b1-despite",
+     "title": {
+      "en": "Even so",
+      "hr": "Ipak"
+     },
+     "topics": [
+      "feelings",
+      "relationships"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-obwohl",
+      "de-grammar-hr:b1-sondern-aber"
+     ]
+    },
+    {
+     "id": "b1-memories",
+     "title": {
+      "en": "Memories",
+      "hr": "Sjećanja"
+     },
+     "topics": [
+      "time",
+      "family",
+      "calendar"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-als-wenn-past",
+      "de-grammar-hr:b1-bevor-nachdem"
+     ]
+    },
+    {
+     "id": "b1-choices",
+     "title": {
+      "en": "Choices",
+      "hr": "Odluke"
+     },
+     "topics": [
+      "thinking",
+      "society"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-two-part-conjunctions",
+      "de-grammar-hr:b1-je-desto"
+     ]
+    },
+    {
+     "id": "b1-news",
+     "title": {
+      "en": "In the news",
+      "hr": "U vijestima"
+     },
+     "topics": [
+      "media",
+      "society"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-genitive",
+      "de-grammar-hr:b1-n-declension"
+     ]
+    },
+    {
+     "id": "b1-dreams",
+     "title": {
+      "en": "Wishes and dreams",
+      "hr": "Želje i snovi"
+     },
+     "topics": [
+      "feelings",
+      "hobbies",
+      "travel"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-irreal-condition",
+      "de-grammar-hr:b1-konjunktiv-past"
+     ]
+    },
+    {
+     "id": "b1-looking-forward",
+     "title": {
+      "en": "Looking forward",
+      "hr": "Veselim se"
+     },
+     "topics": [
+      "feelings",
+      "communication",
+      "festivals"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-verbs-prepositions",
+      "de-grammar-hr:b1-da-wo-compounds"
+     ]
+    },
+    {
+     "id": "b1-services",
+     "title": {
+      "en": "Getting things done",
+      "hr": "Usluge"
+     },
+     "topics": [
+      "business",
+      "home",
+      "money"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-lassen",
+      "de-grammar-hr:b1-brauchen-zu"
+     ]
+    },
+    {
+     "id": "b1-together",
+     "title": {
+      "en": "Living together",
+      "hr": "Zajednički život"
+     },
+     "topics": [
+      "society",
+      "relationships",
+      "people"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-adjective-nouns",
+      "de-grammar-hr:b1-reciprocal"
+     ]
+    },
+    {
+     "id": "b1-learning",
+     "title": {
+      "en": "Learning",
+      "hr": "Učenje"
+     },
+     "topics": [
+      "school",
+      "language"
+     ],
+     "grammar": [
+      "de-grammar-hr:b1-indem-sodass"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "level": 4,
+   "title": {
+    "en": "≈ B2",
+    "hr": "≈ B2"
+   },
+   "units": [
+    {
+     "id": "b2-reports",
+     "title": {
+      "en": "Reports",
+      "hr": "Izvještaji"
+     },
+     "topics": [
+      "media",
+      "communication"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-konjunktiv-i",
+      "de-grammar-hr:b2-nominalisation"
+     ]
+    },
+    {
+     "id": "b2-processes",
+     "title": {
+      "en": "Processes",
+      "hr": "Postupci"
+     },
+     "topics": [
+      "science",
+      "technology"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-zustandspassiv",
+      "de-grammar-hr:b2-passive-alternatives"
+     ]
+    },
+    {
+     "id": "b2-descriptions",
+     "title": {
+      "en": "Describing",
+      "hr": "Opisivanje"
+     },
+     "topics": [
+      "qualities",
+      "arts",
+      "nature"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-participle-adjectives",
+      "de-grammar-hr:b2-extended-attribute"
+     ]
+    },
+    {
+     "id": "b2-guesses",
+     "title": {
+      "en": "Guesses",
+      "hr": "Pretpostavke"
+     },
+     "topics": [
+      "thinking",
+      "feelings"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-futur-ii",
+      "de-grammar-hr:b2-subjective-modals",
+      "de-grammar-hr:b2-als-ob"
+     ]
+    },
+    {
+     "id": "b2-official",
+     "title": {
+      "en": "Official German",
+      "hr": "Službeni jezik"
+     },
+     "topics": [
+      "law",
+      "society",
+      "business"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-genitive-prepositions",
+      "de-grammar-hr:b2-funktionsverben",
+      "de-grammar-hr:b2-haben-zu"
+     ]
+    },
+    {
+     "id": "b2-conditions",
+     "title": {
+      "en": "Conditions",
+      "hr": "Uvjeti"
+     },
+     "topics": [
+      "time",
+      "work"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-falls-sobald",
+      "de-grammar-hr:b2-je-nachdem"
+     ]
+    },
+    {
+     "id": "b2-conversation",
+     "title": {
+      "en": "In conversation",
+      "hr": "U razgovoru"
+     },
+     "topics": [
+      "communication",
+      "feelings",
+      "relationships"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-modal-particles",
+      "de-grammar-hr:b2-es-correlate"
+     ]
+    },
+    {
+     "id": "b2-arguments",
+     "title": {
+      "en": "Arguing a point",
+      "hr": "Argumentiranje"
+     },
+     "topics": [
+      "society",
+      "thinking",
+      "science"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-concessive",
+      "de-grammar-hr:b2-causal-connectors"
+     ]
+    },
+    {
+     "id": "b2-career",
+     "title": {
+      "en": "Career",
+      "hr": "Karijera"
+     },
+     "topics": [
+      "work",
+      "business"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-double-infinitive",
+      "de-grammar-hr:b2-adjective-prepositions"
+     ]
+    },
+    {
+     "id": "b2-culture",
+     "title": {
+      "en": "Culture",
+      "hr": "Kultura"
+     },
+     "topics": [
+      "culture",
+      "arts",
+      "media"
+     ],
+     "grammar": [
+      "de-grammar-hr:b2-wer-was-relative"
+     ]
+    }
+   ]
+  }
+ ]
+}
