@@ -274,14 +274,19 @@ func readOpenCorpora(path string, res *ocResult, emit func(formRow)) error {
 
 // ocEmit emits a form of a lemma filed under target: the form as written,
 // target's text as its lemma and the lemma's own part of speech before the
-// form's grammemes. A form that is not one word of letters is left out.
+// form's grammemes (each once). A form that is not one word of letters is left out.
 func ocEmit(res *ocResult, formText string, target ocLemma, targetPOS, lemmaPOS string, formTags []string, emit func(formRow)) {
 	form := ocCase(formText, target)
 	if err := checkFormWord(form); err != nil {
 		res.skip("not one word of letters", formText)
 		return
 	}
-	tags := append([]string{lemmaPOS}, formTags...)
+	tags := []string{lemmaPOS}
+	for _, g := range formTags {
+		if !slices.Contains(tags, g) { // pymorphy has one tag with the part of speech twice (INFN,impf,tran,Infr INFN)
+			tags = append(tags, g)
+		}
+	}
 	emit(formRow{form: form, lemma: ocCase(target.text, target), pos: targetPOS, tags: tags})
 }
 
