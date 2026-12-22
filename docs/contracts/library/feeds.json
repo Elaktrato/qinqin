@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "library/feeds",
- "_doc": "News and feeds in the reader: RSS (0.9x, 1.0 RDF, 2.0) and Atom feeds read when the learner opens them (POST /api/library/feeds/read), their items read as library books (POST /api/library/feeds/import, source \"feed\", sourceId the item's key), the suggested feeds (GET /api/library/feeds/suggested) and the learner's own list of feeds, the workspace-settings key readerFeeds. limits: the caps of a parsed feed (code points for titles and summaries, bytes for addresses); fullTextMin: the Han and kana characters an item's own text needs to be read as the article instead of fetching its page, fullTextWordsMin the words of other letters (Latin, Cyrillic: a combining stress mark stays in its word, an apostrophe or hyphen between letters joins one word) that do the same for a language written with words; cacheMinutes and refreshAfterSeconds: how long a fetched feed is served from memory and the age from which Refresh fetches it again. settings: the readerFeeds key (at most maxFeeds feeds of {url, title}; an entry without an http(s) url is dropped, a title is trimmed and capped). cases: a feed document fetched from base (its encoding: the XML declaration's, else the charset of the answer's Content-Type, else UTF-8) -> the feed title, the site, and each item's title, link, published (RFC 3339 UTC, '' unknown), summary, full and key (hex SHA-256 of base, a newline and the item's id: its guid or Atom id, else its link, else its title, a newline and its date as written; the want's key is that id); an item whose key came before is dropped. notFeeds: documents that are no RSS or Atom (an Atom root must be in the Atom namespace or none). Decoded by server/internal/library/feeds/contract_test.go and apps/web/src/lib/features/reader/feeds/feedList.test.ts.",
+ "_doc": "News and feeds in the reader: RSS (0.9x, 1.0 RDF, 2.0) and Atom feeds read when the learner opens them (POST /api/library/feeds/read), their items read as library books (POST /api/library/feeds/import, source \"feed\", sourceId the item's key), the suggested feeds (GET /api/library/feeds/suggested) and the learner's own list of feeds, the workspace-settings key readerFeeds. limits: the caps of a parsed feed (code points for titles and summaries, bytes for addresses); fullTextMin: the Han and kana characters an item's own text needs to be read as the article instead of fetching its page, fullTextWordsMin the words of other letters (Latin, Cyrillic: a combining stress mark stays in its word, an apostrophe or hyphen between letters joins one word) that do the same for a language written with words, counted only in an item's own text (content:encoded, Atom content), never in a description or summary standing in for it; either way a text that ends cut off (an ellipsis, or a short last sentence holding a Read more link text such as Weiterlesen, Читать далее, Leia mais, 阅读全文, 続きを読む) is no whole article; cacheMinutes and refreshAfterSeconds: how long a fetched feed is served from memory and the age from which Refresh fetches it again. settings: the readerFeeds key (at most maxFeeds feeds of {url, title}; an entry without an http(s) url is dropped, a title is trimmed and capped). cases: a feed document fetched from base (its encoding: the XML declaration's, else the charset of the answer's Content-Type, else UTF-8) -> the feed title, the site, and each item's title, link, published (RFC 3339 UTC, '' unknown), summary, full and key (hex SHA-256 of base, a newline and the item's id: its guid or Atom id, else its link, else its title, a newline and its date as written; the want's key is that id); an item whose key came before is dropped. notFeeds: documents that are no RSS or Atom (an Atom root must be in the Atom namespace or none). Decoded by server/internal/library/feeds/contract_test.go and apps/web/src/lib/features/reader/feeds/feedList.test.ts.",
  "limits": {
   "maxItems": 100,
   "maxTitle": 300,
@@ -204,33 +204,49 @@
     ]
    }
   },
- {
-  "name": "an item's own text of fullTextWordsMin words of other letters is read as the article ($words:n is n words сло́во)",
-  "base": "https://words.example/rss",
-  "input": "<rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\"><channel><title>W</title><item><title>Lang</title><guid>w1</guid><description>Kurz.</description><content:encoded><![CDATA[<p>d'água Rhein-Main – 2026</p><p>$words:78</p>]]></content:encoded></item><item><title>Kurz</title><guid>w2</guid><description>Kurz.</description><content:encoded><![CDATA[<p>d'água Rhein-Main – 2026</p><p>$words:77</p>]]></content:encoded></item></channel></rss>",
-  "want": {
-   "title": "W",
-   "siteUrl": "",
-   "items": [
-    {
-     "title": "Lang",
-     "link": "",
-     "published": "",
-     "summary": "Kurz.",
-     "full": true,
-     "key": "w1"
-    },
-    {
-     "title": "Kurz",
-     "link": "",
-     "published": "",
-     "summary": "Kurz.",
-     "full": false,
-     "key": "w2"
-    }
-   ]
-  }
- },
+  {
+   "name": "an item's own text (content:encoded or Atom content, not a description standing in) of fullTextWordsMin words of other letters is read as the article, unless it ends cut off (an ellipsis, a \"Read more\" link) ($words:n is n words сло́во)",
+   "base": "https://words.example/rss",
+   "input": "<rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\"><channel><title>W</title><item><title>Lang</title><guid>w1</guid><description>Kurz.</description><content:encoded><![CDATA[<p>d'água Rhein-Main – 2026</p><p>$words:78</p>]]></content:encoded></item><item><title>Kurz</title><guid>w2</guid><description>Kurz.</description><content:encoded><![CDATA[<p>d'água Rhein-Main – 2026</p><p>$words:77</p>]]></content:encoded></item><item><title>Cut</title><guid>w3</guid><description>Kurz.</description><content:encoded><![CDATA[<p>$words:90 …</p><p><a href=\"https://words.example/3\">Weiterlesen</a></p>]]></content:encoded></item><item><title>Teaser</title><guid>w4</guid><description>$words:90</description></item></channel></rss>",
+   "want": {
+    "title": "W",
+    "siteUrl": "",
+    "items": [
+     {
+      "title": "Lang",
+      "link": "",
+      "published": "",
+      "summary": "Kurz.",
+      "full": true,
+      "key": "w1"
+     },
+     {
+      "title": "Kurz",
+      "link": "",
+      "published": "",
+      "summary": "Kurz.",
+      "full": false,
+      "key": "w2"
+     },
+     {
+      "title": "Cut",
+      "link": "",
+      "published": "",
+      "summary": "Kurz.",
+      "full": false,
+      "key": "w3"
+     },
+     {
+      "title": "Teaser",
+      "link": "",
+      "published": "",
+      "summary": "$words:28 сло…",
+      "full": false,
+      "key": "w4"
+     }
+    ]
+   }
+  },
   {
    "name": "an item whose key came before is dropped; HTML written unescaped in a description is read as HTML",
    "base": "https://d.example/rss",
