@@ -35,7 +35,8 @@
       "The Russian packs (#720), built by `go run ./tools/tatoeba russian` in the russian-packs workflow from Tatoeba's per-language files, lemmatised through ru-forms and filed under the ru-words entries by their keys.",
       "One pack per translation language (the one-pair rule, docs/sources.md R0.3); the shared rules above (tags, reviews, orphans, maxPerWord) apply. Sentences are filed shortest first, at most 200 characters.",
       "A word the form index leads to several lemmas, a lemma with several ru-words entries of its part of speech (за́мок, замо́к) and a name (Том) are not filed; the counts are in report-ru.txt.",
-      "skip-ru.tsv beside this file holds the sentences the teacher review left out (REVIEW-ru.md)."
+      "skip-ru.tsv beside this file holds the sentences the teacher review left out (REVIEW-ru.md).",
+      "skipWords (review round 2, 2026-12-22): entries whose sentences were almost all filed wrongly, because a form spelled like an entry's headword is filed under it. These include the rare nouns смог, нача́л, наде́л, победи́т, той and ра́да beside common verb or adjective forms; the substantives но́вое, ма́ленькая and люби́мая; and the export's inflected forms filed as other words (и́мени, прие́хали, се́мью). Their sentences are not filed under any word."
     ],
     "tatoeba": "rus",
     "minRunes": 4,
@@ -44,7 +45,7 @@
     "nameShare": 0.5,
     "nameMinCount": 3,
     "denyWords": [],
-    "skipWords": [],
+    "skipWords": ["смог", "начал", "рада", "той", "победит", "надел", "новое", "маленькая", "любимая", "имени", "приехали", "семью"],
     "reviewWords": 1500,
     "packs": [
       {

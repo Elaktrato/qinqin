@@ -59,6 +59,17 @@ nouns that share a form with a common verb or adjective (той, ра́да, н�
 skipped line by line; a filing rule for them is a possible follow-up. After the lines `skip-ru.tsv` already had are
 taken out, 718 lines were added. The next run's `report-ru.txt` shows which lines matched.
 
+## Round 2 (2026-12-22): the sentences that came in after round 1
+
+Run 51063307112 brought 725 sentences into `review-ru.tsv` in place of those round 1 skipped. Both teachers read them
+all. Most of their skips were sentences filed under the wrong word, and nearly all of those sat under 13 entries. The
+cause is that a form spelled like an entry's headword is filed under that entry (смог the noun "smog", not the verb
+смочь), so every skipped sentence was replaced by another of the same kind. The rules' `skipWords` now has 12 of
+them (смог, нача́л, наде́л, победи́т, той, ра́да; но́вое, ма́ленькая, люби́мая; and the export's inflected forms
+и́мени, прие́хали, се́мью). The test fixture's том "volume" keeps its sentences, so том got 10 skip lines (sentences
+about the name Том, which both teachers marked). The adjudicator decided the other 77 flagged lines: 17 kept, 60 skip
+lines added.
+
 ## Running the real review (after the first `russian-packs` run)
 
 1. **Get the sample.** From the run's `russian-packs-report` artifact (`review-ru.tsv`), or from the job log, where the
