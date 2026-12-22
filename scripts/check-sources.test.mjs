@@ -103,6 +103,7 @@ test('generated sentence packs may be named while absent, and are checked once p
 		'de-hr-ai',
 		'de-sentences-tatoeba-hr',
 		'dewiktionary-hr',
+		'enwiktionary-de-en',
 		'han-origins-wiktionary',
 		'handedict',
 		'ja-sentences-tatoeba',

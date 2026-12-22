@@ -134,6 +134,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Goethe levels)": no openly licensed German word list by level exists, so agents acting as native-speaker teachers
   placed the 8,000 most frequent German words and reviewed each level, not yet a person. The German course fills its
   units from them.
+- **German with English meanings.** A new remote pack, `enwiktionary-de-en` (English Wiktionary, CC BY-SA 4.0), gives
+  about 91,000 German words their English meanings, with the article and plural of nouns, so German no longer needs
+  Croatian. Inflected forms (ging, wurde, mir) say what they are a form of and what that word means. The order of
+  meanings was reviewed by agents acting as native-speaker teachers, not yet by a person.
 - **A German course for Croatian speakers.** A German workspace gets a course, `de-course`, from the first sounds to
   about B2, explained in Croatian (English in an English interface). It starts with "Before the words" (Prije riječi):
   spelling, long and short vowels, ä ö ü, ei and ie, the two kinds of ch, stress, words that differ in Austria and

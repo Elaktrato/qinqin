@@ -27,6 +27,7 @@ type manifest struct {
 	Type          string `json:"type"`
 	Language      string `json:"language"`
 	GlossLanguage string `json:"glossLanguage,omitempty"`
+	RudeLabels    bool   `json:"rudeLabels,omitempty"`
 	License       string `json:"license"`
 	Attribution   string `json:"attribution"`
 	Notice        string `json:"notice,omitempty"`

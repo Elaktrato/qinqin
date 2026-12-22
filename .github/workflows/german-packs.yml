@@ -4,7 +4,8 @@ name: german-packs
 # dewiktionary-hr (German Wiktionary's Croatian translations, from the kaikki.org extract), de-frequency (Hermit Dave's
 # FrequencyWords, OpenSubtitles 2018) and de-sentences-tatoeba-hr (Tatoeba's German sentences with a Croatian
 # translation), plus gaps.tsv, the frequent words without a translation, and de-hr-ai, the AI's Croatian meanings for
-# them (from the committed server/tools/germanpacks/ai-glosses.jsonl.gz). It uploads
+# them (from the committed server/tools/germanpacks/ai-glosses.jsonl.gz), and enwiktionary-de-en, English Wiktionary's
+# English meanings of German words (`go run ./tools/germanpacks english`). It uploads
 # the pack folders, gaps.tsv and the release zips as workflow artifacts, with the report and the pin lines in the job
 # summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits the pins
 # (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `german-packs`.
@@ -63,6 +64,14 @@ jobs:
             sed -e 's/<[^>]*>/ /g' "$up/index.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' | head -c 4000
             printf '\n```\n'
           } >> "$GITHUB_STEP_SUMMARY"
+      # English Wiktionary's German entries (kaikki.org's extract, gzip), for enwiktionary-de-en.
+      - name: Download the English Wiktionary extract of German
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          url=https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz
+          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/enwiktionary-de.jsonl.gz" "$url"
+          printf -- '- English Wiktionary extract of German: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/enwiktionary-de.jsonl.gz")" "$(sha256sum "$up/enwiktionary-de.jsonl.gz" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
       - name: Download FrequencyWords and Tatoeba
         run: |
           set -euo pipefail
@@ -95,6 +104,9 @@ jobs:
             --freq "$up/de_full.txt" --answered tools/germanpacks/ai-glosses.jsonl.gz \
             --tatoeba-de "$up/deu.tsv" --tatoeba-hr "$up/hrv.tsv" --tatoeba-links "$up/links.tsv" --tatoeba-version "$(date -u +%F)"
           cat "$RUNNER_TEMP/packs/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          # The English meanings.
+          go run ./tools/germanpacks english --extract "$up/enwiktionary-de.jsonl.gz" --version "$(date -u +%F)" \
+            --out "$RUNNER_TEMP/packs/enwiktionary-de-en" | tee -a "$GITHUB_STEP_SUMMARY"
           # The AI pack: the committed AI answers for the words of this build's gaps.tsv.
           go run ./tools/germanpacks aipack --gaps "$RUNNER_TEMP/packs/gaps.tsv" --glosses tools/germanpacks/ai-glosses.jsonl.gz \
             --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs/de-hr-ai" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -111,7 +123,7 @@ jobs:
           set -euo pipefail
           release="data-$(date -u +%F)"
           ids=""
-          for id in dewiktionary-hr de-frequency de-sentences-tatoeba-hr de-hr-ai; do
+          for id in dewiktionary-hr de-frequency de-sentences-tatoeba-hr de-hr-ai enwiktionary-de-en; do
             if [ -d "$RUNNER_TEMP/packs/$id" ]; then ids="$ids $id"; fi
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
