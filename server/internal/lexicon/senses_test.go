@@ -12,8 +12,8 @@ import (
 
 // senseDisplayFixture is docs/contracts/senses/display.json.
 type senseDisplayFixture struct {
-	Rule             string   `json:"rule"`
-	ExplicitWords    map[string]struct {
+	Rule          string `json:"rule"`
+	ExplicitWords map[string]struct {
 		Always []string `json:"always"`
 		Topic  []string `json:"topic"`
 	} `json:"explicitWords"`

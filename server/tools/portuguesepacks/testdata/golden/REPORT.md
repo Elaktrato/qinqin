@@ -56,6 +56,11 @@
 - words filled: 17 with 23 meanings (labelled rude: 2); past 5 per word: 0
 - filled.tsv: filled 17; held: only Brazilian meanings 1; held: check word 1; dropped: rude word on a word that is not 1; dropped: Portugal line on a Brazilian word 1; dropped: another gender 1; dropped: homograph with no gloss 1; dropped: impersonal German verb 1; not filled: two entries 1
 
+## Gloss overrides (gloss-overrides.tsv, #799)
+
+- applied: en 1, de 1; finding no gloss: 1
+  - line 5: en cão|noun "cat"
+
 ## pt-forms
 
 - 626 forms of 56 lemmas (89 grammeme lists): 9 verbs, 39 nouns and adjectives, 4 contractions

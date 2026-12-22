@@ -68,6 +68,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the Wiktionary meaning packs, which label rude meanings themselves, neutral words such as Portuguese *pénis* or
   *prostituta* are no longer shown as vulgar. The HanDeDict pack (data-2026-12-22) labels five vulgar words it left
   unmarked (鸡巴, 屌 …).
+- **Portuguese rude meanings labelled, with Brazil warnings (#799).** In the Portuguese meaning packs, vulgar meanings
+  Wiktionary left unlabelled (cu, merda, foder, puta …) are now labelled and folded, and neutral words that are rude in
+  the other country say so: *rapariga* (girl; rude in Brazil), *broche*, *bicha*, *pica*, *veado*, *camisola* and more.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
