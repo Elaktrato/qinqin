@@ -9,7 +9,8 @@
 	import { useShortcuts } from '#lib/shortcuts/store.svelte.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { answerKey, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '#lib/exercises/cloze.ts';
-	import { typedSlip } from '#lib/languages/typedSpelling.ts';
+	import { typedSlip, type Slip } from '#lib/languages/typedSpelling.ts';
+	import SlipNote from './SlipNote.svelte';
 	import { cardSlipForms, cardSlipSearch, slipOthers } from './slips';
 	import Button from '#lib/ui/Button.svelte';
 	import ChoiceGrid from '#lib/ui/ChoiceGrid.svelte';
@@ -54,6 +55,7 @@
 
 	// Portuguese (#735): the dictionary's words a slip of the marks or an older spelling would hit (slips.ts).
 	let others = $state<ReadonlySet<string>>(new Set());
+	let slip = $state<Slip | null>(null);
 	const slipSearch = cardSlipSearch();
 	const slipForms = cardSlipForms();
 
@@ -78,8 +80,12 @@
 	function check(): void {
 		if (typed.trim() === '') return;
 		const key = answerKey(typed, entry.language);
-		const slipped = [...accepted].some((answer) => typedSlip(key, answer, entry.language, others) !== null);
-		finish(accepted.has(key) || slipped ? 'right' : 'wrong');
+		// A slip graded right says what was corrected (#745).
+		slip = accepted.has(key)
+			? null
+			: ([...accepted].map((answer) => typedSlip(key, answer, entry.language, others)).find((x) => x !== null) ??
+				null);
+		finish(accepted.has(key) || slip !== null ? 'right' : 'wrong');
 	}
 
 	function pick(choice: string): void {
@@ -197,7 +203,7 @@
 	<HintControl />
 	<p class="feedback" class:bad={outcome === 'wrong' || outcome === 'gaveUp'} role="status" aria-live="polite">
 		{#if outcome === 'right'}
-			<Icon name="check" size="s" /><span>{t('flashcards.card.correct')}</span>
+			<Icon name="check" size="s" /><span>{t('flashcards.card.correct')}<SlipNote {slip} /></span>
 		{:else if outcome === 'wrong'}
 			<Icon name="close" size="s" /><span>{t('flashcards.card.wrongAnswer', { answer: prompt.answer })}</span>
 		{:else if outcome === 'gaveUp'}

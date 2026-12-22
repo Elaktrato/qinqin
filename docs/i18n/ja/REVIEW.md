@@ -2041,3 +2041,17 @@ has reviewed these strings.** Applied:
 textbooks give Russian school cursive; 手書き does not name a letter style): 「これはどの文字の筆記体ですか？」, parallel
 to 「これはどの文字の斜体ですか？」; the hint R2's 「斜体か筆記体の文字を見て通常の字形を選ぶ」 (か: each letter is in one
 style). Not applied: R1's tab label 「斜体・筆記体」 (the tab stays short; the hint says the rest).
+
+## Portuguese word page and cards (2026-12-22, #745)
+21 new keys (`settings.ipaCards.*`, `entry.word.variety.*`, `entry.word.spelling.*`, `entry.word.forms.*`,
+`entry.word.uniform`, `entry.inflection.showPerson`/`hidePerson`, `flashcards.card.slip.*`), read by two reviewer
+agents (R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews only.** Applied, from
+both:
+- `settings.ipaCards.back` 「答えと一緒に表示」; `settings.ipaCards.note` 「IPA（国際音声記号）は単語の発音を表します。単語ページと
+  ポップアップには常に表示されます。」.
+- `entry.word.variety.pre1990` 「1990年正書法協定前の綴り」 and `flashcards.card.slip.older` 「1990年の正書法協定より前の綴りです。」 (the
+  year alone reads as a date; English and German now name the agreement too).
+- `entry.inflection.showPerson` 「{pronoun}を表示（古語・一部地域）」 (says why the person is folded).
+- `flashcards.card.slip.marks` 「アクセント記号などに注意。」.
+- 綴り kept (the catalogue's term, 6 strings). Not applied: R1's 「ポルトガル：…」 for `spelling.inPortugal` (R2 OK; 「ポルトガルでは：…」 says
+  where the spelling is used, beside 「現在の綴り：…」 and 「通常の綴り：…」; kept).

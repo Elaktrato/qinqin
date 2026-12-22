@@ -21,6 +21,8 @@
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useIpaCards } from '#lib/languages/useIpaCards.ts';
+	import SlipNote from './SlipNote.svelte';
 	import type { Entry } from '#lib/api/types.ts';
 	import { creditLine } from '#lib/audio/button.ts';
 	import { joinSentences } from '#lib/stats/forecast.ts';
@@ -110,7 +112,10 @@
 	);
 	const front = $derived(buildReverseFront(entry, pinned, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, pinned, prefs).back);
-	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
+	// Show IPA on cards (#745): a Portuguese word's IPA shows with the answer unless the workspace says never.
+	const ipa = useIpaCards();
+	const answerReadings = $derived(ipa.on(faces.readings, entry.language, 'back'));
+	const hasReadings = $derived(roman.shown(answerReadings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');
 	const mainRate = $derived(settings.slow ? DICTATION_SLOW : 1);
 	const otherRate = $derived(settings.slow ? 1 : DICTATION_SLOW);
@@ -351,7 +356,7 @@
 						? t('flashcards.card.correct')
 						: check.verdict === 'reading'
 							? t('flashcards.dictation.reading')
-							: t('flashcards.card.notQuite')}
+							: t('flashcards.card.notQuite')}<SlipNote slip={check.slip} />
 				</span>
 			</p>
 			{#if check.verdict !== 'right'}
@@ -381,7 +386,7 @@
 			<div class="fa-readings">
 				{#if hasReadings}
 					<ReadingTable
-						readings={faces.readings}
+						readings={answerReadings}
 						language={entry.language}
 						label={t('flashcards.card.readings')}
 					/>

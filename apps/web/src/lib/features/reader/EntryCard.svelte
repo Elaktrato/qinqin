@@ -3,6 +3,7 @@
 	import { genderOf } from '#lib/aids/genders.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { languageName } from '#lib/i18n/format.ts';
+	import { readingLang } from '#lib/i18n/lang.ts';
 	import { tick } from 'svelte';
 	import type { LookupResult } from '#lib/api/types.ts';
 	import { partitionSenses } from '#lib/workspace/dictionaryVisibility.ts';
@@ -27,6 +28,7 @@
 		moreLabel,
 		otherForms,
 		parseXref,
+		popupIpa,
 		popupStress,
 		readingLine,
 		rubyReading,
@@ -81,6 +83,8 @@
 	// Hidden romanisation (#284): the popup and the phone sheet show no hidden reading.
 	const roman = useRomanisation();
 	const reading = $derived(readingLine(result, lang, roman.shows));
+	// A Portuguese word's IPA (#745), in the IPA face (its `-fonipa` lang).
+	const ipa = $derived(popupIpa(result, lang));
 	const forms = $derived(otherForms(result));
 	// The ring and the deck count (#362, design §12): from the book's workspace study history, refreshed when it
 	// changes (the Deck action adds the card). Nothing without a workspace to study in.
@@ -178,6 +182,7 @@
 					/>{:else}<GenderWord text={result.term} gender={genderOf(lang, result.readings)} />{/if}
 			</span>
 			{#if reading}<span class="reading accent" lang={textLang}>{reading}</span>{/if}
+			{#if ipa}<span class="reading accent" lang={readingLang('ipa', lang)}>{ipa}</span>{/if}
 			{#if stress && stress.spellings.length > 0}<span class="reading accent" lang={textLang}>
 					{#each stress.spellings as spelling, i (i)}{#if i > 0}{' · '}{/if}<StressedText
 							text={result.term}

@@ -113,12 +113,21 @@ describe('EntryInflection', () => {
 			'Personal infinitive (infinitivo pessoal)'
 		]);
 		const present = screen.getByRole('table', { name: 'Present (presente)' });
-		expect(within(present).getByRole('rowheader', { name: 'vós' })).toBeTruthy();
 		expect(within(present).getByText('és').getAttribute('lang')).toBe('pt-PT');
+		// vós is folded as archaic or regional (#745): no row, no imperative form, until it is asked for.
+		expect(within(present).queryByRole('rowheader', { name: 'vós' })).toBeNull();
 		const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
-		expect(text).toContain(
+		expect(text).toContain('Imperative (imperativo) sê (tu) · seja (você) · sejamos (nós) · sejam (vocês)');
+		expect(text).not.toContain('sois');
+		const show = screen.getByRole('button', { name: 'Show vós (archaic or regional)' });
+		expect(show.getAttribute('aria-expanded')).toBe('false');
+		await fireEvent.click(show);
+		expect(within(present).getByRole('rowheader', { name: 'vós' })).toBeTruthy();
+		expect(within(present).getByText('sois')).toBeTruthy();
+		expect((document.body.textContent ?? '').replace(/\s+/g, ' ')).toContain(
 			'Imperative (imperativo) sê (tu) · seja (você) · sejamos (nós) · sede (vós) · sejam (vocês)'
 		);
+		expect(screen.getByRole('button', { name: 'Hide vós' }).getAttribute('aria-expanded')).toBe('true');
 		expect(text).toContain('Negative imperative (imperativo negativo) não sejas (tu) · não seja (você)');
 		expect(text).toContain('Gerund (gerúndio) sendo');
 		expect(text).toContain('Past participle (particípio passado) sido');

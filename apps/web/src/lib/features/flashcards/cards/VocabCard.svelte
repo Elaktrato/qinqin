@@ -9,6 +9,7 @@
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useIpaCards } from '#lib/languages/useIpaCards.ts';
 	import type { Entry } from '#lib/api/types.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import SayIt from '#lib/speaking/SayIt.svelte';
@@ -78,7 +79,10 @@
 
 	// The prompt is the word alone; its readings and example sentence belong
 	// to the answer, below the hairline (design §9, #101).
-	const hasReadings = $derived(roman.shown(faces.back.readings).length > 0);
+	// Show IPA on cards (#745): a Portuguese word's IPA shows with the answer unless the workspace says never.
+	const ipa = useIpaCards();
+	const answerReadings = $derived(ipa.on(faces.back.readings, entry.language, 'back'));
+	const hasReadings = $derived(roman.shown(answerReadings).length > 0);
 
 	const credit = $derived(audio ? creditLine(audio.clips) : '');
 
@@ -160,7 +164,7 @@
 			<div class="fa-readings">
 				{#if hasReadings}
 					<ReadingTable
-						readings={faces.back.readings}
+						readings={answerReadings}
 						language={entry.language}
 						label={t('flashcards.card.readings')}
 					/>

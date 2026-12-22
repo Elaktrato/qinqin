@@ -5,7 +5,7 @@ import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '#l
 import { formatNumber } from '#lib/i18n/format.ts';
 import type { LookupResult } from '#lib/api/types.ts';
 import { formatReading } from '#lib/languages/format.ts';
-import { hasInWordReadings } from '#lib/languages/profiles.ts';
+import { hasInWordReadings, profileOf } from '#lib/languages/profiles.ts';
 import { stressedSpellings, stressedVowels } from '#lib/languages/stress.ts';
 import { MARK_TAGS, scopeLabelKey, unitsOf } from '#lib/entry/entrySenses.ts';
 import { TAG_ANTONYM, TAG_READING, TAG_SHORT, type SenseMark } from '#lib/entry/senseDisplay.ts';
@@ -46,6 +46,15 @@ export function readingLine(r: LookupResult, lang: string, shows: (type: string)
 		byType.set(reading.type, [...(byType.get(reading.type) ?? []), reading.value]);
 	}
 	return [...byType].map(([type, values]) => formatReading(type, values.join(', '))).join(' · ');
+}
+
+/**
+ * popupIpa: the IPA reading the popup shows beside a word of a language whose profile has `ipa` (Portuguese, #745; P12
+ * ruling P12.5): the entry's first, as Wiktionary orders them; null in another language or without one.
+ */
+export function popupIpa(r: LookupResult, lang: string): string | null {
+	if (!profileOf(lang).ipa) return null;
+	return r.readings.find((x) => x.type.trim().toLowerCase() === 'ipa')?.value ?? null;
 }
 
 /** What the popup shows of a Russian entry's stress (#719). */

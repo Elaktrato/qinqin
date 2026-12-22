@@ -33,8 +33,8 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	'hear-pitch': japanese,
 	// The gender of a noun from its article line (the profile's gender aid: German's dictionary gives the article).
 	articles: (language: string) => profileOf(language).genderAid === 'article',
-	// The gender of a noun from its entry's grammar attr (the profile's gender aid: Russian's ru-words, #722).
-	genders: (language: string) => profileOf(language).genderAid === 'grammar',
+	// The gender of a noun from its entry's grammar attr, where the profile lists the drill (Russian's ru-words, #722).
+	genders: (language: string) => profileOf(language).grammarDrills.includes('genders'),
 	// The grammar drills with data of their own, as the profile names them (Russian, #722).
 	'aspect-pairs': (language: string) => profileOf(language).grammarDrills.includes('aspect-pairs'),
 	'case-endings': (language: string) => profileOf(language).grammarDrills.includes('case-endings'),

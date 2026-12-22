@@ -85,7 +85,7 @@ describe('hints contract: resolveHints', () => {
 describe('hints contract: hintsForEntry with hidden romanisation (#284)', () => {
 	for (const c of fixture.entries) {
 		it(c.name, () => {
-			const entry = { readings: c.readings.map((type) => ({ type, value: 'x' })) };
+			const entry = { readings: c.readings.map((type) => ({ type, value: 'x' })), language: c.language };
 			const got = hintsForEntry(entry, { romanisation: readRomanisation(c.settings as Record<string, unknown>) });
 			expect({ hasReading: got.hasReading, hasRomanisation: got.hasRomanisation }).toEqual(c.expect);
 		});

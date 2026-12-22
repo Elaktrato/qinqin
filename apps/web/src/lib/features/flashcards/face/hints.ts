@@ -10,6 +10,7 @@
 // `always` and `hint` become `hint`, so asking for it always counts as a hint).
 
 import { isInWordReading } from '#lib/languages/profiles.ts';
+import { IPA_CARDS_DEFAULT, cardReadings } from '#lib/languages/ipaCards.ts';
 import { CARD_KINDS, type ReviewGrade, type ReviewMeta, type StudyCardKind } from '#lib/studycore/types.ts';
 import {
 	ROMANISATION_DEFAULTS,
@@ -192,15 +193,22 @@ export function hintPatch(kind: StoredHintKind, cardKind: StudyCardKind, mode: H
  * hintsForEntry: what an entry can offer: its shown readings (not one written in the word: Russian stress is the word
  * itself, #719), its hidden ones (`romanisation`, the workspace's
  * hidden-romanisation setting; the default hides none), and a picture when the caller knows one is shown
- * (`hasPicture`: an images pack maps the entry and the Pictures visual aid is on; the default is none).
+ * (`hasPicture`: an images pack maps the entry and the Pictures visual aid is on; the default is none). An IPA reading of
+ * a language whose profile has `ipa` (Portuguese, #745) is never a hint: a card shows it with the answer only
+ * (languages/ipaCards.ts).
  */
 export function hintsForEntry(
-	entry: { readings: readonly { type: string; value?: string }[]; written?: string },
+	entry: { readings: readonly { type: string; value?: string }[]; written?: string; language?: string },
 	opts: { hasPicture?: boolean; romanisation?: Readonly<Romanisation> } = {}
 ): HintEntry {
 	const prefs = opts.romanisation ?? ROMANISATION_DEFAULTS;
 	// A reading written in the word (Russian stress, #719) is the word itself: never a hint (it would be the answer).
-	const readings = entry.readings.filter((r) => !isInWordReading(r.type));
+	const readings = cardReadings(
+		entry.readings.filter((r) => !isInWordReading(r.type)),
+		entry.language,
+		IPA_CARDS_DEFAULT,
+		'front'
+	);
 	return {
 		hasReading: shownReadings(readings, prefs).length > 0,
 		hasPicture: opts.hasPicture === true,

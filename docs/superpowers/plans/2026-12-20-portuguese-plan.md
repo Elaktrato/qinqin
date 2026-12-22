@@ -710,6 +710,49 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P5b.7 The `portuguese-packs` workflow builds `pt-frequency` and `pt-levels`** after `pt-words` and adds both to the
   release zips. No contract change (the levels pack format and the server's import are unchanged).
 
+### P8 builder rulings (2026-12-22, #745)
+
+- **P8.1 Portuguese's gender aid is `grammar`**, as Russian's (R8.1): a noun's gender is the `gender` of its `grammar`
+  attr (pt-words), drawn in der's, die's and das's colours and underlines and named "masculine", "feminine"; a
+  common-gender noun is "masculine or feminine" (m/f on a card); a noun whose gender changes with its meaning (o/a
+  capital) has none in the data and shows none. The `articles` drill stays German's; the o/a drill is P9's.
+- **P8.2 The grammar line names the forms pt-words gives**: a noun's plural and feminine (cão: plural cães · feminine
+  cadela), an adjective's feminine, plural and feminine plural (bom: feminine boa · plural bons · feminine plural boas),
+  or "one form for both genders" (feliz). A contraction's parts are not repeated (the lookup lists them, P3.4).
+- **P8.3 The variety label leads the line, from the entry's `variety` and `spelling` attrs**: "Brazil" (a Brazilian
+  word), "Brazilian spelling · in Portugal: económico", "spelling before the 1990 agreement · today: ação", "other spelling · usual
+  spelling: …"; the named headword links to its entry once a search finds it written so and not itself another
+  spelling, and is plain text otherwise. A word of Portugal (`PT`) has no label: it is the norm taught. A Brazilian
+  *word* (ônibus) names no word of Portugal: pt-words has no link for it (its `spelling` is for spellings), so
+  "In Portugal: autocarro" there is a data follow-up (a column of `variety-overrides.tsv`, teacher-reviewed).
+- **P8.4 A sense of Brazil carries a "Brazil" label** in the interface language: a gloss whose leading note names
+  Brazil (Brazil, Brazilian, Brasilien, brasilianisch; P2.5's text labels) shows the label and the note without that
+  word ("(Brazil, derogatory) prostitute": the derogatory mark of #789, the Brazil label, "(derogatory) prostitute").
+  A note of Portugal stays text. The rule reads labels, not the language, as the rude marks do. Cards show glosses as
+  they are (the reverse card's prompt keeps "(Brazil)").
+- **P8.5 IPA on cards is a profile member and a workspace setting**: `ipa` (true for Portuguese only) and `ipaCards`
+  (`back`, the default, or `never`; `settings/ipa-cards.json`). On the front an IPA reading is never shown and never a
+  hint, whatever the mode: the plan's "back of the card only", and a front IPA on a reverse or listening card would give
+  the answer away. German keeps its IPA as a plain reading (a hint on the front, as before): applying the setting to
+  German changes German cards, the owner's call (follow-up). Not an administrator default (`defaults.SettingsKeys`)
+  yet. The lookup popup shows a Portuguese word's first IPA beside the word in the IPA face (P12.5). Settings → Reading
+  aids → IPA on cards.
+- **P8.6 vós is folded in every Portuguese table** (each tense's `2p` row and the imperatives' `2p`) behind one quiet
+  "Show vós (archaic or regional)" under the Conjugation heading; the folded persons are data per language
+  (`inflection.ts`), as the pronouns.
+- **P8.7 The correction's label (P1.9)**: a typed answer graded right as a slip says after "Correct!" what was
+  corrected: "Mind the accents.", "That is the spelling from before the 1990 agreement.", "Mind the hyphens." (reverse, dictation and
+  cloze cards). Ruling 8.6's "that is the Brazilian word" note for a Brazilian word typed for a European one is not
+  built here: the card would have to search the typed word's variety; a follow-up.
+- **P8.8 Contract 249** (develop was at 248 when it merged): the profile members, the settings key and the hints cases.
+- **P8.10 The `genders` drill moves into `grammarDrills`.** R9.1 had it follow `genderAid` `grammar`; with Portuguese's
+  gender aid that would offer the Russian three-gender drill (m, f, n, Russian drill data) for Portuguese. Russian's
+  `grammarDrills` now lists `genders` first; P9 adds it for Portuguese once the drill asks o/a. Reason: R9.1's own
+  rule, a profile member instead of a language check, keeps the drill off where its data does not fit.
+- **P8.9 Known, not changed**: in a Japanese or Chinese interface a card's big Portuguese word is set in the CJK face's
+  Latin letters (German's is too); setting it in the interface font made long words wrap at the card's size on a phone
+  (telemóvel), so it is a follow-up for every Latin study language.
+
 ### P4 builder rulings (2026-12-22, #742)
 
 The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4", decisions D1–D26).
