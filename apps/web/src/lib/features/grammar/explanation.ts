@@ -101,8 +101,7 @@ export function shownPacks<T extends ExplainedPack>(packs: readonly T[], languag
 	const keep = new Set<T>();
 	const code = primary(language);
 	for (const g of groups(packs)) {
-		const pick =
-			g.find((p) => explanationOf(p) === code) ?? g.find((p) => p.packId === sourceOf(p)) ?? (g[0] as T);
+		const pick = g.find((p) => explanationOf(p) === code) ?? g.find((p) => p.packId === sourceOf(p)) ?? (g[0] as T);
 		keep.add(pick);
 	}
 	return packs.filter((p) => keep.has(p));

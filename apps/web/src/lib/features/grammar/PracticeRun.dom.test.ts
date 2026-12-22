@@ -114,7 +114,7 @@ describe('grammar practice in the lighter look (#106)', () => {
 });
 
 describe('a lesson explained in another language (#766)', () => {
-	it("records the run under the point of the pack it translates", async () => {
+	it('records the run under the point of the pack it translates', async () => {
 		const shown = await vi.mocked(loadDisplayLesson)('basics', 'l1');
 		vi.mocked(loadDisplayLesson).mockResolvedValue({
 			...shown,

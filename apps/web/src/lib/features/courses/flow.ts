@@ -258,7 +258,10 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 			return { ...none, steps };
 		}
 		case 'grammar':
-			return { ...none, steps: [{ kind: 'grammar', ...grammarIn(lesson, input.grammarLanguages ?? input.uiLanguage ?? 'en') }] };
+			return {
+				...none,
+				steps: [{ kind: 'grammar', ...grammarIn(lesson, input.grammarLanguages ?? input.uiLanguage ?? 'en') }]
+			};
 		case 'note': {
 			// The pages, the set-up choice, then the quick checks (in the learner's script; `say` is only spoken, as
 			// written); a check to hear needs a voice.

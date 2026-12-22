@@ -21,7 +21,6 @@ import {
 } from '#lib/studycore/grammarReview.ts';
 import {
 	GRAMMAR_EVENT,
-	grammarPoint,
 	grammarProgress,
 	parseGrammarRun,
 	type GrammarProgress,

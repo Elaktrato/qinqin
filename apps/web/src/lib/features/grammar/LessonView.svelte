@@ -133,12 +133,16 @@
 	// word page) opens in the workspace's (#766): the same lesson of the pack it sees.
 	$effect(() => {
 		if (review === null || data === null) return;
-		const shown = review.lessons.get(pointOf({ packId: pack, translationOf: data.view.pack.translationOf }, lessonId));
+		const shown = review.lessons.get(
+			pointOf({ packId: pack, translationOf: data.view.pack.translationOf }, lessonId)
+		);
 		if (shown !== undefined && shown.packId !== pack)
 			void goto(grammarHref({ view: 'lesson', pack: shown.packId, lesson: shown.lessonId }), { replace: true });
 	});
 	// Progress and reviews are kept under the point of the pack a translation explains (#766).
-	const key = $derived(grammarPoint(sourceOf({ packId: pack, translationOf: data?.view.pack.translationOf }), lessonId));
+	const key = $derived(
+		grammarPoint(sourceOf({ packId: pack, translationOf: data?.view.pack.translationOf }), lessonId)
+	);
 	const stage = $derived(
 		review === null ? null : grammarStage(review.progress.has(key), review.states.get(key) ?? null)
 	);
