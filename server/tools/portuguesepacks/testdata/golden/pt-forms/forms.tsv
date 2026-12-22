@@ -624,6 +624,10 @@ mesas	mesa	noun	NOUN,plur
 metros	metro	noun	NOUN,plur
 meias	meia	noun	NOUN,plur
 saias	saia	noun	NOUN,plur
+melhores	melhor	adjective	ADJ,plur
+vários	vário	adjective	ADJ,plur
+vária	vário	adjective	ADJ,femn,sing
+várias	vário	adjective	ADJ,femn,plur
 bicas	bica	noun	NOUN,plur
 saudades	saudade	noun	NOUN,plur
 minha	meu	determiner	femn,sing
@@ -631,3 +635,6 @@ meus	meu	determiner	masc,plur
 casinha	casa	noun	NOUN,dimin
 nos	nós	pronoun	
 peras	pera	noun	NOUN,plur
+melhor	bom	adjective	ADJ,COMP,masc,femn
+melhor	bom	adjective	ADJ,Supr,masc,femn
+melhor	bem	adverb	COMP
