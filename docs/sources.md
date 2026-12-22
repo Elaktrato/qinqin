@@ -244,7 +244,7 @@ unverified facts marked unverified) must stay the same in both places.
   The selection and order are qinqin's own, not taken from a textbook, a CAPLE syllabus or a published list. The pack
   contains **no level-list words** for its units: each server fills them from its installed `pt-levels` (estimated
   levels, CC BY-SA 4.0, below), the Portuguese topic labels and `pt-frequency`. Its `skip` list names the written
-  forms of about 240 ≈ B1 words the fill leaves out (inflected forms, false lemmas, names, Brazilian-only, vulgar and
+  forms of about 100 words the fill leaves out (inflected and contracted forms, false lemmas, names, Brazilian-only, vulgar and
   genre words of a band that is partly the next most frequent subtitle words); that is the project's choice, not a
   copy of the list. The grammar points name `pt-grammar` and, for a German interface, `pt-grammar-de`. The content
   was **reviewed by agents acting as native-speaker teachers of European Portuguese, and its German by agents acting

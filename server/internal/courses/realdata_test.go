@@ -65,8 +65,8 @@ func TestBundledCoursesRealFill(t *testing.T) {
 	if err := lemmaforms.Reload(context.Background(), db); err != nil {
 		t.Fatal(err)
 	}
-	// Portuguese takes attached pronouns off a verb (chamo-me, vejo-os) and German finds a word's dictionary form by
-	// its lemma-rules pack, as the reader does (#741).
+	// Portuguese takes attached pronouns off a verb (chamo-me) and German finds a word's dictionary form by its
+	// lemma-rules pack, as the reader does (#741).
 	if err := lemmapack.Reload(context.Background(), db); err != nil {
 		t.Fatal(err)
 	}

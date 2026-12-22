@@ -208,8 +208,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   nasal vowels, the special consonants, each with IPA), then first phrases (greetings, *tu* and *o senhor / a
   senhora*, please and thank you) and numbers to 20. Then come ≈ A1, ≈ A2 and ≈ B1, whose units the server fills from
   the installed `pt-levels` list by theme, with the Portuguese grammar lessons (the German ones in a German interface)
-  and, in ≈ A1 and ≈ A2, a short reading text set in Portugal with its translation. The course leaves out about 240 ≈
-  B1 words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI agents acting as
+  and, in ≈ A1 and ≈ A2, a short reading text set in Portugal with its translation. The course leaves out about 100
+  words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI agents acting as
   native European Portuguese teachers (and native German editors for the German), not yet by a person. Its units fill
   once `pt-levels` is installed.
 
