@@ -1,0 +1,110 @@
+package main
+
+import (
+	"strings"
+	"testing"
+)
+
+// The faults the first real build showed (#736, 2026-12-22), on lines shaped like the real extract's.
+
+// TestEtymologyNumberAsString: English Wiktionary's extract writes etymology_number as a string ("1"); such lines
+// read (fato, the suit and the Brazilian spelling of facto), and REPORT.md names the first lines that do not decode.
+func TestEtymologyNumberAsString(t *testing.T) {
+	out, report := buildSample(t, sampleOverrides)
+	keys, _ := words(t, out)
+	for _, k := range []string{"fato|noun", "fato|noun|2"} {
+		if _, ok := keys[k]; !ok {
+			t.Errorf("no entry %s: a line with a string etymology_number was not read", k)
+		}
+	}
+	for _, want := range []string{"(1 unreadable)", "first unreadable lines of the English extract: line 65 (broken): json: cannot unmarshal"} {
+		if !strings.Contains(report, want) {
+			t.Errorf("REPORT.md lacks %q:\n%s", want, report)
+		}
+	}
+}
+
+// TestPointerGlosses: a page whose only meaning is a pointer, with no alt_of link ("European Portuguese standard
+// spelling of quilômetro", "pre-reform spelling (used until 1990) of ótimo"), is read as that link.
+func TestPointerGlosses(t *testing.T) {
+	for _, overrides := range []string{sampleOverrides, ""} {
+		out, _ := buildSample(t, overrides)
+		keys, _ := words(t, out)
+		en := meaningsOf(t, out, idMeaningEN)
+		for _, c := range []struct{ key, variety, spelling, meaning string }{
+			// A European spelling is the headword with the Brazilian page's meanings; the Brazilian page names it.
+			{"quilómetro|noun", "", "", "kilometre"},
+			{"quilômetro|noun", varietyBR, "quilómetro", "Brazilian spelling of quilómetro"},
+			{"connosco|adverb", "", "", "(prepositional) with us"},
+			{"conosco|adverb", varietyBR, "connosco", "Brazilian spelling of connosco"},
+			{"oxigénio|noun", "", "", "oxygen"},
+			{"oxigênio|noun", varietyBR, "oxigénio", "Brazilian spelling of oxigénio"},
+			// A European form is another word (planear/planejar, REVIEW.md): each keeps the meanings, labelled by country.
+			{"planear|verb", varietyPT, "", "(transitive) to plan"},
+			{"planejar|verb", varietyBR, "", "(transitive) to plan"},
+			{"Madrid|name", varietyPT, "", "Madrid (the capital city of Spain)"},
+			{"Madri|name", varietyBR, "", "Madrid (the capital city of Spain)"},
+			// Pre-reform pages: Portugal used acção, acto, óptimo until 1990 (former), theatro until 1911 (obsolete).
+			{"acção|noun", varietyPre1990, "ação", "former spelling of ação (before the 1990 spelling reform)"},
+			{"acto|noun", varietyPre1990, "ato", "former spelling of ato (before the 1990 spelling reform)"},
+			{"óptimo|adjective", varietyPre1990, "ótimo", "former spelling of ótimo (before the 1990 spelling reform)"},
+			{"theatro|noun", varietyPre1990, "teatro", "obsolete spelling of teatro"},
+		} {
+			l, ok := keys[c.key]
+			if !ok {
+				t.Errorf("overrides %q: no entry %s", overrides, c.key)
+				continue
+			}
+			if l.Attrs["variety"] != c.variety || l.Attrs["spelling"] != c.spelling {
+				t.Errorf("overrides %q: %s variety %q spelling %q, want %q %q", overrides, c.key, l.Attrs["variety"], l.Attrs["spelling"], c.variety, c.spelling)
+			}
+			if got := en[c.key]; len(got) == 0 || got[0][0] != c.meaning {
+				t.Errorf("overrides %q: %s (en) = %v, want %q first", overrides, c.key, got, c.meaning)
+			}
+		}
+	}
+}
+
+// TestAlternativeFormsAreNoSpellings: a clipping, an eye-dialect spelling, an abbreviation, a contraction, a dialect
+// or uncommon form is a word of its own with Wiktionary's line, never a spelling: it does not take the headword's
+// place or its meanings (estar, bem, telemóvel, outubro, Madrid keep theirs), and a Brazil label does not make it a
+// Brazilian spelling (SE, PM, até).
+func TestAlternativeFormsAreNoSpellings(t *testing.T) {
+	out, report := buildSample(t, sampleOverrides)
+	keys, _ := words(t, out)
+	en := meaningsOf(t, out, idMeaningEN)
+	for _, c := range []struct{ key, variety, meaning string }{
+		{"estar|verb", "", "to be (in a place or a state)"},
+		{"tar|verb", varietyPT, "(chiefly Portugal) clipping of estar"},
+		{"bem|adverb", "", "well"},
+		{"bãim|adverb", "", "eye dialect spelling of bem, representing Portugal Portuguese"},
+		{"telemóvel|noun", varietyPT, "(Portugal) mobile phone; cell phone"},
+		{"tlmv|noun", varietyPT, "(Portugal, Internet slang) abbreviation of telemóvel"},
+		{"outubro|noun", "", "October"},
+		{"oitubro|noun", varietyPT, "(Portugal, dialectal) alternative form of outubro"},
+		{"Madride|name", varietyPT, "(Portugal, uncommon) alternative form of Madrid"},
+		{"SE|name", "", "abbreviation of Sergipe: a state of Brazil"},
+		{"PM|noun", varietyBR, "(Brazil) initialism of polícia militar"},
+		{"até|interjection", varietyBR, "(Brazil, informal) short for any farewell containing até (até logo, até já): see you"},
+		{"ao|contraction", "", "contraction of a (“to”) + o m sg (“the”)"},
+	} {
+		l, ok := keys[c.key]
+		if !ok {
+			t.Errorf("no entry %s", c.key)
+			continue
+		}
+		if l.Attrs["spelling"] != "" || l.Attrs["variety"] != c.variety {
+			t.Errorf("%s: variety %q spelling %q, want variety %q and no spelling", c.key, l.Attrs["variety"], l.Attrs["spelling"], c.variety)
+		}
+		if got := en[c.key]; len(got) != 1 || got[0][0] != c.meaning {
+			t.Errorf("%s (en) = %v, want %q", c.key, got, c.meaning)
+		}
+	}
+	// A contraction read from its line names its parts (ao: a + o).
+	if g := keys["ao|contraction"].Attrs["grammar"]; !strings.Contains(g, `"parts":["a","o"]`) {
+		t.Errorf("ao grammar = %s, want parts a + o", g)
+	}
+	if !strings.Contains(report, "alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 9") {
+		t.Errorf("REPORT.md lacks the count of alternative forms read as words:\n%s", report)
+	}
+}

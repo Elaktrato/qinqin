@@ -49,6 +49,11 @@
     {"word":"capital","key":"capital|noun","senses":[["(a capital) Hauptstadt"],["(o capital) Kapital"]]},
     {"word":"farmácia","key":"farmácia|noun","senses":[["Apotheke"]]},
     {"word":"pharmacia","key":"pharmacia|noun","senses":[["veraltete Schreibweise von farmácia"]]},
+    {"word":"quilômetro","key":"quilômetro|noun","senses":[["brasilianische Schreibweise von quilómetro"]]},
+    {"word":"conosco","key":"conosco|adverb","senses":[["brasilianische Schreibweise von connosco"]]},
+    {"word":"oxigênio","key":"oxigênio|noun","senses":[["brasilianische Schreibweise von oxigénio"]]},
+    {"word":"acto","key":"acto|noun","senses":[["alte Schreibweise von ato (vor der Rechtschreibreform von 1990)"]]},
+    {"word":"theatro","key":"theatro|noun","senses":[["veraltete Schreibweise von teatro"]]},
     {"word":"bica","key":"bica|noun","senses":[["(Portugal, Lissabon) kleiner, starker Kaffee; Espresso"]]},
     {"word":"saudade","key":"saudade|noun","senses":[["Sehnsucht"],["Wehmut"]]},
     {"word":"petiscar","key":"petiscar|verb","senses":[["naschen"]]}

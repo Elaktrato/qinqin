@@ -244,7 +244,7 @@ func TestVarieties(t *testing.T) {
 	if got := de["acção|noun"]; len(got) != 1 || got[0][0] != "alte Schreibweise von ação (vor der Rechtschreibreform von 1990)" {
 		t.Errorf("acção (de) = %v", got)
 	}
-	for _, want := range []string{"other-spelling pages: 8 (PT 5, pre1990 3)", "European spellings made the headword", "variety overrides applied: 6"} {
+	for _, want := range []string{"other-spelling pages: 15 (BR 1, PT 7, PT form 2, pre1990 5)", "European spellings made the headword", "variety overrides applied: 9"} {
 		if !strings.Contains(report, want) {
 			t.Errorf("REPORT.md lacks %q:\n%s", want, report)
 		}
