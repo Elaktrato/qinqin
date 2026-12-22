@@ -53,9 +53,70 @@ var keptAttrs = map[string]bool{
 	"property": true, "name": true, "content": true,
 }
 
-// maxOpen bounds the elements cleanPage keeps open; the parser's own
-// stack stops at 512 too.
-const maxOpen = 512
+// maxOpen bounds the elements cleanPage keeps open, below the parser's
+// own limit of 512 (which also holds html, body and a table's implied
+// rows).
+const maxOpen = 400
+
+// closedBy are the elements a start tag of the same kind ends (an
+// unclosed <p>, <li>, table cell or ruby text, as the parser ends them),
+// searched down to the first scope element.
+var closedBy = map[string][]string{
+	"p": {"p"}, "li": {"li"}, "dt": {"dt", "dd"}, "dd": {"dt", "dd"}, "tr": {"tr", "td", "th"},
+	"td": {"td", "th"}, "th": {"td", "th"}, "rb": {"rb", "rt", "rp", "rtc"}, "rt": {"rt", "rp"},
+	"rp": {"rt", "rp"}, "rtc": {"rb", "rt", "rp", "rtc"}, "option": {"option"}, "tbody": {"tbody", "thead", "tr", "td", "th"},
+	"thead": {"tbody", "thead", "tr", "td", "th"}, "tfoot": {"tbody", "thead", "tr", "td", "th"},
+}
+
+// scopes are the elements an implied end stops at.
+var scopes = map[string]bool{
+	"html": true, "body": true, "table": true, "ul": true, "ol": true, "dl": true, "ruby": true, "select": true,
+	"td": true, "th": true, "div": true, "article": true, "main": true, "section": true, "blockquote": true,
+	"li": true, "dd": true,
+}
+
+// pEnders are the start tags that end an open <p>, as in the parser.
+var pEnders = map[string]bool{
+	"address": true, "article": true, "aside": true, "blockquote": true, "details": true, "dialog": true,
+	"div": true, "dl": true, "fieldset": true, "figcaption": true, "figure": true, "footer": true, "form": true,
+	"h1": true, "h2": true, "h3": true, "h4": true, "h5": true, "h6": true, "header": true, "hgroup": true,
+	"hr": true, "main": true, "menu": true, "nav": true, "ol": true, "p": true, "pre": true, "section": true,
+	"table": true, "ul": true,
+}
+
+// textEscaper and attrEscaper escape only what the parser would read as
+// markup, so the cleaned page stays about the size of the original: text is
+// written as it was in the page (its character references intact) with
+// only < escaped, which could otherwise join the next tag written.
+var (
+	textEscaper = strings.NewReplacer("<", "&lt;")
+	attrEscaper = strings.NewReplacer("&", "&amp;", `"`, "&#34;")
+)
+
+// maxAttrValue cuts a kept attribute's value: the reader compares classes,
+// roles and short titles only.
+const maxAttrValue = 2048
+
+// endImplied drops from open what a start tag of name ends without an end
+// tag: the same kind of element below the nearest scope, and an open p
+// before a block. The parser ends them itself, so nothing is written.
+func endImplied(open []string, name string) []string {
+	ends := closedBy[name]
+	if pEnders[name] {
+		ends = append(ends[:len(ends):len(ends)], "p")
+	}
+	for i := len(open) - 1; i >= 0 && len(ends) > 0; i-- {
+		for _, e := range ends {
+			if open[i] == e {
+				return open[:i]
+			}
+		}
+		if scopes[open[i]] {
+			break
+		}
+	}
+	return open
+}
 
 // cleanPage reads an HTML page as a stream of tokens and writes a page the
 // parser can build at about the cost of its size: only the elements an
@@ -70,6 +131,7 @@ func cleanPage(r io.Reader) ([]byte, error) {
 	z := html.NewTokenizer(r)
 	z.SetMaxBuf(PageMaxToken)
 	var out bytes.Buffer
+	out.WriteString("<!DOCTYPE html>")
 	var open []string
 	elements := 0
 	skip, skipDepth := "", 0
@@ -87,7 +149,7 @@ func cleanPage(r io.Reader) ([]byte, error) {
 		switch tt {
 		case html.TextToken:
 			if skip == "" {
-				out.WriteString(html.EscapeString(string(z.Text())))
+				_, _ = textEscaper.WriteString(&out, string(z.Raw()))
 			}
 		case html.StartTagToken, html.SelfClosingTagToken:
 			if elements++; elements > PageMaxElements {
@@ -103,7 +165,8 @@ func cleanPage(r io.Reader) ([]byte, error) {
 				var k, v []byte
 				k, v, more = z.TagAttr()
 				if skip == "" && keptAttrs[string(k)] {
-					attrs.WriteString(" " + string(k) + `="` + html.EscapeString(string(v)) + `"`)
+					v = v[:min(len(v), maxAttrValue)]
+					attrs.WriteString(" " + string(k) + `="` + attrEscaper.Replace(string(v)) + `"`)
 				}
 			}
 			switch {
@@ -121,9 +184,12 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			case tt == html.SelfClosingTagToken:
 				// The parser would open it: it is written closed.
 				out.WriteString("<" + name + attrs.String() + "></" + name + ">")
-			case len(open) < maxOpen:
-				out.WriteString("<" + name + attrs.String() + ">")
-				open = append(open, name)
+			default:
+				open = endImplied(open, name)
+				if len(open) < maxOpen {
+					out.WriteString("<" + name + attrs.String() + ">")
+					open = append(open, name)
+				}
 			}
 		case html.EndTagToken:
 			raw, _ := z.TagName()
@@ -136,11 +202,24 @@ func cleanPage(r io.Reader) ([]byte, error) {
 				}
 				continue
 			}
+			closed := false
 			for i := len(open) - 1; i >= 0; i-- {
 				if open[i] == name {
 					out.WriteString("</" + name + ">")
-					open = open[:i]
+					open, closed = open[:i], true
 					break
+				}
+			}
+			// The parser reads </br> as <br> and a </p> with no p open as an empty p: pages use them as
+			// line and paragraph breaks.
+			if !closed && (name == "br" || name == "p") {
+				if elements++; elements > PageMaxElements {
+					return nil, ErrTooLarge
+				}
+				if name == "br" {
+					out.WriteString("<br>")
+				} else {
+					out.WriteString("<p></p>")
 				}
 			}
 		}

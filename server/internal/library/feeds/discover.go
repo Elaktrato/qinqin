@@ -34,17 +34,22 @@ func IsHTML(data []byte, ctype string) bool {
 
 // Discover returns the first feed a web page announces (<link rel="alternate" type="application/rss+xml" href>),
 // made absolute against base, or "" when it announces none. It reads the page as a stream of tokens, keeping none
-// of them, and stops at a tag or text run over textimport.PageMaxToken or an element of more than
-// textimport.PageMaxAttrs attributes (that page announces no feed).
+// of them, and stops at a tag or text run over textimport.PageMaxToken, an element of more than
+// textimport.PageMaxAttrs attributes or more than textimport.PageMaxElements elements before the link (that page
+// announces no feed).
 func Discover(data []byte, base string) string {
 	z := html.NewTokenizer(bytes.NewReader(data))
 	z.SetMaxBuf(textimport.PageMaxToken)
 	baseURL, _ := url.Parse(base)
+	elements := 0
 	for {
 		switch z.Next() {
 		case html.ErrorToken:
 			return ""
 		case html.StartTagToken, html.SelfClosingTagToken:
+			if elements++; elements > textimport.PageMaxElements {
+				return ""
+			}
 			name, more := z.TagName()
 			isLink := atom.Lookup(name) == atom.Link
 			var rel, typ, href string

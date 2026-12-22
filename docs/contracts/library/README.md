@@ -128,7 +128,8 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   holds the user's one import slot (429 `import_busy`), as every import kind does (a paste, a file, a PDF too). A page with a tag or text run over 4 MiB, an element with
   more than 64 attributes or more than 200,000 elements is 413 `too_large` before it is parsed. The parser reads a
   cleaned copy: the elements an article can hold, with only the attributes the reader looks at, inline formatting
-  tags left out (their text kept), scripts, styles, `svg`, `math` and embedded content left out whole. The article: chrome (`nav`, `header`, `footer`, `aside`,
+  tags left out (their text kept), scripts, styles, `svg`, `math` and embedded content left out whole, an end tag only
+  for an element it opened (`</br>` and a stray `</p>` stay breaks). The article: chrome (`nav`, `header`, `footer`, `aside`,
   forms, scripts, hidden elements and their roles) removed, the longest `<article>`, else `<main>`, else `<body>`;
   the title `og:title`, `<title>`, the first heading, the host.
 - **Language** (`language`): no Han and no kana → 422 `import_empty`, unless the workspace's language is another than
@@ -192,7 +193,8 @@ and the device's reflow of a page's lines).
   `maxSummary` code points; `full` when the item's own text holds at least `fullTextMin` Han and kana characters.
   At most `maxItems` items, in feed order; an item whose key came before is dropped. A feed's encoding is its XML
   declaration's, else the charset of the answer's `Content-Type`, else UTF-8. A feed with an element of more than 64
-  attributes, an item of more than 256 child elements or elements nested more than 128 deep is `feed_unreadable`; a
+  attributes, an item of more than 256 child elements or elements nested more than 128 deep, or a feed whose encoding
+  does not write markup in ASCII (UTF-16, ISO-2022-JP) is `feed_unreadable`; a
   page that goes over the web page caps (above) before its feed link announces no feed. The feed is kept in memory per user and address for `cacheMinutes`;
   `refresh` fetches again once it is `refreshAfterSeconds` old. Errors: 422 `url_blocked`, `feed_unreadable`;
   502 `fetch_failed`; 413 `too_large`; 429 `import_busy`.

@@ -199,3 +199,47 @@ func FuzzCleanPage(f *testing.F) {
 	}
 	f.Fuzz(func(t *testing.T, page string) { checkCleanBounds(t, page) })
 }
+
+// The cleaned page keeps a page's paragraphs and breaks as the parser
+// reads them: unclosed paragraphs and list items, </br> and a stray </p>.
+func TestCleanPageKeepsParagraphs(t *testing.T) {
+	count := func(page string) int {
+		t.Helper()
+		_, chs, err := article([]byte(page), "text/html; charset=utf-8")
+		if err != nil {
+			t.Fatal(err)
+		}
+		n := 0
+		for _, c := range chs {
+			n += len(c.Paragraphs)
+		}
+		return n
+	}
+	if n := count(`<article>` + strings.Repeat("<p>你好", 1000) + `</article>`); n != 1000 {
+		t.Errorf("1000 unclosed paragraphs: %d", n)
+	}
+	if n := count(`<ul>` + strings.Repeat("<li>你好", 700) + `</ul>`); n != 700 {
+		t.Errorf("700 unclosed list items: %d", n)
+	}
+	if n := count(`<article>` + strings.Repeat("<p><div>你好</div>", 600) + `</article>`); n != 600 {
+		t.Errorf("600 paragraphs before blocks: %d", n)
+	}
+	if n := count(`<div>第一行</br>第二行</br>第三行</div>`); n != 3 {
+		t.Errorf("lines broken by </br>: %d", n)
+	}
+	if n := count(`<div>第一段</p>第二段</p>第三段</div>`); n != 3 {
+		t.Errorf("paragraphs ended by a stray </p>: %d", n)
+	}
+}
+
+// Quotes and character references in a page are written as they were.
+func TestCleanPageStaysAboutItsSize(t *testing.T) {
+	page := strings.Repeat(`"'&"'&<br>`, 10_000)
+	clean, err := cleanPage(strings.NewReader(page))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(clean) > 3*len(page)/2 {
+		t.Errorf("a %d-byte page cleaned to %d bytes", len(page), len(clean))
+	}
+}

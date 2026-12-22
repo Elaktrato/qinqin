@@ -4,7 +4,11 @@ import (
 	"bytes"
 	"encoding/xml"
 	"io"
+	"mime"
+	"regexp"
 	"strings"
+
+	"golang.org/x/net/html/charset"
 )
 
 // The shape a feed may have. Decoding keeps an attribute (twice) for every attribute of an element, an element with
@@ -23,7 +27,9 @@ const (
 // raw markup counts each tag's attributes without decoding them, then a decoder with Parse's settings reads the
 // tokens and counts depth and children, stopping at the first one over its cap.
 func checkShape(data []byte, ctype string) error {
-	if !attrsWithin(data, maxAttrs) {
+	// The scan reads the raw bytes, so it only counts as the decoder does in an encoding that writes markup in
+	// ASCII; a feed in another one (UTF-16, ISO-2022-JP) is not read.
+	if !asciiMarkup(data, ctype) || !attrsWithin(data, maxAttrs) {
 		return ErrNotFeed
 	}
 	d, err := newDecoder(data, ctype)
@@ -64,6 +70,31 @@ func checkShape(data []byte, ctype string) error {
 			}
 		}
 	}
+}
+
+// declaredEncoding matches the encoding an XML declaration names.
+var declaredEncoding = regexp.MustCompile(`^\s*<\?xml[^>]*\bencoding\s*=\s*["']([^"']*)["']`)
+
+// asciiMarkup reports whether the encoding the decoder will read data in (newDecoder: the header's charset unless
+// the XML declaration names one, else the declared one, else UTF-8) writes <, >, quotes and spaces as their ASCII
+// bytes. Every WHATWG encoding does but UTF-16 and ISO-2022-JP (and replacement).
+func asciiMarkup(data []byte, ctype string) bool {
+	head := data[:min(len(data), 256)]
+	label := ""
+	if m := declaredEncoding.FindSubmatch(head); m != nil {
+		label = string(m[1])
+	} else if _, params, err := mime.ParseMediaType(ctype); err == nil && !prologEncoding.Match(head) {
+		label = params["charset"]
+	}
+	if label == "" {
+		return true
+	}
+	_, name := charset.Lookup(label)
+	switch name {
+	case "utf-16be", "utf-16le", "iso-2022-jp", "replacement":
+		return false
+	}
+	return true
 }
 
 // attrsWithin scans raw XML markup and reports whether no tag has more than max attributes. It skips comments,

@@ -27,3 +27,12 @@ func TestDiscoverPageCaps(t *testing.T) {
 		t.Errorf("a tag over the token cap: %q, want none", got)
 	}
 }
+
+// A page of more elements than a web page may have before its feed link announces no feed.
+func TestDiscoverElementCap(t *testing.T) {
+	link := `<link rel="alternate" type="application/rss+xml" href="/feed.xml">`
+	page := `<html><body>` + strings.Repeat("<i></i>", textimport.PageMaxElements) + link + `</body></html>`
+	if got := Discover([]byte(page), "https://example.com/a"); got != "" {
+		t.Errorf("a page over the element cap: %q, want none", got)
+	}
+}

@@ -135,3 +135,24 @@ func TestParseFeedShapesMemoryIsBounded(t *testing.T) {
 		}
 	}
 }
+
+// A feed in an encoding that does not write its markup in ASCII is not read: the attribute scan could not count it
+// as the decoder reads it. Every other encoding is.
+func TestCheckShapeEncodings(t *testing.T) {
+	feed := `<rss><channel><item><title>x</title></item></channel></rss>`
+	for _, c := range []struct {
+		name, prolog, ctype string
+		want                bool
+	}{
+		{"UTF-8", `<?xml version="1.0" encoding="UTF-8"?>`, "application/rss+xml", true},
+		{"Shift_JIS declared", `<?xml version="1.0" encoding="Shift_JIS"?>`, "application/rss+xml", true},
+		{"GB18030 in the header", ``, "application/rss+xml; charset=gb18030", true},
+		{"ISO-2022-JP declared", `<?xml version="1.0" encoding="ISO-2022-JP"?>`, "application/rss+xml", false},
+		{"UTF-16 in the header", ``, "application/rss+xml; charset=utf-16le", false},
+		{"the declaration wins over the header", `<?xml version="1.0" encoding="UTF-8"?>`, "text/xml; charset=utf-16le", true},
+	} {
+		if got := asciiMarkup([]byte(c.prolog+feed), c.ctype); got != c.want {
+			t.Errorf("%s: %v, want %v", c.name, got, c.want)
+		}
+	}
+}
