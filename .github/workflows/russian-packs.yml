@@ -136,7 +136,8 @@ jobs:
           # A failed download names its URL and HTTP status, so a moved file is found from the log alone.
           get() { curl -fsSL --retry 3 -o "$1" "$2" || { echo "::error::download failed ($?): $2 (HTTP $(curl -s -o /dev/null -w '%{http_code}' "$2"))"; return 1; }; }
           get "$oc/statement.html" 'https://opencorpora.org/?page=downloads'
-          get "$oc/dict.opcorpora.xml.bz2" 'https://opencorpora.org/files/export/dict/dict.opcorpora.xml.bz2'
+          get "$oc/dict.opcorpora.xml.bz2" 'https://opencorpora.org/files/export/dict/dict.opcorpora.xml.bz2' || {
+            echo "The downloads page links these dictionary files:"; grep -oiE 'href="[^"]*dict[^"]*"' "$oc/statement.html" | sort -u; exit 1; }
           get "$oc/by-sa-3.0.txt" 'https://creativecommons.org/licenses/by-sa/3.0/legalcode.txt'
           {
             printf '\n## OpenCorpora\n\n'
