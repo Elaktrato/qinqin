@@ -32,7 +32,7 @@ fantasy) to C.
 ## Round 3: trimming B2 and checking A1/A2
 
 One teacher moved 590 more B2 words to C and 15 to `-` (feminine and adjectival duplicates of another card: Zeugin,
-Verlobter), and 9 down to B1. Another checked A1 and A2 for the course: 13 changes (E-Mail to A1, trotzdem, sonst and
+Verlobter), and 9 down to B1. Another checked A1 and A2 as the base of a beginner course (not built yet): 13 changes (E-Mail to A1, trotzdem, sonst and
 ziehen to A2, kroatisch, Familienname and Postleitzahl added to A1), verdict "fit to build a beginner course".
 
 Final: A1 697, A2 845, B1 1,402, B2 2,015.

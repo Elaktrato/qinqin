@@ -31,7 +31,7 @@ func levelsInput(t *testing.T, placements string) (freq, dict, place string) {
 		t.Fatal(err)
 	}
 	write(filepath.Join(freq, "manifest.json"), string(fm))
-	write(filepath.Join(freq, "freq.csv"), "term,reading,rank\nich,,1\nsein,,2\nHaus,,3\ngehen,,4\nzeit,,5\nZeit,,6\nVoraussetzung,,7\n")
+	write(filepath.Join(freq, "freq.csv"), "term,reading,rank\nich,,1\nsein,,2\nHaus,,3\ngehen,,4\nzeit,,2\nZeit,,6\nVoraussetzung,,7\n")
 	dm, err := dictionaryManifest("2026-12-18").encode()
 	if err != nil {
 		t.Fatal(err)
@@ -92,7 +92,7 @@ func TestLevels(t *testing.T) {
 		got = append(got, lv.Name+": "+strings.Join(ws, " "))
 	}
 	// Fahrplan has no rank: last in A2. Zeit is ranked by its own row (6),
-	// not by the wrong-case zeit.
+	// not by the wrong-case zeit (2), so it comes after Haus (3).
 	want := []string{"≈ A1: ich Haus Zeit", "≈ A2: gehen Fahrplan", "≈ B1: ", "≈ B2: Voraussetzung"}
 	if f.Unit != "word" || !slices.Equal(got, want) {
 		t.Errorf("levels = %q (unit %q), want %q", got, f.Unit, want)
