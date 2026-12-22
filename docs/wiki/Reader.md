@@ -70,7 +70,8 @@ through their RSS or Atom feeds, in Chinese, Japanese, German, Russian and Portu
   is read for the feed it links to) and keeps the feed's own address, so "This address is not a news feed, and the
   page does not link to one." means neither worked.
 - **A feed's page** lists its articles (at most 100) with their date and summary, **Full text** when the feed carries
-  the whole article, **Visit the site**, **Refresh** and **Add to your feeds**. The server fetches a feed only when you
+  the whole article (at least 400 Chinese or Japanese characters, or 80 words in a language written with words such as
+  German, Russian or Portuguese), **Visit the site**, **Refresh** and **Add to your feeds**. The server fetches a feed only when you
   open it and keeps it for half an hour for you alone; **Refresh** fetches it again once it is a minute old. Nothing
   is fetched in the background and there are no unread counts.
 - **Read** adds the article to the library as a one-chapter text (source "feed", the feed's name as its author, a

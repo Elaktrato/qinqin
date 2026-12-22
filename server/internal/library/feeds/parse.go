@@ -38,6 +38,10 @@ const (
 	// FullTextMin is how many Han and kana characters an item's own text needs to be read as the article itself
 	// instead of fetching the item's page.
 	FullTextMin = 400
+	// FullTextWordsMin is the same for a language written with words (German, Russian, Portuguese): how many words
+	// of letters other than Han and kana an item's own text needs. A feed's teaser is one or two sentences (20 to 50
+	// words); a short news item carried whole is about 100.
+	FullTextWordsMin = 80
 	// maxContent caps an item's own text, in bytes; a longer one is left out (the item's page is read instead).
 	maxContent = 2 << 20
 )
@@ -64,10 +68,13 @@ type Item struct {
 	Content   string    // the item's own text as HTML ("" when none)
 	// Chars counts the Han and kana characters of Content's text.
 	Chars int
+	// Words counts the words of Content's text written in other letters (Latin, Cyrillic, ...).
+	Words int
 }
 
-// Full reports whether the item's own text is long enough to be read as the article.
-func (it Item) Full() bool { return it.Chars >= FullTextMin }
+// Full reports whether the item's own text is long enough to be read as the article: FullTextMin Han and kana, or
+// FullTextWordsMin words of other letters.
+func (it Item) Full() bool { return it.Chars >= FullTextMin || it.Words >= FullTextWordsMin }
 
 // The namespaces a feed's fields are read in: RSS 2.0 and 0.91 have none, RSS 1.0 and 0.90 their own; an element of
 // another namespace with the same local name (media:title, atom:link, itunes:summary) is not the field.
@@ -331,7 +338,9 @@ func item(id, title, link, date, summary, content string) Item {
 	}
 	if len(content) <= maxContent {
 		it.Content = strings.TrimSpace(content)
-		it.Chars = scriptChars(plain(it.Content))
+		text := plain(it.Content)
+		it.Chars = scriptChars(text)
+		it.Words = letterWords(text)
 	}
 	id = strings.TrimSpace(id)
 	if id == "" || len(id) > MaxURL {
@@ -447,13 +456,46 @@ func clip(s string, n int) string {
 	return strings.TrimSpace(string(r[:n-1])) + "…"
 }
 
+// hanKana reports whether r is Han or kana.
+func hanKana(r rune) bool {
+	return unicode.Is(unicode.Han, r) || unicode.Is(unicode.Hiragana, r) || unicode.Is(unicode.Katakana, r)
+}
+
 // scriptChars counts Han and kana.
 func scriptChars(s string) int {
 	n := 0
 	for _, r := range s {
-		if unicode.Is(unicode.Han, r) || unicode.Is(unicode.Hiragana, r) || unicode.Is(unicode.Katakana, r) {
+		if hanKana(r) {
 			n++
 		}
 	}
 	return n
 }
+
+// letterWords counts the runs of letters other than Han and kana; a combining mark (a stress mark) stays inside its
+// word, and an apostrophe or hyphen between letters joins its two halves into one word.
+func letterWords(s string) int {
+	n := 0
+	in := false
+	var prev rune
+	for _, r := range s {
+		switch {
+		case unicode.IsLetter(r) && !hanKana(r):
+			if !in && !joins(prev) {
+				n++
+			}
+			in = true
+		case in && unicode.Is(unicode.M, r):
+		case in && joins(r):
+			in = false
+		default:
+			in = false
+			r = 0
+		}
+		prev = r
+	}
+	return n
+}
+
+// joins reports whether r joins two halves of a word (d'água, Rhein-Main, Kaiser’s).
+func joins(r rune) bool { return r == '\'' || r == '’' || r == '-' || r == '‐' }

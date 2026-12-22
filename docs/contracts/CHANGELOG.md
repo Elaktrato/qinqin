@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Feed articles carried whole in words (contract 259)
+
+- **`library/feeds.json` gains `fullTextWordsMin` (80)**: an item's own text is whole, and `full` true, from
+  `fullTextMin` Han and kana or from `fullTextWordsMin` words of other letters (German, Russian, Portuguese); a new
+  case pins both sides of the limit. `POST /api/library/feeds/import` reads such an item from the feed instead of its
+  page. The answer's shape is unchanged; a client keeps showing **Full text** from `full`.
+
 ## European Portuguese course (contract 258)
 
 - **A bundled `pt-course`** (#749): the course list (`GET /api/courses`) can now hold a Portuguese course, with a start
