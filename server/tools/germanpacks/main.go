@@ -4,6 +4,7 @@
 //	go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir>
 //	    [--freq de_full.txt] [--tatoeba-de deu.tsv --tatoeba-hr hrv.tsv --tatoeba-links links.tsv --tatoeba-version YYYY-MM-DD]
 //	go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>
+//	go run ./tools/germanpacks levels --frequency <de-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>
 //
 // build reads the kaikki.org extract of German Wiktionary's German entries
 // (wiktextract's German edition, JSONL, plain or .gz) and writes into
@@ -27,6 +28,11 @@
 // dictionary pack. The answers are committed beside this file
 // (ai-glosses.jsonl.gz, sorted by word); the workflow builds the pack from
 // them and the build's gaps.tsv, so it is a remote pack like the others.
+//
+// levels (levels.go) turns levels-placements.tsv into de-levels, the
+// estimated A1–B2 word levels, bundled in plugins/data/de-levels: it checks
+// every placed word against the dictionary packs and orders each level by
+// de-frequency's ranks (REVIEW-levels.md).
 //
 // The rule table plugins/data/de-lemma/rules.json decides which forms are
 // regular (the lookup reaches them) and which get an entry of their own.
@@ -56,7 +62,8 @@ func main() {
 
 const usage = `usage (from server/):
   go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir> [--freq <list>] [--tatoeba-de <tsv> --tatoeba-hr <tsv> --tatoeba-links <tsv> --tatoeba-version YYYY-MM-DD] [--rules <rules.json>] [--gap-limit N] [--per-word N]
-  go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>`
+  go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>
+  go run ./tools/germanpacks levels --frequency <de-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>`
 
 var dateRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 
@@ -65,6 +72,9 @@ func run(args []string, out io.Writer) error {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
+	if cmd == "levels" {
+		return runLevels(rest, out)
+	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(out)
 	dir := fs.String("out", "", "the directory to write")
