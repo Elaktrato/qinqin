@@ -82,7 +82,7 @@ func readRows(r io.Reader, what string, n int, fn func(cols []string) error) err
 		}
 		s = strings.TrimRight(s, "\r\n")
 		if s != "" {
-			cols := strings.Split(s, "\t")
+			cols := splitFields(s)
 			if len(cols) != n {
 				return fmt.Errorf("%s line %d: %d columns, want %d; the export format changed: re-check the export's licence information and update the tool", what, line, len(cols), n)
 			}
@@ -97,6 +97,25 @@ func readRows(r io.Reader, what string, n int, fn func(cols []string) error) err
 			return nil
 		}
 	}
+}
+
+// splitFields splits a line at its tabs, all but those a backslash
+// escapes: the export writes a tab inside a field (a user's profile text)
+// as a backslash before the tab, which unescapeField turns back into a tab.
+func splitFields(s string) []string {
+	var cols []string
+	start := 0
+	for i := 0; i < len(s); i++ {
+		if s[i] == '\\' {
+			i++
+			continue
+		}
+		if s[i] == '\t' {
+			cols = append(cols, s[start:i])
+			start = i + 1
+		}
+	}
+	return append(cols, s[start:])
 }
 
 // oddBackslashes reports whether s ends in an odd number of backslashes,
