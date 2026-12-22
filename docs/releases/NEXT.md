@@ -62,6 +62,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Slang and colloquial meanings, and German "salopp" and "derb", now count as normal meanings: they keep their place
   and their label. A qualified label ("sometimes derogatory") no longer folds a meaning. Searching by a meaning lists
   the words found only by a rude meaning after all the others, tagged, with the meaning they were found by.
+- **German "dick" is thick again (#799).** The words that mark an unlabelled meaning as vulgar now go by the language
+  of the meaning: German meanings such as "dick" (thick) in HanDeDict and German JMdict are no longer folded as vulgar,
+  German words (ficken, Nutte, Prostituierte …) are recognised instead, and HanDeDict's own "(vulg)" label is read. In
+  the Wiktionary meaning packs, which label rude meanings themselves, neutral words such as Portuguese *pénis* or
+  *prostituta* are no longer shown as vulgar. The HanDeDict pack (data-2026-12-22) labels five vulgar words it left
+  unmarked (鸡巴, 屌 …).
+- **Portuguese rude meanings labelled, with Brazil warnings (#799).** In the Portuguese meaning packs, vulgar meanings
+  Wiktionary left unlabelled (cu, merda, foder, puta …) are now labelled and folded, and neutral words that are rude in
+  the other country say so: *rapariga* (girl; rude in Brazil), *broche*, *bicha*, *pica*, *veado*, *camisola* and more.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
@@ -151,6 +160,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   your English or German Russian dictionary. The words, stress, English and German glosses and pictures were reviewed
   by agents acting as native Russian teachers (and German reviewers), not yet by a person. The pictures come with the
   images packs (`images-openmoji`, `images-mulberry`), which now also map these Russian words.
+- **Russian in the Reader, translation exercises and stories (#728).** A Russian workspace's library opens: import
+  texts, web pages and epubs, Project Gutenberg's Russian works, news feeds and a story from your words. With the
+  `ru-forms` pack installed, the Words tab counts the words you know (by dictionary form: книгами counts as книга), word
+  highlighting and Smart stress marks work, and the browser add-on looks up Russian words whole, stress marks and е for
+  ё included. Practice offers the translation exercises in Russian; the corrections, model translations and stories
+  show stress drawn from the dictionaries, never the AI's own. German books now get Words tab counts and word
+  highlighting too.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
@@ -187,15 +203,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   one, the present and past, aspect, verbs of motion, short adjectives, comparatives, numbers with nouns, чтобы and
   бы, reported speech, participles and verbal adverbs to recognise, and more),
   each with example sentences marked for stress, translations and fill-the-gap exercises. A server that installs
-  Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
+  Russian gets both, and a workspace shows the lessons in one of the two languages (below). Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
 - **A Russian course** (#725). A Russian workspace gets a course, `ru-course`, from the Cyrillic alphabet to about
   B1, with titles, explanations and translations in English and German. It starts with "Before the words": the letters
   in five groups (each with practice in the Cyrillic trainer), stress and unstressed vowels, reading rules, hard and
   soft consonants and first phrases. Then come ≈ A1, ≈ A2 and ≈ B1, whose units the server fills from the installed
-  `ru-levels` list by theme, with the Russian grammar lessons (the German ones in a German interface, when
-  `ru-grammar-de` is installed) and, in ≈ A1 and ≈ A2, a short reading text with stress marks and its translation.
+  `ru-levels` list by theme, with the Russian grammar lessons (in the workspace's grammar explanation language, below,
+  when that pack is installed) and, in ≈ A1 and ≈ A2, a short reading text with stress marks and its translation.
   The course leaves out about twenty ≈ B1 words of war and literature. Written by AI and reviewed by AI agents acting
   as native Russian teachers (and native German editors for the German), not yet by a person. Its units fill once
   `ru-levels` is installed.
@@ -207,6 +223,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   word of ≈ A1 to ≈ B1 and the other levelled words that have a picture, so a Portuguese course can fill its units by
   theme. Suggested by AI and reviewed by AI agents acting as native teachers of European Portuguese, not yet by a
   person; the Sources page credits English Wiktionary for them.
+- **Grammar lessons in one explanation language per workspace** (#766). When a language's grammar comes explained in
+  more than one language (Russian and Portuguese, in English and in German), the Grammar page shows each lesson once,
+  in the workspace's language: its meaning language at first, and any other from the new "Explanations in" choice at
+  the top of the Grammar page. Practice, reviews, courses, the notebook and the word page follow it, and switching
+  keeps every lesson's progress and reviews. A grammar pack's manifest can now name its explanation language
+  (`glossLanguage`) and the pack it translates (`translationOf`).
 - **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
   (English) and `pt-grammar-de` (German), teach the same 91 grammar points of the Portuguese of Portugal from ≈ A1 to
   ≈ B1 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
@@ -291,6 +313,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   or derogatory meanings are labelled and come after the neutral ones (име́ть: haben, besitzen, then "(salopp) bumsen"
   …), never first. They also fix typos and add missing core meanings such as его́ "his" and всё "everything". The corrections
   live in a file the build reads; OpenRussian's text is not edited.
+- **Russian words under the right part of speech (#842).** About 185 words that OpenRussian files under the wrong
+  part of speech now show as what they are: adverbs such as до́низу no longer appear as adjectives, and nouns such as
+  виндсерфинг get their gender. Agents acting as native Russian teachers decided each one, not yet a person.
 - **Better first meanings on Russian cards (#799).** Agents acting as native Russian teachers, and for the German
   native German reviewers, checked the first meaning of every card of the Top 2000 and the A1–B1 levels in English and
   German (not yet a person): нога́ now leads with "Bein", гуля́ть with "go for a walk", муж with "Ehemann", па́спорт

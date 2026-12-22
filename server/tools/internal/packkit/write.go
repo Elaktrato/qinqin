@@ -36,6 +36,7 @@ type Manifest struct {
 	Type          string `json:"type"`
 	Language      string `json:"language"`
 	GlossLanguage string `json:"glossLanguage,omitempty"`
+	RudeLabels    bool   `json:"rudeLabels,omitempty"` // the dictionary labels its rude senses (#799)
 	License       string `json:"license"`
 	Attribution   string `json:"attribution"`
 	Notice        string `json:"notice,omitempty"`

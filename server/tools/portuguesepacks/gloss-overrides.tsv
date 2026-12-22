@@ -1,0 +1,96 @@
+# Register labels and region warnings the Portuguese meaning packs need and Wiktionary leaves out (#799), read by
+# `portuguesepacks build` (--gloss-overrides); the extracts are never edited. One line per gloss: the meaning language
+# (en or de), the word's key as the packs write it, the gloss exactly as the build writes it, its replacement, and the
+# reason. A vulgar, derogatory or slur meaning gets a label note at its start, so the app folds it and never shows it
+# first; a warning on a neutral meaning (rude in the other country) is plain text after " — ", never a rude label note,
+# so the neutral meaning keeps its place. A line that finds no gloss is listed in REPORT.md.
+# Reviewed by agents acting as native European Portuguese teachers (two, two rounds) and an adjudicator
+# (REVIEW.md "#799"), not yet by a person.
+lang	key	gloss	new	reason
+de	merda|adjective	ecklig	(vulgär) eklig, beschissen	vulgar in PT and BR; unlabelled; spelling fixed
+de	merda|adjective	schlechte Qualität; scheiße	(vulgär) beschissen, von schlechter Qualität	vulgar in PT and BR; unlabelled
+de	merda|interjection	Scheiße!	(vulgär) Scheiße!	vulgar in PT and BR; must fold behind the theatre meaning
+de	merda|noun	Exkremente, Fekalien, Mist; unnützes Gerede; unnützes Zeug; unbedeutende Person; Scheiße	(vulgär) Scheiße; Exkremente; Mist, unnützes Zeug; unnützes Gerede; unbedeutende Person	vulgar in PT and BR in every sense; unlabelled
+en	merda|interjection	shit! (expression of worry, failure, shock, etc.)	(vulgar) shit! (expression of worry, failure, shock, etc.)	swear word in PT and BR; unlabelled and first
+en	merda|noun	(uncountable) shit; faeces (excretory product evacuated from the bowels)	(vulgar, uncountable) shit; faeces (excretory product evacuated from the bowels)	vulgar in PT and BR; unlabelled
+en	merda|noun	a chunk of shit	(vulgar) a chunk of shit	vulgar in PT and BR; unlabelled
+en	merda|noun	(uncountable) shit (rubbish; worthless matter)	(vulgar, uncountable) shit (rubbish; worthless matter)	vulgar in PT and BR; unlabelled
+en	merda|noun	piece of shit (an object of poor quality)	(vulgar) piece of shit (an object of poor quality)	vulgar in PT and BR; unlabelled
+en	merda|noun	(colloquial, usually uncountable) shit (nonsense; bullshit)	(vulgar, usually uncountable) shit (nonsense; bullshit)	a swear word in PT and BR, not just colloquial
+en	merda|noun	act of foolishness or stupidity	(vulgar) act of foolishness or stupidity	fazer merda is vulgar in PT and BR; unlabelled
+en	merda|noun	(colloquial) shit (anything) [with alguma or nenhuma]	(vulgar) shit (anything) [with alguma or nenhuma]	vulgar in PT and BR
+en	merda|noun	(figuratively, colloquial) shit (problem or difficult situation)	(vulgar, figuratively) shit (problem or difficult situation)	vulgar in PT and BR
+en	merda|noun	(figuratively, colloquial) a state of misery or penury	(vulgar, figuratively) a state of misery or penury	estar na merda is vulgar in PT and BR
+en	rapariga|noun	(Portugal, dated in Brazil) girl, young lady	(Portugal) girl, young lady — in Brazil a rude word for a prostitute; say moça or garota there	everyday neutral word in PT, offensive in most of BR: warning, not a rude label
+en	gozar|verb	(intransitive) to enjoy oneself	(intransitive) to enjoy oneself — in Brazil gozar on its own usually means to climax; say divertir-se there	false friend: neutral in PT, sexual in BR; one warning on the riskiest use
+de	rabo|noun	Schwanz (hinterer Körperfortsatz bei Tieren)	Schwanz (hinterer Körperfortsatz bei Tieren) — bei Menschen umgangssprachlich Hintern, Po; in Portugal das Alltagswort, in Brasilien eher derb	German Schwanz alone misleads; rabo is the everyday word for bottom in PT
+en	rabo|noun	(colloquial, of a person) butt, buttocks	(colloquial, of a person) bum, bottom, buttocks — the everyday word in Portugal; in Brazil it sounds coarse, say bunda or bumbum there	normal colloquial in PT, coarse in BR
+en	leite|noun	(colloquial) semen, cum, jizz	(slang, vulgar) semen, cum, jizz	crude sexual slang in PT and BR; unlabelled
+en	cu|noun	buttocks; arse, ass, butt, bum	(vulgar) arse, ass, bum; buttocks	cu is vulgar in PT and BR (rabo is the everyday word in PT); unlabelled and first
+en	cu|noun	anus; butthole	(vulgar) anus; arsehole	vulgar in PT and BR; unlabelled
+en	cu|noun	(Brazil) anything or anyone annoying, boring or somewhat bad	(Brazil, vulgar) anything or anyone annoying, boring or somewhat bad	built on the vulgar word
+en	puto|noun	(Portugal, informal, rarely used in the feminine form) kid	(Portugal, informal) kid, boy — the feminine puta means whore, never girl; in Brazil puto is vulgar (furious; male prostitute), say garoto or menino there	everyday PT word, vulgar in BR; the old label hid that puta is a slur
+en	puto|noun	(Portugal, colloquial, rarely used in the feminine form) son	(Portugal, colloquial) son, my boy (o meu puto) — in Brazil puto is vulgar	same false friend as the kid meaning
+en	bastardo|noun	bastard	illegitimate child, bastard — also used as an insult	first the literal illegitimate child in PT and BR; insult use is mild
+en	bastardo|adjective	bastard	illegitimate, bastard	the adjective is mostly literal (filho bastardo)
+en	teto|noun|2	tit (projection of mammary gland)	teat (projection of mammary gland)	animal teat; English tit reads as slang for a breast
+en	banana|noun	(Brazil, informal) penis	(Brazil, slang, vulgar) penis	crude slang in BR
+en	cadela|noun	a promiscuous woman; bitch	(derogatory) a promiscuous woman; bitch	insult in PT and BR; unlabelled
+en	broche|noun	brooch	brooch — in Portugal also vulgar slang for a blowjob; say pregadeira there	neutral in BR, risky in PT: warning, not a rude label
+en	vagabunda|noun	(Brazil) a promiscuous woman, a slut, a whore	(Brazil, derogatory) a promiscuous woman, a slut, a whore	insult; unlabelled
+en	vagabunda|noun	(Brazil) a despicable or nasty woman	(Brazil, derogatory) a despicable or nasty woman	insult; unlabelled
+en	galdéria|noun	(Portugal) bitch, slut, whore, ho	(Portugal, derogatory) hussy, tart, slut	old-fashioned PT insult; unlabelled and over-translated
+en	caca|noun	(childish or euphemistic) crap; excrement	(childish) poo, poop; something dirty	children's word; crap gives the wrong register
+en	picha|noun	(Portugal, slang) dick; prick; penis	(Portugal, vulgar) dick, prick; penis	vulgar in PT (pila is the mild word); unlabelled
+en	caneco|noun	(informal) asshole (anus)	(slang, vulgar) arsehole (anus)	the sense is vulgar; unlabelled
+en	bichano|noun	(informal) pussy; cat	(informal) pussycat, kitty; cat	bare pussy reads as the vulgar English sense; bichano is an innocent pet word
+en	ejacular|verb	to cum (have an orgasm; ejaculate)	to ejaculate; to come (have an orgasm)	ejacular is the neutral or medical verb; cum is coarser than the word
+en	periquito|noun|2	(slang) pussy (the female genitalia)	(slang, vulgar) pussy (the female genitalia)	sexual slang; unlabelled and first
+en	viado|noun	(Brazil) (slang, in the vocative) bro (friendly term of address among men)	(Brazil) (vulgar slang, in the vocative) bro, mate — only among close male friends; otherwise a slur	in-group use of a slur; must not be the first visible meaning
+en	moleque|noun	(Brazil) (archaic) pickaninny	(Brazil, archaic, offensive) black child (pickaninny)	racist historical term; unlabelled
+en	foder|verb	(transitive) to sexually penetrate someone	(vulgar, transitive) to sexually penetrate someone	foder is vulgar in every sense in PT and BR; unlabelled
+en	foder|verb	(intransitive, transitive, by extension) to bang (to have sex)	(vulgar, intransitive, transitive) to bang (to have sex)	vulgar in PT and BR; unlabelled
+en	foder|verb	(transitive) to screw, to ruin, to mess up with	(vulgar, transitive) to screw, to ruin, to mess up with	vulgar in PT and BR; unlabelled
+en	gaja|noun	(informal, sometimes derogatory, chiefly Portugal) chick, bird, broad, bitch (a woman)	(chiefly Portugal, informal, sometimes derogatory) woman; chick, bird — casual, can sound disrespectful; not for polite use	everyday PT slang that keeps its place; bitch overstated it
+en	paneleiro|noun	One who makes ceramic cooking pots.	(rare) maker of ceramic cooking pots — in Portugal the word is almost always heard as a slur for a gay man; avoid it	the craft sense is rare; a learner in PT must be warned before it shows first
+en	puta|noun	whore, hooker	(vulgar, derogatory) whore, hooker	slur in PT and BR; unlabelled
+en	puta|noun	slut (promiscuous woman)	(vulgar, derogatory) slut (promiscuous woman)	slur in PT and BR; unlabelled
+en	puta|noun	bitch (a term of contempt towards women)	(vulgar, derogatory) bitch (a term of contempt towards women)	slur in PT and BR; unlabelled
+de	puta|noun	Schlampe (promiskuitive Frau)	(vulgär, abwertend) Schlampe (promiskuitive Frau)	vulgar slur in PT and BR; unlabelled
+de	puta|noun	Fotze (ein vulgäres Schimpfwort für eine Frau)	(vulgär, beleidigend) Fotze (ein vulgäres Schimpfwort für eine Frau)	vulgar slur; label at the start
+en	mouro|adjective	(Northern Portugal, colloquial, mildly derogatory) relative to Lisbon or the South of Portugal	(Northern Portugal, colloquial, teasing, sometimes derogatory) relative to Lisbon or the South of Portugal	north-south banter, not a rude word
+en	mouro|noun	(Northern Portugal, colloquial, mildly derogatory) a Lisboner or from the South of Portugal	(Northern Portugal, colloquial, teasing, sometimes derogatory) a Lisboner or someone from the South of Portugal	north-south banter, not a rude word
+en	desistir|verb	(Brazil, colloquial) to take a shit	(Brazil, slang, vulgar) to take a shit	crude slang; must not sit unmarked in a common verb
+en	bimbar|verb	(Brazil, colloquial, transitive or intransitive) to fuck, bang	(Brazil, vulgar slang, transitive or intransitive) to fuck, bang	crude sexual slang in BR; unlabelled
+en	rosca|noun	(colloquial, euphemistic) anus	(Brazil, slang, vulgar) anus	crude slang in BR; unlabelled
+en	rata|noun	(chiefly Portugal, informal) vagina (woman's genitalia)	(chiefly Portugal, vulgar) pussy, vagina (woman's genitalia)	vulgar in PT, not just informal
+de	rata|noun	(derb) weibliche Geschlechtsteile	(vulgär, vor allem in Portugal) Muschi, weibliche Geschlechtsteile	vulgar in PT; derb does not fold
+en	pila|noun	(Portugal, slang) penis	(Portugal, colloquial) willy, penis	everyday familiar PT word, used with children; not vulgar
+en	pica|noun	(Portugal, childish) jab (medical injection)	(Portugal, childish) jab (medical injection) — in Brazil pica is a vulgar word for penis; say injeção there	neutral in PT, vulgar in BR
+en	pica|noun	(Portugal, colloquial) energy; power	(Portugal, colloquial) energy; power — in Brazil pica is a vulgar word for penis; avoid it there	neutral in PT (ter pica), vulgar in BR
+en	porra|interjection	(informal or vulgar, intensifier) fuck; crap (remark of anger and an unwelcome surprise)	(informal or vulgar, intensifier) damn!, bloody hell!; fuck!, crap! (remark of anger and an unwelcome surprise) — milder in Portugal, coarser in Brazil	a common swear in PT; fuck alone overstates it there
+en	polaca|noun	female equivalent of polaco	female equivalent of polaco: Polish woman — the normal word in Portugal; in Brazil it is offensive, say polonesa there	neutral in PT, pejorative in BR
+en	polaca|noun	(Brazil, dated) prostitute or promiscuous woman	(Brazil, dated, derogatory) prostitute or promiscuous woman	insult; unlabelled
+de	polaca|noun	Polin (Staatsbürgerin von Polen)	Polin (Staatsbürgerin von Polen) — in Portugal das normale Wort; in Brasilien abwertend, dort sagt man polonesa	neutral in PT, pejorative in BR
+en	bicha|noun	(Portugal) queue; line	(Portugal) queue; line — in Brazil bicha is a slur for a gay man; say fila there, which is also fine in Portugal	main PT meaning; slur in BR
+en	bicha|noun	(colloquial, dated) prostitute, whore	(colloquial, dated, derogatory) prostitute, whore	insult; unlabelled
+en	bicha|adjective	(often derogatory) flaming (gay, homosexual, behaving flamboyantly or affectedly)	(usually derogatory) flaming (gay, homosexual, behaving flamboyantly or affectedly)	insulting in most uses; often cancelled the mark
+en	veado|noun	deer (animal)	deer (animal) — in Brazil veado, said viado, is also a slur for a gay man	neutral in PT; slur homophone in BR
+en	veado|noun|2	alternative form of viado	(Brazil, derogatory) alternative form of viado, a slur for a gay man	unlabelled pointer to a slur
+de	veado|noun|2	Nebenform von viado	(Brasilien, abwertend) Nebenform von viado, Schimpfwort für einen schwulen Mann	unlabelled pointer to a slur
+en	camisola|noun	(Portugal) sweater, jersey, jumper, pullover	(Portugal) sweater, jersey, jumper, pullover — in Brazil camisola is a nightdress; a jumper there is suéter or blusa de frio	PT/BR false friend
+en	camisola|noun	(Brazil) camisole (short, sleeveless undergarment worn by women)	(Brazil) nightdress, nightgown; camisole (short, sleeveless undergarment worn by women)	the main BR sense is a nightdress
+en	tesão|noun|2	hard-on	(vulgar) hard-on, erection	sexual slang; unlabelled and first
+en	punheta|noun	wank (act of male masturbation)	(vulgar) wank (act of male masturbation)	vulgar in PT and BR; unlabelled
+en	punheta|noun	hand job	(vulgar) hand job	vulgar in PT and BR; unlabelled
+en	durex|noun	(Portugal) Durex (condom)	(Portugal) Durex (condom) — in Brazil durex means sticky tape; in Portugal tape is fita-cola	PT/BR false friend with an embarrassing side
+en	durex|noun	(Brazil) Durex (adhesive tape)	(Brazil) sticky tape, Sellotape — in Portugal durex means a condom; say fita-cola there	PT/BR false friend
+en	transar|verb	(intransitive, informal, Brazil) to get laid, to have sex, to shag, to fuck, to bang	(intransitive, informal, Brazil) to have sex, to sleep together; to get laid	ordinary informal word in BR, not vulgar; fuck overstated it
+de	transar|verb	(Brasilien) tun ((den ersten) Geschlechtsverkehr haben)	(Brasilien, umgangssprachlich) miteinander schlafen, Sex haben	the gloss tun was wrong; informal in BR
+en	larilas|adjective	(Portugal, informal) gay	(Portugal, colloquial, derogatory) gay, effeminate (of a man)	mocking word in PT; unlabelled
+en	larilas|noun	(Portugal, informal) gay	(Portugal, colloquial, derogatory) effeminate gay man	mocking word in PT; unlabelled
+en	fodido|adjective	fucked (in trouble; in a hopeless situation)	(vulgar) fucked (in trouble; in a hopeless situation)	vulgar in PT and BR; unlabelled
+en	fodido|adjective	fucked (irreparably or catastrophically broken)	(vulgar) fucked (irreparably or catastrophically broken)	vulgar in PT and BR; unlabelled
+en	fodido|adjective	fucked up (damaged; injured)	(vulgar) fucked up (damaged; injured)	vulgar in PT and BR; unlabelled
+en	fodido|adjective	bad-tempered	(vulgar) pissed off, bad-tempered	estar fodido is vulgar in PT and BR; unlabelled
+en	fodido|noun	wretch (unhappy, unfortunate, or miserable person)	(vulgar) poor bastard, wretch (unhappy, unfortunate, or miserable person)	vulgar in PT and BR; unlabelled

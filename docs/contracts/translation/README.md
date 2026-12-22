@@ -74,7 +74,8 @@ language, level, provider, model, createdAt}`.
 - The reply: annotations are resolved against the answer as a journal review's (`ResolveAnnotations`: ids `a1`…, the
   quote must be in the answer, `kind` closed); the summary is plain text cut to `summaryRunes`; the translations are
   cleaned (`translations`: one line, at most `translationRunes`, mostly in the studied language's script, no
-  duplicates, at most `translations`). None left is 422 `bad_reply` and nothing is stored. The AI errors are the
+  duplicates, at most `translations`; in a language whose reading is written in the word, Russian, the model's stress
+  marks are dropped, as from a correction: the client draws stress from the dictionaries, #728). None left is 422 `bad_reply` and nothing is stored. The AI errors are the
   journal's (`no_key`, `rate_limited`, `in_flight`, `key_rejected`, …).
 - The exercise is stored while the call holds the user's AI slot. Past `maxExercises` in the workspace the oldest
   exercise goes, with its follow-ups.

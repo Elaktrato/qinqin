@@ -9,6 +9,7 @@ import type { Session } from '#lib/context/session.svelte.ts';
 import type { CourseState } from '#lib/studycore/courseProgress.ts';
 import { readRomanisation } from '#lib/languages/romanisation.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { grammarLanguagesOf } from '#lib/features/grammar/review/review.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
 import { chosenCourse, heldCourse, heldCourseList, refreshCourse, refreshCourseList } from './courseData';
 import { courseState } from './progress';
@@ -42,6 +43,11 @@ export class CourseView {
 
 	get workspaceId(): number {
 		return this.#workspace.id;
+	}
+
+	/** The languages its grammar lessons are wanted in, in order (#766; grammarLanguagesOf), else `fallback`. */
+	grammarLanguages(fallback: string): string[] {
+		return grammarLanguagesOf(this.#session, this.#workspace.id, fallback);
 	}
 
 	/** load shows the held course at once and refreshes the list and the course behind it. Never rejects. */

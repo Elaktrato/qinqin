@@ -213,13 +213,13 @@ names, CC BY-SA 4.0):
   Unlike `ru-levels`, the decks give words no level badge.
 - `ru-forms` (language-only, `lemma-forms`, #716): the form index the Reader, lookups, the add-on and segmentation read
   to lead an inflected word to its lemma (книгами → книга, пошла → пойти, лучше → хороший; стали → сталь and стать):
-  every form of the `ru-words` and `ru-words-wiktionary` tables, and OpenCorpora's dictionary (`dict.opcorpora.xml`, CC BY-SA 3.0: its finite
+  every form of the `ru-words` and `ru-words-wiktionary` tables, and OpenCorpora's dictionary (CC BY-SA 3.0, as the PyPI package `pymorphy3-dicts-ru` compiled it, since opencorpora.org no longer serves it: its finite
   verb forms, participles and gerunds filed under the infinitive, its short forms and comparatives under the
-  adjective) when its downloads page reads CC BY-SA 3.0 at pin time. The pack is CC BY-SA 4.0 and carries both legal
+  adjective) when the package's README reads CC BY-SA 3.0 for the data. The pack is CC BY-SA 4.0 and carries both legal
   codes (`docs/sources.md`, "Russian", ruling R0.2). Without it Russian is not looked up at all.
 
 The meaning corrections of the teacher review (#778) are in `server/tools/russianpacks/gloss-overrides.tsv`: lines that
-remove, replace, add or label a gloss or a sense (a vulgar, slang or derogatory meaning is labelled and never first), or move a sense first, per pack and word. The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv`, with the review in
+remove, replace, add or label a gloss or a sense (a vulgar, slang or derogatory meaning is labelled and never first), or move a sense first, per pack and word. The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv` and its part-of-speech corrections in `pos-overrides.tsv` beside it, with the review in
 `REVIEW.md` beside it; the export's text is never edited by hand.
 
 Given kaikki.org's extracts of English and German Wiktionary (CC BY-SA 4.0), the same build fills in what the export
@@ -254,7 +254,8 @@ once it is on the default branch). It clones the export at the pinned commit (th
 against the pin and the licence text), downloads the two Wiktionary extracts (it reads both Wiktionaries' licence pages
 and stops unless they name CC BY-SA) and the FrequencyWords list at its pinned commit (checked against its size and
 SHA-256) and OpenRussian's levels export (the pinned release asset; without it `ru-levels` is left out with a
-warning), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
+warning), builds the six packs, downloads OpenCorpora's dictionary (the `pymorphy3-dicts-ru` archive pinned in
+`server/tools/russianpacks/opencorpora-pin.json`, checked against its size and SHA-256) and the CC BY-SA 3.0 legal code
 and builds `ru-forms` (the dictionary's size, SHA-256 and revision and the licence statement go into the summary, the
 report and the pack's `ATTRIBUTION.md`), `ru-frequency` and `ru-levels`, then downloads Tatoeba's Russian, English and German
 sentences, their links and the export's tags, user languages and reviews with Tatoeba's downloads page and terms of use
@@ -274,7 +275,7 @@ go run ./tools/russianpacks build --openrussian <clone> --version openrussian@50
   --enwiktionary kaikki.org-dictionary-Russian.jsonl --dewiktionary kaikki.org-dictionary-Russisch.jsonl
 go run ./tools/russianpacks forms --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
   --version openrussian@50e210c --out /tmp/ru-packs \
-  --opencorpora dict.opcorpora.xml.bz2 --opencorpora-statement downloads.html --by-sa-3 by-sa-3.0-legalcode.txt
+  --opencorpora pymorphy3-dicts-ru-2.4.417150.4580142.tar.gz --by-sa-3 by-sa-3.0-legalcode.txt
 go run ./tools/russianpacks frequency --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
   --list ru_full.txt --version FrequencyWords@525f9b5 --out /tmp/ru-packs
 curl -fLO https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-21/words-levels.csv
@@ -294,7 +295,7 @@ go run ./tools/tatoeba russian --sentences rus_sentences_detailed.tsv.bz2 --sent
 ```
 
 Without `--enwiktionary` and `--dewiktionary` it builds the three OpenRussian packs alone (then `forms` takes
-`ru-words` only); without the three `--opencorpora` flags `forms` writes the word packs' forms alone. Read
+`ru-words` only); without the `--opencorpora` flags `forms` writes the word packs' forms alone. Read
 `REPORT-forms.md` before pinning: the OpenCorpora section quotes the licence statement it read and says when
 OpenCorpora was left out.
 
@@ -454,7 +455,7 @@ The test photos of signs (the photo lookup's end-to-end fixtures, #467, and the 
 
 ## Example sentences (Tatoeba)
 
-Tatoeba states that sentence text is CC BY 2.0 FR and that some sentences are also CC0 1.0. The tool keeps only sentences the export lists under those licences (and their English translations under the same test), drops orphaned, flagged, negatively reviewed, unsuitable, duplicate, too short or too long sentences, prefers sentences by native speakers and keeps at most a few per word; every threshold is in `server/tools/tatoeba/rules.json`. Readings are generated, never guessed: pinyin from CC-CEDICT, left out of a sentence when one of its words has several readings (a short list of defaults settles particles such as 了 and 的); kana from JMdict only where every word has one certain reading. The Sources page shows each pack's notice ("filtered by a program, readings generated, may contain errors"); each sentence in a pack's `sentences.json` carries its own credit (its Tatoeba id and owner as Tatoeba lists it, and the id and owner of its translation), each pack's `credits.tsv` lists the same for every sentence with its licence, and the manifest attribution links the published copy of that file. The app shows a small "Tatoeba · owner" credit under every Tatoeba sentence, linked to the sentence's page on Tatoeba (`https://tatoeba.org/en/sentences/show/<id>`), with the translation's owner; the credits travel on the sentences, also in the sentences data package (format 2), so they work offline. Tatoeba's audio is not used. [Translation exercises](Practice-and-drills#translation-chinese-japanese-and-german) (#307) show a sentence's English translation as the sentence to translate, with the same credit (the translation's owner, and after the answer the sentence's), and keep the credit with the exercise.
+Tatoeba states that sentence text is CC BY 2.0 FR and that some sentences are also CC0 1.0. The tool keeps only sentences the export lists under those licences (and their English translations under the same test), drops orphaned, flagged, negatively reviewed, unsuitable, duplicate, too short or too long sentences, prefers sentences by native speakers and keeps at most a few per word; every threshold is in `server/tools/tatoeba/rules.json`. Readings are generated, never guessed: pinyin from CC-CEDICT, left out of a sentence when one of its words has several readings (a short list of defaults settles particles such as 了 and 的); kana from JMdict only where every word has one certain reading. The Sources page shows each pack's notice ("filtered by a program, readings generated, may contain errors"); each sentence in a pack's `sentences.json` carries its own credit (its Tatoeba id and owner as Tatoeba lists it, and the id and owner of its translation), each pack's `credits.tsv` lists the same for every sentence with its licence, and the manifest attribution links the published copy of that file. The app shows a small "Tatoeba · owner" credit under every Tatoeba sentence, linked to the sentence's page on Tatoeba (`https://tatoeba.org/en/sentences/show/<id>`), with the translation's owner; the credits travel on the sentences, also in the sentences data package (format 2), so they work offline. Tatoeba's audio is not used. [Translation exercises](Practice-and-drills#translation-chinese-japanese-german-and-russian) (#307) show a sentence's English translation as the sentence to translate, with the same credit (the translation's owner, and after the answer the sentence's), and keep the credit with the exercise.
 
 **Producing the packs** (maintainers, from `server/`, with access to downloads.tatoeba.org): re-read Tatoeba's downloads page and terms of use and replace the placeholder `licence.statement` in `server/tools/tatoeba/pin.json` with what they say (confirming that every row of `sentences_detailed` is CC BY 2.0 FR; `pin` and `build` refuse the placeholder), then
 

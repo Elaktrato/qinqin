@@ -226,6 +226,43 @@ and the merge.
   that show a ru-words-wiktionary word without its meanings; obsolete, archaic and dialectal senses after current
   ones; a per-sense coarse flag in the packs rather than a label in the text.
 
+## Round 7 (2026-12-22): the first real build's stress fill-ins and gaps (D29)
+
+The first `russian-packs` run that got through (run 51054792157, with OpenCorpora read from `pymorphy3-dicts-ru`, #822)
+was read as D29 asks: the whole `stress-filled.tsv` (291 lines) and the `surname`, `mismatch`, `homograph-added` and
+`other-pos` lines of `gaps.tsv` (511 lines). Same two teachers and adjudicator, run as agents (no `claude -p` in the
+cloud sandbox); the adjudicator decided every line either teacher flagged (483). The working files are outside the
+repository.
+
+- **The homographs needed a second round.** The first read showed the 249 added homographs without their meanings,
+  and the teachers took most of them for errors. Round 7b showed each with its Wiktionary meanings next to the
+  export words of the same spelling. Both teachers answered each one as keep (a distinct word), variant (the same word,
+  the export's stress right), export-wrong (the same word, the export's stress wrong) or wrong. They agreed on 214 of
+  249. The adjudicator decided the 35 disagreements and checked all 81 lines where both said export-wrong, preferring
+  variant where the export's stress is an accepted variant. Result: 83 kept, 85 found with the export's stress wrong (such as
+  указыва́ть → ука́зывать, у́сы → усы́, апока́липсис, compounds such as тёмно-си́ний that lacked their main stress),
+  and the other added homographs left out. A correction an earlier round had already decided (из-за́, невпрово́рот) was
+  left as it is; the added word is left out as a variant.
+- **Applied in `stress-overrides.tsv`** (the lines whose reason starts `ru-review-1`): 83 export corrections (85 less the
+  two above) and 166 removals of added homographs (variant 64, wrong 17, and the 85 now the export's own entry), plus 23 word lines from the D29 read: 5 stress fixes (фанза́, да́бы, кайса́, ры́ба-ме́ч, ТВ) and 18
+  removals (surnames such as харрис and пелевин; possessives such as люсин and колин; fragments such as мк, ди and бол; the
+  participle вы́бранный filed as a noun; придти).
+- **Not applied, for a later change:** 264 lines say the export files a word under the wrong part of speech (adverbs filed
+  as adjectives, such as до́низу and впотьма́х; nouns filed as other), and 10 notes on wrong export meanings (чита́ "cheetah"
+  in German, телепа́т "telepathy"). Round 8 applies the part-of-speech lines. санкт-петербу́ржец (a different spelling)
+  and засне́жить (a disputed stress) were also left out.
+
+## Round 8 (2026-12-22): the words filed under the wrong part of speech (#842)
+
+The 264 part-of-speech lines of round 7 came down to 185 export words. Both teachers decided each word's part of speech
+and the grammar a card shows without a table: gender and animacy for a noun, aspect for a verb. They agreed on all but
+one; the adjudicator decided спонсировать (both aspects, like финансировать). Every word moves: 108 become nouns
+(виндсерфинг, names of languages and letters such as пашто and те́та, given names), 45 adjectives (mostly filed as
+other), 22 other (adverbs filed as adjectives, such as до́низу and впотьма́х) and 10 verbs. The build reads them from
+`pos-overrides.tsv` (`posoverrides.go`); a moved word keeps its meanings and gets no inflection table, since the export
+has none for it. `frequency-stoplist.tsv` follows бля́дский to `|adjective`. The 10 notes on wrong export meanings stay
+open in #842.
+
 # ru-frequency: teacher review of the Top 500, 1000 and 2000 (#715)
 
 `ru-frequency` ranks the `ru-words` words by FrequencyWords' Russian subtitle counts (`frequency.go`); a Russian
@@ -631,3 +668,21 @@ their reasons; changed ones end in "(#799 merge with #726)". **Agent decisions o
   журна́л "magazine; periodical; journal (scholarly); logbook; register (e.g. class register)".
 - The file: 1,199 lines, all applied to the real export ("finding nothing: 0"); no labelled meaning first; no " ; "
   inside a gloss. **Blocking left: none.**
+
+## мат word families in the ru-frequency stoplist (#799, 2026-12-22)
+
+The #789 adjudicator asked for whole мат word families in `frequency-stoplist.tsv`, not single entries, so a мат word
+cannot enter a deck when the counts move. The stoplist gained `family:` lines (a regular expression over the written
+form in lower case, ё as е; whole lemmas) and `keep:` lines (words that only look like one). Seven families: хуй, пизда,
+блядь, ебать (only at the start or after a prefix, so небо, тебе, учебник, хлеб, ребёнок stay), мудак/мудила/мудо (not
+мудрый), манда/мандавошка (not мандарин, мандат), залупа. Checked by hand against the whole `ru-words` and
+`ru-words-wiktionary` of the 2026-12-22 build (run 51054792157): 205 written forms match; nine are kept (себе,
+себестоимость, себуано, втихую, всухую, бляшка, бляха, бляха-муха, блямба); the other 196 are all мат. The adjudicator's
+other examples (рубля, корабля, оскорблять, страхуй, команда, Херсон, хлеб, ребёнок, мудрый) match no family; хрен and
+хер are not stopped (coarse, not мат). No word of today's Top 2000 changes: its мат words were already stopped one by
+one; мудак (2994), ёбаный (3138) and пиздец (4774) were the nearest.
+
+Words shown with no meaning: of the 196, one (блядоход) has no English meaning and 183 have no German one; a German
+learner then sees the English meanings, labelled, where an English pack is installed. German meanings for them are not
+written here.
+

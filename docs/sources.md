@@ -628,7 +628,10 @@ HanDeDict export of 2026-12-17).**
   in its summary). The tool reads the licence from the file's header and refuses
   anything but a Creative Commons BY-SA licence; it normalises white space and line ends to what the cedict importer
   reads and leaves out, and counts, the lines that importer would reject. The version is the date in the file header,
-  else the download date. `LICENSE` names the licence and links its text; `ATTRIBUTION.md` credits HanDeDict.
+  else the download date. `LICENSE` names the licence and links its text; `ATTRIBUTION.md` credits HanDeDict. Glosses
+  that leave a vulgar word unmarked get HanDeDict's own label "(vulg)" from `server/tools/glosspacks/handedict-labels.tsv`
+  (#799, six glosses; a line that finds no gloss is listed in `REPORT.md`). Since 2026-12-22 the pack is rebuilt from
+  the 2026-12-17 export with those labels.
 
 ## German for Croatian speakers
 
@@ -697,7 +700,7 @@ never pinned.
 | **Russian words** (`ru-words`) | language-only (`-`) | One entry per OpenRussian word: bare and stressed headword (reading type `stress`), part of speech, gender, animacy, aspect and partner, singular/plural-only, indeclinable, declension and conjugation tables with stress | CC BY-SA 4.0 (OpenRussian) | OpenRussian export, `github.com/Badestrand/russian-dictionary` | R2 #710 (built, see below) |
 | **OpenRussian, English meanings** (`openrussian-en`) | ru→en (`-`) | The English meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
 | **OpenRussian, German meanings** (`openrussian-de`) | ru→de (`de`) | The German meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
-| **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora `dict.opcorpora.xml` | R3 #716 (built, see below) |
+| **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora's dictionary as `pymorphy3-dicts-ru` compiled it (PyPI, revision 417150, #822) | R3 #716 (built, see below) |
 | **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English and German Wiktionary, `kaikki.org/dictionary/Russian/`, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
 | **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 (built, see below) |
 | **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
@@ -734,7 +737,8 @@ maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`d
 - **Teacher review.** A sample of 300 headwords and the 314 frequent words the export gives no stress for were checked
   by agents acting as native Russian teachers (not yet a person); their 219 stress, ё and letter-case corrections and
   102 removals (surnames, fragments, inflected forms, organisation names) are read from
-  `server/tools/russianpacks/stress-overrides.tsv`, the review in `REVIEW.md` beside it; the export is never edited.
+  `server/tools/russianpacks/stress-overrides.tsv`, and the 185 words the export files under the wrong part of speech
+  from `pos-overrides.tsv` beside it (#842), the review in `REVIEW.md` there; the export is never edited.
 - **Meaning corrections (#778).** `server/tools/russianpacks/gloss-overrides.tsv` lists the removals, corrections,
   register labels, added senses and sense order the teacher review decided for the meanings of the Top 2000 words,
   about 570 lines (`REVIEW.md`, "Meanings of the Top 2000"). The build applies the lines; the export is never edited. A pack the file
@@ -837,23 +841,36 @@ credits OpenRussian; its notice says the levels are not the official ТРКИ (T
 
 - **Input.** The `ru-words` and `ru-words-wiktionary` packs the build just wrote (every table cell: a form, its stress and its place in the
   table, written as OpenCorpora's grammemes, and the word itself where no cell gives it), and OpenCorpora's
-  `dict.opcorpora.xml.bz2` from `https://opencorpora.org/files/export/dict/`, downloaded by the workflow with the
-  downloads page and the CC BY-SA 3.0 legal code (`creativecommons.org/licenses/by-sa/3.0/legalcode.txt`). OpenCorpora
-  refreshes the file at one address, so a build pins what it read by the dictionary's revision, size and SHA-256 (in
-  the summary, `REPORT-forms.md` and the pack's `ATTRIBUTION.md`); the release zip is what `remote-packs.tsv` pins.
-- **Licence at pin time.** The build quotes the downloads page's statement in the report and the pack's credits and
+  dictionary. opencorpora.org stopped serving `dict.opcorpora.xml` in 2026 (the site answers with a bare nginx page and
+  both export files are 404, checked 2026-12-22, #822), so the workflow downloads the same dictionary as the PyPI package
+  `pymorphy3-dicts-ru` 2.4.417150.4580142 compiled it (revision 417150, 391,778 lemmas, compiled 2022-01-08), its source
+  archive pinned by URL, size and SHA-256 in `server/tools/russianpacks/opencorpora-pin.json`, with the CC BY-SA 3.0
+  legal code (`creativecommons.org/licenses/by-sa/3.0/legalcode.txt`). The package's README reads: "License for Python
+  code in this package is MIT. The data is licensed under Creative Commons Attribution-Share Alike
+  <http://creativecommons.org/licenses/by-sa/3.0/>"; only the data is used. The build reads the compiled dictionary
+  directly (`pymorphy.go`: its DAWG, paradigms and tags), and still reads `dict.opcorpora.xml` should the site serve it
+  again. The revision, size and SHA-256 go into the summary, `REPORT-forms.md` and the pack's `ATTRIBUTION.md`; the
+  release zip is what `remote-packs.tsv` pins.
+- **Licence at pin time.** The build quotes the statement (the package README's, or OpenCorpora's downloads page's for
+  the XML) in the report and the pack's credits and
   joins OpenCorpora only when it reads CC BY-SA 3.0 (a link to the licence or its name with the version); otherwise
   the pack holds the word packs' forms alone and the report says so (ruling R0.2). With OpenCorpora the pack is CC BY-SA
   4.0, its `LICENSE` holds both legal codes and its credit names OpenCorpora with CC BY-SA 3.0.
 - **What the build does.** OpenCorpora's linked lemmas are joined as pymorphy2 joins them (a verb's finite forms,
   participles and gerunds under its infinitive; an adjective's short forms, comparatives and superlatives under its
-  full form); a root that is a finite verb form without an infinitive, a lemma that is not letters (abbreviations
+  full form). pymorphy joined more link types when it compiled the dictionary (masculine and feminine surnames, aspect
+  partners, a substantive's genders); every form's tag still carries its own lemma's grammemes, so the build splits a
+  compiled paradigm where those change and files a lemma under another only as above (a verb form under the infinitive
+  of its aspect). The split gives 391,838 lemmas for the 391,778 the dictionary has, and the hand-made test dictionary
+  gives the same rows from its XML and from its compiled form. A root that is a finite verb form without an infinitive, a lemma that is not letters (abbreviations
   with dots) and a form the word packs give already (form, lemma and part of speech) are left out; proper names get
   their capital back; a pronoun-adjective (мой, весь) is filed as `other`, as OpenRussian files it. Nothing else is
   changed; the counts are in `REPORT-forms.md`.
 - **Test data.** `server/tools/russianpacks/testdata/opencorpora/` is a hand-made file in OpenCorpora's XML format
   (thirteen lemmas written for the tests, not OpenCorpora's data) with stand-ins for the downloads page and the legal
-  code; the real ones are only read by the workflow.
+  code; the real ones are only read by the workflow. `server/tools/russianpacks/testdata/pymorphy/` is that dictionary and
+  a second hand-made one with the links pymorphy joins, compiled by pymorphy3's own compiler, in the package's archive
+  layout with a stand-in README.
 
 **Built: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` (R6, #720)**
 

@@ -3,3 +3,851 @@
 # packs>\t<why>. Written by scripts/ru-sentence-review.mjs apply from the review of the sentences shown for the most
 # frequent words (review-ru.tsv of a russian-packs run); a line may also be added by hand, with its reason. The report
 # lists the lines that matched no sentence.
+1997896	*	*	the Russian sentence: bookish short form юн; learners should say Я молод
+814914	*	*	the Russian sentence: И не я is not natural for me neither (Я тоже нет)
+4617618	*	*	the Russian sentence: truncated idiom, opaque without its second half
+8881970	*	*	the Russian sentence: что ж is a filler, not a question
+3332367	*	en	the English translation: means What is this?; all is added
+2029387	ты|other	*	as an example of ты: ты is part of the interjection Ух ты, not the pronoun
+10724166	*	*	the Russian sentence: unnatural fragment
+3936403	на|other	*	as an example of на: на here is the particle take, not the preposition
+12477468	*	*	the Russian sentence: на фига is slang euphemism, not a model for learners
+668903	*	en	the English translation: means In the kitchen, not It is in a kitchen
+2052462	*	de	the German translation: Zu Hülf is archaic; Hilfe!
+5081814	*	*	the Russian sentence: context-free fragment; de Kam er also mismatches шёл
+4630929	*	en	the English translation: means What about her?, not Is she?
+2523415	*	*	the Russian sentence: bookish short form юна
+2525367	*	*	the Russian sentence: bookish short form юны
+3119321	*	en	the English translation: means I'm not here/in, not I'm off
+3119321	*	de	the German translation: Ich bin nicht is wrong; Ich bin nicht da
+5897084	*	de	the German translation: сказал = said; Er sprach is spoke
+13952186	*	*	the Russian sentence: odd fragment
+1271647	*	en	the English translation: Ещё бы = Of course/You bet; Duh is wrong register
+10500011	*	*	the Russian sentence: rude dismissal, not for a general audience
+1995452	*	de	the German translation: means It's about time, not Es ist soweit
+3936353	*	en	the English translation: Have at you is archaic; Take that
+4671087	*	en	the English translation: means Them?/They?, not They are?
+2517883	*	en	the English translation: очень = very, not too
+3748804	*	en	the English translation: Так does not mean Yes
+4996686	*	de	the German translation: toast is Auf uns!
+8821618	*	*	the Russian sentence: unnatural word order; Это её дом
+903761	*	de	the German translation: over-translated; Ist das alles?
+694104	*	en	the English translation: What for = зачем; почему = Why
+3443609	*	en	the English translation: обед = lunch, not dinner
+3897008	*	de	the German translation: Für uns Bier is unidiomatic; Bier für uns
+12004384	*	*	the Russian sentence: calqued fragment You would never
+12004385	*	*	the Russian sentence: calqued fragment You would never
+5582289	*	*	the Russian sentence: political slogan with percent sign, not useful
+4491375	все|other	*	as an example of все: И всё? (that's all), not все everyone
+13550943	все|other	*	as an example of все: всё ещё (still), not все everyone
+5664653	*	*	the Russian sentence: vague context-free fragment
+3406437	*	*	the Russian sentence: unnatural slogan-like
+4634156	*	en	the English translation: She's hot misleads; She feels hot
+645688	*	de	the German translation: Wie viele seid ihr?
+12418547	*	*	the Russian sentence: Пожалуйста? as a question is unnatural
+1419049	*	de	the German translation: Иди = Geh!, not Komm!
+7339804	*	*	the Russian sentence: unnatural; Всё это только сон
+1271646	*	en	the English translation: А то = You bet; Duh is wrong
+5604362	*	*	the Russian sentence: incomplete; Это то же самое
+6760276	*	*	the Russian sentence: violent command
+12384195	*	en	the English translation: This is a friend, not They're a friend
+4370683	*	en	the English translation: means Find the time, not Take some time
+13449977	*	*	the Russian sentence: bare imperative without object unnatural
+13449978	*	*	the Russian sentence: bare imperative without object unnatural
+5081711	*	de	the German translation: всегда = immer, not jederzeit
+5674021	*	*	the Russian sentence: unnatural word order; Я всегда пою
+3287970	*	*	the Russian sentence: insult, unsuitable for learners
+12164605	*	*	the Russian sentence: absurd statement
+4609366	*	*	the Russian sentence: dropped subject in past tense is a poor model for learners
+376024	*	de	the German translation: Löffel abgeben is flippant slang; ist gestorben
+2297643	*	en	the English translation: Where's home misleads; Where's the house?
+402745	*	*	the Russian sentence: unnatural word order; Как жизнь?
+5247898	*	en	the English translation: This is the life means something else; That's life
+9020394	*	en	the English translation: Give tea is not English
+445653	*	de	the German translation: человек = Mensch, not Mann
+2204574	*	*	the Russian sentence: odd childish statement
+14120508	*	en	the English translation: нужен = need, not want
+7938084	*	en	the English translation: Поезжай = Go/Off you go, not Drive
+2521606	*	de	the German translation: поеду = fahren/reisen, not gehen
+4977023	*	*	the Russian sentence: bare Или? unnatural
+5261939	*	*	the Russian sentence: unnatural word order; Я отец?
+844272	*	en	the English translation: question May I come in?
+3271901	*	*	the Russian sentence: odd phrasing; Можно, я скажу? (de also wrong)
+3257772	*	*	the Russian sentence: works as an insult
+5969862	*	*	the Russian sentence: unnatural word order; Это её собака
+6476274	*	*	the Russian sentence: unnatural word order; Это их собака
+2606168	*	de	the German translation: ходил = was there and back; gegangen means left
+2813133	*	en	the English translation: Behold is archaic; Look!
+5058864	*	en	the English translation: Behold is archaic; Look!
+599904	*	de	the German translation: Ich hoffe nicht = надеюсь, что нет
+5559151	*	*	the Russian sentence: elliptical ordering slang, confusing model
+5559150	*	*	the Russian sentence: elliptical ordering slang, confusing model
+1159877	*	*	the Russian sentence: odd dated standalone phrase; en does not match
+4837972	*	*	the Russian sentence: calque of Dream on
+6589971	*	de	the German translation: немного = a little; wenig = мало
+8293294	*	en	the English translation: means What's with you?, not What are you doing?
+407086	*	*	the Russian sentence: Ещё чего is the idiom No way!; misleading as a question
+7422077	*	*	the Russian sentence: calque of Peace, brother
+5037964	*	en	the English translation: means Are you there / have you arrived?
+5037965	*	en	the English translation: means Are you there / have you arrived?
+8651019	*	*	the Russian sentence: obscure card-game saying
+12785508	*	*	the Russian sentence: needs уже for the meaning given
+738823	*	*	the Russian sentence: odd awkward statement
+535053	*	en	the English translation: said to someone at work, not God be with you
+2702087	*	*	the Russian sentence: unnatural
+9133887	*	de	the German translation: vor allem Angst reads as above all afraid
+12973031	*	de	the German translation: omits всего (only)
+13246372	*	de	the German translation: vor allem Angst reads as above all afraid
+719137	*	*	the Russian sentence: violent command
+13387959	*	*	the Russian sentence: Tatoeba meta-sentence
+1992874	*	de	the German translation: dated and loose; Mach schon!
+2004905	*	en	the English translation: How do I look?
+1509769	*	*	the Russian sentence: calque of looks close
+3389593	*	en	the English translation: злы = wicked/mean, not angry
+8594048	*	de	the German translation: скупы = geizig, not habgierig
+1998674	*	de	the German translation: Wir fahren weiter, not imperative
+11217069	*	*	the Russian sentence: Ехай is non-standard
+1017173	*	en	the English translation: Open the door, not Unlock
+5180828	том|noun	*	as an example of том: том is the pronoun тот, not volume
+4689108	том|noun	*	as an example of том: том is the pronoun тот, not volume
+2467805	том|noun	*	as an example of том: том is the pronoun тот, not volume
+4106299	том|noun	*	as an example of том: том is the pronoun тот, not volume
+5351536	том|noun	*	as an example of том: том is the pronoun тот, not volume
+4896755	том|noun	*	as an example of том: том is the pronoun тот, not volume
+5440531	том|noun	*	as an example of том: том is the pronoun тот, not volume
+12409189	том|noun	*	as an example of том: том is the pronoun тот, not volume
+5440533	том|noun	*	as an example of том: том is the pronoun тот, not volume
+1556170	*	*	the Russian sentence: dialectal знамо; en also wrong
+5332023	*	de	the German translation: Дело пошло = things got going; gelaufen = over
+9133839	*	de	the German translation: ausgehen = go out socially; won't come out
+5438182	*	de	the German translation: ausgegangen = gone out for the evening; has left
+4401977	*	*	the Russian sentence: sexual content
+5058866	*	en	the English translation: Behold is archaic; Here!/There!
+3812358	*	en	the English translation: Here I am, not That's me
+13550928	*	en	the English translation: study/practise, not Exercise
+4602627	*	de	the German translation: studiert is false friend; lernt
+14030347	*	de	the German translation: studiert is false friend; lernt
+857171	*	*	the Russian sentence: vulgar insult
+13866626	*	de	the German translation: incomplete German; needs hier/da
+3936351	*	en	the English translation: Have at you is archaic; Take that
+3936357	*	en	the English translation: Have at you is archaic; Take that
+1953146	*	*	the Russian sentence: calque of Get a life
+2606840	*	*	the Russian sentence: calque, unnatural
+3117172	*	de	the German translation: Die Zeit wird es zeigen
+6794098	*	en	the English translation: You're the only one, not unique
+10930849	*	en	the English translation: You're the only one, not unique
+10930853	*	en	the English translation: You're the only one, not unique
+10930854	*	en	the English translation: You're the only one, not unique
+3265801	*	en	the English translation: Don't lose it, not Keep this
+7976146	*	*	the Russian sentence: unnatural software calque
+5129088	*	de	the German translation: "zu schnell" adds "too"; Russian asks whether I drove fast
+2989031	*	en	the English translation: past tense for present "Дом большой"
+3404704	*	de	the German translation: telefoniert = was on the phone; should be "Wer hat angerufen?"
+2525884	*	en	the English translation: "is staying" misleads; находится = is (located)
+5948455	*	*	the Russian sentence: odd context-less sentence
+6947473	*	*	the Russian sentence: violent imperative
+6760270	*	*	the Russian sentence: violent imperative
+6760267	*	*	the Russian sentence: violent imperative
+3642404	*	*	the Russian sentence: murder confession, unsuitable
+3642405	*	*	the Russian sentence: murder confession, unsuitable
+4461130	*	en	the English translation: "It arrived" misleads; first reading is "He arrived"
+4461131	*	en	the English translation: "It arrived" misleads; should be "She arrived"
+11118546	*	de	the German translation: "Muss ich" = must I; Russian means "Shall I answer?"
+1418311	*	de	the German translation: wrong person; should be "Ist er Lehrer?"
+658414	*	en	the English translation: приходил = who came by / was here, not "Who has come?"
+6096972	*	*	the Russian sentence: ambiguous, reads as archaic "three months ago"
+405496	*	de	the German translation: "Ich bin gegangen" wrong; Я пошёл = I'm off
+598953	*	*	the Russian sentence: vulgar insult; en "Die!" also wrong
+1017315	*	*	the Russian sentence: rude dismissal, unsuitable example
+4600052	*	en	the English translation: её refers to food: "I ate it"
+4600061	*	en	the English translation: её refers to food: "I ate it"
+4822320	*	*	the Russian sentence: odd fairy-tale sentence
+5441	*	en	the English translation: Не беспокойся = Don't worry, not "Don't bother"
+3248893	*	*	the Russian sentence: bookish Latin calque proverb
+11694569	*	en	the English translation: should be "She's ten"
+9248710	*	de	the German translation: fortfahren mainly = continue; misleading
+7422086	смог|noun	*	as an example of смог: form of verb смочь, not noun смог
+6382243	смог|noun	*	as an example of смог: form of verb смочь, not noun смог
+13650171	смог|noun	*	as an example of смог: form of verb смочь, not noun смог
+5160051	смог|noun	*	as an example of смог: form of verb смочь, not noun смог
+8028538	смог|noun	*	as an example of смог: form of verb смочь, not noun смог
+13806419	смог|noun	*	as an example of смог: form of verb смочь, not noun смог
+2817227	смог|noun	*	as an example of смог: form of verb смочь, not noun смог
+5636244	смог|noun	*	as an example of смог: form of verb смочь, not noun смог
+4360321	смог|noun	*	as an example of смог: form of verb смочь, not noun смог
+3144194	у́тром|other	*	as an example of утром: set phrase with noun утро, not adverb утром
+9822253	*	en	the English translation: "I wish so" unidiomatic; "I'd like that / If only"
+9822253	*	de	the German translation: "Das würde ich gerne glauben" wrong meaning
+2496416	*	de	the German translation: "Ich nahm ein Duschbad" unidiomatic; "Ich habe geduscht"
+4855774	*	*	the Russian sentence: ungrammatical; should be "Что это такое?"
+10708404	*	*	the Russian sentence: slang insult
+828881	*	de	the German translation: misses "zu spät"; опоздать = be late
+13466062	тем|other	*	as an example of тем: тем же is a form of тот, not тем
+4456205	*	*	the Russian sentence: calque of English idiom
+4754999	тем|other	*	as an example of тем: тем = dative plural of тот
+2013737	*	de	the German translation: "zweifellos" adds meaning; "Das ist eine Idee!"
+13886458	*	*	the Russian sentence: unnatural; "Это её идея."
+2589794	*	*	the Russian sentence: unnatural phrasing
+3138102	*	de	the German translation: "ins Gras beißen lassen" wrong register and meaning
+5290477	*	de	the German translation: mächtig = powerful; "Ich bin stark"
+5510587	*	*	the Russian sentence: Вы to one's own daughter is odd, misleading register
+4747749	*	*	the Russian sentence: vulgar insult
+9333977	*	de	the German translation: ушла первой = I left first, not "hingegangen"
+4789094	доро́га|noun	*	as an example of дорога: short adjective дорога (dear), not noun "road"
+2794145	*	*	the Russian sentence: vulgar slang хрень
+4985603	*	de	the German translation: "So 'n Blech" obscure dated German
+4475320	*	*	the Russian sentence: "Так я родился" = that's how I was born; natural is "Я таким родился"
+1774987	*	*	the Russian sentence: language name must be lowercase: кечуа
+1955669	*	de	the German translation: missing article: "Der Winter"
+5590167	*	en	the English translation: means "Was it hard?"
+12491622	*	*	the Russian sentence: calque "Играй игру"
+8422358	*	de	the German translation: grammar: "seit vorigem Mittwoch"
+3957804	*	de	the German translation: "Laut mir, nein" is not German
+10460589	*	*	the Russian sentence: regional nonstandard; standard "Выключи свет"
+1147171	*	*	the Russian sentence: odd context-less sentence
+13452049	*	*	the Russian sentence: nonsense out of context
+631549	*	de	the German translation: losgehen = set off; should be anfangen/loslegen
+1739933	*	en	the English translation: means "Shall we have a drink?"
+6703790	*	*	the Russian sentence: unnatural phrasing
+4299944	пода́рок|noun	*	as an example of подарок: idiom "не подарок" is a misleading example of подарок
+3874396	*	*	the Russian sentence: unidiomatic; normal "на юг"
+902340	*	en	the English translation: на её стороне = on her side, not at her side
+902340	*	de	the German translation: should be "auf ihrer Seite"
+6446399	*	de	the German translation: should be "auf seiner Seite"
+5253666	*	*	the Russian sentence: odd dark fragment
+4359651	*	*	the Russian sentence: violent slogan
+4488254	*	en	the English translation: means "I understand only too well"
+5100426	*	*	the Russian sentence: невозможно is one word; bookish
+3015803	*	*	the Russian sentence: bare ожидал without object is stilted; "Я ждал"
+730840	*	*	the Russian sentence: bare ожидаю is stilted; "Я жду"
+5969745	*	*	the Russian sentence: nonsense sentence
+9020204	*	de	the German translation: broken German; "Ist das wirklich Honig?"
+580698	*	en	the English translation: Согласна = I agree, not "So be it"
+2523954	*	*	the Russian sentence: predicative "Я важный" reads as self-important
+2523955	*	*	the Russian sentence: predicative "Я важная" reads as self-important
+6541081	*	*	the Russian sentence: elliptical phone phrase, unclear for learners
+13866629	*	de	the German translation: incomplete German
+3536495	*	*	the Russian sentence: nonsense out of context
+3883075	*	*	the Russian sentence: insulting generalisation
+3461079	*	*	the Russian sentence: ambiguous sexual reading
+3137315	*	*	the Russian sentence: nonsense out of context
+2963671	*	*	the Russian sentence: calque of English "Party time!"
+2812283	*	*	the Russian sentence: rude slang вали
+3982281	*	*	the Russian sentence: rude clipped slang пшёл
+3006019	*	*	the Russian sentence: rude slang вали
+4072935	*	*	the Russian sentence: cryptic fragment of a saying
+6085077	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+8458849	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+3213821	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+4681923	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+10791212	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+2896313	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+12390285	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+1703841	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+2516079	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+3537716	нача́л|noun	*	as an example of начал: verb начать, not noun начал
+5332302	*	*	the Russian sentence: dated oath, not a model for learners
+7533715	*	de	the German translation: "Fass!" is a dog attack command
+2518013	*	en	the English translation: means "we'll be back late", not опоздаем
+1895960	*	en	the English translation: means "Exactly so"
+10684600	*	*	the Russian sentence: nonsense out of context
+13593175	*	en	the English translation: wrong English; "Is that a girl?"
+13240792	*	*	the Russian sentence: slang при бабле
+6911932	сходи́ть|verb	*	as an example of сходить: сходить с ума is imperfective сходить, a different verb
+6957410	*	*	the Russian sentence: calque; natural "Хочешь торта?"
+6957409	*	*	the Russian sentence: calque; natural "Хочешь пирога?"
+12418461	*	en	the English translation: Заметь = mind you, not "Notice."
+3981748	*	de	the German translation: should be "bemerkt"
+3981747	*	de	the German translation: should be "bemerkt"
+3054662	*	en	the English translation: means "Are we ready?"
+12112659	*	*	the Russian sentence: archaic biblical form
+3137316	*	*	the Russian sentence: nonsense out of context
+3659449	*	en	the English translation: loses compulsion; "Make him come"
+5261597	*	en	the English translation: means "I'm having a dream", not the aspiration
+5261597	*	de	the German translation: same ambiguity; "Ich träume"
+4464613	*	*	the Russian sentence: odd unidiomatic aphorism
+5684157	*	de	the German translation: "Sie sind in Ordnung" suggests decent person, not unhurt
+2355632	*	*	the Russian sentence: vulgar блевал
+1055855	*	en	the English translation: "не тот случай" ≠ "not the case"
+2770637	*	en	the English translation: не мой случай ≠ "not my cup of tea"
+2770637	*	de	the German translation: "nicht mein Fall" same mismatch
+5082608	*	*	the Russian sentence: stilted, incomplete являться
+5989094	*	*	the Russian sentence: officialese; "Он учитель"
+10492212	*	*	the Russian sentence: archaic-poetic являться
+2442521	*	*	the Russian sentence: unnatural; "Мы муж и жена"
+2339004	*	de	the German translation: abschließen = lock, not close
+12393078	*	de	the German translation: ungrammatical; "gegeben"
+11881127	*	en	the English translation: means "Am I losing my hair?"
+4596703	*	de	the German translation: plural imperative for singular Используй
+5708786	ма́ло|other	*	as an example of мало: short adjective мало́ (too small), not adverb мало
+5799338	ма́ло|other	*	as an example of мало: short adjective мало́ (too small), not adverb мало
+13927453	*	en	the English translation: means "Not so hard"
+5957673	*	en	the English translation: nonstandard; "I'm badly hurt"
+3625069	*	de	the German translation: unnatural; "schwitzt stark"
+889810	*	*	the Russian sentence: vague slang ellipsis
+3607911	*	*	the Russian sentence: unnatural; "немного поспал"
+3322322	*	de	the German translation: misleading; colloquial "this is great"
+12418457	*	*	the Russian sentence: bare fragment; "Teach." not English
+12418458	*	*	the Russian sentence: bare fragment; "Teach." not English
+13669493	*	de	the German translation: archaic German
+5082004	*	de	the German translation: wrong German word order
+7359248	*	*	the Russian sentence: clumsy pronoun drill
+7359254	*	*	the Russian sentence: clumsy pronoun drill
+7359247	*	*	the Russian sentence: clumsy pronoun drill
+12773977	*	*	the Russian sentence: awkward pronoun drill
+12774077	*	*	the Russian sentence: awkward pronoun drill
+3004544	*	en	the English translation: misses "give it back"
+3004545	*	en	the English translation: Верните это means "give it back"; "Hand it over" loses the return meaning
+4527344	*	en	the English translation: "Give tea." is not English; "Дай чай" is acceptable colloquial Russian (pass the tea)
+1506056	*	*	the Russian sentence: calque of "small world"; the Russian idiom is "Мир тесен"
+4945512	*	de	the German translation: German drops наконец (endlich), the headword
+13289438	*	*	the Russian sentence: "Отправь меня" without a destination is odd and unclear
+445654	*	*	the Russian sentence: calque "игрок в теннис"; natural is "Я теннисист" / "Я играю в теннис"
+1670721	*	de	the German translation: "losgehen" suggests setting off on foot; уезжать = abreisen/wegfahren
+2564618	*	de	the German translation: "losgehen" suggests setting off on foot; уезжать = abreisen/wegfahren
+1576473	*	en	the English translation: wrong tense; "I've got used to the heat"
+3055889	*	*	the Russian sentence: "Я это занял" is odd and ambiguous; занять (borrow) is for money
+9478265	*	en	the English translation: "Будь добр" is a politeness formula (would you please), not "Be kind"
+2079278	*	de	the German translation: "Sie ist gut" does not mean kind; "Sie ist nett/gütig"
+6947092	*	de	the German translation: "Wir kommen zurecht" means "we'll manage", not "on time" (rechtzeitig)
+4517577	*	de	the German translation: "Мама дорогая" is an exclamation of surprise, not "meine liebe Mutter"
+6887371	*	de	the German translation: "Versuch's weiter" = keep trying; снова = try again (noch einmal)
+5324096	*	en	the English translation: "Мы далеко?" means "Are we far?", not "Are we going far?"
+467280	*	en	the English translation: "Am I hungry!" reads as a question and misleads; "I'm hungry"
+5694970	*	*	the Russian sentence: fragment is ambiguous (reads as "this woman is fat") and unnatural
+5694971	*	*	the Russian sentence: "Это полное" is an unnatural fragment without a noun
+9937652	*	en	the English translation: попасть впросак = get into an awkward spot, not "a swing and a miss"
+9152344	*	en	the English translation: means "What is the right way (to say/do it)?", not "How is it correct?"
+5172550	*	en	the English translation: "я сейчас" = "I'll be right back/with you", not "I'm right here"
+7643722	*	en	the English translation: "Well met" is archaic; "Glad to see/meet you"
+11044283	*	*	the Russian sentence: "Я не большинство" is odd and unidiomatic
+8530781	*	*	the Russian sentence: awkward; natural is "Большинство не всегда право / часто ошибается"
+3455865	те|other	*	as an example of те: те here is colloquial тебе in the idiom "Вот те на!", not the pronoun те
+2258933	*	de	the German translation: "Geht die Uhr?" drops те (those), so it does not show the headword
+1788753	*	en	the English translation: "Мы знакомы?" = "Do we know each other?", not "Do we know you?"
+2607104	*	*	the Russian sentence: "Здесь счёт" is unnatural for handing over a bill; "Вот счёт"
+13374555	*	en	the English translation: "На здоровье!" = "You're welcome / Enjoy", not "Be my guest!"
+12966330	мла́дший|adjective	*	as an example of младший: младше is the comparative of молодой, not a form of младший
+4955973	мла́дший|adjective	*	as an example of младший: младше is the comparative of молодой, not a form of младший
+4955972	мла́дший|adjective	*	as an example of младший: младше is the comparative of молодой, not a form of младший
+5590283	мла́дший|adjective	*	as an example of младший: младше is the comparative of молодой, not a form of младший
+4660299	мла́дший|adjective	*	as an example of младший: младше is the comparative of молодой, not a form of младший
+12372735	мла́дший|adjective	*	as an example of младший: младше is the comparative of молодой, not a form of младший
+12476856	*	*	the Russian sentence: "Смотри кино" is an odd imperative; "Смотри фильмы/фильм"
+1775180	*	*	the Russian sentence: "Я видел кино" is unnatural; "Я видел этот фильм"
+7308978	*	de	the German translation: "Verzeihe nochmals!" is unidiomatic; "Entschuldige noch einmal!"
+7806858	*	de	the German translation: "will sich entschuldigen" means wants to; Russian is future (wird sich entschuldigen)
+1252979	*	en	the English translation: держать речь = give a speech, not just "was speaking"
+8035671	*	*	the Russian sentence: slang insult about a country; unsuitable for a general audience
+6462716	*	de	the German translation: отвёз = drove/took by vehicle; "führte" means led
+3867130	*	en	the English translation: sarcastic "Да конечно!" = "Yeah, right!"; "Give me a break!" misleads
+3774114	*	en	the English translation: назвал моё имя = said/mentioned my name; "called my name" means called out
+2608720	*	*	the Russian sentence: назвать кого кем needs the instrumental: "назвал кошку Тамой"
+3257276	*	en	the English translation: привести улики = present/cite evidence; "Get me the evidence" is принеси
+2927747	*	*	the Russian sentence: "Позови помощь" is unnatural; "Позови на помощь / кого-нибудь"
+7920096	*	*	the Russian sentence: "Ты в компании!" is unnatural Russian for "You're in!"
+570476	*	*	the Russian sentence: learner model should use instrumental: "Меня называют Бобом"
+13033151	*	en	the English translation: "Будут аварии" = "There will be accidents", not the idiom "Accidents will happen"
+6639063	*	de	the German translation: авария here is an accident/crash; "Panne" is a breakdown
+3883566	небольшо́й|adjective	*	as an example of небольшой: невелик is the short form of невеликий, not of небольшой
+4599465	*	de	the German translation: ей = her; German should be "Gib ihr"
+1451127	*	*	the Russian sentence: "Да, я буду немедленно" is unnatural; "Да, сейчас буду / сейчас приду"
+11715693	*	en	the English translation: "Это не та" = "not that one / not the right one", not "not this one"
+13081891	*	de	the German translation: "Это та машина" = "Das ist das Auto (das gemeinte)", not "das Auto dort"
+2418783	*	de	the German translation: "Paletot" is archaic; normal German is "Mantel"
+2501394	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+4163920	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+5717086	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+5957706	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+3801672	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+5362573	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+4551832	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+10645277	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+12375451	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+6395016	ра́да|noun	*	as an example of рада: shows рада, short form of the adjective рад, not the noun рада (council)
+4479350	*	en	the English translation: "I'm lying" reads as telling lies; "I'm lying down"
+5698733	*	en	the English translation: "Were they lying?" reads as telling lies; "lying down"
+4136728	*	en	the English translation: состояние = condition/state, not "situation"
+2847315	*	*	the Russian sentence: "Я в состоянии это найти?" is an odd, unnatural question
+2479479	*	de	the German translation: "Das war eine Warnung!" does not say "I warned you" (Ich habe dich gewarnt)
+599899	*	de	the German translation: "veranstaltet die Messe" changes tense and meaning (presented the exhibition)
+7015113	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+3613666	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+11740336	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+6629242	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+8181534	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+13769945	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+1703836	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+8609044	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+2418396	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+4264124	той|noun	*	as an example of той: той is a form of the pronoun тот, not the noun той (feast)
+4045331	*	*	the Russian sentence: "Секс продаёт" is an English calque; unnatural model sentence
+2606411	*	en	the English translation: проснусь = I'll wake up, not "I'll get up"
+3047180	*	*	the Russian sentence: fragment; needs "Отпусти мою шею"
+2819201	*	en	the English translation: "Это Токио" = "This is Tokyo", not "There is Tokyo"
+651166	*	de	the German translation: standard German equivalent is "Wissen ist Macht"
+9164361	*	*	the Russian sentence: macabre content, bad model sentence
+5879771	*	*	the Russian sentence: unnatural; "У Тома идёт кровь"
+7775288	*	de	the German translation: "denen" is wrong here; should be "ihnen"
+2827389	карма́н|noun	*	as an example of карман: idiom "держи карман шире" does not show the meaning pocket; misleading example
+8879708	*	*	the Russian sentence: bare exclamation "Сахар!" is meaningless in Russian
+2497749	*	*	the Russian sentence: clumsy double pronoun "ей её"
+2869028	*	*	the Russian sentence: inverted order "чаю кофе" confuses learners; "Я предпочитаю кофе чаю"
+2501628	*	de	the German translation: "Mach, dass es aufhört" = make it stop, not "stop that" (Hör auf damit!)
+3292131	*	*	the Russian sentence: "Я в мечтах?" is unidiomatic; "Я сплю? / Мне это снится?"
+8590121	*	de	the German translation: "immer noch" (still) is wrong; всегда = immer
+5622436	*	de	the German translation: "Ich kenne Esperanto" is wrong; "Ich kann/spreche Esperanto"
+2352887	*	de	the German translation: "die Scherze" makes it specific jokes; не терпит шуток = can't take a joke
+3938051	подозрева́ть|verb	*	as an example of подозревать: shows the noun подозреваемые (suspects), not the verb подозревать
+2493425	*	en	the English translation: "That's the snag" does not translate "Трудный вопрос" (a difficult question)
+7534803	*	de	the German translation: "harte Worte" = harsh words; трудные слова = schwierige Wörter
+3647008	*	*	the Russian sentence: "езжайте" is non-normative colloquial; teach "поезжайте"
+13853168	и́мени|other	*	as an example of имени: genitive of имя, not имени (named after)
+4343542	и́мени|other	*	as an example of имени: genitive of имя, not имени (named after)
+7139549	и́мени|other	*	as an example of имени: genitive of имя, not имени (named after)
+8996272	и́мени|other	*	as an example of имени: form of имя, not имени (named after)
+2232872	и́мени|other	*	as an example of имени: genitive of имя, not имени (named after)
+8393040	и́мени|other	*	as an example of имени: genitive of имя, not имени (named after)
+2232873	и́мени|other	*	as an example of имени: genitive of имя, not имени (named after)
+4458722	и́мени|other	*	as an example of имени: genitive of имя, not имени (named after)
+5649046	*	de	the German translation: "in einer Reihe sitzen" = sit in a row, not wait in a queue (Schlange)
+4990239	*	*	the Russian sentence: insult (тупой) addressed to the reader; unsuitable example
+4990240	*	*	the Russian sentence: insult (тупая) addressed to the reader; unsuitable example
+4990242	*	*	the Russian sentence: insult (тупой) addressed to the reader; unsuitable example
+6570982	*	*	the Russian sentence: unidiomatic; "не так (уж) часто"
+636148	*	*	the Russian sentence: odd, meaningless out of context
+12824924	*	en	the English translation: двери is plural; "These are doors / the doors"
+4044119	*	*	the Russian sentence: ungrammatical; "достал до дна"
+4044121	*	*	the Russian sentence: ungrammatical; "достала до дна"
+6332880	*	de	the German translation: "Ich bekomme Wasser" = I receive water; "Ich hole/besorge Wasser"
+12864360	*	*	the Russian sentence: drug reference (joint), unsuitable for a general audience
+12864363	*	*	the Russian sentence: drug reference (joint), unsuitable for a general audience
+5697444	*	*	the Russian sentence: unnatural question for "Am I ever wrong?"
+7645185	*	*	the Russian sentence: unidiomatic; "Уже больше пяти / шестой час"
+2795576	*	en	the English translation: imperfective умирала = I was dying, not "I died"
+2795576	*	de	the German translation: imperfective умирала = Ich lag im Sterben, not "Ich starb"
+3889241	*	en	the English translation: "answered the phone" is a context-only reading; Кто подошёл = who came up
+6135486	*	de	the German translation: "Komm zu Tisch" = come to the meal; "Komm an den Tisch"
+4743742	*	de	the German translation: разные = verschieden (different from each other); "anders" misleads
+2589984	*	*	the Russian sentence: заслуживать takes the genitive: "заслуживаю этого"
+6703511	*	de	the German translation: "Halte dich tapfer" = be brave; Держись крепче = hold on tighter
+4779614	*	de	the German translation: нужна = brauchen, not "wollen"
+2874281	*	en	the English translation: чемодан is a suitcase, not a briefcase
+10205842	*	en	the English translation: на мосту = on the bridge, not on the deck
+5248182	*	en	the English translation: "What a pain!" in English means annoyance, not physical pain
+3847248	*	en	the English translation: Добавь меня = add me, not count me in
+2841654	*	de	the German translation: устанет is future; "Er wird müde" is present (is getting tired)
+5256146	*	de	the German translation: устанет is future; "Sie wird müde" is present (is getting tired)
+4556906	*	*	the Russian sentence: Я был уставшим is unnatural; normal is Я устал
+7843956	*	en	the English translation: Море далеко? = Is the sea far?, not how far away
+3801598	*	*	the Russian sentence: отличался without a complement is incomplete and unclear
+5319264	*	en	the English translation: Ну и зря = too bad / your loss, not "I wish you wouldn't"
+2727107	*	de	the German translation: зря = in vain (umsonst), not "bedeutet nichts"
+8879107	*	en	the English translation: Зря смеёшься = you shouldn't laugh; calque misleads
+5539556	*	en	the English translation: Долго Том пробыл? = Did Tom stay long?, not how long
+6016088	*	de	the German translation: ложусь is present; "ging" is past
+4065343	*	*	the Russian sentence: Вокруг не бегать is unnatural
+379377	днём|other	*	as an example of днём: днём is instrumental of день here, not the adverb
+11844246	днём|other	*	as an example of днём: днём is instrumental of день here, not the adverb
+4477619	*	*	the Russian sentence: burn the body: violent, unsuitable
+4477618	*	*	the Russian sentence: burn the body: violent, unsuitable
+8262344	*	*	the Russian sentence: odd word order out of context, not a model sentence
+3294837	*	en	the English translation: Возьми другое = take a different one, not have another
+6599706	*	de	the German translation: Не жарко = not hot; "nicht warm" means cool
+8993095	*	*	the Russian sentence: urging violence, unsuitable
+3030802	*	*	the Russian sentence: urging violence, unsuitable
+4816576	*	*	the Russian sentence: hitting a woman, unsuitable
+13237162	*	*	the Russian sentence: hitting a woman, unsuitable
+10614824	*	*	the Russian sentence: calque word order; natural: Том когда-нибудь говорит обо мне?
+9162136	*	en	the English translation: a real thief, not the real thief
+9162137	*	en	the English translation: a real thief, not the real thief
+5582129	*	de	the German translation: "denen ... verschwinden" is rude; велел уйти is neutral
+3291139	*	en	the English translation: Он чистый = it's clean; "blank" misleading without context
+2196459	*	de	the German translation: ванна = Badewanne, not Bad
+426174	*	*	the Russian sentence: nonsensical sentence
+3936352	*	en	the English translation: Получай! = Take that!; "Have at you" is archaic and different
+3936354	*	en	the English translation: Получайте! = Take that!; "Have at you" is archaic and different
+2606937	*	*	the Russian sentence: Получай всё is unnatural
+3872879	*	*	the Russian sentence: insult сволочь with violence, unsuitable
+5456499	*	en	the English translation: = we'll take care of it; "We'll see about that" implies defiance
+2512471	о́бщий|adjective	*	as an example of общий: в общем is an adverbial phrase, not adjective общий; slang хана
+1671031	*	en	the English translation: Серьёзно? = Really?/Seriously?, not Is it serious?
+2530119	*	*	the Russian sentence: tautological and odd
+2298945	*	en	the English translation: обедать = have lunch, not dinner
+2847184	*	de	the German translation: Борьба = der Kampf, not imperative Kämpfe
+4323782	но́вое|noun	*	as an example of новое: predicative adjective, not the noun новое
+4323783	но́вое|noun	*	as an example of новое: adjective, not the noun новое
+4548763	но́вое|noun	*	as an example of новое: adjective, not the noun новое
+5000927	но́вое|noun	*	as an example of новое: elliptical adjective (a new one), not the noun новое
+5887125	но́вое|noun	*	as an example of новое: adjective, not the noun новое
+2367079	но́вое|noun	*	as an example of новое: adjective, not the noun новое
+4997288	но́вое|noun	*	as an example of новое: elliptical adjective (a new one), not the noun новое
+13548937	но́вое|noun	*	as an example of новое: adjective, not the noun новое
+7533736	*	de	the German translation: "Ah, sitzen!" wrong; should be Setz dich!
+2608125	*	*	the Russian sentence: посетить needs an object; incomplete
+2936085	*	*	the Russian sentence: rude, nonstandard Пшёл; not for learners to copy
+12912519	*	en	the English translation: "a large amount of rivers" is incorrect English
+3628573	*	de	the German translation: ungrammatical German; needs in den Himmel
+13065317	*	de	the German translation: Begierde (lust) misleads for желание (wish)
+9213096	*	de	the German translation: missing article; means stone material
+9213097	*	de	the German translation: missing article; means stone material
+4946932	*	*	the Russian sentence: Уверни is not a Russian word
+12724683	*	en	the English translation: Отменено = cancelled, not overruled
+2853904	*	de	the German translation: Abkürzungsweg is not idiomatic; eine Abkürzung
+11011979	*	en	the English translation: "disturbing" means unsettling; мешает = it bothers / is in the way
+13193607	*	*	the Russian sentence: insulting political label, unsuitable
+3803670	*	*	the Russian sentence: echoes Nazi slogan Arbeit macht frei
+3983245	*	*	the Russian sentence: пожениться needs a plural subject; я женился
+3357295	страда́ть|verb	*	as an example of страдать: slang idiom страдать ерундой, misleading for страдать
+4822563	*	en	the English translation: Я отдохну is future: I'll rest
+8031982	*	de	the German translation: reflexive missing: Du kannst dich ausruhen
+5854864	*	*	the Russian sentence: unnatural without a determiner
+3622230	*	*	the Russian sentence: bare vocative господин is odd in modern Russian
+7990225	*	de	the German translation: Steuerrad is unidiomatic; Du sitzt am Steuer
+3659465	тече́ние|noun	*	as an example of течение: в течение is a preposition, not течение "current"; en tense also wrong
+5570793	*	de	the German translation: "fiel auf die Nase" = failed; не повезло = Sie hatte Pech
+13369826	*	*	the Russian sentence: odd out of context; en "yellow" suggests coward
+2894313	*	de	the German translation: needs article: Die Blumen sind gelb
+1744843	*	*	the Russian sentence: unnatural; Russian says Не дай ему упасть
+5160664	шокола́д|noun	*	as an example of шоколад: idiom всё в шоколаде, misleading for шоколад
+3556606	*	de	the German translation: "ist von mir" = made/sent by me; should be gehört mir
+395089	лёгкий|adjective	*	as an example of лёгкий: frozen idiom, misleading example of лёгкий
+12316849	*	*	the Russian sentence: demeaning misanthropic statement
+3305995	*	en	the English translation: ungrammatical; What a memory!
+10220404	*	*	the Russian sentence: the phrase is образ действий; образ действия is a grammar term
+2831606	*	*	the Russian sentence: not idiomatic; собачья жизнь
+396420	свида́ние|noun	*	as an example of свидание: до свидания is a fixed goodbye, misleading for свидание "date"
+6796239	свида́ние|noun	*	as an example of свидание: до свидания is a fixed goodbye, misleading for свидание "date"
+2211721	свида́ние|noun	*	as an example of свидание: до свидания is a fixed goodbye, misleading for свидание "date"
+2501495	свида́ние|noun	*	as an example of свидание: до свидания is a fixed goodbye, misleading for свидание "date"
+2501496	свида́ние|noun	*	as an example of свидание: до свидания is a fixed goodbye, misleading for свидание "date"
+4578716	*	de	the German translation: "Habt ihr eine Ahnung?" is not Can you imagine?
+6301857	*	*	the Russian sentence: subjectless fragment, unclear; en also wrong
+4311618	*	*	the Russian sentence: Одень очки is an error; Надень
+2982807	*	*	the Russian sentence: poetic Schiller quote, archaic for learners
+3496655	*	de	the German translation: Zweck = purpose; target is Ziel
+3774920	*	en	the English translation: attitude is not поведение (behaviour)
+6775903	*	*	the Russian sentence: bare fragment, meaning unclear
+10871697	*	en	the English translation: ungrammatical; Act wisely
+3324325	*	de	the German translation: sich entledigen takes genitive
+5889513	*	en	the English translation: выход = exit, not entrance
+4237180	*	de	the German translation: over-specific train announcement; just exit on the left
+13360526	*	*	the Russian sentence: slang, broken sentence; en is a meme
+5515034	*	de	the German translation: should be Du bist Lehrerin
+2027274	*	de	the German translation: von ihr instead of von euch/Ihnen
+5969553	*	de	the German translation: should be die Wand gestrichen
+8906670	*	de	the German translation: gemalt = painted a picture; gestrichen
+10063697	*	*	the Russian sentence: odd context-free sentence; en meaningless
+5968022	*	*	the Russian sentence: standard term is точка/температура плавления льда
+3276399	*	*	the Russian sentence: ambiguous fragment; translation guesses
+4258633	*	de	the German translation: past war for present state устал
+9539058	*	en	the English translation: adds midnight; двенадцать is just twelve
+9539058	*	de	the German translation: adds Mitternacht; двенадцать is just twelve
+13286384	*	en	the English translation: literal; means the clock is ticking / time starts now
+10038234	*	*	the Russian sentence: German calque "или?" tag
+3034763	*	de	the German translation: verrichtet Einkäufe unnatural; kauft ein
+2204803	*	en	the English translation: ungrammatical "I'm arrived"
+9489684	*	de	the German translation: einsteigen = get into a vehicle; заходить = come in
+4762265	*	*	the Russian sentence: calque; natural: Главное — терпение
+3967381	*	en	the English translation: should be Write in Spanish
+10101990	*	*	the Russian sentence: unnatural passive; Меня спрятали
+8206335	*	en	the English translation: Не страшно usually = no big deal
+5927504	ма́ленькая|noun	*	as an example of маленькая: adjective маленький, not the noun маленькая
+5879729	ма́ленькая|noun	*	as an example of маленькая: adjective маленький, not the noun маленькая
+5879731	ма́ленькая|noun	*	as an example of маленькая: adjective маленький, not the noun маленькая
+10137517	ма́ленькая|noun	*	as an example of маленькая: adjective маленький, not the noun маленькая
+3487908	ма́ленькая|noun	*	as an example of маленькая: adjective маленький, not the noun маленькая
+10126984	ма́ленькая|noun	*	as an example of маленькая: adjective маленький, not the noun маленькая
+11141970	ма́ленькая|noun	*	as an example of маленькая: adjective маленький, not the noun маленькая
+4356204	*	en	the English translation: should be Drop your weapon
+2760382	*	de	the German translation: Viele der Menschen changes meaning; Viele Menschen starben
+5461702	*	*	the Russian sentence: unnatural fragment; Здесь тоже
+13403407	*	de	the German translation: outdated spelling eßbar; essbar
+5882130	*	de	the German translation: generic claim; means Das Eis ist fest/trägt
+5882131	*	de	the German translation: generic claim; means Das Eis ist dick/trägt
+4614972	победи́т|noun	*	as an example of победит: verb form of победить, not the noun победит
+2497176	победи́т|noun	*	as an example of победит: verb form of победить, not the noun победит
+3595033	победи́т|noun	*	as an example of победит: verb form of победить, not the noun победит
+8675042	победи́т|noun	*	as an example of победит: verb form of победить, not the noun победит
+4905897	победи́т|noun	*	as an example of победит: verb form of победить, not the noun победит
+12187135	победи́т|noun	*	as an example of победит: verb form of победить, not the noun победит
+14033218	победи́т|noun	*	as an example of победит: verb form of победить, not the noun победит
+9855863	победи́т|noun	*	as an example of победит: verb form of победить, not the noun победит
+3690486	победи́т|noun	*	as an example of победит: verb form of победить, not the noun победит
+4471963	*	*	the Russian sentence: missing commas; пройду for pass is a calque
+6947474	*	*	the Russian sentence: violent command, unsuitable
+2609114	*	*	the Russian sentence: self-harm theme, unsuitable
+7909762	*	en	the English translation: inexpensive is the opposite of дорого
+4890749	*	*	the Russian sentence: suicide statement, unsuitable
+6403694	*	en	the English translation: should be We'll put an end to this
+466556	*	*	the Russian sentence: suicide theme, unsuitable
+8441714	*	*	the Russian sentence: suicide theme, unsuitable
+7089542	*	*	the Russian sentence: suicide theme, unsuitable
+11876969	*	*	the Russian sentence: suicide theme, unsuitable
+13736092	*	en	the English translation: should be It's a habit
+8192635	*	*	the Russian sentence: rude dismissal, not for learners
+13094877	*	*	the Russian sentence: odd, unidiomatic saying
+5520376	*	*	the Russian sentence: calque of "the mystery deepens", not natural Russian
+8689101	*	de	the German translation: "Zahl der Tode" unidiomatic; Todesfälle
+8174764	*	de	the German translation: pre-reform spelling "Fluß"; Fluss
+5374093	*	de	the German translation: "schließe" means close, not lock (abschließen)
+8601156	*	*	the Russian sentence: archaic military formula
+2940519	*	en	the English translation: "writing table" archaic; desk
+1035051	прие́хали|other	*	as an example of приехали: verb приехать, not the interjection Приехали!
+10164704	прие́хали|other	*	as an example of приехали: verb приехать, not the interjection
+5308435	прие́хали|other	*	as an example of приехали: verb приехать, not the interjection
+3296366	прие́хали|other	*	as an example of приехали: verb приехать, not the interjection
+5308416	прие́хали|other	*	as an example of приехали: verb приехать, not the interjection
+2724157	*	*	the Russian sentence: verbless philosophical fragment, useless to a learner
+11844091	*	*	the Russian sentence: odd, meaningless statement
+13039701	*	*	the Russian sentence: odd without context
+12311599	*	*	the Russian sentence: absurd, possibly offensive
+2416766	*	*	the Russian sentence: fire alarm is "Пожар!"; "Огонь!" is the command to shoot
+4525640	*	de	the German translation: "Dummheiten!" not idiomatic as exclamation; Unsinn!
+5508191	люби́мая|noun	*	as an example of любимая: adjective любимая (favourite), not noun "beloved"
+5523130	люби́мая|noun	*	as an example of любимая: adjective любимая (favourite), not noun
+5523133	люби́мая|noun	*	as an example of любимая: adjective любимая (favourite), not noun
+2898499	*	*	the Russian sentence: odd phrase, unclear meaning
+473381	люби́мая|noun	*	as an example of любимая: adjective любимая (favourite), not noun
+8648178	люби́мая|noun	*	as an example of любимая: adjective любимая (favourite), not noun
+6019752	*	*	the Russian sentence: marked word order, misleading without context
+10566697	*	en	the English translation: "Act intelligent" wrong; act wisely
+10566696	*	en	the English translation: "Act intelligent" wrong; act wisely
+3558996	*	de	the German translation: jussive subjunctive, not a statement
+3670379	*	de	the German translation: typo "Wie" for "Wir"
+8656758	*	en	the English translation: "on the market" means for sale; at the market
+12581926	*	*	the Russian sentence: elliptical jargon, unclear
+8558674	*	de	the German translation: "zwischen euch" wrong; unter euch
+2502940	*	*	the Russian sentence: substandard "трожь"; трогай
+1480935	*	*	the Russian sentence: substandard "трожь"; трогай
+12848404	*	*	the Russian sentence: criminal slang "ствол", violent
+3277760	*	en	the English translation: "demonstrate" misses "prove"
+11508534	*	de	the German translation: "prüfst" means check, not prove (beweisen)
+3224216	*	en	the English translation: надоело is fed up, not bored
+1558529	*	de	the German translation: "langweilst" is bore, not fed up with
+5335671	*	en	the English translation: "bores" wrong; I'm sick of him
+530232	*	de	the German translation: "Damit bin ich durch" is not fed up; ich habe es satt
+8432550	*	*	the Russian sentence: nonstandard imperative "почисть"; почисти
+8432549	*	*	the Russian sentence: nonstandard imperative "почисть"; почисти
+8584307	*	*	the Russian sentence: nonstandard imperative "почисть"; почисти
+813130	*	en	the English translation: "on sale" means discounted; for sale
+5951189	*	*	the Russian sentence: bare "Я член" invites the vulgar reading
+7062124	*	*	the Russian sentence: bare "Я не член" invites the vulgar reading
+5622897	*	*	the Russian sentence: vulgar, sexual
+788486	*	*	the Russian sentence: vulgar, sexual
+13712863	*	*	the Russian sentence: factually wrong: Greenland is not a NATO member itself
+3380504	*	de	the German translation: "Das macht Sinn" is not "that explains everything"
+8110145	*	de	the German translation: ungrammatical German
+8539073	*	*	the Russian sentence: political slogan, unsuitable
+4931171	*	*	the Russian sentence: separatist political slogan, unsuitable
+11204275	*	*	the Russian sentence: odd political slogan
+11623758	*	*	the Russian sentence: political slogan, unsuitable
+2608530	*	*	the Russian sentence: "абсолютно забыл" unidiomatic; совсем/совершенно забыл
+2432751	*	de	the German translation: "Fehler haben" means flaws; Fehler machen
+12412321	*	*	the Russian sentence: bare "Подайте" ambiguous (alms); en misleading
+9136911	*	de	the German translation: "zusehen" means watch as spectator; im Auge behalten
+2911871	*	*	the Russian sentence: Штази takes feminine agreement: следила
+3013638	*	*	the Russian sentence: elliptic fragment without noun
+9974766	*	en	the English translation: means "I'm only here for a minute", not excuse me
+4235812	*	de	the German translation: German asks if they are looking; Russian asks if they picked something
+9538453	*	de	the German translation: "zu Seite" ungrammatical; zurücklegen
+11375546	*	de	the German translation: "Lektüre" is reading matter; Tom liest gern
+9156292	*	de	the German translation: "Generell" wrong; eigentlich
+2529516	*	de	the German translation: "irgendwie" distorts; eigentlich
+1383562	*	en	the English translation: "Quieter!" wrong; Quiet!
+4367122	*	de	the German translation: "Versichere dich" wrong; vergewissere dich
+2864452	*	de	the German translation: adds "playing"; Ich liebe Golf
+5476110	*	en	the English translation: "be sick" suggests vomiting; I'll get sick
+2834345	*	*	the Russian sentence: internet meme, odd example
+4184133	*	de	the German translation: "ging weg" loses "ran away"; lief weg
+2608692	*	en	the English translation: обед is lunch, not dinner
+3255139	*	en	the English translation: "fair" misleading; honest
+6764933	*	en	the English translation: "fair" misleading; honest
+6010731	*	*	the Russian sentence: execution by hanging, violent
+576527	*	en	the English translation: "attend" wrong; I'll join
+2765197	*	en	the English translation: "Take that back" means retract; take it away
+2765196	*	en	the English translation: "Take that back" means retract; take it away
+12901788	*	de	the German translation: word order: unser Wort nicht gehalten
+2285982	*	*	the Russian sentence: calque; Сделай перерыв
+885303	*	de	the German translation: "Zu Hülf!" archaic; Hilfe!
+662822	*	de	the German translation: du-form for plural/polite помогите
+3013955	се́мью|other	*	as an example of семью: семья (family), not семью "seven times"
+1678119	се́мью|other	*	as an example of семью: семья (family), not семью "seven times"
+3321846	се́мью|other	*	as an example of семью: семья (family), not семью "seven times"
+3577918	се́мью|other	*	as an example of семью: семья (family), not семью "seven times"
+12425270	се́мью|other	*	as an example of семью: семья (family), not семью "seven times"
+3694475	*	*	the Russian sentence: calque of "out of your league"
+4540725	*	en	the English translation: Ван is Wang, not Wan
+3747412	*	*	the Russian sentence: nonstandard transcription; Ван
+6177531	*	en	the English translation: "I'm easy" misleading; I don't care
+447309	*	de	the German translation: wrong meaning; Sport ist mir egal
+5693683	*	de	the German translation: wrong pronoun; Ihnen ist Geld egal
+8598266	*	en	the English translation: ungrammatical article "the UNESCO"
+2894311	*	de	the German translation: дети are children, not babies
+10621828	*	*	the Russian sentence: cartoon meme, odd
+11546762	*	en	the English translation: wrong meaning; we're not far away
+8306888	*	*	the Russian sentence: calque of rude English insult
+8311724	*	*	the Russian sentence: morbid, odd
+8999115	*	*	the Russian sentence: morbid, odd
+5394947	*	en	the English translation: "Tomato, tomato" meaningless in writing; same difference
+11573980	*	*	the Russian sentence: odd wordplay
+4863482	*	de	the German translation: unnatural and drops эту; Drück diese Taste nicht
+7004361	*	de	the German translation: wrong meaning; Urteilen ist am leichtesten
+5545904	наде́л|noun	*	as an example of надел: verb надеть, not noun надел "allotment"
+417108	наде́л|noun	*	as an example of надел: verb надеть, not noun надел "allotment"
+1785287	наде́л|noun	*	as an example of надел: verb надеть, not noun надел "allotment"
+5975703	наде́л|noun	*	as an example of надел: verb надеть, not noun надел "allotment"
+6633208	наде́л|noun	*	as an example of надел: verb надеть, not noun надел "allotment"
+7922697	наде́л|noun	*	as an example of надел: verb надеть, not noun надел "allotment"
+3522395	наде́л|noun	*	as an example of надел: verb надеть, not noun надел "allotment"
+5343248	наде́л|noun	*	as an example of надел: verb надеть, not noun надел "allotment"
+3874933	*	de	the German translation: по-вашему is plural/polite; in eurer/Ihrer Sprache
+11834661	*	*	the Russian sentence: unnatural; Сколько нам придётся ждать?
+12657521	*	*	the Russian sentence: odd sentence
+4224158	*	en	the English translation: на связи means reachable, not on the phone
+10083722	*	*	the Russian sentence: misspelling: разрежен, not разряжен
+4946827	*	de	the German translation: "ist raus" wrong; entweicht
+4946838	*	de	the German translation: спёртый is stickig, not schwül
+3341899	*	de	the German translation: missing article: die Wölfe
+415919	*	de	the German translation: means near the school, not Bezirk
+4791364	настоя́щее|noun	*	as an example of настоящее: adjective настоящий, not noun настоящее (the present)
+7492403	настоя́щее|noun	*	as an example of настоящее: adjective настоящий, not noun настоящее (the present)
+14112263	настоя́щее|noun	*	as an example of настоящее: adjective настоящий, not noun настоящее (the present)
+4073463	настоя́щее|noun	*	as an example of настоящее: adjective настоящий, not noun настоящее (the present)
+12331764	настоя́щее|noun	*	as an example of настоящее: adjective настоящий, not noun настоящее (the present)
+11140171	настоя́щее|noun	*	as an example of настоящее: adjective настоящий, not noun настоящее (the present)
+12331762	настоя́щее|noun	*	as an example of настоящее: adjective настоящий, not noun настоящее (the present)
+3839912	настоя́щее|noun	*	as an example of настоящее: adjective настоящий, not noun настоящее (the present)
+2362276	настоя́щее|noun	*	as an example of настоящее: adjective настоящий, not noun настоящее (the present)
+3388517	*	*	the Russian sentence: direct insult, unsuitable
+6997969	*	de	the German translation: "Schafe" wrong; Seid ihr dumm?
+4299323	*	en	the English translation: На старт! is "On your marks!", not "Ready!"
+5957766	*	*	the Russian sentence: legal abbreviation УДО is obscure for A1-B1 learners
+9503448	*	*	the Russian sentence: gamer slang АФК, not standard Russian
+14120509	*	en	the English translation: нужна means need, not want
+2553628	*	*	the Russian sentence: fragment without dash is ambiguous; natural: Это его собака
+5041789	*	*	the Russian sentence: odd and reads as an insult out of context
+2261807	э́та|noun	*	as an example of эта: headword is the Greek letter eta; sentence has the demonstrative эта
+10143772	*	en	the English translation: Мы на месте means we have arrived / we are here
+2608546	*	*	the Russian sentence: unnatural; Russian says Мне нужна помощь
+5456292	*	de	the German translation: едем is fahren, not gehen
+2517822	*	*	the Russian sentence: замкни is unusual for a door; natural: Запри дверь
+479680	*	en	the English translation: "What's your problem?" is rude; means "What's the matter?"
+2606941	*	*	the Russian sentence: odd standalone imperative, unnatural
+2823928	*	de	the German translation: genitive "erinnere mich ihrer" is archaic; use "an sie"
+3999407	*	*	the Russian sentence: violent threat, unsuitable for a general audience
+5738752	*	*	the Russian sentence: first-person killing, unsuitable for a general audience
+1486953	*	*	the Russian sentence: violent threat, unsuitable for a general audience
+2736765	*	en	the English translation: dated slang; Дай пять! is "High five!"
+11122315	*	de	the German translation: loses какой-то, the headword: irgendein Haus
+4587917	*	*	the Russian sentence: ungrammatical; В прошлом месяце был ноябрь?
+8680356	*	*	the Russian sentence: odd fragment; natural: Это яблоко вам / Яблоко — вам
+13935082	*	*	the Russian sentence: unnatural analytic comparative; natural: Тут безопаснее
+3982282	*	*	the Russian sentence: misspelled rude colloquial Пшла
+7763130	вода́|noun	*	as an example of вода: во́да is the "it" in tag (from водить), not вода water
+5384145	*	de	the German translation: "Sie sind in Ordnung" suggests decent people; means Es geht ihnen gut
+11238400	*	*	the Russian sentence: subjectless bureaucratic fragment
+2679009	*	*	the Russian sentence: incomplete (member of what?), invites a vulgar reading
+3045001	*	*	the Russian sentence: pleonastic officialese; natural: Это анахронизм
+3044819	*	de	the German translation: уезжать is leaving by transport: Wann fährst du ab/weg?
+10636873	*	*	the Russian sentence: unnatural construction
+3829802	те|other	*	as an example of те: in Вот те нате, те is тебе, not the pronoun те
+5873914	*	*	the Russian sentence: wrong collocation; произнести речь
+2505449	*	de	the German translation: позвал is called over, not phoned (rief an)
+12878248	*	*	the Russian sentence: commercial jargon, unnatural
+8597111	*	*	the Russian sentence: строить планы is an imperfective idiom; построил планы unnatural
+13464749	*	*	the Russian sentence: odd without context; natural: Я предпочитаю собак
+2785870	*	de	the German translation: терпеть не могу is cannot stand (ausstehen), not dulden
+4990243	*	*	the Russian sentence: insulting (тупая), unsuitable
+4990244	*	*	the Russian sentence: insulting (тупые), unsuitable
+3571160	*	de	the German translation: unidiomatic German; Renn hier nicht herum
+2249925	*	en	the English translation: ударил means hit, not slapped
+5927441	*	en	the English translation: "I'm hit!" suggests being shot; means Someone hit me!
+5580717	*	de	the German translation: loses велел (Tom told me not to)
+931833	*	en	the English translation: Вон оно что is "So that's it!", not "look at that"
+12020118	*	de	the German translation: сел за руль is setzte sich ans Steuer, not saß
+10654531	*	de	the German translation: wrong German pronoun order; So habe ich Sie mir vorgestellt
+10160278	*	de	the German translation: typo Zeil for Ziel
+3324326	*	de	the German translation: sich entledigen takes genitive: aller Bücher
+444162	*	de	the German translation: future tense misleads; Sie gehen einkaufen
+3517618	*	*	the Russian sentence: suicide theme, unsuitable for a general audience
+3517620	*	*	the Russian sentence: suicide theme, unsuitable for a general audience
+3541302	*	*	the Russian sentence: suicide theme, unsuitable for a general audience
+6706991	*	*	the Russian sentence: suicide theme, unsuitable for a general audience
+3522167	*	*	the Russian sentence: rude colloquial тупо
+12490293	*	*	the Russian sentence: nonstandard imperative; Почисти
+14113153	*	*	the Russian sentence: political slogan, unsuitable
+3505392	*	en	the English translation: Подожди минуту means Wait a minute
+6764935	*	en	the English translation: честен means honest, not fair
+6764936	*	en	the English translation: честный means honest, not fair
+2493365	*	en	the English translation: на нуле means at empty, not below empty
+3321933	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+5180830	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+3648447	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+4101787	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+4172876	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+12409201	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+5914990	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+9053442	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+9376838	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+426925	том|noun	*	as an example of том: form of тот (о том, в том), not the noun том (both teachers, round 2)
+5482320	э́та|noun	*	as an example of эта: эта here is the demonstrative pronoun, not the noun эта (Greek letter eta) (round 3)
+6764600	*	*	the Russian sentence: calque of "bring help"; Russian says позови на помощь / приведи кого-нибудь на помощь (round 3)
+5919823	том|noun	*	as an example of том: на том этаже is the pronoun тот, not the noun том "volume" (round 3)
+12642007	том|noun	*	as an example of том: о том же is the pronoun тот, not the noun том "volume" (round 3)
+3366093	том|noun	*	as an example of том: на том углу is the pronoun тот, not the noun том "volume" (round 3)
+3963238	том|noun	*	as an example of том: в том списке is the pronoun тот, not the noun том "volume" (round 3)
+3988234	том|noun	*	as an example of том: в том здании is the pronoun тот, not the noun том "volume" (round 3)
+5063146	том|noun	*	as an example of том: вопрос в том is the pronoun тот, not the noun том "volume" (round 3)
+9377025	том|noun	*	as an example of том: на том берегу is the pronoun тот, not the noun том "volume" (round 3)
+3002637	том|noun	*	as an example of том: в том же духе is the pronoun тот, not the noun том "volume" (round 3)
+9377009	том|noun	*	as an example of том: на том берегу is the pronoun тот, not the noun том "volume" (round 3)
+9377035	том|noun	*	as an example of том: name Том and the pronoun тот; the noun том "volume" does not occur (round 3)
+3999432	*	*	the Russian sentence: violent threat to kill people; unsuitable for a general audience (round 3)
+2528408	*	*	the Russian sentence: violent threat ("I'll kill you"); unsuitable for a general audience (round 3)
+4030139	*	*	the Russian sentence: about killing a person; violent content, a teacher would pick a different example (round 3)
+3665447	*	*	the Russian sentence: absurd statement ("the devil is a squirrel"); not a usable example (round 3)
+6714543	*	de	the German translation: позвал means called/summoned; "rief Mary an" means phoned her (should be "rief Mary" / "rief nach Mary") (round 3)
+8305015	*	*	the Russian sentence: violence against a woman; unsuitable for a general audience (round 3)
+8667656	*	*	the Russian sentence: violence against a woman; unsuitable for a general audience (round 3)
+13789324	*	*	the Russian sentence: long joke doggerel with bookish надлежит; too long and odd as an A1-B1 example of велеть (round 3)
+10654532	*	de	the German translation: wrong pronoun order: accusative before dative ("So habe ich Sie mir auch vorgestellt") (round 3)
+1437898	*	*	the Russian sentence: suicide topic; unsuitable for a general audience (round 3)
+1055880	*	*	the Russian sentence: suicide by poison; unsuitable for a general audience (round 3)
+12087987	*	*	the Russian sentence: suicide topic; unsuitable for a general audience (round 3)
+4683994	*	*	the Russian sentence: suicide topic; unsuitable for a general audience (round 3)
+2671513	*	en	the English translation: Будь честен! means "Be honest!", not "Be fair" (round 3)
+2959060	*	*	the Russian sentence: unnatural calque of "the real thing"; also the adjective настоящий, not the noun (round 3)
+3600471	настоя́щее|noun	*	as an example of настоящее: adjective настоящий (real name), not the noun настоящее "the present" (round 3)
+4253730	настоя́щее|noun	*	as an example of настоящее: adjective настоящий (real madness), not the noun настоящее "the present" (round 3)
+5118830	настоя́щее|noun	*	as an example of настоящее: adjective настоящий (real silver), not the noun настоящее "the present" (round 3)
+11755283	настоя́щее|noun	*	as an example of настоящее: adjective настоящий (real name), not the noun настоящее "the present" (round 3)
+2368972	настоя́щее|noun	*	as an example of настоящее: adjective настоящий (real miracle), not the noun настоящее "the present" (round 3)
+5043907	настоя́щее|noun	*	as an example of настоящее: adjective настоящий (real name), not the noun настоящее "the present" (round 3)
+8837807	настоя́щее|noun	*	as an example of настоящее: adjective настоящий (real name), not the noun настоящее "the present" (round 3)
+11957503	настоя́щее|noun	*	as an example of настоящее: adjective настоящий (real name), not the noun настоящее "the present" (round 3)
+3456280	*	*	the Russian sentence: gender error: кофе is masculine in standard Russian (настоящий кофе); also not the noun настоящее (round 3)
+4020860	*	*	the Russian sentence: bare first-person killing statement; violent, unsuitable for a general audience (round 4)
+4973208	*	*	the Russian sentence: bare murder statement; violent, unsuitable for a general audience (round 4)
+5739995	*	*	the Russian sentence: bare first-person killing statement; violent, unsuitable for a general audience (round 4)
+2945615	*	*	the Russian sentence: "Чьим сыном является" is stilted officialese for kinship; natural Russian is "Чей сын Том?" (round 4)
+4429044	*	*	the Russian sentence: threat to hit a named woman; violent, unsuitable for a general audience (round 4)
+8633647	*	*	the Russian sentence: about suicide; unsuitable for a general audience (round 4)
+7644507	*	*	the Russian sentence: suicide attempt; unsuitable for a general audience (round 4)
+8811624	*	*	the Russian sentence: first-person suicide attempts; unsuitable for a general audience (round 4)
+4259233	*	*	the Russian sentence: about a completed suicide; unsuitable for a general audience (round 4)
+8887506	*	*	the Russian sentence: suicide attempt content, unsuitable as a general-audience learner example (round 5)
+9034711	*	*	the Russian sentence: suicide content, unsuitable as a general-audience learner example (round 5)
+14121116	*	*	the Russian sentence: suicide content, unsuitable as a general-audience learner example (round 5)
+5341885	*	*	the Russian sentence: suicide attempt content, unsuitable as a general-audience learner example (round 5)
+923688	*	en	the English translation: доктор наук is the academic degree Doctor of Sciences, not a (medical) doctor (round 5)
+469032	*	*	the Russian sentence: not an established Russian saying (the real one is Повторение — мать учения); pseudo-proverb a learner may take as real (round 5)
+3257757	*	en	the English translation: "work yourself into a tizzy" is a rare, strongly marked idiom for neutral Не переживай ("Don't worry"); misleading register for A1-B1 (round 5)
+3257758	*	en	the English translation: "work yourself into a tizzy" is a rare, strongly marked idiom for neutral Не переживайте ("Don't worry"); misleading register for A1-B1 (round 5)
+4259230	*	*	the Russian sentence: about suicide; unsuitable as a learner example for a general audience (both teachers, round 6)
+8867176	*	*	the Russian sentence: about suicide; unsuitable for a general audience (also pleonastic покончить жизнь самоубийством) (both teachers, round 6)
+2879889	*	*	the Russian sentence: about suicide; unsuitable as a learner example for a general audience (both teachers, round 6)
+1437901	*	*	the Russian sentence: about suicide; unsuitable for a general audience (also pleonastic покончить жизнь самоубийством) (both teachers, round 6)
+5628724	*	*	the Russian sentence: "Что есть наука?" is bookish/archaic; natural Russian is "Что такое наука?" (both teachers, round 6)
+13052537	*	de	the German translation: German translation uses obsolete pre-1996 spelling "Iß"; current standard is "Iss Käse!" (round 7)
+13052538	*	de	the German translation: German translation uses obsolete pre-1996 spelling "Eßt"; current standard is "Esst den Käse!" (round 7)

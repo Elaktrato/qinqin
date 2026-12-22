@@ -15,7 +15,7 @@ export const SLUR_LABEL_WORDS = [
 	'diskriminierend',
 	'rassistisch'
 ] as const;
-export const VULGAR_LABEL_WORDS = ['vulgar', 'expletive', 'obscen', 'vulgär', 'obszön', 'ordinär'] as const;
+export const VULGAR_LABEL_WORDS = ['vulg', 'expletive', 'obscen', 'obszön', 'ordinär'] as const;
 export const DEROGATORY_LABEL_WORDS = [
 	'derog',
 	'pejorativ',

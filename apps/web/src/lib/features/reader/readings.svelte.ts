@@ -14,6 +14,7 @@ import { paragraphString, type Run } from './paragraphText';
 import { annotateParagraph, type Piece } from './smartReadings';
 import { wordRanges, type WordRange } from './wordRanges';
 import { hasInWordReadings } from '#lib/languages/profiles.ts';
+import { wordCountsSupported } from './wordsPanel';
 
 /** What needs the matches: generated readings, and word states or coverage. */
 export interface ReadingsWant {
@@ -36,16 +37,20 @@ export interface ReadingsInput {
 	want?: ReadingsWant;
 }
 
-const LANGUAGES = new Set(['zh', 'ja']);
+/** The languages whose generated readings go over the word (pinyin, kana). */
+const RUBY_LANGUAGES = new Set(['zh', 'ja']);
 
 /**
- * wantOf: what the language may have of what is asked: Chinese and Japanese both; a language whose reading is written
- * in the word (Russian stress, #719) its readings only (its word states are R19's); any other nothing.
+ * wantOf: what the language may have of what is asked: readings in Chinese and Japanese (over the word) and in a
+ * language whose reading is written in the word (Russian stress, #719); word states and coverage in a language whose
+ * whole words the Reader reads (the profile's `wordCounts`: zh, ja, de, ru, #728).
  */
 function wantOf(display: ReaderDisplay, want: ReadingsWant | undefined, lang: string): ReadingsWant {
 	const asked = want ?? { readings: display.readings !== 'never', words: display.highlightWords };
-	if (LANGUAGES.has(lang)) return asked;
-	return { readings: asked.readings && hasInWordReadings(lang), words: false };
+	return {
+		readings: asked.readings && (RUBY_LANGUAGES.has(lang) || hasInWordReadings(lang)),
+		words: asked.words && wordCountsSupported(lang)
+	};
 }
 
 export class ReadingsController {

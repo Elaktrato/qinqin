@@ -75,7 +75,7 @@
 шлю́ха|noun	a misogynist slur
 блядь|noun	мат
 бля́дство|noun	мат
-бля́дский|other	мат
+бля́дский|adjective	мат
 хуй|other	мат
 охуенный|adjective	мат
 охуи́тельный|adjective	мат
@@ -86,6 +86,25 @@
 еба́ло|noun	мат
 еба́льник|noun	мат
 педера́ст|noun	a slur in everyday use
+# мат word families (#799): every word whose written form (lower case, ё as е) matches takes no count, so a мат word
+# never enters a deck when the counts move; "keep:" names words that only look like one. Checked against the whole
+# ru-words and ru-words-wiktionary of the 2026-12-22 build: 197 words match, 9 of them kept.
+family:ху[йеяюи]	мат: хуй and its family (хуйня, охуеть, хуёвый, похуист)
+family:пизд	мат: пизда and its family (пиздец, спиздить, распиздяй)
+family:бляд|^бля	мат: блядь and its family (блядский, выблядок)
+family:^(?:за|на|по|у|вы|от|ото|об|обо|до|про|раз|рас|разъ|съ|подъ|изъ|объ|въ|недо|пере|при|с|не)?еб[аилнуе]	мат: ебать and its family (ёбаный, заебать, съебаться, уебан), after a prefix only
+family:^муда[кч]|^мудо|^мудил	мат: мудак, мудила, мудозвон (мудрый is not one)
+family:^манда$|^мандав	мат: манда, мандавошка (мандарин, мандат are not)
+family:^залуп	мат: залупа and its family
+keep:себе	себя's dative (с + ебе)
+keep:себестоимость	cost price
+keep:себуано	the Cebuano language
+keep:втихую	"quietly" (тих + ую)
+keep:всухую	"dry" (сух + ую)
+keep:бляшка	a plaque or badge
+keep:бляха	a badge or buckle
+keep:бляха-муха	a euphemism for мат, not мат
+keep:блямба	a blob or bump
 # Listed forms that count for no word
 list:чем	"than" and что's instrumental, not чём (the е/ё rule would move it); чем is not in ru-words
 list:черт	almost always чёрт written without ё; a form of черта́ otherwise

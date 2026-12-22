@@ -327,3 +327,277 @@ other	из-за	из-за'	round 2: stress missing in the export
 noun	феномен	феноме'н	round 4 (#717): Wiktionary gives фено́мен too; the dictionaries give феноме́н first, as the norm
 noun	родители	роди'тели	R17 deck review (#726): stress missing in the export; a first-day word of the family deck
 other	добрый вечер	до'брый ве'чер	R17 deck review (#726): stress missing in the export; a first-day phrase of the survival deck
+# ru-review-1 (2026-12-22, the first real build, run 51054792157): the D29 read of stress-filled.tsv and gaps.tsv
+# (REVIEW.md, "Round 7"), and the homographs round with Wiktionary's meanings.
+noun	силин	-	ru-review-1 words: Surname Си́лин only; filled stress from a Chinese place name
+noun	фанза	фанза'	ru-review-1 words: Export means the silk fabric фанза́; фа́нза is the Chinese house, not a variant
+noun	люсин	-	ru-review-1 words: Possessive of Люся or a surname, not a noun lemma
+adjective	колин	-	ru-review-1 words: Possessive of Ко́ля, not a dictionary lemma
+other	дабы	да'бы	ru-review-1 words: Only да́бы is standard
+other	кайса	кайса'	ru-review-1 words: Export means dried apricot кайса́ (a noun); ка́йса is the billiards game
+other	рыба-меч	ры'ба-ме'ч	ru-review-1 words: Both parts stressed; also a noun, not other
+noun	харрис	-	ru-review-1 words: Surname only
+noun	шаламов	-	ru-review-1 words: Surname only
+noun	пелевин	-	ru-review-1 words: Surname only
+adjective	зуев	-	ru-review-1 words: Surname only, not an adjective
+noun	вы'бранный	-	ru-review-1 words: Participle form of выбрать, not a separate lemma
+noun	ст	-	ru-review-1 words: Abbreviation, not a lemma
+other	мк	-	ru-review-1 words: Abbreviation or fragment, not a lemma
+other	тв	ТВ	ru-review-1 words: Abbreviation written in capitals
+other	ди	-	ru-review-1 words: Fragment, not a Russian lemma
+other	сп	-	ru-review-1 words: Ambiguous abbreviation (СП), not a lemma
+other	придти'	-	ru-review-1 words: Non-standard spelling of прийти
+other	бол	-	ru-review-1 words: Fragment, not a Russian lemma
+other	ма'лое	-	ru-review-1 words: Neuter form of малый, not a lemma
+other	аба-ва'н	-	ru-review-1 words: Not a Russian word
+other	ви'ни	-	ru-review-1 words: Misspelt name fragment (Винни), not a lemma
+other	фуррь	-	ru-review-1 words: Non-standard spelling of фурри
+verb	дере'венеть	деревене'ть	ru-review-1 homographs: standard stress деревене́ть
+verb	деревене'ть	-	ru-review-1 homographs: the export word's entry is this word (standard stress деревене́ть)
+noun	во'да	-	ru-review-1 homographs (wrong): the one who is 'it' in tag is вода́ (from водить), not во́да
+noun	у'рду	урду'	ru-review-1 homographs: language name is stressed урду́
+noun	урду'	-	ru-review-1 homographs: the export word's entry is this word (language name is stressed урду́)
+other	и'з-за	-	ru-review-1 homographs: the export word's entry is this word (preposition is proclitic, stressed и́з-за when stressed; из-за́ is wrong)
+other	ко'е-кто'	-	ru-review-1 homographs (variant): same pronoun; secondary stress on кое- only
+verb	помни'ть	-	ru-review-1 homographs (wrong): no modern or dated verb помни́ть 'to think'
+noun	замо'розок	за'морозок	ru-review-1 homographs: orthoepic norm за́морозок (за́морозки); замо́розок is nonstandard
+noun	за'морозок	-	ru-review-1 homographs: the export word's entry is this word (orthoepic norm за́морозок (за́морозки); замо́розок is nonstandard)
+noun	гидро'план	гидропла'н	ru-review-1 homographs: standard stress гидропла́н
+noun	гидропла'н	-	ru-review-1 homographs: the export word's entry is this word (standard stress гидропла́н)
+noun	ю'го-за'пад	-	ru-review-1 homographs (variant): same word; only secondary stress on юго-
+noun	се'веро-восто'к	-	ru-review-1 homographs (variant): same word; only secondary stress on северо-
+noun	се'веро-за'пад	-	ru-review-1 homographs (variant): same word; only secondary stress on северо-
+noun	слива'	сли'ва	ru-review-1 homographs: plum is сли́ва
+noun	сли'ва	-	ru-review-1 homographs: the export word's entry is this word (plum is сли́ва)
+noun	просвира'	-	ru-review-1 homographs (variant): same word; просвира́ and просви́ра both accepted, export form acceptable
+other	куда'-нибу'дь	куда'-нибудь	ru-review-1 homographs: -нибудь is unstressed; stress mark on it is wrong
+other	куда'-нибудь	-	ru-review-1 homographs: the export word's entry is this word (-нибудь is unstressed; stress mark on it is wrong)
+noun	компа'кт-ди'ск	-	ru-review-1 homographs (variant): same word; secondary stress on компакт-
+noun	о'вен	-	ru-review-1 homographs (wrong): Aries / archaic ram is Ове́н (овна́); о́вен does not exist
+other	ко'е-где'	-	ru-review-1 homographs (variant): same word; secondary stress on кое-
+other	ко'е-что'	-	ru-review-1 homographs (variant): same word; secondary stress on кое-
+other	ко'е-когда'	-	ru-review-1 homographs (variant): same word; secondary stress on кое-
+other	ко'е-како'й	-	ru-review-1 homographs (variant): same word; secondary stress on кое-
+other	ко'е-куда'	-	ru-review-1 homographs (variant): same word; secondary stress on кое-
+noun	сне'жник	снежни'к	ru-review-1 homographs: snowfield and snowberry are снежни́к (снежника́)
+noun	снежни'к	-	ru-review-1 homographs: the export word's entry is this word (snowfield and snowberry are снежни́к (снежника́))
+noun	дала'й-ла'ма	-	ru-review-1 homographs (variant): same word; secondary stress on далай-
+noun	пика'	-	ru-review-1 homographs (wrong): no established Russian medical term пика́ for pica
+noun	при'даное	прида'ное	ru-review-1 homographs: standard прида́ное
+noun	прида'ное	-	ru-review-1 homographs: the export word's entry is this word (standard прида́ное)
+noun	перекати'-по'ле	-	ru-review-1 homographs (variant): same word; secondary stress on перекати-
+verb	указыва'ть	ука'зывать	ru-review-1 homographs: standard ука́зывать
+verb	ука'зывать	-	ru-review-1 homographs: the export word's entry is this word (standard ука́зывать)
+verb	поддержива'ть	подде'рживать	ru-review-1 homographs: standard подде́рживать
+verb	подде'рживать	-	ru-review-1 homographs: the export word's entry is this word (standard подде́рживать)
+noun	премье'р-мини'стр	-	ru-review-1 homographs (variant): same word; secondary stress on премьер-
+adjective	благо'й	-	ru-review-1 homographs (wrong): 'good' is бла́гой; благо́й exists only as 'wayward'/благи́м матом
+noun	апокали'псис	апока'липсис	ru-review-1 homographs: orthoepic norm апока́липсис
+noun	апока'липсис	-	ru-review-1 homographs: the export word's entry is this word (orthoepic norm апока́липсис)
+noun	у'сы	усы'	ru-review-1 homographs: standard усы́
+noun	усы'	-	ru-review-1 homographs: the export word's entry is this word (standard усы́)
+adjective	э'моциональный	эмоциона'льный	ru-review-1 homographs: standard эмоциона́льный
+adjective	эмоциона'льный	-	ru-review-1 homographs: the export word's entry is this word (standard эмоциона́льный)
+other	по'лчаса	полчаса'	ru-review-1 homographs: dictionary norm полчаса́
+noun	полчаса'	-	ru-review-1 homographs: the export word's entry is this word (dictionary norm полчаса́)
+verb	пого'дить	-	ru-review-1 homographs (wrong): no verb пого́дить 'have bad weather'
+noun	рабо'тодатель	работода'тель	ru-review-1 homographs: standard работода́тель
+noun	работода'тель	-	ru-review-1 homographs: the export word's entry is this word (standard работода́тель)
+noun	самолёт-заправщик	самолёт-запра'вщик	ru-review-1 homographs: export lacks main stress запра́вщик
+noun	самолёт-запра'вщик	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress запра́вщик)
+other	сро'дни	сродни'	ru-review-1 homographs: standard сродни́
+other	сродни'	-	ru-review-1 homographs: the export word's entry is this word (standard сродни́)
+noun	аппле'т	-	ru-review-1 homographs (variant): same word; no fixed norm, а́пплет (after English) is in common use
+noun	по'слушник	послу'шник	ru-review-1 homographs: standard послу́шник
+noun	послу'шник	-	ru-review-1 homographs: the export word's entry is this word (standard послу́шник)
+noun	пистоле'т-пулемёт	-	ru-review-1 homographs (variant): same word; secondary stress on пистолет-
+noun	унтер-офице'р	-	ru-review-1 homographs (variant): same word; export's secondary stress on у́нтер- is fine
+noun	разде'валка	раздева'лка	ru-review-1 homographs: standard раздева́лка
+noun	раздева'лка	-	ru-review-1 homographs: the export word's entry is this word (standard раздева́лка)
+noun	высоче'ство	высо'чество	ru-review-1 homographs: standard высо́чество
+noun	высо'чество	-	ru-review-1 homographs: the export word's entry is this word (standard высо́чество)
+noun	горо'дишко	городи'шко	ru-review-1 homographs: standard городи́шко
+noun	городи'шко	-	ru-review-1 homographs: the export word's entry is this word (standard городи́шко)
+noun	поли'с	-	ru-review-1 homographs (wrong): no Russian поли́с 'police'
+noun	бо'а	боа'	ru-review-1 homographs: standard боа́
+noun	боа'	-	ru-review-1 homographs: the export word's entry is this word (standard боа́)
+adjective	микрово'лновый	микроволно'вый	ru-review-1 homographs: orthoepic norm микроволно́вый
+adjective	микроволно'вый	-	ru-review-1 homographs: the export word's entry is this word (orthoepic norm микроволно́вый)
+verb	форми'ровать	формирова'ть	ru-review-1 homographs: standard формирова́ть
+verb	формирова'ть	-	ru-review-1 homographs: the export word's entry is this word (standard формирова́ть)
+verb	почи'тать	почита'ть	ru-review-1 homographs: both 'read a while' and 'revere' are почита́ть; почи́тать does not exist
+verb	почита'ть	-	ru-review-1 homographs: the export word's entry is this word (both 'read a while' and 'revere' are почита́ть; почи́тать does not exist)
+noun	ви'це-президе'нт	-	ru-review-1 homographs (variant): same word; secondary stress on вице-
+adjective	четырёхэтажный	четырёхэта'жный	ru-review-1 homographs: export lacks main stress
+adjective	четырёхэта'жный	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+adjective	вое'нно-возду'шный	-	ru-review-1 homographs (variant): same word; secondary stress on военно-
+noun	чужа'нин	-	ru-review-1 homographs (variant): same folk word; export stress acceptable
+noun	селяни'н	-	ru-review-1 homographs (variant): same word; селя́нин is the norm
+noun	пско'вич	пскови'ч	ru-review-1 homographs: dictionary of inhabitant names: пскови́ч, пскови́чи
+noun	пскови'ч	-	ru-review-1 homographs: the export word's entry is this word (dictionary of inhabitant names: пскови́ч, пскови́чи)
+noun	генера'л-лейтена'нт	-	ru-review-1 homographs (variant): same word; secondary stress on генерал-
+noun	генера'л-полко'вник	-	ru-review-1 homographs (variant): same word; secondary stress on генерал-
+noun	а'льфа-лучи'	-	ru-review-1 homographs (variant): same word; secondary stress on альфа-
+noun	ампе'р-ча'с	-	ru-review-1 homographs (variant): same word; secondary stress on ампер-
+verb	пре'быть	пребы'ть	ru-review-1 homographs: standard пребы́ть
+verb	пребы'ть	-	ru-review-1 homographs: the export word's entry is this word (standard пребы́ть)
+noun	по'мои	помо'и	ru-review-1 homographs: standard помо́и
+noun	помо'и	-	ru-review-1 homographs: the export word's entry is this word (standard помо́и)
+noun	прени'я	пре'ния	ru-review-1 homographs: standard пре́ния
+noun	пре'ния	-	ru-review-1 homographs: the export word's entry is this word (standard пре́ния)
+noun	шкипе'р	шки'пер	ru-review-1 homographs: standard шки́пер
+noun	шки'пер	-	ru-review-1 homographs: the export word's entry is this word (standard шки́пер)
+verb	пере'даваться	передава'ться	ru-review-1 homographs: standard передава́ться
+verb	передава'ться	-	ru-review-1 homographs: the export word's entry is this word (standard передава́ться)
+adjective	нау'чно-иссле'довательский	-	ru-review-1 homographs (variant): same word; secondary stress on научно-
+noun	шо'у-би'знес	-	ru-review-1 homographs (variant): same word; secondary stress on шоу-
+noun	закуто'к	-	ru-review-1 homographs (variant): same word; norm заку́ток
+noun	но'ль-но'ль	-	ru-review-1 homographs (variant): same expression; secondary stress only
+adjective	со'товый	-	ru-review-1 homographs (wrong): со́товый is a marked error; only сото́вый is standard
+noun	со'товый	-	ru-review-1 homographs (wrong): со́товый is a marked error; only сото́вый is standard
+verb	задейство'вать	заде'йствовать	ru-review-1 homographs: standard заде́йствовать
+verb	заде'йствовать	-	ru-review-1 homographs: the export word's entry is this word (standard заде́йствовать)
+verb	осмели'ться	осме'литься	ru-review-1 homographs: standard осме́литься
+verb	осме'литься	-	ru-review-1 homographs: the export word's entry is this word (standard осме́литься)
+adjective	се'веро-за'падный	-	ru-review-1 homographs (variant): same word; secondary stress on северо-
+adjective	чёрно-белый	чёрно-бе'лый	ru-review-1 homographs: export lacks main stress
+adjective	чёрно-бе'лый	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+verb	затра'вить	затрави'ть	ru-review-1 homographs: standard затрави́ть
+verb	затрави'ть	-	ru-review-1 homographs: the export word's entry is this word (standard затрави́ть)
+adjective	ю'го-восто'чный	-	ru-review-1 homographs (variant): same word; secondary stress on юго-
+verb	потре'вожить	потрево'жить	ru-review-1 homographs: standard потрево́жить
+verb	потрево'жить	-	ru-review-1 homographs: the export word's entry is this word (standard потрево́жить)
+verb	прио'бщать	приобща'ть	ru-review-1 homographs: standard приобща́ть
+verb	приобща'ть	-	ru-review-1 homographs: the export word's entry is this word (standard приобща́ть)
+verb	взбу'доражить	взбудора'жить	ru-review-1 homographs: standard взбудора́жить
+verb	взбудора'жить	-	ru-review-1 homographs: the export word's entry is this word (standard взбудора́жить)
+verb	прогля'нуть	прогляну'ть	ru-review-1 homographs: standard прогляну́ть
+verb	прогляну'ть	-	ru-review-1 homographs: the export word's entry is this word (standard прогляну́ть)
+verb	обескуражи'ть	обескура'жить	ru-review-1 homographs: standard обескура́жить
+verb	обескура'жить	-	ru-review-1 homographs: the export word's entry is this word (standard обескура́жить)
+verb	сте'снять	стесня'ть	ru-review-1 homographs: standard стесня́ть
+verb	стесня'ть	-	ru-review-1 homographs: the export word's entry is this word (standard стесня́ть)
+verb	му'тить	-	ru-review-1 homographs (wrong): 'to mute' is мью́тить; no му́тить in this sense
+verb	нака'тить	накати'ть	ru-review-1 homographs: standard накати́ть
+verb	накати'ть	-	ru-review-1 homographs: the export word's entry is this word (standard накати́ть)
+verb	про'тыкать	проты'кать	ru-review-1 homographs: perfective 'pierce in many places' is проты́кать
+verb	проты'кать	-	ru-review-1 homographs: the export word's entry is this word (perfective 'pierce in many places' is проты́кать)
+adjective	догово'рной	договорно'й	ru-review-1 homographs: norm договорно́й; stem-stressed -ой is impossible
+adjective	договорно'й	-	ru-review-1 homographs: the export word's entry is this word (norm договорно́й; stem-stressed -ой is impossible)
+adjective	тёмно-синий	тёмно-си'ний	ru-review-1 homographs: export lacks main stress
+adjective	тёмно-си'ний	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+adjective	ю'го-за'падный	-	ru-review-1 homographs (variant): same word; secondary stress on юго-
+adjective	топливно-энергети'ческий	-	ru-review-1 homographs (variant): same word; export secondary stress on топливно- fine
+adjective	я'рко-кра'сный	-	ru-review-1 homographs (variant): same word; secondary stress on ярко-
+adjective	се'веро-восто'чный	-	ru-review-1 homographs (variant): same word; secondary stress on северо-
+other	мале'нько	-	ru-review-1 homographs (variant): same colloquial adverb; dictionaries give ма́ленько
+noun	ви'це-губерна'тор	-	ru-review-1 homographs (variant): same word; secondary stress on вице-
+adjective	акто'вый	а'ктовый	ru-review-1 homographs: standard а́ктовый (зал)
+adjective	а'ктовый	-	ru-review-1 homographs: the export word's entry is this word (standard а́ктовый (зал))
+other	тре'бовательно	требова'тельно	ru-review-1 homographs: from требова́тельный; тре́бовательно is a common error
+other	требова'тельно	-	ru-review-1 homographs: the export word's entry is this word (from требова́тельный; тре́бовательно is a common error)
+noun	ана'пест	-	ru-review-1 homographs (variant): same word; norm анапе́ст
+adjective	социа'л-демократи'ческий	-	ru-review-1 homographs (variant): same word; secondary stress on социал-
+noun	социа'л-демокра'т	-	ru-review-1 homographs (variant): same word; secondary stress on социал-
+adjective	четырёхручный	четырёхру'чный	ru-review-1 homographs: export lacks main stress
+adjective	четырёхру'чный	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+noun	ды'хало	дыха'ло	ru-review-1 homographs: standard дыха́ло
+noun	дыха'ло	-	ru-review-1 homographs: the export word's entry is this word (standard дыха́ло)
+noun	мими'крия	-	ru-review-1 homographs (variant): same word; мими́крия main, мимикри́я also recorded as acceptable
+noun	нуждаю'щийся	нужда'ющийся	ru-review-1 homographs: standard нужда́ющийся
+adjective	нужда'ющийся	-	ru-review-1 homographs: the export word's entry is this word (standard нужда́ющийся)
+adjective	неплатёжеспособный	неплатёжеспосо'бный	ru-review-1 homographs: export lacks main stress
+adjective	неплатёжеспосо'бный	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+noun	неплатёжеспособность	неплатёжеспосо'бность	ru-review-1 homographs: export lacks main stress
+noun	неплатёжеспосо'бность	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+other	ёлки-палки	ёлки-па'лки	ru-review-1 homographs: export lacks main stress
+other	ёлки-па'лки	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+noun	фразе'ология	фразеоло'гия	ru-review-1 homographs: standard фразеоло́гия
+noun	фразеоло'гия	-	ru-review-1 homographs: the export word's entry is this word (standard фразеоло́гия)
+noun	платёжеспособность	платёжеспосо'бность	ru-review-1 homographs: export lacks main stress
+noun	платёжеспосо'бность	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+noun	запасни'к	-	ru-review-1 homographs (variant): same word 'reservist'; запа́сник and colloquial запасни́к
+noun	генера'л-губерна'тор	-	ru-review-1 homographs (variant): same word; secondary stress on генерал-
+noun	радио'волна	радиоволна'	ru-review-1 homographs: standard радиоволна́
+noun	радиоволна'	-	ru-review-1 homographs: the export word's entry is this word (standard радиоволна́)
+noun	папье'-маше'	-	ru-review-1 homographs (variant): same word; secondary stress on папье-
+verb	серви'ровать	-	ru-review-1 homographs (wrong): no серви́ровать 'serve in sport' (that is подава́ть)
+noun	карава'н-сара'й	-	ru-review-1 homographs (variant): same word; secondary stress on караван-
+verb	обезлюди'ть	обезлю'дить	ru-review-1 homographs: standard обезлю́дить
+verb	обезлю'дить	-	ru-review-1 homographs: the export word's entry is this word (standard обезлю́дить)
+verb	таратори'ть	тарато'рить	ru-review-1 homographs: standard тарато́рить
+verb	тарато'рить	-	ru-review-1 homographs: the export word's entry is this word (standard тарато́рить)
+adjective	бо'льшущий	большу'щий	ru-review-1 homographs: standard большу́щий
+adjective	большу'щий	-	ru-review-1 homographs: the export word's entry is this word (standard большу́щий)
+other	трёхдневный	трёхдне'вный	ru-review-1 homographs: export lacks main stress
+adjective	трёхдне'вный	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+adjective	ло'скутный	-	ru-review-1 homographs (variant): same word; norm лоску́тный, ло́скутный colloquial (cf. ло́скут)
+adjective	ту'пиковый	-	ru-review-1 homographs (wrong): adjective of тупи́к (puffin) is тупико́вый; ту́пиковый does not exist
+other	платёжеспособный	платёжеспосо'бный	ru-review-1 homographs: export lacks main stress
+adjective	платёжеспосо'бный	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+adjective	се'нсорный	-	ru-review-1 homographs (variant): same word; norm сенсо́рный also for touch screens, се́нсорный colloquial
+verb	пы'хнуть	-	ru-review-1 homographs (variant): same verb; slang 'smoke' sense uses the same пыхну́ть
+adjective	сня'той	снято'й	ru-review-1 homographs: снято́е молоко́; adjective сня́той does not exist
+adjective	снято'й	-	ru-review-1 homographs: the export word's entry is this word (снято́е молоко́; adjective сня́той does not exist)
+adjective	наве'сной	навесно'й	ru-review-1 homographs: norm навесно́й; stem-stressed -ой is impossible
+adjective	навесно'й	-	ru-review-1 homographs: the export word's entry is this word (norm навесно́й; stem-stressed -ой is impossible)
+noun	узаконе'ние	-	ru-review-1 homographs (variant): same word; узако́нение and узаконе́ние both recorded
+verb	прока'тать	проката'ть	ru-review-1 homographs: standard проката́ть
+verb	проката'ть	-	ru-review-1 homographs: the export word's entry is this word (standard проката́ть)
+noun	коляда'	-	ru-review-1 homographs (variant): same word; norm коля́да, коляда́ dated/regional
+noun	му'рза	-	ru-review-1 homographs (variant): same word; norm мурза́, му́рза older variant
+other	да'но	дано'	ru-review-1 homographs: short participle is дано́ (не дано́)
+verb	дано'	-	ru-review-1 homographs: the export word's entry is this word (short participle is дано́ (не дано́))
+noun	гопни'чество	го'пничество	ru-review-1 homographs: from го́пник, stress го́пничество
+noun	го'пничество	-	ru-review-1 homographs: the export word's entry is this word (from го́пник, stress го́пничество)
+other	ладу'шки	ла'душки	ru-review-1 homographs: the clapping game is ла́душки (rhymes with ба́бушки)
+noun	ла'душки	-	ru-review-1 homographs: the export word's entry is this word (the clapping game is ла́душки (rhymes with ба́бушки))
+noun	коде'ин	кодеи'н	ru-review-1 homographs: standard кодеи́н
+noun	кодеи'н	-	ru-review-1 homographs: the export word's entry is this word (standard кодеи́н)
+adjective	великово'зрастный	-	ru-review-1 homographs (variant): same word; norm великовозра́стный, великово́зрастный dated
+other	невпроворо'т	-	ru-review-1 homographs: the export word's entry is this word (standard невпроворо́т)
+noun	солите'р	-	ru-review-1 homographs (wrong): tapeworm is солитёр; солите́р is the gem
+noun	пра'вда-ма'тка	-	ru-review-1 homographs (variant): same expression; secondary stress on правда-
+noun	усыпальни'ца	усыпа'льница	ru-review-1 homographs: standard усыпа́льница
+noun	усыпа'льница	-	ru-review-1 homographs: the export word's entry is this word (standard усыпа́льница)
+adjective	бле'дно-зелёный	-	ru-review-1 homographs (variant): same word; secondary stress on бледно-
+noun	на'вой	-	ru-review-1 homographs (variant): same word; norm наво́й, на́вой dialectal
+adjective	ру'сско-англи'йский	-	ru-review-1 homographs (variant): same word; secondary stress on русско-
+noun	дива'н-крова'ть	-	ru-review-1 homographs (variant): same word; secondary stress on диван-
+other	смо'лоду	-	ru-review-1 homographs (variant): same word; смо́лоду and смоло́ду both accepted
+adjective	трёхногий	трёхно'гий	ru-review-1 homographs: export lacks main stress
+adjective	трёхно'гий	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+other	трёхъярусный	трёхъя'русный	ru-review-1 homographs: export lacks main stress
+adjective	трёхъя'русный	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+other	трёхцветный	трёхцве'тный	ru-review-1 homographs: export lacks main stress
+adjective	трёхцве'тный	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+adjective	калейдоско'пический	-	ru-review-1 homographs (wrong): only калейдоскопи́ческий is attested
+noun	предсто'яние	предстоя'ние	ru-review-1 homographs: standard предстоя́ние
+noun	предстоя'ние	-	ru-review-1 homographs: the export word's entry is this word (standard предстоя́ние)
+noun	самолётостроение	самолётострое'ние	ru-review-1 homographs: export lacks main stress
+noun	самолётострое'ние	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+adjective	трёхсотый	трёхсо'тый	ru-review-1 homographs: export lacks main stress
+adjective	трёхсо'тый	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+noun	дина'мо-маши'на	-	ru-review-1 homographs (variant): same word; secondary stress on динамо-
+noun	бронзо'вка	-	ru-review-1 homographs (variant): same beetle; dictionaries give бро́нзовка, export stress acceptable
+verb	насу'лить	насули'ть	ru-review-1 homographs: standard насули́ть
+verb	насули'ть	-	ru-review-1 homographs: the export word's entry is this word (standard насули́ть)
+noun	а'мер	-	ru-review-1 homographs (variant): same slang word; usual stress аме́р
+adjective	заплесневе'лый	-	ru-review-1 homographs (variant): same word; заплесневе́лый and запле́сневелый both recorded
+noun	ви'це-адмира'л	-	ru-review-1 homographs (variant): same word; secondary stress on вице-
+noun	судьбина'	-	ru-review-1 homographs (wrong): only судьби́на exists
+adjective	тёмно-красный	тёмно-кра'сный	ru-review-1 homographs: export lacks main stress
+adjective	тёмно-кра'сный	-	ru-review-1 homographs: the export word's entry is this word (export lacks main stress)
+noun	вето'шник	ве'тошник	ru-review-1 homographs: dictionary stress ве́тошник
+noun	ве'тошник	-	ru-review-1 homographs: the export word's entry is this word (dictionary stress ве́тошник)
+noun	каю'т-компа'ния	-	ru-review-1 homographs (variant): same word; secondary stress on кают-
+verb	рыпа'ться	ры'паться	ru-review-1 homographs: standard ры́паться
+verb	ры'паться	-	ru-review-1 homographs: the export word's entry is this word (standard ры́паться)
+noun	душе'грейка	душегре'йка	ru-review-1 homographs: standard душегре́йка
+noun	душегре'йка	-	ru-review-1 homographs: the export word's entry is this word (standard душегре́йка)
+noun	адъю'нктура	-	ru-review-1 homographs (wrong): only адъюнкту́ра is attested
+adjective	полу'торагодовалый	полуторагодова'лый	ru-review-1 homographs: standard полуторагодова́лый
+adjective	полуторагодова'лый	-	ru-review-1 homographs: the export word's entry is this word (standard полуторагодова́лый)
+noun	стринги'	стри'нги	ru-review-1 homographs: standard стри́нги
+noun	стри'нги	-	ru-review-1 homographs: the export word's entry is this word (standard стри́нги)
+verb	переста'вать	-	ru-review-1 homographs (wrong): only перестава́ть exists
