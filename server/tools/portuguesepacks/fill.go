@@ -27,9 +27,11 @@ import (
 //     entry's is left out; an entry without one gender shows the line's article ("(a capital) Hauptstadt"; D13);
 //   - the meaning is the German (English) headword, with "sich" for a reflexive German sense (D19) and "to" before an
 //     English verb (D21), and a short gloss of the sense in brackets when the word, counting every entry of its
-//     spelling and part of speech, has senses the line does not name ("Zug (Eisenbahn)"; D16, D17); a line that would
-//     need one and has none usable is left out, unless it names the first sense of a word with one entry (Tisch for
-//     mesa: the bare headword reads in its main sense) or a check word names the headword as its first meaning;
+//     spelling and part of speech, has senses the line does not name ("Bank (Geldinstitut)"; D16, D17); a line that
+//     names the first sense of a German word with one entry has none (Zug for comboio, Tisch for mesa: the bare
+//     headword reads in its main sense; Starter Q1); a line that would need one and has none usable is left out,
+//     unless it names the first sense of an English word with one entry or a check word names the headword as its
+//     first meaning;
 //   - German senses marked veraltet are left out; veraltend, regional, Austrian and Swiss ones come after the others, the
 //     last two marked behind ("Paradeiser (österreichisch)"; D20); "to be checked" tables are not read (D14);
 //   - labels in front describe the Portuguese word: the table's Brazil/Portugal qualifier, Brasilien for every meaning of
@@ -494,12 +496,17 @@ func (f *filler) candidates() {
 			if !usableGloss(g, ln.head) && len(ln.senses) == 1 && len(ln.senses[0].Glosses) > 0 {
 				g = packkit.CleanText(ln.senses[0].Glosses[len(ln.senses[0].Glosses)-1])
 			}
+			mainSense := ln.first && f.heads[ln.head+"|"+ln.pos] == 1
 			switch {
+			case mainSense && f.lang == "de":
+				// The line names the first sense of the German word's only entry: the bare headword reads in that main
+				// sense (Tisch for mesa), also when the line has a gloss (Hund, not "Hund (Haustier, …)"; Starter Q1).
+				f.st.mainSense++
 			case usableGloss(g, ln.head):
 				head += " (" + g + ")"
-			case ln.first && f.heads[ln.head+"|"+ln.pos] == 1:
-				// The line names the first sense of the German (English) word's only entry: the bare headword reads in
-				// that main sense (Tisch for mesa).
+			case mainSense:
+				// The line names the first sense of the English word's only entry: the bare headword reads in that main
+				// sense.
 				f.st.mainSense++
 			case slices.ContainsFunc(f.checks, func(c fillCheck) bool { return c.word == l.word && slices.Contains(c.first, ln.head) }):
 				// The teachers named the word as the first meaning (saia: Rock, whose other entry is the music).

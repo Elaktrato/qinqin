@@ -35,7 +35,7 @@
 
 ## dewiktionary-pt-de
 
-- words with meanings: 46 (61 senses); other spellings with their line: 28; entries without a meaning: 72
+- words with meanings: 46 (62 senses); other spellings with their line: 28; entries without a meaning: 72
 - senses left out: over 300 characters 0, past 32 0
 
 ## enwiktionary-pt-en: the fill from English Wiktionary's English entries' translation tables
@@ -54,8 +54,8 @@
 - first unreadable lines of the extract: line 36 (): unexpected end of JSON input
 - translations of a word with meanings already (left out): 4; of no pt-words word: 6; of a word of another part of speech: 1; of two entries of one form and part of speech (left out): 0; through another spelling to its headword: 1
 - left out: tables still to be checked 1, obsolete senses 1, another gender 1, homographs with no gloss 1, impersonal German verbs 1
-- without a gloss: the first sense of a word with one entry 2, a check word's first meaning 1; homographs told apart by the table's English words 3; German pages moved to the homograph their German words mean 1
-- words filled: 20 with 27 meanings (labelled rude: 2); past 5 per word: 0
+- without a gloss: the first sense of a word with one entry 6, a check word's first meaning 1; homographs told apart by the table's English words 3; German pages moved to the homograph their German words mean 1
+- words filled: 20 with 28 meanings (labelled rude: 3); past 5 per word: 0
 - filled.tsv: filled 20; held: only Brazilian meanings 1; held: check word 1; dropped: rude word on a word that is not 1; dropped: Portugal line on a Brazilian word 1; dropped: another gender 1; dropped: homograph with no gloss 1; dropped: impersonal German verb 1
 
 ## Gloss overrides (gloss-overrides.tsv, #799)

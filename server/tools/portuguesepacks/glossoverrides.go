@@ -22,7 +22,8 @@ type glossOverride struct {
 // (word|part of speech[|n], as the packs write it), the gloss exactly as the build writes it, its replacement and the
 // reason, tab-separated. Lines starting with # are comments. "" reads none. A gloss "+" adds the new gloss as the
 // word's first meaning (the lines of one word in file order), "+last" as its last, also to a word with none in the
-// language; a new gloss "-" removes the gloss. A meaning moved is removed, then added where it belongs.
+// language; a new gloss "-" removes the gloss (and the word's line with its last one). A meaning moved is removed, then
+// added where it belongs.
 func readGlossOverrides(path string) ([]glossOverride, error) {
 	if path == "" {
 		return nil, nil
@@ -148,6 +149,8 @@ func applyGlossOverrides(lines []glossLine, lang string, ovs []glossOverride, wo
 		}
 		applied++
 	}
+	// A word all of whose glosses went keeps no line (reis, fill review G1059).
+	lines = slices.DeleteFunc(lines, func(l glossLine) bool { return len(l.Senses) == 0 })
 	return lines, applied, missed
 }
 

@@ -38,3 +38,17 @@ func TestGlossOverrides(t *testing.T) {
 		}
 	}
 }
+
+// A word whose every gloss a "-" line removes keeps no meaning line in that language (reis, fill review G1059): an
+// empty line would read as a word with meanings.
+func TestGlossOverridesRemoveLastGloss(t *testing.T) {
+	lines := []glossLine{{Word: "reis", Key: "reis|noun", Senses: [][]string{{"Rais"}}}, {Word: "rei", Key: "rei|noun", Senses: [][]string{{"König"}}}}
+	ovs := []glossOverride{{lang: "de", key: "reis|noun", gloss: "Rais", repl: removeGloss, line: 2}}
+	got, applied, missed := applyGlossOverrides(lines, "de", ovs, nil)
+	if applied != 1 || len(missed) != 0 {
+		t.Fatalf("applied %d, missed %q", applied, missed)
+	}
+	if len(got) != 1 || got[0].Key != "rei|noun" {
+		t.Errorf("lines: %+v, want only rei|noun", got)
+	}
+}

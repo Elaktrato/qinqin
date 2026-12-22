@@ -74,6 +74,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **More and better first meanings in the Portuguese meaning packs (#742, #736).** About 2,400 more Portuguese words
   have German meanings (*mesa* Tisch, *filha* Tochter, *pé* Fuß, *família* Familie, *metro* U-Bahn), and words whose
   main meaning was lost now show it first (*médico* doctor, *casa* house, *comer* to eat, *carro* car, *chá* tea).
+  A word's main German meaning is the plain word (*cão* Hund, not "Hund (Haustier, …)"), and core meanings no
+  dictionary table gave were added (*em* in, *muito* sehr, *perceber* verstehen).
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the

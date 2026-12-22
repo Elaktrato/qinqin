@@ -34,16 +34,16 @@ func TestFillFromTranslations(t *testing.T) {
 		want []string
 	}{
 		{"own meanings kept (P4.1)", de, "casa|noun", []string{"Haus"}},
-		{"Portugal qualifier, sense gloss", de, "comboio|noun", []string{"(Portugal) Zug (Eisenbahn)"}},
+		{"Portugal qualifier; the first sense of a one-entry word bare (Starter Q1)", de, "comboio|noun", []string{"(Portugal) Zug"}},
 		{"check word whose first meaning is not offered: held (trem: Satz, second real build)", de, "trem|noun", nil},
 		{"one sense, no gloss", de, "pequeno-almoço|noun", []string{"(Portugal) Frühstück"}},
 		{"Brazilian word", de, "celular|noun", []string{"(Brasilien) Handy"}},
 		{"another part of speech", de, "celular|adjective", nil},
 		{"line names every sense: no gloss", de, "bom|adjective", []string{"gut"}},
-		{"longest table first", de, "aceitar|verb", []string{"annehmen (entgegennehmen)", "akzeptieren"}},
+		{"longest table first; the first sense bare, not annehmen (entgegennehmen) (Starter Q1)", de, "aceitar|verb", []string{"annehmen", "akzeptieren"}},
 		{"through another spelling (D8)", de, "bebé|noun", []string{"Baby"}},
 		{"rude word: every meaning labelled, rude German first (D1)", de, "merda|noun",
-			[]string{"(vulgär) Scheiße (Kot)", "(vulgär) Scheiße (etwas sehr Schlechtes)"}},
+			[]string{"(vulgär) Scheiße", "(vulgär) Scheiße (etwas sehr Schlechtes)", "(vulgär) Kot"}},
 		{"rude German word on a word that is not: dropped (D1); a verb impersonal in every sense kept", de, "chover|verb", []string{"regnen"}},
 		{"homographs take none", de, "sede|noun", []string{"Durst"}},
 		{"article of an entry without one gender; another gender dropped (D13)", de, "capital|noun", []string{"(a capital) Hauptstadt", "(o capital) Kapital"}},
@@ -109,7 +109,7 @@ func TestFillCheckWordHeld(t *testing.T) {
 		t.Errorf("bom filled with %q", got)
 	}
 	// The table line's Brazil qualifier (trem is a check word in the committed file).
-	if got, want := de["trem|noun"], []string{"(Brasilien) Zug (Eisenbahn)"}; !slices.Equal(got, want) {
+	if got, want := de["trem|noun"], []string{"(Brasilien) Zug"}; !slices.Equal(got, want) {
 		t.Errorf("Brazil qualifier: trem|noun: %q, want %q", got, want)
 	}
 	b, _ := os.ReadFile(filepath.Join(out, "filled.tsv"))

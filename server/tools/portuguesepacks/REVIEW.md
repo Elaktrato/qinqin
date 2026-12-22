@@ -428,6 +428,54 @@ on a local build of the extracts of 2026-12-22 against develop (tests `starter_t
   drop their coarse or obsolete German words (boca, arame, notícia, ver).
 
 Result (local build): German meanings for 68.5 % of the 5,000 most frequent words (55.5 % before); every one of the
-152 Starter words has a correct first meaning in both packs. **The teacher round on these changes is still to come**
-(pt-teacher-1, pt-teacher-2, de-1, de-2 on the Starter rows and on every German meaning that changed among the 5,000
-most frequent words; then the adjudicator).
+152 Starter words has a correct first meaning in both packs.
+
+### The teacher round (2026-12-22)
+
+pt-teacher-1, pt-teacher-2, de-1 and de-2 (personas as above) read 26 prompts: the 103 Starter words whose meanings
+changed with the 109 override lines behind them and four questions (all four), the 1,439 German meanings that changed
+among the 5,000 most frequent words (9 batches, each by one Portuguese teacher and one German reviewer) and the 118
+English ones (2 batches, both Portuguese teachers). The adjudicator ruled per row: 255 APPLY, 15 REJECT, 300 FOLLOW-UP.
+
+- **Q1, rule 1 (all four agree):** a line that names the first sense of a German word with one entry now gives the bare
+  word even when the line carries a short gloss (Hund, Schwester, Ball, Musik, Zug; not "Hund (Haustier, …)"); the
+  bracket stays on other senses and on words with two entries (Bank (Geldinstitut), Rock). No articles (one style).
+  `fill.go`, tests in `fill_test.go` (comboio "Zug", aceitar "annehmen", merda, trem), seen red first; the golden
+  sample changes with them. On the real build 6,195 lines take the bare word (3,972 before); 13 Starter override lines
+  that did the same by hand (cão, irmã, ovo, batata, the numbers …) go, and four follow the new text (rabo, polaca,
+  cenoura, bebé).
+- **Q2** (avião): "(colloquial) attractive or well-endowed woman" is back, labelled and last (common in Portugal, never
+  removed). **Q3** (praia): REJECT, "Meer (ir à praia: ans Meer fahren)" stays second. **Q4** (homem): "man" before
+  "male".
+- **APPLY rows** are `gloss-overrides.tsv` lines ("fill review S…/E…/G…"): meanings out (wrong, dated, repeated or
+  misleading: Abend for tarde, Mister for senhor, Kreatur for criação, Hähnchen for galinha, Sessel for cadeira),
+  reordered (rennen before laufen for correr, Rückfahrt for volta, the spice first for pimenta, génio's temper before
+  the Roman spirit), labelled ((Brasilien) dein, (umgangssprachlich) raffen, (vulgär) kommen, (Militär) Kompanie), a
+  typo (professor), and five German Wiktionary meanings the five-meaning cap had pushed out put back (zustellen,
+  aufladen, Masse, gleichmütig). English beber undoes the earlier move: the alcohol sense is the everyday second
+  meaning (S37, E21), in German too. mão (S5) and música (S53) needed no line (already last; Q1 gives Musik).
+- **Hand-added meanings (61 lines, 48 words; single dictionary words, not Wiktionary text, `humanReviewed` false):**
+  the core German words no table gives, which both readers proposed or the adjudicator named: em in, muito sehr,
+  apenas nur, perceber verstehen, mal schlecht, lembrar and recordar sich erinnern, atrás hinten, sítio Ort, Stelle,
+  negro schwarz and Schwarzer, Schwarze (the labelled slur stays last), companhia Gesellschaft, Firma, nível Niveau,
+  código Code, mover bewegen, poupar sparen, buraco Loch, esgotar erschöpfen, ausverkauft sein; the words an APPLY drop
+  left with no German meaning get the readers' plain word (quarteirão Häuserblock, bastardo unehelich, encarar sich
+  stellen, gota Tropfen, ajustar anpassen, inferior untere(r, s), engravidar schwanger werden, boneco Puppe, liberar
+  freigeben, canto Ecke, ressaca Kater, atalho Abkürzung, isso das, só and sozinho allein, logo also, mente Geist,
+  idade Alter, gelo Eis, privar berauben, arrastar schleppen, pânico Panik, lamentar bedauern, vingar rächen, preencher
+  ausfüllen; Gicht, schwängern, Eckball, Zeitalter and jammern then stay behind them); and on the Starter card Vogel
+  (pássaro), Lied (música), Handtasche (mala), Professor (Hochschule) and Fach (Universität) (cadeira). reis keeps no
+  German meaning (a form of rei); the build now drops a word's line when overrides remove its last gloss (test
+  `TestGlossOverridesRemoveLastGloss`, red first).
+- **FOLLOW-UPs that only needed English Wiktionary's own lines moved:** banco bench, mala handbag, novo young, rede
+  network, quadro board second; seu's polite your (de você) second, its "Third-person … possessive determiner."
+  descriptions out (E8, E9), dar's grammar notes out (E6).
+- **Left (247 FOLLOW-UPs, none release-blocking):** meanings no table or Wiktionary line gives that are not single
+  core words, or need a gloss text checked first (boca's Maul label, chá Teestrauch, guitarra Portuguese guitar, tipo
+  guy, a gente we, depósito tank, and per word among the 5,000). fill-checks.tsv is unchanged (no ruling touched it).
+
+Result (local build, the extracts of 2026-12-22): every override line applies (en 137, de 519; none finds no gloss),
+every APPLY row's meanings stand in the ruled order (a check script over the build), German meanings for 68.5 % of the
+5,000 most frequent words, and every Starter word has a German meaning (35 of the 151 had none on develop;
+paragem, out of the set now, has one too). The Starter
+list's round-2 points hold: chá "tea", pássaro "bird", cinema "Kino".

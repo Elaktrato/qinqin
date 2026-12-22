@@ -336,8 +336,9 @@ the same written form and part of speech; of two homographs, the one whose Engli
 the German table's sense (*U-Bahn*: subway gives *metro* "subway", not *metro* "metre"), else none. The same English
 words move a German Wiktionary page joined to the wrong homograph (*meia* "die Socke" to *meia* "sock"). Labels in front describe the Portuguese word (the
 table's Brazil/Portugal qualifier, and vulgär, abwertend, beleidigend or diskriminierend from the word's meanings in
-the other language); brackets behind describe the German word ("Zug (Eisenbahn)", "(österreichisch)"), and a German
-word with other senses needs one, unless the line names the first sense of a word with one entry (*Tisch* for *mesa*). At most five
+the other language); brackets behind describe the German word ("Bank (Geldinstitut)", "(österreichisch)"), and a German
+word with other senses needs one, unless the line names the first sense of a word with one entry: that one is always
+the bare word (*Tisch* for *mesa*, *Zug* for *comboio*). At most five
 per word, rude ones last. The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4"); the
 check words of `fill-checks.tsv` (false friends such as *constipação*, *propina*) must get their meaning of Portugal
 first. The meaning packs' `ATTRIBUTION.md` count them as "from the German word's translations", and the build's
