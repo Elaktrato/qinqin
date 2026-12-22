@@ -38,7 +38,8 @@ export interface GenderOptions {
 	language: string;
 	genders: readonly Gender[];
 	articles: Partial<Record<Gender, string>>;
-	skipped: (written: string) => boolean;
+	/** Whether the word, or its entry of this gender, is left out. */
+	skipped: (written: string, gender: Gender) => boolean;
 }
 
 /** russianGenders: Russian's options from its drill data (or none): three genders by name. */
@@ -65,7 +66,7 @@ export function genderItems(
 		if (g === null || g.pos !== 'noun' || g.number === 'plural-only') continue;
 		const gender = g.gender;
 		if (gender !== 'm' && gender !== 'f' && gender !== 'n') continue;
-		if (!opts.genders.includes(gender) || opts.skipped(base.written)) continue;
+		if (!opts.genders.includes(gender) || opts.skipped(base.written, gender)) continue;
 		const stressed = stressOf(base);
 		out.push({
 			key: String(id),

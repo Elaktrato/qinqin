@@ -26,7 +26,11 @@ export type PtTense = (typeof VERB_TENSES)[number] & Tense;
 
 export interface PtDrillData {
 	language: string;
-	/** The words left out, by their letters (lowercased, accents kept): `all`, or per drill. */
+	/**
+ * The words left out, by their letters (lowercased, accents kept): `all`, or per drill. In the gender and plural drills
+ * an entry `word:detail` leaves out only the entries of the word with that gender (`cor:m`) or that plural (`cão:cãos`):
+ * a homograph entry with a wrong article or plural, beside the right one (entry ids differ between servers).
+ */
 	skip: { all: Set<string> } & Record<PtDrill, Set<string>>;
 	/** Each gender's definite article, singular and plural (o, os; a, as). */
 	articles: Record<PtGender, { singular: string; plural: string }>;
@@ -43,17 +47,23 @@ const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 /** ptKey: a Portuguese word's key in the lists, lowercased with its accents kept (pôr is not por). */
 export const ptKey = (s: string): string => s.normalize('NFC').toLowerCase();
 
-function wordSet(v: unknown): Set<string> | null {
-	return Array.isArray(v) && v.every(isText) ? new Set(v.map(ptKey)) : null;
+function wordSet(v: unknown, details: boolean): Set<string> | null {
+	if (!Array.isArray(v) || !v.every(isText)) return null;
+	if (v.some((w) => w.split(':').length > (details ? 2 : 1) || w.split(':').some((part) => part.trim() === '')))
+		return null;
+	return new Set(v.map(ptKey));
 }
+
+/** The drills whose skip entries may name a detail (a gender, a plural). */
+const DETAILED: ReadonlySet<PtDrill> = new Set(['genders', 'plurals']);
 
 function parseSkip(raw: unknown): PtDrillData['skip'] | null {
 	if (!isObject(raw) || !Object.keys(raw).every((k) => k === 'all' || PT_DRILLS.includes(k as PtDrill))) return null;
-	const all = wordSet(raw.all ?? []);
+	const all = wordSet(raw.all ?? [], false);
 	if (all === null) return null;
 	const out = { all } as PtDrillData['skip'];
 	for (const d of PT_DRILLS) {
-		const set = wordSet(raw[d] ?? []);
+		const set = wordSet(raw[d] ?? [], DETAILED.has(d));
 		if (set === null) return null;
 		out[d] = set;
 	}
@@ -104,10 +114,14 @@ export function parsePtDrillData(raw: unknown): PtDrillData | null {
 	return { language: raw.language, skip, articles, ...verbs };
 }
 
-/** ptSkipped: whether a Portuguese drill leaves out a word (its dictionary form, by its letters). */
-export function ptSkipped(data: Pick<PtDrillData, 'skip'>, drill: PtDrill, written: string): boolean {
+/**
+ * ptSkipped: whether a Portuguese drill leaves out a word (its dictionary form, by its letters), or the entry of the
+ * word with this `detail` (its gender in the gender drill, its plural in the plural drill).
+ */
+export function ptSkipped(data: Pick<PtDrillData, 'skip'>, drill: PtDrill, written: string, detail?: string): boolean {
 	const key = ptKey(written);
-	return data.skip.all.has(key) || data.skip[drill].has(key);
+	if (data.skip.all.has(key) || data.skip[drill].has(key)) return true;
+	return detail !== undefined && data.skip[drill].has(`${key}:${ptKey(detail)}`);
 }
 
 /** loadPtDrillData: the Portuguese grammar drills' data for a workspace language, or null for another language. */

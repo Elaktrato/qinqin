@@ -72,6 +72,14 @@ describe('pluralItems', () => {
 		expect(pluralItems([1], pao, data)).toEqual([]);
 	});
 
+	it('leaves out the entry with the plural its skip list names (cão:cãos), not the other', () => {
+		const cao = new Map([
+			[1, noun(1, 'cão', 'm', ['cães'], ['dog'])],
+			[2, noun(2, 'cão', 'm', ['cãos'], ['khan'])]
+		]);
+		expect(pluralItems([1, 2], cao, data).map((i) => i.key)).toEqual(['1']);
+	});
+
 	it('leaves out a word of its skip lists', () => {
 		const skipping = { ...data, skip: { ...data.skip, plurals: new Set(['cão']) } };
 		expect(pluralItems([1, 2], bases, skipping).map((i) => i.key)).toEqual(['2']);

@@ -83,7 +83,7 @@ export function pluralItems(
 		if (g === null || g.pos !== 'noun' || g.plural.length !== 1) continue;
 		const gender = g.gender;
 		if (gender !== 'm' && gender !== 'f') continue;
-		if (ptSkipped(data, PLURALS_DRILL, base.written)) continue;
+		if (ptSkipped(data, PLURALS_DRILL, base.written, g.plural[0])) continue;
 		const candidates = pluralCandidates(base.written);
 		if (candidates === null) continue;
 		const answer = g.plural[0].normalize('NFC');

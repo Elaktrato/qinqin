@@ -19,6 +19,7 @@ describe('verbFormItems', () => {
 	const bases = new Map([
 		[1, verb(1, 'falar', FALAR, ['to speak'])],
 		[2, verb(2, 'chover', FALAR)],
+		[7, verb(7, 'queixar', FALAR)],
 		[3, ptBase(3, 'casa', { pos: 'noun', gender: 'f', plural: ['casas'] })],
 		[4, verb(4, 'pôr-se', FALAR)],
 		[5, verb(5, 'falar', { present: { '1s': ['falo'], '3s': ['fala'] } })]
@@ -36,14 +37,14 @@ describe('verbFormItems', () => {
 		const tu = items.find((i) => i.key === '1:preterite:2s')!.data!;
 		expect(tu).toMatchObject({ written: 'falar', gloss: 'to speak', tense: 'preterite', person: '2s', answer: 'falaste' });
 		expect([...tu.choices].sort()).toEqual(['falaram', 'falaste', 'falei', 'falou', 'falámos'].sort());
-		expect(tu.frame).toEqual({ before: data.verbFrames.preterite['2s'].split('___')[0], after: '.' });
+		expect(tu.frame).toEqual({ before: 'tu ', after: '' });
 		// The imperfect's eu and ele are one form: it is offered once, as the answer.
 		const eu = items.find((i) => i.key === '1:imperfect:1s')!.data!;
 		expect([...eu.choices].sort()).toEqual(['falava', 'falavam', 'falavas', 'falávamos'].sort());
 	});
 
 	it('leaves out skipped verbs, verbs with a hyphen, entries without a table and tenses of too few forms', () => {
-		expect(verbFormItems([2, 3, 4, 5], bases, data)).toEqual([]);
+		expect(verbFormItems([2, 3, 4, 5, 7], bases, data)).toEqual([]);
 	});
 
 	it('spreads the slots: each verb starts one slot further on', () => {

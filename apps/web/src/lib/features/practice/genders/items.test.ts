@@ -58,7 +58,7 @@ describe('genderItems for Portuguese (#746)', async () => {
 		language: 'pt',
 		genders: PT_GENDERS,
 		articles: { m: pt.articles.m.singular, f: pt.articles.f.singular },
-		skipped: (w) => ptSkipped(pt, 'genders', w)
+		skipped: (w, g) => ptSkipped(pt, 'genders', w, g)
 	};
 	const bases = new Map([
 		[1, ptBase(1, 'cão', { pos: 'noun', gender: 'm', plural: ['cães'] }, { glosses: ['dog'] })],
@@ -82,6 +82,15 @@ describe('genderItems for Portuguese (#746)', async () => {
 		});
 		expect(isRight(items[1].data!, 'f')).toBe(true);
 		expect(isRight(items[1].data!, 'm')).toBe(false);
+	});
+
+	it('leaves out an entry of the word with the gender its skip list names, not the other (cor:m)', () => {
+		const cor = new Map([
+			[1, ptBase(1, 'cor', { pos: 'noun', gender: 'f', plural: ['cores'] }, { glosses: ['colour'] })],
+			[2, ptBase(2, 'cor', { pos: 'noun', gender: 'm' }, { glosses: ['(poetic) heart'] })],
+			[3, ptBase(3, 'calças', { pos: 'noun', gender: 'f' })]
+		]);
+		expect(genderItems([1, 2, 3], cor, opts).map((i) => i.key)).toEqual(['1']);
 	});
 
 	it('leaves out the words of its skip lists', () => {

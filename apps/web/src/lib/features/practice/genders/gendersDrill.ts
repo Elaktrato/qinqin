@@ -22,7 +22,7 @@ async function optionsOf(language: string): Promise<GenderOptions | null> {
 			language: 'pt',
 			genders: PT_GENDERS,
 			articles: { m: pt.articles.m.singular, f: pt.articles.f.singular },
-			skipped: (w) => ptSkipped(pt, GENDERS_DRILL, w)
+			skipped: (w, gender) => ptSkipped(pt, GENDERS_DRILL, w, gender)
 		};
 	}
 	if (language.trim().toLowerCase().split(/[-_]/)[0] === 'pt') return null;
