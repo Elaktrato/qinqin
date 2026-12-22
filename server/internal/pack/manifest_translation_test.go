@@ -23,6 +23,16 @@ func TestManifestGrammarExplanationLanguage(t *testing.T) {
 	if err := alone.Validate(); err != nil {
 		t.Errorf("grammar pack with glossLanguage hr: Validate = %v, want nil", err)
 	}
+	// A grammar pack's explanation language does not narrow seeding; a
+	// sentences pack's translations do.
+	if got := grammar.ChoiceGloss(); got != "" {
+		t.Errorf("grammar ChoiceGloss = %q, want empty", got)
+	}
+	sentences := fixtureManifest
+	sentences.Type, sentences.Format, sentences.GlossLanguage = pack.TypeSentences, "json", "de"
+	if got := sentences.ChoiceGloss(); got != "de" {
+		t.Errorf("sentences ChoiceGloss = %q, want de", got)
+	}
 	for name, mutate := range map[string]func(*pack.Manifest){
 		"not a pack id":     func(m *pack.Manifest) { m.TranslationOf = "ru grammar" },
 		"itself":            func(m *pack.Manifest) { m.TranslationOf = m.ID },

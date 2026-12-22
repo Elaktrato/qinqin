@@ -83,8 +83,22 @@ func TestBundledGrammarTranslations(t *testing.T) {
 		t.Errorf("found %d of the %d expected grammar packs", seen, len(want))
 	}
 
-	// The listing carries both.
+	// The listing carries both; with only the translation installed, a lesson
+	// of the source (a point names it) opens in the translation.
 	sqlDB := dbtest.Open(t)
+	onlyDE, _ := load("ru-grammar-de")
+	if _, err := grammar.Import(t.Context(), sqlDB, onlyDE); err != nil {
+		t.Fatal(err)
+	}
+	_, deData := load("ru-grammar-de")
+	first := deData.Lessons[0].ID
+	view, err := grammar.LessonByID(t.Context(), sqlDB, "ru-grammar", first)
+	if err != nil || view.Pack.PackID != "ru-grammar-de" || view.Lesson.ID != first {
+		t.Fatalf("LessonByID(ru-grammar, %s) with only ru-grammar-de = %s %s, %v", first, view.Pack.PackID, view.Lesson.ID, err)
+	}
+	if _, err := grammar.LessonByID(t.Context(), sqlDB, "ru-grammar", "no-such-lesson"); err != grammar.ErrNotFound {
+		t.Errorf("an unknown lesson = %v, want ErrNotFound", err)
+	}
 	for _, id := range []string{"ru-grammar", "ru-grammar-de"} {
 		pk, _ := load(id)
 		if _, err := grammar.Import(t.Context(), sqlDB, pk); err != nil {

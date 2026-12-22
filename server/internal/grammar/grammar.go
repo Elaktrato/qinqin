@@ -454,7 +454,9 @@ func ListPacks(ctx context.Context, sqlDB *sql.DB, language string) ([]PackInfo,
 
 // LessonByID returns one lesson of an installed pack with the pack's
 // credits and the neighbouring lessons; ErrNotFound when the pack or
-// lesson is unknown or was removed.
+// lesson is unknown or was removed. A pack that is not installed but has
+// an installed translation (translationOf, #766) answers with the
+// translation's lesson, so a point that names the source still opens.
 func LessonByID(ctx context.Context, sqlDB *sql.DB, packID, lessonID string) (LessonView, error) {
 	if packID == "" {
 		return LessonView{}, ErrNotFound
@@ -464,7 +466,17 @@ func LessonByID(ctx context.Context, sqlDB *sql.DB, packID, lessonID string) (Le
 		return LessonView{}, err
 	}
 	if len(packs) == 0 {
-		return LessonView{}, ErrNotFound
+		// A point names its source pack (#766): with only a translation of it installed, its lesson is served.
+		var other string
+		err := sqlDB.QueryRowContext(ctx, `SELECT pack_id FROM grammar_packs
+			WHERE translation_of = ? AND deleted_at IS NULL ORDER BY pack_id LIMIT 1`, packID).Scan(&other)
+		if errors.Is(err, sql.ErrNoRows) {
+			return LessonView{}, ErrNotFound
+		}
+		if err != nil {
+			return LessonView{}, fmt.Errorf("grammar lesson %s:%s: %w", packID, lessonID, err)
+		}
+		return LessonByID(ctx, sqlDB, other, lessonID)
 	}
 	pk := packs[0]
 	idx := -1

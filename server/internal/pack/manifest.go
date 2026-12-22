@@ -238,6 +238,18 @@ func (m Manifest) validateGlossLanguage() error {
 	return nil
 }
 
+// ChoiceGloss is the meaning language a seed choice reads
+// (seedchoice.Choice.Wants): GlossLanguage, except for a grammar pack,
+// whose explanation language does not narrow which packs a server seeds
+// (#766: a Russian server gets ru-grammar-de, as before the manifest named
+// its language).
+func (m Manifest) ChoiceGloss() string {
+	if m.Type == TypeGrammar {
+		return ""
+	}
+	return m.GlossLanguage
+}
+
 // translationOfPattern is the shape of a pack id translationOf may name.
 var translationOfPattern = regexp.MustCompile(`^[A-Za-z0-9._-]{1,128}$`)
 

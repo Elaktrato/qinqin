@@ -139,7 +139,11 @@ level: a workspace sees only one pack of the group. `GET /api/grammar` and a les
   offers it.
 - **One point per lesson** (`point`): a run of a translation's lesson is recorded under the **source's** point
   (`ru-grammar:<lessonId>`), so switching keeps the progress, the reviews, the key-word rule and a course's or
-  class's done marks. A class assignment names the source's point.
+  class's done marks. A class assignment names the source's point. On a server with a translation but not its source,
+  `GET /api/grammar/{source}/{lesson}` answers with the translation's lesson, and a class target of the source's point
+  resolves to it.
+- **Seeding** is not narrowed by a grammar pack's explanation language: a server that installs Russian gets both
+  Russian packs, whatever meaning languages it chose.
 
 ## Old progress rows (`legacy`)
 

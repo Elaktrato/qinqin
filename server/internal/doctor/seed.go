@@ -75,7 +75,7 @@ func checkSeed(ctx context.Context, env Env, r *Report) {
 			// a newer bundled version.
 			id := packs.RegistryID(m)
 			v, ok := version[m.Type+"/"+id]
-			if !ok && !choice.Wants(m.Language, m.Languages, m.GlossLanguage) {
+			if !ok && !choice.Wants(m.Language, m.Languages, m.ChoiceGloss()) {
 				continue
 			}
 			bundled++
