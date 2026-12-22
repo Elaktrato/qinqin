@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseDrillData } from '../grammarData/drillData';
+import { NO_SKIPS, parseDrillData } from '../grammarData/drillData';
 import ru from '../grammarData/ru.json';
 import { ruBase } from '../grammarData/testing/ruBase';
 import { genderItems, isRight } from './items';
@@ -30,6 +30,10 @@ describe('genderItems', () => {
 		expect(items.map((i) => i.key)).toEqual(['8', '1', '5']);
 		expect(items[1].data).toEqual({ written: 'книга', stressed: 'кни́га', gender: 'f', gloss: 'book' });
 		expect(items[2].data?.gender).toBe('n');
+	});
+
+	it('leaves nothing out without drill data', () => {
+		expect(genderItems([6, 10], bases, NO_SKIPS).map((i) => i.key)).toEqual(['6', '10']);
 	});
 
 	it('is right only for the noun’s gender', () => {

@@ -313,7 +313,7 @@ copied). The answer draws the highlights on the installed strokes packs at run t
 teachers, not yet by a person** (two Chinese and two Japanese teachers and an adjudicator; notes:
 `lookAlikes/data/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
-## Russian grammar drills (Practice, #722)
+## Practice: the Russian grammar drills (#722)
 
 `apps/web/src/lib/features/practice/grammarData/ru.json` (bundled in the web app, loaded when a drill needs it) is the
 data of the Russian grammar drills: 100 aspect pairs of the aspect-pair drill (the list of the "100 common aspect pairs"

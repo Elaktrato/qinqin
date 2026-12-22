@@ -58,6 +58,23 @@ const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !=
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isFrameCase = (v: unknown): v is FrameCase => FRAME_CASES.includes(v as FrameCase);
 
+/** No skip lists and no allow-lists: the noun drills of a language without drill data leave nothing out. */
+export const NO_SKIPS: Pick<DrillData, 'skip' | 'askOnly'> = {
+	skip: {
+		all: new Set(),
+		genders: new Set(),
+		'case-endings': new Set(),
+		cases: {
+			genitive: new Set(),
+			dative: new Set(),
+			accusative: new Set(),
+			instrumental: new Set(),
+			prepositional: new Set()
+		}
+	},
+	askOnly: {}
+};
+
 /** plain: a word's letters without stress marks, lowercased (the key of every list). */
 export const plain = (s: string): string => stripStress(s).toLowerCase();
 

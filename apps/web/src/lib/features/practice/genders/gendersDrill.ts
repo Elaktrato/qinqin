@@ -7,7 +7,7 @@ import { loadEntryBases } from '#lib/api/entryBases.ts';
 import { t } from '#lib/i18n/index.ts';
 import { drillAppliesTo } from '../applies';
 import { studiedNounIds } from '../counters/items';
-import { loadDrillData } from '../grammarData/drillData';
+import { loadDrillData, NO_SKIPS } from '../grammarData/drillData';
 import type { DrillDef, DrillItem } from '../types';
 import GenderQuestion from './GenderQuestion.svelte';
 import { GENDERS_DRILL, genderItems, type GenderItemData } from './items';
@@ -26,7 +26,7 @@ export const gendersDrill: DrillDef = {
 		const ids = studiedNounIds(history, false);
 		if (ids.length === 0) return [];
 		const data = await loadDrillData(workspace.language);
-		return genderItems(ids, await loadEntryBases(session.caches.entryBases, ids), data ?? { skip: [] });
+		return genderItems(ids, await loadEntryBases(session.caches.entryBases, ids), data ?? NO_SKIPS);
 	},
 	label: (item) => (item.data as GenderItemData | undefined)?.written ?? item.key,
 	question: GenderQuestion
