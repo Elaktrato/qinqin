@@ -22,7 +22,10 @@ type buildConfig struct {
 	glossOverrides                                   string // gloss-overrides.tsv (#799)
 	ipaOverrides                                     string // ipa-overrides.tsv (#750)
 	grammarOverrides                                 string // grammar-overrides.tsv (#860)
-	sample                                           int
+	// FrequencyWords' list pt-frequency is built from and its pin: the form index leaves out rare verbs' forms that
+	// are another word's (rarelemmas.go); optional.
+	frequencyList, frequencyPin string
+	sample                      int
 }
 
 func itoa(n int64) string { return strconv.FormatInt(n, 10) }
@@ -148,7 +151,13 @@ func build(c buildConfig, out io.Writer) error {
 	}); err != nil {
 		return err
 	}
-	formsReport, err := writeForms(filepath.Join(c.out, idForms), c.version, lines, lx.formPages, inputs)
+	prune := formsPrune{noTables: lx.obsoleteFormKeys()}
+	if c.frequencyList != "" {
+		if prune.counts, err = readFrequencyList(c.frequencyList, c.frequencyPin); err != nil {
+			return err
+		}
+	}
+	formsReport, err := writeForms(filepath.Join(c.out, idForms), c.version, lines, lx.formPages, inputs, prune)
 	if err != nil {
 		return err
 	}

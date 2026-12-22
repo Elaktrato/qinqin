@@ -83,10 +83,12 @@ func (r formRow) line() string {
 // formsStats counts what the form index holds and leaves out.
 type formsStats struct {
 	rows, lemmas, verbs, nominals, contractions int
-	skipped                                     int      // forms that are no single word (a space, a sign)
-	skippedExamples                             []string // the first few, for the report
-	unknownParts                                int      // contraction parts with no entry of a part of speech above
-	pageRows, pagesUnmatched                    int      // rows from form pages; form-of links to no word of that part of speech
+	skipped                                     int           // forms that are no single word (a space, a sign)
+	skippedExamples                             []string      // the first few, for the report
+	unknownParts                                int           // contraction parts with no entry of a part of speech above
+	pageRows, pagesUnmatched                    int           // rows from form pages; form-of links to no word of that part of speech
+	obsoleteFormRows                            int           // forms of entries that are an obsolete form of another word, left out (rarelemmas.go)
+	rareVerbRows                                []rareVerbRow // verb forms left out as another word's (rarelemmas.go)
 }
 
 func (st *formsStats) skip(form string) {
@@ -294,6 +296,11 @@ func numberGender(tags []string) []string {
 // formsFile is forms.tsv of pt-words' lines and the form pages: per entry in order, its forms in the table's order,
 // then the form pages' forms, each line once.
 func formsFile(lines []dictLine, pages []formPage, st *formsStats) []byte {
+	return prunedFormsFile(lines, pages, st, formsPrune{})
+}
+
+// prunedFormsFile is formsFile without the rows prune leaves out (rarelemmas.go).
+func prunedFormsFile(lines []dictLine, pages []formPage, st *formsStats, prune formsPrune) []byte {
 	// The parts of speech of each written word, for a contraction's parts.
 	partPOS := map[string][]string{}
 	for _, l := range lines {
@@ -304,25 +311,32 @@ func formsFile(lines []dictLine, pages []formPage, st *formsStats) []byte {
 			partPOS[l.Written] = append(partPOS[l.Written], l.POS[0])
 		}
 	}
-	var buf bytes.Buffer
+	var rows []formRow
 	seen := map[string]bool{}
-	lemmas := map[string]bool{}
 	write := func(r formRow) {
 		line := r.line()
 		if seen[line] {
 			return
 		}
 		seen[line] = true
-		lemmas[r.lemma+"\t"+r.pos] = true
-		buf.WriteString(line)
+		rows = append(rows, r)
 		st.rows++
 	}
 	for _, l := range lines {
-		// Another spelling's entry has no tables (it names its headword).
+		// Another spelling's entry has no tables (it names its headword); nor has an obsolete form of another word.
 		if l.Attrs["spelling"] != "" || len(l.POS) == 0 || !formWordOK(l.Written) {
 			continue
 		}
 		lemma, pos := l.Written, l.POS[0]
+		if prune.noTables[l.Key] && pos != "contraction" {
+			count := func(string, []string) { st.obsoleteFormRows++ }
+			if pos == "verb" {
+				verbRows(l.Attrs["conjugation"], count)
+			} else if pos == "noun" || pos == "adjective" {
+				nominalRows(pos, l.Attrs["grammar"], l.Attrs["comparison"], count)
+			}
+			continue
+		}
 		add := func(form string, tags []string) {
 			form = norm.NFC.String(strings.TrimSpace(form))
 			if !formWordOK(form) {
@@ -413,6 +427,15 @@ func formsFile(lines []dictLine, pages []formPage, st *formsStats) []byte {
 			}
 		}
 	}
+	if prune.counts != nil {
+		rows = dropRareVerbForms(rows, lines, prune.counts, st)
+	}
+	var buf bytes.Buffer
+	lemmas := map[string]bool{}
+	for _, r := range rows {
+		lemmas[r.lemma+"\t"+r.pos] = true
+		buf.WriteString(r.line())
+	}
 	st.lemmas = len(lemmas)
 	return buf.Bytes()
 }
@@ -434,9 +457,9 @@ func formsManifest(version string) packkit.Manifest {
 
 // writeForms writes pt-forms into dir from pt-words' lines, checked with the server's reader first; it returns the
 // report's lines.
-func writeForms(dir, version string, lines []dictLine, pages []formPage, inputs []string) (string, error) {
+func writeForms(dir, version string, lines []dictLine, pages []formPage, inputs []string, prune formsPrune) (string, error) {
 	var st formsStats
-	data := formsFile(lines, pages, &st)
+	data := prunedFormsFile(lines, pages, &st, prune)
 	scanned, err := lemmaforms.Scan("pt", bytes.NewReader(data), func(lemmaforms.Row) error { return nil })
 	if err != nil {
 		return "", fmt.Errorf("%s: the written forms.tsv is refused: %w", idForms, err)
@@ -470,5 +493,6 @@ func writeForms(dir, version string, lines []dictLine, pages []formPage, inputs 
 		st.pageRows, st.pagesUnmatched)
 	fmt.Fprintf(&b, "- forms that are no single word, left out: %d (%s); contraction parts with no preposition, article, pronoun, "+
 		"determiner or adverb entry: %d\n", st.skipped, strings.Join(st.skippedExamples, ", "), st.unknownParts)
+	b.WriteString(prune.report(st))
 	return b.String(), nil
 }

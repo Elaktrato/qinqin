@@ -5,6 +5,7 @@
 //	    [--enwikt-url <url>] [--dewikt-url <url>] [--overrides tools/portuguesepacks/variety-overrides.tsv] [--sample 300]
 //	    [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>]
 //	    [--gloss-overrides <tsv>] [--ipa-overrides <tsv>] [--grammar-overrides <tsv>]
+//	    [--frequency-list <pt_full.txt>] [--frequency-pin tools/ptfrequency/pin.json]
 //
 // build reads kaikki.org's extracts (wiktextract JSONL, plain or .gz) of English Wiktionary's and German Wiktionary's
 // Portuguese entries and writes into <dir>:
@@ -19,7 +20,8 @@
 //     pt-words, the senses of Portugal and of both countries first, Brazil-only ones last and labelled;
 //
 //   - pt-forms (#741): the form index (format forms-tsv) of pt-words' tables: every conjugated, plural and feminine
-//     form with its lemma and grammemes, and the parts of each contraction;
+//     form with its lemma and grammemes, and the parts of each contraction; with --frequency-list, without the forms
+//     of a rare verb that are another word's (aquela of aquelar: rarelemmas.go);
 //
 //   - REPORT.md: the counts; review-sample.tsv: the teacher review's sample.
 //
@@ -67,7 +69,7 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>] [--gloss-overrides <tsv>] [--ipa-overrides <tsv>] [--grammar-overrides <tsv>]
+  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>] [--gloss-overrides <tsv>] [--ipa-overrides <tsv>] [--grammar-overrides <tsv>] [--frequency-list <pt_full.txt>] [--frequency-pin <json>]
   go run ./tools/portuguesepacks coverage --packs <dir> [--filled <tsv>] [--top N] [--out <dir>]
   go run ./tools/portuguesepacks clitic-rules [--out <rules.json>]
   go run ./tools/portuguesepacks decks --out <decks.json> [--words <pt-words dir>]`
@@ -115,6 +117,8 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.glossOverrides, "gloss-overrides", "tools/portuguesepacks/gloss-overrides.tsv", "the teacher review's register labels and region warnings (#799)")
 	fs.StringVar(&c.ipaOverrides, "ipa-overrides", "tools/portuguesepacks/ipa-overrides.tsv", "the teacher review's IPA of Portugal where Wiktionary's is not (#750)")
 	fs.StringVar(&c.grammarOverrides, "grammar-overrides", "tools/portuguesepacks/grammar-overrides.tsv", "the teacher review's genders and plurals of Portugal where Wiktionary's are not (#860)")
+	fs.StringVar(&c.frequencyList, "frequency-list", "", "FrequencyWords' pt_full.txt, as pt-frequency reads it: pt-forms leaves out rare verbs' forms that are another word's (optional)")
+	fs.StringVar(&c.frequencyPin, "frequency-pin", "tools/ptfrequency/pin.json", "the size and SHA-256 the frequency list must have")
 	fs.IntVar(&c.sample, "sample", 300, "the lines of review-sample.tsv")
 	if err := fs.Parse(rest); err != nil {
 		return err

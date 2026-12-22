@@ -1098,8 +1098,11 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   grammemes (`docs/contracts/lemma/README.md`, "Portuguese grammemes"), the feminine and plural of each past participle
   (written by the builder from the masculine singular: *falado* gives *falada*, *falados*, *faladas*), the parts of each
   contraction (*do*: *de* + *o*, from the grammar's `parts`), and English Wiktionary's pages of an inflected form, which
-  make no entry of pt-words (*minha*: feminine singular of *meu*; *casinha*: diminutive of *casa*). CC BY-SA 4.0 like
-  its sources; the counts are in `REPORT.md` ("pt-forms"). It is a remote pack once pinned.
+  make no entry of pt-words (*minha*: feminine singular of *meu*; *casinha*: diminutive of *casa*). Left out: the
+  tables of an entry that is only an obsolete form of another word (*far*), and a verb's form that is another part of
+  speech's word when FrequencyWords' pinned list (the list pt-frequency is built from; read only for this choice) counts the
+  verb's own forms under a hundredth of that form (*aquela* of *aquelar*). CC BY-SA 4.0 like its sources; the counts
+  are in `REPORT.md` ("pt-forms"). It is a remote pack once pinned.
 - **`pt-lemma`** (`plugins/data/pt-lemma`, bundled, CC BY 4.0, "qinqin contributors") is the clitic rule table qinqin
   writes (`server/tools/portuguesepacks/clitics.go`): no third-party text. Reviewed by agents acting as native European
   Portuguese teachers (`plugins/data/pt-lemma/REVIEW.md`), not yet by a person.
