@@ -265,7 +265,7 @@ changed against the first fixed build):
   of X (before the 1990 spelling reform)"; German "alte brasilianische Schreibweise von X (vor der Rechtschreibreform
   von 1990)". Variety stays `pre1990`. 150 entries (traquéia, idéia, européia, assembléia, vôo, enjôo). The 12
   Brazilian lines dated 1943 or 1971 read "obsolete spelling of X" (D2). **The German line is new German prose and
-  awaits native-German review** (run by the orchestrator).
+  was read by two native-German reviewers in round 2**.
 - **D14** "prescribed spelling of X under the Orthographic Agreement of 1931, …" is a pointer: `pre1990`, "obsolete
   spelling of X", the spelling link (taxi, penis → pénis through pênis). 67 entries.
 - **D15** A misspelling takes no variety (Azerbeijão, estámos, pró|2; rítimo, compania). 16 entries.
@@ -279,5 +279,26 @@ caminhão|verb, niver, espetador "skewers"); D19 rules 2, 3, 4, 5, 8, 9 stand wi
 
 Follow-ups (#835): (a) a hand-meaning column in the overrides (nos, scanner, fato|noun|2 "a small herd of goats",
 dar/ter pica); (b) a sense-first override (bicha, fato, fação, manifestação); (c) the word page shows the inflection
-link before an entry that is only a variant form (acabo); (d) native-German review of D7's German line.
+link before an entry that is only a variant form (acabo); (d) native-German review of D7's German line (done in round 2, below).
 
+
+## Round 2 on the real build (2026-12-22)
+
+**pt-adjudicator** checked the new build against the previous one and the extract: D1–D7 and D14–D16 are applied as
+decided, the three extra fixes (bidé keeps "(South Brazil)", the obsolete "rare form of" pages stay entries, carácter
+"former" again) are right, and all 929 "former … 1990" lines were checked: none makes a false claim. A spot check of 32
+random changed entries found no wrong headword and no false spelling claim. **No blocking point left.**
+
+The builder's two readings were accepted: D2's "plain alternative form" meant the false date claims, so the 4,080
+unlabelled "alternative form of X" pages keep linking to X (Wiktionary's own line, no variety); "proscribed" not yet
+keeping a page its own word (74 entries, unchanged from the previous build) is a follow-up.
+
+**de-1** and **de-2** (native German) read D7's new line: "alte brasilianische Schreibweise von X (vor der
+Rechtschreibreform von 1990)" is correct and natural, and "alte" keeps the series parallel with "alte Schreibweise"
+("frühere" rejected by both). Advisory (de-2): if a screen ever drops the parenthesis, keep it on both "alte" lines.
+
+Follow-ups, added to #835: "proscribed" as a label that keeps a page its own word (Myanmar, Helsinki, mussarela,
+câimbra, Nuremberg); síndrome tagged PT from a gender note (an override); salto à vara and cavalo com arções as
+Portugal's terms (hand overrides to rule 1); spelling targets joined by a slash ("Quênia /Quénia"); carácter, which
+AO1990 Base IV 1c still admits beside caráter, so "former spelling" overstates (owner and teachers, with the open VOP
+check); estalinismo and Nova Jersey pointing to Brazilian forms.
