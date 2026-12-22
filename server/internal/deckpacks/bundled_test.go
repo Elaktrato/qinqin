@@ -43,3 +43,38 @@ func TestBundledRussianDecksImport(t *testing.T) {
 		}
 	}
 }
+
+// The committed pt-decks pack (P17, #750) imports: its eight theme decks, the
+// Portugal and Brazil deck in pairs, every deck titled in English and German.
+func TestBundledPortugueseDecksImport(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/pt-decks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	r, err := deckpacks.Import(ctx, sqlDB, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Decks != 8 {
+		t.Fatalf("%d decks, want 8", r.Decks)
+	}
+	got, err := deckpacks.Get(ctx, sqlDB, "pt-decks")
+	if err != nil || got.File == nil || got.License != "CC-BY-4.0" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	for _, d := range got.File.Decks {
+		if d.Title["en"] == "" || d.Title["de"] == "" {
+			t.Errorf("deck %s: titles %v", d.ID, d.Title)
+		}
+		for _, e := range d.Entries {
+			if e.Key == "" || e.Form == "" {
+				t.Errorf("deck %s: %+v has no key or form", d.ID, e)
+			}
+		}
+		if d.ID == "pt-br" && len(d.Entries)%2 != 0 {
+			t.Errorf("pt-br deck: %d words, want pairs", len(d.Entries))
+		}
+	}
+}

@@ -51,6 +51,7 @@ which the image downloads and checks when it is built):
 | Russian theme decks (`ru-decks`) | Eight ready-made Russian decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), chosen for qinqin from OpenRussian's words; their stress and meanings come from the installed dictionary packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | European Portuguese grammar (≈ A1–B1) (`pt-grammar`) | Grammar lessons for the Portuguese of Portugal ≈ A1 to B1 explained in English, with IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 
 UniDic's licence lets you use the accent data under the BSD 3-clause licence. NINJAL's download page also asks anyone who uses its dictionaries **for profit** to contact its Corpus Development Centre first; this is a request on their page, not a licence term. If you run a qinqin server commercially, read [UniDic's page](https://clrd.ninjal.ac.jp/unidic/) and contact them; if you only run it for yourself, a family, a class or a club, nothing more is needed.
 
@@ -405,6 +406,14 @@ go run ./tools/ptfrequency levels --words <packs>/pt-words --frequency /tmp/pt-f
 
 Check `REPORT-levels.md` (the placements refused or naming no word, the first B1 and B2 words by frequency) before
 pinning.
+
+- `pt-decks` (project, `decks`, #750; committed in `plugins/data/pt-decks`, CC BY 4.0): eight theme decks under
+  Ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and
+  Brazil, forms of address, false friends for English and for German speakers), each word a `pt-words` key. `go run
+  ./tools/portuguesepacks decks` writes its `decks.json` from the reviewed `theme-decks.json` and stops on a missing key
+  or on a Brazilian word outside the Portugal and Brazil deck's second slot; the `portuguese-packs` workflow checks every
+  key against the `pt-words` it builds. The meanings these words show were corrected in `gloss-overrides.tsv`
+  (`REVIEW.md` of the pack). Like `ru-decks`, the decks give words no level badge.
 
 The example sentences come from Tatoeba (#744), one pack per translation language, as the Russian ones:
 `pt-sentences-tatoeba-en` and `pt-sentences-tatoeba-de` (`"glossLanguage": "de"`). `server/tools/tatoeba portuguese`
