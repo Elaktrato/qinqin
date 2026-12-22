@@ -25,3 +25,4 @@
 {"word": "casa", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["feminine"], "senses": [{"glosses": ["Haus"], "sense_index": "1"}]}
 {"word": "pães", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "senses": [{"glosses": ["Nominativ Plural des Substantivs pão"], "form_of": [{"word": "pão"}]}]}
 {"word": "Brot", "lang_code": "de", "lang": "Deutsch", "pos": "noun", "senses": [{"glosses": ["Lebensmittel"]}]}
+{"word": "meia", "pos": "noun", "pos_title": "Substantiv", "lang_code": "pt", "lang": "Portugiesisch", "sounds": [{"ipa": "[…]"}], "tags": ["feminine"], "senses": [{"glosses": ["die Socke"], "sense_index": "1"}]}

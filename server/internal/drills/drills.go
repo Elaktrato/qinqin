@@ -52,6 +52,8 @@ var IDs = []string{
 	"genders",            // the gender of a Russian noun (#722)
 	"aspect-pairs",       // a Russian verb's aspect partner (#722)
 	"case-endings",       // a Russian noun's case in a short sentence (#722)
+	"plurals",            // a Portuguese noun's plural (#746)
+	"verb-forms",         // a Portuguese verb's form for a person and tense (#746)
 }
 
 var idPattern = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)

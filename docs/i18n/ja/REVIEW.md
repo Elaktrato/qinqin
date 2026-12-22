@@ -2062,3 +2062,14 @@ both:
 - `flashcards.card.slip.marks` 「アクセント記号などに注意。」.
 - 綴り kept (the catalogue's term, 6 strings). Not applied: R1's 「ポルトガル：…」 for `spelling.inPortugal` (R2 OK; 「ポルトガルでは：…」 says
   where the spelling is used, beside 「現在の綴り：…」 and 「通常の綴り：…」; kept).
+
+## Portuguese grammar drills (2026-12-22, #746)
+20 new keys (`practice.genders.askArticle`/`descriptionPt`, `practice.plurals.*`, `practice.verbForms.*`,
+`activity.source.drill.plurals.*`/`verbForms.*`, `sources.credit.ptGrammarDrills`), read by two reviewer agents (A,
+B). **Agent reviews only; no person has reviewed these strings.** Applied:
+- `practice.genders.askArticle` 「この名詞の冠詞は？」 (both; as `practice.articles.ask`).
+- `practice.genders.descriptionPt` 「学習中のポルトガル語の名詞の性を、oかaで答えます。」 (B: the Russian description's pattern).
+- `practice.verbForms.description` 「学習中のポルトガル語の動詞について、現在・完全過去・不完全過去の、eu・tu・ele・nós・elesに合う活用形を選びます。」 (both found 「動詞の現在…で」 broken; B's wording).
+- `sources.credit.ptGrammarDrills`: 人称代名詞 for 人称 (both), 欧州ポルトガル語 as `settings.audio.voiceBrazilianOnly` (A).
+- Not applied: A's 学習している for 学習中: every practice description says 学習中の; a change belongs to all of them (follow-up).
+- OK from both: 現在・完全過去・不完全過去 with the Portuguese in brackets, the titles, labels and counts.

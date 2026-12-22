@@ -20,7 +20,11 @@ type glossOverride struct {
 
 // readGlossOverrides reads gloss-overrides.tsv: a header line, then the meaning language (en or de), the word's key
 // (word|part of speech[|n], as the packs write it), the gloss exactly as the build writes it, its replacement and the
-// reason, tab-separated. Lines starting with # are comments. "" reads none.
+// reason, tab-separated. Lines starting with # are comments. "" reads none. A gloss "+" adds the new gloss as the
+// word's first meaning (the lines of one word in file order), "+last" as its last, also to a word with none in the
+// language; a new gloss "-" removes the gloss (a sense left with none goes, and the word's line with its last one). A
+// meaning moved is removed, then added where it belongs. The other lines apply in file order, each to a gloss the
+// extract wrote (#750: a replacement is final, so two lines can swap senses).
 func readGlossOverrides(path string) ([]glossOverride, error) {
 	if path == "" {
 		return nil, nil
@@ -64,6 +68,9 @@ func parseGlossOverrides(r io.Reader) ([]glossOverride, error) {
 		if f[2] == f[3] {
 			return nil, fmt.Errorf("line %d: the new gloss is the old one", n)
 		}
+		if strings.HasPrefix(f[2], "+") && (f[2] != addFirst && f[2] != addLast || f[3] == removeGloss) {
+			return nil, fmt.Errorf("line %d: the gloss %q: want + or +last, and a new gloss to add", n, f[2])
+		}
 		if len([]rune(f[3])) > 300 {
 			return nil, fmt.Errorf("line %d: the new gloss is longer than 300 characters", n)
 		}
@@ -72,24 +79,46 @@ func parseGlossOverrides(r io.Reader) ([]glossOverride, error) {
 	return out, sc.Err()
 }
 
-// applyGlossOverrides replaces, in the meaning lines of language lang, each listed gloss of the listed key. It
-// returns how many lines applied and the lines that found no gloss (the extract changed: read and update the file).
-func applyGlossOverrides(lines []glossLine, lang string, ovs []glossOverride) (applied int, missed []string) {
+// The gloss-overrides.tsv values that add and remove a meaning. A gloss removed with "-" (#750, #742) goes alone; a
+// sense left with no gloss goes, so a misleading first sense can give its place to the everyday one.
+const (
+	addFirst    = "+"
+	addLast     = "+last"
+	removeGloss = "-"
+)
+
+// applyGlossOverrides replaces, in the meaning lines of language lang, each listed gloss of the listed key, in file
+// order (a replacement is final: a later line matches only a gloss the extract wrote), removes the glosses whose new
+// gloss is "-", then adds the "+" and "+last" lines' glosses (a gloss the word has already moves). words names
+// pt-words' keys and their words: a key with no line in the language gets one. It returns the lines, how many
+// override lines applied and the lines that found no gloss or no key (the extract changed: read and update the file).
+func applyGlossOverrides(lines []glossLine, lang string, ovs []glossOverride, words map[string]string) (_ []glossLine, applied int, missed []string) {
 	byKey := map[string]int{}
 	for i, l := range lines {
 		byKey[l.Key] = i
 	}
+	miss := func(o glossOverride) {
+		missed = append(missed, fmt.Sprintf("line %d: %s %s %q", o.line, o.lang, o.key, o.gloss))
+	}
+	// replaced marks the glosses a line already rewrote, so that a swap of two senses does not undo itself.
+	type pos struct{ line, sense, gloss int }
+	replaced := map[pos]bool{}
+	removed := map[int]bool{}
 	for _, o := range ovs {
-		if o.lang != lang {
+		if o.lang != lang || o.gloss == addFirst || o.gloss == addLast {
 			continue
 		}
 		found := false
 		if i, ok := byKey[o.key]; ok {
-			for _, s := range lines[i].Senses {
+			for si, s := range lines[i].Senses {
 				for j, g := range s {
-					if g == o.gloss {
+					if g == o.gloss && !replaced[pos{i, si, j}] {
 						s[j] = o.repl
+						replaced[pos{i, si, j}] = true
 						found = true
+						if o.repl == removeGloss {
+							removed[i] = true
+						}
 					}
 				}
 			}
@@ -97,10 +126,48 @@ func applyGlossOverrides(lines []glossLine, lang string, ovs []glossOverride) (a
 		if found {
 			applied++
 		} else {
-			missed = append(missed, fmt.Sprintf("line %d: %s %s %q", o.line, o.lang, o.key, o.gloss))
+			miss(o)
 		}
 	}
-	return applied, missed
+	for i := range removed {
+		var senses [][]string
+		for _, s := range lines[i].Senses {
+			if s = slices.DeleteFunc(s, func(g string) bool { return g == removeGloss }); len(s) > 0 {
+				senses = append(senses, s)
+			}
+		}
+		lines[i].Senses = senses
+	}
+	added := map[string]int{}
+	for _, o := range ovs {
+		if o.lang != lang || o.gloss != addFirst && o.gloss != addLast {
+			continue
+		}
+		i, ok := byKey[o.key]
+		if !ok {
+			word, known := words[o.key]
+			if !known {
+				miss(o)
+				continue
+			}
+			lines = append(lines, glossLine{Word: word, Key: o.key})
+			i = len(lines) - 1
+			byKey[o.key] = i
+		}
+		l := &lines[i]
+		l.Senses = slices.DeleteFunc(l.Senses, func(s []string) bool { return slices.Contains(s, o.repl) })
+		if o.gloss == addLast {
+			l.Senses = append(l.Senses, []string{o.repl})
+		} else {
+			at := min(added[o.key], len(l.Senses))
+			l.Senses = slices.Insert(l.Senses, at, []string{o.repl})
+			added[o.key]++
+		}
+		applied++
+	}
+	// A word all of whose glosses went keeps no line (reis, fill review G1059).
+	lines = slices.DeleteFunc(lines, func(l glossLine) bool { return len(l.Senses) == 0 })
+	return lines, applied, missed
 }
 
 // glossOverridesReport is the REPORT.md section of the gloss overrides.

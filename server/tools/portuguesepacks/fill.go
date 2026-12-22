@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"qinqin/tools/internal/packkit"
@@ -21,12 +22,16 @@ import (
 //
 //   - only a word with no meaning in the pair is filled (P4.1);
 //   - a table line joins only the one full entry of its written form and part of speech, whole and in the same case;
-//     another spelling's entry leads to its headword; two entries (sede) take none; a line whose gender is not the
+//     another spelling's entry leads to its headword; of two entries, the one whose English meanings name an English
+//     word of the German table's sense (U-Bahn: subway, so metro|noun|2), else none; a line whose gender is not the
 //     entry's is left out; an entry without one gender shows the line's article ("(a capital) Hauptstadt"; D13);
 //   - the meaning is the German (English) headword, with "sich" for a reflexive German sense (D19) and "to" before an
 //     English verb (D21), and a short gloss of the sense in brackets when the word, counting every entry of its
-//     spelling and part of speech, has senses the line does not name ("Zug (Eisenbahn)"; D16, D17); a line that would
-//     need one and has none usable is left out;
+//     spelling and part of speech, has senses the line does not name ("Bank (Geldinstitut)"; D16, D17); a line that
+//     names the first sense of a German word with one entry has none (Zug for comboio, Tisch for mesa: the bare
+//     headword reads in its main sense; Starter Q1); a line that would need one and has none usable is left out,
+//     unless it names the first sense of an English word with one entry or a check word names the headword as its
+//     first meaning;
 //   - German senses marked veraltet are left out; veraltend, regional, Austrian and Swiss ones come after the others, the
 //     last two marked behind ("Paradeiser (österreichisch)"; D20); "to be checked" tables are not read (D14);
 //   - labels in front describe the Portuguese word: the table's Brazil/Portugal qualifier, Brasilien for every meaning of
@@ -158,6 +163,8 @@ type tLine struct {
 	order           int      // the entry's line in the extract
 	direct          []string // the other Portuguese words of its sense
 	impersonal      bool     // every sense of the entry is impersonal (regnen): its headword is the right meaning
+	first           bool     // the line names, by its sense index, the entry's first sense
+	english         []string // the English words of its sense (German Wiktionary's tables): they tell homographs apart
 }
 
 // fillCand is one meaning offered to one Portuguese entry.
@@ -171,6 +178,7 @@ type fillCand struct {
 	weight      int
 	place       int
 	order       int
+	sense       string // the German (English) entry's senses the line names: its sense indexes, else its table's gloss
 	viaSpelling bool
 }
 
@@ -180,6 +188,7 @@ type fillStats struct {
 	badLines                                                      []string // the first unreadable lines (kaikki.go)
 	filled, hasMeaning, unknown, otherPos, ambiguous, viaSpelling int
 	checkTable, obsolete, noGloss, gender, impersonal             int
+	mainSense, checkSense, byEnglish, rejoined                    int
 	words, senses, cut, rude                                      int
 }
 
@@ -191,6 +200,11 @@ type filler struct {
 	words  map[string]bool
 	empty  map[*lemma]bool
 	counts map[string]int // the senses of every word|pos of the edition, over its entries (D16)
+	heads  map[string]int // the entries with senses of every word|pos of the edition
+	// bridge is, for a Portuguese word and the German headword whose table names it, the English words of that sense
+	// (German Wiktionary's tables only): what tells the Portuguese homographs apart (meia: Socke, sock).
+	bridge map[string][]string
+	lx     *lexicon
 	lines  []tLine
 	cands  map[*lemma][]fillCand
 	order  []*lemma
@@ -204,7 +218,8 @@ type filler struct {
 
 func newFiller(lx *lexicon, lang string, checks []fillCheck) *filler {
 	f := &filler{lang: lang, full: map[string][]*lemma{}, spell: map[string][]*lemma{}, words: map[string]bool{},
-		empty: map[*lemma]bool{}, counts: map[string]int{}, cands: map[*lemma][]fillCand{}, other: map[*lemma][]sense{}}
+		empty: map[*lemma]bool{}, counts: map[string]int{}, heads: map[string]int{}, bridge: map[string][]string{},
+		cands: map[*lemma][]fillCand{}, other: map[*lemma][]sense{}, lx: lx}
 	for _, c := range checks {
 		if c.lang == lang {
 			f.checks = append(f.checks, c)
@@ -262,6 +277,9 @@ func (f *filler) line(b []byte, n int) error {
 		}
 	}
 	f.counts[head+"|"+pos] += len(senses)
+	if len(senses) > 0 {
+		f.heads[head+"|"+pos]++
+	}
 	var pt []tTranslation
 	for _, t := range e.Translations {
 		if cmp.Or(t.LangCode, t.Code) == "pt" {
@@ -292,6 +310,7 @@ func (f *filler) line(b []byte, n int) error {
 					l.senses = append(l.senses, s)
 				}
 			}
+			l.first = len(senses) > 0 && slices.Contains(idx, senses[0].SenseIndex)
 		}
 		// The weight: the translations of the line's sense (D22); its place among the Portuguese lines of that sense.
 		same := func(u tTranslation) bool {
@@ -303,6 +322,21 @@ func (f *filler) line(b []byte, n int) error {
 		for _, u := range e.Translations {
 			if same(u) {
 				l.weight++
+			}
+		}
+		if f.lang == "de" {
+			for _, u := range e.Translations {
+				if u.LangCode == "en" && same(u) {
+					if w := packkit.CleanText(u.Word); w != "" && !slices.Contains(l.english, w) {
+						l.english = append(l.english, w)
+					}
+				}
+			}
+			k := word + "\x00" + head
+			for _, w := range l.english {
+				if !slices.Contains(f.bridge[k], w) {
+					f.bridge[k] = append(f.bridge[k], w)
+				}
 			}
 		}
 		for j, u := range pt {
@@ -321,13 +355,18 @@ func (f *filler) line(b []byte, n int) error {
 
 // target is the entry a Portuguese table line means, and whether it came through another spelling; nil when there is
 // none (counted, and two entries of one form listed).
-func (f *filler) target(word, pos string) (*lemma, bool) {
+func (f *filler) target(ln tLine) (*lemma, bool) {
+	word, pos := ln.word, ln.pos
 	k := word + "|" + pos
 	switch c := f.full[k]; len(c) {
 	case 1:
 		return c[0], false
 	case 0:
 	default:
+		if l := byEnglish(c, ln.english); l != nil {
+			f.st.byEnglish++
+			return l, false
+		}
 		f.st.ambiguous++
 		var others []string
 		for _, h := range c {
@@ -378,8 +417,13 @@ func lineGender(t tTranslation) string {
 	return ""
 }
 
-// nounGender is a noun entry's gender (m, f, common) or "" when it has none (it changes with the meaning).
+// nounGender is a noun entry's gender (m, f, common) or "" when it has none (it changes with the meaning). A head that
+// names both genders, one of them qualified (chiclete: Brazil m, Portugal f), is common here: a table line of either
+// gender names the word.
 func nounGender(l *lemma) string {
+	if g, _ := tagGender(l.entry); g == "common" {
+		return g
+	}
 	var g grammar
 	if json.Unmarshal([]byte(l.attrs["grammar"]), &g) != nil {
 		return ""
@@ -390,7 +434,7 @@ func nounGender(l *lemma) string {
 // candidates turns the kept lines into meanings of the entries they join.
 func (f *filler) candidates() {
 	for _, ln := range f.lines {
-		l, via := f.target(ln.word, ln.pos)
+		l, via := f.target(ln)
 		if l == nil {
 			continue
 		}
@@ -418,7 +462,7 @@ func (f *filler) candidates() {
 			continue
 		}
 		c := fillCand{variety: senseVariety(t.Tags, t.RawTags), lineReg: registerOf(t.Tags, t.RawTags), headReg: -1,
-			weight: ln.weight, place: ln.place, order: ln.order, viaSpelling: via}
+			weight: ln.weight, place: ln.place, order: ln.order, sense: lineSense(t), viaSpelling: via}
 		every := func(test func(tSense) bool) bool {
 			return len(ln.senses) > 0 && !slices.ContainsFunc(ln.senses, func(s tSense) bool { return !test(s) })
 		}
@@ -458,12 +502,26 @@ func (f *filler) candidates() {
 			if !usableGloss(g, ln.head) && len(ln.senses) == 1 && len(ln.senses[0].Glosses) > 0 {
 				g = packkit.CleanText(ln.senses[0].Glosses[len(ln.senses[0].Glosses)-1])
 			}
-			if !usableGloss(g, ln.head) {
+			mainSense := ln.first && f.heads[ln.head+"|"+ln.pos] == 1
+			switch {
+			case mainSense && f.lang == "de":
+				// The line names the first sense of the German word's only entry: the bare headword reads in that main
+				// sense (Tisch for mesa), also when the line has a gloss (Hund, not "Hund (Haustier, …)"; Starter Q1).
+				f.st.mainSense++
+			case usableGloss(g, ln.head):
+				head += " (" + g + ")"
+			case mainSense:
+				// The line names the first sense of the English word's only entry: the bare headword reads in that main
+				// sense.
+				f.st.mainSense++
+			case slices.ContainsFunc(f.checks, func(c fillCheck) bool { return c.word == l.word && slices.Contains(c.first, ln.head) }):
+				// The teachers named the word as the first meaning (saia: Rock, whose other entry is the music).
+				f.st.checkSense++
+			default:
 				f.st.noGloss++
 				f.list(reasonNoGloss, l, l.word, l.key, ln.head)
 				continue
 			}
-			head += " (" + g + ")"
 		}
 		c.gloss, c.base = article+head+suffix, ln.head
 		// A Brazilian spelling's qualifier named the spelling when the table names the headword beside it (D8).
@@ -504,7 +562,106 @@ func fillFrom(lx *lexicon, path, lang string, checks []fillCheck) (source, *fill
 		return source{}, nil, fmt.Errorf("%s: no entry of language %s with a Portuguese translation: is this kaikki.org's extract of %s?",
 			path, lang, map[string]string{"de": "German Wiktionary's German entries", "en": "English Wiktionary's English entries"}[lang])
 	}
+	f.rejoin()
 	f.candidates()
 	f.apply()
 	return source{size: size, sha256: sum}, f, nil
+}
+
+// byEnglish is the one homograph among ls whose English meanings name one of the English words of a German table's
+// sense (metro|noun|2 "metro, subway, underground" for U-Bahn: subway), or nil when none or several do.
+func byEnglish(ls []*lemma, english []string) *lemma {
+	if len(english) == 0 {
+		return nil
+	}
+	var found *lemma
+	for _, l := range ls {
+		if slices.ContainsFunc(l.en, func(s sense) bool {
+			return slices.ContainsFunc(english, func(w string) bool { return containsWord(s.gloss, w) })
+		}) {
+			if found != nil {
+				return nil
+			}
+			found = l
+		}
+	}
+	return found
+}
+
+// containsWord reports whether text holds w as a whole word or phrase, case ignored.
+func containsWord(text, w string) bool {
+	text, w = strings.ToLower(text), strings.ToLower(w)
+	letter := func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) || r == '-' }
+	for i := 0; ; {
+		j := strings.Index(text[i:], w)
+		if j < 0 {
+			return false
+		}
+		start, end := i+j, i+j+len(w)
+		before, _ := utf8.DecodeLastRuneInString(text[:start])
+		after, _ := utf8.DecodeRuneInString(text[end:])
+		if (start == 0 || !letter(before)) && (end == len(text) || !letter(after)) {
+			return true
+		}
+		i = start + 1
+	}
+}
+
+// germanArticle opens a German gloss that names the word with its article ("die Socke").
+var germanArticle = regexp.MustCompile(`^(?:der|die|das) `)
+
+// rejoin moves a German Wiktionary page joined to the first of several Portuguese homographs, because its IPA told
+// them not apart (addGerman), to the homograph its German words mean: the English words of the German word's sense in
+// German Wiktionary's tables name one homograph's English meanings (meia "die Socke": Socke's table names sock, so
+// meia|noun|2 "sock", not meia|noun, the old unit).
+func (f *filler) rejoin() {
+	if f.lang != "de" {
+		return
+	}
+	for _, g := range f.lx.deGuesses {
+		cands := f.full[g.word+"|"+g.pos]
+		if len(cands) < 2 || !slices.Contains(cands, g.target) {
+			continue
+		}
+		var english []string
+		for _, s := range g.senses {
+			text := s.gloss
+			if i := strings.Index(text, ") "); strings.HasPrefix(text, "(") && i > 0 {
+				text = text[i+2:]
+			}
+			for _, part := range strings.FieldsFunc(text, func(r rune) bool { return r == ',' || r == ';' }) {
+				part = strings.TrimSpace(germanArticle.ReplaceAllString(strings.TrimSpace(part), ""))
+				english = append(english, f.bridge[g.word+"\x00"+part]...)
+			}
+		}
+		to := byEnglish(cands, english)
+		if to == nil || to == g.target {
+			continue
+		}
+		moved := 0
+		for _, s := range g.senses {
+			if i := slices.IndexFunc(g.target.de, func(x sense) bool { return x.gloss == s.gloss }); i >= 0 {
+				g.target.de = slices.Delete(g.target.de, i, i+1)
+				if !slices.ContainsFunc(to.de, func(x sense) bool { return x.gloss == s.gloss }) {
+					to.de = append(to.de, s)
+				}
+				moved++
+			}
+		}
+		if moved > 0 {
+			f.st.rejoined++
+			f.empty[g.target] = len(g.target.de) == 0
+			f.empty[to] = len(to.de) == 0
+		}
+	}
+}
+
+// lineSense names the senses of its entry a table line names: its sense indexes, else its table's gloss (#860: two
+// lines of one sense repeat each other; two senses of one entry do not).
+func lineSense(t tTranslation) string {
+	if idx := senseIndexes(t.SenseIndex); len(idx) > 0 {
+		slices.Sort(idx)
+		return strings.Join(idx, ",")
+	}
+	return "\x00" + packkit.CleanText(t.Sense)
 }

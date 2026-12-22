@@ -30,6 +30,7 @@
 	"sources.credit.counters": "The Japanese counters table and the corrections to the Chinese measure words of the measure-word and counter drills, written for qinqin and reviewed by agents acting as teachers, not yet by a person. The Chinese measure words come from CC-CEDICT's notes (CC BY-SA 4.0).",
 	"sources.credit.grammarDrills": "The aspect pairs and sentence frames of the Russian Practice drills (gender, aspect pairs, case endings) are chosen and written for qinqin; the words, their forms and meanings come from the installed dictionary. Reviewed by agents acting as native Russian teachers, not yet by a person.",
 	"sources.credit.lookAlikes": "The look-alike character sets of the Practice drill (Chinese and Japanese: the sets, readings, meanings, example words and notes) are written for qinqin. Reviewed by agents acting as teachers, not yet by a person.",
+	"sources.credit.ptGrammarDrills": "The articles, person cues and word lists of the Portuguese Practice drills (noun gender, plurals, verb forms) are chosen and written for qinqin; the words, their forms and meanings come from the installed dictionary. Reviewed by agents acting as native European Portuguese teachers, not yet by a person.",
 	"sources.dictionaries.hint": "Run <code>qinqin seed</code>, or install a dictionary pack, to add meanings and character data.",
 	"sources.dictionaries.loading": "Loading dictionary credits…",
 	"sources.dictionaries.none": "No dictionaries are installed.",
