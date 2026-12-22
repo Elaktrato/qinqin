@@ -27,6 +27,24 @@ export function formatNumber(n: number, opts: Intl.NumberFormatOptions = {}, loc
 	return numberFormat(opts, locale).format(n);
 }
 
+const BYTE_UNITS = ['kilobyte', 'megabyte', 'gigabyte', 'terabyte'] as const;
+
+/**
+ * A size in decimal units in the format locale: `999 B`, `1.5 kB`, `52 MB` (de `1,5 kB`). One decimal under 10 of a
+ * unit, whole units from there, so an estimate claims no more precision than it has. The one byte formatter of the
+ * app: every size a person sees goes through it.
+ */
+export function formatBytes(bytes: number): string {
+	if (bytes < 1000) return `${formatNumber(Math.round(bytes))} B`;
+	let value = bytes / 1000;
+	let unit = 0;
+	while (value >= 1000 && unit < BYTE_UNITS.length - 1) {
+		value /= 1000;
+		unit++;
+	}
+	return formatNumber(value, { style: 'unit', unit: BYTE_UNITS[unit], maximumFractionDigits: value < 10 ? 1 : 0 });
+}
+
 /** A fraction as a percentage (`0.256` → `26%`; pass `maximumFractionDigits` for more). */
 export function formatPercent(fraction: number, opts: Intl.NumberFormatOptions = {}): string {
 	return numberFormat({ style: 'percent', ...opts }).format(fraction);

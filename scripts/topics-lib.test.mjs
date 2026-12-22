@@ -300,6 +300,7 @@ test('senseRows: Russian labels are whole words (its senses differ by meaning pa
 	assert.equal(senseRows('zh'), true);
 	assert.equal(senseRows('ja'), true);
 	assert.equal(senseRows('ru'), false);
+	assert.equal(senseRows('de'), false);
 });
 
 test('readAnswers drops sense entries when the language has no sense rows; buildLabels writes no sense row for Russian', () => {

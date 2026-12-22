@@ -53,7 +53,7 @@ Not now, with the item they belong to:
   adjudicator asks that it ship in the same release as these rules.
 - Stricter dictation from B1, and a warning on dictation cards when only a Brazilian voice speaks: for the owner
   (ruling 8.6 accepts accent slips) and a follow-up.
-- ph → f, th → t, y → i lookups in old texts: **P19**.
+- ph → f, th → t, y → i lookups in old texts: **P19** (#752: `lemma/README.md`, "Older Portuguese spellings").
 
 The adjudicator found no blocking point left in P1 after these changes.
 

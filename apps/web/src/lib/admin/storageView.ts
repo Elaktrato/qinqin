@@ -1,7 +1,7 @@
 // Pure logic of Settings -> Admin -> Storage (#310, docs/contracts/storage/). Sizes and counts only: an item is named
 // by its kind and its owner, never by a file, a title or a date.
 import { labelRecord, t } from '#lib/i18n/index.ts';
-import { formatDateTime, formatNumber } from '#lib/i18n/format.ts';
+import { formatDateTime, formatBytes } from '#lib/i18n/format.ts';
 import type {
 	Share,
 	StorageAnswer,
@@ -41,20 +41,6 @@ export const GROUP_LABELS: Readonly<Record<StorageGroup, string>> = labelRecord(
 /** The file categories a user owns (the contract's `userCategories`). */
 export const USER_CATEGORIES: readonly UserCategory[] = ['books', 'journalPhotos', 'avatars', 'aiAudio', 'backups'];
 
-const UNITS = ['kilobyte', 'megabyte', 'gigabyte', 'terabyte'] as const;
-
-/** A size in decimal units in the format locale: `999 B`, `1.5 kB`, `52 MB`. */
-export function formatSize(bytes: number): string {
-	if (bytes < 1000) return `${formatNumber(bytes)} B`;
-	let value = bytes / 1000;
-	let unit = 0;
-	while (value >= 1000 && unit < UNITS.length - 1) {
-		value /= 1000;
-		unit++;
-	}
-	return formatNumber(value, { style: 'unit', unit: UNITS[unit], maximumFractionDigits: value < 10 ? 1 : 0 });
-}
-
 export interface SizeRow<K extends string> {
 	id: K;
 	label: string;
@@ -75,7 +61,7 @@ function rows<K extends string>(
 			id: c.id,
 			label: labels[c.id] ?? c.id,
 			bytes: c.bytes,
-			size: formatSize(c.bytes),
+			size: formatBytes(c.bytes),
 			share: whole > 0 ? c.bytes / whole : 0
 		}))
 		.sort((a, b) => b.bytes - a.bytes);
@@ -98,7 +84,7 @@ export function scanLine(a: StorageAnswer): string {
 		if (s.progress?.phase === 'database') return t('admin.storage.scan.database');
 		return t('admin.storage.scan.files', {
 			count: s.progress?.files ?? 0,
-			size: formatSize(s.progress?.bytes ?? 0)
+			size: formatBytes(s.progress?.bytes ?? 0)
 		});
 	}
 	if (s.failed) return t('admin.storage.scan.failed');
@@ -118,7 +104,7 @@ export function userParts(u: StorageUser): { label: string; size: string; bytes:
 	return parts
 		.filter((p) => p.bytes > 0)
 		.sort((a, b) => b.bytes - a.bytes)
-		.map((p) => ({ ...p, size: formatSize(p.bytes) }));
+		.map((p) => ({ ...p, size: formatBytes(p.bytes) }));
 }
 
 /** Clearing the AI audio is offered only when the user has some. */

@@ -6,6 +6,7 @@
 	// browser's refusal to keep the files. Turning a switch off deletes that dictionary from this device; "Clear
 	// offline data" below deletes them all.
 	import { onMount } from 'svelte';
+	import { formatBytes } from '#lib/i18n/format.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
@@ -13,7 +14,7 @@
 	import { strokesKey } from '#lib/offline/offline.svelte.ts';
 	import { Section, StateNote, SwitchRow } from '#lib/ui/index.ts';
 	import KeepOffline from './KeepOffline.svelte';
-	import { formatApproxBytes, formatBytes } from './install';
+
 	import { keepView } from './keepOfflineView';
 
 	const app = useApp();
@@ -88,7 +89,7 @@
 						onchange={toggleStrokes}
 					/>
 					{#if strokesView.low && offline.free !== null}
-						<p class="hint">{t('pwa.dictionaries.lowSpace', { free: formatApproxBytes(offline.free) })}</p>
+						<p class="hint">{t('pwa.dictionaries.lowSpace', { free: formatBytes(offline.free) })}</p>
 					{/if}
 				{/if}
 			</Section>
@@ -96,7 +97,7 @@
 		{#if total.bytes > 0}
 			<p class="hint">
 				{total.estimated
-					? t('pwa.dictionaries.totalDevice', { size: formatApproxBytes(total.bytes) })
+					? t('pwa.dictionaries.totalDevice', { size: formatBytes(total.bytes) })
 					: t('pwa.dictionaries.total', { size: formatBytes(total.bytes) })}
 			</p>
 		{/if}

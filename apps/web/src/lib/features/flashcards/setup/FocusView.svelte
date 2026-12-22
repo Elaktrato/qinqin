@@ -6,7 +6,7 @@
 	// starts the session. Phone first: every group wraps; no romanised text.
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, InlineChoice } from '#lib/ui/index.ts';
-	import { scheduleIndex } from '../decks/deckStats';
+	import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 	import { flashcardsHref } from '../route';
 	import {
 		DEFAULT_FOCUS_SIZE,

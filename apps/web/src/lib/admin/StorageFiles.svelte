@@ -4,9 +4,9 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getStorageFiles, type StorageFile, type UserCategory } from '#lib/api/adminStorage.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatDateTime } from '#lib/i18n/format.ts';
+	import { formatDateTime, formatBytes } from '#lib/i18n/format.ts';
 	import { Button, Row, SectionHeading, Select } from '#lib/ui/index.ts';
-	import { CATEGORY_LABELS, USER_CATEGORIES, formatSize } from './storageView';
+	import { CATEGORY_LABELS, USER_CATEGORIES } from './storageView';
 
 	type Props = { computedAt: string };
 	let { computedAt }: Props = $props();
@@ -79,7 +79,7 @@
 						<Row
 							label={f.username || t('admin.storage.browser.goneUser')}
 							sub={`${CATEGORY_LABELS[f.category]} · ${t('admin.storage.files', { count: f.files })} · ${formatDateTime(f.modifiedAt)}`}
-							value={formatSize(f.bytes)}
+							value={formatBytes(f.bytes)}
 						/>
 					</li>
 				{/each}

@@ -46,7 +46,8 @@ vi.mock('#lib/api/entryBases.ts', () => ({
 	)
 }));
 vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: () => ({ clock: {} }) }));
-vi.mock('../flashcards/decks/deckStats', () => ({
+vi.mock('#lib/studycore/scheduler.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/scheduler.ts')>()),
 	scheduleIndex: vi.fn(() => new Map([['c1', { due: '', stability: 200, difficulty: 5, state: 2 }]]))
 }));
 

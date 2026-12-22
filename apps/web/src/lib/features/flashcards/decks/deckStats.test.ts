@@ -10,15 +10,8 @@ import type { Deck, OptInKind, ReviewEvent, StudyCard, StudyCardKind } from '#li
 import { wordStateCounts } from '#lib/stats/wordStates.ts';
 import { addDays } from '#lib/time/studyDay.ts';
 import { dueCounts } from '../session/dueCounts';
-import {
-	RETENTION_MIN_REVIEWS,
-	deckNumbers,
-	progressShares,
-	progressSummary,
-	scheduleIndex,
-	type DeckNumbers,
-	type ScheduleIndex
-} from './deckStats';
+import { RETENTION_MIN_REVIEWS, deckNumbers, progressShares, progressSummary, type DeckNumbers } from './deckStats';
+import { scheduleIndex, type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import * as build from '#lib/testing/study.ts';
 
 interface FixtureCard {

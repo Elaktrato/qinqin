@@ -82,6 +82,7 @@ describe('words panel texts', () => {
 		expect(wordCountsSupported('zh')).toBe(true);
 		expect(wordCountsSupported('ja')).toBe(true);
 		expect(wordCountsSupported('de')).toBe(true);
+		expect(wordCountsSupported('pt-PT')).toBe(true);
 		expect(wordCountsSupported('ko')).toBe(false);
 		// From the language profile's segmentation (#199): regional tags count, spaced languages do not.
 		expect(wordCountsSupported('zh-TW')).toBe(true);

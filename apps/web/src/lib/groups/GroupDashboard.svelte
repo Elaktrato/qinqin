@@ -6,9 +6,9 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getGroupDashboard, type DashboardDays, type GroupDashboardAnswer } from '#lib/api/dashboard.ts';
 	import { usageBars, usageTotal } from '#lib/admin/dashboardView.ts';
-	import { formatSize } from '#lib/admin/storageView.ts';
+
 	import { t } from '#lib/i18n/index.ts';
-	import { formatDateTime, formatNumber } from '#lib/i18n/format.ts';
+	import { formatDateTime, formatNumber, formatBytes } from '#lib/i18n/format.ts';
 	import { SectionHeading, Select, Stat } from '#lib/ui/index.ts';
 	import { GROUP_METRICS, GROUP_METRIC_LABELS, isGroupMetric, type GroupMetric } from './groupDashboardView';
 
@@ -101,7 +101,7 @@
 			<p class="hint">{t('groups.dashboard.closedDays')} {t('admin.dashboard.utcNote')}</p>
 		{/if}
 		{#if answer.dictionaryBytes > 0}<p class="hint">
-				{t('groups.dashboard.dictionaries', { size: formatSize(answer.dictionaryBytes) })}
+				{t('groups.dashboard.dictionaries', { size: formatBytes(answer.dictionaryBytes) })}
 			</p>{/if}
 	{/if}
 </section>

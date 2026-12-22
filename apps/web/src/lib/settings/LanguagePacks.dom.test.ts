@@ -46,9 +46,9 @@ function show(deps: Record<string, unknown>) {
 describe('LanguagePacks', () => {
 	it('lists each language with what is installed and who uses it', async () => {
 		show({ get: async () => answer([ja, zh]) });
-		expect(await screen.findByText('Installed · 3.0 MiB')).toBeTruthy();
+		expect(await screen.findByText('Installed · 3.1 MB')).toBeTruthy();
 		expect(screen.getByText('2 workspaces · 40 cards')).toBeTruthy();
-		expect(screen.getByText('Not installed · 2 KiB')).toBeTruthy();
+		expect(screen.getByText('Not installed · 2 kB')).toBeTruthy();
 		expect(screen.getByRole('button', { name: 'Remove Japanese' })).toBeTruthy();
 		expect(screen.queryByRole('button', { name: 'Install Japanese' })).toBeNull();
 		expect(screen.getByRole('button', { name: 'Install Chinese' })).toBeTruthy();
