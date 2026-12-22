@@ -205,3 +205,79 @@ words, then spellings); acção and óptimo get the "former spelling" line, neve
 the part of speech `pronoun`; Wiktionary files conosco and connosco as adverbs, so the line now says `adverb`.
 espetador and espectador name each other as spellings; the override `espectador BR espetador` now makes espetador the
 headword with the meanings (before, neither had any).
+
+## Round 1 on the real build (2026-12-22)
+
+Two agents acting as native European Portuguese teachers (Lisbon; Porto, living in Germany) read the rules of the
+fixes above and the 185-row before/after sample of the real build (kaikki.org 2026-12-22); a third, as adjudicator,
+checked their points against the build and the extract and ruled D1–D19 (binding). Both teachers agreed with rules 1–5
+and 7–9 (variant forms as words of their own "strongly"); both found rule 6 ("(Portugal) alternative form" makes the
+other word a Brazilian spelling) too wide, and blocked on nos (shown only as "obsolete spelling of nós"), pêras and
+coadopção (Portugal's pre-1990 spellings shown as misspellings), anarcopunk (PT from "proscribed in Portugal"),
+friorento ("Brazilian spelling of friolento": both are used in Portugal), pica (a South-East Brazil label read as no
+country) and the "former spelling … 1990" line on Brazil-only spellings (traquéia) and on archaic forms; teacher 1 also
+on scanner, teacher 2 on fato|noun|2's meaning. The adjudicator found bicha, pica|noun, broche and lama/lhama sound as
+built.
+
+Applied (round 2 build: `round2-counts.md` and `round2-sample.tsv`, the orchestrator's files; numbers are entries
+changed against the first fixed build):
+
+- **D1** "(Portugal) alternative form of X" names X's Brazilian spelling only when the pair passes rule 2's test (accents,
+  a c or p before c, ç or t): aspeto, infeção, espetro, conetar, caraterística stay. Another pair is two words: when
+  every sense of X is Brazilian the European word takes a copy of them with PT, X keeps them with BR (brócolos,
+  carroçaria, hidroelétrico); otherwise the European word keeps Wiktionary's line "(Portugal) alternative form of X"
+  with PT and X keeps its meanings with only its own labels (terrar, friolento, pírcingue, slôgane, neão, cobói; 15
+  pages). friorento has no variety. A page that calls itself a spelling ("European Portuguese standard spelling of X")
+  is not affected. 37 entries.
+- **D2** "former spelling of X (before the 1990 spelling reform)" only when Wiktionary's line names 1990 for Portugal
+  or an override sets `pre1990` (sector, carácter); a date before 1990 (1911, 1920, 1945, 1971, 1973), no date, the
+  1931 agreement or an archaic or obsolete spelling (Mecca) reads "obsolete spelling of X". An archaic, dated or
+  obsolete *form* (pera "archaic form of pedra", per, felice, contento, auga with "(Northern Portugal, Central
+  Portugal)", durmir|verb|2 "obsolete form of dormir"), or an "alternative form" labelled archaic, dated or obsolete,
+  is a word of its own with Wiktionary's line and labels: no `pre1990`, no spelling link (the same rule as the variant
+  forms of rule 3; an "alternative form" with no such label keeps its link as before). An obsolete "rare form of"
+  page linked by `form_of` (oabaçu, uaçu, alvacá) is such a word too, not an inflected form. 449 entries (350 lose a
+  false `pre1990`).
+- **D3** An obsolete spelling whose written form is a form of *another* word of the same part of speech in pt-forms is
+  left out (the form link stays), and REPORT.md lists them: nos, veem, chegarão, passarão, acontecerão, amanhecerão,
+  assombrarão, ajuntarão, cativarão, fossemos, abobada, viajão|2, pintão, and also anus (plural of anu; its
+  obsolete spelling of ânus came with D14), conhoceu, mãdado, mãdara (obsolete scribal forms). araçás, which D2 now
+  reads as "obsolete form of araçá", is left out by the same rule for an entry whose every sense is an obsolete form.
+  estropear|verb|2 (obsolete spelling of estropiar) stays: estropear is a form of its own verb only. Former spellings
+  stay (dêem, lêem, crêem, pára). 19 entries. nos|pronoun is now "alternative form of os"; its own meanings are
+  follow-up (a).
+- **D4** Region labels count as their country: South, Southern, North, Northeast, Southeast Brazil, Rio Grande do Sul,
+  Paraná, Santa Catarina, Bahia, Minas Gerais, Rio de Janeiro, São Paulo, Caipira (and the other Brazilian states the
+  extract's labels name: Pernambuco, Ceará, Goiás, Amazonas, Rio Grande do Norte, Porto Alegre) for Brazil; Azores,
+  Madeira, Minho, Douro, Trás-os-Montes, Beira, Alentejo, Algarve, Estremadura, Lisbon, Porto for Portugal; read from the
+  tags and from the gloss's leading label ("chiefly", "now" before it change nothing). The whole word takes a variety
+  only when every sense carries one country. A region label is not doubled with the country ("(Azores) mug", not
+  "(Portugal) (Azores) mug"), and a European spelling that takes a Brazilian page's meanings keeps a region's label and
+  variety (bidé "(South Brazil) nightstand"); only the label Brazil itself names the spelling. 732 entries (324 PT, 303
+  BR).
+- **D5** A country inside a phrase is no label: the English extract's raw tags ("in Portugal" of "proscribed in
+  Portugal", "pronominal in Portugal", "archaic in Portugal", "dated in Brazil") are not read (anarcopunk ×3, logar,
+  Góes have no variety; apelido's "(Brazil, dialectal in Portugal) nickname" is Brazilian). The German extract's raw
+  tags are read as before (German Wiktionary writes "in Portugal" as the region label). 36 entries.
+- **D6** `variety-overrides.tsv`: `pêras noun pre1990 peras` and `coadopção noun pre1990 coadoção`; an override on a
+  variant-form entry gives the "former spelling … 1990" line (test `TestOverrideOnVariantForm`).
+- **D7** "(Brazilian Portuguese spelling) pre-reform spelling (used until 1990) of X" reads "former Brazilian spelling
+  of X (before the 1990 spelling reform)"; German "alte brasilianische Schreibweise von X (vor der Rechtschreibreform
+  von 1990)". Variety stays `pre1990`. 150 entries (traquéia, idéia, européia, assembléia, vôo, enjôo). The 12
+  Brazilian lines dated 1943 or 1971 read "obsolete spelling of X" (D2). **The German line is new German prose and
+  awaits native-German review** (run by the orchestrator).
+- **D14** "prescribed spelling of X under the Orthographic Agreement of 1931, …" is a pointer: `pre1990`, "obsolete
+  spelling of X", the spelling link (taxi, penis → pénis through pênis). 67 entries.
+- **D15** A misspelling takes no variety (Azerbeijão, estámos, pró|2; rítimo, compania). 16 entries.
+- **D16** An eye-dialect or pronunciation spelling "representing … Portuguese" takes the country of the region named
+  (bãim, tcheio, tchover, Caixodré: PT; Caipira, Brazil, Northeast Brazil, Rio de Janeiro: BR), the gloss naming it.
+  112 entries (100 BR, 11 PT).
+
+Not changed: D8 bicha, D9 pica|noun, D10 broche, D11 lama/lhama (the 57 other rule-1 pairs too); D12 scanner and D13
+fato|noun|2's text wait for follow-up (a); D17 acabo for (c); D18 rejected (connosco as pronoun, SE/BA as BR, fação PT,
+caminhão|verb, niver, espetador "skewers"); D19 rules 2, 3, 4, 5, 8, 9 stand with the D2 and D7 corrections.
+
+Follow-ups (#835): (a) a hand-meaning column in the overrides (nos, scanner, fato|noun|2 "a small herd of goats",
+dar/ter pica); (b) a sense-first override (bicha, fato, fação, manifestação); (c) the word page shows the inflection
+link before an entry that is only a variant form (acabo); (d) native-German review of D7's German line.
+
