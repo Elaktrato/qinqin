@@ -188,7 +188,7 @@ func (f *firstSeeder) Install(ctx context.Context, language string, meanings []s
 		log.Printf("packs: %-14s %-10s %s", p.pack.ID, p.pack.Type, line)
 		progress(i+1, len(todo))
 	}
-	return len(todo), f.recordChoice(ctx, true)
+	return len(todo), f.recordChoice(ctx, true, "")
 }
 
 // Remove uninstalls the installed bundled packs of language alone, in the
@@ -196,7 +196,7 @@ func (f *firstSeeder) Install(ctx context.Context, language string, meanings []s
 func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(typ, packID string)) (n int, err error) {
 	// The choice follows what is installed, also after a removal that stopped partway.
 	defer func() {
-		if cErr := f.recordChoice(ctx, false); err == nil {
+		if cErr := f.recordChoice(ctx, false, language); err == nil {
 			err = cErr
 		}
 	}()
@@ -237,7 +237,7 @@ func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(
 // every chosen language offering it has installed (or one has, when it was
 // chosen before). A stored "every pack", or none, stays while packs are
 // only added.
-func (f *firstSeeder) recordChoice(ctx context.Context, adding bool) error {
+func (f *firstSeeder) recordChoice(ctx context.Context, adding bool, removed string) error {
 	stored, ok, err := packs.StoredSeedChoice(ctx, f.db)
 	if err != nil {
 		return err
@@ -291,11 +291,15 @@ func (f *firstSeeder) recordChoice(ctx context.Context, adding bool) error {
 		}
 	}
 	// A first-start seed that stopped partway resumes with the stored choice
-	// at the next start: its languages stay in it.
+	// at the next start: its languages stay in it, but for one removed now.
 	if marker, err := packs.SeedMarker(ctx, f.db); err != nil {
 		return err
 	} else if marker == packs.SeedRunning && ok {
-		c.Languages = append(c.Languages, stored.Languages...)
+		for _, l := range stored.Languages {
+			if l != removed { // the language just removed stays out
+				c.Languages = append(c.Languages, l)
+			}
+		}
 		c.Meanings = append(c.Meanings, stored.Meanings...)
 		c = c.Normal()
 	}

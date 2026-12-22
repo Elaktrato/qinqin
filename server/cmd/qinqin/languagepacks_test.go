@@ -126,7 +126,7 @@ func TestLanguagePacksKeepEveryPackUntilARemoval(t *testing.T) {
 }
 
 // A Setup seed that stopped partway keeps its languages in the stored choice,
-// whatever is installed or removed meanwhile: the next start finishes it.
+// but for a language removed meanwhile: the next start finishes the rest.
 func TestLanguagePacksKeepACutShortSetupChoice(t *testing.T) {
 	ctx := context.Background()
 	sqlDB, dir := openTestDB(t)
@@ -140,10 +140,13 @@ func TestLanguagePacksKeepACutShortSetupChoice(t *testing.T) {
 	if _, err := f.Install(ctx, "zh", nil, func(int, int) {}); err != nil {
 		t.Fatal(err)
 	}
+	if c, _, _ := packs.StoredSeedChoice(ctx, sqlDB); strings.Join(c.Languages, ",") != "ja,zh" {
+		t.Errorf("after an install: %+v, want ja,zh kept", c)
+	}
 	if _, err := f.Remove(ctx, "zh", func(string, string) {}); err != nil {
 		t.Fatal(err)
 	}
-	if c, _, _ := packs.StoredSeedChoice(ctx, sqlDB); strings.Join(c.Languages, ",") != "ja,zh" {
-		t.Errorf("stored choice %+v, want ja,zh kept", c)
+	if c, _, _ := packs.StoredSeedChoice(ctx, sqlDB); strings.Join(c.Languages, ",") != "ja" {
+		t.Errorf("stored choice %+v, want ja kept and the removed zh gone", c)
 	}
 }
