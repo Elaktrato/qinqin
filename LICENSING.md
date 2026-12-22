@@ -124,6 +124,15 @@ CC BY-SA 3.0 and stays its own pack), Unihan or a dictionary. The stroke data th
 the installed strokes packs and keeps its own licence. Reviewed by agents acting as teachers, not yet by a person
 (`REVIEW.md` beside them).
 
+### The Russian grammar drills' data: CC BY 4.0
+
+The data of the Russian grammar drills (`apps/web/src/lib/features/practice/grammarData/ru.json`, #722: the aspect
+pairs, the sentence frames of the case drill, the other form of the preposition before the gap and the words the drills
+leave out) is chosen and written by the project and is under CC BY 4.0, with a `NOTICE` beside it and the credit in the
+file (rule i). It copies no meaning, stress, gender or table of OpenRussian or any other dictionary: the drills read
+those at run time from the installed packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as
+native Russian teachers, not yet by a person (`REVIEW.md` beside it).
+
 ### The topic labels: CC BY-SA 4.0
 
 The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220) and `ru.json` (#723)) are written for the project

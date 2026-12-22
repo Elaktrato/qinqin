@@ -48,7 +48,16 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 	},
 	'hear-tones': { label: 'activity.source.drill.hearTones.label', count: 'activity.source.drill.hearTones.count' },
 	'hear-pitch': { label: 'activity.source.drill.hearPitch.label', count: 'activity.source.drill.hearPitch.count' },
-	articles: { label: 'activity.source.drill.articles.label', count: 'activity.source.drill.articles.count' }
+	articles: { label: 'activity.source.drill.articles.label', count: 'activity.source.drill.articles.count' },
+	genders: { label: 'activity.source.drill.genders.label', count: 'activity.source.drill.genders.count' },
+	'aspect-pairs': {
+		label: 'activity.source.drill.aspectPairs.label',
+		count: 'activity.source.drill.aspectPairs.count'
+	},
+	'case-endings': {
+		label: 'activity.source.drill.caseEndings.label',
+		count: 'activity.source.drill.caseEndings.count'
+	}
 };
 
 const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> = {

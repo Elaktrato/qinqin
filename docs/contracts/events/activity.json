@@ -119,6 +119,24 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.genders",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.aspect-pairs",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.case-endings",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [

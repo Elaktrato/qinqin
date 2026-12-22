@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Russian grammar drills: noun gender, aspect pairs and case endings (contract 248)
+
+- **Three drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;
+  `notebook/notebook.json` group `grammar`; #722): `genders` (a Russian noun's gender, item `<entryId>`), `aspect-pairs`
+  (a listed verb's aspect partner, item `<entryId>`) and `case-endings` (a noun's singular form in a sentence frame,
+  item `<entryId>:<case>`, the five cases after the nominative); mode `choose`, grade 3 or 1 with the extra member
+  `given` (the gender `m`, `f` or `n`, or the form picked).
+- **The profile member `grammarDrills`** (`languages/profiles.json`): the grammar drills that read a language's own
+  drill data, `aspect-pairs` and `case-endings`; Russian has both, every other profile none. The `genders` drill
+  follows `genderAid` `grammar`.
+
 ## The Russian course: stressed texts, words left out, grammar in German (contract 247)
 
 - **Stressed texts and examples** (`courses/pack.json`, `courses/fill.json`, `courses/README.md` "The pack", #725): a

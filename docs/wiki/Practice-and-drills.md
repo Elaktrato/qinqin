@@ -5,7 +5,8 @@ flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
-[der, die or das](#der-die-or-das-german) and translation, and Chinese, Japanese, German, Spanish, Korean and Russian
+[der, die or das](#der-die-or-das-german) and translation, Russian, with
+[noun gender, aspect pairs and case endings](#russian-grammar-drills), and Chinese, Japanese, German, Spanish, Korean and Russian
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -203,6 +204,30 @@ names an article (the German dictionary's "das Haus, die Häuser" line). Each no
 - After you answer, the dictionary line with the article and the plural is shown. A right answer is Good, a wrong one
   Again, and the noun goes into the [mistake notebook](Mistake-notebook).
 - With [gender colours](Settings-tour#reading-aids) on, the answer shows the noun in its gender's colour.
+
+## Russian grammar drills
+
+Three drills for a Russian workspace, built from the words of your cards, with the stress drawn on every word. Each
+question is an item with its own schedule; a right answer is Good, a wrong one Again, and missed items go into the
+[mistake notebook](Mistake-notebook).
+
+- **Noun gender** asks whether a noun you study is masculine, feminine or neuter (buttons in your interface
+  language). Nouns of common gender (сирота́), nouns with only a plural (но́жницы) and a few words the dictionary
+  lists as nouns that are not (numerals, спра́ва, приве́т) are not asked. With [gender colours](Settings-tour#reading-aids) on, the
+  answer shows the noun in its gender's colour.
+- **Aspect pairs** shows a verb you study and asks its partner of the other aspect (говори́ть → сказа́ть, or the other
+  way round) among four verbs. Only the verbs of a list of 100 common pairs are asked. The wrong choices often share
+  the verb's ending (брать: вы́брать), so the prefix is what you look at.
+- **Case endings** shows a noun you study, a case and a short sentence with a gap (Э́то для ___., Мы ра́ды ___.,
+  Расскажи́ про ___., Что с ___?, Мы говори́м о ___.), and you choose the noun's form for it. Each noun has up to five
+  items, one per case after the nominative, in the singular. One form is right, the standard one (о шка́фе, not the
+  в шкафу́ form). A case is left out where its sentence would be odd for the noun (Мы ра́ды руке́): the dative (Мы
+  ра́ды ___.) is asked only of about a hundred A1–B1 nouns for people, animals, food, weather, events and gifts. After
+  the answer the whole sentence is shown.
+
+The pairs and sentences are in `apps/web/src/lib/features/practice/grammarData/ru.json` (CC BY 4.0), reviewed by agents
+acting as native Russian teachers, not yet by a person; the words, their forms and meanings come from your Russian
+dictionary.
 
 ## What a drill answer counts for
 

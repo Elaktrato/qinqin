@@ -313,6 +313,19 @@ copied). The answer draws the highlights on the installed strokes packs at run t
 teachers, not yet by a person** (two Chinese and two Japanese teachers and an adjudicator; notes:
 `lookAlikes/data/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Russian grammar drills (#722)
+
+`apps/web/src/lib/features/practice/grammarData/ru.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the Russian grammar drills: 100 aspect pairs of the aspect-pair drill (the list of the "100 common aspect pairs"
+deck of `ru-decks`, #726, as its teacher review left it) and the verbs kept out of its wrong choices, one sentence frame
+per case of the case-ending drill (Э́то для ___.), the other form of the preposition before the gap (о → об, с → со) and
+the words and cases the gender and case drills leave out (numerals and other words the dictionary tags as nouns, and
+sentences that would be odd for a noun). The **project chose and wrote it** (CC BY 4.0, credit "qinqin contributors, CC
+BY 4.0"); it holds no meaning, stress, gender or table of any dictionary: the drills read those at run time from the
+installed `ru-words` and meaning packs (OpenRussian, CC BY-SA 4.0), which keep their own licence. **Reviewed by agents
+acting as native Russian teachers, not yet by a person** (two teachers and an adjudicator; notes:
+`grammarData/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json` and `ru.json` (embedded in the server) give words their **topics** (49
