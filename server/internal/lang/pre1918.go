@@ -96,10 +96,13 @@ func russianModernSpellings(s string) []string {
 // the 1918 reform may stand for: those russianModernSpellings gives the query
 // without stress marks and in lower case (Хлѣбъ is хлеб), then each with its
 // other written spellings (WrittenSpellings: capitalised, е and ё as each
-// other). Never the query itself, at most maxSpellings; none in another
+// other), taken in turns, so the е and ё spellings of a first one that is no
+// word (обезпечение) leave room for the next (обеспечение). The lower-case
+// pass reads a capitalised query without an older letter too (Новаго is
+// нового): a search has no sentence to tell a name by. Never the query itself, at most maxSpellings; none in another
 // language. Some are not words, so search tries them only when no tier
 // before found one (lexicon.Store.Search; the device's copy is
-// apps/web/src/lib/languages/pre1918.ts).
+// apps/web/src/lib/offline/pre1918.ts).
 func PreReformSearchSpellings(language, query string) []string {
 	if !ProfileOf(language).Folds(FoldPre1918) || query == "" {
 		return nil
@@ -122,9 +125,17 @@ func PreReformSearchSpellings(language, query string) []string {
 	for _, c := range bases {
 		add(c)
 	}
-	for _, c := range bases {
-		for _, w := range WrittenSpellings(language, c) {
-			add(w)
+	written := make([][]string, len(bases))
+	for i, c := range bases {
+		written[i] = WrittenSpellings(language, c)
+	}
+	for turn, more := 0, true; more; turn++ {
+		more = false
+		for _, ws := range written {
+			if turn < len(ws) {
+				add(ws[turn])
+				more = true
+			}
 		}
 	}
 	if len(out) == 0 {
@@ -169,7 +180,8 @@ func modernLetters(s string) string {
 // ending -ия only when marked (the word had a letter of the older spelling:
 // синія), since здания and знания are words of today; any ending only after
 // at least two letters (саго stays, not сего) and, in a capitalised word,
-// only when marked (Живаго is a name, not живого).
+// only when marked (Живаго is a name, not живого; a search query is read in
+// lower case too: PreReformSearchSpellings).
 func modernEndings(s string, marked, capital bool) []string {
 	runes := []rune(s)
 	lower := []rune(strings.ToLower(s))

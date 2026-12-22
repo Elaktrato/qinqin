@@ -11,6 +11,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   word, a last written tier finds the forms written as a spelling of today of the query read as one printed before
   the 1918 reform (`lang.PreReformSearchSpellings`: `хлѣбъ` finds хлеб, `разсказъ` рассказ, `онѣ` они), before the
   reading and gloss tiers. The answer's shape is unchanged; a device search ports the tier (`offline/pre1918.ts`).
+
 ## European Portuguese course (contract 258)
 
 - **A bundled `pt-course`** (#749): the course list (`GET /api/courses`) can now hold a Portuguese course, with a start

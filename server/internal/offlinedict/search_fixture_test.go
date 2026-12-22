@@ -134,7 +134,10 @@ var searchQueries = []searchCase{
 	{Name: "ru: зс is сс", Lang: "ru", Query: "разсказъ"},
 	{Name: "ru: без before a voiceless consonant", Lang: "ru", Query: "безполезный"},
 	{Name: "ru: онѣ is они", Lang: "ru", Query: "онѣ"},
+	{Name: "ru: an older prefix and letter together", Lang: "ru", Query: "Обезпеченіе"},
 	{Name: "ru: today's spelling as typed comes first", Lang: "ru", Query: "хлеб"},
+	{Name: "ru: a word found as typed reads no older spelling", Lang: "ru", Query: "Живаго"},
+	{Name: "ru: a capitalised older ending with nothing found as typed", Lang: "ru", Query: "Новаго"},
 	{Name: "ru: an older spelling of no word finds nothing", Lang: "ru", Query: "домъ"},
 	{Name: "pt: an exact written form", Lang: "pt", Query: "café"},
 	{Name: "pt: no accent finds the accented form", Lang: "pt", Query: "cafe"},
@@ -437,7 +440,7 @@ func addPreReformFixture(t *testing.T, w *world, lines map[string][]string) {
 	w.dictionary(fixturePreReformDict, "ru-pre1918-fixture", "ru", "server", 0)
 	store := lexicon.Store{DB: w.db}
 	for _, wd := range [][2]string{{"хлеб", "bread"}, {"мир", "world; peace"}, {"нового", "new (genitive)"}, {"рассказ", "story"},
-		{"бесполезный", "useless"}, {"они", "they"}} {
+		{"бесполезный", "useless"}, {"они", "they"}, {"Живаго", "Zhivago"}, {"живого", "alive (genitive)"}, {"обеспечение", "provision"}} {
 		le := &lexicon.Entry{Language: "ru", Kind: "word", Key: "w:" + wd[0], Forms: []lexicon.Form{{Text: wd[0]}},
 			Senses: []lexicon.Sense{{Glosses: []string{wd[1]}}}}
 		if _, err := store.Put(context.Background(), le, fixturePreReformDict); err != nil {

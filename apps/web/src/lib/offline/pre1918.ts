@@ -170,6 +170,9 @@ export function preReformSearchSpellings(language: string, query: string): strin
 		if (c !== query && !out.includes(c) && out.length < MAX_SPELLINGS) out.push(c);
 	};
 	bases.forEach(add);
-	for (const c of bases) writtenSpellings(language, c).forEach(add);
+	// In turns, as the Go side: a first spelling that is no word leaves room for the next one's.
+	const written = bases.map((c) => writtenSpellings(language, c));
+	for (let turn = 0; written.some((ws) => turn < ws.length); turn++)
+		for (const ws of written) if (turn < ws.length) add(ws[turn]);
 	return out;
 }
