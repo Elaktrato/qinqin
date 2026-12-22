@@ -62,7 +62,8 @@ The adjudicator found no blocking point left in P1 after these changes.
 The conditions above for P3 (inflected forms in the check, which of them block, forma/fôrma, demos/dêmos, the hyphens)
 were reviewed with the clitic rules by the same three agents: `plugins/data/pt-lemma/REVIEW.md`. In short: another
 form of the answer's own word blocks; a form of another word blocks only with a frequency pack whose counts leave out
-other words' forms written without their marks, within its 5,000 most frequent words (none yet); fôrma, dêmos and
+other words' forms written without their marks, within its 5,000 most frequent words (`pt-frequency` since #812, with the teachers' verdicts on the pairs ranked
+2,000 to 8,000); fôrma, dêmos and
 -ámo- before a pronoun work as -ámos; the hyphens the 1990 agreement dropped are older spellings, and a missing or
 extra hyphen or space is corrected unless it makes another word.
 

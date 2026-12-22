@@ -392,7 +392,8 @@ each (form, lemma, part of speech) once, in pack and file order, at most 32. `GE
 answers, as other words a typed answer could hit, every other form of q's own word (mantém for mantêm) and the forms
 of a word among the **5,000** most frequent of a frequency pack whose lemma counts leave out the forms that are another
 word's form without its marks (historia counted for história, not for historiar: a *decontaminated* pack, listed in
-`api.OthersFrequencyPacks`; none yet), and whether q itself is a form of the index (`known`: pedia, for pedi-a typed
+`api.OthersFrequencyPacks`: `pt-frequency` since #812; the teachers' verdict on a pair ranked 2,000 to 8,000,
+`server/internal/lemmaforms/reviewed-pt.tsv`, stands over the rank), and whether q itself is a form of the index (`known`: pedia, for pedi-a typed
 without its hyphen).
 
 ### Portuguese clitics (#741)

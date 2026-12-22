@@ -1,0 +1,7 @@
+# The teachers' verdicts on the Portuguese blocking pairs (#812; Portuguese plan P3.9): a card's answer, a form of
+# pt-forms written like it but for its marks, that form's lemma, ranked 2,000 to 8,000 in pt-frequency, and whether
+# typing the form for the answer is another word (block: wrong) or a slip of the marks (slip: right with a
+# correction). GET /api/lemma-forms/others takes a verdict over the rank (lemmaforms.Reviewed, api.OthersReviewed);
+# a pair without one blocks when its lemma is among the 5,000 most frequent. Written by agents acting as European
+# Portuguese teachers (server/tools/ptfrequency/REVIEW.md); the project's own selection, CC BY 4.0.
+answer	typed	lemma	verdict	note
