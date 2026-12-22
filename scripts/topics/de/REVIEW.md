@@ -1,6 +1,6 @@
 # German topic labels: teacher review
 
-`server/internal/topics/labels/de.json` gives 2,944 German words their topics (the 49 themes of
+`server/internal/topics/labels/de.json` gives 4,974 German words their topics (the 49 themes of
 `docs/contracts/topics/topics.json`), so the German course (`de-course`) can fill its units by theme. Built by
 `node scripts/build-topic-labels.mjs` from the batches in this folder. CC BY-SA 4.0 (keyed to the German dictionary
 packs' headwords, from German Wiktionary; `scripts/topics/NOTICE.md`). **Reviewed by agents acting as teachers of
@@ -8,8 +8,8 @@ German, not yet by a person** (`humanReviewed: false`).
 
 ## The words
 
-- **≈ A1–B1 of `de-levels`** (2,944 words: A1 697, A2 845, B1 1,402), each keyed to the entry the server resolves the
-  level row to (the headword of `dewiktionary-hr` or `de-hr-ai`). ≈ B2 is not labelled; its words fill by order.
+- **≈ A1–B2 of `de-levels`** (4,974 words: A1 697, A2 845, B1 1,402 in round 1, B2 2,030 in the ≈ B2 round), each
+  keyed to the entry the server resolves the level row to (the headword of `dewiktionary-hr` or `de-hr-ai`).
 - Labels are whole words, no sense rows: the two German meaning packs number their senses differently. A word with two
   common meanings in different themes gets both topics.
 - The agents read each word, its level and the packs' Croatian meanings (partly AI-written; the agents were told to
@@ -20,7 +20,7 @@ German, not yet by a person** (`humanReviewed: false`).
 Agent personas (`scripts/topics/reviewers.json`), each given the topic list, the rules and its batch:
 
 - `de-labeller`: a lexicographer and teacher of German as a foreign language, suggests the topics;
-- `de-teacher-1`: a native Croatian speaker from Zagreb, fifteen years teaching German to Croatian adults (A1–B1),
+- `de-teacher-1`: a native Croatian speaker from Zagreb, fifteen years teaching German to Croatian adults (A1–B2),
   builds theme-based units;
 - `de-teacher-2`: a native German speaker from Munich who lived in Vienna and teaches German to Croatian adults in
   Split; writes graded readers, checks meanings and false friends;
@@ -31,3 +31,9 @@ Agent personas (`scripts/topics/reviewers.json`), each given the topic list, the
 Six batches of up to 500 words. One batch's first suggestion came back misaligned (labels shifted to the wrong words)
 and was labelled again with each answer naming its word. The two teachers reviewed every suggestion independently;
 the adjudicator decided the 129 words where they differed.
+
+## ≈ B2 round (2026-12-22): the 2,030 ≈ B2 words
+
+Batches 8–12 (406 words each). The agents read the packs' Croatian meanings and the English meanings of
+`enwiktionary-de-en`, with the same topic list and rules. The two teachers reviewed every suggestion independently
+(each changed 2 to 17 words a batch); the adjudicator decided the 50 words where they differed.
