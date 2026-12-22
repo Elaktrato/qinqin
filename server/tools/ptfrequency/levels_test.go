@@ -133,7 +133,7 @@ func TestLevelsPlacement(t *testing.T) {
 		"≈ A1": {"que", "não", "comboio", "autocarro", "casa"},
 		"≈ A2": {"ótimo", "fazer", "pato"},
 		"≈ B1": {"para", "deixar", "ação", "chamar"},
-		"≈ B2": {"parar", "dar", "rosa"},
+		"≈ B2": {"parar", "dar", "colher"},
 	}
 	for _, name := range levelDeckNames {
 		if !slices.Equal(got[name], want[name]) {
@@ -333,7 +333,7 @@ func TestCommittedPlacements(t *testing.T) {
 		if _, ok := br[p.word]; ok {
 			t.Errorf("line %d places %s, a Brazilian word (brazilian.tsv)", p.line, p.word)
 		}
-		if _, ok := sp[strings.ToLower(p.word)]; ok {
+		if to, ok := sp[strings.ToLower(p.word)]; ok && strings.Split(to, "|")[0] != p.word {
 			t.Errorf("line %d places %s, an older spelling (spellings.tsv)", p.line, p.word)
 		}
 		if len(lang.CurrentSpellings("pt", strings.ToLower(p.word))) > 0 && !slices.Contains(keptSpellings, p.word) {

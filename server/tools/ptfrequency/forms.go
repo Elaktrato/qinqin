@@ -57,3 +57,18 @@ func openForms(dir string) (io.ReadCloser, string, error) {
 	f, err := os.Open(path)
 	return f, path, err
 }
+
+// personalInfinitive is the second-person singular and the third-person plural of a verb's personal infinitive
+// (ires, irem of ir; pores, porem of pôr), which pt-words' tables leave out: a regular verb's are its future
+// subjunctive's, an irregular verb's are not, and a rare verb whose forms they are took their count (irar, ires and
+// irem; round 4). The first and second plural (termos, verdes) are left out: they are as often a noun's plural.
+func personalInfinitive(inf string) []string {
+	if !strings.HasSuffix(inf, "r") || strings.ContainsAny(inf, " -") {
+		return nil
+	}
+	stem := inf
+	if s, ok := strings.CutSuffix(inf, "ôr"); ok {
+		stem = s + "or"
+	}
+	return []string{stem + "es", stem + "em"}
+}

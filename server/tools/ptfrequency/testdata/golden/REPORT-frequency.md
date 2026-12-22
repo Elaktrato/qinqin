@@ -1,6 +1,6 @@
 # pt-frequency test
 
-FrequencyWords https://github.com/hermitdave/FrequencyWords at 525f9b5, testdata/list.txt; 30 pt-words entries with 79 forms.
+FrequencyWords https://github.com/hermitdave/FrequencyWords at 525f9b5, testdata/list.txt; 30 pt-words entries with 94 forms.
 
 ## The list
 
@@ -30,7 +30,7 @@ FrequencyWords https://github.com/hermitdave/FrequencyWords at 525f9b5, testdata
 
 The first 20 rows of a taught word, for the teacher review of REVIEW.md:
 
-que, não, para, ótimo, deixar, ação, parar, dar, fazer, comboio, rosa, ver, colher, autocarro, pacto, casa, pôr, chamar, guarda-chuva, doutor
+que, não, para, ótimo, deixar, ação, parar, dar, fazer, comboio, colher, rosa, ver, autocarro, pacto, casa, pôr, chamar, guarda-chuva, doutor
 
 ## The most frequent forms with no word
 

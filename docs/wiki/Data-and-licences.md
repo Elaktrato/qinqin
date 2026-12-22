@@ -368,8 +368,9 @@ go run ./tools/portuguesepacks coverage --packs /tmp/pt-packs --filled /tmp/pt-p
   `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
   before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb the bundled
   clitic rules (`pt-lemma`) read in it, and with `--forms` every form of the `pt-forms` index counts too (#741). An entry
-  that is only a form of another word (#743: *vamos*, *pais*, *é* the letter, a verb form with no table; with `--glosses`
-  the English meanings of `enwiktionary-pt-en` say which) takes no count of its own: its form counts for that word. It gives a
+  that is only a form of another word (#743: *vamos*, *pais*, *é* the letter, a verb form with no table, an inflected
+  contraction such as *daquelas*, a verb written with a clitic such as *amo-te*; with `--glosses` the English meanings of
+  `enwiktionary-pt-en` say which) takes no count of its own: its form counts for that word. It gives a
   Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
   `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
   spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in

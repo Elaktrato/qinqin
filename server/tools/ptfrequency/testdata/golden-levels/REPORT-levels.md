@@ -24,7 +24,7 @@ pt-frequency test: 22 rows; 30 pt-words entries; 14 placement lines. B1 holds 4 
 - B1: 3 by frequency (ranks 3–6)
 - B2: 3 by frequency (ranks 7–12)
 - not taught (Brazilian or pre-1990 in pt-words), passed over: 1 (trem)
-- rude (the first sense of every entry labelled vulgar, offensive or a slur; only a placement line gives one a level), passed over: 0
+- rude (the card leads with a sense labelled vulgar, offensive or a slur, or every entry's first sense is; only a placement line gives one a level), passed over: 0
 
 The first 3 B1 words by frequency, for the teachers' B1/B2 sample (REVIEW.md):
 
@@ -32,7 +32,7 @@ para, deixar, ação
 
 The first 3 B2 words by frequency, for the teachers' B1/B2 sample (REVIEW.md):
 
-parar, dar, rosa
+parar, dar, colher
 
 ## pt-levels
 

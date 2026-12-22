@@ -746,6 +746,14 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   counts cannot tell from casa or forma (essa the catafalque, olha the stew, preciso, quero, era …) are key lines in
   `stoplist.tsv`, added by the builder for the teachers' round 4. Effect on the local build: 149 of the 1,300 ≈ B1 words
   change; of the course's 241 skip words, 137 leave the level decks.
+- **P5b.9 Round 4's builder changes** (2026-12-22, builder, on the adjudicator's round-4 rulings; REVIEW.md): an
+  inflected contraction counts for its masculine singular (daquelas for daquele, as os for o); an entry written as a
+  verb with clitic pronouns (amo-te, chamo-me) counts for the verb, as pt-lemma's clitic rules read it; a verb's
+  personal infinitive -es and -em forms (ires, irem) are its forms, since pt-words' tables leave them out (irar had taken
+  ir's; the -mos and -des forms are left out, being as often a noun's plural: termos, verdes); a homograph the counts
+  cannot split goes to one word by a `spellings.tsv` line (grave, the adjective, not gravar's subjunctive); and the
+  level fill passes over a word whose card (its first entry with meanings, Brazilian or not) leads with a vulgar sense
+  (puto). melhor, pior and vários need `pt-words` entries of their own (a portuguesepacks change, follow-up).
 
 ### P8 builder rulings (2026-12-22, #745)
 

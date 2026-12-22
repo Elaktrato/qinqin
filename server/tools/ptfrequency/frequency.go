@@ -185,6 +185,11 @@ func (ix *index) addWords(dir string) error {
 			}
 			eachString(t, func(s string) { ix.add(s, i) })
 		}
+		if len(l.POS) > 0 && l.POS[0] == "verb" && l.Attrs["conjugation"] != "" {
+			for _, f := range personalInfinitive(l.Written) {
+				ix.add(f, i)
+			}
+		}
 		if v := l.Attrs["grammar"]; v != "" {
 			var g map[string]any
 			if err := json.Unmarshal([]byte(v), &g); err != nil {
@@ -648,10 +653,10 @@ func build(c config, out io.Writer) error {
 			return err
 		}
 	}
-	ix.markFormEntries()
 	if ix.rules, err = readRules(c.rules); err != nil {
 		return err
 	}
+	ix.markFormEntries()
 	stop, err := readStoplist(c.stoplist)
 	if err != nil {
 		return err

@@ -164,12 +164,51 @@ over in the fill. Entries the counts cannot tell from real nouns (essa the cataf
 adjective, quero, era, boa, chega …) are key lines in `stoplist.tsv`, marked as the builder's. On the local build of
 develop's packs: ≈ A1 502, ≈ A2 762, ≈ B1 1,300, ≈ B2 2,000 (sizes unchanged); 149 ≈ B1 words changed; of the 241 skip
 words, 137 left the level decks (104 stay: the genre words the round-2 teachers kept as real B1 vocabulary, the
-contractions, garoto/garota, curtir, chance, and phrases such as chamo-me). **Not yet read by the teachers**: round 4
-below reads the changed rows and a sample of the new ≈ B1.
+contractions, garoto/garota, curtir, chance, and phrases such as chamo-me). Round 4 below read the changed rows
+and a sample of the new ≈ B1.
 
 Left for other items: `melhor`, `pior` and `vários` are no `pt-words` headword (melhor and pior are only forms of bom
 and mau there, vários of vário), so their A1/A2 lines match nothing; *em frente*, *grelhado* and *calções* likewise.
 The server's level import takes a form's first `pt-words` entry, which for *a* is the letter (P2's entry order).
+
+## Round 4 (2026-12-22): ≈ B1 after the forms fix
+
+Both teachers read the 149 words that left ≈ B1 and the 149 that entered, the builder's 37 stoplist lines, the 104
+course skip-list words still in ≈ B1, a random sample of 150 unchanged ≈ B1 words, and three questions (rude words,
+feminine nouns, melhor/pior/vários). The adjudicator ruled 135 rows: 123 APPLY, 9 REJECT, 3 FOLLOW-UP; six were
+blocking (ama, mate, mora, fala, puto, irar), and all six are applied.
+
+- **Kept out** (`-`, 33): forms and inflected contractions (feito, quantos, santa, gira, vário, daquelas, daqueles,
+  dessas, desses, destas, destes, duma, noutra), clitic phrases (amo-te, chamo-me), rare or archaic verbs whose rank
+  was a common word's count (finar, policiar, irar, minar, papar, sarar, danar, ripar), Brazilian-led cards (puto,
+  garoto, garota, curtir, mate, mama, super), and áfrico, sós, surpreendido. puto stays out until its card leads
+  with the pt-PT "kid".
+- **To ≈ B2** (34): the genre words the course skips (vampiro, feitiço, dragão, nave, maldição, senador, federal,
+  policial, meritíssimo …), chance, somente, quão, necessitar, mano (informal), sacana and imbecil (rude/informal),
+  prostituta (society), solo and chama (nature).
+- **Placed**: pais A2 (family; the card must lead with "parents"), grave and empregada B1; melhor and pior from A1 to
+  A2 beside vários (comparing, quantities). giro stays A1.
+- **Stoplist**: the builder's 37 lines confirmed (ás reason corrected: the count is misspelt *às*); added ama|noun,
+  mate (every entry), mora|noun, chama|noun, fala (every entry: the Brazilian greeting's entry had taken the row, so
+  fala|noun alone matched nothing), vazia|noun.
+- **Rejected** (stay in ≈ B1): velhote, assassinato, coronel, major, sargento, tenente, dum, noutro, suar; cabra and
+  maldito stay too (cabra leads with "goat").
+- **Builder changes** (red first, `formentries_test.go`): an inflected contraction counts for its masculine singular
+  (daquelas for daquele; da, na, pela, dela take no row of their own, as os); a hyphenated entry that pt-lemma's
+  clitic rules read as a verb with clitic pronouns counts for the verb (amo-te, chamo-me, ajudá-lo, chamar-se); the
+  personal infinitive's -es and -em forms (ires, irem; teres) count for their verb (irar's rank was ir's personal
+  infinitive, not irá); `spellings.tsv` leads grave and graves to the adjective (the counts cannot tell it from
+  gravar's subjunctive); a word whose card leads with a vulgar sense (puto, "(Brazil, vulgar) furious") is never
+  filled.
+- **Follow-ups (not this pack's)**: melhor, pior and vários have no pt-words entry (English Wiktionary files them as
+  forms of bom, mau and vário, and portuguesepacks makes no entry of a form page), so their A2 lines match nothing
+  until the dictionary gives them entries; preciso (lead with "necessary") and graças ("thanks", *graças a*) get B1
+  lines once their senses lead so; risco should lead with "risk"; giro to B1 once the pt-PT adjective leads;
+  empregada's card leads with "female equivalent of empregado"; escalar, branca and pais need their pt-PT sense first.
+
+**Result** on the local build (develop's packs): ≈ A1 502, ≈ A2 763, ≈ B1 1,300, ≈ B2 2,000; 69 words left ≈ B1 and
+69 entered (67 by frequency from the top of ≈ B2, grave and empregada by placement). **Round 5** (both teachers, the 69
+entrants only) follows.
 
 ## To check at pin time (round 4, owner check)
 

@@ -271,3 +271,133 @@ func TestRudeWordsAreNotFilled(t *testing.T) {
 		t.Errorf("rude passed over: %v", st.rude)
 	}
 }
+
+// round4Index reads a pt-words sample and its glosses as build does, with the pt-lemma clitic rules.
+func round4Index(t *testing.T, dict, glosses string) *index {
+	t.Helper()
+	dir := t.TempDir()
+	for name, body := range map[string]string{"pt-words/dictionary.json": dict, "en/glosses.json": glosses} {
+		p := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	ix := newIndex()
+	if err := ix.addWords(filepath.Join(dir, "pt-words")); err != nil {
+		t.Fatal(err)
+	}
+	if err := ix.addGlosses(filepath.Join(dir, "en")); err != nil {
+		t.Fatal(err)
+	}
+	var err error
+	if ix.rules, err = readRules("../../../plugins/data/pt-lemma/rules.json"); err != nil {
+		t.Fatal(err)
+	}
+	ix.markFormEntries()
+	return ix
+}
+
+func round4Rows(t *testing.T, ix *index, list string, sp spellings) map[string]int64 {
+	t.Helper()
+	var st freqStats
+	rows, err := ix.rank(strings.NewReader(list), stoplist{words: map[string]string{}, forms: map[string]string{}, matched: map[string]bool{}}, sp, brazilian{}, &st)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := map[string]int64{}
+	for _, r := range rows {
+		out[r.written] = r.count
+	}
+	return out
+}
+
+// Round 4 of the pt-levels review (#743): an inflected contraction counts for its masculine singular (daquelas and
+// dessas for daquele and desse, as os for o), whatever their counts; a word written as a verb with a clitic pronoun
+// counts for the verb (amo-te for amar, as the clitic forms no entry has); a verb's personal infinitive is its form
+// (ires and irem of ir, not of the rare irar, whose present subjunctive they are too).
+func TestRound4FormsCountForTheirWord(t *testing.T) {
+	const dict = `{"entries":[
+{"written":"daquele","key":"daquele|contraction","pos":["contraction"]},
+{"written":"daquelas","key":"daquelas|contraction","pos":["contraction"]},
+{"written":"desse","key":"desse|contraction","pos":["contraction"]},
+{"written":"dessas","key":"dessas|contraction","pos":["contraction"]},
+{"written":"amar","key":"amar|verb","pos":["verb"],"attrs":{"conjugation":"{\"present\":{\"1s\":[\"amo\"],\"3s\":[\"ama\"]}}"}},
+{"written":"amo-te","key":"amo-te|phrase","pos":["phrase"],"attrs":{"variety":"PT"}},
+{"written":"ir","key":"ir|verb","pos":["verb"],"attrs":{"conjugation":"{\"present\":{\"1s\":[\"vou\"]}}"}},
+{"written":"irar","key":"irar|verb","pos":["verb"],"attrs":{"conjugation":"{\"present\":{\"3s\":[\"ira\"]},\"present-subjunctive\":{\"2s\":[\"ires\"],\"3p\":[\"irem\"]}}"}},
+{"written":"bem-vindo","key":"bem-vindo|adjective","pos":["adjective"]}
+]}`
+	const glosses = `{"entries":[
+{"key":"daquele|contraction","senses":[["contraction of de + aquele, literally “of/from that (masculine)”"]]},
+{"key":"daquelas|contraction","senses":[["contraction of de + aquelas, literally “of/from those (feminine)”: feminine plural of daquele"]]},
+{"key":"desse|contraction","senses":[["contraction of de + esse, literally “of/from that (masculine, near you)”"]]},
+{"key":"dessas|contraction","senses":[["contraction of de + essas, literally “of/from those (feminine, near you)”: feminine plural of desse"]]},
+{"key":"amo-te|phrase","senses":[["(Portugal) I love you"]]},
+{"key":"irar|verb","senses":[["to anger"]]},
+{"key":"bem-vindo|adjective","senses":[["welcome"]]}
+]}`
+	const list = "ir 1000\nvou 500\nires 70\nirem 30\nira 5\namo-te 60\namar 10\namo 5\ndaquelas 300\ndaquele 100\ndessas 50\ndesse 200\nbem-vindo 40\n"
+	ix := round4Index(t, dict, glosses)
+	rows := round4Rows(t, ix, list, spellings{})
+	for _, w := range []string{"daquelas", "dessas", "amo-te"} {
+		if n, ok := rows[w]; ok {
+			t.Errorf("%s has its own row (count %d), want none", w, n)
+		}
+	}
+	for w, want := range map[string]int64{"daquele": 400, "desse": 250, "amar": 75, "ir": 1600, "irar": 5, "bem-vindo": 40} {
+		if rows[w] != want {
+			t.Errorf("%s: count %d, want %d", w, rows[w], want)
+		}
+	}
+}
+
+// A card that leads with a vulgar sense is rude for the fill (round 4, puto): the server shows a written form's first
+// entry, and puto's is the Brazilian adjective "(Brazil, vulgar) furious", whatever the pt-PT noun "kid" after it.
+func TestCardLedByAVulgarSenseIsRude(t *testing.T) {
+	const dict = `{"entries":[
+{"written":"puto","key":"puto|adjective","pos":["adjective"],"attrs":{"variety":"BR"}},
+{"written":"puto","key":"puto|noun","pos":["noun"]},
+{"written":"cabra","key":"cabra|noun","pos":["noun"]},
+{"written":"cabra","key":"cabra|noun|2","pos":["noun"]}
+]}`
+	const glosses = `{"entries":[
+{"key":"puto|adjective","senses":[["(Brazil, informal, vulgar, colloquial) furious, angry"]]},
+{"key":"puto|noun","senses":[["(Portugal, informal) kid"]]},
+{"key":"cabra|noun","senses":[["goat"]]},
+{"key":"cabra|noun|2","senses":[["(vulgar, derogatory) bitch"]]}
+]}`
+	ix := round4Index(t, dict, glosses)
+	if !ix.rude("puto") {
+		t.Error("puto is not rude, but its card leads with the Brazilian vulgar sense")
+	}
+	if ix.rude("cabra") {
+		t.Error("cabra is rude, but its card leads with goat")
+	}
+}
+
+// grave is the adjective (serious), not gravar's present subjunctive (round 4): the committed spellings.tsv leads the
+// listed forms grave and graves to the adjective, so gravar takes none of their count.
+func TestGraveCountsForTheAdjective(t *testing.T) {
+	sp, err := readSpellings("spellings.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range []string{"grave", "graves"} {
+		if sp[f] != "grave|adjective" {
+			t.Errorf("spellings.tsv leads %s to %q, want grave|adjective", f, sp[f])
+		}
+	}
+	const dict = `{"entries":[
+{"written":"grave","key":"grave|adjective","pos":["adjective"],"attrs":{"grammar":"{\"pos\":\"adjective\",\"plural\":[\"graves\"]}"}},
+{"written":"grave","key":"grave|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"graves\"]}"}},
+{"written":"gravar","key":"gravar|verb","pos":["verb"],"attrs":{"conjugation":"{\"present-subjunctive\":{\"2s\":[\"graves\"],\"3s\":[\"grave\"]}}"}}
+]}`
+	ix := round4Index(t, dict, `{"entries":[]}`)
+	rows := round4Rows(t, ix, "grave 8000\ngravar 4000\ngraves 3000\n", sp)
+	if rows["grave"] != 11000 || rows["gravar"] != 4000 {
+		t.Errorf("grave %d, gravar %d; want 11000 and 4000", rows["grave"], rows["gravar"])
+	}
+}
