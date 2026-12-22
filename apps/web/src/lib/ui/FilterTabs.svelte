@@ -1,6 +1,6 @@
 <script lang="ts">
-	// Underline toggle tabs (#487): a row of filters that each show or hide one kind of thing, several on at once
-	// (the activity widget's types). The tabs' look (design §5): muted at rest, the shown ones in the text colour on
+	// Underline toggle tabs (#487): a row of filters that each show or hide one kind of thing, several on at once.
+	// The tabs' look (design §5): muted at rest, the shown ones in the text colour on
 	// a 2px accent underline, a count beside the label; 44px targets. One row that scrolls sideways (scrollRow.ts),
 	// with a fade on the side where more lies. A toolbar with one tab stop: Left/Right move (wrapping, mirrored in
 	// right-to-left text), Home/End jump, and the focused tab comes into view; Space and Enter toggle. No scrollbar: a

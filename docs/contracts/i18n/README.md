@@ -53,7 +53,7 @@ at most 120 characters. The first segment is one of this closed list:
 `app`, `nav`, `common`, `auth`, `account`, `search`, `entry`, `study`, `flashcards`, `reader`, `journal`,
 `grammar`, `stats`, `weekly`, `goals`, `notes`, `lookups`, `settings`, `admin`, `sources`, `packs`, `pwa`,
 `widgets`, `activity`, `apiError`, `format`, `features`, `milestones`, `scripts`, `topics`, `practice`, `courses`,
-`groups`, `announcements`, `safety`, `friends`, `journalShare`, `challenges`, `profile`, `inbox`, `community`, `banners`
+`groups`, `announcements`, `safety`, `friends`, `journalShare`, `challenges`, `profile`, `inbox`, `community`, `banners`, `problems`
 <!-- areas:end -->
 
 - A key is **stable and never reused**. Changing a message's meaning means a new key; a removed key is appended
@@ -115,7 +115,7 @@ q-value (server). For each candidate in order: an exact match ignoring case in t
 `zh` candidate without a script the script is inserted (`zh-TW`, `zh-HK`, `zh-MO` → `zh-Hant`, every other `zh`
 → `zh-Hans`); then trailing subtags are dropped one at a time. First hit wins, spelled as the supported list
 spells it; no hit → `en`. The supported list is the catalogues that exist: on the web every
-`messages/<tag>/index.ts` (`catalogueLanguages`), `en` first; today `["en", "de", "es", "ja", "zh-Hans"]`.
+`messages/<tag>/index.ts` (`catalogueLanguages`), `en` first; today `["en", "de", "es", "hr", "ja", "zh-Hans"]`.
 
 Formatting locale (web and Android; `negotiate.json` `formatLocale`): dates and numbers use the interface
 language plus the region of the first device language with the same primary subtag (`en` + `en-GB` → `en-GB`),

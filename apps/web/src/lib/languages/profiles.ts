@@ -10,6 +10,21 @@ import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 export type Script = 'han' | 'latin' | 'other';
 export type PracticeMode = 'decks' | 'levels' | 'characterMap';
+/**
+ * How typed answers and search queries match besides case (#709, docs/contracts/languages/stress.json): `umlauts`
+ * (German ä ö ü ß also typed ae oe ue ss), `stress` (stress marks ignored), `yo` (ё and е match each other);
+ * Portuguese (#735, docs/contracts/languages/diacritics.json): `diacritics` (accents, tilde and cedilla ignored in
+ * search; a typed slip in them is corrected unless it spells another word), `ao1990` (a spelling from before the 1990
+ * agreement is taken as the current one: acção is ação).
+ */
+export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
+/**
+ * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
+ * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
+ */
+export type GenderAid = 'article' | 'grammar' | '';
+/** A grammar drill a profile can name (#722). */
+export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -30,7 +45,65 @@ export interface LanguageProfile {
 	practiceModes: readonly PracticeMode[];
 	/** The scripts the writing-system trainer teaches (#204): ids of its script data. Empty: the trainer does not appear. */
 	writingSystems: readonly string[];
+	/** How typed answers and search queries match besides case (#709). */
+	folding: readonly Folding[];
+	/** The gender aids' source: gender colours, the articles drill, the article on a reverse card (#709). */
+	genderAid: GenderAid;
+	/**
+	 * The Reader reads whole words (dictionary segmentation, a shipped lemmatizer table, or a form index pack: Russian's
+	 * ru-forms, #728): word counts, word states, uploads.
+	 */
+	wordCounts: boolean;
+	/** The translation exercises' AI review is written for the language. */
+	translation: boolean;
+	/** The server reads an unmatched word of an alphabet as a compound of dictionary words (not Portuguese, #735). */
+	compounds: boolean;
+	/**
+	 * The Practice drills of the language's grammar that read its own drill data (#722): `genders` (a noun's masculine,
+	 * feminine or neuter gender), `aspect-pairs` (a verb's aspect partner) and `case-endings` (a noun's case in a short
+	 * sentence), Russian's. Portuguese has a gender aid (#745) but none of these; its o/a drill is P9's.
+	 */
+	grammarDrills: readonly GrammarDrill[];
+	/**
+	 * The object pronouns a clitic rule can take off a verb joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo),
+	 * each with the part of speech of its dictionary entry; the server's lookup lists, after the verb, the pronoun each
+	 * rule's reason names. Empty elsewhere.
+	 */
+	clitics: Readonly<Record<string, string>>;
+	/**
+	 * The dictionaries give IPA transcriptions (readings of type `ipa`) that follow the workspace's Show IPA on cards
+	 * setting (Portuguese, #745, ipaCards.ts): never a hint on a card's front, shown with the answer unless the setting
+	 * says never, and the first one in the lookup popup. German's IPA stays a plain reading.
+	 */
+	ipa: boolean;
 }
+
+/** The European Portuguese object pronouns a clitic rule names (#741; o for -lo and -no too), and two joined (mo, lho). */
+const PT_CLITICS: Readonly<Record<string, string>> = {
+	me: 'pronoun',
+	te: 'pronoun',
+	se: 'pronoun',
+	nos: 'pronoun',
+	vos: 'pronoun',
+	lhe: 'pronoun',
+	lhes: 'pronoun',
+	o: 'pronoun',
+	a: 'pronoun',
+	os: 'pronoun',
+	as: 'pronoun',
+	mo: 'contraction',
+	ma: 'contraction',
+	mos: 'contraction',
+	mas: 'contraction',
+	to: 'contraction',
+	ta: 'contraction',
+	tos: 'contraction',
+	tas: 'contraction',
+	lho: 'contraction',
+	lha: 'contraction',
+	lhos: 'contraction',
+	lhas: 'contraction'
+};
 
 const ALL_PRACTICE: readonly PracticeMode[] = ['decks', 'levels', 'characterMap'];
 const PLAIN_KINDS: readonly StudyCardKind[] = [
@@ -69,7 +142,15 @@ export const PROFILES: readonly LanguageProfile[] = [
 			'speaking'
 		],
 		practiceModes: ALL_PRACTICE,
-		writingSystems: ['bopomofo']
+		writingSystems: ['bopomofo'],
+		folding: [],
+		genderAid: '',
+		wordCounts: true,
+		translation: true,
+		compounds: true,
+		grammarDrills: [],
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'ja',
@@ -83,7 +164,15 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: ['vocab', 'sentence', 'writing', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking'],
 		practiceModes: ALL_PRACTICE,
-		writingSystems: ['hiragana', 'katakana']
+		writingSystems: ['hiragana', 'katakana'],
+		folding: [],
+		genderAid: '',
+		wordCounts: true,
+		translation: true,
+		compounds: true,
+		grammarDrills: [],
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'es',
@@ -97,7 +186,37 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
-		writingSystems: []
+		writingSystems: [],
+		folding: [],
+		genderAid: '',
+		wordCounts: false,
+		translation: false,
+		compounds: true,
+		grammarDrills: [],
+		clitics: {},
+		ipa: false
+	},
+	{
+		code: 'de',
+		script: 'latin',
+		readings: [],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['umlauts'],
+		genderAid: 'article',
+		wordCounts: true,
+		translation: true,
+		compounds: true,
+		grammarDrills: [],
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'ko',
@@ -111,11 +230,41 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
-		writingSystems: ['hangul']
+		writingSystems: ['hangul'],
+		folding: [],
+		genderAid: '',
+		wordCounts: false,
+		translation: false,
+		compounds: true,
+		grammarDrills: [],
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'ru',
 		script: 'other',
+		readings: ['stress'],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: ['cyrillic'],
+		folding: ['stress', 'yo'],
+		genderAid: 'grammar',
+		wordCounts: true,
+		translation: true,
+		compounds: true,
+		grammarDrills: ['genders', 'aspect-pairs', 'case-endings'],
+		clitics: {},
+		ipa: false
+	},
+	{
+		code: 'pt',
+		script: 'latin',
 		readings: [],
 		romanisations: [],
 		segmentation: 'spaces',
@@ -125,7 +274,15 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
-		writingSystems: ['cyrillic']
+		writingSystems: [],
+		folding: ['diacritics', 'ao1990'],
+		genderAid: 'grammar',
+		wordCounts: false,
+		translation: false,
+		compounds: false,
+		grammarDrills: [],
+		clitics: PT_CLITICS,
+		ipa: true
 	},
 	{
 		code: '*',
@@ -139,7 +296,15 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
-		writingSystems: []
+		writingSystems: [],
+		folding: [],
+		genderAid: '',
+		wordCounts: false,
+		translation: false,
+		compounds: true,
+		grammarDrills: [],
+		clitics: {},
+		ipa: false
 	}
 ];
 
@@ -161,7 +326,34 @@ export function writingSystemsOf(code: string): readonly string[] {
 	return profileOf(code).writingSystems;
 }
 
-/** hasReadings: entries carry a reading system (pinyin, kana), so the reader's Display tab applies: `readings`. */
+/**
+ * The reading types written in the word itself, not over it (plan ruling 8.4): Russian stress (молоко́). The Reader's
+ * ruby, its size and the Han fonts are not theirs; they are drawn in the word (#719, lib/components/StressedText).
+ */
+const IN_WORD_READINGS: ReadonlySet<string> = new Set(['stress']);
+
+/** isInWordReading: a reading of this type is the word itself with marks (stress), never a row or ruby of its own. */
+export function isInWordReading(type: string): boolean {
+	return IN_WORD_READINGS.has(type.trim().toLowerCase());
+}
+
+/**
+ * hasReadings: entries carry a reading system drawn over the text (pinyin, kana), so the reader's Display tab
+ * applies: `readings`, without the readings written in the word (stress).
+ */
 export function hasReadings(code: string): boolean {
-	return profileOf(code).readings.length > 0;
+	return profileOf(code).readings.some((r) => !IN_WORD_READINGS.has(r));
+}
+
+/**
+ * hasInWordReadings: entries carry a reading written in the word (Russian stress, #719): the Reader draws it in the
+ * text by its readings setting, and every screen shows the word with it.
+ */
+export function hasInWordReadings(code: string): boolean {
+	return profileOf(code).readings.some((r) => IN_WORD_READINGS.has(r));
+}
+
+/** folds: the language matches typed answers and search queries with `folding` (#709). */
+export function folds(code: string | null | undefined, folding: Folding): boolean {
+	return profileOf(code ?? '').folding.includes(folding);
 }

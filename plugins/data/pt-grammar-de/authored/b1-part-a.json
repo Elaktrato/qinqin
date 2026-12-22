@@ -1,0 +1,2215 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Presente do conjuntivo: the forms",
+      "lesson": {
+        "id": "b1-conjuntivo-forms",
+        "level": "b1",
+        "title": "Presente do conjuntivo: die Formen (fale, coma, parta)",
+        "summary": "Der presente do conjuntivo (Subjunktiv Präsens) ist eine zweite Reihe von Präsensformen, die nach espero que und quero que steht. Du bildest ihn aus der eu-Form des presente, indem du das -o durch e (-ar-Verben) oder a (-er-, -ir-Verben) ersetzt: falo → fale, como → coma, faço → faça.",
+        "pattern": [
+          "eu falo → fale, eu como → coma, eu parto → parta (-o streichen; -ar-Verben bekommen -e, -er- und -ir-Verben -a)",
+          "fale (eu), fales (tu), fale (ele, você), falemos (nós), falem (eles, vocês); coma, comas, coma, comamos, comam",
+          "sieben Ausnahmen (nicht aus der eu-Form): seja, esteja, vá (vamos, vão), haja, saiba, queira, dê (demos, deem)"
+        ],
+        "body": [
+          "Der presente do conjuntivo (Subjunktiv Präsens) ist die Verbform, die das Portugiesische nach Ausdrücken wie espero que (ich hoffe, dass), quero que (ich will, dass) und é preciso que (es ist nötig, dass) verwendet. Achtung: Er entspricht nicht dem deutschen Konjunktiv. Im Deutschen steht nach „ich hoffe, dass“ ganz normal der Indikativ (ich hoffe, dass du kommst). Im Portugiesischen steht der conjuntivo: Espero que venhas. Wann du ihn brauchst, zeigen die nächsten Lektionen. Hier geht es um die Bildung. Nimm die eu-Form des presente (Präsens), streich das -o am Ende und häng den „anderen“ Vokal an: Verben auf -ar bekommen e, Verben auf -er und -ir bekommen a. Aus falo wird fale, aus como wird coma, aus parto wird parta. Dann hängst du die Personalendungen an, die du schon kennst (-s, -mos, -m): fale, fales, fale, falemos, falem; coma, comas, coma, comamos, comam. Die eu-Form und die ele-Form (die auch für você und o senhor gilt) sind immer gleich: É preciso que eu fale com ela, É preciso que ele fale com ela.",
+          "Weil du von der eu-Form ausgehst, übernehmen Verben mit unregelmäßiger eu-Form deren Stamm: faço → faça, digo → diga, tenho → tenha, venho → venha, ponho → ponha, vejo → veja, posso → possa, durmo → durma, peço → peça. Der neue Stamm gilt in allen Personen, auch bei nós: façamos, tenhamos, durmamos, peçamos (nie 'fazamos', 'dormamos'). Ausnahme: Bei Verben auf -ear steht das i nur in den betonten Formen, bei nós fällt es weg: passeie, passeies, passeie, passeemos, passeiem (nie 'passeiemos'). Nur sieben Verben halten sich nicht an die Regel. Die lernst du einfach auswendig: ser (seja), estar (esteja), ir (vá), haver (haja), saber (saiba), querer (queira), dar (dê). Bei ir und dar musst du in der nós- und der eles-Form aufpassen: vá, vás, vá, vamos, vão; dê, dês, dê, demos, deem (deem schreibt man nach dem Rechtschreibabkommen von 1990 ohne Akzent). Vamos und vão sehen genauso aus und klingen genauso wie im presente do indicativo (Indikativ Präsens). Demos schreibst du meist wie im pretérito perfeito (Vergangenheit: wir gaben), sprichst es aber anders aus: im conjuntivo mit geschlossenem e /ˈdemuʃ/, im pretérito perfeito mit offenem e /ˈdɛmuʃ/. In Portugal darf man den conjuntivo zur Unterscheidung auch dêmos schreiben; du wirst beide Schreibungen sehen. Welche Form gemeint ist, erkennst du beim Lesen sonst nur am Zusammenhang, zum Beispiel an einem vorangehenden espero que.",
+          "Die gute Nachricht: Viele Formen kennst du schon. Höfliche Aufforderungen im imperativo (Imperativ) wie Fale mais devagar oder Venha cá sind Formen des presente do conjuntivo. Das Gleiche gilt für verneinte Aufforderungen mit tu wie Não fales oder Não venhas. Bei Verben auf -car, -gar und -çar ändert sich vor dem e der Endung die Schreibung, damit der Konsonant so klingt wie im Infinitiv: chegar → chegue, cheguemos; ficar → fique, fiquemos; começar → comece, comecemos. In der Bedeutung „es gibt“ steht haver immer im Singular, auch wenn es um mehrere Dinge geht, genau wie das deutsche „es gibt“: haja lugares, nie 'hajam'.",
+          "Zwei Fallen solltest du kennen. Erstens tauschen die Endungen die Rollen: Im conjuntivo haben die -er- und -ir-Verben die Endungen -a, -as, -a, -amos, -am und sehen damit aus wie Präsensformen eines -ar-Verbs. Die -ar-Verben haben dagegen -e, -es, -e, -emos, -em und sehen aus wie Präsensformen eines -er-Verbs. In Espero que comam bem steht comam (conjuntivo von comer), nicht comem (presente do indicativo). Du hörst den Unterschied auch: comam /ˈkomɐ̃w̃/ mit geschlossenem o, comem /ˈkɔmɐ̃j̃/ mit offenem o. Prüf also zuerst die Verbgruppe (-ar → e; -er/-ir → a). Zweitens: Bilde die Form aus der eu-Form, nicht aus dem Infinitiv. Die eu-Form von ter ist tenho, also Espero que o Pedro tenha tempo. Bei dizer ist sie digo, also diga, nie 'diza'. Bei fazer ist sie faço, also faça, faças, nie 'faza', 'fazas'. Übrigens: o Pedro mit Artikel ist im europäischen Portugiesisch ganz normal. Im Deutschen klingt „der Pedro“ dagegen umgangssprachlich oder regional (vor allem in Süddeutschland und Österreich). In der Übersetzung steht deshalb einfach Pedro."
+        ],
+        "examples": [
+          {
+            "id": "b1-conjuntivo-forms-1",
+            "text": "Espero que a Ana goste da prenda.",
+            "translation": "Ich hoffe, das Geschenk gefällt Ana.",
+            "focus": "goste",
+            "distractors": [
+              "gosta",
+              "gostas",
+              "gostes"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-forms-2",
+            "text": "Quero que faças o jantar hoje.",
+            "translation": "Ich möchte, dass du heute das Abendessen machst.",
+            "focus": "faças",
+            "distractors": [
+              "fazes",
+              "fazas",
+              "fazer"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-forms-3",
+            "text": "Espero que comam bem no Porto.",
+            "reading": "/ɨʃˈpɛɾu kɨ ˈkomɐ̃w̃ ˈbɐ̃j̃ nu ˈpoɾtu/",
+            "translation": "Ich hoffe, ihr esst in Porto gut.",
+            "focus": "comam",
+            "distractors": [
+              "comem",
+              "come",
+              "comer"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-forms-4",
+            "text": "Espero que haja lugares no comboio das oito.",
+            "translation": "Ich hoffe, im Zug um acht gibt es noch freie Plätze.",
+            "focus": "haja",
+            "distractors": [
+              "há",
+              "haje",
+              "hajam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-forms-5",
+            "text": "É preciso que sejas paciente com os alunos.",
+            "translation": "Du musst mit den Schülern geduldig sein.",
+            "focus": "sejas",
+            "distractors": [
+              "és",
+              "sejes",
+              "seres"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-forms-6",
+            "text": "Espero que chegues a horas ao trabalho.",
+            "translation": "Ich hoffe, du kommst pünktlich zur Arbeit.",
+            "focus": "chegues",
+            "distractors": [
+              "chegas",
+              "cheges",
+              "chegar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-forms-7",
+            "text": "Espero que o Pedro tenha tempo amanhã.",
+            "translation": "Ich hoffe, Pedro hat morgen Zeit.",
+            "focus": "tenha",
+            "distractors": [
+              "tem",
+              "tena",
+              "tenhe"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Conjuntivo after wishes and requests",
+      "lesson": {
+        "id": "b1-conjuntivo-wishes",
+        "level": "b1",
+        "title": "Conjuntivo nach Wünschen und Bitten: quero que, espero que",
+        "summary": "Wenn du willst, hoffst, darum bittest oder lieber möchtest, dass jemand anders etwas tut, steht das Verb nach que im conjuntivo: Quero que venhas. Handelst du selbst, steht stattdessen der Infinitiv: Quero ir.",
+        "pattern": [
+          "querer / esperar / pedir / preferir que + conjuntivo: Quero que venhas. Oxalá + conjuntivo: Oxalá faça sol!",
+          "dieselbe Person → Infinitiv: Quero ir. (nicht 'Quero que eu vá')",
+          "deixar + Person + Infinitiv (üblich) oder deixar que + conjuntivo: Não me deixam sair."
+        ],
+        "body": [
+          "Wenn du willst, hoffst, bittest oder lieber möchtest, dass eine andere Person etwas tut, verbindet das Portugiesische Hauptsatz und Nebensatz mit que. Das Verb im Nebensatz steht dann im conjuntivo (Subjunktiv). Steht das Verb im Hauptsatz im presente (Präsens), folgt der presente do conjuntivo: Quero que venhas (Ich will, dass du kommst), Espero que estejas bem (Ich hoffe, es geht dir gut), Prefiro que fiques em casa (Mir ist es lieber, wenn du zu Hause bleibst). So funktionieren unter anderem querer que (wollen), esperar que (hoffen), pedir que (bitten), preferir que (lieber wollen, vorziehen) und deixar que (lassen, erlauben). Bei pedir steht die Person, die man bittet, normalerweise mit a direkt nach dem Verb, also vor que: O professor pede aos alunos que desliguem os telemóveis. Esperar heißt auch „warten“: Espero que chegues kann je nach Zusammenhang auch „Ich warte, bis du kommst“ bedeuten. Auch dann steht der conjuntivo. Ein falscher Freund aus den Beispielen: a constipação ist die Erkältung, nicht die Verstopfung (Konstipation). Verstopfung heißt prisão de ventre. In Brasilien bedeutet constipação dagegen meist Verstopfung.",
+          "Hier hilft dir das Deutsche: Der Satzbau ist derselbe. Ich will, dass du kommst – Quero que venhas. Die Person wird Subjekt eines eigenen Nebensatzes, und die Endung des conjuntivo zeigt, wer gemeint ist: Quero que venhas (du), Quero que venha (er, sie, Sie), Quero que venham (sie, ihr). Nur der Modus ist anders: Im Deutschen steht nach „dass“ der Indikativ, im Portugiesischen der conjuntivo. Verlass dich beim Modus also nicht auf dein deutsches Sprachgefühl: 'Quero que vens' ist falsch. Achtung bei der höflichen Form Queria (ich hätte gern, ich wollte): Danach steht der pretérito imperfeito do conjuntivo (Subjunktiv der Vergangenheit), also Queria que viesses, nicht 'Queria que venhas'. Diese Form lernst du später; bis dahin bleib bei Quero que.",
+          "Bei pedir unterscheidet sich der Satzbau vom Deutschen. Im Deutschen sagst du „jemanden bitten, etwas zu tun“, mit Akkusativ und zu-Infinitiv. Im Portugiesischen ist die Person indirektes Objekt mit a (oder me, te, lhe), und nach que folgt der conjuntivo: Peço-te que venhas, Peço-lhe que venha (nicht 'Peço-o que venha'). In der Umgangssprache hörst du auch pedir para + Infinitiv: Pedi-lhe para vir. Deixar entspricht dem deutschen „lassen“ im Sinn von „erlauben“: Person als Objekt plus Infinitiv. Im Alltag ist das die übliche Wahl: Os meus pais não me deixam sair à noite (Meine Eltern lassen mich abends nicht ausgehen). Deixar que + conjuntivo gibt es auch, es ist aber seltener. Achtung: „Lassen“ im Sinn von „veranlassen“ (Ich lasse das Auto reparieren) ist nicht deixar, sondern mandar: Mandei arranjar o carro (Ich habe das Auto reparieren lassen). Außerdem begegnet dir oxalá (hoffentlich; das x klingt wie „sch“, betont wird die letzte Silbe), ein altes Wort aus dem Arabischen. Danach steht immer der conjuntivo, obwohl im Deutschen nach „hoffentlich“ der Indikativ steht (hoffentlich scheint die Sonne): Oxalá faça sol no fim de semana! In Portugal ist oxalá geläufig, klingt aber etwas gehobener oder nachdrücklicher. Im Alltag sagst du meist Espero que: Espero que faça sol no fim de semana.",
+          "Nach Verben des Wollens, Hoffens und Vorziehens braucht der conjuntivo zwei verschiedene Personen: eine, die etwas will, und eine, die handelt. Ist es dieselbe Person, steht direkt der Infinitiv, genau wie im Deutschen: Quero ir ao cinema (Ich will ins Kino gehen), Espero chegar a horas (Ich hoffe, pünktlich anzukommen), Prefiro ficar em casa (Ich bleibe lieber zu Hause). 'Quero que eu vá' ist falsch, so wie im Deutschen niemand „Ich will, dass ich gehe“ sagt. Bei querer und preferir verschwinden que und der conjuntivo, sobald beide Verben dasselbe Subjekt haben. Auch bei esperar ist bei gleicher Person der Infinitiv normal. Vergleiche Espero chegar a horas (Ich hoffe, pünktlich anzukommen) mit Espero que chegues a horas (Ich hoffe, dass du pünktlich ankommst)."
+        ],
+        "examples": [
+          {
+            "id": "b1-conjuntivo-wishes-1",
+            "text": "Quero que venhas jantar connosco no sábado.",
+            "translation": "Ich möchte, dass du am Samstag zum Abendessen zu uns kommst.",
+            "focus": "venhas",
+            "distractors": [
+              "vens",
+              "vir",
+              "vinhas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-wishes-2",
+            "text": "Espero que estejas melhor da constipação.",
+            "translation": "Ich hoffe, es geht dir mit deiner Erkältung besser.",
+            "focus": "estejas",
+            "distractors": [
+              "estás",
+              "sejas",
+              "estares"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-wishes-3",
+            "text": "O professor pede aos alunos que desliguem os telemóveis.",
+            "translation": "Der Lehrer bittet die Schüler, ihre Handys auszuschalten.",
+            "focus": "desliguem",
+            "distractors": [
+              "desligam",
+              "desligar",
+              "desligem"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-wishes-4",
+            "text": "Prefiro que fiques em casa hoje, porque está muito frio.",
+            "translation": "Mir ist es lieber, wenn du heute zu Hause bleibst, weil es sehr kalt ist.",
+            "focus": "fiques",
+            "distractors": [
+              "ficas",
+              "ficar",
+              "ficavas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-wishes-5",
+            "text": "Quero ir ao cinema contigo amanhã.",
+            "translation": "Ich will morgen mit dir ins Kino gehen.",
+            "focus": "ir",
+            "distractors": [
+              "que eu vá",
+              "vá",
+              "vou"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-wishes-6",
+            "text": "Os meus pais não querem que eu saia à noite.",
+            "translation": "Meine Eltern wollen nicht, dass ich abends ausgehe.",
+            "focus": "saia",
+            "distractors": [
+              "saio",
+              "sair",
+              "sais"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-wishes-7",
+            "text": "Oxalá faça sol no fim de semana!",
+            "translation": "Hoffentlich scheint am Wochenende die Sonne!",
+            "focus": "faça",
+            "distractors": [
+              "faz",
+              "fazer",
+              "faças"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Conjuntivo after feelings and doubt",
+      "lesson": {
+        "id": "b1-conjuntivo-doubt",
+        "level": "b1",
+        "title": "Conjuntivo nach Gefühlen und Zweifeln: tenho pena que, duvido que, talvez",
+        "summary": "Nach Ausdrücken für Gefühle (Tenho pena que, Estou contente que, Lamento que) und Zweifel (Duvido que, Não acho que, Talvez) steht der conjuntivo. Nach Acho que und Penso que, die deine Meinung ausdrücken, steht der indicativo (Indikativ).",
+        "pattern": [
+          "Tenho pena que / Estou contente que / Lamento que / Duvido que + conjuntivo",
+          "Acho que / Penso que + indicativo; Não acho que / Não creio que + conjuntivo",
+          "Talvez (vor dem Verb) + conjuntivo: Talvez chova amanhã."
+        ],
+        "body": [
+          "Wenn du mit einem Gefühl auf etwas reagierst, steht das Verb nach que im presente do conjuntivo (Subjunktiv Präsens). Es geht nicht um die Tatsache, sondern um dein Gefühl dazu. Tenho pena que não possas vir (Schade, dass du nicht kommen kannst), Estou contente que estejas aqui (Ich freue mich, dass du da bist), Lamento que a loja esteja fechada (Es tut mir leid, dass der Laden geschlossen ist). Im Deutschen steht hier überall der Indikativ. Lass dich davon nicht beirren. Ausnahme: Nach Ainda bem que (zum Glück; gut, dass) steht der indicativo (Indikativ), obwohl der Ausdruck ein Gefühl zeigt: Ainda bem que estás aqui, Ainda bem que vieste. Lamento ist etwas förmlicher als Tenho pena. Lamentar heißt „bedauern“, nicht „lamentieren, jammern“. Dafür sagst du queixar-se oder reflexiv lamentar-se (Está sempre a lamentar-se: Er jammert ständig). Und Tenho pena dele heißt „Er tut mir leid“. Für den conjuntivo brauchst du wie bei Wünschen zwei verschiedene Subjekte. Ist es dieselbe Person, nimm den Infinitiv: nach ter pena mit de (Tenho pena de não poder ir), nach estar contente mit por (Estou contente por estar aqui). Nach lamentar folgt der Infinitiv direkt (Lamento não poder ir).",
+          "Mit Zweifeln ist es ähnlich, nur dürfen Hauptsatz und Nebensatz hier auch dasselbe Subjekt haben. Nach Duvido que (ich bezweifle, dass) steht immer der conjuntivo: Duvido que o Rui saiba a resposta, Duvido que eu consiga acabar hoje (Ich bezweifle, dass ich heute fertig werde). Auch talvez (vielleicht) verlangt den conjuntivo, wenn es vor dem Verb steht, und dort steht es normalerweise: Talvez chova amanhã (Vielleicht regnet es morgen), Talvez o Tiago tenha razão. Hier ist die Falle für Deutschsprachige besonders groß, denn im Deutschen sagst du ganz normal „vielleicht regnet es“. Der indicativo (Indikativ) ist nach talvez aber falsch: 'Talvez chove' sagt man nicht. Ir + Infinitiv brauchst du nach talvez nicht, denn der presente do conjuntivo deckt die Zukunft schon ab: Talvez venham amanhã (Vielleicht kommen sie morgen). Im Alltag hörst du auch se calhar (vielleicht). Danach steht der indicativo: Se calhar chove amanhã.",
+          "Bei Verben der Meinung lohnt sich ein genauer Blick. Acho que, Penso que und Creio que (ich finde, ich denke, ich glaube) stellen das Folgende als deine Überzeugung dar. Deshalb steht danach der indicativo: Acho que a Sofia tem razão. Sag nie 'Acho que tenha razão'. Setzt du não davor, wird aus der Meinung ein Zweifel, und das Verb wechselt in den conjuntivo: Não acho que seja boa ideia sair agora, Não creio que ele venha. Genau diese Form liegt Deutschsprachigen nahe, weil man auf Deutsch meist „Ich glaube nicht, dass ...“ sagt. Sie ist richtig. Im portugiesischen Alltag steht não aber meist erst nach acho que. Dann verneint es nur das zweite Verb, und dieses bleibt im indicativo: Acho que não é boa ideia sair agora. Das ist häufiger als Não acho que seja boa ideia. Kurz: Acho que não é ... (indicativo), Não acho que seja ... (conjuntivo)."
+        ],
+        "examples": [
+          {
+            "id": "b1-conjuntivo-doubt-1",
+            "text": "Tenho pena que não possas vir à festa.",
+            "translation": "Schade, dass du nicht zur Party kommen kannst.",
+            "focus": "possas",
+            "distractors": [
+              "podes",
+              "pode",
+              "poder"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-doubt-2",
+            "text": "Estou contente que estejas aqui connosco.",
+            "translation": "Ich freue mich, dass du hier bei uns bist.",
+            "focus": "estejas",
+            "distractors": [
+              "estás",
+              "sejas",
+              "estar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-doubt-3",
+            "text": "Lamento que a loja esteja fechada hoje.",
+            "translation": "Es tut mir leid, dass der Laden heute geschlossen ist.",
+            "focus": "esteja",
+            "distractors": [
+              "está",
+              "estejam",
+              "estar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-doubt-4",
+            "text": "Duvido que o Rui saiba a resposta.",
+            "translation": "Ich bezweifle, dass Rui die Antwort weiß.",
+            "focus": "saiba",
+            "distractors": [
+              "sabe",
+              "saibe",
+              "saber"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-doubt-5",
+            "text": "Acho que a Sofia tem razão.",
+            "translation": "Ich glaube, Sofia hat recht.",
+            "focus": "tem",
+            "distractors": [
+              "tenha",
+              "tens",
+              "ter"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-doubt-6",
+            "text": "Não acho que seja boa ideia sair agora.",
+            "translation": "Ich glaube nicht, dass es eine gute Idee ist, jetzt nach draußen zu gehen.",
+            "focus": "seja",
+            "distractors": [
+              "é",
+              "seje",
+              "ser"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-doubt-7",
+            "text": "Talvez chova amanhã à tarde.",
+            "translation": "Vielleicht regnet es morgen Nachmittag.",
+            "focus": "chova",
+            "distractors": [
+              "chove",
+              "chovam",
+              "chover"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "talvez",
+          "duvidar"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Conjuntivo after é importante que, é preciso que",
+      "lesson": {
+        "id": "b1-conjuntivo-impersonal",
+        "level": "b1",
+        "title": "Conjuntivo nach é importante que, é preciso que",
+        "summary": "Unpersönliche Ausdrücke wie É importante que, É preciso que oder É possível que verlangen den conjuntivo; sprichst du allgemein, ohne eine Person zu nennen, steht der Infinitiv. Nach É verdade que und É claro que, die etwas als Tatsache darstellen, steht der indicativo (Indikativ).",
+        "pattern": [
+          "É importante / melhor / preciso / possível que + conjuntivo; Convém que + conjuntivo",
+          "É verdade que / É claro que + indicativo",
+          "allgemein gesagt → Infinitiv: É importante dormir bem."
+        ],
+        "body": [
+          "Viele portugiesische Sätze beginnen mit einem unpersönlichen Ausdruck: é + Adjektiv + que, wie im Deutschen „es ist wichtig, dass“. Drückt der Ausdruck eine Notwendigkeit, einen Rat oder eine Möglichkeit aus, steht das Verb nach que im presente do conjuntivo (Subjunktiv Präsens). É importante que bebas muita água (Es ist wichtig, dass du viel Wasser trinkst), É melhor que leves um guarda-chuva (Nimm besser einen Regenschirm mit), É preciso que façamos as reservas (Wir müssen reservieren), É possível que o voo chegue atrasado (Es kann sein, dass der Flug Verspätung hat). Convém que (es empfiehlt sich, dass; von convir) ist etwas förmlicher und funktioniert genauso: Convém que vás ao médico. Dasselbe gilt für Ausdrücke, die etwas bewerten oder auf etwas reagieren: É pena que não possas vir, É normal que estejas cansado.",
+          "Der Satzbau ist wie im Deutschen, nur der Modus nicht. Nach „es ist wichtig, dass“ steht im Deutschen der Indikativ (dass du viel trinkst), im Portugiesischen der conjuntivo (que bebas). Oft drückt man es im Deutschen auch ganz anders aus: „du musst“, „du solltest besser“, „es kann sein“. Im Portugiesischen steckt die Person in der Endung des conjuntivo. Überleg also, wer handelt, und wähle die passende Form: É preciso que vás (du), É preciso que vamos (wir; dieselbe Form wie im presente do indicativo), É preciso que vão (sie, ihr; ebenfalls dieselbe Form wie im presente do indicativo). Auch verneint geht es: Não é preciso que venhas (Du musst nicht kommen). É possível que bedeutet fast dasselbe wie talvez vor dem Verb, und beide verlangen den conjuntivo.",
+          "Zwei Fälle verlangen keinen conjuntivo. Erstens: É verdade que, É claro que und É certo que stellen etwas als Tatsache dar. Danach steht deshalb, wie nach Acho que, der indicativo (Indikativ): É verdade que o Miguel vive em Braga. Mit não davor bestreitest du die Aussage, und es folgt der conjuntivo: Não é verdade que ele viva em Braga. Zweitens: Sprichst du allgemein und nennst niemanden, fällt que weg, und es folgt der Infinitiv, wie im Deutschen: É importante dormir bem antes de um exame (Es ist wichtig, vor einer Prüfung gut zu schlafen), É preciso ter paciência (Man muss Geduld haben). Que und den conjuntivo brauchst du nur, wenn du sagst, wer oder was gemeint ist: É importante que durmas bem. In Portugal hörst und liest du mit derselben Bedeutung auch sehr oft den infinitivo pessoal (persönlichen Infinitiv), den es im Deutschen nicht gibt: É importante dormires bem, É melhor levares um guarda-chuva. Beides ist richtig. In dieser Lektion übst du den conjuntivo."
+        ],
+        "examples": [
+          {
+            "id": "b1-conjuntivo-impersonal-1",
+            "text": "É importante que bebas muita água no verão.",
+            "translation": "Es ist wichtig, dass du im Sommer viel Wasser trinkst.",
+            "focus": "bebas",
+            "distractors": [
+              "bebes",
+              "beber",
+              "bebias"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-impersonal-2",
+            "text": "É melhor que leves um guarda-chuva.",
+            "translation": "Nimm besser einen Regenschirm mit.",
+            "focus": "leves",
+            "distractors": [
+              "levas",
+              "levar",
+              "levaste"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-impersonal-3",
+            "text": "É preciso que façamos as reservas hoje.",
+            "translation": "Wir müssen heute reservieren.",
+            "focus": "façamos",
+            "distractors": [
+              "fazemos",
+              "fazamos",
+              "fizemos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-impersonal-4",
+            "text": "É possível que o voo chegue atrasado.",
+            "translation": "Es kann sein, dass der Flug Verspätung hat.",
+            "focus": "chegue",
+            "distractors": [
+              "chega",
+              "chegar",
+              "chegou"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-impersonal-5",
+            "text": "Convém que vás ao médico esta semana.",
+            "translation": "Du solltest diese Woche zum Arzt gehen.",
+            "focus": "vás",
+            "distractors": [
+              "vais",
+              "ir",
+              "fores"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-impersonal-6",
+            "text": "É verdade que o Miguel vive em Braga.",
+            "translation": "Es stimmt, dass Miguel in Braga wohnt.",
+            "focus": "vive",
+            "distractors": [
+              "viva",
+              "vivas",
+              "viver"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-impersonal-7",
+            "text": "É importante dormir bem antes de um exame.",
+            "translation": "Es ist wichtig, vor einer Prüfung gut zu schlafen.",
+            "focus": "dormir",
+            "distractors": [
+              "durmas",
+              "dormes",
+              "dorme"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Conjuntivo after para que, embora, antes que, até que",
+      "lesson": {
+        "id": "b1-conjuntivo-conjunctions",
+        "level": "b1",
+        "title": "Para que, embora, antes que: Konjunktionen mit dem conjuntivo",
+        "summary": "Para que, embora, antes que, até que, sem que, caso und desde que (sofern) verlangen den conjuntivo – embora, caso und desde que auch bei gleichem Subjekt. Bei gleichem Subjekt nimmst du sonst meist para, antes de, sem oder até + Infinitiv; nach depois de steht immer der Infinitiv.",
+        "pattern": [
+          "para que, embora, antes que, até que, sem que, caso, desde que + conjuntivo: Explico outra vez para que percebas.",
+          "bei gleichem Subjekt: para, antes de, sem, até + Infinitiv: Poupo para comprar um carro.",
+          "depois de + Infinitiv: Depois de jantar, vamos sair."
+        ],
+        "body": [
+          "Nach einigen Konjunktionen steht der conjuntivo (Konjunktiv). Steht das Verb im Hauptsatz im presente (Präsens), im futuro (Futur) oder im imperativo (Imperativ), brauchst du den presente do conjuntivo (Konjunktiv Präsens); so ist es in allen Beispielen dieser Lektion. Steht es in der Vergangenheit oder im condicional (Konditional), brauchst du meist den imperfeito do conjuntivo (Konjunktiv Imperfekt), den du in einer späteren Lektion kennenlernst. Die wichtigsten Konjunktionen sind para que (damit), embora (obwohl), antes que (bevor), até que (bis), sem que (ohne dass) und caso (falls). Vou falar devagar para que todos percebam (ich werde langsam sprechen, damit alle es verstehen). Caso precises de ajuda, liga-me (falls du Hilfe brauchst, ruf mich an). Embora ist für Deutschsprachige tückisch: Nach obwohl steht im Deutschen ganz normal der Indikativ, denn es geht ja um eine Tatsache. Im Portugiesischen steht nach embora trotzdem der conjuntivo: Embora esteja a chover, vamos sair (obwohl es regnet, gehen wir raus). Embora está a chover ist falsch. Verwechsle die Konjunktion embora (obwohl) nicht mit dem Adverb embora (weg) in ir-se embora: Vou-me embora (ich gehe weg). Bei até que begegnet dir in Erzählungen eine Ausnahme: Erzählt der Satz, was in der Vergangenheit wirklich geschah, steht der indicativo (Indikativ): Andou, andou, até que encontrou uma casa (er lief und lief, bis er ein Haus fand). Achtung auch bei desde que: Mit dem conjuntivo bedeutet es sofern, mit dem indicativo bedeutet es seit. Podes sair, desde que voltes cedo (du darfst ausgehen, sofern du früh zurückkommst). Desde que me mudei para Lisboa, ando mais a pé (seit ich nach Lissabon gezogen bin, gehe ich mehr zu Fuß).",
+          "Para que und sem que verbinden zwei Sätze mit verschiedenen Subjekten (ich spreche – alle verstehen). Ist das Subjekt in beiden Sätzen gleich, nimmt das Portugiesische stattdessen eine Präposition mit Infinitiv: para (um ... zu), sem (ohne ... zu). Auch bei bevor und bis ist bei gleichem Subjekt der Infinitiv üblich: antes de (beachte de, nicht que) und até. Antes que und até que hörst du dann zwar manchmal auch, etwa in Vou-me embora antes que me arrependa (ich gehe, bevor ich es bereue), aber mit dem Infinitiv bist du immer auf der sicheren Seite. Das kennst du aus dem Deutschen: um ... zu und ohne ... zu bei gleichem Subjekt, damit und ohne dass bei verschiedenen Subjekten. Im Deutschen kannst du aber auch bei gleichem Subjekt damit sagen (ich lerne, damit ich die Prüfung bestehe); im Portugiesischen ist para que bei gleichem Subjekt ungewöhnlich, nimm hier para + Infinitiv. Poupo para comprar um carro (ich spare, um mir ein Auto zu kaufen), nicht para que eu compre. Saí sem dizer nada (ich bin gegangen, ohne etwas zu sagen). Lava as mãos antes de comer (wasch dir vor dem Essen die Hände). Fico aqui até acabar de escrever o relatório (ich bleibe hier, bis ich den Bericht fertig geschrieben habe). Auch nach depois de (nach, nachdem) steht der Infinitiv: Depois de jantar, vamos ver um filme (nach dem Abendessen sehen wir uns einen Film an). Depois que ist in Portugal selten (häufiger im brasilianischen Portugiesisch); danach steht nie der presente do conjuntivo. Bei verschiedenen Subjekten steht nach depois de der infinitivo pessoal (persönlicher Infinitiv); die Zeit zeigt der Hauptsatz: Depois de saíres, fechei a porta (nachdem du gegangen warst, habe ich die Tür zugemacht); depois de eles chegarem, vamos jantar (wenn sie angekommen sind, essen wir zu Abend). In der 3. Person Singular sieht er aus wie der Infinitiv: depois de ele sair. Mehr dazu im nächsten Abschnitt.",
+          "Nach embora, caso und desde que (sofern) steht nie ein Infinitiv, sondern immer der conjuntivo, auch bei gleichem Subjekt. Embora esteja cansado, vou ao ginásio (obwohl ich müde bin, gehe ich ins Fitnessstudio). Vorsicht: Ginásio ist das Fitnessstudio oder die Turnhalle, nicht das Gymnasium; dem entspricht am ehesten die escola secundária. Caso precises de ajuda, liga-me: Du brauchst Hilfe, und du rufst mich an, also gleiches Subjekt und trotzdem conjuntivo. Ebenso in Podes sair, desde que voltes cedo: Du gehst aus, und du kommst zurück. Achte nach caso auch auf die Zeitform: Nach caso steht der presente do conjuntivo (caso precises). Der futuro do conjuntivo (se precisares) gehört zu se, wie du später sehen wirst; caso precisares ist also falsch. Statt embora kannst du auch apesar de + Infinitiv verwenden (wörtlich trotz, im Deutschen meist mit obwohl übersetzt): Apesar de estar cansado, vou ao ginásio (obwohl ich müde bin, gehe ich ins Fitnessstudio). Statt caso geht auch no caso de + Infinitiv: No caso de chover, fico em casa (falls es regnet, bleibe ich zu Hause). Bei unpersönlichen Verben wie chover gibt es kein Subjekt, das sich unterscheiden könnte, deshalb ist der Infinitiv hier immer möglich: Apesar de estar a chover, vamos sair (obwohl es regnet, gehen wir raus). Bei verschiedenen Subjekten brauchst du den infinitivo pessoal: Apesar de eles estarem cansados, vamos sair (obwohl sie müde sind, gehen wir raus). Auch para, antes de, sem und até verwendet man im europäischen Portugiesisch im Alltag bei verschiedenen Subjekten oft mit dem infinitivo pessoal: para todos perceberem (= para que todos percebam), até eu voltar (= até que eu volte). Bei depois de ist das die übliche Form: depois de eles chegarem. Den infinitivo pessoal lernst du in einer späteren Lektion kennen.",
+          "Die Beispiele mit para passar und Antes de sair zeigen die Falle. Sobald du para que und antes que kennst, liegt es nahe, sie immer zu verwenden, wenn du damit oder bevor meinst. Dazu kommt: Im Deutschen folgt auf bevor immer ein ganzer Nebensatz mit eigenem Subjekt (bevor ich aus dem Haus gehe); ein bevor ... zu gibt es nicht. Im Portugiesischen schon: antes de sair. Nimm den Satz A Rita estuda muito para passar no exame: Rita lernt, und Rita soll die Prüfung bestehen, also gleiches Subjekt und para + Infinitiv. Bei Antes de sair, fecho sempre as janelas ist es genauso: Ich gehe aus dem Haus, und ich schließe die Fenster, also wieder gleiches Subjekt. Para que und antes que brauchst du nur bei zwei verschiedenen Subjekten: Explico outra vez para que percebas (ich erkläre es noch einmal, damit du es verstehst); Sai antes que o chefe chegue (geh, bevor der Chef kommt). Mit gleichem Subjekt hörst du antes que trotzdem ständig in einer festen Wendung: Antes que me esqueça, amanhã não posso vir (bevor ich es vergesse: Morgen kann ich nicht kommen). Und achte auf das kleine Wort nach antes: Auf antes que folgt der conjuntivo, auf antes de der Infinitiv. Antes sair und antes que sair sind beide falsch."
+        ],
+        "examples": [
+          {
+            "id": "b1-conjuntivo-conjunctions-1",
+            "text": "Vou falar devagar para que todos percebam.",
+            "translation": "Ich werde langsam sprechen, damit alle es verstehen.",
+            "focus": "percebam",
+            "distractors": [
+              "percebem",
+              "perceberam",
+              "percebe"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-conjunctions-2",
+            "text": "Embora esteja a chover, vamos dar um passeio.",
+            "translation": "Obwohl es regnet, machen wir einen Spaziergang.",
+            "focus": "esteja",
+            "distractors": [
+              "está",
+              "estar",
+              "estava"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-conjunctions-3",
+            "text": "Caso precises de ajuda, liga-me.",
+            "translation": "Falls du Hilfe brauchst, ruf mich an.",
+            "focus": "precises",
+            "distractors": [
+              "precisas",
+              "precisares",
+              "precisa"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-conjunctions-4",
+            "text": "Espera aqui até que eu volte.",
+            "translation": "Warte hier, bis ich zurückkomme.",
+            "focus": "volte",
+            "distractors": [
+              "volto",
+              "voltava",
+              "voltei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-conjunctions-5",
+            "text": "O Pedro sai à noite sem que os pais saibam.",
+            "translation": "Pedro geht abends aus, ohne dass seine Eltern es wissen.",
+            "focus": "saibam",
+            "distractors": [
+              "sabem",
+              "saber",
+              "souberam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-conjunctions-6",
+            "text": "A Rita estuda muito para passar no exame.",
+            "translation": "Rita lernt viel, um die Prüfung zu bestehen.",
+            "focus": "passar",
+            "distractors": [
+              "passe",
+              "passa",
+              "passou"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-conjunctions-7",
+            "text": "Antes de sair, fecho sempre as janelas.",
+            "translation": "Bevor ich aus dem Haus gehe, schließe ich immer die Fenster.",
+            "focus": "Antes de",
+            "distractors": [
+              "Antes que",
+              "Antes",
+              "Antes da"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-conjunctions-9",
+            "text": "Podes sair, desde que voltes cedo.",
+            "translation": "Du darfst ausgehen, sofern du früh zurückkommst.",
+            "focus": "voltes",
+            "distractors": [
+              "voltas",
+              "voltares",
+              "voltaste"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "para que",
+          "embora",
+          "antes que",
+          "até que",
+          "sem que",
+          "caso"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Conjuntivo in relative clauses: alguém que saiba",
+      "lesson": {
+        "id": "b1-conjuntivo-relative",
+        "level": "b1",
+        "title": "Alguém que saiba: der conjuntivo in Relativsätzen",
+        "summary": "Meinst du keine bestimmte Person oder Sache, sondern irgendeine, die passt, oder eine, die es vielleicht gar nicht gibt, steht das Verb nach que im conjuntivo: Procuro uma casa que tenha jardim. Meinst du eine bestimmte, die es gibt, steht der indicativo: Tenho uma casa que tem jardim.",
+        "pattern": [
+          "procuro / quero / preciso de + um, uma, alguém + que + conjuntivo: uma casa que tenha jardim",
+          "Há alguém que ...? / Não há nada que ... / Não conheço ninguém que ... + conjuntivo",
+          "bestimmte, tatsächlich existierende Person oder Sache + que + indicativo: Tenho uma casa que tem jardim."
+        ],
+        "body": [
+          "Relativsätze mit que kennst du schon: O homem que vive aqui é médico (der Mann, der hier wohnt, ist Arzt). Das Verb nach que steht im indicativo (Indikativ), wenn du eine bestimmte Person oder Sache meinst, die es wirklich gibt. Anders ist es, wenn du eine Person oder Sache beschreibst, die du suchst, dir wünschst oder brauchst, und dabei keine bestimmte meinst, sondern irgendeine, die passt – vielleicht weißt du nicht einmal, ob es sie gibt. Dann steht das Verb im presente do conjuntivo (Konjunktiv Präsens). Procuro um apartamento que tenha varanda (ich suche eine Wohnung mit Balkon: irgendeine Wohnung, Hauptsache mit Balkon). Das ist oft der Fall nach procurar, querer, precisar de und preferir, wenn darauf um, uma, algum oder alguém folgt und du nichts Bestimmtes meinst. In Procuro um livro que deixei aqui ontem (ich suche ein Buch, das ich gestern hier liegen gelassen habe) geht es dagegen um ein bestimmtes Buch, das es wirklich gibt, deshalb bleibt deixei im indicativo. Den conjuntivo findest du auch in Fragen wie Há alguém que fale alemão? (spricht jemand Deutsch?) oder Conheces algum restaurante que abra ao domingo? (kennst du ein Restaurant, das sonntags geöffnet hat?). Hier hörst du manchmal auch den indicativo (Há alguém que fala alemão?); der conjuntivo ist aber immer richtig, also nimm ihn. Steht das Verb im Hauptsatz in der Vergangenheit, brauchst du den imperfeito do conjuntivo (Konjunktiv Imperfekt): Procurava um apartamento que tivesse varanda (ich suchte eine Wohnung mit Balkon). Bei Regeln und Hinweisen, die sich auf künftige Fälle beziehen, begegnet dir in Portugal oft auch der futuro do conjuntivo: Os alunos que tiverem dúvidas podem perguntar (Schüler, denen etwas unklar ist, können fragen). Beide Formen lernst du in späteren Lektionen kennen. In dieser Lektion steht das Verb im Hauptsatz (procuro, quero, preciso de, há) im presente, deshalb brauchst du hier den presente do conjuntivo.",
+          "Bei Verneinungen gilt dasselbe. Sagst du, dass es etwas nicht gibt, steht das Verb nach que im conjuntivo: Não conheço ninguém que viva no Algarve (ich kenne niemanden, der an der Algarve wohnt); Não há nada que eu possa fazer (es gibt nichts, was ich tun könnte). Für onde gilt dieselbe Regel: Quero viver numa cidade onde haja praia (ich möchte in einer Stadt mit Strand leben). Achte auch auf das Wort vor dem Nomen. Der unbestimmte Artikel (um, uma) und algum weisen oft auf etwas hin, das du noch nicht genau kennst; danach und nach alguém steht deshalb häufig der conjuntivo. Der bestimmte Artikel (o, a) weist meist auf etwas Bestimmtes hin: Procuro a rapariga que trabalha aqui meint eine bestimmte junge Frau, die hier arbeitet; du findest sie nur gerade nicht, deshalb bleibt das Verb im indicativo. Achte in A Inês precisa de alguém que a ajude auch auf das Objektpronomen a: Im Deutschen hilft man jemandem (Dativ: ihr helfen), im Portugiesischen ist die Person bei ajudar ein direktes Objekt (wie ein Akkusativ im Deutschen: a, o, os, as). Que lhe ajude ist falsch.",
+          "Übrigens: Im Deutschen ist das Mädchen sächlich, a rapariga ist dagegen weiblich. Und während man im Deutschen meist an der Algarve sagt, ist o Algarve männlich: no Algarve, nicht na Algarve. Das grammatische Geschlecht lässt sich also nicht einfach übertragen. Rapariga ist in Portugal das normale Wort für Mädchen oder junge Frau; in Brasilien gilt es vielerorts als beleidigend, dort sagt man moça oder menina. Menina ist auch in Portugal üblich, und zwar für kleine Mädchen und als höfliche Anrede für eine junge Frau, etwa im Café: A menina deseja mais alguma coisa? (möchten Sie noch etwas?). Eine ältere Frau sprichst du mit a senhora an.",
+          "Vergleiche Tenho uma casa que tem jardim mit Procuro uma casa que tenha jardim. Das Haus, das du hast, gibt es wirklich, also tem; beim Haus, das du suchst, meinst du irgendeins mit Garten – vielleicht gibt es gar keins –, also tenha. Genauso steht in Conheço uma rapariga que fala alemão der indicativo fala, denn du kennst sie, und sie spricht wirklich Deutsch. Das Deutsche macht hier keinen Unterschied (ein Haus, das einen Garten hat), und auch der deutsche Konjunktiv ist kein verlässlicher Wegweiser. Stell dir deshalb die Frage: Meine ich eine bestimmte Person oder Sache, von der ich weiß, dass es sie gibt? Wenn ja: indicativo. Wenn ich irgendeine meine, die passt, oder sage, dass es sie nicht gibt: conjuntivo."
+        ],
+        "examples": [
+          {
+            "id": "b1-conjuntivo-relative-1",
+            "text": "Procuro um apartamento que tenha varanda.",
+            "translation": "Ich suche eine Wohnung mit Balkon.",
+            "focus": "tenha",
+            "distractors": [
+              "tenhas",
+              "tenham",
+              "ter"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-relative-2",
+            "text": "Há aqui alguém que fale alemão?",
+            "translation": "Spricht hier jemand Deutsch?",
+            "focus": "fale",
+            "distractors": [
+              "falem",
+              "falar",
+              "falas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-relative-3",
+            "text": "Não conheço ninguém que viva no Algarve.",
+            "translation": "Ich kenne niemanden, der an der Algarve wohnt.",
+            "focus": "viva",
+            "distractors": [
+              "vive",
+              "vivam",
+              "viver"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-relative-4",
+            "text": "Não há nada que eu possa fazer.",
+            "translation": "Es gibt nichts, was ich tun könnte.",
+            "focus": "possa",
+            "distractors": [
+              "posso",
+              "possas",
+              "poder"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-relative-5",
+            "text": "A Inês precisa de alguém que a ajude nas mudanças.",
+            "translation": "Inês braucht jemanden, der ihr beim Umzug hilft.",
+            "focus": "ajude",
+            "distractors": [
+              "ajudem",
+              "ajudar",
+              "ajuda"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-relative-6",
+            "text": "Quero viver numa cidade onde haja praia.",
+            "translation": "Ich möchte in einer Stadt mit Strand leben.",
+            "focus": "haja",
+            "distractors": [
+              "hajam",
+              "haver",
+              "houvesse"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-relative-7",
+            "text": "Tenho uma casa que tem jardim.",
+            "translation": "Ich habe ein Haus mit Garten.",
+            "focus": "tem",
+            "distractors": [
+              "tenha",
+              "têm",
+              "tenho"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conjuntivo-relative-8",
+            "text": "Conheço uma rapariga que fala alemão.",
+            "translation": "Ich kenne ein Mädchen, das Deutsch spricht.",
+            "focus": "fala",
+            "distractors": [
+              "fale",
+              "falam",
+              "falar"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Futuro do conjuntivo: quando puderes, se quiseres",
+      "lesson": {
+        "id": "b1-futuro-conjuntivo",
+        "level": "b1",
+        "title": "Futuro do conjuntivo: quando puderes, se quiseres",
+        "summary": "Nach quando, se, assim que, logo que, sempre que, enquanto, como, quem, o que und onde steht der futuro do conjuntivo, wenn es um Künftiges geht, egal ob sicher oder nur möglich: Quando puderes, liga-me. Bei regelmäßigen Verben sehen die Formen für eu und ele aus wie der Infinitiv.",
+        "pattern": [
+          "eles falaram → falar, falares, falar, falarmos, falarem",
+          "fizer, tiver, puder, quiser, disser, souber, for (ser/ir), vier (vir), vir (ver), der (dar), puser (pôr), houver (haver)",
+          "quando, se, assim que, logo que, sempre que, enquanto, como, quem, o que, onde + futuro do conjuntivo: Se puderes, vem."
+        ],
+        "body": [
+          "Der futuro do conjuntivo (wörtlich Konjunktiv Futur) ist leicht zu bilden. Mit dem deutschen Konjunktiv Futur wie in er werde kommen hat er nichts zu tun. Nimm die eles-Form des pretérito perfeito (der einfachen Vergangenheit), streiche -ram und hänge die Endungen -r, -res, -r, -rmos, -rem an: falaram ergibt falar, falares, falar, falarmos, falarem; comeram ergibt comer; abriram ergibt abrir. Bei regelmäßigen Verben sehen die Formen für eu und ele genauso aus wie der Infinitiv; vielleicht hast du sie also schon benutzt, ohne es zu merken. Bei diesen Verben sehen außerdem alle fünf Formen genauso aus wie die Formen des infinitivo pessoal (persönlicher Infinitiv) in para todos perceberem und depois de eles chegarem. Bei Verben mit unregelmäßigem pretérito perfeito unterscheiden sie sich: para eles fazerem, aber quando eles fizerem; para teres, aber se tiveres; depois de fazermos, aber quando fizermos. Das Wort davor entscheidet: Nach einer Präposition wie para oder depois de ist es der infinitivo pessoal; nach quando, se und den anderen Wörtern dieser Lektion ist es der futuro do conjuntivo.",
+          "Auch vom Infinitiv unterscheidet sich die Form bei Verben mit unregelmäßigem pretérito perfeito deutlich: fizeram → fizer, tiveram → tiver, puderam → puder, quiseram → quiser, vieram → vier, disseram → disser, estiveram → estiver, souberam → souber, deram → der, puseram → puser. Bei haver lautet die Form houver. Im Sinn von es gibt steht haver nur im Singular: se houver problemas (wenn es Probleme gibt), nicht se houverem problemas; se houver tempo (wenn Zeit bleibt). Foram ergibt for, für ser und für ir. Vorsicht bei ver und vir, die selbst Muttersprachler durcheinanderbringen: viram ergibt vir (se eu vir: wenn ich sehe; nicht se eu ver), vieram ergibt vier (se eu vier: wenn ich komme). Leite die Form bei Verben mit unregelmäßigem pretérito perfeito nicht vom Infinitiv ab, sonst erhältst du den infinitivo pessoal: quando puderes, nicht quando poderes; se fores, nicht se ires; quando estiveres, nicht quando estares. Verben, die nur im presente unregelmäßig sind, haben dagegen einen regelmäßigen pretérito perfeito; ihr futuro do conjuntivo wird deshalb wie bei regelmäßigen Verben gebildet: leram → ler, saíram → sair, pediram → pedir (quando eu sair, se leres). Bei sair bleibt der Akzent nur in den Formen auf -res und -rem: se saíres, quando saírem; aber quando eu sair, quando sairmos, ohne Akzent wie der Infinitiv sair.",
+          "Den futuro do conjuntivo brauchst du, wenn ein Nebensatz von etwas Künftigem spricht, egal ob es sicher eintritt (Quando fizer trinta anos, dou uma festa: wenn ich dreißig werde, gebe ich eine Party) oder nur möglich ist (Se quiseres, vamos ao cinema: wenn du willst, gehen wir ins Kino). Das gilt nach quando (wenn, zeitlich), se (wenn, falls), assim que oder logo que (sobald) und enquanto (während, solange). Außerdem gilt es nach como (wie), quem (wer), o que (was) und onde (wo), wenn noch offen ist, wie, wer, was oder wo genau. Quando puderes, liga-me. Quem tiver bilhete pode entrar. Faz como quiseres. Das Verb im Hauptsatz steht meist im presente (Präsens), im futuro (Futur), im imperativo (Imperativ) oder in der Form ir + Infinitiv. Im Deutschen steht hier einfach das Präsens (wenn du kannst, wenn du willst), deshalb sagen Deutschsprachige oft fälschlich quando podes. In Portugal begegnet dir quando puderes ständig, im Gespräch wie in geschriebenen Texten; gewöhne dir diese Form also an. Beachte auch: Das deutsche wenn verteilt sich auf zwei Wörter, quando für die Zeit und se für die Bedingung; nach beiden steht hier der futuro do conjuntivo. Nicht nach jedem quando oder se steht aber der futuro do conjuntivo. In direkten und indirekten Fragen entspricht quando dem deutschen wann, und danach steht der indicativo (Indikativ): Quando vens? (wann kommst du?) – Não sei quando ele vem (ich weiß nicht, wann er kommt). Ebenso nach se im Sinn von ob: Não sei se ele vem (ich weiß nicht, ob er kommt).",
+          "Bezieht sich se auf etwas, das jetzt zutrifft, und nicht auf eine künftige Möglichkeit, steht das Verb im presente do indicativo: Se estás cansado, vai deitar-te (wenn du müde bist, leg dich hin). Auch in Quando chove, costumo ir de autocarro para o trabalho steht chove im presente do indicativo: Das ist eine Gewohnheit, etwas, das jedes Mal passiert, wenn es regnet. Bei solchen Gewohnheiten steht nach quando, se und sempre que (immer wenn) das Verb im presente do indicativo, wie im Deutschen: Sempre que chove, fico em casa (immer wenn es regnet, bleibe ich zu Hause). Dasselbe gilt für enquanto, wenn es um etwas geht, das gerade jetzt oder regelmäßig passiert: Enquanto o jantar está no forno, ponho a mesa (während das Essen im Ofen ist, decke ich den Tisch). Quando chover, levo o guarda-chuva (wenn es regnet, nehme ich den Regenschirm mit) ist anders: Hier geht es nicht um eine Gewohnheit, sondern um das nächste Mal, wenn es regnet, also um etwas, das noch kommt. Nach sempre que steht ebenfalls der futuro do conjuntivo, wenn es um die Zukunft geht: Sempre que precisares, liga-me. Auch Regeln und Anleitungen blicken nach vorn, denn sie gelten für jeden Fall, der künftig eintreten kann; deshalb steht hier meist der futuro do conjuntivo: Quem chegar atrasado não pode entrar; Quando a água ferver, junta o arroz. Bei Regeln hörst du aber auch den presente do indicativo, wie bei einer Gewohnheit: Quem chega atrasado não pode entrar. Und wenn ein Satz mit quando oder assim que von etwas Vergangenem erzählt, steht der indicativo: Quando cheguei, liguei-te; Assim que chegámos, fomos jantar. Frage dich also: Spreche ich von etwas, das normalerweise passiert, von etwas, das noch kommt, oder von etwas Vergangenem? Gewohnheit: presente do indicativo (Quando chove ..., Se chove ...). Zukunft, Regeln und Anleitungen: futuro do conjuntivo (Quando chover ..., Se chover ...). Vergangenheit: indicativo, meist der pretérito perfeito (Quando cheguei ...)."
+        ],
+        "examples": [
+          {
+            "id": "b1-futuro-conjuntivo-1",
+            "text": "Quando puderes, liga-me.",
+            "translation": "Ruf mich an, wenn du kannst.",
+            "focus": "puderes",
+            "distractors": [
+              "poderes",
+              "pudesses",
+              "podias"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-futuro-conjuntivo-2",
+            "text": "Se quiseres, vamos ao cinema no sábado.",
+            "translation": "Wenn du Lust hast, gehen wir am Samstag ins Kino.",
+            "focus": "quiseres",
+            "distractors": [
+              "quereres",
+              "quisesses",
+              "quiseram"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-futuro-conjuntivo-3",
+            "text": "Assim que chegarmos a Lisboa, mandamos-te uma mensagem.",
+            "translation": "Sobald wir in Lissabon ankommen, schicken wir dir eine Nachricht.",
+            "focus": "chegarmos",
+            "distractors": [
+              "chegámos",
+              "chegássemos",
+              "chegaremos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-futuro-conjuntivo-4",
+            "text": "Faz como quiseres.",
+            "translation": "Mach es, wie du willst.",
+            "focus": "quiseres",
+            "distractors": [
+              "quereres",
+              "quisesses",
+              "quererás"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-futuro-conjuntivo-5",
+            "text": "Quem tiver bilhete pode entrar já.",
+            "translation": "Wer eine Karte hat, darf jetzt schon hinein.",
+            "focus": "tiver",
+            "distractors": [
+              "tiveres",
+              "terá",
+              "tivesse"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-futuro-conjuntivo-6",
+            "text": "Enquanto estiveres em Faro, fica na nossa casa.",
+            "translation": "Solange du in Faro bist, wohn doch bei uns.",
+            "focus": "estiveres",
+            "distractors": [
+              "estivesses",
+              "estiveste",
+              "estares"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-futuro-conjuntivo-7",
+            "text": "Se fores ao Porto, visita a Ribeira.",
+            "translation": "Wenn du nach Porto fährst, schau dir die Ribeira an.",
+            "focus": "fores",
+            "distractors": [
+              "ires",
+              "fosses",
+              "vás"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-futuro-conjuntivo-8",
+            "text": "Quando chove, costumo ir de autocarro para o trabalho.",
+            "translation": "Wenn es regnet, fahre ich meistens mit dem Bus zur Arbeit.",
+            "focus": "chove",
+            "distractors": [
+              "chovesse",
+              "chova",
+              "choveu"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Pretérito imperfeito do conjuntivo",
+      "lesson": {
+        "id": "b1-imperfeito-conjuntivo",
+        "level": "b1",
+        "title": "Pretérito imperfeito do conjuntivo: queria que viesses",
+        "summary": "Nach einem Verb im Hauptsatz in der Vergangenheit oder im condicional wird der presente do conjuntivo zum pretérito imperfeito do conjuntivo: Queria que viesses; Pedi-lhe que esperasse. Er steht auch nach como se und in irrealen Bedingungen mit se.",
+        "pattern": [
+          "eles falaram → falasse, falasses, falasse, falássemos, falassem",
+          "fizesse, tivesse, fosse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse",
+          "Vergangenheit oder condicional + que + imperfeito do conjuntivo: Pedi-lhe que esperasse."
+        ],
+        "body": [
+          "Auch der pretérito imperfeito do conjuntivo (Konjunktiv Imperfekt) wird aus der eles-Form des pretérito perfeito (der einfachen Vergangenheit) gebildet: Streiche -ram und hänge -sse, -sses, -sse, -ssemos, -ssem an. Falaram ergibt falasse, falasses, falasse, falássemos, falassem; comeram ergibt comesse; partiram ergibt partisse; saíram ergibt saísse. Die nós-Form trägt einen Akzent auf dem Vokal vor -ssemos. Der Akzent gibt den Klang dieses Vokals in der eles-Form wieder: falaram → falássemos, partiram → partíssemos, viram → víssemos. Bei e und o zeigt er außerdem, ob der Vokal geschlossen oder offen ist: comeram (geschlossenes e) → comêssemos (ebenso lêssemos), fizeram (offenes e) → fizéssemos (ebenso tivéssemos, estivéssemos, viéssemos, déssemos), foram (geschlossenes o) → fôssemos. Unregelmäßige Verben folgen derselben Regel; wenn du den pretérito perfeito kannst, kannst du also auch diese Zeitform: fizesse, tivesse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse. Foram ergibt fosse, für ser und für ir.",
+          "Den imperfeito do conjuntivo brauchst du in denselben Situationen wie den presente do conjuntivo (Konjunktiv Präsens): bei Wünschen, Bitten, Gefühlen und Zweifeln, nach é importante que, para que oder embora. Der Unterschied: Das Verb im Hauptsatz steht in der Vergangenheit oder im condicional (Konditional). Aus Quero que venhas wird Queria que viesses (ich wollte, dass du kommst, oder höflich: ich möchte gern, dass du kommst). Aus Peço ao Rui que espere wird Pedi ao Rui que esperasse. Im Deutschen steht im dass-Satz nach wollte einfach der Indikativ, und nach bitten meist zu + Infinitiv (ich bat ihn zu warten); im Portugiesischen steht hier normalerweise que + conjuntivo. Umgangssprachlich hörst du in Portugal auch Pedi ao Rui para esperar. Achtung: Das deutsche Perfekt (ich habe Rui gebeten) entspricht hier dem pretérito perfeito (pedi), nicht dem pretérito perfeito composto (dem zusammengesetzten Perfekt mit ter). Tenho pedido heißt ich habe in letzter Zeit immer wieder gebeten, und danach steht meist der presente do conjuntivo: Tenho pedido ao Rui que espere. In Portugal ersetzt im Gespräch der pretérito imperfeito do indicativo (Indikativ Imperfekt: queria, gostava, ia) normalerweise den condicional (quereria, gostaria, iria), vor allem bei höflichen Wünschen. In beiden Fällen steht das Verb nach que im imperfeito do conjuntivo: Gostava que viesses oder Gostaria que viesses. Ebenso: Era importante que todos estivessem a horas (es wäre wichtig, dass alle pünktlich sind); Gostava que me dissesses a verdade (ich würde mir wünschen, dass du mir die Wahrheit sagst).",
+          "Nach como se (als ob) ist der imperfeito do conjuntivo die normale Form, auch wenn es um die Gegenwart geht: O Tiago fala como se fosse o chefe. Das kennst du aus dem Deutschen: Auch dort steht nach als ob ein Konjunktiv, meist der Konjunktiv II (als ob er der Chef wäre). Außerdem steht der imperfeito do conjuntivo nach se in irrealen Bedingungen, wo das Deutsche den Konjunktiv II verwendet (hätte, wäre, käme oder würde + Infinitiv): Se tivesse tempo, ia contigo (ia = iria; wenn ich Zeit hätte, käme ich mit). Das übst du in der nächsten Lektion.",
+          "Das Beispiel A Sofia quer que eu vá com ela zeigt den umgekehrten Fall. Quer steht im presente (Präsens), also bleibt auch der conjuntivo im presente: vá, nicht fosse. Als Regel gilt: Die Zeitform des Verbs im Hauptsatz entscheidet. Presente, futuro oder imperativo im Hauptsatz: presente do conjuntivo. Pretérito perfeito, imperfeito oder condicional im Hauptsatz: meist imperfeito do conjuntivo. Deutschsprachige vertauschen die beiden leicht (queria que venhas, quer que eu fosse), weil sich im Deutschen die Zeitform im dass-Satz nicht nach dem Hauptsatz richtet: Sofia will, dass ich mitkomme; Sofia wollte, dass ich mitkomme. Prüfe also zuerst das Verb im Hauptsatz, bevor du das Verb nach que wählst. Zwei Ausnahmen lernst du später genauer kennen. Erstens kannst du nach einem pretérito perfeito den presente do conjuntivo verwenden, wenn das, was erreicht werden soll, von jetzt aus gesehen noch aussteht: Trouxe-te este livro para que o leias (ich habe dir dieses Buch mitgebracht, damit du es liest). Zweitens kann der imperfeito do conjuntivo auch stehen, wenn das Verb im Hauptsatz im presente steht, der Nebensatz aber von etwas Vergangenem spricht: Duvido que ele soubesse a resposta (ich bezweifle, dass er die Antwort wusste)."
+        ],
+        "examples": [
+          {
+            "id": "b1-imperfeito-conjuntivo-1",
+            "text": "Queria que viesses jantar connosco.",
+            "translation": "Ich möchte gern, dass du mit uns zu Abend essen kommst.",
+            "focus": "viesses",
+            "distractors": [
+              "venhas",
+              "vieste",
+              "vinhas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-imperfeito-conjuntivo-2",
+            "text": "Pedi ao Rui que esperasse uns minutos.",
+            "translation": "Ich habe Rui gebeten, ein paar Minuten zu warten.",
+            "focus": "esperasse",
+            "distractors": [
+              "esperou",
+              "esperava",
+              "esperar"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-imperfeito-conjuntivo-3",
+            "text": "O Tiago fala como se fosse o chefe.",
+            "translation": "Tiago redet, als ob er der Chef wäre.",
+            "focus": "fosse",
+            "distractors": [
+              "é",
+              "seja",
+              "foi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-imperfeito-conjuntivo-4",
+            "text": "Era importante que todos estivessem a horas.",
+            "translation": "Es wäre wichtig, dass alle pünktlich sind.",
+            "focus": "estivessem",
+            "distractors": [
+              "estejam",
+              "estavam",
+              "estivesse"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-imperfeito-conjuntivo-5",
+            "text": "Gostava que me dissesses a verdade.",
+            "translation": "Ich würde mir wünschen, dass du mir die Wahrheit sagst.",
+            "focus": "dissesses",
+            "distractors": [
+              "digas",
+              "disseste",
+              "dizias"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-imperfeito-conjuntivo-6",
+            "text": "Os meus pais não queriam que eu saísse sozinho.",
+            "translation": "Meine Eltern wollten nicht, dass ich allein ausgehe.",
+            "focus": "saísse",
+            "distractors": [
+              "saia",
+              "saí",
+              "saíssem"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-imperfeito-conjuntivo-7",
+            "text": "A professora explicou tudo outra vez para que percebêssemos.",
+            "translation": "Die Lehrerin hat alles noch einmal erklärt, damit wir es verstanden.",
+            "focus": "percebêssemos",
+            "distractors": [
+              "percebíamos",
+              "percebemos",
+              "perceberíamos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-imperfeito-conjuntivo-8",
+            "text": "A Sofia quer que eu vá com ela.",
+            "translation": "Sofia möchte, dass ich mitkomme.",
+            "focus": "vá",
+            "distractors": [
+              "fosse",
+              "vou",
+              "ir"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Se: real and unreal conditions",
+      "lesson": {
+        "id": "b1-conditions",
+        "level": "b1",
+        "title": "Se: reale und irreale Bedingungen (se chover, se tivesse)",
+        "summary": "Reale oder wahrscheinliche Bedingung in der Zukunft: se + futuro do conjuntivo (Se chover, fico em casa). In der Gegenwart: se + presente (Se estás cansada, vai deitar-te). Irreal oder unwahrscheinlich: se + imperfeito do conjuntivo (Se tivesse tempo, ia contigo).",
+        "pattern": [
+          "se + futuro do conjuntivo, dann presente, futuro oder imperativo: Se chover, fico em casa.",
+          "se + imperfeito do conjuntivo, dann condicional (gesprochen: imperfeito do indicativo): Se tivesse tempo, ia contigo.",
+          "se = ob (+ indicativo): Não sei se ele vem."
+        ],
+        "body": [
+          "Se (wenn, falls) leitet eine Bedingung ein. Ist die Bedingung real oder wahrscheinlich und betrifft sie die Zukunft, steht nach se das futuro do conjuntivo (Konjunktiv Futur), das du schon kennst: se chover (wenn es regnet), se puderes (wenn du kannst), se tivermos tempo (wenn wir Zeit haben). Im Deutschen steht hier das Präsens, deshalb liegt se chove nahe, obwohl es um morgen geht. Im gepflegten europäischen Portugiesisch klingt das falsch. Im Hauptsatz steht das presente (Präsens), das futuro (Futur) oder der imperativo (Imperativ): Se chover, fico em casa. Se puderes, liga-me. Geht es um die Gegenwart, also um etwas, das gerade zutreffen kann oder das man dir eben gesagt hat, steht nach se das presente: Se estás cansada, vai deitar-te. Bei allgemeinen Regeln geht beides: Se misturas azul e amarelo, dá verde, oder Se misturares azul e amarelo, dá verde (wenn man Blau und Gelb mischt, kommt Grün heraus). Ist offen, ob eine Bedingung in der Vergangenheit zugetroffen hat, steht nach se eine Vergangenheitsform des indicativo (Indikativ): Se ele disse isso, enganou-se (wenn er das gesagt hat, hat er sich geirrt). Irreale Bedingungen in der Vergangenheit (se tivesse sabido, wenn ich das gewusst hätte) brauchen zusammengesetzte Zeiten und kommen hier nicht vor. Achtung: Meint das deutsche „wenn“ einen Zeitpunkt (im Sinne von „sobald“), heißt es quando, nicht se: Quando chegares, liga-me (wenn du ankommst, ruf mich an).",
+          "Ist die Bedingung irreal oder unwahrscheinlich, also nur vorgestellt (jetzt nicht wahr oder nicht zu erwarten), steht nach se das pretérito imperfeito do conjuntivo (Konjunktiv Imperfekt): se tivesse, se fosse, se pudesse, se soubesse. Das entspricht dem deutschen Konjunktiv II: wenn ich hätte, wäre, könnte, wüsste. Vergleiche Se ganharmos a lotaria (das kann passieren) mit Se ganhássemos a lotaria (damit rechnen wir nicht). In der Schrift steht im Hauptsatz das condicional (Konditional), wie das deutsche „würde“: Se tivesse tempo, iria contigo. Gesprochen nimmt man in Portugal dort aber sehr oft das pretérito imperfeito do indicativo (Imperfekt): Se tivesse tempo, ia contigo. Beides ist richtig, das imperfeito klingt nur lockerer. Merk dir die feste Wendung Se eu fosse a ti (an deiner Stelle, sinngemäß: wenn ich du wäre). Achte auf a ti: In Portugal sagt man meist so und seltener se eu fosse tu; in Brasilien heißt es se eu fosse você. Drei Formen stehen in einer Bedingung nie direkt nach se: das futuro (nie se choverá), das condicional (nie se teria) und das presente do conjuntivo (nie se tenha). Vorsicht: Im Deutschen kann auch im wenn-Satz „würde“ stehen (wenn wir im Lotto gewinnen würden), aber im se-Satz einer Bedingung steht nie das condicional: se ganhássemos, nie se ganharíamos. Mische auch die beiden Muster nicht: se tiver passt zu fico oder ficarei, se tivesse zu ficava oder ficaria.",
+          "Nicht jedes se bedeutet „wenn“. Nach saber, perguntar, ver oder não ter a certeza heißt se „ob“ und leitet eine indirekte Frage ein, keine Bedingung. Hier hilft dir das Deutsche, denn es unterscheidet zwischen „wenn“ und „ob“, wo das Portugiesische nur se hat. Das Verb steht dann im indicativo, wie in der direkten Frage: Aus Ele vem? wird Não sei se ele vem (ich weiß nicht, ob er kommt). Pergunta-lhe se ela já chegou (frag ihn, ob sie schon angekommen ist). Anders als beim se der Bedingung kann auf das se im Sinne von „ob“ auch das futuro oder das condicional folgen: Não sei se ele virá (ich weiß nicht, ob er kommen wird), Perguntei se ele viria (ich habe gefragt, ob er kommen würde). Der Test ist also einfach: Kannst du im Deutschen „ob“ sagen, ist es eine indirekte Frage mit dem indicativo. Passt nur „wenn“ oder „falls“, ist es eine Bedingung, und es gelten die oben genannten Regeln. Für eine wahrscheinliche Zukunft nimmst du das futuro do conjuntivo (se chover), für etwas, das jetzt zutreffen kann, das presente (se estás cansada). Für eine mögliche Bedingung in der Vergangenheit nimmst du eine Vergangenheitsform des indicativo (se ele disse), für Vorgestelltes das imperfeito do conjuntivo (se chovesse)."
+        ],
+        "examples": [
+          {
+            "id": "b1-conditions-1",
+            "text": "Se chover amanhã, fico em casa a ler.",
+            "translation": "Wenn es morgen regnet, bleibe ich zu Hause und lese.",
+            "focus": "chover",
+            "distractors": [
+              "chovesse",
+              "choverá",
+              "chova"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditions-2",
+            "text": "Se puderes, liga-me logo à noite.",
+            "translation": "Wenn du kannst, ruf mich heute Abend an.",
+            "focus": "puderes",
+            "distractors": [
+              "pudesses",
+              "poderes",
+              "possas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditions-3",
+            "text": "Se tivesse mais tempo, ia contigo ao Porto.",
+            "translation": "Wenn ich mehr Zeit hätte, würde ich mit dir nach Porto fahren.",
+            "focus": "tivesse",
+            "distractors": [
+              "tiver",
+              "tenho",
+              "teria"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditions-4",
+            "text": "Se eu fosse a ti, falava com a diretora.",
+            "translation": "An deiner Stelle würde ich mit der Direktorin sprechen.",
+            "focus": "fosse",
+            "distractors": [
+              "for",
+              "seria",
+              "sou"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditions-5",
+            "text": "Se ganhássemos a lotaria, compraríamos uma casa no Algarve.",
+            "translation": "Wenn wir im Lotto gewinnen würden, würden wir uns ein Haus an der Algarve kaufen.",
+            "focus": "compraríamos",
+            "distractors": [
+              "compramos",
+              "compraremos",
+              "comprássemos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditions-6",
+            "text": "Se estás cansada, vai deitar-te mais cedo.",
+            "translation": "Wenn du müde bist, geh früher ins Bett.",
+            "focus": "estás",
+            "distractors": [
+              "estivesses",
+              "estejas",
+              "estarás"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditions-7",
+            "text": "Não sei se o Pedro vem ao jantar.",
+            "translation": "Ich weiß nicht, ob Pedro zum Abendessen kommt.",
+            "focus": "vem",
+            "distractors": [
+              "vier",
+              "viesse",
+              "venha"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Infinitivo pessoal: para fazermos",
+      "lesson": {
+        "id": "b1-personal-infinitive",
+        "level": "b1",
+        "title": "Der persönliche Infinitiv: para fazermos, antes de chegarem",
+        "summary": "Portugiesische Infinitive können Personalendungen haben: falares, falarmos, falarem. Diesen infinitivo pessoal nimmst du, wenn der Infinitiv ein eigenes Subjekt hat, vor allem nach Präpositionen und nach é melhor: para tu perceberes, antes de eles chegarem, é melhor irmos.",
+        "pattern": [
+          "falar, falares, falar, falarmos, falarem (eu, ele/ela, você: keine Endung)",
+          "Präposition + (Subjekt) + infinitivo pessoal: para tu perceberes, antes de eles chegarem, ao chegarmos",
+          "para que percebas = para perceberes; É melhor irmos."
+        ],
+        "body": [
+          "Das Portugiesische hat etwas, das kaum eine andere Sprache kennt: einen Infinitiv mit Personalendungen, den infinitivo pessoal (persönlicher Infinitiv). Du bildest ihn, indem du an den Infinitiv -es für tu, -mos für nós und -em für eles, elas und vocês hängst: falar, falares, falar, falarmos, falarem. Bei eu, ele, ela, você und o senhor kommt nichts dazu, die Form sieht also aus wie der einfache Infinitiv. Auch bei unregelmäßigen Verben ist er regelmäßig: sermos, termos, fazermos, irem, porem. Nur pôr selbst hat einen Akzent; pores, pormos und porem schreibst du ohne Akzent. Verwechsle den persönlichen Infinitiv nicht mit dem futuro do conjuntivo (Konjunktiv Futur). Bei regelmäßigen Verben (se falarmos) und bei Verben, die nur im presente (Präsens) unregelmäßig sind (se pedirmos, se ouvirmos), sehen beide gleich aus. Anders ist es bei Verben mit unregelmäßigem pretérito perfeito (der einfachen Vergangenheit, im Deutschen meist Präteritum oder Perfekt) wie fiz, tive, fui: para fazermos, aber se fizermos; para termos, aber se tivermos; é melhor irmos, aber se formos. Achte besonders auf ver und vir, denn die Form virmos kommt bei beiden vor: para vermos, aber se virmos (ver, wenn wir sehen); para virmos (vir, um zu kommen), aber se viermos (vir, wenn wir kommen).",
+          "Den persönlichen Infinitiv brauchst du, wenn der Infinitiv ein eigenes Subjekt hat, vor allem wenn dieses Subjekt ein anderes ist als das des Hauptverbs, oder wenn du klarmachen willst, wer handelt. Der Vergleich mit dem Deutschen hilft: „Um zu“ geht nur, wenn das Subjekt gleich bleibt (Ich lerne, um zu verstehen). Bei einem anderen Subjekt brauchst du „damit“ und einen Nebensatz (Ich erkläre es, damit du es verstehst). Das Portugiesische gibt stattdessen dem Infinitiv selbst eine Endung: para tu perceberes. Am häufigsten steht er nach Präpositionen wie para, por (für, weil), antes de (bevor), depois de (nachdem), sem (ohne), até (bis) und ao (beim, als): para tu perceberes, antes de eles chegarem, ao chegarmos (als wir ankamen), obrigado por me ajudares (danke, dass du mir hilfst). Er folgt auch auf é melhor, é importante und é preciso: É melhor irmos (es ist besser, wenn wir gehen). Oft ersetzt er einen Nebensatz mit que und conjuntivo (Konjunktiv), und weil er kürzer ist, wird er gern benutzt: para que percebas = para perceberes, antes que eles cheguem = antes de eles chegarem. In gepflegter Schriftsprache verschmilzt de nicht mit dem Artikel des Subjekts: antes de os alunos chegarem. Gesprochen hört man auch antes dos alunos chegarem.",
+          "Häng die Endungen nicht überall an. Ergänzt der Infinitiv ein Verb und hat er dasselbe Subjekt wie dieses Verb, nimmst du den einfachen Infinitiv. Das gilt für Verben, auf die direkt ein Infinitiv folgt (querer, poder, saber, ir), und für Verben mit fester Präposition (gostar de, ter de, começar a, acabar de): Queremos sair cedo, nie queremos sairmos; Temos de sair, nie temos de sairmos. Vocês podem entrar. Die Endungen gehören dorthin, wo der Infinitiv ein eigenes Subjekt hat, also vor allem nach para, por, antes de, depois de, sem und ao sowie nach é melhor. Hat der Infinitiv nach diesen Präpositionen dasselbe Subjekt wie das Hauptverb, geht beides: Lavámos as mãos antes de comer oder antes de comermos (wir haben uns vor dem Essen die Hände gewaschen)."
+        ],
+        "examples": [
+          {
+            "id": "b1-personal-infinitive-1",
+            "text": "Vou explicar outra vez para tu perceberes melhor.",
+            "translation": "Ich erkläre es noch einmal, damit du es besser verstehst.",
+            "focus": "perceberes",
+            "distractors": [
+              "perceber",
+              "percebes",
+              "perceberem"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-personal-infinitive-2",
+            "text": "Temos de sair antes de eles chegarem.",
+            "translation": "Wir müssen gehen, bevor sie kommen.",
+            "focus": "chegarem",
+            "distractors": [
+              "chegar",
+              "chegam",
+              "chegamos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-personal-infinitive-3",
+            "text": "É melhor irmos de comboio para o Porto.",
+            "translation": "Wir fahren besser mit dem Zug nach Porto.",
+            "focus": "irmos",
+            "distractors": [
+              "vamos",
+              "iremos",
+              "formos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-personal-infinitive-4",
+            "text": "Ao chegarmos a Coimbra, ligámos à Rita.",
+            "translation": "Als wir in Coimbra ankamen, haben wir Rita angerufen.",
+            "focus": "chegarmos",
+            "distractors": [
+              "chegamos",
+              "chegámos",
+              "chegaremos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-personal-infinitive-5",
+            "text": "Obrigado por me ajudares com as malas.",
+            "translation": "Danke, dass du mir mit den Koffern hilfst.",
+            "focus": "ajudares",
+            "distractors": [
+              "ajudas",
+              "ajudaste",
+              "ajudasses"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-personal-infinitive-6",
+            "text": "Fechei a janela para as crianças não terem frio.",
+            "translation": "Ich habe das Fenster zugemacht, damit die Kinder nicht frieren.",
+            "focus": "terem",
+            "distractors": [
+              "ter",
+              "tenham",
+              "têm"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-personal-infinitive-7",
+            "text": "Nós queremos sair cedo amanhã.",
+            "translation": "Wir wollen morgen zeitig aufbrechen.",
+            "focus": "sair",
+            "distractors": [
+              "sairmos",
+              "saímos",
+              "sairemos"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Two pronouns together: mo, lho",
+      "lesson": {
+        "id": "b1-clitic-contractions",
+        "level": "b1",
+        "title": "Zwei Pronomen zusammen: mo, to, lho",
+        "summary": "Treffen ein indirektes und ein direktes Objektpronomen aufeinander, verschmilzt das europäische Portugiesisch sie zu einem Wort: me + o = mo, te + a = ta, lhe + os = lhos. In Portugal ist das in der Schrift normal und im Alltag häufig: Dá-mo. Ela deu-ma. Já lho disse.",
+        "pattern": [
+          "me + o, a, os, as = mo, ma, mos, mas; te + o, a, os, as = to, ta, tos, tas",
+          "lhe oder lhes + o, a, os, as = lho, lha, lhos, lhas",
+          "Dá-mo. Ela deu-ma. Já lho disse."
+        ],
+        "body": [
+          "Manchmal hat ein Verb zwei Objektpronomen: ein indirektes (me, te, lhe, lhes), das ungefähr dem deutschen Dativ entspricht, und ein direktes (o, a, os, as), das dem Akkusativ entspricht. Das europäische Portugiesisch verschmilzt sie dann zu einem Wort. Anders als im Deutschen (gib es mir) steht das indirekte Pronomen zuerst. Es verliert sein e, und das direkte wird angehängt: me + o = mo, te + a = ta, lhe + os = lhos. So entstehen mo, ma, mos, mas; to, ta, tos, tas; und lho, lha, lhos, lhas. Auch lhes verschmilzt mit dem direkten Pronomen und verliert dabei sein -es (lhes + o = lho), deshalb kann Dei-lho heißen: Ich habe es ihm, ihr, Ihnen oder ihnen gegeben. Der zweite Teil richtet sich nach dem direkten Objekt (meist einer Sache), nicht nach dem Empfänger, und zwar nach dem portugiesischen Genus, nicht nach dem deutschen: o livro (das Buch) ergibt mo, a chave (der Schlüssel) ergibt ma, os bilhetes (die Karten) ergeben mos. Bei nos und vos fällt das s weg, und das direkte Pronomen wird zu lo, la, los, las: no-lo, vo-las. Diese Formen sind gehoben, du musst sie nur erkennen.",
+          "Das Paar steht dort, wo auch ein einzelnes Pronomen stünde. Im normalen Aussagesatz und im bejahten Imperativ folgt es dem Verb mit Bindestrich: Dá-mo (gib es mir), Ela deu-ma (sie hat es mir gegeben), Podes dar-lhos? (kannst du sie ihm geben?) Weil mo, to, lho und die anderen mit einem Konsonanten beginnen, behält das Verb davor sein r oder s, anders als vor o, a, os, as allein (dá-los, damo-lo): dar-lhos, nicht dá-lhos; damos-lho, nicht damo-lho. Nach não, já, nunca, também, que, quem und anderen Auslösewörtern, also Wörtern, die das Pronomen vor das Verb ziehen, steht das Paar vor dem Verb, ohne Bindestrich: Já lho disse (ich habe es ihm schon gesagt), Não ta dou (ich gebe es dir nicht, gemeint ist z. B. a bicicleta, das Fahrrad). Auch im verneinten Imperativ steht das Paar vor dem Verb: Não mo dês (gib es mir nicht). Trenne die beiden Pronomen nie: dá-me-o und lhe-o sind im europäischen Portugiesisch falsch. In Brasilien benutzt man diese Verbindungen fast nie, in Portugal sind sie in der Schrift normal und im Alltag häufig, besonders mo und lho.",
+          "Verschmilz die Pronomen nur, wenn es wirklich ein direktes Objektpronomen gibt. Nach dizer, perguntar oder pedir ist das direkte Objekt oft ein ganzer Nebensatz mit que oder se, und dann steht nur lhe: Disse-lhe que não podia ir (ich habe ihm gesagt, dass ich nicht hingehen kann), nie disse-lho que. In der lockeren Alltagssprache lässt man das direkte Pronomen auch oft weg, wenn klar ist, was gemeint ist: Já lhe disse (hab ich ihm schon gesagt), Dás-me? (gibst du es mir?), Empresto-te (ich leih es dir). Das ist üblich, in gepflegter Schriftsprache gelten aber die verschmolzenen Formen als Norm des europäischen Portugiesisch."
+        ],
+        "examples": [
+          {
+            "id": "b1-clitic-contractions-1",
+            "text": "Esse livro é meu. Dá-mo, por favor.",
+            "translation": "Das Buch da gehört mir. Gib es mir bitte.",
+            "focus": "Dá-mo",
+            "distractors": [
+              "Dá-me-o",
+              "Dá-ma",
+              "Mo dá"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-contractions-2",
+            "text": "A Rita pediu-me a chave e eu dei-lha logo.",
+            "translation": "Rita hat mich um den Schlüssel gebeten, und ich habe ihn ihr sofort gegeben.",
+            "focus": "dei-lha",
+            "distractors": [
+              "dei-lho",
+              "dei-ma",
+              "dei-lhe-a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-contractions-3",
+            "text": "Deste o recado à Sofia? Sim, já lho dei.",
+            "translation": "Hast du Sofia die Nachricht ausgerichtet? Ja, ich habe sie ihr schon ausgerichtet.",
+            "focus": "lho",
+            "distractors": [
+              "lha",
+              "mo",
+              "lhe-o"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-contractions-4",
+            "text": "Pedi a receita à avó e ela deu-ma.",
+            "translation": "Ich habe Oma um das Rezept gebeten, und sie hat es mir gegeben.",
+            "focus": "deu-ma",
+            "distractors": [
+              "deu-mo",
+              "deu-me-a",
+              "ma deu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-contractions-5",
+            "text": "O Tiago precisa dos bilhetes. Podes dar-lhos?",
+            "translation": "Tiago braucht die Karten. Kannst du sie ihm geben?",
+            "focus": "dar-lhos",
+            "distractors": [
+              "dar-lhe-os",
+              "dar-lho",
+              "dar-lha",
+              "dá-lhos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-contractions-6",
+            "text": "Se precisares do meu carro, eu empresto-to.",
+            "translation": "Wenn du mein Auto brauchst, leihe ich es dir.",
+            "focus": "empresto-to",
+            "distractors": [
+              "empresto-ta",
+              "empresto-te-o",
+              "to empresto"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-contractions-7",
+            "text": "Disse-lhe que não podia ir à festa.",
+            "translation": "Ich habe ihm gesagt, dass ich nicht zur Party kommen kann.",
+            "focus": "Disse-lhe",
+            "distractors": [
+              "Disse-lho",
+              "Disse-o",
+              "Lhe disse"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Pronouns inside the verb: dar-lhe-ei",
+      "lesson": {
+        "id": "b1-mesoclisis",
+        "level": "b1",
+        "title": "Pronomen im Verb: dar-lhe-ei, dir-te-ia",
+        "summary": "Im futuro und im condicional steht ein Pronomen, das hinter das Verb gehört, mitten im Verb: dar-lhe-ei, dir-te-ia, fá-lo-ei. Das ist gehobene Schriftsprache, die du vor allem erkennen musst; gesprochen sagt man Vou dizer-te. Nach não steht das Pronomen immer vor dem Verb: Não te direi.",
+        "pattern": [
+          "Infinitiv (bzw. dir-, far-, trar-) + Pronomen + Endung: dar-lhe-ei, dir-te-ia, far-se-á",
+          "mit o, a, os, as fällt das r weg: fá-lo-ei, comprá-la-ia, vê-los-emos",
+          "gesprochen: Vou dizer-te. Nach einem Auslösewort: Não te direi."
+        ],
+        "body": [
+          "Das futuro (Futur) und das condicional (Konditional) werden aus dem Infinitiv gebildet: dar + ei = darei, dar + ia = daria. Dizer, fazer und trazer verwenden dafür die verkürzten Stämme dir-, far- und trar-: direi, faria, trarei. Soll ein Pronomen hinter einer Form des futuro oder des condicional stehen, setzt das europäische Portugiesisch es mitten ins Verb, mit zwei Bindestrichen. Es steht dann zwischen dem Infinitiv (bei dizer, fazer und trazer: dem verkürzten Stamm) und der Endung: dar-lhe-ei (ich werde ihm, ihr oder Ihnen etwas geben), dir-te-ia (ich würde dir etwas sagen), far-se-á (es wird gemacht werden), ver-nos-emos (wir werden uns sehen). Bei o, a, os und as fällt das r am Ende von Infinitiv oder Stamm weg, und das Pronomen wird zu lo, la, los, las. Ein a am Ende bekommt dann einen Akut (wie in á), ein e einen Zirkumflex (wie in ê): fá-lo-ei (ich werde es tun), comprá-la-ia (ich würde sie kaufen), vê-los-emos (wir werden sie sehen). Ein o bekommt ebenfalls einen Zirkumflex (wie in ô): pô-lo-ei (ich werde es hinlegen). Ein i bekommt meist keinen Akzent: di-lo-ei (ich werde es sagen), parti-lo-ei (ich werde es zerbrechen). Eine Ausnahme bilden die Verben auf -uir und -air, weil das i dort betont direkt nach einem anderen Vokal steht: construí-lo-emos (wir werden es bauen), incluí-la-ia (ich würde sie einbeziehen). Diese Stellung heißt Mesoklise.",
+          "Die Mesoklise gehört zum gehobenen, geschriebenen europäischen Portugiesisch: offizielle Schreiben, Gesetze, Zeitungen, Bücher und manche Reden. Du musst sie beim Lesen erkennen, aber nicht selbst bilden. Im Alltag sagt niemand dar-lhe-ei. Stattdessen nimmt man ir + Infinitiv: Vou dizer-te, gesprochen sehr oft Vou-te dizer. Oder man nimmt, genau wie im Deutschen, das presente (Präsens) für die Zukunft: Amanhã dou-lhe a resposta (morgen gebe ich Ihnen die Antwort). Statt des condicional steht oft das imperfeito (Imperfekt): Se pudesse, dizia-te (wenn ich könnte, würde ich es dir sagen). Häng das Pronomen nie hinter das ganze Verb (darei-lhe, diria-te): Das ist im europäischen Portugiesisch einfach falsch. Einen Satz mit dem Pronomen zu beginnen (Lhe darei) ist brasilianisch und in Portugal ebenfalls falsch.",
+          "Mesoklise gibt es nur dort, wo das Pronomen hinter dem Verb stünde. Steht vor dem Verb ein Auslösewort, also ein Wort, das das Pronomen nach vorn zieht (não, nunca, já, também, que, quem oder se), kommt das Pronomen vor das ganze Verb, und das Verb bleibt ungeteilt: Não lhe direi nada (ich werde ihm nichts sagen), Disse que te telefonaria (er hat gesagt, dass er dich anrufen würde). Ein Subjekt vor dem Verb ist kein Auslösewort: Eu dar-lhe-ei a resposta (ich werde Ihnen die Antwort geben), nicht eu lhe darei, das ist brasilianisch. Ebenso A reunião realizar-se-á amanhã (die Sitzung wird morgen stattfinden). Eine Ausnahme bilden Subjekte wie ninguém, alguém oder tudo, die als Auslösewörter wirken: Ninguém lhe dirá nada (niemand wird ihm etwas sagen). Se ist nur in seinem eigenen Nebensatz ein Auslösewort: Pergunto-me se lhe direi a verdade (ich frage mich, ob ich ihm die Wahrheit sagen werde). Im Hauptsatz nach einem se-Satz wirkt se also nicht als Auslösewort, dort steht die Mesoklise: Se pudesse, dir-te-ia a verdade (gesprochen: dizia-te). Mit einem Auslösewort wird das Verb nicht geteilt, deshalb ist die Stellung gesprochen und geschrieben gleich. Im Alltag sagt man aber trotzdem eher Não lhe vou dizer nada oder Não lhe digo nada."
+        ],
+        "examples": [
+          {
+            "id": "b1-mesoclisis-1",
+            "text": "Dar-lhe-ei uma resposta até sexta-feira.",
+            "translation": "Ich werde Ihnen bis Freitag eine Antwort geben.",
+            "focus": "Dar-lhe-ei",
+            "distractors": [
+              "Darei-lhe",
+              "Lhe darei",
+              "Dar-ei-lhe"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mesoclisis-2",
+            "text": "A reunião realizar-se-á no gabinete do diretor.",
+            "translation": "Die Sitzung wird im Büro des Direktors stattfinden.",
+            "focus": "realizar-se-á",
+            "distractors": [
+              "realizará-se",
+              "realizar-se-ão",
+              "realizar-se-ei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mesoclisis-3",
+            "text": "Se pudesse, dir-te-ia a verdade.",
+            "translation": "Wenn ich könnte, würde ich dir die Wahrheit sagen.",
+            "focus": "dir-te-ia",
+            "distractors": [
+              "diria-te",
+              "dir-te-ei",
+              "dizer-te-ia"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mesoclisis-4",
+            "text": "Quanto aos documentos, enviá-los-emos amanhã por correio.",
+            "translation": "Was die Unterlagen betrifft, werden wir sie morgen per Post schicken.",
+            "focus": "enviá-los-emos",
+            "distractors": [
+              "enviaremo-los",
+              "enviar-os-emos",
+              "enviá-las-emos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mesoclisis-5",
+            "text": "Esta casa agrada-me muito. Comprá-la-ia, se o preço não fosse tão elevado.",
+            "translation": "Dieses Haus gefällt mir sehr. Ich würde es kaufen, wenn der Preis nicht so hoch wäre.",
+            "focus": "Comprá-la-ia",
+            "distractors": [
+              "Compraria-a",
+              "Comprar-a-ia",
+              "Comprá-lo-ia"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mesoclisis-6",
+            "text": "Logo à noite vou dizer-te o que aconteceu.",
+            "translation": "Heute Abend erzähle ich dir, was passiert ist.",
+            "focus": "dizer-te",
+            "distractors": [
+              "dir-te",
+              "dir-te-ei",
+              "direi-te"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mesoclisis-7",
+            "text": "Não lhe direi nada sem falar com o advogado.",
+            "translation": "Ich werde ihm nichts sagen, ohne vorher mit dem Anwalt zu sprechen.",
+            "focus": "lhe direi",
+            "distractors": [
+              "dir-lhe-ei",
+              "direi-lhe",
+              "lhe-direi"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "More on pronoun placement",
+      "lesson": {
+        "id": "b1-clitic-placement-2",
+        "level": "b1",
+        "title": "Mehr zur Stellung der Pronomen: alguém me ligou, estou a vê-lo",
+        "summary": "Alguém, ninguém, toda a gente, também, só und até ziehen das Pronomen vor das Verb, und auch in Wünschen (Deus te ajude!) steht es davor. Am Satzanfang steht es nie; mit estar a steht es bei estar oder am Infinitiv, nie direkt zwischen a und dem Infinitiv.",
+        "pattern": [
+          "alguém, ninguém, tudo, nada, toda a gente, todos + Pronomen + Verb: Alguém me ligou. Ninguém o viu.",
+          "também, só, até, já + Pronomen + Verb: Também te vi. Wünsche: Deus te ajude!",
+          "Estou a vê-lo = Estou-o a ver; para te ver = para ver-te"
+        ],
+        "body": [
+          "Du weißt schon: Im einfachen Aussagesatz steht das Objektpronomen mit Bindestrich hinter dem Verb (Vejo-te amanhã), und não, nunca, Fragewörter und que ziehen es vor das Verb. Weitere Wörter tun dasselbe. Ist das Subjekt alguém (jemand), ninguém (niemand), toda a gente bzw. todos (alle), tudo (alles) oder nada (nichts), steht das Pronomen vor dem Verb: Alguém me ligou (jemand hat mich angerufen), Ninguém o viu (niemand hat ihn gesehen), Toda a gente a conhece (jeder kennt sie). Toda a gente ist das Alltagswort für „alle“ und hat wie das deutsche „jeder“ das Verb im Singular. In Brasilien sagt man todo mundo. Todos klingt förmlicher und zieht das Pronomen ebenfalls nach vorn: Todos a conhecem. Bei toda a gente und todos hörst du das Pronomen auch nach dem Verb, aber davor bist du auf der sicheren Seite. Ninguém und nada ziehen das Pronomen auch dann nach vorn, wenn sie nicht Subjekt sind, aber vor dem Verb stehen: Nada lhe disse (ich habe ihm, ihr oder Ihnen nichts gesagt). Das klingt betont und eher schriftlich; im Alltag sagst du Não lhe disse nada. Auch einige kurze Adverbien vor dem Verb ziehen das Pronomen nach vorn: também (auch), só (nur), até (sogar), já (schon), ainda (noch) und sempre (immer). Also: Eu também te vi (ich habe dich auch gesehen), Só nos falta o pão (uns fehlt nur noch das Brot), Já lhe disse (ich habe es ihm, ihr oder Ihnen schon gesagt), Sempre te disse que ele era assim (ich habe dir immer gesagt, dass er so ist). Das gilt auch, wenn só oder até vor dem Subjekt steht: Até o meu pai se riu (sogar mein Vater hat gelacht), Só a Rita me ligou (nur Rita hat mich angerufen). Hier zieht até oder só das Pronomen nach vorn, nicht o meu pai oder a Rita. Andere Adverbien wie ontem, hoje, amanhã oder depois ziehen es nicht nach vorn: Ontem vi-te na rua (gestern habe ich dich auf der Straße gesehen), Depois disse-lhe a verdade (danach habe ich ihm, ihr oder Ihnen die Wahrheit gesagt).",
+          "Auch in Wünschen steht das Pronomen vor dem Verb, wenn das Verb nicht am Satzanfang steht, etwa weil das Subjekt davorsteht. Für Wünsche nimmst du das presente do conjuntivo (Konjunktiv Präsens), wie im Deutschen „Gott helfe dir“: Deus te ajude! (Gott helfe dir!), Que tudo lhe corra bem! (Ich wünsche ihm, ihr oder Ihnen, dass alles gut geht!). Steht das Verb am Anfang, wie in Valha-me Deus! (Gott steh mir bei!), folgt das Pronomen dem Verb. In Ausrufen ziehen que und como das Pronomen nach vorn, wie die Fragewörter: Que bem te fica esse casaco! (Wie gut dir diese Jacke steht!). Fehlt so ein Wort, bleibt das Pronomen auch im Ausruf hinter dem Verb: A Rita ligou-me! (Rita hat mich angerufen!). Bei estar a + Infinitiv hast du zwei Möglichkeiten: Das Pronomen hängt am Infinitiv (Estou a vê-lo) oder an estar (Estou-o a ver). Mit não steht es vor estar oder bleibt am Infinitiv: Não o estou a ver, Não estou a vê-lo. In Portugal steht das Pronomen nie direkt zwischen a und dem Infinitiv, weder bei estar a noch bei anderen Verben mit a (começar a, voltar a, aprender a): Comecei a conhecer-te (ich habe angefangen, dich kennenzulernen), Voltei a ver-te (ich habe dich wiedergesehen), nicht Comecei a te conhecer oder Voltei a te ver (so sagt man in Brasilien). Steht aber não beim Infinitiv, kommt das Pronomen vor den Infinitiv: Habituei-me a não te ver (ich habe mich daran gewöhnt, dich nicht zu sehen). Bei voltar a und começar a (nicht bei aprender a) kann das Pronomen wie bei estar a auch beim ersten Verb stehen, vor allem nach não oder nunca: Nunca mais o voltei a ver (ich habe ihn nie wieder gesehen), Ainda não o comecei a ler (ich habe noch nicht angefangen, es zu lesen). Nach anderen Präpositionen vor einem Infinitiv (para, de, sem) sind beide Stellungen richtig: para te ver oder para ver-te, Gosto de te ouvir oder Gosto de ouvir-te. Die Stellung vor dem Infinitiv (para te ver, de te ouvir) ist in der gesprochenen Sprache häufiger.",
+          "Eine Regel gilt ohne Ausnahme: Im europäischen Portugiesisch beginnt ein Satz nie mit einem unbetonten Objekt- oder Reflexivpronomen (me, te, o, a, lhe, se, nos …). Me chamo Rita ist brasilianisch; in Portugal sagst du Chamo-me Rita. Schau dir außerdem das Subjekt genau an: Wörter wie alguém, ninguém und toda a gente ziehen das Pronomen nach vorn. Ein gewöhnliches Subjekt wie ein Name oder ein Substantiv tut das allein nicht. Steht aber só oder até vor dem Subjekt, steht também vor dem Verb oder ist der Satz ein Wunsch (Deus te ajude!), kommt das Pronomen vor das Verb. Also: Alguém me ligou ontem à noite und Só a Rita me ligou, aber A Rita ligou-me ontem à noite. Viele lernen Alguém me ligou und schreiben dann fälschlich A Rita me ligou. Das Deutsche hilft hier nicht, denn in „Jemand hat mich angerufen“ und „Rita hat mich angerufen“ steht „mich“ an derselben Stelle. Auch ein Personalpronomen als Subjekt zieht das Objektpronomen nicht nach vorn: Ele ligou-me, Eu amo-te, nicht Ele me ligou, Eu te amo (brasilianisch). Übrigens ist der Artikel vor dem Vornamen (a Rita) im europäischen Portugiesisch ganz normal und nicht umgangssprachlich. Im Deutschen ist „die Rita“ dagegen umgangssprachlich oder regional, deshalb steht in den Übersetzungen nur „Rita“."
+        ],
+        "examples": [
+          {
+            "id": "b1-clitic-placement-2-1",
+            "text": "Alguém me ligou enquanto eu tomava banho.",
+            "translation": "Jemand hat mich angerufen, während ich unter der Dusche war.",
+            "focus": "me ligou",
+            "distractors": [
+              "ligou-me",
+              "me liguei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-placement-2-2",
+            "text": "Ninguém nos disse que a reunião era hoje.",
+            "translation": "Niemand hat uns gesagt, dass die Besprechung heute ist.",
+            "focus": "nos disse",
+            "distractors": [
+              "disse-nos",
+              "nos disseram"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-placement-2-3",
+            "text": "Aqui no bairro, toda a gente a conhece.",
+            "translation": "Hier im Viertel kennt sie jeder.",
+            "focus": "a conhece",
+            "distractors": [
+              "lhe conhece",
+              "a conhecem"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-placement-2-4",
+            "text": "Eu também te vi na festa da Sofia.",
+            "translation": "Ich habe dich auf Sofias Party auch gesehen.",
+            "focus": "te vi",
+            "distractors": [
+              "vi-te",
+              "te viu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-placement-2-5",
+            "text": "Deus te ajude no exame de amanhã!",
+            "translation": "Gott helfe dir morgen bei der Prüfung!",
+            "focus": "te ajude",
+            "distractors": [
+              "ajude-te",
+              "te ajudes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-placement-2-10",
+            "text": "Estou à procura da Rita, mas não a estou a ver.",
+            "translation": "Ich suche Rita, aber ich sehe sie nicht.",
+            "focus": "a estou",
+            "distractors": [
+              "estou-a",
+              "lhe estou"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-placement-2-9",
+            "text": "Voltei a ver-te ontem no café.",
+            "translation": "Ich habe dich gestern im Café wiedergesehen.",
+            "focus": "ver-te",
+            "distractors": [
+              "te ver",
+              "vê-te"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-clitic-placement-2-8",
+            "text": "A Rita ligou-me ontem à noite.",
+            "translation": "Rita hat mich gestern Abend angerufen.",
+            "focus": "ligou-me",
+            "distractors": [
+              "me ligou",
+              "liguei-me"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Mais-que-perfeito: tinha feito",
+      "lesson": {
+        "id": "b1-mais-que-perfeito",
+        "level": "b1",
+        "title": "Mais-que-perfeito: tinha feito, die Vergangenheit vor der Vergangenheit",
+        "summary": "Tinha + Partizip drückt aus, dass etwas schon vor einem anderen Zeitpunkt in der Vergangenheit geschehen war: Quando cheguei, ele já tinha saído. Die einfache Form (fizera, dissera) findest du vor allem in geschriebenen Texten; du musst sie nur erkennen können.",
+        "pattern": [
+          "ter im pretérito imperfeito + Partizip: eu tinha falado, tu tinhas comido, ele tinha saído",
+          "nós tínhamos feito, eles tinham visto",
+          "in geschriebenen Texten: falara, fizera, dissera = tinha falado, tinha feito, tinha dito"
+        ],
+        "body": [
+          "Das pretérito mais-que-perfeito composto (zusammengesetztes Plusquamperfekt) entspricht dem deutschen „hatte gemacht“. Du bildest es mit dem pretérito imperfeito (Imperfekt) von ter und dem Partizip: eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto. Anders als im Deutschen gibt es keine Form mit „war“: Das Hilfsverb ist ter (in förmlichen Texten auch haver: havia feito = tinha feito), nie ser oder estar, auch dort, wo das Deutsche „sein“ nimmt. Ele tinha saído heißt „er war weggegangen“, As raparigas tinham chegado „die Mädchen waren angekommen“. Das Partizip ändert sich nach ter nie: A Ana tinha saído, As raparigas tinham chegado. Die wichtigsten unregelmäßigen Partizipien kennst du schon: feito, dito, visto, escrito, aberto, posto, vindo. Ein Objektpronomen steht im einfachen Aussagesatz hinter tinha (Tinha-lhe dito); nach Wörtern wie já, não und nunca steht es vor tinha (Ela já o tinha comprado). An das Partizip hängst du es nie, also nicht Tinha dito-lhe.",
+          "Du verwendest das mais-que-perfeito für etwas, das vor einem anderen Zeitpunkt in der Vergangenheit geschehen war: Quando cheguei à estação, o comboio já tinha partido (erst fuhr der Zug ab, dann kam ich an). Es passt gut zu já (schon), ainda não (noch nicht) und nunca (noch nie): Ainda não tínhamos jantado, A Sofia nunca tinha visto o mar. Vergleiche: Quando cheguei, ele saiu heißt „Als ich ankam, ging er“; Quando cheguei, ele já tinha saído heißt „Als ich ankam, war er schon gegangen“. Du brauchst es auch in der indirekten Rede: Steht das einleitende Verb in der Vergangenheit (disse, contou) und stand die ursprüngliche Aussage im pretérito perfeito (im Deutschen: Perfekt oder Präteritum), nimmst du tinha + Partizip: Aus „Já li o livro“ wird O Miguel disse-me que já tinha lido o livro. In Romanen, Zeitungen und förmlichen Texten begegnet dir außerdem eine einfache Form, das pretérito mais-que-perfeito simples: fizera, dissera, chegara, falara. Du bildest sie aus der eles-Form des pretérito perfeito, indem du -ram durch -ra ersetzt: fizeram → fizera, disseram → dissera. Sie bedeutet dasselbe wie tinha feito, tinha dito. Die nós-Form trägt einen Akzent: fizéramos, faláramos. Die eles-Form sieht genauso aus wie im pretérito perfeito (fizeram, disseram, falaram); ob „sie machten“ oder „sie hatten gemacht“ gemeint ist, erkennst du nur am Zusammenhang. Achte auch sonst auf den Akzent: falara (hatte gesprochen) ist etwas anderes als falará (wird sprechen). Du musst diese Form nur erkennen können; beim Sprechen nimmst du tinha + Partizip. Ausnahmen sind ein paar feste Wendungen, die du auch im Alltag hörst und bei denen die Form ihre „hatte“-Bedeutung verloren hat: Quem me dera! (Schön wär’s! Wenn doch nur …!), Tomara! (Hoffentlich! Schön wär’s!) und Pudera! (Kein Wunder!).",
+          "Bei „schon“ musst du aufpassen. Ist etwas abgeschlossen und ist das Ergebnis jetzt wichtig, nimmst du das pretérito perfeito mit já, nicht tinha + Partizip. Um fünf nach acht sagst du: O comboio das oito já partiu, por isso temos de apanhar o próximo (der Zug um acht ist schon abgefahren). Das deutsche Perfekt „ist abgefahren“ heißt hier also partiu. Tinha partido braucht einen zweiten Zeitpunkt in der Vergangenheit, etwa Quando cheguei. Und nimm für „hat schon gemacht“ nicht tenho + Partizip, auch wenn es wie das deutsche Perfekt aussieht. Tenho feito, das pretérito perfeito composto (zusammengesetztes Perfekt), steht für etwas, das bis jetzt andauert oder sich bis jetzt wiederholt: Tenho trabalhado muito (ich arbeite in letzter Zeit viel), Tenho estado doente (ich bin seit einiger Zeit krank)."
+        ],
+        "examples": [
+          {
+            "id": "b1-mais-que-perfeito-1",
+            "text": "Quando chegámos ao cinema, o filme já tinha começado.",
+            "translation": "Als wir ins Kino kamen, hatte der Film schon angefangen.",
+            "focus": "tinha começado",
+            "distractors": [
+              "tinha começada",
+              "tem começado",
+              "tinham começado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mais-que-perfeito-2",
+            "text": "A Sofia nunca tinha visto o mar antes daquela viagem.",
+            "translation": "Sofia hatte vor dieser Reise noch nie das Meer gesehen.",
+            "focus": "tinha visto",
+            "distractors": [
+              "tinha vido",
+              "tinha vista",
+              "tenho visto"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mais-que-perfeito-3",
+            "text": "Nós ainda não tínhamos jantado quando o João telefonou.",
+            "translation": "Wir hatten noch nicht zu Abend gegessen, als João anrief.",
+            "focus": "tínhamos jantado",
+            "distractors": [
+              "tinham jantado",
+              "tínhamos jantar",
+              "temos jantado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mais-que-perfeito-4",
+            "text": "O Miguel disse-me que já tinha lido o livro.",
+            "translation": "Miguel sagte mir, dass er das Buch schon gelesen hatte.",
+            "focus": "tinha lido",
+            "distractors": [
+              "tinha lida",
+              "tem lido",
+              "tinha ler"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mais-que-perfeito-5",
+            "text": "Ofereci-lhe o livro, mas ela já o tinha comprado.",
+            "translation": "Ich habe ihr das Buch geschenkt, aber sie hatte es schon gekauft.",
+            "focus": "tinha comprado",
+            "distractors": [
+              "tinha comprada",
+              "tinha comprar",
+              "tem comprado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mais-que-perfeito-6",
+            "text": "Ele nunca contou a ninguém o que fizera naquela noite.",
+            "translation": "Er hat nie jemandem erzählt, was er in jener Nacht getan hatte.",
+            "focus": "fizera",
+            "distractors": [
+              "fazera",
+              "fezera"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-mais-que-perfeito-7",
+            "text": "São oito e cinco: o comboio das oito já partiu, por isso temos de apanhar o próximo.",
+            "translation": "Es ist fünf nach acht: Der Zug um acht ist schon abgefahren, also müssen wir den nächsten nehmen.",
+            "focus": "partiu",
+            "distractors": [
+              "tinha partido",
+              "tem partido"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "The passive: ser + participle",
+      "lesson": {
+        "id": "b1-passive",
+        "level": "b1",
+        "title": "Das Passiv: foi escrito, foram vendidas",
+        "summary": "Mit ser + Partizip rückst du die Person oder Sache, mit der etwas geschieht, statt des Handelnden in den Mittelpunkt: O livro foi escrito em 1990. Das Partizip richtet sich nach dem Subjekt, der Handelnde steht mit por (pelo, pela), und estar + Partizip beschreibt den Zustand danach.",
+        "pattern": [
+          "ser + Partizip (angeglichen); Handelnder: por + Artikel: As casas foram vendidas pela Câmara.",
+          "Zustand: estar + Partizip: A porta está fechada.",
+          "bei Sachen auch: se + Verb: A casa já se vendeu. Vendem-se casas."
+        ],
+        "body": [
+          "Im Passiv wird das Akkusativobjekt, also die Person oder Sache, mit der etwas gemacht wird, zum Subjekt. Du bildest es mit ser und dem Partizip, so wie das deutsche Passiv mit „werden“. Das Partizip richtet sich wie ein Adjektiv nach dem Subjekt: O livro foi escrito em 1990 (das Buch wurde 1990 geschrieben), A ponte foi construída nos anos sessenta, As casas foram vendidas, Os resultados serão publicados amanhã. Ser kann in jeder Zeitform stehen: é feito, foi feito, era feito, será feito. Hat ein Verb zwei Partizipien, nimmst du mit ser die Kurzform: foi aceite, foi eleito. Den Handelnden (im Deutschen mit „von“) nennst du mit por und Artikel: pelo arquiteto, pela Câmara (die Stadtverwaltung), pelos alunos, pelas autoridades. Vornamen von Personen, die man kennt, haben in Portugal den Artikel: pelo Pedro, pela Rita. Bei vollständigen Namen bekannter Persönlichkeiten, etwa in Nachrichten und Büchern, fällt er meist weg: escrito por José Saramago. Sehr oft wird gar kein Handelnder genannt, weil man ihn nicht kennt oder er unwichtig ist. Wie beim deutschen Passiv mit „werden“ kann nur das Akkusativobjekt Subjekt werden: Es heißt „mir wurde ein Buch gegeben“, nicht „ich wurde ein Buch gegeben“. Auch „ich habe ein Buch geschenkt bekommen“ kannst du nicht wörtlich übertragen. Im Portugiesischen sagst du Ofereceram-me um livro (man hat mir ein Buch geschenkt), in förmlichen Texten auch Foi-me oferecido um livro, aber nie Eu fui oferecido um livro. Oferecer heißt hier „schenken“; in anderen Sätzen kann es auch „anbieten“ heißen.",
+          "Das Passiv mit ser findest du oft in Nachrichten, Geschichtsbüchern, Aushängen und förmlichen Texten. Aber auch im Gespräch ist es ganz normal, vor allem im pretérito perfeito und wenn es um Personen geht: Fui operado na semana passada (ich wurde letzte Woche operiert), O jogo foi adiado (das Spiel wurde verschoben). Bei Sachen nimmt man in Portugal im Gespräch oft se mit dem Verb in der dritten Person: A casa vendeu-se (das Haus wurde verkauft), Alugam-se quartos (Zimmer zu vermieten). Bei einer bestimmten Person geht se nicht, weil man es reflexiv verstehen würde: O Pedro foi despedido (Pedro wurde entlassen), nicht O Pedro despediu-se (das hieße „Pedro hat sich verabschiedet“ oder „Pedro hat gekündigt“). Mit se richtet sich das Verb in der Zahl nach dem Substantiv: Vende-se casa, Vendem-se casas. Auf Schildern liest du oft Vende-se apartamentos, korrekt ist aber Vendem-se apartamentos. Steht vor dem Substantiv eine Präposition, bleibt das Verb im Singular: Precisa-se de empregados (Mitarbeiter gesucht). Im Alltag nimmt man außerdem oft die eles-Form ohne Subjekt, ähnlich wie das deutsche „man“: Roubaram-me a carteira (man hat mir das Portemonnaie gestohlen). Für die Stellung von se gelten die üblichen Regeln: A casa vendeu-se, aber A casa já se vendeu. Mit se kannst du den Handelnden nicht nennen; brauchst du ihn, nimm ser: A casa foi vendida pela Câmara, nicht A casa vendeu-se pela Câmara.",
+          "Hier hilft dir das Deutsche, denn es unterscheidet wie das Portugiesische zwischen Vorgang und Zustand. Ser + Partizip ist der Vorgang, wie „werden“: A farmácia foi fechada pela Câmara (die Apotheke wurde von der Stadt geschlossen, vielleicht für immer). Estar + Partizip ist der Zustand danach, wie „sein“: Desculpe, a farmácia já está fechada (sie ist schon zu), Quando lá cheguei, a farmácia estava fechada (sie war zu). Die Falle: Das deutsche „ist geschlossen“ verleitet zu é fechada, weil man „sein“ oft mit ser übersetzt. Für eine Tür, ein Geschäft oder ein Fenster, das du offen oder geschlossen vorfindest, nimm estar: A janela está aberta, As lojas estão fechadas. A farmácia é fechada hieße, dass jemand sie (immer wieder) schließt, und nicht, dass sie gerade zu ist. Wann ein Geschäft schließt, sagst du mit fechar: A farmácia fecha às oito (die Apotheke schließt um acht)."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-1",
+            "text": "Este livro foi escrito por uma professora de Coimbra.",
+            "translation": "Dieses Buch wurde von einer Lehrerin aus Coimbra geschrieben.",
+            "focus": "foi escrito",
+            "distractors": [
+              "foi escrita",
+              "foi escrevido",
+              "foram escritos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-2",
+            "text": "As casas da aldeia foram vendidas no ano passado.",
+            "translation": "Die Häuser im Dorf wurden letztes Jahr verkauft.",
+            "focus": "foram vendidas",
+            "distractors": [
+              "foram vendidos",
+              "foi vendidas",
+              "foram vendido"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-3",
+            "text": "O jardim foi renovado pela Câmara.",
+            "translation": "Der Park wurde von der Stadt saniert.",
+            "focus": "pela Câmara",
+            "distractors": [
+              "pelo Câmara",
+              "por a Câmara",
+              "pelas Câmara"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-4",
+            "text": "Os resultados serão publicados na próxima semana.",
+            "translation": "Die Ergebnisse werden nächste Woche veröffentlicht.",
+            "focus": "serão publicados",
+            "distractors": [
+              "serão publicadas",
+              "serão publicado",
+              "estarão publicado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-5",
+            "text": "A casa vendeu-se em menos de um mês.",
+            "translation": "Das Haus wurde in weniger als einem Monat verkauft.",
+            "focus": "vendeu-se",
+            "distractors": [
+              "se vendeu",
+              "venderam-se"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-6",
+            "text": "A carta foi enviada ontem, mas ainda não chegou.",
+            "translation": "Der Brief wurde gestern abgeschickt, ist aber noch nicht angekommen.",
+            "focus": "foi enviada",
+            "distractors": [
+              "foi enviado",
+              "está enviada",
+              "foi enviar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-7",
+            "text": "Desculpe, a farmácia já está fechada.",
+            "translation": "Entschuldigung, die Apotheke ist schon geschlossen.",
+            "focus": "está fechada",
+            "distractors": [
+              "é fechada",
+              "está fechado"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

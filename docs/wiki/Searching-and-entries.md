@@ -4,6 +4,10 @@
 
 Search looks across written forms, readings and meanings and is scoped to the language of the current workspace. Hits are ranked in tiers: exact written form, exact reading, reading prefix, bopomofo prefix, and then a substring of a meaning. Within a tier, words that are usually written in kana and have a priority mark come first, then by priority. The server returns at most 50 hits by default.
 
+In a language written with an alphabet (German, Spanish, Korean, Russian) capitals do not matter: `haus` finds Haus and `Weg` finds weg, the word as you typed it first. From two letters the search also finds the words your query begins (`hau` finds Haus, Haut and Hauptbahnhof, the shortest first), after the exact matches. In German you can type ae, oe, ue and ss for ä, ö, ü and ß: `Strasse` finds Straße and `schoen` finds schön. Typed answers on flashcards and in dictation accept the same spelling in German (see [Flashcards](Flashcards-study-sessions)).
+
+Pinyin finds a word with or without tones: `women`, `wǒmen`, `wo3men5` and `wo3men0` all find 我们 (0 and 5 both mean the neutral tone). When your query gives tones, the search page shows the words with those tones: `shi4shi2` shows 事实 (shìshí), not 实施 (shíshī) or 时时 (shíshí); only when no word has them does it show every word the search found. A syllable without a tone matches any tone (`wo3men`). The tones also rank those words first in the results the search fetches, so a common spelling no longer crowds them out of the first 50. A single syllable (`yi4`, `gu3`) works differently: the page looks up every tone of it and groups the results by tone, starting on the tone you typed, so the tone picker can offer all of them. A query without tones ranks as before.
+
 Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) for Japanese.
 
 On a wide screen the results stay on the left and the selected entry opens beside them; a row is one link, named by the word, with its reading, the first gloss your workspace does not hide and its kind and level. Choosing a row keeps the list in place. The address carries everything, so a search can be shared or reloaded: `/search?q=…&kind=…&scheme=…&level=…&e=<entry id>`. A new query drops the selected entry; changing a filter keeps it. On a phone the list and the entry are two views: tapping a result opens the entry, and **Back to results** returns to the list. A link with `e` shows that entry even when your filters or the result cap would hide its row, and the entry is still shown (with **Back to results**) when the search finds nothing or fails.
@@ -59,17 +63,23 @@ For the rules (the route, the engines, the limits, the cleaning of the text) see
 
 An entry is one dictionary headword, either a **word** or a **character** (kanji or hanzi).
 
-- **Everyday meanings first.** Slang, vulgar and derogatory meanings (CC-CEDICT's "(slang)", "(vulgar)" and
-  "(derog.)" lines, JMdict's `vulg`, `sl` and `derog` senses, and a short list of explicit words the dictionaries
-  leave unmarked, such as 黄色 "pornographic") are shown last, marked "slang", "vulgar" or "derogatory". On cards they
-  are folded behind **Show n more meanings**, in the Reader's lookup they come after **Show more senses**, and lists
-  that show one meaning (search results, Starter words, a word's characters) never pick them; the word page shows
-  them all. A word whose only meaning is vulgar shows it, marked (docs/contracts/senses).
+- **Everyday meanings first.** Vulgar, derogatory and slur meanings, in English and German labels (CC-CEDICT's
+  "(vulgar)" and "(derog.)" lines, Wiktionary's "(vulgar, slang)", "(derogatory, ethnic slur)" or "(umgangssprachlich,
+  vulgär)", JMdict's `vulg` and `derog` senses, and a short list of explicit words the dictionaries leave unmarked,
+  such as 黄色 "pornographic"), are shown last, marked "vulgar", "derogatory" or "slur". On cards they are folded
+  behind **Show n more meanings · vulgar** (the button names the strongest it hides), in the Reader's lookup they come
+  after **Show more senses**, and lists that show one meaning (Starter words, a word's characters) never pick them;
+  the word page shows them all. A word whose only meaning is vulgar shows it, marked. **Slang and colloquial meanings
+  are normal meanings** (owner, 2026-12-21): they keep their place and their label ("(slang)", "umgangssprachlich",
+  "salopp", "derb"; a JMdict slang sense is marked "slang") and are never folded, and a qualified label ("sometimes
+  derogatory", "pejorative, diminutive") does not fold a meaning (docs/contracts/senses, #789).
+- **Searching by a meaning** (English or German, for example) lists the words found only by a rude meaning after all
+  the others, each with a "vulgar", "derogatory" or "slur" tag before the meaning it was found by (#789).
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
   which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show more
   senses**; once several dictionaries show, each one's first meaning starts with its name. Cards show every
-  dictionary at once, in your order, each under its name (the back may scroll on a phone); only slang, vulgar and
+  dictionary at once, in your order, each under its name (the back may scroll on a phone); only vulgar and
   derogatory meanings stay behind **Show n more meanings**. A dictionary you switched off or keep out of the reader
   and hover lookup is left out of cards too, in the workspace the card is studied in. A Yomitan dictionary's
   formatting (bold, tables, pictures) shows on cards as in the lookup.
@@ -89,13 +99,34 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Japanese inflected forms**: looking up an inflected or contracted form finds the dictionary form and shows the inflection chain: 食べちゃった, 飲んでしまいました and 開けておいてください find 食べる, 飲む and 開ける. A word normally written in kanji is ranked below a common kana word when only its kana reading matched (しよう finds する before 使用), and a dictionary phrase that is just a verb's inflection (すれば) comes after the verb.
 - **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card browser until you add it again.
 - **Characters** show readings, radicals, variants and stroke counts. Chinese character entries add animated stroke order. A radical entry lists the characters classified under it. A word entry lists its Han characters in order with each character's reading, gloss, radical, stroke count and level, linked to the character entry; a Chinese word lets you pick which character the stroke player shows.
+- **Grammar line** (Russian, Portuguese): under the headword, a noun's gender (in its colour with **Gender colours** on), whether
+  it is animate, singular or plural only, or indeclinable; a verb's aspect, imperfective or perfective, with its
+  aspect partner as a link to its page, where the dictionary pairs the two both ways. Portuguese: a noun's gender (in
+  its colour), its plural and feminine; an adjective's feminine and plurals, or "one form for both genders". A word or
+  spelling of Brazil is labelled **Brazil** or **Brazilian spelling**, an old spelling **spelling before the 1990 agreement**, with
+  the word of Portugal as a link (*econômico*: "in Portugal: económico"; *acção*: "today: ação"). A meaning used only
+  in Brazil has a **Brazil** label. The pronunciation of Portugal in IPA is under the headword and in the reader's
+  popup; on cards it shows with the answer ([Settings › Reading aids](Settings-tour#reading-aids)).
+- **Forms** (German, Russian, Portuguese) shows a word's inflection tables under its meanings, folded until you press
+  **Show forms**. For German, where the German dictionary has them: a
+  noun's declension (nominative, genitive, dative and accusative, singular and plural, each with its article), a
+  verb's conjugation (present, Präteritum, Perfekt and Konjunktiv II with ich … sie/Sie, where German Wiktionary has
+  the full table; otherwise the present for ich, du and er/sie/es), its imperative, past participle and whether the
+  perfect takes haben or sein, and an adjective's comparative and superlative. The tables come with the German
+  dictionary packs; a server gets them when it updates those packs. For Russian (`ru-words`): six cases (a noun's
+  singular and plural, an adjective's three genders, plural and short forms), a verb's present or future by person and
+  past by gender, its imperative, and an adjective's comparison, every form with its stress; a note under the past says
+  it agrees with the subject (я сказа́л, я сказа́ла), and an imperfective verb's page says its future is бу́ду with the
+  infinitive. For Portuguese (`pt-words`): every tense with its persons, the personal infinitive, both imperatives,
+  the gerund and the participle; the *vós* rows are folded as archaic or regional until you press **Show vós**. With **Case colours** on ([visual aids](Settings-tour#reading-aids)) each case row has its own colour.
 - **Related** lists the dictionaries' cross-references to other words, linked to search.
+- **Grammar** lists the grammar lessons that name the word among their key words, each a link to the lesson (while Grammar is switched on). Once you pass one, the word gets no new Build the sentence or Fill the gap card of its own ([Grammar lessons](Grammar-lessons#review)).
 - **Word map** (a [visual aid](Settings-tour#reading-aids), on by default, signed in): the word in the middle and a branch for each kind of word around it: **Words with the same character** (for each character of the word, the words that contain it, words of your installed level lists first, each with its reading and meaning), **Related** (the dictionaries' cross-references), **Opposites** (JMdict's antonyms and CC-CEDICT's "opposite:" notes) and **Looks like** (the look-alike characters of the [look-alike drill](Practice-and-drills)). Each branch has its own line (solid, dashed, dotted, double) beside its name; every word is a link. **Show as text** lists the map line by line. Readings follow your romanisation settings. JMdict's opposites appear after the dictionary is imported again (`qinqin seed`). There are no synonyms: no openly licensed synonym list is bundled.
 - **Level badges** (HSK, JLPT and other level schemes you have installed) appear in the entry's header; word-based schemes derive badges for their characters.
 - **The header** shows the word large, a Chinese variant beside it labelled traditional or simplified, the readings with a play button, and chips for the levels, the frequency rank, the kind and the decks containing the entry. **+** (Add to deck) is the main action; **Choose a deck** picks another deck. Beside it are icons for **I know this** (a check, in the accent once the word is marked known), **Edit** (a pencil) and **Share**; each shows its name on hover. On a phone the same add button sits in the top bar.
 - **Characters** in a word name each character's own entry; each row shows the reading, gloss, radical, stroke count and level when they are known. **Stroke order** plays stroke by stroke over the character's outline with a progress line (勤 · 3 of 13), pauses, and loops, in the theme's accent colour on a transparent background. While the stroke data loads, its place is held, so the page does not jump; if it cannot be loaded (offline, a server error), **Try again** loads it without reloading the page. The data comes from the server's stroke packs, one small file per character, and is kept for offline use once seen online, and for the characters of your saved cards when the app prepares for offline use ([Install as an app and study offline](Install-and-offline)).
 - **Frequency**: a rank chip appears where a frequency pack covers the word. Frequency also orders lookup results when a pack exists.
-- **Example sentences** come from installed sentence packs plus your own. Sentences you save are private to you; one saved from a book says which book and chapter, and opens it there. Each of your own sentences (saved from the [reader](Reader#saving-more-sentences-of-a-word)) has **Remove**, which also removes the Build the sentence and Read the sentence cards made from it, and **Reading card**, which makes a [Read the sentence](Flashcards-study-sessions#card-types) card of it in the current workspace (#184). Its translation can be typed (**Add a translation**, **Edit translation**; at most 400 characters, empty removes it) or asked from your own AI provider (**Translate with AI**, marked "Translated by AI"; a typed one replaces it and drops the mark).
+- **Example sentences** are your own first (newest first), then those of the installed sentence packs; the word's Build the sentence card shows them in turn. Sentences you save are private to you; one saved from a book says which book and chapter, and opens it there. Each of your own sentences (saved from the [reader](Reader#saving-more-sentences-of-a-word)) has **Remove**, which also removes the Read the sentence cards made from it and a Build the sentence card made for that one sentence (the word's own Build the sentence card stays and just stops showing it), and **Reading card**, which makes a [Read the sentence](Flashcards-study-sessions#card-types) card of it in the current workspace (#184). Its translation can be typed (**Add a translation**, **Edit translation**; at most 400 characters, empty removes it) or asked from your own AI provider (**Translate with AI**, marked "Translated by AI"; a typed one replaces it and drops the mark).
 - **AI examples**: when a word has fewer than three example sentences, the entry offers [**Generate examples**](#ai-examples) written by your own AI provider.
 - **Audio**: where an audio pack covers a word, a play button appears. Clips are credited on the Sources page.
 
@@ -105,7 +136,7 @@ A word with fewer than three example sentences (or with AI examples waiting for 
 
 The server checks every sentence before you see it: it must be mostly in the word's language and script, contain the word (a Japanese verb may be conjugated: 食べた counts for 食べる, as in the reader and the cloze card), repeat no example the word has, and stay under 200 characters; a kana spelling counts for a word written in kanji only when the dictionary ranks that word first for it (はし is not 橋 when 箸 comes first). A reading that is not in pinyin (Chinese) or kana (Japanese) is left out. The panel says how many were left out. Each new example shows **AI-written · model · provider**, with:
 
-- **Keep**: it joins the word's examples, still marked AI-written, and feeds your Word Salad, cloze and vocab cards like any example (after the dictionary's own examples). Up to ten kept AI examples per word.
+- **Keep**: it joins the word's examples, still marked AI-written, and feeds your Word Salad, cloze and vocab cards like any example (with your own sentences, before the dictionary's). Up to ten kept AI examples per word.
 - **Delete**: it goes.
 - **Report**: pick what is wrong (the word is missing, wrong translation, wrong reading, sounds unnatural, too hard for my level, inappropriate, something else) and **Report and delete**. The report stays in your account (no administrator sees it) so the prompt can be improved later.
 

@@ -266,10 +266,12 @@ describe('featureCredits', () => {
 			'Anthropic Go SDK'
 		]);
 		expect(result[1].credits.map((credit) => credit.name)).toEqual(['qinqin script charts']);
-		// The counters table and the measure-word corrections of the Practice drills (#179), the look-alike sets (#228).
+		// The counters table and the measure-word corrections of the Practice drills (#179), the look-alike sets (#228),
+		// the Russian grammar drills' data (#722).
 		expect(result[2].credits.map((credit) => credit.name)).toEqual([
 			'qinqin counters and measure words',
-			'qinqin look-alike sets'
+			'qinqin look-alike sets',
+			'qinqin Russian grammar drills'
 		]);
 	});
 });
@@ -476,6 +478,73 @@ describe('fontsSection', () => {
 		]);
 		expect(s.modified).toHaveLength(1);
 		expect(s.latinPacks).toBe(true);
+	});
+	it('a Cyrillic font pack (#713) is not a modified version and is not a Latin reading font; its language is Russian', () => {
+		const ptSans = {
+			...kai('400'),
+			packId: 'pt-sans',
+			face: 'sans' as const,
+			script: 'Cyrl' as const,
+			original: 'PT Sans'
+		};
+		const s = fontsSection(
+			{
+				faces: [...list.faces, ptSans, { ...ptSans, style: 'italic' }],
+				packs: [
+					...list.packs,
+					{
+						packId: 'pt-sans',
+						name: 'PT Sans',
+						version: '2.003',
+						license: 'OFL-1.1',
+						attribution: 'ParaType',
+						notice: ''
+					}
+				]
+			},
+			''
+		);
+		expect(s.table.rows.map((r) => [r.name, r.language])).toEqual([
+			['qinqin Kai JP (Klee One, subset)', 'ja'],
+			['PT Sans', 'ru']
+		]);
+		expect(s.modified).toHaveLength(1);
+		expect(s.latinPacks).toBe(false);
+	});
+	it('the IPA font pack (#739) is a modified version, not a Latin reading font, and of no one language', () => {
+		const ipa = {
+			...kai('100 900'),
+			packId: 'noto-sans-ipa',
+			face: 'ipa' as const,
+			script: 'Latn' as const,
+			original: 'Noto Sans'
+		};
+		const s = fontsSection(
+			{
+				faces: [...list.faces, ipa],
+				packs: [
+					...list.packs,
+					{
+						packId: 'noto-sans-ipa',
+						name: 'qinqin IPA (Noto Sans, subset)',
+						version: '2.015-q1',
+						license: 'OFL-1.1',
+						attribution: 'Noto Sans by The Noto Project Authors',
+						notice: ''
+					}
+				]
+			},
+			''
+		);
+		expect(s.table.rows.map((r) => [r.name, r.language])).toEqual([
+			['qinqin Kai JP (Klee One, subset)', 'ja'],
+			['qinqin IPA (Noto Sans, subset)', '']
+		]);
+		expect(s.modified).toEqual([
+			expect.stringContaining('Klee One'),
+			'qinqin IPA (Noto Sans, subset): a modified (subset, renamed) version of Noto Sans'
+		]);
+		expect(s.latinPacks).toBe(false);
 	});
 });
 

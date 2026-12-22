@@ -146,6 +146,18 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "DELETE /api/admin/problem-reports/keys/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/problem-reports/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/schemes/{id}",
 			"access": "admin",
 			"token": null,
@@ -686,6 +698,24 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/problem-reports",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/export",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/keys",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/registrations",
 			"access": "admin",
 			"token": null,
@@ -705,6 +735,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/settings/smtp",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/setup/languages",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -926,7 +962,7 @@
 		},
 		{
 			"pattern": "GET /api/characters",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -944,7 +980,7 @@
 		},
 		{
 			"pattern": "GET /api/components",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -968,6 +1004,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/deck-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/deck-packs/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/dictation/sentences",
@@ -998,7 +1046,7 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1007,7 +1055,7 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}/chars",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1142,7 +1190,7 @@
 		},
 		{
 			"pattern": "GET /api/grammar/{pack}/{lesson}",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1188,6 +1236,12 @@
 		{
 			"pattern": "GET /api/groups/{id}/assignments/progress",
 			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/board",
+			"access": "user",
 			"token": null,
 			"owner": "group"
 		},
@@ -1373,7 +1427,7 @@
 		},
 		{
 			"pattern": "GET /api/languages",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1383,6 +1437,12 @@
 		{
 			"pattern": "GET /api/legal/{kind}",
 			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/lemma-forms/others",
+			"access": "user",
 			"token": null,
 			"owner": "server"
 		},
@@ -1490,7 +1550,7 @@
 		},
 		{
 			"pattern": "GET /api/lookup",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1510,6 +1570,12 @@
 				"scope": "read",
 				"workspace": "refused"
 			},
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/milestones/community",
+			"access": "user",
+			"token": null,
 			"owner": "self"
 		},
 		{
@@ -1583,6 +1649,18 @@
 			"access": "public",
 			"token": null,
 			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/problem-reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/problem-reports/reader",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
 		},
 		{
 			"pattern": "GET /api/profile",
@@ -1667,7 +1745,7 @@
 		},
 		{
 			"pattern": "GET /api/schemes/{id}/characters",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1676,7 +1754,7 @@
 		},
 		{
 			"pattern": "GET /api/schemes/{id}/entries",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1685,7 +1763,7 @@
 		},
 		{
 			"pattern": "GET /api/search",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1700,7 +1778,7 @@
 		},
 		{
 			"pattern": "GET /api/segment/at",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1766,7 +1844,7 @@
 		},
 		{
 			"pattern": "GET /api/starter-sets",
-			"access": "public",
+			"access": "user",
 			"token": null,
 			"owner": "server"
 		},
@@ -1796,7 +1874,7 @@
 		},
 		{
 			"pattern": "GET /api/stroke-shapes",
-			"access": "public",
+			"access": "user",
 			"token": null,
 			"owner": "server"
 		},
@@ -1918,6 +1996,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "PATCH /api/admin/problem-reports/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PATCH /api/admin/settings/auth",
 			"access": "admin",
 			"token": null,
@@ -1958,6 +2042,12 @@
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
+		},
+		{
+			"pattern": "PATCH /api/problem-reports/reader/{id}",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
 		},
 		{
 			"pattern": "POST /api/account/avatar",
@@ -2266,6 +2356,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/problem-reports/keys",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/registrations/{id}/approve",
 			"access": "admin",
 			"token": null,
@@ -2286,6 +2382,12 @@
 		{
 			"pattern": "POST /api/admin/settings/smtp/test",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/setup/languages",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},
@@ -2597,6 +2699,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/mnemonic",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/entries/{id}/sentences",
 			"access": "user",
 			"token": {
@@ -2742,6 +2850,12 @@
 		},
 		{
 			"pattern": "POST /api/hearing",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/hearing/subtitles",
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
@@ -2912,6 +3026,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/problem-reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/push/subscriptions",
 			"access": "user",
 			"token": null,
@@ -2928,6 +3048,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/story",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "POST /api/recognize",
@@ -3270,6 +3396,12 @@
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/board/me",
 			"access": "user",
 			"token": null,
 			"owner": "group"

@@ -42,15 +42,28 @@ func TestManifestGlossLanguage(t *testing.T) {
 			t.Errorf("glossLanguage %q: Validate = %v, want a glossLanguage error", bad, err)
 		}
 	}
+	// A sentences pack names the language of its translations (#720: one
+	// language pair per pack, ru-sentences-tatoeba-de states de).
+	sentences := fixtureManifest
+	sentences.Type = "sentences"
+	sentences.Format = "json"
+	sentences.GlossLanguage = "de"
+	if err := sentences.Validate(); err != nil {
+		t.Errorf("sentences pack with glossLanguage de: Validate = %v, want nil", err)
+	}
+	sentences.GlossLanguage = "German"
+	if err := sentences.Validate(); err == nil || !strings.Contains(err.Error(), "glossLanguage") {
+		t.Errorf("sentences pack with glossLanguage German: Validate = %v, want a glossLanguage error", err)
+	}
 	other := fixtureManifest
-	other.Type = "sentences"
+	other.Type = "levels"
 	other.Format = "json"
 	other.GlossLanguage = "de"
 	if err := other.Validate(); err == nil || !strings.Contains(err.Error(), "glossLanguage") {
-		t.Errorf("sentences pack with glossLanguage: Validate = %v, want a glossLanguage error", err)
+		t.Errorf("levels pack with glossLanguage: Validate = %v, want a glossLanguage error", err)
 	}
 	// Only the formats that honour it take another language than en.
-	for format, ok := range map[string]bool{"jmdict": true, "cedict": true, "json": true, "kanjidic2": false, "unihan": false, "yomitan": false} {
+	for format, ok := range map[string]bool{"jmdict": true, "cedict": true, "json": true, "glosses-json": true, "kanjidic2": false, "unihan": false, "yomitan": false} {
 		for _, gloss := range []string{"de", "en"} {
 			m := fixtureManifest
 			m.Format, m.GlossLanguage = format, gloss

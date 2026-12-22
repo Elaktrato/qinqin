@@ -57,7 +57,9 @@ studies, reverse and cloze cards only where a deck of the scope switches them on
 1. **Suspended cards** (`study/suspend.json`) are left out: never due, never new.
 2. A reviewed card counts on the learner day of its due instant, `dayOf(due)` by the zone history (`study-day/`).
    A day before today is **today** (the card is also counted in `overdue`); an unparseable due is due now. A card
-   **buried** today (a sibling answered today, `cards/burying.json`) whose day is today counts on tomorrow.
+   **buried** today (a sibling answered today, `cards/burying.json`) whose day is today counts on tomorrow. A card
+   **resting** (a leech rescue's rest: `study/bury.json` `until`, the case's `restUntil`) through today or later
+   counts on the day after its last day at the earliest and is not counted in `overdue`.
 3. **Vacation**: a date of the workspace's vacation runs as known today (`scheduler/` "Vacation days"; an
    open-ended period ends today) holds nothing; a card whose day falls on one moves to the next date that is not.
    Due instants come from the study clock and so never fall inside a run; only cards overdue from before a run, and
@@ -73,7 +75,7 @@ studies, reverse and cloze cards only where a deck of the scope switches them on
    beyond the schedule: a review on a forecast day does not add its next review.
 
 Fixture cases: `{name, note, now, zone, days, decks, limits, newDone, vacation, buried, cards, expect}`. `cards`
-give `{id, deckIds, createdAt, suspended?, schedule}` with `schedule` `{due, state, stability}` or null (never
+give `{id, deckIds, createdAt, suspended?, restUntil?, schedule}` with `schedule` `{due, state, stability}` or null (never
 reviewed), so the rule does not depend on FSRS parameters; `decks` are the existing decks besides `general`; `limits`
 the limit rows (`scheduler/limits-rows.json`: an absent field falls back, null is unlimited); `vacation` the merged
 runs. `expect` is `{overdue, vacation, days}`: `vacation` the vacation dates inside the horizon, `days` only the

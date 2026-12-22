@@ -4,8 +4,8 @@ import { jsLiteral } from './jsLiteral.mjs';
 import { execFileSync, spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { RelaunchCounter, SHELL_RETRY, pickTarget, withRecovery } from './recover.mjs';
-import { PAGE_STATE, diagnose } from './diagnose.mjs';
+import { AppGone, RelaunchCounter, SHELL_RETRY, goneWatch, pickTarget, withRecovery } from './recover.mjs';
+import { PAGE_STATE, diagnose, killReasons, relevantLogcat } from './diagnose.mjs';
 import { parsePidof, pidofCommand, sleep, waitFor } from './waits.mjs';
 
 export const PKG = process.env.E2E_PACKAGE || 'io.github.elaktrato.qinqin';
@@ -146,6 +146,8 @@ export class Cdp {
 		this.prefix = '';
 		/** The relaunch count when this page was attached: a relaunch after it means the page is gone (#352). */
 		this.attachedAt = relaunches.count;
+		/** The shell's first-page retries when this page was attached: a later one belongs to a relaunch after it (#771). */
+		this.retriesAt = shellRetries.count;
 		liveCdps.add(this);
 		ws.addEventListener('message', (ev) => {
 			const msg = JSON.parse(ev.data);
@@ -202,14 +204,22 @@ export class Cdp {
 	}
 }
 
-/** connectPage: attaches to the app's WebView page whose URL starts with `prefix` (adb forward + /json + WebSocket). */
-export async function connectPage(prefix, { timeout = 60_000 } = {}) {
+/**
+ * connectPage: attaches to the app's WebView page whose URL starts with `prefix` (adb forward + /json + WebSocket).
+ * With `alive: true` the app's process must stay: once pidof finds none three times in a row (recover.mjs goneWatch)
+ * it throws AppGone with the logcat lines that say how the process went, instead of waiting out `timeout` (#767).
+ */
+export async function connectPage(prefix, { timeout = 60_000, alive = false } = {}) {
 	// One prefix, or several in order of preference (pickTarget): the first that has a page is attached.
 	const prefixes = Array.isArray(prefix) ? prefix : [prefix];
-	return waitFor(
+	const gone = alive ? goneWatch() : () => false;
+	const GONE = Symbol('gone');
+	const found = await waitFor(
 		`a WebView page at ${prefixes.join(' or ')}`,
 		async () => {
-			const pid = appPid();
+			const probe = pidofProbe(PKG);
+			if (gone(probe)) return GONE;
+			const pid = probe.pid;
 			if (!pid) return null;
 			adb(['forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`]);
 			const res = await fetch('http://127.0.0.1:9222/json');
@@ -236,7 +246,20 @@ export async function connectPage(prefix, { timeout = 60_000 } = {}) {
 		},
 		{ timeout, interval: 1000 }
 	);
+	if (found === GONE) {
+		const reasons = appKills();
+		throw Object.assign(
+			new AppGone(
+				`the app's process is gone while waiting for a page at ${prefixes.join(' or ')}${reasons.length ? `: ${reasons.join(' | ')}` : ' (no reason in logcat)'}`
+			),
+			{ reasons }
+		);
+	}
+	return found;
 }
+
+/** appKills: the logcat lines that tell how the app's process went away (diagnose.mjs killReasons). */
+export const appKills = () => killReasons(adb(['logcat', '-d', '-v', 'time'], { soft: true, timeout: 60_000 }), PKG);
 
 /**
  * pageState: what the page is doing (diagnose.mjs PAGE_STATE) plus the DevTools page targets on `origin`, and a
@@ -347,9 +370,7 @@ export class Recorder {
 /** Prints the log lines that matter when something fails (the whole log goes to e2e-out/logcat.txt). */
 export function logcatTail(lines = 120) {
 	const all = adb(['logcat', '-d', '-v', 'time'], { soft: true, timeout: 60_000 });
-	const keep = all
-		.split('\n')
-		.filter((l) => /chromium|Capacitor|qinqin|WebView|ServiceWorker|AndroidRuntime|FATAL/i.test(l));
+	const keep = relevantLogcat(all);
 	console.log(`--- logcat (last ${lines} relevant lines of ${keep.length})\n${keep.slice(-lines).join('\n')}`);
 	return all;
 }

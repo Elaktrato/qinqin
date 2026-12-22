@@ -1,0 +1,27 @@
+{"word": "pão", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["masculine"], "senses": [{"glosses": ["Brot"], "sense_index": "1"}], "sounds": [{"ipa": "pɐ̃w̃"}]}
+{"word": "mão", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["feminine"], "senses": [{"glosses": ["Hand"], "sense_index": "1"}], "sounds": [{"ipa": "mɐ̃w̃"}]}
+{"word": "cão", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["masculine"], "senses": [{"glosses": ["Hund"], "sense_index": "1"}], "sounds": [{"ipa": "kɐ̃w̃"}]}
+{"word": "alemão", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["masculine"], "senses": [{"glosses": ["Deutscher"], "sense_index": "1"}, {"glosses": ["deutsche Sprache"], "sense_index": "2"}]}
+{"word": "alemão", "lang_code": "pt", "lang": "Portugiesisch", "pos": "adj", "senses": [{"glosses": ["deutsch"], "sense_index": "1"}]}
+{"word": "autocarro", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["masculine"], "senses": [{"glosses": ["Bus"], "sense_index": "1", "raw_tags": ["Portugal"]}]}
+{"word": "ônibus", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["masculine"], "senses": [{"glosses": ["Bus"], "sense_index": "1", "raw_tags": ["brasilianisch"]}]}
+{"word": "rapariga", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["feminine"], "senses": [{"glosses": ["Mädchen"], "sense_index": "1"}, {"glosses": ["Prostituierte"], "sense_index": "2", "raw_tags": ["Brasilien", "abwertend"]}]}
+{"word": "sede", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["feminine"], "senses": [{"glosses": ["Sitz"], "sense_index": "1"}, {"glosses": ["Hauptsitz"], "sense_index": "2"}], "sounds": [{"ipa": "ˈsɛdɨ"}]}
+{"word": "sede", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["feminine"], "senses": [{"glosses": ["Durst"], "sense_index": "1"}], "sounds": [{"ipa": "ˈsedɨ"}]}
+{"word": "colher", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["feminine"], "senses": [{"glosses": ["Löffel"], "sense_index": "1"}], "sounds": [{"ipa": "kuˈʎɛɾ"}]}
+{"word": "colher", "lang_code": "pt", "lang": "Portugiesisch", "pos": "verb", "senses": [{"glosses": ["ernten"], "sense_index": "1"}, {"glosses": ["pflücken"], "sense_index": "2"}]}
+{"word": "ser", "lang_code": "pt", "lang": "Portugiesisch", "pos": "verb", "senses": [{"glosses": ["sein"], "sense_index": "1"}]}
+{"word": "ir", "lang_code": "pt", "lang": "Portugiesisch", "pos": "verb", "senses": [{"glosses": ["gehen"], "sense_index": "1"}, {"glosses": ["fahren"], "sense_index": "2"}]}
+{"word": "dar", "lang_code": "pt", "lang": "Portugiesisch", "pos": "verb", "senses": [{"glosses": ["geben"], "sense_index": "1"}]}
+{"word": "falar", "lang_code": "pt", "lang": "Portugiesisch", "pos": "verb", "senses": [{"glosses": ["sprechen"], "sense_index": "1"}, {"glosses": ["reden"], "sense_index": "2"}]}
+{"word": "pôr", "lang_code": "pt", "lang": "Portugiesisch", "pos": "verb", "senses": [{"glosses": ["setzen, stellen, legen"], "sense_index": "1"}]}
+{"word": "econômico", "lang_code": "pt", "lang": "Portugiesisch", "pos": "adj", "senses": [{"glosses": ["wirtschaftlich"], "sense_index": "1", "raw_tags": ["brasilianisch"]}, {"glosses": ["sparsam"], "sense_index": "2", "raw_tags": ["brasilianisch"]}]}
+{"word": "equipa", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["feminine"], "senses": [{"glosses": ["Mannschaft"], "sense_index": "1", "raw_tags": ["Portugal"]}]}
+{"word": "time", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["masculine"], "senses": [{"glosses": ["Mannschaft"], "sense_index": "1", "raw_tags": ["Brasilien"]}]}
+{"word": "bica", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "forms": [{"form": "bica", "tags": ["singular"]}, {"form": "bicas", "tags": ["plural"]}], "tags": ["feminine"], "senses": [{"glosses": ["kleiner, starker Kaffee; Espresso"], "sense_index": "1", "raw_tags": ["Lissabon", "Portugal"]}]}
+{"word": "saudade", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "forms": [{"form": "saudade", "tags": ["singular"]}, {"form": "saudades", "tags": ["plural"]}], "tags": ["feminine"], "senses": [{"glosses": ["Sehnsucht"], "sense_index": "1"}, {"glosses": ["Wehmut"], "sense_index": "2"}]}
+{"word": "petiscar", "lang_code": "pt", "lang": "Portugiesisch", "pos": "verb", "senses": [{"glosses": ["naschen"], "sense_index": "1"}]}
+{"word": "farmácia", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["feminine"], "senses": [{"glosses": ["Apotheke"], "sense_index": "1"}], "sounds": [{"ipa": "fɐɾˈmasjɐ"}]}
+{"word": "casa", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "tags": ["feminine"], "senses": [{"glosses": ["Haus"], "sense_index": "1"}]}
+{"word": "pães", "lang_code": "pt", "lang": "Portugiesisch", "pos": "noun", "senses": [{"glosses": ["Nominativ Plural des Substantivs pão"], "form_of": [{"word": "pão"}]}]}
+{"word": "Brot", "lang_code": "de", "lang": "Deutsch", "pos": "noun", "senses": [{"glosses": ["Lebensmittel"]}]}

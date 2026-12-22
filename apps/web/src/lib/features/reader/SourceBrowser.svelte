@@ -22,7 +22,7 @@
 	import { apiErrorMessage } from './errors';
 	import { libraryKey } from './libraryKey';
 	import { LIBRARY_HREF, bookHref } from './route';
-	import { resultCountText } from './sourceResults';
+	import { resultCountText, sourceListNote, sourceNote } from './sourceResults';
 	import { Button, PageHead, SearchField, SectionHeading, StateNote, SwitchRow, Tabs } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 
@@ -68,9 +68,18 @@
 	let importError = $state('');
 	let importStatus = $state('');
 
-	const activeSource = $derived(sources.find((s) => s.id === active) ?? null);
+	// Only the sources that hold texts in the workspace language get a tab
+	// (Aozora Bunko only for Japanese); a source the server lists without
+	// languages stays, and so does every source until a workspace is known.
+	const shown = $derived(
+		language ? sources.filter((s) => s.languages.length === 0 || s.languages.includes(language)) : sources
+	);
+	const activeSource = $derived(shown.find((s) => s.id === active) ?? null);
 	// The graded readers (#231) list their whole catalogue instead of search and suggestions.
 	const graded = $derived(active === GRADED_SOURCE);
+	// The server names its sources in English; the others are proper names, the graded readers are ours to translate.
+	const sourceName = (source: { id: string; name: string }): string =>
+		source.id === GRADED_SOURCE ? t('reader.graded.title') : source.name;
 	const gradedBooks = $derived.by(() => {
 		const out: Record<string, Book | null> = {};
 		if (workspaceId === null) return out;
@@ -87,6 +96,8 @@
 		return importing.startsWith(prefix) ? importing.slice(prefix.length) : null;
 	});
 	const servesLanguage = $derived(!!activeSource && !!language && activeSource.languages.includes(language));
+	// The older-spelling line above the list (Gutenberg's Portuguese books, #735).
+	const listNote = $derived(servesLanguage ? sourceListNote(active, language) : '');
 	const visible = $derived(showAll ? results : results.filter((r) => !r.language || r.language === language));
 	const showingSearch = $derived(searched || searching);
 
@@ -95,14 +106,14 @@
 		sourcesError = '';
 		try {
 			sources = await listSources();
-			if (!userPicked && initial !== null && sources.some((s) => s.id === initial)) {
+			if (!userPicked && initial !== null && shown.some((s) => s.id === initial)) {
 				active = initial;
 				userPicked = true;
 			}
 			// A retry keeps the tab the user picked, if that source is still there.
-			if (!userPicked || !sources.some((s) => s.id === active)) {
+			if (!userPicked || !shown.some((s) => s.id === active)) {
 				const lang = language;
-				active = (sources.find((s) => s.languages.includes(lang)) ?? sources[0])?.id ?? '';
+				active = (shown.find((s) => s.languages.includes(lang)) ?? shown[0])?.id ?? '';
 			}
 		} catch (err) {
 			sourcesError = apiErrorMessage(err, 'list');
@@ -115,11 +126,13 @@
 
 	// Until the user picks a tab, the first source with texts in the
 	// workspace language is shown (the workspace list may load after the
-	// sources, and the header may switch the workspace).
+	// sources, and the header may switch the workspace). A picked tab that
+	// the new workspace language hides gives way the same.
 	$effect(() => {
 		const lang = language;
-		if (userPicked || sources.length === 0) return;
-		const match = sources.find((s) => s.languages.includes(lang));
+		if (shown.length === 0) return;
+		if (userPicked && shown.some((s) => s.id === active)) return;
+		const match = shown.find((s) => s.languages.includes(lang)) ?? shown[0];
 		if (match && match.id !== active) {
 			active = match.id;
 			seed = browseSeed(new Date(), session.zone.day());
@@ -276,6 +289,7 @@
 	{@const key = workspaceId === null ? '' : libraryKey(workspaceId, active, result.sourceId)}
 	{@const done = key !== '' && key in inLibrary}
 	{@const other = !!result.language && result.language !== language}
+	{@const spelling = sourceNote(active, result.language)}
 	<li>
 		<div class="info">
 			<strong class="title" lang={result.language || undefined}>{result.title}</strong>
@@ -284,7 +298,7 @@
 					{result.author || t('reader.library.unknownAuthor')}
 				</span>{result.language ? ` · ${languageLabel(result.language)}` : ''}{result.note
 					? ` · ${result.note}`
-					: ''}
+					: ''}{spelling ? ` · ${spelling}` : ''}
 			</span>
 			{#if result.reading && roman.text(result.reading, result.language ?? '')}
 				<span class="reading">
@@ -339,12 +353,12 @@
 			text={sourcesError}
 			action={{ label: t('reader.sources.retry'), onclick: loadSources }}
 		/>
-	{:else if sources.length === 0}
+	{:else if shown.length === 0}
 		<p>{t('reader.sources.none')}</p>
 	{:else}
 		<Tabs
 			label={t('reader.sources.tabs')}
-			tabs={sources.map((source) => ({ id: source.id, label: source.name }))}
+			tabs={shown.map((source) => ({ id: source.id, label: sourceName(source) }))}
 			selected={active}
 			onselect={(id) => pick(id)}
 			scroll
@@ -362,7 +376,7 @@
 							<div class="query">
 								<SearchField
 									label={activeSource
-										? t('reader.sources.searchNamed', { name: activeSource.name })
+										? t('reader.sources.searchNamed', { name: sourceName(activeSource) })
 										: t('reader.sources.searchSource')}
 									id="source-query"
 									data-testid="source-search"
@@ -379,6 +393,9 @@
 								</Button>
 							{/if}
 						</form>
+						{#if listNote}
+							<p class="hint">{listNote}</p>
+						{/if}
 
 						{#if showingSearch}
 							<section aria-labelledby="results-heading">
@@ -422,7 +439,7 @@
 								{:else if !servesLanguage}
 									<p class="hint">
 										{t('reader.sources.noTexts', {
-											source: activeSource?.name ?? '',
+											source: activeSource === null ? '' : sourceName(activeSource),
 											language: languageLabel(language)
 										})}
 									</p>

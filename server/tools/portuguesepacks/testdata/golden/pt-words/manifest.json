@@ -1,0 +1,11 @@
+{
+  "id": "pt-words",
+  "name": "Portuguese words (Wiktionary)",
+  "version": "kaikki-sample",
+  "type": "dictionary",
+  "language": "pt",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "European Portuguese words with their part of speech, gender, plural and feminine forms, conjugation tables, the IPA of Portugal and labels for Brazilian words and spellings and spellings from before 1990, from [English Wiktionary](https://en.wiktionary.org) (and, for words it lacks, [German Wiktionary](https://de.wiktionary.org)) via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This pack holds no meanings: the meaning packs of one language each (enwiktionary-pt-en, dewiktionary-pt-de) add them. qinqin chose the Portugal pronunciations, put the European spelling first and linked the other spellings to it; this was done automatically and may contain errors. The variety labels and spelling links qinqin corrected were reviewed by agents acting as native-speaker teachers of European Portuguese, not yet by a person.",
+  "format": "json"
+}

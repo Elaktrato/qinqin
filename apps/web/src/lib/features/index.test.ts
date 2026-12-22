@@ -3,16 +3,20 @@ import { allWidgets } from '#lib/widgets/registry.ts';
 import { featureDef } from './defs';
 import type { FeatureSwitch } from './switches.svelte';
 import {
+	AI_ID,
 	FLASHCARDS_ID,
 	GRAMMAR_ID,
 	JOURNAL_ID,
 	READER_ID,
 	STATS_ID,
+	aiOn,
 	coreFeatures,
 	featureById,
 	featureEnabled,
 	featureKnownOff,
 	findFeature,
+	switchOnlyFeatures,
+	switchedOffTitle,
 	widgetFeatures,
 	widgetOffFeature
 } from './index';
@@ -73,6 +77,21 @@ describe('core features', () => {
 		expect(featureById(GRAMMAR_ID).slug).toBe('grammar');
 		expect(featureById(STATS_ID).slug).toBe('stats');
 		expect(() => featureById('qinqin-journal')).toThrow();
+	});
+});
+
+describe('the AI switch', () => {
+	it('is a switch, not a page: no core feature, no route', () => {
+		expect(switchOnlyFeatures.map((f) => f.id)).toEqual([AI_ID]);
+		expect(coreFeatures.some((f) => f.id === AI_ID)).toBe(false);
+		expect(findFeature(AI_ID, [state(AI_ID)])).toBeUndefined();
+		expect(switchedOffTitle(AI_ID)).toBe('AI features are switched off');
+	});
+
+	it('is on without a row, or before the switches load; its row switches it off', () => {
+		expect(aiOn([])).toBe(true);
+		expect(aiOn(ALL_ON)).toBe(true);
+		expect(aiOn([...ALL_ON, state(AI_ID, false)])).toBe(false);
 	});
 });
 

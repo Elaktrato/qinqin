@@ -7,7 +7,16 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { FETCHED_PACKS, GENERATED_PACKS, LOCAL_ONLY_PACKS, checkSources, docPackIds, noticeProblems } from './check-sources.mjs';
+import {
+	FETCHED_PACKS,
+	GENERATED_PACKS,
+	LOCAL_ONLY_PACKS,
+	PORTUGUESE_PACKS,
+	RUSSIAN_PACKS,
+	checkSources,
+	docPackIds,
+	noticeProblems
+} from './check-sources.mjs';
 
 const script = fileURLToPath(new URL('./check-sources.mjs', import.meta.url));
 const dirs = [];
@@ -59,7 +68,10 @@ test('a pack without manifest, or with empty license/attribution, is reported', 
 
 test('a pinned remote pack that is not fetched is one problem naming make data (#421)', () => {
 	const root = repo(okPacks());
-	writeFileSync(join(root, 'plugins/data/remote-packs.tsv'), '# id\tversion\n' + 'pack-a\t1\t1\tx\ty\nghost\t1\t1\tx\ty\n');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\tversion\n' + 'pack-a\t1\t1\tx\ty\nghost\t1\t1\tx\ty\n'
+	);
 	assert.deepEqual(checkSources(root), ['plugins/data: the remote packs ghost are missing; run make data']);
 });
 
@@ -78,24 +90,52 @@ test('a bundled pack missing from the docs is reported; a sample need not be', (
 });
 
 test('a doc id that matches no pack is reported unless allow-listed', () => {
-	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **Gone** (`ghost-pack`) | x |\n- **L** (`hsk30-words`, local)\n';
+	const doc =
+		DOC + '| Pack | Provides |\n|---|---|\n| **Gone** (`ghost-pack`) | x |\n- **L** (`hsk30-words`, local)\n';
 	const out = checkSources(repo(okPacks(), doc));
 	assert.equal(out.length, 1);
 	assert.match(out[0], /names pack "ghost-pack"/);
 });
 
 test('generated sentence packs may be named while absent, and are checked once present', () => {
-	assert.deepEqual([...GENERATED_PACKS].sort(), ['han-origins-wiktionary', 'handedict', 'ja-sentences-tatoeba', 'jmdict-de', 'jmdict-es', 'wiktionary-pitch', 'zh-sentences-tatoeba']);
-	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **T** (`zh-sentences-tatoeba`) | x |\n| **U** (`ja-sentences-tatoeba`) | x |\n';
+	assert.deepEqual([...GENERATED_PACKS].sort(), [
+		'de-frequency',
+		'de-hr-ai',
+		'de-sentences-tatoeba-hr',
+		'dewiktionary-hr',
+		'han-origins-wiktionary',
+		'handedict',
+		'ja-sentences-tatoeba',
+		'jmdict-de',
+		'jmdict-es',
+		'wiktionary-pitch',
+		'zh-sentences-tatoeba'
+	]);
+	const doc =
+		DOC +
+		'| Pack | Provides |\n|---|---|\n| **T** (`zh-sentences-tatoeba`) | x |\n| **U** (`ja-sentences-tatoeba`) | x |\n';
 	// Before server/tools/tatoeba ran: the docs describe them, nothing is wrong.
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);
 	// Generated (and pinned): they are bundled packs like any other.
 	const p = okPacks();
-	p['plugins/data/zh-sentences-tatoeba'] = { id: 'zh-sentences-tatoeba', version: '2000-01-02', ...GOOD, notice: 'From [Tatoeba](https://tatoeba.org).' };
-	p['plugins/data/ja-sentences-tatoeba'] = { id: 'ja-sentences-tatoeba', version: '2000-01-02', license: '', attribution: 'x' };
+	p['plugins/data/zh-sentences-tatoeba'] = {
+		id: 'zh-sentences-tatoeba',
+		version: '2000-01-02',
+		...GOOD,
+		notice: 'From [Tatoeba](https://tatoeba.org).'
+	};
+	p['plugins/data/ja-sentences-tatoeba'] = {
+		id: 'ja-sentences-tatoeba',
+		version: '2000-01-02',
+		license: '',
+		attribution: 'x'
+	};
 	const pinned = (root) => {
 		mkdirSync(join(root, 'server/tools/tatoeba'), { recursive: true });
-		writeFileSync(join(root, 'server/tools/tatoeba/pin.json'), JSON.stringify({ exportDate: '2000-01-02', archives: [{ sha256: 'cd'.repeat(32) }] }));
+		writeFileSync(
+			join(root, 'server/tools/tatoeba/pin.json'),
+			JSON.stringify({ exportDate: '2000-01-02', archives: [{ sha256: 'cd'.repeat(32) }] })
+		);
 		return root;
 	};
 	const out = checkSources(pinned(repo(p, doc))).join('\n');
@@ -106,7 +146,9 @@ test('generated sentence packs may be named while absent, and are checked once p
 });
 
 test('generated packs follow server/tools/tatoeba/pin.json', () => {
-	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **T** (`zh-sentences-tatoeba`) | x |\n| **U** (`ja-sentences-tatoeba`) | x |\n';
+	const doc =
+		DOC +
+		'| Pack | Provides |\n|---|---|\n| **T** (`zh-sentences-tatoeba`) | x |\n| **U** (`ja-sentences-tatoeba`) | x |\n';
 	const pin = (pinned, date = '2000-01-02') => ({
 		exportDate: pinned ? date : '',
 		archives: [{ name: 'a', sha256: pinned ? 'ab'.repeat(32) : '' }]
@@ -124,13 +166,22 @@ test('generated packs follow server/tools/tatoeba/pin.json', () => {
 	});
 	// Not pinned: absence is fine; packs without a pin are not.
 	assert.deepEqual(checkSources(withPin(okPacks(), pin(false))), []);
-	assert.match(checkSources(withPin(gen('2000-01-02'), pin(false))).join('\n'), /zh-sentences-tatoeba.*pin\.json is not pinned/);
+	assert.match(
+		checkSources(withPin(gen('2000-01-02'), pin(false))).join('\n'),
+		/zh-sentences-tatoeba.*pin\.json is not pinned/
+	);
 	// Pinned: both packs must exist, at the pinned export date.
 	const missing = checkSources(withPin(okPacks(), pin(true))).join('\n');
-	assert.match(missing, /zh-sentences-tatoeba: server\/tools\/tatoeba\/pin\.json pins the export of 2000-01-02 but plugins\/data\/zh-sentences-tatoeba is missing/);
+	assert.match(
+		missing,
+		/zh-sentences-tatoeba: server\/tools\/tatoeba\/pin\.json pins the export of 2000-01-02 but plugins\/data\/zh-sentences-tatoeba is missing/
+	);
 	assert.match(missing, /ja-sentences-tatoeba: server\/tools\/tatoeba\/pin\.json pins/);
 	assert.deepEqual(checkSources(withPin(gen('2000-01-02'), pin(true))), []);
-	assert.match(checkSources(withPin(gen('1999-12-31'), pin(true))).join('\n'), /version "1999-12-31".*export date 2000-01-02/);
+	assert.match(
+		checkSources(withPin(gen('1999-12-31'), pin(true))).join('\n'),
+		/version "1999-12-31".*export date 2000-01-02/
+	);
 });
 
 test('generated packs follow server/tools/wiktionary/pin.json: the packs each extract names', () => {
@@ -150,22 +201,34 @@ test('generated packs follow server/tools/wiktionary/pin.json: the packs each ex
 		}
 		return root;
 	};
-	const gen = (version) => ({ ...okPacks(), 'plugins/data/han-origins-wiktionary': { id: 'han-origins-wiktionary', version, ...GOOD } });
+	const gen = (version) => ({
+		...okPacks(),
+		'plugins/data/han-origins-wiktionary': { id: 'han-origins-wiktionary', version, ...GOOD }
+	});
 	// No pin file, or not pinned: absence is fine, presence is not.
 	assert.deepEqual(checkSources(withPin(okPacks())), []);
 	assert.deepEqual(checkSources(withPin(okPacks(), [extract(false)])), []);
-	assert.match(checkSources(withPin(gen('2000-01-03'), [extract(false)])).join('\n'), /han-origins-wiktionary: plugins\/data\/han-origins-wiktionary exists but server\/tools\/wiktionary\/pin\.json does not pin it/);
+	assert.match(
+		checkSources(withPin(gen('2000-01-03'), [extract(false)])).join('\n'),
+		/han-origins-wiktionary: plugins\/data\/han-origins-wiktionary exists but server\/tools\/wiktionary\/pin\.json does not pin it/
+	);
 	// Pinned: the pack must exist at the extract date.
 	assert.match(
 		checkSources(withPin(okPacks(), [extract(true)])).join('\n'),
 		/han-origins-wiktionary: server\/tools\/wiktionary\/pin\.json pins 2000-01-03 but plugins\/data\/han-origins-wiktionary is missing; run `go run \.\/tools\/wiktionary origins`/
 	);
 	assert.deepEqual(checkSources(withPin(gen('2000-01-03'), [extract(true)])), []);
-	assert.match(checkSources(withPin(gen('2000-01-02'), [extract(true)])).join('\n'), /version "2000-01-02" is not the pinned date 2000-01-03/);
+	assert.match(
+		checkSources(withPin(gen('2000-01-02'), [extract(true)])).join('\n'),
+		/version "2000-01-02" is not the pinned date 2000-01-03/
+	);
 	// An extract without packs (a local dictionary) asks for nothing; a pack no list knows is reported.
 	const local = { name: 'Spanish', language: 'es', extractDate: '2000-01-03', sha256: 'cd'.repeat(32) };
 	assert.deepEqual(checkSources(withPin(okPacks(), [extract(false), local])), []);
-	assert.match(checkSources(withPin(okPacks(), [{ ...local, packs: ['es-wiktionary'] }])).join('\n'), /es-wiktionary: .*not in GENERATED_PACKS/);
+	assert.match(
+		checkSources(withPin(okPacks(), [{ ...local, packs: ['es-wiktionary'] }])).join('\n'),
+		/es-wiktionary: .*not in GENERATED_PACKS/
+	);
 });
 
 test('wiktionary-pitch follows scripts/wiktionary-pitch.pin.json: the pinned Wikimedia dump', () => {
@@ -179,7 +242,10 @@ test('wiktionary-pitch follows scripts/wiktionary-pitch.pin.json: the pinned Wik
 		}
 		return root;
 	};
-	const gen = (version) => ({ ...okPacks(), 'plugins/data/wiktionary-pitch': { id: 'wiktionary-pitch', version, ...GOOD } });
+	const gen = (version) => ({
+		...okPacks(),
+		'plugins/data/wiktionary-pitch': { id: 'wiktionary-pitch', version, ...GOOD }
+	});
 	const sum = 'ef'.repeat(32);
 	// No pin file, or not pinned (a hash without a date pins nothing): absence is fine, presence is not.
 	assert.deepEqual(checkSources(withPin(okPacks())), []);
@@ -195,15 +261,23 @@ test('wiktionary-pitch follows scripts/wiktionary-pitch.pin.json: the pinned Wik
 		/wiktionary-pitch: scripts\/wiktionary-pitch\.pin\.json pins the dump of 2000-01-04 but plugins\/data\/wiktionary-pitch is missing; run `scripts\/fetch-wiktionary-pitch\.sh`/
 	);
 	assert.deepEqual(checkSources(withPin(gen('2000-01-04'), pin('2000-01-04', sum))), []);
-	assert.match(checkSources(withPin(gen('2000-01-03'), pin('2000-01-04', sum))).join('\n'), /version "2000-01-03" is not the pinned dump date 2000-01-04/);
+	assert.match(
+		checkSources(withPin(gen('2000-01-03'), pin('2000-01-04', sum))).join('\n'),
+		/version "2000-01-03" is not the pinned dump date 2000-01-04/
+	);
 	// A pack no list knows is reported.
-	assert.match(checkSources(withPin(okPacks(), pin('2000-01-04', sum, ['other-pitch']))).join('\n'), /other-pitch: .*not in GENERATED_PACKS/);
+	assert.match(
+		checkSources(withPin(okPacks(), pin('2000-01-04', sum, ['other-pitch']))).join('\n'),
+		/other-pitch: .*not in GENERATED_PACKS/
+	);
 });
 
 test('fetched and local-only audio packs the docs name are accepted', () => {
 	assert.ok(FETCHED_PACKS.includes('kanjialive-audio'));
 	assert.ok(LOCAL_ONLY_PACKS.includes('commons-audio-zh') && LOCAL_ONLY_PACKS.includes('commons-audio-ja'));
-	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **K** (`kanjialive-audio`) | x |\n- **C** (`commons-audio-zh`, local)\n- **D** (`commons-audio-ja`, local)\n';
+	const doc =
+		DOC +
+		'| Pack | Provides |\n|---|---|\n| **K** (`kanjialive-audio`) | x |\n- **C** (`commons-audio-zh`, local)\n- **D** (`commons-audio-ja`, local)\n';
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);
 });
 
@@ -215,17 +289,25 @@ test('the fetched strokes pack the docs name is accepted', () => {
 
 test('the fetched font packs are exactly the sources of prepare-font-pack.mjs, and the docs may name them', async () => {
 	const { SOURCES } = await import('./prepare-font-pack.mjs');
-	// Whole-file sources (the Latin reading faces, #234) are committed under plugins/data instead.
-	const fetched = Object.keys(SOURCES).filter((id) => !SOURCES[id].whole);
+	// Whole-file sources (the Latin reading faces, #234; the Cyrillic faces, #713) and the one-slice IPA subset (#739)
+	// are committed under plugins/data instead.
+	const committed = (id) => SOURCES[id].whole || SOURCES[id].subset;
+	const fetched = Object.keys(SOURCES).filter((id) => !committed(id));
 	for (const id of fetched) assert.ok(FETCHED_PACKS.includes(id), `${id} is not in FETCHED_PACKS`);
-	for (const id of Object.keys(SOURCES).filter((id) => SOURCES[id].whole)) assert.ok(!FETCHED_PACKS.includes(id), `${id} is committed`);
-	const doc = DOC + '| Pack | Provides |\n|---|---|\n' + fetched.map((id) => `| **F** (\`${id}\`) | x |`).join('\n') + '\n';
+	for (const id of Object.keys(SOURCES).filter(committed))
+		assert.ok(!FETCHED_PACKS.includes(id), `${id} is committed`);
+	const doc =
+		DOC + '| Pack | Provides |\n|---|---|\n' + fetched.map((id) => `| **F** (\`${id}\`) | x |`).join('\n') + '\n';
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);
 });
 
 test('ids outside table rows and list items are not pack names', () => {
 	assert.deepEqual(
-		[...docPackIds('See `some-flag` and `freq-csv`.\n| Pack | x |\n|---|---|\n| **A** (`pack-a`) | `other-thing` |\n')],
+		[
+			...docPackIds(
+				'See `some-flag` and `freq-csv`.\n| Pack | x |\n|---|---|\n| **A** (`pack-a`) | `other-thing` |\n'
+			)
+		],
 		['pack-a']
 	);
 });
@@ -315,10 +397,17 @@ test('built-in theme packs are bundled packs that need a LICENSE and a docs entr
 
 test('rule g: a project-written pack must be CC BY 4.0 with the qinqin credit and its legal code', () => {
 	const bad = okPacks();
-	bad['plugins/data/ja-grammar'] = { id: 'ja-grammar', license: 'CC0-1.0', attribution: 'written for qinqin; CC0 1.0' };
+	bad['plugins/data/ja-grammar'] = {
+		id: 'ja-grammar',
+		license: 'CC0-1.0',
+		attribution: 'written for qinqin; CC0 1.0'
+	};
 	const out = checkSources(repo(bad, DOC + '- **J** (`ja-grammar`)\n')).join('\n');
 	assert.match(out, /plugins\/data\/ja-grammar\/manifest.json: project-written pack must state license "CC-BY-4.0"/);
-	assert.match(out, /plugins\/data\/ja-grammar\/manifest.json: attribution must carry the credit "qinqin contributors, CC BY 4.0"/);
+	assert.match(
+		out,
+		/plugins\/data\/ja-grammar\/manifest.json: attribution must carry the credit "qinqin contributors, CC BY 4.0"/
+	);
 	assert.match(out, /plugins\/data\/ja-grammar: LICENSE must be the CC BY 4.0 legal code/);
 
 	const good = okPacks();
@@ -357,10 +446,16 @@ function withFont(root, rel, licence) {
 	return root;
 }
 
-const FONT_DOC = DOC + '\n## Interface font\n\nFigtree (`Figtree-Variable.woff2`), licence text `apps/web/static/FONT-OFL.TXT`.\n\n## Other\n';
+const FONT_DOC =
+	DOC +
+	'\n## Interface font\n\nFigtree (`Figtree-Variable.woff2`), licence text `apps/web/static/FONT-OFL.TXT`.\n\n## Other\n';
 
 test('a bundled font named in the docs with an existing licence text passes', () => {
-	const root = withFont(repo(okPacks(), FONT_DOC), 'apps/web/src/lib/assets/fonts/Figtree-Variable.woff2', 'FONT-OFL.TXT');
+	const root = withFont(
+		repo(okPacks(), FONT_DOC),
+		'apps/web/src/lib/assets/fonts/Figtree-Variable.woff2',
+		'FONT-OFL.TXT'
+	);
 	assert.deepEqual(checkSources(root), []);
 });
 
@@ -377,8 +472,14 @@ test('a bundled font whose docs section names no existing licence text is report
 		'apps/web/src/lib/assets/fonts/Figtree-Variable.woff2: the docs/sources.md section naming it names no licence text that exists under apps/web/static'
 	]);
 	// A licence text in another section does not count.
-	const doc = DOC + '\n## Interface font\n\nFigtree (`Figtree-Variable.woff2`).\n\n## Other\n\n`apps/web/static/FONT-OFL.TXT`\n';
-	const elsewhere = withFont(repo(okPacks(), doc), 'apps/web/src/lib/assets/fonts/Figtree-Variable.woff2', 'FONT-OFL.TXT');
+	const doc =
+		DOC +
+		'\n## Interface font\n\nFigtree (`Figtree-Variable.woff2`).\n\n## Other\n\n`apps/web/static/FONT-OFL.TXT`\n';
+	const elsewhere = withFont(
+		repo(okPacks(), doc),
+		'apps/web/src/lib/assets/fonts/Figtree-Variable.woff2',
+		'FONT-OFL.TXT'
+	);
 	assert.equal(checkSources(elsewhere).length, 1);
 });
 
@@ -401,7 +502,8 @@ function withIcons(root, name, licence) {
 	return root;
 }
 
-const ICON_DOC = DOC + '\n## Icons\n\nLucide (`lucide.ts`), licence text `apps/web/static/LUCIDE-LICENSE.TXT`.\n\n## Other\n';
+const ICON_DOC =
+	DOC + '\n## Icons\n\nLucide (`lucide.ts`), licence text `apps/web/static/LUCIDE-LICENSE.TXT`.\n\n## Other\n';
 
 test('rule f: a vendored icon set named in the docs with an existing licence text passes', () => {
 	const root = withIcons(repo(okPacks(), ICON_DOC), 'lucide.ts', 'LUCIDE-LICENSE.TXT');
@@ -423,19 +525,32 @@ test('rule h: the images packs need their mapping and a docs section with pack i
 	const withPins = (doc, maps = ['openmoji', 'mulberry']) => {
 		const root = repo(okPacks(), doc);
 		mkdirSync(join(root, 'scripts/images'), { recursive: true });
-		writeFileSync(join(root, 'scripts/images/pins.json'), JSON.stringify({ openmoji: { version: '17.0.0' }, mulberry: { version: '3.6.1' } }));
+		writeFileSync(
+			join(root, 'scripts/images/pins.json'),
+			JSON.stringify({ openmoji: { version: '17.0.0' }, mulberry: { version: '3.6.1' } })
+		);
 		for (const m of maps) {
 			mkdirSync(join(root, 'scripts/images', m), { recursive: true });
 			writeFileSync(join(root, 'scripts/images', m, 'map.tsv'), 'x\n');
 		}
 		return root;
 	};
-	const good = DOC + '\n`images-openmoji` OpenMoji 17.0.0 CC BY-SA 4.0; `images-mulberry` Mulberry 3.6.1 CC BY-SA 4.0\n';
+	const good =
+		DOC + '\n`images-openmoji` OpenMoji 17.0.0 CC BY-SA 4.0; `images-mulberry` Mulberry 3.6.1 CC BY-SA 4.0\n';
 	assert.deepEqual(checkSources(withPins(good)), []);
-	assert.match(checkSources(withPins(good, ['openmoji'])).join('\n'), /scripts\/images\/mulberry\/map\.tsv: the mapping of images-mulberry is missing/);
+	assert.match(
+		checkSources(withPins(good, ['openmoji'])).join('\n'),
+		/scripts\/images\/mulberry\/map\.tsv: the mapping of images-mulberry is missing/
+	);
 	assert.match(checkSources(withPins(DOC)).join('\n'), /images pack "images-openmoji" is not mentioned/);
-	assert.match(checkSources(withPins(good.replace('17.0.0', '16'))).join('\n'), /pinned openmoji version 17\.0\.0 is not mentioned/);
-	assert.match(checkSources(withPins(DOC + '`images-openmoji` 17.0.0 `images-mulberry` 3.6.1')).join('\n'), /licence CC BY-SA 4\.0 of images-openmoji is not stated/);
+	assert.match(
+		checkSources(withPins(good.replace('17.0.0', '16'))).join('\n'),
+		/pinned openmoji version 17\.0\.0 is not mentioned/
+	);
+	assert.match(
+		checkSources(withPins(DOC + '`images-openmoji` 17.0.0 `images-mulberry` 3.6.1')).join('\n'),
+		/licence CC BY-SA 4\.0 of images-openmoji is not stated/
+	);
 	assert.deepEqual(checkSources(repo(okPacks())), [], 'without the pins the rule does not apply');
 });
 
@@ -447,14 +562,22 @@ test('the fetched KanjiVG strokes pack the docs name is accepted', () => {
 
 test('rule i: the embedded project data (script charts, Starter lists) is CC BY 4.0 with the credit and a notice', () => {
 	const NOTICE = 'Attribution 4.0 International, plugins/data/ja-lemma/LICENSE\n';
-	const withData = ({ scriptLicence = 'CC-BY-4.0', starterLicence = 'CC-BY-4.0', credit = 'qinqin contributors, CC BY 4.0', notices = true } = {}) => {
+	const withData = ({
+		scriptLicence = 'CC-BY-4.0',
+		starterLicence = 'CC-BY-4.0',
+		credit = 'qinqin contributors, CC BY 4.0',
+		notices = true
+	} = {}) => {
 		const root = repo(okPacks());
 		const scripts = join(root, 'apps/web/src/lib/features/scripts/data');
 		const sets = join(root, 'server/internal/starter/sets');
 		mkdirSync(scripts, { recursive: true });
 		mkdirSync(sets, { recursive: true });
 		writeFileSync(join(scripts, 'kana.json'), JSON.stringify({ id: 'kana', license: scriptLicence }));
-		writeFileSync(join(sets, 'starter-ja.json'), JSON.stringify({ id: 'starter-ja', license: starterLicence, attribution: `Words (${credit})` }));
+		writeFileSync(
+			join(sets, 'starter-ja.json'),
+			JSON.stringify({ id: 'starter-ja', license: starterLicence, attribution: `Words (${credit})` })
+		);
 		if (notices) {
 			writeFileSync(join(scripts, 'NOTICE'), NOTICE);
 			writeFileSync(join(sets, 'NOTICE'), NOTICE);
@@ -462,10 +585,15 @@ test('rule i: the embedded project data (script charts, Starter lists) is CC BY 
 		return root;
 	};
 	assert.deepEqual(checkSources(withData()), []);
-	const bad = checkSources(withData({ scriptLicence: 'CC0-1.0', starterLicence: 'CC0-1.0', credit: 'anyone', notices: false })).join('\n');
+	const bad = checkSources(
+		withData({ scriptLicence: 'CC0-1.0', starterLicence: 'CC0-1.0', credit: 'anyone', notices: false })
+	).join('\n');
 	assert.match(bad, /scripts\/data\/kana\.json: license must be "CC-BY-4\.0", got "CC0-1\.0"/);
 	assert.match(bad, /starter\/sets\/starter-ja\.json: license must be "CC-BY-4\.0", got "CC0-1\.0"/);
-	assert.match(bad, /starter\/sets\/starter-ja\.json: attribution must carry the credit "qinqin contributors, CC BY 4\.0"/);
+	assert.match(
+		bad,
+		/starter\/sets\/starter-ja\.json: attribution must carry the credit "qinqin contributors, CC BY 4\.0"/
+	);
 	assert.match(bad, /scripts\/data\/NOTICE: missing or not the CC BY 4\.0 notice/);
 	assert.match(bad, /starter\/sets\/NOTICE: missing or not the CC BY 4\.0 notice/);
 	assert.deepEqual(checkSources(repo(okPacks())), [], 'without the directories the rule does not apply');
@@ -477,8 +605,15 @@ const OFL_HEAD = 'Copyright 2020 Some Foundry, Inc.,\nwith Reserved Font Name So
 const OFL_TEXT = `${OFL_HEAD}\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\n\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n`;
 const FACE_COPYRIGHT = 'Copyright 2020 Some Foundry, Inc., with Reserved Font Name Some Face.';
 
-function fontPackRepo({ license = OFL_TEXT, attribution = `Some Face by Some Foundry. ${FACE_COPYRIGHT}`, doc = DOC + `\n- **Some Face** (\`some-face\`): ${FACE_COPYRIGHT}\n` } = {}) {
-	const root = repo({ ...okPacks(), 'plugins/data/some-face': { id: 'some-face', type: 'font', license: 'OFL-1.1', attribution } }, doc);
+function fontPackRepo({
+	license = OFL_TEXT,
+	attribution = `Some Face by Some Foundry. ${FACE_COPYRIGHT}`,
+	doc = DOC + `\n- **Some Face** (\`some-face\`): ${FACE_COPYRIGHT}\n`
+} = {}) {
+	const root = repo(
+		{ ...okPacks(), 'plugins/data/some-face': { id: 'some-face', type: 'font', license: 'OFL-1.1', attribution } },
+		doc
+	);
 	if (license !== null) writeFileSync(join(root, 'plugins/data/some-face/LICENSE'), license);
 	return root;
 }
@@ -488,7 +623,10 @@ test('rule j: a committed font pack with the OFL and its copyright notice in the
 });
 
 test('rule j: a committed font pack without the OFL, or whose copyright notice is missing, is reported', () => {
-	assert.match(checkSources(fontPackRepo({ license: null })).join('\n'), /some-face: LICENSE must be the SIL Open Font License 1\.1/);
+	assert.match(
+		checkSources(fontPackRepo({ license: null })).join('\n'),
+		/some-face: LICENSE must be the SIL Open Font License 1\.1/
+	);
 	assert.match(
 		checkSources(fontPackRepo({ license: 'MIT License\n' })).join('\n'),
 		/some-face: LICENSE must be the SIL Open Font License 1\.1/
@@ -518,10 +656,26 @@ const RECIPES = {
 		{
 			id: 'kokoro-ja',
 			license: 'Apache-2.0 AND BSD-3-Clause',
-			files: [{ url: `https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/${SHA_JA}/onnx/model_quantized.onnx` }],
-			archives: [{ url: 'https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz' }]
+			files: [
+				{
+					url: `https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/${SHA_JA}/onnx/model_quantized.onnx`
+				}
+			],
+			archives: [
+				{
+					url: 'https://github.com/jpreprocess/jpreprocess/releases/download/v0.17.0/naist-jdic-jpreprocess.tar.gz'
+				}
+			]
 		},
-		{ id: 'kokoro-zh', license: 'Apache-2.0', files: [{ url: `https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/${SHA_ZH}/tokenizer.json` }] }
+		{
+			id: 'kokoro-zh',
+			license: 'Apache-2.0',
+			files: [
+				{
+					url: `https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/${SHA_ZH}/tokenizer.json`
+				}
+			]
+		}
 	]
 };
 const SPEECH_DOC =
@@ -554,12 +708,228 @@ test('rule k: every recipe of the real recipes.json is a fetched pack', () => {
 test('rule k: a missing section, recipe, licence, commit or tag is reported', () => {
 	assert.match(checkSources(speechRepo(DOC)).join('\n'), /docs\/sources\.md: no "## Speech packs" section/);
 	const out = (doc) => checkSources(speechRepo(doc)).join('\n');
-	assert.match(out(SPEECH_DOC.replace('`kokoro-zh`', 'kokoro-zh')), /"Speech packs" section does not name the speech pack "kokoro-zh"/);
-	assert.match(out(SPEECH_DOC.replace(SHA_ZH, 'x')), new RegExp(`kokoro-zh: the pinned commit ${SHA_ZH} is not named`));
-	assert.match(out(SPEECH_DOC.replace('`v0.17.0`', 'v0')), /kokoro-ja: the pinned release tag v0\.17\.0 is not named/);
-	assert.match(out(SPEECH_DOC.replace('Apache-2.0 AND BSD-3-Clause', 'Apache')), /kokoro-ja: the licence "Apache-2\.0 AND BSD-3-Clause" is not stated/);
+	assert.match(
+		out(SPEECH_DOC.replace('`kokoro-zh`', 'kokoro-zh')),
+		/"Speech packs" section does not name the speech pack "kokoro-zh"/
+	);
+	assert.match(
+		out(SPEECH_DOC.replace(SHA_ZH, 'x')),
+		new RegExp(`kokoro-zh: the pinned commit ${SHA_ZH} is not named`)
+	);
+	assert.match(
+		out(SPEECH_DOC.replace('`v0.17.0`', 'v0')),
+		/kokoro-ja: the pinned release tag v0\.17\.0 is not named/
+	);
+	assert.match(
+		out(SPEECH_DOC.replace('Apache-2.0 AND BSD-3-Clause', 'Apache')),
+		/kokoro-ja: the licence "Apache-2\.0 AND BSD-3-Clause" is not stated/
+	);
 	// Pins named only outside the section do not count.
 	const outside = SPEECH_DOC.replace(`commit \`${SHA_ZH}\``, 'commit') + `\n${SHA_ZH}\n`;
 	assert.match(out(outside), /kokoro-zh: the pinned commit/);
 	assert.match(checkSources(speechRepo(SPEECH_DOC, { recipes: 'x' })).join('\n'), /recipes\.json: no recipes list/);
+});
+
+// ---- Rule l: the Russian packs (#705, #708) ----
+
+/** A Russian pack's manifest as its kind wants it (rule l). */
+const ruManifest = (id, extra = {}) => ({
+	id,
+	language: 'ru',
+	license: 'CC BY-SA 4.0',
+	attribution: 'OpenRussian',
+	...extra
+});
+
+const ruDoc = (ids) =>
+	DOC + '| Pack | Provides |\n|---|---|\n' + ids.map((id) => `| **R** (\`${id}\`) | x |`).join('\n') + '\n';
+
+test('rule l: every planned Russian pack may be named while absent', () => {
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(RUSSIAN_PACKS)))), []);
+});
+
+test('rule l: the planned Russian packs declare a kind, one meaning language and a licence', () => {
+	const kinds = ['language', 'meanings', 'sentences', 'project', 'local'];
+	for (const [id, p] of Object.entries(RUSSIAN_PACKS)) {
+		assert.ok(kinds.includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.ok(['en', 'de'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+		assert.ok(typeof p.licence === 'string' && p.licence !== '', `${id}: licence`);
+		if (p.kind === 'language') assert.equal(p.gloss, 'en', `${id}: a language-only pack has no meaning language`);
+	}
+	// One pair per meaning pack: each pair has its own pack, never one pack for both.
+	assert.equal(RUSSIAN_PACKS['openrussian-en'].gloss, 'en');
+	assert.equal(RUSSIAN_PACKS['openrussian-de'].gloss, 'de');
+	assert.equal(RUSSIAN_PACKS['ru-words'].kind, 'language');
+	assert.ok(!LOCAL_ONLY_PACKS.includes('commons-audio-ru') || RUSSIAN_PACKS['commons-audio-ru'].kind === 'local');
+});
+
+test('rule l: the real docs/sources.md names every planned Russian pack in its Russian section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Russian/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Russian" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(RUSSIAN_PACKS)) {
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Russian section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
+});
+
+test('rule l: a Russian pack present under plugins/data passes when its manifest follows its kind', () => {
+	const p = okPacks();
+	p['plugins/data/ru-words'] = ruManifest('ru-words');
+	p['plugins/data/openrussian-en'] = ruManifest('openrussian-en');
+	p['plugins/data/openrussian-de'] = ruManifest('openrussian-de', { glossLanguage: 'de' });
+	p['plugins/data/ru-grammar'] = ruManifest('ru-grammar', { license: 'CC-BY-4.0' });
+	const out = checkSources(repo(p, ruDoc(['ru-words', 'openrussian-en', 'openrussian-de', 'ru-grammar'])));
+	// Rule g still applies to the project pack (its LICENSE file is missing here); rule l finds nothing.
+	assert.deepEqual(
+		out.filter((m) => !m.includes('LICENSE must be') && !m.includes('attribution must carry')),
+		[]
+	);
+});
+
+test('rule l: an undeclared Russian pack, a wrong language, a second meaning language or a lost licence is reported', () => {
+	const p = okPacks();
+	p['plugins/data/ru-other'] = ruManifest('ru-other');
+	p['plugins/data/ru-words'] = ruManifest('ru-words', { glossLanguage: 'en' });
+	p['plugins/data/ru-frequency'] = ruManifest('ru-frequency', { language: 'uk' });
+	p['plugins/data/openrussian-de'] = ruManifest('openrussian-de');
+	p['plugins/data/openrussian-en'] = ruManifest('openrussian-en', { glossLanguage: 'de' });
+	p['plugins/data/ru-forms'] = ruManifest('ru-forms', { license: 'CC BY 4.0' });
+	const out = checkSources(
+		repo(p, ruDoc(['ru-other', 'ru-words', 'ru-frequency', 'openrussian-de', 'openrussian-en', 'ru-forms']))
+	).join('\n');
+	assert.match(out, /ru-other: a Russian pack .* not in RUSSIAN_PACKS/);
+	assert.match(out, /ru-words: a language-only Russian pack has no meanings, so no "glossLanguage"/);
+	assert.match(out, /ru-frequency: a Russian pack must state "language": "ru"/);
+	assert.match(out, /openrussian-de: .*"glossLanguage" must be "de"/);
+	assert.match(out, /openrussian-en: .*"glossLanguage" must be absent \(English\)/);
+	assert.match(out, /ru-forms: the licence must keep CC BY-SA 4\.0/);
+});
+
+test('rule l: remote-packs.tsv pins Russian packs with language ru and gloss - or de', () => {
+	const p = okPacks();
+	const pins = {
+		'openrussian-de': ruManifest('openrussian-de', { glossLanguage: 'de' }),
+		'ru-words': ruManifest('ru-words'),
+		'openrussian-en': ruManifest('openrussian-en'),
+		'ru-oops': ruManifest('ru-oops')
+	};
+	for (const [id, m] of Object.entries(pins)) p[`plugins/data/${id}`] = m;
+	const root = repo(p, ruDoc(Object.keys(pins)));
+	const row = (id, lang, gloss) => [id, '1', '1', 'x', 'y', lang, gloss].join('\t');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\tversion\n' +
+			[
+				row('openrussian-de', 'ru', '-'),
+				row('ru-words', 'ru', 'de'),
+				row('openrussian-en', 'ru', '-'),
+				row('ru-oops', 'ru', '-')
+			].join('\n') +
+			'\n'
+	);
+	const out = checkSources(root).join('\n');
+	assert.match(out, /remote-packs\.tsv: openrussian-de: gloss must be "de", got "-"/);
+	assert.match(out, /remote-packs\.tsv: ru-words: gloss must be "-", got "de"/);
+	assert.doesNotMatch(out, /remote-packs\.tsv: openrussian-en/);
+	assert.match(out, /remote-packs\.tsv: ru-oops: a Russian pack .* not in RUSSIAN_PACKS/);
+});
+
+test('rule l: a local-only Russian pack is never pinned as a remote pack', () => {
+	const p = okPacks();
+	p['plugins/data/commons-audio-ru'] = ruManifest('commons-audio-ru', { license: 'per file' });
+	const root = repo(p, ruDoc(['commons-audio-ru']));
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\n' + ['commons-audio-ru', '1', '1', 'x', 'y', 'ru', '-'].join('\t') + '\n'
+	);
+	assert.match(checkSources(root).join('\n'), /commons-audio-ru: a local-only pack is never pinned/);
+});
+
+// ---- Rule m: the Portuguese packs (#732, #736, #737) ----
+
+const ptManifest = (id, extra = {}) => ({
+	id,
+	language: 'pt',
+	license: 'CC BY-SA 4.0',
+	attribution: 'Wiktionary contributors',
+	...extra
+});
+
+test('rule m: the planned Portuguese packs declare a kind, one meaning language and a licence', () => {
+	for (const [id, p] of Object.entries(PORTUGUESE_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.ok(['en', 'de'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+		if (p.kind === 'language') assert.equal(p.gloss, 'en', `${id}: a language-only pack has no meaning language`);
+	}
+	assert.equal(PORTUGUESE_PACKS['enwiktionary-pt-en'].gloss, 'en');
+	assert.equal(PORTUGUESE_PACKS['dewiktionary-pt-de'].gloss, 'de');
+	assert.equal(PORTUGUESE_PACKS['pt-words'].kind, 'language');
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(PORTUGUESE_PACKS)))), []);
+});
+
+test('rule m: the real docs/sources.md names every planned Portuguese pack in its Portuguese section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Portuguese \(European\)/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Portuguese (European)" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(PORTUGUESE_PACKS)) {
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Portuguese section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
+});
+
+test('rule m: Portuguese packs follow their kind under plugins/data and in remote-packs.tsv', () => {
+	const p = okPacks();
+	p['plugins/data/pt-words'] = ptManifest('pt-words');
+	p['plugins/data/enwiktionary-pt-en'] = ptManifest('enwiktionary-pt-en', { glossLanguage: 'de' });
+	p['plugins/data/dewiktionary-pt-de'] = ptManifest('dewiktionary-pt-de', { glossLanguage: 'de' });
+	p['plugins/data/pt-other'] = ptManifest('pt-other');
+	const root = repo(p, ruDoc(['pt-words', 'enwiktionary-pt-en', 'dewiktionary-pt-de', 'pt-other']));
+	const row = (id, lang, gloss) => [id, '1', '1', 'x', 'y', lang, gloss].join('\t');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\n' + [row('pt-words', 'pt', '-'), row('dewiktionary-pt-de', 'pt', '-')].join('\n') + '\n'
+	);
+	const out = checkSources(root).join('\n');
+	assert.match(out, /enwiktionary-pt-en: one language pair per pack: "glossLanguage" must be absent \(English\)/);
+	assert.match(out, /pt-other: a Portuguese pack .* not in PORTUGUESE_PACKS/);
+	assert.match(out, /remote-packs\.tsv: dewiktionary-pt-de: gloss must be "de", got "-"/);
+	assert.doesNotMatch(out, /pt-words/);
+	assert.doesNotMatch(out, /manifest\.json: dewiktionary-pt-de/);
+});
+
+test('rule m: a Portuguese pack follows its kind; an undeclared one, a meaning language or a lost licence is reported', () => {
+	const ok = okPacks();
+	ok['plugins/data/pt-frequency'] = ptManifest('pt-frequency');
+	assert.deepEqual(checkSources(repo(ok, ruDoc(['pt-frequency']))), []);
+	const p = okPacks();
+	p['plugins/data/pt-other'] = ptManifest('pt-other');
+	p['plugins/data/pt-frequency'] = ptManifest('pt-frequency', { glossLanguage: 'en', license: 'CC BY 4.0' });
+	const out = checkSources(repo(p, ruDoc(['pt-other', 'pt-frequency']))).join('\n');
+	assert.match(out, /pt-other: a Portuguese pack .* not in PORTUGUESE_PACKS/);
+	assert.match(out, /pt-frequency: a language-only Portuguese pack has no meanings, so no "glossLanguage"/);
+	assert.match(out, /pt-frequency: the licence must keep CC BY-SA 4\.0/);
+});
+
+test('rule m: remote-packs.tsv pins Portuguese packs with language pt and gloss -', () => {
+	const p = okPacks();
+	p['plugins/data/pt-frequency'] = ptManifest('pt-frequency');
+	p['plugins/data/pt-oops'] = ptManifest('pt-oops');
+	const root = repo(p, ruDoc(['pt-frequency', 'pt-oops']));
+	const row = (id, lang, gloss) => [id, '1', '1', 'x', 'y', lang, gloss].join('\t');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\tversion\n' + [row('pt-frequency', 'pt', 'de'), row('pt-oops', 'pt', '-')].join('\n') + '\n'
+	);
+	const out = checkSources(root).join('\n');
+	assert.match(out, /remote-packs\.tsv: pt-frequency: gloss must be "-", got "de"/);
+	assert.match(out, /remote-packs\.tsv: pt-oops: a Portuguese pack .* not in PORTUGUESE_PACKS/);
 });

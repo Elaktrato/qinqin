@@ -6,6 +6,7 @@ import type { AddonBrowser } from './browserApi';
 import { checkServer, type CheckResult } from './options';
 import { popupView, searchUrl, withWorkspace, HELP_URL, type PopupView } from './popup';
 import { DEFAULT_SETTINGS, readEnabled, readSettings, type AddonSettings, type TriggerKey } from './settings';
+import { UpdateModel } from './updateModel.svelte';
 
 export interface PopupDeps {
 	browser: AddonBrowser;
@@ -20,9 +21,12 @@ export class PopupModel {
 	/** Counts loads, so an answer to an older load is dropped. */
 	#round = 0;
 	enabled = $state(true);
+	/** The update notice (#754): Chromium only. */
+	readonly update: UpdateModel;
 
 	constructor(deps: PopupDeps) {
 		this.#deps = deps;
+		this.update = new UpdateModel({ browser: deps.browser });
 	}
 
 	/** What the panel shows; `checking` until the first load is done. */
@@ -73,11 +77,13 @@ export class PopupModel {
 		const stopEnabled = browser.onEnabledChange(() => {
 			void browser.loadEnabled().then((raw) => (this.enabled = readEnabled(raw)));
 		});
+		const stopUpdate = this.update.start();
 		void this.load();
 		return () => {
 			this.#round++;
 			stopSettings();
 			stopEnabled();
+			stopUpdate();
 		};
 	}
 
@@ -106,6 +112,14 @@ export class PopupModel {
 		const server = this.#settings.server;
 		if (server === '') return false;
 		await this.#deps.browser.openTab(`${server}/`);
+		return true;
+	}
+
+	/** openReport opens Report a problem on the learner's server (docs/contracts/problem-reports/); false without one. */
+	async openReport(): Promise<boolean> {
+		const server = this.#settings.server;
+		if (server === '') return false;
+		await this.#deps.browser.openTab(`${server}/settings?tab=report`);
 		return true;
 	}
 

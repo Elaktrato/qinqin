@@ -8,11 +8,17 @@
 	import { choiceKey, choiceOfKey } from '#lib/shortcuts/choices.ts';
 	import { useShortcuts } from '#lib/shortcuts/store.svelte.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import { normalizeAnswer, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '#lib/exercises/cloze.ts';
+	import { answerKey, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '#lib/exercises/cloze.ts';
+	import { typedSlip, type Slip } from '#lib/languages/typedSpelling.ts';
+	import SlipNote from './SlipNote.svelte';
+	import { cardSlipForms, cardSlipSearch, slipOthers } from './slips';
 	import Button from '#lib/ui/Button.svelte';
 	import ChoiceGrid from '#lib/ui/ChoiceGrid.svelte';
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import AnswerKeyboard from '#lib/components/AnswerKeyboard.svelte';
+	import { useScreenKeyboard } from '#lib/languages/useScreenKeyboard.svelte.ts';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import HintControl from '../face/HintControl.svelte';
@@ -41,12 +47,25 @@
 
 	let typed = $state('');
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
+	// The on-screen keyboard (#712): offered where the language has one, shown while the workspace keeps it on.
+	const keyboard = useScreenKeyboard(() => language);
 	let outcome = $state<'right' | 'wrong' | 'gaveUp' | null>(null);
 	// Choose mode: the picked choice (picking is the answer).
 	let picked = $state<string | null>(null);
 
+	// Portuguese (#735): the dictionary's words a slip of the marks or an older spelling would hit (slips.ts).
+	let others = $state<ReadonlySet<string>>(new Set());
+	let slip = $state<Slip | null>(null);
+	const slipSearch = cardSlipSearch();
+	const slipForms = cardSlipForms();
+
 	onMount(() => {
-		if (mode === 'type') field?.focus();
+		if (mode === 'type') {
+			field?.focus();
+			void slipOthers(entry.language, prompt.answer, entry.id, slipSearch, slipForms).then(
+				(found) => (others = found)
+			);
+		}
 	});
 
 	function finish(result: 'right' | 'wrong' | 'gaveUp'): void {
@@ -60,7 +79,13 @@
 
 	function check(): void {
 		if (typed.trim() === '') return;
-		finish(accepted.has(normalizeAnswer(typed)) ? 'right' : 'wrong');
+		const key = answerKey(typed, entry.language);
+		// A slip graded right says what was corrected (#745).
+		slip = accepted.has(key)
+			? null
+			: ([...accepted].map((answer) => typedSlip(key, answer, entry.language, others)).find((x) => x !== null) ??
+				null);
+		finish(accepted.has(key) || slip !== null ? 'right' : 'wrong');
 	}
 
 	function pick(choice: string): void {
@@ -129,6 +154,15 @@
 	<AiTag ai={sentence.ai} />
 </FacePrompt>
 
+{#snippet keyboardToggle()}
+	<IconButton
+		label={t('common.keyboard.show')}
+		icon="keyboard"
+		pressed={keyboard.on}
+		onclick={() => keyboard.toggle(field)}
+	/>
+{/snippet}
+
 <FaceWork>
 	{#if mode === 'choose'}
 		<ChoiceGrid
@@ -155,8 +189,13 @@
 				bind:value={typed}
 				disabled={done}
 				onkeydown={onFieldKeydown}
+				inputmode={keyboard.inputMode}
+				end={keyboard.offered && !done ? keyboardToggle : undefined}
 			/>
 		</div>
+		{#if keyboard.on && !done}
+			<AnswerKeyboard {keyboard} target={field} />
+		{/if}
 		{#if !done && outcome === null}
 			<Button variant="plain" onclick={() => finish('gaveUp')}>{t('flashcards.card.showAnswer')}</Button>
 		{/if}
@@ -164,7 +203,7 @@
 	<HintControl />
 	<p class="feedback" class:bad={outcome === 'wrong' || outcome === 'gaveUp'} role="status" aria-live="polite">
 		{#if outcome === 'right'}
-			<Icon name="check" size="s" /><span>{t('flashcards.card.correct')}</span>
+			<Icon name="check" size="s" /><span>{t('flashcards.card.correct')}<SlipNote {slip} /></span>
 		{:else if outcome === 'wrong'}
 			<Icon name="close" size="s" /><span>{t('flashcards.card.wrongAnswer', { answer: prompt.answer })}</span>
 		{:else if outcome === 'gaveUp'}

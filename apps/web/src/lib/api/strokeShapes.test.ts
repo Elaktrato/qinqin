@@ -24,7 +24,7 @@ describe('decodeStrokeShapes', () => {
 });
 
 describe('fetchStrokeShapes', () => {
-	it('asks for the primary language without credentials, once per session', async () => {
+	it('asks for the primary language with the session, once per session', async () => {
 		api.mockReset();
 		api.mockResolvedValue(fixture.cases[0].body);
 		const cache = new StrokeShapesCache();
@@ -32,7 +32,7 @@ describe('fetchStrokeShapes', () => {
 		expect(a).toBe(b);
 		expect(await fetchStrokeShapes(cache, 'ZH')).toBe(a);
 		expect(api).toHaveBeenCalledTimes(1);
-		expect(api).toHaveBeenCalledWith('/api/stroke-shapes?language=zh', { auth: false });
+		expect(api).toHaveBeenCalledWith('/api/stroke-shapes?language=zh');
 	});
 
 	it('does not keep a failure', async () => {

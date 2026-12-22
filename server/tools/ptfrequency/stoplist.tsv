@@ -1,0 +1,76 @@
+# Words and listed forms that take no count in pt-frequency, so they never enter the Top 500/1000/2000 decks (P5a,
+# #737; REVIEW.md). One line each: a pt-words key or headword (every word written so), or "list:" and a form as
+# FrequencyWords writes it (the form counts for no word); a tab; the reason. Decided by the teacher review's
+# adjudicator, round 1 (2026-12-20). A line that matches nothing is listed in the build's REPORT-frequency.md.
+#
+# Names: film subtitles are full of them, and a learner needs no card for them
+John	English given name
+Jack	English given name
+Sam	English given name
+Michael	English given name
+Charlie	English given name
+Frank	English given name
+Mike	English given name
+David	given name
+Joe	English given name
+Peter	English given name
+George	English given name
+Max	given name
+James	English given name
+Alex	given name
+Henry	English given name
+Paul	English given name
+Ben	English given name
+Jimmy	English given name
+Danny	English given name
+Nick	English given name
+Mary	English given name
+Maria	given name
+João	given name
+Jesus	proper name; dubbed exclamation, no card value
+Cristo	proper name; dubbed exclamation
+América	place name, inflated by US films
+# Very strong obscenities and slurs never reach a general deck (as the Russian decks); coarse but common words stay
+# (merda, porra, gajo, gaja, puto, raio, bolas, caramba, diabo, inferno), labelled on their cards
+puta	very strong obscenity and misogynist slur
+foder	very strong obscenity
+foda	very strong obscenity (own noun headword)
+foda-se	very strong obscenity (own interjection headword)
+caralho	very strong obscenity in pt-PT
+cabrão	very strong insult in pt-PT
+cona	very strong obscenity; precautionary, may reach Top 2000
+paneleiro	homophobic slur; precautionary, may reach Top 2000
+# Listed forms that count for no word: English, interjection noise, fragments, credits; and the strongest obscenities
+# again as forms, so their counts cannot land on another word (puta on puto)
+list:the	English
+list:i	English / roman numeral
+list:you	English
+list:and	English
+list:to	English
+list:of	English
+list:yeah	English
+list:okay	English spelling
+list:ok	no card value; pt-PT está bem / pronto already counted
+list:hey	English interjection
+list:oh	bare interjection, no card value
+list:ah	bare interjection, no card value
+list:ei	dubbed "hey"; pt-PT says ó, olha, eh
+list:uau	dubbed "wow"; no card value
+list:uh	hesitation noise
+list:hmm	hesitation noise
+list:hum	hesitation noise
+list:s	split-off fragment ('s)
+list:á	subtitle error, ambiguous between à and há
+list:mr	English title, translationese
+list:mr.	English title, translationese
+list:mrs.	English title, translationese
+list:miss	English title / English verb
+list:fbi	US acronym, genre noise
+list:iorque	fragment of "Nova Iorque"
+list:tom	count is the name Tom, would land on tom "tone"
+list:tradução	count mostly subtitle credit lines; no cap exists
+list:puta	guarantees the count cannot fall to puto (kid)
+list:foda	guarantees no count to foder or the foda noun
+list:foda-se	guarantees no count whichever lemma takes it
+list:caralho	belt and braces beside STOP_WORD
+list:cabrão	belt and braces beside STOP_WORD

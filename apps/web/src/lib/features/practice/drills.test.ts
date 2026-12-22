@@ -56,4 +56,33 @@ describe('the drill registry', () => {
 			}
 		}
 	});
+
+	it('offers hear-the-tones in Chinese and hear-the-pitch in Japanese only (contract 211)', () => {
+		expect(DRILL_LANGUAGES['hear-tones']('zh')).toBe(true);
+		expect(DRILL_LANGUAGES['hear-tones']('ja')).toBe(false);
+		expect(DRILL_LANGUAGES['hear-pitch']('ja')).toBe(true);
+		expect(DRILL_LANGUAGES['hear-pitch']('zh')).toBe(false);
+	});
+
+	it('offers German its sentence dictation and translation exercises (its own profile)', () => {
+		expect(availableDrillIds('de', null)).toEqual(['translation', 'sentence-dictation', 'articles']);
+		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
+		expect(availableDrillIds('fr', null)).toEqual([]);
+	});
+
+	it('offers Russian its gender, aspect-pair and case-ending drills by its profile (#722), translation (#728), and German none of them', () => {
+		expect(availableDrillIds('ru', null)).toEqual([
+			'translation',
+			'sentence-dictation',
+			'genders',
+			'aspect-pairs',
+			'case-endings'
+		]);
+		expect(availableDrillIds('ru-RU', null)).toContain('case-endings');
+		for (const id of ['genders', 'aspect-pairs', 'case-endings']) {
+			expect(DRILL_LANGUAGES[id]('de')).toBe(false);
+			expect(DRILL_LANGUAGES[id]('pt')).toBe(false);
+		}
+		expect(DRILL_LANGUAGES.articles('ru')).toBe(false);
+	});
 });

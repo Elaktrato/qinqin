@@ -1,5 +1,5 @@
 {
- "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
+ "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: languages/stress.json). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first ([entryId, source, mark] for a gloss hit found only by rude meanings, ranked after the other gloss hits: senses/README.md, #789); offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress marks and each е also as ё and ё as е) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Portuguese (#735, languages/diacritics.json): after the spellings, the forms whose key (lower case without accents, tilde or cedilla: lang.FormFold) is the query's, and with the prefixes the forms whose key the query's begins; then, only when no tier so far found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: acção finds ação, pacto never pato). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
  "cases": [
   {
    "name": "zh: an exact written form",
@@ -100,6 +100,189 @@
    "name": "zh: ü written v",
    "lang": "zh",
    "query": "nv",
+   "expect": [
+    [
+     10,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a tone ranks the readings with it first",
+   "lang": "zh",
+   "query": "hao4",
+   "expect": [
+    [
+     6,
+     "pinyin"
+    ],
+    [
+     5,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a tone mark ranks the same",
+   "lang": "zh",
+   "query": "hào",
+   "expect": [
+    [
+     6,
+     "pinyin"
+    ],
+    [
+     5,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a toned syllable then an open one, exact and prefix",
+   "lang": "zh",
+   "query": "zhong1guo",
+   "expect": [
+    [
+     1,
+     "pinyin"
+    ],
+    [
+     3,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a tone no reading has ranks as a toneless query",
+   "lang": "zh",
+   "query": "zhong4",
+   "expect": [
+    [
+     2,
+     "pinyin"
+    ],
+    [
+     4,
+     "pinyin"
+    ],
+    [
+     12,
+     "pinyin"
+    ],
+    [
+     1,
+     "pinyin"
+    ],
+    [
+     3,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a syllable without a tone takes any",
+   "lang": "zh",
+   "query": "nv3er",
+   "expect": [
+    [
+     10,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: tone 5 is the neutral tone",
+   "lang": "zh",
+   "query": "wo3men5",
+   "expect": [
+    [
+     35,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: tone 0 is the neutral tone too",
+   "lang": "zh",
+   "query": "wo3men0",
+   "expect": [
+    [
+     35,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a tone ranks an erhua reading in the prefix tier",
+   "lang": "zh",
+   "query": "na3",
+   "expect": [
+    [
+     37,
+     "pinyin"
+    ],
+    [
+     36,
+     "pinyin"
+    ],
+    [
+     38,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: the same syllables without a tone rank by priority",
+   "lang": "zh",
+   "query": "na",
+   "expect": [
+    [
+     36,
+     "pinyin"
+    ],
+    [
+     37,
+     "pinyin"
+    ],
+    [
+     38,
+     "pinyin"
+    ],
+    [
+     1,
+     "gloss"
+    ]
+   ],
+   "offline": [
+    [
+     36,
+     "pinyin"
+    ],
+    [
+     37,
+     "pinyin"
+    ],
+    [
+     38,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: marks run together need no split",
+   "lang": "zh",
+   "query": "nǎr",
+   "expect": [
+    [
+     38,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: u: is ü",
+   "lang": "zh",
+   "query": "nu:3",
    "expect": [
     [
      10,
@@ -495,6 +678,650 @@
      "written"
     ]
    ]
+  },
+  {
+   "name": "de: an exact written form",
+   "lang": "de",
+   "query": "Haus",
+   "expect": [
+    [
+     39,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: lower case finds the capitalised noun",
+   "lang": "de",
+   "query": "haus",
+   "expect": [
+    [
+     39,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: the form as typed before its other case",
+   "lang": "de",
+   "query": "weg",
+   "expect": [
+    [
+     44,
+     "written"
+    ],
+    [
+     45,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: capitalised finds the lower-case word",
+   "lang": "de",
+   "query": "Weg",
+   "expect": [
+    [
+     45,
+     "written"
+    ],
+    [
+     44,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: ss for ß",
+   "lang": "de",
+   "query": "Strasse",
+   "expect": [
+    [
+     42,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: ae, oe, ue for the umlauts",
+   "lang": "de",
+   "query": "fussgaenger",
+   "expect": [
+    [
+     43,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: a capital umlaut spelled out",
+   "lang": "de",
+   "query": "aerger",
+   "expect": [
+    [
+     46,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: a prefix, the shortest forms first",
+   "lang": "de",
+   "query": "hau",
+   "expect": [
+    [
+     39,
+     "written"
+    ],
+    [
+     41,
+     "written"
+    ],
+    [
+     40,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: one letter is no prefix",
+   "lang": "de",
+   "query": "h",
+   "expect": []
+  },
+  {
+   "name": "de: an article line reading",
+   "lang": "de",
+   "query": "das Haus",
+   "expect": [
+    [
+     39,
+     "article"
+    ]
+   ]
+  },
+  {
+   "name": "de: a gloss word",
+   "lang": "de",
+   "query": "kuća",
+   "expect": [
+    [
+     39,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "ru: an exact written form",
+   "lang": "ru",
+   "query": "молоко",
+   "expect": [
+    [
+     48,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a stressed query finds the form",
+   "lang": "ru",
+   "query": "молоко́",
+   "expect": [
+    [
+     48,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: capitalised finds the lower-case word",
+   "lang": "ru",
+   "query": "Молоко",
+   "expect": [
+    [
+     48,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: е for ё finds the ё form",
+   "lang": "ru",
+   "query": "еще",
+   "expect": [
+    [
+     49,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: the form as typed before its ё spelling",
+   "lang": "ru",
+   "query": "все",
+   "expect": [
+    [
+     51,
+     "written"
+    ],
+    [
+     50,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: ё typed finds the е form after it",
+   "lang": "ru",
+   "query": "всё",
+   "expect": [
+    [
+     50,
+     "written"
+    ],
+    [
+     51,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: homographs, both, by rank",
+   "lang": "ru",
+   "query": "замок",
+   "expect": [
+    [
+     53,
+     "written"
+    ],
+    [
+     52,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a stressed homograph finds both forms",
+   "lang": "ru",
+   "query": "замо́к",
+   "expect": [
+    [
+     53,
+     "written"
+    ],
+    [
+     52,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a prefix with е for ё",
+   "lang": "ru",
+   "query": "ел",
+   "expect": [
+    [
+     54,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a gloss word",
+   "lang": "ru",
+   "query": "milk",
+   "expect": [
+    [
+     48,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a word found only by a vulgar meaning ranks after the plain one, marked (#789)",
+   "lang": "ru",
+   "query": "come",
+   "expect": [
+    [
+     81,
+     "gloss"
+    ],
+    [
+     80,
+     "gloss",
+     "vulg"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a slur ranks after the plain meaning, marked slur (#789)",
+   "lang": "ru",
+   "query": "russian",
+   "expect": [
+    [
+     83,
+     "gloss"
+    ],
+    [
+     82,
+     "gloss",
+     "slur"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a German vulgar label ranks last too (#789)",
+   "lang": "ru",
+   "query": "kommen",
+   "expect": [
+    [
+     81,
+     "gloss"
+    ],
+    [
+     80,
+     "gloss",
+     "vulg"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a plain meaning found too: no mark, by rank (#789)",
+   "lang": "ru",
+   "query": "end",
+   "expect": [
+    [
+     80,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "ru: slang is a normal meaning (owner, 2026-12-21)",
+   "lang": "ru",
+   "query": "money",
+   "expect": [
+    [
+     84,
+     "gloss"
+    ],
+    [
+     85,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "pt: an exact written form",
+   "lang": "pt",
+   "query": "café",
+   "expect": [
+    [
+     56,
+     "written"
+    ],
+    [
+     57,
+     "written"
+    ],
+    [
+     58,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: no accent finds the accented form",
+   "lang": "pt",
+   "query": "cafe",
+   "expect": [
+    [
+     56,
+     "written"
+    ],
+    [
+     57,
+     "written"
+    ],
+    [
+     58,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: no tilde and no cedilla",
+   "lang": "pt",
+   "query": "acao",
+   "expect": [
+    [
+     59,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a capital and no accent",
+   "lang": "pt",
+   "query": "CAFE",
+   "expect": [
+    [
+     56,
+     "written"
+    ],
+    [
+     57,
+     "written"
+    ],
+    [
+     58,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a minimal pair: both words, by rank",
+   "lang": "pt",
+   "query": "avo",
+   "expect": [
+    [
+     61,
+     "written"
+    ],
+    [
+     60,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: the form as typed before the other marks",
+   "lang": "pt",
+   "query": "avó",
+   "expect": [
+    [
+     61,
+     "written"
+    ],
+    [
+     60,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: e before é",
+   "lang": "pt",
+   "query": "e",
+   "limit": 2,
+   "expect": [
+    [
+     62,
+     "written"
+    ],
+    [
+     63,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: por before pôr",
+   "lang": "pt",
+   "query": "por",
+   "expect": [
+    [
+     64,
+     "written"
+    ],
+    [
+     65,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a prefix without accents, the shortest forms first",
+   "lang": "pt",
+   "query": "caf",
+   "expect": [
+    [
+     56,
+     "written"
+    ],
+    [
+     57,
+     "written"
+    ],
+    [
+     58,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: capitalised finds the place name",
+   "lang": "pt",
+   "query": "lisboa",
+   "expect": [
+    [
+     72,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a spelling from before 1990",
+   "lang": "pt",
+   "query": "acção",
+   "expect": [
+    [
+     59,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a spelling from before 1990 with a capital",
+   "lang": "pt",
+   "query": "Óptimo",
+   "expect": [
+    [
+     66,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: an old spelling typed without marks",
+   "lang": "pt",
+   "query": "accao",
+   "expect": [
+    [
+     59,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: recepção is receção",
+   "lang": "pt",
+   "query": "recepção",
+   "expect": [
+    [
+     67,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a word as typed is no old spelling",
+   "lang": "pt",
+   "query": "pacto",
+   "expect": [
+    [
+     70,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: facto stays facto",
+   "lang": "pt",
+   "query": "facto",
+   "expect": [
+    [
+     68,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a pronounced consonant stays: opção",
+   "lang": "pt",
+   "query": "opção",
+   "expect": [
+    [
+     74,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a pronounced consonant stays: secção",
+   "lang": "pt",
+   "query": "secção",
+   "expect": [
+    [
+     75,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: apto never becomes ato",
+   "lang": "pt",
+   "query": "apto",
+   "expect": [
+    [
+     76,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: rapto never becomes rato",
+   "lang": "pt",
+   "query": "rapto",
+   "expect": [
+    [
+     78,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a plural no entry has finds no fato",
+   "lang": "pt",
+   "query": "factos",
+   "expect": []
+  },
+  {
+   "name": "pt: a plural no entry has finds no pato",
+   "lang": "pt",
+   "query": "pactos",
+   "expect": []
+  },
+  {
+   "name": "pt: a plural no entry has finds no contato",
+   "lang": "pt",
+   "query": "contactos",
+   "expect": []
+  },
+  {
+   "name": "pt: a plural no entry has finds no rato",
+   "lang": "pt",
+   "query": "raptos",
+   "expect": []
+  },
+  {
+   "name": "pt: a gloss word",
+   "lang": "pt",
+   "query": "coffee",
+   "expect": [
+    [
+     56,
+     "gloss"
+    ],
+    [
+     57,
+     "gloss"
+    ],
+    [
+     58,
+     "gloss"
+    ]
+   ]
   }
  ],
  "dictionaries": [
@@ -525,7 +1352,15 @@
     "[\"e\",11,\"word\",60,false,{},[[\"人\",[],0]],[[\"pinyin\",\"rén\",\"ren\",[],0],[\"bopomofo\",\"ㄖㄣˊ\",\"ㄖㄣˊ\",[],0]]]",
     "[\"s\",11,0,[],[],[\"person\",\"people\"],[],\"\"]",
     "[\"e\",12,\"word\",30,false,{},[[\"中文\",[],0]],[[\"pinyin\",\"Zhōng wén\",\"zhongwen\",[],0],[\"bopomofo\",\"ㄓㄨㄥ ㄨㄣˊ\",\"ㄓㄨㄥ ㄨㄣˊ\",[],0]]]",
-    "[\"s\",12,0,[],[],[\"Chinese language\"],[],\"\"]"
+    "[\"s\",12,0,[],[],[\"Chinese language\"],[],\"\"]",
+    "[\"e\",35,\"word\",70,false,{},[[\"我们\",[],0]],[[\"pinyin\",\"wǒ men\",\"women\",[],0],[\"bopomofo\",\"ㄨㄛˇ ㄇㄣ\",\"ㄨㄛˇ ㄇㄣ\",[],0]]]",
+    "[\"s\",35,0,[],[],[\"we\",\"us\"],[],\"\"]",
+    "[\"e\",36,\"word\",60,false,{},[[\"拿\",[],0]],[[\"pinyin\",\"ná\",\"na\",[],0],[\"bopomofo\",\"ㄋㄚˊ\",\"ㄋㄚˊ\",[],0]]]",
+    "[\"s\",36,0,[],[],[\"to take\"],[],\"\"]",
+    "[\"e\",37,\"word\",0,false,{},[[\"哪\",[],0]],[[\"pinyin\",\"nǎ\",\"na\",[],0],[\"bopomofo\",\"ㄋㄚˇ\",\"ㄋㄚˇ\",[],0]]]",
+    "[\"s\",37,0,[],[],[\"which\"],[],\"\"]",
+    "[\"e\",38,\"word\",0,false,{},[[\"哪儿\",[],0]],[[\"pinyin\",\"na3 r5\",\"nar\",[],0]]]",
+    "[\"s\",38,0,[],[],[\"where\"],[],\"\"]"
    ]
   },
   {
@@ -576,6 +1411,128 @@
     "[\"s\",33,0,[\"n\",\"vs\"],[],[\"telephone\"],[],\"\"]",
     "[\"e\",34,\"character\",0,false,{},[[\"食\",[],0]],[[\"on\",\"ショク\",\"しょく\",[],0],[\"kun\",\"た.べる\",\"たべる\",[],0]]]",
     "[\"s\",34,0,[],[],[\"eat\",\"food\"],[],\"\"]"
+   ]
+  },
+  {
+   "id": 3,
+   "language": "de",
+   "lines": [
+    "[\"e\",39,\"word\",0,false,{},[[\"Haus\",[],0]],[[\"article\",\"das Haus, die Häuser\",\"das haus, die häuser\",[],0]]]",
+    "[\"s\",39,0,[],[],[\"kuća\"],[],\"\"]",
+    "[\"e\",40,\"word\",0,false,{},[[\"Hauptbahnhof\",[],0]],[[\"article\",\"der Hauptbahnhof, die Hauptbahnhöfe\",\"der hauptbahnhof, die hauptbahnhöfe\",[],0]]]",
+    "[\"s\",40,0,[],[],[\"glavni kolodvor\"],[],\"\"]",
+    "[\"e\",41,\"word\",0,false,{},[[\"Haut\",[],0]],[[\"article\",\"die Haut, die Häute\",\"die haut, die häute\",[],0]]]",
+    "[\"s\",41,0,[],[],[\"koža\"],[],\"\"]",
+    "[\"e\",42,\"word\",0,false,{},[[\"Straße\",[],0]],[[\"article\",\"die Straße, die Straßen\",\"die straße, die straßen\",[],0]]]",
+    "[\"s\",42,0,[],[],[\"ulica\"],[],\"\"]",
+    "[\"e\",43,\"word\",0,false,{},[[\"Fußgänger\",[],0]],[[\"article\",\"der Fußgänger, die Fußgänger\",\"der fußgänger, die fußgänger\",[],0]]]",
+    "[\"s\",43,0,[],[],[\"pješak\"],[],\"\"]",
+    "[\"e\",44,\"word\",0,false,{},[[\"weg\",[],0]],[]]",
+    "[\"s\",44,0,[],[],[\"odsutan\"],[],\"\"]",
+    "[\"e\",45,\"word\",0,false,{},[[\"Weg\",[],0]],[[\"article\",\"der Weg, die Wege\",\"der weg, die wege\",[],0]]]",
+    "[\"s\",45,0,[],[],[\"put\"],[],\"\"]",
+    "[\"e\",46,\"word\",0,false,{},[[\"Ärger\",[],0]],[[\"article\",\"der Ärger\",\"der ärger\",[],0]]]",
+    "[\"s\",46,0,[],[],[\"ljutnja\"],[],\"\"]",
+    "[\"e\",47,\"word\",0,false,{},[[\"schön\",[],0]],[]]",
+    "[\"s\",47,0,[],[],[\"lijep\"],[],\"\"]"
+   ]
+  },
+  {
+   "id": 4,
+   "language": "ru",
+   "lines": [
+    "[\"e\",48,\"word\",0,false,{},[[\"молоко\",[],0]],[[\"stress\",\"молоко́\",\"молоко\",[],0]]]",
+    "[\"s\",48,0,[],[],[\"milk\"],[],\"\"]",
+    "[\"e\",49,\"word\",0,false,{},[[\"ещё\",[],0]],[[\"stress\",\"ещё\",\"еще\",[],0]]]",
+    "[\"s\",49,0,[],[],[\"still\"],[],\"\"]",
+    "[\"e\",50,\"word\",0,false,{},[[\"всё\",[],0]],[[\"stress\",\"всё\",\"все\",[],0]]]",
+    "[\"s\",50,0,[],[],[\"everything\"],[],\"\"]",
+    "[\"e\",51,\"word\",0,false,{},[[\"все\",[],0]],[[\"stress\",\"все\",\"все\",[],0]]]",
+    "[\"s\",51,0,[],[],[\"everyone\"],[],\"\"]",
+    "[\"e\",52,\"word\",10,false,{},[[\"замок\",[],0]],[[\"stress\",\"за́мок\",\"замок\",[],0]]]",
+    "[\"s\",52,0,[],[],[\"castle\"],[],\"\"]",
+    "[\"e\",53,\"word\",20,false,{},[[\"замок\",[],0]],[[\"stress\",\"замо́к\",\"замок\",[],0]]]",
+    "[\"s\",53,0,[],[],[\"lock\"],[],\"\"]",
+    "[\"e\",54,\"word\",0,false,{},[[\"ёлка\",[],0]],[[\"stress\",\"ёлка\",\"елка\",[],0]]]",
+    "[\"s\",54,0,[],[],[\"fir tree\"],[],\"\"]",
+    "[\"e\",55,\"word\",0,false,{},[[\"еда\",[],0]],[[\"stress\",\"еда́\",\"еда\",[],0]]]",
+    "[\"s\",55,0,[],[],[\"food\"],[],\"\"]"
+   ]
+  },
+  {
+   "id": 5,
+   "language": "pt",
+   "lines": [
+    "[\"e\",56,\"word\",30,false,{},[[\"café\",[],0]],[]]",
+    "[\"s\",56,0,[],[],[\"coffee\"],[],\"\"]",
+    "[\"e\",57,\"word\",0,false,{},[[\"cafeteira\",[],0]],[]]",
+    "[\"s\",57,0,[],[],[\"coffee pot\"],[],\"\"]",
+    "[\"e\",58,\"word\",0,false,{},[[\"cafetaria\",[],0]],[]]",
+    "[\"s\",58,0,[],[],[\"café; coffee shop\"],[],\"\"]",
+    "[\"e\",59,\"word\",0,false,{},[[\"ação\",[],0]],[]]",
+    "[\"s\",59,0,[],[],[\"action\"],[],\"\"]",
+    "[\"e\",60,\"word\",10,false,{},[[\"avô\",[],0]],[]]",
+    "[\"s\",60,0,[],[],[\"grandfather\"],[],\"\"]",
+    "[\"e\",61,\"word\",20,false,{},[[\"avó\",[],0]],[]]",
+    "[\"s\",61,0,[],[],[\"grandmother\"],[],\"\"]",
+    "[\"e\",62,\"word\",50,false,{},[[\"e\",[],0]],[]]",
+    "[\"s\",62,0,[],[],[\"and\"],[],\"\"]",
+    "[\"e\",63,\"word\",40,false,{},[[\"é\",[],0]],[]]",
+    "[\"s\",63,0,[],[],[\"is\"],[],\"\"]",
+    "[\"e\",64,\"word\",30,false,{},[[\"por\",[],0]],[]]",
+    "[\"s\",64,0,[],[],[\"by; through\"],[],\"\"]",
+    "[\"e\",65,\"word\",20,false,{},[[\"pôr\",[],0]],[]]",
+    "[\"s\",65,0,[],[],[\"to put\"],[],\"\"]",
+    "[\"e\",66,\"word\",0,false,{},[[\"ótimo\",[],0]],[]]",
+    "[\"s\",66,0,[],[],[\"excellent\"],[],\"\"]",
+    "[\"e\",67,\"word\",0,false,{},[[\"receção\",[],0]],[]]",
+    "[\"s\",67,0,[],[],[\"reception\"],[],\"\"]",
+    "[\"e\",68,\"word\",0,false,{},[[\"facto\",[],0]],[]]",
+    "[\"s\",68,0,[],[],[\"fact\"],[],\"\"]",
+    "[\"e\",69,\"word\",0,false,{},[[\"fato\",[],0]],[]]",
+    "[\"s\",69,0,[],[],[\"suit\"],[],\"\"]",
+    "[\"e\",70,\"word\",0,false,{},[[\"pacto\",[],0]],[]]",
+    "[\"s\",70,0,[],[],[\"pact\"],[],\"\"]",
+    "[\"e\",71,\"word\",0,false,{},[[\"pato\",[],0]],[]]",
+    "[\"s\",71,0,[],[],[\"duck\"],[],\"\"]",
+    "[\"e\",72,\"word\",0,false,{},[[\"Lisboa\",[],0]],[]]",
+    "[\"s\",72,0,[],[],[\"Lisbon\"],[],\"\"]",
+    "[\"e\",73,\"word\",0,false,{},[[\"contacto\",[],0]],[]]",
+    "[\"s\",73,0,[],[],[\"contact\"],[],\"\"]",
+    "[\"e\",74,\"word\",0,false,{},[[\"opção\",[],0]],[]]",
+    "[\"s\",74,0,[],[],[\"option\"],[],\"\"]",
+    "[\"e\",75,\"word\",0,false,{},[[\"secção\",[],0]],[]]",
+    "[\"s\",75,0,[],[],[\"section\"],[],\"\"]",
+    "[\"e\",76,\"word\",0,false,{},[[\"apto\",[],0]],[]]",
+    "[\"s\",76,0,[],[],[\"fit; able\"],[],\"\"]",
+    "[\"e\",77,\"word\",0,false,{},[[\"ato\",[],0]],[]]",
+    "[\"s\",77,0,[],[],[\"act\"],[],\"\"]",
+    "[\"e\",78,\"word\",0,false,{},[[\"rapto\",[],0]],[]]",
+    "[\"s\",78,0,[],[],[\"kidnapping\"],[],\"\"]",
+    "[\"e\",79,\"word\",0,false,{},[[\"rato\",[],0]],[]]",
+    "[\"s\",79,0,[],[],[\"mouse\"],[],\"\"]"
+   ]
+  },
+  {
+   "id": 6,
+   "language": "ru",
+   "lines": [
+    "[\"e\",80,\"word\",50,false,{},[[\"кончать\",[],0]],[]]",
+    "[\"s\",80,0,[],[],[\"to finish, to end\"],[],\"\"]",
+    "[\"s\",80,1,[],[],[\"(vulgar, slang) to come, to cum\"],[],\"\"]",
+    "[\"s\",80,2,[],[],[\"(vulgär) kommen (einen Orgasmus haben)\"],[],\"\"]",
+    "[\"e\",81,\"word\",10,false,{},[[\"приходить\",[],0]],[]]",
+    "[\"s\",81,0,[],[],[\"to come, to arrive\"],[],\"\"]",
+    "[\"s\",81,1,[],[],[\"kommen, ankommen\"],[],\"\"]",
+    "[\"e\",82,\"word\",40,false,{},[[\"москаль\",[],0]],[]]",
+    "[\"s\",82,0,[],[],[\"(derogatory, ethnic slur) Russian (person), Muscovite\"],[],\"\"]",
+    "[\"e\",83,\"word\",5,false,{},[[\"русский\",[],0]],[]]",
+    "[\"s\",83,0,[],[],[\"Russian\"],[],\"\"]",
+    "[\"e\",84,\"word\",1,false,{},[[\"бабки\",[],0]],[]]",
+    "[\"s\",84,0,[],[],[\"(slang) money, dough\"],[],\"\"]",
+    "[\"s\",84,1,[],[],[\"grandmothers\"],[],\"\"]",
+    "[\"e\",85,\"word\",0,false,{},[[\"деньги\",[],0]],[]]",
+    "[\"s\",85,0,[],[],[\"money\"],[],\"\"]"
    ]
   }
  ],
@@ -879,8 +1836,627 @@
    "lang": "es",
    "plain": "niño",
    "query": "niño"
+  },
+  {
+   "lang": "de",
+   "plain": "haus",
+   "query": "Haus"
+  },
+  {
+   "lang": "de",
+   "plain": "strasse",
+   "query": "STRASSE"
+  },
+  {
+   "lang": "de",
+   "plain": "schön",
+   "query": "schön"
+  },
+  {
+   "lang": "ru",
+   "plain": "молоко",
+   "query": "Молоко́"
+  },
+  {
+   "lang": "ru",
+   "plain": "еще",
+   "query": "ЕЩЁ"
+  },
+  {
+   "lang": "ru",
+   "plain": "замок",
+   "query": "за́мок"
+  },
+  {
+   "lang": "ru",
+   "plain": "елка",
+   "query": "ѐлка"
+  },
+  {
+   "lang": "ru",
+   "plain": "пятидесятилетний",
+   "query": "пя̀тидесятиле́тний"
+  },
+  {
+   "lang": "pt",
+   "plain": "café",
+   "query": "Café"
+  },
+  {
+   "lang": "pt",
+   "plain": "ação",
+   "query": "AÇÃO"
+  },
+  {
+   "lang": "pt",
+   "plain": "pôr",
+   "query": "pôr"
   }
  ],
  "rule": "offline/search",
- "version": 1
+ "spellings": [
+  {
+   "lang": "de",
+   "prefixes": [
+    "haus",
+    "Haus"
+   ],
+   "query": "haus",
+   "spellings": [
+    "Haus"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "Haus",
+    "haus"
+   ],
+   "query": "Haus",
+   "spellings": [
+    "haus"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "HAUS",
+    "haus",
+    "Haus"
+   ],
+   "query": "HAUS",
+   "spellings": [
+    "haus",
+    "Haus"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [],
+   "query": "h",
+   "spellings": [
+    "H"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "Strasse",
+    "strasse",
+    "Straße",
+    "straße"
+   ],
+   "query": "Strasse",
+   "spellings": [
+    "strasse",
+    "Straße",
+    "straße"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "straße",
+    "Straße",
+    "strasse",
+    "Strasse"
+   ],
+   "query": "straße",
+   "spellings": [
+    "Straße",
+    "strasse",
+    "Strasse"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "schoen",
+    "Schoen",
+    "schön",
+    "Schön"
+   ],
+   "query": "schoen",
+   "spellings": [
+    "Schoen",
+    "schön",
+    "Schön"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "Fussgaenger",
+    "fussgaenger",
+    "Fußgänger",
+    "fußgänger",
+    "Fussgänger",
+    "Fußgaenger",
+    "fussgänger",
+    "fußgaenger"
+   ],
+   "query": "Fussgaenger",
+   "spellings": [
+    "fussgaenger",
+    "Fußgänger",
+    "fußgänger",
+    "Fussgänger",
+    "Fußgaenger",
+    "fussgänger",
+    "fußgaenger"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "aerger",
+    "Aerger",
+    "ärger",
+    "Ärger"
+   ],
+   "query": "aerger",
+   "spellings": [
+    "Aerger",
+    "ärger",
+    "Ärger"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "Ueberfall",
+    "ueberfall",
+    "Überfall",
+    "überfall"
+   ],
+   "query": "Ueberfall",
+   "spellings": [
+    "ueberfall",
+    "Überfall",
+    "überfall"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "das Haus",
+    "das haus",
+    "Das haus"
+   ],
+   "query": "das Haus",
+   "spellings": [
+    "das haus",
+    "Das haus"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [],
+   "query": "",
+   "spellings": []
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "fussgaengerue",
+    "Fussgaengerue",
+    "fußgängerü",
+    "Fußgängerü",
+    "fussgaengerü",
+    "fussgängerue",
+    "fussgängerü",
+    "fußgaengerue"
+   ],
+   "query": "fussgaengerue",
+   "spellings": [
+    "Fussgaengerue",
+    "fußgängerü",
+    "Fußgängerü",
+    "fussgaengerü",
+    "fussgängerue",
+    "fussgängerü",
+    "fußgaengerue",
+    "fußgaengerü",
+    "fußgängerue",
+    "Fussgaengerü",
+    "Fussgängerue",
+    "Fussgängerü",
+    "Fußgaengerue",
+    "Fußgaengerü",
+    "Fußgängerue"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "schluesselstoessel",
+    "Schluesselstoessel",
+    "schlüßelstößel",
+    "Schlüßelstößel",
+    "schluesselstoeßel",
+    "schluesselstössel",
+    "schluesselstößel",
+    "schlueßelstoessel"
+   ],
+   "query": "schluesselstoessel",
+   "spellings": [
+    "Schluesselstoessel",
+    "schlüßelstößel",
+    "Schlüßelstößel",
+    "schluesselstoeßel",
+    "schluesselstössel",
+    "schluesselstößel",
+    "schlueßelstoessel",
+    "schlueßelstoeßel",
+    "schlueßelstössel",
+    "schlueßelstößel",
+    "schlüsselstoessel",
+    "schlüsselstoeßel",
+    "schlüsselstössel",
+    "schlüsselstößel",
+    "schlüßelstoessel",
+    "schlüßelstoeßel",
+    "schlüßelstössel",
+    "Schluesselstoeßel",
+    "Schluesselstössel",
+    "Schluesselstößel",
+    "Schlueßelstoessel",
+    "Schlueßelstoeßel",
+    "Schlueßelstössel",
+    "Schlueßelstößel",
+    "Schlüsselstoessel",
+    "Schlüsselstoeßel",
+    "Schlüsselstössel",
+    "Schlüsselstößel",
+    "Schlüßelstoessel",
+    "Schlüßelstoeßel",
+    "Schlüßelstössel"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "İstanbul",
+    "istanbul",
+    "Istanbul"
+   ],
+   "query": "İstanbul",
+   "spellings": [
+    "istanbul",
+    "Istanbul"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "ΟΔΟΣ",
+    "οδοσ",
+    "Οδοσ"
+   ],
+   "query": "ΟΔΟΣ",
+   "spellings": [
+    "οδοσ",
+    "Οδοσ"
+   ]
+  },
+  {
+   "lang": "es",
+   "prefixes": [
+    "casa",
+    "Casa"
+   ],
+   "query": "casa",
+   "spellings": [
+    "Casa"
+   ]
+  },
+  {
+   "lang": "es",
+   "prefixes": [
+    "Árbol",
+    "árbol"
+   ],
+   "query": "Árbol",
+   "spellings": [
+    "árbol"
+   ]
+  },
+  {
+   "lang": "zh",
+   "prefixes": [],
+   "query": "zhong",
+   "spellings": []
+  },
+  {
+   "lang": "ja",
+   "prefixes": [],
+   "query": "taberu",
+   "spellings": []
+  },
+  {
+   "lang": "fr",
+   "prefixes": [],
+   "query": "maison",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "еще",
+    "Еще",
+    "ещё",
+    "ёще",
+    "ёщё",
+    "Ещё",
+    "Ёще",
+    "Ёщё"
+   ],
+   "query": "еще",
+   "spellings": [
+    "Еще",
+    "ещё",
+    "ёще",
+    "ёщё",
+    "Ещё",
+    "Ёще",
+    "Ёщё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "ещё",
+    "Ещё",
+    "еще",
+    "ёщё",
+    "ёще",
+    "Еще",
+    "Ёщё",
+    "Ёще"
+   ],
+   "query": "ещё",
+   "spellings": [
+    "Ещё",
+    "еще",
+    "ёщё",
+    "ёще",
+    "Еще",
+    "Ёщё",
+    "Ёще"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "молоко́",
+    "молоко",
+    "Молоко"
+   ],
+   "query": "молоко́",
+   "spellings": [
+    "молоко",
+    "Молоко"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "Москва",
+    "москва"
+   ],
+   "query": "Москва",
+   "spellings": [
+    "москва"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "ЁЛКА",
+    "ёлка",
+    "Ёлка",
+    "ЕЛКА",
+    "елка",
+    "Елка"
+   ],
+   "query": "ЁЛКА",
+   "spellings": [
+    "ёлка",
+    "Ёлка",
+    "ЕЛКА",
+    "елка",
+    "Елка"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "елка",
+    "Елка",
+    "ёлка",
+    "Ёлка"
+   ],
+   "query": "елка",
+   "spellings": [
+    "Елка",
+    "ёлка",
+    "Ёлка"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [],
+   "query": "е",
+   "spellings": [
+    "Е",
+    "ё",
+    "Ё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "ещё́",
+    "ещё",
+    "Ещё",
+    "еще",
+    "ёщё",
+    "ёще",
+    "Еще",
+    "Ёщё"
+   ],
+   "query": "ещё́",
+   "spellings": [
+    "ещё",
+    "Ещё",
+    "еще",
+    "ёщё",
+    "ёще",
+    "Еще",
+    "Ёщё",
+    "Ёще"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "перемещение",
+    "Перемещение",
+    "перемещениё",
+    "перемещёние",
+    "перемещёниё",
+    "перемёщение",
+    "перемёщениё",
+    "перемёщёние"
+   ],
+   "query": "перемещение",
+   "spellings": [
+    "Перемещение",
+    "перемещениё",
+    "перемещёние",
+    "перемещёниё",
+    "перемёщение",
+    "перемёщениё",
+    "перемёщёние",
+    "перемёщёниё",
+    "перёмещение",
+    "перёмещениё",
+    "перёмещёние",
+    "перёмещёниё",
+    "перёмёщение",
+    "перёмёщениё",
+    "перёмёщёние",
+    "перёмёщёниё",
+    "пёремещение",
+    "пёремещениё",
+    "пёремещёние",
+    "пёремещёниё",
+    "пёремёщение",
+    "пёремёщениё",
+    "пёремёщёние",
+    "пёремёщёниё",
+    "пёрёмещение",
+    "пёрёмещениё",
+    "пёрёмещёние",
+    "пёрёмещёниё",
+    "пёрёмёщение",
+    "пёрёмёщениё",
+    "пёрёмёщёние",
+    "пёрёмёщёниё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "все",
+    "Все",
+    "всё",
+    "Всё"
+   ],
+   "query": "все",
+   "spellings": [
+    "Все",
+    "всё",
+    "Всё"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "cafe",
+    "Cafe"
+   ],
+   "query": "cafe",
+   "spellings": [
+    "Cafe"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "Café",
+    "café"
+   ],
+   "query": "Café",
+   "spellings": [
+    "café"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "acção",
+    "Acção"
+   ],
+   "query": "acção",
+   "spellings": [
+    "Acção"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "AVÓ",
+    "avó",
+    "Avó"
+   ],
+   "query": "AVÓ",
+   "spellings": [
+    "avó",
+    "Avó"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "lisboa",
+    "Lisboa"
+   ],
+   "query": "lisboa",
+   "spellings": [
+    "Lisboa"
+   ]
+  }
+ ],
+ "version": 2
 }

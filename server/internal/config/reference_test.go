@@ -306,6 +306,8 @@ func TestEmptyEnvironmentLoadsTheDocumentedDefaults(t *testing.T) {
 		"QINQIN_METRICS_TOKEN":        func() string { return c.Metrics.Token },
 		"QINQIN_METRICS_TOKEN_FILE":   func() string { return c.Metrics.Token },
 		"QINQIN_AUTO_SEED":            func() string { return onOff(c.AutoSeed) },
+		"QINQIN_SEED_LANGUAGES":       func() string { return strings.Join(c.SeedChoice.Languages, ",") },
+		"QINQIN_SEED_MEANINGS":        func() string { return strings.Join(c.SeedChoice.Meanings, ",") },
 		"QINQIN_SPEECH_ENGINE":        func() string { return c.Speech.Engine },
 		"QINQIN_SPEECH_THREADS":       func() string { return strconv.Itoa(c.Speech.Threads) },
 		"QINQIN_SPEECH_IDLE":          func() string { return shortDuration(c.Speech.Idle) },

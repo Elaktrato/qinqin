@@ -1,5 +1,28 @@
 # Review record: Simplified Chinese interface catalogue (zh-Hans, #146)
 
+## Theme decks (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck`, `flashcards.theme.loadFailed`, `packs.type.decks`, `packs.uninstall.decks`),
+translated by the builder from the English with the catalogue's existing names (Ready-made decks, the starter-deck and
+uninstall strings). Read by one native-Chinese reviewer agent (a localiser; `claude -p --effort high`, no tools). **Agent review only; no
+person has reviewed these strings.** Applied: `packs.uninstall.decks` 「它的牌组…」, 「已复制出的副本」, 「卡片也会保留」; the other
+three OK.
+
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`): the teachers' languages now 「中文、日语和俄语」, the dictionaries
+「CC-CEDICT、JMdict 和 OpenRussian」. Read by one native-Mandarin reviewer agent (a localiser; `claude -p --effort high`,
+no tools) with the English before and after. **Agent review only; no person has reviewed this string.** OK as drafted.
+
+## Chip for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` „歧视用语“ (the chip of a meaning that insults a group: an ethnic, religious or homophobic
+slur, beside the vulgar and derogatory chips), drafted by the builder (an agent) after the reviewed German
+„diskriminierend“ and Japanese 「差別語」. **Not reviewed yet** (the run's reviews were for German and Japanese); a
+review of this language should read it.
+
+## The Android app's own update (#731, 2026-12-20)
+The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` were drafted by the builder (an agent) following this
+glossary and the existing `pwa.update.*` and `pwa.dictionaries.*` wording. **Not reviewed yet** (the run's reviews were
+for German and Japanese); a review of this language should read them.
+
 ## First catalogue (2026-12-16, v0.14)
 
 **Agent translation and agent reviews only; no person has reviewed these strings.** The owner asked for the language

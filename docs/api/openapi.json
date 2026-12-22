@@ -2041,6 +2041,49 @@
 				],
 				"type": "object"
 			},
+			"BoardPerson": {
+				"properties": {
+					"userId": {
+						"type": "number"
+					},
+					"username": {
+						"type": "string"
+					},
+					"me": {
+						"type": "boolean"
+					},
+					"from": {
+						"type": "string"
+					},
+					"to": {
+						"type": "string"
+					},
+					"daysActive": {
+						"type": "number"
+					},
+					"reviews": {
+						"type": "number"
+					},
+					"studyMinutes": {
+						"type": "number"
+					},
+					"ranks": {
+						"$ref": "#/components/schemas/Ranks"
+					}
+				},
+				"required": [
+					"userId",
+					"username",
+					"me",
+					"from",
+					"to",
+					"daysActive",
+					"reviews",
+					"studyMinutes",
+					"ranks"
+				],
+				"type": "object"
+			},
 			"Book": {
 				"properties": {
 					"id": {
@@ -4010,6 +4053,210 @@
 				],
 				"type": "object"
 			},
+			"DeckBody": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"title": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"note": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"entries": {
+						"items": {
+							"$ref": "#/components/schemas/DeckEntryBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"note",
+					"entries"
+				],
+				"type": "object"
+			},
+			"DeckEntryBody": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"language": {
+						"type": "string"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"written": {
+						"type": "string"
+					},
+					"readings": {
+						"items": {
+							"$ref": "#/components/schemas/ModelReading"
+						},
+						"type": "array"
+					},
+					"attrs": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"radicalId": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"updatedAt": {
+						"type": "string"
+					},
+					"deletedAt": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"gloss": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"language",
+					"kind",
+					"written",
+					"readings",
+					"attrs",
+					"radicalId",
+					"updatedAt",
+					"deletedAt",
+					"gloss"
+				],
+				"type": "object"
+			},
+			"DeckPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"decks": {
+						"items": {
+							"$ref": "#/components/schemas/DeckPackDeckBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice",
+					"decks"
+				],
+				"type": "object"
+			},
+			"DeckPackDeckBody": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"title": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"note": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"size": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"note",
+					"size"
+				],
+				"type": "object"
+			},
+			"DeckPackDecksBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"decks": {
+						"items": {
+							"$ref": "#/components/schemas/DeckBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice",
+					"decks"
+				],
+				"type": "object"
+			},
 			"DeckRef": {
 				"properties": {
 					"id": {
@@ -4076,6 +4323,53 @@
 				"required": [
 					"language",
 					"name"
+				],
+				"type": "object"
+			},
+			"Diagnostics": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
+				"properties": {
+					"version": {
+						"type": "string"
+					},
+					"client": {
+						"type": "string"
+					},
+					"platform": {
+						"type": "string"
+					},
+					"screen": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"studyLanguage": {
+						"type": "string"
+					},
+					"online": {
+						"type": "boolean"
+					},
+					"installed": {
+						"type": "boolean"
+					},
+					"errors": {
+						"items": {
+							"$ref": "#/components/schemas/RecentError"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"version",
+					"client",
+					"platform",
+					"screen",
+					"language",
+					"studyLanguage",
+					"online",
+					"installed",
+					"errors"
 				],
 				"type": "object"
 			},
@@ -4652,6 +4946,12 @@
 							"$ref": "#/components/schemas/LookupLevel"
 						},
 						"type": "array"
+					},
+					"pitch": {
+						"items": {
+							"$ref": "#/components/schemas/PitchReading"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -4879,6 +5179,12 @@
 							"$ref": "#/components/schemas/AppliedCorrection"
 						},
 						"type": "array"
+					},
+					"grammar": {
+						"items": {
+							"$ref": "#/components/schemas/WordLesson"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -4898,7 +5204,8 @@
 					"badges",
 					"sentences",
 					"characters",
-					"pictureTargets"
+					"pictureTargets",
+					"grammar"
 				],
 				"type": "object"
 			},
@@ -5456,6 +5763,46 @@
 					"params",
 					"message",
 					"fix"
+				],
+				"type": "object"
+			},
+			"FirstSeedAnswer": {
+				"properties": {
+					"state": {
+						"type": "string"
+					},
+					"languages": {
+						"items": {
+							"$ref": "#/components/schemas/SeedLanguage"
+						},
+						"type": "array"
+					},
+					"meanings": {
+						"items": {
+							"$ref": "#/components/schemas/SeedMeaning"
+						},
+						"type": "array"
+					},
+					"progress": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/SeedProgress"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"failed": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"state",
+					"languages",
+					"meanings",
+					"progress",
+					"failed"
 				],
 				"type": "object"
 			},
@@ -6976,6 +7323,28 @@
 				],
 				"type": "object"
 			},
+			"InboxReport": {
+				"properties": {
+					"report": {
+						"$ref": "#/components/schemas/ProblemreportsReport"
+					},
+					"reporter": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/NameRef"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"report",
+					"reporter"
+				],
+				"type": "object"
+			},
 			"Incoming": {
 				"properties": {
 					"id": {
@@ -7521,6 +7890,24 @@
 				],
 				"type": "object"
 			},
+			"LemmaFormOthersBody": {
+				"properties": {
+					"others": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"known": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"others",
+					"known"
+				],
+				"type": "object"
+			},
 			"LemmaPackBody": {
 				"properties": {
 					"packId": {
@@ -7599,6 +7986,12 @@
 							"type": "string"
 						},
 						"type": "array"
+					},
+					"words": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -7609,6 +8002,50 @@
 					"pattern",
 					"body",
 					"examples"
+				],
+				"type": "object"
+			},
+			"LessonResponse": {
+				"properties": {
+					"pack": {
+						"$ref": "#/components/schemas/PackInfo"
+					},
+					"lesson": {
+						"$ref": "#/components/schemas/Lesson"
+					},
+					"prev": {
+						"type": "string"
+					},
+					"next": {
+						"type": "string"
+					},
+					"related": {
+						"items": {
+							"$ref": "#/components/schemas/Related"
+						},
+						"type": "array"
+					},
+					"tags": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"wordEntries": {
+						"items": {
+							"$ref": "#/components/schemas/LessonWord"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"pack",
+					"lesson",
+					"prev",
+					"next",
+					"related",
+					"tags",
+					"wordEntries"
 				],
 				"type": "object"
 			},
@@ -7651,40 +8088,18 @@
 				],
 				"type": "object"
 			},
-			"LessonView": {
+			"LessonWord": {
 				"properties": {
-					"pack": {
-						"$ref": "#/components/schemas/PackInfo"
-					},
-					"lesson": {
-						"$ref": "#/components/schemas/Lesson"
-					},
-					"prev": {
+					"word": {
 						"type": "string"
 					},
-					"next": {
-						"type": "string"
-					},
-					"related": {
-						"items": {
-							"$ref": "#/components/schemas/Related"
-						},
-						"type": "array"
-					},
-					"tags": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
+					"entryId": {
+						"type": "number"
 					}
 				},
 				"required": [
-					"pack",
-					"lesson",
-					"prev",
-					"next",
-					"related",
-					"tags"
+					"word",
+					"entryId"
 				],
 				"type": "object"
 			},
@@ -8112,6 +8527,12 @@
 							"$ref": "#/components/schemas/LookupLevel"
 						},
 						"type": "array"
+					},
+					"stressed": {
+						"items": {
+							"$ref": "#/components/schemas/LookupStressed"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -8184,6 +8605,21 @@
 					"glosses",
 					"xrefs",
 					"glossLanguage"
+				],
+				"type": "object"
+			},
+			"LookupStressed": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"reason": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"reason"
 				],
 				"type": "object"
 			},
@@ -8391,6 +8827,25 @@
 					"profile",
 					"privacy",
 					"workspaceLanguages"
+				],
+				"type": "object"
+			},
+			"MnemonicAnswer": {
+				"properties": {
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"provider",
+					"model",
+					"text"
 				],
 				"type": "object"
 			},
@@ -9652,6 +10107,40 @@
 				},
 				"type": "object"
 			},
+			"OwnReport": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"summary": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string"
+					},
+					"issueUrl": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"createdAt": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"kind",
+					"summary",
+					"status",
+					"issueUrl",
+					"createdAt"
+				],
+				"type": "object"
+			},
 			"OwnThemeBody": {
 				"properties": {
 					"id": {
@@ -9743,6 +10232,12 @@
 					"notice": {
 						"type": "string"
 					},
+					"glossLanguage": {
+						"type": "string"
+					},
+					"translationOf": {
+						"type": "string"
+					},
 					"levels": {
 						"items": {
 							"$ref": "#/components/schemas/GrammarLevel"
@@ -9764,6 +10259,7 @@
 					"license",
 					"attribution",
 					"notice",
+					"glossLanguage",
 					"levels"
 				],
 				"type": "object"
@@ -10011,6 +10507,33 @@
 					"sense",
 					"score",
 					"svg"
+				],
+				"type": "object"
+			},
+			"PieceText": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"providerName": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"source": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"provider",
+					"providerName",
+					"model",
+					"source"
 				],
 				"type": "object"
 			},
@@ -10302,6 +10825,110 @@
 					"course",
 					"shared",
 					"groupRequests"
+				],
+				"type": "object"
+			},
+			"ProblemreportsInput": {
+				"properties": {
+					"kind": {
+						"type": "string"
+					},
+					"summary": {
+						"type": "string"
+					},
+					"details": {
+						"type": "string"
+					},
+					"diagnostics": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/Diagnostics"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"type": "object"
+			},
+			"ProblemreportsPatch": {
+				"properties": {
+					"status": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"issueUrl": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"note": {
+						"type": [
+							"string",
+							"null"
+						]
+					}
+				},
+				"type": "object"
+			},
+			"ProblemreportsReport": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"summary": {
+						"type": "string"
+					},
+					"details": {
+						"type": "string"
+					},
+					"diagnostics": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/Diagnostics"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"status": {
+						"type": "string"
+					},
+					"issueUrl": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"note": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string"
+					},
+					"updatedAt": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"kind",
+					"summary",
+					"details",
+					"diagnostics",
+					"status",
+					"issueUrl",
+					"note",
+					"createdAt",
+					"updatedAt"
 				],
 				"type": "object"
 			},
@@ -10982,11 +11609,15 @@
 					},
 					"waitingSignUps": {
 						"type": "number"
+					},
+					"newProblemReports": {
+						"type": "number"
 					}
 				},
 				"required": [
 					"openReports",
-					"waitingSignUps"
+					"waitingSignUps",
+					"newProblemReports"
 				],
 				"type": "object"
 			},
@@ -11014,6 +11645,34 @@
 					"name",
 					"license",
 					"attribution"
+				],
+				"type": "object"
+			},
+			"Ranks": {
+				"properties": {
+					"days": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"reviews": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"minutes": {
+						"type": [
+							"number",
+							"null"
+						]
+					}
+				},
+				"required": [
+					"days",
+					"reviews",
+					"minutes"
 				],
 				"type": "object"
 			},
@@ -11051,6 +11710,36 @@
 						]
 					}
 				},
+				"type": "object"
+			},
+			"ReaderKeyInfo": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"name": {
+						"type": "string"
+					},
+					"hint": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string"
+					},
+					"lastUsedAt": {
+						"type": [
+							"string",
+							"null"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"hint",
+					"createdAt",
+					"lastUsedAt"
+				],
 				"type": "object"
 			},
 			"ReadingValue": {
@@ -11143,6 +11832,30 @@
 					"percent",
 					"newWords",
 					"sampled"
+				],
+				"type": "object"
+			},
+			"RecentError": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
+				"properties": {
+					"at": {
+						"type": "string"
+					},
+					"route": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"message": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"at",
+					"route",
+					"name",
+					"message"
 				],
 				"type": "object"
 			},
@@ -11930,6 +12643,9 @@
 					"source": {
 						"type": "string"
 					},
+					"mark": {
+						"type": "string"
+					},
 					"glosses": {
 						"items": {
 							"$ref": "#/components/schemas/SearchGloss"
@@ -12085,6 +12801,66 @@
 					"lastSeenAt",
 					"tokens",
 					"tokenNextExpiry"
+				],
+				"type": "object"
+			},
+			"SeedLanguage": {
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"packs": {
+						"type": "number"
+					},
+					"bytes": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"code",
+					"packs",
+					"bytes"
+				],
+				"type": "object"
+			},
+			"SeedMeaning": {
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"languages": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"packs": {
+						"type": "number"
+					},
+					"bytes": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"code",
+					"languages",
+					"packs",
+					"bytes"
+				],
+				"type": "object"
+			},
+			"SeedProgress": {
+				"properties": {
+					"done": {
+						"type": "number"
+					},
+					"total": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"done",
+					"total"
 				],
 				"type": "object"
 			},
@@ -14374,6 +15150,50 @@
 				],
 				"type": "object"
 			},
+			"StoryAnswer": {
+				"properties": {
+					"book": {
+						"$ref": "#/components/schemas/Book"
+					},
+					"used": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"missed": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"book",
+					"used",
+					"missed",
+					"provider",
+					"model"
+				],
+				"type": "object"
+			},
+			"StoryWordIn": {
+				"properties": {
+					"written": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
 			"Streak": {
 				"properties": {
 					"current": {
@@ -15520,6 +16340,37 @@
 					"daysActive",
 					"reviews",
 					"studyMinutes"
+				],
+				"type": "object"
+			},
+			"WordLesson": {
+				"properties": {
+					"point": {
+						"type": "string"
+					},
+					"pack": {
+						"type": "string"
+					},
+					"lesson": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					},
+					"glossLanguage": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"point",
+					"pack",
+					"lesson",
+					"title",
+					"level",
+					"glossLanguage"
 				],
 				"type": "object"
 			},
@@ -22649,6 +23500,366 @@
 				"x-qinqin-owner": "admin"
 			}
 		},
+		"/api/admin/problem-reports": {
+			"get": {
+				"description": "Serves GET /api/admin/problem-reports: a page of the inbox, newest first, with reporters.",
+				"operationId": "get_api_admin_problem_reports",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "status",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "before",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"reports": {
+											"items": {
+												"$ref": "#/components/schemas/InboxReport"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"reports"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A page of the inbox, newest first, with reporters",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/problem-reports/export": {
+			"get": {
+				"description": "Serves GET /api/admin/problem-reports/export: the page as one Markdown document (problemreports.Markdown: no reporter, email addresses replaced), as a download.",
+				"operationId": "get_api_admin_problem_reports_export",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "status",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "before",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description)."
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The page as one Markdown document (problemreports.Markdown: no reporter, email addresses replaced)…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/problem-reports/keys": {
+			"get": {
+				"description": "Serves GET /api/admin/problem-reports/keys: the reader keys, never a key itself.",
+				"operationId": "get_api_admin_problem_reports_keys",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"keys": {
+											"items": {
+												"$ref": "#/components/schemas/ReaderKeyInfo"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"keys"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The reader keys, never a key itself",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			},
+			"post": {
+				"description": "Serves POST /api/admin/problem-reports/keys {name}: 201 {key, info}; the key is in this answer only.",
+				"operationId": "post_api_admin_problem_reports_keys",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"name": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"key": {
+											"type": "string"
+										},
+										"info": {
+											"$ref": "#/components/schemas/ReaderKeyInfo"
+										}
+									},
+									"required": [
+										"key",
+										"info"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Created"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/problem-reports/keys/{id}": {
+			"delete": {
+				"description": "Serves DELETE /api/admin/problem-reports/keys/{id}: revokes a reader key at once, so a program holding it can no longer read the reports (204).",
+				"operationId": "delete_api_admin_problem_reports_keys_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Revokes a reader key at once, so a program holding it can no longer read the reports (204)",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/problem-reports/{id}": {
+			"delete": {
+				"description": "Serves DELETE /api/admin/problem-reports/{id}: deletes a problem report for good (204).",
+				"operationId": "delete_api_admin_problem_reports_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Deletes a problem report for good (204)",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			},
+			"patch": {
+				"description": "Serves PATCH /api/admin/problem-reports/{id}: sets a problem report's status, issue address or note and answers 200 {report}.",
+				"operationId": "patch_api_admin_problem_reports_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProblemreportsPatch"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"report": {
+											"$ref": "#/components/schemas/InboxReport"
+										}
+									},
+									"required": [
+										"report"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Sets a problem report's status, issue address or note and answers 200 {report}",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
 		"/api/admin/registrations": {
 			"get": {
 				"description": "Serves GET /api/admin/registrations: the sign-ups waiting for an administrator's approval ({requests}) and how many may wait at once ({max}).",
@@ -23543,6 +24754,97 @@
 					"admin"
 				],
 				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/setup/languages": {
+			"get": {
+				"description": "Serves GET /api/admin/setup/languages: the state of the first-start seed (waiting for the administrator's languages, running, done or off), the study and meaning languages the bundled packs offer with their size on disk, and a running seed's progress in packs.",
+				"operationId": "get_api_admin_setup_languages",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FirstSeedAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The state of the first-start seed…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			},
+			"post": {
+				"description": "Serves POST /api/admin/setup/languages {languages, meanings}: on a server waiting for its languages, installs the bundled packs of the study languages named (at least one, each offered) with the dictionaries in the meaning languages named besides English, in the background; audited packs_seeded. Answers 202 with the state; 409 seed_running while a seed runs, nothing_to_seed when the server is not waiting.",
+				"operationId": "post_api_admin_setup_languages",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"languages": {
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									},
+									"meanings": {
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"202": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FirstSeedAnswer"
+								}
+							}
+						},
+						"description": "Accepted"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "On a server waiting for its languages, installs the bundled packs of the study languages named…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin-signed-in",
 				"x-qinqin-owner": "admin"
 			}
 		},
@@ -29483,7 +30785,7 @@
 		},
 		"/api/characters": {
 			"get": {
-				"description": "Serves GET /api/characters?language=: every character of the language's universe in compact form, for the mastery map. It is public. A missing or malformed language is 400; a well-formed language without a universe (only ja and zh have one) gets an empty list.\n\nja lists every KANJIDIC2 character, zh every character on the 通用规范汉字表 or with a CC-CEDICT pinyin reading, in code point order. A database seeded before the importers kept the level attrs has no KANJIDIC2 marker (ja) or standard-list attr (zh): the list then falls back to every ja character with KANJIDIC2 strokes or readings, and to the zh pinyin rule, and the body carries \"stale\": true so the page can ask for a re-seed (`qinqin seed`).\n\nEach character's meaning prefers the dictionaries glossed in the caller's interface language, then English; the ETag names the gloss language normalised as for a shared cache (sharedGlossPreference: en when no live server dictionary is glossed in the interface language), not the interface language itself, so a revalidation (every visit) never keeps another language's list.\n\nThe body is gzip-compressed when Accept-Encoding allows. It carries a weak ETag and `Cache-Control: private, max-age=0, must-revalidate`: the browser revalidates each visit and a matching If-None-Match gets a bodyless 304.",
+				"description": "Serves GET /api/characters?language=: every character of the language's universe in compact form, for the mastery map of a signed-in caller. A missing or malformed language is 400; a well-formed language without a universe (only ja and zh have one) gets an empty list.\n\nja lists every KANJIDIC2 character, zh every character on the 通用规范汉字表 or with a CC-CEDICT pinyin reading, in code point order. A database seeded before the importers kept the level attrs has no KANJIDIC2 marker (ja) or standard-list attr (zh): the list then falls back to every ja character with KANJIDIC2 strokes or readings, and to the zh pinyin rule, and the body carries \"stale\": true so the page can ask for a re-seed (`qinqin seed`).\n\nEach character's meaning prefers the dictionaries glossed in the caller's interface language, then English; the ETag names the gloss language normalised as for a shared cache (sharedGlossPreference: en when no live server dictionary is glossed in the interface language), not the interface language itself, so a revalidation (every visit) never keeps another language's list.\n\nThe body is gzip-compressed when Accept-Encoding allows. It carries a weak ETag and `Cache-Control: private, max-age=0, must-revalidate`: the browser revalidates each visit and a matching If-None-Match gets a bodyless 304.",
 				"operationId": "get_api_characters",
 				"parameters": [
 					{
@@ -29505,13 +30807,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "Every character of the language's universe in compact form, for the mastery map",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "Every character of the language's universe in compact form, for the mastery map of a signed-in…",
 				"tags": [
 					"characters"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/client-errors": {
@@ -29587,7 +30900,7 @@
 		},
 		"/api/components": {
 			"get": {
-				"description": "Serves GET /api/components?language=: for each character of the language's installed components packs the parts it contains, and every part with its stroke count and use count, for the radical and part lookup. It is public shared data, the same for every caller. A missing or malformed language is 400; a language without packs gets an empty index. Validators and gzip as GET /api/characters.",
+				"description": "Serves GET /api/components?language=: for each character of the language's installed components packs the parts it contains, and every part with its stroke count and use count, for the radical and part lookup. It is shared data, the same for every signed-in caller. A missing or malformed language is 400; a language without packs gets an empty index. Validators and gzip as GET /api/characters.",
 				"operationId": "get_api_components",
 				"parameters": [
 					{
@@ -29609,13 +30922,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "For each character of the language's installed components packs the parts it contains, and every…",
 				"tags": [
 					"components"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/corrections/mine": {
@@ -29816,6 +31140,102 @@
 					"csp-report"
 				],
 				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/deck-packs": {
+			"get": {
+				"description": "Serves GET /api/deck-packs?language=: the installed deck packs (#726) of the language, or of every language without one, by pack id, each with its credits and its decks' ids, titles, notes and word counts. Public, like the other pack lists: the Sources page credits them.",
+				"operationId": "get_api_deck_packs",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"packs": {
+											"items": {
+												"$ref": "#/components/schemas/DeckPackBody"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"packs"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "The installed deck packs (#726) of the language, or of every language without one, by pack id, each…",
+				"tags": [
+					"deck-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/deck-packs/{id}": {
+			"get": {
+				"description": "Serves GET /api/deck-packs/{id}: the deck pack with the manifest id `id` and every deck's words, resolved against the installed server dictionaries (deckpacks.Resolve: the entry key first, then the form and reading), in deck order; a word no dictionary has is left out. Signed in, like a frequency pack's starter decks.",
+				"operationId": "get_api_deck_packs_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DeckPackDecksBody"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The deck pack with the manifest id `id` and every deck's words, resolved against the installed…",
+				"tags": [
+					"deck-packs"
+				],
+				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
 			}
 		},
@@ -30116,7 +31536,7 @@
 		},
 		"/api/entries/bases": {
 			"post": {
-				"description": "Serves POST /api/entries/bases {\"ids\":[...]}: the base rows (the shape of GET /api/schemes/{id}/entries) of 1 to 500 entries in first-occurrence order, unknown ids omitted, duplicates once. The caller's own overlay is applied, exactly as GET /api/entries/{id} does, so a deck list and the entry page agree; nothing of it reaches another user. It exists so a client can read a whole deck's written forms and readings in a few requests instead of one per entry. An optional \"with\": [\"glosses\", \"levels\"] adds the entry's glosses (entryGlosses, in the caller's gloss preference; the answer then varies on it) and its lowest level per scheme (the entry page's badge rule); unknown names are ignored (docs/contracts/decks/README.md \"Entry bases\").",
+				"description": "Serves POST /api/entries/bases {\"ids\":[...]}: the base rows (the shape of GET /api/schemes/{id}/entries) of 1 to 500 entries in first-occurrence order, unknown ids omitted, duplicates once. The caller's own overlay is applied, exactly as GET /api/entries/{id} does, so a deck list and the entry page agree; nothing of it reaches another user. It exists so a client can read a whole deck's written forms and readings in a few requests instead of one per entry. An optional \"with\": [\"glosses\", \"levels\"] adds the entry's glosses (entryGlosses, in the caller's gloss preference; the answer then varies on it) and its lowest level per scheme (the entry page's badge rule); \"pitch\" adds the pitch accent of its kana readings in the shape of GET /api/entries/{id}/pitch, of the readings the row shows (the dictionary corrections and the caller's own edit applied) (the hear-the-pitch drill sorts many words by pattern); unknown names are ignored (docs/contracts/decks/README.md \"Entry bases\").",
 				"operationId": "post_api_entries_bases",
 				"requestBody": {
 					"content": {
@@ -30261,13 +31681,20 @@
 		},
 		"/api/entries/{id}": {
 			"get": {
-				"description": "Serves GET /api/entries/{id} with the lexicon entry, its forms, senses, variants, scheme badges, and example sentences (see entryResponse). Unknown and malformed ids are 404. An authenticated caller sees the entry with their own patch applied; everyone else sees the shared entry.",
+				"description": "Serves GET /api/entries/{id} with the lexicon entry, its forms, senses, variants, scheme badges, and example sentences (see entryResponse), for a signed-in caller with their own patch applied; ?view=shared leaves the patch out (the entry editor's baseline: a field equal to the shared value is no patch). Unknown and malformed ids are 404.",
 				"operationId": "get_api_entries_id",
 				"parameters": [
 					{
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "view",
 						"schema": {
 							"type": "string"
 						}
@@ -30291,13 +31718,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "With the lexicon entry, its forms, senses, variants, scheme badges, and example sentences…",
 				"tags": [
 					"entries"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			},
 			"put": {
 				"description": "Serves PUT /api/entries/{id}: it stores the authenticated caller's patch of the entry — nil fields revert that field to the shared value — and responds with the caller's patched view. Unknown and malformed ids are 404 (checked before the body, which is then 400 when invalid), unauthenticated calls 401.",
@@ -30394,13 +31832,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "With the active characters classified under the radical entry {id}, ordered by headword",
 				"tags": [
 					"entries"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/entries/{id}/compounds": {
@@ -30821,6 +32270,65 @@
 				],
 				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/entries/{id}/mnemonic": {
+			"post": {
+				"description": "Serves POST /api/entries/{id}/mnemonic {explanationLanguage?}: a memory hook for the entry written in the explanation language (English without one), with the provider and model that wrote it. Nothing is stored.",
+				"operationId": "post_api_entries_id_mnemonic",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"explanationLanguage": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/MnemonicAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A memory hook for the entry written in the explanation language (English without one), with the…",
+				"tags": [
+					"entries"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
 			}
 		},
 		"/api/entries/{id}/origin": {
@@ -32530,7 +34038,7 @@
 		},
 		"/api/grammar/{pack}/{lesson}": {
 			"get": {
-				"description": "Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits and neighbouring lessons; 404 for an unknown or removed lesson. Public.",
+				"description": "Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits, neighbouring lessons and the entries of its key words, for a signed-in caller; 404 for an unknown or removed lesson.",
 				"operationId": "get_api_grammar_pack_lesson",
 				"parameters": [
 					{
@@ -32555,7 +34063,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/LessonView"
+									"$ref": "#/components/schemas/LessonResponse"
 								}
 							}
 						},
@@ -32568,13 +34076,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "The full lesson with its pack's credits and neighbouring lessons",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "The full lesson with its pack's credits, neighbouring lessons and the entries of its key words, for…",
 				"tags": [
 					"grammar"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/groups": {
@@ -33715,6 +35234,151 @@
 					}
 				],
 				"summary": "Sets or clears the caller's own mark",
+				"tags": [
+					"groups"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "group"
+			}
+		},
+		"/api/groups/{id}/board": {
+			"get": {
+				"description": "Serves GET /api/groups/{id}/board?week=: the group's weekly board, {on, week, others, people}. week is current (the default) or last; each person's week is their own learner week. Only someone on the board sees the people on it (others counts them for everyone else); people the caller cannot reach (a block either way, or the contact rule), whose social permission is denied or who left the group are left out: not shown, not ranked, not counted.",
+				"operationId": "get_api_groups_id_board",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "week",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"on": {
+											"type": "boolean"
+										},
+										"week": {
+											"type": "string"
+										},
+										"others": {
+											"type": "number"
+										},
+										"people": {
+											"items": {
+												"$ref": "#/components/schemas/BoardPerson"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"on",
+										"week",
+										"others",
+										"people"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The group's weekly board, {on, week, others, people}",
+				"tags": [
+					"groups"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "group"
+			}
+		},
+		"/api/groups/{id}/board/me": {
+			"put": {
+				"description": "Serves PUT /api/groups/{id}/board/me {on}: the caller puts themself on the group's weekly board, or takes themself off; {on}.",
+				"operationId": "put_api_groups_id_board_me",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"on": {
+										"type": [
+											"boolean",
+											"null"
+										]
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"on": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"on"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The caller puts themself on the group's weekly board, or takes themself off",
 				"tags": [
 					"groups"
 				],
@@ -35464,6 +37128,41 @@
 					}
 				],
 				"summary": "The recording is transcribed by the provider hearingChoice picks…",
+				"tags": [
+					"hearing"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
+			}
+		},
+		"/api/hearing/subtitles": {
+			"post": {
+				"description": "Serves POST /api/hearing/subtitles (multipart: file, a 16 kHz mono WAV of at most 30 s; workspace): one piece of an audio or video file on the learner's device, which the web app cuts at pauses to make the file's subtitles itself (docs/contracts/hearing/README.md \"Automatic subtitles\"). The piece is written down by the provider hearingChoice picks, in the subtitles lane (450 an hour, one in flight), and answered as text; nothing is stored here, and the web app imports the finished subtitles as a video text (so the route is gated by uploadTexts, as the import is).",
+				"operationId": "post_api_hearing_subtitles",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PieceText"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "One piece of an audio or video file on the learner's device, which the web app cuts at pauses to…",
 				"tags": [
 					"hearing"
 				],
@@ -38113,7 +39812,7 @@
 		},
 		"/api/languages": {
 			"get": {
-				"description": "Serves GET /api/languages: every known language, installed or not (lang.Known). Like GET /api/dictionaries it is public.",
+				"description": "Serves GET /api/languages: every known language, installed or not (lang.Known), for a signed-in caller.",
 				"operationId": "get_api_languages",
 				"responses": {
 					"200": {
@@ -38136,13 +39835,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "Every known language, installed or not (lang.Known)",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "Every known language, installed or not (lang.Known), for a signed-in caller",
 				"tags": [
 					"languages"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/legal/{kind}": {
@@ -38190,6 +39900,57 @@
 					"legal"
 				],
 				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/lemma-forms/others": {
+			"get": {
+				"description": "Serves GET /api/lemma-forms/others?lang=&q= (#741, docs/contracts/cards/typed-answers.json): the forms of the language's form index that differ from q only in their accents, tilde or cedilla and count as another word in a typed answer — every other form of q's own word (mantém for mantêm; not the same form spelled with other marks, lêem for leem), and a form of another word when that word is among the OthersBlockRank most frequent of a frequency pack in OthersFrequencyPacks (pratica of praticar for prática; not numero of the rare numerar for número) — as {\"others\": [form, ...], \"known\": bool}, each once, in the index's order; known says whether q itself is a form of the index. Empty for a language whose profile does not fold diacritics or without a form index. lang and q are required (400), q at most 64 code points (413).",
+				"operationId": "get_api_lemma_forms_others",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "lang",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "q",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LemmaFormOthersBody"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The forms of the language's form index that differ from q only in their accents, tilde or cedilla…",
+				"tags": [
+					"lemma-forms"
+				],
+				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
 			}
 		},
@@ -39957,7 +41718,7 @@
 		},
 		"/api/library/upload": {
 			"post": {
-				"description": "Serves POST /api/library/upload: the multipart \"file\" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the \"workspace\" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the \"language\" form field only when the epub declares none; it must be zh or ja and the workspace's (422 otherwise).",
+				"description": "Serves POST /api/library/upload: the multipart \"file\" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the \"workspace\" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the \"language\" form field only when the epub declares none; it must be the workspace's (422 otherwise).",
 				"operationId": "post_api_library_upload",
 				"responses": {
 					"201": {
@@ -39999,7 +41760,7 @@
 		},
 		"/api/lookup": {
 			"get": {
-				"description": "Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}. The route is public. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing.",
+				"description": "Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the whole word around the offset is read (the part of a compound holding it; lemma/README.md, \"Alphabetic languages\").",
 				"operationId": "get_api_lookup",
 				"parameters": [
 					{
@@ -40049,13 +41810,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "With the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "With the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}…",
 				"tags": [
 					"lookup"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/maintenance": {
@@ -40236,6 +42008,55 @@
 				"summary": "Records the caller's zone, effective from the server's now (never backdated)",
 				"tags": [
 					"me"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/milestones/community": {
+			"get": {
+				"description": "Serves GET /api/milestones/community: the days behind the caller's Community achievements, {days}: per family (friends-made, claps-received, deck-importers, challenges-joined, challenges-completed) the caller's learner days (YYYY-MM-DD) of its units, oldest first, at most the family's highest tier. Only the caller's own rows; gated by the social permission.",
+				"operationId": "get_api_milestones_community",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"days": {
+											"additionalProperties": {
+												"items": {
+													"type": "string"
+												},
+												"type": "array"
+											},
+											"type": "object"
+										}
+									},
+									"required": [
+										"days"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The days behind the caller's Community achievements, {days}: per family…",
+				"tags": [
+					"milestones"
 				],
 				"x-qinqin-access": "user",
 				"x-qinqin-owner": "self"
@@ -40786,6 +42607,224 @@
 				],
 				"x-qinqin-access": "public",
 				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/problem-reports": {
+			"get": {
+				"description": "Serves GET /api/problem-reports: the caller's own reports, newest first.",
+				"operationId": "get_api_problem_reports",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"reports": {
+											"items": {
+												"$ref": "#/components/schemas/OwnReport"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"reports"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The caller's own reports, newest first",
+				"tags": [
+					"problem-reports"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			},
+			"post": {
+				"description": "Serves POST /api/problem-reports: 201 {report} (the author's view). At most problemreports.PerHour an account and hour (429 rate_limited); a refused body (400, 413, 422) does not count.",
+				"operationId": "post_api_problem_reports",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProblemreportsInput"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"report": {
+											"$ref": "#/components/schemas/OwnReport"
+										}
+									},
+									"required": [
+										"report"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Created"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"tags": [
+					"problem-reports"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/problem-reports/reader": {
+			"get": {
+				"description": "Serves GET /api/problem-reports/reader: a page of the reports for a reader key, newest first, without reporters and with email addresses replaced.",
+				"operationId": "get_api_problem_reports_reader",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "status",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "before",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"reports": {
+											"items": {
+												"$ref": "#/components/schemas/ProblemreportsReport"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"reports"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "A page of the reports for a reader key, newest first, without reporters and with email addresses…",
+				"tags": [
+					"problem-reports"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "ticket"
+			}
+		},
+		"/api/problem-reports/reader/{id}": {
+			"patch": {
+				"description": "Serves PATCH /api/problem-reports/reader/{id}: a reader key sets the status, the issue address or the note; 200 {report} as the key sees it.",
+				"operationId": "patch_api_problem_reports_reader_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProblemreportsPatch"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"report": {
+											"$ref": "#/components/schemas/ProblemreportsReport"
+										}
+									},
+									"required": [
+										"report"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "A reader key sets the status, the issue address or the note",
+				"tags": [
+					"problem-reports"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "ticket"
 			}
 		},
 		"/api/profile": {
@@ -41357,6 +43396,70 @@
 				],
 				"x-qinqin-access": "user",
 				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/reader/story": {
+			"post": {
+				"description": "Serves POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}: a story around the words, kept as a book of the workspace (201).",
+				"operationId": "post_api_reader_story",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"workspaceId": {
+										"type": "number"
+									},
+									"level": {
+										"type": "string"
+									},
+									"words": {
+										"items": {
+											"$ref": "#/components/schemas/StoryWordIn"
+										},
+										"type": "array"
+									},
+									"topic": {
+										"type": "string"
+									},
+									"explanationLanguage": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StoryAnswer"
+								}
+							}
+						},
+						"description": "Created"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A story around the words, kept as a book of the workspace (201)",
+				"tags": [
+					"reader"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
 			}
 		},
 		"/api/recognize": {
@@ -42167,7 +44270,7 @@
 		},
 		"/api/schemes/{id}/characters": {
 			"get": {
-				"description": "Serves GET /api/schemes/{id}/characters: the scheme's active levels in order, each with its Han characters as one string (see levels.SchemeCharacters), for the mastery map's scheme grouping. It is public like GET /api/schemes; an unknown, uninstalled or malformed scheme id is 404. The body carries a weak ETag over the scheme's level and membership stamps and counts, revalidates each visit (a match is a bodyless 304) and is gzip-compressed when accepted.",
+				"description": "Serves GET /api/schemes/{id}/characters: the scheme's active levels in order, each with its Han characters as one string (see levels.SchemeCharacters), for the mastery map's scheme grouping of a signed-in caller; an unknown, uninstalled or malformed scheme id is 404. The body carries a weak ETag over the scheme's level and membership stamps and counts, revalidates each visit (a match is a bodyless 304) and is gzip-compressed when accepted.",
 				"operationId": "get_api_schemes_id_characters",
 				"parameters": [
 					{
@@ -42190,18 +44293,29 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "The scheme's active levels in order, each with its Han characters as one string…",
 				"tags": [
 					"schemes"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/schemes/{id}/entries": {
 			"get": {
-				"description": "Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it. It is public; an unknown scheme or level name is 404.",
+				"description": "Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it, for a signed-in caller; an unknown scheme or level name is 404.",
 				"operationId": "get_api_schemes_id_entries",
 				"parameters": [
 					{
@@ -42241,18 +44355,29 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "The scheme's member entries — words and derived characters — across all its active levels, or only…",
 				"tags": [
 					"schemes"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/search": {
 			"get": {
-				"description": "Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match. The route is public, like entry reads. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme.",
+				"description": "Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match, for a signed-in caller. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme.",
 				"operationId": "get_api_search",
 				"parameters": [
 					{
@@ -42319,13 +44444,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "With the ranked lexicon hits, each an entry's base fields plus the source of its match",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "With the ranked lexicon hits, each an entry's base fields plus the source of its match, for a…",
 				"tags": [
 					"search"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/search/own": {
@@ -42464,7 +44600,7 @@
 		},
 		"/api/segment/at": {
 			"get": {
-				"description": "Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}. The route is public. lang and text are required and offset must be an integer, otherwise 400.",
+				"description": "Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}, for a signed-in caller. lang and text are required and offset must be an integer, otherwise 400. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the match is the word (or compound part) holding the offset, which may start before it.",
 				"operationId": "get_api_segment_at",
 				"parameters": [
 					{
@@ -42522,13 +44658,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "With the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "With the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}, for…",
 				"tags": [
 					"segment"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/sentence-packs": {
@@ -43752,7 +45899,7 @@
 		},
 		"/api/starter-sets": {
 			"get": {
-				"description": "Serves GET /api/starter-sets: the Starter sets that ship with the server (docs/contracts/starter/). Public, like the pack lists: a set is a short word list, not user data.",
+				"description": "Serves GET /api/starter-sets: the Starter sets that ship with the server (docs/contracts/starter/), for a signed-in caller choosing a set.",
 				"operationId": "get_api_starter_sets",
 				"responses": {
 					"200": {
@@ -43775,12 +45922,16 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "The Starter sets that ship with the server (docs/contracts/starter/)",
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The Starter sets that ship with the server (docs/contracts/starter/), for a signed-in caller…",
 				"tags": [
 					"starter-sets"
 				],
-				"x-qinqin-access": "public",
+				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
 			}
 		},
@@ -43965,7 +46116,7 @@
 		},
 		"/api/stroke-shapes": {
 			"get": {
-				"description": "Serves GET /api/stroke-shapes?language=: the compact stroke shapes of every character with stroke data in the language (the strokes packs listing it), for the handwriting lookup. Public shared data; a regional code asks for its primary language; a missing or malformed language is 400. Validators and gzip as GET /api/characters.",
+				"description": "Serves GET /api/stroke-shapes?language=: the compact stroke shapes of every character with stroke data in the language (the strokes packs listing it), for the handwriting lookup of a signed-in caller; a regional code asks for its primary language; a missing or malformed language is 400. Validators and gzip as GET /api/characters.",
 				"operationId": "get_api_stroke_shapes",
 				"parameters": [
 					{
@@ -43987,12 +46138,16 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					}
+				],
 				"summary": "The compact stroke shapes of every character with stroke data in the language…",
 				"tags": [
 					"stroke-shapes"
 				],
-				"x-qinqin-access": "public",
+				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
 			}
 		},
@@ -45036,7 +47191,7 @@
 		},
 		"/api/version": {
 			"get": {
-				"description": "Serves GET /api/version: public, minimal; a valid full session also gets the commit and build date.",
+				"description": "Serves GET /api/version: public, minimal. Only a valid full session gets the release version, the commit and the build date, so a signed-out visitor cannot tell which release (and its known bugs) runs here; the contract and the bridge stay public for the Android shell's checks.",
 				"operationId": "get_api_version",
 				"responses": {
 					"200": {
@@ -45047,14 +47202,14 @@
 										"app": {
 											"type": "string"
 										},
-										"version": {
-											"type": "string"
-										},
 										"contract": {
 											"type": "number"
 										},
 										"bridge": {
 											"$ref": "#/components/schemas/BridgeView"
+										},
+										"version": {
+											"type": "string"
 										},
 										"commit": {
 											"type": "string"
@@ -45065,7 +47220,6 @@
 									},
 									"required": [
 										"app",
-										"version",
 										"contract",
 										"bridge"
 									],
@@ -45507,6 +47661,9 @@
 			"name": "csp-report"
 		},
 		{
+			"name": "deck-packs"
+		},
+		{
 			"name": "dictation"
 		},
 		{
@@ -45570,6 +47727,9 @@
 			"name": "legal"
 		},
 		{
+			"name": "lemma-forms"
+		},
+		{
 			"name": "lemma-packs"
 		},
 		{
@@ -45583,6 +47743,9 @@
 		},
 		{
 			"name": "me"
+		},
+		{
+			"name": "milestones"
 		},
 		{
 			"name": "notifications"
@@ -45601,6 +47764,9 @@
 		},
 		{
 			"name": "pitch-packs"
+		},
+		{
+			"name": "problem-reports"
 		},
 		{
 			"name": "profile"

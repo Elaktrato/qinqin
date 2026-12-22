@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import StressedText from '#lib/components/StressedText.svelte';
+	import { hasInWordReadings } from '#lib/languages/profiles.ts';
+	import { stripStress } from '#lib/languages/stress.ts';
+	import { useSentenceStress } from '#lib/languages/useSentenceStress.svelte.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { segmentBatch } from '#lib/api/segment.ts';
 	import type { Entry, Sentence } from '#lib/api/types.ts';
@@ -31,6 +35,9 @@
 
 	let { entry, sentence, tier, seed, language, done, onDone }: Props = $props();
 	const roman = useRomanisation();
+	// The sentence's stress (Russian, #719): its own stressed reading, else the server's segmentation; the reading is
+	// then no line of its own.
+	const stress = useSentenceStress();
 
 	// The order the learner must rebuild; the board owns tiles and checking.
 	let solution = $state<string[] | null>(null);
@@ -110,8 +117,13 @@
 {#if done}
 	<FaceAnswer>
 		<section class="reveal" aria-label={t('flashcards.card.theSentence')}>
-			<p class="sentence" lang={language}>{sentence.hanzi}</p>
-			{#if roman.text(sentence.pinyin, entry.language)}
+			<p class="sentence" lang={language}>
+				<StressedText
+					text={sentence.hanzi}
+					marks={stress.marks(entry.language, sentence.hanzi, sentence.pinyin)}
+				/>
+			</p>
+			{#if roman.text(sentence.pinyin, entry.language) && !(hasInWordReadings(entry.language) && stripStress(sentence.pinyin) === sentence.hanzi)}
 				<p class="fa-reading">{sentence.pinyin}</p>
 			{/if}
 			{#if sentence.translation}

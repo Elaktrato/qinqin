@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { t } from '#lib/i18n/index.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import BookView from './BookView.svelte';
 	import ImportView from './ImportView.svelte';
 	import FeedsView from './feeds/FeedsView.svelte';
+	import StoryView from './story/StoryView.svelte';
 	import Library from './Library.svelte';
 	import SourceBrowser from './SourceBrowser.svelte';
 	import VideoView from './video/VideoView.svelte';
@@ -19,21 +21,23 @@
 	// The part of the document title before "Reader".
 	const viewTitle = $derived(
 		route.view === 'book'
-			? 'Book'
+			? t('reader.docTitle.book')
 			: route.view === 'sources'
-				? 'Sources'
+				? t('reader.docTitle.sources')
 				: route.view === 'import'
-					? 'Import'
+					? t('reader.docTitle.import')
 					: route.view === 'feeds'
-						? 'News'
-						: route.view === 'video'
-							? 'Video'
-							: ''
+						? t('reader.docTitle.news')
+						: route.view === 'story'
+							? t('reader.docTitle.story')
+							: route.view === 'video'
+								? t('reader.docTitle.video')
+								: ''
 	);
 </script>
 
 <svelte:head>
-	<title>{pageTitle(viewTitle, 'Reader')}</title>
+	<title>{pageTitle(viewTitle, t('features.reader.title'))}</title>
 </svelte:head>
 
 {#if route.view === 'sources'}
@@ -42,6 +46,8 @@
 	<ImportView />
 {:else if route.view === 'feeds'}
 	<FeedsView />
+{:else if route.view === 'story'}
+	<StoryView />
 {:else if route.view === 'video'}
 	<VideoView id={route.id} at={videoAt} />
 {:else if route.view === 'book'}

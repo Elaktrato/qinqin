@@ -18,6 +18,7 @@ type adminAPI struct {
 	packRoots []string        // the seed roots the health checks read (WithPackRoots)
 	doctorSet doctor.Settings // the configuration the health checks read (WithDoctorSettings)
 	apply     applyState      // the deployment provider, the image and the reseed (#153, #155)
+	firstSeed firstSeedState  // the first start's language choice (Setup, WithFirstSeeder)
 	offsite   *offsite.Runner // off-site backups and restore tests (#233); set by newServer
 }
 
@@ -50,6 +51,10 @@ func (s *adminAPI) routes() []route {
 		{"POST /api/admin/update/apply", s.handleApplyUpdate, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/provider/test", s.handleTestUpdateProvider, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/seed", s.handleRunSeed, accAdminSignedIn, nil, noTok, ownAdmin},
+		// The first start's languages (Setup): what the bundled packs
+		// offer, and the first administrator's pick.
+		{"GET /api/admin/setup/languages", s.handleGetFirstSeed, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/setup/languages", s.handleStartFirstSeed, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"GET /api/admin/settings/auth", s.handleGetAuthSettings, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/settings/auth", s.handlePatchAuthSettings, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/settings/smtp", s.handleGetSMTP, accAdmin, nil, noTok, ownAdmin},
@@ -98,6 +103,14 @@ func (s *adminAPI) routes() []route {
 		{"GET /api/admin/users/{id}/deletion-preview", s.handleAdminDeletionPreview, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/users/{id}", s.handleAdminDeleteUser, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/audit", s.handleAdminAudit, accAdmin, nil, noTok, ownAdmin},
+		// Problem reports (docs/contracts/problem-reports/): the inbox, its Markdown export and the reader keys.
+		{"GET /api/admin/problem-reports", s.handleAdminProblemReports, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/problem-reports/export", s.handleAdminExportProblemReports, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/problem-reports/{id}", s.handleAdminPatchProblemReport, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/problem-reports/{id}", s.handleAdminDeleteProblemReport, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/problem-reports/keys", s.handleAdminProblemReportKeys, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/problem-reports/keys", s.handleAdminCreateProblemReportKey, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/problem-reports/keys/{id}", s.handleAdminRevokeProblemReportKey, accAdmin, nil, noTok, ownAdmin},
 		// Storage overview (#310, docs/contracts/storage/): sizes and counts
 		// only, never a file's content or name; admin (anonymous 401,
 		// signed-in non-admin 403), no access tokens.

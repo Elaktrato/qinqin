@@ -66,3 +66,18 @@ describe('withBury', () => {
 		expect('buried' in withBury(withBury(card, '2026-12-05'), null)).toBe(false);
 	});
 });
+
+describe('buriedExtra keeps what it does not write', () => {
+	it('keeps other members of the stored bury and drops an old until for a one-day bury', () => {
+		const card: StudyCard = {
+			id: 'c',
+			kind: 'vocab',
+			entryId: 1,
+			deckIds: ['general'],
+			createdAt: '2026-11-01T00:00:00Z',
+			buried: { day: '2026-12-20' }
+		};
+		const body = cardRow(card, { buried: { day: '2026-12-05', until: '2026-12-11', why: 'x' } });
+		expect(body.extra.buried).toEqual({ why: 'x', day: '2026-12-20' });
+	});
+});

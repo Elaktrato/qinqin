@@ -1,0 +1,28 @@
+{
+	"entries": [
+		{ "word": "casa", "key": "casa|noun", "senses": [["house"], ["home"]] },
+		{ "word": "cão", "key": "cão|noun", "senses": [["dog"]] },
+		{ "word": "alemão", "key": "alemão|adjective", "senses": [["German (of Germany or its language)"]] },
+		{ "word": "bom", "key": "bom|adjective", "senses": [["good"]] },
+		{ "word": "feliz", "key": "feliz|adjective", "senses": [["happy"], ["lucky; fortunate"]] },
+		{ "word": "ônibus", "key": "ônibus|noun", "senses": [["(Brazil) bus"]] },
+		{ "word": "autocarro", "key": "autocarro|noun", "senses": [["(Portugal) bus"]] },
+		{ "word": "econômico", "key": "econômico|adjective", "senses": [["Brazilian spelling of económico"]] },
+		{ "word": "económico", "key": "económico|adjective", "senses": [["economic"], ["economical; thrifty"]] },
+		{
+			"word": "acção",
+			"key": "acção|noun",
+			"senses": [["former spelling of ação (before the 1990 spelling reform)"]]
+		},
+		{ "word": "ação", "key": "ação|noun", "senses": [["action; act"], ["share (unit of stock)"]] },
+		{
+			"word": "rapariga",
+			"key": "rapariga|noun",
+			"senses": [["(Portugal) girl; young woman"], ["(Brazil, derogatory) prostitute"]]
+		},
+		{ "word": "falar", "key": "falar|verb", "senses": [["to speak; to talk"]] },
+		{ "word": "estudante", "key": "estudante|noun", "senses": [["student"]] },
+		{ "word": "avó", "key": "avó|noun", "senses": [["grandmother"]] },
+		{ "word": "avô", "key": "avô|noun", "senses": [["grandfather"]] }
+	]
+}

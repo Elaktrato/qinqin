@@ -118,11 +118,13 @@ jobs:
         run: npm test
       # The font pack script's build test needs its subsetter (a build-time
       # tool of the script only) and opencc-js from the web install above;
-      # without them the first script test run skips it.
+      # without them the first script test run skips it. The Cyrillic render
+      # test (#713) and the IPA one (#739) shape the committed faces with the
+      # same tools' HarfBuzz.
       - name: Font pack script
         run: |
           npm --prefix scripts/fonts ci
-          node --test scripts/prepare-font-pack.test.mjs
+          node --test scripts/prepare-font-pack.test.mjs scripts/fonts/cyrillic.test.mjs scripts/fonts/ipa.test.mjs
       - name: Build web
         working-directory: apps/web
         run: npm run build
@@ -210,10 +212,12 @@ jobs:
   # Chromium only. Runs beside `test`; a failure blocks like a unit test.
   # Traces, screenshots, videos, the HTML report and the server logs are
   # uploaded only when it fails, for 7 days.
-  # The suite is split over four runners: 373 tests since #369 (axe on every route, 200 % text) took about 19 minutes
-  # on one. Three run Playwright's --shard of every spec but axe.spec.ts, one runs axe.spec.ts alone (#477 item 6):
+  # The suite is split over five runners: 373 tests since #369 (axe on every route, 200 % text) took about 19 minutes
+  # on one. Four run Playwright's --shard of every spec but axe.spec.ts, one runs axe.spec.ts alone (#477 item 6):
   # --shard splits by test count into consecutive runs, and the axe spec's eleven tests (three of them 3 minutes each,
-  # 12.5 minutes in all) always fell into shard 1, which took 11 to 16 minutes while shard 3 took 5 to 6.
+  # 12.5 minutes in all) always fell into shard 1, which took 11 to 16 minutes while shard 3 took 5 to 6. Four shards,
+  # not three, since #819: with three, shard 2 took 20 to 22 minutes of its 30, and a slow setup (apt and the Chromium
+  # libraries taking 9 minutes instead of 2.5) ran it out of time.
   # Each runner builds the web app and the binary itself. The `e2e` job below gathers them into the one `e2e` check
   # that develop's ruleset requires.
   e2e-shard:
@@ -223,7 +227,7 @@ jobs:
     if: ${{ !cancelled() && needs.changes.outputs.app != 'false' }}
     runs-on: ubuntu-latest
     # The unsharded suite took 23 to 30 minutes by 2026-12-09 (446 tests), so its limit was 45 minutes. A shard runs a
-    # third of it plus the two builds. The limit only stops a hung run; it checks nothing.
+    # quarter of it plus the two builds. The limit only stops a hung run; it checks nothing.
     timeout-minutes: 30
     permissions:
       contents: read
@@ -232,19 +236,21 @@ jobs:
       matrix:
         # The same pattern on both sides (a regular expression on the spec's path), so every test runs exactly once.
         include:
-          - { shard: '1', part: 1/3, args: --shard=1/3 --grep-invert=axe.spec.ts }
-          - { shard: '2', part: 2/3, args: --shard=2/3 --grep-invert=axe.spec.ts }
-          - { shard: '3', part: 3/3, args: --shard=3/3 --grep-invert=axe.spec.ts }
+          - { shard: '1', part: 1/4, args: --shard=1/4 --grep-invert=axe.spec.ts }
+          - { shard: '2', part: 2/4, args: --shard=2/4 --grep-invert=axe.spec.ts }
+          - { shard: '3', part: 3/4, args: --shard=3/4 --grep-invert=axe.spec.ts }
+          - { shard: '4', part: 4/4, args: --shard=4/4 --grep-invert=axe.spec.ts }
           - { shard: axe, part: axe, args: axe.spec.ts }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Node 26, Go, apps/web's npm ci and the cached Chromium of the pinned Playwright (#416).
+      # Node 26, Go, apps/web's npm ci and the cached Chromium of the pinned Playwright (#416). The photo lookup (#467)
+      # reads its sign fixtures with the server's Tesseract, as the published image does; its packages come from the
+      # same package cache as Chromium's (#844).
       - uses: ./.github/actions/web-browser-setup
-      # The photo lookup (#467) reads its sign fixtures with the server's Tesseract, as the published image does.
-      - name: Install Tesseract
-        run: sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
+        with:
+          apt-packages: tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
       # `make e2e` (the Makefile): the web build (`npm run build` in apps/web), then `npm run e2e` with
       # QINQIN_E2E_REUSE_BUILD=1, so the global setup builds the binary from server/ with that build embedded
       # instead of building the web app a second time.

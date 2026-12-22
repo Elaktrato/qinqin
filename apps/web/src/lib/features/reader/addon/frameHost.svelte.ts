@@ -5,6 +5,8 @@
 // popups. It tells the page which span is shown (the page highlights it), where the popups are (the iframe takes
 // pointer events only over them) and when the pointer left them or the stack closed.
 
+import { hoverable } from '../lookup';
+import { sliceCodePoints } from '../paragraphText';
 import { HoverLookup, type HoverShown } from '../hoverLookup';
 import type { LookupFn } from '../lookupCache';
 import type { PopupHost } from '../popupHost';
@@ -64,6 +66,13 @@ export class FrameHost implements PopupHost {
 		switch (message.type) {
 			case 'point':
 				this.pointed = true;
+				// The page sends any letter; Latin text is no word in a Chinese or Japanese workspace.
+				if (
+					!hoverable(sliceCodePoints(message.sentence, message.offset, message.offset + 1), this.#deps.lang())
+				) {
+					this.#hover.noWord();
+					return;
+				}
 				if (message.sentence !== this.#sentence) {
 					this.#sentence = message.sentence;
 					this.#p++;

@@ -92,6 +92,15 @@ type lookupResult struct {
 	Pri         int               `json:"pri"`
 	// Levels: the entry's lowest level per installed levels scheme.
 	Levels []lookupLevel `json:"levels"`
+	// Stressed (#719): an inflected match's stressed spellings from the form
+	// index, each with the reason of its forms; absent when it gives none.
+	Stressed []lookupStressed `json:"stressed,omitempty"`
+}
+
+// lookupStressed is one stressed spelling of the matched text (lemma/README.md, "Form index packs").
+type lookupStressed struct {
+	Text   string `json:"text"`
+	Reason string `json:"reason"`
 }
 
 // lookupAnswer is GET /api/lookup's answer.
@@ -127,6 +136,9 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 		Pri:         r.Pri,
 		Levels:      make([]lookupLevel, 0, len(r.Levels)),
 	}
+	for _, f := range r.Stressed {
+		out.Stressed = append(out.Stressed, lookupStressed{Text: f.Text, Reason: f.Reason})
+	}
 	for _, l := range r.Levels {
 		out.Levels = append(out.Levels, lookupLevel{Scheme: l.SchemeName, Level: l.LevelName})
 	}
@@ -151,10 +163,13 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 
 // handleLookup serves GET /api/lookup?lang=&text=&offset=&kind= with the
 // ranked dictionary entries for the text at the code-point offset, as
-// {"results": [...]}. The route is public. lang, text and an integer
+// {"results": [...]}, for a signed-in caller. lang, text and an integer
 // offset are required and kind (word or character, repeatable) is
 // optional, otherwise 400; text over maxLookupRunes is 413. An offset
-// outside the text is not an error: it finds nothing.
+// outside the text is not an error: it finds nothing. At a Latin, Greek or
+// Cyrillic letter outside Chinese and Japanese the whole word around the
+// offset is read (the part of a compound holding it; lemma/README.md,
+// "Alphabetic languages").
 func (s *dictAPI) handleLookup(w http.ResponseWriter, r *http.Request) {
 	if !s.allowLookup(w, r) {
 		return

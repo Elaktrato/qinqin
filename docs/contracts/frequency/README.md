@@ -58,6 +58,13 @@ entries or after `4 × size` rows. Fixture: a toy Japanese lexicon (`forms`, opt
 and toy packs; `expected` lists entry keys with the rank of the row that took them. Sizes other than 500,
 1000, 2000 appear only in this fixture.
 
+**Variety** (`starter-variety.json`, #737): a row whose resolved entry carries the attr `variety` with the value `BR`
+(a Brazilian-only word or spelling) or `pre1990` (a spelling from before the 1990 agreement) is skipped like an
+unresolved row, within the same `4 × size` rows; `PT`, any other value and no attr are taught. The attr is generic (any
+language's dictionary may mark a word so; today the Portuguese `pt-words`). The rank of such a word in
+`POST /api/entries/frequency-ranks` and the new-card order are unchanged. Fixture: a toy Portuguese lexicon with
+`variety`, a toy pack and `expected` entry keys with ranks (Go: `freq/variety_test.go`).
+
 Each starter word is served with `written` = its **display form** with the row's term as list form (next
 section), and the add snapshots exactly that as the card's `written`: a kana row shows its kana when it is a
 reading of the entry. Fixture: `expected[].written`; toy `uk` = `entries.uk` and a first sense tagged `uk`

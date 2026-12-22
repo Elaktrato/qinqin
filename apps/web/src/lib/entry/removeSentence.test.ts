@@ -12,29 +12,39 @@ const card = (over: Partial<StudyCard>): StudyCard => ({
 });
 
 describe('sentenceCardIds (#279)', () => {
-	it('picks the sentence cards of that sentence only', () => {
+	it('picks the pinned sentence cards and read cards of that sentence only', () => {
+		const later = '2026-11-02T00:00:00Z';
 		const cards = [
-			card({ id: 'a', sentenceId: 3 }),
-			card({ id: 'b', sentenceId: 4 }),
+			card({ id: 'first', sentenceId: 3 }),
+			card({ id: 'a', sentenceId: 3, createdAt: later }),
+			card({ id: 'b', sentenceId: 4, createdAt: later }),
 			card({ id: 'c', kind: 'vocab', sentenceId: 3 }),
 			card({ id: 'd', entryId: 8, sentenceId: 3 }),
 			card({ id: 'e', kind: 'cloze', sentenceId: 3 }),
 			card({ id: 'f', kind: 'read', sentenceId: 3 }),
 			card({ id: 'g', kind: 'read', sentenceId: 4 })
 		];
-		// Read the sentence cards (#184) of that sentence go with it too.
+		// Read the sentence cards (#184) of that sentence go with it too; the word's first sentence card rotates
+		// through its sentences, so it stays and the sentence just leaves its rotation.
 		expect(sentenceCardIds(cards, 7, 3)).toEqual(['a', 'f']);
+	});
+
+	it("keeps the word's rotating card even when it is the only one", () => {
+		expect(sentenceCardIds([card({ id: 'only', sentenceId: 3 })], 7, 3)).toEqual([]);
 	});
 });
 
 describe('removeOwnSentence (#279)', () => {
+	// The word's rotating card, then one pinned to sentence 3 (made per saved sentence before the cards rotated).
+	const workspaceOne = [
+		card({ id: 'rotating', sentenceId: 3 }),
+		card({ id: 's1', sentenceId: 3, createdAt: '2026-11-02T00:00:00Z' })
+	];
 	function deps(over: Partial<RemoveDeps> = {}): RemoveDeps {
 		return {
 			remove: vi.fn(async () => {}),
 			workspaces: [1, 2],
-			cards: vi.fn(async (ws: number) =>
-				ws === 1 ? [card({ id: 's1', sentenceId: 3 })] : [card({ id: 'other', sentenceId: 9 })]
-			),
+			cards: vi.fn(async (ws: number) => (ws === 1 ? workspaceOne : [card({ id: 'other', sentenceId: 9 })])),
 			deleteCards: vi.fn(async () => {}),
 			...over
 		};
@@ -59,7 +69,7 @@ describe('removeOwnSentence (#279)', () => {
 			workspaces: [2, 1],
 			cards: vi.fn(async (ws: number) => {
 				if (ws === 2) throw new Error('offline');
-				return [card({ id: 's1', sentenceId: 3 })];
+				return workspaceOne;
 			})
 		});
 		expect(await removeOwnSentence(d, 7, 3)).toEqual({ cardsLeft: true });

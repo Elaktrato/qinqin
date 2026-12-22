@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"reflect"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -450,5 +451,61 @@ func TestSearchRanksBeforeTruncating(t *testing.T) {
 	}
 	if n := len(cat.search(normalize("月"), "", 100)); n != 4 {
 		t.Errorf("search all = %d hits, want 4", n)
+	}
+}
+
+// TestGutenbergGermanWorks: German texts are in the catalog for German
+// workspaces, by search and by assortment.
+func TestGutenbergGermanWorks(t *testing.T) {
+	f := newFixtureWith(t, header, append(slices.Clone(defaultRows),
+		[]string{"5200", "Text", "2005-08-17", "Die Verwandlung", "de", "Kafka, Franz, 1883-1924", "", "", ""}))
+	ctx := context.Background()
+	rs, err := f.ad.Search(ctx, "verwandlung", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "5200" || rs[0].Language != "de" {
+		t.Fatalf("Search(verwandlung) = %+v, %v", rs, err)
+	}
+	rs, err = f.ad.Browse(ctx, "de", "s", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "5200" {
+		t.Fatalf("Browse(de) = %+v, %v", rs, err)
+	}
+}
+
+// TestGutenbergRussianWorks (#709): Russian texts are in the catalog for
+// Russian workspaces, by search and by assortment, and an English work is not.
+func TestGutenbergRussianWorks(t *testing.T) {
+	f := newFixtureWith(t, header, append(slices.Clone(defaultRows),
+		[]string{"13437", "Text", "2004-09-12", "Анна Каренина", "ru", "Tolstoy, Leo, graf, 1828-1910", "", "", ""},
+		[]string{"1399", "Text", "1998-07-01", "Anna Karenina", "en", "Tolstoy, Leo, graf, 1828-1910", "", "", ""}))
+	ctx := context.Background()
+	rs, err := f.ad.Search(ctx, "каренина", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "13437" || rs[0].Language != "ru" {
+		t.Fatalf("Search(каренина) = %+v, %v", rs, err)
+	}
+	rs, err = f.ad.Browse(ctx, "ru", "s", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "13437" {
+		t.Fatalf("Browse(ru) = %+v, %v", rs, err)
+	}
+	if rs, err := f.ad.Search(ctx, "anna karenina", 10); err != nil || len(rs) != 0 {
+		t.Fatalf("Search(anna karenina) = %+v, %v; an English work is not listed", rs, err)
+	}
+}
+
+// TestGutenbergPortugueseWorks (#735): the catalog's Portuguese works are
+// listed for a Portuguese workspace, by search and browse.
+func TestGutenbergPortugueseWorks(t *testing.T) {
+	f := newFixtureWith(t, header, append(slices.Clone(defaultRows),
+		[]string{"3333", "Text", "2002-08-01", "Os Lusíadas", "pt", "Camões, Luís de, 1524?-1580", "", "", ""},
+		[]string{"55752", "Text", "2017-10-15", "Dom Casmurro", "en", "Machado de Assis, 1839-1908", "", "", ""}))
+	ctx := context.Background()
+	rs, err := f.ad.Search(ctx, "lusíadas", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "3333" || rs[0].Language != "pt" {
+		t.Fatalf("Search(lusíadas) = %+v, %v", rs, err)
+	}
+	rs, err = f.ad.Browse(ctx, "pt", "s", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "3333" {
+		t.Fatalf("Browse(pt) = %+v, %v", rs, err)
+	}
+	if rs, err := f.ad.Search(ctx, "dom casmurro", 10); err != nil || len(rs) != 0 {
+		t.Fatalf("Search(dom casmurro) = %+v, %v; an English work is not listed", rs, err)
 	}
 }

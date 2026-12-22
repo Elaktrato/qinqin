@@ -1,0 +1,11 @@
+{
+  "id": "de-lemma",
+  "name": "German lemmatizer rules",
+  "version": "2026-12-18",
+  "type": "lemma-rules",
+  "language": "de",
+  "license": "CC-BY-4.0",
+  "attribution": "German lemmatizer rule table written for qinqin by the project; qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+  "format": "rules-json",
+  "notice": "The rules that lead regular German forms (Kindern, machte, sammelst, kleinsten) back to the dictionary form, written for qinqin and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: qinqin contributors, CC BY 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nIrregular forms (ging, gegangen, Häuser) are not in the rules: the German dictionaries have short entries for them."
+}

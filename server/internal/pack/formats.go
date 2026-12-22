@@ -11,10 +11,12 @@ const (
 	// files: index.json and the banks), a local dictionary
 	// (docs/contracts/yomitan/).
 	FormatYomitan = "yomitan"
-	// FormatGlossesJSON is a short-meanings dictionary (#373): glosses.json,
-	// lines {word, reading, glosses} it adds as one short sense to the word
-	// entry another dictionary made (docs/contracts/senses/, "Short senses");
-	// it never makes an entry.
+	// FormatGlossesJSON is a meanings dictionary for another pack's words
+	// (#373, #710): glosses.json, lines {word, reading, key, glosses or
+	// senses} it adds to the word entry another dictionary made, as one
+	// short sense (glosses; docs/contracts/senses/, "Short senses") or as
+	// several senses (senses), in the manifest's glossLanguage; it never
+	// makes an entry.
 	FormatGlossesJSON = "glosses-json"
 
 	// Frequency pack formats: a Yomitan dictionary (zip or directory of
@@ -58,6 +60,13 @@ const (
 	// named with its role in the manifest's files (docs/contracts/speech/,
 	// manifest.json).
 	FormatKokoroONNX = "kokoro-onnx-1"
+	// FormatFormsTSV is a form index pack: forms.tsv or forms.tsv.gz, form,
+	// lemma, part of speech, grammemes and an optional stressed form per line
+	// (docs/contracts/lemma/README.md, "Form index packs").
+	FormatFormsTSV = "forms-tsv"
+	// FormatDecksJSON is a deck pack: decks.json, the decks of one language
+	// with their titles and words (docs/contracts/deck-packs/).
+	FormatDecksJSON = "decks-json"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -65,5 +74,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV, FormatDecksJSON,
 }

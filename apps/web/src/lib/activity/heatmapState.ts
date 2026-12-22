@@ -1,6 +1,5 @@
 // Pure helpers of the home heatmap's view state.
 
-import { t } from '#lib/i18n/index.ts';
 import type { ActivityView } from './activity';
 import type { StoredActivityView } from './viewPrefs';
 
@@ -12,16 +11,10 @@ export function effectiveScope(
 	return hasWorkspace ? stored : 'all';
 }
 
-/** toggleHidden returns the hidden list with `type` added, or removed when present. */
-export function toggleHidden(hidden: readonly string[], type: string): string[] {
-	return hidden.includes(type) ? hidden.filter((t) => t !== type) : [...hidden, type];
-}
-
 /** activityViewFor maps the stored view and the active workspace to what `foldActivity` takes. */
 export function activityViewFor(stored: StoredActivityView, workspace: number | null): ActivityView {
 	return {
-		workspace: effectiveScope(stored.scope, workspace !== null) === 'all' ? null : workspace,
-		hidden: stored.hidden
+		workspace: effectiveScope(stored.scope, workspace !== null) === 'all' ? null : workspace
 	};
 }
 
@@ -33,7 +26,7 @@ export interface PrefsState {
 }
 
 export function initialPrefs(): PrefsState {
-	return { stored: { scope: 'workspace', hidden: [] }, loaded: false, dirty: false };
+	return { stored: { scope: 'workspace' }, loaded: false, dirty: false };
 }
 
 /** prefsLoaded applies the server's value, unless the user already changed the view. */
@@ -102,9 +95,4 @@ export function createSaveQueue<T>(
 			return running;
 		}
 	};
-}
-
-/** chipLabel is a chip's accessible name: the type and its points with the unit. */
-export function chipLabel(label: string, points: number): string {
-	return t('stats.activity.chip', { label, points: t('stats.activity.points', { count: points }) });
 }

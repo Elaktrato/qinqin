@@ -37,7 +37,8 @@
 //   i. the project-written data embedded in the code (the script charts under
 //      apps/web/src/lib/features/scripts/data, the Starter lists under
 //      server/internal/starter/sets, the counters table under server/internal/counters/table, the look-alike sets
-//      under apps/web/src/lib/features/practice/lookAlikes/data and the JLPT word lists
+//      under apps/web/src/lib/features/practice/lookAlikes/data, the grammar drills' data under
+//      apps/web/src/lib/features/practice/grammarData and the JLPT word lists
 //      under scripts/jlpt-words) state license "CC-BY-4.0" (Starter lists also carry
 //      the credit) and have a NOTICE beside them; there is no CC0 exception (LICENSING.md).
 //   j. every font pack under plugins/data (type font; #234's Latin reading faces)
@@ -50,6 +51,13 @@
 //   k. the speech packs (the natural voice; only when server/internal/fetchpack/recipes.json exists): the
 //      "## Speech packs" section of docs/sources.md names each recipe's id in backticks, its licence as stated, and
 //      every pinned commit and release tag of its downloads.
+//   l. the Russian packs (#705, RUSSIAN_PACKS): docs/sources.md may name them before they exist. Once a pack
+//      with "language": "ru" is under plugins/data or pinned in remote-packs.tsv, it must be declared in
+//      RUSSIAN_PACKS, and its manifest and pin row follow its kind: one meaning language per pack (a
+//      language-only pack has no "glossLanguage" and pins gloss "-"; a German one has "de" in both), its licence
+//      keeps the source's licence, and a local-only pack is never pinned.
+//   m. the Portuguese packs (#732, PORTUGUESE_PACKS): rule l for "language": "pt" (docs/sources.md, "Portuguese
+//      (European)").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -58,17 +66,27 @@ import { fileURLToPath } from 'node:url';
 import { oflCopyright } from './fonts/faces.mjs';
 
 /** Packs whose content the qinqin project writes: CC BY 4.0, credited "qinqin contributors, CC BY 4.0". */
-export const PROJECT_PACKS = ['zh-grammar', 'ja-grammar', 'ja-lemma', 'zh-course', 'ja-course', 'qinqin', 'qinqin-extras'];
+export const PROJECT_PACKS = [
+	'zh-grammar',
+	'ja-grammar',
+	'de-grammar-hr',
+	'ru-grammar',
+	'ru-grammar-de',
+	'ru-decks',
+	'pt-grammar',
+	'pt-grammar-de',
+	'pt-decks',
+	'ja-lemma',
+	'zh-course',
+	'ja-course',
+	'ru-course',
+	'qinqin',
+	'qinqin-extras'
+];
 export const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
 
 /** Optional packs the docs describe that are never in the repository. */
-export const LOCAL_ONLY_PACKS = [
-	'hsk30-chars',
-	'hsk30-words',
-	'commons-audio-zh',
-	'commons-audio-ja',
-	'zh-components'
-];
+export const LOCAL_ONLY_PACKS = ['hsk30-chars', 'hsk30-words', 'commons-audio-zh', 'commons-audio-ja', 'zh-components'];
 /**
  * Packs with a clear, redistributable licence that are fetched by a script
  * instead of being committed, because of their size: the docs may name them
@@ -115,7 +133,10 @@ function speechProblems(root, doc) {
 	}
 	if (!Array.isArray(recipes)) return [`${SPEECH_RECIPES}: no recipes list`];
 	const start = doc.search(/^## Speech packs/m);
-	if (start < 0) return ['docs/sources.md: no "## Speech packs" section; add one naming each speech pack, its licence and its pins'];
+	if (start < 0)
+		return [
+			'docs/sources.md: no "## Speech packs" section; add one naming each speech pack, its licence and its pins'
+		];
 	const rest = doc.slice(start + 3);
 	const next = rest.search(/^## /m);
 	const section = next < 0 ? rest : rest.slice(0, next);
@@ -126,15 +147,28 @@ function speechProblems(root, doc) {
 			problems.push(`${SPEECH_RECIPES}: a recipe has no id`);
 			continue;
 		}
-		if (!section.includes('`' + id + '`')) problems.push(`docs/sources.md: the "Speech packs" section does not name the speech pack "${id}" in backticks`);
+		if (!section.includes('`' + id + '`'))
+			problems.push(
+				`docs/sources.md: the "Speech packs" section does not name the speech pack "${id}" in backticks`
+			);
 		if (typeof r.license === 'string' && !section.includes(r.license)) {
-			problems.push(`docs/sources.md: ${id}: the licence "${r.license}" is not stated in the "Speech packs" section`);
+			problems.push(
+				`docs/sources.md: ${id}: the licence "${r.license}" is not stated in the "Speech packs" section`
+			);
 		}
 		const urls = [...(r.files ?? []), ...(r.archives ?? [])].map((f) => (typeof f?.url === 'string' ? f.url : ''));
 		const commits = new Set(urls.flatMap((u) => [...u.matchAll(/\/resolve\/([0-9a-f]{40})\//g)].map((m) => m[1])));
 		const tags = new Set(urls.flatMap((u) => [...u.matchAll(/\/releases\/download\/([^/]+)\//g)].map((m) => m[1])));
-		for (const c of commits) if (!section.includes(c)) problems.push(`docs/sources.md: ${id}: the pinned commit ${c} is not named in the "Speech packs" section`);
-		for (const tag of tags) if (!section.includes('`' + tag + '`')) problems.push(`docs/sources.md: ${id}: the pinned release tag ${tag} is not named, in backticks, in the "Speech packs" section`);
+		for (const c of commits)
+			if (!section.includes(c))
+				problems.push(
+					`docs/sources.md: ${id}: the pinned commit ${c} is not named in the "Speech packs" section`
+				);
+		for (const tag of tags)
+			if (!section.includes('`' + tag + '`'))
+				problems.push(
+					`docs/sources.md: ${id}: the pinned release tag ${tag} is not named, in backticks, in the "Speech packs" section`
+				);
 	}
 	return problems;
 }
@@ -144,7 +178,10 @@ function speechProblems(root, doc) {
  * (scripts/images/pins.json, scripts/images/<pack>/map.tsv). When the pins exist, each pack needs its
  * mapping, and docs/sources.md must name the pack, its pinned version and its licence.
  */
-export const IMAGES_PACKS = { 'images-openmoji': ['openmoji', 'CC BY-SA 4.0'], 'images-mulberry': ['mulberry', 'CC BY-SA 4.0'] };
+export const IMAGES_PACKS = {
+	'images-openmoji': ['openmoji', 'CC BY-SA 4.0'],
+	'images-mulberry': ['mulberry', 'CC BY-SA 4.0']
+};
 
 /** Embedded project-written data: [directory, files carry a credit]. */
 const EMBEDDED_PROJECT_DATA = [
@@ -154,6 +191,8 @@ const EMBEDDED_PROJECT_DATA = [
 	['server/internal/counters/table', true],
 	// The look-alike character sets (#228), bundled in the web app.
 	['apps/web/src/lib/features/practice/lookAlikes/data', true],
+	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722), bundled in the web app.
+	['apps/web/src/lib/features/practice/grammarData', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]
 ];
@@ -164,7 +203,9 @@ function embeddedDataProblems(root) {
 	for (const [dir, credited] of EMBEDDED_PROJECT_DATA) {
 		const abs = join(root, dir);
 		if (!existsSync(abs)) continue;
-		for (const name of readdirSync(abs).filter((n) => n.endsWith('.json')).sort()) {
+		for (const name of readdirSync(abs)
+			.filter((n) => n.endsWith('.json'))
+			.sort()) {
 			let m;
 			try {
 				m = JSON.parse(readFileSync(join(abs, name), 'utf8'));
@@ -172,14 +213,17 @@ function embeddedDataProblems(root) {
 				problems.push(`${dir}/${name}: not valid JSON (${e.message})`);
 				continue;
 			}
-			if (m.license !== 'CC-BY-4.0') problems.push(`${dir}/${name}: license must be "CC-BY-4.0", got ${JSON.stringify(m.license)}`);
+			if (m.license !== 'CC-BY-4.0')
+				problems.push(`${dir}/${name}: license must be "CC-BY-4.0", got ${JSON.stringify(m.license)}`);
 			if (credited && !(typeof m.attribution === 'string' && m.attribution.includes(PROJECT_CREDIT))) {
 				problems.push(`${dir}/${name}: attribution must carry the credit "${PROJECT_CREDIT}"`);
 			}
 		}
 		const notice = join(abs, 'NOTICE');
 		if (!existsSync(notice) || !readFileSync(notice, 'utf8').includes('Attribution 4.0 International')) {
-			problems.push(`${dir}/NOTICE: missing or not the CC BY 4.0 notice (see server/internal/lemma/tables/NOTICE)`);
+			problems.push(
+				`${dir}/NOTICE: missing or not the CC BY 4.0 notice (see server/internal/lemma/tables/NOTICE)`
+			);
 		}
 	}
 	return problems;
@@ -196,11 +240,14 @@ function imagesProblems(root, doc) {
 	}
 	const problems = [];
 	for (const [id, [dir, licence]] of Object.entries(IMAGES_PACKS)) {
-		if (!existsSync(join(root, 'scripts/images', dir, 'map.tsv'))) problems.push(`scripts/images/${dir}/map.tsv: the mapping of ${id} is missing`);
+		if (!existsSync(join(root, 'scripts/images', dir, 'map.tsv')))
+			problems.push(`scripts/images/${dir}/map.tsv: the mapping of ${id} is missing`);
 		const version = pins[dir]?.version;
 		if (!version) problems.push(`scripts/images/pins.json: no pinned version of ${dir}`);
-		if (!doc.includes('`' + id + '`')) problems.push(`docs/sources.md: images pack "${id}" is not mentioned; add it, in backticks`);
-		else if (version && !doc.includes(version)) problems.push(`docs/sources.md: the pinned ${dir} version ${version} is not mentioned`);
+		if (!doc.includes('`' + id + '`'))
+			problems.push(`docs/sources.md: images pack "${id}" is not mentioned; add it, in backticks`);
+		else if (version && !doc.includes(version))
+			problems.push(`docs/sources.md: the pinned ${dir} version ${version} is not mentioned`);
 		if (!doc.includes(licence)) problems.push(`docs/sources.md: the licence ${licence} of ${id} is not stated`);
 	}
 	return problems;
@@ -211,6 +258,11 @@ function imagesProblems(root, doc) {
  * become remote packs once their zips are pinned in plugins/data/remote-packs.tsv.
  */
 export const GLOSS_PACKS = ['jmdict-es', 'jmdict-de', 'handedict'];
+/**
+ * The German packs for Croatian speakers that server/tools/germanpacks builds in the german-packs workflow; like the
+ * gloss packs, documented before their zips are pinned.
+ */
+export const GERMAN_PACKS = ['dewiktionary-hr', 'de-frequency', 'de-sentences-tatoeba-hr', 'de-hr-ai'];
 /**
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a
@@ -226,7 +278,8 @@ export const GENERATED_PACKS = [
 	'ja-sentences-tatoeba',
 	'han-origins-wiktionary',
 	'wiktionary-pitch',
-	...GLOSS_PACKS
+	...GLOSS_PACKS,
+	...GERMAN_PACKS
 ];
 /** The pin file of server/tools/tatoeba. */
 export const TATOEBA_PIN = 'server/tools/tatoeba/pin.json';
@@ -266,7 +319,8 @@ const GENERATORS = [
 			const out = {};
 			for (const e of Array.isArray(pin.extracts) ? pin.extracts : []) {
 				const pinned = SHA256.test(e?.sha256 ?? '') && Boolean(e?.extractDate);
-				for (const id of Array.isArray(e?.packs) ? e.packs : []) out[id] = { pinned, version: e.extractDate ?? '' };
+				for (const id of Array.isArray(e?.packs) ? e.packs : [])
+					out[id] = { pinned, version: e.extractDate ?? '' };
 			}
 			return out;
 		}
@@ -307,16 +361,156 @@ function generatedProblems(root, versions) {
 			if (!GENERATED_PACKS.includes(id)) {
 				out.push(`${id}: ${g.pin} builds it but it is not in GENERATED_PACKS (scripts/check-sources.mjs)`);
 			} else if (!st.pinned && present) {
-				out.push(`${id}: plugins/data/${id} exists but ${g.pin} ${g.words.unpinned}; run the tool's pin step (or remove the pack)`);
+				out.push(
+					`${id}: plugins/data/${id} exists but ${g.pin} ${g.words.unpinned}; run the tool's pin step (or remove the pack)`
+				);
 			} else if (st.pinned && !present) {
-				out.push(`${id}: ${g.pin} ${g.words.pins} ${st.version} but plugins/data/${id} is missing; run ${g.build} and publish it as a remote pack (or run make data)`);
+				out.push(
+					`${id}: ${g.pin} ${g.words.pins} ${st.version} but plugins/data/${id} is missing; run ${g.build} and publish it as a remote pack (or run make data)`
+				);
 			} else if (st.pinned && versions.get(id) !== st.version) {
-				out.push(`${id}: manifest version "${versions.get(id)}" is not the pinned ${g.words.date} ${st.version}; rebuild the pack`);
+				out.push(
+					`${id}: manifest version "${versions.get(id)}" is not the pinned ${g.words.date} ${st.version}; rebuild the pack`
+				);
 			}
 		}
 	}
 	return out;
 }
+// ---- Rule l: the Russian packs (#705, #708) ----
+
+/**
+ * The Russian packs the plan names (docs/superpowers/plans/2026-12-20-russian-plan.md, §4 and ruling 8.1), each
+ * with its kind, its one meaning language and the licence it must keep (see docs/sources.md, "Russian"):
+ *   language  — shared, language-only data (stressed headwords, part of speech, gender, aspect, tables, the form
+ *               index, frequency, levels): no meanings, no "glossLanguage", pinned with gloss "-";
+ *   meanings  — the meanings of exactly one pair (ru→en or ru→de) and nothing else;
+ *   sentences — Tatoeba sentences with the translations of exactly one language;
+ *   project   — content qinqin writes (CC BY 4.0, rule g), in one explanation language;
+ *   local     — local-only, never committed or pinned.
+ * `gloss` is the pack's meaning (or translation, or explanation) language: "en" means none or English, which the
+ * manifest states by leaving "glossLanguage" out and remote-packs.tsv by "-". The docs may name every pack here
+ * before it exists; rule l checks each one that does.
+ */
+export const RUSSIAN_PACKS = {
+	'ru-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-words-wiktionary': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'openrussian-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'openrussian-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-ru-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-ru-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'ru-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'ru-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'ru-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ru-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
+	'ru-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ru-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'commons-audio-ru': { kind: 'local', gloss: 'en', licence: 'per file' }
+};
+
+/** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
+const licenceWords = (s) => s.toUpperCase().replace(/[-_\s]+/g, ' ');
+
+/** remoteRows reads remote-packs.tsv rows as [id, language, gloss]; none without the file. */
+function remoteRows(root) {
+	const file = join(root, 'plugins/data/remote-packs.tsv');
+	if (!existsSync(file)) return [];
+	return readFileSync(file, 'utf8')
+		.split('\n')
+		.filter((l) => l.trim() !== '' && !l.startsWith('#'))
+		.map((l) => l.split('\t'))
+		.map((f) => [f[0], f[5] ?? '', f[6] ?? '']);
+}
+
+// ---- Rule m: the Portuguese packs (#732, #736) ----
+
+/**
+ * The Portuguese packs the plan names (docs/superpowers/plans/2026-12-20-portuguese-plan.md, §4, owner decisions 2
+ * and 3), with the kinds, meaning languages and licences of rule l (see docs/sources.md, "Portuguese (European)").
+ * `pt-lemma` (the clitic rules qinqin writes) is a project pack with no meanings.
+ */
+export const PORTUGUESE_PACKS = {
+	'pt-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-pt-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-pt-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'pt-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'pt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'pt-lemma': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'pt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'pt-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
+	'pt-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'pt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l and m). */
+const ONE_PAIR_LANGUAGES = [
+	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
+	{ lang: 'pt', name: 'Portuguese', table: PORTUGUESE_PACKS, tableName: 'PORTUGUESE_PACKS', section: 'Portuguese (European)' }
+];
+
+/**
+ * russianProblems checks rule l, and the same rule for Portuguese (rule m). manifests maps the id of each pack under
+ * plugins/data to [dir, manifest].
+ */
+function russianProblems(root, manifests) {
+	return ONE_PAIR_LANGUAGES.flatMap((l) => onePairProblems(root, manifests, l));
+}
+
+/** onePairProblems checks the packs of one language against its table (rules l and m). */
+function onePairProblems(root, manifests, { lang, name, table, tableName, section }) {
+	const problems = [];
+	const undeclared = `a ${name} pack ("language": "${lang}") that is not in ${tableName} (scripts/check-sources.mjs); declare its kind, meaning language and licence there and in docs/sources.md, "${section}"`;
+	for (const [id, [rel, m]] of manifests) {
+		const declared = table[id];
+		if (!declared) {
+			if (m.language === lang && m.type !== 'font') problems.push(`${rel}/manifest.json: ${id}: ${undeclared}`);
+			continue;
+		}
+		const where = `${rel}/manifest.json: ${id}`;
+		if (m.language !== lang) problems.push(`${where}: a ${name} pack must state "language": "${lang}"`);
+		const gloss = m.glossLanguage;
+		// A project pack in German (the German grammar) may leave "glossLanguage" out: it then comes with every choice.
+		const unmarkedProject = declared.kind === 'project' && gloss === undefined;
+		if (declared.kind === 'language') {
+			if (gloss !== undefined)
+				problems.push(`${where}: a language-only ${name} pack has no meanings, so no "glossLanguage"`);
+		} else if (declared.gloss === 'en') {
+			if (gloss !== undefined && gloss !== 'en')
+				problems.push(`${where}: one language pair per pack: "glossLanguage" must be absent (English)`);
+		} else if (gloss !== declared.gloss && !unmarkedProject) {
+			problems.push(`${where}: one language pair per pack: "glossLanguage" must be "${declared.gloss}"`);
+		}
+		if (
+			declared.kind !== 'local' &&
+			!(typeof m.license === 'string' && licenceWords(m.license).includes(licenceWords(declared.licence)))
+		)
+			problems.push(`${where}: the licence must keep ${declared.licence}, got ${JSON.stringify(m.license)}`);
+	}
+	for (const [id, language, gloss] of remoteRows(root)) {
+		const declared = table[id];
+		const where = `plugins/data/remote-packs.tsv: ${id}`;
+		if (!declared) {
+			if (language === lang) problems.push(`${where}: ${undeclared}`);
+			continue;
+		}
+		if (declared.kind === 'local') {
+			problems.push(`${where}: a local-only pack is never pinned as a remote pack`);
+			continue;
+		}
+		if (language !== lang) problems.push(`${where}: language must be "${lang}", got "${language}"`);
+		const want = declared.gloss === 'en' ? '-' : declared.gloss;
+		if (gloss !== want) problems.push(`${where}: gloss must be "${want}", got "${gloss}"`);
+	}
+	return problems;
+}
+
 export const MAX_NOTICE_BYTES = 4000;
 /** The theme packs built into the server binary (server/internal/themes). */
 export const BUILTIN_THEMES = 'server/internal/themes/builtin';
@@ -342,7 +536,7 @@ const hexString = (s) => s.slice(0, 3);
  * there. Returns a message or ''.
  */
 function goUnescapeProblem(s, host) {
-	for (let i = 0; i < s.length; ) {
+	for (let i = 0; i < s.length;) {
 		const c = s[i];
 		if (c === '%') {
 			if (i + 2 >= s.length || !isHex(s[i + 1]) || !isHex(s[i + 2])) {
@@ -394,10 +588,12 @@ function goURLProblem(raw) {
 	if (host.startsWith('[')) {
 		const close = host.lastIndexOf(']');
 		if (close < 0) problem = "missing ']' in host";
-		else if (!validOptionalPort(host.slice(close + 1))) problem = `invalid port "${host.slice(close + 1)}" after host`;
+		else if (!validOptionalPort(host.slice(close + 1)))
+			problem = `invalid port "${host.slice(close + 1)}" after host`;
 	} else {
 		const colon = host.lastIndexOf(':');
-		if (colon >= 0 && !validOptionalPort(host.slice(colon))) problem = `invalid port "${host.slice(colon)}" after host`;
+		if (colon >= 0 && !validOptionalPort(host.slice(colon)))
+			problem = `invalid port "${host.slice(colon)}" after host`;
 	}
 	problem ||= goUnescapeProblem(host, true) || goUnescapeProblem(path, false) || goUnescapeProblem(fragment, false);
 	if (problem) return `invalid URL: ${problem}`;
@@ -407,7 +603,8 @@ function goURLProblem(raw) {
 	let hostname = host;
 	let port = '';
 	const colon = host.lastIndexOf(':');
-	if (colon >= 0 && validOptionalPort(host.slice(colon))) [hostname, port] = [host.slice(0, colon), host.slice(colon + 1)];
+	if (colon >= 0 && validOptionalPort(host.slice(colon)))
+		[hostname, port] = [host.slice(0, colon), host.slice(colon + 1)];
 	if (hostname.startsWith('[') && hostname.endsWith(']')) hostname = hostname.slice(1, -1);
 	if (host === '' || hostname === '') return 'the URL has no host';
 	if (port !== '' && !(Number(port) <= 65535)) return `the URL port ${port} is out of range`;
@@ -434,7 +631,9 @@ export function noticeProblems(raw) {
 			break;
 		}
 		if (isBidiControl(c)) {
-			out.push(`notice contains the bidirectional control character ${codePoint(c)}, which can reorder the displayed text`);
+			out.push(
+				`notice contains the bidirectional control character ${codePoint(c)}, which can reorder the displayed text`
+			);
 			break;
 		}
 	}
@@ -487,7 +686,8 @@ export function docPackIds(text) {
 		let scope = '';
 		if (line.startsWith('|')) {
 			const first = line.split('|')[1] ?? '';
-			if (!inTable) packTable = first.trim() === 'Pack'; // the header row
+			if (!inTable)
+				packTable = first.trim() === 'Pack'; // the header row
 			else if (packTable) scope = first;
 			inTable = true;
 		} else {
@@ -543,9 +743,14 @@ function namedWithLicence(root, doc, files, what) {
 			continue;
 		}
 		const licensed = sections.some((s) =>
-			[...s.matchAll(/`apps\/web\/static\/([A-Za-z0-9._-]+\.TXT)`/g)].some(([, f]) => existsSync(join(root, 'apps/web/static', f)))
+			[...s.matchAll(/`apps\/web\/static\/([A-Za-z0-9._-]+\.TXT)`/g)].some(([, f]) =>
+				existsSync(join(root, 'apps/web/static', f))
+			)
 		);
-		if (!licensed) problems.push(`${rel}: the docs/sources.md section naming it names no licence text that exists under apps/web/static`);
+		if (!licensed)
+			problems.push(
+				`${rel}: the docs/sources.md section naming it names no licence text that exists under apps/web/static`
+			);
 	}
 	return problems;
 }
@@ -562,7 +767,9 @@ function fontPackProblems(root, doc, fonts) {
 		const lic = join(root, rel, 'LICENSE');
 		const text = existsSync(lic) ? readFileSync(lic, 'utf8') : '';
 		if (!/SIL OPEN FONT LICENSE Version 1\.1/.test(text)) {
-			problems.push(`${rel}: LICENSE must be the SIL Open Font License 1.1 (the upstream OFL.txt byte for byte) for font pack ${id}`);
+			problems.push(
+				`${rel}: LICENSE must be the SIL Open Font License 1.1 (the upstream OFL.txt byte for byte) for font pack ${id}`
+			);
 			continue;
 		}
 		const copyright = oflCopyright(text);
@@ -570,7 +777,8 @@ function fontPackProblems(root, doc, fonts) {
 			problems.push(`${rel}: LICENSE has no copyright notice before "This Font Software is licensed"`);
 			continue;
 		}
-		if (!flat.includes(copyright)) problems.push(`${rel}: docs/sources.md does not quote its copyright notice "${copyright}"`);
+		if (!flat.includes(copyright))
+			problems.push(`${rel}: docs/sources.md does not quote its copyright notice "${copyright}"`);
 		if (typeof m.attribution !== 'string' || !m.attribution.includes(copyright)) {
 			problems.push(`${rel}/manifest.json: the attribution does not carry its copyright notice "${copyright}"`);
 		}
@@ -584,7 +792,14 @@ export function checkSources(root) {
 	const bundled = new Map(); // manifest id -> dir (plugins/data)
 	const versions = new Map(); // manifest id -> version (plugins/data)
 	const fonts = new Map(); // manifest id -> [dir, manifest] of a font pack (plugins/data)
-	const known = new Set([...LOCAL_ONLY_PACKS, ...FETCHED_PACKS, ...GENERATED_PACKS]);
+	const known = new Set([
+		...LOCAL_ONLY_PACKS,
+		...FETCHED_PACKS,
+		...GENERATED_PACKS,
+		...Object.keys(RUSSIAN_PACKS),
+		...Object.keys(PORTUGUESE_PACKS)
+	]);
+	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 
 	for (const base of ['plugins/data', 'plugins/samples', BUILTIN_THEMES]) {
 		for (const name of packDirs(join(root, base))) {
@@ -608,11 +823,14 @@ export function checkSources(root) {
 				if (base !== 'plugins/samples') bundled.set(id, rel);
 				if (base === 'plugins/data') versions.set(id, m.version);
 				if (base === 'plugins/data' && m.type === 'font') fonts.set(id, [rel, m]);
+				if (base === 'plugins/data') manifests.set(id, [rel, m]);
 			}
 			if (base === BUILTIN_THEMES) {
 				const lic = join(root, rel, 'LICENSE');
 				if (!existsSync(lic) || readFileSync(lic, 'utf8').trim() === '') {
-					problems.push(`${rel}: LICENSE is missing or empty; copy the palette's licence text verbatim from upstream`);
+					problems.push(
+						`${rel}: LICENSE is missing or empty; copy the palette's licence text verbatim from upstream`
+					);
 				}
 			}
 			for (const f of ['license', 'attribution']) {
@@ -622,14 +840,18 @@ export function checkSources(root) {
 			}
 			if (PROJECT_PACKS.includes(id) && base !== 'plugins/samples') {
 				if (typeof m.license !== 'string' || !/^CC-BY-4\.0( \(.*)?$/.test(m.license)) {
-					problems.push(`${rel}/manifest.json: project-written pack must state license "CC-BY-4.0" (SPDX), got ${JSON.stringify(m.license)}`);
+					problems.push(
+						`${rel}/manifest.json: project-written pack must state license "CC-BY-4.0" (SPDX), got ${JSON.stringify(m.license)}`
+					);
 				}
 				if (typeof m.attribution !== 'string' || !m.attribution.includes(PROJECT_CREDIT)) {
 					problems.push(`${rel}/manifest.json: attribution must carry the credit "${PROJECT_CREDIT}"`);
 				}
 				const lic = join(root, rel, 'LICENSE');
 				if (!existsSync(lic) || !readFileSync(lic, 'utf8').includes('Attribution 4.0 International')) {
-					problems.push(`${rel}: LICENSE must be the CC BY 4.0 legal code (verbatim from creativecommons.org)`);
+					problems.push(
+						`${rel}: LICENSE must be the CC BY 4.0 legal code (verbatim from creativecommons.org)`
+					);
 				}
 			}
 			if (m.notice !== undefined) {
@@ -639,7 +861,9 @@ export function checkSources(root) {
 					// Beyond the server: Go's JSON decoding turns invalid UTF-8 into
 					// U+FFFD silently, so a broken encoding is caught here.
 					if (m.notice.includes('\ufffd')) {
-						problems.push(`${rel}/manifest.json: notice holds U+FFFD; the file is probably not valid UTF-8`);
+						problems.push(
+							`${rel}/manifest.json: notice holds U+FFFD; the file is probably not valid UTF-8`
+						);
 					}
 				}
 			}
@@ -664,7 +888,9 @@ export function checkSources(root) {
 	const doc = readFileSync(docFile, 'utf8');
 	for (const [id, rel] of bundled) {
 		if (!doc.includes('`' + id + '`')) {
-			problems.push(`docs/sources.md: bundled pack "${id}" (${rel}) is not mentioned; add it, in backticks, to the tables`);
+			problems.push(
+				`docs/sources.md: bundled pack "${id}" (${rel}) is not mentioned; add it, in backticks, to the tables`
+			);
 		}
 	}
 	problems.push(...embeddedDataProblems(root));
@@ -673,6 +899,7 @@ export function checkSources(root) {
 	problems.push(...fontProblems(root, doc));
 	problems.push(...fontPackProblems(root, doc, fonts));
 	problems.push(...namedWithLicence(root, doc, iconFiles(root), 'vendored icon set'));
+	problems.push(...russianProblems(root, manifests));
 	for (const id of docPackIds(doc)) {
 		if (!known.has(id)) {
 			problems.push(

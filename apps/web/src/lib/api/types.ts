@@ -129,6 +129,8 @@ export interface SearchLevel {
 
 export interface SearchHit extends EntryBase {
 	source: string;
+	/** A gloss hit found only by rude meanings (#789): "slur", "vulg" or "derog"; it ranks after the other gloss hits. Absent otherwise. */
+	mark?: 'slur' | 'vulg' | 'derog';
 	glosses?: SearchGloss[];
 	levels?: SearchLevel[];
 }
@@ -186,6 +188,23 @@ export interface Entry extends EntryBase {
 	 * The server always sends it; an entry answer saved before #274 lacks it.
 	 */
 	pictureTargets?: string[];
+	/**
+	 * The installed grammar lessons that name the entry among their key words (docs/contracts/grammar/README.md
+	 * "Key words"). The server always sends it; an entry answer saved before lacks it.
+	 */
+	grammar?: GrammarLink[];
+}
+
+/** A grammar lesson that names a word among its key words: the point, its pack and lesson ids, title and level id. */
+export interface GrammarLink {
+	/** The point the lesson's runs are recorded under: of the pack its pack translates, when it names one (#766). */
+	point: string;
+	pack: string;
+	lesson: string;
+	title: string;
+	level: string;
+	/** The language the pack explains its lessons in (#766); absent in an answer saved before. */
+	glossLanguage?: string;
 }
 
 /** A dictionary correction applied to an entry answer (#333, docs/contracts/corrections/). */
@@ -430,6 +449,11 @@ export interface LookupResult {
 	pri: number;
 	/** The entry's lowest level in each installed levels scheme, scheme order. */
 	levels: { scheme: string; level: string }[];
+	/**
+	 * An inflected Russian match's stressed spellings from the form index (#719), each with the reason of its forms
+	 * (ру́ки "nominative plural / accusative plural", руки́ "genitive singular"); absent when the index gives none.
+	 */
+	stressed?: { text: string; reason: string }[];
 }
 
 // SegmentMatch is one dictionary match from /api/segment[/at]; start and

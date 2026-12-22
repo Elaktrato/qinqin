@@ -7,11 +7,17 @@
 	// API: <AdminHome />
 	import { getDashboard, type DashboardAnswer } from '#lib/api/dashboard.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatNumber, formatBytes } from '#lib/i18n/format.ts';
-	import { Button, IconTile, PageHead, SectionHeading, Skeleton, Stat, resource } from '#lib/ui/index.ts';
+	import { formatBytes, formatNumber } from '#lib/i18n/format.ts';
+	import { Button, IconTile, PageHead, SectionHeading, Stat, resource } from '#lib/ui/index.ts';
 	import { adminSectionHref, adminTiles, type AdminTotals } from './sections';
 
 	const dashboard = resource<DashboardAnswer>(() => getDashboard(30));
+	const STAT_LABELS = [
+		'admin.home.stat.people',
+		'admin.home.stat.active7',
+		'admin.home.stat.storage',
+		'admin.home.stat.reports'
+	] as const;
 
 	const totals = $derived<AdminTotals | null>(
 		dashboard.value
@@ -19,6 +25,7 @@
 					people: dashboard.value.users.total,
 					waitingSignUps: dashboard.value.queues.waitingSignUps,
 					openReports: dashboard.value.queues.openReports,
+					newProblems: dashboard.value.queues.newProblemReports,
 					healthToCheck: dashboard.value.health.warning + dashboard.value.health.problem,
 					storageBytes: dashboard.value.storage?.totalBytes ?? null
 				}
@@ -50,7 +57,16 @@
 				<Button variant="plain" href={adminSectionHref('dashboard')}>{t('admin.home.allTotals')}</Button>
 			</p>
 		{:else if dashboard.phase === 'loading'}
-			<Skeleton shape="text" count={1} />
+			<!-- The totals' own shape while they load (labels, a blank number, the link), so the tiles below stay where
+			     they are when the numbers come: a one-line placeholder moved them down under the pointer. -->
+			<div class="stats" role="status" aria-busy="true" aria-label={t('admin.dashboard.loading')}>
+				{#each STAT_LABELS as label (label)}
+					<Stat value={'\u00a0'} label={t(label)} />
+				{/each}
+			</div>
+			<p class="more">
+				<Button variant="plain" href={adminSectionHref('dashboard')}>{t('admin.home.allTotals')}</Button>
+			</p>
 		{:else}
 			<p class="muted">{t('admin.home.totalsUnavailable')}</p>
 		{/if}

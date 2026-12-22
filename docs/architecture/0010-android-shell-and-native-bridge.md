@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #35, #36, #37, #148, #283, #456, #459, #468, #594. A merge from one of these issues that changes what this record names updates the record.
+Touched by: #35, #36, #37, #148, #283, #456, #459, #468, #594, #731. A merge from one of these issues that changes what this record names updates the record.
 
 ## Context
 
@@ -41,7 +41,9 @@ UI in native code.
   Retry and Change server. When a service worker can serve the app offline, the navigation does not fail, so the
   web app's own offline start (#35) is untouched. The first page of a launch is retried once after a second, whatever
   the error (`LoadFailure.java`), with the WebView hidden meanwhile: on an offline cold start the worker sometimes
-  misses the first navigation (Chromium then reports net::ERR_EMPTY_RESPONSE), and the second try is served by it.
+  misses the first navigation (Chromium then reports net::ERR_EMPTY_RESPONSE or net::ERR_SOCKET_NOT_CONNECTED: it asked
+  the network, not the worker), and the second try is served by it. The emulator driver judges a cold start on the
+  page that retry brings, not on the hidden error page before it (#771, `e2e/firstPage.mjs`).
   A saved origin that answers with something that is not qinqin
   (an HTTP error for the first page, or on an online start a native `GET /api/version` re-check, `ServerCheck.java`,
   that is not `"app": "qinqin"`) gets the same screen (`error=notQinqin`); a failure to reach it at all never does.
@@ -150,6 +152,24 @@ UI in native code.
   screen, never a path, because `MainActivity.java` is exported. Look up and Add a word open Search with `?start=lookup`
   or `?start=add`; Search focuses its field and asks `QinqinShell.showKeyboard` to raise the keyboard
   (`lib/search/start`). `QinqinShell.widgetState` and `.pinWidget` serve the emulator suite.
+- **The app's own update (#731, plan `docs/superpowers/plans/2026-12-20-731-android-self-update.md`).** A plugin
+  `QinqinUpdate` in a source folder of its own (`apps/android/android/app/src/updater/`: the Java, and a manifest with
+  the permission REQUEST_INSTALL_PACKAGES and the not-exported install receiver) that Gradle adds to every build type only while the
+  updater is on; `-PqinqinUpdater=off` (a store build) leaves the code, the permission and the receiver out, and
+  MainActivity registers the plugin by its class name only when it exists. The page (`lib/native/appUpdate.ts`, door;
+  `lib/pwa/appUpdate.svelte.ts`, the app context's state) asks it to check on start, on coming back to the front and on
+  going online, shows one notice (`lib/banners`) and the About line (`lib/pwa/AppUpdateSection.svelte`); the shell
+  decides the rest (`Updater.java`): only a build signed with the pinned release certificate is active, at most one
+  `GET https://api.github.com/repos/Elaktrato/qinqin/releases/latest` a day with a fixed user agent and nothing else,
+  the answer read with limits (`Json.java`, `Release.java`), downloads only from the project's release-download
+  address and GitHub's release-asset hosts (`Feed.java`, `Fetch.java`: redirects checked by hand, at most three),
+  the size and SHA-256 of the `.sha256` file, the package, version and signing certificates of the APK
+  (`ApkRules.java`, `Signers.java`) before a PackageInstaller session (`Installer.java`), the file deleted once the
+  session has it. Versions compare as the server's release check (`SemVer.java`, its tests read
+  `docs/contracts/version/update-check.json`). The emulator's test build alone takes `-PqinqinUpdateTestFeed` (a fake
+  GitHub of the `update` suite). A server's page may call the plugin: it can ask for a check (still once a day), turn
+  the switch, or start an update, which installs nothing but the release GitHub names, checked, after Android's own
+  prompt.
 - **Browsers keep what they have.** Without the shell, speech is the page's `speechSynthesis`, saving is an anchor
   download, sharing is `navigator.share` or the clipboard, the screen stays on through the Screen Wake Lock API, the
   grading buzz is `navigator.vibrate` on a touch device, and notifications are unsupported.

@@ -4,6 +4,8 @@
 	// reading, the meaning and the words that sound the same. Without any sound the card says so and offers Skip.
 	// The play controls sit in one row (`.listen-controls`, CardListening board): Slower before the answer (#134); after
 	// it, Say it opens the recorder to shadow the word (#136: free practice, nothing kept, nothing counted).
+	import StressedText from '#lib/components/StressedText.svelte';
+	import CardGrammar from './CardGrammar.svelte';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import ReadingText from '#lib/components/ReadingText.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
@@ -12,6 +14,7 @@
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useIpaCards } from '#lib/languages/useIpaCards.ts';
 	import type { Entry } from '#lib/api/types.ts';
 	import type { Homophone } from '#lib/api/homophones.ts';
 	import { creditLine } from '#lib/audio/button.ts';
@@ -87,7 +90,10 @@
 		)
 	);
 	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading, prefs).back);
-	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
+	// Show IPA on cards (#745): a Portuguese word's IPA shows with the answer unless the workspace says never.
+	const ipa = useIpaCards();
+	const answerReadings = $derived(ipa.on(faces.readings, entry.language, 'back'));
+	const hasReadings = $derived(roman.shown(answerReadings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');
 	const shownHomophones = $derived((homophones ?? []).filter((word) => word.id !== entry.id));
 
@@ -172,13 +178,18 @@
 
 {#if revealed}
 	<FaceAnswer pitch={pitchOf}>
-		<p class="fa-word" lang={studyLang(entry.language)}>{faces.written}</p>
+		<p class="fa-word" lang={studyLang(entry.language)}>
+			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
+				language={entry.language}
+				attrs={entry.attrs}
+			/>
+		</p>
 		<AnswerAids {entry} />
 		{#if hasReadings || (audio && sound !== 'none')}
 			<div class="fa-readings">
 				{#if hasReadings}
 					<ReadingTable
-						readings={faces.readings}
+						readings={answerReadings}
 						language={entry.language}
 						label={t('flashcards.card.readings')}
 					/>

@@ -60,6 +60,10 @@ test-results/
 # The remote packs (#421): zips on `data-*` releases, pinned in plugins/data/remote-packs.tsv and unpacked here by
 # `make data`; never committed (scripts/remote-packs.test.mjs keeps this list equal to the pinned one).
 /plugins/data/cedict/
+/plugins/data/de-frequency/
+/plugins/data/de-hr-ai/
+/plugins/data/de-sentences-tatoeba-hr/
+/plugins/data/dewiktionary-hr/
 /plugins/data/glyph-forms/
 /plugins/data/handedict/
 /plugins/data/ja-glosses-openjlpt/

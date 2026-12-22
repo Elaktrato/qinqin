@@ -1,8 +1,11 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
+	import { exampleReadingLang } from '#lib/i18n/lang.ts';
 	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
 	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
 	import { recordLookup } from '#lib/lookups/sink.ts';
+	import { goto } from '$app/navigation';
+	import { pointOf, sourceOf } from './explanation';
 	import { loadDisplayLesson, type DisplayLesson } from './lessonData';
 	import { browserReadingsStorage, loadReadings, saveReadings } from './readings';
 	import { grammarHref } from './route';
@@ -97,6 +100,14 @@
 
 	// The same point in other installed packs (sameAs, OpenJLPT plan Task B).
 	const related = $derived(data?.view.related ?? []);
+	// The lesson's key words (docs/contracts/grammar/README.md "Key words"), each linked to its dictionary entry when
+	// the server found one (an offline copy has no entries: plain words).
+	const keyWords = $derived(
+		(lesson?.words ?? []).map((word) => ({
+			word,
+			entryId: data?.view.wordEntries?.find((w) => w.word === word)?.entryId ?? null
+		}))
+	);
 	// The point's topics (#373): its own tags and those of the points it shares, as the server gives them.
 	const topics = $derived(data?.view.tags ?? lesson?.tags ?? []);
 	const practiceHref = $derived(grammarHref({ view: 'practice', pack, lesson: lessonId }));
@@ -118,7 +129,20 @@
 			cancelled = true;
 		};
 	});
-	const key = $derived(grammarPoint(pack, lessonId));
+	// A lesson opened in another explanation language than the workspace's (a link from the notebook, a class, the
+	// word page) opens in the workspace's (#766): the same lesson of the pack it sees.
+	$effect(() => {
+		if (review === null || data === null) return;
+		const shown = review.lessons.get(
+			pointOf({ packId: pack, translationOf: data.view.pack.translationOf }, lessonId)
+		);
+		if (shown !== undefined && shown.packId !== pack)
+			void goto(grammarHref({ view: 'lesson', pack: shown.packId, lesson: shown.lessonId }), { replace: true });
+	});
+	// Progress and reviews are kept under the point of the pack a translation explains (#766).
+	const key = $derived(
+		grammarPoint(sourceOf({ packId: pack, translationOf: data?.view.pack.translationOf }), lessonId)
+	);
 	const stage = $derived(
 		review === null ? null : grammarStage(review.progress.has(key), review.states.get(key) ?? null)
 	);
@@ -186,7 +210,10 @@
 									</span>{example.text.slice(at + example.focus.length)}{:else}{example.text}{/if}
 							</span>
 						</p>
-						{#if showReadings && roman.text(example.reading, language)}<p class="reading">
+						{#if showReadings && roman.text(example.reading, language)}<p
+								class="reading"
+								lang={exampleReadingLang(example.reading, language)}
+							>
 								{example.reading}
 							</p>{/if}
 						<p class="translation">{example.translation}</p>
@@ -200,6 +227,21 @@
 			<!-- #375: your own journal corrections on this point. -->
 			<WatchOutLine {pack} {lessonId} {language} {textLang} />
 		</div>
+
+		{#if keyWords.length > 0}
+			<section class="key-words" aria-labelledby="grammar-key-words">
+				<SectionHeading id="grammar-key-words" text={t('grammar.lesson.keyWords')} />
+				<p class="key-word-row">
+					{#each keyWords as kw (kw.word)}
+						{#if kw.entryId !== null}
+							<a href={`/entry/${kw.entryId}`} lang={textLang}>{kw.word}</a>
+						{:else}
+							<span lang={textLang}>{kw.word}</span>
+						{/if}
+					{/each}
+				</p>
+			</section>
+		{/if}
 
 		{#if related.length > 0}
 			<section class="related" aria-labelledby="grammar-related">
@@ -307,6 +349,25 @@
 	.translation {
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
+	}
+
+	.key-word-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin: 0;
+		font-size: var(--font-size-m);
+	}
+
+	.key-word-row a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+	}
+
+	.key-word-row a:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.related ul {

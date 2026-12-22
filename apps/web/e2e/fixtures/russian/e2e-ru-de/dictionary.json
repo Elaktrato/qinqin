@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {"written": "ещё", "kind": "word", "readings": [{"type": "stress", "value": "ещё"}], "glosses": ["noch"]},
+    {"written": "молоко", "kind": "word", "readings": [{"type": "stress", "value": "молоко́"}], "glosses": ["Milch"]},
+    {"written": "книга", "kind": "word", "readings": [{"type": "stress", "value": "кни́га"}], "glosses": ["Buch"]},
+    {"written": "дом", "kind": "word", "readings": [{"type": "stress", "value": "дом"}], "glosses": ["Haus"]},
+    {"written": "кончать", "key": "конча́ть|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "конча́ть"}], "glosses": ["beenden, aufhören"]},
+    {"written": "кончать", "key": "конча́ть|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "конча́ть"}], "glosses": ["(vulgär) kommen (einen Orgasmus haben)"]},
+    {"written": "приходить", "key": "приходи́ть|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "приходи́ть"}], "glosses": ["kommen, ankommen"]}
+  ]
+}

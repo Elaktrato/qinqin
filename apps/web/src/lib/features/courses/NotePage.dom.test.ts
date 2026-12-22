@@ -30,16 +30,38 @@ const step = (skipped?: number): Extract<Step, { kind: 'page' }> => ({
 const simplified: Convert = (text) => text;
 const traditional: Convert = Object.assign((text: string) => text, { variant: 'traditional' as const });
 
-function show(s: Extract<Step, { kind: 'page' }>, convert: Convert, romanisation: Record<string, string>) {
+function show(
+	s: Extract<Step, { kind: 'page' }>,
+	convert: Convert,
+	romanisation: Record<string, string>,
+	language = 'zh'
+) {
 	const ctx = testContext();
-	const ws = { id: 1, language: 'zh', name: '', settings: { romanisation }, updatedAt: '' } as never;
+	const ws = { id: 1, language, name: '', settings: { romanisation }, updatedAt: '' } as never;
 	ctx.session.workspaces.set({ list: [ws], current: ws });
-	render(NotePage, { props: { step: s, language: 'zh', deviceVoice: false, convert }, context: ctx.context });
+	render(NotePage, { props: { step: s, language, deviceVoice: false, convert }, context: ctx.context });
 }
 
 afterEach(cleanup);
 
 describe('a note page', () => {
+	it("draws a Russian example's stress over the word, with no reading line (#725)", () => {
+		const ru: CoursePage = {
+			body: { en: 'Unstressed о sounds like а.' },
+			examples: [
+				{ text: 'молоко', reading: 'молоко\u0301', taiwan: '', bopomofo: '', translation: { en: 'milk' } }
+			],
+			asWritten: false
+		};
+		show({ kind: 'page', title: { en: 'Weak о' }, page: ru, n: 1, of: 1 }, simplified, {}, 'ru');
+		const word = document.querySelector('.examples .text')!;
+		expect(word.textContent).toBe('молоко');
+		expect(word.getAttribute('lang')).toBe('ru');
+		expect(word.querySelector('.stress-mark')?.textContent).toBe('о');
+		expect(screen.queryByText('молоко\u0301')).toBeNull();
+		expect(document.querySelector('.examples .reading')).toBeNull();
+	});
+
 	it("shows a line's Taiwan reading to a learner of traditional characters (#567)", () => {
 		show(step(), traditional, { pinyin: 'always', bopomofo: 'always' });
 		expect(screen.getByText('xīngqíyī')).toBeTruthy();

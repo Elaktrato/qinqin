@@ -101,6 +101,42 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.hear-tones",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.hear-pitch",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.articles",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.genders",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.aspect-pairs",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.case-endings",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [

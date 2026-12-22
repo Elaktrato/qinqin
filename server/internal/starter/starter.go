@@ -61,10 +61,16 @@ type Picture struct {
 type Word struct {
 	// Form is the written form as a list gives it (a kana row is a kana form).
 	Form string `json:"form"`
-	// Reading tells homographs apart (月 つき, not げつ); kana or pinyin, optional.
+	// Reading tells homographs apart (月 つき, not げつ); kana, pinyin or the stressed form (ко́шка), optional.
 	Reading string `json:"reading,omitempty"`
+	// Key names the dictionary entry the word means by the key its dictionary gave it (a ru-words key,
+	// "ко́шка|noun", #724), optional: it is resolved first, so the noun and the verb стать stay apart.
+	Key string `json:"key,omitempty"`
 	// Gloss is a short English note for the people who review the set; it is not shown or stored.
-	Gloss   string  `json:"gloss"`
+	Gloss string `json:"gloss"`
+	// GlossDe is the same note in German (#724), for the review of a set learners also study with German
+	// meanings; optional, not shown or stored.
+	GlossDe string  `json:"glossDe,omitempty"`
 	Picture Picture `json:"picture"`
 }
 
@@ -110,15 +116,18 @@ func Parse(raw []byte) (Set, error) {
 	if len(s.Words) == 0 || len(s.Words) > MaxWords {
 		return Set{}, fmt.Errorf("starter set %s: %d words, want 1-%d", s.ID, len(s.Words), MaxWords)
 	}
-	seen := map[string]bool{}
+	seen, keys := map[string]bool{}, map[string]bool{}
 	for i, w := range s.Words {
-		if w.Form == "" || len(w.Form) > maxFormBytes || len(w.Reading) > maxFormBytes {
-			return Set{}, fmt.Errorf("starter set %s: word %d: form and reading must be at most %d bytes, form not empty", s.ID, i+1, maxFormBytes)
+		if w.Form == "" || len(w.Form) > maxFormBytes || len(w.Reading) > maxFormBytes || len(w.Key) > maxFormBytes {
+			return Set{}, fmt.Errorf("starter set %s: word %d: form, reading and key must be at most %d bytes, form not empty", s.ID, i+1, maxFormBytes)
 		}
-		if k := w.Form + "\x00" + w.Reading; seen[k] {
+		if len(w.Gloss) > maxFormBytes || len(w.GlossDe) > maxFormBytes {
+			return Set{}, fmt.Errorf("starter set %s: word %d (%s): a gloss must be at most %d bytes", s.ID, i+1, w.Form, maxFormBytes)
+		}
+		if k := w.Form + "\x00" + w.Reading; seen[k] || (w.Key != "" && keys[w.Key]) {
 			return Set{}, fmt.Errorf("starter set %s: word %d (%s) is listed twice", s.ID, i+1, w.Form)
 		} else {
-			seen[k] = true
+			seen[k], keys[w.Key] = true, w.Key != ""
 		}
 		if !packIDPattern.MatchString(w.Picture.Pack) || !conceptPattern.MatchString(w.Picture.Concept) {
 			return Set{}, fmt.Errorf("starter set %s: word %d (%s): a picture needs a pack id and a concept", s.ID, i+1, w.Form)
@@ -171,6 +180,13 @@ type Resolver interface {
 	BestCharacterID(ctx context.Context, language, form string) (int64, error)
 }
 
+// KeyedResolver is a Resolver that also finds the word entry a dictionary gave a key (ru-words, #724); Resolve
+// uses it for a word that names its key. Lexicon is one.
+type KeyedResolver interface {
+	Resolver
+	KeyedWordID(ctx context.Context, language, key string) (int64, error)
+}
+
 // Lexicon is the Resolver of a lexicon store: the starter-deck word rule (freq.StarterResolver: a kana row
 // takes the kana-only word first), then the character entry of a single-character form.
 type Lexicon struct{ Store lexicon.Store }
@@ -178,6 +194,15 @@ type Lexicon struct{ Store lexicon.Store }
 // BestWordReadingID implements Resolver.
 func (l Lexicon) BestWordReadingID(ctx context.Context, language, form, reading string) (int64, error) {
 	return freq.StarterResolver{Lexicon: l.Store}.BestWordReadingID(ctx, language, form, reading)
+}
+
+// KeyedWordID implements KeyedResolver: the live word entry with that dictionary key (lexicon.Store.KeyedWord).
+func (l Lexicon) KeyedWordID(ctx context.Context, language, key string) (int64, error) {
+	e, err := l.Store.KeyedWord(ctx, language, key)
+	if err != nil {
+		return 0, err
+	}
+	return e.ID, nil
 }
 
 // BestCharacterID implements Resolver.
@@ -197,15 +222,23 @@ type Resolved struct {
 	Character bool
 }
 
-// Resolve resolves a set's words in order. A word no dictionary has is left out
-// (the learner may have none of that dictionary installed); an entry that an
-// earlier word already took is left out too, so a deck never holds one entry twice.
+// Resolve resolves a set's words in order. A word that names a key takes the
+// entry with that key when r is a KeyedResolver; without one, or when no
+// dictionary has it, the form and reading decide. A word no dictionary has is left out (the learner may have
+// none of that dictionary installed); an entry that an earlier word already
+// took is left out too, so a deck never holds one entry twice.
 func Resolve(ctx context.Context, r Resolver, s Set) ([]Resolved, error) {
 	taken := map[int64]bool{}
 	out := make([]Resolved, 0, len(s.Words))
 	for _, w := range s.Words {
 		character := false
-		id, err := r.BestWordReadingID(ctx, s.Language, w.Form, w.Reading)
+		id, err := int64(0), lexicon.ErrNotFound
+		if kr, ok := r.(KeyedResolver); ok && w.Key != "" {
+			id, err = kr.KeyedWordID(ctx, s.Language, w.Key)
+		}
+		if errors.Is(err, lexicon.ErrNotFound) {
+			id, err = r.BestWordReadingID(ctx, s.Language, w.Form, w.Reading)
+		}
 		if errors.Is(err, lexicon.ErrNotFound) && utf8.RuneCountInString(w.Form) == 1 {
 			id, err = r.BestCharacterID(ctx, s.Language, w.Form)
 			character = err == nil

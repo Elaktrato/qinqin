@@ -24,8 +24,9 @@ Own kinds (cards only the learner makes, never planned as a companion): `read` (
 | dictation | `c-dictation-<entryId>` | `dictation:<entryId>` | `companion:dictation:<entryId>` |
 | speaking | `c-speaking-<entryId>` | `speaking:<entryId>` | `companion:speaking:<entryId>` |
 
-One cloze card per entry; its id never names a sentence (the sentence is chosen per showing). A read card is one
-sentence: its row must carry `sentenceId` (`study/rows.json`), and a second read card of the word takes
+One cloze card per entry; its id never names a sentence (the sentence is chosen per showing). A word salad card
+stores the sentence of its first grade (`sentenceId`), but the word's first sentence card rotates (Word salad, below).
+A read card is one sentence: its row must carry `sentenceId` (`study/rows.json`), and a second read card of the word takes
 `c-read-<entryId>-<sentenceId>` (as sentence cards do).
 Fixture: `card-ids.json` (`kind`, `entryId`, `sentenceId?`, `id`, `cardKey`, `virtualId?`).
 
@@ -96,6 +97,71 @@ Case: `{name, cardId, entry: {id, written, forms?: [{text}]}, sentences: [{id, h
 matchesBySentence: {"<id>": [{start, end, entries: [{id}]}]}, reviews: n, eligibleIds, shownId (null),
 spans: [[s, e]], before, after, answer}`; `before`/`after` are arrays of strings and extra gaps `{"gap": true, "answer": "<that span's own text>"}`
 (shown after the answer, so 食べて … 食べた keep their own forms).
+
+## Typed answers in German
+
+A keyboard without ä, ö, ü and ß (a Croatian one) writes them ae, oe, ue and ss, as German itself does where the
+letters are missing. In a German workspace (`de`, any region) the typed answer of a reverse card, a cloze card in type
+mode, a dictation card (`dictation.json`) and a sentence dictation (`dictation/check.json`) matches its answers with
+that spelling too (`apps/web/src/lib/languages/typedSpelling.ts`): `Strasse` is right for Straße, `schoen` for schön.
+A letter left out is still wrong (`uber` is not über). In a sentence dictation each word is typed one way or the other, not mixed (`fußgaenger` is not heard). A **reverse card** of a German noun also accepts the noun with
+its article (`das Haus`), read from the entry's `article` reading (`das Haus, die Häuser`; `der/die See, …` gives
+both), and only with the right one: `der Haus` is wrong, so the gender can be practised by typing it. Other languages
+are unchanged.
+
+## Typed answers in Russian (`typed-answers.json`)
+
+The profile's `folding` (`languages/profiles.json`, #709) decides how a typed answer matches besides case; German's
+`umlauts` is the section above. In a Russian workspace (`stress`, `yo`) the typed answer of a reverse card, a cloze card in
+type mode, a dictation card and a sentence dictation needs no stress marks and is not judged by them (`молоко` is right
+for молоко́, and so is `моло́ко`), and е is right for ё and ё for е (`еще` for ещё, `елка` for ёлка), as Russians write.
+A Latin transliteration is never an answer (`moloko` is not молоко). What the card shows afterwards is the answer as
+written: ещё stays ещё (plan ruling 8.10). Fixture: `typed-answers.json` (`answerKey` and the reverse card's grade,
+and the dictation card's verdict and shown answer).
+
+## Typed answers in Portuguese (`typed-answers.json`)
+
+In a European Portuguese workspace (`folding`: `diacritics`, `ao1990`; #735, Portuguese plan ruling 8.6, owner answer
+1; `languages/diacritics.json`) the typed answer of a reverse card, a cloze card in type mode and a dictation card is
+right with a correction when it differs from the answer only in its accents, tilde or cedilla (`cafe` for café, `acao`
+for ação, Brazilian `econômico` for económico, `bebê` for bebé): the card shows the answer as written, and a dictation
+card marks the letters that differ. A spelling from before the 1990 agreement is right with a correction too (`acção`
+for ação, `óptimo` for ótimo, `recepção` for receção). Either is wrong when it makes another word: when the typed form
+is one of `others` (`avô` for avó, `e` for é, `a` for à, `tem` for têm, `facto` for fato), or when it has no marks at
+all and the answer has a partner in `others` that differs from it only in its marks (`avo` for avó says neither).
+Portugal writes the past tense's -ámos (AO1990 leaves it optional): `falamos` for falámos is right with a correction,
+`falámos` for the present falamos is wrong. Case is ignored (`Janeiro` for janeiro). A Brazilian word is a different
+word (`ônibus` for autocarro, `trem` for comboio, `registro` for registo: wrong).
+
+`others` is what the card gathers when it opens (`slips.ts`): the curated minimal pairs of the answer
+(`apps/web/src/lib/languages/minimalPairs.ts`: mostly inflected forms such as está, têm, pôde that headwords do not
+show), the installed dictionary's headwords that differ from the answer only in their marks, and the headwords spelled
+like one of its older spellings (`GET /api/search`, or the kept dictionaries); never the card's own entry, nor an entry
+whose `variety` attr is `BR` or `pre1990` (a spelling of the same word). A search that fails leaves its part out: the
+slip is then accepted with its correction shown. `slip` names the correction (`marks` or `older`); its label on the
+card comes with the Portuguese cards (plan P8). The rules were reviewed by agents acting as native European Portuguese
+teachers (`languages/REVIEW.md`).
+
+## Word salad (`word-salad.json`)
+
+The sentence a word salad card (kind `sentence`) shows is chosen per showing, nothing stored:
+
+1. Candidates = the first 8 sentences of the entry in server order (the viewer's own first, newest first, then pack
+   sentences, `dictionary/`) whose text is not blank: the cloze card's candidates.
+2. Shown = `candidates[n mod len]`, n = the card's number of recorded reviews (0 for a planned card). A sentence the
+   learner adds joins the candidates at the front (so the turn after it may repeat or skip one sentence: the rule
+   stores nothing); a removed or retired one never breaks the card.
+3. An in-session re-show of an Again card keeps the sentence of its first showing while it is still a candidate.
+4. Only the word's **first** sentence card rotates (oldest `createdAt`, then lowest id). A later sentence card of the
+   word, made for one saved sentence before contract 215 (the reader's "Save this sentence" made one per sentence,
+   #279), keeps its own `sentenceId` while that sentence is a candidate, else it rotates as above.
+
+A planned (companion) word salad card is created on its first grade with the shown sentence as `sentenceId`. Saving a
+sentence (the reader, the entry page) makes no sentence card since contract 215 (`reader/saved-sentences.json`), and
+removing one keeps the rotating card (`reader/README.md`, "Removal"); its `sentenceId` only records its first showing.
+
+Case: `{name, sentences: [{id, hanzi}], reviews: n, fixedId?, shownId}` (`fixedId`: the re-show's or the pinned
+card's sentence; `shownId` null: not eligible).
 
 ## Deck sessions (`deck-session.json`)
 
@@ -178,8 +244,12 @@ shows. The rules are the show-time rules above (`eligible`), moved to planning. 
 | `dictation` | a `word` entry with at least one gloss (#229: the front shows the meaning to tell homophones apart); the sound is decided when shown | server |
 | `speaking` | a `word` entry with at least one gloss (#136: the answer shows the meaning); the model sound and the microphone are decided when shown | server |
 
-The sentences are those the viewer may see (pack sentences, then the viewer's own); the written form and readings
+The sentences are those the viewer may see (the viewer's own, then pack sentences); the written form and readings
 are the viewer's (their entry patch applied). Another user's sentences never count.
+
+**Grammar key words.** An entry whose headword or one of whose forms is a key word of a grammar point the viewer has
+learned in any workspace (a `lesson` run with `total > 0` and `100 · score ≥ 80 · total`, `grammar/README.md`
+"Key words") answers neither `sentence` nor `cloze`: the point's review drills it. Cards of the word that exist stay.
 
 **Route.** `POST /api/study/eligibility {"ids": [<entry id>, ...]}` (1 to 500 positive ids; duplicates once) →
 `200 {"entries": {"<id>": ["sentence", "writing", "tone", "reverse", "cloze", "listening", "dictation", "speaking"]}}`, each list in kind order, every asked id

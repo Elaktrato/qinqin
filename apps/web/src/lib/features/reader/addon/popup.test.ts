@@ -139,7 +139,12 @@ function fakeBrowser(stored: { settings?: unknown; enabled?: unknown } = {}) {
 		registerFrame: async () => false,
 		claimFrame: async () => false,
 		pageSettings: async () => undefined,
-		onPageSettingsChange: () => () => undefined
+		onPageSettingsChange: () => () => undefined,
+		loadUpdate: async () => ({ check: undefined, status: undefined, dismissed: undefined }),
+		saveUpdateCheck: async () => undefined,
+		saveUpdateDismissed: async () => undefined,
+		onUpdateChange: () => () => undefined,
+		manifest: () => ({ version: '0.14.0' })
 	} satisfies AddonBrowser;
 	return { browser, state };
 }
@@ -241,6 +246,8 @@ describe('PopupModel', () => {
 		expect(model.server).toBe('https://q.example');
 		expect(await model.openServer()).toBe(true);
 		expect(browser.openTab).toHaveBeenLastCalledWith('https://q.example/');
+		expect(await model.openReport()).toBe(true);
+		expect(browser.openTab).toHaveBeenLastCalledWith('https://q.example/settings?tab=report');
 		const bare = fakeBrowser({});
 		const none = new PopupModel({
 			browser: bare.browser,
@@ -248,6 +255,7 @@ describe('PopupModel', () => {
 		});
 		await none.load();
 		expect(await none.openServer()).toBe(false);
+		expect(await none.openReport()).toBe(false);
 		expect(bare.browser.openTab).not.toHaveBeenCalled();
 	});
 

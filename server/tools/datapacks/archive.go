@@ -38,8 +38,34 @@ const (
 
 // manifestInfo is what the tool reads from a pack's manifest.json.
 type manifestInfo struct {
-	ID      string `json:"id"`
-	Version string `json:"version"`
+	ID            string   `json:"id"`
+	Version       string   `json:"version"`
+	Language      string   `json:"language"`
+	Languages     []string `json:"languages"`
+	GlossLanguage string   `json:"glossLanguage"`
+	Type          string   `json:"type"`
+}
+
+// pinLanguage is the list's language column for m: its language, or its
+// languages comma-separated, or "-" for a pack of no language.
+func (m manifestInfo) pinLanguage() string {
+	switch {
+	case m.Language != "":
+		return m.Language
+	case len(m.Languages) > 0:
+		return strings.Join(m.Languages, ",")
+	}
+	return "-"
+}
+
+// pinGloss is the list's meaning-language column for m: "-" for English,
+// and for a grammar pack, whose explanation language does not narrow which
+// packs a server installs (#766, pack.Manifest.ChoiceGloss).
+func (m manifestInfo) pinGloss() string {
+	if m.GlossLanguage == "" || m.GlossLanguage == "en" || m.Type == "grammar" {
+		return "-"
+	}
+	return m.GlossLanguage
 }
 
 func readManifest(dir string) (manifestInfo, error) {

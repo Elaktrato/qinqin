@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"qinqin/internal/dict"
+	"qinqin/internal/grammar"
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
@@ -40,6 +41,11 @@ type entryResponse struct {
 	// Corrections (#333) are the dictionary corrections applied to this
 	// answer (docs/contracts/corrections/): the page labels them.
 	Corrections []appliedCorrection `json:"corrections,omitempty"`
+	// Grammar lists the installed grammar lessons that name the entry among
+	// their key words (its headword or one of its forms, when the word names
+	// this entry: grammar.LessonsNaming,
+	// docs/contracts/grammar/README.md "Key words"); never nil.
+	Grammar []grammar.WordLesson `json:"grammar"`
 }
 
 // formView is one written form of an entry: its text, its source flags
@@ -86,11 +92,15 @@ type searchGloss struct {
 }
 
 // searchHit is one element of GET /api/search: the entry's base fields,
-// why it matched ("written", "gloss", or a reading type), the first gloss
-// of each dictionary and the lowest level per scheme.
+// why it matched ("written", "gloss", or a reading type), the rude mark of a
+// meaning match, the first gloss of each dictionary and the lowest level per
+// scheme.
 type searchHit struct {
 	model.EntryBase
-	Source  string        `json:"source"`
+	Source string `json:"source"`
+	// Mark is "slur", "vulg" or "derog" on a gloss hit found only by rude meanings
+	// (#789: it ranks after the other gloss hits); absent otherwise.
+	Mark    string        `json:"mark,omitempty"`
 	Glosses []searchGloss `json:"glosses"`
 	Levels  []lookupLevel `json:"levels"`
 }
@@ -210,6 +220,13 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 		return nil, err
 	}
 	if resp.Characters, err = entryCharacters(ctx, sqlDB, e, glossLanguage); err != nil {
+		return nil, err
+	}
+	forms := []string{e.Headword()}
+	for _, f := range e.Forms {
+		forms = append(forms, f.Text)
+	}
+	if resp.Grammar, err = grammar.LessonsNaming(ctx, sqlDB, e.Language, e.ID, forms); err != nil {
 		return nil, err
 	}
 	return resp, nil

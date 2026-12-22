@@ -1,0 +1,116 @@
+{
+ "version": 1,
+ "rule": "milestones/community",
+ "note": "The Community families (README \"Community\"): GET /api/milestones/community answers {days}, per family the person's learner days (YYYY-MM-DD) of its units oldest first, at most cap (the family's highest tier). The n-th day reaches tier n; the value is the number of days. Go: socialmilestones (caps, the answer's families), api/contract_community_milestones_test.go; web: lib/milestones/community.test.ts.",
+ "families": [
+  {
+   "family": "friends-made",
+   "cap": 25,
+   "counts": "each friend, at the friendship's start (the person's own row of the pair)"
+  },
+  {
+   "family": "claps-received",
+   "cap": 500,
+   "counts": "each clap by someone else on the person's activity feed items (shared milestones and decks)"
+  },
+  {
+   "family": "deck-importers",
+   "cap": 100,
+   "counts": "each other person, at their first import of any deck the person shared"
+  },
+  {
+   "family": "challenges-joined",
+   "cap": 25,
+   "counts": "each group challenge the person is in, at joining"
+  },
+  {
+   "family": "challenges-completed",
+   "cap": 50,
+   "counts": "each challenge that ended before the person's today with their target met, on its end date"
+  }
+ ],
+ "answer": {
+  "days": {
+   "friends-made": [
+    "2026-12-01"
+   ],
+   "claps-received": [],
+   "deck-importers": [],
+   "challenges-joined": [],
+   "challenges-completed": []
+  }
+ },
+ "cases": [
+  {
+   "name": "first tiers, a value between tiers, empty families",
+   "reached": [
+    [
+     "friends-made:1",
+     "2026-12-01"
+    ],
+    [
+     "friends-made:3",
+     "2026-12-04"
+    ],
+    [
+     "claps-received:1",
+     "2026-12-05"
+    ],
+    [
+     "challenges-joined:1",
+     "2026-12-01"
+    ],
+    [
+     "challenges-completed:1",
+     "2026-12-07"
+    ]
+   ],
+   "totals": {
+    "friends-made": 3,
+    "claps-received": 1,
+    "deck-importers": 0,
+    "challenges-joined": 1,
+    "challenges-completed": 1
+   },
+   "days": {
+    "friends-made": [
+     "2026-12-03",
+     "2026-12-01",
+     "2026-12-04"
+    ],
+    "claps-received": [
+     "2026-12-05"
+    ],
+    "deck-importers": [],
+    "challenges-joined": [
+     "2026-12-01"
+    ],
+    "challenges-completed": [
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "name": "a family the answer leaves out counts zero; an unreadable day is skipped",
+   "reached": [
+    [
+     "deck-importers:1",
+     "2026-12-09"
+    ]
+   ],
+   "totals": {
+    "friends-made": 0,
+    "claps-received": 0,
+    "deck-importers": 1,
+    "challenges-joined": 0,
+    "challenges-completed": 0
+   },
+   "days": {
+    "deck-importers": [
+     "not a day",
+     "2026-12-09"
+    ]
+   }
+  }
+ ]
+}

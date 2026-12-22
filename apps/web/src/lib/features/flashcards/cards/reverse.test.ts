@@ -161,3 +161,44 @@ describe('typed answers with symbols', () => {
 		expect(suggestReverseGrade({ typed: '$5', accepted: acceptedReverseAnswers(entry({ written: '5' })) })).toBe(1);
 	});
 });
+
+describe('typed answers in German', () => {
+	const haus = entry({
+		language: 'de',
+		written: 'Haus',
+		readings: [{ type: 'article', value: 'das Haus, die Häuser', plain: 'das haus, die häuser', ord: 0 }]
+	});
+	const grade = (e: Entry, typed: string) =>
+		suggestReverseGrade({ typed, accepted: acceptedReverseAnswers(e), language: e.language });
+
+	it('accepts the noun alone and with its right article only', () => {
+		expect(grade(haus, 'Haus')).toBe(3);
+		expect(grade(haus, 'haus')).toBe(3);
+		expect(grade(haus, 'das Haus')).toBe(3);
+		expect(grade(haus, 'der Haus')).toBe(1);
+		expect(grade(haus, 'die Haus')).toBe(1);
+	});
+
+	it('accepts both articles of a noun with two genders', () => {
+		const see = entry({
+			language: 'de',
+			written: 'See',
+			readings: [{ type: 'article', value: 'der/die See, die Seen', plain: '', ord: 0 }]
+		});
+		expect([grade(see, 'der See'), grade(see, 'die See'), grade(see, 'das See')]).toEqual([3, 3, 1]);
+	});
+
+	it('takes ae oe ue ss for ä ö ü ß', () => {
+		const strasse = entry({ language: 'de', written: 'Straße' });
+		expect(grade(strasse, 'Strasse')).toBe(3);
+		expect(grade(strasse, 'Straße')).toBe(3);
+		expect(grade(entry({ language: 'de', written: 'schön' }), 'schoen')).toBe(3);
+		expect(grade(entry({ language: 'de', written: 'über' }), 'uber')).toBe(1);
+	});
+
+	it('keeps other languages as typed', () => {
+		const e = entry({ language: 'es', written: 'bär' });
+		expect(grade(e, 'baer')).toBe(1);
+		expect(grade(entry({ language: 'es', written: 'casa' }), 'la casa')).toBe(1);
+	});
+});

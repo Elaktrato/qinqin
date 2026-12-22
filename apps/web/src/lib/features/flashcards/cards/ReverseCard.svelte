@@ -1,9 +1,12 @@
 <script lang="ts">
+	import StressedText from '#lib/components/StressedText.svelte';
+	import CardGrammar from './CardGrammar.svelte';
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useIpaCards } from '#lib/languages/useIpaCards.ts';
 	import { onMount } from 'svelte';
 	import type { Entry } from '#lib/api/types.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
@@ -13,10 +16,15 @@
 	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
 	import CardGlosses from './CardGlosses.svelte';
-	import { acceptedReverseAnswers, buildReverseFront, suggestReverseGrade } from './reverse';
+	import { acceptedReverseAnswers, buildReverseFront, reverseSlip, suggestReverseGrade } from './reverse';
+	import SlipNote from './SlipNote.svelte';
+	import { cardSlipForms, cardSlipSearch, slipOthers } from './slips';
 	import type { ReviewMeta } from '#lib/studycore/types.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import AnswerKeyboard from '#lib/components/AnswerKeyboard.svelte';
+	import { useScreenKeyboard } from '#lib/languages/useScreenKeyboard.svelte.ts';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -56,21 +64,37 @@
 	const front = $derived(buildReverseFront(entry, item.card?.reading, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading, prefs).back);
 	const accepted = $derived(acceptedReverseAnswers(entry));
+	// Show IPA on cards (#745): a Portuguese word's IPA shows with the answer unless the workspace says never.
+	const ipa = useIpaCards();
+	const answerReadings = $derived(ipa.on(faces.readings, entry.language, 'back'));
 	const credit = $derived(audio ? creditLine(audio.clips) : '');
 
 	let typed = $state('');
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
+	// The on-screen keyboard (#712): offered where the language has one, shown while the workspace keeps it on.
+	const keyboard = useScreenKeyboard(() => language);
 
-	const typedGrade = $derived(suggestReverseGrade({ typed, accepted }));
+	// Portuguese (#735): the dictionary's words a slip of the marks or an older spelling would hit (slips.ts).
+	let others = $state<ReadonlySet<string>>(new Set());
+	const slipSearch = cardSlipSearch();
+	const slipForms = cardSlipForms();
+	const typedGrade = $derived(suggestReverseGrade({ typed, accepted, language: entry.language, others }));
 	const verdict = $derived(typedGrade === null ? null : typedGrade === 1 ? 'wrong' : 'right');
+	// A slip graded right says what was corrected (#745).
+	const slip = $derived(reverseSlip({ typed, accepted, language: entry.language, others }));
 
-	onMount(() => field?.focus());
+	onMount(() => {
+		field?.focus();
+		void slipOthers(entry.language, entry.written, entry.id, slipSearch, slipForms).then(
+			(found) => (others = found)
+		);
+	});
 
 	/** Finishes the card with what was typed; the runner's Space/Enter calls it too. */
 	export function finish(): void {
 		if (revealed) return;
 		// A hint asked for with the Hint control is added by the session (lib/features/flashcards/face/hints.ts).
-		const suggested = suggestReverseGrade({ typed, accepted });
+		const suggested = suggestReverseGrade({ typed, accepted, language: entry.language, others });
 		const meta: ReviewMeta = {};
 		if (suggested === 1) meta.mistakes = 1;
 		onDone({ suggested, meta });
@@ -113,6 +137,15 @@
 	</section>
 </FacePrompt>
 
+{#snippet keyboardToggle()}
+	<IconButton
+		label={t('common.keyboard.show')}
+		icon="keyboard"
+		pressed={keyboard.on}
+		onclick={() => keyboard.toggle(field)}
+	/>
+{/snippet}
+
 <FaceWork>
 	<div class="entry" class:right={revealed && verdict === 'right'}>
 		<Field
@@ -127,8 +160,13 @@
 			bind:value={typed}
 			disabled={revealed}
 			onkeydown={onFieldKeydown}
+			inputmode={keyboard.inputMode}
+			end={keyboard.offered && !revealed ? keyboardToggle : undefined}
 		/>
 	</div>
+	{#if keyboard.on && !revealed}
+		<AnswerKeyboard {keyboard} target={field} />
+	{/if}
 	{#if !revealed}
 		<HintShown {entry} />
 		<HintControl />
@@ -140,16 +178,25 @@
 		{#if verdict !== null}
 			<p class="feedback" class:bad={verdict === 'wrong'} role="status" aria-live="polite">
 				<Icon name={verdict === 'right' ? 'check' : 'close'} size="s" />
-				<span>{verdict === 'right' ? t('flashcards.card.correct') : t('flashcards.card.notQuite')}</span>
+				<span>
+					{verdict === 'right' ? t('flashcards.card.correct') : t('flashcards.card.notQuite')}<SlipNote
+						{slip}
+					/>
+				</span>
 			</p>
 		{/if}
-		<p class="fa-word" lang={studyLang(language)}>{faces.written}</p>
+		<p class="fa-word" lang={studyLang(language)}>
+			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
+				language={entry.language}
+				attrs={entry.attrs}
+			/>
+		</p>
 		<AnswerAids {entry} />
-		{#if roman.shown(faces.readings).length > 0 || audio}
+		{#if roman.shown(answerReadings).length > 0 || audio}
 			<div class="fa-readings">
-				{#if roman.shown(faces.readings).length > 0}
+				{#if roman.shown(answerReadings).length > 0}
 					<ReadingTable
-						readings={faces.readings}
+						readings={answerReadings}
 						language={entry.language}
 						label={t('flashcards.card.readings')}
 					/>

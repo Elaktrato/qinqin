@@ -27,6 +27,10 @@ Fixtures:
   `server/internal/api/contract_dictionary_test.go` (`TestContractSegment`, a live server); web:
   `lib/api/segment.contract.test.ts` (`segmentBatch`, `segmentWithReadings`, `segmentAt`).
 
+- `stress.json` — Russian stress in running text (#719; "Stress" below): a dictionary and a form index of language
+  `ru`, texts with their tokens' `reading` (type `stress`) or none, and the `marks` the Reader draws. Go:
+  `server/internal/segment/stress_contract_test.go`; web: `lib/features/reader/stressMarks.contract.test.ts`.
+
 Real data: `server/internal/segment/real_test.go` reads ordinary sentences on the shipped JMdict, `real_zh_test.go`
 on the shipped CC-CEDICT with the shipped HSK word list (`realdict`).
 
@@ -152,3 +156,23 @@ long text's probes do not stay alive for the whole request.
 Read `function` and `reading` from `/api/segment` and apply the three client rules above. A client that segments
 offline implements this lattice over its lookups with the bundled `ja.json` and `zh.json` (and, for Chinese, the
 installed word level lists).
+
+## Stress (`stress.json`, #719)
+
+In a language whose reading is stress (`languages/profiles.json` `readings: ["stress"]`: Russian), a match's
+`reading` is **its own surface with its stress marks**, never its lemma's: кни́гами for книгами (lemma книга),
+Ста́ли for Стали. Every entry of the match (every lookup result of its length) is asked for stressed spellings of the
+surface: an inflected form (a form index probe) gives the stressed forms of its index rows that spell the surface,
+the fifth column (`lemma/README.md`, "Form index packs"); the word itself (an exact match, or one through case or ё)
+gives its stress readings that spell the surface; rows without a stressed form give nothing. Each is written into
+the surface as written (`languages/stress.json`, apply: its case kept; ё and е differ, so еще takes nothing from ещё).
+
+- Exactly one distinct spelling, with a mark: that is the reading.
+- None, several (ру́ки and руки́ of рука; за́мок and замо́к), or one without a mark (a word of one vowel, a word with
+  ё): no reading. A wrong mark would teach a wrong word (plan ruling 8.5); the lookup lists every lemma and every
+  stressed form (`stressed`).
+
+The web Reader draws a mark over each marked vowel of a match whose reading is `stress` (code points `start` +
+the vowel's index in the surface), as generated content (`app.css` `.stress-mark`): the text, its offsets, a
+selection and a copy are as written. The readings setting applies (`never`, `always`, `smart`: a known word's marks
+are concealed, shown with Show all readings); a mark is drawn only clear of a highlight.

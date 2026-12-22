@@ -15,7 +15,9 @@
 // Back, a reader lookup, the bottom bar and the back button, and the offline dictionary path of #455 (core.mjs);
 // `pages` = every route in Day and Night with layout invariants and screenshots (pages.mjs); `ime` = composition in
 // search, a typing card, the journal (ime.mjs); `touch` = the writing pad and the tone pad under real adb touches
-// (touch.mjs); `perf` = the numbers for the design doc (perf.mjs). Every run does the setup and the first sign-in;
+// (touch.mjs); `perf` = the numbers for the design doc (perf.mjs); `update` = the app updating itself from a release of a
+// fake GitHub (#731, update.mjs: needs the test build and E2E_UPDATE_APK, E2E_UPDATE_APK_OTHER_KEY).
+// Every run does the setup and the first sign-in;
 // `core` and later suites run as other learners so that the shell suite's reviews and offline state do not interfere.
 //
 // Other modules: lib.mjs (adb, the DevTools client, the step recorder), waits.mjs (every wait: no fixed sleeps,
@@ -36,9 +38,10 @@ import * as pages from './suites/pages.mjs';
 import * as ime from './suites/ime.mjs';
 import * as touch from './suites/touch.mjs';
 import * as perf from './suites/perf.mjs';
+import * as update from './suites/update.mjs';
 
-const ALL_SUITES = ['shell', 'core', 'pages', 'ime', 'touch', 'perf'];
-const LATER = { core, pages, ime, touch, perf };
+const ALL_SUITES = ['shell', 'core', 'update', 'pages', 'ime', 'touch', 'perf'];
+const LATER = { core, update, pages, ime, touch, perf };
 const SUITES = new Set(
 	(process.env.E2E_SUITES || ALL_SUITES.join(','))
 		.split(',')
@@ -181,7 +184,8 @@ try {
 	await server.stop();
 	stopWatches();
 	// The shell's retries of the server's first page (ShellWebViewClient): on an offline cold start the service worker
-	// can miss the first navigation. A retry is not a failure; the steps still fail on any error page.
+	// can miss the first navigation. A retry is not a failure: a cold start is judged on the page the retry brings
+	// (firstPage.mjs, recorded as `shellRetry` in its numbers); an error page the shell leaves on screen still fails.
 	num.shellRetries = shellRetries.count;
 	console.log(`out dir: ${OUT}`);
 	rec.write();

@@ -2,8 +2,9 @@
 	// One card in the card browser (#305; v0.11.0 CardDetail board, #360): the word and its kind, its tags (levels
 	// first, then its own), SCHEDULE rows (state, due, stability and difficulty, lapses, reviews, decks), HISTORY as
 	// a trail of grade dots with every review one tap further (the reviews before a reset marked), TAGS to add and
-	// remove, and the actions as text at the bottom: Open entry, Reset, Suspend. Suspend, Unsuspend, Reset and the
-	// tags act on this card through the browser's bulk commands, so they are undoable from its toast.
+	// remove, a leech's rescue (LeechRescue), and the actions as text at the bottom: Open entry, Reset, Suspend.
+	// Suspend, Unsuspend, Reset, the tags and the rescue's rest and fresh start act on this card through the browser's
+	// bulk commands, so they are undoable from its toast.
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime, formatDay, formatNumber } from '#lib/i18n/format.ts';
 	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
@@ -18,7 +19,11 @@
 		type TagItem
 	} from '#lib/ui/index.ts';
 	import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
+	import { isLeech } from '#lib/studycore/leech.ts';
 	import { normalizeTag } from '#lib/studycore/tags.ts';
+	import { addDays } from '#lib/time/studyDay.ts';
+	import LeechRescue from '../rescue/LeechRescue.svelte';
+	import type { RescueChange } from '../rescue/rescue';
 	import type { BrowseRow } from './browseRows';
 	import type { HistoryLine } from './cardHistory';
 	import {
@@ -45,7 +50,9 @@
 		onunsuspend,
 		onreset,
 		ontag,
-		onuntag
+		onuntag,
+		workspaceId,
+		onrescue
 	}: {
 		row: BrowseRow;
 		history: readonly HistoryLine[];
@@ -61,6 +68,10 @@
 		onreset: () => void;
 		ontag: (tag: string) => void;
 		onuntag: (tag: string) => void;
+		/** The card's workspace (the rescue's memory hook note and character cards go there). */
+		workspaceId: number;
+		/** A leech rescue that writes the card (a rest, a fresh start). */
+		onrescue: (change: RescueChange) => void;
 	} = $props();
 
 	const uid = $props.id();
@@ -79,7 +90,22 @@
 		tag = '';
 	}
 
+	// When a fresh start ends the leech, its rescue section (and the button pressed) goes: focus moves to the word.
+	let lead = $state<HTMLElement | null>(null);
+	const leech = $derived(isLeech(row.card));
+	let wasLeech: boolean | null = null;
+	$effect(() => {
+		const now = leech;
+		if (wasLeech === true && !now && (document.activeElement === null || document.activeElement === document.body))
+			lead?.focus();
+		wasLeech = now;
+	});
+
 	const reading = $derived(roman.text(row.reading, language));
+	// A leech rescue's rest still running: the state names the day the card is back.
+	const restUntil = $derived(
+		row.card.buried?.until !== undefined && row.card.buried.until >= dayEnv.today ? row.card.buried.until : null
+	);
 	const tags = $derived<TagItem[]>([
 		...row.levels.map((l) => ({ kind: 'level' as const, label: levelLabel(l) })),
 		...(row.card.tags ?? []).map((name) => ({ kind: 'own' as const, label: name }))
@@ -101,7 +127,7 @@
 </script>
 
 <div class="panel">
-	<p class="lead">
+	<p class="lead" tabindex="-1" bind:this={lead}>
 		<span class="word" lang={studyLang(language)}>{row.written}</span>
 		{#if reading !== ''}<span class="muted" lang={wordReadingLang(language)}>{reading}</span>{/if}
 		<span class="muted">{kindLabel(row.card.kind)}</span>
@@ -114,7 +140,9 @@
 			label={t('flashcards.browse.panel.state')}
 			value={row.card.suspended
 				? `${stateLabel(cardState)} · ${t('flashcards.browse.panel.suspendedSince', { day: formatDay(dayEnv.dayOf(Date.parse(row.card.suspended.at))) })}`
-				: stateLabel(cardState)}
+				: restUntil !== null
+					? t('flashcards.rescue.resting', { day: formatDay(addDays(restUntil, 1)) })
+					: stateLabel(cardState)}
 		/>
 		<Row
 			label={t('flashcards.browse.col.due')}
@@ -209,6 +237,13 @@
 			</Field>
 		</form>
 	</section>
+
+	{#if leech}
+		<section aria-labelledby={`${uid}-rescue`} data-leech-rescue>
+			<SectionHeading id={`${uid}-rescue`} text={t('flashcards.rescue.title')} />
+			<LeechRescue card={row.card} {workspaceId} {language} today={dayEnv.today} {busy} onchange={onrescue} />
+		</section>
+	{/if}
 
 	{#if confirmingReset}
 		<div class="confirm" role="group" aria-label={t('flashcards.browse.reset.title')}>

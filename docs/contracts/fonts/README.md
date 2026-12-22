@@ -1,7 +1,8 @@
 # Fonts: font packs, `faces.json`, `GET /api/fonts`, `GET /fonts/{file}`
 
 Hanzi and kanji faces (Sans, Serif, Kai) arrive as installable **font packs** (#97), and so do the two Latin
-reading faces (Legible, Dyslexic; #234, below). A font pack holds one or more
+reading faces (Legible, Dyslexic; #234, below), the Cyrillic faces (Sans, Serif, Hand; #713, below) and the IPA face (#739,
+below). A font pack holds one or more
 faces cut into WOFF2 **slices** by Unicode range when the pack is prepared (`scripts/prepare-font-pack.mjs`); the
 server stores the slices as content-addressed files and serves them unchanged, so a page downloads only the slices
 whose characters it shows. Until a pack is installed every choice maps to the system font stacks. Design:
@@ -36,8 +37,8 @@ seed`; a face sliced for the web is a few MB, well inside the upload limits (128
 | --- | --- |
 | `version` | `1` |
 | `faces` | 1–16 faces |
-| `face` | `sans`, `serif` or `kai` (hanzi and kanji), `legible` or `dyslexic` (the Latin reading faces, #234) |
-| `script` | `Hans`, `Hant` or `Jpan` (ISO 15924; the web maps `zh`/`zh-Hans`/`zh-CN` → `Hans`, `zh-Hant`/`zh-TW`/`zh-HK` → `Hant`, `ja` → `Jpan`) for `sans`, `serif` and `kai`; `Latn` for `legible` and `dyslexic`, and only for them |
+| `face` | `sans`, `serif` or `kai` (hanzi and kanji), `legible` or `dyslexic` (the Latin reading faces, #234), `hand` (the Cyrillic handwriting face, #713), `ipa` (the face of IPA readings, #739) |
+| `script` | `Hans`, `Hant` or `Jpan` (ISO 15924; the web maps `zh`/`zh-Hans`/`zh-CN` → `Hans`, `zh-Hant`/`zh-TW`/`zh-HK` → `Hant`, `ja` → `Jpan`) for `sans`, `serif` and `kai`; `Cyrl` (`ru` → `Cyrl`) for `sans`, `serif` and `hand`, and `hand` takes only `Cyrl`; `Latn` for `legible`, `dyslexic` and `ipa`, and only for them |
 | `original` | the face the slices were cut from, as its authors name it (credited on the Sources page); 1–128 code points, no control character, no leading or trailing white space |
 | `weight` | a CSS weight `N` or range `N M`, integers 1–1000, `N <= M`, no leading zero |
 | `style` | `normal` or `italic` |
@@ -52,8 +53,8 @@ file is at most 4 MiB. The **first** problem is reported as a stable `code` and 
 order: the file (`too-large`, `bad-json`, `not-an-object`, `duplicate-member`, `unknown-member`, `missing-member`
 in the order `version`, `faces`; `bad-version`; `no-faces`, `too-many-faces`), then face by face in file order: an
 object (`not-an-object`), `duplicate-member`, `unknown-member`, `missing-member` in the order `face`, `script`,
-`original`, `weight`, `style`, `slices`; `bad-face`, `bad-script` (also a Latin face with a CJK script or a CJK face
-with `Latn`), `bad-original`, `bad-weight`, `bad-style`,
+`original`, `weight`, `style`, `slices`; `bad-face`, `bad-script` (also a face with a script it does not take: a Latin face with
+any script but `Latn`, `ipa` with any script but `Latn`, `kai` with `Cyrl`, `hand` with any script but `Cyrl`, `sans` or `serif` with `Latn`), `bad-original`, `bad-weight`, `bad-style`,
 `duplicate-face` (an earlier face of the same key with an overlapping weight); `no-slices`, `too-many-slices` (the
 running total passes 1,500); then slice by slice: `not-an-object`, `duplicate-member`, `unknown-member`,
 `missing-member` (`file`, `unicodeRange`), `bad-file`, `duplicate-file`, `bad-range`, `overlapping-range` (a code
@@ -89,8 +90,8 @@ Signed in (any session; a read token of any workspace). Fonts are instance-wide:
                "attribution": "…", "notice": "…" } ] }
 ```
 
-- `faces` ordered by `face` (`sans`, `serif`, `kai`, `legible`, `dyslexic`), `script` (`Hans`, `Hant`, `Jpan`,
-  `Latn`), `style`, the lower bound of
+- `faces` ordered by `face` (`sans`, `serif`, `kai`, `legible`, `dyslexic`, `hand`, `ipa`), `script` (`Hans`, `Hant`,
+  `Jpan`, `Latn`, `Cyrl`), `style`, the lower bound of
   `weight`, then `packId`; slices in `faces.json` order. `packs` (the credits the Sources page shows) by name, then
   id. Both are `[]` when no font pack is installed.
 - `ETag` from the installed set, `Cache-Control: no-cache`; `If-None-Match` → 304.
@@ -132,6 +133,58 @@ Both are committed under `plugins/data` (`atkinson-hyperlegible`, `opendyslexic`
 `docs/sources.md`, "Reading fonts"). A fresh server seeds them; `qinqin serve` installs a bundled pack whose faces are
 all Latin reading faces when `font_packs` has no row of its id (an administrator's uninstall keeps the row, so it
 stays uninstalled; CJK font packs in a root are never installed this way).
+
+## Cyrillic faces (#713)
+
+Russian study text is set in a Cyrillic face of its own; the interface stays in Figtree (which has no Cyrillic). Three
+committed whole-file packs provide them (`plugins/data`: `pt-sans`, `pt-serif`, `marck-script`; licences and copyright
+notices in `docs/sources.md`, "Cyrillic fonts"). They are installed like the Latin reading faces: a fresh server seeds
+them, and `qinqin serve` installs a bundled pack whose faces are all Latin reading faces or Cyrillic faces when
+`font_packs` has no row of its id. Their authors publish TTF only, so each slice is an author's TTF compressed to WOFF2,
+losslessly and with nothing else changed (OFL-FAQ 2.2: the font keeps its name); `unicodeRange` is the font's cmap.
+
+| Face | Pack | Used for |
+| --- | --- | --- |
+| `sans`/`Cyrl` | PT Sans: 400 and 700, normal and italic | Russian study text everywhere (`--font-cyrl`) and the reader's Sans; its italic for the script trainer |
+| `serif`/`Cyrl` | PT Serif: 400, normal and italic | the reader's Serif and Kai (Cyrillic has no Kai); its true italic (т like *m*, д like *g*) for the script trainer |
+| `hand`/`Cyrl` | Marck Script: 400 | handwritten letters (Russian school cursive: т like *m*, д like *g*, и like *u*) in the script trainer only, **without stress marks** |
+
+The stress mark U+0301 is drawn inline over a vowel (Russian plan, Ruling 8.4). PT Sans and PT Serif, in every style,
+place it over each of а е и о у ы э ю я and their capitals; Marck Script has no U+0301, and OpenDyslexic (whose
+Latin pack has Cyrillic letters) puts it beside or into some letters (о э ю я, О Э Ю), so text with stress marks is never
+set in either (`scripts/fonts/cyrillic.test.mjs` shapes every committed face with HarfBuzz and checks it). Hence:
+
+- **Russian study text** (`lang` `ru` or `ru-*`, but not `ru-Latn`) is set in `qq-sans-Cyrl`, then a device copy of
+  PT Sans, then the system sans fonts (the web: `--font-cyrl`, `lib/fonts/hanzi.ts` `cyrillicStack`). The app-wide
+  hanzi font does not change it (it is a CJK choice), and neither does the Latin reading font: with OpenDyslexic chosen,
+  the interface is in OpenDyslexic and Russian study text in PT Sans.
+- **The reader's font** (`reader.font`): `default` is the Russian stack above; `sans` the Cyrillic sans; `serif` and
+  `kai` the Cyrillic serif.
+- **The script trainer** may show the italics of `sans` and `serif`, and `hand` with the stress marks removed.
+- A client registers only the Cyrillic faces it shows (the web's need list takes `sans-Cyrl`, `serif-Cyrl`,
+  `hand-Cyrl`, so the CJK slices of the same face stay unregistered).
+
+## The IPA face (#739)
+
+Readings of type `ipa` (the pronunciation of German, European Portuguese and any language whose dictionary gives IPA)
+are set in a face of their own, `ipa`/`Latn`: the interface font (Figtree) and Atkinson Hyperlegible have no IPA
+letters, and OpenDyslexic lacks some of them and the non-syllabic mark U+032F. The committed pack `noto-sans-ipa`
+(`plugins/data`; licence and copyright notice in `docs/sources.md`, "IPA font") is installed like the reading faces: a
+fresh server seeds it, and `qinqin serve` installs it when `font_packs` has no row of its id. It is a **modified
+version**, unlike them: the variable Noto Sans subset to the code points of IPA transcriptions (`IPA_RANGES` in
+`scripts/prepare-font-pack.mjs`), its width axis fixed at normal and its weight axis kept (`weight` `100 900`), and
+renamed `qinqin IPA`; one slice of about 230 KB. `scripts/fonts/ipa.test.mjs` shapes it with HarfBuzz: every code
+point of IPA Extensions, Spacing Modifier Letters and Combining Diacritical Marks, ˈ high and ˌ low, and diacritics
+over or under their letter, stacked (ɐ̃́, ɐ̰̃, ʊ̯̃), at the regular and the bold weight.
+
+- **IPA readings** are set in `qq-ipa-Latn`, then a device copy of Noto Sans, Charis SIL, Gentium Plus or Doulos SIL,
+  then the system sans fonts, whatever `appearance.latinFont` says (the web: `--font-ipa`, `lib/fonts/hanzi.ts`
+  `ipaStack`). The web marks them with the BCP 47 variant `fonipa` on the reading's language (`readingLang('ipa',
+  'pt')` is `pt-PT-fonipa`, German `de-fonipa`), and `hanzi.css` sets every `[lang*='-fonipa']` element in the face:
+  the entry header's readings, the readings on cards and in the starter set, and a grammar example's IPA reading line
+  (a transcription between slashes or brackets); a lookup popup's IPA line, when it shows one, gets it the same way.
+- A client registers the face once (the web's need list takes `ipa-Latn`); a browser fetches its file only for a page
+  that shows IPA.
 
 ## Android
 

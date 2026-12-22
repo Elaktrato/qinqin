@@ -47,7 +47,12 @@ function browser(): AddonBrowser {
 		onPageSettingsChange: (fn) => {
 			pushSettings = fn;
 			return () => undefined;
-		}
+		},
+		loadUpdate: async () => ({ check: undefined, status: undefined, dismissed: undefined }),
+		saveUpdateCheck: async () => undefined,
+		saveUpdateDismissed: async () => undefined,
+		onUpdateChange: () => () => undefined,
+		manifest: () => ({})
 	};
 }
 

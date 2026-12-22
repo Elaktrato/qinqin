@@ -33,10 +33,10 @@
 		type SearchFilters
 	} from '#lib/search/searchFilters.ts';
 	import { builtWithStages, type BuiltWithView } from '#lib/search/builtWithStages.ts';
-	import { resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
-	import { dictionaryView, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
+	import { cappedNote, resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
+	import { dictionaryView, fetchQuery, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
 	import { rowGloss } from '#lib/search/rowText.ts';
-	import { photoLookupLanguage } from '#lib/search/photo/photoLookup.ts';
+	import { markLabel } from '#lib/entry/entrySenses.ts';
 	import { onMount, tick } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { dictionaryHint } from '#lib/languages/coverage.ts';
@@ -46,6 +46,9 @@
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { hasInWordReadings, isInWordReading } from '#lib/languages/profiles.ts';
+	import { wordStress } from '#lib/languages/stress.ts';
+	import StressedText from '#lib/components/StressedText.svelte';
 	import { partsHref } from '#lib/radicals/url.ts';
 	import { loadStudyHistory } from '#lib/studycore/data.ts';
 	import { activeWeights } from '#lib/studycore/readModel.ts';
@@ -55,11 +58,9 @@
 	import { loadNotes } from '#lib/notes/store.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import CharTile from '#lib/ui/CharTile.svelte';
-	import IconButton from '#lib/ui/IconButton.svelte';
 	import InlineChoice from '#lib/ui/InlineChoice.svelte';
 	import Menu from '#lib/ui/Menu.svelte';
 	import MenuItem from '#lib/ui/MenuItem.svelte';
-	import SearchField from '#lib/ui/SearchField.svelte';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import StageMark from '#lib/ui/StageMark.svelte';
@@ -68,6 +69,7 @@
 	import Tabs from '#lib/ui/Tabs.svelte';
 	import WordRow from '#lib/ui/WordRow.svelte';
 	import OwnResults from '#lib/search/own/OwnResults.svelte';
+	import SearchBox from '#lib/search/SearchBox.svelte';
 	import SearchStart from '#lib/search/start/SearchStart.svelte';
 	import EntryView from '#lib/entry/EntryView.svelte';
 	import { useApp, useSession } from '#lib/context/context.ts';
@@ -271,7 +273,7 @@
 		try {
 			const answer = await searchOrOffline(
 				language,
-				q,
+				fetchQuery(q, language),
 				{
 					kind: serverKind(f) || undefined,
 					scheme: f.scheme || undefined,
@@ -402,8 +404,9 @@
 		};
 	});
 
+	// Russian (#719): the stress is drawn in the word (stressOf), never a reading beside it.
 	function readingOf(hit: SearchHit): { value: string; lang?: string } | null {
-		const r = roman.shown(hit.readings)[0];
+		const r = roman.shown(hit.readings).filter((x) => !isInWordReading(x.type))[0];
 		return r ? { value: r.value, lang: readingLang(r.type, hit.language) } : null;
 	}
 	function tagsOf(hit: SearchHit) {
@@ -427,16 +430,20 @@
 
 {#snippet row(hit: SearchHit)}
 	{@const reading = readingOf(hit)}
+	{@const stressed = hasInWordReadings(hit.language ?? '') ? wordStress(hit.written, hit.readings ?? []) : null}
+	{#snippet stressedWord()}<StressedText text={hit.written} {stressed} />{/snippet}
 	{@const gloss = rowGloss(hit, hidden, glossOrder, session.dictionaries)}
 	<li>
 		<WordRow
 			word={hit.written}
+			wordContent={stressed === null ? undefined : stressedWord}
 			lang={studyLang(hit.language)}
 			href={searchHref(activeQuery, filters, hit.id, urlTone)}
 			reading={reading?.value}
 			readingLang={reading?.lang}
 			gloss={gloss.text}
 			glossLang={gloss.lang}
+			glossLabel={hit.mark ? markLabel(hit.mark) : undefined}
 			tags={tagsOf(hit)}
 			ring={ringOf(hit)}
 			selected={selected === hit.id}
@@ -454,29 +461,7 @@
 
 	<div class="split" class:has-selection={selected !== null}>
 		<div class="list-pane">
-			<form class="search" role="search" onsubmit={submit}>
-				<SearchField
-					label={t('search.input.label')}
-					name="q"
-					data-testid="search-input"
-					bind:value={query}
-					placeholder={lang !== null
-						? t('search.input.placeholder')
-						: session.workspaces.loaded
-							? t('search.input.selectWorkspace')
-							: t('search.input.loadingWorkspaces')}
-					disabled={lang === null}
-				>
-					{#snippet trail()}
-						{#if lang !== null && photoLookupLanguage(lang)}
-							<IconButton label={t('search.byPhoto')} icon="camera" href="/search/photo" />
-						{/if}
-						{#if lang !== null && usesHan(lang)}
-							<IconButton label={t('search.byDrawing')} icon="draw" href="/search/draw" />
-						{/if}
-					{/snippet}
-				</SearchField>
-			</form>
+			<SearchBox bind:query {lang} onsubmit={submit} />
 			<SearchStart url={page.url} ready={lang !== null} />
 
 			{#if lang !== null}
@@ -643,7 +628,7 @@
 					</section>
 				{/if}
 				{#if hits.length >= RESULT_CAP}
-					<p class="note">{t('search.capped', { count: RESULT_CAP })}</p>
+					<p class="note">{t(cappedNote(view, hits.length), { count: RESULT_CAP })}</p>
 				{/if}
 			{:else}
 				<p class="hint">{hasFilters(filters) ? t('search.enterQueryFiltered') : t('search.enterQuery')}</p>
@@ -705,7 +690,7 @@
 	}
 	.section {
 		display: grid;
-		gap: 0;
+		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
 	}
 	.aside {

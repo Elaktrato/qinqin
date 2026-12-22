@@ -2,7 +2,7 @@
 // the minutes, what comes next and the two follow-up sessions. Every number comes from the session's own log (the
 // answers it recorded, regrades included: Back replaces an answer in the log) and the workspace's schedule. Pure.
 
-import { isBuriedOn } from '#lib/studycore/bury.ts';
+import { isBuriedOn, lastBuriedDay } from '#lib/studycore/bury.ts';
 import type { StudyCard } from '#lib/studycore/types.ts';
 import type { StudyDay } from '#lib/time/studyDay.ts';
 import { addDays } from '#lib/time/studyDay.ts';
@@ -99,15 +99,23 @@ export function nextDue(input: {
 	const tomorrow = addDays(today, 1);
 	const out: NextDue = { now: 0, later: 0, laterIn: null, tomorrow: 0 };
 	for (const card of input.cards) {
-		if (card.suspended !== undefined || isBuriedOn(card, today)) continue;
+		if (card.suspended !== undefined) continue;
+		// A card buried today is not due now or later today; one whose bury ends today (a rest's last day, "Not today")
+		// is back tomorrow, so it can still count there.
+		const buriedToday = isBuriedOn(card, today);
+		if (buriedToday && card.buried !== undefined && lastBuriedDay(card.buried) > today) continue;
 		const due = input.dueOf(card.id);
 		const at = due === null ? NaN : Date.parse(due);
 		if (Number.isNaN(at)) continue;
+		const day = at <= nowMs ? today : input.studyDay.dayOf(at);
+		if (buriedToday) {
+			if (day <= tomorrow) out.tomorrow += 1;
+			continue;
+		}
 		if (at <= nowMs) {
 			out.now += 1;
 			continue;
 		}
-		const day = input.studyDay.dayOf(at);
 		if (day === today) {
 			out.later += 1;
 			out.laterIn = out.laterIn === null ? at - nowMs : Math.min(out.laterIn, at - nowMs);

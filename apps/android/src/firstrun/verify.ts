@@ -48,7 +48,7 @@ export type HttpFn = (url: string) => Promise<HttpAnswer>;
 export type FailureKind = 'unreachable' | 'timeout' | 'tls' | 'notQinqin' | 'redirect';
 
 export type VerifyResult =
-	| { ok: true; version: string; compat: BridgeCompatibility; bridge: Bridge }
+	| { ok: true; compat: BridgeCompatibility; bridge: Bridge }
 	| { ok: false; kind: Exclude<FailureKind, 'redirect'> }
 	| { ok: false; kind: 'redirect'; target: string };
 
@@ -61,7 +61,8 @@ export function classifyFailure(e: unknown): 'unreachable' | 'timeout' | 'tls' {
 	return 'unreachable';
 }
 
-function parseAnswer(data: unknown): { version: string; bridge: Bridge } | null {
+// A signed-out answer has no version (contract 210), so only `app` and the bridge say this is qinqin.
+function parseAnswer(data: unknown): { bridge: Bridge } | null {
 	let v = data;
 	if (typeof v === 'string') {
 		try {
@@ -72,7 +73,7 @@ function parseAnswer(data: unknown): { version: string; bridge: Bridge } | null 
 	}
 	if (typeof v !== 'object' || v === null) return null;
 	const o = v as Record<string, unknown>;
-	if (o.app !== 'qinqin' || typeof o.version !== 'string') return null;
+	if (o.app !== 'qinqin') return null;
 	const b = o.bridge as Partial<Bridge> | null | undefined;
 	if (
 		!b ||
@@ -81,7 +82,7 @@ function parseAnswer(data: unknown): { version: string; bridge: Bridge } | null 
 		!b.features.every((f) => typeof f === 'string')
 	)
 		return null;
-	return { version: o.version, bridge: { level: b.level, features: b.features } };
+	return { bridge: { level: b.level, features: b.features } };
 }
 
 function originOf(url: string): string | null {
@@ -120,7 +121,6 @@ export async function verifyServer(origin: string, http: HttpFn, shell: Bridge =
 	if (!parsed) return { ok: false, kind: 'notQinqin' };
 	return {
 		ok: true,
-		version: parsed.version,
 		bridge: parsed.bridge,
 		compat: bridgeCompatibility(parsed.bridge, shell)
 	};

@@ -34,7 +34,7 @@ header and passed to the chosen AI provider, never parsed further and run throug
 | Sessions and tokens | `sessions.token_hash`, `sessions.old_token_hash`, `access_tokens.token_hash` (SHA-256), the web's session cookie and `qinqin.sessionKey` (a legacy `qinqin.token` until it moves), the service worker's API cache | A live bearer token, or a cookie with its key, is the account |
 | Single-use credentials | `invites`, `password_resets`, `auth_challenges` (SHA-256), download tickets in a path | Invite links create accounts; reset links and codes take them over |
 | Study data | Workspaces, cards, review events, notes, own sentences, stats, the search index of own texts | Private by default; personal exports and restores move all of it (a restore applies the group permissions the routes apply, #330 review authz-1) |
-| Journals and shared content | Journal entries (draft photos under `/data/journal/<user>/`), shared journal entries and comments, shared library books (`/data/books/<user>/`), shared notes and decks, corrections, challenges, the activity feed, friends, avatars | Personal writing; shared items cross from one user to others and are rendered in their browsers |
+| Journals and shared content | Journal entries (draft photos under `/data/journal/<user>/`), shared journal entries and comments, shared library books (`/data/books/<user>/`), shared notes and decks, corrections, challenges, the weekly group board, the activity feed, friends, avatars | Personal writing; shared items cross from one user to others and are rendered in their browsers |
 | AI keys and provider credentials | `ai_keys.ciphertext` (sealed, bound to user, provider and a custom endpoint's address); admin-registered custom endpoints | Cost and access at a third party in the user's name; a custom endpoint is an outbound target an admin chooses |
 | Release signing | The Android release keystore, on the owner's machine only (GitHub holds no signing secret); the image is signed keyless by the release workflow | A stolen keystore signs an APK that updates every installed shell |
 | Server secrets | `QINQIN_SECRET` (+ `_PREVIOUS`); the SMTP password, OIDC client secrets, the S3/WebDAV credential, the VAPID private key and the AI key the server provides to members (#342) (sealed, `server/internal/atrest/inventory.go`); `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN`, `QINQIN_UPDATE_TOKEN`, `QINQIN_METRICS_TOKEN` (environment only) | Each opens a door outside qinqin: the mailbox, the identity provider, the backup bucket, the Docker host, the administrator's AI account (spending it is capped by the monthly budgets, #342) |
@@ -47,7 +47,7 @@ header and passed to the chosen AI provider, never parsed further and run throug
 
 | Actor | Can do | Wants |
 |---|---|---|
-| Anonymous | Public routes (`access: public` in `docs/contracts/auth/permissions.json`): sign-in, registration (when open), reset, invites, lookups and segmentation, `/healthz`, `/api/version`, the web app's files, CSP reports | An account, enumeration, a denial of service, a way past the sign-in throttles |
+| Anonymous | Public routes (`access: public` in `docs/contracts/auth/permissions.json`): sign-in, registration (when open), reset, invites, the pack and credit lists the Sources page shows, stroke and font files, `/healthz`, `/api/version`, the web app's files, CSP reports (the dictionary reads need a session) | An account, enumeration, a denial of service, a way past the sign-in throttles |
 | Signed-in user | `user`/`session` routes for their own data; personal access tokens (`qq_pat_…`, `read`/`write`); uploads (epub, text, photos, avatar, own theme, personal restore); sync pushes | Another user's data, workspace or group, an admin route, more storage or CPU than the quotas allow |
 | Group admin | `group-admin` routes of their own groups (#313): members, group permissions (#319), classes, removing shared books, challenges, their group's report queue (a hide they make is their group's; their unhide lifts only that, never a server admin's or another group's hide, #330 review authz-3) | Members' data beyond what the group shows, another group, server-admin powers |
 | Server administrator | Admin routes: users, settings, packs and dictionaries, AI endpoints, SMTP, OIDC, off-site backup, updates, maintenance, the audit log | Trusted with the server, not with users' plain-text secrets (sealed) or the host (no Docker socket); a stolen admin session is the attacker this protects against |
@@ -159,6 +159,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | S | A reset or confirmation link in a mail points at an attacker's host (Host header poisoning) | Mail links are built from the public address in the mail settings (`server/internal/mail/settings.go`), never from the request | none |
 | S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token is used only by the add-on's own pages (background and frame), is never sent to the content script, and sits in `storage.local`, which web pages cannot read (content scripts could; ours never does); frame keys on the add-on's own frames | Focus area 4 |
 | I | Enumerating accounts through sign-in, registration, reset or address change | The same answer for known and unknown addresses | Registration says when a username is taken (accepted) |
+| I | Fingerprinting the release to pick a known bug | `GET /api/version` names the release, commit and build date only to a full session; a signed-out answer has `app`, `contract` and `bridge` only (contract 210) | The contract number, which a client needs, narrows the release down; the web app's files differ between releases (accepted) |
 | D | Exhausting CPU or disk through sign-in, uploads, AI or speech | Rate limits, the hash gate, quotas, per-user AI and speech budgets, the speech queue | Volumetric DoS (out of scope) |
 | E | A plain member reaching admin or group-admin routes; a token reaching account routes | Access levels in the route table, `tokengate.go`, re-authentication for changes that lower protection | none |
 
@@ -205,6 +206,8 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | T | The container writes a request the host agent misreads | The host agent moves the request into a root-only directory first and follows no name the container controls | none |
 | I | The metrics listener leaks data | Off by default, token off loopback, no free-form labels | none |
 | I | A server archive is downloaded by someone else | Password and second step, then a single-use download ticket | none |
+| S | A leaked problem-report reader key (`qq_prk_…`) | Stored as SHA-256 and shown once; reaches only `/api/problem-reports/reader…` (list reports without the reporter, email addresses replaced; set status, issue address and note); wrong keys spend the client address's sign-in budget; revocable at once; every change it makes is audited | It can read and re-mark the reports until revoked (accepted) |
+| I | A person's report reaches a public issue with personal details | The form asks for none; diagnostics are opt-in, in closed forms with scrubbed error messages and no account, address or study content; the export and the reader key never name the reporter and replace email addresses; the export renders everything people wrote as inert text | What a person writes in their own words besides email addresses (accepted: the form tells them a report may become public) |
 | T | An off-site archive is replaced or rolled back in the bucket | The archive is encrypted with age to the admin's key; the target is trusted to keep what it stores | A party with write access to the bucket (accepted: age gives confidentiality, not authorship) |
 
 ### 6. Group boundaries and social features
@@ -244,7 +247,8 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | I | A learner's key leaks or is used by another user | Keys sealed and bound to user, provider and endpoint; never in answers or logs; AI routes refuse access tokens | none |
 | D | Running up the key owner's bill | Per-user AI limits (`server/internal/ai/limiter.go`; transcriptions of a take, #430, on their own lane of 120 an hour) | none |
 | I | A learner's voice reaches a third party | A take is sent only when the learner presses **Check if it was understood**, or **Stop and write it down** on a spoken conversation reply, after the page named the provider and model; only the recording and the language go out (never the target text), to the person's own provider or the server's; nothing is stored or logged (`server/internal/api/handlers_hearing.go`) | The provider's own retention of the recording (the learner's choice of provider, accepted) |
-| T | A transcription steers the page | The answer is cleaned (`hearing.Clean`, `hearing.CleanSpoken`) and shown as text; a check's only feeds a comparison; a spoken conversation reply only fills the message field, which the learner reads and sends as their own message (never sent by itself), so it reaches the partner's prompt only as typed text would | none |
+| I | The sound of an audio or video file reaches a third party (automatic subtitles) | Sent only after the learner chose **Write them automatically** on the video page, which names the provider and model first; only pieces of at most 30 s of sound and the language go out, nothing is stored or logged; the route is gated by `uploadTexts` and has its own hourly lane (450) | The provider's own retention of the pieces (the learner's choice of provider, accepted) |
+| T | A transcription steers the page | The answer is cleaned (`hearing.Clean`, `hearing.CleanSpoken`, `hearing.CleanPiece`) and shown as text; a check's only feeds a comparison; a spoken conversation reply only fills the message field, which the learner reads and sends as their own message (never sent by itself), so it reaches the partner's prompt only as typed text would; a subtitle piece's text only becomes lines of a video text the learner imports | none |
 
 ### 11. Build and release
 
@@ -307,6 +311,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
   that service's sign-in is enough.
 - **An access token is good for its scope until revoked.** It is hashed, scoped and kept off sensitive routes, not
   bound to a device.
+- **A problem-report reader key is good until revoked.** It is hashed and limited to reading the reports and setting
+  their status, issue address and note; it is not bound to a program or an address.
 - **Supply-chain zero-days.** Dependabot updates below a major version are merged automatically after a cooldown when
   CI passes; a malicious release nobody has flagged yet can get in. Unfixable findings ship under dated exceptions.
 - **Outbound targets without TLS.** An administrator may point a custom AI endpoint or the update provider's webhook at
@@ -392,7 +398,7 @@ Can anyone reach data or actions the permission table says they cannot?
 - Groups and group admins: `server/internal/groups`, `server/internal/permissions`, `handlers_groups.go`,
   `server/internal/classes`.
 - Sharing and the social features: `server/internal/journalshare`, `libraryshare`, `sharednotes`, `shareddecks`,
-  `corrections`, `challenges`, `activityfeed`, `friends`, and `server/internal/safety` (`CanInteract`, blocks).
+  `corrections`, `challenges`, `groupboard`, `activityfeed`, `friends`, and `server/internal/safety` (`CanInteract`, blocks).
 - Cross-user leaks through search (`server/internal/search`) and personal export and restore
   (`server/internal/backup`).
 - Maintenance mode's allow list (`server/internal/maintenance`) as a bypass.

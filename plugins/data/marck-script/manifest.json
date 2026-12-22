@@ -1,0 +1,10 @@
+{
+  "id": "marck-script",
+  "name": "Marck Script",
+  "version": "1.002",
+  "type": "font",
+  "license": "OFL-1.1",
+  "attribution": "Marck Script by Denis Masharov (SIL OFL 1.1), https://github.com/google/fonts at 7af0d90b4d53. Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com> & Marck Fogel, with Reserved Font Name \"Marck Script\".",
+  "notice": "Marck Script by Denis Masharov, under the SIL Open Font License 1.1: the authors' own TTF files compressed to WOFF2 (lossless, no subsetting, no renaming: OFL-FAQ 2.2), from [github.com/google/fonts](https://github.com/google/fonts) ofl/marckscript at commit 7af0d90b4d53. qinqin shows handwritten Cyrillic letters in it when you learn the alphabet.",
+  "format": "font-slices"
+}

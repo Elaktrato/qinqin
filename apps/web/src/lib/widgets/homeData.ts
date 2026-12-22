@@ -19,11 +19,22 @@ import {
 
 export const HOME_COPY_PREFIX = 'qinqin.home.v1.';
 
+/** How many scopes (workspaces) a widget keeps on the device: the most recently shown ones. */
+export const KEPT_SCOPES = 8;
+
+interface KeptScope {
+	scope: string;
+	value: unknown;
+}
+
 interface DeviceCopy {
 	layout?: unknown;
 	options?: unknown;
-	/** The last value of each widget kept on the device (#485), with the scope it was for. */
-	held?: Record<string, { scope: string; value: unknown }>;
+	/**
+	 * The last values of each widget kept on the device (#485), newest first, one per scope (workspace): a start
+	 * shows the one of the workspace it opens, and switching to another workspace shows that one's at once.
+	 */
+	held?: Record<string, KeptScope[]>;
 }
 
 function copyKey(session: Session): string | null {
@@ -106,21 +117,30 @@ export function rememberHeatmapLayout(session: Session, layout: HeatmapLayout): 
 	writeCopy(session, { options: row });
 }
 
-/**
- * keptValue: the value `widget` last showed for `scope` on this device for this user (#485), or undefined. Only for
- * the widgets that keep one (widgetLoad.svelte.ts KEPT_ON_DEVICE): a start shows it before their first answer.
- */
-export function keptValue(session: Session, widget: string, scope: string): unknown {
-	const kept = readCopy(session)?.held?.[widget];
-	return kept !== undefined && kept !== null && kept.scope === scope ? kept.value : undefined;
+/** The kept scopes of one widget, newest first (an older copy held one scope as a plain object). */
+function keptScopes(copy: DeviceCopy | null, widget: string): KeptScope[] {
+	const raw: unknown = copy?.held?.[widget];
+	const list: unknown[] = Array.isArray(raw) ? raw : raw === undefined || raw === null ? [] : [raw];
+	return list.filter(
+		(k): k is KeptScope => typeof k === 'object' && k !== null && typeof (k as KeptScope).scope === 'string'
+	);
 }
 
-/** keepValue keeps the value `widget` shows for `scope` on the device (one scope per widget: the last one). */
+/**
+ * keptValue: the value `widget` last showed for `scope` on this device for this user (#485), or undefined. Only for
+ * the widgets that keep one (widgetLoad.svelte.ts KEPT_ON_DEVICE): a start, or a switch to another workspace, shows it
+ * before their first answer.
+ */
+export function keptValue(session: Session, widget: string, scope: string): unknown {
+	return keptScopes(readCopy(session), widget).find((k) => k.scope === scope)?.value;
+}
+
+/** keepValue keeps the value `widget` shows for `scope` on the device (the last KEPT_SCOPES scopes per widget). */
 export function keepValue(session: Session, widget: string, scope: string, value: unknown): void {
-	const held = readCopy(session)?.held;
-	writeCopy(session, {
-		held: { ...(typeof held === 'object' && held !== null ? held : {}), [widget]: { scope, value } }
-	});
+	const copy = readCopy(session);
+	const held = typeof copy?.held === 'object' && copy.held !== null ? copy.held : {};
+	const others = keptScopes(copy, widget).filter((k) => k.scope !== scope);
+	writeCopy(session, { held: { ...held, [widget]: [{ scope, value }, ...others].slice(0, KEPT_SCOPES) } });
 }
 
 /** forgetHomeCopies removes every device copy (the sign-out). */

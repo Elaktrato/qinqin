@@ -1,0 +1,31 @@
+part	what	count	id	text
+word	óptimo (a spelling from before 1990)	2	9500062	Está óptimo!
+word	ônibus (a Brazilian word or spelling)	2	9500041	Vou de ônibus.
+word	acção (a spelling from before 1990)	1	9500061	É uma acção boa.
+word	celular (a Brazilian word or spelling)	1	9500052	Ela tem um celular.
+word	janeiro (a spelling from before 1990)	1	9500101	Ele chegou em Janeiro.
+word	moscou (a Brazilian word or spelling)	1	9500089	Vou a Moscou.
+word	time (a Brazilian word or spelling)	1	9500043	O time ganhou.
+word	trem (a Brazilian word or spelling)	1	9500042	O trem chegou.
+phrase	^de fato,	1	9500044	De fato, ele tem razão.
+phrase	\pL*[êô][mn][aeiouáéíóúâêôãõ]\pL*	2	9500041	Vou de ônibus.
+phrase	\pL*[êô][mn][aeiouáéíóúâêôãõ]\pL*	2	9500053	O ônibus é bom.
+phrase	(?:a|de|em|para|sem) você(?:[.,;:!?…]|$)	1	9500095	Isto é para você.
+phrase	todo mundo	1	9500086	Todo mundo gosta de café.
+phrase	^meu nome é	1	9500094	Ele chegou. Meu nome é Rita.
+phrase	(?:telefone|o|um|meu|teu|seu|nosso|no|do|ao|pelo|num|este|esse|aquele|neste|nesse) celular	1	9500052	Ela tem um celular.
+dropped	a Brazilian word or spelling: ônibus	15	9500041	Vou de ônibus.
+dropped	a Brazilian word or spelling: time	15	9500043	O time ganhou.
+dropped	a pronoun before the verb at the start of a sentence: Te amo	15	9500048	Te amo.
+dropped	a pronoun before the verb at the start of a sentence: Lhe disse	15	9500049	Lhe disse que sim.
+dropped	a Brazilian word or spelling: celular	15	9500052	Ela tem um celular.
+dropped	a Brazilian word or spelling: ônibus	15	9500053	O ônibus é bom.
+dropped	a spelling from before 1990: acção	15	9500061	É uma acção boa.
+dropped	a spelling from before 1990: óptimo	15	9500062	Está óptimo!
+dropped	the progressive with a gerund: Continua … chovendo	15	9500081	Continua chovendo.
+dropped	a pronoun before the verb at the start of a sentence: Eu te amo	15	9500084	Eu te amo.
+dropped	a pronoun before the verb at the start of a sentence: Ele nos ajudou	15	9500085	Ele nos ajudou.
+dropped	a phrase on the teachers' list: Todo mundo (Portugal: toda a gente, todo o mundo)	15	9500086	Todo mundo gosta de café.
+dropped	a spelling from before 1990: óptimo	15	9500090	Isto está óptimo!
+dropped	a phrase on the teachers' list: Meu nome é (Portugal: O meu nome é, Chamo-me)	15	9500094	Ele chegou. Meu nome é Rita.
+dropped	a phrase on the teachers' list: para você. (Portugal: si after a preposition. Clause end only (para você ver is European))	15	9500095	Isto é para você.

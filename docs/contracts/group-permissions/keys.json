@@ -6,7 +6,7 @@
   {
    "key": "uploadTexts",
    "default": true,
-   "routes": ["POST /api/library/upload", "POST /api/library/import", "POST /api/library/feeds/read", "POST /api/library/feeds/import"],
+   "routes": ["POST /api/library/upload", "POST /api/library/import", "POST /api/library/feeds/read", "POST /api/library/feeds/import", "POST /api/reader/story", "POST /api/hearing/subtitles"],
    "parts": ["POST /api/account/restore/{token} (a personal restore, #330 review authz-1): the archive's books (with their bookmarks and highlights) are left out, and the result's skipped names books"]
   },
   {
@@ -18,7 +18,7 @@
     "PUT /api/ai/active"
    ],
    "parts": [
-    "every call to the AI provider with the person's own key answers 403 permission_denied (permission aiOwnKey) unless aiServerKey sends it with the server's key (#342): POST /api/ai/speech, POST /api/entries/{id}/examples, POST /api/entries/{id}/sentences/{sentenceId}/translation/ai, POST /api/journal/review, POST /api/journal/suggestions, POST /api/journal/conversations/{id}/turn, POST /api/journal/entries/{id}/followups/ask, POST /api/journal/conversations/{id}/followups/ask, POST /api/translation/prompts/ai, POST /api/translation/exercises, POST /api/translation/exercises/{id}/followups/ask, POST /api/journal/transcribe with engine ai, POST /api/recognize with engine ai, POST /api/reader/comprehension and POST /api/reader/comprehension/judge, POST /api/weekly/coach",
+    "every call to the AI provider with the person's own key answers 403 permission_denied (permission aiOwnKey) unless aiServerKey sends it with the server's key (#342): POST /api/ai/speech, POST /api/entries/{id}/examples, POST /api/entries/{id}/sentences/{sentenceId}/translation/ai, POST /api/journal/review, POST /api/journal/suggestions, POST /api/journal/conversations/{id}/turn, POST /api/journal/entries/{id}/followups/ask, POST /api/journal/conversations/{id}/followups/ask, POST /api/translation/prompts/ai, POST /api/translation/exercises, POST /api/translation/exercises/{id}/followups/ask, POST /api/journal/transcribe with engine ai, POST /api/recognize with engine ai, POST /api/reader/comprehension and POST /api/reader/comprehension/judge, POST /api/weekly/coach, POST /api/entries/{id}/mnemonic",
     "GET /api/ai/status and the journal capabilities report available false with reason permission_denied while neither key can be used"
    ]
   },
@@ -76,9 +76,12 @@
     "DELETE /api/challenges/{id}",
     "PUT /api/challenges/{id}/me",
     "DELETE /api/challenges/{id}/me",
-    "POST /api/challenges/{id}/seen"
+    "POST /api/challenges/{id}/seen",
+    "GET /api/groups/{id}/board",
+    "PUT /api/groups/{id}/board/me",
+    "GET /api/milestones/community"
    ],
-   "parts": ["a person whose social is denied is left out of other people's friends lists and answers 404 to their requests, nudges and goals (friends/README.md)", "a person whose social is denied is left out of other people's challenge pages and totals (challenges/README.md)"]
+   "parts": ["a person whose social is denied is left out of other people's friends lists and answers 404 to their requests, nudges and goals (friends/README.md)", "a person whose social is denied is left out of other people's challenge pages and totals (challenges/README.md)", "a person whose social is denied is left out of other people's weekly group boards (group-board/README.md)"]
   },
   {
    "key": "directContact",

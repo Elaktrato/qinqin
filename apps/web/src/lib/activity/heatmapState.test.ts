@@ -1,15 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
 	activityViewFor,
-	chipLabel,
 	createSaveQueue,
 	createSequencer,
 	effectiveScope,
 	heatmapStatus,
 	initialPrefs,
 	prefsChanged,
-	prefsLoaded,
-	toggleHidden
+	prefsLoaded
 } from './heatmapState';
 
 describe('effectiveScope', () => {
@@ -24,55 +22,36 @@ describe('effectiveScope', () => {
 	});
 });
 
-describe('toggleHidden', () => {
-	it('hides a visible type and shows a hidden one again', () => {
-		expect(toggleHidden([], 'read')).toEqual(['read']);
-		expect(toggleHidden(['read', 'journal'], 'read')).toEqual(['journal']);
-	});
-
-	it('does not mutate its input', () => {
-		const hidden = ['read'];
-		toggleHidden(hidden, 'review');
-		expect(hidden).toEqual(['read']);
-	});
-});
-
 describe('activityViewFor', () => {
 	it('maps scope and workspace to the fold view', () => {
-		expect(activityViewFor({ scope: 'workspace', hidden: ['read'] }, 3)).toEqual({
-			workspace: 3,
-			hidden: ['read']
-		});
-		expect(activityViewFor({ scope: 'all', hidden: [] }, 3)).toEqual({ workspace: null, hidden: [] });
-		expect(activityViewFor({ scope: 'workspace', hidden: [] }, null)).toEqual({
-			workspace: null,
-			hidden: []
-		});
+		expect(activityViewFor({ scope: 'workspace' }, 3)).toEqual({ workspace: 3 });
+		expect(activityViewFor({ scope: 'all' }, 3)).toEqual({ workspace: null });
+		expect(activityViewFor({ scope: 'workspace' }, null)).toEqual({ workspace: null });
 	});
 });
 
 describe('view prefs state', () => {
 	it('starts on the default, not loaded, not dirty', () => {
 		expect(initialPrefs()).toEqual({
-			stored: { scope: 'workspace', hidden: [] },
+			stored: { scope: 'workspace' },
 			loaded: false,
 			dirty: false
 		});
 	});
 
 	it('takes the loaded value when nothing changed meanwhile', () => {
-		expect(prefsLoaded(initialPrefs(), { scope: 'all', hidden: ['read'] })).toEqual({
-			stored: { scope: 'all', hidden: ['read'] },
+		expect(prefsLoaded(initialPrefs(), { scope: 'all' })).toEqual({
+			stored: { scope: 'all' },
 			loaded: true,
 			dirty: false
 		});
 	});
 
 	it('never lets a late load overwrite a local change', () => {
-		const changed = prefsChanged(initialPrefs(), { scope: 'workspace', hidden: ['journal'] });
+		const changed = prefsChanged(initialPrefs(), { scope: 'workspace' });
 		expect(changed.dirty).toBe(true);
-		expect(prefsLoaded(changed, { scope: 'all', hidden: [] })).toEqual({
-			stored: { scope: 'workspace', hidden: ['journal'] },
+		expect(prefsLoaded(changed, { scope: 'all' })).toEqual({
+			stored: { scope: 'workspace' },
 			loaded: true,
 			dirty: true
 		});
@@ -167,13 +146,5 @@ describe('createSaveQueue', () => {
 		await queue.push('b');
 		expect(saved).toEqual(['a', 'b']);
 		expect(errors).toHaveLength(1);
-	});
-});
-
-describe('chipLabel', () => {
-	it('names the type and its points with the unit', () => {
-		expect(chipLabel('Flashcard reviews', 412)).toBe('Flashcard reviews, 412 points');
-		expect(chipLabel('Journal entries', 1)).toBe('Journal entries, 1 point');
-		expect(chipLabel('Reading', 0)).toBe('Reading, 0 points');
 	});
 });

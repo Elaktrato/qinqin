@@ -31,12 +31,12 @@ export function decodeStrokeShapes(body: Partial<StrokeShapesBody> | null): Stro
 	return { language: typeof body?.language === 'string' ? body.language : '', candidates: buildCandidates(chars) };
 }
 
-/** fetchStrokeShapes loads the candidates of a language's primary subtag (`zh-TW` asks for `zh`). Public. */
+/** fetchStrokeShapes loads the candidates of a language's primary subtag (`zh-TW` asks for `zh`); it needs a session. */
 export function fetchStrokeShapes(cache: StrokeShapesCache, code: string): Promise<StrokeShapes> {
 	const language = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
 	const params = new URLSearchParams({ language });
 	return cache.load(language, () =>
-		api<Partial<StrokeShapesBody> | null>(`/api/stroke-shapes?${params}`, { auth: false }).then((body) => {
+		api<Partial<StrokeShapesBody> | null>(`/api/stroke-shapes?${params}`).then((body) => {
 			const started = performance.now();
 			const shapes = decodeStrokeShapes(body);
 			try {

@@ -1,4 +1,6 @@
 {
+	"features.ai.switchedOff": "AI features are switched off",
+	"features.ai.title": "AI features",
 	"features.courses.switchedOff": "Courses are switched off",
 	"features.courses.title": "Courses",
 	"features.flashcards.switchedOff": "Flashcards are switched off",

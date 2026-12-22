@@ -33,6 +33,17 @@ export function queryShape(query: string, language: string): QueryShape {
 	return { kind: 'other' };
 }
 
+/**
+ * fetchQuery: what the page asks the dictionary for. A single syllable with a tone is asked without it (`yi4` as `yi`;
+ * `A` and `lv` stay as typed): the
+ * view groups every tone of it and narrows to the query's tone itself, and a toned search ranks that tone's readings
+ * first, which for a common syllable (yì has over 100 entries) would fill the hits and leave no other tone to pick.
+ */
+export function fetchQuery(query: string, language: string): string {
+	const shape = queryShape(query, language);
+	return shape.kind === 'syllable' && shape.syllables[0].tone !== null ? shape.syllables[0].plain : query;
+}
+
 export interface DictionaryView {
 	/** 'syllable' groups by tone; 'character' adds the characters built with `partOf`; 'pinyin' is words only. */
 	mode: 'syllable' | 'pinyin' | 'character' | 'plain';

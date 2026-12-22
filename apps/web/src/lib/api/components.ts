@@ -24,13 +24,13 @@ function decode(body: Partial<ComponentsResponse> | null): ComponentIndex {
 
 /**
  * fetchComponents loads GET /api/components for a language's primary
- * subtag (`zh-TW` asks for `zh`). Public, no credentials sent.
+ * subtag (`zh-TW` asks for `zh`), with the session.
  */
 export function fetchComponents(cache: ComponentsCache, code: string): Promise<ComponentIndex> {
 	const language = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
 	const params = new URLSearchParams({ language });
 	return cache.load(language, () =>
-		api<Partial<ComponentsResponse> | null>(`/api/components?${params}`, { auth: false }).then(decode)
+		api<Partial<ComponentsResponse> | null>(`/api/components?${params}`).then(decode)
 	);
 }
 

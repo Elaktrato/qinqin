@@ -56,6 +56,8 @@ type Day struct {
 type Queues struct {
 	OpenReports    int64 `json:"openReports"`
 	WaitingSignUps int64 `json:"waitingSignUps"`
+	// NewProblemReports are the problem reports nobody has looked at yet (docs/contracts/problem-reports/).
+	NewProblemReports int64 `json:"newProblemReports"`
 }
 
 // OffsiteRun is the last off-site backup run (#233): state and times only.
@@ -130,8 +132,9 @@ func Compute(ctx context.Context, q dbx.Querier, now time.Time, days int) (Data,
 	}
 
 	if err := q.QueryRowContext(ctx, `SELECT (SELECT COUNT(*) FROM reports WHERE status = 'open'),
-		(SELECT COUNT(*) FROM registration_requests WHERE expires_at > ?)`, nowS).
-		Scan(&d.Queues.OpenReports, &d.Queues.WaitingSignUps); err != nil {
+		(SELECT COUNT(*) FROM registration_requests WHERE expires_at > ?),
+		(SELECT COUNT(*) FROM problem_reports WHERE status = 'new')`, nowS).
+		Scan(&d.Queues.OpenReports, &d.Queues.WaitingSignUps, &d.Queues.NewProblemReports); err != nil {
 		return d, fmt.Errorf("dashboard: queues: %w", err)
 	}
 

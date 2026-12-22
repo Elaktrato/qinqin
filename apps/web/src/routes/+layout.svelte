@@ -203,12 +203,14 @@
 
 	// The app-wide hanzi font (#97): the saved choice (or the Appearance
 	// preview) sets one stack per script on :root, an installed pack face
-	// first; only that face's slices are registered.
+	// first; only that face's slices are registered, with the Cyrillic sans
+	// of Russian study text (#713; a browser fetches its file only for a page
+	// that shows Russian) and the IPA face of IPA readings (#739, likewise).
 	const hanziFont = $derived((app.theme.preview ?? app.theme.appearance).hanziFont);
 	const latinFont = $derived((app.theme.preview ?? app.theme.appearance).latinFont);
 	$effect(() => {
 		applyHanziVars(hanziVars(hanziFont, app.fonts.installed), document.documentElement);
-		app.fonts.need('app', latinFont === 'default' ? [hanziFont] : [hanziFont, latinFont]);
+		app.fonts.need('app', [hanziFont, 'sans-Cyrl', 'ipa-Latn', ...(latinFont === 'default' ? [] : [latinFont])]);
 	});
 
 	// The reading settings (#234): sizes, spacing and the Latin face on :root,
@@ -343,6 +345,14 @@
 {/key}
 
 <style>
+	/* The scrollbar's room is kept while a page is shorter than the window: a page that grew past the window once its
+	   data came in otherwise moved the whole layout, the bar included, sideways by the scrollbar's width as it
+	   appeared (a click aimed a moment before missed). Overlay scrollbars (phones) take no room either way. Here,
+	   not in app.css, which the browser add-on's small pages share. */
+	:global(html) {
+		scrollbar-gutter: stable;
+	}
+
 	/* The frame (#99, design §9 frame A): the window frame in --chrome holds
 	   the bar; the page is a raised --panel inset 0.5rem with large corners.
 	   The page scrolls with the window (not inside the panel), so find in

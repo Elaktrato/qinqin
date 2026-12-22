@@ -1,10 +1,7 @@
 {
-	"stats.activity.allHidden": "Todos los tipos de actividad están ocultos.",
 	"stats.activity.allWorkspaces": "Todos los espacios de trabajo",
-	"stats.activity.chip": "{label}, {points}",
 	"stats.activity.daily": "Actividad diaria",
 	"stats.activity.day": "{day}: {points} – {parts}",
-	"stats.activity.dayHidden": "{day}: todos los tipos de actividad ocultos",
 	"stats.activity.dayNone": "{day}: sin actividad",
 	"stats.activity.less": "Menos",
 	"stats.activity.loadFailed": "No se pudo cargar tu actividad.",
@@ -19,7 +16,6 @@
 	"stats.activity.summaryNone": "{prefix}: aún sin actividad",
 	"stats.activity.summaryWorkspace": "{count, plural, one {Actividad de aprendizaje en este espacio de trabajo durante la última semana} many {Actividad de aprendizaje en este espacio de trabajo durante las últimas # de semanas} other {Actividad de aprendizaje en este espacio de trabajo durante las últimas # semanas}}",
 	"stats.activity.thisWorkspace": "Este espacio de trabajo",
-	"stats.activity.types": "Tipos de actividad",
 	"stats.activity.vacationAll": "De vacaciones",
 	"stats.activity.vacationIn": "Vacaciones en {workspaces}",
 	"stats.activity.withNote": "{text} · {note}",

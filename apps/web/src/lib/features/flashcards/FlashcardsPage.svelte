@@ -4,6 +4,7 @@
 	import DeckSettingsView from './decks/DeckSettingsView.svelte';
 	import SystemDeckDetail from './decks/SystemDeckDetail.svelte';
 	import StarterDeckDetail from './decks/StarterDeckDetail.svelte';
+	import ThemeDeckDetail from './decks/ThemeDeckDetail.svelte';
 	import DeckList from './decks/DeckList.svelte';
 	import CardBrowser from './browse/CardBrowser.svelte';
 	import SharedDecks from './shared/SharedDecks.svelte';
@@ -38,6 +39,8 @@
 			<SystemDeckDetail {route} />
 		{:else if route.view === 'system-frequency'}
 			<StarterDeckDetail {route} />
+		{:else if route.view === 'system-theme'}
+			<ThemeDeckDetail {route} />
 		{:else if route.view === 'shared'}
 			<SharedDecks />
 		{:else if route.view === 'shared-deck'}

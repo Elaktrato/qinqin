@@ -1,0 +1,148 @@
+rank	key	word	id	text	en	de
+1	ser|verb	ser	9500009	É um facto.	It's a fact.	Das ist eine Tatsache.
+1	ser|verb	ser	9500037	O gosto é bom.	The taste is good.	Der Geschmack ist gut.
+1	ser|verb	ser	9500030	É uma ação boa.	It's a good deed.	Das ist eine gute Tat.
+1	ser|verb	ser	9500021	Lisboa é bonita.	Lisbon is beautiful.	Lissabon ist schön.
+1	ser|verb	ser	9500028	A casa é bonita.	The house is beautiful.	Das Haus ist schön.
+2	estar|verb	estar	9500031	Está ótimo!	It's great!	Das ist toll!
+2	estar|verb	estar	9500002	Ele está a ler.	He's reading.	Er liest gerade.
+2	estar|verb	estar	9500024	Ela está cansada.	She is tired.	Sie ist müde.
+2	estar|verb	estar	9500003	Estou a comer pão.	I'm eating bread.	Ich esse gerade Brot.
+2	estar|verb	estar	9500020	Ele está comendo pão.	He's eating bread.	Er isst gerade Brot.
+3	de|preposition	de	9500038	Gosto de pão.	I like bread.	Ich mag Brot.
+3	de|preposition	de	9500099	Gosto de café.	I like coffee.	Ich mag Kaffee.
+3	de|preposition	de	9500006	Vou de autocarro.	I'm going by bus.	Ich fahre mit dem Bus.
+3	de|preposition	de	9500022	Eu gosto de Lisboa.	I like Lisbon.	Ich mag Lissabon.
+3	de|preposition	de	9500087	Tenho dor de estômago.	I have a stomach ache.	Ich habe Bauchschmerzen.
+4	casa|noun	casa	9500028	A casa é bonita.	The house is beautiful.	Das Haus ist schön.
+4	casa|noun	casa	9500034	Ele chegou a casa.	He got home.	Er ist nach Hause gekommen.
+4	casa|noun	casa	9500013	A gente vai a casa.	We're going home.	Wir gehen nach Hause.
+4	casa|noun	casa	9500096	Esta casa é bonita.	This house is beautiful.	Dieses Haus ist schön.
+4	casa|noun	casa	9500015	Ele lê o livro em casa.	He reads the book at home.	Er liest das Buch zu Hause.
+5	ele|pronoun	ele	9500002	Ele está a ler.	He's reading.	Er liest gerade.
+5	ele|pronoun	ele	9500097	Ele casa amanhã.	He is getting married tomorrow.	Er heiratet morgen.
+5	ele|pronoun	ele	9500034	Ele chegou a casa.	He got home.	Er ist nach Hause gekommen.
+5	ele|pronoun	ele	9500020	Ele está comendo pão.	He's eating bread.	Er isst gerade Brot.
+5	ele|pronoun	ele	9500015	Ele lê o livro em casa.	He reads the book at home.	Er liest das Buch zu Hause.
+6	livro|noun	livro	9500011	Dá-me o livro.	Give me the book.	Gib mir das Buch.
+6	livro|noun	livro	9500001	Eu leio o livro.	I'm reading the book.	Ich lese das Buch.
+6	livro|noun	livro	9500012	Dar-lhe-ei o livro.	I will give him the book.	Ich werde ihm das Buch geben.
+6	livro|noun	livro	9500015	Ele lê o livro em casa.	He reads the book at home.	Er liest das Buch zu Hause.
+6	livro|noun	livro	9500032	O livro do João é novo.	João's book is new.	
+7	ela|pronoun	ela	9500035	Ela tem razão.	She is right.	Sie hat recht.
+7	ela|pronoun	ela	9500029	Eu falo com ela.	I'm talking to her.	Ich spreche mit ihr.
+7	ela|pronoun	ela	9500024	Ela está cansada.	She is tired.	Sie ist müde.
+7	ela|pronoun	ela	9500093	Ela está com o formando.	She is with the trainee.	Sie ist bei dem Auszubildenden.
+7	ela|pronoun	ela	9500083	Ela está cansada e vai andando.	She is tired and keeps walking.	Sie ist müde und geht weiter.
+8	ir|verb	ir	9500071	Vou ao Brasil.	I'm going to Brazil.	Ich fahre nach Brasilien.
+8	ir|verb	ir	9500006	Vou de autocarro.	I'm going by bus.	Ich fahre mit dem Bus.
+8	ir|verb	ir	9500013	A gente vai a casa.	We're going home.	Wir gehen nach Hause.
+8	ir|verb	ir	9500033	Vou de comboio para Lisboa.	I'm going to Lisbon by train.	Ich fahre mit dem Zug nach Lissabon.
+8	ir|verb	ir	9500083	Ela está cansada e vai andando.	She is tired and keeps walking.	Sie ist müde und geht weiter.
+9	pão|noun	pão	9500036	Eu como pão.	I eat bread.	Ich esse Brot.
+9	pão|noun	pão	9500038	Gosto de pão.	I like bread.	Ich mag Brot.
+9	pão|noun	pão	9500003	Estou a comer pão.	I'm eating bread.	Ich esse gerade Brot.
+9	pão|noun	pão	9500020	Ele está comendo pão.	He's eating bread.	Er isst gerade Brot.
+9	pão|noun	pão	9500025	Estamos em casa, comendo pão.	We're at home, eating bread.	Wir sind zu Hause und essen Brot.
+10	eu|pronoun	eu	9500036	Eu como pão.	I eat bread.	Ich esse Brot.
+10	eu|pronoun	eu	9500001	Eu leio o livro.	I'm reading the book.	Ich lese das Buch.
+10	eu|pronoun	eu	9500029	Eu falo com ela.	I'm talking to her.	Ich spreche mit ihr.
+10	eu|pronoun	eu	9500022	Eu gosto de Lisboa.	I like Lisbon.	Ich mag Lissabon.
+11	gostar|verb	gostar	9500038	Gosto de pão.	I like bread.	Ich mag Brot.
+11	gostar|verb	gostar	9500099	Gosto de café.	I like coffee.	Ich mag Kaffee.
+11	gostar|verb	gostar	9500022	Eu gosto de Lisboa.	I like Lisbon.	Ich mag Lissabon.
+12	não|adverb	não	9500098	Não o como.	I don't eat it.	Ich esse es nicht.
+12	não|adverb	não	9500016	Não me diga!	You don't say!	Sag bloß!
+12	não|adverb	não	9500027	Não te vejo.	I can't see you.	Ich sehe dich nicht.
+13	Lisboa|noun	Lisboa	9500021	Lisboa é bonita.	Lisbon is beautiful.	Lissabon ist schön.
+13	Lisboa|noun	Lisboa	9500022	Eu gosto de Lisboa.	I like Lisbon.	Ich mag Lissabon.
+13	Lisboa|noun	Lisboa	9500033	Vou de comboio para Lisboa.	I'm going to Lisbon by train.	Ich fahre mit dem Zug nach Lissabon.
+14	bom|adjective	bom	9500037	O gosto é bom.	The taste is good.	Der Geschmack ist gut.
+14	bom|adjective	bom	9500030	É uma ação boa.	It's a good deed.	Das ist eine gute Tat.
+14	bom|adjective	bom	9500007	O comboio é muito bom.	The train is very good.	Der Zug ist sehr gut.
+15	bonito|adjective	bonito	9500021	Lisboa é bonita.	Lisbon is beautiful.	Lissabon ist schön.
+15	bonito|adjective	bonito	9500028	A casa é bonita.	The house is beautiful.	Das Haus ist schön.
+15	bonito|adjective	bonito	9500096	Esta casa é bonita.	This house is beautiful.	Dieses Haus ist schön.
+16	comer|verb	comer	9500003	Estou a comer pão.	I'm eating bread.	Ich esse gerade Brot.
+16	comer|verb	comer	9500020	Ele está comendo pão.	He's eating bread.	Er isst gerade Brot.
+16	comer|verb	comer	9500025	Estamos em casa, comendo pão.	We're at home, eating bread.	Wir sind zu Hause und essen Brot.
+17	em|preposition	em	9500015	Ele lê o livro em casa.	He reads the book at home.	Er liest das Buch zu Hause.
+17	em|preposition	em	9500023	Se chover, fico em casa.	If it rains, I'll stay at home.	Wenn es regnet, bleibe ich zu Hause.
+17	em|preposition	em	9500025	Estamos em casa, comendo pão.	We're at home, eating bread.	Wir sind zu Hause und essen Brot.
+18	falar|verb	falar	9500029	Eu falo com ela.	I'm talking to her.	Ich spreche mit ihr.
+18	falar|verb	falar	9500017	Você fala português?	Do you speak Portuguese?	Sprechen Sie Portugiesisch?
+18	falar|verb	falar	9500018	Ele está sempre a falar.	He's always talking.	Er redet ständig.
+19	ler|verb	ler	9500002	Ele está a ler.	He's reading.	Er liest gerade.
+19	ler|verb	ler	9500001	Eu leio o livro.	I'm reading the book.	Ich lese das Buch.
+19	ler|verb	ler	9500015	Ele lê o livro em casa.	He reads the book at home.	Er liest das Buch zu Hause.
+20	ter|verb	ter	9500035	Ela tem razão.	She is right.	Sie hat recht.
+20	ter|verb	ter	9500010	Tens um telemóvel?	Do you have a mobile phone?	Hast du ein Handy?
+20	ter|verb	ter	9500087	Tenho dor de estômago.	I have a stomach ache.	Ich habe Bauchschmerzen.
+21	amanhã|adverb	amanhã	9500097	Ele casa amanhã.	He is getting married tomorrow.	Er heiratet morgen.
+21	amanhã|adverb	amanhã	9500082	Amanhã fico sabendo.	I'll find out tomorrow.	Morgen erfahre ich es.
+22	café|noun	café	9500099	Gosto de café.	I like coffee.	Ich mag Kaffee.
+23	cansado|adjective	cansado	9500024	Ela está cansada.	She is tired.	Sie ist müde.
+23	cansado|adjective	cansado	9500083	Ela está cansada e vai andando.	She is tired and keeps walking.	Sie ist müde und geht weiter.
+24	chamar|verb	chamar	9500004	Chamo-me João.	My name is João.	Ich heiße João.
+24	chamar|verb	chamar	9500005	Como te chamas?	What's your name?	Wie heißt du?
+25	comboio|noun	comboio	9500007	O comboio é muito bom.	The train is very good.	Der Zug ist sehr gut.
+25	comboio|noun	comboio	9500033	Vou de comboio para Lisboa.	I'm going to Lisbon by train.	Ich fahre mit dem Zug nach Lissabon.
+26	com|preposition	com	9500029	Eu falo com ela.	I'm talking to her.	Ich spreche mit ihr.
+26	com|preposition	com	9500093	Ela está com o formando.	She is with the trainee.	Sie ist bei dem Auszubildenden.
+27	dar|verb	dar	9500011	Dá-me o livro.	Give me the book.	Gib mir das Buch.
+27	dar|verb	dar	9500012	Dar-lhe-ei o livro.	I will give him the book.	Ich werde ihm das Buch geben.
+28	dizer|verb	dizer	9500016	Não me diga!	You don't say!	Sag bloß!
+28	dizer|verb	dizer	9500026	Diga-me a verdade.	Tell me the truth.	Sag mir die Wahrheit.
+29	ficar|verb	ficar	9500082	Amanhã fico sabendo.	I'll find out tomorrow.	Morgen erfahre ich es.
+29	ficar|verb	ficar	9500023	Se chover, fico em casa.	If it rains, I'll stay at home.	Wenn es regnet, bleibe ich zu Hause.
+30	muito|adverb	muito	9500007	O comboio é muito bom.	The train is very good.	Der Zug ist sehr gut.
+31	novo|adjective	novo	9500032	O livro do João é novo.	João's book is new.	
+32	te|pronoun	te	9500027	Não te vejo.	I can't see you.	Ich sehe dich nicht.
+32	te|pronoun	te	9500005	Como te chamas?	What's your name?	Wie heißt du?
+33	um|article	um	9500009	É um facto.	It's a fact.	Das ist eine Tatsache.
+33	um|article	um	9500010	Tens um telemóvel?	Do you have a mobile phone?	Hast du ein Handy?
+34	Brasil|noun	Brasil	9500071	Vou ao Brasil.	I'm going to Brazil.	Ich fahre nach Brasilien.
+35	Janeiro|noun	Janeiro	9500100	Janeiro é o primeiro mês.	January is the first month.	Der Januar ist der erste Monat.
+36	andar|verb	andar	9500083	Ela está cansada e vai andando.	She is tired and keeps walking.	Sie ist müde und geht weiter.
+37	ao|contraction	ao	9500071	Vou ao Brasil.	I'm going to Brazil.	Ich fahre nach Brasilien.
+38	autocarro|noun	autocarro	9500006	Vou de autocarro.		Ich fahre mit dem Bus.
+39	ação|noun	ação	9500030	É uma ação boa.	It's a good deed.	Das ist eine gute Tat.
+40	bem|adverb	bem	9500008	A equipa joga bem.	The team plays well.	Die Mannschaft spielt gut.
+41	casar|verb	casar	9500097	Ele casa amanhã.	He is getting married tomorrow.	Er heiratet morgen.
+42	chegar|verb	chegar	9500034	Ele chegou a casa.	He got home.	Er ist nach Hause gekommen.
+43	chover|verb	chover	9500023	Se chover, fico em casa.	If it rains, I'll stay at home.	Wenn es regnet, bleibe ich zu Hause.
+44	dor|noun	dor	9500087	Tenho dor de estômago.	I have a stomach ache.	Ich habe Bauchschmerzen.
+45	do|contraction	do	9500032	O livro do João é novo.	João's book is new.	
+46	equipa|noun	equipa	9500008	A equipa joga bem.	The team plays well.	Die Mannschaft spielt gut.
+47	esta|determiner	esta	9500096	Esta casa é bonita.	This house is beautiful.	Dieses Haus ist schön.
+48	estômago|noun	estômago	9500087	Tenho dor de estômago.	I have a stomach ache.	Ich habe Bauchschmerzen.
+49	e|conjunction	e	9500083	Ela está cansada e vai andando.	She is tired and keeps walking.	Sie ist müde und geht weiter.
+50	facto|noun	facto	9500009	É um facto.	It's a fact.	Das ist eine Tatsache.
+51	formando|noun	formando	9500093	Ela está com o formando.	She is with the trainee.	Sie ist bei dem Auszubildenden.
+52	gente|noun	gente	9500013	A gente vai a casa.	We're going home.	Wir gehen nach Hause.
+53	gosto|noun	gosto	9500037	O gosto é bom.	The taste is good.	Der Geschmack ist gut.
+54	jogar|verb	jogar	9500008	A equipa joga bem.	The team plays well.	Die Mannschaft spielt gut.
+55	me|pronoun	me	9500016	Não me diga!	You don't say!	Sag bloß!
+56	mês|noun	mês	9500100	Janeiro é o primeiro mês.	January is the first month.	Der Januar ist der erste Monat.
+57	para|preposition	para	9500033	Vou de comboio para Lisboa.	I'm going to Lisbon by train.	Ich fahre mit dem Zug nach Lissabon.
+58	primeiro|adjective	primeiro	9500100	Janeiro é o primeiro mês.	January is the first month.	Der Januar ist der erste Monat.
+59	razão|noun	razão	9500035	Ela tem razão.	She is right.	Sie hat recht.
+60	saber|verb	saber	9500082	Amanhã fico sabendo.	I'll find out tomorrow.	Morgen erfahre ich es.
+61	sempre|adverb	sempre	9500018	Ele está sempre a falar.	He's always talking.	Er redet ständig.
+62	telemóvel|noun	telemóvel	9500010	Tens um telemóvel?	Do you have a mobile phone?	Hast du ein Handy?
+63	uma|article	uma	9500030	É uma ação boa.	It's a good deed.	Das ist eine gute Tat.
+64	verdade|noun	verdade	9500026	Diga-me a verdade.	Tell me the truth.	Sag mir die Wahrheit.
+65	ver|verb	ver	9500027	Não te vejo.	I can't see you.	Ich sehe dich nicht.
+66	você|pronoun	você	9500017	Você fala português?	Do you speak Portuguese?	Sprechen Sie Portugiesisch?
+67	ótimo|adjective	ótimo	9500031	Está ótimo!	It's great!	Das ist toll!
+0	aterragem|noun	aterragem	9500088	O trem de aterragem falhou.	The landing gear failed.	Das Fahrwerk ist ausgefallen.
+0	de|preposition	de	9500088	O trem de aterragem falhou.	The landing gear failed.	Das Fahrwerk ist ausgefallen.
+0	ele|pronoun	ele	9500102	Ele não pega o livro.	He doesn't take the book.	Er nimmt das Buch nicht.
+0	falhar|verb	falhar	9500088	O trem de aterragem falhou.	The landing gear failed.	Das Fahrwerk ist ausgefallen.
+0	fato|noun	fato	9500019	O fato é novo.	The suit is new.	Der Anzug ist neu.
+0	livro|noun	livro	9500102	Ele não pega o livro.	He doesn't take the book.	Er nimmt das Buch nicht.
+0	novo|adjective	novo	9500019	O fato é novo.	The suit is new.	Der Anzug ist neu.
+0	não|adverb	não	9500102	Ele não pega o livro.	He doesn't take the book.	Er nimmt das Buch nicht.
+0	pegar|verb	pegar	9500102	Ele não pega o livro.	He doesn't take the book.	Er nimmt das Buch nicht.
+0	ser|verb	ser	9500019	O fato é novo.	The suit is new.	Der Anzug ist neu.
+0	trem|noun	trem	9500088	O trem de aterragem falhou.	The landing gear failed.	Das Fahrwerk ist ausgefallen.

@@ -16,6 +16,7 @@
     "version": "49.0.0",
     "zh": { "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/49.0.0/cldr-json/cldr-annotations-full/annotations/zh/annotations.json", "sha256": "7d49968f977021fefe6ceea2613e0313de5ea416d8f3c0a8fe3032c9b7f2ebfb", "bytes": 422486 },
     "ja": { "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/49.0.0/cldr-json/cldr-annotations-full/annotations/ja/annotations.json", "sha256": "e42dacabf2eee0aab36c168c995efeaf8add896f8940c5ee86a809d85c2816e7", "bytes": 440358 },
+    "ru": { "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/49.0.0/cldr-json/cldr-annotations-full/annotations/ru/annotations.json", "sha256": "21120cb44093843460276e571d1671a322f2bd2399cceaab4531d362ad75f62a", "bytes": 567710, "note": "Read only by scripts/topic-agents.mjs to find the Russian words with a picture (#723), not by the images packs." },
     "license": { "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/49.0.0/LICENSE", "sha256": "220ba0e1c43b99530d2d5bdb892a99dca0989414f51ab695ecd90163eaa1ec3b", "bytes": 2033 }
   }
 }

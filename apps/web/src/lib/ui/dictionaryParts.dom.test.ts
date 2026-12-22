@@ -37,6 +37,17 @@ describe('WordRow', () => {
 		expect(onclick).toHaveBeenCalledOnce();
 	});
 
+	it("a meaning's label (a rude meaning's mark, #789) is a tag before the meaning, part of the row's name", () => {
+		const { container } = render(WordRow, {
+			word: 'кончать',
+			href: '/entry/1',
+			gloss: '(vulgar, slang) to come',
+			glossLabel: 'vulgar'
+		});
+		expect(screen.getByRole('link', { name: /^кончать vulgar \(vulgar, slang\) to come$/ })).toBeTruthy();
+		expect(container.querySelector('.gloss [data-tag]')?.textContent?.trim()).toBe('vulgar');
+	});
+
 	it('without href it is a button; without a ring there is no image; selected is aria-current', () => {
 		const a = render(WordRow, { word: '鼓', onclick: vi.fn() });
 		expect(screen.getByRole('button', { name: /^鼓/ })).toBeTruthy();

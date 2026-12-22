@@ -16,6 +16,7 @@ function mount(
 	over: Partial<ReaderDisplay> = {},
 	props: {
 		hasBookRuby?: boolean;
+		stress?: boolean;
 		showAll?: boolean;
 		script?: { value: Variant; error?: string };
 		error?: string;
@@ -30,6 +31,7 @@ function mount(
 		props: {
 			display: { ...DEFAULT_DISPLAY, ...over },
 			hasBookRuby: props.hasBookRuby ?? true,
+			stress: props.stress,
 			showAll: props.showAll ?? false,
 			onchange,
 			ontoggleAll,
@@ -181,6 +183,39 @@ describe('DisplayPanel', () => {
 		expect(toggle.getAttribute('aria-pressed')).toBe('true');
 		await fireEvent.click(toggle);
 		expect(ontoggleAll).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe('DisplayPanel in a Russian book (#719)', () => {
+	it('offers a Russian book its Cyrillic fonts: the app setting, sans and serif, no Kai (#721)', async () => {
+		const { onchange } = mount({ font: 'kai' }, { hasBookRuby: false, stress: true });
+		const fonts = screen.getByRole('radiogroup', { name: 'Font' });
+		expect(
+			within(fonts)
+				.getAllByRole('radio')
+				.map((r) => r.textContent?.trim())
+		).toEqual(['App setting (Sans)', 'Sans', 'Serif']);
+		// Kai has no Cyrillic face: a stored Kai is drawn in the serif (lib/fonts hanziStack), so Serif is checked.
+		expect(within(fonts).getByRole('radio', { checked: true }).textContent?.trim()).toBe('Serif');
+		await fireEvent.click(within(fonts).getByRole('radio', { name: 'Sans' }));
+		expect(onchange).toHaveBeenLastCalledWith({ font: 'sans' });
+	});
+
+	it('offers stress marks, and no ruby size', async () => {
+		const { onchange } = mount({ readings: 'smart', smartThreshold: 70 }, { hasBookRuby: false, stress: true });
+		const choice = screen.getByRole('radiogroup', { name: 'Stress marks' });
+		expect(within(choice).getByRole('radio', { checked: true }).textContent).toBe(
+			'Smart (hide stress marks on words I know)'
+		);
+		expect(screen.getByText(/Hide the stress marks of words with a memory score of 70 or more\./)).toBeTruthy();
+		expect(screen.queryByRole('radiogroup', { name: 'Readings over words' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Ruby size' })).toBeNull();
+		await fireEvent.click(within(choice).getByRole('radio', { name: 'Never' }));
+		expect(onchange).toHaveBeenLastCalledWith({ readings: 'never' });
+		cleanup();
+		mount({}, { hasBookRuby: false });
+		expect(screen.getByRole('radiogroup', { name: 'Ruby size' })).toBeTruthy();
+		expect(screen.getByRole('radiogroup', { name: 'Font' })).toBeTruthy();
 	});
 });
 

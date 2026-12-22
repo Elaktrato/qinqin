@@ -12,13 +12,14 @@ name: android-emulator
 # Two jobs of the matrix (#37), each boots its own emulator: `core` (the shell suite of #35/#36 plus the everyday
 # paths: sign in, study with Back, reader lookup, bottom bar and back button) and `extended` (every page in qinqin
 # Day and Night, Chinese/Japanese IME composition, the writing and tone pads under real touch, performance numbers).
-# By hand, pick the suites with the `suites` input (comma list of shell, core, pages, ime, touch, perf). A nightly
-# run covers the whole set on `develop`; pull requests run `core` only (owner decision 2026-11-26).
+# By hand, pick the suites with the `suites` input (comma list of shell, core, update, pages, ime, touch, perf). A
+# nightly run covers the whole set on `develop`; pull requests run `core` only (owner decision 2026-11-26), which
+# includes `update` (#731: the app updating itself from a fake GitHub's release).
 on:
   workflow_dispatch:
     inputs:
       suites:
-        description: "Suites to run in ONE emulator (shell,core,pages,ime,touch,perf); empty runs both matrix jobs"
+        description: "Suites to run in ONE emulator (shell,core,update,pages,ime,touch,perf); empty runs both matrix jobs"
         required: false
         default: ""
       # Experiment knobs for the flake work (#37): empty keeps the defaults of the workflow.
@@ -83,6 +84,9 @@ jobs:
   emulator:
     name: emulator (${{ matrix.name }})
     runs-on: ubuntu-latest
+    env:
+      # The update suite's fake GitHub (#731, apps/android/e2e/updateFeed.mjs), reached through `adb reverse`.
+      UPDATE_FEED: http://localhost:8790
     permissions:
       contents: read
     timeout-minutes: 60
@@ -90,10 +94,14 @@ jobs:
       fail-fast: false
       # Pull requests run only the core job; the extended suites (flaky about one run in two) run nightly and by hand.
       # A dispatch with `suites` runs those suites in one emulator (a matrix entry named `custom`).
-      matrix: ${{ fromJSON(github.event_name == 'pull_request' && '{"include":[{"name":"core","suites":"shell,core"}]}' || (inputs.suites != '' && '{"include":[{"name":"custom","suites":""}]}' || '{"include":[{"name":"core","suites":"shell,core"},{"name":"extended","suites":"pages,ime,touch,perf"}]}')) }}
+      matrix: ${{ fromJSON(github.event_name == 'pull_request' && '{"include":[{"name":"core","suites":"shell,core,update"}]}' || (inputs.suites != '' && '{"include":[{"name":"custom","suites":""}]}' || '{"include":[{"name":"core","suites":"shell,core,update"},{"name":"extended","suites":"pages,ime,touch,perf"}]}')) }}
     steps:
+      # A scheduled run starts only from the default branch (main, the last release), so it checks out `develop`:
+      # the nightly run tests what the next release will ship, with the driver that matches it (as race.yml does).
+      # A pull request and a run by hand test their own commit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event_name == 'schedule' && 'develop' || '' }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -123,7 +131,8 @@ jobs:
       # The app: the first-run screen, cap sync, the `minified` APK (R8 shrinking and renaming as in the release, in a
       # debuggable build signed with the debug key, app/build.gradle), so a missing keep rule fails here. Maven Central
       # answers 429 to shared runner addresses now and then: the dependencies are cached, and a build that failed on
-      # the network is tried again (twice); any other failure (a compile error, a unit test) stops at once.
+      # the network is tried again (twice); any other failure (a compile error, a unit test) stops at once. The build
+      # names the update suite's fake GitHub (-PqinqinUpdateTestFeed, #731: only a debuggable build takes it).
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -140,7 +149,7 @@ jobs:
           npm run sync
           cd android
           for attempt in 1 2 3; do
-            if ./gradlew --no-daemon testDebugUnitTest assembleMinified 2>&1 | tee "$RUNNER_TEMP/gradle.log"; then exit 0; fi
+            if ./gradlew --no-daemon testDebugUnitTest assembleMinified -PqinqinUpdateTestFeed="$UPDATE_FEED" 2>&1 | tee "$RUNNER_TEMP/gradle.log"; then exit 0; fi
             grep -qE 'Could not (GET|HEAD|resolve)|status code (429|5[0-9][0-9])|Read timed out|Connection (reset|refused)|Premature end of Content-Length' "$RUNNER_TEMP/gradle.log" || exit 1
             echo "::warning::Gradle failed on the network (attempt $attempt of 3)"
             sleep $((attempt * 60))
@@ -148,9 +157,35 @@ jobs:
           exit 1
       - name: Locate the APK
         run: |
-          apk=$(realpath apps/android/android/app/build/outputs/apk/minified/app-minified.apk)
+          apk="$RUNNER_TEMP/app-minified.apk"
+          cp apps/android/android/app/build/outputs/apk/minified/app-minified.apk "$apk"
           echo "APK=$apk" >> "$GITHUB_ENV"
           echo "APK size: $(stat -c %s "$apk") bytes (minified)" >> "$GITHUB_STEP_SUMMARY"
+      # The update suite (#731) needs the same app at a higher version (signed with the same debug key) and that one
+      # re-signed with a throw-away key. The merged manifest of the build with the updater names its permission.
+      - name: Build the update suite's APKs
+        working-directory: apps/android/android
+        run: |
+          set -o pipefail
+          manifest=$(find app/build/intermediates -path '*merged_manifest*minified*' -name AndroidManifest.xml | head -1)
+          grep -q 'android.permission.REQUEST_INSTALL_PACKAGES' "${manifest:-/dev/null}" \
+            || { echo "::error::the build with the updater lacks REQUEST_INSTALL_PACKAGES ($manifest)"; exit 1; }
+          next=$(node -p "const v = require('../package.json').version.split('.').map(Number); [v[0], v[1], v[2] + 1].join('.')")
+          ./gradlew --no-daemon assembleMinified -PqinqinUpdateTestFeed="$UPDATE_FEED" \
+            -PqinqinVersionName="$next" -PqinqinVersionCode=2
+          cp app/build/outputs/apk/minified/app-minified.apk "$RUNNER_TEMP/app-newer.apk"
+          pass=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore "$RUNNER_TEMP/other.jks" -storepass "$pass" -keypass "$pass" -alias other \
+            -dname CN=qinqin-e2e-other -keyalg RSA -keysize 2048 -validity 2 > /dev/null
+          tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$tools/apksigner" sign --ks "$RUNNER_TEMP/other.jks" --ks-pass "pass:$pass" --ks-key-alias other \
+            --out "$RUNNER_TEMP/app-other-key.apk" "$RUNNER_TEMP/app-newer.apk"
+          rm -f "$RUNNER_TEMP/other.jks"
+          {
+            echo "E2E_UPDATE_VERSION=$next"
+            echo "E2E_UPDATE_APK=$RUNNER_TEMP/app-newer.apk"
+            echo "E2E_UPDATE_APK_OTHER_KEY=$RUNNER_TEMP/app-other-key.apk"
+          } >> "$GITHUB_ENV"
 
       # KVM for the emulator on the Linux runner.
       - name: Enable KVM
@@ -217,6 +252,23 @@ jobs:
           path: apps/android/e2e-out/
           retention-days: 14
           if-no-files-found: ignore
+      # A store build (#731): -PqinqinUpdater=off leaves the updater out entirely: no updater class is compiled and the
+      # merged manifest has neither REQUEST_INSTALL_PACKAGES nor the install receiver. After the emulator run, so a
+      # finding never hides the test results.
+      - name: A store build has no updater
+        if: ${{ !cancelled() && steps.apk.outcome == 'success' }}
+        working-directory: apps/android/android
+        run: |
+          ./gradlew --no-daemon -PqinqinUpdater=off :app:processReleaseMainManifest :app:compileReleaseJavaWithJavac
+          manifest=$(find app/build/intermediates -path '*merged_manifest*release*' -name AndroidManifest.xml | head -1)
+          [ -n "$manifest" ] || { echo "::error::no merged release manifest"; exit 1; }
+          if grep -En 'REQUEST_INSTALL_PACKAGES|qinqin\.shell\.update\.' "$manifest"; then
+            echo "::error::the store build's manifest names the updater ($manifest)"; exit 1
+          fi
+          if find app/build/intermediates/javac/release -path '*qinqin/shell/update*' | grep -q .; then
+            echo "::error::the store build compiled the updater"; exit 1
+          fi
+          echo "Store build (-PqinqinUpdater=off): no updater class, no REQUEST_INSTALL_PACKAGES" >> "$GITHUB_STEP_SUMMARY"
       # Supply chain (#327): what the APK ships (releaseRuntimeClasspath, every project's external modules), written
       # as Gradle lock state through a CI-only init script (the committed build does not lock), checked to hold only
       # that configuration, and scanned by Trivy like the image: HIGH and CRITICAL with a fix available fail, unless

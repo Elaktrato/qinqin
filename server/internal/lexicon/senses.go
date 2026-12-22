@@ -37,8 +37,13 @@ const TagAntonym = "ant:"
 // client shows it nowhere as a chip.
 const TagShort = "short"
 
-// Marks of a sensitive unit, strongest first.
+// Marks. A rude mark (slur, vulg, derog; strongest first) makes a gloss
+// sensitive: folded and last (#789). The slang mark is a label only: a
+// JMdict sense tagged slang keeps its place, unfolded, and its unit carries
+// the mark (owner, 2026-12-21: common slang is a normal meaning); a gloss
+// noted "(slang)" in its text is an ordinary gloss.
 const (
+	MarkSlur       = "slur"
 	MarkVulgar     = "vulg"
 	MarkDerogatory = "derog"
 	MarkSlang      = "sl"
@@ -49,18 +54,44 @@ const (
 type SenseUnit struct {
 	Sense   int
 	Class   string
-	Mark    string // "" for an everyday unit
+	Mark    string // a sensitive unit's rude mark; "sl" on a slang sense's unit; else ""
 	Folded  bool
 	Glosses []string
 }
 
-// ExplicitWords are the whole words (any case) that mark a gloss vulgar
-// where the dictionary left it unmarked (黄色 "vulgar; lewd; pornographic").
-var ExplicitWords = []string{
-	"fuck", "fucking", "fucked", "fucker", "cunt", "dick", "penis", "vagina", "testicles",
-	"prostitute", "prostitutes", "prostitution", "whore", "whores", "slut", "sluts",
-	"porn", "porno", "pornographic", "pornography", "lewd", "obscene", "masturbate", "masturbation",
+// ExplicitList is the explicit-word list of one gloss language: Always marks
+// a gloss of any dictionary, Topic (words naming a topic, not a register:
+// penis, prostitute) only one of a dictionary that does not label its rude
+// senses itself (#799: pénis, prostituta and prepúcio are neutral words in
+// the Wiktionary packs).
+type ExplicitList struct {
+	Always, Topic []string
 }
+
+// ExplicitWords are the whole words (any case) that mark a gloss vulgar
+// where the dictionary left it unmarked (黄色 "vulgar; lewd; pornographic"),
+// by the language of the gloss (a sense's GlossLanguage, "" reading as en):
+// a gloss in any other language has none, and an English list never reads a
+// German gloss (#799: German "dick" is "thick").
+var ExplicitWords = map[string]ExplicitList{
+	"en": {
+		Always: []string{"fuck", "fucking", "fucked", "fucker", "cunt", "dick", "whore", "whores", "slut", "sluts"},
+		Topic: []string{"penis", "vagina", "testicles", "prostitute", "prostitutes", "prostitution",
+			"porn", "porno", "pornographic", "pornography", "lewd", "masturbate", "masturbation"},
+	},
+	"de": {
+		Always: []string{"ficken", "fickt", "fickte", "gefickt", "Fotze", "Fotzen", "Möse", "Wichser", "Nutte", "Nutten",
+			"Schlampe", "Schlampen", "Hurensohn", "Schwuchtel"},
+		Topic: []string{"Prostituierte", "Prostituierter", "Hure", "Huren", "Porno", "Pornos",
+			"pornografisch", "pornographisch", "Pornografie", "Pornographie"},
+	},
+}
+
+// TagLabelled marks a sense of a dictionary that labels its rude senses
+// itself (a pack whose manifest says rudeLabels: the Wiktionary meaning
+// packs): only the Always explicit words read its glosses (#799). A client
+// shows it nowhere as a chip.
+const TagLabelled = "labelled"
 
 // VulgarCharacters mark a gloss vulgar wherever they appear: CC-CEDICT
 // points at them from lines it leaves unmarked (草 cào "variant of 肏").
@@ -144,28 +175,56 @@ func SenseReadings(s Sense) []string {
 	return out
 }
 
-var (
-	explicitWord = regexp.MustCompile(`(?i)\b(?:` + strings.Join(ExplicitWords, "|") + `)\b`)
-	// note is a parenthesised note of a gloss, CC-CEDICT's marker form.
-	note       = regexp.MustCompile(`\(([^()]*)\)`)
-	noteVulgar = regexp.MustCompile(`(?i)vulgar|expletive`)
-	noteDerog  = regexp.MustCompile(`(?i)derog|pejorative|offensive`)
-	noteSlang  = regexp.MustCompile(`(?i)slang`)
-)
+// explicitWord matches the explicit words of a gloss language: always, and
+// with the topic words.
+var explicitWord = func() map[string][2]*regexp.Regexp {
+	re := func(words []string) *regexp.Regexp {
+		return regexp.MustCompile(`(?i)\b(?:` + strings.Join(words, "|") + `)\b`)
+	}
+	out := map[string][2]*regexp.Regexp{}
+	for lang, l := range ExplicitWords {
+		out[lang] = [2]*regexp.Regexp{re(l.Always), re(slices.Concat(l.Always, l.Topic))}
+	}
+	return out
+}()
 
-// tagMarks are the JMdict sense tags that mark every gloss of a sense.
-var tagMarks = map[string]string{
-	"vulg": MarkVulgar, "derog": MarkDerogatory, "sl": MarkSlang, "net-sl": MarkSlang, "m-sl": MarkSlang,
+// explicit reports whether gloss g of a sense with tags, in gloss language
+// lang ("" for en), has an explicit word of its list.
+func explicit(g, lang string, tags []string) bool {
+	if lang == "" {
+		lang = "en"
+	}
+	res, ok := explicitWord[lang]
+	if !ok {
+		return false
+	}
+	if slices.Contains(tags, TagLabelled) {
+		return res[0].MatchString(g)
+	}
+	return res[1].MatchString(g)
 }
 
-// markRank orders marks, the strongest highest; "" is no mark.
+// tagMarks are the JMdict sense tags that mark every gloss of a sense
+// rude; slangTags those that label a sense slang (MarkSlang, in place);
+// euphTags those that keep the explicit words off (a euphemism).
+var (
+	tagMarks  = map[string]string{"vulg": MarkVulgar, "derog": MarkDerogatory}
+	slangTags = []string{"sl", "net-sl", "m-sl"}
+	euphTags  = []string{"euph"}
+)
+
+// RudeMark reports whether m is a rude mark (slur, vulg, derog): a
+// sensitive unit's.
+func RudeMark(m string) bool { return markRank(m) > 0 }
+
+// markRank orders rude marks, the strongest highest; "" is no mark.
 func markRank(m string) int {
 	switch m {
-	case MarkVulgar:
+	case MarkSlur:
 		return 3
-	case MarkDerogatory:
+	case MarkVulgar:
 		return 2
-	case MarkSlang:
+	case MarkDerogatory:
 		return 1
 	}
 	return 0
@@ -178,29 +237,33 @@ func stronger(a, b string) string {
 	return a
 }
 
-// glossMark is the mark of gloss g of a sense whose tag mark is tagMark.
-func glossMark(g, tagMark string) string {
-	m := tagMark
-	for _, n := range note.FindAllStringSubmatch(g, -1) {
-		switch {
-		case noteVulgar.MatchString(n[1]):
-			m = stronger(m, MarkVulgar)
-		case noteDerog.MatchString(n[1]):
-			m = stronger(m, MarkDerogatory)
-		case noteSlang.MatchString(n[1]):
-			m = stronger(m, MarkSlang)
-		}
+// glossMark is the rude mark of gloss g of a sense with tags, "" for none:
+// the strongest of its tags' marks and its labels' (noteLabels); only when
+// neither gives one and nothing calls it a euphemism, vulg for an explicit
+// word or a vulgar character (#789: a label decides over the explicit words,
+// so "(Brazil, derogatory) prostitute" is derogatory).
+func glossMark(g string, s Sense) string {
+	tags := s.Tags
+	m := ""
+	for _, t := range tags {
+		m = stronger(m, tagMarks[t])
 	}
-	if explicitWord.MatchString(g) {
-		m = MarkVulgar
+	labelled, euph := noteLabels(g)
+	m = stronger(m, labelled.mark)
+	if m != "" || labelled.named || euph || slices.ContainsFunc(tags, func(t string) bool { return slices.Contains(euphTags, t) }) {
+		return m
 	}
-	for _, c := range VulgarCharacters {
-		if strings.Contains(g, c) {
-			m = MarkVulgar
-		}
+	if explicit(g, s.GlossLanguage, tags) || slices.ContainsFunc(VulgarCharacters, func(c string) bool { return strings.Contains(g, c) }) {
+		return MarkVulgar
 	}
-	return m
+	return ""
 }
+
+// GlossRudeMark is the rude mark of gloss g of sense s under the sense
+// display rule (its sense's tags, its notes, its explicit words and
+// characters), "" for a gloss that is not rude. Search ranks a meaning
+// found only in rude glosses below the others (#789).
+func GlossRudeMark(s Sense, g string) string { return glossMark(g, s) }
 
 // DisplaySenses returns the display units of senses (stored order, or the
 // person's dictionary order a caller put them in). With a pinned reading,
@@ -235,10 +298,6 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 			buckets[s.DictionaryID] = b
 			order = append(order, s.DictionaryID)
 		}
-		tagMark := ""
-		for _, t := range s.Tags {
-			tagMark = stronger(tagMark, tagMarks[t])
-		}
 		class := ClassEveryday
 		switch {
 		case slices.Contains(s.Tags, TagShort):
@@ -247,9 +306,12 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 			class = ClassMinor
 		}
 		plain := SenseUnit{Sense: i, Class: class}
+		if slices.ContainsFunc(s.Tags, func(t string) bool { return slices.Contains(slangTags, t) }) {
+			plain.Mark = MarkSlang
+		}
 		marked := SenseUnit{Sense: i, Class: ClassSensitive}
 		for _, g := range s.Glosses {
-			if m := glossMark(g, tagMark); m != "" {
+			if m := glossMark(g, s); m != "" {
 				marked.Mark = stronger(marked.Mark, m)
 				marked.Glosses = append(marked.Glosses, g)
 			} else {
@@ -336,7 +398,7 @@ func GlossTiers(senses []Sense, preferred string) [][]Sense {
 // short unit across every sense first, so an English short sense
 // (ja-glosses-openjlpt) would beat a Spanish reader's everyday Spanish
 // sense; and DisplayGloss within a tier would not either: a tier of only
-// vulgar or slang glosses would beat a clean English gloss. The reading
+// vulgar or derogatory glosses would beat a clean English gloss. The reading
 // pin narrows every tier alike, before the split.
 func PreferredDisplayGloss(senses []Sense, preferred, pinned string) string {
 	if key := readingKey(pinned); key != "" && slices.ContainsFunc(senses, func(s Sense) bool {

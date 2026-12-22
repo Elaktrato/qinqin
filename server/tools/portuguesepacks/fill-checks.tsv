@@ -1,0 +1,179 @@
+# The fill's check words (#742, REVIEW.md "P4", D10): false friends between Portugal and Brazil, or between Portuguese
+# and German. When the fill gives such a word meanings, one of "first" must be among them and comes first, the words of
+# "brazil" carry the Brazil label, the words of "drop" are left out; when none of "first" is found, the word is not
+# filled and filled.tsv lists it. Lists are comma-separated German (or English) headwords as the tables write them.
+lang	word	first	brazil	drop	reason
+de	constipação	Erkältung, Schnupfen	Verstopfung		Portugal: a cold; Brazil: constipation
+de	propina	Studiengebühr, Studiengebühren	Bestechungsgeld, Schmiergeld		Portugal: tuition fee; Brazil: bribe
+de	apelido	Nachname, Familienname	Spitzname		Portugal: surname; Brazil: nickname
+de	camisola	Pullover	Nachthemd		Portugal: jumper; Brazil: nightdress
+de	fato	Anzug	Tatsache		Portugal: suit; Brazil: fact (Portugal facto)
+de	banheiro	Bademeister	Badezimmer, Bad, Toilette		Portugal: lifeguard; Brazil: bathroom
+de	puxar	ziehen		drücken	to pull, never to push
+de	pretender	beabsichtigen, vorhaben, wollen		vorgeben	to intend, not to pretend
+# The teachers' read of the second real build (2026-12-22, REVIEW.md "P2/P4: the second real build"): the held, dropped
+# and "read:" groups, the possible Brazilian senses (D9) and the 200 most frequent filled words (D26). A word whose
+# first meaning is not offered is held until it gets one by hand (#835 (a)). A reflexive German verb is written without
+# "sich", as the tables write it (ausloggen).
+de	rápido	schnell		schleunig, dalli	dalli is an interjection, not the adverb; held; dated and wrong words; follow-up adds schnell for the adverb
+de	tagarelar	plappern			einreden is the wrong sense; held
+de	grana	Moos		Schickermoos, Matte	obsolete or obscure money slang
+de	verdinha	Gras			money words are the wrong sense; held
+de	cheta	Moos		Schickermoos, Matte	obsolete or obscure money slang
+de	buceta	Muschi		Möse	one meaning is enough; follow-up: vulgar label
+de	carcanhol	Moos		Schickermoos, Matte	obsolete or obscure money slang
+de	puxa-saco	Speichellecker		Arschkriecher	puxa-saco is colloquial, not vulgar
+de	pilim	Moos		Schickermoos, Matte	obsolete or obscure money slang
+de	xota	Pussy, Schwanz	Pussy		vagina sense is Brazilian; pt-PT slang sense is penis; held
+de	cerva	Bier			Hirschkuh is not this entry's sense; held
+de	tapear	reinlegen			derb German for an informal verb; held
+de	bufunfa	Moos		Schickermoos, Matte	obsolete or obscure money slang
+de	fazer cocó	Aa machen			kacken is derb; held
+de	aqui	hier		hüben	da belongs to aí; held; regional word
+de	nada	nichts, Nichts		bisschen	bisschen is a fragment of kein bisschen; held; wrong sense
+de	atenção	Aufmerksamkeit			Acht alone misleads; held
+de	principal	hauptsächlich			übergeordnet is a narrow linguistics sense; held
+de	parir	gebären			kalben is animal-specific; held
+de	apoio	Unterstützung			Hinterhalt reads as ambush; held
+de	notícia	Nachricht			Hiobsbotschaft is bad news only; held
+de	rejeitar	ablehnen			abblitzen is the wrong direction; held
+de	detenção	Haft			Knast is slang; held
+de	celular	Handy	Handy		Brazilian word; pt-PT telemóvel
+de	arame	Draht			money slang must not be the only meaning; held; held until Draht is offered
+de	pia	Spüle, Waschbecken			holy-water font is a sub-sense; held
+de	patinho	Entchen, Entenküken			rubber duck is the wrong sense; held
+de	geleira	Kühlbox			Kühlschrank is African usage; held; held until Kühlbox is offered
+de	flertar	flirten	flirten		Brazilian form; pt-PT flirtar
+de	fermento	Hefe			Sauerteig is the wrong sense; held
+de	cupim	Termite			regional hairstyle sense; held
+de	magrela	Fahrrad, Bohnenstange	Fahrrad		bicycle sense is Brazilian; held
+de	peixe-sapo	Seeteufel			local dialect use; held
+de	cartaxo	Schwarzkehlchen			local dialect use; held
+de	encarniçado	erbittert			wrong sense; held
+de	bacurau	Ziegenmelker, Nachtschwalbe			wrong bird; held
+de	canimambo	danke			merci is regional German; held
+de	despedida	Abschied			dismissal is despedimento; held
+de	leite moça	Kondensmilch	Kondensmilch, Büchsenmilch		Brazilian term
+de	papel higiénico	Toilettenpapier		WC-Papier, Klosettpapier	neutral word first (the fill reaches papel higiénico, the headword of papel higiênico)
+de	videoporteiro	Videogegensprechanlage			wrong device; held
+de	ver	sehen			held until sehen is offered; hold: main sense not offered
+de	sair	weggehen		ausloggen	leave/go out is the main sense; main sense first
+de	ligar	anschalten, anschließen		verschwistern	turn on first; drop odd verschwistern; odd word; follow-up adds anrufen
+de	fogo	Feuer			held until Feuer is offered
+de	boca	Mund			held until Mund is offered
+de	desistir	aufgeben			held until aufgeben is offered
+de	bocado	Bissen		Ende	drop misleading Ende
+de	esperança	Hoffnung			held until Hoffnung is offered
+de	direção	Richtung			held until Richtung is offered
+de	tia	Tante			held until Tante is offered
+de	duro	hart	klamm		"broke" sense is Brazilian
+de	legal	rechtlich	toll		"cool" sense is Brazilian
+de	social	sozial			held until sozial is offered
+de	cu	Arsch			held until vulgar Arsch is offered
+de	produzir	produzieren		entstehen	entstehen is the wrong sense
+de	tropa	Truppe			held until Truppe is offered
+de	galinha	Henne		Bordsteinschwalbe	wrong slang sense
+de	sacar	ziehen			held until (heraus)ziehen is offered
+de	frigorífico	Kühlschrank		Gefrierschrank	freezer is congelador
+de	enrolar	winden		verscheißern	derb word on a neutral word
+de	limão	Zitrone	Limette, Limone		limão = lime only in Brazil
+de	bobo	Hofnarr			held until Hofnarr is offered
+de	trem	Satz			held until the pt-PT sense is offered
+de	lanche	Imbiss			held until Imbiss is offered
+de	gaita	Mundharmonika	Akkordeon	Pinke, Matte	instrument first; one money-slang word kept
+de	blusa	Bluse	Pulli		Pulli is Brazil-only
+de	tela	Leinwand			held until Leinwand is offered
+de	consolo	Trost	Dildo		dildo sense is Brazilian
+de	prefeito	Präfekt			held until Präfekt is offered
+de	chifre	Horn			held until Horn is offered
+de	papo	Kropf			held until Kropf is offered
+de	vagabunda	Landstreicherin			held until Landstreicherin is offered
+de	matadouro	Schlachthof		Metzgerei	wrong-sense German word
+de	piranha	Piranha	Bordsteinschwalbe		Brazil-only vulgar sense
+de	pedreira	Steinbruch			held until Steinbruch is offered
+de	quadra	Vierzeiler			held until Vierzeiler is offered
+de	balada	Ballade			held until Ballade is offered
+de	camisinha	Hemdchen			held until Hemdchen is offered
+de	bacana	schick			held: all meanings Brazil-only
+de	pelado	geschält			held until the pt-PT sense is offered
+de	saliência	Ausbuchtung		Bauch	Bauch misleads
+de	esfregão	Topfkratzer			held until Topfkratzer is offered
+de	calota	Kalotte			held until Kalotte is offered
+de	gravadora	Plattenfirma			held
+de	canudo	Röhre			held until Röhre is offered
+de	acréscimo	Zuwachs			held until Zuwachs is offered
+de	porão	Bauch	Keller, Untergeschoss		basement is Brazil-only
+de	bidé	Bidet	Nachttisch		nightstand is Brazil-only
+de	boceta	Schachtel			held until Schachtel is offered
+de	floricultura	Blumenzucht			held until Blumenzucht is offered
+de	perua	Truthenne			held until Truthenne is offered
+de	casquinha	Schale			held until the pt-PT sense is offered
+de	cadarço	Florettseide			held: Schnürsenkel etc. Brazil-only
+de	lapiseira	Druckbleistift			held until Druckbleistift is offered
+de	autarquia	Gebietskörperschaft			held
+de	sanfona	Drehleier			held until Drehleier is offered
+de	quintilhão	Quintillion			held
+de	frentista	Frontist			held
+de	cachorra	Welpe			held until Welpe is offered
+de	calçada	Pflaster			held until Pflaster is offered
+de	geladeira	Eismaschine			held
+de	parada	Parade			held
+de	que	was			hold: welcher is the wrong sense
+de	a	sie, es			hold: ihn is the wrong gender
+de	de	aus		ab	ab is a marginal sense; follow-up adds von first
+de	para	nach, zu		vor	vor (früher) is the wrong sense; follow-up adds für first
+de	poder	können			noun held (Kraft is not the main sense); verb unchanged
+de	por	durch, für			hold: seit wrong, um alone misleads
+de	em	auf, an		bei	bei is not a sense of em; follow-up adds in first
+de	bem	Gut		Schatz	adverb and interjection held; noun shows Gut
+de	como	als			adverb held (wodurch wrong)
+de	sim	ja			hold: na ja is the wrong sense
+de	mais	mehr			hold: main sense not offered
+de	já	schon			main sense first
+de	tudo	alles			hold: all is not the usable headword
+de	porque	weshalb, denn		davon	davon is wrong
+de	então	damals		derzeit, damit, denn	wrong and regional senses; follow-up adds dann, also
+de	passar	verstreichen		bügeln	ironing is passar a ferro; follow-up adds vorbeigehen, verbringen
+de	seu	sein			hold: dein is the Brazilian use
+de	mesmo	gleich, wirklich		nämlich	wrong sense
+de	ouvir	hören		verhören	misleading sense
+de	bom	gut			main sense first
+de	até	bis			hold: an is the wrong sense
+de	preciso	präzise		träf	regional word; follow-up adds nötig
+de	pessoa	Person			equivalent first
+de	olá	hallo			hold: regional greeting only
+de	andar	Stock			verb held (treten wrong); noun Stock first
+de	sempre	immer		alleweil, allemal	regional and misleading
+de	pelo	Fell		Haar	head hair is cabelo; follow-up adds (Körper-)Haar
+de	pedir	bitten		anhalten	misleading word; follow-up bestellen gloss
+de	rapaz	Junge		Bub	regional word
+de	dinheiro	Geld		Para	not German for money
+de	pois	denn			hold: archaic word only
+de	pôr	tun			egg-laying sense not first
+de	trazer	mitbringen			closer sense first; follow-up adds bringen
+de	volta	Rückfahrt		Umweg	Umweg misleads; follow-up adds Rückkehr, Runde
+de	embora	obgleich		wenn	misleading word; follow-up adds obwohl
+de	entender	verstehen			hold: slang German word only
+de	família	Familie			hold: Geschlecht misleads
+de	razão	Vernunft		Fug	archaic; follow-up adds Grund, Recht (ter razão)
+de	único	einzig		einsam	wrong sense
+de	dentro	drin		ein	odd headword; follow-up adds drinnen, innen
+de	mandar	entsenden		expedieren	rare word; follow-up adds schicken, befehlen
+de	seguir	verfolgen		aufpassen, anschließen	wrong senses; follow-up adds folgen first
+de	manter	behalten		asservieren	jargon; follow-up adds halten, beibehalten
+de	caso	Fall			main sense first
+de	escolher	auswählen		auserkiesen	archaic
+de	lutar	bekämpfen		umkämpfen	wrong sense; follow-up adds kämpfen first
+de	caminho	Weg			main sense first
+de	medo	Angst		Schreck	wrong sense
+de	casar	heiraten			hold: main sense not offered
+de	desaparecer	verschwinden		verlaufen	wrong sense
+de	segurar	halten		zeichnen	wrong sense; follow-up adds festhalten
+de	pessoal	persönlich		personal	misleading word
+de	cuidado	Achtsamkeit		Acht	Acht misleads; follow-up adds Vorsicht, Sorgfalt first
+de	controlar	kontrollieren			equivalent first
+de	guerra	Auseinandersetzung		Orlog	archaic; follow-up adds Krieg first
+de	enviar	entsenden		expedieren	rare word; follow-up adds schicken, senden
+de	fechar	zumachen		zusammenschlagen	misleading; follow-up adds schließen first
+de	menina	Mädchen		Deern	regional word
+de	guardar	aufbewahren		versorgen	regional sense

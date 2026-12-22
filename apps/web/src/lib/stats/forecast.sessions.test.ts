@@ -195,6 +195,41 @@ describe('the review forecast matches what sessions plan (#304)', () => {
 		expect(reviewsOf(forecast.days[0])).toBe(reviewsOf(vocabOnly.days[0]));
 	});
 
+	it('a leech rescue’s rest moves a card past its last day, as sessions leave it out until then', () => {
+		const rested = CARDS.map((card) => ({ ...card, buried: { day: '2027-03-24', until: '2027-03-30' } }));
+		const withRest = reviewForecast({
+			cards: rested,
+			reviews: REVIEWS,
+			deckIds: DECKS,
+			kinds: KINDS,
+			deckSettings: SETTINGS,
+			now: new Date(NOW),
+			w: DEFAULT_W,
+			ctx,
+			days: HORIZON
+		});
+		let cumulative = 0;
+		for (const day of withRest.days) {
+			cumulative += reviewsOf(day);
+			const at = endOf(day.day);
+			const due = dueCounts({
+				cards: rested,
+				reviews: REVIEWS,
+				deckIds: DECKS,
+				kinds: KINDS,
+				deckSettings: SETTINGS,
+				now: new Date(at),
+				w: DEFAULT_W,
+				ctx: ctxAt(at)
+			}).due;
+			if (!day.vacation) expect(cumulative, day.day).toBe(due);
+		}
+		// Every card rests: nothing is due through the last day, and the day after takes it all.
+		const until = withRest.days.findIndex((d) => d.day === '2027-03-30');
+		expect(withRest.days.slice(0, until + 1).reduce((n, d) => n + reviewsOf(d), 0)).toBe(0);
+		expect(reviewsOf(withRest.days[until + 1])).toBeGreaterThan(0);
+	});
+
 	it('the new cards of each day are what the daily limits admit then', () => {
 		const studied = new Set<string>();
 		for (const day of forecast.days) {

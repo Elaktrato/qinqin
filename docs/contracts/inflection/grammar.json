@@ -1,0 +1,325 @@
+{
+ "version": 2,
+ "rule": "inflection/grammar",
+ "note": "The grammar of a Russian or Portuguese dictionary entry, kept as the entry attr grammar, a JSON object written by server/tools/russianpacks (tables.go) and server/tools/portuguesepacks (tables.go). The cases with a key are the attrs russianpacks writes for its sample, the ru-words entry of that key (Go: tools/russianpacks tables_test.go); the cases with a ptKey are the attrs portuguesepacks writes for its sample, the pt-words entry of that key (Go: tools/portuguesepacks tables_test.go); every case's expect is what the web reads from the attrs (lib/entry/wordGrammar.ts). null: no grammar.",
+ "cases": [
+  {
+   "name": "an animate masculine noun with a gender partner",
+   "word": "учитель",
+   "key": "учи́тель|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"animate\":true,\"genderPartners\":[\"учи́тельница\"]}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": "m",
+    "animate": true,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [
+     "учи́тельница"
+    ],
+    "uniform": false,
+    "plural": [],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "an indeclinable noun",
+   "word": "кофе",
+   "key": "ко́фе|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"animate\":false,\"indeclinable\":true}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": "m",
+    "animate": false,
+    "indeclinable": true,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "a plural-only noun",
+   "word": "ножницы",
+   "key": "но́жницы|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"number\":\"plural-only\"}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": "f",
+    "animate": null,
+    "indeclinable": false,
+    "number": "plural-only",
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "a perfective verb with its aspect partner",
+   "word": "сказать",
+   "key": "сказа́ть|verb",
+   "attrs": {
+    "grammar": "{\"pos\":\"verb\",\"aspect\":\"perfective\",\"aspectPartners\":[\"говори́ть\"]}"
+   },
+   "expect": {
+    "pos": "verb",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": "perfective",
+    "aspectPartners": [
+     "говори́ть"
+    ],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "an adjective",
+   "word": "хороший",
+   "key": "хоро́ший|adjective",
+   "attrs": {
+    "grammar": "{\"pos\":\"adjective\"}"
+   },
+   "expect": {
+    "pos": "adjective",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "a noun whose gender the export does not give",
+   "word": "замок",
+   "key": "за́мок|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\"}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "not an object is no grammar",
+   "word": "x",
+   "attrs": {
+    "grammar": "[1]"
+   },
+   "expect": null
+  },
+  {
+   "name": "broken JSON is no grammar",
+   "word": "x",
+   "attrs": {
+    "grammar": "{"
+   },
+   "expect": null
+  },
+  {
+   "name": "unknown values are null, non-string partners skipped",
+   "word": "x",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"x\",\"animate\":\"yes\",\"number\":\"dual\",\"aspect\":\"none\",\"aspectPartners\":[1,\"а́\"],\"genderPartners\":\"b\"}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [
+     "а́"
+    ],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "no grammar attr",
+   "word": "x",
+   "attrs": {},
+   "expect": null
+  },
+  {
+   "name": "a Portuguese noun with its plural, feminine and feminine plural",
+   "word": "alemão",
+   "ptKey": "alemão|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"alemães\"],\"feminine\":[\"alemã\"],\"femininePlural\":[\"alemãs\"]}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": "m",
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [
+     "alemães"
+    ],
+    "feminine": [
+     "alemã"
+    ],
+    "femininePlural": [
+     "alemãs"
+    ],
+    "parts": []
+   }
+  },
+  {
+   "name": "a Portuguese noun of common gender (o/a estudante)",
+   "word": "estudante",
+   "ptKey": "estudante|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"common\",\"plural\":[\"estudantes\"]}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": "common",
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [
+     "estudantes"
+    ],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "a Portuguese adjective with one form for both genders",
+   "word": "feliz",
+   "ptKey": "feliz|adjective",
+   "attrs": {
+    "grammar": "{\"pos\":\"adjective\",\"uniform\":true,\"plural\":[\"felizes\"]}"
+   },
+   "expect": {
+    "pos": "adjective",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [],
+    "uniform": true,
+    "plural": [
+     "felizes"
+    ],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "a Portuguese noun whose gender changes with its meaning: no gender",
+   "word": "capital",
+   "ptKey": "capital|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"plural\":[\"capitais\"]}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [
+     "capitais"
+    ],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": []
+   }
+  },
+  {
+   "name": "a Portuguese contraction and its parts",
+   "word": "do",
+   "ptKey": "do|contraction",
+   "attrs": {
+    "grammar": "{\"pos\":\"other\",\"parts\":[\"de\",\"o\"]}"
+   },
+   "expect": {
+    "pos": "other",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [],
+    "uniform": false,
+    "plural": [],
+    "feminine": [],
+    "femininePlural": [],
+    "parts": [
+     "de",
+     "o"
+    ]
+   }
+  }
+ ]
+}

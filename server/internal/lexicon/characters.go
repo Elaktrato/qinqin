@@ -325,8 +325,8 @@ func isMetaGloss(g string) bool {
 
 // firstMeaning picks the gloss of a glossLists value: over every gloss
 // of every sense in order, the first non-empty one that is not a meta
-// line nor marked slang, vulgar or derogatory (the sense display rule's
-// gloss marks, docs/contracts/senses); when all are, the first non-empty
+// line nor marked vulgar or derogatory (the sense display rule's rude
+// gloss marks, docs/contracts/senses; slang is a normal meaning, #789); when all are, the first non-empty
 // one. Most characters stop
 // at the first gloss, so the later lists are decoded only when needed.
 func firstMeaning(lists string) (string, error) {
@@ -340,7 +340,7 @@ func firstMeaning(lists string) (string, error) {
 			if g == "" {
 				continue
 			}
-			if !isMetaGloss(g) && glossMark(g, "") == "" {
+			if !isMetaGloss(g) && glossMark(g, Sense{}) == "" {
 				return g, nil
 			}
 			if first == "" {

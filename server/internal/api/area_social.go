@@ -137,6 +137,11 @@ func (s *socialAPI) routes() []route {
 		{"PUT /api/challenges/{id}/me", s.handleJoinChallenge, accUser, nil, noTok, ownObject},
 		{"DELETE /api/challenges/{id}/me", s.handleLeaveChallenge, accUser, nil, noTok, ownObject},
 		{"POST /api/challenges/{id}/seen", s.handleChallengeSeen, accUser, nil, noTok, ownObject},
+		// The weekly group board: members who opt in see each other's week; numbers only.
+		{"GET /api/groups/{id}/board", s.handleGroupBoard, accUser, nil, noTok, ownGroup},
+		{"PUT /api/groups/{id}/board/me", s.handlePutGroupBoard, accUser, nil, noTok, ownGroup},
+		// The Community achievements: the caller's own social counts.
+		{"GET /api/milestones/community", s.handleCommunityMilestones, accUser, nil, noTok, ownSelf},
 		{"GET /api/admin/shared-decks", s.handleAdminSharedDecks, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/shared-decks/settings", s.handlePutSharedDeckSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/shared-decks/{id}/approve", s.handleApproveSharedDeck, accAdmin, nil, noTok, ownAdmin},

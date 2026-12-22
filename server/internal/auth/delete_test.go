@@ -87,6 +87,9 @@ var seedSQL = map[string][]string{
 	// user's dismissal of it (removed).
 	"announcement_dismissals": {`INSERT INTO announcements (audience, severity, lang, title, body, starts_at, created_by, created_at, updated_at) VALUES ('all', 'info', 'en', 'a' || ?1, 'b', 't', ?1, 't', 't')`,
 		`INSERT INTO announcement_dismissals (announcement_id, user_id, dismissed_at) VALUES ((SELECT id FROM announcements WHERE title = 'a' || ?1), ?1, 't')`},
+	// Problem reports: one the user sent and changed, and a reader key they made.
+	"problem_reports":     {`INSERT INTO problem_reports (created_by, kind, summary, created_at, updated_at, updated_by) VALUES (?1, 'bug', 's' || ?1, 't', 't', ?1)`},
+	"problem_report_keys": {`INSERT INTO problem_report_keys (name, key_hash, hint, created_by, created_at) VALUES ('k', 'h' || ?1, 'abcdef', ?1, 't')`},
 	// #339: the user accepted the first version of the terms.
 	"terms_acceptances": {`INSERT INTO terms_acceptances (user_id, version, accepted_at) VALUES (?1, 1, 't')`},
 	// #329: the user blocks the first account and has a warning; reports and
@@ -129,7 +132,8 @@ var seedSQL = map[string][]string{
 	// #334: a challenge the user made (with another person's target in it) and the user's own target.
 	"challenges": {`INSERT INTO challenges (group_id, user_id, name, start_date, end_date, created_at) VALUES (1, ?1, 'c', '2026-12-01', '2026-12-07', 't')`,
 		`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) SELECT MAX(id), 0, 0, 'reviews', 1, 't' FROM challenges WHERE user_id = ?1`},
-	"challenge_members": {`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES (999999, ?1, (SELECT MIN(id) FROM workspaces WHERE user_id = ?1), 'reviews', 1, 't')`},
+	"challenge_members":   {`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES (999999, ?1, (SELECT MIN(id) FROM workspaces WHERE user_id = ?1), 'reviews', 1, 't')`},
+	"group_board_members": {`INSERT INTO group_board_members (group_id, user_id, joined_at) VALUES (999999, ?1, 't')`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
 	// #187: an assignment the user made (kept, author cleared) and a done mark (goes).
@@ -230,7 +234,7 @@ func countFor(t *testing.T, sqlDB *sql.DB, table string, id int64) int {
 	t.Helper()
 	col := "user_id"
 	switch table {
-	case "invites":
+	case "invites", "problem_reports", "problem_report_keys":
 		col = "created_by"
 	case "dictionaries":
 		col = "owner_user_id"

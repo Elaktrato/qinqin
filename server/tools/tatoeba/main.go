@@ -13,6 +13,11 @@
 // writes the packs; the same export, rules and dictionaries always give
 // the same files. The design and its rulings:
 // docs/superpowers/specs/2026-11-22-tatoeba-sentences-design.md.
+//
+// russian builds the two Russian packs (#720) from files the russian-packs
+// workflow downloads, with the same filter (russian.go); portuguese the two
+// European Portuguese packs (#744) from files the portuguese-packs workflow
+// downloads, with a variety filter on top (portuguese.go, variety.go).
 package main
 
 import (
@@ -37,6 +42,8 @@ func main() {
 const usage = `usage (from server/):
   go run ./tools/tatoeba pin --licence-checked YYYY-MM-DD [--repin] [--export-date YYYY-MM-DD]
   go run ./tools/tatoeba build [--lang zh,ja] [--max-per-word N] [--workers N] [--allow-size]
+` + russianUsage + `
+` + portugueseUsage + `
 common flags: --root (repository root, default ..), --pin, --export, --rules, --out, --reports`
 
 func run(ctx context.Context, args []string, log io.Writer) error {
@@ -44,6 +51,12 @@ func run(ctx context.Context, args []string, log io.Writer) error {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
+	switch cmd {
+	case "russian":
+		return runRussian(rest, log)
+	case "portuguese":
+		return runPortuguese(rest, log)
+	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(log)
 	root := fs.String("root", "..", "repository root")

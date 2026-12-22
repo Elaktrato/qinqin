@@ -10,6 +10,7 @@ import (
 	"qinqin/internal/corrections"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/overlay"
 	"qinqin/internal/segment"
@@ -19,15 +20,17 @@ import (
 // /api/lookup serve language: a language with a code pack (zh, ja), or one
 // with a lemmatizer rule table in effect — an installed lemma-rules pack
 // gives a data-only language segmentation and lookups with no code change
-// (#176).
+// (#176) — or with a live form index pack (lemma-forms, #716: Russian).
 func segmentable(language string) bool {
-	return lang.Registered(language) || lemma.For(language) != nil
+	return lang.Registered(language) || lemma.For(language) != nil || lemmaforms.Live(language)
 }
 
 // handleSegmentAt serves GET /api/segment/at?lang=&text=&offset= with the
 // longest dictionary match starting at the code-point offset, as
-// {"match": Match|null}. The route is public. lang and text are required
-// and offset must be an integer, otherwise 400.
+// {"match": Match|null}, for a signed-in caller. lang and text are required
+// and offset must be an integer, otherwise 400. At a Latin, Greek or Cyrillic
+// letter outside Chinese and Japanese the match is the word (or compound
+// part) holding the offset, which may start before it.
 func (s *dictAPI) handleSegmentAt(w http.ResponseWriter, r *http.Request) {
 	if !s.allowLookup(w, r) {
 		return
@@ -220,8 +223,8 @@ func (s *server) correctReadings(ctx context.Context, matches []segment.Match) e
 // two more (#176). One more is 429 rate_limited.
 const MaxSegmentsInFlight = 6
 
-// allowLookup spends one token of the client's "lookup" bucket (the public
-// GET /api/lookup and /api/segment/at) or answers 429 rate_limited.
+// allowLookup spends one token of the client address's "lookup" bucket
+// (GET /api/lookup and /api/segment/at) or answers 429 rate_limited.
 func (s *server) allowLookup(w http.ResponseWriter, r *http.Request) bool {
 	if ok, retry := s.authLimiter("lookup").Allow(clientKeyString(s.clientIP(r))); !ok {
 		writeRateLimitedAs(w, retry, "lookups")

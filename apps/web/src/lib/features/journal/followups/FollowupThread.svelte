@@ -12,6 +12,8 @@
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import { answeredBy } from '../answeredBy';
 	import { askGate, isOlder } from './followups';
+	import { existingApp } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import type { FollowupsState } from './followupsState.svelte';
 
 	let {
@@ -58,6 +60,11 @@
 			busy
 		})
 	);
+	// The learner's AI switch (Settings → Features): off, the answers already given stay readable but nothing more
+	// can be asked, and a thread with nothing in it is not shown at all.
+	const app = existingApp();
+	const ai = $derived(aiOn(app?.session?.features.list ?? []));
+	const shown = $derived(ai || thread.messages.length > 0 || marked);
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
 
 	async function show(): Promise<void> {
@@ -95,105 +102,107 @@
 	}
 </script>
 
-<section
-	class="thread"
-	role="group"
-	aria-labelledby={heading ? `${base}-heading` : undefined}
-	aria-label={heading ? undefined : t('journal.followup.askAbout')}
-	data-testid={`followups-${annotationId || 'review'}`}
->
-	{#if heading}<h3 id={`${base}-heading`}>{heading}</h3>{/if}
-	{#if fu.status === 'error'}<p class="hint">{t('journal.followup.loadFailed')}</p>{/if}
-	{#if thread.messages.length > 0}
-		<!-- #362 (JournalAsk board): the thread on the library's chat thread — you on the soft side, the tutor plain,
+{#if shown}<section
+		class="thread"
+		role="group"
+		aria-labelledby={heading ? `${base}-heading` : undefined}
+		aria-label={heading ? undefined : t('journal.followup.askAbout')}
+		data-testid={`followups-${annotationId || 'review'}`}
+	>
+		{#if heading}<h3 id={`${base}-heading`}>{heading}</h3>{/if}
+		{#if fu.status === 'error'}<p class="hint">{t('journal.followup.loadFailed')}</p>{/if}
+		{#if thread.messages.length > 0}
+			<!-- #362 (JournalAsk board): the thread on the library's chat thread — you on the soft side, the tutor plain,
 		     who answered (and an older version's question) as each message's note. -->
-		<ChatThread
-			label={heading ?? t('journal.followup.askAbout')}
-			messages={thread.messages.map((m) => ({
-				id: m.seq,
-				who: m.role === 'learner' ? t('journal.followup.you') : t('journal.followup.tutor'),
-				text: m.text,
-				mine: m.role === 'learner',
-				lang: m.role === 'tutor' ? explanationLang : undefined,
-				note:
-					m.role === 'tutor'
-						? who(m.model, m.provider)
-						: isOlder(m, currentText)
-							? t('journal.followup.older')
-							: undefined
-			}))}
-		/>
-	{/if}
-
-	{#if kind === 'mistake' && (answered || marked)}
-		<div class="mark">
-			{#if marked}
-				<p class="note">{t('journal.followup.marked')}</p>
-				<Button variant="plain" onclick={() => void fu.mark(annotationId, false)}>
-					{t('journal.followup.undo')}
-				</Button>
-			{:else}
-				{#if fu.originalOk(annotationId)}<p class="note">{t('journal.followup.originalOk')}</p>{/if}
-				<Button variant="secondary" onclick={() => void fu.mark(annotationId, true)}>
-					{t('journal.followup.notMistake')}
-				</Button>
-			{/if}
-		</div>
-	{/if}
-
-	{#if open}
-		<form class="ask" onsubmit={send}>
-			<Field
-				label={t('journal.followup.questionLabel')}
-				hint={t('journal.followup.questionHint')}
-				multiline
-				bind:value={fu.drafts[annotationId]}
-				bind:element={field}
-				readonly={busy}
-				aria-busy={busy}
-				maxlength={2000}
-				onkeydown={keydown}
-				data-testid="followup-question"
+			<ChatThread
+				label={heading ?? t('journal.followup.askAbout')}
+				messages={thread.messages.map((m) => ({
+					id: m.seq,
+					who: m.role === 'learner' ? t('journal.followup.you') : t('journal.followup.tutor'),
+					text: m.text,
+					mine: m.role === 'learner',
+					lang: m.role === 'tutor' ? explanationLang : undefined,
+					note:
+						m.role === 'tutor'
+							? who(m.model, m.provider)
+							: isOlder(m, currentText)
+								? t('journal.followup.older')
+								: undefined
+				}))}
 			/>
+		{/if}
+
+		{#if kind === 'mistake' && (answered || marked)}
+			<div class="mark">
+				{#if marked}
+					<p class="note">{t('journal.followup.marked')}</p>
+					<Button variant="plain" onclick={() => void fu.mark(annotationId, false)}>
+						{t('journal.followup.undo')}
+					</Button>
+				{:else}
+					{#if fu.originalOk(annotationId)}<p class="note">{t('journal.followup.originalOk')}</p>{/if}
+					<Button variant="secondary" onclick={() => void fu.mark(annotationId, true)}>
+						{t('journal.followup.notMistake')}
+					</Button>
+				{/if}
+			</div>
+		{/if}
+
+		{#if !ai}
+			<!-- No Ask while AI is off. -->
+		{:else if open}
+			<form class="ask" onsubmit={send}>
+				<Field
+					label={t('journal.followup.questionLabel')}
+					hint={t('journal.followup.questionHint')}
+					multiline
+					bind:value={fu.drafts[annotationId]}
+					bind:element={field}
+					readonly={busy}
+					aria-busy={busy}
+					maxlength={2000}
+					onkeydown={keydown}
+					data-testid="followup-question"
+				/>
+				<div class="actions">
+					<!-- Pressing Ask leaves the focus in the field, so a phone keyboard stays up for the next question. -->
+					<Button
+						variant="primary"
+						type="submit"
+						disabled={!gate.enabled}
+						aria-describedby={gate.hint ? `${base}-hint` : undefined}
+						onmousedown={(event: MouseEvent) => event.preventDefault()}
+					>
+						{busy ? t('journal.followup.thinking') : t('journal.followup.ask')}
+					</Button>
+					<Button variant="plain" onclick={() => fu.toggle(annotationId, false)}>
+						{t('journal.followup.hide')}
+					</Button>
+				</div>
+			</form>
+		{:else}
 			<div class="actions">
-				<!-- Pressing Ask leaves the focus in the field, so a phone keyboard stays up for the next question. -->
-				<Button
-					variant="primary"
-					type="submit"
-					disabled={!gate.enabled}
-					aria-describedby={gate.hint ? `${base}-hint` : undefined}
-					onmousedown={(event: MouseEvent) => event.preventDefault()}
-				>
-					{busy ? t('journal.followup.thinking') : t('journal.followup.ask')}
-				</Button>
-				<Button variant="plain" onclick={() => fu.toggle(annotationId, false)}>
-					{t('journal.followup.hide')}
+				<Button variant="secondary" onclick={show}>
+					{thread.messages.length > 0
+						? `${t('journal.followup.ask')} (${t('journal.followup.count', { count: fu.threadQuestions(annotationId) })})`
+						: t('journal.followup.ask')}
 				</Button>
 			</div>
-		</form>
-	{:else}
-		<div class="actions">
-			<Button variant="secondary" onclick={show}>
-				{thread.messages.length > 0
-					? `${t('journal.followup.ask')} (${t('journal.followup.count', { count: fu.threadQuestions(annotationId) })})`
-					: t('journal.followup.ask')}
-			</Button>
-		</div>
-	{/if}
-	{#if gate.hint && (open || !gate.enabled)}
-		<p class="hint" id={`${base}-hint`}>
-			{gate.hint}
-			{#if gate.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-		</p>
-	{/if}
-	<div class="visually-hidden" aria-live="polite">{fu.lastAsked === annotationId ? fu.live : ''}</div>
-	{#if error}
-		<p class="error" role="alert">
-			{error.text}
-			{#if error.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-		</p>
-	{/if}
-</section>
+		{/if}
+		{#if ai && gate.hint && (open || !gate.enabled)}
+			<p class="hint" id={`${base}-hint`}>
+				{gate.hint}
+				{#if gate.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
+			</p>
+		{/if}
+		<div class="visually-hidden" aria-live="polite">{fu.lastAsked === annotationId ? fu.live : ''}</div>
+		{#if error}
+			<p class="error" role="alert">
+				{error.text}
+				{#if error.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
+			</p>
+		{/if}
+	</section>{/if}
 
 <style>
 	.thread {

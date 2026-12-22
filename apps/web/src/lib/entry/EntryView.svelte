@@ -1,5 +1,9 @@
 <script lang="ts">
-	import { profileOf } from '#lib/languages/profiles.ts';
+	import GenderWord from '#lib/aids/GenderWord.svelte';
+	import { genderOf } from '#lib/aids/genders.ts';
+	import { hasInWordReadings, isInWordReading, profileOf } from '#lib/languages/profiles.ts';
+	import { stressedSpellings } from '#lib/languages/stress.ts';
+	import StressedText from '#lib/components/StressedText.svelte';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
@@ -61,7 +65,11 @@
 	import EntryExamples from './EntryExamples.svelte';
 	import EntryNotes from './EntryNotes.svelte';
 	import EntryRadical from './EntryRadical.svelte';
+	import EntryInflection from './EntryInflection.svelte';
+	import WordFacts from './WordFacts.svelte';
 	import EntryRelated from './EntryRelated.svelte';
+	import EntryGrammar from './EntryGrammar.svelte';
+	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
 	import EntryStrokes from './EntryStrokes.svelte';
 	import WordCharacters from './WordCharacters.svelte';
 
@@ -101,6 +109,12 @@
 		onstate: (state) => onstate?.(state)
 	});
 	const entry = $derived(view.entry);
+	// Russian stress (#719): one stressed spelling is drawn in the heading; several (variants, homographs in one entry)
+	// are listed under it, none drawn. The stress is never a reading row of its own.
+	const stressSpellings = $derived(
+		entry && hasInWordReadings(entry.language) ? stressedSpellings(entry.written, entry.readings) : []
+	);
+	const rowReadings = $derived(entry ? entry.readings.filter((r) => !isInWordReading(r.type)) : []);
 	// The other written forms (事 on the entry shown as こと); search-only ones never.
 	const alsoWritten = $derived(entry ? otherForms({ forms: entry.forms ?? [], term: entry.written }, Infinity) : []);
 	let rank = $state<number | null>(null);
@@ -181,6 +195,10 @@
 	const headClips = $derived(headwordClips(audio));
 	const audioFor = $derived(entry ? readingClips(audio, entry.readings) : null);
 	const related = $derived(entry ? relatedWords(entry) : []);
+	// The Grammar section (the lessons naming the word) follows the Grammar feature switch.
+	const grammarOn = $derived(
+		session.features.status === 'ready' && featureEnabled(GRAMMAR_ID, session.features.list)
+	);
 	// Look-alike characters (#228): the bundled sets, in the workspace's script when it reads the entry's language.
 	let confusions = $state<Confusion[]>([]);
 	$effect(() => {
@@ -367,7 +385,12 @@
 						tabindex="-1"
 						lang={studyLang(entry.language)}
 					>
-						{entry.written}
+						<GenderWord
+							text={entry.written}
+							stressed={stressSpellings.length === 1 ? stressSpellings[0] : null}
+							gender={genderOf(entry.language, entry.readings, entry.attrs)}
+							language={entry.language}
+						/>
 					</svelte:element>
 					{#each entry.variants as variant (variant.id)}
 						<a class="variant" href={`/entry/${variant.id}`} lang={studyLang(entry.language)}>
@@ -384,9 +407,22 @@
 						</Msg>
 					</p>
 				{/if}
+				{#if stressSpellings.length > 1}
+					<p class="stress-spellings" lang={studyLang(entry.language)}>
+						{#each stressSpellings as spelling, i (i)}{#if i > 0}{' · '}{/if}<StressedText
+								text={entry.written}
+								stressed={spelling}
+							/>{/each}
+					</p>
+				{/if}
+				<WordFacts
+					language={entry.language}
+					attrs={entry.attrs}
+					word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
+				/>
 				<div class="reads">
 					<Readings
-						readings={entry.readings}
+						readings={rowReadings}
 						audioFor={audioFor ?? undefined}
 						word={entry.written}
 						lang={entry.language}
@@ -453,7 +489,16 @@
 		{:else}
 			<div class="columns">
 				<div class="main">
-					{#key entry.id}<Senses senses={entry.senses} senseGroups={entry.senseGroups} />{/key}
+					{#key entry.id}<Senses
+							senses={entry.senses}
+							senseGroups={entry.senseGroups}
+							language={entry.language}
+						/>{/key}
+					<EntryInflection
+						attrs={entry.attrs}
+						language={entry.language}
+						word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
+					/>
 					<EntryExamples {entry} {sentenceActions} {providerNames} />
 					{#key entry.id}<EntryCorrections {entry} />{/key}
 					{#key entry.id}<CharacterOrigin
@@ -468,6 +513,10 @@
 							hant={chineseScript(session.workspaces.current?.language ?? entry.language) === 'Hant'}
 						/>{/key}
 					{#if related.length > 0}<EntryRelated words={related} language={entry.language} />{/if}
+					{#if grammarOn && entry.grammar && entry.grammar.length > 0}<EntryGrammar
+							lessons={entry.grammar}
+							language={entry.language}
+						/>{/if}
 				</div>
 				<aside class="side">
 					{#if entry.characters && entry.characters.length > 0}
@@ -573,6 +622,12 @@
 	.also-written {
 		margin: 0;
 		color: var(--readable-muted);
+	}
+
+	.stress-spellings {
+		margin: 0;
+		font-size: var(--font-size-l);
+		color: var(--reading-accent);
 	}
 
 	.reads {

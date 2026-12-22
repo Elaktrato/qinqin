@@ -31,7 +31,13 @@ export const DRILL_IDS: readonly string[] = Object.freeze<string[]>([
 	'counter-readings', // Japanese number + counter readings (#179)
 	'look-alikes', // look-alike characters (#228)
 	'translation', // translation exercises (#307)
-	'sentence-dictation' // dictation of saved sentences
+	'sentence-dictation', // dictation of saved sentences
+	'hear-tones', // hear a word's tones, no text (Chinese)
+	'hear-pitch', // hear a word's pitch pattern, no text (Japanese)
+	'articles', // der, die or das: the gender of a German noun
+	'genders', // the gender of a Russian noun (#722)
+	'aspect-pairs', // a Russian verb's aspect partner (#722)
+	'case-endings' // a Russian noun's case in a short sentence (#722)
 ]);
 
 export const MAX_DRILL_ID_LENGTH = 32;

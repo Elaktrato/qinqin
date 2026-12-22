@@ -81,6 +81,9 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 			return Result{}, err
 		}
 		es, stats := cedictLexiconEntries(lines, m.Language)
+		for _, e := range es {
+			tagLabelled(e.Senses, m.RudeLabels)
+		}
 		src.write = func(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64) (Result, error) {
 			result := Result{Skipped: stats.skipped, Unconverted: stats.unconverted}
 			for _, e := range es {
@@ -130,10 +133,20 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		if err != nil {
 			return Result{}, err
 		}
+		// The pack owns every attr key it writes: a refresh that no longer gives a word a key (a table) drops it.
+		var owned []string
+		for _, e := range es {
+			for k := range e.Attrs {
+				if !slices.Contains(owned, k) {
+					owned = append(owned, k)
+				}
+			}
+		}
 		src.write = func(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64) (Result, error) {
 			var result Result
 			for _, le := range jsonLexiconEntries(es, m.Language) {
-				if _, err := putMerged(ctx, tx, store, le, dictID, nil); err != nil {
+				tagLabelled(le.Senses, m.RudeLabels)
+				if _, err := putMerged(ctx, tx, store, le, dictID, owned); err != nil {
 					return Result{}, err
 				}
 				result.Entries++
@@ -616,8 +629,8 @@ func importUnihanLexicon(ctx context.Context, tx *sql.Tx, store lexicon.Store, d
 // jsonLexiconEntries builds the lexicon entries of a dictionary.json:
 // one per distinct (kind, written) in order of first appearance, so
 // Result.Entries counts entries, not lines. Lines for one written form
-// merge: forms and readings are unioned, and each line contributes its
-// own sense.
+// merge: forms and readings are unioned, an attr comes from the first
+// line that has it, and each line contributes its own sense.
 func jsonLexiconEntries(es []entry, language string) []*lexicon.Entry {
 	var (
 		out []*lexicon.Entry
@@ -635,10 +648,15 @@ func jsonLexiconEntries(es []entry, language string) []*lexicon.Entry {
 		m := out[i]
 		m.Forms = unionForms(m.Forms, le.Forms)
 		m.Readings = unionReadings(m.Readings, le.Readings)
+		for k, v := range le.Attrs {
+			if _, have := m.Attrs[k]; !have {
+				m.Attrs[k] = v
+			}
+		}
 		for _, sense := range le.Senses {
 			// An identical line says nothing new: one sense, not two.
 			if !slices.ContainsFunc(m.Senses, func(have lexicon.Sense) bool {
-				return slices.Equal(have.Glosses, sense.Glosses)
+				return slices.Equal(have.Glosses, sense.Glosses) && slices.Equal(have.POS, sense.POS)
 			}) {
 				m.Senses = append(m.Senses, sense)
 			}
@@ -648,31 +666,56 @@ func jsonLexiconEntries(es []entry, language string) []*lexicon.Entry {
 }
 
 // jsonLexiconEntry builds the lexicon entry of one dictionary.json
-// line: Key = written, Kind as the pack gives it, the written form then
-// its traditional twin (flag "trad") as forms, the readings as given
-// with Plain and derived readings through the language pack, and one
-// sense of the glosses when there are any, tagged with the line's own
-// readings (lexicon.TagReading).
+// line: Key = the line's key, else written, Kind as the pack gives it, its
+// attrs, the written form then its traditional twin (flag "trad") as forms,
+// the readings as given with Plain and derived readings through the language
+// pack, and one sense of the glosses and part of speech when there are any,
+// tagged with the line's own readings (lexicon.TagReading). A line with a
+// part of speech and no glosses gives a sense without glosses: the word of a
+// language-only dictionary (#710, ru-words), which holds the entry while
+// other packs give its meanings (the meaning views skip a sense without
+// glosses).
 func jsonLexiconEntry(e entry, language string) *lexicon.Entry {
+	key := e.Key
+	if key == "" {
+		key = e.Written
+	}
 	le := &lexicon.Entry{
 		Language: language,
 		Kind:     e.Kind,
-		Key:      e.Written,
+		Key:      key,
 		Forms:    []lexicon.Form{{Text: e.Written}},
 		Readings: lexiconReadings(lang.For(language), e.Readings, false),
-		Attrs:    map[string]string{},
+		Attrs:    maps.Clone(e.Attrs),
+	}
+	if le.Attrs == nil {
+		le.Attrs = map[string]string{}
 	}
 	for _, trad := range e.Forms {
 		le.Forms = append(le.Forms, lexicon.Form{Text: trad, Flags: []string{"trad"}})
 	}
-	if len(e.Glosses) > 0 {
+	if len(e.Glosses) > 0 || len(e.POS) > 0 {
 		// The line's own readings as reading tags (docs/contracts/senses), as
 		// for a CC-CEDICT line; none for a line without readings.
 		var tags []string
 		for _, r := range e.Readings {
 			tags = append(tags, lexicon.TagReading+r.Value)
 		}
-		le.Senses = []lexicon.Sense{{Glosses: e.Glosses, Tags: tags}}
+		le.Senses = []lexicon.Sense{{POS: e.POS, Glosses: e.Glosses, Tags: tags}}
 	}
 	return le
+}
+
+// tagLabelled tags every sense lexicon.TagLabelled when its dictionary
+// labels its rude senses itself (on: a manifest's rudeLabels; #799,
+// docs/contracts/senses "Marks").
+func tagLabelled(senses []lexicon.Sense, on bool) {
+	if !on {
+		return
+	}
+	for i := range senses {
+		if !slices.Contains(senses[i].Tags, lexicon.TagLabelled) {
+			senses[i].Tags = append(senses[i].Tags, lexicon.TagLabelled)
+		}
+	}
 }

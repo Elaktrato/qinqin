@@ -2,6 +2,7 @@ package lexicon
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -47,6 +48,9 @@ type SearchQuery struct {
 type SearchHit struct {
 	Entry  Entry
 	Source string
+	// Mark is the rude mark (MarkSlur, MarkVulgar, MarkDerogatory) of a gloss hit
+	// found only by rude meanings (#789); "" otherwise.
+	Mark string
 }
 
 // rankOrder orders one tier's entries: usually-kana entries that carry a
@@ -56,8 +60,15 @@ const rankOrder = ` ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id`
 
 // Search returns the entries matching q.Text, best match first. Candidates
 // are scoped to q.Lang (and Kind and the scheme level, when set) before
-// any text matching. Matches rank in tiers — exact form; exact plain
-// reading; plain-reading prefix (bopomofo excluded); bopomofo prefix;
+// any text matching. Matches rank in tiers — exact form; in an alphabetic
+// language the query's other spellings (lang.WrittenSpellings); in
+// Portuguese the forms whose key is the query's (lang.FormFold: cafe finds
+// café) and, only when nothing was found so far, the current spellings of a
+// spelling from before 1990 (lang.CurrentSpellings: acção finds ação); when the query
+// gives tones (lang.ToneRanker: "ma3", "wo3men"), the exact plain readings
+// with those tones; exact plain reading; when the query gives tones, the
+// plain-reading prefixes with them; plain-reading prefix (bopomofo
+// excluded); bopomofo prefix;
 // gloss substring over active senses of active dictionaries — and within
 // a tier by rank (see rankOrder). An entry appears once, at its best
 // tier, with Source naming that match. The query text normalizes through
@@ -85,23 +96,51 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 	var (
 		order  []int64
 		source = map[int64]string{}
+		marks  = map[int64]string{}
 	)
 	for _, t := range searchTiers(q, text, pack.LocalCondition(ctx, "d"), pack.LocalEntryCondition(ctx, "e")) {
 		if len(order) >= limit {
 			break
 		}
+		if t.fallback && len(order) > 0 {
+			continue
+		}
 		// At most limit new ids can be needed, plus those already
 		// collected by earlier tiers that this tier may repeat.
-		rows, err := s.DB.QueryContext(ctx, t.query+` LIMIT ?`, append(t.args, limit+len(order))...)
+		rows, err := s.DB.QueryContext(ctx, t.query+` LIMIT ?`, append(t.args, t.rowLimit(limit+len(order)))...)
 		if err != nil {
 			return nil, fmt.Errorf("search: %w", err)
+		}
+		if t.meaning != "" {
+			found, err := rudeLast(rows, t.meaning)
+			if err != nil {
+				return nil, fmt.Errorf("search: %w", err)
+			}
+			for _, f := range found {
+				if _, seen := source[f.id]; !seen && len(order) < limit {
+					source[f.id] = "gloss"
+					order = append(order, f.id)
+					if f.mark != "" {
+						marks[f.id] = f.mark
+					}
+				}
+			}
+			continue
 		}
 		err = eachRow(rows, func() error {
 			var (
 				id  int64
 				src string
 			)
-			if err := rows.Scan(&id, &src); err != nil {
+			if t.keep != nil {
+				var value string
+				if err := rows.Scan(&id, &src, &value); err != nil {
+					return err
+				}
+				if !t.keep(src, value) {
+					return nil
+				}
+			} else if err := rows.Scan(&id, &src); err != nil {
 				return err
 			}
 			if _, seen := source[id]; !seen && len(order) < limit {
@@ -121,7 +160,7 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 	}
 	hits := make([]SearchHit, 0, len(found))
 	for _, e := range found {
-		hits = append(hits, SearchHit{Entry: e, Source: source[e.ID]})
+		hits = append(hits, SearchHit{Entry: e, Source: source[e.ID], Mark: marks[e.ID]})
 	}
 	return hits, nil
 }
@@ -131,6 +170,127 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 type searchTier struct {
 	query string
 	args  []any
+	// keep, when set, filters the tier's rows in Go: the query then selects
+	// (entry id, reading type, reading value) row by row, not grouped, and
+	// reads at most toneScan of them.
+	keep func(readType, value string) bool
+	// fallback: the tier runs only when the tiers before it found nothing
+	// (a spelling from before 1990 that may be no word: pacto gives pato).
+	fallback bool
+	// meaning, when set, is the text of the gloss tier: the query selects
+	// (entry id, sense tags, sense glosses) per matching sense, best ranked
+	// first, at most glossScan of them, and rudeLast orders the entries.
+	meaning string
+}
+
+// toneScan caps the readings a tone tier reads: the exact or prefix
+// readings of a short query ("a1", "ma3") can be thousands, and they come
+// best ranked first; a toned reading past the cap ranks in the plain tiers.
+// The device's search reads as many (TIER_CAP) but in key order, so past
+// the cap the two can differ, as in the plain-prefix tier.
+const toneScan = 2000
+
+// glossScan caps the matching senses the gloss tier reads (#789): it reads
+// senses, not entries, so that it can tell a rude match from a plain one,
+// and they come best ranked first.
+const glossScan = 2000
+
+// rowLimit is the LIMIT of a tier that needs want more ids.
+func (t searchTier) rowLimit(want int) int {
+	switch {
+	case t.keep != nil:
+		return toneScan
+	case t.meaning != "":
+		return glossScan
+	}
+	return want
+}
+
+// meaningHit is an entry the gloss tier found and the rude mark of its
+// match ("" when a plain meaning matched).
+type meaningHit struct {
+	id   int64
+	mark string
+}
+
+// rudeLast reads the gloss tier's rows (entry id, sense tags, sense
+// glosses; best ranked first) and returns their entries in that order, those
+// found only by a rude meaning (GlossRudeMark: a slur, vulgar, obscene,
+// derogatory, offensive; #789) after all the others, each with the strongest
+// mark of its matching glosses. A gloss matches when it holds text, ASCII
+// letters compared without case as SQLite's LIKE does.
+func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
+	// match is what an entry's matching glosses say so far.
+	type match struct {
+		plain bool
+		rude  string
+	}
+	var ids []int64
+	seen := map[int64]*match{}
+	want := text
+	err := eachRow(rows, func() error {
+		var (
+			id            int64
+			tags, glosses string
+			sense         Sense
+		)
+		if err := rows.Scan(&id, &tags, &glosses); err != nil {
+			return err
+		}
+		if err := decodeList(tags, &sense.Tags); err != nil {
+			return err
+		}
+		if err := decodeList(glosses, &sense.Glosses); err != nil {
+			return err
+		}
+		m := seen[id]
+		if m == nil {
+			m = &match{}
+			seen[id] = m
+			ids = append(ids, id)
+		}
+		for _, g := range sense.Glosses {
+			if !GlossHolds(g, want) {
+				continue
+			}
+			if r := GlossRudeMark(sense, g); r != "" {
+				m.rude = stronger(m.rude, r)
+			} else {
+				m.plain = true
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	out := make([]meaningHit, 0, len(ids))
+	var rude []meaningHit
+	for _, id := range ids {
+		// A match only LIKE's folding finds (no gloss judged here) counts
+		// as plain.
+		if m := seen[id]; m.plain || m.rude == "" {
+			out = append(out, meaningHit{id: id})
+		} else {
+			rude = append(rude, meaningHit{id: id, mark: m.rude})
+		}
+	}
+	return append(out, rude...), nil
+}
+
+// GlossHolds reports whether gloss g holds text as the gloss tier matches
+// it: anywhere, ASCII letters compared without case as SQLite's LIKE does.
+func GlossHolds(g, text string) bool { return strings.Contains(asciiLower(g), asciiLower(text)) }
+
+// asciiLower lower-cases the ASCII letters of s only, as SQLite's LIKE
+// compares them.
+func asciiLower(s string) string {
+	return strings.Map(func(r rune) rune {
+		if 'A' <= r && r <= 'Z' {
+			return r + ('a' - 'A')
+		}
+		return r
+	}, s)
 }
 
 // searchTiers builds the tier queries of a validated query whose trimmed
@@ -164,12 +324,81 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 			GROUP BY e.id` + rankOrder,
 		args: with(text),
 	}}
-	if plain := lang.For(q.Lang).SearchPlain(text); plain != "" {
+	// An alphabetic language's other spellings of the query (haus for Haus,
+	// Strasse for Straße: lang.WrittenSpellings) rank after the form as typed.
+	if spellings := lang.WrittenSpellings(q.Lang, text); len(spellings) > 0 {
+		tiers = append(tiers, searchTier{
+			query: `SELECT e.id, 'written' FROM forms f
+			CROSS JOIN entries e ON e.id = f.entry_id
+			WHERE f.text IN (` + placeholders(len(spellings)) + `) AND f.deleted_at IS NULL` + filter + `
+			GROUP BY e.id` + rankOrder,
+			args: with(anys(spellings)...),
+		})
+	}
+	// Portuguese (#735): the forms whose search key is the query's (cafe
+	// finds café, acao ação: lang.FormFold), after the spellings; then, only
+	// when nothing was found, the current spellings of a spelling from before
+	// the 1990 agreement (acção finds ação: lang.CurrentSpellings).
+	if fold := lang.FormFold(q.Lang, text); fold != "" {
+		tiers = append(tiers, writtenTier(`f.fold = ? AND f.fold != ''`, filter, with(fold)))
+	}
+	if current := lang.CurrentSpellings(q.Lang, text); len(current) > 0 {
+		var folds []string
+		for _, c := range current {
+			if f := lang.FormFold(q.Lang, c); f != "" && !slices.Contains(folds, f) {
+				folds = append(folds, f)
+			}
+		}
+		t := writtenTier(`f.text IN (`+placeholders(len(current))+`)`, filter, with(anys(current)...))
+		if len(folds) > 0 {
+			t = writtenTier(`f.fold IN (`+placeholders(len(folds))+`) AND f.fold != ''`, filter, with(anys(folds)...))
+		}
+		t.fallback = true
+		tiers = append(tiers, t)
+	}
+	writtenPrefix := writtenPrefixTier(q.Lang, text, filter, with)
+	pk := lang.For(q.Lang)
+	if plain := pk.SearchPlain(text); plain != "" {
 		lo, hi := prefixRange(plain)
-		tiers = append(tiers,
-			readingTier(`r.plain = ?`, plain),
-			readingTier(`r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi),
-		)
+		var match func(readType, value string, prefix bool) bool
+		if tr, ok := pk.(lang.ToneRanker); ok {
+			match = tr.ToneMatch(text)
+		}
+		exact := readingTier(`r.plain = ?`, plain)
+		prefixed := readingTier(`r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi)
+		if match == nil {
+			tiers = append(tiers, exact)
+			if writtenPrefix != nil {
+				tiers = append(tiers, *writtenPrefix)
+				writtenPrefix = nil
+			}
+			tiers = append(tiers, prefixed)
+		} else {
+			// A query that gives tones ranks the readings with those tones
+			// first: the exact ones before the other exact ones, the
+			// prefix ones before the other prefixes. Every exact reading
+			// still comes before the prefixes, so a toned syllable ("ma3")
+			// keeps its other tones in the first hits (the search page's
+			// tone picker groups them).
+			toneTier := func(prefix bool, cond string, args ...any) searchTier {
+				return searchTier{
+					query: `SELECT e.id, r.type, r.value FROM readings r
+						CROSS JOIN entries e ON e.id = r.entry_id
+						WHERE ` + cond + ` AND r.deleted_at IS NULL` + filter + rankOrder + `, r.id`,
+					args: with(args...),
+					keep: func(readType, value string) bool { return match(readType, value, prefix) },
+				}
+			}
+			tiers = append(tiers,
+				toneTier(false, `r.plain = ?`, plain),
+				exact,
+				toneTier(true, `r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi),
+				prefixed,
+			)
+		}
+	}
+	if writtenPrefix != nil {
+		tiers = append(tiers, *writtenPrefix)
 	}
 	lo, hi := prefixRange(strings.ToLower(text))
 	tiers = append(tiers,
@@ -204,23 +433,25 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 			  AND EXISTS (SELECT 1 FROM json_each(s.glosses) g WHERE g.value LIKE ? ESCAPE '\')`
 	if utf8.RuneCountInString(column) < trigram {
 		return searchTier{
-			query: `SELECT e.id, 'gloss' FROM entries e
+			query: `SELECT e.id, s.tags, s.glosses FROM entries e
 			JOIN senses s ON s.entry_id = e.id AND s.deleted_at IS NULL
-			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter + `
-			GROUP BY e.id` + rankOrder,
-			args: with(inColumn, inGloss),
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter +
+				rankOrder + `, s.id`,
+			args:    with(inColumn, inGloss),
+			meaning: text,
 		}
 	}
 	// CROSS JOIN keeps the candidates the outer loop.
 	return searchTier{
-		query: `SELECT e.id, 'gloss' FROM (
+		query: `SELECT e.id, s.tags, s.glosses FROM (
 				SELECT rowid AS id FROM sense_glosses_fts WHERE sense_glosses_fts MATCH ?
 				UNION ALL SELECT id FROM sense_glosses_pending) x
 			CROSS JOIN senses s ON s.id = x.id AND s.deleted_at IS NULL
 			JOIN entries e ON e.id = s.entry_id
-			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter + `
-			GROUP BY e.id` + rankOrder,
-		args: with(trigramQuery(column), inColumn, inGloss),
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter +
+			rankOrder + `, s.id`,
+		args:    with(trigramQuery(column), inColumn, inGloss),
+		meaning: text,
 	}
 }
 
@@ -286,6 +517,59 @@ func candidateFilter(q SearchQuery) (string, []any) {
 		where += `)`
 	}
 	return where, args
+}
+
+// writtenPrefixTier finds the written forms an alphabetic language's query
+// begins (Hau finds Haus, lang.WrittenPrefixes), after the exact readings and
+// before the reading prefixes: within it by rank, then the shortest form, so
+// the nearest words come first where a dictionary ranks none. Nil for a Han
+// language or a short query.
+func writtenPrefixTier(language, text, filter string, with func(...any) []any) *searchTier {
+	prefixes := lang.WrittenPrefixes(language, text)
+	if len(prefixes) == 0 {
+		return nil
+	}
+	conds := make([]string, 0, len(prefixes)+1)
+	args := make([]any, 0, 2*len(prefixes)+2)
+	for _, p := range prefixes {
+		lo, hi := prefixRange(p)
+		conds = append(conds, `(f.text >= ? AND f.text < ?)`)
+		args = append(args, lo, hi)
+	}
+	// Portuguese (#735): the forms whose search key the query's begins (caf finds café).
+	if fold := lang.FormFold(language, text); fold != "" {
+		lo, hi := prefixRange(fold)
+		conds = append(conds, `(f.fold >= ? AND f.fold < ? AND f.fold != '')`)
+		args = append(args, lo, hi)
+	}
+	return &searchTier{
+		query: `SELECT e.id, 'written' FROM forms f
+			CROSS JOIN entries e ON e.id = f.entry_id
+			WHERE (` + strings.Join(conds, " OR ") + `) AND f.deleted_at IS NULL` + filter + `
+			GROUP BY e.id ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, MIN(length(f.text)), e.id`,
+		args: with(args...),
+	}
+}
+
+// writtenTier is a tier of the written forms matching cond (over alias f),
+// by rank.
+func writtenTier(cond, filter string, args []any) searchTier {
+	return searchTier{
+		query: `SELECT e.id, 'written' FROM forms f
+			CROSS JOIN entries e ON e.id = f.entry_id
+			WHERE ` + cond + ` AND f.deleted_at IS NULL` + filter + `
+			GROUP BY e.id` + rankOrder,
+		args: args,
+	}
+}
+
+// anys converts strings to query arguments.
+func anys(ss []string) []any {
+	out := make([]any, len(ss))
+	for i, s := range ss {
+		out[i] = s
+	}
+	return out
 }
 
 // prefixRange returns the half-open text range [lo, hi) holding every

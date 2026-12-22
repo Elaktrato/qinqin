@@ -12,6 +12,9 @@ describe('chooseLanguage', () => {
 	it('reads a Spanish device language by its primary subtag', () => {
 		expect(chooseLanguage(['es-MX', 'en'], ['en', 'de', 'es', 'ja', 'zh-Hans'])).toBe('es');
 	});
+	it('reads a Croatian device language by its primary subtag', () => {
+		expect(chooseLanguage(['hr-HR', 'de'], ['en', 'de', 'es', 'hr', 'ja', 'zh-Hans'])).toBe('hr');
+	});
 	it('reads a Chinese device language by its script (#146)', () => {
 		const available = ['en', 'de', 'ja', 'zh-Hans'];
 		expect(chooseLanguage(['zh-CN'], available)).toBe('zh-Hans');
@@ -24,18 +27,18 @@ describe('chooseLanguage', () => {
 
 describe('translator', () => {
 	const messages = {
-		en: { 'app.firstRun.found': 'Found qinqin {version}.', 'app.firstRun.title': 'Welcome to qinqin' },
-		de: { 'app.firstRun.found': 'qinqin {version} gefunden.' }
+		en: { 'app.firstRun.found': 'Found qinqin {name}.', 'app.firstRun.title': 'Welcome to qinqin' },
+		de: { 'app.firstRun.found': 'qinqin {name} gefunden.' }
 	};
 	it('formats with the web message rules and falls back to English for a missing message', () => {
 		const t = translator(messages, ['de-DE']);
 		expect(t.lang).toBe('de');
-		expect(t.t('app.firstRun.found', { version: '0.11.0' })).toBe('qinqin 0.11.0 gefunden.');
+		expect(t.t('app.firstRun.found', { name: 'Server' })).toBe('qinqin Server gefunden.');
 		expect(t.t('app.firstRun.title')).toBe('Welcome to qinqin');
 	});
 	it('never throws for a missing argument or message: the key shows instead of a blank screen', () => {
 		const t = translator(messages, ['en']);
-		expect(t.t('app.firstRun.found')).toBe('Found qinqin {version}.');
+		expect(t.t('app.firstRun.found')).toBe('Found qinqin {name}.');
 		expect(t.t('app.firstRun.retry')).toBe('app.firstRun.retry');
 	});
 });

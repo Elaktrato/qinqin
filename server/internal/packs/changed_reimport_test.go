@@ -175,10 +175,19 @@ var typeChanges = map[string][]change{
 		{"language", both(setManifest("language", "pt"), replaceIn("course.json", `"language":"es"`, `"language":"pt"`)), registryColumn(pack.TypeCourse, "language"), "pt", false},
 		{"the course", replaceIn("course.json", `"en":"Hello"`, `"en":"Hi"`), registryColumn(pack.TypeCourse, "course_json"), `"en":"Hi"`, true},
 	},
+	pack.TypeDecks: {
+		{"language", both(setManifest("language", "pt"), replaceIn("decks.json", `"language":"es"`, `"language":"pt"`)), registryColumn(pack.TypeDecks, "language"), "pt", false},
+		{"a deck", replaceIn("decks.json", `"en":"Greetings"`, `"en":"Hello"`), registryColumn(pack.TypeDecks, "decks_json"), `"en":"Hello"`, true},
+	},
 	pack.TypePitch: {
 		{"language", setManifest("language", "pt"), registryColumn(pack.TypePitch, "language"), "pt", false},
 		{"an accent", replaceIn("pitch.tsv", "橋\tはし\t2", "橋\tはし\t0"),
 			`SELECT group_concat(term || ':' || accents, '|') FROM pitch_accents WHERE pack_id = ?`, "橋:0", true},
+	},
+	pack.TypeLemmaForms: {
+		{"language", setManifest("language", "pt"), registryColumn(pack.TypeLemmaForms, "language"), "pt", false},
+		{"a form", replaceIn("forms.tsv", "casas\tcasa", "casitas\tcasa"),
+			`SELECT group_concat(f.key, '|') FROM lemma_forms f JOIN lemma_form_lemmas l ON l.id = f.lemma_id WHERE l.pack_id = ?`, "casitas", true},
 	},
 	pack.TypeOrigins: {
 		{"language", setManifest("language", "pt"), registryColumn(pack.TypeOrigins, "language"), "pt", false},

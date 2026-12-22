@@ -1,5 +1,5 @@
 // What the Dictionary page (routes/search) works out besides the results: the tab labels, the tone choice of a syllable,
-// the announcement of a finished search and the row a list key moves to.
+// the announcement of a finished search, the line under a capped list and the row a list key moves to.
 import { markedSyllable } from '#lib/exercises/tones.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import type { DictionaryTab, DictionaryView, QueryShape } from './dictionaryView';
@@ -52,4 +52,13 @@ export function rowStep(key: string, index: number, count: number): number | nul
 	if (key === 'ArrowDown') return Math.min(index + 1, count - 1);
 	if (key === 'ArrowUp') return Math.max(index - 1, 0);
 	return null;
+}
+
+/**
+ * cappedNote names the line under a capped result list: a pinyin query keeps only the results with its reading, so
+ * over fewer rows than came back it says only those were checked, not "the first 50 are shown".
+ */
+export function cappedNote(view: DictionaryView, hitCount: number): 'search.capped' | 'search.cappedReading' {
+	const reading = view.mode === 'syllable' || view.mode === 'pinyin';
+	return reading && view.words.length + view.characters.length < hitCount ? 'search.cappedReading' : 'search.capped';
 }

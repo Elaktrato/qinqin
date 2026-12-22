@@ -11,7 +11,9 @@ describe('docs/contracts/dictation/check.json', () => {
 	});
 	for (const c of fx.cases) {
 		it(c.name, () => {
-			expect(checkDictation(c.text, c.matches as SegmentMatch[], c.answer, c.saved ?? [])).toEqual(c.expect);
+			expect(
+				checkDictation(c.text, c.matches as SegmentMatch[], c.answer, c.saved ?? [], c.language ?? '')
+			).toEqual(c.expect);
 		});
 	}
 });

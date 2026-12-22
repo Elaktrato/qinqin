@@ -1,0 +1,10 @@
+{
+  "id": "ru-words",
+  "name": "Russian words (test fixture)",
+  "version": "fixture",
+  "type": "dictionary",
+  "language": "ru",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "json"
+}

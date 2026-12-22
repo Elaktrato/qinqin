@@ -1,0 +1,1542 @@
+{
+ "version": 1,
+ "rule": "lemma/pt-forms",
+ "_doc": "European Portuguese form index and clitics (#741; README.md, \"Form index packs\", \"Portuguese grammemes\" and \"Portuguese clitics\"). labels: the words the Portuguese grammemes are named by. parse: whole forms-tsv files (language pt) a reader accepts (rows) or refuses. index: one forms-tsv file of a live pack of language pt; lexicon: entries (written form, entry key when two words share it, parts of speech of its one sense, one gloss); lookups: Lookup(pt, text, offset) with the index live and the clitic rule table plugins/data/pt-lemma/rules.json in effect must give exactly these results in this order (term, gloss, reasons in application order). others: lemmaforms.Others(pt, q): the index's forms that differ from q only in their accents, tilde or cedilla, with their grammemes, never q itself, in file order (GET /api/lemma-forms/others then keeps another form of q's own word, not the same form spelled otherwise: lêem for leem). budget: Deinflect with the pt-lemma table: the candidates' forms in output order and the work units spent (README \"Bound\"), for any engine that runs the table.",
+ "language": "pt",
+ "labels": [
+  {
+   "tags": [
+    "VERB",
+    "pres",
+    "3per",
+    "sing"
+   ],
+   "label": "present 3rd person singular"
+  },
+  {
+   "tags": [
+    "VERB",
+    "pret",
+    "1per",
+    "sing"
+   ],
+   "label": "preterite 1st person singular"
+  },
+  {
+   "tags": [
+    "VERB",
+    "imperf",
+    "2per",
+    "plur"
+   ],
+   "label": "imperfect 2nd person plural"
+  },
+  {
+   "tags": [
+    "VERB",
+    "plupf",
+    "3per",
+    "plur"
+   ],
+   "label": "pluperfect 3rd person plural"
+  },
+  {
+   "tags": [
+    "VERB",
+    "futr",
+    "1per",
+    "sing"
+   ],
+   "label": "future 1st person singular"
+  },
+  {
+   "tags": [
+    "VERB",
+    "cond",
+    "1per",
+    "plur"
+   ],
+   "label": "conditional 1st person plural"
+  },
+  {
+   "tags": [
+    "VERB",
+    "pres",
+    "subj",
+    "1per",
+    "plur"
+   ],
+   "label": "present subjunctive 1st person plural"
+  },
+  {
+   "tags": [
+    "VERB",
+    "imperf",
+    "subj",
+    "3per",
+    "sing"
+   ],
+   "label": "imperfect subjunctive 3rd person singular"
+  },
+  {
+   "tags": [
+    "VERB",
+    "futr",
+    "subj",
+    "2per",
+    "sing"
+   ],
+   "label": "future subjunctive 2nd person singular"
+  },
+  {
+   "tags": [
+    "PINF",
+    "2per",
+    "sing"
+   ],
+   "label": "personal infinitive 2nd person singular"
+  },
+  {
+   "tags": [
+    "VERB",
+    "impr",
+    "2per",
+    "sing"
+   ],
+   "label": "imperative 2nd person singular"
+  },
+  {
+   "tags": [
+    "VERB",
+    "neg",
+    "impr",
+    "2per",
+    "sing"
+   ],
+   "label": "negative imperative 2nd person singular"
+  },
+  {
+   "tags": [
+    "GER"
+   ],
+   "label": "gerund"
+  },
+  {
+   "tags": [
+    "PCP",
+    "femn",
+    "plur"
+   ],
+   "label": "past participle feminine plural"
+  },
+  {
+   "tags": [
+    "PCP",
+    "plur"
+   ],
+   "label": "past participle plural"
+  },
+  {
+   "tags": [
+    "NOUN",
+    "plur"
+   ],
+   "label": "plural"
+  },
+  {
+   "tags": [
+    "ADJ",
+    "femn",
+    "sing"
+   ],
+   "label": "feminine singular"
+  },
+  {
+   "tags": [
+    "ADJ",
+    "COMP"
+   ],
+   "label": "comparative"
+  },
+  {
+   "tags": [
+    "CNTR"
+   ],
+   "label": "part of a contraction"
+  },
+  {
+   "tags": [
+    "NOUN",
+    "dimin"
+   ],
+   "label": "diminutive"
+  },
+  {
+   "tags": [
+    "NOUN",
+    "augm",
+    "plur"
+   ],
+   "label": "augmentative plural"
+  }
+ ],
+ "parse": [
+  {
+   "name": "a verb form",
+   "file": "chama\tchamar\tverb\tVERB,pres,3per,sing\n",
+   "rows": 1
+  },
+  {
+   "name": "a contraction's part",
+   "file": "do\tde\tpreposition\tCNTR\n",
+   "rows": 1
+  },
+  {
+   "name": "a hyphenated word",
+   "file": "guarda-chuvas\tguarda-chuva\tnoun\tNOUN,plur\n",
+   "rows": 1
+  },
+  {
+   "name": "marks kept: pôde and pode are two forms",
+   "file": "pôde\tpoder\tverb\tVERB,pret,3per,sing\npode\tpoder\tverb\tVERB,pres,3per,sing\n",
+   "rows": 2
+  },
+  {
+   "name": "a negative imperative with não is no single word",
+   "file": "não fales\tfalar\tverb\tVERB,neg,impr,2per,sing\n",
+   "error": true
+  },
+  {
+   "name": "a clitic form is not an index form (no hyphen at the end)",
+   "file": "chama-\tchamar\tverb\tVERB\n",
+   "error": true
+  }
+ ],
+ "index": "chama\tchamar\tverb\tVERB,pres,3per,sing\nchama\tchamar\tverb\tVERB,impr,2per,sing\nchamo\tchamar\tverb\tVERB,pres,1per,sing\nfui\tser\tverb\tVERB,pret,1per,sing\nfoi\tser\tverb\tVERB,pret,3per,sing\nfui\tir\tverb\tVERB,pret,1per,sing\nfoi\tir\tverb\tVERB,pret,3per,sing\ndá\tdar\tverb\tVERB,pres,3per,sing\ndá\tdar\tverb\tVERB,impr,2per,sing\ndão\tdar\tverb\tVERB,pres,3per,plur\ndarei\tdar\tverb\tVERB,futr,1per,sing\ndemos\tdar\tverb\tVERB,pret,1per,plur\ndêmos\tdar\tverb\tVERB,pres,subj,1per,plur\ndêmos\tdar\tverb\tVERB,neg,impr,1per,plur\nfaz\tfazer\tverb\tVERB,pres,3per,sing\nfaz\tfazer\tverb\tVERB,impr,2per,sing\nfez\tfazer\tverb\tVERB,pret,3per,sing\nfarei\tfazer\tverb\tVERB,futr,1per,sing\nfazer\tfazer\tverb\tPINF,1per,sing\nfazer\tfazer\tverb\tPINF,3per,sing\namamos\tamar\tverb\tVERB,pres,1per,plur\namaria\tamar\tverb\tVERB,cond,1per,sing\namaria\tamar\tverb\tVERB,cond,3per,sing\ncomo\tcomer\tverb\tVERB,pres,1per,sing\npôs\tpôr\tverb\tVERB,pret,3per,sing\ndiz\tdizer\tverb\tVERB,pres,3per,sing\ndiz\tdizer\tverb\tVERB,impr,2per,sing\npode\tpoder\tverb\tVERB,pres,3per,sing\npôde\tpoder\tverb\tVERB,pret,3per,sing\npratica\tpraticar\tverb\tVERB,pres,3per,sing\npratica\tpraticar\tverb\tVERB,impr,2per,sing\nnumero\tnumerar\tverb\tVERB,pres,1per,sing\nfalada\tfalar\tverb\tPCP,femn,sing\nfalando\tfalar\tverb\tGER\ncasas\tcasa\tnoun\tNOUN,plur\nalemã\talemão\tadjective\tADJ,femn,sing\ndo\tde\tpreposition\tCNTR\ndo\to\tarticle\tCNTR\ncomprei\tcomprar\tverb\tVERB,pret,1per,sing\nfazem\tfazer\tverb\tVERB,pres,3per,plur\nlês\tler\tverb\tVERB,pres,2per,sing\nhei\thaver\tverb\tVERB,pres,1per,sing\ndiria\tdizer\tverb\tVERB,cond,1per,sing\ndiria\tdizer\tverb\tVERB,cond,3per,sing\ndará\tdar\tverb\tVERB,futr,3per,sing\ndou\tdar\tverb\tVERB,pres,1per,sing\ntens\tter\tverb\tVERB,pres,2per,sing\nmo\tme\tpronoun\tCNTR\nmo\to\tpronoun\tCNTR\nlho\tlhe\tpronoun\tCNTR\nlho\to\tpronoun\tCNTR\nà\ta\tpreposition\tCNTR\nà\ta\tarticle\tCNTR\nleem\tler\tverb\tVERB,pres,3per,plur\nlêem\tler\tverb\tVERB,pres,3per,plur\n",
+ "lexicon": [
+  {
+   "written": "chamar",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to call"
+  },
+  {
+   "written": "chama",
+   "pos": [
+    "noun"
+   ],
+   "gloss": "flame"
+  },
+  {
+   "written": "se",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "oneself"
+  },
+  {
+   "written": "ser",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to be"
+  },
+  {
+   "written": "ir",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to go"
+  },
+  {
+   "written": "dar",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to give"
+  },
+  {
+   "written": "lhe",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "to him, to her"
+  },
+  {
+   "written": "fazer",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to do, to make"
+  },
+  {
+   "written": "lo",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "him, it (after a verb form that lost its r, s or z)"
+  },
+  {
+   "written": "no",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "him, it (after a nasal)",
+   "key": "no|pronoun"
+  },
+  {
+   "written": "no",
+   "pos": [
+    "contraction"
+   ],
+   "gloss": "in the",
+   "key": "no|contraction"
+  },
+  {
+   "written": "nos",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "us"
+  },
+  {
+   "written": "amar",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to love"
+  },
+  {
+   "written": "comer",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to eat"
+  },
+  {
+   "written": "como",
+   "pos": [
+    "adverb"
+   ],
+   "gloss": "how"
+  },
+  {
+   "written": "do",
+   "pos": [
+    "contraction"
+   ],
+   "gloss": "of the"
+  },
+  {
+   "written": "de",
+   "pos": [
+    "preposition"
+   ],
+   "gloss": "of"
+  },
+  {
+   "written": "o",
+   "pos": [
+    "article"
+   ],
+   "gloss": "the",
+   "key": "o|article"
+  },
+  {
+   "written": "o",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "him, it",
+   "key": "o|pronoun"
+  },
+  {
+   "written": "guarda-chuva",
+   "pos": [
+    "noun"
+   ],
+   "gloss": "umbrella"
+  },
+  {
+   "written": "pôr",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to put"
+  },
+  {
+   "written": "por",
+   "pos": [
+    "preposition"
+   ],
+   "gloss": "by"
+  },
+  {
+   "written": "dizer",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to say"
+  },
+  {
+   "written": "mo",
+   "pos": [
+    "contraction"
+   ],
+   "gloss": "it to me"
+  },
+  {
+   "written": "casa",
+   "pos": [
+    "noun"
+   ],
+   "gloss": "house"
+  },
+  {
+   "written": "alemão",
+   "pos": [
+    "adjective"
+   ],
+   "gloss": "German"
+  },
+  {
+   "written": "poder",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "can, to be able to"
+  },
+  {
+   "written": "falar",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to speak"
+  },
+  {
+   "written": "os",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "them",
+   "key": "os|pronoun"
+  },
+  {
+   "written": "os",
+   "pos": [
+    "article"
+   ],
+   "gloss": "the (masculine plural)",
+   "key": "os|article"
+  },
+  {
+   "written": "a",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "her, it",
+   "key": "a|pronoun"
+  },
+  {
+   "written": "a",
+   "pos": [
+    "article"
+   ],
+   "gloss": "the (feminine)",
+   "key": "a|article"
+  },
+  {
+   "written": "a",
+   "pos": [
+    "preposition"
+   ],
+   "gloss": "to, at",
+   "key": "a|preposition"
+  },
+  {
+   "written": "comprar",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to buy"
+  },
+  {
+   "written": "ler",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to read"
+  },
+  {
+   "written": "haver",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to have (auxiliary); there to be"
+  },
+  {
+   "written": "ter",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to have"
+  },
+  {
+   "written": "me",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "me"
+  },
+  {
+   "written": "vos",
+   "pos": [
+    "pronoun"
+   ],
+   "gloss": "you (plural)"
+  },
+  {
+   "written": "lho",
+   "pos": [
+    "contraction"
+   ],
+   "gloss": "it to him, it to her"
+  },
+  {
+   "written": "à",
+   "pos": [
+    "contraction"
+   ],
+   "gloss": "to the, at the (feminine)"
+  }
+ ],
+ "lookups": [
+  {
+   "name": "an ambiguous form lists every lemma (fui: ir and ser)",
+   "text": "Eu fui ao cinema.",
+   "offset": 3,
+   "results": [
+    {
+     "term": "ir",
+     "gloss": "to go",
+     "reasons": [
+      "preterite 1st person singular"
+     ]
+    },
+    {
+     "term": "ser",
+     "gloss": "to be",
+     "reasons": [
+      "preterite 1st person singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "enclisis: the verb form through the index, then the pronoun's entry; the noun chama is no verb",
+   "text": "Ele chama-se Rui.",
+   "offset": 5,
+   "results": [
+    {
+     "term": "chamar",
+     "gloss": "to call",
+     "reasons": [
+      "pronoun se",
+      "present 3rd person singular / imperative 2nd person singular"
+     ]
+    },
+    {
+     "term": "se",
+     "gloss": "oneself",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a capital at the start of a sentence",
+   "text": "Chama-se Rui.",
+   "offset": 0,
+   "results": [
+    {
+     "term": "chamar",
+     "gloss": "to call",
+     "reasons": [
+      "pronoun se",
+      "present 3rd person singular / imperative 2nd person singular"
+     ]
+    },
+    {
+     "term": "se",
+     "gloss": "oneself",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a non-breaking hyphen (U+2011) joins the word as - does",
+   "text": "Ele chama‑se Rui.",
+   "offset": 5,
+   "results": [
+    {
+     "term": "chamar",
+     "gloss": "to call",
+     "reasons": [
+      "pronoun se",
+      "present 3rd person singular / imperative 2nd person singular"
+     ]
+    },
+    {
+     "term": "se",
+     "gloss": "oneself",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the pronoun's own entry only (a: not the article or the preposition)",
+   "text": "Eu comprei-a.",
+   "offset": 3,
+   "results": [
+    {
+     "term": "comprar",
+     "gloss": "to buy",
+     "reasons": [
+      "pronoun a",
+      "preterite 1st person singular"
+     ]
+    },
+    {
+     "term": "a",
+     "gloss": "her, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mesoclisis: dar-lhe-ei is darei with lhe",
+   "text": "Eu dar-lhe-ei o livro.",
+   "offset": 3,
+   "results": [
+    {
+     "term": "dar",
+     "gloss": "to give",
+     "reasons": [
+      "pronoun lhe (inside the verb)",
+      "future 1st person singular"
+     ]
+    },
+    {
+     "term": "lhe",
+     "gloss": "to him, to her",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "-lo after an infinitive: fazê-lo is fazer, a dictionary form; the pronoun is o, not lo",
+   "text": "Tenho de fazê-lo.",
+   "offset": 9,
+   "results": [
+    {
+     "term": "fazer",
+     "gloss": "to do, to make",
+     "reasons": [
+      "pronoun o (written lo)"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "-lo after a form in -z: fê-lo is fez",
+   "text": "Ele fê-lo ontem.",
+   "offset": 5,
+   "results": [
+    {
+     "term": "fazer",
+     "gloss": "to do, to make",
+     "reasons": [
+      "pronoun o (written lo)",
+      "preterite 3rd person singular"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lê-lo is ler (lês also leads there)",
+   "text": "Ela quer lê-lo.",
+   "offset": 9,
+   "results": [
+    {
+     "term": "ler",
+     "gloss": "to read",
+     "reasons": [
+      "pronoun o (written lo)"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "-no after a nasal: dão-no is dão; the pronoun o, not the contraction no",
+   "text": "Eles dão-no.",
+   "offset": 5,
+   "results": [
+    {
+     "term": "dar",
+     "gloss": "to give",
+     "reasons": [
+      "pronoun o (written no)",
+      "present 3rd person plural"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "fazem-na: the pronoun a",
+   "text": "Eles fazem-na.",
+   "offset": 5,
+   "results": [
+    {
+     "term": "fazer",
+     "gloss": "to do, to make",
+     "reasons": [
+      "pronoun a (written na)",
+      "present 3rd person plural"
+     ]
+    },
+    {
+     "term": "a",
+     "gloss": "her, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dão-nos is us or them: both pronouns, us first",
+   "text": "Eles dão-nos o livro.",
+   "offset": 5,
+   "results": [
+    {
+     "term": "dar",
+     "gloss": "to give",
+     "reasons": [
+      "pronoun nos",
+      "present 3rd person plural"
+     ]
+    },
+    {
+     "term": "nos",
+     "gloss": "us",
+     "reasons": [
+      "attached pronoun"
+     ]
+    },
+    {
+     "term": "os",
+     "gloss": "them",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the s of amamos falls before nos",
+   "text": "Amamo-nos muito.",
+   "offset": 0,
+   "results": [
+    {
+     "term": "amar",
+     "gloss": "to love",
+     "reasons": [
+      "pronoun nos",
+      "present 1st person plural"
+     ]
+    },
+    {
+     "term": "nos",
+     "gloss": "us",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mesoclisis with -lo: amá-lo-ia is amaria",
+   "text": "Ela amá-lo-ia.",
+   "offset": 4,
+   "results": [
+    {
+     "term": "amar",
+     "gloss": "to love",
+     "reasons": [
+      "pronoun o (written lo, inside the verb)",
+      "conditional 1st person singular / conditional 3rd person singular"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two pronouns inside the verb: dir-se-lhe-ia is dir-se-ia, then diria; the pronouns in the word's order",
+   "text": "Dir-se-lhe-ia que sim.",
+   "offset": 0,
+   "results": [
+    {
+     "term": "dizer",
+     "gloss": "to say",
+     "reasons": [
+      "pronoun lhe (inside the verb)",
+      "pronoun se (inside the verb)",
+      "conditional 1st person singular / conditional 3rd person singular"
+     ]
+    },
+    {
+     "term": "se",
+     "gloss": "oneself",
+     "reasons": [
+      "attached pronoun"
+     ]
+    },
+    {
+     "term": "lhe",
+     "gloss": "to him, to her",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two pronouns: dá-no-lo is dá-nos with o, then dá with nos; nos, then o, as they stand in the word",
+   "text": "Ele dá-no-lo.",
+   "offset": 4,
+   "results": [
+    {
+     "term": "dar",
+     "gloss": "to give",
+     "reasons": [
+      "pronoun o (written lo)",
+      "pronoun nos",
+      "present 3rd person singular / imperative 2nd person singular"
+     ]
+    },
+    {
+     "term": "nos",
+     "gloss": "us",
+     "reasons": [
+      "attached pronoun"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two pronouns inside the verb with -lo: dar-no-lo-á is dar-nos-á, then dará",
+   "text": "Ele dar-no-lo-á.",
+   "offset": 4,
+   "results": [
+    {
+     "term": "dar",
+     "gloss": "to give",
+     "reasons": [
+      "pronoun o (written lo, inside the verb)",
+      "pronoun nos (inside the verb)",
+      "future 3rd person singular"
+     ]
+    },
+    {
+     "term": "nos",
+     "gloss": "us",
+     "reasons": [
+      "attached pronoun"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dar-vo-lo-ei: vos and o inside the verb",
+   "text": "Eu dar-vo-lo-ei.",
+   "offset": 3,
+   "results": [
+    {
+     "term": "dar",
+     "gloss": "to give",
+     "reasons": [
+      "pronoun o (written lo, inside the verb)",
+      "pronoun vos (inside the verb)",
+      "future 1st person singular"
+     ]
+    },
+    {
+     "term": "vos",
+     "gloss": "you (plural)",
+     "reasons": [
+      "attached pronoun"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dou-vo-lo: dou-vos with o, then dou with vos",
+   "text": "Eu dou-vo-lo.",
+   "offset": 3,
+   "results": [
+    {
+     "term": "dar",
+     "gloss": "to give",
+     "reasons": [
+      "pronoun o (written lo)",
+      "pronoun vos",
+      "present 1st person singular"
+     ]
+    },
+    {
+     "term": "vos",
+     "gloss": "you (plural)",
+     "reasons": [
+      "attached pronoun"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "-ns loses its s before lo: tem-lo is tens",
+   "text": "Tu tem-lo.",
+   "offset": 3,
+   "results": [
+    {
+     "term": "ter",
+     "gloss": "to have",
+     "reasons": [
+      "pronoun o (written lo)",
+      "present 2nd person singular"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pô-lo: the infinitive pôr matches first; por, a preposition, is no verb",
+   "text": "Vou pô-lo aqui.",
+   "offset": 4,
+   "results": [
+    {
+     "term": "pôr",
+     "gloss": "to put",
+     "reasons": [
+      "pronoun o (written lo)"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a contraction of two pronouns (mo) is the pronoun's entry",
+   "text": "Ele diz-mo.",
+   "offset": 4,
+   "results": [
+    {
+     "term": "dizer",
+     "gloss": "to say",
+     "reasons": [
+      "pronoun mo (me + o)",
+      "present 3rd person singular / imperative 2nd person singular"
+     ]
+    },
+    {
+     "term": "mo",
+     "gloss": "it to me",
+     "reasons": [
+      "attached pronoun"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "haver de before 1990: hei-de leads to haver; de is no pronoun",
+   "text": "Eu hei-de ir.",
+   "offset": 3,
+   "results": [
+    {
+     "term": "haver",
+     "gloss": "to have (auxiliary); there to be",
+     "reasons": [
+      "haver de (older spelling)",
+      "present 1st person singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a contraction of two pronouns: mo is me and o, both pronouns",
+   "text": "Não mo deu.",
+   "offset": 4,
+   "results": [
+    {
+     "term": "mo",
+     "gloss": "it to me",
+     "reasons": []
+    },
+    {
+     "term": "me",
+     "gloss": "me",
+     "reasons": [
+      "part of a contraction"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "part of a contraction"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lho is lhe and o, both pronouns",
+   "text": "Não lho dei.",
+   "offset": 4,
+   "results": [
+    {
+     "term": "lho",
+     "gloss": "it to him, it to her",
+     "reasons": []
+    },
+    {
+     "term": "lhe",
+     "gloss": "to him, to her",
+     "reasons": [
+      "part of a contraction"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "him, it",
+     "reasons": [
+      "part of a contraction"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "à is a (preposition) and a (article)",
+   "text": "Vou à praia.",
+   "offset": 4,
+   "results": [
+    {
+     "term": "à",
+     "gloss": "to the, at the (feminine)",
+     "reasons": []
+    },
+    {
+     "term": "a",
+     "gloss": "to, at",
+     "reasons": [
+      "part of a contraction"
+     ]
+    },
+    {
+     "term": "a",
+     "gloss": "the (feminine)",
+     "reasons": [
+      "part of a contraction"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a contraction, then its parts",
+   "text": "o livro do Rui",
+   "offset": 8,
+   "results": [
+    {
+     "term": "do",
+     "gloss": "of the",
+     "reasons": []
+    },
+    {
+     "term": "de",
+     "gloss": "of",
+     "reasons": [
+      "part of a contraction"
+     ]
+    },
+    {
+     "term": "o",
+     "gloss": "the",
+     "reasons": [
+      "part of a contraction"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a word itself before an inflected form of another (como: how, I eat)",
+   "text": "Eu como pão.",
+   "offset": 3,
+   "results": [
+    {
+     "term": "como",
+     "gloss": "how",
+     "reasons": []
+    },
+    {
+     "term": "comer",
+     "gloss": "to eat",
+     "reasons": [
+      "present 1st person singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the noun chama, then the verb form",
+   "text": "A chama",
+   "offset": 2,
+   "results": [
+    {
+     "term": "chama",
+     "gloss": "flame",
+     "reasons": []
+    },
+    {
+     "term": "chamar",
+     "gloss": "to call",
+     "reasons": [
+      "present 3rd person singular / imperative 2nd person singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demos is the preterite of dar",
+   "text": "Nós demos tudo.",
+   "offset": 4,
+   "results": [
+    {
+     "term": "dar",
+     "gloss": "to give",
+     "reasons": [
+      "preterite 1st person plural"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a hyphenated word is first looked up whole; no clitic rule reads it",
+   "text": "o guarda-chuva",
+   "offset": 2,
+   "results": [
+    {
+     "term": "guarda-chuva",
+     "gloss": "umbrella",
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "name": "a pronoun alone is no result: the verb must be found",
+   "text": "Xyzzy-se",
+   "offset": 0,
+   "results": []
+  },
+  {
+   "name": "a plural",
+   "text": "as casas",
+   "offset": 3,
+   "results": [
+    {
+     "term": "casa",
+     "gloss": "house",
+     "reasons": [
+      "plural"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a feminine",
+   "text": "a língua alemã",
+   "offset": 9,
+   "results": [
+    {
+     "term": "alemão",
+     "gloss": "German",
+     "reasons": [
+      "feminine singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a past participle's feminine (written by the builder from falado)",
+   "text": "a língua falada",
+   "offset": 9,
+   "results": [
+    {
+     "term": "falar",
+     "gloss": "to speak",
+     "reasons": [
+      "past participle feminine singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a gerund",
+   "text": "estou falando",
+   "offset": 6,
+   "results": [
+    {
+     "term": "falar",
+     "gloss": "to speak",
+     "reasons": [
+      "gerund"
+     ]
+    }
+   ]
+  }
+ ],
+ "others": [
+  {
+   "q": "pôde",
+   "others": [
+    {
+     "form": "pode",
+     "lemma": "poder",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "pres",
+      "3per",
+      "sing"
+     ]
+    }
+   ]
+  },
+  {
+   "q": "pode",
+   "others": [
+    {
+     "form": "pôde",
+     "lemma": "poder",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "pret",
+      "3per",
+      "sing"
+     ]
+    }
+   ]
+  },
+  {
+   "q": "Pôde",
+   "others": [
+    {
+     "form": "pode",
+     "lemma": "poder",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "pres",
+      "3per",
+      "sing"
+     ]
+    }
+   ]
+  },
+  {
+   "q": "prática",
+   "others": [
+    {
+     "form": "pratica",
+     "lemma": "praticar",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "pres",
+      "3per",
+      "sing"
+     ]
+    },
+    {
+     "form": "pratica",
+     "lemma": "praticar",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "impr",
+      "2per",
+      "sing"
+     ]
+    }
+   ]
+  },
+  {
+   "q": "número",
+   "others": [
+    {
+     "form": "numero",
+     "lemma": "numerar",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "pres",
+      "1per",
+      "sing"
+     ]
+    }
+   ]
+  },
+  {
+   "q": "demos",
+   "others": [
+    {
+     "form": "dêmos",
+     "lemma": "dar",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "pres",
+      "subj",
+      "1per",
+      "plur"
+     ]
+    },
+    {
+     "form": "dêmos",
+     "lemma": "dar",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "neg",
+      "impr",
+      "1per",
+      "plur"
+     ]
+    }
+   ]
+  },
+  {
+   "q": "dêmos",
+   "others": [
+    {
+     "form": "demos",
+     "lemma": "dar",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "pret",
+      "1per",
+      "plur"
+     ]
+    }
+   ]
+  },
+  {
+   "q": "leem",
+   "others": [
+    {
+     "form": "lêem",
+     "lemma": "ler",
+     "pos": "verb",
+     "tags": [
+      "VERB",
+      "pres",
+      "3per",
+      "plur"
+     ]
+    }
+   ]
+  },
+  {
+   "q": "casa",
+   "others": []
+  },
+  {
+   "q": "faz",
+   "others": []
+  }
+ ],
+ "budget": [
+  {
+   "surface": "chama-se",
+   "work": 127,
+   "forms": [
+    "chama"
+   ]
+  },
+  {
+   "surface": "dar-lhe-ei",
+   "work": 235,
+   "forms": [
+    "darei",
+    "dar-ei"
+   ]
+  },
+  {
+   "surface": "fazê-lo",
+   "work": 580,
+   "forms": [
+    "fazer",
+    "fazez",
+    "fazês"
+   ]
+  },
+  {
+   "surface": "amamo-nos",
+   "work": 1408,
+   "forms": [
+    "amamo",
+    "amamos"
+   ]
+  },
+  {
+   "surface": "dá-no-lo",
+   "work": 580,
+   "forms": [
+    "dá-nos",
+    "dá"
+   ]
+  },
+  {
+   "surface": "deu-se-lhe",
+   "work": 31,
+   "forms": [
+    "deu-se",
+    "deu"
+   ]
+  },
+  {
+   "surface": "amá-los-íamos",
+   "work": 1299,
+   "forms": [
+    "amaríamos"
+   ]
+  },
+  {
+   "surface": "dir-se-lhe-ia",
+   "work": 385,
+   "forms": [
+    "dir-seia",
+    "dir-se-ia",
+    "diria"
+   ]
+  },
+  {
+   "surface": "dar-no-lo-á",
+   "work": 186,
+   "forms": [
+    "dar-nos-á",
+    "dará"
+   ]
+  },
+  {
+   "surface": "dão-nos",
+   "work": 1095,
+   "forms": [
+    "dão",
+    "dão"
+   ]
+  },
+  {
+   "surface": "guarda-chuva",
+   "work": 158,
+   "forms": []
+  },
+  {
+   "surface": "casa",
+   "work": 158,
+   "forms": []
+  }
+ ]
+}

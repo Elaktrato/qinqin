@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"regexp"
+	"slices"
 	"strconv"
 	"testing"
 
@@ -51,9 +52,9 @@ func levelList(t *testing.T, path string) (map[string][][2]string, []string) {
 	return out, names
 }
 
-// TestShippedFilesParse loads the embedded labels of both languages.
+// TestShippedFilesParse loads the embedded labels of every language that has them.
 func TestShippedFilesParse(t *testing.T) {
-	for _, language := range []string{"zh", "ja"} {
+	for _, language := range []string{"zh", "ja", "ru"} {
 		f, err := topics.Load(language)
 		if err != nil {
 			t.Fatalf("%s: %v", language, err)
@@ -106,5 +107,26 @@ func TestCoverage(t *testing.T) {
 				t.Errorf("%s %s: %.3f of the words have a topic, want at least %.2f", c.language, name, share, c.floor)
 			}
 		}
+	}
+}
+
+// TestRussianLabels: the Russian labels (#723) are keyed to ru-words entries (`<stressed form>|<part of speech>`, the
+// key the course fill passes to TopicsForKey), carry the stressed form as their reading, and label whole words.
+func TestRussianLabels(t *testing.T) {
+	f, err := topics.Load("ru")
+	if err != nil || f == nil {
+		t.Fatalf("ru: %v %v", f, err)
+	}
+	key := regexp.MustCompile(`^[^|]+\|(noun|verb|adjective|other)$`)
+	for _, l := range f.Labels {
+		if !key.MatchString(l.Key) || l.Reading == "" || l.Sense != 0 {
+			t.Fatalf("label %+v: want a ru-words key, a stressed reading and no sense", l)
+		}
+	}
+	if got := f.TopicsForKey("хлеб|noun"); !slices.Contains(got, "food") {
+		t.Errorf("хлеб: %v, want food among its topics", got)
+	}
+	if got := f.TopicsFor("хлеб", "хлеб"); !slices.Contains(got, "food") {
+		t.Errorf("хлеб by form and reading: %v", got)
 	}
 }

@@ -9,6 +9,8 @@ import {
 	moreLabel,
 	otherForms,
 	parseXref,
+	popupIpa,
+	popupStress,
 	readingLine,
 	rubyReading,
 	firstVisible,
@@ -58,6 +60,20 @@ describe('rubyReading', () => {
 		expect(rubyReading(result({ term: 'する' }), 'ja')).toBe('');
 		expect(rubyReading(result({ kind: 'character', term: '学', reading: 'ガク' }), 'ja')).toBe('');
 		expect(rubyReading(result({ term: '行', reading: 'xíng' }), 'zh')).toBe('');
+	});
+});
+
+describe('popupIpa (#745)', () => {
+	const ipa = (value: string) => ({ type: 'ipa', value, plain: '', flags: [] });
+	it("shows a Portuguese word's first IPA reading", () => {
+		const r = result({ term: 'sede', readings: [ipa('[ˈse.ðɨ]'), ipa('[ˈsɛ.ðɨ]')] });
+		expect(popupIpa(r, 'pt')).toBe('[ˈse.ðɨ]');
+		expect(popupIpa(r, 'pt-PT')).toBe('[ˈse.ðɨ]');
+	});
+
+	it('shows none for a language whose profile has no ipa, or a word without one', () => {
+		expect(popupIpa(result({ term: 'Feuer', readings: [ipa('[ˈfɔʏ̯ɐ]')] }), 'de')).toBeNull();
+		expect(popupIpa(result({ term: 'casa', readings: [] }), 'pt')).toBeNull();
 	});
 });
 
@@ -379,5 +395,40 @@ describe('levelChips (#102)', () => {
 		]);
 		// An older server sends no levels.
 		expect(levelChips({} as LookupResult)).toEqual([]);
+	});
+});
+
+describe('popupStress (#719)', () => {
+	const A = '\u0301';
+	const stress = (...values: string[]) => values.map((value) => ({ type: 'stress', value, plain: '', flags: [] }));
+
+	it('draws the one stressed spelling of the headword, and names an inflected form with its stress', () => {
+		const r = result({
+			term: 'книга',
+			readings: stress(`кни${A}га`),
+			matched: 'Книгами',
+			stressed: [{ text: `Кни${A}гами`, reason: 'instrumental plural' }]
+		});
+		expect(popupStress(r, 'ru')).toEqual({
+			head: `кни${A}га`,
+			spellings: [],
+			forms: [{ text: `Кни${A}гами`, reason: 'instrumental plural' }]
+		});
+	});
+
+	it('lists several stressed spellings and draws none', () => {
+		const r = result({ term: 'замок', readings: stress(`за${A}мок`, `замо${A}к`), matched: 'замок' });
+		expect(popupStress(r, 'ru')).toEqual({ head: null, spellings: [`за${A}мок`, `замо${A}к`], forms: [] });
+	});
+
+	it('leaves out a stressed form of another spelling, and is null outside Russian', () => {
+		const r = result({
+			term: 'ещё',
+			readings: stress('ещё'),
+			matched: 'еще',
+			stressed: [{ text: 'ещё', reason: '' }]
+		});
+		expect(popupStress(r, 'ru')).toEqual({ head: null, spellings: [], forms: [] });
+		expect(popupStress(r, 'de')).toBeNull();
 	});
 });

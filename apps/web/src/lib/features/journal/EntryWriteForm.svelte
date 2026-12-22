@@ -94,31 +94,36 @@
 				count: formatNumber(chars),
 				status: draft.saveState === 'error' ? draft.saveError : saveStatusText(draft.saveState)
 			})
-		: formatNumber(chars)}
+		: ''}
 </p>
 {#if draft.saveState === 'error'}
 	<Button variant="plain" onclick={() => void draft.flush()}>{t('journal.editor.save')}</Button>
 {/if}
-<!-- #362 part 2 (JournalEditor board): Review as the one wide primary, the rest as quiet text actions. -->
-<Button
-	variant="primary"
-	wide
-	onclick={onreview}
-	disabled={reviewing || !reviewGate.enabled}
-	aria-describedby={reviewGate.hint ? 'review-hint' : undefined}
->
-	{reviewing ? t('journal.editor.reviewingShort') : t('journal.editor.review')}
-</Button>
+<!-- #362 part 2 (JournalEditor board): Review as the one wide primary, the rest as quiet text actions. With the
+     learner's AI switch off (reviewGate.off) there is no Review, Ideas or Review again at all. -->
+{#if !reviewGate.off}
+	<Button
+		variant="primary"
+		wide
+		onclick={onreview}
+		disabled={reviewing || !reviewGate.enabled}
+		aria-describedby={reviewGate.hint ? 'review-hint' : undefined}
+	>
+		{reviewing ? t('journal.editor.reviewingShort') : t('journal.editor.review')}
+	</Button>
+{/if}
 <div class="actions">
 	<Button variant="plain" href={journalHref({ view: 'photo' })}>{t('journal.editor.photo')}</Button>
-	<Button
-		variant="plain"
-		onclick={onideas}
-		disabled={!ideasGate.enabled}
-		aria-describedby={ideasGate.hint ? 'ideas-hint' : undefined}
-	>
-		{t('journal.ideas.title')}
-	</Button>
+	{#if !ideasGate.off}
+		<Button
+			variant="plain"
+			onclick={onideas}
+			disabled={!ideasGate.enabled}
+			aria-describedby={ideasGate.hint ? 'ideas-hint' : undefined}
+		>
+			{t('journal.ideas.title')}
+		</Button>
+	{/if}
 	{#if hasReview}
 		<Button variant="plain" onclick={onshowreview}>
 			{t('journal.margin.corrections', { count: correctionCount })}
@@ -137,9 +142,11 @@
 {#if hasReview && outdated}
 	<div class="outdated">
 		<p>{t('journal.editor.outdated')}</p>
-		<Button variant="plain" onclick={onreview} disabled={reviewing || !reviewGate.enabled}>
-			{t('journal.editor.reviewAgain')}
-		</Button>
+		{#if !reviewGate.off}
+			<Button variant="plain" onclick={onreview} disabled={reviewing || !reviewGate.enabled}>
+				{t('journal.editor.reviewAgain')}
+			</Button>
+		{/if}
 		<Button variant="plain" onclick={onshowreview}>
 			{t('journal.margin.corrections', { count: correctionCount })}
 		</Button>

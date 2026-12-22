@@ -1,0 +1,1992 @@
+# Level placements of pt-levels (#743, Portuguese plan P5b): estimated A1–B2 levels of European Portuguese words, "not
+# official Camões levels" (owner, plan §9.2). Columns, tab-separated: the word as pt-words writes its headword, the
+# level (A1, A2, B1, B2, or - for none), and the set it moves with (for -, the reason). A1 and A2 hold exactly these
+# words; B1 and B2 hold their lines and then the most frequent remaining words of pt-frequency. A line never removes a
+# word from the dictionary: - only keeps it out of the level decks. Brazilian words and spellings from before 1990 are
+# refused by the build whatever a line says. Placed and reviewed by agents acting as native European Portuguese
+# teachers, not yet by a person (humanReviewed: false); the rounds are in REVIEW.md, "pt-levels".
+# `go run ./tools/ptfrequency levels` reads it and its REPORT-levels.md lists what it placed and refused.
+
+# A1
+olá	A1	greetings
+bom dia	A1	greetings
+boa tarde	A1	greetings
+boa noite	A1	greetings
+adeus	A1	greetings
+até logo	A1	greetings
+por favor	A1	greetings
+obrigado	A1	greetings
+desculpa	A1	greetings
+com licença	A1	greetings
+de nada	A1	greetings
+sim	A1	greetings
+não	A1	greetings
+prazer	A1	greetings
+bem-vindo	A1	greetings
+tudo bem	A1	greetings
+faz favor	A1	greetings
+parabéns	A1	greetings
+gosto	A1	greetings
+o	A1	function words
+a	A1	function words
+um	A1	function words
+de	A1	function words
+em	A1	function words
+para	A1	function words
+com	A1	function words
+por	A1	function words
+sem	A1	function words
+até	A1	function words
+que	A1	function words
+e	A1	function words
+mas	A1	function words
+ou	A1	function words
+se	A1	function words
+porque	A1	function words
+também	A1	function words
+muito	A1	function words
+pouco	A1	function words
+mais	A1	function words
+menos	A1	function words
+bem	A1	function words
+mal	A1	function words
+só	A1	function words
+já	A1	function words
+ainda	A1	function words
+então	A1	function words
+assim	A1	function words
+talvez	A1	function words
+claro	A1	function words
+todo	A1	function words
+tudo	A1	function words
+nada	A1	function words
+algum	A1	function words
+nenhum	A1	function words
+alguém	A1	function words
+ninguém	A1	function words
+outro	A1	function words
+mesmo	A1	function words
+este	A1	function words
+esse	A1	function words
+aquele	A1	function words
+isto	A1	function words
+isso	A1	function words
+aquilo	A1	function words
+do	A1	function words
+da	A1	function words
+no	A1	function words
+na	A1	function words
+ao	A1	function words
+à	A1	function words
+pelo	A1	function words
+pela	A1	function words
+num	A1	function words
+numa	A1	function words
+tão	A1	function words
+dos	A1	function words
+das	A1	function words
+nas	A1	function words
+aos	A1	function words
+às	A1	function words
+sobre	A1	function words
+entre	A1	function words
+nem	A1	function words
+pelos	A1	function words
+pelas	A1	function words
+quem	A1	question words
+qual	A1	question words
+quanto	A1	question words
+quando	A1	question words
+onde	A1	question words
+como	A1	question words
+porquê	A1	question words
+quê	A1	question words
+eu	A1	pronouns
+tu	A1	pronouns
+ele	A1	pronouns
+ela	A1	pronouns
+você	A1	pronouns
+nós	A1	pronouns
+eles	A1	pronouns
+elas	A1	pronouns
+vocês	A1	pronouns
+me	A1	pronouns
+te	A1	pronouns
+lhe	A1	pronouns
+nos	A1	pronouns
+mim	A1	pronouns
+ti	A1	pronouns
+comigo	A1	pronouns
+contigo	A1	pronouns
+senhor	A1	pronouns
+si	A1	pronouns
+connosco	A1	pronouns
+consigo	A1	pronouns
+senhora	A1	pronouns
+meu	A1	possessives
+teu	A1	possessives
+seu	A1	possessives
+nosso	A1	possessives
+dele	A1	possessives
+dela	A1	possessives
+vosso	A1	possessives
+deles	A1	possessives
+delas	A1	possessives
+zero	A1	numbers
+dois	A1	numbers
+três	A1	numbers
+quatro	A1	numbers
+cinco	A1	numbers
+seis	A1	numbers
+sete	A1	numbers
+oito	A1	numbers
+nove	A1	numbers
+dez	A1	numbers
+onze	A1	numbers
+doze	A1	numbers
+treze	A1	numbers
+catorze	A1	numbers
+quinze	A1	numbers
+dezasseis	A1	numbers
+dezassete	A1	numbers
+dezoito	A1	numbers
+dezanove	A1	numbers
+vinte	A1	numbers
+trinta	A1	numbers
+quarenta	A1	numbers
+cinquenta	A1	numbers
+sessenta	A1	numbers
+setenta	A1	numbers
+oitenta	A1	numbers
+noventa	A1	numbers
+cem	A1	numbers
+primeiro	A1	numbers
+segundo	A1	numbers
+número	A1	numbers
+mil	A1	numbers
+terceiro	A1	numbers
+último	A1	numbers
+tempo	A1	time
+hora	A1	time
+minuto	A1	time
+manhã	A1	time
+tarde	A1	time
+noite	A1	time
+dia	A1	time
+semana	A1	time
+mês	A1	time
+ano	A1	time
+fim de semana	A1	time
+hoje	A1	time
+amanhã	A1	time
+ontem	A1	time
+agora	A1	time
+depois	A1	time
+antes	A1	time
+cedo	A1	time
+sempre	A1	time
+nunca	A1	time
+vez	A1	time
+meio	A1	time
+meia	A1	time
+meio-dia	A1	time
+meia-noite	A1	time
+passado	A1	time
+próximo	A1	time
+segunda-feira	A1	days
+terça-feira	A1	days
+quarta-feira	A1	days
+quinta-feira	A1	days
+sexta-feira	A1	days
+sábado	A1	days
+domingo	A1	days
+janeiro	A1	months
+fevereiro	A1	months
+março	A1	months
+abril	A1	months
+maio	A1	months
+junho	A1	months
+julho	A1	months
+agosto	A1	months
+setembro	A1	months
+outubro	A1	months
+novembro	A1	months
+dezembro	A1	months
+pessoa	A1	family
+homem	A1	family
+mulher	A1	family
+rapaz	A1	family
+rapariga	A1	family
+criança	A1	family
+bebé	A1	family
+amigo	A1	family
+família	A1	family
+pai	A1	family
+mãe	A1	family
+filho	A1	family
+irmão	A1	family
+irmã	A1	family
+avô	A1	family
+avó	A1	family
+marido	A1	family
+tio	A1	family
+miúdo	A1	family
+filha	A1	family
+tia	A1	family
+primo	A1	family
+nome	A1	introductions
+apelido	A1	introductions
+idade	A1	introductions
+morada	A1	introductions
+telefone	A1	introductions
+telemóvel	A1	introductions
+país	A1	introductions
+nacionalidade	A1	introductions
+língua	A1	introductions
+português	A1	introductions
+inglês	A1	introductions
+francês	A1	introductions
+espanhol	A1	introductions
+alemão	A1	introductions
+casado	A1	introductions
+solteiro	A1	introductions
+estudante	A1	introductions
+italiano	A1	introductions
+brasileiro	A1	introductions
+divorciado	A1	introductions
+profissão	A1	introductions
+viúvo	A1	introductions
+americano	A1	introductions
+chinês	A1	introductions
+japonês	A1	introductions
+russo	A1	introductions
+europeu	A1	introductions
+casa	A1	home
+apartamento	A1	home
+quarto	A1	home
+sala	A1	home
+cozinha	A1	home
+casa de banho	A1	home
+porta	A1	home
+janela	A1	home
+mesa	A1	home
+cadeira	A1	home
+cama	A1	home
+chave	A1	home
+cidade	A1	city and transport
+rua	A1	city and transport
+autocarro	A1	city and transport
+comboio	A1	city and transport
+metro	A1	city and transport
+carro	A1	city and transport
+táxi	A1	city and transport
+avião	A1	city and transport
+estação	A1	city and transport
+bilhete	A1	city and transport
+aeroporto	A1	city and transport
+hotel	A1	city and transport
+banco	A1	city and transport
+farmácia	A1	city and transport
+supermercado	A1	city and transport
+loja	A1	city and transport
+mercado	A1	city and transport
+hospital	A1	city and transport
+restaurante	A1	city and transport
+paragem	A1	city and transport
+praia	A1	city and transport
+parque	A1	city and transport
+centro	A1	city and transport
+pastelaria	A1	city and transport
+direita	A1	directions
+esquerda	A1	directions
+atrás	A1	directions
+perto	A1	directions
+longe	A1	directions
+aqui	A1	directions
+ali	A1	directions
+lá	A1	directions
+aí	A1	directions
+cá	A1	directions
+dentro	A1	directions
+fora	A1	directions
+cima	A1	directions
+baixo	A1	directions
+lado	A1	directions
+frente	A1	directions
+em frente	A1	directions
+comida	A1	food and drink
+água	A1	food and drink
+café	A1	food and drink
+chá	A1	food and drink
+leite	A1	food and drink
+pão	A1	food and drink
+vinho	A1	food and drink
+cerveja	A1	food and drink
+sumo	A1	food and drink
+fruta	A1	food and drink
+carne	A1	food and drink
+peixe	A1	food and drink
+arroz	A1	food and drink
+batata	A1	food and drink
+ovo	A1	food and drink
+queijo	A1	food and drink
+açúcar	A1	food and drink
+sal	A1	food and drink
+sopa	A1	food and drink
+salada	A1	food and drink
+bolo	A1	food and drink
+maçã	A1	food and drink
+laranja	A1	food and drink
+banana	A1	food and drink
+frango	A1	food and drink
+copo	A1	food and drink
+garrafa	A1	food and drink
+fome	A1	food and drink
+sede	A1	food and drink
+fiambre	A1	food and drink
+manteiga	A1	food and drink
+sandes	A1	food and drink
+tosta	A1	food and drink
+gelado	A1	food and drink
+chocolate	A1	food and drink
+doce	A1	food and drink
+galão	A1	food and drink
+bica	A1	food and drink
+chávena	A1	food and drink
+prato	A1	food and drink
+pequeno-almoço	A1	meals
+almoço	A1	meals
+jantar	A1	meals
+lanche	A1	meals
+almoçar	A1	meals
+lanchar	A1	meals
+dinheiro	A1	shops and money
+euro	A1	shops and money
+cêntimo	A1	shops and money
+preço	A1	shops and money
+caro	A1	shops and money
+barato	A1	shops and money
+cartão	A1	shops and money
+conta	A1	shops and money
+comprar	A1	shops and money
+pagar	A1	shops and money
+custar	A1	shops and money
+quilo	A1	shops and money
+compra	A1	shops and money
+cor	A1	colours
+branco	A1	colours
+preto	A1	colours
+vermelho	A1	colours
+azul	A1	colours
+verde	A1	colours
+amarelo	A1	colours
+castanho	A1	colours
+cinzento	A1	colours
+cor-de-rosa	A1	colours
+roxo	A1	colours
+sol	A1	weather
+chuva	A1	weather
+frio	A1	weather
+calor	A1	weather
+quente	A1	weather
+chover	A1	weather
+vento	A1	weather
+bom	A1	adjectives
+mau	A1	adjectives
+grande	A1	adjectives
+pequeno	A1	adjectives
+novo	A1	adjectives
+velho	A1	adjectives
+bonito	A1	adjectives
+feio	A1	adjectives
+alto	A1	adjectives
+fácil	A1	adjectives
+difícil	A1	adjectives
+certo	A1	adjectives
+errado	A1	adjectives
+gordo	A1	adjectives
+magro	A1	adjectives
+jovem	A1	adjectives
+ótimo	A1	adjectives
+melhor	A1	adjectives
+pior	A1	adjectives
+giro	A1	adjectives
+fixe	A1	adjectives
+importante	A1	adjectives
+interessante	A1	adjectives
+aberto	A1	adjectives
+fechado	A1	adjectives
+livre	A1	adjectives
+ocupado	A1	adjectives
+maior	A1	adjectives
+feliz	A1	feelings
+triste	A1	feelings
+cansado	A1	feelings
+doente	A1	feelings
+contente	A1	feelings
+escola	A1	school
+aula	A1	school
+professor	A1	school
+aluno	A1	school
+livro	A1	school
+caderno	A1	school
+caneta	A1	school
+lápis	A1	school
+papel	A1	school
+palavra	A1	school
+pergunta	A1	school
+resposta	A1	school
+trabalho	A1	work and jobs
+emprego	A1	work and jobs
+escritório	A1	work and jobs
+médico	A1	work and jobs
+enfermeiro	A1	work and jobs
+empregado	A1	work and jobs
+coisa	A1	everyday nouns
+vida	A1	everyday nouns
+lugar	A1	everyday nouns
+sítio	A1	everyday nouns
+problema	A1	everyday nouns
+ajuda	A1	everyday nouns
+ser	A1	core verbs
+estar	A1	core verbs
+ter	A1	core verbs
+haver	A1	core verbs
+ir	A1	core verbs
+vir	A1	core verbs
+fazer	A1	core verbs
+dizer	A1	core verbs
+poder	A1	core verbs
+querer	A1	core verbs
+saber	A1	core verbs
+conhecer	A1	core verbs
+ver	A1	core verbs
+dar	A1	core verbs
+falar	A1	core verbs
+comer	A1	core verbs
+beber	A1	core verbs
+morar	A1	core verbs
+viver	A1	core verbs
+trabalhar	A1	core verbs
+estudar	A1	core verbs
+gostar	A1	core verbs
+chamar	A1	core verbs
+ficar	A1	core verbs
+sair	A1	core verbs
+chegar	A1	core verbs
+entrar	A1	core verbs
+voltar	A1	core verbs
+abrir	A1	core verbs
+fechar	A1	core verbs
+ler	A1	core verbs
+escrever	A1	core verbs
+ouvir	A1	core verbs
+perceber	A1	core verbs
+dormir	A1	core verbs
+tomar	A1	core verbs
+pôr	A1	core verbs
+levar	A1	core verbs
+pedir	A1	core verbs
+perguntar	A1	core verbs
+começar	A1	core verbs
+acabar	A1	core verbs
+esperar	A1	core verbs
+ajudar	A1	core verbs
+achar	A1	core verbs
+pensar	A1	core verbs
+andar	A1	core verbs
+precisar	A1	core verbs
+ligar	A1	core verbs
+aprender	A1	core verbs
+desculpar	A1	core verbs
+apanhar	A1	core verbs
+repetir	A1	core verbs
+deixar	A1	core verbs
+dever	A1	core verbs
+encontrar	A1	core verbs
+olhar	A1	core verbs
+passar	A1	core verbs
+procurar	A1	core verbs
+responder	A1	core verbs
+trazer	A1	core verbs
+primavera	A1	seasons
+verão	A1	seasons
+outono	A1	seasons
+inverno	A1	seasons
+
+# A2
+cento	A2	numbers
+duzentos	A2	numbers
+trezentos	A2	numbers
+quatrocentos	A2	numbers
+quinhentos	A2	numbers
+seiscentos	A2	numbers
+setecentos	A2	numbers
+oitocentos	A2	numbers
+novecentos	A2	numbers
+milhão	A2	numbers
+quinto	A2	numbers
+sexto	A2	numbers
+sétimo	A2	numbers
+oitavo	A2	numbers
+nono	A2	numbers
+décimo	A2	numbers
+metade	A2	numbers
+dúzia	A2	numbers
+dobro	A2	numbers
+par	A2	numbers
+nevar	A2	weather
+neve	A2	weather
+nuvem	A2	weather
+céu	A2	weather
+temperatura	A2	weather
+grau	A2	weather
+nevoeiro	A2	weather
+seco	A2	weather
+fresco	A2	weather
+tempestade	A2	weather
+húmido	A2	weather
+clima	A2	weather
+guarda-chuva	A2	weather
+molhado	A2	weather
+momento	A2	time
+altura	A2	time
+data	A2	time
+aniversário	A2	time
+festa	A2	time
+natal	A2	time
+férias	A2	time
+feriado	A2	time
+futuro	A2	time
+presente	A2	time
+durante	A2	time
+desde	A2	time
+enquanto	A2	time
+demorar	A2	time
+atrasado	A2	time
+normalmente	A2	time
+fim	A2	time
+início	A2	time
+logo	A2	time
+época	A2	time
+atual	A2	time
+atualmente	A2	time
+seguinte	A2	time
+geralmente	A2	time
+entretanto	A2	time
+breve	A2	time
+anteontem	A2	time
+madrugada	A2	time
+namorado	A2	family
+neto	A2	family
+sobrinho	A2	family
+sogro	A2	family
+cunhado	A2	family
+papá	A2	family
+mamã	A2	family
+casal	A2	family
+casamento	A2	family
+menino	A2	family
+nora	A2	family
+genro	A2	family
+noivo	A2	family
+parente	A2	family
+gémeo	A2	family
+adulto	A2	people
+gente	A2	people
+idoso	A2	people
+dona	A2	people
+ouvido	A2	body
+dedo	A2	body
+joelho	A2	body
+costas	A2	body
+barriga	A2	body
+ombro	A2	body
+pescoço	A2	body
+coração	A2	body
+estômago	A2	body
+garganta	A2	body
+pele	A2	body
+peito	A2	body
+sangue	A2	body
+lábio	A2	body
+corpo	A2	body
+cabeça	A2	body
+olho	A2	body
+boca	A2	body
+nariz	A2	body
+orelha	A2	body
+dente	A2	body
+cara	A2	body
+cabelo	A2	body
+braço	A2	body
+mão	A2	body
+perna	A2	body
+pé	A2	body
+osso	A2	body
+unha	A2	body
+saúde	A2	health
+dor	A2	health
+doer	A2	health
+febre	A2	health
+gripe	A2	health
+constipação	A2	health
+constipado	A2	health
+tosse	A2	health
+comprimido	A2	health
+medicamento	A2	health
+receita	A2	health
+consulta	A2	health
+urgência	A2	health
+ambulância	A2	health
+dentista	A2	health
+magoar	A2	health
+alergia	A2	health
+morto	A2	health
+remédio	A2	health
+melhorar	A2	health
+grávida	A2	health
+socorro	A2	health
+emergência	A2	health
+cuidado	A2	health
+doença	A2	health
+legume	A2	food
+tomate	A2	food
+cebola	A2	food
+alho	A2	food
+cenoura	A2	food
+alface	A2	food
+feijão	A2	food
+morango	A2	food
+uva	A2	food
+pera	A2	food
+limão	A2	food
+ananás	A2	food
+melão	A2	food
+presunto	A2	food
+bacalhau	A2	food
+sardinha	A2	food
+polvo	A2	food
+marisco	A2	food
+camarão	A2	food
+pimenta	A2	food
+azeite	A2	food
+vinagre	A2	food
+massa	A2	food
+mel	A2	food
+iogurte	A2	food
+nata	A2	food
+bolacha	A2	food
+pastel	A2	food
+sobremesa	A2	food
+bife	A2	food
+chouriço	A2	food
+atum	A2	food
+torrada	A2	food
+melancia	A2	food
+pêssego	A2	food
+cereja	A2	food
+farinha	A2	food
+azeitona	A2	food
+grelhado	A2	food
+animal	A2	animals
+cão	A2	animals
+gato	A2	animals
+pássaro	A2	animals
+cavalo	A2	animals
+porco	A2	animals
+vaca	A2	animals
+galinha	A2	animals
+rato	A2	animals
+coelho	A2	animals
+pato	A2	animals
+ovelha	A2	animals
+burro	A2	animals
+ementa	A2	restaurant
+garfo	A2	restaurant
+faca	A2	restaurant
+colher	A2	restaurant
+guardanapo	A2	restaurant
+gorjeta	A2	restaurant
+reserva	A2	restaurant
+reservar	A2	restaurant
+refeição	A2	restaurant
+cozinhar	A2	restaurant
+delicioso	A2	restaurant
+provar	A2	restaurant
+saboroso	A2	restaurant
+sofá	A2	home and furniture
+armário	A2	home and furniture
+frigorífico	A2	home and furniture
+fogão	A2	home and furniture
+forno	A2	home and furniture
+lavatório	A2	home and furniture
+chuveiro	A2	home and furniture
+duche	A2	home and furniture
+banheira	A2	home and furniture
+espelho	A2	home and furniture
+estante	A2	home and furniture
+prateleira	A2	home and furniture
+gaveta	A2	home and furniture
+candeeiro	A2	home and furniture
+luz	A2	home and furniture
+parede	A2	home and furniture
+chão	A2	home and furniture
+teto	A2	home and furniture
+telhado	A2	home and furniture
+escada	A2	home and furniture
+elevador	A2	home and furniture
+jardim	A2	home and furniture
+varanda	A2	home and furniture
+garagem	A2	home and furniture
+vizinho	A2	home and furniture
+renda	A2	home and furniture
+toalha	A2	home and furniture
+lençol	A2	home and furniture
+almofada	A2	home and furniture
+cobertor	A2	home and furniture
+tapete	A2	home and furniture
+lixo	A2	home and furniture
+sanita	A2	home and furniture
+prédio	A2	home and furniture
+cave	A2	home and furniture
+móvel	A2	home and furniture
+máquina	A2	home and furniture
+quintal	A2	home and furniture
+arrumar	A2	home and furniture
+limpar	A2	home and furniture
+lavar	A2	home and furniture
+secretária	A2	home and furniture
+rés do chão	A2	home and furniture
+sótão	A2	home and furniture
+corredor	A2	home and furniture
+portão	A2	home and furniture
+piso	A2	home and furniture
+micro-ondas	A2	home and furniture
+campainha	A2	home and furniture
+edifício	A2	home and furniture
+camisola	A2	clothes
+blusa	A2	clothes
+calções	A2	clothes
+sapatilha	A2	clothes
+bota	A2	clothes
+chapéu	A2	clothes
+fato	A2	clothes
+gravata	A2	clothes
+cinto	A2	clothes
+luva	A2	clothes
+cuecas	A2	clothes
+pijama	A2	clothes
+óculos	A2	clothes
+carteira	A2	clothes
+relógio	A2	clothes
+anel	A2	clothes
+brinco	A2	clothes
+colar	A2	clothes
+tamanho	A2	clothes
+vestir	A2	clothes
+experimentar	A2	clothes
+roupa	A2	clothes
+camisa	A2	clothes
+calças	A2	clothes
+saia	A2	clothes
+vestido	A2	clothes
+casaco	A2	clothes
+sapato	A2	clothes
+despir	A2	clothes
+boné	A2	clothes
+cachecol	A2	clothes
+bolso	A2	clothes
+calçar	A2	clothes
+avenida	A2	city and transport
+ponte	A2	city and transport
+esquina	A2	city and transport
+semáforo	A2	city and transport
+rotunda	A2	city and transport
+estrada	A2	city and transport
+autoestrada	A2	city and transport
+bairro	A2	city and transport
+aldeia	A2	city and transport
+vila	A2	city and transport
+correio	A2	city and transport
+polícia	A2	city and transport
+cinema	A2	city and transport
+teatro	A2	city and transport
+biblioteca	A2	city and transport
+museu	A2	city and transport
+igreja	A2	city and transport
+castelo	A2	city and transport
+praça	A2	city and transport
+estacionamento	A2	city and transport
+trânsito	A2	city and transport
+bicicleta	A2	city and transport
+mota	A2	city and transport
+barco	A2	city and transport
+elétrico	A2	city and transport
+multibanco	A2	city and transport
+zona	A2	city and transport
+mapa	A2	city and transport
+estacionar	A2	city and transport
+atravessar	A2	city and transport
+virar	A2	city and transport
+seguir	A2	city and transport
+conduzir	A2	city and transport
+parar	A2	city and transport
+passeio	A2	city and transport
+câmara	A2	city and transport
+camião	A2	city and transport
+carrinha	A2	city and transport
+boleia	A2	city and transport
+passadeira	A2	city and transport
+navio	A2	city and transport
+linha	A2	city and transport
+gasolina	A2	city and transport
+porto	A2	city and transport
+condutor	A2	city and transport
+passageiro	A2	city and transport
+monumento	A2	city and transport
+fila	A2	city and transport
+entrada	A2	city and transport
+saída	A2	city and transport
+sinal	A2	city and transport
+viagem	A2	travel
+viajar	A2	travel
+mala	A2	travel
+passaporte	A2	travel
+bagagem	A2	travel
+partida	A2	travel
+chegada	A2	travel
+voo	A2	travel
+horário	A2	travel
+turista	A2	travel
+estrangeiro	A2	travel
+visitar	A2	travel
+alugar	A2	travel
+receção	A2	travel
+guia	A2	travel
+postal	A2	travel
+volta	A2	travel
+ida	A2	travel
+cliente	A2	shops and money
+caixa	A2	shops and money
+troco	A2	shops and money
+talho	A2	shops and money
+padaria	A2	shops and money
+mercearia	A2	shops and money
+saldo	A2	shops and money
+desconto	A2	shops and money
+recibo	A2	shops and money
+fatura	A2	shops and money
+saco	A2	shops and money
+grama	A2	shops and money
+litro	A2	shops and money
+moeda	A2	shops and money
+nota	A2	shops and money
+vender	A2	shops and money
+gastar	A2	shops and money
+grátis	A2	shops and money
+peixaria	A2	shops and money
+poupar	A2	shops and money
+quilómetro	A2	shops and money
+pacote	A2	shops and money
+lata	A2	shops and money
+empresa	A2	work and jobs
+fábrica	A2	work and jobs
+chefe	A2	work and jobs
+patrão	A2	work and jobs
+colega	A2	work and jobs
+reunião	A2	work and jobs
+salário	A2	work and jobs
+entrevista	A2	work and jobs
+reforma	A2	work and jobs
+desempregado	A2	work and jobs
+funcionário	A2	work and jobs
+advogado	A2	work and jobs
+engenheiro	A2	work and jobs
+bombeiro	A2	work and jobs
+cozinheiro	A2	work and jobs
+motorista	A2	work and jobs
+vendedor	A2	work and jobs
+jornalista	A2	work and jobs
+cabeleireiro	A2	work and jobs
+carteiro	A2	work and jobs
+ator	A2	work and jobs
+diretor	A2	work and jobs
+contrato	A2	work and jobs
+secretário	A2	work and jobs
+arquiteto	A2	work and jobs
+mecânico	A2	work and jobs
+agricultor	A2	work and jobs
+cantor	A2	work and jobs
+músico	A2	work and jobs
+pintor	A2	work and jobs
+escritor	A2	work and jobs
+gerente	A2	work and jobs
+piloto	A2	work and jobs
+reformado	A2	work and jobs
+folga	A2	work and jobs
+exercício	A2	school
+teste	A2	school
+exame	A2	school
+universidade	A2	school
+faculdade	A2	school
+curso	A2	school
+ensinar	A2	school
+turma	A2	school
+quadro	A2	school
+borracha	A2	school
+mochila	A2	school
+dicionário	A2	school
+frase	A2	school
+lição	A2	school
+matemática	A2	school
+história	A2	school
+intervalo	A2	school
+explicar	A2	school
+propina	A2	school
+letra	A2	school
+página	A2	school
+significar	A2	school
+traduzir	A2	school
+geografia	A2	school
+desenho	A2	school
+mensagem	A2	communication
+carta	A2	communication
+chamada	A2	communication
+telefonar	A2	communication
+computador	A2	communication
+internet	A2	communication
+e-mail	A2	communication
+ecrã	A2	communication
+jornal	A2	communication
+revista	A2	communication
+notícia	A2	communication
+televisão	A2	communication
+rádio	A2	communication
+programa	A2	communication
+foto	A2	communication
+fotografia	A2	communication
+contacto	A2	communication
+atender	A2	communication
+desligar	A2	communication
+vídeo	A2	communication
+desporto	A2	leisure
+futebol	A2	leisure
+ténis	A2	leisure
+jogo	A2	leisure
+música	A2	leisure
+concerto	A2	leisure
+exposição	A2	leisure
+guitarra	A2	leisure
+piano	A2	leisure
+bola	A2	leisure
+equipa	A2	leisure
+canção	A2	leisure
+filme	A2	leisure
+cantar	A2	leisure
+dançar	A2	leisure
+nadar	A2	leisure
+correr	A2	leisure
+jogar	A2	leisure
+desenhar	A2	leisure
+pintar	A2	leisure
+brincar	A2	leisure
+descansar	A2	leisure
+passear	A2	leisure
+divertir	A2	leisure
+ginásio	A2	leisure
+piscina	A2	leisure
+dança	A2	leisure
+jogador	A2	leisure
+série	A2	leisure
+convite	A2	leisure
+encontro	A2	leisure
+mar	A2	nature
+rio	A2	nature
+montanha	A2	nature
+campo	A2	nature
+árvore	A2	nature
+flor	A2	nature
+ilha	A2	nature
+lua	A2	nature
+estrela	A2	nature
+terra	A2	nature
+mundo	A2	nature
+natureza	A2	nature
+planta	A2	nature
+ar	A2	nature
+pedra	A2	nature
+lago	A2	nature
+floresta	A2	nature
+fogo	A2	nature
+medo	A2	feelings
+amor	A2	feelings
+alegria	A2	feelings
+saudade	A2	feelings
+sorte	A2	feelings
+pena	A2	feelings
+vergonha	A2	feelings
+preocupado	A2	feelings
+zangado	A2	feelings
+chateado	A2	feelings
+nervoso	A2	feelings
+calmo	A2	feelings
+aborrecido	A2	feelings
+sozinho	A2	feelings
+farto	A2	feelings
+adorar	A2	feelings
+detestar	A2	feelings
+sentir	A2	feelings
+chorar	A2	feelings
+rir	A2	feelings
+sorrir	A2	feelings
+preocupar	A2	feelings
+apaixonado	A2	feelings
+odiar	A2	feelings
+surpresa	A2	feelings
+assustado	A2	feelings
+amar	A2	feelings
+beijo	A2	feelings
+abraço	A2	feelings
+apetecer	A2	feelings
+calma	A2	feelings
+lindo	A2	adjectives
+fantástico	A2	adjectives
+excelente	A2	adjectives
+horrível	A2	adjectives
+perfeito	A2	adjectives
+estranho	A2	adjectives
+normal	A2	adjectives
+especial	A2	adjectives
+diferente	A2	adjectives
+igual	A2	adjectives
+simples	A2	adjectives
+seguro	A2	adjectives
+possível	A2	adjectives
+necessário	A2	adjectives
+verdadeiro	A2	adjectives
+falso	A2	adjectives
+limpo	A2	adjectives
+sujo	A2	adjectives
+cheio	A2	adjectives
+vazio	A2	adjectives
+longo	A2	adjectives
+curto	A2	adjectives
+largo	A2	adjectives
+forte	A2	adjectives
+pesado	A2	adjectives
+leve	A2	adjectives
+rico	A2	adjectives
+pobre	A2	adjectives
+inteligente	A2	adjectives
+engraçado	A2	adjectives
+divertido	A2	adjectives
+chato	A2	adjectives
+antipático	A2	adjectives
+educado	A2	adjectives
+escuro	A2	adjectives
+sério	A2	adjectives
+favorito	A2	adjectives
+preferido	A2	adjectives
+único	A2	adjectives
+rápido	A2	adjectives
+lento	A2	adjectives
+moderno	A2	adjectives
+antigo	A2	adjectives
+agradável	A2	adjectives
+maravilhoso	A2	adjectives
+terrível	A2	adjectives
+complicado	A2	adjectives
+perigoso	A2	adjectives
+impossível	A2	adjectives
+estreito	A2	adjectives
+fraco	A2	adjectives
+esperto	A2	adjectives
+simpático	A2	adjectives
+amável	A2	adjectives
+querido	A2	adjectives
+famoso	A2	adjectives
+conhecido	A2	adjectives
+principal	A2	adjectives
+típico	A2	adjectives
+correto	A2	adjectives
+exato	A2	adjectives
+comprido	A2	adjectives
+alegre	A2	adjectives
+tímido	A2	adjectives
+vivo	A2	adjectives
+acontecer	A2	core verbs
+acordar	A2	core verbs
+acreditar	A2	core verbs
+agradecer	A2	core verbs
+cair	A2	core verbs
+casar	A2	core verbs
+conseguir	A2	core verbs
+contar	A2	core verbs
+continuar	A2	core verbs
+conversar	A2	core verbs
+convidar	A2	core verbs
+cortar	A2	core verbs
+costumar	A2	core verbs
+decidir	A2	core verbs
+deitar	A2	core verbs
+devolver	A2	core verbs
+emprestar	A2	core verbs
+entender	A2	core verbs
+enviar	A2	core verbs
+escolher	A2	core verbs
+esquecer	A2	core verbs
+faltar	A2	core verbs
+fumar	A2	core verbs
+ganhar	A2	core verbs
+lembrar	A2	core verbs
+levantar	A2	core verbs
+mandar	A2	core verbs
+marcar	A2	core verbs
+morrer	A2	core verbs
+mostrar	A2	core verbs
+mudar	A2	core verbs
+nascer	A2	core verbs
+parecer	A2	core verbs
+partir	A2	core verbs
+perder	A2	core verbs
+preferir	A2	core verbs
+receber	A2	core verbs
+sentar	A2	core verbs
+subir	A2	core verbs
+descer	A2	core verbs
+tentar	A2	core verbs
+tirar	A2	core verbs
+tocar	A2	core verbs
+usar	A2	core verbs
+aceitar	A2	core verbs
+buscar	A2	core verbs
+compreender	A2	core verbs
+crescer	A2	core verbs
+preparar	A2	core verbs
+terminar	A2	core verbs
+preencher	A2	core verbs
+guardar	A2	core verbs
+trocar	A2	core verbs
+meter	A2	core verbs
+combinar	A2	core verbs
+servir	A2	core verbs
+oferecer	A2	core verbs
+bater	A2	core verbs
+valer	A2	core verbs
+interessar	A2	core verbs
+importar	A2	core verbs
+aproveitar	A2	core verbs
+concordar	A2	core verbs
+sonhar	A2	core verbs
+cada	A2	function words
+qualquer	A2	function words
+vários	A2	function words
+apenas	A2	function words
+quase	A2	function words
+bastante	A2	function words
+demasiado	A2	function words
+contra	A2	function words
+pois	A2	function words
+se calhar	A2	function words
+debaixo	A2	function words
+depressa	A2	function words
+devagar	A2	function words
+provavelmente	A2	function words
+finalmente	A2	function words
+tanto	A2	function words
+pronto	A2	function words
+junto	A2	function words
+algo	A2	function words
+embora	A2	function words
+portanto	A2	function words
+realmente	A2	function words
+cerca	A2	function words
+infelizmente	A2	function words
+felizmente	A2	function words
+tal	A2	function words
+aonde	A2	question words
+deste	A2	contractions
+desta	A2	contractions
+desse	A2	contractions
+dessa	A2	contractions
+daquele	A2	contractions
+daquela	A2	contractions
+neste	A2	contractions
+nesta	A2	contractions
+nesse	A2	contractions
+nessa	A2	contractions
+naquele	A2	contractions
+naquela	A2	contractions
+disto	A2	contractions
+disso	A2	contractions
+daquilo	A2	contractions
+nisto	A2	contractions
+nisso	A2	contractions
+naquilo	A2	contractions
+daqui	A2	contractions
+daí	A2	contractions
+dali	A2	contractions
+àquele	A2	contractions
+àquela	A2	contractions
+àquilo	A2	contractions
+nele	A2	contractions
+nela	A2	contractions
+vos	A2	pronouns
+lhes	A2	pronouns
+convosco	A2	pronouns
+ideia	A2	everyday nouns
+verdade	A2	everyday nouns
+mentira	A2	everyday nouns
+exemplo	A2	everyday nouns
+maneira	A2	everyday nouns
+tipo	A2	everyday nouns
+parte	A2	everyday nouns
+razão	A2	everyday nouns
+erro	A2	everyday nouns
+conversa	A2	everyday nouns
+opinião	A2	everyday nouns
+prenda	A2	everyday nouns
+plano	A2	everyday nouns
+vontade	A2	everyday nouns
+barulho	A2	everyday nouns
+favor	A2	everyday nouns
+assunto	A2	everyday nouns
+causa	A2	everyday nouns
+falta	A2	everyday nouns
+lista	A2	everyday nouns
+caminho	A2	everyday nouns
+grupo	A2	everyday nouns
+resto	A2	everyday nouns
+peso	A2	everyday nouns
+morte	A2	everyday nouns
+amizade	A2	everyday nouns
+envelope	A2	everyday nouns
+selo	A2	everyday nouns
+deus	A2	everyday nouns
+recado	A2	everyday nouns
+portátil	A2	everyday nouns
+pessoal	A2	everyday nouns
+malta	A2	everyday nouns
+culpa	A2	everyday nouns
+atenção	A2	everyday nouns
+certeza	A2	everyday nouns
+dúvida	A2	everyday nouns
+silêncio	A2	everyday nouns
+acordo	A2	everyday nouns
+tchau	A2	greetings
+nascimento	A2	personal details
+documento	A2	personal details
+banho	A2	daily routine
+escovar	A2	daily routine
+direito	A2	directions
+
+# B2
+merda	B2	rude/informal
+porra	B2	rude/informal
+cu	B2	rude/informal
+pila	B2	rude/informal
+cagar	B2	rude/informal
+mijar	B2	rude/informal
+vós	B2	pronouns
+ma	B2	pronouns
+mo	B2	pronouns
+dólar	B2	money
+
+# Kept out of the level decks (they stay in the dictionary)
+óptimo	-	old spelling
+exactamente	-	old spelling
+detective	-	old spelling
+direcção	-	old spelling
+acção	-	old spelling
+excepto	-	old spelling
+espectáculo	-	old spelling
+correcto	-	old spelling
+director	-	old spelling
+exacto	-	old spelling
+projecto	-	old spelling
+objectivo	-	old spelling
+aspecto	-	old spelling
+protecção	-	old spelling
+directamente	-	old spelling
+directo	-	old spelling
+acto	-	old spelling
+reacção	-	old spelling
+actividade	-	old spelling
+actor	-	old spelling
+actriz	-	old spelling
+recepção	-	old spelling
+actual	-	old spelling
+actualmente	-	old spelling
+inspector	-	old spelling
+colecção	-	old spelling
+objecto	-	old spelling
+infecção	-	old spelling
+sector	-	old spelling
+tecto	-	old spelling
+insecto	-	old spelling
+excepção	-	old spelling
+eléctrico	-	old spelling
+electricidade	-	old spelling
+activo	-	old spelling
+espectacular	-	old spelling
+perspectiva	-	old spelling
+fim-de-semana	-	old spelling
+auto-estrada	-	old spelling
+idéia	-	old spelling
+rés-do-chão	-	old spelling
+pára	-	old spelling
+vêem	-	old spelling
+dêem	-	old spelling
+hei-de	-	old spelling
+há-de	-	old spelling
+oi	-	Brazilian
+pra	-	Brazilian
+pro	-	Brazilian
+tá	-	Brazilian
+alô	-	Brazilian
+papai	-	Brazilian
+mamãe	-	Brazilian
+bebê	-	Brazilian
+equipe	-	Brazilian
+controle	-	Brazilian
+conosco	-	Brazilian
+senhorita	-	Brazilian
+srta	-	Brazilian
+ruim	-	Brazilian
+câmera	-	Brazilian
+contato	-	Brazilian
+embaixo	-	Brazilian
+dna	-	Brazilian
+covarde	-	Brazilian
+nao	-	misspelling
+näo	-	misspelling
+nâo	-	misspelling
+voce	-	misspelling
+policia	-	misspelling
+sitio	-	misspelling
+familia	-	misspelling
+noticias	-	misspelling
+dificil	-	misspelling
+ja	-	misspelling
+ihe	-	misspelling
+pt-subs	-	subtitle credit
+pt-pt	-	subtitle credit
+ripadas	-	subtitle credit
+rips	-	subtitle credit
+sincronia	-	subtitle credit
+sincronizar	-	subtitle credit
+sincronização	-	subtitle credit
+legendagem	-	subtitle credit
+chffffff	-	subtitle code
+mna	-	noise
+xerife	-	dubbing
+cabrão	-	strong obscenity
+fodido	-	strong obscenity
+foder	-	strong obscenity
+caralho	-	strong obscenity
+puta	-	strong obscenity
+maricas	-	slur
+paneleiro	-	slur
+ai	-	interjection
+eh	-	interjection
+huh	-	interjection
+hã	-	interjection
+hein	-	interjection
+ha	-	interjection
+whoa	-	interjection
+ó	-	interjection
+ê	-	interjection
+è	-	interjection
+h	-	abbreviation
+d	-	abbreviation
+c	-	abbreviation
+b	-	abbreviation
+m	-	abbreviation
+t	-	abbreviation
+v	-	abbreviation
+g	-	abbreviation
+l	-	abbreviation
+n	-	abbreviation
+p	-	abbreviation
+x	-	abbreviation
+km	-	abbreviation
+kg	-	abbreviation
+eua	-	abbreviation
+cia	-	abbreviation
+sr	-	abbreviation
+st	-	abbreviation
+tv	-	abbreviation
+el	-	foreign
+las	-	foreign
+los	-	foreign
+monsieur	-	French
+will	-	English
+man	-	English
+big	-	English
+red	-	English
+street	-	English
+city	-	English
+house	-	English
+island	-	English
+star	-	English
+little	-	English
+black	-	English
+white	-	English
+blue	-	English
+green	-	English
+king	-	English
+beach	-	English
+east	-	English
+west	-	English
+new	-	English
+park	-	English
+hill	-	English
+stone	-	English
+hall	-	English
+love	-	English
+long	-	English
+times	-	English
+baby	-	English
+may	-	English
+sir	-	English
+lady	-	English
+lord	-	English
+doc	-	English
+dick	-	English
+in	-	English
+on	-	English
+it	-	English
+my	-	English
+so	-	English
+us	-	English
+one	-	English
+show	-	English
+cowboy	-	English
+londres	-	name
+paris	-	name
+washington	-	name
+chicago	-	name
+méxico	-	name
+frança	-	name
+inglaterra	-	name
+roma	-	name
+califórnia	-	name
+europa	-	name
+alemanha	-	name
+índia	-	name
+áfrica	-	name
+rússia	-	name
+japão	-	name
+itália	-	name
+espanha	-	name
+berlim	-	name
+china	-	name
+texas	-	name
+boston	-	name
+hollywood	-	name
+miami	-	name
+florida	-	name
+iraque	-	name
+canadá	-	name
+israel	-	name
+seattle	-	name
+filadélfia	-	name
+moscovo	-	name
+escócia	-	name
+vietname	-	name
+afeganistão	-	name
+manhattan	-	name
+brooklyn	-	name
+houston	-	name
+harvard	-	name
+marte	-	name
+vegas	-	name
+angeles	-	name
+york	-	name
+jersey	-	name
+kong	-	name
+hong	-	name
+hitler	-	name
+césar	-	name
+hércules	-	name
+super-homem	-	name
+batman	-	name
+spock	-	name
+poirot	-	name
+macgyver	-	name
+merlin	-	name
+homer	-	name
+bart	-	name
+marge	-	name
+enterprise	-	name
+sarah	-	name
+ray	-	name
+bill	-	name
+tony	-	name
+jim	-	name
+harry	-	name
+bob	-	name
+tommy	-	name
+jake	-	name
+steve	-	name
+ryan	-	name
+richard	-	name
+johnny	-	name
+billy	-	name
+daniel	-	name
+bobby	-	name
+jane	-	name
+brian	-	name
+mark	-	name
+chris	-	name
+robert	-	name
+scott	-	name
+eric	-	name
+clark	-	name
+lee	-	name
+kate	-	name
+charles	-	name
+walter	-	name
+kevin	-	name
+eddie	-	name
+dan	-	name
+claire	-	name
+emily	-	name
+matt	-	name
+martin	-	name
+jerry	-	name
+rachel	-	name
+jason	-	name
+pete	-	name
+amy	-	name
+don	-	name
+al	-	name
+thomas	-	name
+chuck	-	name
+adam	-	name
+luke	-	name
+carter	-	name
+anna	-	name
+leo	-	name
+simon	-	name
+annie	-	name
+kyle	-	name
+carl	-	name
+ted	-	name
+emma	-	name
+william	-	name
+abby	-	name
+phil	-	name
+larry	-	name
+alice	-	name
+dean	-	name
+jackson	-	name
+susan	-	name
+karen	-	name
+lucy	-	name
+alan	-	name
+arthur	-	name
+maggie	-	name
+sara	-	name
+grace	-	name
+joey	-	name
+jenny	-	name
+jesse	-	name
+barry	-	name
+lois	-	name
+lily	-	name
+louis	-	name
+josh	-	name
+taylor	-	name
+morgan	-	name
+jones	-	name
+van	-	name
+julia	-	name
+rose	-	name
+hank	-	name
+roger	-	name
+kim	-	name
+smith	-	name
+robin	-	name
+victor	-	name
+jeff	-	name
+chloe	-	name
+patrick	-	name
+jackie	-	name
+gary	-	name
+rick	-	name
+julie	-	name
+oliver	-	name
+howard	-	name
+laura	-	name
+amanda	-	name
+nathan	-	name
+rebecca	-	name
+carlos	-	name
+lucas	-	name
+fred	-	name
+san	-	name
+cooper	-	name
+vincent	-	name
+andrew	-	name
+ross	-	name
+elizabeth	-	name
+stan	-	name
+harvey	-	name
+greg	-	name
+johnson	-	name
+bruce	-	name
+charlotte	-	name
+tyler	-	name
+donna	-	name
+molly	-	name
+derek	-	name
+katie	-	name
+roy	-	name
+wilson	-	name
+sally	-	name
+marcus	-	name
+parker	-	name
+terry	-	name
+brown	-	name
+jay	-	name
+helen	-	name
+nate	-	name
+jamie	-	name
+mac	-	name
+jordan	-	name
+gibbs	-	name
+doug	-	name
+randy	-	name
+davis	-	name
+jess	-	name
+gordon	-	name
+bailey	-	name
+olivia	-	name
+jessica	-	name
+carol	-	name
+toby	-	name
+frankie	-	name
+elena	-	name
+ethan	-	name
+beth	-	name
+wayne	-	name
+casey	-	name
+marshall	-	name
+jeremy	-	name
+dylan	-	name
+walker	-	name
+steven	-	name
+anne	-	name
+owen	-	name
+eva	-	name
+catherine	-	name
+ian	-	name
+carrie	-	name
+michelle	-	name
+marty	-	name
+lou	-	name
+hannah	-	name
+vince	-	name
+booth	-	name
+jacob	-	name
+brad	-	name
+angela	-	name
+russell	-	name
+aaron	-	name
+ellen	-	name
+sammy	-	name
+nancy	-	name
+grant	-	name
+nina	-	name
+edward	-	name
+logan	-	name
+matthew	-	name
+shane	-	name
+jennifer	-	name
+betty	-	name
+quinn	-	name
+todd	-	name
+lincoln	-	name
+paige	-	name
+phoebe	-	name
+caroline	-	name
+harold	-	name
+albert	-	name
+leonard	-	name
+joseph	-	name
+bonnie	-	name
+liam	-	name
+connor	-	name
+raymond	-	name
+earl	-	name
+mason	-	name
+penny	-	name
+dennis	-	name
+lex	-	name
+keith	-	name
+tina	-	name
+ricky	-	name
+sophie	-	name
+teddy	-	name
+willie	-	name
+daisy	-	name
+julian	-	name
+travis	-	name
+lana	-	name
+diana	-	name
+spencer	-	name
+barney	-	name
+mickey	-	name
+castle	-	name
+anthony	-	name
+jonathan	-	name
+riley	-	name
+margaret	-	name
+malcolm	-	name
+lewis	-	name
+ana	-	name
+maya	-	name
+sydney	-	name
+williams	-	name
+gloria	-	name
+blake	-	name
+gabriel	-	name
+martha	-	name
+kent	-	name
+kenny	-	name
+zoe	-	name
+megan	-	name
+liz	-	name
+holly	-	name
+monk	-	name
+simpson	-	name
+norman	-	name
+archie	-	name
+mitch	-	name
+seth	-	name
+piper	-	name
+francis	-	name
+jean	-	name
+samantha	-	name
+gus	-	name
+natalie	-	name
+sandy	-	name
+victoria	-	name
+clay	-	name
+nelson	-	name
+neil	-	name
+walt	-	name
+ned	-	name
+harper	-	name
+christine	-	name
+ron	-	name
+angel	-	name
+edith	-	name
+lane	-	name
+nicole	-	name
+mitchell	-	name
+eli	-	name
+murphy	-	name
+cameron	-	name
+wendy	-	name
+pedro	-	name
+gina	-	name
+griffin	-	name
+tracy	-	name
+evan	-	name
+stanley	-	name
+meg	-	name
+stark	-	name
+heather	-	name
+carla	-	name
+diego	-	name
+barbara	-	name
+damon	-	name
+miguel	-	name
+brooke	-	name
+ronnie	-	name
+ashley	-	name
+harris	-	name
+sebastian	-	name
+ralph	-	name
+dana	-	name
+tara	-	name
+bo	-	name
+dale	-	name
+ellie	-	name
+shaw	-	name
+ford	-	name
+blair	-	name
+warren	-	name
+kitty	-	name
+katherine	-	name
+curtis	-	name
+turner	-	name
+hanna	-	name
+vanessa	-	name
+ken	-	name
+manny	-	name
+holmes	-	name
+vic	-	name
+neal	-	name
+mcgee	-	name
+ruth	-	name
+allen	-	name
+karl	-	name
+philip	-	name
+meredith	-	name
+isabel	-	name
+von	-	name
+monica	-	name
+kirk	-	name
+bishop	-	name
+jill	-	name
+collins	-	name
+buck	-	name
+alison	-	name
+garcia	-	name
+palmer	-	name
+debbie	-	name
+christian	-	name
+virginia	-	name
+franklin	-	name
+miranda	-	name
+chase	-	name
+oscar	-	name
+watson	-	name
+wyatt	-	name
+duke	-	name
+rob	-	name
+naomi	-	name
+harrison	-	name
+sheldon	-	name
+wallace	-	name
+donald	-	name
+caleb	-	name
+janet	-	name
+jenna	-	name
+patty	-	name
+grey	-	name
+melissa	-	name
+craig	-	name
+jo	-	name
+hope	-	name
+kennedy	-	name
+benjamin	-	name
+colin	-	name
+christopher	-	name
+noah	-	name
+mikey	-	name
+anderson	-	name
+stefan	-	name
+benny	-	name
+mia	-	name
+rita	-	name
+nicky	-	name
+hector	-	name
+khan	-	name
+bauer	-	name
+boyd	-	name
+louise	-	name
+crane	-	name
+sid	-	name
+lawrence	-	name
+fox	-	name
+tess	-	name
+mick	-	name
+trevor	-	name
+jen	-	name
+sonny	-	name
+cam	-	name
+finn	-	name
+baker	-	name
+helena	-	name
+allison	-	name
+pam	-	name
+beckett	-	name
+carson	-	name
+porter	-	name
+wade	-	name
+haley	-	name
+teresa	-	name
+freddy	-	name
+graham	-	name
+duncan	-	name
+brennan	-	name
+avery	-	name
+isaac	-	name
+lloyd	-	name
+troy	-	name
+sue	-	name
+juan	-	name
+lindsay	-	name
+angie	-	name
+rosie	-	name
+leon	-	name
+buddy	-	name
+bell	-	name
+denny	-	name
+perry	-	name
+adams	-	name
+mulder	-	name
+klaus	-	name
+zack	-	name
+monroe	-	name
+cindy	-	name
+fisher	-	name
+doyle	-	name
+reese	-	name
+lauren	-	name
+fiona	-	name
+wells	-	name
+dexter	-	name
+ari	-	name
+lydia	-	name
+flynn	-	name
+alec	-	name
+claudia	-	name
+roman	-	name
+pat	-	name
+zach	-	name
+sullivan	-	name
+mona	-	name
+carmen	-	name
+morris	-	name
+denise	-	name
+brandon	-	name
+kurt	-	name
+winston	-	name
+veronica	-	name
+campbell	-	name
+francisco	-	name
+josé	-	name
+kelly	-	name
+ed	-	name
+miles	-	name
+stephen	-	name
+marie	-	name
+ann	-	name
+adrian	-	name
+cal	-	name
+audrey	-	name
+reed	-	name
+ra	-	name
+andy	-	name
+dave	-	name
+sean	-	name
+cole	-	name
+justin	-	name
+miller	-	name
+elliot	-	name
+joan	-	name
+judy	-	name
+diane	-	name
+burke	-	name
+april	-	name
+tim	-	name
+jules	-	name
+hal	-	name
+serena	-	name
+la	-	clitic fragment

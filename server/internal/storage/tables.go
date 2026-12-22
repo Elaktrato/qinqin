@@ -44,6 +44,7 @@ var packTables = []packTable{
 	{pack.TypeLevels, "level_members", `SELECT l.scheme_id, COUNT(*) FROM level_members m JOIN levels l ON l.id = m.level_id GROUP BY 1`, true},
 	{pack.TypeSentences, "sentences", `SELECT source_pack, COUNT(*) FROM sentences WHERE source_pack IS NOT NULL AND source_pack <> '' GROUP BY 1`, false},
 	{pack.TypeGrammar, "grammar_lessons", `SELECT pack_id, COUNT(*) FROM grammar_lessons GROUP BY 1`, true},
+	{pack.TypeGrammar, "grammar_lesson_words", `SELECT l.pack_id, COUNT(*) FROM grammar_lesson_words w JOIN grammar_lessons l ON l.id = w.lesson_id GROUP BY 1`, true},
 	{pack.TypeAudio, "audio_clips", `SELECT pack_id, COUNT(*) FROM audio_clips GROUP BY 1`, true},
 	{pack.TypeComponents, "components", `SELECT pack_id, COUNT(*) FROM components GROUP BY 1`, false},
 	{pack.TypeComponents, "component_parts", `SELECT pack_id, COUNT(*) FROM component_parts GROUP BY 1`, false},
@@ -52,6 +53,9 @@ var packTables = []packTable{
 	{pack.TypeGlyphForms, "glyph_forms", `SELECT pack_id, COUNT(*) FROM glyph_forms GROUP BY 1`, false},
 	{pack.TypeGlyphForms, "glyph_form_svgs", `SELECT pack_id, COUNT(*) FROM glyph_form_svgs GROUP BY 1`, false},
 	{pack.TypePitch, "pitch_accents", `SELECT pack_id, COUNT(*) FROM pitch_accents GROUP BY 1`, false},
+	{pack.TypeLemmaForms, "lemma_form_lemmas", `SELECT pack_id, COUNT(*) FROM lemma_form_lemmas GROUP BY 1`, false},
+	{pack.TypeLemmaForms, "lemma_form_tags", `SELECT pack_id, COUNT(*) FROM lemma_form_tags GROUP BY 1`, false},
+	{pack.TypeLemmaForms, "lemma_forms", `SELECT l.pack_id, COUNT(*) FROM lemma_forms f JOIN lemma_form_lemmas l ON l.id = f.lemma_id GROUP BY 1`, false},
 	{pack.TypeImages, "image_map", `SELECT pack_id, COUNT(*) FROM image_map GROUP BY 1`, false},
 	{pack.TypeImages, "image_pictures", `SELECT pack_id, COUNT(*) FROM image_pictures GROUP BY 1`, false},
 	{pack.TypeTheme, "themes", `SELECT pack_id, COUNT(*) FROM themes GROUP BY 1`, false},
@@ -88,8 +92,9 @@ var serverTables = []string{
 	"branding", "legal_pages", // #339: the server's name, accent colour and logo, and its legal pages; acceptances are user data
 	"registration_requests",                            // #321: waiting sign-ups, nobody's account until approved
 	"server_default_profile", "group_default_profiles", // #314: the default profiles; no user column
-	"challenge_group_settings", // #334: a group's switch for member-made challenges; no user column
-	"speech_clips",             // the natural voice's shared clip cache (docs/contracts/speech/cache.json): no user and no text column
+	"challenge_group_settings",               // #334: a group's switch for member-made challenges; no user column
+	"problem_reports", "problem_report_keys", // problem reports for the administrators (kept without their sender once the account is gone) and the reader keys
+	"speech_clips", // the natural voice's shared clip cache (docs/contracts/speech/cache.json): no user and no text column
 	"sqlite_schema", "sqlite_master", "sqlite_sequence", "sqlite_stat1", "sqlite_stat4",
 }
 

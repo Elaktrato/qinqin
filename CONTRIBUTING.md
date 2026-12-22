@@ -34,6 +34,13 @@ make e2e          # the browser end-to-end suite (needs Chromium: see Developmen
 Each target runs the commands CI runs ([Development](docs/wiki/Development.md#the-makefile)); CI runs them all on
 your pull request anyway.
 
+## Translations
+
+The interface is translated and reviewed through pull requests into `develop`; GitHub's file editor opens one from
+the browser, so you do not need git on your computer.
+[Translating qinqin](docs/wiki/Translating-qinqin.md) explains the message format, the glossaries in `docs/i18n/` and
+how a checked string is recorded.
+
 ## Branches
 
 qinqin follows git-flow ([`docs/git-flow.md`](docs/git-flow.md),

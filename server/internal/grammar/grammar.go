@@ -48,15 +48,22 @@ type LessonSummary struct {
 // PackInfo is an installed grammar pack: its credits, ordered levels and
 // (in listings) its lesson summaries in level, then pack order.
 type PackInfo struct {
-	PackID      string          `json:"packId"`
-	Name        string          `json:"name"`
-	Version     string          `json:"version"`
-	Language    string          `json:"language"`
-	License     string          `json:"license"`
-	Attribution string          `json:"attribution"`
-	Notice      string          `json:"notice"`
-	Levels      []Level         `json:"levels"`
-	Lessons     []LessonSummary `json:"lessons,omitempty"`
+	PackID      string `json:"packId"`
+	Name        string `json:"name"`
+	Version     string `json:"version"`
+	Language    string `json:"language"`
+	License     string `json:"license"`
+	Attribution string `json:"attribution"`
+	Notice      string `json:"notice"`
+	// GlossLanguage (#766) is the language the lessons are explained in
+	// (the manifest's glossLanguage; en when it states none).
+	GlossLanguage string `json:"glossLanguage"`
+	// TranslationOf (#766) is the grammar pack whose lessons this one
+	// explains in GlossLanguage under the same ids; absent for a pack of its
+	// own. A run of its lesson is recorded under that pack's point.
+	TranslationOf string          `json:"translationOf,omitempty"`
+	Levels        []Level         `json:"levels"`
+	Lessons       []LessonSummary `json:"lessons,omitempty"`
 }
 
 // Related is an installed lesson of another pack of the same language
@@ -167,12 +174,20 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 			return Result{}, fmt.Errorf("import grammar %s: %w", m.ID, err)
 		}
 		have, ok := existing[l.ID]
+		rowID := have.id
 		switch {
 		case !ok:
-			_, err = tx.ExecContext(ctx, `
+			var res sql.Result
+			res, err = tx.ExecContext(ctx, `
 				INSERT INTO grammar_lessons (pack_id, lesson_id, level_id, ord, title, summary, content_json, updated_at)
 				VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
 				packRow, l.ID, l.Level, ord, l.Title, l.Summary, string(content), stamp)
+			if err == nil {
+				rowID, err = res.LastInsertId()
+			}
+			if err == nil {
+				err = writeWords(ctx, tx.Tx, rowID, l.Words)
+			}
 		case !have.active || have.levelID != l.Level || have.ord != ord || have.title != l.Title ||
 			have.summary != l.Summary || have.content != string(content):
 			_, err = tx.ExecContext(ctx, `
@@ -180,6 +195,9 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 				SET level_id = ?, ord = ?, title = ?, summary = ?, content_json = ?, updated_at = ?, deleted_at = NULL
 				WHERE id = ?`,
 				l.Level, ord, l.Title, l.Summary, string(content), stamp, have.id)
+			if err == nil && have.content != string(content) {
+				err = writeWords(ctx, tx.Tx, rowID, l.Words)
+			}
 		}
 		if err != nil {
 			return Result{}, fmt.Errorf("write grammar lesson %s of %s: %w", l.ID, m.ID, err)
@@ -198,6 +216,19 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 		return Result{}, fmt.Errorf("import grammar %s: %w", m.ID, err)
 	}
 	return Result{Lessons: len(data.Lessons)}, nil
+}
+
+// writeWords replaces the key words of the lesson row (grammar_lesson_words) with words, in their order.
+func writeWords(ctx context.Context, tx *sql.Tx, lessonRow int64, words []string) error {
+	if _, err := tx.ExecContext(ctx, `DELETE FROM grammar_lesson_words WHERE lesson_id = ?`, lessonRow); err != nil {
+		return err
+	}
+	for i, w := range words {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO grammar_lesson_words (lesson_id, word, ord) VALUES (?, ?, ?)`, lessonRow, w, i); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // Uninstall soft-deletes the pack with manifest id packID and its
@@ -233,7 +264,8 @@ func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
 // field differs (or the pack was deleted), and returns its row id.
 func upsertPack(ctx context.Context, tx *sql.Tx, m pack.Manifest, levelsJSON, stamp string) (int64, error) {
 	id, _, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "grammar_packs", PackID: m.ID, Stamp: stamp,
-		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: m.Language}, pack.Column{Name: "levels_json", Value: levelsJSON})})
+		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: m.Language}, pack.Column{Name: "levels_json", Value: levelsJSON},
+			pack.Column{Name: "gloss_language", Value: m.Gloss()}, pack.Column{Name: "translation_of", Value: m.TranslationOf})})
 	if err != nil {
 		return 0, fmt.Errorf("register grammar pack %s: %w", m.ID, err)
 	}
@@ -251,7 +283,7 @@ type packRow struct {
 // then pack order.
 func loadPacks(ctx context.Context, sqlDB *sql.DB, language, packID string, withLessons bool) ([]PackInfo, error) {
 	rows, err := sqlDB.QueryContext(ctx, `
-		SELECT id, pack_id, name, version, language, license, attribution, notice, levels_json
+		SELECT id, pack_id, name, version, language, license, attribution, notice, levels_json, gloss_language, translation_of
 		FROM grammar_packs
 		WHERE deleted_at IS NULL AND (? = '' OR language = ?) AND (? = '' OR pack_id = ?)
 		ORDER BY language, pack_id`, language, language, packID, packID)
@@ -265,7 +297,7 @@ func loadPacks(ctx context.Context, sqlDB *sql.DB, language, packID string, with
 			levels string
 		)
 		if err := rows.Scan(&p.rowID, &p.PackID, &p.Name, &p.Version, &p.Language, &p.License,
-			&p.Attribution, &p.Notice, &levels); err != nil {
+			&p.Attribution, &p.Notice, &levels, &p.GlossLanguage, &p.TranslationOf); err != nil {
 			rows.Close()
 			return nil, fmt.Errorf("list grammar packs: %w", err)
 		}
@@ -422,7 +454,9 @@ func ListPacks(ctx context.Context, sqlDB *sql.DB, language string) ([]PackInfo,
 
 // LessonByID returns one lesson of an installed pack with the pack's
 // credits and the neighbouring lessons; ErrNotFound when the pack or
-// lesson is unknown or was removed.
+// lesson is unknown or was removed. A pack that is not installed but has
+// an installed translation (translationOf, #766) answers with the
+// translation's lesson, so a point that names the source still opens.
 func LessonByID(ctx context.Context, sqlDB *sql.DB, packID, lessonID string) (LessonView, error) {
 	if packID == "" {
 		return LessonView{}, ErrNotFound
@@ -432,7 +466,17 @@ func LessonByID(ctx context.Context, sqlDB *sql.DB, packID, lessonID string) (Le
 		return LessonView{}, err
 	}
 	if len(packs) == 0 {
-		return LessonView{}, ErrNotFound
+		// A point names its source pack (#766): with only a translation of it installed, its lesson is served.
+		var other string
+		err := sqlDB.QueryRowContext(ctx, `SELECT pack_id FROM grammar_packs
+			WHERE translation_of = ? AND deleted_at IS NULL ORDER BY pack_id LIMIT 1`, packID).Scan(&other)
+		if errors.Is(err, sql.ErrNoRows) {
+			return LessonView{}, ErrNotFound
+		}
+		if err != nil {
+			return LessonView{}, fmt.Errorf("grammar lesson %s:%s: %w", packID, lessonID, err)
+		}
+		return LessonByID(ctx, sqlDB, other, lessonID)
 	}
 	pk := packs[0]
 	idx := -1

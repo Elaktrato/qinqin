@@ -10,6 +10,7 @@ import { FIRST_RUN, launch, newDocument, noTitleBar, rendered, stopped, writeLoc
 import { SW_STATE } from '../diagnose.mjs';
 import { apiClient, login, pulled } from '../server.mjs';
 import { appSessionToken, strokesPack } from './common.mjs';
+import { restartIfKilled } from '../recover.mjs';
 
 /** The first learner's four cards (the shell suite studies them offline). */
 export const WORDS = ['私', '学校', '行く', '飲む'];
@@ -154,7 +155,7 @@ export async function run(ctx) {
 				);
 				const notes = await ctx.cdp.eval('document.getElementById("notes").innerText');
 				screenshot('02-address-checked');
-				if (!/plain http|http/i.test(notes) || !/Found qinqin/.test(notes))
+				if (!/plain http|http/i.test(notes) || !/Found a qinqin server/.test(notes))
 					throw new Error(`unexpected notes: ${notes}`);
 				// The click recreates the activity: answer first, click in the next task (a reply raced the destroyed page).
 				await ctx.cdp.eval(
@@ -162,11 +163,25 @@ export async function run(ctx) {
 				);
 				ctx.cdp.close();
 				const t0 = Date.now();
-				ctx.cdp = await connectPage(ctx.ORIGIN + '/', { timeout: 90_000 });
+				// Open saves the address and recreates the activity in the same process. The emulator image can kill
+				// that process meanwhile (#767: a Google Play services restart), and nothing starts it again: start the
+				// app once, as its user would, and it must open the saved server, not the first-run screen.
+				const { value: page, restarted } = await restartIfKilled(
+					() => connectPage(ctx.ORIGIN + '/', { timeout: 90_000, alive: true }),
+					{
+						restart: (err) => {
+							console.log(`the app was killed after Open (${err.message}); starting it again`);
+							num.appStartsAfterKill = (num.appStartsAfterKill || 0) + 1;
+							(num.appKills ||= []).push(...(err.reasons ?? []));
+							launch();
+						}
+					}
+				);
+				ctx.cdp = page;
 				num.openToServerPageMs = Date.now() - t0;
-				return { notes, attempt };
+				return restarted ? { notes, attempt, restartedAfterKill: true } : { notes, attempt };
 			} catch (err) {
-				if (attempt >= 3 || !/socket closed|No page|not found/i.test(err.message)) throw err;
+				if (attempt >= 3 || err?.final || !/socket closed|No page|not found/i.test(err.message)) throw err;
 				console.log(`first-run screen failed (${err.message}); starting it again`);
 				ctx.cdp?.close();
 				// A process slow to end must not end the retries: log it and go on.

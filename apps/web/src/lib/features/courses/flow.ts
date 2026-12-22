@@ -83,6 +83,11 @@ export interface FlowInput {
 	characters?: ReadonlyMap<string, WordInfo>;
 	/** The interface language: a note's checks and a sentence's translation are in it (default `en`). */
 	uiLanguage?: string;
+	/**
+	 * The languages the workspace wants its grammar lessons explained in, in order (#766: its choice, its meaning
+	 * language, the interface language); default the interface language.
+	 */
+	grammarLanguages?: readonly string[];
 	/** The course's Chinese in the learner's script (a note's checks); default as written. */
 	convert?: (text: string) => string;
 }
@@ -202,6 +207,27 @@ function infos(keys: readonly string[], info: ReadonlyMap<string, WordInfo>): Wo
 }
 
 /**
+ * grammarIn: the grammar lesson to show in the first of `languages` that has it (#725; the workspace's explanation
+ * languages in order, #766): the same lesson of that language's pack when the course names one (`in`) and it is
+ * installed, else the lesson as the course names it.
+ */
+export function grammarIn(
+	lesson: { point: string; available: boolean; in?: Readonly<Record<string, { point: string; available: boolean }>> },
+	languages: string | readonly string[],
+	/** The language the lesson as named is explained in (the course's own grammar packs are English). */
+	own: string = 'en'
+): { point: string; available: boolean } {
+	for (const language of typeof languages === 'string' ? [languages] : languages) {
+		const code = language.split('-')[0] ?? language;
+		// A preferred language the named lesson is already in wins over a later one of `in` (#766).
+		if (code === own && lesson.available) break;
+		const alt = lesson.in?.[language] ?? lesson.in?.[code];
+		if (alt?.available) return { point: alt.point, available: true };
+	}
+	return { point: lesson.point, available: lesson.available };
+}
+
+/**
  * buildLessonFlow: the steps of one lesson of a unit; null for a unit the course does not have. No steps: nothing to
  * practise (a practice, listening or speaking lesson without words, a listening lesson without a voice).
  */
@@ -237,7 +263,10 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 			return { ...none, steps };
 		}
 		case 'grammar':
-			return { ...none, steps: [{ kind: 'grammar', point: lesson.point, available: lesson.available }] };
+			return {
+				...none,
+				steps: [{ kind: 'grammar', ...grammarIn(lesson, input.grammarLanguages ?? input.uiLanguage ?? 'en') }]
+			};
 		case 'note': {
 			// The pages, the set-up choice, then the quick checks (in the learner's script; `say` is only spoken, as
 			// written); a check to hear needs a voice.

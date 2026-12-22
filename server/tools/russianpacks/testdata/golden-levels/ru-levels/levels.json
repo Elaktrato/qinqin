@@ -1,0 +1,52 @@
+{
+	"unit": "word",
+	"levels": [
+		{
+			"name": "A1",
+			"entries": [
+				{"form":"и","reading":"и"},
+				{"form":"быть","reading":"быть"},
+				{"form":"человек","reading":"челове́к"},
+				{"form":"говорить","reading":"говори́ть"},
+				{"form":"кофе","reading":"ко́фе"},
+				{"form":"молоко","reading":"молоко́"}
+			]
+		},
+		{
+			"name": "A2",
+			"entries": [
+				{"form":"за","reading":"за"},
+				{"form":"время","reading":"вре́мя"},
+				{"form":"хороший","reading":"хоро́ший"},
+				{"form":"ребёнок","reading":"ребёнок"},
+				{"form":"учитель","reading":"учи́тель"}
+			]
+		},
+		{
+			"name": "B1",
+			"entries": [
+				{"form":"стать","reading":"стать"}
+			]
+		},
+		{
+			"name": "B2",
+			"entries": [
+				{"form":"замок","reading":"за́мок"}
+			]
+		},
+		{
+			"name": "C1",
+			"entries": [
+				{"form":"замок","reading":"замо́к"},
+				{"form":"ножницы","reading":"но́жницы"}
+			]
+		},
+		{
+			"name": "C2",
+			"entries": [
+				{"form":"давным-давно","reading":"давны́м-давно́"},
+				{"form":"маркер","reading":"ма́ркер"}
+			]
+		}
+	]
+}

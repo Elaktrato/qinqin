@@ -49,6 +49,8 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/admin/update/apply":               mAllow, // updates are maintenance work (#153, #155)
 	"POST /api/admin/update/provider/test":       mAllow, // updates are maintenance work (#155)
 	"POST /api/admin/update/seed":                mAllow, // re-seeding after an update (#155)
+	"GET /api/admin/setup/languages":             mRead,
+	"POST /api/admin/setup/languages":            mWrite,
 	"POST /api/auth/register":                    mWrite,
 	"POST /api/auth/login":                       mSignIn,
 	"POST /api/auth/login/mfa":                   mSignIn,
@@ -204,6 +206,17 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/reminders/plan":                                      mRead,
 	"POST /api/reminders/test":                                     mWrite,
 	"GET /api/reminders/unsubscribe":                               mRead,
+	"POST /api/problem-reports":                                    mWrite,
+	"GET /api/problem-reports":                                     mRead,
+	"GET /api/problem-reports/reader":                              mRead,
+	"PATCH /api/problem-reports/reader/{id}":                       mWrite,
+	"GET /api/admin/problem-reports":                               mRead,
+	"GET /api/admin/problem-reports/export":                        mRead,
+	"PATCH /api/admin/problem-reports/{id}":                        mWrite,
+	"DELETE /api/admin/problem-reports/{id}":                       mWrite,
+	"GET /api/admin/problem-reports/keys":                          mRead,
+	"POST /api/admin/problem-reports/keys":                         mWrite,
+	"DELETE /api/admin/problem-reports/keys/{id}":                  mWrite,
 	"POST /api/reminders/unsubscribe":                              mWrite,
 	"GET /api/push/vapid-key":                                      mRead,
 	"GET /api/push/subscriptions":                                  mRead,
@@ -249,6 +262,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/entries/{id}/sentences":                             mWrite,
 	"GET /api/entries/{id}/examples":                               mRead,
 	"POST /api/entries/{id}/examples":                              mWrite,
+	"POST /api/entries/{id}/mnemonic":                              mWrite, // an AI call writes its usage row
 	"POST /api/entries/{id}/examples/{draftId}/keep":               mWrite,
 	"DELETE /api/entries/{id}/examples/{draftId}":                  mWrite,
 	"DELETE /api/entries/{id}/sentences/{sentenceId}":              mWrite,
@@ -257,6 +271,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/search":                                              mRead,
 	"GET /api/search/own":                                          mRead,
 	"GET /api/segment/at":                                          mRead,
+	"GET /api/lemma-forms/others":                                  mRead,
 	"POST /api/segment":                                            mRead, // segments a text for reading
 	"GET /api/lookup":                                              mRead,
 	"GET /api/sync/pull":                                           mRead,
@@ -296,6 +311,8 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/glyph-form-packs":                             mRead,
 	"GET /api/pitch-packs":                                  mRead,
 	"GET /api/frequency-packs/{id}/top":                     mRead,
+	"GET /api/deck-packs":                                   mRead,
+	"GET /api/deck-packs/{id}":                              mRead,
 	"GET /api/grammar":                                      mRead,
 	"GET /api/grammar/{pack}/{lesson}":                      mRead,
 	"GET /api/audio/entries/{id}":                           mRead,
@@ -369,6 +386,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/hearing":                                      mRead,
 	"POST /api/hearing":                                     mWrite, // the transcription records its call
 	"POST /api/hearing/transcribe":                          mWrite, // the transcription records its call
+	"POST /api/hearing/subtitles":                           mWrite, // the transcription records its call
 	"POST /api/journal/photos":                              mWrite,
 	"GET /api/journal/photos/{id}":                          mRead,
 	"PUT /api/journal/photos/{id}/keepalive":                mWrite,
@@ -392,6 +410,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/reader/comprehension":                        mWrite, // an AI call writes its usage row (#235)
 	"POST /api/reader/comprehension/judge":                  mWrite,
 	"POST /api/weekly/coach":                                mWrite, // an AI call writes its usage row
+	"POST /api/reader/story":                                mWrite, // an AI call and a new book
 	"GET /api/translation/exercises":                        mRead,
 	"POST /api/translation/exercises":                       mWrite,
 	"GET /api/dictation/sentences":                          mRead,
@@ -561,14 +580,19 @@ var maintenanceClasses = map[string]maintClass{
 	"PUT /api/shared-decks/{id}/comments/{commentId}":    mWrite,
 	"DELETE /api/shared-decks/{id}/comments/{commentId}": mWrite,
 	// #334: group challenges.
-	"GET /api/challenges":                       mRead,
-	"POST /api/groups/{id}/challenges":          mWrite,
-	"PUT /api/groups/{id}/challenge-settings":   mWrite,
-	"GET /api/challenges/{id}":                  mRead,
-	"DELETE /api/challenges/{id}":               mWrite,
-	"PUT /api/challenges/{id}/me":               mWrite,
-	"DELETE /api/challenges/{id}/me":            mWrite,
-	"POST /api/challenges/{id}/seen":            mWrite,
+	"GET /api/challenges":                     mRead,
+	"POST /api/groups/{id}/challenges":        mWrite,
+	"PUT /api/groups/{id}/challenge-settings": mWrite,
+	"GET /api/challenges/{id}":                mRead,
+	"DELETE /api/challenges/{id}":             mWrite,
+	"PUT /api/challenges/{id}/me":             mWrite,
+	"DELETE /api/challenges/{id}/me":          mWrite,
+	"POST /api/challenges/{id}/seen":          mWrite,
+	// The weekly group board.
+	"GET /api/groups/{id}/board":    mRead,
+	"PUT /api/groups/{id}/board/me": mWrite,
+	// The Community achievements.
+	"GET /api/milestones/community":             mRead,
 	"POST /api/shared-decks/file":               mRead,
 	"GET /api/admin/shared-decks":               mRead,
 	"PUT /api/admin/shared-decks/settings":      mWrite,

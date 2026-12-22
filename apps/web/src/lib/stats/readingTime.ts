@@ -63,7 +63,8 @@ export function readSeconds(payload: unknown): number {
 	return Math.min((payload as { seconds: number }).seconds, MAX_READ_SECONDS);
 }
 
-function bookIdOf(payload: unknown): number | null {
+/** bookIdOf: the book a `read` payload names, a positive integer, else null. */
+export function bookIdOf(payload: unknown): number | null {
 	const id = (payload as { bookId?: unknown } | null)?.bookId;
 	return typeof id === 'number' && Number.isInteger(id) && id > 0 ? id : null;
 }

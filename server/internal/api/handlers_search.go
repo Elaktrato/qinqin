@@ -13,7 +13,7 @@ import (
 
 // handleSearch serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit=
 // with the ranked lexicon hits, each an entry's base fields plus the
-// source of its match. The route is public, like entry reads. lang is
+// source of its match, for a signed-in caller. lang is
 // required; a non-numeric or negative limit is a 400, as is a level
 // without a scheme.
 func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
@@ -68,10 +68,17 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		if h.Source == "written" && h.Entry.Language == "ja" {
 			bases[i].Written = matchedForm(h.Entry, strings.TrimSpace(q.Text))
 		}
+		glosses := firstGlosses(h.Entry, gloss)
+		if h.Mark != "" {
+			if rude := rudeGlosses(h.Entry, gloss, strings.TrimSpace(q.Text)); len(rude) > 0 {
+				glosses = rude
+			}
+		}
 		out[i] = searchHit{
 			EntryBase: bases[i],
 			Source:    h.Source,
-			Glosses:   firstGlosses(h.Entry, gloss),
+			Mark:      h.Mark,
+			Glosses:   glosses,
 			Levels:    levelViews(lv[h.Entry.ID]),
 		}
 	}
@@ -83,7 +90,8 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 // glossLanguage first, then those in English (lexicon.PreferGlossLanguage);
 // one per dictionary, so the client finds the one its person's dictionary
 // order puts first. A folded sensitive unit is never one, so a dictionary
-// that only has slang or vulgar glosses is left out.
+// whose only meanings are rude (vulgar, derogatory) beside another
+// dictionary's plain ones is left out; slang is a normal meaning (#789).
 // The arrays are never nil.
 func firstGlosses(e lexicon.Entry, glossLanguage string) []searchGloss {
 	senses := lexicon.PreferGlossLanguage(e.Senses, glossLanguage)
@@ -96,6 +104,30 @@ func firstGlosses(e lexicon.Entry, glossLanguage string) []searchGloss {
 		}
 		seen[id] = true
 		out = append(out, searchGloss{DictionaryID: id, Gloss: u.Glosses[0], GlossLanguage: senseGlossLanguage(senses[u.Sense])})
+	}
+	return out
+}
+
+// rudeGlosses are the glosses a hit found only by rude meanings shows
+// (#789): the first sensitive gloss of each dictionary that holds text
+// (lexicon.GlossHolds), in firstGlosses' order, so the row shows the
+// meaning it was found by. The arrays are never nil.
+func rudeGlosses(e lexicon.Entry, glossLanguage, text string) []searchGloss {
+	senses := lexicon.PreferGlossLanguage(e.Senses, glossLanguage)
+	out := []searchGloss{}
+	seen := map[int64]bool{}
+	for _, u := range lexicon.DisplaySenses(senses, "") {
+		id := senses[u.Sense].DictionaryID
+		if seen[id] || u.Class != lexicon.ClassSensitive {
+			continue
+		}
+		for _, g := range u.Glosses {
+			if lexicon.GlossHolds(g, text) {
+				seen[id] = true
+				out = append(out, searchGloss{DictionaryID: id, Gloss: g, GlossLanguage: senseGlossLanguage(senses[u.Sense])})
+				break
+			}
+		}
 	}
 	return out
 }

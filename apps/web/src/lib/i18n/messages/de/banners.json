@@ -1,4 +1,12 @@
 {
+	"banners.appUpdate.allow": "Erlauben",
+	"banners.appUpdate.allowNeeded": "Android braucht deine Erlaubnis, damit qinqin Updates installieren kann.",
+	"banners.appUpdate.confirm": "Android bittet dich, das Update zu bestätigen.",
+	"banners.appUpdate.downloading": "Wird heruntergeladen… {percent} %",
+	"banners.appUpdate.heading": "Version {version} ist verfügbar",
+	"banners.appUpdate.later": "Später",
+	"banners.appUpdate.page": "Release-Seite",
+	"banners.appUpdate.update": "Aktualisieren",
 	"banners.dismiss": "Ausblenden",
 	"banners.email.add": "Hinzufügen",
 	"banners.email.heading": "E-Mail-Adresse hinzufügen",

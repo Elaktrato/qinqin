@@ -1,5 +1,177 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## ロシア語のドリル: 名詞の性・動詞の体のペア・格変化 (2026-12-21, #722)
+23 keys (`practice.genders.*`, `practice.aspectPairs.*`, `practice.caseEndings.*`: the three Russian drills of 練習;
+`activity.source.drill.genders|aspectPairs|caseEndings.label|count`; `sources.credit.grammarDrills`), read by two
+native-Japanese reviewer agents (R1 a localiser from Tokyo who knows the terms of Japanese textbooks of Russian, R2 a
+university teacher of Russian in Kyoto; `claude -p --effort high`, no tools). **Agent reviews only; no person has
+reviewed these strings.** Applied:
+- R1, blocking: the credit's grammar (the subject of 選定・作成した and the source of the words were unclear); merged
+  from both drafts: 「…で使う体のペアと穴埋め用の例文は、qinqinのために選定・作成したものです。単語とその変化形・意味は、
+  インストール済みの辞書によります。…」.
+- R2: 「動詞の体のペア」 for the title and the activity label and count (「体」 alone in a title can be read からだ),
+  matching 「名詞の性」.
+- Both: the descriptions of the aspect and gender drills split or reworded to one plain statement each
+  (「学習中のロシア語の動詞について、体のペアを答えます。不完了体には完了体を、完了体には不完了体を選びます。」,
+  「学習中のロシア語の名詞の性（男性・女性・中性）を答えます。」); R1: `caseEndings.description`
+  「学習中のロシア語の名詞を短い文に当てはめ、必要な格の形を選びます。」; both: `caseEndings.choicesLabel` 「変化形を選ぶ」.
+- OK from both: 名詞の性, 格変化, 男性・女性・中性, 完了体・不完了体, 「この名詞の性は？」, 「対になる完了体／不完了体の動詞は？」,
+  「性を選ぶ」, 「ペアの動詞を選ぶ」, 空欄, and the counts with `other` only.
+
+## テーマ別デッキ (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck` 「テーマ別デッキ」, `flashcards.theme.loadFailed`, `packs.type.decks`,
+`packs.uninstall.decks`: the theme decks of deck packs under 「用意されたデッキ」 and their pack type in the admin's pack
+list), read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher who edits UI texts for language-learning
+apps; `claude -p --effort high`, no tools) with the related starter-deck and pack strings. **Agent reviews only; no
+person has reviewed these strings.** OK from both as drafted.
+
+## ロシア語の単語ページとカード (2026-12-21, #721)
+27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
+line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the
+changed `settings.aids.genderColorsNote` and `.caseColorsNote`, read by two native-Japanese reviewer agents (R1 a
+localiser from Tokyo who knows the terms of Japanese textbooks of Russian, R2 a university teacher of Russian in Kyoto;
+`claude -p --effort high`, no tools) in two rounds, the second after the Russian teachers' review changed the English.
+**Agent reviews only; no person has reviewed these strings.** Decided:
+- **The genitive of a Russian table is 生格（2格）** (`entry.inflection.case.genitiveRu`; the open point of #710 above):
+  both, and the German reviewers too: 生格 is the term of Japanese textbooks and dictionaries of Russian (a calque of
+  родительный), numbered 1格–6格 as 主・生・与・対・造・前置; 属格 is the German, classical and general-linguistics term. German
+  tables keep 属格（2格）.
+- Both, blocking: the card mark of a biaspectual verb 「不完・完」 for 「両」 (not a dictionary mark).
+- R1, blocking: common gender is not 通性 (Dutch and Swedish common gender); after the Russian teachers' review the
+  English became "masculine or feminine", so 「男性または女性」 (round 2: OK from both), card mark 「男・女」.
+- Both: `entry.inflection.hide` 「語形変化を閉じる」 (隠す reads as concealing); round 2, R1 preferred 隠す again to pair with
+  表示, R2 kept 閉じる: kept 閉じる (round 1's agreement).
+- Both: `compoundFuture` without the half-width spaces around the Russian 「…は<word>…</word>と不定形で表します：…」.
+- R2: `genderColorsNote` 「性ごとの色」 and explicit 下線 (表示 no longer four times); `caseColorsNote` 「属格・生格は紫」 and
+  「変化表」; 「造格は青紫」 for the new instrumental colour.
+- Round 2, R1, blocking: the past note 「男の人なら…、女の人なら…と言います。複数形は性の区別がなく、…の一つだけです。」 (男性/女性 right
+  after 主語の性 read as grammatical gender; 「複数形は一つだけ」 alone read as "one plural word").
+- OK from both: 男性, 女性, 中性, 活動体, 不活動体, 単数のみ, 複数のみ, 不変化, 不完了体, 完了体, 両体, 「完了体：」「不完了体：」 before the
+  partner, the card marks 男, 女, 中, 複, 不完, 完, 「語形変化を表示」.
+
+## Chip 「差別語」 for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` 「差別語」 (the chip of a meaning that insults a group: an ethnic, religious or
+homophobic slur; beside 「卑語」 and 「軽蔑的」, on cards, in the lookup popup, after the "more meanings" button and
+before a search result's meaning), read by two native-Japanese reviewer agents (R1, R2; `claude -p --effort high`, no
+tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: the standard term for a
+word that disparages a group, stronger than 軽蔑的, in the 〜語 series of 卑語 and 俗語; 差別的 (a tone, milder), 侮蔑語
+(any insult) and 蔑称 (names only) set aside.
+
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
+languages now 「中国語、日本語、ロシア語」, the dictionaries 「CC-CEDICT、JMdict、OpenRussian」. Read by two native-Japanese
+reviewer agents (R1 a localiser, R2 a teacher of foreign languages to Japanese adults; `claude -p --effort high`, no
+tools) with the English before and after. **Agent reviews only; no person has reviewed this string.** Both: OK as
+drafted (three items with 、, not と, so 「単語と語義」 keeps the only と).
+
+## リーダーのアクセント記号 (2026-12-21, #719)
+3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
+panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read
+by two native-Japanese reviewer agents (R1 a localiser from Tokyo, R2 a teacher of Russian at a university in Osaka;
+`claude -p --effort high`, no tools) with the panel and its Chinese and Japanese siblings described. **Agent reviews
+only; no person has reviewed these strings.** Applied:
+- Both: `smartStress` 「自動（知っている単語のアクセント記号を隠す）」 for the draft 「…単語の記号を隠す」: bare 記号 is vague
+  (it can mean punctuation). The English now says "stress marks" too.
+- R1: `stress` 「アクセント記号を表示」, a verb phrase like its sibling 「単語の上に読みを表示」; R2 had the noun
+  「アクセント記号」 OK as well (both: アクセント記号 is the usual term of Japanese textbooks of Russian).
+- OK from both: `hideStress` 「記憶スコアが{score}以上の単語はアクセント記号を隠します。」 (as `hideReadings`).
+
+## Portuguese conjugation tables (2026-12-20, #736)
+14 keys (`entry.inflection.*`: the captions and labels of a Portuguese verb's tables, as in the German record), read by
+two native-Japanese reviewer agents (R1 a localiser, R2 a university teacher of Portuguese; `claude -p --effort high`,
+no tools). **Agent reviews only; no person has reviewed these strings.** Both: every string OK as drafted, with the terms
+of Japanese grammars of Portuguese (完全過去, 不完全過去, 大過去, 過去未来 rather than 条件法, 接続法現在/不完全過去/未来, 人称不定詞,
+命令法, 否定命令, 現在分詞 rather than 動名詞, 過去分詞) and no 〜形 suffix, unlike the German and Russian captions (現在形, 未来形): the
+Portuguese captions are their own strings and keep one scheme. Not taken: 単純大過去 (the bracket's "simples" already
+tells it from tinha falado) and the shorter 接続法過去 (consistency with 不完全過去).
+
+## Grammar topic 「発音」 (2026-12-20, #738)
+1 key: `grammar.tag.pronunciation` 「発音」 (the topic chip and filter of the sounds-and-spelling lessons of the
+Portuguese grammar packs), read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher; `claude -p
+--effort high`, no tools) with the Grammar list described. **Agent reviews only; no person has reviewed this string.**
+Both: OK as drafted, as short as the neighbouring tags. Not taken: 「発音・綴り」 (R1) and 「発音・つづり」 (R2), both
+offered only as optional, longer than the other tags.
+
+## Word forms packs (2026-12-20, #716)
+2 new keys (`packs.type.lemmaForms`, the heading of the new pack type in Server admin → Packs; `packs.uninstall.lemmaForms`,
+the warning before uninstalling one), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the list and the sibling strings (`lemmaRules`) described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+- `type.lemmaForms`: both: not 語形 (vague: word shape, word formation) but a heading tied to the 活用形 of the
+  warnings; R1's 活用形 taken over R2's 活用形一覧 (shorter, beside 原形化ルール).
+- `uninstall.lemmaForms`: R2's first sentence (～の認識がすぐに止まります, as the sibling warning); both: まったく (Russian
+  lookups stop entirely); R1: the repeated その言語の dropped; R2: 手段 for 仕組み.
+
+## Portuguese voice hint and older spelling (2026-12-20, #735)
+2 keys: `settings.audio.voiceBrazilianOnly` (Settings → Audio of a Portuguese workspace when the device has only a
+Brazilian Portuguese voice) and `reader.sources.olderSpelling` (the note on Project Gutenberg's Portuguese books), read
+by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the
+screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `voiceBrazilianOnly` 「この端末には欧州ポルトガル語の音声がないため、ブラジル・ポルトガル語の音声で読み上げます。」
+  (「欧州ポルトガル語」 is the usual name; 「ブラジルの音声」 did not say of which language). The English now says "a
+  Brazilian Portuguese voice" too.
+- `olderSpelling` 「旧表記」 (R1) for the draft 「旧綴り」, which both found unusual. Not taken: R2's 「旧正書法」, longer and
+  more technical for a short note after a middle dot.
+- Round 2: the new line above Gutenberg's list, `reader.sources.olderSpellingNote` 「これらの本の多くは1911年・1945年・
+  1990年の正書法改革より前の表記で書かれており、ブラジル・ポルトガル語の本も含まれます。」 (added after the Portuguese
+  teachers' review): OK from both reviewers.
+
+## ロシア語の変化表と意味のない語 (2026-12-20, #710)
+Nine new strings (`entry.inflection.case.instrumental`, `.case.prepositional`, `.case.short`, `.gender.masculine`,
+`.gender.feminine`, `.gender.neuter`, `.tense.future`, `.tense.pastPlain`, `entry.senses.noMeaning`), read by two
+native-Japanese reviewer agents (`claude -p --effort high`, no tools; an app localiser from Tokyo who knows the terms of
+Japanese textbooks of Russian, a university teacher of Russian from Kyoto). **Agent reviews only; no person has reviewed
+these strings.** Applied: `entry.senses.noMeaning` 「{language}での意味はまだありません。」 (both: with の, 「日本語の意味」
+can read as the meaning of the word 日本語). Kept: 造格（5格）, 前置格（6格） (the numbering of Japanese textbooks, as
+主格（1格）…対格（4格）), 短語尾形, 男性, 女性, 中性, 未来形, 過去形. The Russian teacher agents of #710 read the labels too and
+agreed. Open: the shared genitive label 属格（2格） is the German grammars' term; Japanese textbooks of Russian say
+生格. A Russian word page that names its cases per language is the word-page item (#721).
+
+## 画面キーボード (2026-12-20, #712)
+5 keys (`common.keyboard.*`: the keyboard button at the end of an answer or search field in a Russian workspace, the
+on-screen keyboard's name for screen readers, its フォネティック key, and the names of its space bar and backspace key),
+read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the
+keyboard described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `name` 「{language}キーボード」 instead of 「{language}のキーボード」 (the usual compound for a keyboard layout).
+- OK from both: `show` 「画面キーボード」 (a noun, one name for both states of the toggle) and `phonetic` 「フォネティック」
+  (as the Cyrillic trainer; both: never abbreviate, never break inside the word). The first phone shot broke it over
+  two lines; the key now takes the width of its word on one line.
+- Not applied: R1 asked for スペース and 削除 for the screen-reader names of the space bar and backspace key; R2 had
+  "Space" and "Backspace" OK as the shortcut screen names the same keys (`app.shortcuts.key.space`, `.backspace`), and
+  screen readers say スペース and バックスペース for them. Kept for one name per key across the app.
+
+## The Android app's own update (#731, 2026-12-20)
+The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` (the notice and Settings, About and licences, App updates)
+were drafted by the builder and read by two reviewer agents (`claude -p --effort high`, no tools, each told to review as
+a native Japanese translator of Android apps); the builder adjudicated. **Agent reviews only; no person has reviewed
+these strings.** Applied: 「バージョン{version}が利用可能です」 (heading and About; 「準備ができました」 implied it was already
+downloaded) in `banners.appUpdate.heading` and `pwa.appUpdate.ready`; the button 「許可」 (`banners.appUpdate.allow`) and
+「あとで」 as the glossary's "Not now" (`banners.appUpdate.later`); 「Androidの確認画面でインストールを進めてください。」
+(`banners.appUpdate.confirm`: 「アップデートを確認」 read as "check the update"); 「もう一度試すこともできます。」 (an offer, not an
+instruction) in `pwa.appUpdate.cancelled`; 「最新です。{date}に確認しました。」 (`pwa.appUpdate.checked`); 「正しいqinqinアプリ」
+(`pwa.appUpdate.error.apk`); 「足りません」 (`pwa.appUpdate.error.space`); 「アップデートの確認はオフになっています。」
+(`pwa.appUpdate.off`); 「アプリがGitHubからダウンロードして検証したあと、Androidの確認画面が表示されます。」
+(`pwa.appUpdate.readySub`: one 確認 meaning per string). Not taken: 「〜を利用できます」 (reviewer 1; both were good),
+「チェック」 for the file's check (reviewer 2; 検証 is the more precise word).
+
+## Browser add-on updates (2026-12-20, #754)
+
+The 7 new keys of the add-on's update notice and its switch (`reader.addon.update.*`), read by two native-Japanese
+teacher agents (R1, R2; `claude -p`, no tools) with the screens described and the glossary, then the revised strings
+again by both. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: `available` 「バージョン{version}が公開されています。」 (no spaces around the number, as the catalogue; 利用できます
+  read as usable at once, 公開されています says released and waiting to be fetched, apart from the Android app's "ready").
+- Both: `later` 「あとで」 in hiragana, the glossary's "Not now".
+- Both: `steps` names the ZIP file, ブラウザ without ー (glossary), the page name in 「」, 拡張機能 not three times; round 2
+  (both): 「この拡張機能のフォルダー」 so it is not read as the browser's own extensions folder. Both found the English
+  unclear ("Unzip it" had no file): it now says "Download the Chromium zip, unzip it into the add-on's folder …".
+- Both: `privacy` あるかどうか, 確認します (as the switch), 「伝わるのは…だけ」 as `reader.addon.options.privacy`; round 2
+  (both): ブラウザの種類 (not the vague ブラウザの情報), 伝わりません to match 伝わる, あなた自身のこと. Both found "nothing
+  else is sent" too absolute; the English now says GitHub sees "your IP address and which browser you use, nothing
+  else about you or what you read".
+- Glossary: a section 「Browser add-on updates (#754)」.
+
 ## Sweep of the whole catalogue (2026-12-15, v0.14)
 Every Japanese string was read again by native-Japanese teacher agents (`general-purpose` subagents, no person): the
 362 strings that were drafted without a review (the PDF import #469, the photo lookup #467, #540, the natural voice and
@@ -738,7 +910,6 @@ read by two native-Japanese teacher agents ("Sato", "Tanaka"). No must-fix. Appl
 - Not applied: `study.practice.count` 「対象：カード#枚」 (Tanaka, nit); `study.session.emptyText` final 「。」 (Sato, nit,
   outside #303: left for a catalogue sweep).
 
-
 ## Card browser (2026-11-30, #305)
 
 The 121 new keys of the card browser, read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied
@@ -761,7 +932,6 @@ The 121 new keys of the card browser, read by two native-Japanese teacher agents
 - Not applied (one reviewer only, nits): `linkHint` 中黒 (Sato); `title`/`flashcards.title.cards`/`listLabel`
   カード一覧, `basesLoading` 項目#件…, `count` …を表示 (Tanaka).
 - New with the #303 merge: `bulk.cram` このカードを集中練習 (#303's term).
-
 
 ## Multiple daily goals (2026-11-30, #162)
 
@@ -1839,3 +2009,49 @@ high`, no tools) with the panel described. **Agent reviews only; no person has r
 - `strip.label` 「過去{total}日間のうち#日学習」 and `minutesOn` 「{count}分学習」 (matches 「今日{count}分学習」): OK from both.
 - Second round (the same day): the first round named the section 統計; its name is 進捗 (`nav.progress`). Two more
   reviewer runs (R1, R2) read 「{date}：その週の進捗を見る」: OK from both (進捗 is both the section and what it shows).
+
+## Sources: Russian in the Starter words credit (2026-12-21, #724)
+1 key changed (`sources.core.starterWords`: ロシア語 added to the languages with Starter words and to the teachers who
+reviewed them), read by two native-Japanese reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent
+reviews only; no person has reviewed this string.** Applied:
+- Both: 「中国語、日本語、ロシア語のそれぞれに、」 instead of 「…ロシア語それぞれ、」 (a particle after the list).
+- Both, not taken in this change: 「選定…は…作られ」 (選定 is 行う) and 「人による確認はまだです」 (→ まだ行われていません):
+  wording this change did not touch, kept for consistency with the other credits; both said it can wait for a separate
+  pass.
+
+## Cyrillic trainer: italic mode, phonetic layout, reading rules (2026-12-20, #711)
+13 new keys in `scripts.*` (`mode.forms`, `mode.formsHint`, `run.prompt.forms`, `keyboard.cyrillicPhonetic`,
+`run.layout`, `run.layout.standard`, `run.layout.phonetic`, `run.keyVaries`, `letter.about`, `letter.italic`,
+`letter.phonetic`, `rules.title`, `rules.examples`), read by two reviewer agents (R1, R2, `claude -p --effort
+high`, no tools) with the screens described and the existing strings of the trainer. **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: 斜体, not イタリック体 (the Word/Docs label; イタリック体 is too wide for a tab), in every key.
+- Both: フォネティック, not 音声配列 (音声 reads as voice input): 「キーボードをロシア語（フォネティック）に切り替えてください。…」,
+  option 「フォネティック（ЯВЕРТЫ）」, row 「フォネティック配列では」.
+- Both: `formsHint` without 立てた形: 「斜体の文字を見て通常の字形を選ぶ」 (R2's 字形; R1 had 形).
+- `run.prompt.forms`: R1's 「これはどの文字の斜体ですか？」 (the letter is the subject, as 「これは何の音ですか？」).
+- `run.keyVaries`: R2's 「この文字のキーは、フォネティック配列の種類によって異なります。お使いのキーボードで確認してください。」.
+- `run.layout`: R1's キー配列 (a layout is chosen, not a device); R2 had キーボード OK.
+- `letter.italic`: R1's 「斜体と手書きの形」.
+- OK from both: 標準（ЙЦУКЕН）, この文字について, 読み方のルール, 例. The glossary gained the four terms.
+
+## Cyrillic trainer: handwritten letters in the Italic mode (2026-12-20, #711, #713)
+`scripts.run.prompt.formsHand` (new) and `scripts.mode.formsHint` (changed), read by two reviewer agents (R1, R2,
+`claude -p --effort high`, no tools). **Agent reviews only.** Applied, from both: 筆記体 (the name Japanese
+textbooks give Russian school cursive; 手書き does not name a letter style): 「これはどの文字の筆記体ですか？」, parallel
+to 「これはどの文字の斜体ですか？」; the hint R2's 「斜体か筆記体の文字を見て通常の字形を選ぶ」 (か: each letter is in one
+style). Not applied: R1's tab label 「斜体・筆記体」 (the tab stays short; the hint says the rest).
+
+## Portuguese word page and cards (2026-12-22, #745)
+21 new keys (`settings.ipaCards.*`, `entry.word.variety.*`, `entry.word.spelling.*`, `entry.word.forms.*`,
+`entry.word.uniform`, `entry.inflection.showPerson`/`hidePerson`, `flashcards.card.slip.*`), read by two reviewer
+agents (R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews only.** Applied, from
+both:
+- `settings.ipaCards.back` 「答えと一緒に表示」; `settings.ipaCards.note` 「IPA（国際音声記号）は単語の発音を表します。単語ページと
+  ポップアップには常に表示されます。」.
+- `entry.word.variety.pre1990` 「1990年正書法協定前の綴り」 and `flashcards.card.slip.older` 「1990年の正書法協定より前の綴りです。」 (the
+  year alone reads as a date; English and German now name the agreement too).
+- `entry.inflection.showPerson` 「{pronoun}を表示（古語・一部地域）」 (says why the person is folded).
+- `flashcards.card.slip.marks` 「アクセント記号などに注意。」.
+- 綴り kept (the catalogue's term, 6 strings). Not applied: R1's 「ポルトガル：…」 for `spelling.inPortugal` (R2 OK; 「ポルトガルでは：…」 says
+  where the spelling is used, beside 「現在の綴り：…」 and 「通常の綴り：…」; kept).

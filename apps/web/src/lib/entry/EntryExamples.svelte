@@ -5,6 +5,8 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { Button } from '#lib/ui/index.ts';
 	import AiExamples from './examples/AiExamples.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import ExampleActions from './examples/ExampleActions.svelte';
 	import { aiLabel } from './examples/examples';
 	import type { EntrySentences } from './entrySentences.svelte';
@@ -21,6 +23,7 @@
 		/** The AI providers' names, for the "AI-written" label. */
 		providerNames: ReadonlyMap<string, string>;
 	} = $props();
+	const session = useSession();
 </script>
 
 <Sentences
@@ -48,7 +51,8 @@
 {#if sentenceActions.exampleError}<p class="example-error" role="alert">
 		{sentenceActions.exampleError}
 	</p>{/if}
-{#key entry.id}<AiExamples {entry} onkept={sentenceActions.add} />{/key}
+<!-- The AI examples are not offered while the learner's AI switch is off (Settings → Features). -->
+{#if aiOn(session.features.list)}{#key entry.id}<AiExamples {entry} onkept={sentenceActions.add} />{/key}{/if}
 
 <style>
 	.example-error {

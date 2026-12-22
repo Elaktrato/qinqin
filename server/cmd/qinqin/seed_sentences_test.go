@@ -85,7 +85,7 @@ func TestAutoSeedInstallsTatoebaSentencePacks(t *testing.T) {
 	ctx := context.Background()
 	sqlDB, dir := openTestDB(t)
 	var rec logRecorder
-	if err := autoSeed(ctx, sqlDB, dir, []string{tatoebaRoot(t)}, true, rec.logf); err != nil {
+	if err := autoSeed(ctx, sqlDB, dir, []string{tatoebaRoot(t)}, seedEvery, rec.logf); err != nil {
 		t.Fatalf("autoSeed: %v", err)
 	}
 	ids := installedIDs(t, sqlDB)

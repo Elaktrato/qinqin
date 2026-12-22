@@ -8,6 +8,7 @@ import (
 
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lexicon"
 )
 
@@ -40,12 +41,17 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	if offset < 0 || offset >= len(runes) || !wordStart(l.Code, runes[offset]) {
 		return nil, nil, false
 	}
+	words := WordMode(l.Code, runes, offset)
 	window := runes[offset:min(offset+MaxWindowRunes, len(runes))]
+	if words {
+		_, end := WordSpan(runes, offset)
+		window = runes[offset:end]
+	}
 	limit := MaxWindowWork + MaxCompoundWork
 	if budget != nil {
 		limit = budget.left
 	}
-	key := probeKey{string(window), probeLimit(limit)}
+	key := probeKey{string(window), probeLimit(limit), words}
 	got, ok := probed{}, false
 	if c != nil {
 		got, ok = c.probes[key]
@@ -54,7 +60,11 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 		}
 	}
 	if !ok {
-		got.probes, got.work = buildProbes(l.Rules, window, limit)
+		if words {
+			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !lang.ProfileOf(l.Code).Compounds)
+		} else {
+			got.probes, got.work = buildProbes(l.Rules, window, limit)
+		}
 		if remember && c != nil {
 			c.probes[key] = got
 		}
@@ -90,28 +100,31 @@ func pick(l Lang, probes []probe, byForm, byReading map[string][]lexicon.Entry, 
 	rules, hints := l.Rules, hintsOf(l.Rules)
 	best := map[int64]*match{}
 	var order []int64
-	consider := func(e lexicon.Entry, p probe, reading int) {
-		if len(kinds) > 0 && !slices.Contains(kinds, e.Kind) || !hasClass(rules, e, p.class) {
+	consider := func(e lexicon.Entry, p probe, reading, at int) {
+		if len(kinds) > 0 && !slices.Contains(kinds, e.Kind) || !hasClass(rules, e, p.class) || !posMatches(e, p.pos) {
 			return
 		}
 		cur := best[e.ID]
 		if cur == nil {
 			order = append(order, e.ID)
-		} else if p.length < cur.probe.length || p.length == cur.probe.length && len(p.reasons) >= len(cur.probe.reasons) {
+		} else if p.length < cur.probe.length || p.length == cur.probe.length && (p.part && !cur.probe.part ||
+			p.part == cur.probe.part && len(p.reasons) >= len(cur.probe.reasons)) {
+			// The longer match wins, then a match as the word itself over one as
+			// a part of it, then the shorter chain.
 			return
 		}
-		best[e.ID] = &match{entry: e, probe: p, reading: reading}
+		best[e.ID] = &match{entry: e, probe: p, reading: reading, order: at}
 	}
-	for _, p := range probes {
+	for at, p := range probes {
 		for _, e := range byForm[p.term] {
-			consider(e, p, -1)
+			consider(e, p, -1, at)
 		}
 		pl, ok := readingPlain(l.Pack, hints, p.term)
 		if !ok {
 			continue
 		}
 		for _, e := range byReading[pl] {
-			consider(e, p, slices.IndexFunc(e.Readings, func(r lexicon.Reading) bool { return r.Plain == pl }))
+			consider(e, p, slices.IndexFunc(e.Readings, func(r lexicon.Reading) bool { return r.Plain == pl }), at)
 		}
 	}
 	return order, best
@@ -150,10 +163,44 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 	windows := make([][]probe, len(runes))
 	var forms, plains []string
 	seenForm, seenPlain := map[string]bool{}, map[string]bool{}
+	words, err := s.prefetchForms(ctx, l, runes, budget, c)
+	if err != nil {
+		return fmt.Errorf("lookup: prefetch: %w", err)
+	}
+	wins := make([][]rune, len(runes))
+	var hopKeys []string
 	for i := range runes {
-		_, probes, ok := windowProbes(l, runes, i, budget, c, true)
+		// In word mode only words are prefetched: a compound's parts are
+		// read when a word matches nothing whole.
+		if WordMode(l.Code, runes, i) && inWord(runes, i-1) {
+			continue
+		}
+		window, probes, ok := windowProbes(l, runes, i, budget, c, true)
 		if !ok {
 			continue
+		}
+		wins[i], windows[i] = window, probes
+		if _, ok := words[i]; ok {
+			hopKeys = append(hopKeys, indexKeys(l.Code, window, probes)[1:]...)
+		}
+	}
+	// The keys of the words' deinflections (forms.go hops), in one more read.
+	if len(hopKeys) > 0 {
+		if _, err := s.formsOf(ctx, l, hopKeys); err != nil {
+			return fmt.Errorf("lookup: prefetch: %w", err)
+		}
+	}
+	for i, probes := range windows {
+		if probes == nil {
+			continue
+		}
+		if _, ok := words[i]; ok {
+			// Without a budget: Prefetch only reads ahead what the lookups
+			// may read (the lookups draw form probes on the request's).
+			probes = indexProbes(l, wins[i], probes, c.lemmaForms, nil)
+		}
+		if WordMode(l.Code, runes, i) {
+			probes = cliticProbes(l, wins[i], probes, nil)
 		}
 		windows[i] = probes
 		fs, ps := probeKeys(l.Pack, hints, probes)
@@ -231,6 +278,30 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 		return fmt.Errorf("lookup: prefetch: %w", err)
 	}
 	return nil
+}
+
+// prefetchForms reads into c the form index's lemmas of every word of runes
+// a lookup reads whole (the words Prefetch prefetches), in one batched read,
+// and returns their keys by offset; none without a form index. The budget
+// is only read: a spent one gives no word.
+func (s Service) prefetchForms(ctx context.Context, l Lang, runes []rune, budget *Budget, c *Cache) (map[int]string, error) {
+	if !l.Forms || budget != nil && budget.left <= 0 {
+		return nil, nil
+	}
+	words := map[int]string{}
+	var keys []string
+	for i := range runes {
+		if !WordMode(l.Code, runes, i) || inWord(runes, i-1) || !wordStart(l.Code, runes[i]) {
+			continue
+		}
+		_, end := WordSpan(runes, i)
+		words[i] = lemmaforms.Key(l.Code, string(runes[i:end]))
+		keys = append(keys, words[i])
+	}
+	if _, err := s.formsOf(ctx, l, keys); err != nil {
+		return nil, err
+	}
+	return words, nil
 }
 
 // inList is n bound-variable placeholders.

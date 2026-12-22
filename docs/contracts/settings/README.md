@@ -38,6 +38,8 @@ Fixtures:
   `isReadingShown`), `textType` (a plain reading string typed by its script), `languages` (the switches of a
   language, its profile's `romanisations`) and `patch` (web: `lib/languages/romanisation.test.ts`; Go:
   `internal/lang/romanisation_test.go`, the types against the profiles).
+- `ipa-cards.json` — the workspace-settings key `ipaCards` (#745, below): `parse` and `readings` (which readings a
+  card shows on its front and its back) (web: `lib/languages/ipaCards.test.ts`).
 - `interface-language.json` — the workspace-settings key `interfaceLanguage` (#297, below): `parse` (settings → the
   workspace's own setting), `resolve` (workspace, account, browser and catalogues → the interface language) and
   `reminder` (the setting of a mail about several workspaces) (web: `lib/i18n/workspaceLanguage.test.ts`; Go:
@@ -69,6 +71,8 @@ collection). Keys in use:
 | `starter` | object `{enabled: boolean, scope: "base" \| "all"}` | `enabled` false and `scope` `base`, member by member (anything but a boolean, or a scope that is neither, is the default) | `starter/starter.ts` | Settings > Study > Starter mode; Home's Starter offer |
 | `visualAids` | object: aid (`pictures`, `toneColors`, `toneContour`, `anatomy`, `grammarDiagrams`, `wordMaps`, `pitchAccent`) → boolean | each switch alone: `true` (absent, not a boolean, unknown members ignored; `toneContour` is `false` when only `toneColors: false` is stored); see `aids/visual-aids.json` | `aids/visualAids.ts` | Settings > Study > Visual aids (a switch at a time, by merge patch) |
 | `romanisation` | object: romanisation type (`pinyin`, `bopomofo`, `romaji`) → `always` \| `never` | each type alone: `always` (absent, unknown or invalid members ignored); see `romanisation.json` | `languages/romanisation.ts` | Settings > Study > Romanisation (a type at a time, by merge patch) |
+| `ipaCards` | `back` \| `never` | `back` (absent or unknown values too); see `ipa-cards.json` | `languages/ipaCards.ts` | Settings > Reading aids > IPA on cards (a language whose profile has `ipa`: Portuguese) |
+| `grammarLanguage` | string: a language code (its lower-case primary subtag is read) | absent (or not a code): the workspace's meaning language, else the interface language, each only when a grammar pack offers it; see `grammar/explanation.json` | `features/grammar/explanation.ts` | Grammar page > Explanations in (when the language's lessons come in more than one explanation language, #766) |
 | `script` | string `"simplified"` or `"traditional"` | `"simplified"` (anything but `"traditional"`); Chinese workspaces only, other languages ignore it | `languages/hanScript.ts` | Settings > Reading aids > Chinese characters; the Chinese course's `choice: "script"` note |
 | `interfaceLanguage` | string: a language tag (`i18n/language-tags.json`, not empty) | absent: the account's interface language (`""`, `null`, a malformed tag or any other value reads the same); see `interface-language.json` | `i18n/workspaceLanguage.ts` | Settings > Workspaces > Interface language (`null` clears it) |
 | `masteryMap` | object `{grading, includeOutside, levels}` | each member alone: the language's default grading, `includeOutside` false, every level; see `mastery-map.json` | `stats/mapGrading.ts` | Stats → Characters (a member at a time, by merge patch) |
@@ -80,6 +84,7 @@ collection). Keys in use:
 | `readAloud` | object `{rate: number, shadowing: boolean}` | `rate` 0.9, snapped to the nearest of 0.6, 0.75, 0.9, 1, 1.25 (anything but a finite number is 0.9); `shadowing` false (anything but a boolean), member by member; see `reader/read-aloud.json` | `features/reader/readAloud.ts` | the reader's read-aloud bar (#232, a member at a time, by merge patch) |
 | `aiVoice` | object `{enabled: boolean, provider: string, model: string, voice: string, speed: number}` | `enabled` false (anything but `true`; the owner's "off by default"), `provider`/`model`/`voice` `""` (anything but a string; trimmed; over 200 characters reads as `""`), `speed` 1 snapped to the nearest of 0.75, 0.9, 1, 1.25 (ties to the slower; anything but a finite number is 1), member by member; on = enabled with a provider; see `audio/ai-voice.json` | `audio/aiVoice.ts` | Settings > Workspaces > Audio > AI voice (#301, a member at a time, by merge patch) |
 | `features` | object: core feature id → boolean | none: every feature follows the account's switch (`GET /api/features`); each member alone, anything but a boolean follows the account, anything but an object reads as none; see `features/switches.json` `workspace` | `features/workspaceSwitches.ts` | Settings → Features, "Applies to" the workspace (a switch at a time, by merge patch; the account's value writes `null`) |
+| `practiceDrills` | object: drill id → boolean | none: every drill that applies shows; `false` hides a drill in this workspace's Practice list and weakest round, anything else (or a drill not named) shows; anything but an object reads as none; see `drills/switches.json` | `features/practice/drillSwitches.ts` | Setup (study goals, every drill of the workspace's language at once) and Settings → Features, Practice drills (a drill at a time, by merge patch; showing writes `null`) |
 | `naturalVoice` | string `"female"`, `"male"` or `"off"` | `"female"` (anything else); `"off"` is "Device voice only"; see `speech/README.md` | `audio/settings.ts` | Settings > Workspaces > Audio > Natural voice (from the server), shown only when the server offers it for the workspace's language |
 
 Readers ignore keys they do not know, and a writer never removes them: clients change settings only by a
@@ -100,6 +105,13 @@ Before the merge the server decodes the patch into a JSON object and encodes it 
 members come out in alphabetical order, numbers pass through a 64-bit float (an integer above 2^53 loses
 precision), and `<`, `>`, `&` are escaped as `\u003c`, `\u003e`, `\u0026` — six bytes each toward the 64 KiB cap.
 Compare stored settings as JSON values, never as text.
+
+## Show IPA on cards (`ipaCards`, #745)
+
+A language whose profile has `ipa` (`languages/profiles.json`: Portuguese) shows its words' IPA readings on a card
+with the answer only (`back`, the default) or not at all (`never`). On a card's front an IPA reading is never shown and
+never a hint, whatever the mode (`cards/hints.json`); the word page and the lookup popup always show it. German's IPA
+stays a plain reading (its profile has no `ipa`). One rule, `cardReadings` (`languages/ipaCards.ts`), for every card.
 
 ## Hidden romanisation (`romanisation`, #284)
 
@@ -203,13 +215,13 @@ Ruling: Android shares `home-layout` with the web (one per user) and keeps every
 stored, in place — a per-platform key would be a new row type and the web already keeps unknown ids — cost: a
 widget only one platform has occupies a slot the other skips.
 
-**`activity-view`** — `{"version": 1, "scope": "workspace" | "all", "hidden": [activity type, ...]}`: the
-heatmap's scope and hidden activity types.
+**`activity-view`** — `{"version": 1, "scope": "workspace" | "all"}`: the heatmap's scope. Every activity type
+counts (the per-type filter and its `hidden` list are gone, contract 218).
 
 - Read (`parseActivityView`): only `version: 1` objects are read (any other version, or no row, is the
-  default `{scope: "workspace", hidden: []}`); an unknown scope is `workspace`; non-string and repeated
-  `hidden` entries drop.
-- Write: `{version: 1, scope, hidden}`.
+  default `{scope: "workspace"}`); an unknown scope is `workspace`; a `hidden` member an older client wrote is
+  ignored.
+- Write: `{version: 1, scope}`.
 
 Ruling: Android writes `activity-view` with `version: 1` only — cost: none.
 

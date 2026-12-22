@@ -10,7 +10,7 @@ export interface SearchOptions {
 /**
  * search queries GET /api/search for `q` in the language `lang`. Only
  * the options the caller provides are sent; the API defaults the rest.
- * Search is public, so no bearer token is attached.
+ * Search needs a signed-in user, so the session goes with it.
  */
 export async function search(lang: string, q: string, opts: SearchOptions = {}): Promise<SearchHit[]> {
 	const params = new URLSearchParams();
@@ -20,5 +20,5 @@ export async function search(lang: string, q: string, opts: SearchOptions = {}):
 	if (opts.scheme) params.set('scheme', opts.scheme);
 	if (opts.level) params.set('level', opts.level);
 
-	return api<SearchHit[], 'GET /api/search'>(`/api/search?${params.toString()}`, { auth: false });
+	return api<SearchHit[], 'GET /api/search'>(`/api/search?${params.toString()}`);
 }

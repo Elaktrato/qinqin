@@ -1,5 +1,176 @@
 # Review record: German interface catalogue (de, #144)
 
+## Russische Übungen: Genus, Aspektpaare, Kasusendungen (2026-12-21, #722)
+23 keys (`practice.genders.*`, `practice.aspectPairs.*`, `practice.caseEndings.*`: the three Russian drills of Üben;
+`activity.source.drill.genders|aspectPairs|caseEndings.label|count`; `sources.credit.grammarDrills`), read by two
+native-German reviewer agents (R1 a localiser from Munich who knows German grammars of Russian, R2 a teacher of Russian
+at a Volkshochschule in Berlin; `claude -p --effort high`, no tools). **Agent reviews only; no person has reviewed these
+strings.** No blocking points. Applied:
+- Both: `askPerfective` / `askImperfective` „Welches Verb ist der vollendete / unvollendete Partner?“ (the draft's
+  „vollendete Aspektpartner“ doubled the word of the title).
+- R2: `aspectPairs.description` „…: zum unvollendeten Verb das vollendete oder umgekehrt.“ (R1's „das vollendete Verb
+  zu einem unvollendeten“ says the same; R2's is shorter).
+- Both: the credit „Lückensätze“ for „Satzrahmen“ (which German learners know as the verbal bracket), „wurden …
+  ausgewählt und verfasst“, „Von KI-Agenten in der Rolle von Lehrkräften mit Russisch als Muttersprache geprüft“ as in
+  the look-alike credit; R2: the drill's title „Genus der Nomen“ in the parenthesis. R2 asked whether „Übungen“ names
+  the section: the section is „Üben“; „Übungen“ here means the drills, as in the counters credit („Zählwort-Übungen“).
+- OK from both: Genus der Nomen, Aspektpaare, Kasusendungen, maskulin / feminin / neutral as „Maskulin“, „Feminin“,
+  „Neutral“ (the buttons), „Welches Genus hat dieses Nomen?“, „Genus wählen“, „Partner wählen“, „Form wählen“,
+  „Lücke“ (the gap's label for screen readers), and the activity counts.
+
+## Themen-Decks (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck` „Themen-Deck“, `flashcards.theme.loadFailed` „Die Themen-Decks ließen sich
+nicht laden.“, `packs.type.decks` „Themen-Decks“, `packs.uninstall.decks`: the theme decks of deck packs under
+„Vorgefertigte Decks“ and their pack type in Server admin → Packs), read by two native-German reviewer agents (R1 a
+localiser, R2 an Austrian editor of UI texts for language-learning apps; `claude -p --effort high`, no tools) with the
+related starter-deck and pack strings. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `uninstall.decks` „Kopien, die Lernende schon angelegt haben, bleiben samt ihren Karten als eigene Decks
+  erhalten.“ for the draft „… bleiben ihre eigenen Decks mit ihren Karten.“ (two „ihre“, unclear whose decks); R2's
+  wording taken („schon“ kept, as the other uninstall texts say it).
+- OK from both: the other three keys.
+
+## Russische Wortseite und Karten (2026-12-21, #721)
+27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
+line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the
+changed `settings.aids.genderColorsNote` and `.caseColorsNote`, read by two native-German reviewer agents (R1 a
+localiser from Munich who knows German grammars of Russian, R2 a teacher of Russian at a Volkshochschule in Berlin;
+`claude -p --effort high`, no tools) in two rounds, the second after the Russian teachers' review changed the English
+(`server/tools/russianpacks/REVIEW.md`, round 5). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both, blocking: `entry.word.gender.common` „maskulin oder feminin“ for „zweigeschlechtlich“ (a biology word; the
+  teachers said the same).
+- Both: `entry.inflection.show` „Formen anzeigen“ (the usual pair with „ausblenden“); `genderColorsNote` a semicolon for
+  the comma splice before „ein deutsches Nomen“.
+- R2: the past note's „(ein Mann)“ draft was replaced by the teachers' wording „Ein Mann sagt …, eine Frau …; im Plural
+  gibt es nur eine Form: …“ (round 2: OK from both; the capital after the colon starts a sentence).
+- The teachers: `entry.word.indeclinable` „undeklinierbar“ (round 2: OK from both).
+- Round 2, R2: `caseColorsNote` „jede Zeile mit dem Namen ihres Kasus beschriftet“ (a row has no name of its own);
+  „blauviolett“ for the new instrumental colour, kept apart from the genitive's „lila“.
+- OK from both: maskulin, feminin, neutral, belebt, unbelebt, nur Singular, nur Plural, unvollendet, vollendet,
+  „unvollendet und vollendet“, the partner labels „vollendet:“ and „unvollendet:“, the card marks m, f, n, m/f, Pl., uv.,
+  v., uv./v., Genitiv for the Russian table, „Präteritum“ as in the table's caption.
+
+## Chip „diskriminierend“ for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` „diskriminierend“ (the chip of a meaning that insults a group: an ethnic, religious or
+homophobic slur; beside „vulgär“ and „abwertend“, on cards, in the lookup popup, after „{n} weitere Bedeutungen
+zeigen“ and before a search result's meaning), read by two native-German reviewer agents (R1, R2; `claude -p --effort
+high`, no tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: Duden's label
+for group slurs (Neger, Zigeuner), an adjective like the other chips; „rassistisch“ (too narrow), „herabsetzend“ (=
+abwertend), „Beleidigung“ (a noun, any insult) and „Schimpfwort für eine Gruppe“ (too long) set aside. Both: the chip
+must not break inside the word (it does not: chips cut with an ellipsis and the button's text wraps between words).
+
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`, the notice under „qinqin topic labels“ on the Sources page): the teachers'
+languages now „Chinesisch, Japanisch und Russisch“, the dictionaries „CC-CEDICT, JMdict und OpenRussian“. Read by two
+native-German reviewer agents (R1 a localiser, R2 a Volkshochschule teacher of Russian and Japanese; `claude -p --effort
+high`, no tools) with the English before and after. **Agent reviews only; no person has reviewed this string.** Both:
+OK as drafted (names uninflected after „von“).
+
+## Betonungszeichen im Reader (2026-12-21, #719)
+3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
+panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read
+by two native-German reviewer agents (R1 a localiser from Munich, R2 a teacher of Russian at a Volkshochschule in
+Hamburg; `claude -p --effort high`, no tools) with the panel and its Chinese and Japanese siblings described. **Agent
+reviews only; no person has reviewed these strings.** Applied:
+- Both: `smartStress` „Automatisch (Betonungszeichen bekannter Wörter ausblenden)“ for the draft „… (Zeichen bekannter
+  Wörter ausblenden)“: „Zeichen“ alone reads as characters or punctuation. The English now says "stress marks" too.
+- OK from both: `stress` „Betonungszeichen“ (the textbook term) and `hideStress` „Betonungszeichen von Wörtern mit einem
+  Gedächtniswert ab {score} ausblenden.“ (as `hideReadings`).
+
+## Portuguese conjugation tables and the German meaning pack's lines (2026-12-20, #736)
+14 keys (`entry.inflection.*`: the captions of a Portuguese verb's tables, `tense.presentPt`, `tense.preterite`,
+`tense.imperfect`, `tense.pluperfect`, `tense.futurePt`, `tense.conditional`, `tense.presentSubjunctive`,
+`tense.imperfectSubjunctive`, `tense.futureSubjunctive`, `tense.personalInfinitive`, and the labels `imperativePt`,
+`negativeImperative`, `gerund`, `participlePt`), and the German lines `dewiktionary-pt-de` writes for other spellings
+(„brasilianische Schreibweise von X“, „alte Schreibweise von X (vor der Rechtschreibreform von 1990)“, „veraltete
+Schreibweise von X“, „Nebenform von X“) and its labels („(Brasilien) …“, „(Brasilien, abwertend) …“), read by two
+native-German reviewer agents (R1 a localiser, R2 a Volkshochschule teacher of Spanish and Portuguese; `claude -p
+--effort high`, no tools), after the European Portuguese teachers had fixed the Portuguese terms
+(`server/tools/portuguesepacks/REVIEW.md`). **Agent reviews only; no person has reviewed these strings.** Both: every
+string OK as drafted („Perfekt“ for the pretérito perfeito simples is what German grammars of Portuguese say, the
+bracket keeps it apart from the composto; „Partizip Perfekt“ rather than „Partizip II“ for a Romance verb; „Verneinter
+Imperativ“). Not taken: R1's optional „vor dem Rechtschreibabkommen von 1990“: the teachers chose „Rechtschreibreform“
+(German learners know the word), and R2 found it right. Both asked that a long caption wrap before the bracket, which it
+does (captions wrap; only row headers do not).
+
+## Grammar topic „Aussprache“ (2026-12-20, #738)
+1 key: `grammar.tag.pronunciation` „Aussprache“ (the topic chip and filter of the sounds-and-spelling lessons of the
+Portuguese grammar packs), read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort
+high`, no tools) with the Grammar list described, together with the German pack's first level name „Laute und
+Schreibung“ (pack data, not a catalogue key). **Agent reviews only; no person has reviewed these strings.** Both: OK as
+drafted („Schreibung“, not „Rechtschreibung“, which would suggest spelling rules). Not taken: R1's optional „Laute und
+Buchstaben“.
+
+## Word forms packs (2026-12-20, #716)
+2 new keys (`packs.type.lemmaForms`, the heading of the new pack type in Server admin → Packs; `packs.uninstall.lemmaForms`,
+the warning before uninstalling one), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the list and the sibling strings (`lemmaRules`) described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+- `type.lemmaForms` „Wortformen“: OK from both.
+- `uninstall.lemmaForms`: both: „der Sprache des Pakets“ for „seiner Sprache“ (the sentence never names the pack) and
+  „funktioniert das Nachschlagen dann gar nicht mehr“ for „schlagen sie ihre Wörter gar nicht mehr nach“ (circular,
+  and „ihre“ is ambiguous). R2's „des Pakets“ taken over R1's „dieses Pakets“; „bleiben erhalten“ kept (R2; the pitch
+  and glyph-forms warnings say it; R1 preferred „bleiben“ as in the lemmaRules warning).
+
+## Portuguese voice hint and older spelling (2026-12-20, #735)
+2 keys: `settings.audio.voiceBrazilianOnly` (Settings → Audio of a Portuguese workspace when the device has only a
+Brazilian Portuguese voice) and `reader.sources.olderSpelling` (the note on Project Gutenberg's Portuguese books), read
+by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the screens
+described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `voiceBrazilianOnly` „…, daher wird eine brasilianische Stimme verwendet.“ („spricht eine brasilianische
+  Stimme“ read as incomplete); „gibt es keine Stimme“ kept (R2), as the neighbouring hint. The English now says "a
+  Brazilian Portuguese voice is used" too.
+- `olderSpelling` „Ältere Rechtschreibung“ kept (R2). Not taken: R1's „Alte Rechtschreibung“: in German it names the
+  German spelling before 1996, which would mislead here.
+- Round 2: the new line above Gutenberg's list, `reader.sources.olderSpellingNote` (added after the Portuguese teachers'
+  review), read by the same two reviewers: both „in brasilianischem Portugiesisch verfasst“ for „auf brasilianischem
+  Portugiesisch“; R2's „verwenden die Rechtschreibung aus der Zeit vor den Reformen …; einige …“ taken.
+
+## Bildschirmtastatur (2026-12-20, #712)
+5 keys (`common.keyboard.*`: the keyboard button at the end of an answer or search field in a Russian workspace, the
+on-screen keyboard's name for screen readers, its „Phonetisch“ key, and the names of its space bar and backspace key),
+read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the
+keyboard described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- OK from both, as drafted: `show` „Bildschirmtastatur“ (a noun, so one name for both states of the toggle), `name`
+  „Tastatur: {language}“ („Russisch-Tastatur“ is wrong and an adjective cannot come from the placeholder), `phonetic`
+  „Phonetisch“ (as „Russisch – Phonetisch“ in the Cyrillic trainer), `space` „Leertaste“ and `backspace` „Rücktaste“
+  (as the shortcut screen).
+- Both warned that „Phonetisch“ could break on a 75 px key; the first phone shot showed „Phonetisc/h“. The key now
+  takes the width of its word on one line (no abbreviation, as both asked). R1's optional „Bildschirmtastatur:
+  {language}“ for `name` not taken: the group sits right under the button of that name.
+
+
+## The Android app's own update (#731, 2026-12-20)
+The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` (the notice "Version X is ready" and Settings, About and
+licences, App updates) were drafted by the builder and read by two reviewer agents (`claude -p --effort high`, no tools,
+each told to review as a native German translator of Android apps); the builder adjudicated. **Agent reviews only; no
+person has reviewed these strings.** Applied: „Version {version} ist verfügbar“ (heading and About; „ist bereit“ was a
+calque) in `banners.appUpdate.heading` and `pwa.appUpdate.ready`; „Die heruntergeladene Datei …“ for the file in
+`pwa.appUpdate.error.apk`, `.certificate`, `.sha` (with „stimmt nicht mit ihrer Prüfsumme überein“), keeping „der
+Download“ for the process; „wurde nicht abgeschlossen … herunter“ in `.network`; „Speicherplatz“ in `.space`; „Die Suche
+nach Updates ist ausgeschaltet.“ in `pwa.appUpdate.off` („Prüfung“ is the exam in this app); „lädt sie … herunter“ in
+`pwa.appUpdate.readySub`. Not taken: „Version {version} ist da“ (reviewer 2; „verfügbar“ matches `pwa.update.available`).
+The English of `pwa.appUpdate.error.apk`, `.certificate`, `.sha` now says "The downloaded file" as well.
+
+## Browser add-on updates (2026-12-20, #754)
+
+The 7 new keys of the add-on's update notice and its switch (`reader.addon.update.*`), read by two native-German
+teacher agents (R1, R2; `claude -p`, no tools) with the screens described and the glossary, then the revised strings
+again by both. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both, round 1: `steps` names the file and says „in den Ordner … ersetze dabei die alten Dateien“ („über den Ordner
+  entpacken“ is a calque; „sie“ pointed back to the version) and the page by its name in Chrome and Edge, „Erweiterungen“
+  in „…“. Both found the English unclear ("Unzip it" had no file): the English now says "Download the Chromium zip,
+  unzip it into the add-on's folder over the old files, then reload …". Round 2 (both, optional): „Lade das Add-on
+  danach …“ so the two sentences do not both open with the same „Lade“.
+- Both: `privacy` „dabei“ ties the IP address to the check; round 2: „welchen Browser du nutzt“ (not „deinen
+  Browser“), and „sonst nichts über dich“, because an IP address counts as personal data (DSGVO). Both also found the
+  English too absolute ("nothing else is sent": the browser sends its usual headers): the English now says GitHub sees
+  "your IP address and which browser you use, nothing else about you or what you read".
+- Not applied: R1's „Ausblenden“ for `later` (the owner chose "Later", as the Android app's notice; „Später“ is its
+  translation, R2 OK) and „Download-Seite“ for `page` (R2: „Release-Seite“ is fine for people who run a server, and it
+  names what GitHub shows).
+- Glossary: a section „Browser add-on updates (#754)“.
+
 ## Terms settled by the owner (2026-12-16, v0.14 follow-ups)
 - **„API-Schlüssel“, not „KI-Schlüssel“:** every „KI-Schlüssel“ of the catalogue (14 strings, among them
   `account.data.downloadHint`, `admin.aiServer.intro`, `entry.examples.noKey`, `groups.permissions.key.aiOwnKey.hint`,
@@ -9,6 +180,18 @@
   preview and audit lines (`admin.inactivity.*`, `admin.audit.action.inactive*`) and the mails `mail.inactiveDisableOn`
   and `mail.inactiveDisabled` now say „gesperrt“ like the user list, its filter and the sign-in error („entsperren“
   for the way back). Not reviewed by a person.
+
+## Russische Tabellen und Wörter ohne Bedeutung (2026-12-20, #710)
+Nine new strings (`entry.inflection.case.instrumental`, `.case.prepositional`, `.case.short`, `.gender.masculine`,
+`.gender.feminine`, `.gender.neuter`, `.tense.future`, `.tense.pastPlain`, `entry.senses.noMeaning`), read by two
+native-German reviewer agents (`claude -p --effort high`, no tools; a teacher and UI editor from Hamburg, a translator
+who teaches Russian at a Volkshochschule in Vienna). **Agent reviews only; no person has reviewed these strings.**
+Applied: `entry.inflection.tense.pastPlain` „Präteritum“ instead of „Vergangenheit“ (both: the Latin terms of the other
+captions, the term German grammars of Russian use; in Austrian school grammar „Vergangenheit“ is the Perfekt);
+`entry.senses.noMeaning` „Noch keine Bedeutung auf {language} vorhanden.“ (a verb, so the note does not read cut off;
+the language name is always the primary one, „Deutsch“, never „Österreichisches Deutsch“). Kept: „Instrumental“,
+„Präpositiv“ (more common in textbooks than „Präpositional“ or „Lokativ“), „Kurzform“, „Maskulinum“, „Femininum“,
+„Neutrum“, „Futur“. The Russian teacher agents of #710 read the labels too and agreed.
 
 ## Sweep of the whole catalogue (2026-12-15, v0.14)
 Every German string was read again by native-German teacher agents (`general-purpose` subagents, no person): the 362
@@ -1893,3 +2076,57 @@ Applied:
   (`nav.progress`). Two more reviewer runs (R1, R2) read „{date}: die Woche unter Fortschritt ansehen“. Both: „unter
   Fortschritt“ („im Fortschritt“ reads as "in progress"). R1 taken: „zugehörige Woche“ (ties the week to the date
   without a look back); R2 had the draft OK.
+
+## Sources: Russian in the Starter words credit (2026-12-21, #724)
+1 key changed (`sources.core.starterWords`: Russian added to the languages with Starter words and to the teachers who
+reviewed them: „jeweils etwa 150 … für Chinesisch, Japanisch und Russisch“, „Lehrkräfte für Chinesisch, Japanisch und
+Russisch“), read by two native-German reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent reviews
+only; no person has reviewed this string.** Applied:
+- The Russian additions: OK from both.
+- R2 only, not taken: „wurden für qinqin erstellt“ for „entstanden für qinqin“ (wording this change did not touch; R2
+  said keeping it is fine).
+
+## Cyrillic trainer: italic mode, phonetic layout, reading rules (2026-12-20, #711)
+13 new keys in `scripts.*` (`mode.forms`, `mode.formsHint`, `run.prompt.forms`, `keyboard.cyrillicPhonetic`,
+`run.layout`, `run.layout.standard`, `run.layout.phonetic`, `run.keyVaries`, `letter.about`, `letter.italic`,
+`letter.phonetic`, `rules.title`, `rules.examples`), read by two reviewer agents (R1, R2, `claude -p --effort
+high`, no tools) with the screens described and the existing strings of the trainer. **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: `formsHint` „Kursiven Buchstaben sehen, aufrechte Form wählen“ (the telegraphic pattern of the other hints;
+  „gerade“ also reads as "just now").
+- Both: `cyrillicPhonetic` names the setting in quotes as macOS does, „Russisch – Phonetisch“, in two sentences;
+  R1 taken: „auf der Taste eines ähnlich klingenden lateinischen Buchstabens“ (a key has no sound).
+- Both: `keyVaries` „Je nach phonetischer Tastatur liegt dieser Buchstabe auf einer anderen Taste. Schau auf deiner
+  nach.“ (R1's two sentences; R2 had a dash).
+- `run.prompt.forms`: R1 OK; R2 found „… ist das in Kursivschrift?“ open to "what is this letter in italics?" and
+  proposed „steht hier kursiv“, which R1 had set aside as asking to pick the italic one. Taken in between: „Welcher
+  Buchstabe ist hier kursiv geschrieben?“.
+- OK from both: „Kursiv“, „Tastatur“, „Standard (ЙЦУКЕН)“, „Phonetisch (ЯВЕРТЫ)“, „Zu diesem Buchstaben“,
+  „Kursiv und handschriftlich“, „Auf einer phonetischen Tastatur“, „Leseregeln“, „Beispiele“.
+- Not applied: R2's „Auf der Standardtastatur“ for the old `letter.keyboard` row; the two rows stand together and the
+  second names the phonetic one, so the old key keeps its text in every language.
+
+## Cyrillic trainer: handwritten letters in the Italic mode (2026-12-20, #711, #713)
+`scripts.run.prompt.formsHand` (new) and `scripts.mode.formsHint` (changed: the mode also shows letters in
+handwriting), read by two reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent reviews only.**
+Applied: R2's „Schreibschrift“, the German name of school cursive (the letter is set in a font, so „mit der Hand
+geschrieben“ is not quite true; R1 had „handgeschrieben“): „Welcher Buchstabe ist hier in Schreibschrift
+geschrieben?“, mirroring „… kursiv geschrieben?“, and the hint „Buchstaben kursiv oder in Schreibschrift sehen,
+aufrechte Form wählen“ with the same term.
+
+## Portuguese word page and cards (2026-12-22, #745)
+21 new keys (`settings.ipaCards.*`, `entry.word.variety.*`, `entry.word.spelling.*`, `entry.word.forms.*`,
+`entry.word.uniform`, `entry.inflection.showPerson`/`hidePerson`, `flashcards.card.slip.*`), read by two reviewer
+agents (R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has
+reviewed these strings.** Applied, from both:
+- `settings.ipaCards.note` „Die Lautschrift IPA zeigt, wie ein Wort klingt. Auf Wortseiten und in Pop-ups steht sie
+  immer.“
+- `entry.word.spelling.usual` „üblich: …“; `entry.word.forms.femininePlural` „femininer Plural …“;
+  `entry.word.uniform` „maskulin und feminin gleich“.
+- `flashcards.card.slip.older` and `entry.word.variety.pre1990` name the agreement, as English now does (the year
+  alone reads as a date; Portugal applied the agreement from about 2009): „So schrieb man es vor dem Abkommen von
+  1990.“, „Schreibung vor dem Abkommen von 1990“.
+- Not applied: both proposed „Schreibweise“ for „Schreibung“ and both said to keep „Schreibung“ if the app already
+  uses it; it does (14 strings), so „brasilianische Schreibung“, „andere Schreibung“ stay.
+- OK from both: the rest („IPA auf Karten“, „Mit der Antwort“, „Nie“, „Brasilien“, „in Portugal: …“, „heute: …“,
+  „Plural …“, „feminin …“, „{pronoun} zeigen/ausblenden“, the two other slip notes).

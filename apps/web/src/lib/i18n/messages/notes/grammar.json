@@ -1,8 +1,10 @@
 {
 	"grammar.browse.allTopics": "The topic filter's first option: no filter, every lesson shows.",
+	"grammar.browse.explainedIn": "Label of the Grammar page's select of the language the grammar lessons are explained in (shown when the study language's lessons come in more than one, e.g. Russian lessons explained in English or in German); the options are language names. Saved per workspace.",
 	"grammar.browse.lessonDone": "Grammar page, the accessible name of the small check at the end of a lesson row: the learner has finished this lesson (at least one practice run), not merely opened it. Read by screen readers after the row's pattern and meaning; not shown as text.",
 	"grammar.browse.sameAs": "Grammar page, small line in a lesson row: another installed pack teaches the same point at another level. {title} is that lesson's title, {level} its level name, e.g. \"Level N4 · Everyday Japanese\".",
 	"grammar.browse.topic": "Label of the Grammar list's filter by grammar topic (a select listing the topics, e.g. \"Particles\", \"Conditions\").",
+	"grammar.lesson.keyWords": "Heading of the lesson page's list of the dictionary words the grammar point is about; each links to its entry page.",
 	"grammar.lesson.related": "Heading on a grammar lesson above links to the lessons of other installed packs that teach the same point.",
 	"grammar.lesson.topics": "Label before a grammar lesson's topic chips on the lesson page (e.g. \"Topics: Particles, Conditions\").",
 	"grammar.practice.title": "{point} is the grammar point's form (了, 把) or its title.",
@@ -52,6 +54,7 @@
 	"grammar.tag.politeness": "A grammar topic (OpenJLPT's tag \"politeness\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
 	"grammar.tag.possibility": "A grammar topic (OpenJLPT's tag \"possibility\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
 	"grammar.tag.prohibition": "A grammar topic (OpenJLPT's tag \"prohibition\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
+	"grammar.tag.pronunciation": "A grammar topic (qinqin's tag \"pronunciation\", #738): the sounds-and-spelling lessons of a pack, such as the European Portuguese ones. A filter option on the Grammar list and a chip on a lesson page. A short noun, sentence case.",
 	"grammar.tag.purpose": "A grammar topic (OpenJLPT's tag \"purpose\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
 	"grammar.tag.quantity": "A grammar topic (OpenJLPT's tag \"quantity\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
 	"grammar.tag.question": "A grammar topic (OpenJLPT's tag \"question\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",

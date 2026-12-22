@@ -113,13 +113,13 @@ describe('search', () => {
 		expect(url.searchParams.get('level')).toBe('N5');
 	});
 
-	it('never attaches the stored bearer token', async () => {
+	it('sends the session: search needs a signed-in user', async () => {
 		localStorage.setItem('qinqin.token', 'secret');
 		vi.mocked(fetch).mockResolvedValue(jsonResponse([]));
 
 		await search('zh', 'han');
 
 		const [, init] = vi.mocked(fetch).mock.calls[0];
-		expect(new Headers(init?.headers).get('authorization')).toBeNull();
+		expect(new Headers(init?.headers).get('authorization')).toBe('Bearer secret');
 	});
 });

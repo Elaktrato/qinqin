@@ -1,14 +1,16 @@
 <script lang="ts">
 	import type { SenseGroup, SenseView } from '#lib/api/types.ts';
 	import { tick } from 'svelte';
-	import { t } from '#lib/i18n/index.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { languageName } from '#lib/i18n/format.ts';
 	import { glossLang } from '#lib/i18n/lang.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { licenseUrl } from '#lib/sources/licenses.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { Tag } from '#lib/ui/index.ts';
-	import { entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
+	import { meaningLanguageOf, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey, senseGlossLanguage } from './entrySenses';
+	import { glossVariety } from './glossVariety';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
 	import RichGloss from './RichGloss.svelte';
@@ -17,11 +19,14 @@
 	const session = useSession();
 	let {
 		senses,
-		senseGroups = []
+		senseGroups = [],
+		language = ''
 	}: {
 		senses: SenseView[];
 		/** The same senses with their part of speech, tags and xrefs. */
 		senseGroups?: SenseGroup[];
+		/** The word's language: "No meaning in … yet" names the workspace's meaning language for it (#721). */
+		language?: string;
 	} = $props();
 
 	let revealed = $state(false);
@@ -35,7 +40,7 @@
 	}
 
 	// Every sense of the full entry, in the order of the sense display rule (#345, docs/contracts/senses): the
-	// slang, vulgar and derogatory ones last in their dictionary and marked. Dictionaries the current workspace
+	// vulgar and derogatory ones last in their dictionary and marked, slang in place and marked. Dictionaries the current workspace
 	// hides collapse behind a button.
 	// The person's names and order of the dictionaries (#397, per workspace): their names on the groups, their
 	// dictionaries first, the rest after; without an order of their own, the dictionaries in the interface language
@@ -55,6 +60,17 @@
 		)
 	);
 	const groups = $derived(orderByDictionary(page.groups, prefs.order));
+	// A word whose senses carry no meaning (#710: a Russian word of the language-only ru-words, no meaning pack of the
+	// interface language installed) says so, never an empty section; an entry without senses shows nothing, as before.
+	const noMeaning = $derived(groups.length === 0 && page.hiddenCount === 0 && senseGroups.length > 0);
+	// The workspace's meaning language for the word (its first dictionary of the word's language), else the interface's.
+	const meaningLanguage = $derived(
+		languageName(
+			(language === '' ? null : meaningLanguageOf(session.dictionaries.list, prefs, language)) ??
+				getLanguage().split('-')[0] ??
+				'en'
+		)
+	);
 
 	interface AttributionPart {
 		text: string;
@@ -88,6 +104,8 @@
 						{@const extra = parseSenseRich(unit.of.rich)}
 						{#each unit.glosses as gloss, index (index)}
 							{@const tree = rich[index]}
+							<!-- A sense of Brazil (#745): its leading note's Brazil is a label in the interface language. -->
+							{@const variety = tree ? null : glossVariety(gloss)}
 							<li lang={glossLangOf(unit.of)}>
 								{#if unit.mark}<span class="mark">
 										<Tag>{markLabel(unit.mark)}</Tag>
@@ -101,6 +119,8 @@
 													: 'entry.corrections.server'
 											)}
 										</Tag>
+									</span>{/if}{#if variety?.brazil}<span class="mark" lang={getLanguage()}>
+										<Tag>{t('entry.word.variety.brazil')}</Tag>
 									</span>{/if}{#if unit.of.pos.length > 0}<span
 										class="pos"
 										title={tagTitle(unit.of.pos, extra.tagNotes)}
@@ -108,7 +128,7 @@
 										{unit.of.pos.join(', ')}
 									</span>{/if}{#if tree}<span class="rich">
 										<RichGloss nodes={tree} dictionaryId={group.dictionaryId} />
-									</span>{:else}{gloss}{/if}
+									</span>{:else}{variety?.text ?? gloss}{/if}
 								{#if index === 0 && unit.firstOfSense}<RichInfo
 										info={extra.info}
 										lang={session.workspaces.current?.language}
@@ -146,6 +166,10 @@
 				{t('entry.senses.showHidden', { count: page.hiddenCount })}
 			</button>
 		{/if}
+	</section>
+{:else if noMeaning}
+	<section class="senses" aria-label={t('entry.senses.title')}>
+		<p class="hidden-note">{t('entry.senses.noMeaning', { language: meaningLanguage })}</p>
 	</section>
 {/if}
 

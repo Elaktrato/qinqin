@@ -207,3 +207,35 @@ func TestEntryPitchTakesAnAccessToken(t *testing.T) {
 		}
 	}
 }
+
+// POST /api/entries/bases with "pitch" (contract 211) looks up the readings
+// the caller's row shows: an own edit of the readings changes it for that
+// user alone.
+func TestEntryBasesPitchFollowsTheOwnEdit(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	id := pitchEntry(t, sqlDB)
+	alice := registerUser(t, ts.URL, "alice", "")
+	bob := registerUser(t, ts.URL, "bob", alice)
+	body := map[string]any{"ids": []int64{id}, "with": []string{"pitch"}}
+	pitchOf := func(token string) string {
+		t.Helper()
+		var rows []struct {
+			Pitch json.RawMessage `json:"pitch"`
+		}
+		if err := json.Unmarshal([]byte(wantStatus(t, ts.URL, "POST", "/api/entries/bases", token, body, 200)), &rows); err != nil || len(rows) != 1 {
+			t.Fatalf("rows: %v %v", rows, err)
+		}
+		return pitchJSON(t, rows[0].Pitch)
+	}
+	if got := pitchOf(alice); !strings.Contains(got, `"reading":"はし"`) || !strings.Contains(got, `"downstep":2`) {
+		t.Fatalf("before the edit: %s", got)
+	}
+	wantStatus(t, ts.URL, "PUT", fmt.Sprintf("/api/entries/%d", id), alice,
+		map[string]any{"written": "橋", "readings": []map[string]string{{"type": "kana", "value": "きょう"}}}, 200)
+	if got := pitchOf(alice); got != "[]" {
+		t.Errorf("after alice's edit, alice: %s, want []", got)
+	}
+	if got := pitchOf(bob); !strings.Contains(got, `"reading":"はし"`) {
+		t.Errorf("bob: %s, want はし's pitch", got)
+	}
+}

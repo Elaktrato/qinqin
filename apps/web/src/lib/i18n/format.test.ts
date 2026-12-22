@@ -182,6 +182,7 @@ describe('lists and language names', () => {
 	it('autonym: a language named in itself with a capital first letter', () => {
 		expect(autonym('es')).toBe('Español');
 		expect(autonym('de')).toBe('Deutsch');
+		expect(autonym('hr')).toBe('Hrvatski');
 		expect(autonym('zh-Hans')).toBe('简体中文');
 		expect(autonym('xx-broken-')).toBe('xx-broken-');
 	});

@@ -49,12 +49,21 @@ describe('flagFor', () => {
 		expect(flagFor('zh')).toBe('cn');
 		expect(flagFor('ja')).toBe('jp');
 		expect(flagFor('es')).toBe('es');
+		expect(flagFor('de')).toBe('de');
 	});
 
 	it('uses the primary subtag, case-insensitively', () => {
 		expect(flagFor('zh-TW')).toBe('cn');
 		expect(flagFor('ZH_hant')).toBe('cn');
 		expect(flagFor('JA')).toBe('jp');
+	});
+
+	it('gives Russian a letter badge, not a state flag (#709, plan ruling 8.8)', () => {
+		expect([flagFor('ru'), flagFor('ru-RU'), flagFor('RU_ua')]).toEqual(['ya', 'ya', 'ya']);
+	});
+
+	it('gives Portuguese the flag of Portugal, the variety taught (#735, Portuguese plan ruling 8.8)', () => {
+		expect([flagFor('pt'), flagFor('pt-PT'), flagFor('PT_br')]).toEqual(['pt', 'pt', 'pt']);
 	});
 
 	it('shows a globe for anything else', () => {

@@ -12,11 +12,16 @@
 	import { submitsAnswer } from '../conjugation/ime';
 	import { practiceHref } from '../route';
 	import PromptSourceLine from './PromptSourceLine.svelte';
+	import StressedText from '#lib/components/StressedText.svelte';
+	import { useSentenceStress } from '#lib/languages/useSentenceStress.svelte.ts';
 	import type { TranslationItemData } from './translationDrill';
 
 	let { item, answered, onAnswer, onNext }: DrillQuestionProps = $props();
 	const session = useSession();
 	const lang = $derived(studyLang(session.workspaces.current?.language));
+	// Russian (#728): the translations show their stress, drawn from the dictionaries.
+	const language = $derived(session.workspaces.current?.language ?? '');
+	const stress = useSentenceStress();
 	const data = $derived(item.data as TranslationItemData | undefined);
 	const ex = $derived(data?.exercise);
 
@@ -86,10 +91,12 @@
 		<h3>{t('practice.translation.translations')}</h3>
 		<ul>
 			{#each ex?.translations ?? [] as tr, i (i)}
-				<li {lang}>{tr}</li>
+				<li {lang}><StressedText text={tr} marks={stress.marks(language, tr)} /></li>
 			{/each}
 			{#if ex?.prompt.original && !(ex?.translations ?? []).includes(ex.prompt.original)}
-				<li {lang}>{ex.prompt.original}</li>
+				<li {lang}>
+					<StressedText text={ex.prompt.original} marks={stress.marks(language, ex.prompt.original)} />
+				</li>
 			{/if}
 		</ul>
 	</section>

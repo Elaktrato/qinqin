@@ -7,13 +7,15 @@
 	import PitchAccentLine from '#lib/aids/PitchAccentLine.svelte';
 	import type { ReadingPitch } from '#lib/pitch/answer.ts';
 	import ToneText from '#lib/aids/ToneText.svelte';
+	import GenderWord from '#lib/aids/GenderWord.svelte';
+	import { useVisualAids } from '#lib/aids/useAids.ts';
 	import type { DiagramPart } from '#lib/aids/diagrams.ts';
 	import WordMap from '#lib/aids/WordMap.svelte';
 	import type { MapBranch } from '#lib/aids/wordMap.ts';
 	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '#lib/aids/visualAids.ts';
 	import Section from '#lib/ui/Section.svelte';
 
-	// Settings > Study > Visual aids (#212, #276, #281): one switch per aid, with a preview. Stored in the workspace's
+	// Settings > Study > Visual aids (#212, #276, #281, #429): one switch per aid, with a preview. Stored in the workspace's
 	// settings (synced and part of a backup); the rules are in lib/aids/visualAids.ts.
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
@@ -28,7 +30,9 @@
 		anatomy: t('settings.aids.anatomy'),
 		grammarDiagrams: t('settings.aids.grammarDiagrams'),
 		wordMaps: t('settings.aids.wordMaps'),
-		pitchAccent: t('settings.aids.pitchAccent')
+		pitchAccent: t('settings.aids.pitchAccent'),
+		genderColors: t('settings.aids.genderColors'),
+		caseColors: t('settings.aids.caseColors')
 	};
 	const NOTES: Record<AidKey, string> = {
 		pictures: t('settings.aids.picturesNote'),
@@ -37,8 +41,19 @@
 		anatomy: t('settings.aids.anatomyNote'),
 		grammarDiagrams: t('settings.aids.grammarDiagramsNote'),
 		wordMaps: t('settings.aids.wordMapsNote'),
-		pitchAccent: t('settings.aids.pitchAccentNote')
+		pitchAccent: t('settings.aids.pitchAccentNote'),
+		genderColors: t('settings.aids.genderColorsNote'),
+		caseColors: t('settings.aids.caseColorsNote')
 	};
+
+	// The case-colour preview: der Mann in its four cases, drawn whatever the switch says.
+	const view = useVisualAids();
+	const PREVIEW_CASES = [
+		{ name: () => t('entry.inflection.case.nominative'), form: 'der Mann', key: 'nominative' },
+		{ name: () => t('entry.inflection.case.genitive'), form: 'des Mannes', key: 'genitive' },
+		{ name: () => t('entry.inflection.case.dative'), form: 'dem Mann', key: 'dative' },
+		{ name: () => t('entry.inflection.case.accusative'), form: 'den Mann', key: 'accusative' }
+	] as const;
 
 	// The diagram preview: a first-level sentence (zh-grammar, hsk1-modal-verbs-3).
 	const PREVIEW_DIAGRAM: DiagramPart[] = [
@@ -166,6 +181,23 @@
 					>
 						<PitchAccentLine readings={PREVIEW_PITCH} credit={false} />
 					</div>
+				{:else if key === 'genderColors'}
+					<p
+						class="preview"
+						role="group"
+						data-testid="gender-preview"
+						aria-label={t('settings.aids.preview')}
+						lang={studyLang('de')}
+					>
+						<GenderWord text="der Tisch" gender="der" force />,
+						<GenderWord text="die Lampe" gender="die" force />,
+						<GenderWord text="das Buch" gender="das" force />
+					</p>
+				{:else if key === 'caseColors'}
+					<p class="preview" role="group" data-testid="case-preview" aria-label={t('settings.aids.preview')}>
+						{#each PREVIEW_CASES as c, i (c.key)}{#if i > 0}{' · '}{/if}{c.name()}
+							<span lang={studyLang('de')} style:color={view.caseColors?.[c.key]}>{c.form}</span>{/each}
+					</p>
 				{:else if key === 'wordMaps'}
 					<div
 						class="preview"

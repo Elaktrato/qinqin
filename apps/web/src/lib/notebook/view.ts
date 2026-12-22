@@ -9,6 +9,7 @@ import { courseHref } from '#lib/features/courses/route.ts';
 import { lessonLabel, titleText } from '#lib/features/courses/roadmap.ts';
 import { grammarHref } from '#lib/features/grammar/route.ts';
 import { practiceHref } from '#lib/features/practice/route.ts';
+import { AI_DRILLS } from '#lib/features/practice/drillSwitches.ts';
 import type { DrillDef, DrillItem, RoundEntry } from '#lib/features/practice/types.ts';
 import { ROUND_SIZE } from '#lib/studycore/drills.ts';
 import { splitPoint } from '#lib/studycore/grammarRuns.ts';
@@ -268,6 +269,15 @@ export function practiseRound(
 /** The drills whose items the notebook names (their candidates are loaded for the labels and the round). */
 export function drillsNamed(items: readonly NotebookItem[]): string[] {
 	return [...new Set(items.flatMap((item) => (item.ref.source === 'drill' ? [item.ref.drill] : [])))];
+}
+
+/**
+ * withoutAiDrills: the items, less the AI drills' (the translation exercise) while the learner's AI switch is off:
+ * their round needs the AI, so the notebook neither lists nor counts them then. They come back with the switch.
+ */
+export function withoutAiDrills(items: readonly NotebookItem[], ai: boolean): NotebookItem[] {
+	if (ai) return [...items];
+	return items.filter((item) => !(item.ref.source === 'drill' && AI_DRILLS.includes(item.ref.drill)));
 }
 
 /** The card ids of the notebook's cards. */

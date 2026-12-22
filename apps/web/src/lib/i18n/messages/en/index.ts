@@ -30,6 +30,7 @@ import nav from './nav.json';
 import notes from './notes.json';
 import packs from './packs.json';
 import practice from './practice.json';
+import problems from './problems.json';
 import profile from './profile.json';
 import pwa from './pwa.json';
 import reader from './reader.json';
@@ -74,6 +75,7 @@ export default {
 	...notes,
 	...packs,
 	...practice,
+	...problems,
 	...profile,
 	...pwa,
 	...reader,

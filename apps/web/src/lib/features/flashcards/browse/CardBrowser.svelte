@@ -497,6 +497,8 @@
 					onreset={() => void run({ type: 'reset' }, [openRow.card.id])}
 					ontag={(tag) => void run({ type: 'tag', tag }, [openRow.card.id])}
 					onuntag={(tag) => void run({ type: 'untag', tag }, [openRow.card.id])}
+					workspaceId={data.workspaceId}
+					onrescue={(change) => void run(change, [openRow.card.id])}
 				/>
 			</Sheet>
 		{/if}

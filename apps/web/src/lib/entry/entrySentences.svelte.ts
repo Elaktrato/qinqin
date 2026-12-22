@@ -40,11 +40,11 @@ export class EntrySentences {
 		void getEntry(id).catch(() => {});
 	}
 
-	/** A kept AI example joins the entry's sentences. */
+	/** A kept AI example joins the entry's sentences, first: the newest of the learner's own (server order). */
 	add = (sentence: Sentence): void => {
 		const entry = this.#host.entry;
 		if (entry && sentence.entryId === entry.id) {
-			this.#host.entry = { ...entry, sentences: [...entry.sentences, sentence] };
+			this.#host.entry = { ...entry, sentences: [sentence, ...entry.sentences] };
 			this.#refreshOfflineCopy(entry.id);
 			// Its study cards are planned from its sentences (#288): ask again.
 			this.#session.eligibility.forget(entry.id);

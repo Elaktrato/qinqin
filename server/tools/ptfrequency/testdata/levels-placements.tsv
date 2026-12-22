@@ -1,0 +1,16 @@
+# test placements for pt-levels: a word as pt-words writes it, the level (A1, A2, B1, B2, or - for none), the set
+que	A1	function words
+não	A1	function words
+casa	A1	home
+comboio	A1	transport
+autocarro	A1	transport
+fazer	A2	core verbs
+ótimo	A2	evaluation
+pato	A2	animals
+chamar	B1	everyday verbs
+doutor	-	a title in dubbed speech
+# refused: a pre-1990 spelling, a Brazilian word, a word of brazilian.tsv, a word pt-words lacks
+óptimo	A2	evaluation
+ônibus	A1	transport
+cadê	A1	question words
+livro	A1	school

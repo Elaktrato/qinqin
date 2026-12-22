@@ -58,12 +58,21 @@ export function selectionTarget(selected: string): { text: string; kind: LookupK
 	return { text, kind: HAN.test(text) ? 'character' : 'word' };
 }
 
-// Hovering these never looks anything up: whitespace, punctuation,
-// symbols, Latin letters and digits (zh/ja dictionaries have no entry
-// for them, and a "not found" popup over every Latin word is noise).
+// Hovering these never looks anything up in Chinese or Japanese: whitespace, punctuation, symbols, Latin letters and
+// digits (zh/ja dictionaries have no entry for them, and a "not found" popup over every Latin word is noise). In any
+// other language (German) letters of every script look up; still no whitespace, punctuation, symbols or digits.
 const NOT_HOVERABLE = /^[\s\p{P}\p{S}\p{Z}\p{N}\p{Script=Latin}]$/u;
+const NOT_HOVERABLE_ALPHABETIC = /^[\s\p{P}\p{S}\p{Z}\p{N}]$/u;
 
-/** hoverable reports whether hovering the code point `ch` may start a lookup. */
-export function hoverable(ch: string): boolean {
-	return Array.from(ch).length === 1 && !NOT_HOVERABLE.test(ch);
+/**
+ * hoverable reports whether hovering the code point `ch` may start a lookup in language `lang`. Without a language
+ * (`'*'`: the add-on's page, which does not know the workspace's) a letter of any script may; the frame then checks
+ * against its language.
+ */
+export function hoverable(ch: string, lang: string): boolean {
+	if (Array.from(ch).length !== 1) return false;
+	const primary = lang.split(/[-_]/)[0].toLowerCase();
+	return !(primary === 'zh' || primary === 'ja' || primary === '' ? NOT_HOVERABLE : NOT_HOVERABLE_ALPHABETIC).test(
+		ch
+	);
 }

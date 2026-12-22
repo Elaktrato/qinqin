@@ -12,10 +12,7 @@ export async function listGrammar(language?: string): Promise<PackInfo[]> {
 export async function loadLesson(pack: string, lesson: string): Promise<LessonView | null> {
 	try {
 		return await api<LessonView, 'GET /api/grammar/{pack}/{lesson}'>(
-			`/api/grammar/${encodeURIComponent(pack)}/${encodeURIComponent(lesson)}`,
-			{
-				auth: false
-			}
+			`/api/grammar/${encodeURIComponent(pack)}/${encodeURIComponent(lesson)}`
 		);
 	} catch (err) {
 		if (err instanceof ApiError && err.status === 404) return null;

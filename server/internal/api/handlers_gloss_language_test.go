@@ -74,7 +74,7 @@ func TestCharactersFollowInterfaceLanguageHeader(t *testing.T) {
 		t.Fatal(err)
 	}
 	meaning := func(language string) (string, string) {
-		resp, body := getWithLanguage(t, ts.URL, "/api/characters?language=ja", "", language)
+		resp, body := getWithLanguage(t, ts.URL, "/api/characters?language=ja", readerToken(t, ts.URL), language)
 		var got struct {
 			Chars []struct {
 				I int64  `json:"i"`
@@ -237,7 +237,7 @@ func TestSpanishOnlyLookup(t *testing.T) {
 			} `json:"senses"`
 		} `json:"results"`
 	}
-	decodeJSON(t, doJSON(t, http.MethodGet, ts.URL, lookupPath("ja", "食べた", "0"), "", nil), &got)
+	decodeJSON(t, doJSON(t, http.MethodGet, ts.URL, lookupPath("ja", "食べた", "0"), readerToken(t, ts.URL), nil), &got)
 	if len(got.Results) == 0 || got.Results[0].Term != "食べる" || len(got.Results[0].Reasons) == 0 {
 		t.Fatalf("lookup 食べた = %+v, want 食べる deinflected", got.Results)
 	}
@@ -275,7 +275,7 @@ func TestEntrySensesNameTheirGlossLanguage(t *testing.T) {
 			GlossLanguage string   `json:"glossLanguage"`
 		} `json:"senseGroups"`
 	}
-	resp, body := getWithLanguage(t, tsURL, fmt.Sprintf("/api/entries/%d", id), "", "es")
+	resp, body := getWithLanguage(t, tsURL, fmt.Sprintf("/api/entries/%d", id), readerToken(t, tsURL), "es")
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("entry: status %d: %s", resp.StatusCode, body)
 	}
@@ -304,7 +304,7 @@ func TestEntrySensesNameTheirGlossLanguage(t *testing.T) {
 func TestSearchAndStarterSetVaryOnLanguage(t *testing.T) {
 	ts, _, _ := newServerWithDir(t)
 	token := registerUser(t, ts.URL, "alice", "")
-	resp, body := getWithLanguage(t, ts.URL, "/api/search?q=hao&lang=zh", "", "es")
+	resp, body := getWithLanguage(t, ts.URL, "/api/search?q=hao&lang=zh", token, "es")
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("search: status %d: %s", resp.StatusCode, body)
 	}
@@ -380,7 +380,7 @@ func TestGlossPreferenceFallsBackToEnglishWithoutADictionary(t *testing.T) {
 	ts, sqlDB := newServer(t)
 	ids := seedCharacters(t, sqlDB)
 	etag := func(language string) (string, string) {
-		resp, body := getWithLanguage(t, ts.URL, "/api/characters?language=ja", "", language)
+		resp, body := getWithLanguage(t, ts.URL, "/api/characters?language=ja", readerToken(t, ts.URL), language)
 		var got struct {
 			Chars []struct {
 				I int64  `json:"i"`

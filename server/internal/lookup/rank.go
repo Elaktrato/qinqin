@@ -11,10 +11,18 @@ import (
 type candidate struct {
 	// matchedLen is the length of the matched source text in code points.
 	matchedLen int
+	// part: the entry is a part of the word (a contraction's part, a clitic
+	// pronoun), listed after the word's own entries of the same length;
+	// partOrder orders the parts as their probes came (de before o of do; the
+	// pronouns in the order the rules took them off).
+	part      bool
+	partOrder int
 	// yields: an exact match of an unwritten expression that is a
 	// same-length inflection of a word with at least its priority (すれば
 	// of する); set by markYields from the rule table's hints.
 	yields bool
+	// folded: matched with other capitals than written (word mode).
+	folded bool
 	// expressionSense: a sense of the entry is an expression (an
 	// expression never makes another one yield: として and とする).
 	expressionSense bool
@@ -80,7 +88,18 @@ func compareCandidates(a, b candidate) int {
 	if c := cmp.Compare(b.matchedLen, a.matchedLen); c != 0 {
 		return c
 	}
+	if c := cmpTrueFirst(b.part, a.part); c != 0 {
+		return c
+	}
+	if a.part {
+		if c := cmp.Compare(a.partOrder, b.partOrder); c != 0 {
+			return c
+		}
+	}
 	if c := cmpTrueFirst(b.yields, a.yields); c != 0 {
+		return c
+	}
+	if c := cmpTrueFirst(b.folded, a.folded); c != 0 {
 		return c
 	}
 	if c := cmpRank(a.freqRank, b.freqRank); c != 0 {
@@ -180,4 +199,17 @@ func rankingRanks(packs []int64, freqs [][]Frequency) []int {
 		}
 	}
 	return out
+}
+
+// dropLoneParts drops the part candidates (a contraction's parts, a clitic
+// pronoun) of a matched length no other candidate has: a part is shown only
+// beside the word it is part of. cs is sorted (sortCandidates).
+func dropLoneParts(cs []candidate) []candidate {
+	whole := map[int]bool{}
+	for _, c := range cs {
+		if !c.part {
+			whole[c.matchedLen] = true
+		}
+	}
+	return slices.DeleteFunc(cs, func(c candidate) bool { return c.part && !whole[c.matchedLen] })
 }

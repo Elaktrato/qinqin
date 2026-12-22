@@ -6,6 +6,7 @@
 // app was a blank page.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -44,6 +45,22 @@ describe('build-id.js build id', () => {
 	it('QINQIN_BUILD_ID still wins', () => {
 		const [a, b] = twoEvaluations({ ...process.env, QINQIN_BUILD_ID: 'release-1' });
 		expect([a, b]).toEqual(['release-1', 'release-1']);
+	});
+	it('outside a git checkout the id names QINQIN_COMMIT (the Docker build), else nogit', () => {
+		const outside = (env: NodeJS.ProcessEnv) => {
+			const script = `console.log((await import(${JSON.stringify(moduleUrl)})).buildId())`;
+			return execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+				cwd: tmpdir(),
+				env: { ...envWithout('QINQIN_BUILD_ID', 'QINQIN_COMMIT'), GIT_CEILING_DIRECTORIES: tmpdir(), ...env }
+			})
+				.toString()
+				.trim();
+		};
+		expect(outside({ QINQIN_COMMIT: '9612D0347AB1C2D3E4F5061728394A5B6C7D8E9F' })).toMatch(
+			/^9612d0347\.[0-9a-z]+$/
+		);
+		expect(outside({ QINQIN_COMMIT: '' })).toMatch(/^nogit\.[0-9a-z]+$/);
+		expect(outside({ QINQIN_COMMIT: 'not a sha' })).toMatch(/^nogit\.[0-9a-z]+$/);
 	});
 	it('two separate builds still get different ids', () => {
 		const [a] = twoEvaluations(envWithout('QINQIN_BUILD_ID'));

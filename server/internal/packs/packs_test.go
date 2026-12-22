@@ -63,6 +63,19 @@ func originsPack(t *testing.T) pack.Pack {
 // esPitch is a small pitch.tsv in the format of docs/contracts/pitch/ (#182).
 const esPitch = "橋\tはし\t2\n箸\tはし\t1\n"
 
+// esDecks is a small decks.json in the format of docs/contracts/deck-packs/ (#726).
+const esDecks = `{"version":1,"language":"es","decks":[{"id":"greetings","title":{"en":"Greetings"},"entries":[{"form":"hola"}]}]}`
+
+func decksPack(t *testing.T) pack.Pack {
+	return buildPack(t, "decks", "es-decks", "Spanish decks", "CC-BY-4.0", "decks-json", map[string]string{"decks.json": esDecks})
+}
+
+const esForms = "casas\tcasa\tnoun\tplur\nhablé\thablar\tverb\tpast,1per,sing\n"
+
+func formsPack(t *testing.T) pack.Pack {
+	return buildPack(t, "lemma-forms", "es-forms", "Word forms", "CC0-1.0", "forms-tsv", map[string]string{"forms.tsv": esForms})
+}
+
 func pitchPack(t *testing.T) pack.Pack {
 	return buildPack(t, "pitch", "es-pitch", "Pitch accents", "CC0-1.0", "pitch-tsv", map[string]string{"pitch.tsv": esPitch})
 }

@@ -5,8 +5,10 @@ import (
 	"database/sql"
 	"errors"
 
+	"qinqin/internal/deckpacks"
 	"qinqin/internal/fonts"
 	"qinqin/internal/images"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
 	"qinqin/internal/themes"
@@ -58,7 +60,7 @@ type UploadReview struct {
 // pack is refused before the admin accepts it, not after: a theme pack's
 // themes are validated and measured, a font or images pack's files checked,
 // and a lemma-rules table parsed, bounded and checked against the one live
-// pack its language may keep. A content error wraps pack.ErrInvalidPack.
+// pack its language may keep, and a form index read line by line. A content error wraps pack.ErrInvalidPack.
 func ReviewUpload(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (UploadReview, error) {
 	var rv UploadReview
 	m := p.Manifest
@@ -86,6 +88,14 @@ func ReviewUpload(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (UploadReview
 			return rv, err
 		}
 		if err := lemmapack.CheckLanguage(ctx, sqlDB, m.ID, m.Language); err != nil {
+			return rv, err
+		}
+	case pack.TypeLemmaForms:
+		if _, _, err := lemmaforms.CheckPack(p); err != nil {
+			return rv, err
+		}
+	case pack.TypeDecks:
+		if _, _, err := deckpacks.CheckPack(p); err != nil {
 			return rv, err
 		}
 	}

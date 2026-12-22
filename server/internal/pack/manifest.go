@@ -3,6 +3,7 @@ package pack
 import (
 	"errors"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -72,10 +73,18 @@ func ownFormat(format string) (Descriptor, bool) {
 // text, paragraphs separated by a blank line, links written
 // [text](https://...) and no other markup; see ValidateNotice.
 //
-// GlossLanguage is optional and for dictionary packs only: the language
-// the dictionary's meanings are written in, a code like Language and
-// normalised the same way. Absent means English (see Gloss); another type
-// may not state it.
+// GlossLanguage is optional and for dictionary, sentences and grammar
+// packs only: the language a dictionary's meanings, a sentences pack's
+// translations or a grammar pack's explanations are written in, a code
+// like Language and normalised the same way. Absent means English (see
+// Gloss); another type may not state it.
+//
+// TranslationOf is optional and for grammar packs only (#766): the id of
+// the grammar pack whose lessons this pack explains in its own
+// GlossLanguage, under the same lesson ids. A workspace shows one pack of
+// such a group, the one in its explanation language, and a lesson run is
+// recorded under the point of the pack named here, so switching keeps the
+// progress.
 //
 // Files lists every file of a speech pack with its role, size and hash
 // (docs/contracts/speech/manifest.json, validateSpeech); no other type may
@@ -87,13 +96,23 @@ type Manifest struct {
 	Type      string   `json:"type"`
 	Language  string   `json:"language"`
 	Languages []string `json:"languages,omitempty"`
-	// GlossLanguage is the language of a dictionary's meanings ("" = en).
+	// GlossLanguage is the language of a dictionary's meanings, of a
+	// sentences pack's translations or of a grammar pack's explanations
+	// ("" = en).
 	GlossLanguage string `json:"glossLanguage,omitempty"`
-	License       string `json:"license"`
-	Attribution   string `json:"attribution"`
-	Notice        string `json:"notice"`
-	Format        string `json:"format"`
-	Files         []File `json:"files,omitempty"`
+	// TranslationOf names the grammar pack this one explains in another
+	// language (grammar packs only, #766).
+	TranslationOf string `json:"translationOf,omitempty"`
+	// RudeLabels says a dictionary labels its vulgar, derogatory and slur
+	// senses itself (the Wiktionary packs): the importer tags its senses
+	// lexicon.TagLabelled, and topic words such as "penis" no longer mark
+	// them vulgar (#799, docs/contracts/senses). Dictionaries only.
+	RudeLabels  bool   `json:"rudeLabels,omitempty"`
+	License     string `json:"license"`
+	Attribution string `json:"attribution"`
+	Notice      string `json:"notice"`
+	Format      string `json:"format"`
+	Files       []File `json:"files,omitempty"`
 }
 
 // Validate reports whether m is a complete manifest: the identity,
@@ -129,6 +148,12 @@ func (m Manifest) Validate() error {
 	}
 	if err := m.validateGlossLanguage(); err != nil {
 		return err
+	}
+	if err := m.validateTranslationOf(); err != nil {
+		return err
+	}
+	if m.RudeLabels && m.Type != TypeDictionary {
+		return fmt.Errorf("manifest: rudeLabels is for %s packs only", TypeDictionary)
 	}
 	if m.Type == TypeSpeech {
 		if err := m.validateSpeech(); err != nil {
@@ -199,30 +224,70 @@ func (m Manifest) Gloss() string {
 }
 
 // validateGlossLanguage checks the optional glossLanguage: dictionary packs
-// only, a valid language code, and other than en only for a format that
-// honours it (glossFormats).
+// (the language of their meanings), sentences packs (the language of
+// their translations, #720: one language pair per pack) and grammar packs
+// (the language of their explanations, #766) only, a valid language code,
+// and for a dictionary other than en only in a format that honours it
+// (glossFormats).
 func (m Manifest) validateGlossLanguage() error {
 	if strings.TrimSpace(m.GlossLanguage) == "" {
 		return nil
 	}
-	if m.Type != TypeDictionary {
-		return fmt.Errorf("manifest: glossLanguage is for %s packs only; a %s pack states none", TypeDictionary, m.Type)
+	if m.Type != TypeDictionary && m.Type != TypeSentences && m.Type != TypeGrammar {
+		return fmt.Errorf("manifest: glossLanguage is for %s, %s and %s packs only; a %s pack states none", TypeDictionary, TypeSentences, TypeGrammar, m.Type)
 	}
 	if !validLanguage(m.GlossLanguage) {
 		return fmt.Errorf("manifest: glossLanguage %q must be a code like es or pt-br", m.GlossLanguage)
 	}
-	if m.Gloss() != DefaultGlossLanguage && !slices.Contains(glossFormats, m.Format) {
+	if m.Type == TypeDictionary && m.Gloss() != DefaultGlossLanguage && !slices.Contains(glossFormats, m.Format) {
 		return fmt.Errorf("manifest: glossLanguage %q is for the %s formats only; a %s dictionary's meanings are English (a Yomitan file names its own, index.json targetLanguage)",
 			m.GlossLanguage, orList(glossFormats), m.Format)
 	}
 	return nil
 }
 
+// ChoiceGloss is the meaning language a seed choice reads
+// (seedchoice.Choice.Wants): GlossLanguage, except for a grammar pack,
+// whose explanation language does not narrow which packs a server seeds
+// (#766: a Russian server gets ru-grammar-de, as before the manifest named
+// its language).
+func (m Manifest) ChoiceGloss() string {
+	if m.Type == TypeGrammar {
+		return ""
+	}
+	return m.GlossLanguage
+}
+
+// translationOfPattern is the shape of a pack id translationOf may name.
+var translationOfPattern = regexp.MustCompile(`^[A-Za-z0-9._-]{1,128}$`)
+
+// validateTranslationOf checks the optional translationOf: grammar packs
+// only, a pack id, not the pack's own, and only with a glossLanguage (a
+// translation is in some other language than its source; the source may
+// be uninstalled, so its language is not compared here).
+func (m Manifest) validateTranslationOf() error {
+	t := m.TranslationOf
+	switch {
+	case t == "":
+		return nil
+	case m.Type != TypeGrammar:
+		return fmt.Errorf("manifest: translationOf is for %s packs only; a %s pack states none", TypeGrammar, m.Type)
+	case !translationOfPattern.MatchString(t):
+		return fmt.Errorf("manifest: translationOf %q is not a pack id", t)
+	case t == m.ID:
+		return errors.New("manifest: translationOf names the pack itself")
+	case strings.TrimSpace(m.GlossLanguage) == "":
+		return errors.New("manifest: a pack with translationOf states its glossLanguage")
+	}
+	return nil
+}
+
 // glossFormats are the dictionary formats that honour glossLanguage: the
-// importer keeps (jmdict) or stores (cedict, json) the language of the
-// meanings. KANJIDIC2 and Unihan carry English meanings; a Yomitan file
-// names its own language.
-var glossFormats = []string{FormatJMdict, FormatCedict, FormatJSON}
+// importer keeps (jmdict) or stores (cedict, json, glosses-json) the
+// language of the meanings: a glosses-json pack of one language pair adds
+// meanings in its language to another pack's words (#710). KANJIDIC2 and
+// Unihan carry English meanings; a Yomitan file names its own language.
+var glossFormats = []string{FormatJMdict, FormatCedict, FormatJSON, FormatGlossesJSON}
 
 // validLanguage reports whether code is already in the normalized
 // language code form (lowercase, "-" separators, e.g. es or pt-br).

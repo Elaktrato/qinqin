@@ -1,0 +1,1222 @@
+# Corrections to the Russian meaning packs (#778; REVIEW.md, "Meanings of the Top 2000"). The packs' text is never
+# edited by hand: the build applies these lines. Tab-separated: the pack (openrussian-en, openrussian-de,
+# enwiktionary-ru-en, dewiktionary-ru-de), the ru-words key, the action (remove, replace, add, first, label), the gloss
+# as the pack writes it (- for add), the new text (- for remove and first; glosses of an added sense separated by
+# " ; "; the register label for label), the reason. A vulgar, slang or derogatory meaning is never removed: label puts
+# the label in front of it and, unless it is slang or colloquial (a normal meaning), moves it after the neutral senses;
+# a vulgar or derogatory one is never first (owner, 2026-12-21). Only a wrong translation (a false friend, another
+# word's gloss) is removed or replaced. first puts the gloss first in its sense and that sense first (#799). Lines
+# apply in file order, so an add line followed by a first line for its gloss makes the added sense the first.
+# The three fixes the R5a review found first (#778), then the review of the Top 2000 meanings, in deck order.
+openrussian-de	име́ть|verb	label	bumsen	salopp	a vulgar meaning of the word; bumsen is salopp (Duden): own sense, after haben, besitzen (owner, 2026-12-21)
+openrussian-de	име́ть|verb	label	vögeln	derb	a vulgar meaning of the word; vögeln is derb (Duden): own sense, after bumsen (owner, 2026-12-21)
+openrussian-de	име́ть|verb	label	ficken	vulgär	a vulgar meaning of the word; ficken is vulgär (Duden): own sense, last (owner, 2026-12-21)
+openrussian-de	краси́вый|adjective	remove	halskette	-	a necklace: not a meaning of the word
+openrussian-en	говори́ть|verb	replace	talk gapirish	talk	gapirish is Uzbek
+openrussian-de	вы|other	replace	Sie (höfliches Du)	Sie (höfliche Anrede)	Sie is the polite form, not a "polite Du"
+openrussian-en	у|other	replace	(possession)	(possession): у меня есть = I have	empty gloss, core possession use unclear
+openrussian-de	у|other	add	-	у меня есть = ich habe (Besitz)	core possession meaning missing
+openrussian-en	знать|verb	remove	aristocracy	-	belongs to the noun знать (blocking)
+openrussian-en	знать|verb	remove	nobility	-	belongs to the noun знать (blocking)
+openrussian-en	знать|verb	remove	the elite	-	belongs to the noun знать (blocking)
+openrussian-en	знать|verb	remove	evidently	-	archaic parenthetical use, not the verb
+openrussian-en	знать|verb	remove	it seems	-	archaic parenthetical use, not the verb
+openrussian-de	тот|adjective	remove	dieser	-	dieser = этот; blurs этот/тот contrast
+openrussian-de	тот|adjective	remove	dieses	-	dieses = этот; blurs этот/тот contrast
+openrussian-de	тот|adjective	remove	diese	-	diese = этот; blurs этот/тот contrast
+openrussian-en	его́|other	replace	genetive of "he"	genitive of "he"	typo
+openrussian-en	его́|other	replace	genetive of "it"	genitive of "it"	typo
+openrussian-en	его́|other	add	-	his ; its	core possessive meaning missing
+openrussian-de	его́|other	add	-	sein ; seine	core possessive meaning missing
+openrussian-en	она́|other	remove	he	-	она is not "he" for learners (blocking)
+openrussian-en	тебя́|other	replace	genetive of "you"	genitive of "you"	typo
+openrussian-de	тебя́|other	replace	dir (gen.).	Genitiv von "ты"	dir is dative (тебе); genitive must stay (blocking)
+openrussian-en	сказа́ть|verb	remove	speak	-	speak/talk = говорить, not сказать
+openrussian-en	сказа́ть|verb	remove	talk	-	speak/talk = говорить, not сказать
+openrussian-de	за|other	remove	um hinter + Gen.	-	garbled gloss
+openrussian-de	ду́мать|verb	remove	erinnern	-	wrong meaning; that is помнить (blocking)
+openrussian-de	свой|adjective	replace	seine	mein/dein/sein/ihr/unser/euer (je nach Subjekt)	reflexive possessive for all persons, not only seine
+openrussian-en	её|other	replace	genetive of "she"	genitive of "she"	typo
+openrussian-en	её|other	add	-	her (possessive) ; hers	core possessive meaning missing
+openrussian-de	её|other	add	-	ihr ; ihre	core possessive meaning missing
+openrussian-en	по|other	replace	after a age	after (по приезде = after arriving)	garbled gloss
+openrussian-en	всё|other	add	-	everything ; that's all	core meaning "everything" missing
+openrussian-de	челове́к|noun	replace	Diensbote	Dienstbote	typo
+openrussian-en	нас|other	replace	genetive of "we"	genitive of "we"	typo
+openrussian-en	бу́дет|other	add	-	(he/she/it) will be ; will	no English meaning at all (blocking)
+openrussian-de	и́ли|other	remove	denn	-	misleading; или = oder
+openrussian-de	идти́|verb	remove	fuhren	-	garbage (past of fahren)
+openrussian-en	ничего́|noun	first	nothing	-	core meaning should lead
+openrussian-de	пойти́|verb	replace	└ seinen / ihren┘ Lauf nehmen	seinen Lauf nehmen	garbage characters
+openrussian-de	до|other	replace	ungerfähr	ungefähr	typo
+openrussian-en	потому́|other	replace	because	because (in потому что)	потому alone is not "because"
+openrussian-en	потому́|other	add	-	therefore ; that's why	meaning of потому alone missing
+openrussian-de	потому́|other	add	-	weil (in потому что)	frequent потому что use missing
+openrussian-de	бо́льше|other	remove	besser	-	wrong; besser = лучше (blocking)
+openrussian-de	на́до|other	remove	über	-	belongs to preposition над(о)
+openrussian-en	смочь|verb	replace	power	manage (to)	noun gloss, wrong meaning (blocking)
+openrussian-en	смочь|verb	remove	might	-	misleading modal, not смочь
+openrussian-en	стать|verb	first	become	-	core meaning should lead
+openrussian-en	поря́док|noun	replace	In order	order	phrase в порядке, not the noun
+openrussian-de	собира́ться|verb	replace	vor haben	vorhaben	spelling
+openrussian-en	собира́ться|verb	add	-	gather ; get ready	core meanings missing
+openrussian-en	узна́ть|verb	remove	know	-	know = знать; узнать = find out, recognize
+openrussian-en	ведь|other	remove	even	-	wrong meaning
+openrussian-en	себе́|other	add	-	(to/for) oneself ; (to/for) myself/yourself/himself/herself	no English meaning at all (blocking)
+openrussian-de	уйти́|verb	replace	abfahren. wegfahren	abfahren	broken split; wegfahren = уехать
+openrussian-en	до́ктор|noun	remove	doctor of Philosophy	-	academic sense leads
+openrussian-de	до́ктор|noun	remove	habilitierter Doktor	-	academic sense leads
+openrussian-en	то́чно|other	replace	exact	exactly	adverb, not adjective
+openrussian-en	то́чно|other	add	-	for sure ; definitely	frequent spoken meaning missing
+openrussian-en	куда́|other	replace	wherever	where (to)	wrong; wherever = куда угодно (blocking)
+openrussian-en	ми́лый|adjective	add	-	nice ; sweet ; dear	core meanings missing
+openrussian-de	вещь|noun	replace	Werk Sachen	Werk	missing separator, garbled
+openrussian-en	де́вушка|noun	add	-	young woman ; girlfriend	core meanings missing
+openrussian-en	вид|noun	add	-	kind ; sort	core meaning missing
+openrussian-en	вы́глядеть|verb	remove	find	-	belongs to выгля́деть, misleading
+openrussian-en	вы́глядеть|verb	remove	discover	-	belongs to выгля́деть, misleading
+openrussian-en	вы́глядеть|verb	remove	spy out	-	belongs to выгля́деть, misleading
+openrussian-en	рад|adjective	remove	am	-	split fragment of "am/is glad"
+openrussian-en	рад|adjective	remove	is	-	split fragment of "am/is glad"
+openrussian-en	позвони́ть|verb	first	call	-	phone call is the core meaning
+openrussian-de	позвони́ть|verb	first	anrufen	-	phone call is the core meaning
+openrussian-en	го́род|noun	add	-	city	core meaning missing
+openrussian-en	оно́|other	remove	he	-	misleading; оно = it
+openrussian-en	оно́|other	remove	she	-	misleading; оно = it
+openrussian-en	е́хать|verb	replace	drive	go (by transport)	ехать is not only driving a car
+openrussian-en	е́хать|verb	add	-	ride ; drive	keep drive as secondary
+openrussian-en	пе́ред|other	add	-	before (time)	time meaning missing
+openrussian-de	насчёт|other	remove	deswegen	-	deswegen = therefore, wrong
+openrussian-de	испо́льзовать|verb	first	benutzen	-	neutral meaning before ausnutzen
+openrussian-en	занима́ться|verb	add	-	study ; be busy with ; do (sports)	core meanings missing
+openrussian-en	стра́нный|adjective	remove	rum	-	dated slang, reads as the drink
+openrussian-en	чём|other	remove	than	-	belongs to чем
+openrussian-en	чём|other	remove	how	-	belongs to чем
+openrussian-de	чём|other	remove	als	-	belongs to чем
+openrussian-de	чём|other	remove	(an)statt	-	belongs to чем
+openrussian-en	вообще́|other	add	-	at all (вообще не = not at all)	core meaning missing
+openrussian-en	вообще́|other	remove	always	-	wrong meaning
+openrussian-de	звони́ть|verb	first	anrufen	-	phone call is the core meaning
+openrussian-en	путь|noun	remove	race	-	misleading
+openrussian-en	нельзя́|other	add	-	must not ; it is not allowed	core meaning missing
+openrussian-en	по́лный|adjective	replace	is full of	full	adjective, not phrase
+openrussian-en	по́лный|adjective	add	-	complete ; plump	core meanings missing
+openrussian-en	си́ла|noun	add	-	strength ; force	core meaning missing
+openrussian-de	план|noun	label	Cannabis (Marihuana etc.)	Slang	a slang meaning of the word (drug slang): labelled, in its place (owner, 2026-12-21)
+openrussian-en	господи́н|noun	replace	Monsieur	Mr.	French word; core meaning Mr.
+openrussian-en	господи́н|noun	remove	Signor	-	Italian word
+openrussian-en	господи́н|noun	remove	Herr	-	German word
+openrussian-en	равно́|other	add	-	equals (in maths)	core meaning missing
+openrussian-de	обы́чный|adjective	remove	normalerweise	-	adverb обычно, not the adjective
+openrussian-de	ходи́ть|verb	remove	etw. umgehen	-	wrong meaning (обходить)
+openrussian-de	ходи́ть|verb	remove	zur Seite gehen	-	wrong meaning (обходить)
+openrussian-en	норма́льно|other	add	-	fine ; OK	frequent spoken meaning missing
+openrussian-de	норма́льно|other	add	-	ganz gut ; okay	frequent spoken meaning missing
+openrussian-en	нога́|noun	add	-	foot	core meaning missing
+openrussian-en	попа́сть|verb	remove	got	-	inflected form, not a gloss
+openrussian-en	попа́сть|verb	remove	went	-	inflected form, not a gloss
+openrussian-en	пло́хо|other	add	-	badly ; poorly	core adverb meaning missing
+openrussian-en	лёгкий|adjective	remove	lung	-	belongs to the noun лёгкое (blocking)
+openrussian-en	встреча́ться|verb	remove	rendez-vous	-	French word
+openrussian-en	прекрати́ть|verb	replace	make en end	make an end	typo
+openrussian-en	отли́чный|adjective	replace	awesome	excellent	slang register; neutral meaning
+openrussian-de	ми́лая|noun	remove	die Gnädige	-	wrong register and meaning
+openrussian-en	круто́й|adjective	label	badass	slang	a slang meaning of the word: labelled, in its place (common slang is a normal meaning, owner, 2026-12-21)
+openrussian-en	здо́рово|other	remove	healthily	-	belongs to здоро́во
+openrussian-en	здо́рово|other	remove	soundly	-	belongs to здоро́во
+openrussian-en	здо́рово|other	remove	wholesomely	-	belongs to здоро́во
+openrussian-de	здо́рово|other	remove	gesund	-	belongs to здоро́во
+openrussian-de	здо́рово|other	remove	bei bester Gesundheit	-	belongs to здоро́во
+openrussian-de	здо́рово|other	remove	Tschau!	-	greeting is здоро́во
+openrussian-de	здо́рово|other	remove	Hallo!	-	greeting is здоро́во
+openrussian-de	здо́рово|other	remove	Servus! (ungezwungener Gruß)	-	greeting is здоро́во
+openrussian-en	чува́к|noun	add	-	dude ; guy	no English meaning at all (blocking)
+openrussian-en	вино́|noun	remove	liquor	-	wrong; вино = wine
+openrussian-en	вино́|noun	remove	spirits	-	wrong; вино = wine
+openrussian-en	согла́сный|adjective	replace	agreeable	in agreement (согласен = I agree)	false friend: agreeable = pleasant
+openrussian-en	душ|noun	remove	douche	-	a wrong translation: a false friend, душ is a shower (blocking)
+openrussian-de	разгова́ривать|verb	remove	zum Sprechen bringen	-	belongs to разговорить (blocking)
+openrussian-de	разгова́ривать|verb	remove	ins Gespräch einbeziehen	-	belongs to разговорить (blocking)
+openrussian-en	получи́ться|verb	remove	to come in	-	wrong meaning leading (blocking)
+openrussian-en	получи́ться|verb	remove	to arrive	-	wrong meaning leading (blocking)
+openrussian-en	получи́ться|verb	first	(impersonal) to work out well	-	core meaning should lead
+openrussian-de	со́бственный|adjective	replace	* (persönlich)	persönlich	stray asterisk
+openrussian-en	не́которые|noun	add	-	some ; certain	no meaning at all (blocking)
+openrussian-en	но́чью|other	add	-	at night	no meaning at all (blocking)
+openrussian-de	похо́жий|adjective	remove	aussehen	-	verb gloss for an adjective
+openrussian-de	похо́жий|adjective	remove	scheinen (als ob, wie)	-	belongs to похоже, not the adjective
+openrussian-en	представля́ть|verb	add	-	introduce ; present	frequent core sense missing
+openrussian-en	молодо́й|adjective	remove	bridegroom	-	rare noun use, misleading
+openrussian-en	ах|noun	add	-	ah ; oh	no meaning at all (blocking)
+openrussian-en	отпра́вить|verb	remove	perform	-	archaic sense, misleading
+openrussian-en	отпра́вить|verb	remove	exercise	-	archaic sense, misleading
+openrussian-en	отпусти́ть|verb	remove	temper	-	metallurgy sense, misleading
+openrussian-en	отпусти́ть|verb	remove	draw	-	metallurgy sense, misleading
+openrussian-en	поня́тно|other	remove	forcibly	-	wrong meaning (blocking)
+openrussian-de	дово́льно|other	replace	genug (ausreichend, zufrieden)	genug (ausreichend)	zufrieden is довольный
+openrussian-en	дово́льно|other	add	-	enough	frequent sense missing
+openrussian-de	принима́ть|verb	remove	teilnehmen	-	only in принимать участие
+openrussian-en	объясни́ть|verb	replace	account	account for	bare "account" misleading
+openrussian-de	зайти́|verb	remove	dahingehen	-	wrong meaning
+openrussian-de	вон|other	remove	Won (Währungseinheit in Korea)	-	belongs to вона (blocking)
+openrussian-en	чтоб|other	replace	to	so that	bare "to" misleading
+openrussian-en	чтоб|other	add	-	in order to	purpose sense with infinitive
+openrussian-en	пожа́ловать|verb	add	-	welcome (in добро пожаловать) ; come (formal)	core learner meaning missing (blocking)
+openrussian-en	держа́ться|verb	add	-	hold on (to) ; stick to	core meaning missing
+openrussian-de	ой|other	add	-	oh ; au	"ups" alone too narrow
+openrussian-de	стра́шный|adjective	remove	bange	-	describes the feeling, not the adjective
+openrussian-en	заня́ться|verb	replace	set - busy oneself	busy oneself	garbage prefix
+openrussian-de	заткну́ться|verb	first	den Mund halten	-	rare literal sense leads
+openrussian-en	магази́н|noun	replace	magazine	magazine (of a gun)	false friend, journal is журнал (blocking)
+openrussian-en	кварти́ра|noun	remove	one-room flat	-	too narrow, misleading
+openrussian-en	кварти́ра|noun	remove	bed-sitter	-	too narrow, misleading
+openrussian-en	пра́вило|noun	remove	straightener	-	belongs to прави́ло (tool) (blocking)
+openrussian-en	пра́вило|noun	remove	straight edge	-	belongs to прави́ло (tool) (blocking)
+openrussian-en	пра́вило|noun	remove	reversing rod	-	belongs to прави́ло (tool) (blocking)
+openrussian-en	пра́вило|noun	remove	guide-bar	-	belongs to прави́ло (tool) (blocking)
+openrussian-en	пра́вило|noun	remove	strickle	-	belongs to прави́ло (tool) (blocking)
+openrussian-en	пра́вило|noun	remove	traversing hand spike	-	belongs to прави́ло (tool) (blocking)
+openrussian-en	пра́вило|noun	remove	tail	-	belongs to прави́ло (hunting term) (blocking)
+openrussian-en	пра́вило|noun	remove	brush	-	belongs to прави́ло (hunting term) (blocking)
+openrussian-en	пра́вило|noun	remove	helm	-	belongs to прави́ло (steering) (blocking)
+openrussian-en	пра́вило|noun	remove	rudder	-	belongs to прави́ло (steering) (blocking)
+openrussian-de	измени́ть|verb	remove	abtrünig werden	-	typo and in wrong sense
+openrussian-de	свобо́дный|adjective	remove	kostenfrei	-	false friend via English, that is бесплатный (blocking)
+openrussian-de	свобо́дный|adjective	remove	kostenlos	-	false friend via English, that is бесплатный (blocking)
+openrussian-de	знако́мый|adjective	add	-	Bekannte(r)	frequent noun use missing
+openrussian-de	наско́лько|other	replace	umwieviel	um wie viel	typo
+openrussian-de	войти́|verb	replace	hineinpassen Vertrauen erwerben	hineinpassen	two glosses merged
+openrussian-en	подойти́|verb	add	-	suit ; fit	core sense missing
+openrussian-en	зако́нчиться|verb	replace	come to an end close	come to an end	glosses merged
+openrussian-en	у́мный|adjective	remove	inteligente	-	Spanish word (blocking)
+openrussian-de	положи́ть|verb	remove	rechnen	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	schätzen	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	veranschlagen	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	mutmaßen	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	vermuten	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	vorhaben	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	beabsichtigen	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	meinen	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	denken	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	glauben	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	der Ansicht sein	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	befinden	-	belongs to полагать (blocking)
+openrussian-de	положи́ть|verb	remove	es für richtig halten	-	belongs to полагать (blocking)
+openrussian-en	рожде́ние|noun	replace	birthday	birthday (день рождения)	alone means birth, not birthday
+openrussian-en	поступи́ть|verb	add	-	act ; behave	very frequent sense missing
+openrussian-en	гла́вное|noun	add	-	the main thing	core noun use missing
+openrussian-de	уго́дно|other	add	-	beliebig ; egal (was/wer/wie)	core use in что угодно missing
+openrussian-en	убра́ть|verb	add	-	remove ; take away ; put away	core sense missing
+openrussian-de	босс|noun	remove	Berufsverbrecher	-	wrong meaning leads (blocking)
+openrussian-en	звать|verb	add	-	my name is … (меня зовут …)	core A1 use missing
+openrussian-en	чёртов|adjective	add	-	damn ; damned	actual usage missing
+openrussian-en	по́вод|noun	replace	rein	reason	core meaning missing, rare sense leads (blocking)
+openrussian-en	по́вод|noun	replace	bridle	occasion	core meaning missing, rare sense leads (blocking)
+openrussian-en	по́вод|noun	replace	bridle-rein	cause	core meaning missing, rare sense leads (blocking)
+openrussian-en	по́вод|noun	add	-	rein ; bridle	keeps rare sense, now second
+openrussian-de	по́вод|noun	replace	Zügel	Anlass	core meaning missing, rare sense leads (blocking)
+openrussian-de	по́вод|noun	add	-	Zügel	keeps rare sense, now second
+openrussian-en	приду́мать|verb	replace	think	think up	bare "think" misleading
+openrussian-de	заходи́ть|verb	remove	dahingehen	-	wrong meaning
+openrussian-en	де́тка|noun	add	-	baby ; sweetie ; kiddo	no meaning at all (blocking)
+openrussian-en	след|noun	remove	sole	-	obscure sense, misleading
+openrussian-en	кру́то|other	add	-	steeply ; sharply	literal sense missing
+openrussian-en	попыта́ться|verb	replace	tried to	try	past tense instead of infinitive
+openrussian-en	подходи́ть|verb	add	-	approach ; come up (to)	core sense missing
+openrussian-de	предложе́ние|noun	replace	Angebot - Vorschlag	Vorschlag	glosses merged
+openrussian-en	предложе́ние|noun	add	-	proposal ; suggestion	core sense missing
+openrussian-en	шо́у|noun	add	-	show	no meaning at all (blocking)
+openrussian-de	бо́льно|other	remove	krank	-	that is больной (blocking)
+openrussian-de	бо́льно|other	add	-	es tut weh	core usage missing
+openrussian-en	бы́вший|adjective	remove	late	-	"late" means deceased
+openrussian-en	явля́ться|verb	replace	is	be	infinitive form
+openrussian-en	явля́ться|verb	add	-	appear ; turn up	core sense missing
+openrussian-en	оде́жда|noun	remove	surfacing	-	technical road term
+openrussian-en	оде́жда|noun	remove	top dressing	-	technical term, misleading
+openrussian-de	встать|verb	replace	ausgehen	aufgehen (Sonne)	wrong verb, meant aufgehen (blocking)
+openrussian-de	коп|noun	remove	Stock	-	gloss of another word (blocking)
+openrussian-de	коп|noun	remove	Grabestock	-	gloss of another word (blocking)
+openrussian-de	коп|noun	remove	Pflanzstock	-	gloss of another word (blocking)
+openrussian-de	коп|noun	add	-	Bulle (ugs.) ; Polizist	core meaning missing (blocking)
+openrussian-en	коп|noun	add	-	cop	no meaning at all (blocking)
+openrussian-en	сойти́|verb	remove	fetch	-	garbage gloss
+openrussian-en	сойти́|verb	replace	to lose	go mad (сойти с ума)	unclear fragment of сойти с ума
+openrussian-de	го́спода|other	remove	Siehe: господь	-	confused with господь (the Lord) (blocking)
+openrussian-de	го́спода|other	add	-	meine Herren ; Damen und Herren	core meaning missing (blocking)
+openrussian-de	позабо́титься|verb	remove	sich sorgen	-	means worry, not take care
+openrussian-de	забо́титься|verb	first	sich kümmern	-	core meaning should lead
+openrussian-en	пропусти́ть|verb	add	-	miss ; let through	core senses missing
+openrussian-de	легко́|other	replace	es ist leicht es ist leicht	es ist leicht	duplicated text
+openrussian-en	уда́р|noun	replace	blow /kick stroke	blow	garbled gloss
+openrussian-en	перево́дчик|noun	remove	change-lever	-	technical sense, misleading
+openrussian-en	окно́|noun	remove	window-sill	-	that is подоконник (blocking)
+openrussian-en	шу́тка|noun	remove	jet	-	typo, wrong word (blocking)
+openrussian-de	осо́бенно|other	remove	ausgefallen	-	sense of особенный
+openrussian-de	осо́бенно|other	remove	eigenartig	-	sense of особенный
+openrussian-de	осо́бенно|other	remove	eigentümlich	-	sense of особенный
+openrussian-en	звезда́|noun	remove	name of service module on the International Space Station	-	proper name, not a meaning
+openrussian-en	фо́рма|noun	replace	mound	mould	typo with wrong meaning (blocking)
+openrussian-de	заня́ть|verb	replace	leihen	sich leihen	leihen alone also means lend
+openrussian-de	нарко́тик|noun	replace	Räuschgift	Rauschgift	typo
+openrussian-en	спосо́бный|adjective	add	-	able ; gifted	core sense missing
+openrussian-en	лежа́ть|verb	replace	lay	lie (be lying down)	lay is класть; avoid "tell lies" (blocking)
+openrussian-en	предлага́ть|verb	add	-	offer ; propose	core sense missing
+openrussian-de	роль|noun	remove	Walze	-	wrong meaning, German polysemy (blocking)
+openrussian-de	пережива́ть|verb	first	sich Sorgen machen	-	most frequent sense should lead
+openrussian-en	жела́ние|noun	replace	wishes	wish	plural for singular noun
+openrussian-en	гото́вить|verb	add	-	prepare	core sense missing
+openrussian-en	блин|noun	add	-	darn! ; damn! (mild exclamation)	very frequent usage missing
+openrussian-de	блин|noun	add	-	Mist! (Ausruf)	very frequent usage missing
+openrussian-de	холо́дный|adjective	remove	leicht	-	wrong meaning (blocking)
+openrussian-en	по-мо́ему|other	replace	in my opinon	in my opinion	typo
+openrussian-en	связа́ться|verb	add	-	get in touch ; contact	core sense missing
+openrussian-en	уби́тый|adjective	replace	depressed	killed	literal core meaning should lead
+openrussian-en	уби́тый|adjective	add	-	depressed ; devastated	keeps figurative sense after replace
+openrussian-en	то́чка|noun	add	-	point ; full stop ; period	core meanings missing
+openrussian-en	намно́го|other	replace	way more	much (with comparatives)	slangy fragment, unclear usage
+openrussian-en	тяжело́|other	replace	hardly	it is hard	false friend: hardly = едва ли (blocking)
+openrussian-en	тяжело́|other	add	-	with difficulty ; heavily ; seriously (ill)	core adverb meanings missing
+openrussian-de	долг|noun	replace	Schuld	Schulden	Schuld suggests guilt
+openrussian-de	крича́ть|verb	replace	zurufen anschreien	anschreien	two glosses fused; rufen already present
+openrussian-en	во́здух|noun	remove	veil	-	rare liturgical sense, misleading
+openrussian-en	ух|other	add	-	wow ; whoa ; ooh	no English meaning (blocking)
+openrussian-en	изба́виться|verb	replace	get rid	get rid of	preposition missing
+openrussian-de	ко́лледж|noun	replace	Oberstufe	Fachschule	Oberstufe means upper secondary school (blocking)
+openrussian-de	ко́лледж|noun	replace	Lerneinrichtung	College	vague gloss
+openrussian-en	ублю́док|noun	add	-	bastard ; scumbag	usual insult sense missing
+openrussian-de	ублю́док|noun	add	-	Bastard	the usual rendering is missing; it also covers the literal sense (Mischling), so it stands first
+openrussian-de	ублю́док|noun	replace	Vollidiot	Mistkerl	wrong meaning: not "idiot"
+openrussian-de	ублю́док|noun	label	Mistkerl	derb	the insult rendering (Duden: derb abwertend): kept, labelled, after Bastard
+openrussian-de	ублю́док|noun	label	Hurensohn	vulgär	a stronger vulgar rendering (≈ сукин сын): kept, labelled, last
+openrussian-en	вероя́тно|other	replace	very likely	probably	core gloss is "probably"
+openrussian-de	позволь|other	replace	siehe позволить	erlaube (mir)	cross-reference, no meaning (blocking)
+openrussian-de	вое́нный|adjective	replace	Rustungs-	Rüstungs-	typo
+openrussian-de	вое́нный|adjective	add	-	Soldat ; Militärangehöriger	common noun use missing
+openrussian-en	получа́ться|verb	replace	get	turn out	"get" is получать, misleading core gloss (blocking)
+openrussian-en	получа́ться|verb	add	-	work out ; succeed ; come out	core meaning missing
+openrussian-en	чай|noun	remove	methinks	-	belongs to particle чай
+openrussian-en	чай|noun	remove	maybe	-	belongs to particle чай
+openrussian-de	дыша́ть|verb	remove	riechen (nur unpers.)	-	misleading
+openrussian-de	дыша́ть|verb	label	schnüffeln	Slang	a slang meaning of the word (to sniff glue): labelled, in its place (owner, 2026-12-21)
+openrussian-de	дыша́ть|verb	label	sniffen	Slang	a slang meaning of the word (to sniff glue): labelled, in its place (owner, 2026-12-21)
+openrussian-en	ка́чество|noun	remove	exchange	-	chess term, misleading
+openrussian-en	ве́село|other	replace	funny	it is fun	misleading: funny = смешно
+openrussian-de	бума́га|noun	add	-	Dokument ; Schriftstück	document sense missing
+openrussian-en	остальны́е|noun	add	-	the rest ; the others	no English meaning (blocking)
+openrussian-en	удиви́тельный|adjective	add	-	amazing ; surprising ; astonishing	core meaning missing
+openrussian-de	вы́жить|verb	replace	herausekeln	hinausekeln	typo
+openrussian-en	страх|noun	remove	risk	-	only in idiom на свой страх и риск
+openrussian-en	страх|noun	remove	responsibility	-	only in idiom, misleading
+openrussian-en	страх|noun	remove	terribly	-	adverb, wrong word class
+openrussian-en	зло|noun	remove	maliciously	-	adverb, wrong word class
+openrussian-en	роди́ться|verb	remove	thrive	-	dialectal sense, misleading
+openrussian-en	значе́ние|noun	add	-	importance ; significance	core meaning missing
+openrussian-en	большинство́|noun	add	-	majority ; most	core meaning "majority" missing
+openrussian-en	приду́рок|noun	label	Douche	vulgar	a vulgar rendering of the insult (Oxford: vulgar slang); Fool, Jerk are there, so kept, labelled, last (owner, 2026-12-21)
+openrussian-en	приду́рок|noun	label	Wanker	vulgar	a vulgar rendering of the insult (Oxford: vulgar slang); Fool, Jerk are there, so kept, labelled, last (owner, 2026-12-21)
+openrussian-en	покупа́ть|verb	remove	bathe	-	belongs to купать (blocking)
+openrussian-en	покупа́ть|verb	remove	bath	-	belongs to купать (blocking)
+openrussian-de	невероя́тно|other	first	unglaublich	-	core sense should lead
+openrussian-de	ста́вить|verb	replace	: ernennen	ernennen	stray colon
+openrussian-de	ста́вить|verb	replace	anstellen Info: Aspektpartner "ставить".	anstellen	editorial note in gloss (blocking)
+openrussian-en	ста́вить|verb	remove	to implicate	-	wrong meaning
+openrussian-en	за́муж|other	replace	marry	marry (of a woman)	used only of a woman
+openrussian-en	бой|noun	first	battle	-	rare sense leads
+openrussian-en	напа́сть|verb	remove	misfortune	-	belongs to noun на́пасть (blocking)
+openrussian-en	напа́сть|verb	remove	disaster	-	belongs to noun на́пасть (blocking)
+openrussian-en	бли́зко|other	remove	nearly	-	false friend: nearly = почти
+openrussian-en	ку́хня|noun	remove	machinations	-	rare figurative, misleading
+openrussian-en	перее́хать|verb	first	move home	-	common sense should lead
+openrussian-en	те́ма|noun	remove	foundation	-	wrong meaning
+openrussian-en	ба́нка|noun	remove	shoal	-	rare homonym
+openrussian-en	ба́нка|noun	remove	thwart	-	rare homonym
+openrussian-de	ви́димо|other	remove	scheinbar	-	false friend: scheinbar ≠ anscheinend
+openrussian-en	боле́ть|verb	add	-	support (a team) ; root for	common sense болеть за missing
+openrussian-en	хм|other	add	-	hmm ; hm	no English meaning (blocking)
+openrussian-en	пода́льше|other	replace	somewhat	a little further	fragment, meaning lost
+openrussian-en	пода́льше|other	remove	a little	-	fragment, meaning lost
+openrussian-en	грани́ца|noun	replace	abroad	border	"abroad" is за границей; core meaning missing (blocking)
+openrussian-en	грани́ца|noun	add	-	boundary ; limit ; frontier	core meanings missing
+openrussian-de	пое́сть|verb	remove	alles aufessen	-	that is съесть
+openrussian-de	вы́расти|verb	replace	wachsen steigen	steigen	missing separator, duplicate
+openrussian-de	стоп|other	replace	Stop!	Stopp!	German spelling
+openrussian-en	у́гол|noun	remove	home	-	idiom fragment, misleading
+openrussian-en	пода́ть|verb	first	to hand	-	basic sense should lead
+openrussian-en	пода́ть|verb	add	-	serve (food)	common sense missing
+openrussian-de	случа́йно|other	remove	übrigens	-	wrong meaning
+openrussian-en	помеша́ть|verb	first	prevent	-	common sense should lead
+openrussian-en	осторо́жно|other	add	-	Careful! ; Watch out!	common warning use missing
+openrussian-de	осторо́жно|other	add	-	Vorsicht! ; Pass auf!	common warning use missing
+openrussian-en	госпожа́|noun	remove	Signora	-	Italian word
+openrussian-en	госпожа́|noun	remove	Signorina	-	Italian word
+openrussian-en	госпожа́|noun	remove	Frau	-	German word
+openrussian-en	госпожа́|noun	remove	Fraulein	-	German word, misspelt
+openrussian-en	де́тский|adjective	replace	childish	children's	core meaning missing, the evaluative glosses (childish, puerile) led (blocking)
+openrussian-en	де́тский|adjective	replace	puerile	childish	keeps childish after core
+openrussian-en	испо́ртить|verb	replace	mar ruin	ruin	missing separator
+openrussian-de	рома́н|noun	replace	Affäire	Affäre	typo
+openrussian-en	о́бщество|noun	remove	life	-	wrong meaning
+openrussian-en	лете́ть|verb	first	fly	-	core sense should lead
+openrussian-en	перезвони́ть|verb	first	call back	-	rare sense leads
+openrussian-de	перезвони́ть|verb	replace	└ viele / alle ┘ anrufen	viele / alle anrufen	formatting garbage
+openrussian-de	перезвони́ть|verb	add	-	zurückrufen	core meaning missing
+openrussian-de	кры́ша|noun	remove	Kryscha	-	transliteration (blocking)
+openrussian-en	сыгра́ть|verb	remove	sparkle	-	sense of играть, wrong here
+openrussian-en	сыгра́ть|verb	remove	toy	-	sense of играть, wrong here
+openrussian-en	сыгра́ть|verb	remove	trifle	-	sense of играть, wrong here
+openrussian-de	сыгра́ть|verb	replace	vorspielen	spielen	core meaning missing
+openrussian-de	сыгра́ть|verb	add	-	vorspielen ; aufführen	keeps narrower sense
+openrussian-de	проигра́ть|verb	first	verlieren	-	core sense should lead
+openrussian-en	за́пах|noun	remove	wrap over	-	belongs to запа́х
+openrussian-en	жесто́кий|adjective	add	-	cruel	core meaning missing
+openrussian-de	отпеча́ток|noun	replace	Stempel Gepräge	Stempel	missing separator
+openrussian-de	отпеча́ток|noun	add	-	Fingerabdruck	common sense missing
+openrussian-en	меша́ть|verb	add	-	prevent ; hinder ; get in the way	core meaning missing
+openrussian-en	меша́ть|verb	add	-	stir ; mix	core meaning missing
+openrussian-en	движе́ние|noun	add	-	traffic	common meaning missing
+openrussian-en	наве́рно|other	remove	for sure	-	contradicts modern meaning "probably" (blocking)
+openrussian-en	наве́рно|other	remove	certainly	-	contradicts modern meaning "probably" (blocking)
+openrussian-en	наве́рно|other	remove	for a certainty	-	contradicts modern meaning "probably" (blocking)
+openrussian-de	перейти́|verb	replace	versezt werden	versetzt werden	typo
+openrussian-en	пресле́довать|verb	replace	persecute victimize	persecute	missing separator
+openrussian-de	управля́ть|verb	remove	verlangen	-	wrong meaning
+openrussian-de	освободи́ть|verb	first	befreien	-	core sense should lead
+openrussian-en	здра́вствуй|other	add	-	hello (to one person, informal)	no English meaning (blocking)
+openrussian-de	воспо́льзоваться|verb	remove	besitzen	-	copied from пользоваться, wrong here
+openrussian-de	воспо́льзоваться|verb	remove	haben	-	copied from пользоваться, wrong here
+openrussian-de	воспо́льзоваться|verb	remove	geniessen	-	copied from пользоваться, wrong here
+openrussian-en	воспо́льзоваться|verb	add	-	use ; make use of	core meaning missing
+openrussian-de	устра́ивать|verb	remove	anliegen	-	wrong meaning
+openrussian-en	страда́ть|verb	remove	be poor	-	misleading
+openrussian-de	страда́ть|verb	remove	verunglücken	-	that is пострадать
+openrussian-de	сре́дство|noun	replace	Medien	Geldmittel	Medien only in СМИ, misleading
+openrussian-en	случа́ться|verb	remove	couple	-	rare animal sense, misleading
+openrussian-en	случа́ться|verb	remove	pair	-	rare animal sense, misleading
+openrussian-en	ска́жем|other	add	-	let's say ; for example	no English meaning (blocking)
+openrussian-en	ю́ный|adjective	add	-	young	core meaning missing
+openrussian-en	умоля́ть|verb	remove	yalvarmak	-	Turkish word (blocking)
+openrussian-en	гей|noun	add	-	gay ; gay man	no English meaning (blocking)
+openrussian-de	гей|noun	label	Homo	abwertend	a derogatory translation of a neutral word; Schwuler is there, so kept, labelled, last (blocking)
+openrussian-en	золото́й|adjective	remove	or	-	heraldic term, reads as conjunction
+openrussian-en	па́хнуть|verb	remove	puff	-	belongs to пахну́ть
+openrussian-en	за́втрак|noun	remove	lunch	-	misleading, means breakfast
+openrussian-en	за́втрак|noun	remove	luncheon	-	misleading, means breakfast
+openrussian-en	посади́ть|verb	replace	land airplne	land (a plane)	typo
+openrussian-en	посади́ть|verb	remove	dash	-	wrong meaning
+openrussian-en	посади́ть|verb	remove	hurtle	-	wrong meaning
+openrussian-en	посади́ть|verb	add	-	seat ; sit (someone) down	core meaning missing
+openrussian-en	ко́нчено|other	add	-	it's over ; that's it	no English meaning (blocking)
+openrussian-en	со́тня|noun	remove	sotnia	-	rare transliterated term
+openrussian-en	слома́ть|verb	remove	quarry	-	belongs to ломать (quarry stone); wrong for сломать (blocking)
+openrussian-de	отвести́|verb	remove	dekorieren	-	not a sense of отвести; misleading
+openrussian-de	отвести́|verb	remove	bemalen (von Glas oder Geschirr)	-	not a sense of отвести; misleading
+openrussian-de	отвести́|verb	remove	reifeln (von Leder)	-	not a sense of отвести; not standard German
+openrussian-en	кури́ть|verb	remove	distil	-	obsolete sense, misleading
+openrussian-de	ста́нция|noun	remove	Stelle	-	misleading (reads as job/place)
+openrussian-de	ста́нция|noun	remove	Amt	-	misleading (reads as authority/office)
+openrussian-en	коле́но|noun	remove	elbow	-	pipe-bend sense; learners confuse it with локоть
+openrussian-de	шери́ф|noun	remove	Scherif	-	rare Arabic title, confusing
+openrussian-de	шери́ф|noun	remove	Scharif	-	rare Arabic title, confusing
+openrussian-de	таково́й|adjective	remove	welcher	-	means "which"; wrong and leading (blocking)
+openrussian-en	бере́чь|verb	remove	care	-	unclear gloss; replaced by the added sense
+openrussian-en	бере́чь|verb	add	-	take care of ; look after ; protect	core meaning missing
+openrussian-en	зарабо́тать|verb	add	-	start working (of a machine) ; start up	frequent sense missing in EN
+openrussian-en	бакс|noun	add	-	buck ; dollar	no English meaning (blocking)
+openrussian-en	опа́сно|other	add	-	it is dangerous	core predicative use missing
+openrussian-en	борт|noun	replace	aboard	board (as in on board)	"aboard" is на борту, not борт
+openrussian-en	борт|noun	remove	coat-breast	-	not English; lapel covers it
+openrussian-en	дра́ться|verb	remove	tear	-	belongs to драть (blocking)
+openrussian-en	малы́шка|noun	add	-	little one ; little girl ; baby (term of endearment)	no English meaning (blocking)
+openrussian-de	подходя́щий|adjective	replace	(angebracht, geeignet, gelegen, richtig, zusammnegehörig)	(angebracht, geeignet, gelegen, richtig, zusammengehörig)	typo
+openrussian-en	гото́виться|verb	remove	be ahead	-	misleading (reads as "be in the lead")
+openrussian-en	това́рищ|noun	remove	under-	-	archaic prefix fragment, confusing
+openrussian-en	потряса́юще|other	add	-	amazing! ; amazingly ; terrific	no English meaning (blocking)
+openrussian-en	полно́|other	add	-	lots of ; plenty of ; a lot	core colloquial meaning missing
+openrussian-de	полно́|other	add	-	jede Menge ; viel	core colloquial meaning missing
+openrussian-de	задава́ть|verb	add	-	(eine Frage) stellen	core use задавать вопрос missing
+openrussian-en	кле́тка|noun	remove	new	-	garbage gloss (blocking)
+openrussian-en	чужо́й|adjective	add	-	someone else's ; other people's ; strange ; alien	only gloss is a noun; core adjective meaning missing
+openrussian-de	штаны́|noun	remove	Schlüpfer	-	means underpants; wrong (blocking)
+openrussian-en	по-пре́жнему|other	add	-	still	most frequent meaning missing
+openrussian-de	дья́вол|noun	remove	Diabolus	-	Latin word, not German
+openrussian-en	интерне́т|noun	remove	interwebs	-	jokey slang on a neutral word
+openrussian-en	плечо́|noun	remove	arm	-	misleading, arm is рука
+openrussian-en	ти́ше|other	add	-	quieter ; more quietly ; calmer ; hush!	no English meaning (blocking)
+openrussian-en	владе́лец|noun	replace	proprietor holder	proprietor	two glosses run together
+openrussian-en	метр|noun	remove	master	-	belongs to мэтр
+openrussian-en	метр|noun	replace	metre measure ruler	metre rule	garbled gloss
+openrussian-de	преде́л|noun	remove	Festigkeit	-	means strength; wrong (blocking)
+openrussian-en	пу́шка|noun	replace	lies	bluff (взять на пушку)	a wrong translation: "lies" alone is not a meaning of пушка; the sense lives only in the idiom брать/взять на пушку, to bluff
+openrussian-en	пу́шка|noun	label	bluff (взять на пушку)	colloquial	the idiom is прост. (Ozhegov): labelled, in its place (owner, 2026-12-21)
+openrussian-de	симпати́чный|adjective	add	-	hübsch ; gutaussehend ; nett	false friend; core meaning missing
+openrussian-en	завести́|verb	add	-	start (an engine) ; wind up (a clock)	core meaning missing
+openrussian-en	завести́|verb	add	-	take (somewhere) ; lead (somewhere)	core meaning missing
+openrussian-de	завести́|verb	add	-	sich anschaffen ; sich zulegen	core meaning (завести собаку) missing
+openrussian-en	зо́лото|noun	remove	or	-	heraldic term, reads as conjunction (blocking)
+openrussian-en	отправля́ться|verb	remove	make	-	fragment of "make for", misleading
+openrussian-de	совпаде́ние|noun	add	-	Zufall	main meaning "coincidence" missing
+openrussian-en	сотру́дник|noun	replace	collaborator	staff member	false friend (collaborator = traitor)
+openrussian-en	дости́чь|verb	remove	mount	-	misleading gloss
+openrussian-en	отдава́ть|verb	add	-	give back ; return	core meaning missing
+openrussian-en	отдава́ть|verb	remove	realize	-	only in idiom отдавать себе отчёт
+openrussian-de	отдава́ть|verb	add	-	zurückgeben	core meaning missing
+openrussian-en	о́круг|noun	replace	okrug	district	transliteration leads
+openrussian-en	гру́бый|adjective	add	-	rough ; coarse ; crude	core meaning missing
+openrussian-de	аре́ст|noun	replace	Arrest Verhaftung	Verhaftung	two glosses run together
+openrussian-en	про́бовать|verb	replace	tried to	try	past form for an infinitive
+openrussian-en	про́бовать|verb	add	-	taste ; sample	core meaning missing
+openrussian-de	ли́дер|noun	replace	Führer	Anführer	loaded word in German
+openrussian-en	проще|other	remove	simplest	-	superlative; проще is comparative (blocking)
+openrussian-en	проще|other	remove	easiest	-	superlative; проще is comparative (blocking)
+openrussian-en	обстоя́тельство|noun	replace	adverb	adverbial (grammar)	wrong grammar term (adverb is наречие)
+openrussian-en	осо́бо|other	add	-	especially ; particularly	core meaning missing
+openrussian-de	во́зле|other	first	bei	-	preposition sense is the main one
+openrussian-en	перевести́|verb	replace	Translate	translate	capitalisation typo
+openrussian-en	перевести́|verb	add	-	transfer ; move ; take across	core meanings missing
+openrussian-en	отвали́ть|verb	replace	get out	get lost (rude)	register: rude slang
+openrussian-de	отвали́ть|verb	add	-	abhauen ; sich verziehen (salopp)	frequent slang meaning missing
+openrussian-de	ближа́йший|adjective	remove	näheste	-	not standard German
+openrussian-en	ма́йка|noun	remove	thin part along the neck T-shirt	-	garbage (blocking)
+openrussian-en	мно́жество|noun	replace	tons of	a great number of	register: word is neutral/bookish
+openrussian-de	о́рдер|noun	add	-	Haftbefehl ; Durchsuchungsbefehl	core meaning "warrant" missing
+openrussian-en	твори́ть|verb	remove	knead	-	archaic, misleading
+openrussian-en	фурго́н|noun	remove	estate car	-	that is универсал; wrong (blocking)
+openrussian-en	фурго́н|noun	remove	caravan	-	misleading (trailer home)
+openrussian-en	обвиня́ть|verb	add	-	accuse ; charge	core meaning missing
+openrussian-de	кот|noun	remove	Côte (franz.: Küste)	-	unrelated French word
+openrussian-en	па́ртия|noun	replace	batch (e.g. of drugs)	batch	inappropriate example
+openrussian-en	живо́т|noun	remove	life	-	archaic sense, confusable with жизнь
+openrussian-en	живо́т|noun	remove	animals	-	archaic, confusable with животные
+openrussian-en	лета́ть|verb	replace	flutter - multi way	fly around (multidirectional)	note garbled into gloss
+openrussian-de	ста́вка|noun	replace	Salz	Satz	typo gives "salt" (blocking)
+openrussian-de	ма́ска|noun	remove	Larve	-	modern meaning is larva
+openrussian-de	пляж|noun	remove	Schwimmbad	-	swimming pool; wrong (blocking)
+openrussian-en	напа́рник|noun	add	-	partner (at work)	main subtitle meaning missing
+openrussian-en	смени́ть|verb	replace	take place	take the place of	"take place" means happen; wrong (blocking)
+openrussian-de	псих|noun	remove	Seelenklempner	-	means shrink; wrong and leading (blocking)
+openrussian-en	чуде́сно|other	add	-	wonderful! ; wonderfully ; marvellous	no English meaning (blocking)
+openrussian-de	превосхо́дный|adjective	replace	excellent	exzellent	English spelling, not German
+openrussian-en	го́рло|noun	remove	bay	-	split artefact, misleading
+openrussian-en	найти́сь|verb	remove	be	-	belongs to находиться (be located)
+openrussian-en	найти́сь|verb	remove	walk for a long time	-	belongs to находиться (blocking)
+openrussian-en	найти́сь|verb	remove	tire oneself by walking	-	belongs to находиться (blocking)
+openrussian-en	шля́па|noun	remove	cowboy kind of hat	-	misleading, шляпа is any hat
+openrussian-en	охра́нник|noun	remove	okhrannik	-	transliteration
+openrussian-en	назна́чить|verb	replace	fix / nominate set	set (a date or time)	garbled gloss
+openrussian-de	дружо́к|noun	remove	Trauzeuge	-	belongs to дружка (blocking)
+openrussian-de	вы́пивка|noun	add	-	Alkohol ; Drinks	core meaning missing
+openrussian-de	пёс|noun	label	Köter	abwertend	a derogatory translation of a neutral word; Hund is there, so kept, labelled, last
+openrussian-en	край|noun	remove	krai	-	transliteration; "territory" stays
+openrussian-en	переспа́ть|verb	add	-	sleep with (someone)	main subtitle meaning missing
+# The final check of the corrected cards (#778).
+openrussian-de	чём|other	replace	was	was (Präpositiv von „что“: о чём = worüber)	чём is only the prepositional (final check, blocking)
+openrussian-de	чём|other	remove	das	-	чём is never a demonstrative (final check, blocking)
+openrussian-de	смочь|verb	remove	dürfen	-	ability, never permission (final check, blocking)
+openrussian-de	гей|noun	remove	hey	-	an interjection, not this noun (final check, blocking)
+openrussian-de	гей|noun	remove	hei	-	an interjection, not this noun (final check, blocking)
+openrussian-de	гей|noun	remove	hü	-	an interjection, not this noun (final check, blocking)
+openrussian-de	челове́к|noun	remove	Diener	-	archaic servant sense (final check, blocking)
+openrussian-de	челове́к|noun	remove	Dienstbote	-	archaic servant sense (final check, blocking)
+openrussian-de	челове́к|noun	remove	Lakei	-	archaic servant sense (final check, blocking)
+openrussian-de	челове́к|noun	remove	Kellner	-	archaic servant sense (final check, blocking)
+openrussian-en	по|other	replace	hit or punch somewhere	on, against (ударить по столу = hit the table)	describes an action, not the preposition (final check, blocking)
+openrussian-en	по|other	replace	by the means of	by means of	wording (final check)
+openrussian-en	тот|adjective	replace	the right	the right one (тот самый)	a bare "the right" reads as правый (final check, blocking)
+openrussian-en	стра́нный|adjective	remove	queer	-	misleading and can offend today (final check, blocking)
+openrussian-en	равно́|other	replace	is indifferent	it doesn't matter (всё равно)	garbled; the всё равно sense (final check)
+openrussian-en	равно́|other	remove	nor	-	garbled (final check)
+openrussian-en	согла́сный|adjective	remove	concordant	-	two senses in one (final check)
+openrussian-en	согла́сный|adjective	remove	harmonious	-	two senses in one (final check)
+openrussian-en	согла́сный|adjective	remove	consonantal	-	two senses in one (final check)
+openrussian-en	согла́сный|adjective	remove	consonant	-	two senses in one (final check)
+openrussian-en	согла́сный|adjective	add	-	consonant (phonetics)	the phonetics sense on its own (final check)
+openrussian-en	по́лный|adjective	remove	plump	-	"plump" is its own sense (final check)
+openrussian-en	по́лный|adjective	add	-	plump ; stout (of a person)	"plump" is its own sense (final check)
+openrussian-en	пожа́ловать|verb	first	welcome (in добро пожаловать)	-	the archaic sense led (final check)
+openrussian-de	перезвони́ть|verb	first	zurückrufen	-	the main sense was last (final check)
+openrussian-de	зайти́|verb	replace	untergehen	untergehen (Sonne)	a bare untergehen reads as sinken (final check)
+openrussian-de	испо́ртить|verb	replace	verderben / verpfuschen / versauen	verderben / verpfuschen	versauen is a coarser register than the word: split off, kept, labelled (final check)
+openrussian-de	испо́ртить|verb	add	-	versauen	versauen split off the first gloss (final check)
+openrussian-de	испо́ртить|verb	label	versauen	salopp	a coarser translation of a neutral word; verderben is there, so kept, labelled, last
+openrussian-en	заткну́ться|verb	replace	To shut up	shut up (rude)	register and capital (final check)
+openrussian-de	ми́лый|adjective	replace	süss	süß	spelling (final check)
+openrussian-de	гру́бый|adjective	replace	rauh	rau	spelling (final check)
+openrussian-de	ду́мать|verb	remove	nachdenken	-	listed twice (final check)
+openrussian-en	звони́ть|verb	replace	(phone)call	call, phone	formatting (final check)
+openrussian-en	звони́ть|verb	add	-	ring	the ring sense missing (final check)
+openrussian-en	тебя́|other	replace	genitive of "you"	you (accusative/genitive of ты: я тебя люблю)	mostly accusative at A1 (final check)
+openrussian-de	тебя́|other	replace	dich (akk.).	dich (Akk.)	formatting (final check)
+openrussian-en	его́|other	replace	genitive of "he"	accusative/genitive of "he"	mostly accusative at A1 (final check)
+openrussian-en	его́|other	replace	genitive of "it"	accusative/genitive of "it"	mostly accusative at A1 (final check)
+openrussian-de	его́|other	replace	Genitiv von "он"	Akkusativ/Genitiv von "он"	mostly accusative at A1 (final check)
+openrussian-de	его́|other	replace	Genitiv von "оно"	Akkusativ/Genitiv von "оно"	mostly accusative at A1 (final check)
+openrussian-en	её|other	replace	genitive of "she"	accusative/genitive of "she"	mostly accusative at A1 (final check)
+openrussian-de	её|other	replace	Genitiv von "она"	Akkusativ/Genitiv von "она"	mostly accusative at A1 (final check)
+openrussian-en	нас|other	replace	genitive of "we"	accusative/genitive of "we"	mostly accusative at A1 (final check)
+openrussian-de	нас|other	replace	Genitiv von "мы"	Akkusativ/Genitiv von "мы"	mostly accusative at A1 (final check)
+# The second final check (#778).
+openrussian-de	по|other	remove	-halber	-	not a meaning a learner can use (second final check, blocking)
+openrussian-de	по|other	remove	ugs.: für	-	misleading (second final check, blocking)
+openrussian-en	перезвони́ть|verb	remove	chime	-	church-bell sense, wrong for learners (second final check, blocking)
+openrussian-en	перезвони́ть|verb	remove	ring chimes	-	church-bell sense (second final check, blocking)
+openrussian-de	перезвони́ть|verb	remove	alle Glocken im Wechsel läuten (vi)	-	church-bell sense (second final check, blocking)
+openrussian-de	сойти́|verb	remove	gehen (im Sinne von "aus einem Ausgangspunkt weggehen")	-	a description, not a meaning (second final check, blocking)
+openrussian-de	сойти́|verb	add	-	verrückt werden (сойти с ума)	its own sense (second final check, blocking)
+openrussian-de	сойти́|verb	add	-	aussteigen (сойти с автобуса)	the A1–A2 sense, its own (second final check, blocking)
+openrussian-de	сойти́|verb	first	aussteigen (сойти с автобуса)	-	the A1–A2 sense first (second final check, blocking)
+openrussian-de	заткну́ться|verb	replace	den Mund halten	die Klappe halten (grob)	the word is rude (second final check, blocking)
+openrussian-de	заткну́ться|verb	remove	zugehen	-	misleading beside the main sense (second final check, blocking)
+openrussian-de	заткну́ться|verb	remove	sich verschliessen	-	misleading beside the main sense (second final check, blocking)
+openrussian-de	пожа́ловать|verb	remove	jmd. adeln	-	historical rank sense shown as current (second final check, blocking)
+openrussian-de	пожа́ловать|verb	remove	jmd. erheben	-	historical rank sense (second final check, blocking)
+openrussian-de	пожа́ловать|verb	remove	jmd. befördern	-	historical rank sense (second final check, blocking)
+openrussian-de	равно́|other	add	-	egal (всё равно)	the всё равно sense missing (second final check, blocking)
+openrussian-de	равно́|other	first	egal (всё равно)	-	the frequent sense first (second final check, blocking)
+openrussian-en	зайти́|verb	add	-	set (of the sun)	the sense DE gives (second final check, blocking)
+openrussian-en	перезвони́ть|verb	replace	ring up	call again	ring up is a first call (third final check, blocking)
+openrussian-en	сойти́|verb	remove	pass	-	misleading without "for" (third final check, blocking)
+openrussian-en	сойти́|verb	replace	be taken	pass for, be taken for (сойти за)	misleading without "for" (third final check, blocking)
+openrussian-de	пожа́ловать|verb	replace	willkommen sein	willkommen (in добро пожаловать)	the verb does not mean be welcome (third final check, blocking)
+# #799: the first meaning of every Top 2000 and A1–B1 card, in both languages, the starter-set review's points and the
+# hand notes on glosses that are themselves offensive (REVIEW.md, "First meanings"), in review order.
+openrussian-en	гуля́ть|verb	add	-	go for a walk ; stroll	gulять is walking for pleasure; bare "walk" suggests ходить (#799)
+openrussian-en	гуля́ть|verb	first	go for a walk	-	core leisure sense first (#799)
+openrussian-de	гуля́ть|verb	first	spazieren gehen	-	full natural form for the card front (#799)
+openrussian-de	гуля́ть|verb	replace	einen └ auf die Lampe gießen / hinter die Binde kippen┘	sich einen hinter die Binde kippen	stray bracket and slash garbage; the idiom needs "sich" (#799 round 2)
+openrussian-de	гуля́ть|verb	add	-	mit jemandem gehen	sense "date" missing (гулять с кем-то) (#799 round 2)
+openrussian-de	гуля́ть|verb	label	mit jemandem gehen	umgangssprachlich	Duden: umgangssprachlich (#799 round 2)
+openrussian-de	гуля́ть|verb	label	sich einen hinter die Binde kippen	umgangssprachlich	Duden: umgangssprachlich; salopp moved the drinking idiom into the sex senses (#799 round 2)
+openrussian-de	гуля́ть|verb	label	es (mit jemandem) treiben	umgangssprachlich	Duden: umgangssprachlich verhüllend; same sense as "es machen" (#799 round 3)
+openrussian-de	гуля́ть|verb	label	es (mit jemandem) machen	umgangssprachlich	sexual meaning unlabelled (#799)
+openrussian-de	гуля́ть|verb	replace	(mit jemandem) auf die Bude gehen	fremdgehen	not a German idiom; гулять (от мужа/жены) = fremdgehen (#799 round 2)
+openrussian-de	гуля́ть|verb	label	fremdgehen	umgangssprachlich	Duden: umgangssprachlich (#799 round 2)
+openrussian-de	гуля́ть|verb	label	bumsen	salopp	Duden: salopp; same label as on иметь in #778 (#799 round 2)
+openrussian-de	стул|noun	remove	Stuhlgang	-	split off: correct sense but must not share sense 1 with Stuhl (#799)
+openrussian-de	стул|noun	add	-	Stuhlgang (medizinisch)	medical sense kept as its own later sense (#799)
+openrussian-de	ноль|noun	first	Null	-	noun before the numeral "null" (#799)
+openrussian-en	врач|noun	first	doctor	-	everyday word before formal "physician" (#799)
+openrussian-de	па́спорт|noun	add	-	Pass ; Reisepass	core meaning missing (#799)
+openrussian-de	па́спорт|noun	first	Pass	-	"Personalausweis" misleads first (#799)
+openrussian-en	мя́со|noun	first	meat	-	"flesh" misleads for a food word (#799)
+openrussian-de	нога́|noun	first	Bein	-	нога is leg first; Fuß is ступня (#799)
+openrussian-en	ша́пка|noun	add	-	hat ; knitted hat ; fur hat	core meaning missing; "cap" suggests кепка (#799)
+openrussian-en	ша́пка|noun	first	hat	-	core meaning first (#799)
+openrussian-de	ру́чка|noun	first	Kugelschreiber	-	"Stift" suggests pencil (карандаш) (#799)
+openrussian-en	пра́здник|noun	first	a festive occasion	-	"holiday" read as vacation; right gloss already present (#799)
+openrussian-en	жёлтый|adjective	remove	or	-	garbage to learners: reads as the conjunction (#799)
+openrussian-de	таре́лка|noun	replace	Der Teller	Teller	article in gloss (#799)
+openrussian-de	ло́жка|noun	replace	Der Löffel	Löffel	article in gloss (#799)
+openrussian-de	ви́лка|noun	replace	Die Gabel	Gabel	article in gloss (#799)
+openrussian-de	у́тро|noun	replace	der Morgen (Tagesanfang)	Morgen	article and note in first gloss (#799)
+openrussian-de	рабо́тать|verb	remove	sein	-	bare grammatical word, not a translation (#799)
+openrussian-en	ублю́док|noun	first	mongrel	-	literal neutral sense first; "cur" doubles as insult (#799)
+openrussian-en	ублю́док|noun	label	bastard	offensive	insult unlabelled; Russian word is a strong insult (#799)
+openrussian-en	ублю́док|noun	label	scumbag	offensive	insult unlabelled (#799)
+openrussian-de	ублю́док|noun	add	-	Promenadenmischung ; Mischling (bei Tieren)	neutral literal sense needed before labelled insult (#799)
+openrussian-de	ублю́док|noun	first	Mischling (bei Tieren)	-	neutral literal sense first; Promenadenmischung is jokey and only for dogs (#799 round 2)
+openrussian-de	ублю́док|noun	label	Bastard	derb	German reads it as an insult here (#799)
+openrussian-en	негр|noun	add	-	Black person ; Black man	neutral translation; RU негр dated, traditionally neutral, not a slur (#799)
+openrussian-en	негр|noun	first	Black person	-	neutral gloss first (#799)
+openrussian-en	негр|noun	label	Negro	offensive	EN gloss dated and offensive (#799)
+openrussian-de	негр|noun	add	-	Schwarzer ; Schwarzer Mensch	neutral translation; RU негр dated, traditionally neutral (#799)
+openrussian-de	негр|noun	first	Schwarzer	-	neutral gloss first (#799)
+openrussian-de	негр|noun	label	Neger	diskriminierend	DE gloss is a slur (#799)
+openrussian-en	негритя́нка|noun	add	-	Black woman	neutral translation; RU word dated, not abusive (#799)
+openrussian-en	негритя́нка|noun	first	Black woman	-	neutral gloss first (#799)
+openrussian-en	негритя́нка|noun	label	Negro woman	offensive	EN gloss offensive (#799)
+openrussian-en	негритя́нка|noun	label	Negress	offensive	EN gloss offensive (#799)
+openrussian-en	негритя́нка|noun	label	Negro girl	offensive	EN gloss offensive (#799)
+openrussian-de	негритя́нка|noun	first	Schwarze	-	neutral gloss first; RU word dated, not abusive (#799)
+openrussian-de	негритя́нка|noun	label	Farbige	diskriminierend	Duden: oft als diskriminierend empfunden (#799 round 2)
+openrussian-de	негритя́нка|noun	label	Negerin	diskriminierend	DE gloss is a slur (#799)
+openrussian-en	негритёнок|noun	add	-	Black child	neutral translation; RU diminutive dated, not abusive (#799)
+openrussian-en	негритёнок|noun	first	Black child	-	neutral gloss first (#799)
+openrussian-en	негритёнок|noun	label	Negro child	offensive	EN gloss offensive (#799)
+openrussian-en	негритёнок|noun	label	little Negro	offensive	EN gloss offensive (#799)
+openrussian-en	негритёнок|noun	label	pickaninny	slur	EN racist slur (#799)
+openrussian-en	негритя́нский|adjective	add	-	Black	neutral translation; RU adjective dated, not abusive (#799)
+openrussian-en	негритя́нский|adjective	first	Black	-	neutral gloss first (#799)
+openrussian-en	негритя́нский|adjective	label	Negro	offensive	EN gloss offensive (#799)
+openrussian-de	негритя́нский|adjective	add	-	der Schwarzen ; afroamerikanisch	neutral translation; RU adjective dated, not abusive (#799)
+openrussian-de	негритя́нский|adjective	first	der Schwarzen	-	neutral gloss first (#799)
+openrussian-de	негритя́нский|adjective	label	Neger-	diskriminierend	DE gloss is a slur (#799)
+openrussian-en	цыга́н|noun	add	-	Roma man ; Romani	neutral translation; RU цыган is the neutral standard ethnonym (#799)
+openrussian-en	цыга́н|noun	first	Roma man	-	neutral gloss first (#799)
+openrussian-en	цыга́н|noun	label	Gipsy	offensive	EN gloss offensive to many Roma (#799)
+openrussian-de	цыга́н|noun	add	-	Rom (Angehöriger der Roma) ; Roma	neutral translation; RU цыган neutral standard (#799)
+openrussian-de	цыга́н|noun	first	Rom (Angehöriger der Roma)	-	neutral gloss first, not confusable with the city (#799)
+openrussian-de	цыга́н|noun	label	Zigeuner	diskriminierend	DE gloss is a slur (#799)
+openrussian-en	цыга́нка|noun	add	-	Roma woman ; Romani woman	neutral translation; RU цыганка neutral standard (#799)
+openrussian-en	цыга́нка|noun	first	Roma woman	-	neutral gloss first (#799)
+openrussian-en	цыга́нка|noun	label	Gipsy	offensive	EN gloss offensive to many Roma (#799)
+openrussian-de	цыга́нка|noun	add	-	Roma-Frau ; Romni	neutral translation; RU цыганка neutral standard (#799)
+openrussian-de	цыга́нка|noun	first	Roma-Frau	-	neutral gloss first (#799)
+openrussian-de	цыга́нка|noun	label	Zigeunerin	diskriminierend	DE gloss is a slur (#799)
+openrussian-en	цыга́нский|adjective	add	-	Romani ; Roma	neutral translation; RU цыганский neutral standard (#799)
+openrussian-en	цыга́нский|adjective	first	Romani	-	neutral gloss first (#799)
+openrussian-en	цыга́нский|adjective	label	Gipsy	offensive	EN gloss offensive to many Roma (#799)
+openrussian-de	цыга́нский|adjective	add	-	Roma- ; der Roma	neutral translation; RU цыганский neutral standard (#799)
+openrussian-de	цыга́нский|adjective	first	Roma-	-	neutral gloss first (#799)
+openrussian-de	цыга́нский|adjective	label	zigeunerisch	diskriminierend	DE gloss is a slur (#799)
+openrussian-de	цыга́нский|adjective	label	Zigeuner-	diskriminierend	DE gloss is a slur (#799)
+openrussian-en	кавка́зец|noun	add	-	person from the Caucasus	"Caucasian" usually read as white person; RU word neutral (#799)
+openrussian-en	кавка́зец|noun	first	person from the Caucasus	-	unambiguous gloss first (#799)
+openrussian-de	кавка́зец|noun	remove	Schwarzer	-	mistranslation: German means a Black person; RU кавказец neutral (#799)
+openrussian-de	кавка́зец|noun	remove	Neger	-	mistranslation: wrong referent; RU кавказец neutral (#799)
+openrussian-en	инвали́д|noun	first	disabled person	-	neutral gloss first; RU инвалид is the neutral official term (#799)
+openrussian-de	инвали́д|noun	add	-	Mensch mit Behinderung ; behinderter Mensch	"Invalide" dated; neutral core missing; RU word neutral (#799)
+openrussian-de	инвали́д|noun	first	Mensch mit Behinderung	-	neutral gloss first (#799)
+openrussian-en	мне|other	replace	dative of "I"	(to) me	grammar note instead of translation (#799)
+openrussian-de	мне|other	replace	Dativ von "я"	mir	grammar note instead of translation (#799)
+openrussian-en	меня́|other	replace	genitive of I	me	grammar note, also incomplete case (#799)
+openrussian-de	меня́|other	replace	Genitiv	mich	bare grammar term first (#799)
+openrussian-en	его́|other	replace	accusative/genitive of "he"	him	grammar note instead of translation (#799)
+openrussian-de	его́|other	replace	Akkusativ/Genitiv von "он"	ihn	grammar note instead of translation (#799)
+openrussian-de	все|other	first	alle	-	plural все is alle, not jeder (#799)
+openrussian-en	тебе́|other	replace	dative of "you"	(to) you	grammar note instead of translation (#799)
+openrussian-de	тебе́|other	replace	Dativ von "ты"	dir	grammar note instead of translation (#799)
+openrussian-en	её|other	replace	accusative/genitive of "she"	her	grammar note instead of translation (#799)
+openrussian-de	её|other	replace	Akkusativ/Genitiv von "она"	sie (Akk.)	grammar note instead of translation (#799)
+openrussian-de	ну́жный|adjective	first	notwendig	-	adjective led by verb brauchen (#799)
+openrussian-en	всё|other	first	everything	-	core everything buried after always (#799)
+openrussian-de	вас|other	replace	Genitiv von "вы"	euch / Sie	grammar note, incomplete case (#799)
+openrussian-en	нас|other	replace	accusative/genitive of "we"	us	grammar note instead of translation (#799)
+openrussian-de	нас|other	replace	Akkusativ/Genitiv von "мы"	uns	grammar note instead of translation (#799)
+openrussian-en	вам|other	replace	dative of "you (plural)"	(to) you (plural)	grammar note instead of translation (#799)
+openrussian-de	вам|other	replace	Dativ von "вы"	euch / Ihnen	grammar note instead of translation (#799)
+openrussian-de	их|other	replace	Genitiv und Akkusativ von "они"	sie (Akk.)	grammar note instead of translation (#799)
+openrussian-en	нам|other	replace	dative of "we"	(to) us	grammar note instead of translation (#799)
+openrussian-de	нам|other	replace	Dativ von "мы"	uns	grammar note instead of translation (#799)
+openrussian-en	ему́|other	replace	dative of "he"	(to) him	grammar note instead of translation (#799)
+openrussian-de	ему́|other	replace	Dativ von "он"	ihm	grammar note instead of translation (#799)
+openrussian-en	ей|other	replace	dative of "she"	(to) her	grammar note instead of translation (#799)
+openrussian-de	ей|other	replace	Dativ von "она"	ihr	grammar note instead of translation (#799)
+openrussian-en	им|other	replace	dative of "they"	(to) them	grammar note instead of translation (#799)
+openrussian-de	им|other	replace	Dativ von "они"	ihnen	grammar note instead of translation (#799)
+openrussian-en	рассказа́ть|verb	first	tell	-	core is tell; say is сказать (#799)
+openrussian-en	ра́зве|other	first	really	-	core particle is really? (#799)
+openrussian-en	чём|other	replace	Prepositional of 'что'	what (о чём = about what)	grammar note instead of translation (#799)
+openrussian-en	игра́|noun	first	game	-	core game behind ambiguous play (#799)
+openrussian-de	провести́|verb	first	verbringen	-	spend time is the core use (#799)
+openrussian-en	пусть|verb	replace	Let be	let	"Let be" means leave alone (#799)
+openrussian-en	сле́довать|verb	first	follow	-	core follow before modal should (#799)
+openrussian-en	свой|adjective	add	-	one's own ; own	reflexive core sense missing (#799)
+openrussian-en	свой|adjective	first	one's own	-	bring reflexive core sense first (#799)
+openrussian-de	слу́чай|noun	first	Fall	-	core Fall behind secondary Anlaß (#799)
+openrussian-de	ря́дом|other	first	in der Nähe	-	adverb sense first; "neben" is a preposition (#799)
+openrussian-en	свида́ние|noun	first	date	-	"meeting" suggests встре́ча; date is core (#799)
+openrussian-en	же́ртва|noun	first	victim	-	victim is the dominant modern sense (#799)
+openrussian-en	понра́виться|verb	first	like	-	core meaning is "to like" (#799)
+openrussian-en	снача́ла|other	first	at first	-	"firstly" is во-пе́рвых (#799)
+openrussian-de	полага́ть|verb	first	annehmen	-	"mutmaßen" bookish, not core (#799)
+openrussian-en	суд|noun	first	court	-	"law-court" dated wording (#799)
+openrussian-en	дерьмо́|noun	replace	Shit	shit	stray capital (typo) (#799)
+openrussian-en	дерьмо́|noun	add	-	excrement ; rubbish	neutral sense needed before labelled gloss (#799)
+openrussian-en	дерьмо́|noun	first	excrement	-	neutral sense first (#799)
+openrussian-en	дерьмо́|noun	label	shit	vulgar	unlabelled vulgar gloss (#799)
+openrussian-de	дерьмо́|noun	replace	die Scheiße	Scheiße	article in gloss (#799)
+openrussian-de	дерьмо́|noun	replace	der Dreck	Dreck	article in gloss (#799)
+openrussian-de	дерьмо́|noun	first	Dreck	-	non-vulgar gloss first (#799)
+openrussian-de	дерьмо́|noun	label	Scheiße	derb	Duden: derb (#799 round 2)
+openrussian-de	дерьмо́|noun	label	Arschloch	abwertend	Duden: derb, Schimpfwort (not vulgär); abwertend keeps the person insults in one sense apart from Scheiße (#799 round 3)
+openrussian-de	дерьмо́|noun	label	Armleuchter	abwertend	Duden: salopp abwertend; abwertend keeps the person insults in one sense apart from Scheiße (#799 round 3)
+openrussian-de	дерьмо́|noun	label	Dreckskerl	abwertend	Duden: derb abwertend; abwertend keeps the person insults in one sense apart from Scheiße (#799 round 3)
+openrussian-de	дерьмо́|noun	label	Scheißkerl	abwertend	Duden: derb abwertend; abwertend keeps the person insults in one sense apart from Scheiße (#799 round 3)
+openrussian-de	предста́вить|verb	first	sich vorstellen	-	"imagine" is the core sense (#799)
+openrussian-en	ка́мера|noun	first	camera	-	camera is the learner's core sense (#799)
+openrussian-de	о́бо|other	first	über	-	обо мне = über mich; "gegen" misleads (#799)
+openrussian-en	вон|other	first	over there	-	core sense is вон там (#799)
+openrussian-de	вон|other	first	dort	-	core sense is dort (#799)
+openrussian-en	держа́ться|verb	first	hold on (to)	-	"keep" vague; hold on is core (#799)
+openrussian-en	адвока́т|noun	first	lawyer	-	"advocate" near false friend (#799)
+openrussian-en	смешно́й|adjective	first	funny	-	core sense is funny (#799)
+openrussian-en	доверя́ть|verb	first	trust	-	"entrust" is дове́рить (#799)
+openrussian-en	перево́д|noun	first	translation	-	"transference" technical first (#799)
+openrussian-de	проводи́ть|verb	first	verbringen	-	проводи́ть вре́мя is the core use (#799)
+openrussian-de	за́пись|noun	first	Aufzeichnung (Notiz, Aufnahme)	-	recording/note is the core sense (#799)
+openrussian-en	за́дница|noun	add	-	backside ; bottom ; behind	neutral sense needed before labelled gloss (#799)
+openrussian-en	за́дница|noun	first	backside	-	neutral sense first (#799)
+openrussian-en	за́дница|noun	label	ass	rude	unlabelled rude gloss (#799)
+openrussian-de	за́дница|noun	label	Arsch	derb	unlabelled coarse gloss (#799)
+openrussian-en	гла́вное|noun	first	the main thing	-	noun sense is core (#799)
+openrussian-en	уго́дно|other	first	any	-	что уго́дно = anything; "wanted" dated (#799)
+openrussian-de	уго́дно|other	first	beliebig	-	"angenehm" is the dated sense (#799)
+openrussian-en	фотогра́фия|noun	first	photo	-	"photography" is the art (#799)
+openrussian-de	тре́тий|adjective	replace	der dritte	dritte	article in gloss; bare form like the other ordinals (#799 round 2)
+openrussian-de	секре́т|noun	replace	das Geheimnis	Geheimnis	article in gloss (#799)
+openrussian-de	ли́бо|other	first	oder	-	single ли́бо = oder (#799)
+openrussian-en	род|noun	first	family	-	"generation" is поколе́ние (#799)
+openrussian-de	полови́на|noun	replace	die Hälfte	Hälfte	article in gloss (#799)
+openrussian-de	фо́рма|noun	replace	die Form	Form	article in gloss (#799)
+openrussian-de	ой|other	first	oh	-	"ups" is not the core interjection (#799)
+openrussian-en	пла́кать|verb	first	cry	-	"weep" literary; cry everyday (#799)
+openrussian-en	повезти́|verb	first	be lucky	-	мне повезло́ is the frequent use (#799)
+openrussian-de	повезти́|verb	first	Glück haben	-	мне повезло́ is the frequent use (#799)
+openrussian-de	поня́тие|noun	first	Begriff	-	"Ahnung" fits only the idiom (#799)
+openrussian-en	заня́ть|verb	first	occupy	-	"borrow" is a narrower sense (#799)
+openrussian-en	нарко́тик|noun	first	drug	-	"narcotic" technical first (#799)
+openrussian-de	молоде́ц|noun	first	Gut gemacht	-	praise "well done" is the A2 core; Prachtkerl dated (#799)
+openrussian-en	срабо́тать|verb	first	work	-	core is "it worked"; "make" rare (#799)
+openrussian-de	срабо́тать|verb	first	funktionieren	-	core buried in sense 3; ansprechen misleads (#799)
+openrussian-de	отвезти́|verb	first	bringen	-	abtransportieren bureaucratic; core is bringen (#799)
+openrussian-en	да́нные|noun	first	data	-	"report" misleads; core is data (#799)
+openrussian-de	да́нные|noun	first	Daten	-	core meaning data should lead (#799)
+openrussian-de	знак|noun	replace	Das Zeichen	Zeichen	article in German gloss (#799)
+openrussian-en	костю́м|noun	first	suit	-	false friend costume; core is suit (#799)
+openrussian-de	о́чередь|noun	first	Schlange (Warteschlange)	-	queue is the everyday core sense (#799)
+openrussian-en	договори́ться|verb	first	agree	-	perfective = reach agreement, not negotiate (#799)
+openrussian-de	созда́ть|verb	first	schaffen	-	core is create; gründen narrower (#799)
+openrussian-en	сумасше́дший|adjective	first	crazy	-	adjective card; noun gloss should not lead (#799)
+openrussian-en	связа́ться|verb	first	get in touch	-	core is contact; sense 1 vague (#799)
+openrussian-de	ух|other	add	-	wow ; boah	amazement core missing; huch is a startle cry (#799)
+openrussian-de	ух|other	first	wow	-	bring the added core sense first (#799)
+openrussian-de	изба́виться|verb	first	loswerden	-	core is get rid of; sich retten misleads (#799)
+openrussian-de	стари́к|noun	first	alter Mann	-	plain gloss clearer than article nominalisation (#799)
+openrussian-en	удиви́тельный|adjective	first	amazing	-	unbelievable is невероятный; core is amazing (#799)
+openrussian-de	удиви́тельный|adjective	first	erstaunlich	-	wunderbar is чудесный; core is astonishing (#799)
+openrussian-de	взгляд|noun	first	Blick	-	core is look; opinion secondary (#799)
+openrussian-en	большинство́|noun	first	majority	-	fragment "most of the" leads (#799)
+openrussian-de	большинство́|noun	replace	die Mehrheit	Mehrheit	article in German gloss (#799)
+openrussian-de	ку́хня|noun	replace	Die Küche	Küche	article in German gloss (#799)
+openrussian-en	отчёт|noun	first	report	-	"account" misleads; core is report (#799)
+openrussian-de	бо́льший|adjective	replace	der größere	größer	article in German gloss for an adjective (#799)
+openrussian-de	обраща́ться|verb	first	sich wenden an	-	core learner meaning is turn to/address (#799)
+openrussian-de	сыно́к|noun	replace	kleiner Sohn	Sohn (Koseform)	affectionate form, not a small son (#799)
+openrussian-en	лес|noun	first	forest	-	"wood" confusable with material/timber (#799)
+openrussian-en	разуме́ться|verb	add	-	of course (разумеется)	learners meet the word as разумеется (#799)
+openrussian-en	разуме́ться|verb	first	of course (разумеется)	-	"make sense" leads misleadingly (#799)
+openrussian-de	разуме́ться|verb	first	selbstverständlich	-	learners meet the word as разумеется (#799)
+openrussian-de	поступа́ть|verb	add	-	handeln ; sich verhalten	core act/behave missing; behandeln is поступать с (#799)
+openrussian-de	поступа́ть|verb	first	handeln	-	core is act, not treat (#799)
+openrussian-en	во́все|other	replace	At all	at all	stray capital (#799)
+openrussian-de	ле́вый|adjective	first	linke(r, s)	-	bare "link" reads as colloquial shady; bring left first (#799)
+openrussian-en	безу́мный|adjective	first	insane	-	core sense is insane/mad, not reckless (#799)
+openrussian-en	весьма́|other	replace	extremely / very	very	slash-joined gloss; core is very (#799)
+openrussian-en	семе́йный|adjective	first	family	-	family is the core sense (#799)
+openrussian-en	хозя́ин|noun	first	owner	-	owner is core; master sounds dated (#799)
+openrussian-en	сдать|verb	first	hand over	-	hand over/in is the core sense (#799)
+openrussian-en	воспо́льзоваться|verb	first	use	-	use is core; avail oneself is formal (#799)
+openrussian-de	заня́тие|noun	first	Beschäftigung	-	Ausübung misleads as first gloss (#799)
+openrussian-en	исто́чник|noun	first	source	-	source is core; spring is narrower (#799)
+openrussian-de	код|noun	first	Code	-	Kode is a dated spelling (#799)
+openrussian-en	разме́р|noun	first	size	-	size is the everyday core meaning (#799)
+openrussian-en	умоля́ть|verb	first	beg	-	supplicate is rare/formal (#799)
+openrussian-de	нача́льник|noun	first	Chef	-	article-led gloss first; Chef is core (#799)
+openrussian-de	взрыв|noun	first	Explosion	-	Explosion is core; Detonation technical (#799)
+openrussian-de	вряд|other	first	kaum	-	schwerlich is dated; вряд ли = kaum (#799)
+openrussian-de	беспла́тный|adjective	first	kostenlos	-	kostenlos is the everyday word (#799)
+openrussian-de	коли́чество|noun	first	Menge	-	Quantität is technical (#799)
+openrussian-de	ко́нчено|other	first	Das war's!	-	means it's over, not that's enough (#799)
+openrussian-en	дома́шний|adjective	first	home	-	home is core; bare house misleads (#799)
+openrussian-en	при́зрак|noun	first	ghost	-	ghost is core; spectre literary (#799)
+openrussian-en	безу́мие|noun	first	madness	-	madness is core; folly secondary (#799)
+openrussian-en	наслажда́ться|verb	first	enjoy	-	enjoy is core; revel narrower (#799)
+openrussian-de	ста́рший|adjective	replace	der ältere	älter	article in German adjective gloss (#799)
+openrussian-de	бакс|noun	first	Dollar	-	Greenback is an English word (#799)
+openrussian-en	рак|noun	first	cancer	-	capitalised zodiac sign leads (#799)
+openrussian-en	сеть|noun	first	network	-	network is core; web secondary (#799)
+openrussian-en	полно́|other	first	lots of	-	plenty/lots of is the common use (#799)
+openrussian-en	чужо́й|adjective	first	someone else's	-	adjective core; stranger is a noun (#799)
+openrussian-de	мла́дший|adjective	replace	der jüngere	jünger	article in German adjective gloss (#799)
+openrussian-de	интерне́т|noun	replace	das Internet	Internet	article in German gloss (#799)
+openrussian-en	чек|noun	first	receipt	-	modern core sense is till receipt (#799)
+openrussian-de	чек|noun	first	Kassenbon	-	modern core sense is till receipt (#799)
+openrussian-de	совпаде́ние|noun	first	Zufall	-	coincidence = Zufall is core (#799)
+openrussian-de	два́жды|other	first	zweimal	-	math notation note leads (#799)
+openrussian-en	лову́шка|noun	first	trap	-	trap is core; snare narrower (#799)
+openrussian-de	заключённый|noun	replace	der Gefangene	Gefangener	article in German gloss (#799)
+openrussian-en	осо́бо|other	first	especially	-	especially is core; really fits не особо (#799)
+openrussian-en	подру́жка|noun	add	-	female friend	core sense missing; girlfriend reads romantic (#799)
+openrussian-en	подру́жка|noun	first	female friend	-	put the core sense first (#799)
+openrussian-de	перейти́|verb	first	überqueren	-	bare gehen too vague as first gloss (#799)
+openrussian-en	сего́дняшний|adjective	first	today's	-	adjective needs today's, not today (#799)
+openrussian-de	приме́рно|other	first	ungefähr	-	ungefähr is the everyday word (#799)
+openrussian-en	слух|noun	first	hearing	-	basic sense first, as in DE (#799)
+openrussian-en	ю́ный|adjective	first	young	-	young is the core meaning (#799)
+openrussian-en	бере́чь|verb	first	take care of	-	conserve is not the core sense (#799)
+openrussian-en	ве́дьма|noun	label	vixen	derogatory	insult for a woman, unlabelled (#799)
+openrussian-en	ве́дьма|noun	label	hag	derogatory	insult for a woman, unlabelled (#799)
+openrussian-en	ве́дьма|noun	label	harridan	derogatory	insult for a woman, unlabelled (#799)
+openrussian-en	ба́нда|noun	first	gang	-	band reads as music group (#799)
+openrussian-en	труд|noun	first	labour	-	difficulty led; core is labour/work (#799)
+openrussian-en	отвали́ть|verb	add	-	roll away ; push aside ; cast off	neutral literal sense missing (#799)
+openrussian-en	отвали́ть|verb	first	roll away	-	rude sense must not lead (#799)
+openrussian-en	сты́дно|other	add	-	ashamed ; it is shameful	"it is a shame" reads as жаль (#799)
+openrussian-en	сты́дно|other	first	ashamed	-	мне стыдно = I am ashamed (#799)
+openrussian-en	по-тво́ему|other	replace	in	in your opinion	broken split, bare "in" (#799)
+openrussian-en	по-тво́ему|other	replace	according to	according to you	split fragment (#799)
+openrussian-en	по-тво́ему|other	remove	your opinion	-	duplicate split fragment (#799)
+openrussian-en	обе́дать|verb	first	to eat lunch	-	dine suggests ужинать (#799)
+openrussian-en	хоте́ться|verb	replace	like	feel like	like alone is нравиться (#799)
+openrussian-en	блю́до|noun	remove	cuisine	-	cuisine is кухня, wrong gloss (#799)
+openrussian-en	блю́до|noun	first	dish	-	core meaning dish (#799)
+openrussian-en	выходно́й|noun	add	-	day off ; rest day	weekend is выходные (#799)
+openrussian-en	выходно́й|noun	first	day off	-	core meaning day off (#799)
+openrussian-en	кла́ссно|other	add	-	great ; cool ; awesome	no English meaning at all (#799)
+openrussian-en	ито́г|noun	first	result	-	sum suggests сумма (#799)
+openrussian-en	удиви́тельно|other	first	surprisingly	-	wonderfully suggests чудесно (#799)
+openrussian-en	разбира́ться|verb	first	understand	-	manage misleads (#799)
+openrussian-en	си́ний|adjective	add	-	blue	basic colour term missing (#799)
+openrussian-en	си́ний|adjective	first	blue	-	core colour term (#799)
+openrussian-en	тра́вма|noun	first	injury	-	usually physical injury (#799)
+openrussian-en	переры́в|noun	first	break	-	core is break (#799)
+openrussian-en	руль|noun	replace	wheel	steering wheel	clearer core wording (#799)
+openrussian-en	руль|noun	first	steering wheel	-	nautical rudder leads (#799)
+openrussian-en	ма́стер|noun	first	master	-	foreman is narrow (#799)
+openrussian-en	извине́ние|noun	first	apology	-	core is apology (#799)
+openrussian-en	выступа́ть|verb	first	perform	-	step forth is archaic (#799)
+openrussian-en	поторопи́ться|verb	replace	Hurry up	hurry up	stray capital (#799)
+openrussian-en	проце́нт|noun	add	-	percent ; per cent	core percent missing (#799)
+openrussian-en	проце́нт|noun	first	percent	-	core is percent (#799)
+openrussian-en	исключе́ние|noun	first	exception	-	core is exception (#799)
+openrussian-en	предоста́вить|verb	first	give	-	let misleads (#799)
+openrussian-en	пи́цца|noun	replace	Pizza	pizza	stray capital (#799)
+openrussian-en	вы́пивка|noun	first	drinks	-	core is drinks/booze (#799)
+openrussian-en	тепло́|noun	first	warmth	-	core is warmth (#799)
+openrussian-en	ую́тный|adjective	first	cosy	-	comfortable is удобный (#799)
+openrussian-en	ку́рица|noun	first	chicken	-	everyday sense (#799)
+openrussian-en	госуда́рство|noun	replace	State	state	stray capital (#799)
+openrussian-en	край|noun	first	edge	-	border suggests граница (#799)
+openrussian-en	вари́ть|verb	replace	cook sth boiling	cook (by boiling)	garbled wording (#799)
+openrussian-en	ску́чно|other	add	-	it is boring ; bored	core predicative use missing (#799)
+openrussian-en	ску́чно|other	first	it is boring	-	boringly is rare (#799)
+openrussian-en	ча́йник|noun	first	kettle	-	today mainly kettle (#799)
+openrussian-en	кусо́чек|noun	replace	a piece	little piece	diminutive lost, stray article (#799)
+openrussian-en	похи́тить|verb	first	kidnap	-	kidnap is the common sense (#799)
+openrussian-en	вы́полнить|verb	first	carry out	-	implement is technical (#799)
+openrussian-en	гра́дус|noun	replace	degree( temperature )	degree (temperature)	stray spacing (#799)
+openrussian-de	ложи́ться|verb	remove	hinlegen	-	transitive, gloss of класть (#799)
+openrussian-de	сты́дно|other	add	-	sich schämen ; beschämend	Schande too strong for мне стыдно (#799)
+openrussian-de	сты́дно|other	first	sich schämen	-	мне стыдно = ich schäme mich (#799)
+openrussian-de	преда́ть|verb	first	verraten	-	übergeben is передать (#799)
+openrussian-de	по-тво́ему|other	add	-	deiner Meinung nach ; nach deiner Ansicht	core sense missing (#799)
+openrussian-de	по-тво́ему|other	first	deiner Meinung nach	-	core sense first (#799)
+openrussian-de	худо́й|adjective	first	dünn / mager	-	übel is not the core sense (#799)
+openrussian-de	выходно́й|noun	add	-	freier Tag	Feiertag/Ruhetag mislead (#799)
+openrussian-de	выходно́й|noun	first	freier Tag	-	core is day off (#799)
+openrussian-de	издева́ться|verb	first	verhöhnen	-	colloquial veräppeln leads (#799)
+openrussian-de	вы́вести|verb	add	-	hinausführen ; herausführen	führen alone is вести (#799)
+openrussian-de	вы́вести|verb	first	hinausführen	-	core is lead out (#799)
+openrussian-de	взя́ться|verb	first	anfassen	-	marginal herkommen leads (#799)
+openrussian-de	тра́вма|noun	first	Verletzung	-	usually physical injury (#799)
+openrussian-de	вы́зов|noun	first	Herausforderung	-	technical Abruf leads (#799)
+openrussian-de	ху́дший|adjective	replace	das Schlechteste	schlechteste	noun with article for adjective (#799)
+openrussian-de	досто́йный|adjective	first	würdig	-	core is würdig (#799)
+openrussian-de	впереди́|other	first	vorn	-	adverb, not preposition vor (#799)
+openrussian-de	зря|other	first	umsonst	-	unnütz misleads (#799)
+openrussian-de	шля́па|noun	label	Schlappschwanz	salopp	Duden: salopp abwertend; register label (#799 round 2)
+openrussian-de	исключе́ние|noun	first	Ausnahme	-	core is exception (#799)
+openrussian-de	дружо́к|noun	add	-	Freund (Koseform) ; Kumpel	Freundchen sounds threatening; "kleiner Freund" is a penis euphemism; matches сынок (#799 round 2)
+openrussian-de	дружо́к|noun	first	Freund (Koseform)	-	affectionate core sense; Kumpel is labelled and cannot lead (#799 round 2)
+openrussian-de	вы́пивка|noun	first	Alkohol	-	Saufabend narrow and coarse (#799)
+openrussian-de	роди́тель|noun	first	Elternteil	-	Eltern is родители (#799)
+openrussian-de	седьмо́й|adjective	first	siebte	-	dated siebente with article leads (#799)
+openrussian-de	улыбну́ться|verb	add	-	lächeln	anlächeln = smile at someone (#799)
+openrussian-de	улыбну́ться|verb	first	lächeln	-	core is smile (#799)
+openrussian-de	устро́йство|noun	first	Gerät	-	everyday sense device (#799)
+openrussian-de	похи́тить|verb	first	entführen	-	entführen is the common sense (#799)
+openrussian-de	организа́ция|noun	first	Organisation	-	rare Organisierung leads (#799)
+openrussian-de	четвёртый|adjective	replace	der vierte	vierte	article in gloss (#799)
+openrussian-de	пя́тый|adjective	replace	der fünfte	fünfte	article in gloss (#799)
+openrussian-de	шесто́й|adjective	replace	der sechste	sechste	article in gloss (#799)
+openrussian-de	восьмо́й|adjective	replace	der achte	achte	article in gloss (#799)
+openrussian-de	девя́тый|adjective	replace	der neunte	neunte	article in gloss (#799)
+openrussian-de	деся́тый|adjective	replace	der zehnte	zehnte	article in gloss (#799)
+openrussian-de	не́мец|noun	replace	der Deutsche	Deutscher	article in gloss (#799)
+openrussian-de	пре́жний|adjective	replace	der frühere	frühere	article in gloss (#799)
+openrussian-de	конфе́та|noun	first	Bonbon	-	article phrase leads (#799)
+# #799 round 2: the native-German review of the changed German cards (REVIEW.md, "First meanings").
+openrussian-de	гуля́ть|verb	replace	Aufstand haben (von Kranken)	wieder auf den Beinen sein (von Kranken)	"Aufstand haben" is not German (#799 round 2)
+openrussian-de	гуля́ть|verb	label	blaumachen	umgangssprachlich	Duden: umgangssprachlich (#799 round 2)
+openrussian-de	предста́вить|verb	replace	sich vorstellen	sich etwas vorstellen	bare form reads as "introduce oneself" (представиться) (#799 round 2)
+openrussian-de	предста́вить|verb	replace	jemand vorstellen	jemanden vorstellen	accusative (#799 round 2)
+openrussian-de	ублю́док|noun	label	Promenadenmischung	umgangssprachlich	Duden: umgangssprachlich scherzhaft, dogs only (#799 round 2)
+openrussian-de	чернота́|noun	remove	Schwarze	-	wrong register: neutral German word given for a hate word; the use for Black people stays on the card as labelled "Neger" (#799 round 5)
+openrussian-de	чернота́|noun	remove	Farbige	-	wrong register: dated euphemism given for a hate word; the use for Black people stays on the card as labelled "Neger" (#799 round 5)
+openrussian-de	чернота́|noun	add	-	Kanaken (für Menschen aus dem Kaukasus und Zentralasien, auch für Araber)	German hate word with the same function; note gives the main referents (#799 round 5)
+openrussian-de	чернота́|noun	label	Kanaken (für Menschen aus dem Kaukasus und Zentralasien, auch für Araber)	diskriminierend	slur (#799 round 5)
+openrussian-de	негритя́нка|noun	remove	Afrikanerin	-	wrong referent; gloss of африканка (#799 round 2)
+openrussian-de	дружо́к|noun	label	Kumpel	umgangssprachlich	Duden: umgangssprachlich (#799 round 2)
+openrussian-de	дружо́к|noun	label	Freundchen	umgangssprachlich	Duden: umgangssprachlich, often threatening (#799 round 2)
+openrussian-de	взя́ться|verb	replace	sich machen	sich an etwas machen	"sich machen" alone means "turn out well" (#799 round 2)
+openrussian-de	взя́ться|verb	first	sich an etwas machen	-	core sense: взяться за дело (#799 round 2)
+openrussian-de	созда́ть|verb	replace	schaffen	schaffen (schuf, geschaffen)	bare "schaffen" reads as "manage" (schaffte) (#799 round 2)
+openrussian-de	ну́жный|adjective	replace	nötig sein (müssen)	nötig	adjective, not verb phrase (#799 round 2)
+openrussian-de	худо́й|adjective	replace	dünn / mager	dünn	broken split on card front; replace does not split on " ; " (#799 round 3)
+openrussian-de	нача́льник|noun	replace	der Vorgesetzte	Vorgesetzter	article in gloss (#799 round 2)
+openrussian-de	заключённый|noun	replace	der Insasse	Insasse	article in gloss (#799 round 2)
+openrussian-de	заключённый|noun	replace	der Häftling	Häftling	article in gloss (#799 round 2)
+openrussian-de	заключённый|noun	first	Häftling	-	exact word; Gefangener also covers prisoners of war (#799 round 2)
+openrussian-de	ста́рший|adjective	replace	der älteste	älteste	article in gloss (#799 round 2)
+openrussian-de	мла́дший|adjective	replace	der jüngste	jüngste	article in gloss (#799 round 2)
+openrussian-de	мла́дший|adjective	replace	der untere	untere	article in gloss (#799 round 2)
+openrussian-de	пре́жний|adjective	replace	der ehemalige	ehemalige	article in gloss (#799 round 2)
+openrussian-de	ху́дший|adjective	replace	das Schlimmste	schlimmste	noun with article for adjective (#799 round 2)
+openrussian-de	секре́т|noun	replace	das Sekret	Sekret	article in gloss (#799 round 2)
+openrussian-de	седьмо́й|adjective	replace	der siebente	siebente	article in gloss (#799 round 2)
+openrussian-de	слу́чай|noun	replace	Anlaß	Anlass	pre-1996 spelling (#799 round 2)
+openrussian-de	издева́ться|verb	replace	mißhandeln	misshandeln	pre-1996 spelling (#799 round 2)
+openrussian-de	издева́ться|verb	label	veräppeln	umgangssprachlich	Duden: umgangssprachlich (#799 round 2)
+openrussian-de	шля́па|noun	label	Schlafmütze	umgangssprachlich	Duden: umgangssprachlich (#799 round 2)
+openrussian-de	вы́пивка|noun	label	Saufabend	salopp	Duden: salopp (#799 round 2)
+openrussian-de	ле́вый|adjective	label	link	umgangssprachlich	Duden: umgangssprachlich (shady) (#799 round 2)
+openrussian-de	ух|other	label	boah	umgangssprachlich	Duden: umgangssprachlich (#799 round 2)
+openrussian-de	да́нные|noun	replace	Voraussetzungen (Fähigkeiten, specs etc.)	Voraussetzungen (Fähigkeiten, Anlagen)	English word in German gloss (#799 round 2)
+openrussian-de	исключе́ние|noun	replace	Ausschließung	Ausschluss	usual word (#799 round 2)
+openrussian-de	сыно́к|noun	add	-	mein Junge (Anrede)	address to a young man missing (#799 round 2)
+openrussian-de	молоде́ц|noun	replace	Gut gemacht	Gut gemacht!	interjection; same style as "Das war's!" on кончено (#799 round 2)
+# #799 round 5: чернота́, чу́рка and the related slur words, after a native speaker's remark passed on by the owner (REVIEW.md, "First meanings").
+openrussian-de	чернота́|noun	label	Neger	diskriminierend	slur; export gloss kept, the word is also used for Black people (#799 round 5)
+openrussian-en	чернота́|noun	add	-	dark-skinned people, as a group (mainly from the Caucasus and Central Asia, also Black people and Arabs)	sense missing in export; referent as in de (#799 round 5)
+openrussian-en	чернота́|noun	label	dark-skinned people, as a group (mainly from the Caucasus and Central Asia, also Black people and Arabs)	slur	collective ethnic slur (#799 round 5)
+openrussian-de	чу́рка|noun	replace	Kaukasier	Kanake (für Menschen aus Zentralasien und dem Kaukasus)	wrong register: neutral German word given for a hate word; main target today is Central Asians (#799 round 5)
+openrussian-de	чу́рка|noun	label	Kanake (für Menschen aus Zentralasien und dem Kaukasus)	diskriminierend	ethnic slur (#799 round 5)
+openrussian-de	чу́рка|noun	label	Vollidiot	abwertend	insult (#799 round 5)
+openrussian-de	чу́рка|noun	add	-	Holzklotz ; Klotz	literal meaning missing in export (#799 round 5)
+openrussian-de	чу́рка|noun	first	Holzklotz	-	neutral literal meaning first (#799 round 5)
+openrussian-en	чу́рка|noun	replace	chock	block of wood	"chock" reads as a wheel wedge; чу́рка is a short block of wood (#799 round 5)
+openrussian-en	чу́рка|noun	add	-	person from Central Asia or the Caucasus	sense missing in export; English has no slur with this referent (#799 round 5)
+openrussian-en	чу́рка|noun	label	person from Central Asia or the Caucasus	slur	ethnic slur (#799 round 5)
+openrussian-en	чу́рка|noun	add	-	blockhead	figurative sense missing in export (#799 round 5)
+openrussian-en	чу́рка|noun	label	blockhead	derogatory	insult (#799 round 5)
+openrussian-de	хач|noun	replace	Kaukasier	rassistisches Schimpfwort für Menschen aus dem Kaukasus	wrong register: neutral German word given for a hate word with no neutral meaning; first gloss now says what the word is (#799 round 5)
+openrussian-de	хач|noun	replace	Kaukasusbewohner	Kanake (für Menschen aus dem Kaukasus, urspr. für Armenier)	wrong register: neutral German word given for a hate word; note gives the referent (#799 round 5)
+openrussian-de	хач|noun	label	Kanake (für Menschen aus dem Kaukasus, urspr. für Armenier)	diskriminierend	ethnic slur, originally for Armenians (#799 round 5)
+openrussian-en	хач|noun	add	-	racist slur for people from the Caucasus	export has no meaning; word has no neutral meaning, so the first gloss says what it is (#799 round 5)
+openrussian-en	хач|noun	add	-	person from the Caucasus (originally an Armenian)	referent of the word (#799 round 5)
+openrussian-en	хач|noun	label	person from the Caucasus (originally an Armenian)	slur	ethnic slur (#799 round 5)
+openrussian-de	чернома́зый|adjective	remove	Zigeuner-	-	wrong referent: the RU word does not name Roma; it describes anyone dark (#799 round 5)
+openrussian-de	чернома́зый|adjective	replace	Neger-	Neger (meist als Substantiv: für Schwarze, auch für andere Dunkelhäutige)	prefix form is unclear; the use is mostly as a noun; note gives the referent (#799 round 5)
+openrussian-de	чернома́зый|adjective	label	Neger (meist als Substantiv: für Schwarze, auch für andere Dunkelhäutige)	diskriminierend	racist slur (#799 round 5)
+openrussian-de	чернома́зый|adjective	replace	dunkelhäutig	schwarzhaarig und dunkelhäutig	fuller gloss after Ozhegov "черноволосый и смуглый" (#799 round 5)
+openrussian-de	чернома́зый|adjective	label	schwarzhaarig und dunkelhäutig	abwertend	contemptuous description of looks (#799 round 5)
+openrussian-de	чернома́зый|adjective	first	mit schmutzigem Gesicht	-	sense without an ethnic target first (#799 round 5)
+openrussian-en	чернома́зый|adjective	add	-	dirty-faced	sense missing in export (#799 round 5)
+openrussian-en	чернома́зый|adjective	add	-	Black person (mostly as a noun, also any dark-skinned person)	sense missing in export (#799 round 5)
+openrussian-en	чернома́зый|adjective	label	Black person (mostly as a noun, also any dark-skinned person)	slur	racist slur (#799 round 5)
+openrussian-en	чернома́зый|adjective	label	swarthy	derogatory	contemptuous description of looks (#799 round 5)
+openrussian-en	чернома́зый|adjective	first	dirty-faced	-	sense without an ethnic target first (#799 round 5)
+openrussian-de	чурба́н|noun	replace	Ekelpaket	Holzkopf	wrong referent: Ekelpaket is a disgusting person; чурба́н is a dull, unfeeling person (#799 round 5)
+openrussian-de	чурба́н|noun	label	Holzkopf	abwertend	insult (#799 round 5)
+openrussian-de	чурба́н|noun	label	Dummer	abwertend	insult (#799 round 5)
+openrussian-de	чурба́н|noun	remove	Stummel	-	wrong referent: Stummel is a stub; чурба́н is a block cut from a log (#799 round 5)
+openrussian-de	чурба́н|noun	first	Holzklotz	-	clearest neutral gloss first (#799 round 5)
+openrussian-en	чурба́н|noun	label	blockhead	derogatory	insult (#799 round 5)
+
+# The R17 deck review (#726; REVIEW.md, "ru-decks"): the meanings shown on the cards of the Russian theme decks, the false
+# friends above all (a meaning that repeats the false friend is removed or replaced).
+openrussian-en	по-неме́цки|other	add	-	in German ; German	R17 deck review (#726): empty English card back (blocking)
+openrussian-en	по-англи́йски|other	replace	In English	in English	R17 deck review (#726): stray capital
+openrussian-en	муж|noun	replace	man	man (archaic)	R17 deck review (#726): archaic cannot be labelled; stops learners calling any man муж
+openrussian-en	жена́|noun	replace	woman	woman (archaic)	R17 deck review (#726): same; a woman is женщина
+openrussian-en	двою́родный|adjective	replace	first cousin	cousin (двоюродный брат = male cousin, двоюродная сестра = female cousin)	R17 deck review (#726): adjective; shows how it is used
+openrussian-de	двою́родный|adjective	replace	Verwandte über zwei Glieder	Cousin-, Cousinen- (двоюродный брат = Cousin, двоюродная сестра = Cousine)	R17 deck review (#726): clumsy and unclear
+openrussian-de	двою́родный|adjective	remove	(Cousin, Cousine, Großonkel, Großtante)	-	R17 deck review (#726): merged into the replacement
+openrussian-en	жени́ться|verb	replace	marry	marry (of a man)	R17 deck review (#726): women do not say "я женилась"
+openrussian-de	жени́ться|verb	replace	heiraten	heiraten (vom Mann)	R17 deck review (#726): same
+openrussian-en	пельме́нь|noun	remove	meat pockets	-	R17 deck review (#726): not English
+openrussian-de	пече́нье|noun	first	Kekse	-	R17 deck review (#726): Gebäck is too broad
+openrussian-en	блин|noun	label	darn!	colloquial	R17 deck review (#726): euphemistic interjection
+openrussian-de	блин|noun	label	Mist! (Ausruf)	umgangssprachlich	R17 deck review (#726): same
+openrussian-de	есть|verb	replace	fressen	fressen (von Tieren)	R17 deck review (#726): есть is neutral; bare "fressen" suggests a crude word
+openrussian-en	обе́д|noun	remove	dinner	-	R17 deck review (#726): US learners would map dinner → обед
+openrussian-en	у́жин|noun	replace	supper	dinner; supper	R17 deck review (#726): same
+openrussian-de	идти́|verb	replace	fahren	fahren (nur vom Fahrzeug selbst: der Bus fährt)	R17 deck review (#726): bare "fahren" undoes идти/ехать
+openrussian-de	ходи́ть|verb	replace	fahren	fahren (nur vom Fahrzeug selbst: der Bus fährt regelmäßig)	R17 deck review (#726): same, parallel to идти
+openrussian-en	води́ть|verb	first	to lead someone/something (by foot)	-	R17 deck review (#726): paired with вести (lead) in the motion deck
+openrussian-de	води́ть|verb	first	führen	-	R17 deck review (#726): same
+openrussian-en	узнава́ть|verb	add	-	find out ; learn ; get to know	R17 deck review (#726): main beginner sense missing
+openrussian-de	послу́шать|verb	replace	* hören (nur im Sinne von "auch zuhören")	hören (im Sinne von zuhören)	R17 deck review (#726): same
+openrussian-de	изменя́ть|verb	replace	wechslen	wechseln	R17 deck review (#726): typo (level decks)
+openrussian-de	изменя́ть|verb	replace	abtrünig werden	abtrünnig werden	R17 deck review (#726): typo (level decks)
+openrussian-de	поменя́ть|verb	replace	auswechslen	auswechseln	R17 deck review (#726): typo (level decks)
+openrussian-en	конча́ть|verb	label	ejaculate	vulgar	R17 deck review (#726): owner ruling; shown in level decks
+openrussian-en	ко́нчить|verb	label	ejaculate	vulgar	R17 deck review (#726): same
+openrussian-de	конча́ть|verb	label	kommen (einen Orgasmus haben)	vulgär	R17 deck review (#726): same
+openrussian-de	ко́нчить|verb	label	kommen (einen Orgasmus haben)	vulgär	R17 deck review (#726): same
+openrussian-de	ко́нкурс|noun	remove	Konkurs	-	R17 deck review (#726): wrong, and it is the false friend itself (blocking)
+openrussian-de	арти́ст|noun	replace	Künstler	darstellender Künstler (Bühne, Film, Musik, Zirkus)	R17 deck review (#726): a painter is художник (blocking)
+openrussian-en	арти́ст|noun	replace	artist	performer (stage, screen, music, circus)	R17 deck review (#726): repeats the false friend (blocking)
+openrussian-de	абитурие́нт|noun	remove	Studienanfänger	-	R17 deck review (#726): wrong: not yet admitted (blocking)
+openrussian-en	абитурие́нт|noun	replace	university entrant	university applicant	R17 deck review (#726): "entrant" reads as admitted
+openrussian-de	симпати́чный|adjective	first	hübsch	-	R17 deck review (#726): main current sense is looks (blocking)
+openrussian-de	аккура́тный|adjective	replace	akkurat. genau	sauber; gepflegt	R17 deck review (#726): typo; neat/tidy sense was missing
+openrussian-en	аккура́тный|adjective	replace	exact	neat; tidy	R17 deck review (#726): repeats the false friend (blocking)
+openrussian-en	анекдо́т|noun	remove	anecdote	-	R17 deck review (#726): repeats the false friend as the first gloss (blocking)
+openrussian-de	бутербро́д|noun	replace	Schnitte	belegtes Brot; Schnitte	R17 deck review (#726): defuses Butterbrot
+openrussian-de	мармела́д|noun	remove	Marmelade	-	R17 deck review (#726): wrong; the textbook false friend (blocking)
+openrussian-de	мармела́д|noun	first	Geleefrüchte	-	R17 deck review (#726): real meaning first
+openrussian-en	мармела́д|noun	replace	fruit jelly	jelly sweets; fruit jellies (candy); gummies	R17 deck review (#726): US "jelly" = jam (blocking)
+openrussian-de	дека́да|noun	replace	Dekade	Zeitraum von zehn Tagen	R17 deck review (#726): German Dekade = Jahrzehnt (blocking)
+openrussian-de	брига́да|noun	replace	Brigade	Arbeitsgruppe; Trupp; Team; Brigade (militärisch)	R17 deck review (#726): bare Brigade repeats the false friend (blocking)
+openrussian-en	брига́да|noun	remove	brigade	-	R17 deck review (#726): military sense shown first
+openrussian-en	брига́да|noun	add	-	brigade (military)	R17 deck review (#726): keeps it as a secondary sense
+openrussian-de	аншла́г|noun	replace	Bekanntmachung	ausverkauftes Haus; volles Haus	R17 deck review (#726): wrong: that is German Anschlag (blocking)
+openrussian-de	ла́герь|noun	replace	Lager	Lager (Zeltlager, Ferienlager, Gefangenenlager); Camp	R17 deck review (#726): bare "Lager" reads as warehouse (blocking)
+openrussian-de	аспира́нт|noun	replace	Aspirant	Doktorand	R17 deck review (#726): repeats the false friend (blocking)
+openrussian-de	ши́на|noun	replace	Schiene	Schiene (medizinisch); Stromschiene	R17 deck review (#726): bare "Schiene" reads as rail (blocking)
+openrussian-de	интеллиге́нтный|adjective	replace	intelligent	kultiviert; mit guten Umgangsformen	R17 deck review (#726): wrong; intelligent = умный (blocking)
+openrussian-de	карье́р|noun	remove	Karriere (als schnellste Gangart des Pferdes)	-	R17 deck review (#726): every German reads it as career
+openrussian-de	карье́р|noun	add	-	Steinbruch ; Tagebau ; Kiesgrube	R17 deck review (#726): common modern meaning missing
+openrussian-de	карье́р|noun	first	Steinbruch	-	R17 deck review (#726): same
+openrussian-en	гастроно́м|noun	add	-	grocery store ; food shop	R17 deck review (#726): everyday meaning missing (blocking)
+openrussian-en	гастроно́м|noun	first	grocery store	-	R17 deck review (#726): "gourmet" first repeats the false friend
+openrussian-en	магази́н|noun	replace	magazine (of a gun)	magazine (of a gun, not a periodical)	R17 deck review (#726): the ff-en card otherwise confirms "magazine"
+openrussian-en	анги́на|noun	replace	sore throat	tonsillitis; sore throat	R17 deck review (#726): the illness is tonsillitis, not angina
+openrussian-en	гимна́зия|noun	replace	gymnasia	grammar school; academic secondary school	R17 deck review (#726): "gymnasia" = gyms (blocking)
+openrussian-en	консервато́рия|noun	replace	conservatory	music conservatory	R17 deck review (#726): UK conservatory = glass room
+openrussian-en	нове́лла|noun	remove	novel	-	R17 deck review (#726): wrong; the false friend itself (blocking)
+openrussian-en	эффе́ктный|adjective	remove	effective	-	R17 deck review (#726): wrong; effective = эффективный (blocking)
+openrussian-en	стул|noun	replace	stool	stool (medical: bowel movement)	R17 deck review (#726): bare "stool" reads as furniture; medical sense kept (blocking)
+openrussian-en	бискви́т|noun	remove	biscuit	-	R17 deck review (#726): wrong; the false friend itself (blocking)
+openrussian-en	смо́кинг|noun	replace	dinner-jacket	tuxedo; dinner jacket	R17 deck review (#726): US learners know "tuxedo"
+openrussian-en	бато́н|noun	replace	bread stick	white loaf	R17 deck review (#726): a breadstick is grissini
+# The R17 deck review, round 2 (#726): the teachers again, and native German and English reviewers of the false
+# friends and of the German and English titles and notes.
+openrussian-de	класть|verb	label	total ignorieren	derb	R17 deck review round 2 (#726): BLOCKING: from "класть на …" (rude); a top-100 aspect card shows it unlabelled.
+openrussian-de	класть|verb	label	auf etwas pfeifen	derb	R17 deck review round 2 (#726): BLOCKING: same sense; every gloss of it needs the label.
+openrussian-de	класть|verb	label	kacken	vulgär	R17 deck review round 2 (#726): BLOCKING: owner ruling on vulgar meanings.
+openrussian-de	класть|verb	label	einen Haufen machen	vulgär	R17 deck review round 2 (#726): BLOCKING: same sense.
+openrussian-de	класть|verb	label	scheißen	vulgär	R17 deck review round 2 (#726): BLOCKING: same sense.
+openrussian-de	класть|verb	label	hinscheißen	vulgär	R17 deck review round 2 (#726): BLOCKING: same sense.
+openrussian-de	снима́ть|verb	label	jmd. anmachen	salopp	R17 deck review round 2 (#726): "снять девушку" is slang.
+openrussian-de	снима́ть|verb	label	anbändeln	salopp	R17 deck review round 2 (#726): Same sense.
+openrussian-de	поста́вить|verb	label	seinen Einstand geben	umgangssprachlich	R17 deck review round 2 (#726): "поставить (выпивку)" is colloquial.
+openrussian-de	поста́вить|verb	label	einen ausgeben	umgangssprachlich	R17 deck review round 2 (#726): Same sense.
+openrussian-de	звать|verb	add	-	heißen (меня зовут … = ich heiße …)	R17 deck review round 2 (#726): The most important use of звать is missing in DE; EN has it.
+openrussian-en	здра́вствуйте|other	replace	hello	hello (polite: to someone you call вы, or to several people)	R17 deck review round 2 (#726): Gives the register contrast with привет "(informal)".
+openrussian-de	приве́т|noun	replace	hallo	hallo; hi (unter Freunden, zu jemandem, den man duzt)	R17 deck review round 2 (#726): The same contrast for DE.
+openrussian-de	ско́лько|other	remove	wieviel	-	R17 deck review round 2 (#726): Old spelling that duplicates "wie viel".
+openrussian-de	жена́тый|adjective	replace	verheiratet	verheiratet (vom Mann)	R17 deck review round 2 (#726): The gender split is the point of the card.
+openrussian-de	за́мужем|adjective	replace	verheiratet(Frau)	verheiratet (von der Frau)	R17 deck review round 2 (#726): Adds the missing space and matches жена́тый.
+openrussian-en	свекро́вь|noun	replace	mother-in law	mother-in-law	R17 deck review round 2 (#726): Typo.
+openrussian-de	выходи́ть|verb	add	-	heiraten (von der Frau: выходить замуж)	R17 deck review round 2 (#726): The family note relies on this sense; DE lacks it.
+openrussian-de	вы́йти|verb	add	-	heiraten (von der Frau: выйти замуж)	R17 deck review round 2 (#726): Same reason.
+openrussian-en	выходи́ть|verb	replace	get married	get married (of a woman: выходить замуж)	R17 deck review round 2 (#726): Without замуж the verb never means "marry".
+openrussian-en	вы́йти|verb	replace	to marry (him)	marry (of a woman: выйти замуж)	R17 deck review round 2 (#726): Same reason.
+openrussian-de	пельме́нь|noun	replace	Pelmeni	Pelmeni (Teigtaschen mit Fleischfüllung)	R17 deck review round 2 (#726): The bare loanword teaches nothing.
+openrussian-en	пече́нье|noun	replace	cookie	cookie; biscuit (British English)	R17 deck review round 2 (#726): For British speakers; this also supports бискви́т in ff-en.
+openrussian-en	носи́ть|verb	replace	wear	carry (on foot, back and forth or habitually)	R17 deck review round 2 (#726): The motion deck needs "carry" first.
+openrussian-en	носи́ть|verb	replace	carry	wear (clothes)	R17 deck review round 2 (#726): Second half of the swap.
+openrussian-en	пойти́|verb	add	-	set off (on foot) ; start going	R17 deck review round 2 (#726): The ingressive meaning the motion deck teaches.
+openrussian-en	приходи́ть|verb	replace	arrive	come; arrive	R17 deck review round 2 (#726): Matches прийти́ so the pair looks like one verb.
+openrussian-en	поду́мать|verb	replace	think a little	think	R17 deck review round 2 (#726): The ordinary perfective of думать.
+openrussian-en	поду́мать|verb	replace	for a while	think it over; think for a while	R17 deck review round 2 (#726): The current text is a fragment.
+openrussian-de	отда́ть|verb	replace	abgeben	zurückgeben; abgeben	R17 deck review round 2 (#726): The main sense goes first (a `first` line on an added gloss would do nothing).
+openrussian-de	отдава́ть|verb	first	zurückgeben	-	R17 deck review round 2 (#726): The basic sense goes before "riechen; schmecken".
+openrussian-de	анекдо́т|noun	remove	Anekdote	-	R17 deck review round 2 (#726): The look-alike shown as if it were current.
+openrussian-en	анекдо́т|noun	replace	funny story	joke (short, with a punchline)	R17 deck review round 2 (#726): "joke" goes first; "funny story" sounds like "anecdote".
+openrussian-en	анекдо́т|noun	remove	joke	-	R17 deck review round 2 (#726): Now in the replacement.
+openrussian-de	мармела́д|noun	replace	Fruchtgelee	Fruchtgummi	R17 deck review round 2 (#726): "Fruchtgelee" reads as a spread, close to the Marmelade trap.
+openrussian-en	проспе́кт|noun	remove	folder	-	R17 deck review round 2 (#726): Wrong in English (папка).
+openrussian-en	проспе́кт|noun	replace	booklet	brochure	R17 deck review round 2 (#726): The usual word.
+openrussian-de	фами́лия|noun	remove	Name	-	R17 deck review round 2 (#726): A bare "Name" suggests the first name (имя).
+openrussian-en	фами́лия|noun	replace	last name	surname; last name	R17 deck review round 2 (#726): British learners get their word first.
+openrussian-de	кран|noun	replace	Hahn (zum Ablassen von Flüssigkeiten etc.)	Wasserhahn; Hahn (an Leitungen)	R17 deck review round 2 (#726): Avoids jargon and the rooster reading.
+openrussian-en	кран|noun	replace	stop-cock	stopcock	R17 deck review round 2 (#726): Spelling.
+openrussian-de	кекс|noun	replace	Rosinenkuchen	Rührkuchen (oft mit Rosinen)	R17 deck review round 2 (#726): A кекс need not contain raisins.
+openrussian-de	кекс|noun	add	-	Muffin	R17 deck review round 2 (#726): Small кексы, a very common use.
+openrussian-en	кекс|noun	replace	fruit-cake	loaf cake (often with raisins)	R17 deck review round 2 (#726): "Fruitcake" is a different cake and US slang.
+openrussian-en	кекс|noun	add	-	cupcake ; muffin	R17 deck review round 2 (#726): Small кексы.
+openrussian-en	кабине́т|noun	replace	office	office; study	R17 deck review round 2 (#726): The domestic sense goes first.
+openrussian-en	кабине́т|noun	remove	suite	-	R17 deck review round 2 (#726): Misleading (hotel suite).
+openrussian-en	кабине́т|noun	replace	cabinet	cabinet (of ministers; not a cupboard)	R17 deck review round 2 (#726): The bare word repeats the trap.
+openrussian-en	кабине́т|noun	add	-	doctor's office ; consulting room ; classroom for a school subject	R17 deck review round 2 (#726): Common senses that are missing.
+openrussian-de	ба́нка|noun	replace	Dose	Glas (Einmachglas, Konservenglas)	R17 deck review round 2 (#726): The glass jar is the basic sense and now comes first.
+openrussian-de	ба́нка|noun	replace	Blechbüchse	Dose; Blechbüchse	R17 deck review round 2 (#726): Keeps "Dose".
+openrussian-de	ба́нка|noun	remove	Glasbehältnis (Konservenglas, Einmachglas etc.)	-	R17 deck review round 2 (#726): Now in the first gloss.
+openrussian-en	ба́нка|noun	remove	pot	-	R17 deck review round 2 (#726): Suggests кастрюля.
+openrussian-en	ба́нка|noun	replace	cupping-glass	cupping glass (medical)	R17 deck review round 2 (#726): Clarity and spelling.
+openrussian-de	карто́н|noun	replace	Pappe	Pappe (Material, keine Schachtel)	R17 deck review round 2 (#726): German "Karton" means a box (коробка).
+openrussian-en	карто́н|noun	replace	pasteboard	cardboard (the material, not a box)	R17 deck review round 2 (#726): Everyday word, and it guards against "carton".
+openrussian-en	карто́н|noun	remove	cardboard	-	R17 deck review round 2 (#726): Now in the replacement.
+openrussian-de	блат|noun	add	-	Vitamin B (umgangssprachlich)	R17 deck review round 2 (#726): The exact German equivalent.
+openrussian-en	блат|noun	replace	protection	connections (string-pulling)	R17 deck review round 2 (#726): "protection" misleads.
+openrussian-en	блат|noun	remove	a friend at court	-	R17 deck review round 2 (#726): An archaic idiom.
+openrussian-de	те́рмин|noun	add	-	Fachbegriff	R17 deck review round 2 (#726): The common word.
+openrussian-en	те́рмин|noun	replace	term	term (a technical word, not a school term)	R17 deck review round 2 (#726): "term" is ambiguous.
+openrussian-de	анги́на|noun	replace	Angina	Mandelentzündung (nicht Angina pectoris)	R17 deck review round 2 (#726): A bare "Angina" reads as the heart condition.
+openrussian-de	анги́на|noun	remove	Mandelentzündung	-	R17 deck review round 2 (#726): Now in the replacement.
+openrussian-en	анги́на|noun	remove	quinsy	-	R17 deck review round 2 (#726): Archaic and medically a different thing.
+openrussian-en	анги́на|noun	add	-	strep throat	R17 deck review round 2 (#726): The everyday US equivalent.
+openrussian-de	эксперти́за|noun	replace	Expertise	Gutachten	R17 deck review round 2 (#726): "Expertise" now means Fachwissen.
+openrussian-en	эксперти́за|noun	replace	examination	expert examination; expert assessment	R17 deck review round 2 (#726): The bare word reads as a school exam.
+openrussian-de	сквер|noun	replace	Anlage	kleiner Park	R17 deck review round 2 (#726): "Anlage" is ambiguous.
+openrussian-en	сквер|noun	replace	public garden	small park; small public garden	R17 deck review round 2 (#726): Size is what defines a сквер.
+openrussian-de	репети́ция|noun	replace	Probe	Probe (Theater, Musik)	R17 deck review round 2 (#726): "Probe" also means a sample or test.
+openrussian-de	журна́л|noun	add	-	Klassenbuch ; Logbuch ; Register	R17 deck review round 2 (#726): Senses EN has and DE lacks.
+openrussian-de	аккура́тный|adjective	add	-	pünktlich	R17 deck review round 2 (#726): In EN, missing in DE.
+openrussian-de	патети́ческий|adjective	replace	pathetisch	leidenschaftlich; voller Pathos; feierlich	R17 deck review round 2 (#726): Colloquial "pathetisch" means erbärmlich, which is the trap itself.
+openrussian-en	патети́ческий|adjective	add	-	impassioned	R17 deck review round 2 (#726): The precise English word.
+openrussian-de	нове́лла|noun	add	-	Kurzgeschichte	R17 deck review round 2 (#726): A German "Novelle" is a narrower genre.
+openrussian-de	бато́н|noun	replace	Weißbrot	längliches Weißbrot	R17 deck review round 2 (#726): Shape is the defining feature.
+openrussian-de	бискви́т|noun	replace	Biskuit	Biskuitkuchen; Biskuitteig	R17 deck review round 2 (#726): Swiss "Biskuit" means a biscuit.
+openrussian-en	бискви́т|noun	replace	sponge-cake	sponge cake	R17 deck review round 2 (#726): Spelling.
+openrussian-de	арти́ст|noun	replace	darstellender Künstler (Bühne, Film, Musik, Zirkus)	Schauspieler; Künstler (Bühne, Film, Musik, Zirkus)	R17 deck review round 2 (#726): The actor sense goes first; avoids jargon.
+openrussian-de	арти́ст|noun	remove	Schauspieler	-	R17 deck review round 2 (#726): Now in the first gloss.
+openrussian-de	ко́нкурс|noun	add	-	Auswahlverfahren (z. B. für Studienplätze, Stellen)	R17 deck review round 2 (#726): A frequent sense that is missing.
+openrussian-de	аншла́г|noun	replace	Schlagzeile	Schlagzeile (Zeitungsjargon, selten)	R17 deck review round 2 (#726): A rare sense.
+openrussian-en	аншла́г|noun	replace	full house	full house; sold-out show	R17 deck review round 2 (#726): The natural phrase.
+openrussian-en	аншла́г|noun	replace	banner-headline	banner headline	R17 deck review round 2 (#726): Spelling.
+openrussian-en	акаде́мик|noun	replace	academician	academician (member of an Academy of Sciences)	R17 deck review round 2 (#726): Otherwise read as "academic".
+openrussian-en	луна́тик|noun	replace	sleep-walker	sleepwalker	R17 deck review round 2 (#726): Spelling.
+openrussian-en	гимна́зия|noun	replace	grammar school; academic secondary school	academic secondary school (UK: grammar school; US: college-prep high school)	R17 deck review round 2 (#726): In the US, "grammar school" means elementary school.
+openrussian-en	спекта́кль|noun	add	-	(theatre) production	R17 deck review round 2 (#726): The natural equivalent.
+openrussian-en	эффе́ктный|adjective	replace	spectacular	striking; impressive; spectacular	R17 deck review round 2 (#726): The main positive sense goes first.
+openrussian-en	стул|noun	replace	stool (medical: bowel movement)	stool (medical: feces; not a seat)	R17 deck review round 2 (#726): Rules out the seat reading.
+openrussian-en	интеллиге́нтный|adjective	replace	intellectual	refined; well-mannered	R17 deck review round 2 (#726): "intellectual" is too close to "intelligent".
+openrussian-en	гастроно́м|noun	remove	gastronome	-	R17 deck review round 2 (#726): Repeats the look-alike.
+openrussian-en	гастроно́м|noun	replace	gourmet	gourmet (dated)	R17 deck review round 2 (#726): A rare sense.
+openrussian-en	брига́да|noun	replace	subdivision	squad	R17 deck review round 2 (#726): An unnatural gloss (US: housing estate).
+openrussian-en	аспира́нт|noun	replace	postgraduate student	doctoral student; PhD student	R17 deck review round 2 (#726): "Postgraduate" also covers master's students.
+openrussian-en	ши́на|noun	replace	bus-bar	busbar (electrical)	R17 deck review round 2 (#726): Spelling and domain.
+openrussian-en	кли́макс|noun	add	-	menopause	R17 deck review round 2 (#726): The card has no EN meaning yet.
+# The R17 deck review, round 3 (#726): the adjudicator's final check.
+openrussian-en	говори́ть|verb	add	-	say ; tell	R17 deck review round 3 (#726): the aspect deck's model pair говорить — сказать; English learners must see "say" (blocking)
+openrussian-de	эффе́ктный|adjective	remove	wirkungsvoll	-	R17 deck review round 3 (#726): read as "wirksam", the эффективный trap of the ff-en card (blocking)
+openrussian-de	по-англи́йски|other	replace	in / auf Englisch	auf Englisch	R17 deck review round 3 (#726): tidier gloss
+openrussian-de	реша́ть|verb	replace	einen Entschluß fassen	einen Entschluss fassen	R17 deck review round 3 (#726): current spelling
+openrussian-en	звони́ть|verb	replace	call, phone	call; phone	R17 deck review round 3 (#726): separator
+openrussian-de	узнава́ть|verb	replace	etw. / jmd. kennenlernen	jmdn./etw. kennenlernen	R17 deck review round 3 (#726): tidier gloss
+openrussian-de	узна́ть|verb	replace	etw. / jmd. kennenlernen	jmdn./etw. kennenlernen	R17 deck review round 3 (#726): tidier gloss
+# #799 merge with #726: the words both reviews corrected, one set of lines each, as the adjudicators decided (REVIEW.md, "Merge with #726").
+openrussian-de	здра́вствуйте|other	remove	Guten Tag	-	R17 deck review round 2 (#726): Now part of the replacement below.
+openrussian-de	здра́вствуйте|other	replace	Hallo (formell)	Guten Tag (zu jemandem, den man siezt, oder zu mehreren)	R17 deck review round 2 (#726): "Hallo (formell)" contradicts itself.
+openrussian-de	кабине́т|noun	first	Arbeitszimmer	-	Zimmer too vague (#799)
+openrussian-de	кабине́т|noun	replace	Fachkabinett	Büro	R17 deck review round 2 (#726): A GDR term few speakers know; Büro is the most frequent use.
+openrussian-de	кабине́т|noun	add	-	Sprechzimmer (beim Arzt) ; Behandlungszimmer	R17 deck review round 2 (#726): кабинет врача.
+openrussian-de	меню́|noun	first	Speisekarte	-	Menü is a set meal (#799)
+openrussian-de	муж|noun	remove	Ehemann	-	R17 deck review round 2 (#726): Now part of the replacement below.
+openrussian-de	муж|noun	replace	Mann	Ehemann („mein Mann“)	R17 deck review round 2 (#726): A bare "Mann" first invites муж for "man" (мужчина).
+openrussian-de	пе́рец|noun	label	Lümmel	abwertend	Duden: abwertend (#799 round 3)
+openrussian-de	пе́рец|noun	replace	Pullermann (als Benennung des männlichen Gliedes)	Schwanz (Penis)	Pullermann is nursery language; clumsy note (#799 round 2)
+openrussian-de	пе́рец|noun	label	Schwanz (Penis)	salopp	Duden: Schwanz (salopp) = Penis; matches the RU slang register (#799 round 2)
+openrussian-de	пиро́г|noun	add	-	Pirogge ; gefüllter Kuchen (süß oder herzhaft) ; Pastete	Most пироги are filled and often savoury; Kuchen alone suggests a sweet cake (#799 merge with #726)
+openrussian-de	пиро́г|noun	remove	Der Kuchen	-	Merged into "gefüllter Kuchen (süß oder herzhaft)"; stray article (#799 merge with #726)
+openrussian-de	по-ру́сски|other	replace	auf russisch	auf Russisch	spelling (#799)
+openrussian-de	по-ру́сски|other	first	auf Russisch	-	adverbial core sense first (#799)
+openrussian-de	по-ру́сски|other	remove	in russisch	-	R17 deck review round 3 (#726): not idiomatic next to auf Russisch
+openrussian-de	проспе́кт|noun	replace	breite langezogene Straße	breite, langgezogene Straße	R17 deck review (#726): typo
+openrussian-de	проспе́кт|noun	replace	breite, langgezogene Straße	breite Hauptstraße	R17 deck review round 2 (#726): More natural German.
+openrussian-de	проспе́кт|noun	remove	Allee	-	R17 deck review round 2 (#726): Implies a tree-lined road.
+openrussian-de	проспе́кт|noun	remove	Promenade	-	R17 deck review round 2 (#726): Wrong: a walkway.
+openrussian-de	проспе́кт|noun	remove	Verlagsprospekt	-	R17 deck review round 2 (#726): Obscure.
+openrussian-de	проспе́кт|noun	replace	Werbeschrift	Broschüre	R17 deck review round 2 (#726): The everyday word.
+openrussian-de	реши́ть|verb	first	entscheiden	-	core decide behind lösen (#799)
+openrussian-de	реши́ть|verb	replace	einen Entschluß fassen	einen Entschluss fassen	pre-1996 spelling (#799 round 2)
+openrussian-de	слу́шать|verb	replace	* hören (nur im Sinne von "auch zuhören")	hören (Musik, Radio)	asterisk and grammar note in sense 1 (#799)
+openrussian-de	уезжа́ть|verb	replace	wegfahren - fortfahren - abreisen	wegfahren	dash-joined glosses; fortfahren also means continue; replace does not split on " ; " (#799 round 3)
+openrussian-de	уезжа́ть|verb	replace	reisen	abreisen	reisen = travel (ездить); restores abreisen from the broken split (#799 round 3)
+openrussian-de	фрукт|noun	first	Obst	-	everyday word first (#799)
+openrussian-de	фрукт|noun	label	Früchtchen	umgangssprachlich	R17 deck review round 2 (#726): "тот ещё фрукт" is colloquial.
+openrussian-en	вокза́л|noun	add	-	railway station ; train station	core meaning missing; "station building" too narrow (#799)
+openrussian-en	вокза́л|noun	first	railway station	-	core meaning first (#799)
+openrussian-en	до свида́ния|other	replace	bye (formal)	goodbye	R17 deck review (#726): "bye (formal)" is self-contradictory
+openrussian-en	до́брый день|other	add	-	good afternoon ; hello	good day is dated (#799)
+openrussian-en	до́брый день|other	first	good afternoon	-	everyday equivalent (#799)
+openrussian-en	журна́л|noun	first	magazine	-	magazine is core; periodical formal (#799)
+openrussian-en	журна́л|noun	replace	journal	journal (scholarly)	English "journal" can mean a diary, which is дневник (#799 merge with #726)
+openrussian-en	журна́л|noun	replace	diary	logbook	a diary is дневник; журнал is a log, e.g. бортовой журнал (#799 merge with #726)
+openrussian-en	журна́л|noun	replace	register	register (e.g. class register)	not a cash register (касса); the school journal of attendance and grades (#799 merge with #726)
+openrussian-en	ноль|noun	add	-	zero ; nought	core meaning missing; "nil" is sports-only (#799)
+openrussian-en	ноль|noun	first	zero	-	core meaning first (#799)

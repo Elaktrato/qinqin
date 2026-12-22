@@ -71,6 +71,18 @@
    "owner": "apps/web/src/lib/aids/visualAids.ts"
   },
   {
+   "key": "ipaCards",
+   "shape": "\"back\" | \"never\": Show IPA on cards (#745), a language whose profile has ipa (Portuguese)",
+   "default": "back; see settings/ipa-cards.json",
+   "owner": "apps/web/src/lib/languages/ipaCards.ts"
+  },
+  {
+   "key": "grammarLanguage",
+   "shape": "string: a language code (its lower-case primary subtag is read): the language grammar lessons are explained in (#766)",
+   "default": "absent: the workspace's meaning language, else the interface language; see grammar/explanation.json",
+   "owner": "apps/web/src/lib/features/grammar/explanation.ts"
+  },
+  {
    "key": "romanisation",
    "shape": "object: romanisation type (pinyin, bopomofo, romaji) -> \"always\" | \"never\"",
    "default": "each type always; see settings/romanisation.json",
@@ -147,6 +159,12 @@
    "shape": "object: core feature id -> boolean",
    "default": "none: every feature follows the account's switch (GET /api/features); each member alone, anything but a boolean follows the account; see features/switches.json workspace",
    "owner": "apps/web/src/lib/features/workspaceSwitches.ts"
+  },
+  {
+   "key": "practiceDrills",
+   "shape": "object: drill id -> boolean",
+   "default": "none: every drill that applies shows; false hides a drill in this workspace's Practice list and weakest round, anything else shows; see drills/switches.json",
+   "owner": "apps/web/src/lib/features/practice/drillSwitches.ts"
   }
  ],
  "parse": [

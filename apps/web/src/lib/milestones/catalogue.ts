@@ -18,7 +18,31 @@ export type MilestoneFamily =
 	| 'reading-hours'
 	| 'journal-entries'
 	| 'level-complete'
-	| CourseFamily;
+	| CourseFamily
+	| AchievementFamily
+	| SocialFamily;
+
+/** The Community families: counted by the server from the person's own social rows (GET /api/milestones/community). */
+export type SocialFamily =
+	'friends-made' | 'claps-received' | 'deck-importers' | 'challenges-joined' | 'challenges-completed';
+
+/** The families of the full list (contract 216): log families, appended after the course ones. */
+export type AchievementFamily =
+	| 'grammar-lessons'
+	| 'drill-answers'
+	| 'card-kinds'
+	| 'listening-reviews'
+	| 'speaking-reviews'
+	| 'dictation-reviews'
+	| 'writing-reviews'
+	| 'texts-read'
+	| 'reading-days'
+	| 'perfect-weeks'
+	| 'weekend-warrior'
+	| 'day-reviews'
+	| 'early-bird'
+	| 'night-owl'
+	| 'comeback';
 
 /** The course families (#225): their ids name a course (`<family>:<course>[:<part>]`). */
 export type CourseFamily =
@@ -32,8 +56,8 @@ export type CourseFamily =
 
 export type ThresholdFamily = Exclude<MilestoneFamily, 'level-complete' | CourseFamily>;
 
-/** The feature switch a family follows; null = always on. */
-export type Feature = 'flashcards' | 'reader' | 'journal' | 'courses' | null;
+/** The feature switch a family follows; null = always on. 'social' is the session's social permission (#319). */
+export type Feature = 'flashcards' | 'reader' | 'journal' | 'courses' | 'grammar' | 'practice' | 'social' | null;
 
 export interface FamilyDef {
 	family: MilestoneFamily;
@@ -42,8 +66,11 @@ export interface FamilyDef {
 	requires: Feature;
 	/** Chinese and Japanese only. */
 	hanOnly: boolean;
-	/** log: the event log alone; replay: needs the schedule replay; course: needs the workspace's filled course. */
-	source: 'log' | 'replay' | 'course';
+	/**
+	 * log: the event log alone; replay: needs the schedule replay; course: needs the workspace's filled course; social:
+	 * the server's counts of the person's social rows (online only).
+	 */
+	source: 'log' | 'replay' | 'course' | 'social';
 }
 
 /** Catalogue order: it breaks ties in every list. */
@@ -140,8 +167,43 @@ export const FAMILIES: readonly FamilyDef[] = [
 		hanOnly: false,
 		source: 'course'
 	},
-	{ family: 'course-graduated', thresholds: [], unit: 'count', requires: 'courses', hanOnly: false, source: 'course' }
+	{
+		family: 'course-graduated',
+		thresholds: [],
+		unit: 'count',
+		requires: 'courses',
+		hanOnly: false,
+		source: 'course'
+	},
+	log('grammar-lessons', [1, 10, 25, 50, 100, 250], 'count', 'grammar'),
+	log('drill-answers', [50, 250, 1000, 2500, 5000, 10000], 'count', 'practice'),
+	log('card-kinds', [2, 4, 6, 8], 'count', 'flashcards'),
+	log('listening-reviews', [25, 100, 500, 1000, 5000], 'count', 'flashcards'),
+	log('speaking-reviews', [25, 100, 500, 1000, 5000], 'count', 'flashcards'),
+	log('dictation-reviews', [25, 100, 500, 1000, 5000], 'count', 'flashcards'),
+	{ ...log('writing-reviews', [25, 100, 500, 1000, 5000], 'count', 'flashcards'), hanOnly: true },
+	log('texts-read', [1, 5, 10, 25, 50, 100], 'count', 'reader'),
+	log('reading-days', [7, 30, 100, 365], 'days', 'reader'),
+	log('perfect-weeks', [1, 4, 12, 26, 52], 'count', null),
+	log('weekend-warrior', [4, 12, 26, 52], 'count', null),
+	log('day-reviews', [100, 300, 500, 1000], 'count', 'flashcards'),
+	log('early-bird', [1, 10, 30], 'days', null),
+	log('night-owl', [1, 10, 30], 'days', null),
+	log('comeback', [1], 'count', null),
+	social('friends-made', [1, 3, 5, 10, 25]),
+	social('claps-received', [1, 10, 50, 100, 250, 500]),
+	social('deck-importers', [1, 5, 10, 25, 50, 100]),
+	social('challenges-joined', [1, 5, 10, 25]),
+	social('challenges-completed', [1, 3, 5, 10, 25, 50])
 ];
+
+function social(family: SocialFamily, thresholds: number[]): FamilyDef {
+	return { family, thresholds, unit: 'count', requires: 'social', hanOnly: false, source: 'social' };
+}
+
+function log(family: AchievementFamily, thresholds: number[], unit: FamilyDef['unit'], requires: Feature): FamilyDef {
+	return { family, thresholds, unit, requires, hanOnly: false, source: 'log' };
+}
 
 /** What a course family's id carries after the course: nothing, a course id (unit, section, script) or a threshold. */
 const COURSE_PART: Readonly<Record<CourseFamily, 'none' | 'id' | 'threshold'>> = {
@@ -238,12 +300,16 @@ export function parseMilestoneId(id: string): ParsedId | null {
 	return { family: entry.def.family as ThresholdFamily, threshold };
 }
 
-/** enabledFamilies: the families the feature switches and the language allow; days-active always. Courses: off when not given. */
+/** enabledFamilies: the families the feature switches and the language allow; days-active always. Courses, grammar, practice, social: off when not given. */
 export function enabledFamilies(opts: {
 	flashcards: boolean;
 	reader: boolean;
 	journal: boolean;
 	courses?: boolean;
+	grammar?: boolean;
+	practice?: boolean;
+	/** The session's social permission (the Community families). */
+	social?: boolean;
 	han: boolean;
 }): Set<MilestoneFamily> {
 	const out = new Set<MilestoneFamily>();
@@ -258,6 +324,18 @@ export function enabledFamilies(opts: {
 /** The course families of a set (Home and the Week tab compute them from the workspace's course, #225). */
 export function courseFamilies(families: ReadonlySet<MilestoneFamily>): Set<MilestoneFamily> {
 	return new Set(FAMILIES.filter((f) => f.source === 'course' && families.has(f.family)).map((f) => f.family));
+}
+
+/** The social families of a set (the full list reads them from the server). */
+export function socialFamilies(families: ReadonlySet<MilestoneFamily>): Set<MilestoneFamily> {
+	return new Set(FAMILIES.filter((f) => f.source === 'social' && families.has(f.family)).map((f) => f.family));
+}
+
+const SOCIAL = new Set(FAMILIES.filter((f) => f.source === 'social').map((f) => f.family));
+
+/** isSocialId: an id of a Community family (account-wide, never on a workspace's card). */
+export function isSocialId(id: string): boolean {
+	return SOCIAL.has(id.slice(0, id.indexOf(':')) as MilestoneFamily);
 }
 
 /** The log families of a set (what home computes). */

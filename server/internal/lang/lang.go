@@ -30,6 +30,17 @@ type Pack interface {
 	DeriveReadings(readings []model.Reading) []model.Reading
 }
 
+// ToneRanker is implemented by packs whose readings carry tones (zh). Search
+// ranks the readings that also have a query's tones before the ones that
+// only share its plain form.
+type ToneRanker interface {
+	// ToneMatch returns the test of whether a reading (its type and value)
+	// has the tones query gives, the reading matching the query's plain
+	// form exactly or, with prefix, starting with it; nil when the query
+	// gives no tone.
+	ToneMatch(query string) func(readType, value string, prefix bool) bool
+}
+
 // Deinflection is one possible dictionary form of an inflected surface.
 type Deinflection struct {
 	Form string
@@ -114,9 +125,9 @@ func For(code string) Pack {
 		return p
 	}
 	if t := lemma.For(code); t != nil {
-		return tablePack{t: t}
+		return tablePack{Generic: Generic{Language: code}, t: t}
 	}
-	return Generic{}
+	return Generic{Language: code}
 }
 
 // tablePack is the generic pack of a language that has a rule table.
@@ -135,21 +146,26 @@ func (p tablePack) Deinflect(surface string) []Deinflection { return deinflect(p
 func (p tablePack) Rules() *lemma.Table { return p.t }
 
 // Generic is the fallback pack for languages without a code pack: plain
-// forms and search queries are lowercased, and readings never derive
-// anything.
-type Generic struct{}
+// forms and search queries are lowercased and folded as the language's
+// profile says (FoldPlain: Russian stress marks and ё, #709), and readings
+// never derive anything.
+type Generic struct {
+	// Language is the code the pack stands in for ("" folds nothing).
+	Language string
+}
 
 // Code is empty: the generic pack stands in for any unregistered code.
 func (Generic) Code() string { return "" }
 
-// NormalizeReading lowercases the reading's value.
-func (Generic) NormalizeReading(readType, value string) string {
-	return strings.ToLower(value)
+// NormalizeReading lowercases and folds the reading's value: a Russian
+// stressed reading молоко́ is found as молоко, ещё as еще.
+func (g Generic) NormalizeReading(readType, value string) string {
+	return FoldPlain(g.Language, strings.ToLower(value))
 }
 
-// SearchPlain lowercases the query.
-func (Generic) SearchPlain(query string) string {
-	return strings.ToLower(query)
+// SearchPlain lowercases and folds the query.
+func (g Generic) SearchPlain(query string) string {
+	return FoldPlain(g.Language, strings.ToLower(query))
 }
 
 // DeriveReadings returns its input unchanged.

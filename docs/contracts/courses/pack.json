@@ -3189,6 +3189,1145 @@
     ]
    },
    "error": null
+  },
+  {
+   "name": "a Russian course: a stressed text, examples with their stress, words left out of the fill and the grammar in German",
+   "course": {
+    "version": 1,
+    "language": "ru",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война",
+     "солдат"
+    ],
+    "grammarLanguages": {
+     "ru-grammar": {
+      "de": "ru-grammar-de"
+     }
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́",
+              "translation": {
+               "en": "milk",
+               "de": "Milch"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "translation": {
+               "en": "house",
+               "de": "Haus"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "name": "a text's reading must be the body with stress marks",
+   "course": {
+    "version": 1,
+    "language": "ru",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война",
+     "солдат"
+    ],
+    "grammarLanguages": {
+     "ru-grammar": {
+      "de": "ru-grammar-de"
+     }
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́",
+              "translation": {
+               "en": "milk",
+               "de": "Milch"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "translation": {
+               "en": "house",
+               "de": "Haus"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то па́па.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "error": "the text's reading"
+  },
+  {
+   "name": "a text's title reading must be the title with stress marks",
+   "course": {
+    "version": 1,
+    "language": "ru",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война",
+     "солдат"
+    ],
+    "grammarLanguages": {
+     "ru-grammar": {
+      "de": "ru-grammar-de"
+     }
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́",
+              "translation": {
+               "en": "milk",
+               "de": "Milch"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "translation": {
+               "en": "house",
+               "de": "Haus"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Пока́",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "error": "the text's title reading"
+  },
+  {
+   "name": "a stressed text is for a language that writes its stress in the word",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война",
+     "солдат"
+    ],
+    "grammarLanguages": {},
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "error": "stress"
+  },
+  {
+   "name": "a Russian example's reading must be its text with stress marks",
+   "course": {
+    "version": 1,
+    "language": "ru",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война",
+     "солдат"
+    ],
+    "grammarLanguages": {
+     "ru-grammar": {
+      "de": "ru-grammar-de"
+     }
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́ и",
+              "translation": {
+               "en": "milk",
+               "de": "Milch"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "translation": {
+               "en": "house",
+               "de": "Haus"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "error": "is not the example"
+  },
+  {
+   "name": "a word to leave out twice is refused",
+   "course": {
+    "version": 1,
+    "language": "ru",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война",
+     "война"
+    ],
+    "grammarLanguages": {
+     "ru-grammar": {
+      "de": "ru-grammar-de"
+     }
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́",
+              "translation": {
+               "en": "milk",
+               "de": "Milch"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "translation": {
+               "en": "house",
+               "de": "Haus"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "error": "skip"
+  },
+  {
+   "name": "a word to leave out is written without stress marks",
+   "course": {
+    "version": 1,
+    "language": "ru",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война́"
+    ],
+    "grammarLanguages": {
+     "ru-grammar": {
+      "de": "ru-grammar-de"
+     }
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́",
+              "translation": {
+               "en": "milk",
+               "de": "Milch"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "translation": {
+               "en": "house",
+               "de": "Haus"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "error": "skip"
+  },
+  {
+   "name": "the grammar's languages name pack ids",
+   "course": {
+    "version": 1,
+    "language": "ru",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война",
+     "солдат"
+    ],
+    "grammarLanguages": {
+     "ru-grammar": {
+      "de": "ru grammar"
+     }
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́",
+              "translation": {
+               "en": "milk",
+               "de": "Milch"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "translation": {
+               "en": "house",
+               "de": "Haus"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "error": "grammarLanguages"
+  },
+  {
+   "name": "the grammar's languages are language codes",
+   "course": {
+    "version": 1,
+    "language": "ru",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война",
+     "солдат"
+    ],
+    "grammarLanguages": {
+     "ru-grammar": {
+      "German": "ru-grammar-de"
+     }
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́",
+              "translation": {
+               "en": "milk",
+               "de": "Milch"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "translation": {
+               "en": "house",
+               "de": "Haus"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "error": "grammarLanguages"
   }
  ]
 }

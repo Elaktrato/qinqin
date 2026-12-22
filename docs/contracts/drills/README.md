@@ -25,6 +25,12 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
   | look-alike characters (#228, `lookalikes/`; modes `recognise`, `choose`): `look-alikes` | the set: its characters in the set's order | `未末` |
   | translation (#307, `translation/`; modes `exercise`, `recall`): `translation` | the prompt key | `tatoeba:101` |
   | sentence dictation (`dictation/`; mode `type`): `sentence-dictation` | the saved sentence's id | `4711` |
+  | hear the tones (contract 211; mode `hear`): `hear-tones` | the tone pair's item (`tones/pairs.json`), its own schedule | `3-4` |
+  | hear the pitch (contract 211; mode `hear`): `hear-pitch` | the pitch kind (`pitch/patterns.json`) | `odaka` |
+  | der, die or das (German nouns, web `features/practice/articles/`; mode `choose`): `articles` | the noun: `<entryId>` | `5678` |
+  | noun gender (Russian nouns, #722, web `features/practice/genders/`; mode `choose`): `genders` | the noun: `<entryId>` | `5678` |
+  | aspect pairs (Russian verbs, #722, `features/practice/aspectPairs/`; mode `choose`): `aspect-pairs` | the verb: `<entryId>` | `5678` |
+  | case endings (Russian nouns, #722, `features/practice/caseEndings/`; mode `choose`): `case-endings` | noun × case: `<entryId>:<case>` | `5678:genitive` |
 
 - The **schedule key is the item**, whatever the mode: a drill that wants separate schedules per direction puts the
   direction into its item keys.
@@ -56,7 +62,8 @@ answer and counts nowhere.
 `registry` in `drills.json` lists the drills a **server counts as activity** and a client offers as an activity
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
-`lookalikes/`), `translation` (#307, `translation/`) and `sentence-dictation` (`dictation/`). Go `drills.IDs` and the web's `DRILL_IDS`
+`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
+`case-endings` (Russian, #722, "Grammar drills" below). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill
@@ -73,6 +80,36 @@ source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tone
    opens instead of its round (the translation page). The framework does the rest: the
    Practice list, the rounds (also the drill's own weakest round, `/practice/<id>/weakest`), the events, the
    schedule, the counting.
+
+### Grammar drills (#722)
+
+Three web drills for a language whose profile names them (`languages/profiles.json`): `genders` where `genderAid` is
+`grammar`, `aspect-pairs` and `case-endings` where `grammarDrills` lists them (Russian). They read the learner's
+studied cards' entries (`POST /api/entries/bases`: the `stress` reading, the `grammar` and `declension` attrs,
+`inflection/`) and the language's drill data (`apps/web/src/lib/features/practice/grammarData/<language>.json`, written
+for the project, CC BY 4.0, reviewed by agents acting as native teachers): the aspect pairs and the verbs kept out of
+their wrong choices, one sentence frame per case with one gap `___`, the other form of the preposition before the gap
+(`о` → `об`, `с` → `со`, by a pattern of the answer form and a word list), the skip lists (words matched by their
+letters without stress marks: `all`, per drill, per case) and `askOnly`, the nouns a case is asked of when only some
+are (the dative: people, animals, food and drink, weather and seasons, meals and events, messages and gifts). A file
+with a problem is not used. Each answer is mode `choose`, grade 3 (right) or 1 (wrong), with `given`.
+
+- **`genders`**: a noun whose `grammar` gives one gender `m`, `f` or `n`; not common gender, plural-only, a noun
+  without a gender or a word of the skip lists `all` and `genders`. `given` is the gender picked.
+- **`aspect-pairs`**: a verb whose stressed spelling is in a listed pair and whose `aspect` is that of its side (the
+  imperfective first); asked for its partner among four verbs of the other aspect from the list: the partner and three
+  others, reflexive like the partner where the list has enough, never one the verb's own `aspectPartners` names or the
+  data keeps out (always, or for that verb), one of them with the longest common ending with the verb or the partner
+  (stress and -ся removed) when it is 4 letters or more or -йти; in an order fixed by the item. `given` is the verb
+  picked.
+- **`case-endings`**: per noun with all six singular forms (not indeclinable, plural-only, skipped, or with a form of
+  two vowels or more that has neither a stress mark nor ё) one item per case after the nominative, unless the skip lists
+  leave out that case or the case's `askOnly` list does not name the noun. One form is right: the case's first form,
+  where for the genitive and the prepositional a form in -у or -ю (partitive, locative) never counts; a prepositional
+  whose remaining forms differ only in stress takes the dative's stress (о две́ри), one whose forms differ in spelling
+  is not asked, and a case with no form left is not asked. The choices are the right forms of the six cases (the
+  nominative's first), one per spelling (stress ignored), at least three, in an order fixed by the item. The candidate
+  items come noun by noun in passes, each noun one case further on in the next pass. `given` is the form picked.
 
 ## Schedule (`schedule.json`)
 
@@ -127,12 +164,23 @@ tone-pair grid's "Practise my weakest pairs"). Practice is in the navigation onl
 workspace language. Every screen fits a 360 px phone and shows readings only through the romanisation settings
 (`settings/README.md`, `romanisation`).
 
+A workspace may hide drills: the workspace-settings key `practiceDrills` (`settings/README.md`), an object drill id →
+boolean (`switches.json`). A drill it names with `false` leaves that workspace's Practice list and the "Practise
+weakest" round; any other value, or a drill it does not name, shows, so a drill added later shows until the learner
+hides it. A client writes it by merge patch, `false` to hide and `null` to show again. Setup writes it from the study
+goals the learner picks (the drills of no picked goal hidden) and Settings → Features switches one drill at a time.
+Hiding only hides: the answers given stay, count and keep their schedules, the mistake notebook still names them
+and the review forecast still counts their items; the Study hub's Practice count leaves them out. A hidden drill's
+own address (`/practice/<id>`, the notebook's link) still opens its round. Setup writes the
+key only where a workspace has none yet (or where it wrote it itself in the same run).
+
 | File | Rule | Decoded by |
 | --- | --- | --- |
 | `drills.json` | `constants`, `registry`, `ids`, `items`, `build`, `parse` | web: `apps/web/src/lib/studycore/drills.contract.test.ts`; Go: `server/internal/drills/drills_contract_test.go` |
 | `schedule.json` | the replay and retrievability of each item | web: `apps/web/src/lib/studycore/drills.contract.test.ts` |
 | `pick.json` | `round`, `weakest` | web: `apps/web/src/lib/studycore/drills.contract.test.ts` |
 | `counting.json` | `activity` (cells of registered drills), `xp`, `streak` | Go: `server/internal/stats/contract_drills_test.go` (`activity`); web: `apps/web/src/lib/studycore/drills.counting.test.ts` (`xp`, `streak`) |
+| `switches.json` | `read` (the drills a workspace hides), `patch` (showing and hiding by merge patch) | web: `apps/web/src/lib/features/practice/drillSwitches.test.ts` |
 
 The server has no FSRS (schedules are derived on the client, as for flashcards), so `schedule.json` and `pick.json`
 are web fixtures; a second client (Android) decodes them too.

@@ -9,6 +9,7 @@ import (
 	"qinqin/internal/announcements"
 	"qinqin/internal/classes"
 	"qinqin/internal/dbx"
+	"qinqin/internal/groupboard"
 	"qinqin/internal/notify"
 	"qinqin/internal/pack"
 )
@@ -121,6 +122,8 @@ var deleteRules = []rule{
 	{Rule: Rule{Table: "class_assignments"}, sql: classes.ForgetGroupSQL},
 	// It leaves everyone's activity feed sharing (#335, migration 102).
 	{Rule: Rule{Table: "activity_groups"}, sql: []string{activityfeed.ForgetGroupSQL}},
+	// Its weekly board.
+	{Rule: Rule{Table: "group_board_members"}, sql: []string{groupboard.ForgetGroupSQL}},
 	// Its permissions (#319, migration 081).
 	gone("group_permissions"),
 	// Its dictionaries and frequency lists (#318, migration 091) go with
@@ -181,6 +184,18 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	}
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("commit delete group: %w", err)
+	}
+	return nil
+}
+
+// forgetMember drops what a person who leaves (or is removed from) a group
+// had there: their marks of its assignments (#187), the group in their
+// activity feed sharing (#335) and their place on its weekly board.
+func forgetMember(ctx context.Context, tx *sql.Tx, groupID, userID int64) error {
+	for _, q := range []string{classes.ForgetMemberSQL, activityfeed.ForgetMemberSQL, groupboard.ForgetMemberSQL} {
+		if _, err := tx.ExecContext(ctx, q, groupID, userID); err != nil {
+			return fmt.Errorf("forget member: %w", err)
+		}
 	}
 	return nil
 }

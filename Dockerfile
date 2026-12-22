@@ -18,7 +18,10 @@ COPY scripts/prepare-strokes-pack.mjs /src/scripts/
 COPY apps/web/static/ARPHICPL.TXT ./static/ARPHICPL.TXT
 RUN node /src/scripts/prepare-strokes-pack.mjs --out /out/strokes/hanzi-writer-strokes
 COPY apps/web/ ./
-RUN npm run build
+# The commit names the build (build-id.js): the context has no .git, so without it the app reports `nogit` as its
+# version (problem reports, the service worker's cache name).
+ARG COMMIT=
+RUN QINQIN_COMMIT="${COMMIT}" npm run build
 
 # Builder: Go >= 1.27.5 is required (server/go.mod). Pure Go, no CGO,
 # so the binary is static.
@@ -55,13 +58,22 @@ RUN GOBIN=/tmp/tools go install "github.com/google/go-licenses/v2@${GO_LICENSES_
 # the Jiten frequency list, the pitch accents and the KanjiVG parts). plugins/data/remote-packs.tsv pins each as a zip
 # on a `data-*` release by size and SHA-256; server/tools/datapacks downloads them, refuses any zip that differs from
 # its pin and unpacks them into /out/packs, which the runtime stage puts beside the committed packs, so the image still
-# seeds offline. The tool imports nothing outside Go's standard library, so no module is downloaded. About 43 MB.
+# seeds offline. The tool imports nothing outside Go's standard library and qinqin's internal/seedchoice (itself
+# standard library only), so no module is downloaded. About 43 MB.
+# --build-arg DATA_LANGUAGES=zh,ja (study languages) and DATA_MEANINGS=de (meaning languages besides English) download
+# only those languages' packs, and the image then installs exactly those at its first start (QINQIN_DATA_LANGUAGES
+# and QINQIN_DATA_MEANINGS below), without asking the first administrator. Empty (the default): every pack, and the
+# first administrator picks the languages in Setup.
 FROM golang:1.27-alpine3.25@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS data
+ARG DATA_LANGUAGES=
+ARG DATA_MEANINGS=
 WORKDIR /src/server
 COPY server/go.mod server/go.sum ./
 COPY server/tools/datapacks ./tools/datapacks
+COPY server/internal/seedchoice ./internal/seedchoice
 COPY plugins/data/remote-packs.tsv /src/plugins/data/remote-packs.tsv
-RUN go run ./tools/datapacks fetch --root /src --packs /out/packs && rm -rf /out/packs/.fetched
+RUN go run ./tools/datapacks fetch --root /src --packs /out/packs --languages "$DATA_LANGUAGES" --meanings "$DATA_MEANINGS" \
+    && rm -rf /out/packs/.fetched
 
 # Audio: the Kanji alive example-word pack (CC BY 4.0, about 69 MB), fetched
 # and built here rather than committed (see docs/sources.md, "Audio").
@@ -200,11 +212,14 @@ COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # approximate JLPT kanji level list, the KanjiVG component index
 # (kanjivg-components, CC BY-SA 3.0, about 190 KB), the UniDic pitch accents
 # (unidic-pitch, BSD 3-clause, about 1.4 MB), the Chinese and
-# Japanese grammar packs zh-grammar and ja-grammar, the Chinese and Japanese courses zh-course and ja-course,
-# the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB; serve installs them when absent),
+# Japanese grammar packs zh-grammar and ja-grammar, the German grammar in Croatian de-grammar-hr, the Russian grammar ru-grammar (English) and ru-grammar-de (German), the European Portuguese grammar pt-grammar (English) and pt-grammar-de (German), the Chinese, Japanese and Russian courses zh-course, ja-course and ru-course,
+# the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB), the Cyrillic fonts pt-sans,
+# pt-serif and marck-script (about 740 KB, #713) and the IPA font noto-sans-ipa (about 230 KB, #739; serve installs
+# all six when absent),
 # and the demo pack es-demo), so a fresh stack installs them
-# offline: the first `serve` seeds everything but the demo
-# (QINQIN_AUTO_SEED=0 turns that off); the demo, and a refresh after an image update, come from
+# offline: the first administrator picks the languages in Setup and the server installs their packs, the demo left
+# out (QINQIN_SEED_LANGUAGES decides without asking; QINQIN_AUTO_SEED=0 turns that off); the demo, and a refresh after
+# an image update, come from
 #   docker compose exec qinqin qinqin seed
 # The samples in plugins/samples (dictionaries and level packs) are not
 # shipped. Packs on the
@@ -249,6 +264,12 @@ ENV QINQIN_RUN_AS=10001:10001 QINQIN_HELPER_AS=10002:10002
 # as docker-compose.yml, also for `docker run` and other orchestrators.
 ENV QINQIN_TRUSTED_PROXIES=none
 ENV QINQIN_DATA=/data QINQIN_PACKS=/opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes,/opt/qinqin/images,/opt/qinqin/kanjivg
+# The languages the image was built with (DATA_LANGUAGES, DATA_MEANINGS above; empty: every language, and the first
+# administrator picks them in Setup). They stand in for QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS while those are
+# empty (the compose file passes them empty when unset).
+ARG DATA_LANGUAGES=
+ARG DATA_MEANINGS=
+ENV QINQIN_DATA_LANGUAGES=$DATA_LANGUAGES QINQIN_DATA_MEANINGS=$DATA_MEANINGS
 VOLUME /data
 EXPOSE 8080
 ENTRYPOINT ["qinqin"]

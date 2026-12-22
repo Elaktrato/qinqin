@@ -192,7 +192,7 @@ func TestExampleRoutesAccess(t *testing.T) {
 			t.Errorf("bob sees alice's AI example %+v", s)
 		}
 	}
-	if r := doJSON(t, http.MethodGet, e.url, "/api/entries/"+strconv.FormatInt(e.xuexi, 10), "", nil); r.StatusCode == 200 {
+	if r := doJSON(t, http.MethodGet, e.url, "/api/entries/"+strconv.FormatInt(e.xuexi, 10), readerToken(t, e.url), nil); r.StatusCode == 200 {
 		var anon struct {
 			Sentences []model.Sentence `json:"sentences"`
 		}

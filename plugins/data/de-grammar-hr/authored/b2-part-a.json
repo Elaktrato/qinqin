@@ -1,0 +1,868 @@
+{
+  "level": { "id": "b2" },
+  "rows": [
+    {
+      "row": 1,
+      "label": "The state passive with sein (Die Tür ist geöffnet.) vs. the process passive with werden",
+      "lesson": {
+        "id": "b2-zustandspassiv",
+        "level": "b2",
+        "title": "Pasiv stanja: Die Tür ist geöffnet",
+        "summary": "Pasiv stanja (Zustandspassiv) gradi se sa sein i participom II i opisuje rezultat radnje. Pasiv radnje s werden opisuje sam proces.",
+        "pattern": ["Subjekt + sein + ... + Partizip II", "Die Tür ist geöffnet. / Die Tür wird geöffnet."],
+        "body": [
+          "Njemački razlikuje dvije vrste pasiva. Pasiv radnje (Vorgangspassiv) gradi se s werden i opisuje proces: Die Tür wird geöffnet znači da netko upravo otvara vrata. Pasiv stanja (Zustandspassiv) gradi se sa sein i participom II: Die Tür ist geöffnet znači da su vrata otvorena, a to je rezultat neke ranije radnje. Oblik glagola sein stoji na drugom mjestu, a particip na kraju rečenice, kao u svakom okviru rečenice.",
+          "Pasiv stanja koristi se uglavnom u dva vremena: u prezentu (ist geöffnet) i u preteritu (war geöffnet). Izrazi kao schon, noch ili seit acht Uhr tipični su za stanje. Pasiv stanja moguć je samo s glagolima čija radnja ostavlja trajan rezultat: öffnen, schließen, reparieren, reservieren, putzen, kochen. Particip se ovdje ne sklanja jer je dio predikata, isto kao pridjev u rečenici Die Tür ist offen.",
+          "Hrvatski trpni pridjev s biti (vrata su otvorena) najčešće također opisuje stanje, pa ti pasiv stanja neće biti težak. Teži je pasiv s werden, koji na hrvatski obično prevodiš glagolom sa se (vrata se otvaraju) ili aktivnom rečenicom. Pitaj se: opisujem li proces ili rezultat? Ako se nešto upravo događa, koristi werden. I vršitelj radnje s von gotovo uvijek ide uz pasiv radnje, kao u kontrastnom primjeru Die Straße wird von einer Baufirma repariert: radovi su u tijeku.",
+          "U drugom kontrastnom primjeru, Das Auto ist gestern repariert worden, riječ je o pasivu radnje u perfektu: ist ... repariert worden. Tu ist pripada perfektu, a worden pokazuje da se radi o procesu koji se dogodio jučer. Bez worden rečenica bi opisivala samo stanje. Pazi: u pasivu se piše worden, a ne geworden."
+        ],
+        "examples": [
+          {
+            "id": "b2-zustandspassiv-1",
+            "text": "Das Geschäft ist seit acht Uhr geöffnet.",
+            "translation": "Trgovina je otvorena od osam sati.",
+            "focus": "ist",
+            "distractors": ["sind", "werden", "bist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-zustandspassiv-2",
+            "text": "Die Fenster sind schon geputzt.",
+            "translation": "Prozori su već oprani.",
+            "focus": "sind",
+            "distractors": ["haben", "ist", "seid"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-zustandspassiv-3",
+            "text": "Der Tisch ist für zwei Personen reserviert.",
+            "translation": "Stol je rezerviran za dvije osobe.",
+            "focus": "reserviert",
+            "distractors": ["reservieren", "reservierte", "reservierst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-zustandspassiv-4",
+            "text": "Die Straße wird von einer Baufirma repariert.",
+            "translation": "Cestu popravlja jedna građevinska tvrtka.",
+            "focus": "wird",
+            "distractors": ["werden", "hat", "wirst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-zustandspassiv-5",
+            "text": "Als wir ankamen, war das Essen schon gekocht.",
+            "translation": "Kad smo stigli, jelo je već bilo skuhano.",
+            "focus": "war",
+            "distractors": ["hatte", "waren", "ist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-zustandspassiv-6",
+            "text": "Das Auto ist gestern repariert worden.",
+            "translation": "Auto je jučer popravljen.",
+            "focus": "worden",
+            "distractors": ["geworden", "wurde", "werden"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["sein", "werden"]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Alternatives to the passive: man, sich lassen, -bar, sein + zu",
+      "lesson": {
+        "id": "b2-passive-alternatives",
+        "level": "b2",
+        "title": "Zamjene za pasiv: man, sich lassen, -bar, sein + zu",
+        "summary": "Umjesto pasiva s werden njemački često koristi man, sich lassen + infinitiv, pridjeve na -bar ili sein + zu + infinitiv.",
+        "pattern": ["man + Verb (3. lice jednine)", "Subjekt + lässt sich + ... + Infinitiv", "Subjekt + ist + ... + zu + Infinitiv"],
+        "body": [
+          "Pasiv s werden često zvuči službeno, pa njemački u svakodnevnom i u pisanom jeziku koristi zamjene. Najjednostavnija je man s glagolom u aktivu: Hier spricht man Deutsch, ovdje se govori njemački. Man je uvijek u nominativu, a glagol ide u treće lice jednine. Hrvatski ovdje koristi glagol sa se ili treće lice množine (kažu da ...), pa je man za tebe prirodan izbor.",
+          "Kad želiš reći da se nešto može učiniti, imaš tri mogućnosti. Sich lassen + infinitiv: Das Fenster lässt sich leicht öffnen, prozor se lako otvara. Pridjev na -bar, koji se gradi od prijelaznih glagola (glagola s akuzativnim objektom): lesbar, trinkbar, machbar (Diese Schrift ist kaum lesbar). Sein + zu + infinitiv: Das Problem ist leicht zu lösen. Sve tri znače otprilike kann ... werden.",
+          "Sein + zu + infinitiv ima i drugo značenje: mora se, treba. Der Antrag ist bis Freitag abzugeben znači da se zahtjev mora predati do petka. Koje je značenje u pitanju, vidiš iz konteksta; upute, propisi i obavijesti obično izražavaju obvezu. Kod razdvojnih glagola zu stoji između prefiksa i osnove i piše se zajedno s njima: abzugeben, anzumelden. Česta greška hrvatskih govornika je zu abgeben.",
+          "U kontrastnom primjeru Ich lasse das Fahrrad reparieren nema zamjenice sich. Tada lassen znači dati da netko drugi nešto napravi: ja dajem bicikl na popravak, ali ga ne popravljam sam. Lässt sich, gdje nema osobe koja nekome daje posao, znači samo da je nešto moguće: Das Fahrrad lässt sich reparieren, bicikl se može popraviti."
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-alternatives-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "Ovdje se govori njemački.",
+            "focus": "man",
+            "distractors": ["es", "sich", "wird"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "b2-passive-alternatives-2",
+            "text": "Das Fenster lässt sich leicht öffnen.",
+            "translation": "Prozor se lako otvara.",
+            "focus": "lässt sich",
+            "distractors": ["lässt es", "wird sich", "ist sich"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-passive-alternatives-3",
+            "text": "Diese Schrift ist kaum lesbar.",
+            "translation": "Ovaj se rukopis jedva može pročitati.",
+            "focus": "lesbar",
+            "distractors": ["lesend", "lesbaren", "lesen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-passive-alternatives-4",
+            "text": "Der Antrag ist bis Freitag abzugeben.",
+            "translation": "Zahtjev treba predati do petka.",
+            "focus": "abzugeben",
+            "distractors": ["zu abgeben", "abgeben", "abgibt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-passive-alternatives-5",
+            "text": "Die Rechnung ist sofort zu bezahlen.",
+            "translation": "Račun se mora odmah platiti.",
+            "focus": "zu bezahlen",
+            "distractors": ["bezahlen", "zu bezahlt", "bezahlt zu"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-passive-alternatives-6",
+            "text": "Ich lasse das Fahrrad reparieren.",
+            "translation": "Dajem bicikl na popravak.",
+            "focus": "lasse",
+            "distractors": ["lässt", "lassen", "lasst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["man", "lassen", "sich", "sein", "zu"]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Konjunktiv I in reported speech (Er sagt, er sei krank / habe keine Zeit)",
+      "lesson": {
+        "id": "b2-konjunktiv-i",
+        "level": "b2",
+        "title": "Konjunktiv I u neupravnom govoru: er sei, er habe",
+        "summary": "Konjunktivom I prenosiš tuđe riječi bez jamstva da su istinite. Tipičan je za vijesti i službene tekstove: Er sagt, er sei krank.",
+        "pattern": ["Er sagt, er sei / habe / komme ...", "Er sagt, dass er krank sei.", "Sie sagen, sie hätten ... (kad je konjunktiv I = indikativ)"],
+        "body": [
+          "Konjunktiv I služi u neupravnom govoru (indirekte Rede): njime prenosiš što je netko drugi rekao, a da time ne tvrdiš da je to istina. Tipičan je u vijestima, novinama i službenim tekstovima. Er sagt, er sei krank znači da on kaže da je bolestan, ali onaj koji to prenosi ne jamči za to. Hrvatski nema poseban glagolski oblik za to; razliku izražavamo riječima kao navodno ili prema njegovim riječima.",
+          "Konjunktiv I gradi se od osnove infinitiva i nastavaka -e, -est, -e, -en, -et, -en. U praksi se najviše koristi treće lice jednine: er habe, er komme, er könne, er werde. Glagol sein je nepravilan: ich sei, du seist, er sei, wir seien, ihr seiet, sie seien. Veznik dass može izostati; tada glagol stoji na drugom mjestu (Er sagt, er sei krank), a s dass na kraju (Er sagt, dass er krank sei).",
+          "Kad je oblik konjunktiva I jednak indikativu, što je čest slučaj u množini (sie haben, wir kommen), uzima se konjunktiv II: Die Nachbarn behaupten, sie hätten nichts gehört. Za prošlost se koristi sei ili habe s participom II: Der Fahrer sei zu schnell gefahren. Glagoli koji u perfektu idu sa sein zadržavaju sei, a ne habe. Budućnost se izražava s werde: Die Firma werde neue Stellen schaffen.",
+          "U kontrastnom primjeru vidiš upravni govor: Er sagte: „Ich bin heute krank.“ Riječi se navode doslovno, u navodnicima, pa stoji indikativ bin. Konjunktiv I dolazi tek kad rečenicu prepričaš: Er sagte, er sei heute krank. U razgovornom jeziku Nijemci i u neupravnom govoru često koriste indikativ ili konjunktiv II, ali u pisanom jeziku i u vijestima očekuje se konjunktiv I."
+        ],
+        "examples": [
+          {
+            "id": "b2-konjunktiv-i-1",
+            "text": "Er sagt, er sei krank.",
+            "translation": "Kaže da je bolestan.",
+            "focus": "sei",
+            "distractors": ["seie", "sein", "seist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-konjunktiv-i-2",
+            "text": "Die Ministerin erklärte, sie habe keine Zeit für Interviews.",
+            "translation": "Ministrica je izjavila da nema vremena za intervjue.",
+            "focus": "habe",
+            "distractors": ["habest", "habt", "hättest"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-3",
+            "text": "Der Sprecher sagte, die Firma werde bald neue Stellen schaffen.",
+            "translation": "Glasnogovornik je rekao da će tvrtka uskoro otvoriti nova radna mjesta.",
+            "focus": "werde",
+            "distractors": ["werden", "wirst", "würden"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-4",
+            "text": "Die Nachbarn behaupten, sie hätten nichts gehört.",
+            "translation": "Susjedi tvrde da nisu ništa čuli.",
+            "focus": "hätten",
+            "distractors": ["hättest", "hättet", "habt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-konjunktiv-i-5",
+            "text": "Marko meint, er könne morgen nicht kommen.",
+            "translation": "Marko misli da sutra neće moći doći.",
+            "focus": "könne",
+            "distractors": ["können", "könnest", "konnte"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-6",
+            "text": "Die Polizei teilte mit, der Fahrer sei zu schnell gefahren.",
+            "translation": "Policija je priopćila da je vozač vozio prebrzo.",
+            "focus": "sei",
+            "distractors": ["habe", "seien", "sein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-konjunktiv-i-7",
+            "text": "Er sagte: „Ich bin heute krank.“",
+            "translation": "Rekao je: „Danas sam bolestan.“",
+            "focus": "bin",
+            "distractors": ["sei", "ist", "bist"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["sein", "haben", "werden", "können"]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Participles as adjectives (das schlafende Kind, das gekochte Ei)",
+      "lesson": {
+        "id": "b2-participle-adjectives",
+        "level": "b2",
+        "title": "Participi kao pridjevi: das schlafende Kind, das gekochte Ei",
+        "summary": "Particip I (schlafend) ima aktivno značenje, a particip II (gekocht) obično pasivno. Ispred imenice oba se sklanjaju kao pridjevi.",
+        "pattern": ["Artikel + Infinitiv + d + Endung + Nomen (das schlafende Kind)", "Artikel + Partizip II + Endung + Nomen (das gekochte Ei)"],
+        "body": [
+          "Particip I (Partizip I) gradi se od infinitiva i nastavka -d: schlafen, schlafend; lachen, lachend. Ima aktivno značenje i opisuje radnju koja traje u isto vrijeme: das schlafende Kind je dijete koje spava. Na hrvatski ga obično prevodiš odnosnom rečenicom (dijete koje spava) ili pridjevom na -ći (rastuće cijene), ali u njemačkom je to običan pridjev s nastavcima.",
+          "Particip II (Partizip II) kao pridjev obično ima pasivno i prošlo značenje: das gekochte Ei je jaje koje je skuhano, das gestohlene Fahrrad bicikl koji je ukraden. Odgovara hrvatskom trpnom pridjevu: kuhano jaje, ukradeni bicikl. Kod glagola koji u perfektu idu sa sein i označuju promjenu stanja ili završenu radnju particip II ima aktivno značenje: der angekommene Zug je vlak koji je stigao.",
+          "Kad particip stoji ispred imenice, sklanja se kao svaki pridjev: das schlafende Kind, ein schlafendes Kind, mit dem schlafenden Kind, die steigenden Preise. Najčešća greška je zaboraviti nastavak ili staviti pogrešan. Pazi i na to da particip I uvijek ima d: schlafende, a ne schlafene.",
+          "U kontrastnom primjeru Das Ei ist schon gekocht particip stoji iza glagola sein kao dio predikata. Tada nema nastavka, kao ni pridjev u rečenici Das Ei ist weich. Nastavak dobiva samo particip ispred imenice: das gekochte Ei."
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-adjectives-1",
+            "text": "Weck das schlafende Kind nicht auf!",
+            "translation": "Nemoj probuditi dijete koje spava!",
+            "focus": "schlafende",
+            "distractors": ["geschlafene", "schlafenden", "schlafend"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-participle-adjectives-2",
+            "text": "Zum Frühstück esse ich gern ein gekochtes Ei.",
+            "translation": "Za doručak rado jedem kuhano jaje.",
+            "focus": "gekochtes",
+            "distractors": ["gekochte", "gekochten", "kochen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-participle-adjectives-3",
+            "text": "Die steigenden Preise machen vielen Familien Sorgen.",
+            "translation": "Rastuće cijene brinu mnoge obitelji.",
+            "focus": "steigenden",
+            "distractors": ["gestiegene", "steigende", "steigend"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-participle-adjectives-4",
+            "text": "Das gestohlene Fahrrad wurde im Park gefunden.",
+            "translation": "Ukradeni bicikl pronađen je u parku.",
+            "focus": "gestohlene",
+            "distractors": ["stehlende", "gestohlenen", "gestohlen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-participle-adjectives-5",
+            "text": "Das Ei ist schon gekocht.",
+            "translation": "Jaje je već skuhano.",
+            "focus": "gekocht",
+            "distractors": ["gekochte", "gekochtes", "gekochten"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-participle-adjectives-6",
+            "text": "Wir sprachen mit den streikenden Arbeitern.",
+            "translation": "Razgovarali smo s radnicima koji štrajkaju.",
+            "focus": "streikenden",
+            "distractors": ["gestreikten", "streikende", "streikend"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Extended participle phrases (der seit Jahren geplante Bau)",
+      "lesson": {
+        "id": "b2-extended-attribute",
+        "level": "b2",
+        "title": "Prošireni participski atribut: der seit Jahren geplante Bau",
+        "summary": "U pisanom jeziku ispred imenice može stajati cijela skupina riječi s participom na kraju. Najlakše ćeš je razumjeti kao skraćenu odnosnu rečenicu.",
+        "pattern": ["Artikel + (Ergänzungen) + Partizip + Endung + Nomen", "der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"],
+        "body": [
+          "U pisanom njemačkom, osobito u novinama i stručnim tekstovima, ispred imenice može stajati cijela skupina riječi koja tu imenicu opisuje: der seit Jahren geplante Bau. To je prošireni participski atribut (erweitertes Partizipialattribut). Između člana i imenice stoje dodaci, a na kraju, neposredno ispred imenice, particip s pridjevskim nastavkom.",
+          "Takvu skupinu najlakše razumiješ ako je pretvoriš u odnosnu rečenicu: der seit Jahren geplante Bau znači der Bau, der seit Jahren geplant ist. Particip II daje pasivno značenje (die von der Regierung beschlossenen Maßnahmen, mjere koje je donijela vlada), a particip I aktivno (der seit einer Stunde wartende Kunde, kupac koji čeka već sat vremena). Kod čitanja pomaže pravilo: kad iza člana ne slijedi odmah imenica, potraži particip i imenicu dalje u rečenici i najprije spoji njih s članom.",
+          "Hrvatski ima sličnu konstrukciju (godinama planirana gradnja), ali rijetko tako dugu, pa se njemački atribut obično prevodi odnosnom rečenicom. Pazi na nastavak participa: on ovisi o članu, padežu i broju, točno kao kod pridjeva: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
+          "U kontrastnom primjeru isti sadržaj izražen je odnosnom rečenicom: Der Bau, der seit Jahren geplant ist, beginnt im Mai. U odnosnoj rečenici particip stoji uz glagol sein kao dio predikata i nema nastavka. U govoru je odnosna rečenica mnogo češća, a prošireni atribut tipičan je za pisani jezik."
+        ],
+        "examples": [
+          {
+            "id": "b2-extended-attribute-1",
+            "text": "Der seit Jahren geplante Bau beginnt im Mai.",
+            "translation": "Godinama planirana gradnja počinje u svibnju.",
+            "focus": "geplante",
+            "distractors": ["planende", "geplanten", "geplant"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-extended-attribute-2",
+            "text": "Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.",
+            "translation": "Mjere koje je donijela vlada vrijede od ponedjeljka.",
+            "focus": "beschlossenen",
+            "distractors": ["beschlossene", "beschließenden", "beschlossen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-extended-attribute-3",
+            "text": "Wir sprechen mit dem seit einer Stunde wartenden Kunden.",
+            "translation": "Razgovaramo s kupcem koji čeka već sat vremena.",
+            "focus": "wartenden",
+            "distractors": ["gewarteten", "wartende", "wartend"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-extended-attribute-4",
+            "text": "Das gestern im Bundestag diskutierte Gesetz ist umstritten.",
+            "translation": "Zakon o kojem se jučer raspravljalo u Bundestagu sporan je.",
+            "focus": "diskutierte",
+            "distractors": ["diskutierende", "diskutierten", "diskutiert"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-5",
+            "text": "Die immer stärker steigenden Mieten sind ein großes Problem.",
+            "translation": "Najamnine koje sve brže rastu velik su problem.",
+            "focus": "steigenden",
+            "distractors": ["gestiegene", "steigende", "steigend"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-extended-attribute-6",
+            "text": "Der Bau, der seit Jahren geplant ist, beginnt im Mai.",
+            "translation": "Gradnja koja se planira godinama počinje u svibnju.",
+            "focus": "geplant",
+            "distractors": ["geplante", "geplanten", "planende"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Nominal style: turning verbs into nouns (bei der Ankunft = als wir ankamen)",
+      "lesson": {
+        "id": "b2-nominalisation",
+        "level": "b2",
+        "title": "Nominalni stil: bei der Ankunft umjesto als wir ankamen",
+        "summary": "U službenom i pisanom jeziku zavisna rečenica često postaje imenica s prijedlogom: als wir ankamen postaje bei der Ankunft.",
+        "pattern": ["als / wenn ... → bei + Dativ", "nachdem ... → nach + Dativ, während ... → während + Genitiv", "Verb + Subjekt → Nomen + Genitiv (die Ankunft des Zuges)"],
+        "body": [
+          "U službenom i pisanom jeziku Nijemci često umjesto zavisne rečenice koriste imenicu s prijedlogom. To je nominalni stil (Nominalstil): Als wir ankamen, war es dunkel postaje Bei der Ankunft war es dunkel. Rečenica je kraća, ali gušća, pa je tipična za vijesti, službena pisma i stručne tekstove.",
+          "Imenice od glagola grade se na nekoliko načina. Infinitiv kao imenica uvijek je srednjeg roda i piše se velikim slovom: das Essen, das Lesen. Nastavak -ung daje imenice ženskog roda: erhöhen, die Erhöhung; entscheiden, die Entscheidung. Neke imenice imaju promijenjenu osnovu i treba ih naučiti napamet: ankommen, die Ankunft; abfahren, die Abfahrt; beginnen, der Beginn. Subjekt ili objekt glagola obično prelazi u genitiv: der Zug kommt an postaje die Ankunft des Zuges.",
+          "Veznici se zamjenjuju prijedlozima: als i wenn postaju bei, nachdem postaje nach, bevor postaje vor, während ostaje während, ali s genitivom, a weil postaje wegen. Pazi na padež koji traži prijedlog: nach dem Essen (dativ), während des Studiums (genitiv; während dem Studium čuje se u govoru, ali nije standard). Hrvatski također poznaje ovakav stil (po dolasku, nakon jela, tijekom studija), pa ti logika neće biti strana.",
+          "U kontrastnom primjeru Als wir ankamen, war es schon dunkel vidiš glagolski stil sa zavisnom rečenicom. Als je veznik i traži glagol na kraju rečenice, a bei je prijedlog iza kojeg dolazi samo imenica. Ne miješaj ih: nije moguće ni als der Ankunft ni bei wir ankamen."
+        ],
+        "examples": [
+          {
+            "id": "b2-nominalisation-1",
+            "text": "Bei der Ankunft des Zuges war es schon dunkel.",
+            "translation": "Pri dolasku vlaka već je bio mrak.",
+            "focus": "der Ankunft",
+            "distractors": ["die Ankunft", "dem Ankunft", "der Ankommen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-nominalisation-2",
+            "text": "Nach dem Essen machen wir einen Spaziergang.",
+            "translation": "Nakon jela idemo u šetnju.",
+            "focus": "dem Essen",
+            "distractors": ["der Essen", "das Essen", "den Essen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-nominalisation-3",
+            "text": "Wegen der Erhöhung der Preise kaufen viele Leute weniger.",
+            "translation": "Zbog povećanja cijena mnogi ljudi kupuju manje.",
+            "focus": "Erhöhung",
+            "distractors": ["Erhöhen", "Erhöhte", "Erhöhheit"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-nominalisation-4",
+            "text": "Die Entscheidung des Gerichts wird morgen erwartet.",
+            "translation": "Odluka suda očekuje se sutra.",
+            "focus": "Entscheidung",
+            "distractors": ["Entscheiden", "Entschied", "Entscheidungen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-nominalisation-5",
+            "text": "Während des Studiums arbeitete Ivana in einem Café.",
+            "translation": "Tijekom studija Ivana je radila u kafiću.",
+            "focus": "des Studiums",
+            "distractors": ["der Studium", "das Studium", "des Studium"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-nominalisation-6",
+            "text": "Als wir ankamen, war es schon dunkel.",
+            "translation": "Kad smo stigli, već je bio mrak.",
+            "focus": "Als",
+            "distractors": ["Wann", "Bei", "Nach"],
+            "contrast": true,
+            "kinds": ["clearly-wrong"]
+          }
+        ],
+        "words": ["bei", "nach", "Ankunft", "Entscheidung", "Erhöhung"]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Futur II and werden for assumptions (Er wird schon angekommen sein.)",
+      "lesson": {
+        "id": "b2-futur-ii",
+        "level": "b2",
+        "title": "Futur II i werden za pretpostavke: Er wird schon angekommen sein",
+        "summary": "Futur II (werden + particip II + haben/sein) najčešće izražava pretpostavku o prošlosti, a rjeđe radnju završenu do nekog trenutka u budućnosti.",
+        "pattern": ["werden (2. mjesto) + ... + Partizip II + haben/sein", "Er wird schon angekommen sein.", "Sie wird wohl zu Hause sein. (Futur I)"],
+        "body": [
+          "Futur II gradi se od oblika glagola werden, participa II i infinitiva haben ili sein: Er wird angekommen sein, Ich werde den Bericht geschrieben haben. Werden stoji na drugom mjestu, a particip i pomoćni glagol na kraju rečenice. Haben ili sein biraš kao u perfektu: angekommen sein, geschrieben haben.",
+          "U praksi se futur II najčešće koristi za pretpostavku o prošlosti: Er wird schon angekommen sein znači sigurno je već stigao ili vjerojatno je već stigao. Često ga prate riječi wohl, schon, sicher, bestimmt. Rjeđe izražava radnju koja će biti završena do nekog trenutka u budućnosti: Bis Freitag werde ich den Bericht geschrieben haben. U tom značenju Nijemci u govoru često radije kažu jednostavno Bis Freitag habe ich den Bericht geschrieben.",
+          "Hrvatski govornici često pogriješe u pomoćnom glagolu na kraju: angekommen haben umjesto angekommen sein. Provjeri perfekt: ist angekommen, dakle angekommen sein; hat gelesen, dakle gelesen haben. Hrvatski za pretpostavku obično koristi prilog (sigurno, valjda, vjerojatno) i perfekt, a njemački to može izraziti samim glagolom werden.",
+          "U kontrastnom primjeru Sie wird jetzt wohl zu Hause sein vidiš futur I u istom značenju pretpostavke, ali o sadašnjosti: sad je valjda kod kuće. Futur I ima samo infinitiv (sein), a futur II particip i infinitiv (gewesen sein, gelesen haben). Pitaj se: pretpostavljam li nešto o sadašnjosti ili o onome što se već dogodilo?"
+        ],
+        "examples": [
+          {
+            "id": "b2-futur-ii-1",
+            "text": "Er wird schon angekommen sein.",
+            "translation": "Sigurno je već stigao.",
+            "focus": "angekommen sein",
+            "distractors": ["angekommen haben", "ankommen sein", "angekommen werden"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-futur-ii-2",
+            "text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+            "translation": "Do petka ću napisati izvješće.",
+            "focus": "geschrieben haben",
+            "distractors": ["geschrieben sein", "schreiben haben", "geschrieben werden"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-futur-ii-3",
+            "text": "Ana wird den Zug verpasst haben.",
+            "translation": "Ana je vjerojatno propustila vlak.",
+            "focus": "haben",
+            "distractors": ["sein", "werden", "hat"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-futur-ii-4",
+            "text": "In zwei Jahren werden wir das Haus abbezahlt haben.",
+            "translation": "Za dvije godine otplatit ćemo kuću.",
+            "focus": "werden",
+            "distractors": ["werde", "wird", "sind"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-futur-ii-5",
+            "text": "Sie wird jetzt wohl zu Hause sein.",
+            "translation": "Sad je valjda kod kuće.",
+            "focus": "sein",
+            "distractors": ["ist", "seien", "sind"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-futur-ii-6",
+            "text": "Der Chef wird die E-Mail wohl schon gelesen haben.",
+            "translation": "Šef je vjerojatno već pročitao e-mail.",
+            "focus": "gelesen haben",
+            "distractors": ["gelesen sein", "lesen haben", "gelesen hat"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["werden", "haben", "sein", "wohl"]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Modal verbs for assumptions and claims (Er muss krank sein. Sie soll reich sein.)",
+      "lesson": {
+        "id": "b2-subjective-modals",
+        "level": "b2",
+        "title": "Modalni glagoli za pretpostavke i tvrdnje: Er muss krank sein",
+        "summary": "Modalnim glagolima govornik može izraziti koliko je siguran (muss, dürfte, kann) ili prenijeti tuđu tvrdnju (soll, will).",
+        "pattern": ["muss / dürfte / kann / könnte + ... + Infinitiv", "soll / will + ... + Infinitiv (tvrdnja)", "muss + ... + Partizip II + haben/sein (prošlost)"],
+        "body": [
+          "Modalni glagoli osim osnovnog (objektivnog) značenja imaju i subjektivno značenje: govornik njima pokazuje koliko je siguran u nešto ili prenosi tuđu tvrdnju. Er muss krank sein ne znači da on mora biti bolestan, nego sigurno je bolestan. Oblik je isti kao inače: modalni glagol stoji na drugom mjestu, a infinitiv na kraju.",
+          "Stupnjevi sigurnosti su: muss (gotovo sam siguran), dürfte (vjerojatno; oblik konjunktiva II), kann (moguće je), kann nicht (nemoguće je: Das kann nicht stimmen) i könnte (možda). Sollen i wollen prenose tvrdnje: Sie soll reich sein znači kažu da je bogata, a Der Minister will nichts gewusst haben znači da ministar tvrdi da nije ništa znao, ali govornik mu ne vjeruje posve. Kod wollen tvrdnju iznosi sam subjekt, a kod sollen netko drugi.",
+          "Za pretpostavku o prošlosti iza modalnog glagola dolazi infinitiv perfekta, to jest particip II i haben ili sein: Petra muss den Schlüssel verloren haben, Petra je sigurno izgubila ključ. Pazi: modalni glagol ostaje u prezentu jer je pretpostavka sadašnja, a prošlost je izražena infinitivom. Hrvatski to izražava prilozima (sigurno, navodno, vjerojatno), pa je ovo za tebe nov način izražavanja.",
+          "U kontrastnom primjeru Ich muss heute länger arbeiten glagol müssen ima objektivno značenje: to je obveza, a ne pretpostavka. Razliku vidiš iz konteksta. Subjektivno značenje često dolazi uz glagol sein i uz infinitiv perfekta, a objektivno uz radnje koje netko treba, smije ili želi obaviti."
+        ],
+        "examples": [
+          {
+            "id": "b2-subjective-modals-1",
+            "text": "Er muss krank sein, er hustet die ganze Zeit.",
+            "translation": "Sigurno je bolestan, stalno kašlje.",
+            "focus": "muss",
+            "distractors": ["müsst", "müssen", "sollt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-subjective-modals-2",
+            "text": "Sie soll sehr reich sein.",
+            "translation": "Kažu da je jako bogata.",
+            "focus": "soll",
+            "distractors": ["sollt", "sollst", "solltest"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-subjective-modals-3",
+            "text": "Das kann nicht stimmen.",
+            "translation": "To ne može biti točno.",
+            "focus": "kann",
+            "distractors": ["könnt", "können", "kannst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-subjective-modals-4",
+            "text": "Er dürfte etwa vierzig Jahre alt sein.",
+            "translation": "Vjerojatno ima četrdesetak godina.",
+            "focus": "dürfte",
+            "distractors": ["dürftet", "dürften", "durfte"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-subjective-modals-5",
+            "text": "Der Minister will vom Skandal nichts gewusst haben.",
+            "translation": "Ministar tvrdi da o skandalu nije ništa znao.",
+            "focus": "will",
+            "distractors": ["willst", "wollen", "wollt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-subjective-modals-6",
+            "text": "Petra muss den Schlüssel verloren haben.",
+            "translation": "Petra je sigurno izgubila ključ.",
+            "focus": "verloren haben",
+            "distractors": ["verloren sein", "verlieren haben", "verloren hat"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-subjective-modals-7",
+            "text": "Ich muss heute länger arbeiten.",
+            "translation": "Danas moram dulje raditi.",
+            "focus": "muss",
+            "distractors": ["müsst", "müssen", "musst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["müssen", "sollen", "können", "dürfen", "wollen"]
+      }
+    },
+    {
+      "row": 9,
+      "label": "als ob / als wenn with Konjunktiv II",
+      "lesson": {
+        "id": "b2-als-ob",
+        "level": "b2",
+        "title": "Als ob i als wenn s konjunktivom II: kao da",
+        "summary": "Als ob i als wenn uvode nestvarnu usporedbu s konjunktivom II i glagolom na kraju; kraći oblik als stavlja glagol odmah iza als.",
+        "pattern": ["..., als ob / als wenn + ... + Verb (Konjunktiv II, na kraju)", "..., als + Verb (Konjunktiv II) + Subjekt + ..."],
+        "body": [
+          "Als ob i als wenn uvode nestvarnu usporedbu: nešto izgleda tako, ali nije, ili govornik ne zna je li. Er tut so, als ob er nichts wüsste znači da se pravi da ništa ne zna. Glagol stoji na kraju, kao u svakoj zavisnoj rečenici, i obično je u konjunktivu II: wüsste, wäre, hätte, ginge ili würde + infinitiv.",
+          "Postoji i kraći oblik samo s als: tada glagol dolazi odmah iza als, a subjekt iza njega. Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen znači isto što i als ob sie in Berlin aufgewachsen wäre. Za radnju koja je prethodila koristi se konjunktiv II prošlosti: als hättest du nicht geschlafen. Tipični glagoli u glavnoj rečenici su so tun, aussehen, sich fühlen, klingen i es scheint.",
+          "Hrvatski kaže kao da i koristi indikativ (kao da ništa ne zna), pa hrvatski govornici često stave indikativ i u njemačkom. U razgovornom jeziku to se ponekad čuje, ali u standardnom jeziku očekuje se konjunktiv II. Pazi i na red riječi: uz als ob glagol je na kraju, a uz samo als odmah iza als. U pisanom jeziku moguć je i konjunktiv I (als ob er nichts wisse).",
+          "U kontrastnom primjeru Er arbeitet so schnell wie sein Kollege usporedba je stvarna: obojica zaista rade brzo. Tada stoji wie, bez zavisne rečenice i bez konjunktiva. Als ob koristi samo kad je usporedba zamišljena ili nestvarna."
+        ],
+        "examples": [
+          {
+            "id": "b2-als-ob-1",
+            "text": "Er tut so, als ob er nichts wüsste.",
+            "translation": "Pravi se da ništa ne zna.",
+            "focus": "wüsste",
+            "distractors": ["wüsstest", "wissen", "weißt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-als-ob-2",
+            "text": "Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen.",
+            "translation": "Govori njemački kao da je odrasla u Berlinu.",
+            "focus": "wäre",
+            "distractors": ["hätte", "würde", "ist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-als-ob-3",
+            "text": "Du siehst aus, als hättest du nicht geschlafen.",
+            "translation": "Izgledaš kao da nisi spavao.",
+            "focus": "hättest",
+            "distractors": ["hast", "wärst", "hätte"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-als-ob-4",
+            "text": "Marko lief, als ob es um sein Leben ginge.",
+            "translation": "Marko je trčao kao da mu je život u pitanju.",
+            "focus": "ginge",
+            "distractors": ["gingen", "gingest", "gegangen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-als-ob-5",
+            "text": "Es sieht so aus, als würde es gleich regnen.",
+            "translation": "Izgleda kao da će uskoro pasti kiša.",
+            "focus": "würde",
+            "distractors": ["wird", "würden", "wurde"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-als-ob-6",
+            "text": "Lena tut so, als wenn sie krank wäre.",
+            "translation": "Lena se pravi da je bolesna.",
+            "focus": "als wenn",
+            "distractors": ["als dass", "ob als", "als wann"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-als-ob-7",
+            "text": "Er arbeitet so schnell wie sein Kollege.",
+            "translation": "Radi jednako brzo kao njegov kolega.",
+            "focus": "wie",
+            "distractors": ["als ob", "wenn", "dass"],
+            "contrast": true,
+            "kinds": ["clearly-wrong"]
+          }
+        ],
+        "words": ["als", "ob", "wenn"]
+      }
+    },
+    {
+      "row": 10,
+      "label": "More genitive prepositions (aufgrund, innerhalb, außerhalb, statt, anhand, bezüglich)",
+      "lesson": {
+        "id": "b2-genitive-prepositions",
+        "level": "b2",
+        "title": "Još prijedloga s genitivom: aufgrund, innerhalb, außerhalb, statt",
+        "summary": "Aufgrund, innerhalb, außerhalb, statt, anhand i bezüglich traže genitiv i tipični su za pisani i službeni jezik.",
+        "pattern": ["aufgrund / innerhalb / außerhalb + Genitiv", "statt / anhand / bezüglich + Genitiv", "außer + Dativ"],
+        "body": [
+          "Osim wegen, trotz i während postoji još niz prijedloga s genitivom, tipičnih za pisani i službeni jezik. Aufgrund znači zbog, na temelju (aufgrund des Regens). Innerhalb i außerhalb znače unutar i izvan, za mjesto i za vrijeme (innerhalb einer Woche, außerhalb der Stadt). Statt ili anstatt znači umjesto, anhand znači pomoću, na temelju (anhand der Daten), a bezüglich znači u vezi s, što se tiče (bezüglich Ihrer Anfrage).",
+          "Iza ovih prijedloga član i pridjev stoje u genitivu: des starken Regens, einer Woche, der Stadt, eines Autos. Imenice muškog i srednjeg roda u jednini dobivaju -s ili -es: des Regens, eines Autos. Hrvatski također ima genitiv iza prijedloga (zbog kiše, izvan grada, umjesto auta), pa je logika ista, samo moraš znati njemačke nastavke.",
+          "U razgovornom jeziku Nijemci iza nekih od ovih prijedloga, osobito iza statt i wegen, ponekad koriste dativ, ali u pisanom jeziku pravilan je genitiv. Ako se genitiv u množini ne vidi jer nema člana ni pridjeva, koristi se von s dativom: innerhalb von zwei Wochen.",
+          "U kontrastnom primjeru Außer meinem Bruder waren alle da vidiš prijedlog außer. On znači osim i traži dativ, iako izgleda slično kao außerhalb. Außerhalb (izvan) ide s genitivom: außerhalb der Stadt, a außer s dativom: außer meinem Bruder."
+        ],
+        "examples": [
+          {
+            "id": "b2-genitive-prepositions-1",
+            "text": "Aufgrund des starken Regens wurde das Spiel abgesagt.",
+            "translation": "Zbog jake kiše utakmica je otkazana.",
+            "focus": "des starken Regens",
+            "distractors": ["dem starken Regen", "der starke Regen", "des starken Regen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-genitive-prepositions-2",
+            "text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
+            "translation": "Molimo, platite račun u roku od tjedan dana.",
+            "focus": "einer Woche",
+            "distractors": ["eine Woche", "einem Woche", "einen Woche"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-3",
+            "text": "Außerhalb der Stadt sind die Mieten niedriger.",
+            "translation": "Izvan grada najamnine su niže.",
+            "focus": "der Stadt",
+            "distractors": ["die Stadt", "den Stadt", "dem Stadt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-genitive-prepositions-4",
+            "text": "Statt eines Autos kaufte Luka ein Fahrrad.",
+            "translation": "Umjesto auta Luka je kupio bicikl.",
+            "focus": "eines Autos",
+            "distractors": ["eines Auto", "einen Autos", "ein Autos"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-genitive-prepositions-5",
+            "text": "Anhand der Daten kann man den Trend gut erkennen.",
+            "translation": "Na temelju podataka trend se dobro vidi.",
+            "focus": "der Daten",
+            "distractors": ["den Daten", "die Daten", "dem Daten"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-6",
+            "text": "Bezüglich Ihrer Anfrage melden wir uns morgen.",
+            "translation": "U vezi s Vašim upitom javit ćemo se sutra.",
+            "focus": "Ihrer Anfrage",
+            "distractors": ["Ihre Anfrage", "Ihren Anfrage", "Ihrem Anfrage"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-genitive-prepositions-7",
+            "text": "Außer meinem Bruder waren alle da.",
+            "translation": "Osim mog brata, svi su bili tu.",
+            "focus": "meinem Bruder",
+            "distractors": ["meines Bruders", "meinen Bruder", "mein Bruder"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["aufgrund", "innerhalb", "außerhalb", "statt", "anhand", "bezüglich", "außer"]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Conditional and time connectors: falls, sofern, solange, sobald, sooft",
+      "lesson": {
+        "id": "b2-falls-sobald",
+        "level": "b2",
+        "title": "Veznici uvjeta i vremena: falls, sofern, solange, sobald, sooft",
+        "summary": "Falls i sofern uvode uvjet, a sobald (čim), solange (dok god) i sooft (svaki put kad) vrijeme. Svi su zavisni veznici s glagolom na kraju.",
+        "pattern": ["falls / sofern / sobald / solange / sooft + ... + Verb (na kraju)", "Falls es regnet, bleiben wir zu Hause."],
+        "body": [
+          "Falls i sofern uvode uvjet, slično kao wenn. Falls naglašava da je uvjet samo moguć: Falls es regnet, bleiben wir zu Hause, ako slučajno bude kiše, ostajemo kod kuće. Sofern je formalniji i znači pod uvjetom da: Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+          "Sobald, solange i sooft vremenski su veznici. Sobald znači čim: Ruf mich an, sobald du in Zagreb bist. Solange znači dokle god, sve dok: Solange du Fieber hast, solltest du nicht arbeiten. Sooft znači svaki put kad: Sooft ich in Wien bin, besuche ich meine Tante. Svi su ovi veznici zavisni, pa glagol stoji na kraju zavisne rečenice, a razdvojni glagoli ostaju spojeni: sofern das Wetter mitspielt.",
+          "Kad zavisna rečenica stoji na početku, ona zauzima prvo mjesto, pa glavna rečenica počinje glagolom: Falls es regnet, bleiben wir zu Hause. Hrvatski ovdje ima slobodan red riječi, pa hrvatski govornici često pogriješe i stave subjekt ispred glagola (wir bleiben). Zapamti: zavisna rečenica, zarez, glagol, subjekt.",
+          "U kontrastnom primjeru Ich rufe dich sofort an stoji prilog sofort (odmah), a ne veznik sobald. Sofort ne uvodi rečenicu i ne mijenja red riječi, dok sobald uvodi zavisnu rečenicu s glagolom na kraju. Slično je i so oft, pisano odvojeno: to je prilog (tako često), a sooft kao jedna riječ je veznik."
+        ],
+        "examples": [
+          {
+            "id": "b2-falls-sobald-1",
+            "text": "Falls es regnet, bleiben wir zu Hause.",
+            "translation": "Ako bude padala kiša, ostajemo kod kuće.",
+            "focus": "bleiben wir",
+            "distractors": ["wir bleiben", "bleiben uns", "wir bleibt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-falls-sobald-2",
+            "text": "Ruf mich an, sobald du in Zagreb bist.",
+            "translation": "Nazovi me čim budeš u Zagrebu.",
+            "focus": "du in Zagreb bist",
+            "distractors": ["bist du in Zagreb", "du bist in Zagreb", "in Zagreb du bist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-falls-sobald-3",
+            "text": "Solange du Fieber hast, solltest du nicht arbeiten.",
+            "translation": "Dok imaš temperaturu, ne bi trebao raditi.",
+            "focus": "solltest du",
+            "distractors": ["du solltest", "du sollst", "sollt du"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-falls-sobald-4",
+            "text": "Sooft ich in Wien bin, besuche ich meine Tante.",
+            "translation": "Svaki put kad sam u Beču, posjetim tetu.",
+            "focus": "Sooft",
+            "distractors": ["Sofort", "Wie oft", "Oft"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "b2-falls-sobald-5",
+            "text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+            "translation": "Ako vrijeme dopusti, koncert će se održati na otvorenom.",
+            "focus": "mitspielt",
+            "distractors": ["spielt mit", "mitspielen", "mit spielt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "b2-falls-sobald-6",
+            "text": "Ich rufe dich sofort an.",
+            "translation": "Odmah ću te nazvati.",
+            "focus": "sofort",
+            "distractors": ["sobald", "sofern", "falls"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["falls", "sofern", "solange", "sobald", "sooft"]
+      }
+    }
+  ]
+}

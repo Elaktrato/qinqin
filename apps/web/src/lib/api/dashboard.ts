@@ -48,7 +48,7 @@ export interface DashboardAnswer {
 		updateCheckErrors: number;
 		loginFailures: number;
 	};
-	queues: { openReports: number; waitingSignUps: number };
+	queues: { openReports: number; waitingSignUps: number; newProblemReports: number };
 	adminActions: { action: string; count: number }[];
 }
 

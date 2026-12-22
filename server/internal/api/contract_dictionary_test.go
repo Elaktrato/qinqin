@@ -3,6 +3,7 @@ package api_test
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"maps"
@@ -10,6 +11,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"reflect"
 	"slices"
 	"strconv"
 	"testing"
@@ -18,6 +20,7 @@ import (
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/pack"
+	"qinqin/internal/packs"
 )
 
 // The route answers #419 added to docs/contracts/ (dictionary/ and the
@@ -161,20 +164,51 @@ func TestContractDictionarySearch(t *testing.T) {
 		t.Fatal(err)
 	}
 	f := contractFixture(t, "dictionary/search.json")
-	live := wantStatus(t, ts.URL, "GET", "/api/search?q=hao&lang=zh", "", nil, 200)
+	live := wantStatus(t, ts.URL, "GET", "/api/search?q=hao&lang=zh", readerToken(t, ts.URL), nil, 200)
 	liveShape(t, "search", live, fixtureAnswer(t, f, "search"))
+}
+
+// #789: a gloss hit found only by a rude meaning ranks after the others and
+// carries its mark.
+func TestContractDictionarySearchMeaning(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	lang.Register(lang.Zh{})
+	lookupImport(t, sqlDB, pack.Manifest{
+		ID: "cedict-rude", Name: "CC-CEDICT test", Version: "1", Type: "dictionary", Language: "zh",
+		License: "CC BY-SA 4.0", Attribution: "MDBG", Format: "cedict",
+	}, "dictionary.txt", "高潮 高潮 [gao1 chao2] /high tide/climax/(vulgar) to come (have an orgasm)/\n來 来 [lai2] /to come/\n")
+	f := contractFixture(t, "dictionary/search.json")
+	live := wantStatus(t, ts.URL, "GET", "/api/search?q=come&lang=zh", readerToken(t, ts.URL), nil, 200)
+	want := fixtureAnswer(t, f, "searchMeaning")
+	liveShape(t, "searchMeaning", live, want)
+	type hit struct {
+		Written, Source, Mark string
+		Glosses               []struct{ Gloss string }
+	}
+	var got, wantHits []hit
+	raw, _ := json.Marshal(want)
+	if err := json.Unmarshal(raw, &wantHits); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal([]byte(live), &got); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(got, wantHits) {
+		t.Errorf("hits %+v, want %+v", got, wantHits)
+	}
 }
 
 func TestContractDictionaryLookup(t *testing.T) {
 	tsURL := seedLookup(t)
 	f := contractFixture(t, "dictionary/lookup.json")
-	live := wantStatus(t, tsURL, "GET", lookupPath("ja", "宿題をした", "3"), "", nil, 200)
+	live := wantStatus(t, tsURL, "GET", lookupPath("ja", "宿題をした", "3"), readerToken(t, tsURL), nil, 200)
 	liveShape(t, "lookup", live, fixtureAnswer(t, f, "lookup"))
 }
 
 // dictSeed is the server of the dictionary fixtures: seedEntries, the words
 // 好好 (its characters) and its homophone 郝郝, a levels pack with 好 at level 1 and the signed-in ann.
 type dictSeed struct {
+	db                        *sql.DB
 	url, ann                  string
 	hao, haohao, fu, nu, suru int64
 }
@@ -195,7 +229,7 @@ func seedDictionary(t *testing.T) dictSeed {
 		t.Fatal(err)
 	}
 	return dictSeed{
-		url: ts.URL, ann: registerUser(t, ts.URL, "ann", ""),
+		db: sqlDB, url: ts.URL, ann: registerUser(t, ts.URL, "ann", ""),
 		hao: lexID(t, sqlDB, "zh", "character", "好"), haohao: lexID(t, sqlDB, "zh", "word", "好好"),
 		fu: lexID(t, sqlDB, "zh", "character", "复"), nu: lexID(t, sqlDB, "zh", "character", "女"),
 		suru: lexID(t, sqlDB, "ja", "word", "j:1157170"),
@@ -218,10 +252,10 @@ func entryAnswers(t *testing.T, d dictSeed) map[string]string {
 	json.Unmarshal([]byte(out["addSentence"]), &s)
 	out["sentenceTranslation"] = wantStatus(t, d.url, "PUT", idPath("/api/entries/", d.hao, "/sentences/"+strconv.FormatInt(s.ID, 10)+"/translation"), d.ann, map[string]any{"translation": "Hello."}, 200)
 	out["character"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.hao, ""), d.ann, nil, 200)
-	out["word"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.haohao, ""), "", nil, 200)
-	out["japaneseWord"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.suru, ""), "", nil, 200)
-	out["variants"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.fu, ""), "", nil, 200)
-	out["charsUnderRadical"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.nu, "/chars"), "", nil, 200)
+	out["word"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.haohao, ""), readerToken(t, d.url), nil, 200)
+	out["japaneseWord"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.suru, ""), readerToken(t, d.url), nil, 200)
+	out["variants"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.fu, ""), readerToken(t, d.url), nil, 200)
+	out["charsUnderRadical"] = wantStatus(t, d.url, "GET", idPath("/api/entries/", d.nu, "/chars"), readerToken(t, d.url), nil, 200)
 	wantStatus(t, d.url, "DELETE", idPath("/api/entries/", d.hao, "/sentences/"+strconv.FormatInt(s.ID, 10)), d.ann, nil, 204)
 	return out
 }
@@ -255,15 +289,20 @@ func TestContractDictionaryLists(t *testing.T) {
 			coversRoutes(t, file, contractFixture(t, "dictionary/"+file), members)
 		}
 	}()
-	check("characters.json", "characters", "GET", "/api/characters?language=zh", "", nil)
-	check("characters.json", "stale", "GET", "/api/characters?language=ja", "", nil)
+	check("characters.json", "characters", "GET", "/api/characters?language=zh", readerToken(t, d.url), nil)
+	check("characters.json", "stale", "GET", "/api/characters?language=ja", readerToken(t, d.url), nil)
 	check("entry-bases.json", "withExtras", "POST", "/api/entries/bases", d.ann, map[string]any{"ids": []int64{d.hao, d.haohao, d.suru}, "with": []string{"glosses", "levels"}})
+	// "with": ["pitch"]: する has a pitch pack row (heiban), 好 is Chinese (no kana reading, []).
+	if _, err := packs.Import(context.Background(), d.db, writePitch(t, "p", "P", "ja", "CC0-1.0", []string{"為る\tする\t0"})); err != nil {
+		t.Fatal(err)
+	}
+	check("entry-bases.json", "withPitch", "POST", "/api/entries/bases", d.ann, map[string]any{"ids": []int64{d.suru, d.hao}, "with": []string{"pitch"}})
 	check("entry-bases.json", "plain", "POST", "/api/entries/bases", d.ann, map[string]any{"ids": []int64{d.hao}})
 	check("homophones.json", "homophones", "GET", idPath("/api/entries/", d.haohao, "/homophones"), d.ann, nil)
 	check("schemes.json", "schemes", "GET", "/api/schemes", "", nil)
-	check("schemes.json", "characters", "GET", "/api/schemes/1/characters", "", nil)
-	check("schemes.json", "entries", "GET", "/api/schemes/1/entries", "", nil)
-	check("schemes.json", "levelEntries", "GET", "/api/schemes/1/entries?level=1", "", nil)
+	check("schemes.json", "characters", "GET", "/api/schemes/1/characters", readerToken(t, d.url), nil)
+	check("schemes.json", "entries", "GET", "/api/schemes/1/entries", readerToken(t, d.url), nil)
+	check("schemes.json", "levelEntries", "GET", "/api/schemes/1/entries?level=1", readerToken(t, d.url), nil)
 }
 
 // TestContractSegment: the answers of docs/contracts/segment/api.json.
@@ -304,7 +343,7 @@ func TestContractLanguages(t *testing.T) {
 	wantStatus(t, ts.URL, "POST", "/api/workspaces", admin, map[string]string{"language": "zh"}, 201)
 	adminFx := contractFixture(t, "languages/admin-api.json")
 	liveShape(t, "register", wantStatus(t, ts.URL, "POST", "/api/admin/languages", admin, map[string]string{"code": "eo"}, 201), fixtureAnswer(t, adminFx, "register"))
-	liveShape(t, "languages", wantStatus(t, ts.URL, "GET", "/api/languages", "", nil, 200), fixtureAnswer(t, contractFixture(t, "languages/api.json"), "languages"))
+	liveShape(t, "languages", wantStatus(t, ts.URL, "GET", "/api/languages", readerToken(t, ts.URL), nil, 200), fixtureAnswer(t, contractFixture(t, "languages/api.json"), "languages"))
 	liveShape(t, "usage", wantStatus(t, ts.URL, "GET", "/api/admin/languages/usage", admin, nil, 200), fixtureAnswer(t, adminFx, "usage"))
 	wantStatus(t, ts.URL, "DELETE", "/api/admin/languages/eo", admin, proofOf("admin"), 204)
 }
@@ -504,7 +543,7 @@ func starterAnswers(t *testing.T) answersOf {
 		}
 	}
 	return answersOf{
-		"sets": wantStatus(t, ts.URL, "GET", "/api/starter-sets", "", nil, 200),
+		"sets": wantStatus(t, ts.URL, "GET", "/api/starter-sets", readerToken(t, ts.URL), nil, 200),
 		"set":  wantStatus(t, ts.URL, "GET", "/api/starter-sets/starter-ja", token, nil, 200),
 	}
 }

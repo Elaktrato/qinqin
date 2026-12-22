@@ -15,29 +15,24 @@ import (
 
 // handleGetEntry serves GET /api/entries/{id} with the lexicon entry, its
 // forms, senses, variants, scheme badges, and example sentences (see
-// entryResponse). Unknown and malformed ids are 404. An authenticated
-// caller sees the entry with their own patch applied; everyone else sees
-// the shared entry.
+// entryResponse), for a signed-in caller with their own patch applied;
+// ?view=shared leaves the patch out (the entry editor's baseline: a field
+// equal to the shared value is no patch). Unknown and malformed ids are 404.
 func (s *dictAPI) handleGetEntry(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
 		return
 	}
 	// The caller's patch layers on the shared entry and their own example
-	// sentences join the pack's; callers without a valid token — anonymous
-	// or unknown — see the shared entry and pack sentences only.
-	u := s.optionalUser(r)
-	var viewerID int64
-	if u != nil {
-		viewerID = u.ID
-	}
+	// sentences join the pack's.
+	u := userOf(r)
 	varyGlossPreference(w)
-	resp, err := s.correctedEntryResponse(r.Context(), e, viewerID, s.glossPreferenceOf(r, viewerID))
+	resp, err := s.correctedEntryResponse(r.Context(), e, u.ID, s.glossPreferenceOf(r, u.ID))
 	if err != nil {
 		writeInternal(w, r, err)
 		return
 	}
-	if u != nil {
+	if r.URL.Query().Get("view") != "shared" {
 		if err := overlay.Apply(r.Context(), s.db, u.ID, &resp.EntryBase); err != nil {
 			writeInternal(w, r, err)
 			return

@@ -25,6 +25,7 @@ interface FixtureCard {
 	deckIds: string[];
 	createdAt: string;
 	suspended?: boolean;
+	restUntil?: string;
 	schedule: { due: string; state: number; stability: number } | null;
 }
 
@@ -52,6 +53,7 @@ function cardOf(c: FixtureCard): ForecastCard {
 		deckIds: c.deckIds,
 		createdAt: c.createdAt,
 		schedule: c.schedule,
+		...(c.restUntil === undefined ? {} : { restUntil: c.restUntil }),
 		...(c.suspended === true ? { suspended: { at: '2026-11-01T00:00:00Z', reason: 'manual' } } : {})
 	};
 }

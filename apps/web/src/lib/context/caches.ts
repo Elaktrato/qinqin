@@ -14,6 +14,7 @@ import type { Course, CourseInfo } from '../api/courses';
 import type { ComponentIndex } from '../api/components';
 import type { StrokeShapes } from '../api/strokeShapes';
 import type { StarterEntry } from '../api/frequency';
+import type { DeckPackEntry } from '../api/deckPacks';
 import type { EntryBase, EntryBaseRow, Scheme } from '../api/types';
 import type { Slot } from '../audio/source';
 import type { JournalEntries } from '../features/journal/journalEntries.svelte';
@@ -26,6 +27,8 @@ import type { Timelines } from '../weekly/replay';
 import type { WeekPasses } from '../weekly/summary';
 import type { WidgetOptions } from '../widgets/options';
 import type { PairWords } from '../features/practice/tonePairs/words';
+import type { PitchWords } from '../features/practice/hearPitch/words';
+import type { EntryWithPitch } from '../api/pitch';
 
 /** AudioCache: a per-session cache (record 0009). */
 export class AudioCache {
@@ -132,6 +135,16 @@ export class AvatarCache {
 /** StarterCache: a per-session cache (record 0009). */
 export class StarterCache {
 	readonly cache = new Map<string, Promise<StarterEntry[]>>();
+
+	/** clear forgets everything (the session end). */
+	clear(): void {
+		this.cache.clear();
+	}
+}
+
+/** ThemeDeckCache: the session's loaded theme deck packs, their decks' words by pack id (record 0009). */
+export class ThemeDeckCache {
+	readonly cache = new Map<string, Promise<Map<string, DeckPackEntry[]>>>();
 
 	/** clear forgets everything (the session end). */
 	clear(): void {
@@ -252,6 +265,10 @@ export class SessionCaches {
 	readonly goals = new Map<string, Promise<unknown>>();
 	/** The tone-pair drill's level-list words by language (features/practice/tonePairs/words.ts levelWords). */
 	readonly tonePairWords = new Map<string, Promise<PairWords>>();
+	/** The hear-the-pitch drill's level-list words by language (features/practice/hearPitch/words.ts levelWords). */
+	readonly hearPitchWords = new Map<string, Promise<PitchWords>>();
+	/** The hear-the-pitch drill's deck entries with their pitch, null for an unknown id (hearPitch/words.ts deckWords). */
+	readonly hearPitchEntries = new Map<number, EntryWithPitch | null>();
 	readonly audio = new AudioCache();
 	readonly characters = new CharacterCache();
 	readonly components = new ComponentsCache();
@@ -264,6 +281,7 @@ export class SessionCaches {
 	/** Profile pictures (api/avatar.ts avatarObjectUrl). */
 	readonly avatars = new AvatarCache();
 	readonly starters = new StarterCache();
+	readonly themeDecks = new ThemeDeckCache();
 	readonly levelItems = new LevelItemsCache();
 	readonly journalEntries = new JournalEntriesCache();
 	readonly providerNames = new ProviderNamesCache();
@@ -280,12 +298,17 @@ export class SessionCaches {
 	readonly held = new HeldValues();
 	/** The installed and filled courses (features/courses/courseData.ts, #222). */
 	readonly courses = new CourseCache();
+	/** The stress marks of Russian sentences (languages/sentenceStress.ts, #719). */
+	readonly sentenceStress = new Map<string, Promise<number[]>>();
 
 	/** clear empties every cache (the session end; the clips' object URLs are revoked). */
 	clear(): void {
 		this.goals.clear();
 		this.tonePairWords.clear();
+		this.hearPitchWords.clear();
+		this.hearPitchEntries.clear();
 		this.journalSent.clear();
+		this.sentenceStress.clear();
 		this.timelines.clear();
 		this.weekPasses.clear();
 		this.reached.clear();
@@ -301,6 +324,7 @@ export class SessionCaches {
 			this.clips,
 			this.avatars,
 			this.starters,
+			this.themeDecks,
 			this.levelItems,
 			this.journalEntries,
 			this.providerNames,

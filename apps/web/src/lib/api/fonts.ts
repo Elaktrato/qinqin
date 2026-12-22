@@ -2,9 +2,9 @@
 // installed font packs with their WOFF2 slices, and the packs' credits.
 import { api, getToken } from './client';
 
-/** The hanzi and kanji faces, and the Latin reading faces of #234. */
-export type FontFaceKind = 'sans' | 'serif' | 'kai' | 'legible' | 'dyslexic';
-export type FontScript = 'Hans' | 'Hant' | 'Jpan' | 'Latn';
+/** The hanzi and kanji faces, the Latin reading faces of #234, the Cyrillic handwriting face of #713 and the IPA face of #739. */
+export type FontFaceKind = 'sans' | 'serif' | 'kai' | 'legible' | 'dyslexic' | 'hand' | 'ipa';
+export type FontScript = 'Hans' | 'Hant' | 'Jpan' | 'Latn' | 'Cyrl';
 
 export interface FontSlice {
 	/** `/fonts/<sha256>.woff2`, same origin, public and immutable. */

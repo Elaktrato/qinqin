@@ -35,6 +35,10 @@ var gatedRoutes = map[string]permissions.Key{
 	// News feeds read web pages as the URL import does.
 	"POST /api/library/feeds/read":   permissions.UploadTexts,
 	"POST /api/library/feeds/import": permissions.UploadTexts,
+	// A story from the due words becomes a book as an upload does.
+	"POST /api/reader/story": permissions.UploadTexts,
+	// Automatic subtitles become a video text through the import.
+	"POST /api/hearing/subtitles": permissions.UploadTexts,
 
 	"POST /api/account/dictionaries":       permissions.ImportDictionaries,
 	"POST /api/account/dictionaries/check": permissions.ImportDictionaries,
@@ -56,6 +60,11 @@ var gatedRoutes = map[string]permissions.Key{
 	"PUT /api/challenges/{id}/me":      permissions.Social,
 	"DELETE /api/challenges/{id}/me":   permissions.Social,
 	"POST /api/challenges/{id}/seen":   permissions.Social,
+	// The weekly group board.
+	"GET /api/groups/{id}/board":    permissions.Social,
+	"PUT /api/groups/{id}/board/me": permissions.Social,
+	// The Community achievements.
+	"GET /api/milestones/community": permissions.Social,
 
 	// Friends (#236): every route; the server default is the administrator's switch.
 	"GET /api/friends":                      permissions.Social,

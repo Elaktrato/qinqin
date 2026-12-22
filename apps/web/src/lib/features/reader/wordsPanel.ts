@@ -13,9 +13,13 @@ export const PAGE_SIZE = 50;
 
 const n = (x: number): string => formatNumber(x);
 
-/** Word counts need dictionary segmentation (the language profile, #199). */
+/**
+ * Word counts need segmentation: dictionary segmentation, or for an alphabetic language the server's whole-word
+ * reading through a shipped lemmatizer table (de-lemma) or a form index pack (ru-forms, #728;
+ * docs/contracts/lemma/README.md, "Alphabetic languages"): the profile's `wordCounts` (#199, #709).
+ */
 export function wordCountsSupported(lang: string): boolean {
-	return profileOf(lang).segmentation === 'dictionary';
+	return profileOf(lang).wordCounts;
 }
 
 export function coverageText(c: Coverage, scope: 'chapter' | 'book'): string {

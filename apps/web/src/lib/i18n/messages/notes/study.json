@@ -1,4 +1,7 @@
 {
+	"study.aids.gender.feminine": "Screen-reader name and tooltip of a noun coloured as feminine; keep (die).",
+	"study.aids.gender.masculine": "Screen-reader name and tooltip of a noun coloured as masculine; keep (der).",
+	"study.aids.gender.neuter": "Screen-reader name and tooltip of a noun coloured as neuter; keep (das).",
 	"study.aids.pitch.credit": "Small source credit under Japanese pitch-accent lines (#281). It must read as a credit, not as the accent's value (#504): no \"label: value\" form. {name} is the pitch pack's name (e.g. \"UniDic accent types\"), {license} its licence (e.g. \"BSD-3-Clause\").",
 	"study.aids.pitch.dropAfter": "Part of the screen-reader name of a pitch-accent line: the pitch falls after the n-th mora (the n-th kana unit) of the word. {n} is a number from 1.",
 	"study.aids.pitch.kind.heiban": "The Japanese pitch-accent type 平板 (flat, no fall), named as the term learners meet in textbooks. The kind names are interface terms, not a romanisation of the word.",
@@ -129,6 +132,9 @@
 	"study.session.kind.listening": "The task name shown on a listening card during a session (like Recognise, Recall).",
 	"study.session.kind.speaking": "Session task name of a speaking card (#136), the tag above the card (CardSpeaking board: \"Say it\") and in Settings > Hints. de and ja use the card type name, as for Hören/聞き取り.",
 	"study.session.leech.offline": "Like study.session.leech.tagged in a session studied offline: nothing is written yet; the next online session applies the learner's leech setting.",
+	"study.session.leech.rescue": "Button after the leech line in a session: opens the leech rescue sheet.",
+	"study.session.leech.restarted": "Session line after Start over from the leech rescue.",
+	"study.session.leech.rested": "Session line after a rest from the leech rescue; day is the date the card is back.",
 	"study.session.leech.show": "Link from the session summary to the card browser filtered to leeches.",
 	"study.session.leech.suspended": "Like study.session.leech.tagged when the learner's leech setting also suspends the card (out of every session until unsuspended).",
 	"study.session.leech.tagged": "Status line under the card right after an Again made the card a leech (#66): {count} is how many times it was forgotten (lapses: Again after the first review). “leech” is the tag's literal value and stays untranslated.",

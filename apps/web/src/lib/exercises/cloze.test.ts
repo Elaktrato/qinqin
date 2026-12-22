@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/cards/cloze.json';
 import {
 	acceptedClozeAnswers,
+	answerKey,
 	blankSpans,
 	clozeMode,
 	clozeCandidates,
@@ -237,5 +238,15 @@ describe('extra gaps keep their own surface', () => {
 			{ start: 4, end: 7 }
 		]);
 		expect(other.after[1]).toEqual({ gap: true, answer: '食べた' });
+	});
+});
+
+describe('German typed answers (answerKey)', () => {
+	it('takes ae oe ue ss for ä ö ü ß in German only', () => {
+		const accepted = acceptedClozeAnswers('Straße', { written: 'Straße', language: 'de' });
+		expect(accepted.has(answerKey('Strasse', 'de'))).toBe(true);
+		expect(accepted.has(answerKey('straße', 'de'))).toBe(true);
+		expect(answerKey('Bär', 'es')).toBe('bär');
+		expect(answerKey('Bär', 'de')).toBe('baer');
 	});
 });

@@ -117,3 +117,18 @@ func TestReadRowsEscapedNewline(t *testing.T) {
 		t.Errorf("fields = %q", got)
 	}
 }
+
+// TestReadRowsEscapedTab: a tab inside a field (a user's profile text) is
+// written as a backslash before the tab, so it does not end the field; an
+// escaped backslash before a tab does.
+func TestReadRowsEscapedTab(t *testing.T) {
+	var got [][]string
+	in := "por\t4\tuser1\tone\\\ttwo\\\t\\\tthree\\\t\\\tfour\nabk\t3\tuser2\tend\\\\\tx\n"
+	err := readRows(strings.NewReader(in), "user_languages", 4, func(c []string) error { got = append(got, c); return nil })
+	if err == nil || !strings.Contains(err.Error(), "line 2: 5 columns") {
+		t.Fatalf("err = %v, want line 2's 5 columns", err)
+	}
+	if len(got) != 1 || got[0][2] != "user1" || got[0][3] != "one\ttwo\t\tthree\t\tfour" {
+		t.Errorf("rows = %q", got)
+	}
+}

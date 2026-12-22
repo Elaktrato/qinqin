@@ -1,0 +1,11 @@
+{
+  "id": "ru-levels",
+  "name": "OpenRussian levels (not official ТРКИ levels)",
+  "version": "openrussian-levels@2026-12-21",
+  "type": "levels",
+  "language": "ru",
+  "license": "CC BY-SA 4.0",
+  "attribution": "OpenRussian.org (https://openrussian.org) and its contributors: the word levels of its database (https://app.togetherdb.com/db/fwoedz5fvtwvq03v/openrussian_public/words, exported 2026-12-21); the words and their stress from OpenRussian's export (https://github.com/Badestrand/russian-dictionary, the ru-words pack)",
+  "notice": "OpenRussian's A1–C2 word levels, not the official ТРКИ (TORFL) levels: [OpenRussian](https://openrussian.org)'s own placement of words in its database (exported 2026-12-21), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). qinqin matched them to the words of ru-words by their stressed form; the pack holds 17 words. A reviewed list of placements changes the level of 4 of them, mostly basic words OpenRussian puts at a higher level; the other levels are OpenRussian's. The placements were reviewed by agents acting as native-speaker teachers of Russian, not yet by a person.",
+  "format": "json"
+}

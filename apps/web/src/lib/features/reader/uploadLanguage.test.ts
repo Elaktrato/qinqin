@@ -5,6 +5,8 @@ describe('initialUploadLanguage', () => {
 	it('follows zh and ja workspaces', () => {
 		expect(initialUploadLanguage('zh')).toBe('zh');
 		expect(initialUploadLanguage('ja')).toBe('ja');
+		expect(initialUploadLanguage('de')).toBe('de');
+		expect(initialUploadLanguage('de-AT')).toBe('de');
 	});
 
 	it('otherwise detects from the file', () => {
