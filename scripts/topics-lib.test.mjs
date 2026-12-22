@@ -13,10 +13,10 @@ import {
 	groupRows,
 	groupTopics,
 	jaTargets,
+	exchangeFiles,
 	overlayAnnotations,
 	parseJsonLines,
 	pictureTopics,
-	ptListInfo,
 	ptRekey,
 	ptTargets,
 	ptWordInfo,
@@ -358,13 +358,6 @@ test('ptWordInfo: a built pt-words resolves each form to its first entry, with t
 	assert.deepEqual(info.get('sede'), { key: 'sede|noun|2', pos: 'noun', senses: [] }, 'a numbered homograph key is kept as the build writes it');
 });
 
-test('ptListInfo: without a build, the builder\'s word list gives the key <form>|<part of speech> and a gloss', () => {
-	const info = ptListInfo('form\tpos\tgloss\npão\tnoun\tbread\ncolher\tnoun\tspoon\nbom dia\tinterjection\tgood morning\n');
-	assert.deepEqual(info.get('colher'), { key: 'colher|noun', pos: 'noun', senses: [['spoon']] });
-	assert.equal(info.get('bom dia').key, 'bom dia|interjection');
-	assert.throws(() => ptListInfo('form\tpos\tgloss\ncasa\tnome\thouse\n'), /part of speech/);
-});
-
 test('ptTargets: the forms of ≈ A1-≈ B1 once, in list order, then the other levels\' forms with a picture; unknown forms left out', () => {
 	const picture = new Map([['cão', [{ sense: 1, topics: ['animals'] }]], ['pão', [{ sense: 1, topics: ['food'] }]]]);
 	const t = ptTargets(PT_LEVELS, ptWordInfo(PT_WORDS, PT_GLOSSES), picture, ['≈ A1', '≈ A2', '≈ B1']);
@@ -377,7 +370,7 @@ test('ptTargets: the forms of ≈ A1-≈ B1 once, in list order, then the other 
 	assert.deepEqual(t[0], { key: 'pão|noun', form: 'pão', pos: 'noun', senses: [{ n: 1, glosses: ['bread'] }], picture: ['food'] });
 });
 
-test('ptRekey: items take the key of the entry their form resolves to in a real build; the changes and the forms no entry has are reported', () => {
+test('ptRekey: items take the key of the entry their form resolves to in another build; the changes and the forms no entry has are reported', () => {
 	const items = [
 		{ i: 1, key: 'colher|noun', form: 'colher' },
 		{ i: 2, key: 'pão|noun', form: 'pão', picture: ['food'] },
@@ -415,4 +408,19 @@ test('senseRows: Portuguese labels are whole words too; buildLabels writes them 
 	};
 	const file = buildLabels('pt', [batch], new Map(), IDS, { attribution: 'A', reviewers: [] });
 	assert.deepEqual(file.labels, [{ key: 'pão|noun', form: 'pão', topics: ['food'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['pt-teacher-1', 'pt-teacher-2'] }]);
+});
+
+test('exchangeFiles: a stage run by hand reads every answer file of a batch in order and names the next prompt', () => {
+	assert.deepEqual(exchangeFiles('/x', 'suggest', 3, []), {
+		answers: [],
+		prompt: '/x/prompts/suggest/003.md',
+		answer: '/x/answers/suggest/003.out'
+	});
+	// another batch's files and other names are not this batch's answers; a retry asks again under the next number
+	assert.deepEqual(exchangeFiles('/x', 'a', 3, ['003-2.out', '004.out', '003.out', '003.md', '0033.out', 'notes.txt']), {
+		answers: ['/x/answers/a/003.out', '/x/answers/a/003-2.out'],
+		prompt: '/x/prompts/a/003-3.md',
+		answer: '/x/answers/a/003-3.out'
+	});
+	assert.throws(() => exchangeFiles('/x', 'e', 1, []), /stage/);
 });

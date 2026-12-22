@@ -218,9 +218,6 @@ export function ruTargets(levels, words, glosses, picture, levelNames) {
 	return out;
 }
 
-// The parts of speech pt-words writes (server/tools/portuguesepacks/kaikki.go posNames), as a pt key names them.
-export const PT_POS = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'determiner', 'article', 'numeral', 'interjection', 'contraction', 'phrase', 'particle'];
-
 /**
  * Portuguese (#747), from a built pt-words and English Wiktionary's meanings (enwiktionary-pt-en: key -> senses): written
  * form -> {key, pos, senses} of the form's first entry, the entry the server resolves a level row to (no priorities, so
@@ -236,25 +233,8 @@ export function ptWordInfo(words, glosses) {
 }
 
 /**
- * Portuguese without a build (kaikki.org is not reachable from every session): the builder's word list, a TSV of form,
- * part of speech (a pt-words name) and a short English gloss, gives the key pt-words writes for a headword,
- * `<form>|<part of speech>`. `ptRekey` moves the keys to a real build's entries once there is one.
- */
-export function ptListInfo(text) {
-	const out = new Map();
-	const [head, ...lines] = text.split('\n').filter((l) => l && !l.startsWith('#'));
-	if (head !== 'form\tpos\tgloss') throw new Error(`the word list's header is ${JSON.stringify(head)}, want form, pos, gloss`);
-	for (const line of lines) {
-		const [form, pos, gloss = ''] = line.split('\t');
-		if (!PT_POS.includes(pos)) throw new Error(`${form}: part of speech ${JSON.stringify(pos)} is not one pt-words writes`);
-		if (!out.has(form)) out.set(form, { key: `${form}|${pos}`, pos, senses: gloss ? [[gloss]] : [] });
-	}
-	return out;
-}
-
-/**
  * The Portuguese words to label (#747): the forms of the levels named (≈ A1-≈ B1 of pt-levels), then the forms of the
- * other levels whose word has a picture, in list order, once each. `info` (ptWordInfo or ptListInfo) gives each form's
+ * other levels whose word has a picture, in list order, once each. `info` (ptWordInfo) gives each form's
  * key; a form it lacks is left out. `picture`: form -> the picture matcher's rows ({sense, topics}).
  */
 export function ptTargets(levels, info, picture, levelNames) {
@@ -275,7 +255,7 @@ export function ptTargets(levels, info, picture, levelNames) {
 }
 
 /**
- * Batch items keyed from the builder's word list -> the keys of a real build (ptWordInfo): each item takes the key of the
+ * Batch items keyed from one pt-words build -> the keys of another (ptWordInfo): each item takes the key of the
  * entry its form resolves to. Returns the items, the keys that changed and the forms no entry has (left as they are).
  */
 export function ptRekey(items, info) {
@@ -292,6 +272,27 @@ export function ptRekey(items, info) {
 		return { ...it, key: w.key };
 	});
 	return { items: out, changed, missing };
+}
+
+/**
+ * An agent stage run by hand (topic-agents.mjs run … --answers <dir>), where `claude -p` cannot be called: batch N's
+ * prompt is written to <dir>/prompts/<stage>/<NNN>.md and its answer read from <dir>/answers/<stage>/<NNN>.out. `have`
+ * names the files in <dir>/answers/<stage>/. Returns batch N's answer files in the order they were asked (<NNN>.out,
+ * <NNN>-2.out, …) and the prompt and answer paths of the next question (a retry for the words still unanswered).
+ */
+export function exchangeFiles(dir, stage, batch, have) {
+	if (!['suggest', 'a', 'b', 'c', 'd'].includes(stage)) throw new Error(`stage: suggest, a, b, c or d, not ${JSON.stringify(stage)}`);
+	const nnn = String(batch).padStart(3, '0');
+	const nth = (name) => {
+		const m = new RegExp(`^${nnn}(?:-(\\d+))?\\.out$`).exec(name);
+		return m ? Number(m[1] ?? 1) : 0;
+	};
+	const answers = have
+		.filter(nth)
+		.sort((x, y) => nth(x) - nth(y))
+		.map((f) => `${dir}/answers/${stage}/${f}`);
+	const name = answers.length ? `${nnn}-${answers.length + 1}` : nnn;
+	return { answers, prompt: `${dir}/prompts/${stage}/${name}.md`, answer: `${dir}/answers/${stage}/${name}.out` };
 }
 
 /** CLDR annotations of pt (Brazil's names) with those of pt-PT over them, emoji by emoji and field by field. */

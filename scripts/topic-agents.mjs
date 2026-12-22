@@ -3,7 +3,7 @@
 // picture matcher: it needs the `claude` command line and is never part of a
 // build or a test.
 //
-//   node scripts/topic-agents.mjs plan <zh|ja|ru|pt> [--list <levels.json>] [--ru <dir> --cache <dir>] [--pt <dir> | --words <tsv>]
+//   node scripts/topic-agents.mjs plan <zh|ja|ru|pt> [--list <levels.json>] [--ru <dir> --cache <dir>] [--pt <dir> --cache <dir>]
 //       puts the words no batch has yet into new batches
 //       scripts/topics/<lang>/batch-NN.json (items only); existing batches
 //       are kept, so a changed list only adds work. Chinese: HSK 1-4 of plugins/data/hsk-words. Japanese:
@@ -16,20 +16,26 @@
 //       ≈ A1-≈ B1 of pt-levels, then the other levels' words with an OpenMoji
 //       picture, each a written form keyed to the pt-words entry it resolves
 //       to, from --pt <dir> (a portuguesepacks build with pt-words,
-//       enwiktionary-pt-en and pt-levels; none is in git) or, where no build
-//       can be made, --list <levels.json> and --words <tsv> (form, part of
-//       speech, English gloss: the builder's word list); --cache as for
+//       enwiktionary-pt-en and pt-levels; none is in git); --cache as for
 //       Russian, with CLDR's pt and pt-PT names.
 //   node scripts/topic-agents.mjs rekey pt --pt <dir>
-//       moves the Portuguese batch items to the keys of a real pt-words
-//       build (the entry each form resolves to) and lists what changed.
-//   node scripts/topic-agents.mjs run <zh|ja|ru|pt> <suggest|a|b|c|d> [--list <levels.json>] [--ru <dir> --cache <dir>] [--jobs N] [--batches 1,3]
+//       moves the Portuguese batch items to the keys of another pt-words
+//       build (the entry each form resolves to) and lists what changed: run
+//       it on each new build before plan pt, then label the changed items.
+//   node scripts/topic-agents.mjs run <zh|ja|ru|pt> <suggest|a|b|c|d> [--list <levels.json>] [--ru <dir> --cache <dir>] [--jobs N] [--batches 1,3] [--answers <dir>]
 //       asks the stage's agent (scripts/topics/reviewers.json) about every
 //       batch and writes its answers into the batch file: `suggest` labels
 //       the words, `a` and `b` are two teachers reviewing the suggestion
 //       independently, `c` decides the words where a and b disagree, `d`
 //       (the same teacher as c) checks every sense entry the decision kept.
 //       Items an agent skipped are asked again (twice at most).
+//       With --answers <dir> no agent is called (where `claude -p` cannot run, the
+//       agents are run by hand): each batch's answers so far are read from
+//       <dir>/answers/<stage>/<NNN>.out (and <NNN>-2.out, … for the retries) into
+//       the batch file, and the prompt for the words still unanswered is written
+//       to <dir>/prompts/<stage>/<NNN>[-k].md, which names the answer file it
+//       wants; <dir>/prompts/<stage>/INDEX.tsv lists the open prompts. Run it
+//       again once the answers exist.
 //
 // The prompts carry the dictionary senses (CC-CEDICT, JMdict; OpenRussian's
 // English and German meanings) of each word; Portuguese prompts carry the word
@@ -38,14 +44,14 @@
 // the batch files keep only the words and the answers. The decision rule is
 // topics-lib.mjs `decide`; scripts/build-topic-labels.mjs makes the files.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { openmojiConcepts, parseJMdict, parseTsv, svgLooksPlain } from './images-lib.mjs';
 import { fetchPinned, zipExtract, zipList } from './images-io.mjs';
 import { matchEntries } from './picture-match.mjs';
 import { batchFiles, inputs, root } from './build-topic-labels.mjs';
-import { GROUP_TOPICS_HEADER, cedictSenses, decide, groupRows, groupTopics, jaTargets, overlayAnnotations, parseJsonLines, pictureTopics, ptListInfo, ptRekey, ptTargets, ptWordInfo, readAnswers, ruTargets, senseRows, zhTargets } from './topics-lib.mjs';
+import { GROUP_TOPICS_HEADER, cedictSenses, decide, exchangeFiles, groupRows, groupTopics, jaTargets, overlayAnnotations, parseJsonLines, pictureTopics, ptRekey, ptTargets, ptWordInfo, readAnswers, ruTargets, senseRows, zhTargets } from './topics-lib.mjs';
 
 const BATCH = 150;
 const JA_LEVELS = ['≈ N5', '≈ N4', '≈ N3'];
@@ -55,13 +61,13 @@ const PT_LEVELS = ['≈ A1', '≈ A2', '≈ B1'];
 const MAX_PER_CONCEPT = 12;
 
 function opts(a) {
-	const o = { list: '', ru: '', pt: '', words: '', cache: '', jobs: 4, batches: null };
+	const o = { list: '', ru: '', pt: '', cache: '', answers: '', jobs: 4, batches: null };
 	for (let i = 0; i < a.length; i += 2) {
 		if (a[i] === '--list') o.list = a[i + 1];
 		else if (a[i] === '--ru') o.ru = a[i + 1];
 		else if (a[i] === '--pt') o.pt = a[i + 1];
-		else if (a[i] === '--words') o.words = a[i + 1];
 		else if (a[i] === '--cache') o.cache = a[i + 1];
+		else if (a[i] === '--answers') o.answers = resolve(a[i + 1]);
 		else if (a[i] === '--jobs') o.jobs = Number(a[i + 1]);
 		else if (a[i] === '--batches') o.batches = a[i + 1].split(',').map(Number);
 		else throw new Error(`unknown option ${a[i]}`);
@@ -119,15 +125,12 @@ async function ruTargetList(o) {
 	return ruTargets(levels, words, glosses, picture, RU_LEVELS);
 }
 
-/** Portuguese: each levelled form's key, part of speech and English meanings, from a build (--pt) or the builder's list (--words). */
+/** Portuguese: each levelled form's key, part of speech and English meanings, from a portuguesepacks build (--pt). */
 function ptInfo(o) {
-	if (o.pt) {
-		const words = entriesOfPack(join(o.pt, 'pt-words'), 'dictionary.json');
-		const glosses = new Map(entriesOfPack(join(o.pt, 'enwiktionary-pt-en'), 'glosses.json').map((g) => [g.key, g.senses]));
-		return ptWordInfo(words, glosses);
-	}
-	if (!o.words) throw new Error('Portuguese needs --pt <dir> (a portuguesepacks build) or --words <tsv> with --list <levels.json>');
-	return ptListInfo(readFileSync(o.words, 'utf8'));
+	if (!o.pt) throw new Error('Portuguese needs --pt <dir> (a portuguesepacks build with pt-words, enwiktionary-pt-en and pt-levels)');
+	const words = entriesOfPack(join(o.pt, 'pt-words'), 'dictionary.json');
+	const glosses = new Map(entriesOfPack(join(o.pt, 'enwiktionary-pt-en'), 'glosses.json').map((g) => [g.key, g.senses]));
+	return ptWordInfo(words, glosses);
 }
 
 /**
@@ -137,7 +140,7 @@ function ptInfo(o) {
 async function ptTargetList(o) {
 	if (!o.cache) throw new Error('Portuguese needs --cache <dir> (the pinned OpenMoji data and CLDR names)');
 	const info = ptInfo(o);
-	const levels = jsonOf(o.pt ? join(o.pt, 'pt-levels', 'levels.json') : o.list);
+	const levels = jsonOf(join(o.pt, 'pt-levels', 'levels.json'));
 	const pins = jsonOf(join(root, 'scripts/images/pins.json'));
 	const names = async (pin) => JSON.parse((await fetchPinned(pin, o.cache)).buf.toString('utf8')).annotations.annotations;
 	const { om, list } = await concepts(o, { pt: overlayAnnotations(await names(pins.cldr.pt), await names(pins.cldr['pt-PT'])) });
@@ -277,23 +280,57 @@ function pending(lang, stage, batch) {
 	return batch.items.filter((it) => !have.has(it.i) && sug.has(it.i) && decided(it).s).map((it) => ({ ...it, decided: decided(it) }));
 }
 
+/** The words of a batch this stage still has to answer, as the prompt shows them. */
+function todoOf(lang, stage, file, byWord) {
+	const batch = JSON.parse(readFileSync(file, 'utf8'));
+	// a word the current list no longer has is left as it is
+	const todo = pending(lang, stage, batch).filter((it) => byWord.has(identity(lang, it)));
+	return { batch, todo, words: todo.map((it) => ({ ...byWord.get(identity(lang, it)), lang, i: it.i, decided: it.decided })) };
+}
+
+/** Writes an agent's answer for the words of `todo` into the batch file; returns how many it answered. */
+function mergeAnswer(stage, file, todo, answer) {
+	const want = new Set(todo.map((it) => it.i));
+	const got = parseJsonLines(answer).filter((x) => want.has(x.i));
+	const fresh = JSON.parse(readFileSync(file, 'utf8'));
+	if (stage === 'd' && !fresh.reviewers.d) fresh.reviewers.d = fresh.reviewers.c;
+	const known = new Set((fresh[stage] ?? []).map((x) => x.i));
+	fresh[stage] = [...(fresh[stage] ?? []), ...got.filter((x) => !known.has(x.i) && (known.add(x.i), true))].sort((x, y) => x.i - y.i);
+	writeFileSync(file, formatBatch(fresh));
+	return got.length;
+}
+
 async function runBatch(lang, stage, file, byWord, role) {
 	for (let attempt = 0; attempt < 3; attempt++) {
-		const batch = JSON.parse(readFileSync(file, 'utf8'));
-		// a word the current list no longer has is left as it is
-		const todo = pending(lang, stage, batch).filter((it) => byWord.has(identity(lang, it)));
+		const { batch, todo, words } = todoOf(lang, stage, file, byWord);
 		if (!todo.length) return;
-		const words = todo.map((it) => ({ ...byWord.get(identity(lang, it)), lang, i: it.i, decided: it.decided }));
-		const answer = await ask(prompt(lang, stage, role, words, batch));
-		const want = new Set(todo.map((it) => it.i));
-		const got = parseJsonLines(answer).filter((x) => want.has(x.i));
-		const fresh = JSON.parse(readFileSync(file, 'utf8'));
-		if (stage === 'd' && !fresh.reviewers.d) fresh.reviewers.d = fresh.reviewers.c;
-		const known = new Set((fresh[stage] ?? []).map((x) => x.i));
-		fresh[stage] = [...(fresh[stage] ?? []), ...got.filter((x) => !known.has(x.i) && (known.add(x.i), true))].sort((x, y) => x.i - y.i);
-		writeFileSync(file, formatBatch(fresh));
-		console.log(`${lang} ${stage} ${file.split('/').pop()}: ${got.length}/${todo.length} answered`);
+		const got = mergeAnswer(stage, file, todo, await ask(prompt(lang, stage, role, words, batch)));
+		console.log(`${lang} ${stage} ${file.split('/').pop()}: ${got}/${todo.length} answered`);
 	}
+}
+
+/**
+ * One pass of a stage run by hand (--answers <dir>): the batch's answer files are read into it in the order they were
+ * asked, then the prompt for the words still unanswered is written with the answer file it wants. Returns that prompt
+ * ({prompt, answer, words}) or null when the batch is done.
+ */
+function exchangeBatch(lang, stage, file, byWord, role, dir) {
+	const number = JSON.parse(readFileSync(file, 'utf8')).batch;
+	const answerDir = join(dir, 'answers', stage);
+	const x = exchangeFiles(dir, stage, number, existsSync(answerDir) ? readdirSync(answerDir) : []);
+	for (const a of x.answers) {
+		const { todo } = todoOf(lang, stage, file, byWord);
+		if (!todo.length) break;
+		const got = mergeAnswer(stage, file, todo, readFileSync(a, 'utf8'));
+		console.log(`${lang} ${stage} ${file.split('/').pop()}: ${got}/${todo.length} answered by ${a.split('/').pop()}`);
+	}
+	const { batch, todo, words } = todoOf(lang, stage, file, byWord);
+	if (!todo.length) return null;
+	mkdirSync(dirname(x.prompt), { recursive: true });
+	mkdirSync(answerDir, { recursive: true });
+	const head = `Answer file: ${x.answer}\nRun the prompt below as it is, with no tools (as \`claude -p --effort high --tools ''\` would), and write the agent's reply unchanged to the answer file.\n----- prompt -----\n`;
+	writeFileSync(x.prompt, head + prompt(lang, stage, role, words, batch));
+	return { prompt: x.prompt, answer: x.answer, words: todo.length };
 }
 
 /** A batch file: the header as JSON, one item or answer per line. */
@@ -365,6 +402,18 @@ async function main() {
 		const b = JSON.parse(readFileSync(f, 'utf8'));
 		return meta.find((r) => r.id === (b.reviewers[stage] ?? b.reviewers.c)).role;
 	};
+	if (o.answers) {
+		const open = [];
+		for (const f of files) {
+			const p = exchangeBatch(lang, stage, f, byWord, roleOf(f), o.answers);
+			if (p) open.push(p);
+		}
+		const index = join(o.answers, 'prompts', stage, 'INDEX.tsv');
+		mkdirSync(dirname(index), { recursive: true });
+		writeFileSync(index, ['prompt\tanswer\twords', ...open.map((p) => `${p.prompt}\t${p.answer}\t${p.words}`)].join('\n') + '\n');
+		console.log(`${lang} ${stage}: ${open.length} prompts open (${open.reduce((n, p) => n + p.words, 0)} words), listed in ${index}`);
+		return;
+	}
 	let next = 0;
 	const worker = async () => {
 		while (next < files.length) {

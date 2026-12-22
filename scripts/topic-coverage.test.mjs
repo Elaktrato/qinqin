@@ -59,5 +59,8 @@ test('Portuguese: every word of the batches has a label keyed to a pt-words entr
 		.map((r) => r[0]);
 	assert.ok(placed.length > 1200, `${placed.length} placements`);
 	const forms = new Set(file.labels.map((l) => l.form));
-	assert.deepEqual(placed.filter((w) => !forms.has(w)), [], 'every ≈ A1 and ≈ A2 word needs a label');
+	// pt-words has no entry for these placements (pt-levels' report, "no word of pt-words"), so pt-levels and the
+	// batches lack them; when a build has them, plan pt adds them and they leave this list
+	const noEntry = ['em frente', 'melhor', 'pior', 'grelhado', 'calções', 'vários'];
+	assert.deepEqual(placed.filter((w) => !forms.has(w)), noEntry, 'every ≈ A1 and ≈ A2 word pt-words has needs a label');
 });
