@@ -19,7 +19,16 @@ import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { formatTsv, parseTsv, MAP_HEADER } from './images-lib.mjs';
-import { GROUPS_HEADER, GROUP_TOPICS_HEADER, buildLabels, formatLabels, groupRows, groupTopics, pictureTopics, topicIds } from './topics-lib.mjs';
+import {
+	GROUPS_HEADER,
+	GROUP_TOPICS_HEADER,
+	buildLabels,
+	formatLabels,
+	groupRows,
+	groupTopics,
+	pictureTopics,
+	topicIds
+} from './topics-lib.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt'];
@@ -33,7 +42,8 @@ export function inputs() {
 	const map = parseTsv(readFileSync(join(root, 'scripts/images/openmoji/map.tsv'), 'utf8'), MAP_HEADER);
 	const reviewers = JSON.parse(readFileSync(join(root, 'scripts/topics/reviewers.json'), 'utf8'));
 	const topicOf = groupTopics(table, ids);
-	const picture = (lang) => pictureTopics(map, lang, groups, topicOf);
+	// Portuguese labels come only from the reviewed batches (ruling P13.3); 852's picture rows are for cards.
+	const picture = (lang) => (lang === 'pt' ? new Map() : pictureTopics(map, lang, groups, topicOf));
 	return { ids, picture, reviewers };
 }
 
@@ -49,7 +59,9 @@ export function batchFiles(lang) {
 export function build(lang, { ids, picture, reviewers }) {
 	const batches = batchFiles(lang).map((f) => JSON.parse(readFileSync(f, 'utf8')));
 	const meta = reviewers[lang];
-	return formatLabels(buildLabels(lang, batches, picture(lang), ids, { attribution: meta.attribution, reviewers: meta.reviewers }));
+	return formatLabels(
+		buildLabels(lang, batches, picture(lang), ids, { attribution: meta.attribution, reviewers: meta.reviewers })
+	);
 }
 
 function main() {

@@ -15,6 +15,17 @@ test('the labels files are what the committed batches and pictures build', () =>
 	}
 });
 
+test('a Portuguese picture row adds no label: Portuguese labels come only from the reviewed batches (ruling P13.3)', () => {
+	const map = readFileSync(join(root, 'scripts/images/openmoji/map.tsv'), 'utf8');
+	assert.match(map, /\npt\t/, 'the picture map has Portuguese rows');
+	assert.equal(inputs().picture('pt').size, 0);
+	const file = JSON.parse(readFileSync(join(root, 'server/internal/topics/labels/pt.json'), 'utf8'));
+	assert.deepEqual(
+		file.labels.filter((l) => l.basis === 'picture').map((l) => l.key),
+		[]
+	);
+});
+
 test('HSK 1-4: at least 90 % of each level has a topic', () => {
 	for (const r of report('zh')) assert.ok(r.share >= 0.9, `${r.level}: ${r.labelled}/${r.words}`);
 });
@@ -33,7 +44,11 @@ test('Russian: every word of the batches (A1-B1 and the words with a picture) ha
 	const missing = items.filter((it) => !keys.has(it.key)).map((it) => it.form);
 	assert.deepEqual(missing, [], 'run the agent stages again for these words (scripts/topic-agents.mjs run ru …)');
 	for (const l of file.labels) {
-		assert.match(l.key, /^[^|]+\|(noun|verb|adjective|other)$/, `${l.form}: a ru-words key is <stressed form>|<part of speech>`);
+		assert.match(
+			l.key,
+			/^[^|]+\|(noun|verb|adjective|other)$/,
+			`${l.form}: a ru-words key is <stressed form>|<part of speech>`
+		);
 		assert.ok(l.reading, `${l.form}: a Russian label carries its stressed form`);
 		assert.equal(l.sense, undefined, `${l.form}: Russian labels are whole words`);
 	}
@@ -46,9 +61,15 @@ test('Portuguese: every word of the batches has a label keyed to a pt-words entr
 	const items = batches.flatMap((b) => b.items);
 	assert.ok(items.length > 2000, `${items.length} words`);
 	// round 2 took these words out of every unit (both teachers: no topic at A1-B1 in Portugal)
-	const none = new Set(batches.flatMap((b) => (b.round2 ?? []).filter((x) => !x.t?.length).map((x) => `${b.batch}/${x.i}`)));
+	const none = new Set(
+		batches.flatMap((b) => (b.round2 ?? []).filter((x) => !x.t?.length).map((x) => `${b.batch}/${x.i}`))
+	);
 	const noTopic = batches.flatMap((b) => b.items.filter((it) => none.has(`${b.batch}/${it.i}`)).map((it) => it.form));
-	assert.deepEqual(noTopic, ['trem'], 'scripts/topics/pt/REVIEW.md, "Round 2", lists the words round 2 left without a topic');
+	assert.deepEqual(
+		noTopic,
+		['trem'],
+		'scripts/topics/pt/REVIEW.md, "Round 2", lists the words round 2 left without a topic'
+	);
 	const missing = items.filter((it) => !keys.has(it.key) && !noTopic.includes(it.form)).map((it) => it.form);
 	assert.deepEqual(missing, [], 'run the agent stages again for these words (scripts/topic-agents.mjs run pt …)');
 	for (const l of file.labels) {
@@ -67,5 +88,9 @@ test('Portuguese: every word of the batches has a label keyed to a pt-words entr
 	// pt-words has no entry for these placements (pt-levels' report, "no word of pt-words"), so pt-levels and the
 	// batches lack them; when a build has them, plan pt adds them and they leave this list
 	const noEntry = ['em frente', 'grelhado', 'calções', 'melhor', 'pior', 'vários'];
-	assert.deepEqual(placed.filter((w) => !forms.has(w)), noEntry, 'every ≈ A1 and ≈ A2 word pt-words has needs a label');
+	assert.deepEqual(
+		placed.filter((w) => !forms.has(w)),
+		noEntry,
+		'every ≈ A1 and ≈ A2 word pt-words has needs a label'
+	);
 });
