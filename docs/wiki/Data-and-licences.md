@@ -460,11 +460,13 @@ pinning.
 The example sentences come from Tatoeba (#744), one pack per translation language, as the Russian ones:
 `pt-sentences-tatoeba-en` and `pt-sentences-tatoeba-de` (`"glossLanguage": "de"`). `server/tools/tatoeba portuguese`
 files each sentence under the `pt-words` entries its words are forms of (through `pt-forms`, a headword, or the clitic
-rules of `pt-lemma` for *chama-se*), at most five a word, shortest first. A verb form spelled like another word (*como*,
+rules of `pt-lemma` for *chama-se*), at most five a word: first those without a usage less common in Portugal (*você*,
+*em um*), then the shortest. A verb form spelled like another word (*como*,
 *gosto*, *casa*) is filed only when the word before it tells which it is (*a casa*, *ele casa*). Tatoeba has one code
 for both varieties and is mostly Brazilian, so a **variety filter** drops a sentence tagged Brazilian Portuguese or
-showing a marker: a Brazilian word or a spelling from before 1990, the progressive with a gerund (*estou falando*), an
-object pronoun before the verb at the start (*Me diga*, *Eu te amo*), or a phrase on the teachers' list. Words with a
+showing a marker: a Brazilian word, a spelling from before 1990 or a word without its accent (a name is none), the
+progressive with a gerund (*estou falando*), an object pronoun before the verb at the start (*Me diga*, *Eu te amo*,
+*As coisas se acalmaram*), or a phrase on the teachers' list. Words with a
 Brazilian meaning (*fato*, *propina*) get no example until the teachers have read their sentences. The rules are in
 `server/tools/tatoeba/rules.json` ("portuguese"), the teachers' review in `REVIEW-pt.md` beside it, and the sentences
 the review left out in `skip-pt.tsv`.

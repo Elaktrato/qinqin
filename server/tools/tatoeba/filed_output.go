@@ -275,6 +275,8 @@ func (r *filedRun) varietyReport(b *strings.Builder) {
 			fmt.Fprintf(b, "  %d %s [%s]\n", id, r.text[id], r.sentences[id].variety.detail)
 		}
 	}
+	r.rankReport(b)
+	r.topicTagReport(b)
 	b.WriteString("\ntags that may name a variety (sentences; check keepTags and brazilTags against them):\n")
 	for i, t := range sortedReview(r.tagCounts) {
 		if i == 25 {
@@ -390,4 +392,60 @@ func (r *filedRun) heldCounts() map[string]int {
 func sha256Hex(b []byte) string {
 	sum := sha256.Sum256(b)
 	return hex.EncodeToString(sum[:])
+}
+
+// topicTags are the bare country tags (normTag), which owners also use for
+// a topic: never in keepTags or brazilTags. The report lists their
+// sentences, for the teachers to decide (rules round 4).
+var topicTags = map[string]bool{"brazil": true, "brasil": true, "portugal": true}
+
+// topicTagReport lists every sentence of the language with a bare country
+// tag: its id, the tag, what the variety filter found (or "past the
+// filter", or "not past the text filters") and the text.
+func (r *filedRun) topicTagReport(b *strings.Builder) {
+	if len(r.topicTags) == 0 {
+		return
+	}
+	b.WriteString("\nsentences with a bare country tag (brazil, brasil, portugal; not used as a variety tag):\n")
+	for _, id := range sortedIDs(r.topicTags) {
+		what := "not past the text filters"
+		if s := r.sentences[id]; s != nil {
+			what = "past the filter"
+			if s.variety.mark != "" {
+				what = s.variety.mark + ": " + s.variety.detail
+			}
+		}
+		fmt.Fprintf(b, "  %d [%s] %s (%s)\n", id, r.topicTags[id], r.text[id], what)
+	}
+}
+
+// rankReport counts, for each rankLower phrase, the sentences past the
+// filter it matched (shown after the others of a word), with the first
+// few.
+func (r *filedRun) rankReport(b *strings.Builder) {
+	rr := r.cfg.lang.section(r.cfg.Rules)
+	if len(rr.Variety.RankLower) == 0 {
+		return
+	}
+	hits := make([][]int64, len(rr.Variety.RankLower))
+	for _, id := range sortedIDs(r.sentences) {
+		s := r.sentences[id]
+		if s.variety.mark != "" || len(s.tokens) == 0 || s.coverage < rr.MinCoverage {
+			continue
+		}
+		for _, k := range s.variety.lower {
+			hits[k] = append(hits[k], id)
+		}
+	}
+	b.WriteString("\nranked lower (rankLower: kept, shown after the other sentences of a word; sentences past the filter):\n")
+	for k, ph := range rr.Variety.RankLower {
+		fmt.Fprintf(b, "  %s: %d", ph.Why, len(hits[k]))
+		for i, id := range hits[k] {
+			if i == 3 {
+				break
+			}
+			fmt.Fprintf(b, "; %d %s", id, r.text[id])
+		}
+		b.WriteString("\n")
+	}
 }

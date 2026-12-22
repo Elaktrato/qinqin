@@ -200,9 +200,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **European Portuguese example sentences (#744).** Two new packs, `pt-sentences-tatoeba-en` and
   `pt-sentences-tatoeba-de`, put Tatoeba's Portuguese sentences under the words they use, with an English or a German
   translation (one pack per language; the German one comes with German meanings), each credited to its owner, at most
-  five a word, shortest first. Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral
-  Portuguese is kept: a sentence with a Brazilian word or spelling, a spelling from before 1990, *estou falando* or a
-  pronoun before the verb at the start (*Me diga*) is left out. Words with a Brazilian meaning (*fato*, *propina*) get
+  five a word, shortest first, and those with a usage less common in Portugal (*você*, *em um*, *colocar*) after the
+  others (#837). Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral Portuguese is kept: a
+  sentence with a Brazilian word or spelling, a spelling from before 1990 (*recepção*, *aspecto*), *estou falando* or
+  a pronoun before the verb at the start (*Me diga*, *As coisas se acalmaram*) is left out; a name (*Oscar Wilde*) does
+  not count as a Brazilian word. Words with a Brazilian meaning (*fato*, *propina*) get
   no examples yet, and a sentence that uses one is shown under none of its words. The sentences shown for the 1,500
   most frequent words and those with such a word were read by agents acting as native European Portuguese teachers
   (not yet a person): about 4,300 Brazilian, unnatural or unsuitable sentences, wrong translations and sentences under
