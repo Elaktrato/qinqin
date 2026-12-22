@@ -41,7 +41,7 @@ no tools), with the owner's decisions of 2026-12-21 as fixed.
 
 **Follow-ups** (the adjudicator's list; not this change): a per-dictionary explicit-word list (topic words such as
 penis or prostitute only for CC-CEDICT; pénis, prostituta, prepúcio are neutral in the Wiktionary packs; a German
-list; done in #799, below); labels for words shown without a meaning, with мат word families in `ru-frequency`'s stoplist (whole lemmas,
+list; done in #799, below); labels for words shown without a meaning, with мат word families in `ru-frequency`'s stoplist (the families done in #799) (whole lemmas,
 ё folded; рубля, корабля, оскорблять, страхуй, команда, Херсон, хлеб, ребёнок, мудрый stay; хрен not stopped); a
 curated slur list by meaning (хохол, москаль, кацап, жид, чурка, хач, пидор…, paneleiro, bicha, preto, Kanake); region
 warnings ("offensive in Brazil", broche, paneleiro) and Portugal register overrides (cu, merda, porra, gajo/gaja);
