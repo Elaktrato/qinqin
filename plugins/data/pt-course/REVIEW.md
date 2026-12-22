@@ -39,6 +39,7 @@ Licence: CC BY 4.0 (`LICENSE`).
 | --- | --- | --- | --- | --- | --- |
 | 1 | 43 + 39 + 31 + 26 | 60 | 56 | 4 | 9 |
 | 2 | 11 + 16 + 11 + 8 | 32 | 29 | 3 | 1 (ten more skip words) |
+| 3 | 13 + 16 + 8 + 7 | 26 | 24 | 2 | 2 (22 more skip words) |
 
 ### Round 1
 
@@ -75,6 +76,22 @@ kept: *estar de baixa*, *a Baixa*). Not applied: *auch, um* (the comma already s
 pronoun change in the family text (it would read as if the grandmother phones too), the Brazilian sense of *propina*
 in the note (a dictionary matter).
 
+### Round 3 (final, on the real fill)
+
+The fill now runs on the rebuilt `pt-levels` (packs build 51144797580) and the Portuguese topic labels. To keep every
+reading text within four new words, the builder moved "Where is it?" before "How are you?" (with *a1-estar*) and
+reworded eleven texts; the skip list kept only the 78 earlier skips that still occur in a level. The reviewers then
+read the whole course with its real word lists. Applied: the contradiction in *a1-how* ("Estou doente" then "only
+tired") removed; *pedi uma semana de férias* for *reservei uma semana de folga* (blocking); *a1-present-ar* moved to
+the unit whose text first uses *fala*; *há* back in the key dialogue (*Na mesa só há livros*); *Aqui tem.*;
+*mora* for *vive* before the -er/-ir lesson; *Vou nadar* before the invitation; *tosta de queijo*; six German
+wordings (*Nein, da auch nicht*, *hält in meiner Straße*, *spazieren gegangen*, *ich müsse mich ausruhen*, *noch
+klein*, *schöne Seen*); 22 more skip words (plural and feminine contractions such as *aos*, *desta*, *nela*; *lhes*;
+*feia*, *empregada*, *despedido*, *relacionado*, *fundos*). Kept, not skipped: *bica*, *sentado*, *imperador*,
+*camarada*, *dama*, *cassete*. Two lines changed again after the skips moved *um* and *mim* to later units (*Na mesa
+só há livros*, *Um galão e uma tosta de queijo*); the adjudicator accepted both. Rejected: *e* for *mas* in
+*a1-who*, „Das ist aber teuer!“.
+
 ## Follow-ups (outside this pack)
 
 - Dictionary labels: *bica* (Lisbon), *garoto* (the pt-PT coffee), *rapariga* (Brazil: vulgar), *propina* (Brazil:
@@ -82,5 +99,10 @@ in the note (a dictionary matter).
 - The form index's false lemmas (*aquelar*, *quartar*, *humanar* and others) come from `pt-forms`; fixing them at the
   source would clean `pt-levels` ≈ B1 for every user, not only the course.
 - ≈ B1 reading texts (drafts in the round 1 reviews).
+- The fill and its new-word count (round 3, not done here as they change every course): count a multiword entry
+  (*bom dia*, *faz favor*, *por favor*) as met in a text, then use *Bom dia* in the greeting and café texts, *por
+  favor* in the café order and *tosta mista*; keep a unit's grammar headword and closed sets (numbers to *cem*,
+  months, weekdays) in the unit that teaches them; put *gripe*, *tosse*, *constipação* into the health unit; count a
+  feminine or plural adjective (*muita*) as its listed form; *menina* and *doutor* belong in ≈ A2 (level list).
 
 The review inputs and outputs are kept beside the builder's worktree, not in git.

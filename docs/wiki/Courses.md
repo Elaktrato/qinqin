@@ -42,7 +42,7 @@ qinqin ships five courses, installed with the other bundled packs (`zh-course`, 
   pronunciation lessons of the Portuguese grammar, each sound written in IPA), then first phrases (greetings, *tu*
   and *o senhor / a senhora*, please and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (16) and ≈ B1 (15).
   The words come from `pt-levels` (estimated levels, not the official Camões levels) once your server has it; the
-  course leaves out about 240 ≈ B1 words (word forms, names, Brazilian-only and genre words of a frequency band).
+  course leaves out about 100 words (word forms, names, Brazilian-only and genre words of a frequency band).
   Titles, explanations and translations are in English and in German, and a German interface opens the German grammar
   lessons (`pt-grammar-de`) when they are installed. The reading texts are set in Portugal.
 

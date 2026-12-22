@@ -845,7 +845,7 @@
       "body": "— Olá! Eu chamo-me Rita. E o senhor, como se chama?\n— O meu nome é Paulo Costa. Prazer!\n— Prazer! Desculpe, Costa é o apelido?\n— É. Paulo é o nome e Costa é o apelido.\n— Obrigada, senhor Costa!",
       "translation": {
        "en": "“Hello! My name is Rita. And you, what's your name?”\n“My name is Paulo Costa. Nice to meet you!”\n“Nice to meet you! Sorry, is Costa your surname?”\n“Yes. Paulo is my first name and Costa is my surname.”\n“Thank you, Mr Costa!”",
-       "de": "„Hallo! Ich heiße Rita. Und Sie, wie heißen Sie?“\n„Mein Name ist Paulo Costa. Freut mich!“\n„Freut mich auch! Entschuldigung, ist Costa Ihr Nachname?“\n„Ja. Paulo ist der Vorname und Costa der Nachname.“\n„Danke, Herr Costa!“"
+       "de": "„Hallo! Ich heiße Rita. Und Sie, wie heißen Sie?“\n„Mein Name ist Paulo Costa. Freut mich!“\n„Freut mich auch! Entschuldigung, ist Costa Ihr Nachname?“\n„Ja. Paulo ist mein Vorname und Costa mein Nachname.“\n„Danke, Herr Costa!“"
       }
      }
     },
@@ -863,11 +863,12 @@
      "grammar": [
       "pt-grammar:a1-ser",
       "pt-grammar:a1-gender",
-      "pt-grammar:a1-articles"
+      "pt-grammar:a1-articles",
+      "pt-grammar:a1-present-ar"
      ],
      "text": {
       "title": "Quem é?",
-      "body": "— Quem é este rapaz?\n— É o Tiago. É português, mas fala inglês e francês.\n— E a rapariga?\n— É a Emma. Ela é alemã e fala português.",
+      "body": "— Quem é este rapaz?\n— É o Tiago. É português, mas fala inglês e francês.\n— E a rapariga?\n— É a Emma. É alemã e fala português.",
       "translation": {
        "en": "“Who's this young man?”\n“That's Tiago. He's Portuguese, but he speaks English and French.”\n“And the young woman?”\n“That's Emma. She's German and speaks Portuguese.”",
        "de": "„Wer ist dieser junge Mann?“\n„Das ist Tiago. Er ist Portugiese, aber er spricht Englisch und Französisch.“\n„Und die junge Frau?“\n„Das ist Emma. Sie ist Deutsche und spricht Portugiesisch.“"
@@ -893,10 +894,10 @@
      ],
      "text": {
       "title": "Onde está a chave?",
-      "body": "— Onde está a chave?\n— Está na mesa da sala.\n— Não está lá.\n— Então está na cozinha, ao lado da janela.\n— Não, não está.\n— Ah, está aqui, em cima da cadeira!",
+      "body": "— Onde está a chave?\n— Está na mesa da sala.\n— Não está. Na mesa só há livros.\n— Então está na cozinha, ao lado da janela.\n— Não, não está.\n— Ah, está aqui, em cima da cadeira!",
       "translation": {
-       "en": "“Where's the key?”\n“It's on the table in the living room.”\n“It isn't there.”\n“Then it's in the kitchen, next to the window.”\n“No, it isn't.”\n“Oh, here it is, on the chair!”",
-       "de": "„Wo ist der Schlüssel?“\n„Auf dem Tisch im Wohnzimmer.“\n„Da ist er nicht.“\n„Dann ist er in der Küche, neben dem Fenster.“\n„Nein, da ist er nicht.“\n„Ach, hier ist er, auf dem Stuhl!“"
+       "en": "“Where's the key?”\n“It's on the table in the living room.”\n“It isn't. There are only books on the table.”\n“Then it's in the kitchen, next to the window.”\n“No, it isn't.”\n“Oh, here it is, on the chair!”",
+       "de": "„Wo ist der Schlüssel?“\n„Auf dem Tisch im Wohnzimmer.“\n„Da ist er nicht. Auf dem Tisch liegen nur Bücher.“\n„Dann ist er in der Küche, neben dem Fenster.“\n„Nein, da auch nicht.“\n„Ach, hier ist er, auf dem Stuhl!“"
       }
      }
     },
@@ -917,10 +918,10 @@
      ],
      "text": {
       "title": "Como estás?",
-      "body": "— Olá, Rita! Como estás?\n— Estou bem, obrigada. E tu?\n— Não estou bem. Estou doente.\n— Ah, não! Precisas de ir ao médico?\n— Não. Não é grave: estou só cansado.",
+      "body": "— Olá, Rita! Como estás?\n— Estou bem, obrigada. E tu?\n— Não estou bem.\n— Ah, não! Precisas de ir ao médico?\n— Não. Não é grave: estou só cansado.",
       "translation": {
-       "en": "“Hi, Rita! How are you?”\n“I'm fine, thanks. And you?”\n“I'm not well. I'm ill.”\n“Oh no! Do you need to go to the doctor?”\n“No. It's nothing serious: I'm just tired.”",
-       "de": "„Hallo, Rita! Wie geht’s?“\n„Gut, danke. Und dir?“\n„Mir geht’s nicht gut. Ich bin krank.“\n„Oh nein! Musst du zum Arzt?“\n„Nein. Es ist nichts Schlimmes: Ich bin nur müde.“"
+       "en": "“Hi, Rita! How are you?”\n“I'm fine, thanks. And you?”\n“I'm not well.”\n“Oh no! Do you need to go to the doctor?”\n“No. It's nothing serious: I'm just tired.”",
+       "de": "„Hallo, Rita! Wie geht’s?“\n„Gut, danke. Und dir?“\n„Mir geht’s nicht gut.“\n„Oh nein! Musst du zum Arzt?“\n„Nein. Es ist nichts Schlimmes: Ich bin nur müde.“"
       }
      }
     },
@@ -942,10 +943,10 @@
      ],
      "text": {
       "title": "Quanto custa?",
-      "body": "— Desculpe, quanto custa isto?\n— Custa dez euros.\n— É muito caro! E este?\n— Este é mais barato: custa cinco euros e cinquenta cêntimos.\n— Então quero dois. Aqui está o dinheiro.\n— Obrigado!",
+      "body": "— Desculpe, quanto custa isto?\n— Custa dez euros.\n— É muito caro! E este?\n— Este é mais barato: custa cinco euros e cinquenta cêntimos.\n— Então quero dois. Aqui tem.\n— Obrigado!",
       "translation": {
-       "en": "“Excuse me, how much is this?”\n“It's ten euros.”\n“That's very expensive! And this one?”\n“This one is cheaper: it's five euros fifty.”\n“Then I'll take two. Here's the money.”\n“Thank you!”",
-       "de": "„Entschuldigung, was kostet das?“\n„Zehn Euro.“\n„Das ist sehr teuer! Und das hier?“\n„Das ist billiger: Es kostet fünf Euro fünfzig.“\n„Dann nehme ich zwei. Hier ist das Geld.“\n„Danke!“"
+       "en": "“Excuse me, how much is this?”\n“It's ten euros.”\n“That's very expensive! And this one?”\n“This one is cheaper: it's five euros fifty.”\n“Then I'll take two. Here you are.”\n“Thank you!”",
+       "de": "„Entschuldigung, was kostet das?“\n„Zehn Euro.“\n„Das ist sehr teuer! Und das hier?“\n„Das ist billiger: Es kostet fünf Euro fünfzig.“\n„Dann nehme ich zwei. Hier, bitte.“\n„Danke!“"
       }
      }
     },
@@ -960,16 +961,15 @@
       "food"
      ],
      "grammar": [
-      "pt-grammar:a1-present-ar",
       "pt-grammar:a1-questions",
       "pt-grammar:a1-irregular-2"
      ],
      "text": {
       "title": "No café",
-      "body": "— Faz favor!\n— Olá! O que vai ser?\n— Queria um café e um pastel de nata.\n— E para a senhora?\n— Para mim, um galão e uma tosta.\n— Mais alguma coisa?\n— Não, obrigado. Posso pagar com cartão?\n— Pode, sim.",
+      "body": "— Faz favor!\n— Olá! O que vai ser?\n— Queria um café e um pastel de nata.\n— E para a senhora?\n— Um galão e uma tosta de queijo.\n— Mais alguma coisa?\n— Não, obrigado. Posso pagar com cartão?\n— Pode, sim.",
       "translation": {
-       "en": "“Excuse me!”\n“Hello! What will it be?”\n“I'd like an espresso and a custard tart.”\n“And for you, madam?”\n“A milky coffee and a toastie for me.”\n“Anything else?”\n“No, thank you. Can I pay by card?”\n“Yes, you can.”",
-       "de": "„Entschuldigung!“\n„Hallo! Was darf es sein?“\n„Ich hätte gern einen Espresso und ein Pastel de Nata.“\n„Und für Sie?“\n„Für mich einen Milchkaffee und einen Toast.“\n„Sonst noch etwas?“\n„Nein, danke. Kann ich mit Karte zahlen?“\n„Ja, natürlich.“"
+       "en": "“Excuse me!”\n“Hello! What will it be?”\n“I'd like an espresso and a custard tart.”\n“And for you, madam?”\n“A milky coffee and a cheese toastie.”\n“Anything else?”\n“No, thank you. Can I pay by card?”\n“Yes, you can.”",
+       "de": "„Entschuldigung!“\n„Hallo! Was darf es sein?“\n„Ich hätte gern einen Espresso und ein Pastel de Nata.“\n„Und für Sie?“\n„Einen Milchkaffee und einen Käsetoast.“\n„Sonst noch etwas?“\n„Nein, danke. Kann ich mit Karte zahlen?“\n„Ja, natürlich.“"
       }
      }
     },
@@ -989,10 +989,10 @@
      ],
      "text": {
       "title": "A minha família",
-      "body": "Esta é a minha família. O meu pai chama-se Rui e a minha mãe chama-se Ana. O meu irmão é casado e vive com a mulher perto de nós. A minha irmã é pequena: tem seis anos. E este é o meu avô!",
+      "body": "Esta é a minha família. O meu pai chama-se Rui e a minha mãe chama-se Ana. O meu irmão é casado e mora com a mulher perto de nós. A minha irmã é pequena: tem seis anos. E este é o meu avô!",
       "translation": {
        "en": "This is my family. My father is called Rui and my mother is called Ana. My brother is married and lives with his wife near us. My sister is little: she's six. And this is my grandfather!",
-       "de": "Das ist meine Familie. Mein Vater heißt Rui, und meine Mutter heißt Ana. Mein Bruder ist verheiratet und wohnt mit seiner Frau in unserer Nähe. Meine Schwester ist klein: Sie ist sechs. Und das ist mein Opa!"
+       "de": "Das ist meine Familie. Mein Vater heißt Rui, und meine Mutter heißt Ana. Mein Bruder ist verheiratet und wohnt mit seiner Frau in unserer Nähe. Meine Schwester ist noch klein: Sie ist sechs. Und das ist mein Opa!"
       }
      }
     },
@@ -1017,7 +1017,7 @@
       "body": "Eu moro no centro da cidade, perto da estação. Para ir para a escola, não preciso de carro: vou de metro ou de autocarro. O metro é mais rápido, mas o autocarro passa na minha rua. Para ir à praia, apanho o comboio.",
       "translation": {
        "en": "I live in the town centre, near the station. To get to school I don't need a car: I go by metro or by bus. The metro is faster, but the bus goes along my street. To go to the beach, I take the train.",
-       "de": "Ich wohne im Stadtzentrum, in der Nähe des Bahnhofs. Zur Schule brauche ich kein Auto: Ich fahre mit der U-Bahn oder mit dem Bus. Die U-Bahn ist schneller, aber der Bus fährt durch meine Straße. Zum Strand fahre ich mit dem Zug."
+       "de": "Ich wohne im Stadtzentrum, in der Nähe des Bahnhofs. Zur Schule brauche ich kein Auto: Ich fahre mit der U-Bahn oder mit dem Bus. Die U-Bahn ist schneller, aber der Bus hält in meiner Straße. Zum Strand fahre ich mit dem Zug."
       }
      }
     },
@@ -1039,10 +1039,10 @@
      ],
      "text": {
       "title": "Gostas de futebol?",
-      "body": "— Gostas de futebol?\n— Não muito. Gosto mais de ler e de ir à praia.\n— Eu também gosto muito da praia! Queres ir comigo?\n— Quero! Mas a água está fria…\n— Não faz mal!",
+      "body": "— Gostas de futebol?\n— Não muito. Gosto mais de ler e de ir à praia.\n— Eu também gosto muito da praia! Vou nadar. Queres ir comigo?\n— Quero! Mas a água está fria…\n— Não faz mal!",
       "translation": {
-       "en": "“Do you like football?”\n“Not much. I prefer reading and going to the beach.”\n“I love the beach too! Do you want to come with me?”\n“Yes, I'd love to! But the water's cold…”\n“Never mind!”",
-       "de": "„Magst du Fußball?“\n„Nicht besonders. Ich lese lieber oder gehe an den Strand.“\n„Ich mag den Strand auch sehr! Kommst du mit?“\n„Ja, gern! Aber das Wasser ist kalt …“\n„Macht nichts!“"
+       "en": "“Do you like football?”\n“Not much. I prefer reading and going to the beach.”\n“I love the beach too! I'm going swimming. Do you want to come with me?”\n“Yes, I'd love to! But the water's cold…”\n“Never mind!”",
+       "de": "„Magst du Fußball?“\n„Nicht besonders. Ich lese lieber oder gehe an den Strand.“\n„Ich bin auch sehr gern am Strand! Ich gehe schwimmen. Kommst du mit?“\n„Ja, gern! Aber das Wasser ist kalt …“\n„Macht nichts!“"
       }
      }
     },
@@ -1173,7 +1173,7 @@
       "body": "No sábado, fui a Sintra com o Tiago. Apanhámos o comboio de manhã cedo. Passeámos muito e almoçámos num pequeno restaurante. À tarde, choveu um pouco, mas não fez mal. Voltámos para casa às oito, cansados mas contentes.",
       "translation": {
        "en": "On Saturday I went to Sintra with Tiago. We caught the train early in the morning. We walked around a lot and had lunch in a small restaurant. In the afternoon it rained a little, but it didn't matter. We got home at eight, tired but happy.",
-       "de": "Am Samstag bin ich mit Tiago nach Sintra gefahren. Wir haben früh am Morgen den Zug genommen. Wir sind viel herumgelaufen und haben in einem kleinen Restaurant zu Mittag gegessen. Am Nachmittag hat es ein bisschen geregnet, aber das war nicht schlimm. Um acht waren wir wieder zu Hause, müde, aber zufrieden."
+       "de": "Am Samstag bin ich mit Tiago nach Sintra gefahren. Wir haben früh am Morgen den Zug genommen. Wir sind viel spazieren gegangen und haben in einem kleinen Restaurant zu Mittag gegessen. Am Nachmittag hat es ein bisschen geregnet, aber das war nicht schlimm. Um acht waren wir wieder zu Hause, müde, aber zufrieden."
       }
      }
     },
@@ -1219,10 +1219,10 @@
      ],
      "text": {
       "title": "Ultimamente",
-      "body": "Ultimamente tenho trabalhado muito e tenho dormido pouco. O meu chefe diz que preciso de descansar. Por isso, já reservei uma semana de folga em agosto. Ainda não sei para onde vou… talvez para os Açores!",
+      "body": "Ultimamente tenho trabalhado muito e tenho dormido pouco. O meu chefe diz que preciso de descansar. Por isso, já pedi uma semana de férias para agosto. Ainda não sei para onde vou… talvez para os Açores!",
       "translation": {
-       "en": "Lately I've been working a lot and sleeping little. My boss says I need a rest. So I've already booked a week off in August. I don't know where I'm going yet… maybe the Azores!",
-       "de": "In letzter Zeit arbeite ich viel und schlafe wenig. Mein Chef sagt, ich brauche Erholung. Deshalb habe ich mir schon eine Woche im August freigenommen. Wohin es geht, weiß ich noch nicht … vielleicht auf die Azoren!"
+       "en": "Lately I've been working a lot and sleeping little. My boss says I need a rest. So I've already asked for a week off in August. I don't know where I'm going yet… maybe the Azores!",
+       "de": "In letzter Zeit arbeite ich viel und schlafe wenig. Mein Chef sagt, ich müsse mich ausruhen. Deshalb habe ich schon eine Woche Urlaub im August beantragt. Wohin es geht, weiß ich noch nicht … vielleicht auf die Azoren!"
       }
      }
     },
@@ -1592,7 +1592,7 @@
       "body": "Nos Açores, o tempo muda muito rapidamente. De manhã está sol, à tarde chove e à noite há nevoeiro. As ilhas são muito verdes e há vacas por todo o lado. Na ilha de São Miguel, há lagoas lindas no meio das montanhas. Se gostas da natureza, tens de ir lá!",
       "translation": {
        "en": "In the Azores the weather changes very quickly. In the morning it's sunny, in the afternoon it rains and at night there's fog. The islands are very green and there are cows everywhere. On the island of São Miguel there are beautiful lakes in the middle of the mountains. If you like nature, you have to go there!",
-       "de": "Auf den Azoren ändert sich das Wetter sehr schnell. Morgens scheint die Sonne, nachmittags regnet es, und nachts ist es neblig. Die Inseln sind sehr grün, und überall stehen Kühe. Auf der Insel São Miguel gibt es wunderschöne Seen mitten in den Bergen. Wenn du die Natur magst, musst du unbedingt hin!"
+       "de": "Auf den Azoren ändert sich das Wetter sehr schnell. Morgens scheint die Sonne, nachmittags regnet es, und nachts ist es neblig. Die Inseln sind sehr grün, und überall stehen Kühe. Auf der Insel São Miguel gibt es schöne Seen mitten in den Bergen. Wenn du die Natur magst, musst du unbedingt hin!"
       }
      }
     }
@@ -1852,6 +1852,7 @@
   "acercar",
   "aliar",
   "alvejar",
+  "aos",
   "armado",
   "assassinato",
   "atirador",
@@ -1870,33 +1871,51 @@
   "corar",
   "coronel",
   "criatura",
+  "daquela",
+  "das",
   "demónio",
+  "despedido",
+  "dessa",
+  "desta",
   "detalhar",
   "detetive",
+  "dos",
   "drogar",
   "dum",
+  "empregada",
   "escravo",
   "espada",
   "espião",
   "excitar",
   "federal",
+  "feia",
   "feitiço",
+  "fundos",
   "general",
   "girar",
   "governador",
   "guerreiro",
   "imbecil",
   "interrogar",
+  "lhes",
   "madame",
   "majestade",
   "major",
   "maldito",
   "maldição",
   "mano",
+  "naquela",
+  "nas",
   "nave",
+  "nela",
+  "nessa",
+  "nesta",
   "notícias",
   "noutro",
+  "numa",
   "parir",
+  "pelas",
+  "pelos",
   "premir",
   "presa",
   "princesa",
@@ -1905,6 +1924,7 @@
   "prostituta",
   "príncipe",
   "quão",
+  "relacionado",
   "revistar",
   "riscar",
   "rock",
@@ -1924,6 +1944,8 @@
   "tropa",
   "vampiro",
   "viva",
+  "àquela",
+  "às",
   "índio"
  ]
 }
