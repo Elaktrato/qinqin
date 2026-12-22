@@ -203,6 +203,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
   by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the
   Sources page credits OpenRussian for them.
+- **Topics for European Portuguese words** (#747). The server now knows the themes of 2,655 Portuguese words: every
+  word of ≈ A1 to ≈ B1 and the other levelled words that have a picture, so a Portuguese course can fill its units by
+  theme. Suggested by AI and reviewed by AI agents acting as native teachers of European Portuguese, not yet by a
+  person; the Sources page credits English Wiktionary for them.
 - **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
   (English) and `pt-grammar-de` (German), teach the same 91 grammar points of the Portuguese of Portugal from ≈ A1 to
   ≈ B1 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,

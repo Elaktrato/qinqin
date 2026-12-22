@@ -841,6 +841,41 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   teachers also read `check-pt.tsv` and the real tag names (blocking, `REVIEW-pt.md`).
 - **P6.7 No contract change**: the packs use the sentences pack format and the entry keys of #720 as they are.
 
+### P13 builder rulings (2026-12-22, #747)
+
+- **P13.1 Whole words**: no sense rows and no reading, as R13.1. Reason: a Portuguese word's senses come from its
+  meaning pack (`enwiktionary-pt-en`, `dewiktionary-pt-de`), so a sense number would name another meaning in an
+  English and a German workspace, and `pt-levels` names no reading. A word with two common meanings in different themes
+  (*banco*: bank and bench) gets both topics in `t`.
+- **P13.2 A key is the `pt-words` entry a level row resolves to**: the first entry of its written form, as the level
+  import (`BestWordReading`, no priorities in `pt-words`) and the course fill (`TopicsForKey`) read it. The keys come
+  from a real build: a local build of develop's `portuguesepacks` with the teachers' variety overrides
+  (`local-reads2`, English Wiktionary as kaikki.org served it on 2026-12-22, 87,202 entries) and `pt-levels` built from
+  it by `ptfrequency` and `ptfrequency levels` with the pinned FrequencyWords list. A later build (the first CI run of
+  `portuguese-packs`) can move a form to another entry: `topic-agents.mjs rekey pt --pt <build>` moves the batch items
+  to the new keys and lists them, `plan pt --pt <build>` adds the words no batch has, and only those are labelled. No
+  contract change (the key format is the `pt-words` key of #720).
+- **P13.3 Words with a picture** come from the picture matcher, on the levelled forms with `enwiktionary-pt-en`'s
+  English meanings (a verb's with "to") and CLDR 49's names, `pt-PT`'s over `pt`'s (*autocarro*, not *ônibus*). The
+  picture's group is only a hint; every word is teacher-reviewed and none has basis `picture`. 275 of the 2,655 words
+  have one.
+- **P13.4 The words**: ≈ A1–≈ B1 of the real `pt-levels` (502, 762 and 1,300 words, all with a `pt-words` entry) and
+  the 91 ≈ B2 words with a picture: 2,655 words in 18 batches. The builder's approximate ≈ B1 (an agent lemmatisation
+  of the FrequencyWords list, planned while no build existed) is dropped. Six placements have no `pt-words` entry in this
+  build (*em frente*, *melhor*, *pior*, *grelhado*, *calções*, *vários*), so `pt-levels` lacks them and they have no
+  label; `topic-coverage.test.mjs` names them, and `plan pt` adds them once a build has them.
+- **P13.5 The Sources credit names English Wiktionary**; FrequencyWords, which chose the words with the placements, is
+  credited in the labels file's `attribution`.
+- **P13.6 The agent stages can run by hand**: where `claude -p` cannot run, `topic-agents.mjs run pt <stage> --answers
+  <dir>` writes each batch's prompt to `<dir>/prompts/<stage>/<NNN>.md` (with the answer file it wants) and reads
+  `<dir>/answers/<stage>/<NNN>.out` back into the batch, then asks again for the words still unanswered
+  (`<NNN>-2.md`). The prompts, roles and the decision rule are those of `claude -p`; only the transport differs, and
+  each answer must be the agent's reply as it is (no tools, as `--tools ''`).
+- **P13.7 A form whose first entry is not the course's word is labelled as that entry** (the prompt shows its part of
+  speech): *a* resolves to the letter (`a|noun`), *mesmo* and *feio* to their nouns. That is what a learner's card
+  shows; ordering `pt-words`' homographs (article and preposition before the letter) is a `pt-words` follow-up, after
+  which `rekey` moves the labels.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Spelling:** the 1990 agreement as Portugal applies it (ação, ótimo, but facto, receção). Pre-1990 spellings
