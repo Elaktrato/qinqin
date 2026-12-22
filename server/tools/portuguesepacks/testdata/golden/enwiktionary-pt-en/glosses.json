@@ -55,6 +55,7 @@
     {"word":"celular","key":"celular|adjective","senses":[["cellular (relating to cells)"]]},
     {"word":"estudante","key":"estudante|noun","senses":[["student"]]},
     {"word":"feliz","key":"feliz|adjective","senses":[["happy"],["lucky; fortunate"]]},
+    {"word":"merda","key":"merda|noun","senses":[["(vulgar) shit"],["(vulgar, figuratively) mess; rubbish"]]},
     {"word":"bom","key":"bom|adjective","senses":[["good"]]},
     {"word":"capital","key":"capital|noun","senses":[["capital (money or assets)"],["capital (city)"]]},
     {"word":"farmácia","key":"farmácia|noun","senses":[["pharmacy; chemist's"]]},
@@ -63,6 +64,9 @@
     {"word":"pelo","key":"pelo|contraction","senses":[["Contraction of per (obsolete form of por) + lo (“the”): by the; through the"]]},
     {"word":"por","key":"por|preposition","senses":[["by; through; for"]]},
     {"word":"mo","key":"mo|contraction","senses":[["Contraction of me + o: it to me"]]},
-    {"word":"me","key":"me|pronoun","senses":[["me; to me"]]}
+    {"word":"me","key":"me|pronoun","senses":[["me; to me"]]},
+    {"word":"bica","key":"bica|noun","senses":[["(Portugal) espresso"]]},
+    {"word":"saudade","key":"saudade|noun","senses":[["longing (strong desire)"],["nostalgia"]]},
+    {"word":"petiscar","key":"petiscar|verb","senses":[["to nibble"]]}
   ]
 }

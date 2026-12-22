@@ -16,7 +16,10 @@ import (
 
 type buildConfig struct {
 	enwikt, dewikt, enURL, deURL, version, out, overrides string
-	sample                                                int
+	// The fill-in from translation tables (#742, fill.go): German Wiktionary's German entries and English
+	// Wiktionary's English entries; each is optional.
+	dewiktDE, enwiktEN, deDEURL, enENURL, fillChecks string
+	sample                                           int
 }
 
 func itoa(n int64) string { return strconv.FormatInt(n, 10) }
@@ -65,12 +68,38 @@ func build(c buildConfig, out io.Writer) error {
 	lx.finish()
 	lx.assignKeys()
 	enSrc.url, deSrc.url = c.enURL, c.deURL
+	fills := map[string]*filler{}
+	var checks []fillCheck
+	if c.dewiktDE != "" || c.enwiktEN != "" {
+		if checks, err = readFillChecks(c.fillChecks); err != nil {
+			return err
+		}
+	}
+	fillInputs := map[string]string{}
+	var fillText string
+	for _, x := range []struct{ path, lang, url, id, what string }{
+		{c.enwiktEN, "en", c.enENURL, idMeaningEN, "English Wiktionary's English entries' translation tables"},
+		{c.dewiktDE, "de", c.deDEURL, idMeaningDE, "German Wiktionary's German entries' translation tables"},
+	} {
+		if x.path == "" {
+			continue
+		}
+		src, f, err := fillFrom(lx, x.path, x.lang, checks)
+		if err != nil {
+			return err
+		}
+		src.url = x.url
+		fills[x.lang] = f
+		fillInputs[x.lang] = src.line(map[string]string{"en": "English Wiktionary extract of English entries (their translation tables)",
+			"de": "German Wiktionary extract of German entries (their translation tables)"}[x.lang])
+		fillText += fillReport(x.id, x.what, f)
+	}
 
 	lines := dictionary(lx)
 	var en, de meaningStats
 	enLines := meanings(lx, "en", &en)
 	deLines := meanings(lx, "de", &de)
-	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de)
+	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de) + fillText
 	fmt.Fprint(out, report)
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err
@@ -106,17 +135,31 @@ func build(c buildConfig, out io.Writer) error {
 		{idMeaningEN, "en", "English", enWiktURL, enLines, en, inputs[0]},
 		{idMeaningDE, "de", "German", deWiktURL, deLines, de, inputs[1]},
 	} {
-		m := meaningManifest(p.id, p.gloss, p.language, c.version)
+		f := fills[p.gloss]
+		m := meaningManifest(p.id, p.gloss, p.language, c.version, f != nil)
+		extra := []string{p.input}
+		if f != nil {
+			extra = append(extra, fillInputs[p.gloss])
+		}
+		extra = append(extra, fmt.Sprintf("%d words with %d senses, and %d other spellings with the line naming their headword", p.st.words, p.st.senses, p.st.spellings))
+		if f != nil {
+			extra = append(extra, fmt.Sprintf("of these words, %d with %d senses from the %s word's translations (%s Wiktionary's translation tables of %s words, "+
+				"read the other way round), for words with no meaning of their own", f.st.words, f.st.senses, p.language, p.language, p.language))
+		}
 		data, err := packkit.EntriesFile(p.lines)
 		if err != nil {
 			return err
 		}
 		if err := packkit.WritePack(filepath.Join(c.out, p.id), m, map[string][]byte{
-			"glosses.json": data,
-			"LICENSE":      []byte(packkit.BySALicence("the " + p.language + " meanings of Portuguese words in this directory (glosses.json), from " + p.wikt + " via kaikki.org.")),
-			"ATTRIBUTION.md": []byte(attribution(m, p.input,
-				fmt.Sprintf("%d words with %d senses, and %d other spellings with the line naming their headword", p.st.words, p.st.senses, p.st.spellings))),
+			"glosses.json":   data,
+			"LICENSE":        []byte(packkit.BySALicence("the " + p.language + " meanings of Portuguese words in this directory (glosses.json), from " + p.wikt + " via kaikki.org.")),
+			"ATTRIBUTION.md": []byte(attribution(m, extra...)),
 		}); err != nil {
+			return err
+		}
+	}
+	if len(fills) > 0 {
+		if err := os.WriteFile(filepath.Join(c.out, "filled.tsv"), []byte(filledTSV(fills)), 0o644); err != nil {
 			return err
 		}
 	}
