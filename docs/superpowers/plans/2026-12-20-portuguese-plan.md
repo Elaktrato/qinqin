@@ -840,6 +840,11 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   and the A1–A2 course words do not exist yet and are among the most frequent words. Before the first release the
   teachers also read `check-pt.tsv` and the real tag names (blocking, `REVIEW-pt.md`).
 - **P6.7 No contract change**: the packs use the sentences pack format and the entry keys of #720 as they are.
+- **P6.8 Sentence round 1 (2026-12-22)**: the review ran as agents with prompt files (`claude -p` is not signed in on
+  the cloud sandbox); the one-off prompt and import scripts are not committed, the method is in `REVIEW-pt.md`, and
+  the batch files stay out of the repository as in the Russian round 1. A held word leaves `heldWords` when most of
+  its sentences were kept: *rapariga* (24 of 25), *peão* (19 of 32, no skip for the Brazilian meaning) and *camisola*
+  (4 of 6, the two Brazilian ones skipped by line); the other 14 stay.
 
 ## 9. Owner answers (2026-12-20)
 

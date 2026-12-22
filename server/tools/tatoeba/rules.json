@@ -70,7 +70,7 @@
       "One pack per translation language (the one-pair rule); the shared rules above apply. Sentences are filed shortest first, at most 200 characters.",
       "Tatoeba's por mixes Portugal and Brazil, mostly Brazil: the variety filter (variety.go) keeps sentences tagged European Portuguese and drops those tagged Brazilian Portuguese or showing a marker. report-pt.txt counts the markers and lists the tags; variety-pt.tsv lists every sentence dropped; check-pt.tsv holds the samples the teachers read before a release (REVIEW-pt.md).",
       "skip-pt.tsv beside this file holds the sentences the teacher review left out (REVIEW-pt.md).",
-      "heldWords have a Brazilian meaning (fato, propina, rapariga): their sentences are filed for review-pt.tsv only, not the packs, until the teachers have read them; then the word leaves the list. A sentence with a held word goes to the review only, under every word it is filed under (rules round 3). trem stays on it: the dictionary's trem is the Brazilian train, and the sentences that pass the filter say trem de aterragem (rules round 2).",
+      "heldWords have a Brazilian meaning (fato, propina, pegar): their sentences are filed for review-pt.tsv only, not the packs, until the teachers have read them; then the word leaves the list (rapariga, camisola and peão left after sentence round 1, REVIEW-pt.md). A sentence with a held word goes to the review only, under every word it is filed under (rules round 3). trem stays on it: the dictionary's trem is the Brazilian train, and the sentences that pass the filter say trem de aterragem (rules round 2).",
       "dropTags are added to the shared dropTags for the Portuguese packs only: the check tags of the real export (rules round 3); the Russian packs keep the shared list."
     ],
     "tatoeba": "por",
@@ -92,7 +92,7 @@
         "glossLanguage": "de"
       }
     ],
-    "heldWords": ["fato", "apelido", "propina", "camisola", "rapariga", "bicha", "terno", "legal", "tela", "grama", "dirigir", "pegar", "peão", "sítio", "concreto", "trem", "esteira"],
+    "heldWords": ["fato", "apelido", "propina", "bicha", "terno", "legal", "tela", "grama", "dirigir", "pegar", "sítio", "concreto", "trem", "esteira"],
     "context": {
       "notes": [
         "A verb form spelled like another word (como, gosto, casa) is told by the word right before it (context.go), as the teacher review of the rules decided (REVIEW-pt.md, rules round 1): nounAfter with the gender and number the word must agree with (ms, fp, s, p; empty: none), verbAfter with the person and number (1s … 3p; empty: any).",
