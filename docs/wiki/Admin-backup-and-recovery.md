@@ -74,7 +74,7 @@ yourself. A `qinqin backup` of a database the server has not yet migrated to thi
 cannot mark it, so the page shows no notice and **Back up now** still deletes older backups on the target: on such a
 copy, point the off-site settings at another target before you back up by hand.
 
-A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Server admin → Accounts choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) and every problem-report reader key in one step. People then sign in again and make new tokens.
+A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Server admin → Accounts choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last, then revoke the reader keys under Server admin → Problem reports; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) and every problem-report reader key in one step. People then sign in again and make new tokens.
 
 ## Off-site backups
 

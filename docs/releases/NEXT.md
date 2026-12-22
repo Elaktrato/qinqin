@@ -772,8 +772,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   more than 128 deep. A text or PDF over 500,000 paragraphs or 2,000 chapters, or a subtitle file over 2,000,000 cues, is refused as
   soon as it passes them. Real books, pages and feeds stay far below these.
 - **Problem-report reader keys.** Making a reader key asks for your password (or passkey) like other administrator
-  actions. Signing everyone out also revokes every reader key, and a key stops working once the administrator who
-  made it is no longer an administrator.
+  actions. **Sign everyone else out now** (with required two-step sign-in) also revokes every reader key, and a key
+  is deleted once the administrator who made it is no longer an administrator (demoted, disabled or deleted).
 - **Older spellings in the Reader** are looked up only in the dictionaries you can see.
 
 - **Hardening from the threat model:**

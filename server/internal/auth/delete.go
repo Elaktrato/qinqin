@@ -152,6 +152,10 @@ var userTables = []UserTable{
 	{Name: "reminder_facts", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM reminder_facts WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "a derived cache the clients publish again", Restore: RestoreKeep},
 	{Name: "push_subscriptions", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM push_subscriptions WHERE user_id = ?1`}, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	// The problem-report reader keys an administrator made go with them (#685; migration 146's trigger deletes them
+	// with the users row too).
+	{Name: "problem_report_keys", Columns: []string{"created_by"}, Statements: []string{`DELETE FROM problem_report_keys WHERE created_by = ?1`},
+		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "reminder_deliveries", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM reminder_deliveries WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "a delivery log of this server", Restore: RestoreKeep},
 	{Name: "journal_photos", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM journal_photos WHERE user_id = ?1`},
@@ -502,15 +506,12 @@ var keptTables = []UserTable{
 	{Name: "hidden_content", Columns: []string{"created_by"}, Statements: []string{`UPDATE hidden_content SET created_by = NULL WHERE created_by = ?1`},
 		Export: ExportSkip, ExportReason: "moderation records of this server", Restore: RestoreKeep},
 	// Problem reports (docs/contracts/problem-reports/) are told to the server's administrators: a person's reports
-	// stay without them, an administrator who changed one becomes nobody. The reader keys they made are deleted
-	// (migration 146 deletes them with the users row already; the statement keeps it so here too).
+	// stay without them, an administrator who changed one becomes nobody.
 	{Name: "problem_reports", Columns: []string{"created_by", "updated_by"},
 		Statements: []string{
 			`UPDATE problem_reports SET created_by = NULL WHERE created_by = ?1`,
 			`UPDATE problem_reports SET updated_by = NULL WHERE updated_by = ?1`},
 		Export: ExportSkip, ExportReason: "reports to this server's administrators", Restore: RestoreKeep},
-	{Name: "problem_report_keys", Columns: []string{"created_by"}, Statements: []string{`DELETE FROM problem_report_keys WHERE created_by = ?1`},
-		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	// The inactive account policy (#341): who last changed it becomes nobody.
 	{Name: "inactivity_policy", Columns: []string{"updated_by"}, Statements: []string{`UPDATE inactivity_policy SET updated_by = NULL WHERE updated_by = ?1`},
 		Export: ExportSkip, ExportReason: "instance settings", Restore: RestoreKeep},

@@ -74,7 +74,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
 | `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
 | `invalid_inactivity_policy` | 422 | The inactive account policy (#341) breaks a rule; the body carries rule: warn_range, disable_range, delete_range, no_action, order or groups (docs/contracts/inactivity/policy.json). |
-| `reader_key_invalid` | 401 | The problem reports' reader routes got no reader key, or one the server does not hold (revoked, mistyped). Never a session's error: the web app does not call these routes (docs/contracts/problem-reports/). |
+| `reader_key_invalid` | 401 | The problem reports' reader routes got no reader key, or one the server does not hold (revoked, mistyped, or its maker is no longer an active administrator). Never a session's error: the web app does not call these routes (docs/contracts/problem-reports/). |
 | `problem_report_limit` | 409 | A person has 20 problem reports waiting as new, the server keeps 5,000 reports, or it holds 5 reader keys (docs/contracts/problem-reports/). |
 | `announcement_limit` | 409 | Announcements (#320): the server keeps 200 announcements and each group 50; delete old ones first. |
 | `last_group_admin` | 409 | The group's last group admin tried to leave (#313); the server admin names another group admin first. |

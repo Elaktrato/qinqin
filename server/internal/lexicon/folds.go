@@ -13,7 +13,8 @@ import (
 // search key (lang.FormFold) is text's: farmácia for farmacia, lírio for
 // lirio. Each once, in text order, at most limit. None in a language whose
 // profile does not fold diacritics (its forms have no key). The Reader's
-// older-spelling lookup asks it (lookup.Parts, #752).
+// older-spelling lookup asks it (lookup.Parts, #752). It reads only the
+// dictionaries the viewer may see (pack.LocalEntryCondition, #318).
 func (s Store) SpellingsByFold(ctx context.Context, language, text string, limit int) ([]string, error) {
 	fold := lang.FormFold(language, text)
 	if fold == "" || limit <= 0 {

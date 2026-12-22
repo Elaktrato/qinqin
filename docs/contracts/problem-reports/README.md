@@ -71,7 +71,9 @@ tokens have no admin scope on purpose; a reader key reaches these two routes onl
 A key outlives sessions, so it ends with them where an administrator ends everything: signing everyone out (the
 two-step switch's **Sign everyone else out now**) deletes every reader key with the access tokens, and a key stops
 working (401 `reader_key_invalid`) once the administrator who made it is no longer an active administrator (demoted,
-disabled or deleted). Making a key re-authenticates the administrator (contract 259).
+disabled or deleted: migration 146 deletes it then, so promoting them again does not bring it back). Making a key
+re-authenticates the administrator (contract 259). These deletions write no `problem_report_key_revoked` row; the
+sign-out or the role change is logged.
 
 ## Audit and accounts
 

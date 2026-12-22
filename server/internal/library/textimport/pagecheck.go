@@ -25,12 +25,16 @@ const (
 // and answers ErrTooLarge when a tag or text run is over PageMaxToken, an
 // element has more than PageMaxAttrs attributes or the page has more than
 // PageMaxElements elements. Run it before html.Parse.
+//
+// Inside svg and math the parser reads <style>, <title> and the like as
+// elements, not as raw text, so there the check does too (NextIsNotRawText);
+// it may count more than the parser builds, never less.
 func CheckPage(r io.Reader) error {
 	z := html.NewTokenizer(r)
 	z.SetMaxBuf(PageMaxToken)
-	elements := 0
+	elements, foreign := 0, 0
 	for {
-		switch z.Next() {
+		switch tt := z.Next(); tt {
 		case html.ErrorToken:
 			if err := z.Err(); err != io.EOF {
 				if errors.Is(err, html.ErrBufferExceeded) {
@@ -39,17 +43,32 @@ func CheckPage(r io.Reader) error {
 				return err
 			}
 			return nil
+		case html.EndTagToken:
+			if name, _ := z.TagName(); foreign > 0 && isForeignRoot(name) {
+				foreign--
+			}
 		case html.StartTagToken, html.SelfClosingTagToken:
 			if elements++; elements > PageMaxElements {
 				return ErrTooLarge
 			}
-			_, more := z.TagName()
+			name, more := z.TagName()
+			if tt == html.StartTagToken && isForeignRoot(name) {
+				foreign++
+			}
 			for n := 0; more; n++ {
 				if n == PageMaxAttrs {
 					return ErrTooLarge
 				}
 				_, _, more = z.TagAttr()
 			}
+			if foreign > 0 {
+				z.NextIsNotRawText()
+			}
 		}
 	}
+}
+
+// isForeignRoot: svg and math open foreign content.
+func isForeignRoot(name []byte) bool {
+	return string(name) == "svg" || string(name) == "math"
 }

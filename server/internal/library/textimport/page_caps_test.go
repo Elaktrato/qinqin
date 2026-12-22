@@ -117,3 +117,25 @@ func TestArticleWithInlinePictureImports(t *testing.T) {
 		t.Fatalf("a page with an inline picture: %d chapters, err %v", len(chs), err)
 	}
 }
+
+// Inside svg the parser builds a <style>'s content as elements, so the
+// check counts them there too.
+func TestCheckPageCountsInsideSVGStyle(t *testing.T) {
+	page := `<html><body><svg><style>` + strings.Repeat("<g/>", PageMaxElements) + `</style></svg></body></html>`
+	if err := CheckPage(strings.NewReader(page)); !errors.Is(err, ErrTooLarge) {
+		t.Errorf("elements inside svg style: err = %v, want ErrTooLarge", err)
+	}
+	var many strings.Builder
+	for i := range PageMaxAttrs + 1 {
+		many.WriteString(" a" + strconv.Itoa(i))
+	}
+	attrs := `<html><body><math><title><mi` + many.String() + `/></title></math></body></html>`
+	if err := CheckPage(strings.NewReader(attrs)); !errors.Is(err, ErrTooLarge) {
+		t.Errorf("attributes inside math title: err = %v, want ErrTooLarge", err)
+	}
+	// Outside foreign content a style's text stays text.
+	css := `<html><head><style>` + strings.Repeat("a<b{}", PageMaxElements) + `</style></head><body><p>x</p></body></html>`
+	if err := CheckPage(strings.NewReader(css)); err != nil {
+		t.Errorf("a long stylesheet: err = %v", err)
+	}
+}
