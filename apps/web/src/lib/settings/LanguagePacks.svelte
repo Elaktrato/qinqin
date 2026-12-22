@@ -109,6 +109,7 @@
 				} catch {
 					if (++misses >= 10) {
 						loadError = t('packs.languages.loadFailed');
+						if (list) list = { ...list, running: null }; // the buttons work again; a press reads anew
 						return;
 					}
 				}

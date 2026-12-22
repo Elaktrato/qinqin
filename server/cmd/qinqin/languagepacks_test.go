@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"qinqin/internal/api"
+	"qinqin/internal/lemma"
 	"qinqin/internal/packs"
 	"qinqin/internal/seedchoice"
 )
@@ -30,6 +31,12 @@ func TestLanguagePacksInstallAndRemoveOneLanguage(t *testing.T) {
 	sqlDB, dir := openTestDB(t)
 	f := &firstSeeder{db: sqlDB, dataDir: dir, roots: []string{autoSeedRoot(t)}, on: true}
 
+	// A lemma pack every start installs (syncBundledLemmaPacks) makes no language installed.
+	t.Cleanup(func() { lemma.SetInstalled(nil) })
+	writeLemmaPack(t, f.roots[0], "xja-lemma", "ja", lemmaTable("ja", "1"))
+	if err := syncBundledLemmaPacks(ctx, sqlDB, f.roots, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
 	got := bundledByCode(t, f)
 	if len(got) != 2 || got["zh"].Packs == 0 || got["zh"].Installed != 0 || got["ja"].Bytes <= 0 {
 		t.Fatalf("before any install: %+v", got)
@@ -69,6 +76,9 @@ func TestLanguagePacksInstallAndRemoveOneLanguage(t *testing.T) {
 		t.Errorf("removed %d, reported %v", n, removed)
 	}
 	ids = installedIDs(t, sqlDB)
+	if !ids["xja-lemma"] {
+		t.Error("the lemma rules every start installs were removed")
+	}
 	if ids["ja-mini"] || ids["jlpt-mini"] || !ids["zh-mini"] || !ids["hsk-mini"] || !ids["hw-strokes"] {
 		t.Errorf("after removing Japanese: %v", ids)
 	}

@@ -9,6 +9,7 @@ import (
 	"sort"
 
 	"qinqin/internal/api"
+	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 	"qinqin/internal/seedchoice"
 )
@@ -62,6 +63,11 @@ func (f *firstSeeder) bundle() ([]bundledPack, map[string]bool, error) {
 	offered := map[string]bool{}
 	seen := map[string]bool{}
 	for _, p := range found {
+		if p.pack.Type == pack.TypeLemmaRules {
+			// Every start installs the bundled lemma rules whatever the
+			// choice (syncBundledLemmaPacks): no language's own.
+			continue
+		}
 		id, _, _ := packs.RegistryTerms(p.pack.Manifest)
 		b := bundledPack{seedPack: p, regID: id}
 		if seen[b.key()] {
