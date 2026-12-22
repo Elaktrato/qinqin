@@ -12,8 +12,8 @@ import (
 
 // TestBundledGrammarTranslations (#766): every committed grammar pack that
 // names translationOf explains the lessons of that committed pack of the same
-// language in another language: each of its lessons is a lesson of the source
-// at the same level (a run is recorded under the source's point, so the ids
+// language in another language: it has every lesson of the source, each at the
+// same level (a workspace sees only one pack of the group) (a run is recorded under the source's point, so the ids
 // must match). The explanation languages the Grammar page chooses between are
 // the manifests' glossLanguage.
 func TestBundledGrammarTranslations(t *testing.T) {
@@ -72,6 +72,10 @@ func TestBundledGrammarTranslations(t *testing.T) {
 			if lv, ok := levels[l.ID]; !ok || lv != l.Level {
 				t.Errorf("%s: lesson %s (%s) is not a lesson of %s at that level", m.ID, l.ID, l.Level, m.TranslationOf)
 			}
+		}
+		// A workspace sees one pack of the group, so a lesson the translation lacks would vanish for it.
+		if len(data.Lessons) != len(srcData.Lessons) {
+			t.Errorf("%s has %d lessons, %s %d: a translation has every lesson of its source", m.ID, len(data.Lessons), m.TranslationOf, len(srcData.Lessons))
 		}
 	}
 	if seen != len(want) {

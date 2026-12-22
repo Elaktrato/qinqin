@@ -213,10 +213,15 @@ function infos(keys: readonly string[], info: ReadonlyMap<string, WordInfo>): Wo
  */
 export function grammarIn(
 	lesson: { point: string; available: boolean; in?: Readonly<Record<string, { point: string; available: boolean }>> },
-	languages: string | readonly string[]
+	languages: string | readonly string[],
+	/** The language the lesson as named is explained in (the course's own grammar packs are English). */
+	own: string = 'en'
 ): { point: string; available: boolean } {
 	for (const language of typeof languages === 'string' ? [languages] : languages) {
-		const alt = lesson.in?.[language] ?? lesson.in?.[language.split('-')[0] ?? language];
+		const code = language.split('-')[0] ?? language;
+		// A preferred language the named lesson is already in wins over a later one of `in` (#766).
+		if (code === own && lesson.available) break;
+		const alt = lesson.in?.[language] ?? lesson.in?.[code];
 		if (alt?.available) return { point: alt.point, available: true };
 	}
 	return { point: lesson.point, available: lesson.available };

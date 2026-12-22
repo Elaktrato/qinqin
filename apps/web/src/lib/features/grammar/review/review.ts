@@ -113,6 +113,20 @@ export function explanationPrefs(
 	return [readGrammarLanguage(workspace.settings), meaning, getLanguage()];
 }
 
+/**
+ * grammarLanguagesOf: the explanation languages workspace `workspaceId` prefers, in order (explanationPrefs), when it
+ * is the current one; else only `fallback` (a course lesson's grammar step, #766).
+ */
+export function grammarLanguagesOf(
+	session: Pick<Session, 'workspaces'> & Partial<Pick<Session, 'dictionaries'>>,
+	workspaceId: number,
+	fallback: string
+): string[] {
+	const here = session.workspaces.current;
+	if (here?.id !== workspaceId) return [fallback];
+	return explanationPrefs(session, here).filter((l): l is string => l !== null);
+}
+
 /** The exercises of a point's review number `reviews`: the picked examples, a cloze's choices shuffled per review. */
 export function reviewExercises(lesson: Lesson, reviews: number): Exercise[] {
 	const byId = new Map(lesson.examples.map((e) => [e.id, e]));

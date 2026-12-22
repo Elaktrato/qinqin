@@ -17,7 +17,6 @@
 	import { Button, IconButton, ProgressLine, Skeleton } from '#lib/ui/index.ts';
 	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
-	import { explanationPrefs } from '#lib/features/grammar/review/review.ts';
 	import { systemLabel } from '#lib/features/scripts/labels.ts';
 	import { scriptsHref } from '#lib/features/scripts/route.ts';
 	import type { CourseLesson, CourseUnit } from '#lib/api/courses.ts';
@@ -240,12 +239,6 @@
 			info = convertInfo(info, convert);
 			characters = convertInfo(characters, convert);
 			const uiLanguage = getLanguage();
-			// The grammar lesson in the workspace's explanation language (#766): its choice, its meaning language, the interface's.
-			const here = session.workspaces.current;
-			const grammarLanguages =
-				here?.id === view.workspaceId
-					? explanationPrefs(session, here).filter((l): l is string => l !== null)
-					: [uiLanguage];
 			const flow = buildLessonFlow({
 				course,
 				info,
@@ -254,7 +247,7 @@
 				seed,
 				characters,
 				uiLanguage,
-				grammarLanguages,
+				grammarLanguages: view.grammarLanguages(uiLanguage),
 				convert,
 				unit: unit.id,
 				lesson

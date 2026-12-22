@@ -125,7 +125,8 @@ kana (ない, ば, て, い-adjectives), whose kana would name an unrelated word
 
 A grammar pack's manifest names the language its lessons are explained in (`glossLanguage`, `en` when absent) and,
 when it explains another pack's lessons under the same ids, that pack (`translationOf`: `ru-grammar-de` translates
-`ru-grammar`, `pt-grammar-de` translates `pt-grammar`). `GET /api/grammar` and a lesson's `pack` carry both
+`ru-grammar`, `pt-grammar-de` translates `pt-grammar`). A translation has every lesson of its source, at the same
+level: a workspace sees only one pack of the group. `GET /api/grammar` and a lesson's `pack` carry both
 (`glossLanguage` always, `translationOf` only when set). A pack and the packs that translate it are a **group**.
 
 - **One pack per group.** A workspace sees, of each group, the pack in its **explanation language**, else the group's
