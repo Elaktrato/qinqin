@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"bytes"
 	"cmp"
-	"compress/gzip"
 	"crypto/sha256"
 	"encoding/csv"
 	"encoding/hex"
@@ -22,7 +21,6 @@ import (
 
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
-	"qinqin/internal/lemmaforms"
 )
 
 // listPin is pin.json: where the list comes from, its licence and its size
@@ -72,9 +70,10 @@ const (
 	varietyPre1990 = "pre1990"
 )
 
-// word is one pt-words entry a count can go to.
+// word is one pt-words entry a count can go to. noCount says why it takes no count of its own (formentries.go): it is
+// a form of another word, whose count the form gives.
 type word struct {
-	key, written, variety string
+	key, written, variety, pos, noCount string
 }
 
 func (w word) taught() bool { return w.variety != varietyBR && w.variety != varietyPre1990 }
@@ -90,6 +89,7 @@ func (w word) isLower() bool { return strings.ToLower(w.written) == w.written }
 // read in it (rules, cliticHosts).
 type index struct {
 	rules     *lemma.Table
+	senses    map[int][]string // word -> its English senses (--glosses)
 	words     []word
 	byKey     map[string]int
 	byWritten map[string][]int // lower-case headword -> words
@@ -163,7 +163,11 @@ func (ix *index) addWords(dir string) error {
 			continue
 		}
 		i := len(ix.words)
-		ix.words = append(ix.words, word{key: key, written: l.Written, variety: l.Attrs["variety"]})
+		pos := ""
+		if len(l.POS) > 0 {
+			pos = l.POS[0]
+		}
+		ix.words = append(ix.words, word{key: key, written: l.Written, variety: l.Attrs["variety"], pos: pos})
 		ix.byKey[key] = i
 		ix.byWritten[formKey(l.Written)] = append(ix.byWritten[formKey(l.Written)], i)
 		ix.add(l.Written, i)
@@ -220,9 +224,14 @@ func (ix *index) formless(i int) bool { return ix.nforms[i] <= 1 }
 // wordsOf is the words a listed form (lower case) is a form of. The list
 // writes every word in lower case, so a form of a lower-case word counts
 // only for it (rosa is the flower, not the name Rosa); a form of
-// capitalised words alone counts for them (lisboa, Lisboa).
+// capitalised words alone counts for them (lisboa, Lisboa). A word that is a form of another (noCount) takes none.
 func (ix *index) wordsOf(form string) []int {
-	c := ix.forms[form]
+	var c []int
+	for _, i := range ix.forms[form] {
+		if ix.words[i].noCount == "" {
+			c = append(c, i)
+		}
+	}
 	var lower []int
 	for _, i := range c {
 		if ix.words[i].isLower() {
@@ -396,6 +405,8 @@ type freqStats struct {
 	unusedSpellings                   []string
 	stopped                           []string // words the stoplist kept out that had a count
 	stoppedForms                      []string // listed forms the stoplist kept out
+	stoppedNames                      []string // listed forms of a stoplisted name (Jack: jack)
+	formEntries                       []string // entries that are a form of another word, with their headword's count
 	notEstablished                    int      // counts not given to a word that is not established for the form
 	words, rows                       int
 	brazilian, pre1990                []string // untaught words with a count, the most frequent first
@@ -440,7 +451,8 @@ func (ix *index) resolve(form string, sp spellings) ([]int, string) {
 // first) and sums each form's count into the words it is a form of
 // (resolve). A form of several words counts for the established ones:
 // those whose evidence (the counts of the forms that are theirs alone, and
-// of their headword where no other of its words has it as headword) is at
+// of their headword: quarto the room and the ordinal, not the verb
+// quartar, whose forms quarto and quarta are, #743) is at
 // least half the best one's, and for those that have no other form (an
 // adverb, a preposition), whose evidence is their one form's count. So
 // "para" counts for the preposition, and the verb parar keeps the counts of
@@ -453,6 +465,7 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 	}
 	var mapped []listed
 	usedSpelling := map[string]bool{}
+	names := stop.nameForms()
 	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 0, maxListLine), maxListLine)
 	for sc.Scan() {
@@ -473,6 +486,12 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			st.stoppedForms = append(st.stoppedForms, fmt.Sprintf("%s %d", form, n))
 			continue
 		}
+		if name, ok := names[form]; ok {
+			stop.matched[name] = true
+			st.stoppedNames = append(st.stoppedNames, fmt.Sprintf("%s %d", form, n))
+			continue
+		}
+		ix.noteFormEntries(form, n, st)
 		ws, how := ix.resolve(form, sp)
 		switch how {
 		case "exact":
@@ -514,14 +533,8 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 	}
 	evidence := map[int]int64{}
 	for _, m := range mapped {
-		heads := 0
 		for _, i := range m.words {
-			if ix.isHead(i, m.form) {
-				heads++
-			}
-		}
-		for _, i := range m.words {
-			if len(m.words) == 1 || ix.formless(i) || (heads == 1 && ix.isHead(i, m.form)) {
+			if len(m.words) == 1 || ix.formless(i) || ix.isHead(i, m.form) {
 				evidence[i] += m.count
 			}
 		}
@@ -633,6 +646,12 @@ func build(c config, out io.Writer) error {
 			return err
 		}
 	}
+	if c.glosses != "" {
+		if err := ix.addGlosses(c.glosses); err != nil {
+			return err
+		}
+	}
+	ix.markFormEntries()
 	if ix.rules, err = readRules(c.rules); err != nil {
 		return err
 	}
@@ -706,6 +725,8 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	fmt.Fprintf(&b, "- forms spellings.tsv leads to a word: %d (%s%%)\n", st.listed, pct(st.listedCount))
 	fmt.Fprintf(&b, "- verbs with clitic pronouns counted for the verb: %d (%s%%): %s\n", st.clitic, pct(st.cliticCount), strings.Join(st.cliticExamples, ", "))
 	fmt.Fprintf(&b, "- listed forms kept out by the stoplist: %d (%s)\n", len(st.stoppedForms), strings.Join(st.stoppedForms, ", "))
+	fmt.Fprintf(&b, "- listed forms of a stoplisted name, kept out (a lower-case word written alike takes no name's count): %d (%s)\n", len(st.stoppedNames), first(st.stoppedNames, 40))
+	fmt.Fprintf(&b, "- entries that are a form of another word and take no count of their own (formentries.go; their form counts for that word): %s; the most frequent: %s\n", ix.formEntryCounts(), first(st.formEntries, 80))
 	fmt.Fprintf(&b, "- no word: %d (%s%%)\n", st.unmapped, pct(st.unmappedCount))
 	fmt.Fprintf(&b, "- counts not given to a word of the form that is not established (under half the best one's evidence): %d\n", st.notEstablished)
 	fmt.Fprintf(&b, "- spellings.tsv lines that matched no listed form or no word: %d %s\n", len(st.unusedSpellings), strings.Join(st.unusedSpellings, ", "))
@@ -749,50 +770,4 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	}
 	b.WriteString(strings.Join(un, ", ") + "\n")
 	return b.String()
-}
-
-// addForms adds the forms of the pt-forms pack in dir (forms.tsv.gz, else forms.tsv; #741) to the words of pt-words
-// they are a form of: the words written as the row's lemma whose key names its part of speech (colher|verb). A
-// contraction's parts (CNTR: do of de) are no forms of them and add nothing.
-func (ix *index) addForms(dir string) error {
-	f, name, err := openForms(dir)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	_, err = lemmaforms.Scan("pt", f, func(r lemmaforms.Row) error {
-		if slices.Contains(r.Tags, lemmaforms.PartTag) {
-			return nil
-		}
-		for _, i := range ix.byWritten[formKey(r.Lemma)] {
-			w := ix.words[i]
-			if w.written == r.Lemma && (w.key == r.Lemma+"|"+r.POS || strings.HasPrefix(w.key, r.Lemma+"|"+r.POS+"|")) {
-				ix.add(r.Form, i)
-			}
-		}
-		return nil
-	})
-	if err != nil {
-		return fmt.Errorf("%s: %w", name, err)
-	}
-	return nil
-}
-
-// openForms opens a pt-forms pack's data file, the gzip one first.
-func openForms(dir string) (io.ReadCloser, string, error) {
-	gzPath := filepath.Join(dir, lemmaforms.FileGz)
-	if f, err := os.Open(gzPath); err == nil {
-		zr, err := gzip.NewReader(f)
-		if err != nil {
-			f.Close()
-			return nil, gzPath, fmt.Errorf("%s: %w", gzPath, err)
-		}
-		return struct {
-			io.Reader
-			io.Closer
-		}{zr, f}, gzPath, nil
-	}
-	path := filepath.Join(dir, lemmaforms.File)
-	f, err := os.Open(path)
-	return f, path, err
 }

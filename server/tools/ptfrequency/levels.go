@@ -56,12 +56,12 @@ var (
 )
 
 type levelsConfig struct {
-	words, frequency, placements, brazilian, version, out string
-	b1, b2                                                int
+	words, frequency, glosses, placements, brazilian, version, out string
+	b1, b2                                                         int
 }
 
 const levelsUsage = `usage (from server/):
-  go run ./tools/ptfrequency levels --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--placements <tsv>] [--brazilian <tsv>] [--b1 <words>] [--b2 <words>]`
+  go run ./tools/ptfrequency levels --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--b1 <words>] [--b2 <words>]`
 
 func runLevels(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("levels", flag.ContinueOnError)
@@ -69,6 +69,7 @@ func runLevels(args []string, out io.Writer) error {
 	var c levelsConfig
 	fs.StringVar(&c.words, "words", "", "the pt-words pack (a directory with dictionary.json), as portuguesepacks build writes it")
 	fs.StringVar(&c.frequency, "frequency", "", "the pt-frequency pack (a directory with manifest.json and freq.csv), as this tool writes it")
+	fs.StringVar(&c.glosses, "glosses", "", "the enwiktionary-pt-en pack (a directory with glosses.json): the fill passes over rude words; optional")
 	fs.StringVar(&c.placements, "placements", "tools/ptfrequency/levels-placements.tsv", "the teachers' level placements (REVIEW.md)")
 	fs.StringVar(&c.brazilian, "brazilian", "tools/ptfrequency/brazilian.tsv", "Brazilian-only words, never given a level (REVIEW.md)")
 	fs.IntVar(&c.b1, "b1", defaultB1, "the words B1 holds")
@@ -249,6 +250,7 @@ type levelsStats struct {
 	lastRank          [4]int
 	firstFilled       [4][]string
 	passedOver        []string // untaught rows the fill passed over
+	rude              []string // rude rows the fill passed over (formentries.go, rude)
 	sets              map[string]*[4]int
 	setOrder          []string
 	final             [4]int
@@ -335,6 +337,10 @@ func placeWords(ix *index, rows []freqEntry, ps []placement, br brazilian, c lev
 		if _, ok := br[r.term]; ok {
 			continue
 		}
+		if ix.rude(r.term) {
+			st.rude = append(st.rude, r.term)
+			continue
+		}
 		if _, done := out[r.term]; done {
 			continue
 		}
@@ -419,6 +425,11 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	ix := newIndex()
 	if err := ix.addWords(c.words); err != nil {
 		return err
+	}
+	if c.glosses != "" {
+		if err := ix.addGlosses(c.glosses); err != nil {
+			return err
+		}
 	}
 	freq, rows, err := readFrequencyPack(c.frequency)
 	if err != nil {
@@ -509,6 +520,7 @@ func levelsReport(c levelsConfig, ps []placement, st levelsStats) string {
 		fmt.Fprintf(&b, "- %s: %d by frequency (ranks %d–%d)\n", levelCodes[i], st.filled[i], st.firstRank[i], st.lastRank[i])
 	}
 	fmt.Fprintf(&b, "- not taught (Brazilian or pre-1990 in pt-words), passed over: %s\n", all(st.passedOver))
+	fmt.Fprintf(&b, "- rude (a first sense labelled vulgar, offensive, derogatory or a slur; only a placement line gives one a level), passed over: %s\n", all(st.rude))
 	for i := 2; i < len(levelCodes); i++ {
 		fmt.Fprintf(&b, "\nThe first %d %s words by frequency, for the teachers' B1/B2 sample (REVIEW.md):\n\n%s\n",
 			len(st.firstFilled[i]), levelCodes[i], strings.Join(st.firstFilled[i], ", "))
