@@ -147,8 +147,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   five a word, shortest first. Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral
   Portuguese is kept: a sentence with a Brazilian word or spelling, a spelling from before 1990, *estou falando* or a
   pronoun before the verb at the start (*Me diga*) is left out. Words with a Brazilian meaning (*fato*, *propina*) get
-  no examples yet, and a sentence that uses one is shown under none of its words. The sentences are reviewed by agents acting as native European Portuguese teachers before the
-  packs are pinned (not yet a person). Administrators: the packs become available once their zips are pinned (`make
+  no examples yet, and a sentence that uses one is shown under none of its words. The sentences shown for the 1,500
+  most frequent words and those with such a word were read by agents acting as native European Portuguese teachers
+  (not yet a person): about 4,300 Brazilian, unnatural or unsuitable sentences, wrong translations and sentences under
+  the wrong word are left out. Administrators: the packs become available once their zips are pinned (`make
   data`); maintainers: the `portuguese-packs` workflow builds them.
 
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,

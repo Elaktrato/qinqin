@@ -171,8 +171,8 @@ Before the packs are pinned, the teachers read:
    with its marker and one example (a wrong one goes into `neverMarkers`); up to 10 sentences per phrase (a phrase that
    drops a correct, ordinary European sentence is narrowed or removed); 200 kept and 200 dropped sentences with words
    outside the first 1,500. **Done** in rules round 3 (above).
-3. **`review-pt.tsv`**: the sentence review below, held words included. **Next**, on the `review-pt.tsv` of the
-   following `portuguese-packs` run, the one built with rules round 3.
+3. **`review-pt.tsv`**: the sentence review below, held words included. **Done** in sentence round 1 (below), on
+   the `review-pt.tsv` of the run built with rules round 3.
 
 ## Round 0 (2026-12-22): the fixture
 
@@ -193,6 +193,73 @@ The batches with every answer are in `testdata/portuguese/review/`, the skip lis
 - **What this says about the real data:** the filter cannot see word order or register; the review has to. The
   gerund after a comma is common in Brazilian Portuguese and rare in Portugal; if the first real round finds many, a
   rule is a follow-up.
+
+## Sentence round 1 (2026-12-22): the first real sample
+
+`review-pt.tsv` of `portuguese-packs` run 51056719839 (develop at 13662049, built with rules round 3): 16,218 lines,
+every one new (`skip-pt.tsv` was empty). 13,895 lines are the sentences shown for the 1,500 most frequent words (1,872
+words with their ties), 2,323 lines (rank 0) the sentences with a held word, under each word they are filed under.
+`plan` wrote 406 batches of 40 lines.
+
+**How it was run.** `claude -p` is not signed in on the cloud sandbox, so the three roles ran as agents, each given a
+self-contained prompt file as its whole task (the persons and the task text of `scripts/pt-sentence-review.mjs`;
+at most 40 KB, whole batches): 54 files a teacher (and one extra for batch 124), in five waves of 12, and 98
+adjudicator files holding the lines either teacher flagged with both answers. A teacher answered with a TSV row for
+each line that is not OK (`skip` with a note on the Portuguese or the word, or `fix-translation` for the English or
+German) and a closing `# reviewed <first>-<last>` line; silence is keep. The adjudicator answered every flagged line
+(`keep`, or `skip` with a scope and a reason) and a closing `# decided <count>` line. Small one-off scripts (in the
+builder's session, not kept: the `run a|b|c` stages do the same where `claude -p` works) wrote the prompts and
+imported the answers into the batch files as the JSON lines `run` writes, refusing an unfinished file, a row that
+does not parse, a flagged line answered twice or not at all, a count that does not match, and an `en` or `de` skip for
+a line without that translation. Every flagged line was decided; `apply` found none undecided. The batch files are not
+committed (as for the Russian round 1): `skip-pt.tsv` holds each removal with the adjudicator's reason.
+
+| Wave | Lines (IDs) | Flagged by teacher 1 / 2 / either | Kept by the adjudicator | Skipped: pt / en / de / word |
+| --- | --- | --- | --- | --- |
+| 1 | 4,920 (1–4,920; ranks 1–519, the starter words) | 1,076 / 1,012 / 1,211 | 108 | 805 / 99 / 127 / 72 |
+| 2 | 4,080 (4,921–9,000) | 960 / 981 / 1,086 | 87 | 806 / 69 / 78 / 46 |
+| 3 | 3,520 (9,001–12,520) | 905 / 828 / 983 | 71 | 760 / 73 / 54 / 25 |
+| 4 | 2,680 (12,521–15,200; held lines from 13,896) | 1,496 / 1,485 / 1,549 | 28 | 1,410 / 40 / 31 / 40 |
+| 5 | 1,018 (15,201–16,218; held lines) | 859 / 841 / 868 | 9 | 826 / 14 / 17 / 2 |
+| All | 16,218 | 5,296 / 5,147 / 5,697 | 303 | 4,607 / 295 / 307 / 185 |
+
+- **Kept 10,824 lines, skipped 5,394.** Of the frequent words' 13,895 lines, 10,477 were kept and 3,418 skipped (2,700
+  for the Portuguese, 261 for the English translation, 280 for the German one, 177 under the wrong word); of the
+  2,323 held lines, 347 were kept and 1,976 skipped (1,907, 34, 27, 8).
+- **What the Portuguese skips say.** Most (about 2,700 reasons say "Brazilian") are Brazilian usage the filter cannot
+  see: Brazilian words and meanings (*pegar* for *apanhar*, *buscar*, about 600; *dirigir* "to drive", *tela*
+  "screen", *legal* "nice"), a possessive without its article (*seu peão*; Portugal: *o seu*, about 580), the pronoun
+  before the verb where Portugal puts it after (about 280), *você* in ordinary address, *em um* for *num*, the gerund
+  (*tentando*), a bare first name as the subject (*Tom riu.*; Portugal: *O Tom*). The rest are unnatural or
+  ungrammatical sentences, sentences too long or too puzzling for a learner, and unsuitable content. The patterns that
+  recur (the possessive without its article, *em um*, the bare first name) are candidates for filter rules in a
+  follow-up; until then the skip lines carry them.
+- **Applied:** `apply` added **4,277 lines** to `skip-pt.tsv` (4,261 sentences: 3,564 left out of both packs under
+  every word, 265 out of the English pack and 263 out of the German one, 185 under one word only; a sentence shown
+  under several words is one line). The next run's `report-pt.txt` shows which lines matched.
+
+**Held words.** A held word leaves `heldWords` when the teachers found its sentences European (most of them kept),
+counting the distinct rank-0 sentences that use the word in any form:
+
+| Word | Sentences | Kept | Skipped for the Portuguese | Decision |
+| --- | --- | --- | --- | --- |
+| *rapariga* | 25 | 24 | 1 (*em uma*, not the word) | leaves |
+| *peão* | 32 | 19 | 13 (article-less possessives, *em um*, long chess notation; none for the Brazilian "farmhand") | leaves |
+| *camisola* | 6 | 4 | 2 (the Brazilian "nightgown") | leaves; the two are in `skip-pt.tsv` |
+| *pegar* | 623 | 27 | 596 | stays |
+| *dirigir* | 313 | 31 | 282 | stays |
+| *legal* | 118 | 8 | 110 | stays |
+| *tela* | 25 | 4 | 21 | stays |
+| *apelido* | 21 | 2 | 19 | stays |
+| *esteira* | 5 | 1 | 4 | stays |
+| *propina* | 4 | 0 | 4 | stays |
+| *concreto* | 2 | 1 | 1 | stays |
+| *sítio* | 1 | 0 | 1 | stays |
+| *trem* | 1 | 1 | 0 | stays (rules round 2: the dictionary's *trem* is the Brazilian train) |
+| *fato*, *bicha*, *terno*, *grama* | 0 | | | stay (no sentence to review) |
+
+Sentences that leave the review with *rapariga*, *peão* or *camisola* reach the packs through the usual filing; a
+later build's new sentences with them are no longer held.
 
 ## Running the real review (after the first `portuguese-packs` run)
 
