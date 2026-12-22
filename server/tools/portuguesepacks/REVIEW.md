@@ -747,3 +747,18 @@ verbs, aquelar, humanar, amantar, frescar, rotar and far lose every shared form,
 their frequent ones; finar, irar, ruas → ruar, locar, ratar, velar, bombar, peitar and objetivar keep forms their own
 use supports (their own forms counted over a hundredth of the shared form). pt-levels: **0 rows change** (#873 had
 already taken these verbs out); pt-frequency: no rank in the top 5,000 changes, 21 in the top 10,000.
+
+### Teacher round on the follow-ups
+
+Two agents acting as native teachers of European Portuguese, two acting as native German dictionary editors and an
+adjudicator read the new labels, the 199 form links the rare-verb rule removes from the 5,000 most frequent forms, and
+the meanings of the seven words. No removed link was named (both asked that *tá* and *tão* keep their link to *estar*,
+which they do). Applied: *baixa*'s "medical discharge" (in Portugal leaving hospital is *ter alta*, and *dar baixa*
+means being admitted) is now "(military) casualty; a drop, fall" (both teachers); *garoto* is "boy, kid (child)", as
+"young man" is the Brazilian sense (adjudicator); German: *propina* "(Portugal) Studiengebühren" and "(Brasilien)
+Bestechungsgeld, Schmiergeld" (a normal word there, not colloquial), *cabra* "vulgär, abwertend", *garoto* "Junge,
+(süddt., österr.) Bub" and "(umgangssprachlich) Stöpsel, Knirps (kleiner Junge)", and German meanings for *cabra* (2)
+and the interjection *mano* (both German reviewers). Rejected by the adjudicator: a Lisbon label on *garoto* (ordered
+all over Portugal; *pingo* is another drink), a Brazil label on *mano* "bro" (everyday youth speech in Portugal too), and
+a shorter German first sense of *rapariga* (the warning on the neutral sense is there by design).
+
