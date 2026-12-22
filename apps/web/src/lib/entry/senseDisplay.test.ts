@@ -23,7 +23,7 @@ describe('displaySenses (senses/display.json)', () => {
 	it('is the sense display rule', () => {
 		expect(fixture.rule).toBe('senses/display');
 		expect(fixture.cases.length).toBeGreaterThanOrEqual(15);
-		expect([...EXPLICIT_WORDS]).toEqual(fixture.explicitWords);
+		expect(EXPLICIT_WORDS).toEqual(fixture.explicitWords);
 		expect([...VULGAR_CHARACTERS]).toEqual(fixture.vulgarCharacters);
 		expect([...SLUR_LABEL_WORDS]).toEqual(fixture.labelWords.slur);
 		expect([...VULGAR_LABEL_WORDS]).toEqual(fixture.labelWords.vulg);
@@ -37,10 +37,12 @@ describe('displaySenses (senses/display.json)', () => {
 		expect([...MINOR_TAGS]).toEqual(fixture.minorTags);
 	});
 
-	it.each(fixture.glossMarks as { gloss: string; tags?: string[]; mark: string | null }[])(
+	it.each(fixture.glossMarks as { gloss: string; tags?: string[]; glossLanguage?: string; mark: string | null }[])(
 		'the label audit: $gloss',
 		(c) => {
-			expect(glossRudeMark({ tags: c.tags, glosses: [c.gloss] }, c.gloss)).toBe(c.mark);
+			expect(glossRudeMark({ tags: c.tags, glossLanguage: c.glossLanguage, glosses: [c.gloss] }, c.gloss)).toBe(
+				c.mark
+			);
 		}
 	);
 

@@ -41,7 +41,7 @@ no tools), with the owner's decisions of 2026-12-21 as fixed.
 
 **Follow-ups** (the adjudicator's list; not this change): a per-dictionary explicit-word list (topic words such as
 penis or prostitute only for CC-CEDICT; pénis, prostituta, prepúcio are neutral in the Wiktionary packs; a German
-list); labels for words shown without a meaning, with мат word families in `ru-frequency`'s stoplist (whole lemmas,
+list; done in #799, below); labels for words shown without a meaning, with мат word families in `ru-frequency`'s stoplist (the families done in #799) (whole lemmas,
 ё folded; рубля, корабля, оскорблять, страхуй, команда, Херсон, хлеб, ребёнок, мудрый stay; хрен not stopped); a
 curated slur list by meaning (хохол, москаль, кацап, жид, чурка, хач, пидор…, paneleiro, bicha, preto, Kanake); region
 warnings ("offensive in Brazil", broche, paneleiro) and Portugal register overrides (cu, merda, porra, gajo/gaja);
@@ -51,3 +51,24 @@ chips for in-text register labels; prison slang (петух, опустить, �
 search; labels copied across aspect pairs (кончать/кончить); an import check for unknown labels; a "most common use is
 vulgar" hint where only rare meanings show; `dewiktionary-ru-de` wrote an English "slur" tag as „beleidigend“ (#783),
 which this rule reads as derogatory (done in #799: it writes „diskriminierend“, so German learners get the slur chip too).
+
+## Explicit words per dictionary and per gloss language (#799, 2026-12-22)
+
+**Agent reviews only; no person has reviewed this change.** Found while building it: the English list read German
+glosses too, so German "dick" ("thick": HanDeDict 萃, 50 lines; JMdict-de 太い, 43 glosses) was folded as vulgar, and
+HanDeDict's own label "(vulg)" (201 lines) was read by nothing. Now: `vulg-` is the label word (vulgar, vulgär, vulg);
+the lists go by gloss language; topic words (penis, prostitute) read only dictionaries that do not label their rude
+senses (no `labelled` tag, the manifest's `rudeLabels`).
+
+- **German lists:** two native-German lexicographer agents (Duden registers; one also a teacher of German as a foreign
+  language) read the draft against the real HanDeDict lines and JMdict-de glosses; an adjudicator decided the points
+  they disputed. `always`: ficken, fickt, fickte, gefickt, Fotze(n), Möse, Wichser, Nutte(n) (salopp abwertend, as
+  English "whore"), Schlampe(n) (abwertend in both senses, as "slut"), Hurensohn, Schwuchtel. `topic`: Prostituierte(r),
+  Hure(n) (literary glosses use it plainly: 娼, 娼女), the Porno/Pornografie words. Left out: Penis, Vagina, Hoden,
+  Masturbation, masturbieren, onanieren (HanDeDict's neutral anatomical and medical words 陰莖, 陰道, 睾丸, 手淫, 自慰
+  would show as vulgar, often as their only meaning), Prostitution (賣淫 is the legal term), Arschloch (derb, a register,
+  not rude; English has no "asshole" either), Pimmel (salopp, children's word), Muschi (also "cat"), Schwanz ("tail").
+- **HanDeDict lines no list word can catch** (the adjudicator: 雞巴 "Pimmel/Schwanz", 屌, 㞗, 屪, 五打一) get a "(vulg)"
+  label in the pack build (`server/tools/glosspacks/handedict-labels.tsv`). Wrong upstream glosses the reviewers found
+  (箭桿, 矛柄 "Penis, Schacht"; 果餡餅, 女流氓 "Nutte"; 髮廊) are HanDeDict's to fix.
+

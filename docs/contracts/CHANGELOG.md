@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Explicit words per gloss language and per dictionary (contract 250)
+
+- **`senses/display.json` version 3** (#799): `explicitWords` is an object by gloss language (`en`, `de`), each with
+  `always` and `topic` lists; a gloss is read by its sense's `glossLanguage` list (absent: `en`; another language has
+  none), and the `topic` words only for a sense without the tag `labelled`. Cases and `glossMarks` may name a sense's
+  `glossLanguage`.
+- **The sense tag `labelled`**: a dictionary pack's manifest may say `rudeLabels: true`; the importer tags its senses
+  `labelled`. A client shows the tag nowhere as a chip.
+- **`labelWords.vulg`** starts with `vulg` (vulgar, vulgär and HanDeDict's "(vulg)"); `vulgaris` and `vulgare` stay no
+  labels.
+
 ## The Portuguese word page and cards: gender, IPA on cards (contract 249)
 
 - **Portuguese nouns take their gender from `grammar`** (`languages/profiles.json`: `pt` `genderAid` `grammar`, #745):
