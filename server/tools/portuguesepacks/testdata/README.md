@@ -16,6 +16,13 @@
   unreadable line.
 - `dewiktionary-pt.jsonl`: the same for German Wiktionary's Portuguese entries (German edition's schema): German
   meanings with Brasilien/Portugal labels and a register label, homographs with IPA, a Brazilian spelling's page
-  (econômico), words English Wiktionary lacks (bica, saudade, with their forms table), a form page and a German word.
+  (econômico), words English Wiktionary lacks (bica, saudade, with their forms table; petiscar, for the English fill), a form page and a German word.
+- `dewiktionary-de.jsonl` and `enwiktionary-en.jsonl` (#742): the same for German Wiktionary's German entries and
+  English Wiktionary's English entries, whose translation tables fill the words with no meaning in a pair: one line per
+  rule of the teachers' review (`../REVIEW.md`, "P4"): Portugal and Brazil qualifiers, sense glosses, a word with
+  meanings of its own, homographs on both sides, another spelling, another part of speech, the gender of a line, a
+  reflexive verb, veraltet, veraltend and Austrian senses, a rude German word on a rude and on a neutral Portuguese word,
+  a check word (`../fill-checks.tsv`), a table still to be checked, an English verb; `merda` was added to
+  `enwiktionary-pt.jsonl` for them.
 - `golden/`: what `build` writes for them with `../variety-overrides.tsv` (`go test ./tools/portuguesepacks -run Golden
   -update` rewrites it after a deliberate change; read the diff).

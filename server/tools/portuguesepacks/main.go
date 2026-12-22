@@ -3,6 +3,7 @@
 //
 //	go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir>
 //	    [--enwikt-url <url>] [--dewikt-url <url>] [--overrides tools/portuguesepacks/variety-overrides.tsv] [--sample 300]
+//	    [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>]
 //
 // build reads kaikki.org's extracts (wiktextract JSONL, plain or .gz) of English Wiktionary's and German Wiktionary's
 // Portuguese entries and writes into <dir>:
@@ -21,7 +22,18 @@
 //
 //   - REPORT.md: the counts; review-sample.tsv: the teacher review's sample.
 //
-//     go run ./tools/portuguesepacks clitic-rules [--out ../plugins/data/pt-lemma/rules.json]
+// With --dewikt-de (kaikki.org's extract of German Wiktionary's German entries) and --enwikt-en (English Wiktionary's
+// English entries), a word with no meaning in a pair takes the German (English) words whose translation table lists it
+// (#742, Portuguese plan P4, fill.go; the teachers' check words in fill-checks.tsv), and filled.tsv lists them with
+// what was held back, dropped or is to be read.
+//
+//	go run ./tools/portuguesepacks coverage --packs <dir> [--filled <dir>/filled.tsv] [--top 5000] [--out <dir>]
+//
+// coverage (#742, coverage.go) reads the packs of a build and pt-frequency and writes REPORT-coverage.md (how many of
+// the most frequent European Portuguese words have a meaning in each pair, before and after the fill) and gaps.tsv
+// (those that have none).
+//
+//	go run ./tools/portuguesepacks clitic-rules [--out ../plugins/data/pt-lemma/rules.json]
 //
 // clitic-rules writes the clitic rule table of the pt-lemma pack (#741, clitics.go): the rules that lead chama-se,
 // fazê-lo and dar-lhe-ei back to their verb form.
@@ -47,7 +59,8 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N]
+  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>]
+  go run ./tools/portuguesepacks coverage --packs <dir> [--filled <tsv>] [--top N] [--out <dir>]
   go run ./tools/portuguesepacks clitic-rules [--out <rules.json>]`
 
 func run(args []string, out io.Writer) error {
@@ -57,6 +70,8 @@ func run(args []string, out io.Writer) error {
 	cmd, rest := args[0], args[1:]
 	switch cmd {
 	case "build":
+	case "coverage":
+		return runCoverage(rest, out)
 	case "clitic-rules":
 		fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 		fs.SetOutput(out)
@@ -81,6 +96,11 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.version, "version", "", "the packs' version")
 	fs.StringVar(&c.out, "out", "", "the directory to write")
 	fs.StringVar(&c.overrides, "overrides", "tools/portuguesepacks/variety-overrides.tsv", "the teacher review's variety and spelling fixes")
+	fs.StringVar(&c.dewiktDE, "dewikt-de", "", "kaikki.org's extract of German Wiktionary's German entries, whose translation tables fill the German meanings (#742; optional)")
+	fs.StringVar(&c.enwiktEN, "enwikt-en", "", "kaikki.org's extract of English Wiktionary's English entries, whose translation tables fill the English meanings (#742; optional)")
+	fs.StringVar(&c.deDEURL, "dewikt-de-url", "https://kaikki.org/dewiktionary/Deutsch/", "where the German entries' extract was downloaded (for ATTRIBUTION.md)")
+	fs.StringVar(&c.enENURL, "enwikt-en-url", "https://kaikki.org/dictionary/English/", "where the English entries' extract was downloaded (for ATTRIBUTION.md)")
+	fs.StringVar(&c.fillChecks, "fill-checks", "tools/portuguesepacks/fill-checks.tsv", "the teacher review's check words for the fill (#742)")
 	fs.IntVar(&c.sample, "sample", 300, "the lines of review-sample.tsv")
 	if err := fs.Parse(rest); err != nil {
 		return err
