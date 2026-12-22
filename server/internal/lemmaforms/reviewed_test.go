@@ -39,7 +39,27 @@ func TestReviewedFilesParse(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, ok := r["pt"]; !ok {
-		t.Error("no Portuguese list")
+	pt, ok := r["pt"]
+	if !ok {
+		t.Fatal("no Portuguese list")
+	}
+	// Round 6 (server/tools/ptfrequency/REVIEW.md): the 128 pairs ranked 2,000 to 8,000, 53 of them blocking.
+	blocks := 0
+	for _, v := range pt {
+		if v {
+			blocks++
+		}
+	}
+	if len(pt) != 128 || blocks != 53 {
+		t.Errorf("Portuguese list: %d pairs, %d blocking; want 128, 53", len(pt), blocks)
+	}
+	for p, want := range map[ReviewedPair]bool{
+		{Answer: "até", Form: "ate", Lemma: "atar"}:         false,
+		{Answer: "troca", Form: "troça", Lemma: "troçar"}:   true,
+		{Answer: "câmpus", Form: "campus", Lemma: "campus"}: false,
+	} {
+		if v, ok := pt[p]; !ok || v != want {
+			t.Errorf("%v = %v, %v; want %v", p, v, ok, want)
+		}
 	}
 }

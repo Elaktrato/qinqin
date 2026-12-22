@@ -98,7 +98,7 @@ ultimar (3,145 → 20,745), fossar (3,347 → 29,153), seriar (3,977 → 19,408)
 maquinar and magnificar fall from 5,000–8,000 to past 15,000. praticar (1,793), fabricar (3,149), criticar (3,423) and
 copiar keep their ranks. The Top 500 changes by one word (sítio in, magoar out).
 
-## Round 6 (pending): the blocking pairs ranked 2,000–8,000 (#812)
+## Round 6 (2026-12-22): the blocking pairs ranked 2,000–8,000 (#812)
 
 With `pt-frequency` in `api.OthersFrequencyPacks`, a form of another word among the 5,000 most frequent blocks a typed
 answer. Before it does, two teachers (pt-teacher-1, Lisbon, PLE; pt-teacher-2, Porto) read the 128 pairs whose lemma
@@ -106,6 +106,34 @@ ranks 2,000 to 8,000 on the decontaminated build: a card's answer, the form a le
 form's word. Each pair is *block* (another word: wrong) or *slip* (right with a correction).
 `server/internal/lemmaforms/reviewed-pt.tsv` takes their verdicts; a verdict stands over the 5,000 cut. The prompts
 are kept beside the worktree (`review-812/prompts/`, not committed).
+
+The teachers agreed on 110 pairs and split on 18. An adjudicator (head of a PLE department, Lisbon; same panel) took
+every agreed verdict and judged the splits: a typed form that is a real, common form of a different everyday word
+blocks (citará of citar, destroçar, fluído of fluir, mascara of mascarar, providencia, hospede, peca, matricula,
+distancia); a form only the first person singular has (anuncio, circulo, fotografo, deposito, acumulo, edito) or a
+form of a rare word (res and rês for rés) slips. Both teachers kept eu calculo and eu critico blocking.
+
+**Result**: 53 block, 75 slip (`server/internal/lemmaforms/reviewed-pt.tsv`, one line a pair, the reason in its note).
+Of the 77 pairs within the 5,000, 38 now slip (até/ate, vário/vario, médico/medico, hábito/habito, silêncio/silencio
+…) and 39 block; of the 51 beyond it, 14 now block (mama, seda, pasto, gala, troça, troçar, troço, vós for the common
+word the row names or misses; peca, tender, patina, matricula, distancia, mascara as common forms).
+
+- **Rows the teachers found wrong** (the form index or the dictionary, not this list): sua is above all the
+  possessive, not suar; gala, pia, seda, pasto, mama, saque and troço are common nouns the row did not show (the pair
+  blocks for the noun); aça is no form of aço; rés is the plural of ré, not of réu; vós is the pronoun, not the
+  plural of vó; remedio is no standard form of remediar (remedeio); SOs is a Brazilian acronym plural. galar (2,717)
+  and mainar (6,214) rank implausibly high.
+- **First meanings that mislead** (dictionary, P8): cálculo (calculation), citar (to quote), circular, auxiliar and
+  titular (the verb, not the adjective), vilão (villain), assédio (harassment), roçar (to brush, graze), cocó (pt-PT:
+  poo, childish).
+- **Cards that should not be cards** (Brazilian, obsolete or nonsense): atá, furô, balanco, colorê; Brazilian
+  spellings consomê, saquê, cômpito, tônica, câmpus, tênder, bufê, piá, sedã, ará.
+- **Rules the summaries point to (not built here)**: (1) a spelling variant of the same word never blocks (câmpus for
+  campus, tónica, führer); the list makes these three slips, but the form index cannot tell a variant from another
+  word written alike (trocar/troçar, calcar/calçar must block), so a general rule needs the dictionary's variety
+  marks. (2) A form only the first person singular has slips by default; the teachers kept calculo and critico
+  blocking, and the pairs ranked under 2,000 (which block unread) were not reviewed, so a default from the form's
+  tags would change unreviewed pairs. Both are follow-ups, to be read by the teachers on the pairs under 2,000.
 
 # pt-levels: level placements (P5b, #743)
 

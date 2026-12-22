@@ -122,7 +122,10 @@ func TestPortugueseFormsAndClitics(t *testing.T) {
 		t.Errorf("others(número) = %v, want none (numerar is rare)", got)
 	}
 	// The teachers' verdicts on the pairs ranked 2,000 to 8,000 (#812) stand over the rank: alias of aliar (2,105) is a
-	// slip for aliás, copia of copiar (6,000) blocks cópia.
+	// slip for aliás, copia of copiar (6,000) blocks cópia. Without a verdict the rank decides.
+	committed := api.OthersReviewed["pt"]
+	t.Cleanup(func() { api.OthersReviewed["pt"] = committed })
+	api.OthersReviewed["pt"] = map[lemmaforms.ReviewedPair]bool{}
 	if got, _ := others("aliás"); !slices.Equal(got, []string{"alias"}) {
 		t.Errorf("others(aliás) unreviewed = %v, want [alias] (aliar is among the 5,000)", got)
 	}
@@ -133,7 +136,6 @@ func TestPortugueseFormsAndClitics(t *testing.T) {
 		{Answer: "aliás", Form: "alias", Lemma: "aliar"}:  false,
 		{Answer: "cópia", Form: "copia", Lemma: "copiar"}: true,
 	}
-	t.Cleanup(func() { delete(api.OthersReviewed, "pt") })
 	if got, _ := others("aliás"); len(got) != 0 {
 		t.Errorf("others(aliás) = %v, want none (reviewed: a slip)", got)
 	}
