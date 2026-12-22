@@ -22,8 +22,8 @@ func TestStoryContract(t *testing.T) {
 			Name     string   `json:"name"`
 			Language string   `json:"language"`
 			Words    []string `json:"words"`
-			Text  string   `json:"text"`
-			Used  []struct {
+			Text     string   `json:"text"`
+			Used     []struct {
 				Word string `json:"word"`
 				Form string `json:"form"`
 			} `json:"used"`
