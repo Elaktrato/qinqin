@@ -91,7 +91,7 @@
         {
          "body": {
           "en": "European Portuguese is spoken quickly, and its unstressed vowels are weak: many of them shrink to a short sound or disappear. That is why the language can be hard to follow at first, even when you can read it. This section takes the sounds one at a time, from the stress and the weak vowels to the nasal vowels and the special consonants.\n\nThe lessons write sounds in the International Phonetic Alphabet (IPA), between slashes. The first lesson explains the dozen symbols you will meet. Tap the speaker button to hear a word; for the clearest sounds, install a Portuguese (Portugal) voice on your device. A Brazilian voice reads the words with Brazilian sounds.",
-          "de": "Europäisches Portugiesisch wird schnell gesprochen, und die unbetonten Vokale sind schwach: Viele werden zu einem kurzen Laut oder fallen ganz weg. Deshalb ist die Sprache anfangs schwer zu verstehen, auch wenn du sie schon lesen kannst. Dieser Abschnitt nimmt sich die Laute einzeln vor, von der Betonung und den schwachen Vokalen bis zu den Nasalvokalen und den besonderen Konsonanten.\n\nDie Lektionen schreiben Laute im Internationalen Phonetischen Alphabet (IPA), zwischen Schrägstrichen. Die erste Lektion erklärt die etwa zwölf Zeichen, die dir begegnen werden. Tippe auf das Lautsprechersymbol, um ein Wort zu hören; am deutlichsten klingt es, wenn du auf deinem Gerät eine Stimme für Portugiesisch (Portugal) installierst. Eine brasilianische Stimme liest die Wörter mit brasilianischen Lauten."
+          "de": "Europäisches Portugiesisch wird schnell gesprochen, und die unbetonten Vokale sind schwach: Viele werden zu einem kurzen Laut oder fallen ganz weg. Deshalb ist die Sprache anfangs schwer zu verstehen, auch wenn du sie schon lesen kannst. Dieser Abschnitt nimmt sich die Laute einzeln vor, von der Betonung und den schwachen Vokalen bis zu den Nasalvokalen und den besonderen Konsonanten.\n\nDie Lektionen geben die Laute im Internationalen Phonetischen Alphabet (IPA) wieder, zwischen Schrägstrichen. Die erste Lektion erklärt die etwa zwölf Zeichen, die dir begegnen werden. Tippe auf das Lautsprechersymbol, um ein Wort zu hören; am deutlichsten klingt es, wenn du auf deinem Gerät eine Stimme für Portugiesisch (Portugal) installierst. Eine brasilianische Stimme liest die Wörter mit brasilianischen Lauten."
          }
         }
        ],
@@ -213,7 +213,7 @@
        "id": "hello",
        "title": {
         "en": "Hello and goodbye",
-        "de": "Hallo und tschüss"
+        "de": "Hallo und auf Wiedersehen"
        },
        "pages": [
         {
@@ -312,7 +312,7 @@
         },
         {
          "prompt": {
-          "en": "What does Até amanhã! mean?",
+          "en": "What does Até amanhã mean?",
           "de": "Was bedeutet Até amanhã?"
          },
          "answer": {
@@ -622,7 +622,7 @@
         {
          "body": {
           "en": "One and two have a masculine and a feminine form, which agree with the thing you count: um café, uma água; dois cafés, duas águas. The other numbers do not change.",
-          "de": "Eins und zwei haben eine männliche und eine weibliche Form, die sich nach dem Gezählten richten: um café, uma água; dois cafés, duas águas. Die anderen Zahlen ändern sich nicht."
+          "de": "Eins und zwei haben eine männliche und eine weibliche Form, die sich nach dem richten, was man zählt: um café, uma água; dois cafés, duas águas. Die anderen Zahlen ändern sich nicht."
          },
          "examples": [
           {
@@ -687,8 +687,8 @@
        "checks": [
         {
          "prompt": {
-          "en": "Which is right: two bottles (a garrafa)?",
-          "de": "Was ist richtig: zwei Flaschen (a garrafa)?"
+          "en": "How do you say \"two bottles\" (a garrafa)?",
+          "de": "Wie sagt man „zwei Flaschen“ (a garrafa)?"
          },
          "answer": {
           "en": "duas garrafas",
@@ -941,9 +941,9 @@
      ],
      "text": {
       "title": "No café",
-      "body": "— Faz favor!\n— Bom dia. O que vai ser?\n— Queria um café e um pastel de nata, por favor.\n— E para a senhora?\n— Para mim, um galão e uma tosta.\n— Mais alguma coisa?\n— Não, obrigado. Posso pagar com cartão?\n— Pode, sim.",
+      "body": "— Faz favor!\n— Bom dia. O que vai ser?\n— Queria um café e um pastel de nata, por favor.\n— E para a senhora?\n— Para mim, um galão e uma tosta mista.\n— Mais alguma coisa?\n— Não, obrigado. Posso pagar com cartão?\n— Pode, sim.",
       "translation": {
-       "en": "“Excuse me!”\n“Good morning. What will it be?”\n“I'd like an espresso and a custard tart, please.”\n“And for you, madam?”\n“A milky coffee and a toasted sandwich for me.”\n“Anything else?”\n“No, thank you. Can I pay by card?”\n“Yes, you can.”",
+       "en": "“Excuse me!”\n“Good morning. What will it be?”\n“I'd like an espresso and a custard tart, please.”\n“And for you, madam?”\n“A milky coffee and a ham and cheese toastie for me.”\n“Anything else?”\n“No, thank you. Can I pay by card?”\n“Yes, you can.”",
        "de": "„Entschuldigung!“\n„Guten Morgen. Was darf es sein?“\n„Ich hätte gern einen Espresso und ein Pastel de Nata, bitte.“\n„Und für Sie?“\n„Für mich einen Milchkaffee und einen Schinken-Käse-Toast.“\n„Sonst noch etwas?“\n„Nein, danke. Kann ich mit Karte zahlen?“\n„Ja, natürlich.“"
       }
      }
@@ -1124,7 +1124,7 @@
      ],
      "text": {
       "title": "Os meus avós",
-      "body": "Os meus avós moram numa aldeia perto de Viseu. Vejo-os pouco, mas telefono-lhes todos os domingos. A minha avó conta-me sempre as notícias da aldeia, e o meu avô pergunta-me pelo trabalho. No verão, visito-os com os meus primos. A avó faz um bolo e comemos todos no jardim.",
+      "body": "Os meus avós moram numa aldeia perto de Viseu. Não os vejo muito, mas telefono-lhes todos os domingos. A minha avó conta-me sempre as notícias da aldeia, e o meu avô pergunta-me pelo trabalho. No verão, visito-os com os meus primos. A avó faz um bolo e comemos todos no jardim.",
       "translation": {
        "en": "My grandparents live in a village near Viseu. I don't see them much, but I phone them every Sunday. My grandmother always tells me the village news, and my grandfather asks me about work. In summer I visit them with my cousins. Grandma makes a cake and we all eat in the garden.",
        "de": "Meine Großeltern wohnen in einem Dorf bei Viseu. Ich sehe sie selten, aber ich rufe sie jeden Sonntag an. Meine Oma erzählt mir immer die Neuigkeiten aus dem Dorf, und mein Opa fragt mich nach meiner Arbeit. Im Sommer besuche ich sie mit meinen Cousins und Cousinen. Oma backt einen Kuchen, und wir essen alle im Garten."
@@ -1146,9 +1146,9 @@
      ],
      "text": {
       "title": "A casa nova",
-      "body": "A Marta vive num apartamento novo no Porto. Tem dois quartos, uma sala pequena e uma varanda com vista para o rio. Ainda não tem sofá, por isso, quando os amigos a visitam, sentam-se no chão. Quando lhe pergunto se gosta da casa, ela diz-me: — Adoro! Para mim, a varanda é o melhor sítio da cidade.",
+      "body": "A Marta vive num apartamento novo no Porto. O apartamento tem dois quartos, uma sala pequena e uma varanda com vista para o rio. Ainda não tem sofá, por isso, quando os amigos a visitam, sentam-se no chão. Quando lhe pergunto se gosta da casa, ela diz-me: «Adoro! Para mim, a varanda é o melhor sítio da cidade.»",
       "translation": {
-       "en": "Marta lives in a new flat in Porto. It has two bedrooms, a small living room and a balcony overlooking the river. She doesn't have a sofa yet, so when her friends visit her, they sit on the floor. When I ask her if she likes the flat, she tells me: “I love it! For me, the balcony is the best place in town.”",
+       "en": "Marta lives in a new flat in Porto. The flat has two bedrooms, a small living room and a balcony overlooking the river. She doesn't have a sofa yet, so when her friends visit her, they sit on the floor. When I ask her if she likes the flat, she tells me: “I love it! For me, the balcony is the best place in town.”",
        "de": "Marta wohnt in einer neuen Wohnung in Porto. Die Wohnung hat zwei Schlafzimmer, ein kleines Wohnzimmer und einen Balkon mit Blick auf den Fluss. Ein Sofa hat sie noch nicht, deshalb sitzen ihre Freunde auf dem Boden, wenn sie zu Besuch kommen. Wenn ich sie frage, ob ihr die Wohnung gefällt, sagt sie: „Ich liebe sie! Für mich ist der Balkon der schönste Ort der Stadt.“"
       }
      }
@@ -1219,7 +1219,7 @@
      ],
      "text": {
       "title": "Ultimamente",
-      "body": "Ultimamente tenho trabalhado muito e tenho dormido pouco. Já marquei férias para agosto, mas ainda não escolhi o sítio. Um colega meu já esteve nos Açores e diz que as ilhas são lindas. Acho que também vou para lá!",
+      "body": "Ultimamente tenho trabalhado muito e tenho dormido pouco. Já marquei férias para agosto, mas ainda não escolhi para onde ir. Um colega meu já esteve nos Açores e diz que as ilhas são lindas. Acho que também vou para lá!",
       "translation": {
        "en": "Lately I've been working a lot and sleeping little. I've already booked time off for August, but I haven't chosen where to go yet. A colleague of mine has been to the Azores and says the islands are beautiful. I think I'll go there too!",
        "de": "In letzter Zeit arbeite ich viel und schlafe wenig. Meinen Urlaub habe ich schon für August festgelegt, aber wohin es geht, habe ich noch nicht entschieden. Ein Kollege von mir war schon auf den Azoren und sagt, die Inseln seien wunderschön. Ich glaube, da fliege ich auch hin!"
@@ -1229,7 +1229,7 @@
     {
      "id": "a2-food",
      "title": {
-      "en": "Food and the market",
+      "en": "At the market",
       "de": "Auf dem Markt"
      },
      "topics": [
@@ -1247,6 +1247,30 @@
       "translation": {
        "en": "On Saturday mornings I go to the local market. I buy fruit, vegetables and sometimes fresh fish. The fruit lady knows me well by now.\n“Good morning, dear! Today I've got some lovely sweet oranges. Would you like a kilo?”\n“Yes, please. And two kilos of potatoes.”\n“Anything else?”\n“Nothing else, thank you.”",
        "de": "Samstagvormittags gehe ich auf den Markt in meinem Viertel. Ich kaufe Obst, Gemüse und manchmal frischen Fisch. Die Obstverkäuferin kennt mich inzwischen gut.\n„Guten Morgen, junge Frau! Heute habe ich ganz süße Orangen. Möchten Sie ein Kilo?“\n„Ja, gern. Und zwei Kilo Kartoffeln, bitte.“\n„Sonst noch etwas?“\n„Nichts weiter, danke.“"
+      }
+     }
+    },
+    {
+     "id": "a2-plans",
+     "title": {
+      "en": "Plans",
+      "de": "Pläne"
+     },
+     "topics": [
+      "calendar",
+      "time",
+      "thinking"
+     ],
+     "grammar": [
+      "pt-grammar:a2-futuro",
+      "pt-grammar:a2-periphrases"
+     ],
+     "text": {
+      "title": "Planos para o verão",
+      "body": "Este verão, vamos passar duas semanas no Gerês com uns amigos. Acabámos de reservar uma casa pequena na montanha. Faremos passeios todos os dias e tomaremos banho no rio. Em setembro, começarei a procurar um emprego novo. Mas isso fica para depois!",
+      "translation": {
+       "en": "This summer we're spending two weeks in Gerês with some friends. We've just booked a small house in the mountains. We'll go walking every day and swim in the river. In September, I'll start looking for a new job. But that can wait!",
+       "de": "Diesen Sommer verbringen wir mit ein paar Freunden zwei Wochen im Nationalpark Peneda-Gerês. Wir haben gerade ein kleines Haus in den Bergen gebucht. Wir werden jeden Tag wandern und im Fluss baden. Im September werde ich anfangen, eine neue Stelle zu suchen. Aber das hat noch Zeit!"
       }
      }
     },
@@ -1291,10 +1315,10 @@
      ],
      "text": {
       "title": "Às compras",
-      "body": "— Gosto desta camisola azul. É mais bonita do que a verde.\n— Mas é muito mais cara! A verde custa só vinte euros.\n— É verdade… Posso experimentar as duas?\n— Pode. Os provadores ficam ali ao fundo.\n— Esta fica-me muito bem! Levo a azul. É a mais cara, mas é a mais bonita.",
+      "body": "— Gosto desta camisola azul. É mais bonita do que a verde.\n— Mas é muito mais cara! A verde custa só vinte euros.\n— É verdade… Posso experimentar as duas?\n— Pode, sim. Os provadores ficam ali ao fundo.\n— Esta fica-me muito bem! Levo a azul. É a mais cara, mas é lindíssima!",
       "translation": {
-       "en": "“I like this blue jumper. It's nicer than the green one.”\n“But it's much more expensive! The green one is only twenty euros.”\n“That's true… Can I try both on?”\n“You can. The fitting rooms are over there at the back.”\n“This one really suits me! I'll take the blue one. It's the most expensive, but it's the nicest.”",
-       "de": "„Mir gefällt dieser blaue Pullover. Er ist schöner als der grüne.“\n„Aber er ist viel teurer! Der grüne kostet nur zwanzig Euro.“\n„Stimmt … Kann ich beide anprobieren?“\n„Ja. Die Umkleiden sind dort hinten.“\n„Der steht mir sehr gut! Ich nehme den blauen. Er ist der teuerste, aber auch der schönste.“"
+       "en": "“I like this blue jumper. It's nicer than the green one.”\n“But it's much more expensive! The green one is only twenty euros.”\n“That's true… Can I try both on?”\n“Yes, of course. The fitting rooms are over there at the back.”\n“This one really suits me! I'll take the blue one. It's the most expensive, but it's gorgeous!”",
+       "de": "„Mir gefällt dieser blaue Pullover. Er ist schöner als der grüne.“\n„Aber er ist viel teurer! Der grüne kostet nur zwanzig Euro.“\n„Stimmt … Kann ich beide anprobieren?“\n„Ja, natürlich. Die Umkleiden sind dort hinten.“\n„Der steht mir sehr gut! Ich nehme den blauen. Er ist der teuerste, aber wunderschön!“"
       }
      }
     },
@@ -1318,7 +1342,7 @@
       "body": "— Desculpe, como é que vou para a Sé?\n— É um bocado longe e a rua sobe muito. Não vá a pé: apanhe o elétrico.\n— E onde é a paragem?\n— Siga sempre em frente até à praça e depois vire à esquerda. A paragem do 28 é logo na esquina. E tenha cuidado com a carteira!",
       "translation": {
        "en": "“Excuse me, how do I get to the cathedral?”\n“It's quite far and the street is very steep. Don't walk: take the tram.”\n“And where's the stop?”\n“Go straight on to the square and then turn left. The stop for the 28 is right on the corner. And watch your wallet!”",
-       "de": "„Entschuldigung, wie komme ich zur Kathedrale?“\n„Das ist ziemlich weit, und die Straße ist sehr steil. Gehen Sie nicht zu Fuß, nehmen Sie die Straßenbahn.“\n„Und wo ist die Haltestelle?“\n„Gehen Sie immer geradeaus bis zum Platz und dann nach links. Die Haltestelle der 28 ist gleich an der Ecke. Und passen Sie auf Ihr Portemonnaie auf!“"
+       "de": "„Entschuldigung, wie komme ich zur Kathedrale?“\n„Das ist ziemlich weit, und die Straße ist sehr steil. Gehen Sie nicht zu Fuß, nehmen Sie die Straßenbahn.“\n„Und wo ist die Haltestelle?“\n„Gehen Sie immer geradeaus bis zum Platz und dann nach links. Die Haltestelle der Linie 28 ist gleich an der Ecke. Und passen Sie auf Ihr Portemonnaie auf!“"
       }
      }
     },
@@ -1363,39 +1387,15 @@
       "title": "No médico",
       "body": "— Bom dia, doutora. Tenho dores de cabeça e febre desde ontem.\n— Deixe-me ver… É uma gripe. Tem de ficar em casa três ou quatro dias e precisa de beber muita água.\n— Posso ir trabalhar amanhã?\n— Não, não deve. Fique na cama e tome este medicamento de oito em oito horas.\n— Obrigado, doutora.",
       "translation": {
-       "en": "“Good morning, doctor. I've had headaches and a temperature since yesterday.”\n“Let me see… It's flu. You have to stay at home for three or four days and you need to drink lots of water.”\n“Can I go to work tomorrow?”\n“No, you shouldn't. Stay in bed and take this medicine every eight hours.”\n“Thank you, doctor.”",
+       "en": "“Good morning, doctor. I've had a headache and a temperature since yesterday.”\n“Let me see… It's flu. You have to stay at home for three or four days and you need to drink lots of water.”\n“Can I go to work tomorrow?”\n“No, you shouldn't. Stay in bed and take this medicine every eight hours.”\n“Thank you, doctor.”",
        "de": "„Guten Tag, Frau Doktor. Ich habe seit gestern Kopfschmerzen und Fieber.“\n„Lassen Sie mich mal sehen … Das ist eine Grippe. Sie müssen drei oder vier Tage zu Hause bleiben und viel Wasser trinken.“\n„Kann ich morgen zur Arbeit gehen?“\n„Nein, das sollten Sie nicht. Bleiben Sie im Bett und nehmen Sie dieses Medikament alle acht Stunden.“\n„Danke, Frau Doktor.“"
-      }
-     }
-    },
-    {
-     "id": "a2-plans",
-     "title": {
-      "en": "Plans",
-      "de": "Pläne"
-     },
-     "topics": [
-      "calendar",
-      "time",
-      "thinking"
-     ],
-     "grammar": [
-      "pt-grammar:a2-futuro",
-      "pt-grammar:a2-periphrases"
-     ],
-     "text": {
-      "title": "Planos para o verão",
-      "body": "Este verão, vamos passar duas semanas no Gerês com uns amigos. Acabámos de reservar uma casa pequena na montanha. Faremos passeios todos os dias e tomaremos banho no rio. Depois, em setembro, começarei a procurar um emprego novo. Mas isso fica para depois!",
-      "translation": {
-       "en": "This summer we're spending two weeks in Gerês with some friends. We've just booked a small house in the mountains. We'll go walking every day and swim in the river. Then, in September, I'll start looking for a new job. But that can wait!",
-       "de": "Diesen Sommer verbringen wir mit ein paar Freunden zwei Wochen im Nationalpark Peneda-Gerês. Wir haben gerade ein kleines Haus in den Bergen gebucht. Wir werden jeden Tag wandern und im Fluss baden. Danach, im September, werde ich anfangen, eine neue Stelle zu suchen. Aber das hat noch Zeit!"
       }
      }
     },
     {
      "id": "a2-study",
      "title": {
-      "en": "Studying and languages",
+      "en": "Learning languages",
       "de": "Sprachen lernen"
      },
      "topics": [
@@ -1411,8 +1411,8 @@
       "title": "Aprender português",
       "body": "A Anna é alemã e está a aprender português em Lisboa. Já sabe falar um pouco, mas ainda não conhece muitas palavras. Às vezes pergunta: «Como se diz isto em português?» Na escola, fala-se português nas aulas, mas no intervalo os alunos falam inglês. A Anna diz que se aprende mais no café do que na aula!",
       "translation": {
-       "en": "Anna is German and is learning Portuguese in Lisbon. She can already speak a little, but she doesn't know many words yet. Sometimes she asks: “How do you say this in Portuguese?” At school, Portuguese is spoken in class, but in the break the students speak English. Anna says you learn more in the café than in class!",
-       "de": "Anna ist Deutsche und lernt in Lissabon Portugiesisch. Sie kann schon ein bisschen sprechen, kennt aber noch nicht viele Wörter. Manchmal fragt sie: „Wie sagt man das auf Portugiesisch?“ In der Schule wird im Unterricht Portugiesisch gesprochen, aber in der Pause sprechen die Kursteilnehmer Englisch. Anna sagt, im Café lernt man mehr als im Unterricht!"
+       "en": "Anna is German and is learning Portuguese in Lisbon. She can already speak a little, but she doesn't know many words yet. Sometimes she asks: “How do you say this in Portuguese?” At the language school, Portuguese is spoken in class, but in the break the students speak English. Anna says you learn more in the café than in class!",
+       "de": "Anna ist Deutsche und lernt in Lissabon Portugiesisch. Sie kann schon ein bisschen sprechen, kennt aber noch nicht viele Wörter. Manchmal fragt sie: „Wie sagt man das auf Portugiesisch?“ In der Sprachschule wird im Unterricht Portugiesisch gesprochen, aber in der Pause sprechen die Kursteilnehmer Englisch. Anna sagt, im Café lerne man mehr als im Unterricht!"
       }
      },
      "notes": [
@@ -1425,8 +1425,8 @@
        "pages": [
         {
          "body": {
-          "en": "Some Portuguese words look like English or German words but mean something else. Estar constipado means to have a cold, not to be constipated. Propina is the fee you pay at university; a tip is a gorjeta. In Portugal, apelido is your surname (in Brazil, it is a nickname). Esquisito means strange, not exquisite. Pretender means to intend; to pretend is fingir. And on doors, puxe means pull, not push; push is empurre.",
-          "de": "Manche portugiesischen Wörter sehen aus wie englische oder deutsche, bedeuten aber etwas anderes. Estar constipado heißt erkältet sein, nicht Verstopfung haben. Propina ist die Studiengebühr; das Trinkgeld heißt gorjeta. In Portugal ist apelido der Nachname (in Brasilien der Spitzname). Esquisito heißt seltsam, nicht exquisit. Pretender heißt vorhaben; vortäuschen heißt fingir. Und an Türen heißt puxe ziehen, empurre heißt drücken."
+          "en": "Some Portuguese words look like English or German words but mean something else. Estar constipado means to have a cold, not to be constipated. Propina is the fee you pay at university (in Spanish it means a tip); a tip is a gorjeta. In Portugal, apelido is your surname (in Brazil, it is a nickname). Esquisito means strange, not exquisite. Pretender means to intend; to pretend is fingir. Atualmente means currently, not actually; actually is na verdade. And on doors, puxe means pull, not push; push is empurre.",
+          "de": "Manche portugiesischen Wörter sehen aus wie englische oder deutsche, bedeuten aber etwas anderes. Estar constipado heißt „erkältet sein“, nicht „Verstopfung haben“. Propina ist die Studiengebühr (im Spanischen heißt es „Trinkgeld“); das Trinkgeld heißt gorjeta. In Portugal ist apelido der Nachname (in Brasilien der Spitzname). Esquisito heißt „seltsam“, nicht „exquisit“. Pretender heißt „vorhaben“; „vortäuschen“ heißt fingir. Atualmente heißt „zurzeit“ und nicht, wie das englische actually, „eigentlich“; „eigentlich“ heißt na verdade. Und an Türen heißt puxe „ziehen“, nicht „drücken“ (auch wenn es wie das englische push aussieht); „drücken“ heißt empurre."
          },
          "examples": [
           {
@@ -1451,6 +1451,14 @@
            "translation": {
             "en": "I intend to move house.",
             "de": "Ich habe vor umzuziehen."
+           }
+          },
+          {
+           "text": "Atualmente vivo em Lisboa.",
+           "reading": "",
+           "translation": {
+            "en": "I currently live in Lisbon.",
+            "de": "Zurzeit wohne ich in Lissabon."
            }
           },
           {
@@ -1560,7 +1568,7 @@
       "body": "— O que é que fazes ao fim de semana?\n— Depende. Às vezes a gente vai ao cinema, outras vezes fica em casa a ver séries.\n— Gostas de música?\n— Gosto! No sábado vou a um concerto de fado. Queres vir?\n— Posso levar a minha irmã?\n— Podes, claro.",
       "translation": {
        "en": "“What do you do at the weekend?”\n“It depends. Sometimes we go to the cinema, other times we stay at home and watch series.”\n“Do you like music?”\n“I do! On Saturday I'm going to a fado concert. Do you want to come?”\n“Can I bring my sister?”\n“Of course you can.”",
-       "de": "„Was machst du am Wochenende?“\n„Kommt drauf an. Manchmal gehen wir ins Kino, manchmal bleiben wir zu Hause und schauen Serien.“\n„Magst du Musik?“\n„Ja! Am Samstag gehe ich in ein Fado-Konzert. Kommst du mit?“\n„Darf ich meine Schwester mitbringen?“\n„Klar.“"
+       "de": "„Was machst du am Wochenende?“\n„Kommt drauf an. Manchmal gehen wir ins Kino, manchmal bleiben wir zu Hause und schauen Serien.“\n„Magst du Musik?“\n„Ja, sehr! Am Samstag gehe ich zu einem Fado-Konzert. Kommst du mit?“\n„Darf ich meine Schwester mitbringen?“\n„Klar.“"
       }
      }
     },
@@ -1581,10 +1589,10 @@
      ],
      "text": {
       "title": "O tempo nos Açores",
-      "body": "Nos Açores, o tempo muda muito rapidamente. De manhã está sol, à tarde chove e à noite há nevoeiro. As ilhas são muito verdes e há vacas por todo o lado. Na ilha de São Miguel, há lagos lindíssimos no meio das montanhas. Se gostas da natureza, tens de ir lá!",
+      "body": "Nos Açores, o tempo muda muito rapidamente. De manhã está sol, à tarde chove e à noite há nevoeiro. As ilhas são muito verdes e há vacas por todo o lado. Na ilha de São Miguel, há lagoas lindíssimas no meio das montanhas. Se gostas da natureza, tens de ir lá!",
       "translation": {
        "en": "In the Azores the weather changes very quickly. In the morning it's sunny, in the afternoon it rains and at night there's fog. The islands are very green and there are cows everywhere. On the island of São Miguel there are beautiful lakes in the middle of the mountains. If you like nature, you have to go there!",
-       "de": "Auf den Azoren ändert sich das Wetter sehr schnell. Morgens scheint die Sonne, nachmittags regnet es, und nachts gibt es Nebel. Die Inseln sind sehr grün, und überall stehen Kühe. Auf der Insel São Miguel gibt es wunderschöne Seen mitten in den Bergen. Wenn du die Natur magst, musst du dorthin!"
+       "de": "Auf den Azoren ändert sich das Wetter sehr schnell. Morgens scheint die Sonne, nachmittags regnet es, und nachts ist es neblig. Die Inseln sind sehr grün, und überall stehen Kühe. Auf der Insel São Miguel gibt es wunderschöne Seen mitten in den Bergen. Wenn du die Natur magst, musst du unbedingt hin!"
       }
      }
     }
@@ -1690,6 +1698,20 @@
      ]
     },
     {
+     "id": "b1-stories",
+     "title": {
+      "en": "Stories from the past",
+      "de": "Geschichten von früher"
+     },
+     "topics": [
+      "arts",
+      "culture"
+     ],
+     "grammar": [
+      "pt-grammar:b1-mais-que-perfeito"
+     ]
+    },
+    {
      "id": "b1-news",
      "title": {
       "en": "Who said what",
@@ -1702,21 +1724,7 @@
      ],
      "grammar": [
       "pt-grammar:b1-reported-speech",
-      "pt-grammar:b1-passive"
-     ]
-    },
-    {
-     "id": "b1-stories",
-     "title": {
-      "en": "Stories from the past",
-      "de": "Geschichten von früher"
-     },
-     "topics": [
-      "arts",
-      "culture"
-     ],
-     "grammar": [
-      "pt-grammar:b1-mais-que-perfeito",
+      "pt-grammar:b1-passive",
       "pt-grammar:b1-double-participles"
      ]
     },
@@ -1866,10 +1874,13 @@
   "boa",
   "boas",
   "bolar",
+  "bolas",
   "bombar",
   "bordar",
   "branca",
   "brigar",
+  "bruxa",
+  "cabra",
   "cadáver",
   "capitão",
   "cavaleiro",
@@ -1945,6 +1956,7 @@
   "gira",
   "girar",
   "governador",
+  "graças",
   "guerreiro",
   "henry",
   "humanar",
@@ -1967,6 +1979,7 @@
   "maldito",
   "maldição",
   "mama",
+  "mano",
   "mataram",
   "meus",
   "milhões",
@@ -2004,16 +2017,20 @@
   "princesa",
   "prisioneiro",
   "privar",
+  "projetar",
   "prostituta",
+  "príncipe",
   "quantos",
   "quartar",
   "quartos",
   "quer",
   "quero",
+  "quão",
   "ratar",
   "regras",
   "revistar",
   "riscar",
+  "rock",
   "rotar",
   "ruar",
   "sacana",
@@ -2032,6 +2049,7 @@
   "sujeitar",
   "sumir",
   "super",
+  "surpreendido",
   "sê",
   "tem",
   "tenente",
