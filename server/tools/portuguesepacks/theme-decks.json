@@ -7,8 +7,8 @@
     "de": "Wichtige Wörter und Wendungen für die ersten Tage"
    },
    "note": {
-    "en": "Words are given in their dictionary form, so some everyday phrases appear under their verb: desculpe (excuse me, sorry) comes from desculpar, não percebo (I don't understand) from perceber, and chamo-me (my name is) from chamar. A man says obrigado, a woman obrigada.",
-    "de": "Die Wörter stehen in ihrer Grundform, daher erscheinen manche Alltagswendungen als Verb: desculpe (Entschuldigung!) kommt von desculpar, não percebo (ich verstehe nicht) von perceber und chamo-me (ich heiße) von chamar. Ein Mann sagt obrigado, eine Frau obrigada."
+    "en": "Words appear in their dictionary form, so some everyday phrases are filed under their verb: desculpe (excuse me, sorry) comes from desculpar, não percebo (I don't understand) from perceber, and chamo-me (my name is) from chamar. A man says obrigado, a woman obrigada.",
+    "de": "Die Wörter stehen in ihrer Grundform; manche Alltagswendungen findet man daher unter ihrem Verb: desculpe (Entschuldigung!) unter desculpar, não percebo (ich verstehe nicht) unter perceber und chamo-me (ich heiße) unter chamar. Ein Mann sagt obrigado, eine Frau obrigada."
    },
    "words": [
     "olá|interjection",
@@ -25,11 +25,13 @@
     "de nada|interjection",
     "desculpar|verb",
     "com licença|phrase",
+    "perdão|interjection",
     "sim|interjection",
     "não|interjection",
     "talvez|adverb",
     "está bem|interjection",
     "claro|interjection",
+    "pois|adverb",
     "chamar|verb",
     "perceber|verb",
     "falar|verb",
@@ -40,10 +42,12 @@
     "quando|adverb",
     "como|adverb",
     "porquê|adverb",
+    "porque|conjunction",
     "o que|pronoun",
     "casa de banho|noun",
     "farmácia|noun",
     "hospital|noun",
+    "urgência|noun",
     "polícia|noun",
     "estação|noun",
     "paragem|noun",
@@ -51,6 +55,7 @@
     "água|noun",
     "conta|noun",
     "dinheiro|noun",
+    "multibanco|noun",
     "aqui|adverb",
     "ali|adverb",
     "esquerda|noun",
@@ -68,8 +73,8 @@
     "de": "Zahlen und Zeit"
    },
    "note": {
-    "en": "um and dois have the feminine forms uma and duas (uma hora, duas horas). Portugal writes catorze, dezasseis, dezassete and dezanove, and the days and months with a small letter.",
-    "de": "um und dois haben die weiblichen Formen uma und duas (uma hora, duas horas). In Portugal schreibt man catorze, dezasseis, dezassete und dezanove und die Wochentage und Monate klein."
+    "en": "um and dois have the feminine forms uma and duas (uma hora, duas horas), and so do the hundreds from duzentos (duzentas pessoas). cem is exactly 100; from 101 it is cento (cento e um). Portugal spells catorze, dezasseis, dezassete and dezanove, and writes the days and months in lower case. In speech the weekdays are usually shortened: segunda, terça, quarta, quinta, sexta.",
+    "de": "um und dois haben die weiblichen Formen uma und duas (uma hora, duas horas), ebenso die Hunderter ab duzentos (duzentas pessoas). cem ist genau 100; ab 101 heißt es cento (cento e um). In Portugal schreibt man catorze, dezasseis, dezassete und dezanove; Wochentage und Monate werden kleingeschrieben. Gesprochen kürzt man die Wochentage meist ab: segunda, terça, quarta, quinta, sexta."
    },
    "words": [
     "zero|numeral",
@@ -120,6 +125,7 @@
     "mês|noun",
     "ano|noun",
     "hoje|adverb",
+    "agora|adverb",
     "ontem|adverb",
     "amanhã|adverb",
     "manhã|noun",
@@ -134,6 +140,7 @@
     "sexta-feira|noun",
     "sábado|noun",
     "domingo|noun",
+    "fim de semana|noun",
     "janeiro|noun",
     "fevereiro|noun",
     "março|noun",
@@ -155,8 +162,8 @@
     "de": "Familie"
    },
    "note": {
-    "en": "A word for a person comes with its feminine form on the same card where the dictionary keeps them together (sobrinho, sobrinha; namorado, namorada). mulher means both woman and wife; esposa is more formal.",
-    "de": "Wörter für Personen stehen mit ihrer weiblichen Form auf derselben Karte, wo das Wörterbuch sie zusammen führt (sobrinho, sobrinha; namorado, namorada). mulher heißt Frau und Ehefrau; esposa ist förmlicher."
+    "en": "Some words for people show their feminine form on the same card (sobrinho, sobrinha; namorado, namorada); others have a card of their own (filha, irmã). mulher means both woman and wife; esposa is more formal.",
+    "de": "Bei manchen Personenwörtern steht die weibliche Form mit auf der Karte des männlichen Worts (sobrinho, sobrinha; namorado, namorada); andere haben eine eigene Karte (filha, irmã). mulher heißt Frau und auch Ehefrau; esposa ist förmlicher."
    },
    "words": [
     "família|noun",
@@ -177,13 +184,16 @@
     "primo|noun",
     "prima|noun",
     "sobrinho|noun",
+    "homem|noun",
     "marido|noun",
     "mulher|noun",
     "esposa|noun",
     "namorado|noun",
+    "companheiro|noun",
     "casado|adjective",
     "solteiro|adjective",
     "divorciado|adjective",
+    "viúvo|adjective",
     "sogro|noun",
     "sogra|noun",
     "genro|noun",
@@ -207,24 +217,26 @@
   {
    "id": "food",
    "title": {
-    "en": "Food and the café",
-    "de": "Essen und das Café"
+    "en": "Food, drink and the café",
+    "de": "Essen und Trinken"
    },
    "note": {
-    "en": "In a Lisbon café uma bica is an espresso (in Porto um cimbalino), um galão a tall milky coffee in a glass and uma meia de leite a large white coffee in a cup. Uma imperial is a small draught beer.",
-    "de": "Im Café in Lissabon ist uma bica ein Espresso (in Porto um cimbalino), um galão ein Milchkaffee im Glas und uma meia de leite ein großer Milchkaffee in der Tasse. Uma imperial ist ein kleines Bier vom Fass."
+    "en": "Across Portugal um café is an espresso; in Lisbon people also say uma bica, and in Porto traditionally um cimbalino. Um galão is a tall milky coffee in a glass and uma meia de leite a large white coffee in a cup. Uma imperial is a small draught beer; in Porto and the north it is um fino.",
+    "de": "In ganz Portugal ist um café ein Espresso; in Lissabon sagt man auch uma bica, in Porto traditionell um cimbalino. Um galão ist ein Milchkaffee im Glas und uma meia de leite ein großer Milchkaffee in der Tasse. Uma imperial ist ein kleines Bier vom Fass, in Porto und im Norden um fino."
    },
    "words": [
     "café|noun",
     "bica|noun",
     "galão|noun",
     "meia de leite|noun",
+    "pingado|noun",
     "chá|noun",
     "leite|noun",
     "água|noun",
     "sumo|noun|2",
     "cerveja|noun",
     "imperial|noun",
+    "fino|noun",
     "vinho|noun",
     "vinho verde|noun",
     "garrafa|noun",
@@ -240,6 +252,7 @@
     "fiambre|noun",
     "presunto|noun",
     "torrada|noun",
+    "tosta|noun",
     "sandes|noun",
     "pastel de nata|noun",
     "bolo|noun",
@@ -255,6 +268,7 @@
     "frango|noun",
     "bife|noun",
     "bifana|noun",
+    "prego|noun",
     "francesinha|noun",
     "arroz|noun",
     "batata|noun",
@@ -291,8 +305,8 @@
     "de": "Portugal und Brasilien"
    },
    "note": {
-    "en": "Pairs of words: first the word used in Portugal, then the one used in Brazil for the same thing. Brazilian words are learned here so you recognise them; in Portugal use the first word of each pair.",
-    "de": "Wortpaare: zuerst das Wort, das man in Portugal benutzt, dann das brasilianische für dieselbe Sache. Die brasilianischen Wörter lernt man hier, um sie zu erkennen; in Portugal sagt man jeweils das erste Wort."
+    "en": "Pairs of words: first the word used in Portugal, then the one used in Brazil for the same thing (for a few pairs only the spelling differs). You learn the Brazilian words here to recognise them; in Portugal the first word of each pair is the usual one. Some Brazilian words mean something else in Portugal: presunto is cured ham there, bala a bullet and banheiro a lifeguard.",
+    "de": "Wortpaare: zuerst das Wort, das man in Portugal benutzt, dann das in Brasilien übliche für dieselbe Sache (bei einigen Paaren nur die andere Schreibweise). Die brasilianischen Wörter lernt man hier zum Wiedererkennen; in Portugal ist jeweils das erste Wort das übliche. Manche brasilianischen Wörter bedeuten in Portugal etwas anderes: presunto ist dort roher Schinken, bala eine Kugel und banheiro ein Bademeister."
    },
    "words": [
     "autocarro|noun",
@@ -393,8 +407,6 @@
     "terno|noun",
     "fato de banho|noun",
     "maiô|noun",
-    "peúga|noun",
-    "meia|noun|2",
     "castanho|adjective",
     "marrom|adjective",
     "apelido|noun",
@@ -428,8 +440,8 @@
     "de": "Anredeformen"
    },
    "note": {
-    "en": "In Portugal tu is for family, friends and children. With anyone else use o senhor or a senhora (with the verb in the third person), or leave out the pronoun; você is semi-formal and can sound cold or rude. Titles are used in speech: o senhor doutor, a senhora engenheira, a dona Maria.",
-    "de": "In Portugal duzt man (tu) Familie, Freunde und Kinder. Alle anderen spricht man mit o senhor oder a senhora an (Verb in der dritten Person) oder lässt das Pronomen weg; você ist halbförmlich und kann kühl oder unhöflich wirken. Titel werden auch beim Sprechen benutzt: o senhor doutor, a senhora engenheira, a dona Maria."
+    "en": "In Portugal tu is for family, friends, children and people your own age in casual settings. With anyone else use o senhor or a senhora (with the verb in the third person), or leave the pronoun out; você is in between and can sound distant or even rude. Titles are used when speaking to people: o senhor doutor (said to anyone with a university degree), a senhora engenheira, a dona Maria. Letters and emails end with Com os melhores cumprimentos.",
+    "de": "In Portugal duzt man (tu) Familie, Freunde, Kinder und Gleichaltrige im lockeren Rahmen. Alle anderen spricht man mit o senhor oder a senhora an (Verb in der dritten Person) oder lässt das Pronomen weg; você liegt dazwischen und kann distanziert oder sogar unhöflich wirken. Titel verwendet man auch in der direkten Anrede: o senhor doutor (für alle mit Hochschulabschluss), a senhora engenheira, a dona Maria. Briefe und E-Mails enden mit Com os melhores cumprimentos."
    },
    "words": [
     "tu|pronoun",
@@ -439,14 +451,14 @@
     "senhora|noun",
     "vocês|pronoun",
     "vós|pronoun",
+    "nós|pronoun",
+    "a gente|pronoun",
     "dona|noun",
     "menina|noun",
     "doutor|noun",
     "engenheiro|noun",
     "professor|noun",
     "tratar|verb",
-    "nós|pronoun",
-    "a gente|pronoun",
     "amigo|noun",
     "colega|noun",
     "caro|adjective",
@@ -466,49 +478,57 @@
     "de": "Falsche Freunde für Englischsprachige"
    },
    "note": {
-    "en": "Each word looks like an English word but means something else: constipação is a cold, puxar is to pull, and pretender is to intend.",
-    "de": "Jedes Wort sieht aus wie ein englisches, bedeutet aber etwas anderes: constipação ist eine Erkältung, puxar heißt ziehen und pretender beabsichtigen."
+    "en": "Each word looks like an English word but usually means something else: constipação is a cold, not constipation; puxar means to pull, not to push; pretender means to intend, not to pretend.",
+    "de": "Jedes Wort sieht aus wie ein englisches, bedeutet aber meist etwas anderes: constipação ist eine Erkältung (engl. constipation = Verstopfung), puxar heißt ziehen (nicht schieben, engl. push) und pretender beabsichtigen (nicht vortäuschen)."
    },
    "words": [
-    "constipação|noun",
     "puxar|verb",
+    "constipação|noun",
     "pretender|verb",
-    "assistir|verb",
-    "atender|verb",
+    "simpático|adjective",
     "atual|adjective",
+    "atualmente|adverb",
     "eventualmente|adverb",
+    "ultimamente|adverb",
     "livraria|noun",
-    "parente|noun",
+    "êxito|noun",
+    "preservativo|noun",
     "esquisito|adjective",
-    "injúria|noun",
-    "costume|noun",
+    "excitado|adjective",
+    "parente|noun",
+    "pasta|noun",
+    "data|noun",
+    "largo|adjective",
     "educado|adjective",
     "sensível|adjective",
-    "largo|adjective",
+    "injúria|noun",
+    "costume|noun",
     "compromisso|noun",
+    "assistir|verb",
+    "atender|verb",
     "realizar|verb",
-    "assumir|verb",
-    "êxito|noun",
-    "data|noun",
-    "pasta|noun",
+    "suportar|verb",
+    "lanche|noun",
     "fábrica|noun",
     "cigarro|noun",
-    "lanche|noun",
-    "oficina|noun",
-    "discussão|noun",
+    "colégio|noun",
+    "jornal|noun",
+    "leitura|noun",
+    "deceção|noun",
+    "propina|noun",
+    "ordinário|adjective",
+    "intoxicação|noun",
+    "novela|noun",
+    "romance|noun",
+    "advertir|verb",
+    "particular|adjective",
     "resumir|verb",
     "recordar|verb",
     "prejudicar|verb",
+    "oficina|noun",
+    "balcão|noun",
     "apontar|verb",
-    "carta|noun",
-    "novela|noun",
-    "romance|noun",
-    "colégio|noun",
-    "jornal|noun",
-    "preservativo|noun",
-    "advertir|verb",
-    "particular|adjective",
-    "balcão|noun"
+    "discussão|noun"
    ]
   },
   {
@@ -518,34 +538,44 @@
     "de": "Falsche Freunde für Deutschsprachige"
    },
    "note": {
-    "en": "Each word looks like a German word but means something else: bife is a steak, salsa is parsley, and ginásio is a gym, not a Gymnasium.",
-    "de": "Jedes Wort sieht aus wie ein deutsches, bedeutet aber etwas anderes: bife ist ein Steak, salsa ist Petersilie und ginásio ein Fitnessstudio, kein Gymnasium."
+    "en": "Each word looks like a German word but means something else: ginásio is a gym, not a Gymnasium (a German grammar school); marmelada is quince paste, not jam; and concurso is a competition, not a bankruptcy (Konkurs).",
+    "de": "Jedes Wort sieht aus wie ein deutsches, bedeutet aber etwas anderes: ginásio ist ein Fitnessstudio, kein Gymnasium; marmelada ist Quittenpaste, keine Marmelade; und concurso ist ein Wettbewerb, kein Konkurs."
    },
    "words": [
-    "bife|noun",
-    "taxa|noun",
+    "aula|noun",
+    "ginásio|noun",
+    "professor|noun",
+    "carta|noun",
+    "mapa|noun",
     "salsa|noun",
     "pasta|noun",
+    "massa|noun",
     "marmelada|noun",
-    "ginásio|noun",
-    "mapa|noun",
-    "carta|noun",
+    "tapete|noun",
+    "dose|noun",
+    "balcão|noun",
+    "costume|noun",
     "concurso|noun",
-    "aula|noun",
-    "esperto|adjective",
-    "ordenado|noun",
-    "precisar|verb",
-    "pomada|noun",
-    "fantasia|noun",
-    "ordinário|adjective",
+    "compromisso|noun",
+    "constipação|noun",
+    "reforma|noun",
+    "local|noun",
+    "promoção|noun",
+    "renda|noun",
+    "cartão|noun",
+    "tempo|noun",
+    "notícia|noun",
+    "bravo|adjective",
+    "esquisito|adjective",
+    "saco|noun",
     "romance|noun",
     "novela|noun",
-    "colégio|noun",
-    "liceu|noun",
-    "pastel|noun|2",
-    "preservativo|noun",
-    "apelido|noun",
-    "chefe|noun"
+    "assistir|verb",
+    "precisar|verb",
+    "esperto|adjective",
+    "taxa|noun",
+    "pomada|noun",
+    "pastel|noun|2"
    ]
   }
  ]
