@@ -30,13 +30,13 @@ func ResolveAnnotations(text, lang string, raw []ai.RawAnnotation) ([]Annotation
 	for _, r := range raw {
 		quote := strings.TrimSpace(r.Quote)
 		// A model's stress marks are never kept (Russian, #728): the app draws stress from its dictionaries, so a
-		// correction that only adds them changes nothing.
+		// correction that only adds them, or takes away the learner's own, changes nothing.
 		corr := strings.TrimSpace(langpkg.WithoutWrittenReading(lang, r.Correction))
 		switch {
 		case quote == "":
 			drop.Empty++
 			continue
-		case corr == quote:
+		case corr == quote || corr == langpkg.WithoutWrittenReading(lang, quote):
 			drop.NoChange++
 			continue
 		case !langpkg.FitsScript(lang, corr):

@@ -170,7 +170,7 @@ from the model. `quote` and `correction` are the learner's language; `explanatio
 is the explanation language; `category` is free text cut to 40 code points (the
 schema asks for `grammar`, `word choice`, `spelling`, `style`, `other`). In a language whose reading is
 written in the word (Russian) the server drops the model's stress marks from a
-correction (a correction that only adds them is `noChange`): the client draws
+correction (a correction that only adds or removes them is `noChange`): the client draws
 stress from the dictionaries (#728).
 
 `kind` is the closed set **`mistake` | `suggestion`**:

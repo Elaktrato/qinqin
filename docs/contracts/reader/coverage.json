@@ -940,10 +940,10 @@
    }
   },
   {
-   "name": "ru: Cyrillic letters are word characters; a stress mark inside an unmatched word does not split it (кни́ги, мне́), digits and dashes are not words",
+   "name": "ru: Cyrillic letters are word characters; a stress mark inside an unmatched word does not split it (до́ма is one unmatched run), digits and dashes are not words",
    "lang": "ru",
    "paragraphs": [
-    "Мама читала кни́ги, 5 книг и ещё, а мне́ — нет."
+    "Мама читала кни́ги, 5 книг и ещё, а до́ма — нет."
    ],
    "matches": [
     [

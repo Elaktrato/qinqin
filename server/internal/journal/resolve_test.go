@@ -81,13 +81,14 @@ func TestResolveAnnotations(t *testing.T) {
 		}
 	})
 	t.Run("Russian: the model's stress marks are dropped, a correction that only adds them changes nothing (#728)", func(t *testing.T) {
-		text := "Я читаю книга."
+		text := "Я читаю книга до́ма."
 		got, drop := journal.ResolveAnnotations(text, "ru", []ai.RawAnnotation{
 			raw("книга", "", "кни́гу"),
 			raw("читаю", "", "чита́ю"),
+			raw("до́ма", "", "дома"), // only takes the learner's own mark away
 			raw("Я", "", "I"),
 		})
-		if drop != (journal.DropCounts{NoChange: 1, WrongScript: 1}) {
+		if drop != (journal.DropCounts{NoChange: 2, WrongScript: 1}) {
 			t.Errorf("drop = %+v", drop)
 		}
 		if len(got) != 1 || got[0].Correction != "книгу" {

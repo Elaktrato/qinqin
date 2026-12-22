@@ -170,8 +170,8 @@ limit applies.
 
 In Russian the corrections, the model translations and the original show their stress, drawn from the dictionaries as
 in the Reader (the AI's own stress marks are dropped, so a correction that only adds marks is no correction); your
-answer stays as you typed it, and an answer or a model translation without Cyrillic letters is refused as in the wrong
-language.
+answer stays as you typed it, and a correction or a model translation not written in Cyrillic is refused as in the
+wrong language.
 
 ## Sentence dictation
 

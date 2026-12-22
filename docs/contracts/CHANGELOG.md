@@ -18,8 +18,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   "Annotation"; a correction that only adds them is `noChange`), and the client draws stress from the dictionaries.
 - **`story/story.json`**: a `uses` case may name its `language`; Russian compares text, words and forms without stress
   marks and with ё as е, and a story's paragraphs and title lose the model's stress marks.
-- The script checks of AI output know Cyrillic: a Russian correction, translation or story without a Cyrillic letter is
-  refused as in the wrong script.
+- The script checks of AI output know Cyrillic (ru, uk, be, bg, mk): a correction, model translation, conversation
+  partner reply or AI example sentence without a Cyrillic letter (a translation or reply: with fewer than half its
+  letters Cyrillic) is refused as in the wrong script.
 
 ## Explicit words per gloss language and per dictionary (contract 250)
 
