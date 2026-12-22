@@ -33,6 +33,7 @@ const (
 // ocResult is what reading OpenCorpora found.
 type ocResult struct {
 	used                  bool
+	via                   string // the pymorphy3-dicts-ru archive read, when it was one
 	statement, legalCode  string
 	size                  int64
 	sha256                string
@@ -234,14 +235,7 @@ func readOpenCorpora(path string, res *ocResult, emit func(formRow)) error {
 			return
 		}
 		inForm = false
-		form := ocCase(formText, target)
-		lemma := ocCase(target.text, target)
-		if err := checkFormWord(form); err != nil {
-			res.skip("not one word of letters", formText)
-			return
-		}
-		tags := append([]string{lemmaPOS}, formTags...)
-		emit(formRow{form: form, lemma: lemma, pos: targetPOS, tags: tags})
+		ocEmit(res, formText, target, targetPOS, lemmaPOS, formTags, emit)
 	}
 	err = ocWalk(path, func(e xml.StartElement, _ func() (string, error)) error {
 		switch e.Name.Local {
@@ -276,6 +270,19 @@ func readOpenCorpora(path string, res *ocResult, emit func(formRow)) error {
 	})
 	flush()
 	return err
+}
+
+// ocEmit emits a form of a lemma filed under target: the form as written,
+// target's text as its lemma and the lemma's own part of speech before the
+// form's grammemes. A form that is not one word of letters is left out.
+func ocEmit(res *ocResult, formText string, target ocLemma, targetPOS, lemmaPOS string, formTags []string, emit func(formRow)) {
+	form := ocCase(formText, target)
+	if err := checkFormWord(form); err != nil {
+		res.skip("not one word of letters", formText)
+		return
+	}
+	tags := append([]string{lemmaPOS}, formTags...)
+	emit(formRow{form: form, lemma: ocCase(target.text, target), pos: targetPOS, tags: tags})
 }
 
 // ourPOS is the ru-words part of speech of a root lemma: NOUN a noun, INFN a
