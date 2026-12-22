@@ -142,6 +142,7 @@ export function levelProgress(xp: number): { level: number; xpInto: number; xpFo
 	return { level, xpInto: remaining, xpForNext: 100 * level };
 }
 
+/** The level reached with this much XP. */
 export function levelFromXp(xp: number): number {
 	return levelProgress(xp).level;
 }

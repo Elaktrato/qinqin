@@ -107,6 +107,10 @@ export async function levelEntriesRequest(
 	};
 }
 
+/**
+ * Loads the learner's notes for the session when notes show on answer; a failure shows none, and an older load's
+ * answer is dropped.
+ */
 export async function loadSessionNotes(
 	c: StudySessionController,
 	d: SessionDeps,

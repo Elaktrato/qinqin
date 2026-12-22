@@ -55,11 +55,13 @@ It installs the bundled packs from the image, of the languages chosen as above (
 
 Run it while the server is idle: each pack is one write transaction, JMdict holds the database write lock for about 20 s, and the server waits at most 5 s (`busy_timeout`) before a write, or any transaction not begun read-only, fails. Packages it builds and those the running server builds take turns through a lock file, so a seed next to a running server is safe; the second one waits.
 
-Options: `--data <dir>` (default `$QINQIN_DATA`, else `./data`) and `--packs <dir>[,<dir>...]` (pack roots, comma-separated or repeated; default `$QINQIN_PACKS`, which the image sets to its own packs). Under Docker the command sees only the image's packs, not a host folder such as `plugins/data-local`: mount it (for example `./plugins/data-local:/opt/qinqin/local:ro`) and run `qinqin seed --packs /opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes,/opt/qinqin/local`. More on packs: [Data packs on the server](Admin-data-packs).
+Options: `--data <dir>` (default `$QINQIN_DATA`, else `./data`) and `--packs <dir>[,<dir>...]` (pack roots, comma-separated or repeated; default `$QINQIN_PACKS`, which the image sets to its own packs). Under Docker the command sees only the image's packs, not a host folder such as `plugins/data-local`: mount it (for example `./plugins/data-local:/opt/qinqin/local:ro`) and run `qinqin seed --packs /opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes,/opt/qinqin/images,/opt/qinqin/kanjivg,/opt/qinqin/local`. More on packs: [Data packs on the server](Admin-data-packs).
 
 ### Stopping and restarting
 
 `docker stop` (and `docker compose down`, a Portainer stop or redeploy) sends `SIGTERM`, and the server shuts down in order: it stops accepting connections, gives requests in flight 10 s to finish (a longer download is cut; the app resumes it), then stops the mail queue, any package build and other background jobs (up to 10 s more), closes the database and logs `shutdown complete`. The compose file allows 30 s (`stop_grace_period`) before Docker kills the container; keep at least that if you write your own. A second signal (Ctrl-C twice when running the binary by hand) exits at once.
+
+The background jobs that repeat on a timer (the session, AI usage, journal photo and pack upload janitors, reminders and held pushes, announcement mails, the inactive account policy, the off-site backup schedule, the watch for changed lemma rule packs) share one loop (#596). If one pass of a job crashes, the log names the job with the details and it runs again at its next interval; the server keeps running.
 
 What is cut short is safe: a package build in progress is started again on the next start, a pack upload still being imported, or a personal-backup restore still running, is cancelled and rolled back (one transaction; nothing of the pack is installed, so upload it again), and mails still queued are not sent (the log says how many; a reset or verification mail can be requested again). An AI review running after its browser left is lost and can be repeated.
 
@@ -130,16 +132,20 @@ Everything lives in `/data` (the volume):
 |---|---|
 | `qinqin.db` (with `-wal` and `-shm`) | The SQLite database: users, entries, dictionaries, flashcards, journal, study events (reviews, grammar lesson runs, …), settings rows |
 | `packs/` | Packs an administrator installed through the web app (`packs/<type>/<id>/<version>/`); staged uploads wait in `packs/.stage-<token>/` |
+| `packs/speech/` | The natural voice's speech packs, fetched by the server; not backed up |
 | `audio/` | Audio clips imported by `seed` or audio packs |
 | `fonts/` | The WOFF2 slices of installed font packs |
 | `packages/` | Data packages clients download (`<id>/r<revision>.qqpkg`), built by the server; not backed up, rebuilt at start when missing |
 | `books/<user id>/` | Uploaded and imported library books |
+| `avatars/` | Profile pictures; in server backups with the database |
+| `ai-speech/`, `speech-cache/` | Clips made by an AI voice and by the natural voice; caches made again on demand, not backed up |
+| `updates/` | The host update agent's shared directory, with `QINQIN_UPDATE_PROVIDER=agent` and the default `QINQIN_UPDATE_AGENT_DIR` ([Updates](Admin-updates#the-host-agent)) |
 | `journal/<user id>/` | Photos of open journal drafts, deleted when the draft ends |
 | `backups/` | Safety exports taken before a personal restore (`backups/pre-restore/<user id>/`) and, if you choose, CLI backups |
 | `tmp/` | Staged restore uploads and database snapshots; emptied at start |
 | `cache/sources/` | Cache of the Aozora Bunko and Gutenberg imports; safe to delete |
 
-The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqin/audio`, `/opt/qinqin/strokes`, `/opt/qinqin/kanjivg`). At start the server also removes the book and photo folders of users that no longer exist.
+The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqin/audio`, `/opt/qinqin/strokes`, `/opt/qinqin/images`, `/opt/qinqin/kanjivg`). At start the server also removes the book and photo folders of users that no longer exist.
 
 `packages/` grows with the installed packs: one file per package, roughly the size of the pack's data compressed (CC-CEDICT's `lexicon.zh` is about 15 MB, the stroke data about 13 MB, an audio pack its clips), and a replaced revision is kept 7 days so clients can finish a download. See [Data packs on the server](Admin-data-packs).
 

@@ -63,6 +63,7 @@ export interface MaintenanceDeps {
 	onEnd?: () => void;
 }
 
+/** Maintenance mode as the tab knows it (#340), from refused writes and the server's status. */
 export class MaintenanceState implements MaintenanceStatus {
 	readonly #deps: MaintenanceDeps;
 	active = $state(false);

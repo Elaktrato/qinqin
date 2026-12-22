@@ -30,6 +30,7 @@ export interface VisualAidsView {
 	readonly pitch: PitchCache | null;
 }
 
+/** The visual aids a component sees; all off outside a session. Call it during component init. */
 export function useVisualAids(): VisualAidsView {
 	const app = existingApp();
 	return {

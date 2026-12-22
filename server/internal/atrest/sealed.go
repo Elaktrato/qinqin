@@ -164,6 +164,7 @@ var ErrSameSecret = errors.New("QINQIN_SECRET_PREVIOUS is the same secret as QIN
 // nor the new secret. Nothing was changed.
 type UnreadableError struct{ Counts []Count }
 
+// Error counts the unreadable values per table and column.
 func (e *UnreadableError) Error() string {
 	var parts []string
 	for _, c := range e.Counts {

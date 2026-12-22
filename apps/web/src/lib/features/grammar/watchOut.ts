@@ -45,6 +45,7 @@ export function parseWatchOut(raw: unknown): WatchOut {
 	return { point: str(o.point), items, more };
 }
 
+/** The route of a grammar point's watch-out line in a workspace. */
 export function watchOutPath(workspaceId: number, pack: string, lesson: string): string {
 	return `/api/journal/watch-out/${encodeURIComponent(pack)}/${encodeURIComponent(lesson)}?workspace=${workspaceId}`;
 }

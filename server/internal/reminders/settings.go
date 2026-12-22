@@ -13,6 +13,7 @@ import (
 // Kind is one thing a reminder can be about.
 type Kind string
 
+// Reminders about due cards, the daily goal, and keeping the streak.
 const (
 	KindDue    Kind = "due"
 	KindGoal   Kind = "goal"

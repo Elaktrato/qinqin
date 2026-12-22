@@ -10,9 +10,9 @@ import (
 type Kind string
 
 const (
-	KindAnthropic Kind = "anthropic"
-	KindOpenAI    Kind = "openai" // Chat Completions shape: OpenAI and compatible APIs
-	KindGemini    Kind = "gemini" // native generateContent
+	KindAnthropic Kind = "anthropic" // native Messages API (Claude)
+	KindOpenAI    Kind = "openai"    // Chat Completions shape: OpenAI and compatible APIs
+	KindGemini    Kind = "gemini"    // native generateContent
 )
 
 // Structured is how a provider is asked for JSON.
@@ -28,6 +28,9 @@ func (s Structured) valid() bool {
 	return s == StructuredSchema || s == StructuredObject || s == StructuredPrompt
 }
 
+// Provider lookup errors: ErrUnknownProvider for an id that is neither a
+// built-in nor a custom endpoint, ErrProviderDisabled for one the operator
+// turned off.
 var (
 	ErrUnknownProvider  = errors.New("ai: unknown provider")
 	ErrProviderDisabled = errors.New("ai: provider turned off by the server")

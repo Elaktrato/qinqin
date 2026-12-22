@@ -41,6 +41,7 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
+/** Whether a value names a goal metric: a flashcards metric or a well-formed `activity:` type. */
 export function isGoalMetric(value: unknown): value is GoalMetric {
 	if (value === 'flashcards:new' || value === 'flashcards:studyTime') return true;
 	if (typeof value !== 'string' || !value.startsWith(ACTIVITY_PREFIX)) return false;
@@ -90,6 +91,9 @@ function sortEntries(entries: readonly GoalEntry[]): GoalEntry[] {
 // never sees them, and written back verbatim after the understood ones.
 const foreignEntries = new WeakMap<GoalsRow, readonly unknown[]>();
 
+/**
+ * Reads the `goals:workspace` row; 'newer' for a version this app cannot read, null when it is missing or malformed.
+ */
 export function parseGoalsRow(raw: unknown): ParsedGoals {
 	if (!isRecord(raw)) return null;
 	const { version } = raw;

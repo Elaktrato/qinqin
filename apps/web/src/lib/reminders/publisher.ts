@@ -31,6 +31,10 @@ export interface FactsPublisher {
 	stop(): void;
 }
 
+/**
+ * Publishes the reminder facts, debounced and at most once a minute, only when reminders are on; then runs `after`.
+ * Never throws.
+ */
 export function createFactsPublisher(deps: FactsPublisherDeps): FactsPublisher {
 	const debounce = deps.debounceMs ?? DEBOUNCE_MS;
 	const gap = deps.minGapMs ?? MIN_GAP_MS;

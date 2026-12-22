@@ -54,6 +54,7 @@ const (
 	Unchanged
 )
 
+// String returns the outcome's lower-case name, for logs and tests.
 func (o Outcome) String() string {
 	return [...]string{"skipped", "applied", "unchanged"}[o]
 }

@@ -56,8 +56,8 @@ A lesson opens full screen, without the bottom bar: a thin progress line at the 
 button at the bottom. The ✕ (or the back button on Android) leaves the lesson; a lesson you leave starts again next
 time.
 
-- **New words:** each word with its reading (unless you hide that romanisation, Settings → Workspaces), its meaning and
-  the device voice, then a short check: what each word means, and which word means what. A wrong answer is asked once
+- **New words:** each word with its reading (unless you hide that romanisation, Settings → Reading aids), its meaning and
+  the device voice (a single character also shows its [origin and historical forms](Searching-and-entries#entries) where the server has them), then a short check: what each word means, and which word means what. A wrong answer is asked once
   more at the end.
 - **Script:** the unit's hanzi or kanji, and a link to the [Scripts trainer](Scripts-trainer) for kana.
 - **Grammar:** a [grammar lesson](Grammar-lessons) and its fill-the-gap exercises; it counts as a grammar run too.
@@ -71,7 +71,7 @@ time.
   language (with their reading and a button to hear them), then quick checks; some end with a set-up choice
   (simplified or traditional; pinyin, bopomofo or both; in Japanese, romaji or kana only), saved at once and changeable in Settings → Reading aids. With
   bopomofo or pinyin only, the start section shows only that notation's unit. A check that plays a sound is left out
-  without a voice, and the lesson's last page says how many were left out, with a link to Settings → Sound.
+  without a voice, and the lesson's last page says how many were left out, with a link to Settings → Sound and speaking.
 - **Taiwan's Mandarin:** with traditional characters or bopomofo alone, the course teaches Taiwan's readings (星期 is
   xīngqí, ㄒㄧㄥ ㄑㄧˊ) where they differ from the mainland's, and its voice is a Taiwan one (zh-TW) when your device
   has it. The server's natural voice keeps its own accent but is given the Taiwan reading of a word or line that has one. Bopomofo is always shown in Taiwan's reading. A word in a lesson shows its pinyin and its bopomofo, each as
@@ -118,8 +118,8 @@ know well) are asked only when nothing else is left. A wrong answer shows the ri
 
 If you already know some of the language, **Already know some? Find your place** on the roadmap (shown until you
 have finished a unit of a level) takes the section exams one after another, starting at the first level. Each exam
-stops as soon as its result is clear. After a pass you take the next level's exam, or choose **Start here** to begin
-at the next level; the first exam you do not pass is where you start. Not passing the very first one starts you at
+stops as soon as its result is clear. After a pass you take the next level's exam (**Next: the … exam**), or choose **Start at … instead** to
+begin at the next level; the first exam you do not pass is where you start. Not passing the very first one starts you at
 the beginning of the course, nothing skipped. Everything you pass is skipped as above.
 
 ## Home and starting out
@@ -127,14 +127,18 @@ the beginning of the course, nothing skipped. Everything you pass is skipped as 
 - **Continue course** on the home page (first in the default home layout) shows where you are in your course and the
   next lesson one tap away (**Start** at the beginning, **Continue** afterwards, the unit test when its lessons are
   done), with how many units are done and words met. A workspace whose language has no course shows nothing there.
-- A new workspace whose language has a course asks **How would you like to start?** on the home page:
-  - **I'm new to <language>:** **Start the course** at its first lesson, and **Also add the Starter words** (the
-    picture words of [Starter mode](Settings-tour), which the course does not include) with Starter mode on.
-  - **I know some already:** **Find your place** (below), or **Tell us which levels you know** (the level
-    declaration in Settings → Study → What you already know).
+- A new workspace whose language has a course asks **How would you like to start?** on the home page, with one
+  choice and one **Start**:
+  - **Follow the course**: its first lesson.
+  - **Start with the most useful words**: the Starter words (the picture words of [Starter mode](Settings-tour),
+    which the course does not include) added to your decks, with Starter mode on (offered where the language has
+    them).
+  - **Find my level first**: [Find your place](#find-your-place).
+  - **I know some already**: mark a level as known, in Settings → Study → What you already know.
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
-  card, a known word or a finished lesson, or when you choose **Not now** (on this device).
+  card, a known word or a finished lesson, or when you choose **Not now** (on this device; in the home page's edit
+  mode its × does the same, and the list of hidden widgets brings it back).
 - **Course work counts**: a finished lesson (except a grammar lesson, which counts as a grammar lesson), a unit test
   and a section exam are each a point on the [heatmap](Stats-and-heatmap) (once a day each), 20 XP, and a day for your
   streak; "Course lessons" is a [daily goal](Daily-goals) and a row of the [weekly summary](Weekly-summary).

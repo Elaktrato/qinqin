@@ -22,9 +22,11 @@ export interface TwoFactorChoices {
 	emailWhy: string;
 }
 
+/** The note that authenticator apps are not set up on the server. */
 export function totpUnavailableText(): string {
 	return t('account.mfa.totpUnavailable');
 }
+/** The note that emailed codes need email on the server. */
 export function emailUnavailableText(): string {
 	return t('account.mfa.emailUnavailable');
 }

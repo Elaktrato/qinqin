@@ -81,6 +81,10 @@ function focusQuietly(el: HTMLElement): void {
 	el.focus({ preventScroll: true });
 }
 
+/**
+ * Svelte action: opens a <dialog> modally, with a script fallback (inert page, Tab wrapping) where showModal is
+ * missing; focus returns on destroy.
+ */
 export function modal(node: HTMLDialogElement, options: ModalOptions = {}): { destroy(): void } {
 	const { initialFocus, returnFocus } = options;
 	const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;

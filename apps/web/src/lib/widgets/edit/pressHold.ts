@@ -4,6 +4,7 @@
 import type { Timers } from '#lib/context/deps.ts';
 import { LONG_PRESS_MS, LONG_PRESS_SLOP } from '#lib/ui/longPress.ts';
 
+/** The long press that starts a drag in Home's edit mode; moving first drops it. */
 export class PressHold {
 	#timers: Pick<Timers, 'set' | 'clear'>;
 	#press: { pointer: number; x: number; y: number; handle: unknown } | null = null;

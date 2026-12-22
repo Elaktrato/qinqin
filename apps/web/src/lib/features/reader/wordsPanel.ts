@@ -22,6 +22,7 @@ export function wordCountsSupported(lang: string): boolean {
 	return profileOf(lang).wordCounts;
 }
 
+/** The Words panel's coverage line for the chapter or the book; a "none yet" line while there is no figure. */
 export function coverageText(c: Coverage, scope: 'chapter' | 'book'): string {
 	if (c.percent === null) return scope === 'chapter' ? t('reader.words.noneChapter') : t('reader.words.noneBook');
 	const percent = formatPercent(c.percent / 100);
@@ -30,6 +31,7 @@ export function coverageText(c: Coverage, scope: 'chapter' | 'book'): string {
 		: t('reader.words.coverageBook', { percent });
 }
 
+/** The line with the known, token, new and learning counts. */
 export function figuresText(c: Coverage): string {
 	return t('reader.words.figures', {
 		known: n(c.known),
@@ -39,19 +41,23 @@ export function figuresText(c: Coverage): string {
 	});
 }
 
+/** The note on words the dictionary did not match; null when there are none. */
 export function unmatchedText(count: number): string | null {
 	if (count === 0) return null;
 	return t('reader.words.unmatched', { count });
 }
 
+/** The progress line while the book's words are counted. */
 export function countingText(done: number, total: number): string {
 	return t('reader.words.counting', { done: n(done), total: n(total) });
 }
 
+/** The line saying how many chapters of the book are counted. */
 export function bookProgressText(done: number, total: number): string {
 	return t('reader.words.bookProgress', { done: n(done), total: n(total) });
 }
 
+/** The bulk-action button labels with their counts. */
 export function buttonLabels(selected: number, allNew: number): { addSelected: string; addAll: string; know: string } {
 	return {
 		addSelected: t('reader.words.addSelected', { count: n(selected) }),
@@ -60,6 +66,7 @@ export function buttonLabels(selected: number, allNew: number): { addSelected: s
 	};
 }
 
+/** What an add-to-deck run did: new cards, words already in other decks, or nothing new. */
 export function addResultText(r: AddWordsResult, deck: string): string {
 	const parts: string[] = [];
 	if (r.created > 0) {
@@ -74,15 +81,18 @@ export function addResultText(r: AddWordsResult, deck: string): string {
 	return parts.reduce((before, after) => t('reader.words.joinClauses', { before, after }));
 }
 
+/** What marking words known did. */
 export function markResultText(written: number): string {
 	return written === 0 ? t('reader.words.alreadyKnown') : t('reader.words.marked', { count: written });
 }
 
+/** The first `pages` pages of the list (at least one), and whether more follow. */
 export function pageOf<T>(list: readonly T[], pages: number): { shown: T[]; more: boolean } {
 	const end = Math.max(1, pages) * PAGE_SIZE;
 	return { shown: list.slice(0, end), more: list.length > end };
 }
 
+/** The decks to add words to: the general deck first, then the workspace's decks, oldest first. */
 export function deckOptions(decks: readonly Deck[]): { id: string; name: string }[] {
 	const own = [...decks].sort(
 		(a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt) || a.id.localeCompare(b.id)

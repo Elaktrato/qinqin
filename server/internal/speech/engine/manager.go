@@ -55,7 +55,10 @@ var (
 // log). It is ErrFailed for errors.Is.
 type EngineError struct{ Code string }
 
+// Error names the sidecar's error code.
 func (e *EngineError) Error() string { return "speech engine: " + e.Code }
+
+// Unwrap makes errors.Is(err, ErrFailed) hold.
 func (e *EngineError) Unwrap() error { return ErrFailed }
 
 // errorCode is an error code as the contract writes them; anything else

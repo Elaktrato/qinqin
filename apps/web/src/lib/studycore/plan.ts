@@ -24,6 +24,7 @@ export interface StudySnapshot {
 	unreadable: Set<string>;
 }
 
+/** An empty write snapshot: nothing known to be stored. */
 export function newSnapshot(): StudySnapshot {
 	return { knownAt: new Map(), stored: new Map(), unreadable: new Set() };
 }

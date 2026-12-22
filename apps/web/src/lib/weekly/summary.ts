@@ -156,6 +156,10 @@ function localPass(passes: WeekPasses, reviews: readonly ReviewEvent[], day: Stu
 	return pass;
 }
 
+/**
+ * The summary of one week of a workspace; throws a RangeError when `monday` is not a Monday or lies after the
+ * current week.
+ */
 export function weekSummary(passes: WeekPasses, input: WeekInputs): WeekSummary {
 	const { monday, day, workspaceId, reviews, vacation, activity } = input;
 	const today = day.today(input.now);

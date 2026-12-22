@@ -20,6 +20,7 @@ export interface SmtpDraft {
 }
 
 export const PORT_DEFAULTS: Record<TlsMode, number> = { starttls: 587, tls: 465, none: 25 };
+/** The warning that mail is sent without encryption. */
 export function plainWarning(): string {
 	return t('admin.email.plainWarning');
 }
@@ -29,6 +30,7 @@ export function portForMode(current: number, from: TlsMode, to: TlsMode): number
 	return current === PORT_DEFAULTS[from] ? PORT_DEFAULTS[to] : current;
 }
 
+/** The mail server form for the stored settings; the stored password is kept unless replaced. */
 export function draftFrom(s: SmtpSettings): SmtpDraft {
 	return {
 		host: s.host,

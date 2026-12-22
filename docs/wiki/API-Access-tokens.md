@@ -97,6 +97,7 @@ $ curl -sS -H "Authorization: Bearer $QQ_TOKEN" "$QQ/api/auth/me"
 | `token_read_only` | 403 | A read-only token on a route that writes |
 | `token_workspace` | 403 | A workspace-limited token outside its workspace |
 | `password_change_required` | 403 | An administrator set a temporary password for you (your tokens were revoked then anyway) |
+| `terms_acceptance_required` | 403 | The server requires its terms of use and you have not accepted the current version yet (#339): accept them in the app, and the token works again |
 | `rate_limited` | 429 | Too many token requests; wait `Retry-After` seconds |
 
 The whole catalogue is [API errors](API-Errors).

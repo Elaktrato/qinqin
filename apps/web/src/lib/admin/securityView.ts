@@ -34,6 +34,7 @@ export interface SwitchState {
 	reason: string;
 }
 
+/** The note that a setting needs a mail server first. */
 export function needsEmail(): string {
 	return t('admin.security.needsEmail');
 }

@@ -10,6 +10,7 @@ import (
 // Frequency of scheduled backups.
 type Frequency string
 
+// Backups run every day, or once a week on the schedule's weekday.
 const (
 	Daily  Frequency = "daily"
 	Weekly Frequency = "weekly"

@@ -27,6 +27,10 @@ export interface FrameHostDeps {
 const sameRects = (a: readonly Rect[], b: readonly Rect[]): boolean =>
 	a.length === b.length && a.every((r, i) => r.x === b[i].x && r.y === b[i].y && r.w === b[i].w && r.h === b[i].h);
 
+/**
+ * The add-on frame's popup host (#58): runs the reader's hover rules and popup stack over the page's hovered
+ * sentence.
+ */
 export class FrameHost implements PopupHost {
 	readonly stack = new PopupStack();
 	info = $state<StackInfo | null>(null);

@@ -31,6 +31,7 @@ export function entryStatus(
 	return summary.mistakes > 0 ? { kind: 'corrections', count: summary.mistakes } : { kind: 'allCorrect' };
 }
 
+/** The list badge's text for an entry's status. */
 export function entryStatusLabel(status: EntryStatus): string {
 	switch (status.kind) {
 		case 'draft':

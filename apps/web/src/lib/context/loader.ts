@@ -2,6 +2,7 @@
 // concurrent callers of one key share one request; an error is not kept, so the next call asks again. An answer
 // that arrives after clear (the session ended, or the cache was reset) is handed to its callers but not kept.
 
+/** A per-session cache of answers by key: concurrent callers share one request, errors are not kept. */
 export class Loader<K, V> {
 	private readonly loaded = new Map<K, V>();
 	private readonly inFlight = new Map<K, Promise<V>>();

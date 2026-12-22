@@ -77,6 +77,7 @@ export function readKeepRecordings(storage: Storage | null, user: number | null)
 	}
 }
 
+/** Stores the person's "Keep my recordings" choice on this device; a storage failure leaves it off. */
 export function writeKeepRecordings(storage: Storage | null, user: number, on: boolean): void {
 	if (storage === null) return;
 	try {

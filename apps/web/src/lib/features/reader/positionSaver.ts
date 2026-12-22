@@ -5,6 +5,10 @@
 
 export type SavePosition = (bookId: number, position: string) => Promise<void>;
 
+/**
+ * Saves the reading position after a pause in scrolling, only the last one and only when it changed; failures are
+ * ignored.
+ */
 export class PositionSaver {
 	#save: SavePosition;
 	#delay: number;

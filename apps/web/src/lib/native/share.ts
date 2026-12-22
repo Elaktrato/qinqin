@@ -8,6 +8,7 @@ export interface SharePlugin {
 	addListener(event: 'incoming', listener: () => void): Promise<{ remove(): Promise<void> }>;
 }
 
+/** The shell's share plugin; null in a browser. */
 export const sharePlugin = (): SharePlugin | null => plugin<SharePlugin>('QinqinShare');
 
 /** shared: handed to a share sheet; copied: put on the clipboard; cancelled: the person closed the sheet; failed: could not. */

@@ -1,30 +1,31 @@
 # Dictionary corrections
 
 Found a wrong reading, a missing meaning or a wrong measure word? Suggest a correction for everyone on this qinqin
-server or for one of your groups (#333). A reviewer decides; approved corrections show for everyone in that scope and
+server or for one of your [groups](Groups) (#333). A reviewer decides; approved corrections show for everyone in that scope and
 survive dictionary updates.
 
 ## Suggesting one
 
-On an entry's page, press **Suggest a correction** (under the dictionary's senses). Choose what to correct:
+On an entry's page, press **Suggest a correction** (under the dictionary's senses). Choose **What to correct**:
 
 - **Reading**: the entry's readings, starting from the ones the page shows.
-- **Meaning**: one sense of one dictionary, or **Add a meaning** to it.
+- **Meaning**: one sense of one dictionary, or **Add a meaning to <dictionary>**.
 - **Part of speech** and **Measure word**: the same, for one sense. A measure word is written the way CC-CEDICT
   writes it, as a line `CL:个[ge4]`.
 - **Example**: a sentence with its translation, added to the entry.
 
 Choose **For**: **Everyone on this server** (the server administrators review it) or one of your groups (its group
 admins review it; the correction then shows for that group's members only). A group can also correct its own
-dictionaries; your personal dictionaries are yours to edit directly. Say **why** it is wrong and, if you can, add a
-source link. The form says the licence before you send: a correction of a share-alike dictionary (such as
+dictionaries; your personal dictionaries are yours to edit directly. Say why it is wrong (**Why is it wrong?**) and, if you can, add a
+**Source link**, then **Send suggestion**. The form says the licence before you send: a correction of a share-alike dictionary (such as
 CC-CEDICT, CC BY-SA) keeps that licence, any other is shared under CC BY 4.0.
 
 If you changed a reading for yourself (Edit this entry), the edit form offers **Suggest my edit to everyone**, which
 opens the form with your reading filled in.
 
 You can have up to 50 suggestions waiting and send 30 a day. **Your correction suggestions** (`/corrections`, linked
-from the entry page) lists them with their status (waiting, approved, rejected, reverted) and the reviewer's note;
+from the entry page) lists them under **All**, **Waiting** and **Decided** with their status (**Waiting for review**, **Approved**,
+**Rejected**, **Taken back**) and the reviewer's note;
 **Withdraw** takes back a waiting one. The reviewer is never named, and other learners never see who suggested a
 correction.
 
@@ -38,7 +39,8 @@ of an entry still come last and win.
 
 ## Reviewing (administrators and group admins)
 
-Server administrators: **Server admin → Moderation → Corrections**. Group admins: the group's page, **Corrections**.
+Server administrators: **Server admin → Moderation → Corrections**. Group admins: the group's page, **Manage**, where
+**Dictionary corrections** shows under **Needs you** with a count while suggestions wait (`/groups/<id>/admin/corrections`).
 
 - **Waiting**: each suggestion with the value before and after, the reason, the source, the author and the licence.
   **Approve**, **Edit and approve** (change the value first) or **Reject**, each with an optional note to the author.

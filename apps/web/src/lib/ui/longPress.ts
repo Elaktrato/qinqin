@@ -22,6 +22,10 @@ function inField(target: EventTarget | null): boolean {
 	return target instanceof Element && target.closest(FIELD) !== null;
 }
 
+/**
+ * Svelte action: opens an element's menu on a held press (touch or mouse), its contextmenu event, or the
+ * context-menu key or Shift+F10.
+ */
 export function longPress(node: HTMLElement, initial: LongPressOptions) {
 	let options = initial;
 	let timer: ReturnType<typeof setTimeout> | undefined;

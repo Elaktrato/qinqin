@@ -15,6 +15,8 @@ import (
 // KeyState tells whether a stored key can be used with the current secret.
 type KeyState string
 
+// KeyOK opens with the current secret; KeyUndecryptable was sealed with
+// another QINQIN_SECRET and must be entered again.
 const (
 	KeyOK            KeyState = "ok"
 	KeyUndecryptable KeyState = "undecryptable"
@@ -37,12 +39,23 @@ type Credentials struct{ APIKey, Model, BaseURL, Provider string }
 
 const redactedCredentials = "ai.Credentials{redacted}"
 
-func (Credentials) String() string               { return redactedCredentials }
-func (Credentials) GoString() string             { return redactedCredentials }
-func (Credentials) MarshalText() ([]byte, error) { return []byte(redactedCredentials), nil }
-func (Credentials) MarshalJSON() ([]byte, error) { return []byte(`"` + redactedCredentials + `"`), nil }
-func (Credentials) Format(f fmt.State, _ rune)   { _, _ = f.Write([]byte(redactedCredentials)) }
+// String returns a fixed redacted text, never the key.
+func (Credentials) String() string { return redactedCredentials }
 
+// GoString keeps %#v redacted too.
+func (Credentials) GoString() string { return redactedCredentials }
+
+// MarshalText encodes the redacted text, never the key.
+func (Credentials) MarshalText() ([]byte, error) { return []byte(redactedCredentials), nil }
+
+// MarshalJSON encodes the redacted text as a JSON string.
+func (Credentials) MarshalJSON() ([]byte, error) { return []byte(`"` + redactedCredentials + `"`), nil }
+
+// Format writes the redacted text for every verb and flag.
+func (Credentials) Format(f fmt.State, _ rune) { _, _ = f.Write([]byte(redactedCredentials)) }
+
+// Key store errors: ErrNoKey when the user stored none for the provider,
+// ErrKeyUndecryptable when it was sealed with another QINQIN_SECRET.
 var (
 	ErrNoKey            = errors.New("ai: no key stored")
 	ErrKeyUndecryptable = errors.New("ai: key stored with another QINQIN_SECRET")

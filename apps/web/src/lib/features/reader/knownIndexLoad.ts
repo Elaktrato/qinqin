@@ -9,6 +9,7 @@ import { activeWeights } from '#lib/studycore/readModel.ts';
 import type { Deck } from '#lib/studycore/types.ts';
 import { scheduleIndex } from '../flashcards/decks/deckStats';
 
+/** Reads the workspace's study history and builds the reader's known index from it, with the decks. */
 export async function loadKnownIndex(session: Session, wsId: number): Promise<{ index: KnownIndex; decks: Deck[] }> {
 	const data = await loadStudyHistory(session.study, wsId);
 	const schedules = scheduleIndex(

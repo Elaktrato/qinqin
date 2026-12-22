@@ -109,6 +109,7 @@ export function wordSuspended(row: Pick<DeckRow, 'vocab' | 'siblings'>): boolean
 /** rowDue: what a word row says at its end (#360, DeckMine): suspended, not started yet, due now, or when. */
 export type RowDue = { kind: 'suspended' } | { kind: 'notStarted' } | { kind: 'now' } | { kind: 'later'; at: string };
 
+/** When a deck row is due: suspended, not started, now, or later at its next due time. */
 export function rowDue(row: DeckRow, now: Date): RowDue {
 	if (wordSuspended(row)) return { kind: 'suspended' };
 	if (row.nextDue === null) return { kind: 'notStarted' };
@@ -162,6 +163,7 @@ export function filterRows(rows: readonly DeckRow[], q: RowQuery, now: Date): De
 /** Rows rendered per "page"; the rest waits behind "Show 100 more". */
 export const PAGE_SIZE = 100;
 
+/** How many of `total` rows the first `pages` pages show (at least one page). */
 export function visibleCount(total: number, pages: number): number {
 	return Math.min(total, PAGE_SIZE * Math.max(1, pages));
 }

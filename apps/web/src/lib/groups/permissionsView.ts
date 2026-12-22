@@ -18,6 +18,7 @@ export interface DefaultRow {
 	allowed: boolean;
 }
 
+/** The rows of the server's permission defaults. */
 export function defaultRows(a: AdminPermissions): DefaultRow[] {
 	return ordered(a.keys).map((key) => ({
 		key,
@@ -38,6 +39,7 @@ export interface AdminGroupRow {
 	summary: string;
 }
 
+/** The rows of a group's permissions as the server administrator sets them (inherit, allow, deny). */
 export function adminGroupRows(g: GroupPermissions): AdminGroupRow[] {
 	return ordered(g.keys).flatMap((key) => {
 		const p = g.permissions[key];
@@ -79,6 +81,7 @@ export interface NarrowRow {
 	note: string | null;
 }
 
+/** The rows of a group admin's narrowing of the group's permissions. */
 export function narrowRows(g: GroupPermissions): NarrowRow[] {
 	return ordered(g.keys).flatMap((key) => {
 		const p = g.permissions[key];

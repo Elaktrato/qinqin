@@ -16,6 +16,7 @@ export function reducedMotion(): boolean {
 	return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** The book reader's display settings and writing direction (#150, #418). */
 export class ReaderDisplay {
 	readonly #r: BookReader;
 	settings = $state(DEFAULT_DISPLAY);

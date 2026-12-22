@@ -85,6 +85,7 @@ export interface ServerKeyInput {
 	model: string;
 }
 
+/** GET /api/admin/ai/server: the server-wide AI key settings. */
 export function getServerAI(): Promise<ServerAIAdmin> {
 	return api<ServerAIAdmin, 'GET /api/admin/ai/server'>('/api/admin/ai/server');
 }
@@ -96,10 +97,12 @@ export function putServerAI(input: ServerKeyInput, reauth: Reauth): Promise<Serv
 	return api<ServerAIAdmin, 'PUT /api/admin/ai/server'>('/api/admin/ai/server', { method: 'PUT', body });
 }
 
+/** DELETE /api/admin/ai/server: removes the server-wide AI key; the administrator re-authenticates. */
 export async function deleteServerAI(reauth: Reauth): Promise<void> {
 	await api<void, 'DELETE /api/admin/ai/server'>('/api/admin/ai/server', { method: 'DELETE', body: { ...reauth } });
 }
 
+/** GET /api/admin/ai/budgets: the AI spending budgets. */
 export function getAIBudgets(): Promise<AIBudgets> {
 	return api<AIBudgets, 'GET /api/admin/ai/budgets'>('/api/admin/ai/budgets');
 }

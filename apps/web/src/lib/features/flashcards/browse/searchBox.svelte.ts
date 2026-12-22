@@ -7,6 +7,10 @@ import { searchTextAfter } from './searchText';
 /** The pause between the last keystroke and the address following. */
 export const SEARCH_PAUSE_MS = 200;
 
+/**
+ * The card browser's search field: typing reaches the address after a pause, and address changes from elsewhere
+ * replace the text.
+ */
 export class SearchBox {
 	text = $state('');
 	/** The text this page last wrote to the address: anything else came from Back, Forward or a saved filter. */

@@ -32,7 +32,7 @@ In a Chinese or Japanese workspace, **By parts** next to the search field opens 
 - **Total strokes**: narrows the result to one total stroke count (total, not residual strokes).
 - **Type a radical or part**: a typed 氵 picks radical 85; any other character is added as a part.
 
-Results are grouped by total stroke count, at most 300 at first (**Show all** shows the rest), and each links to its entry. The address keeps the selection (`/search/parts?r=85&p=口`), so a reload or a shared link shows the same list. A character entry links **All characters with this radical**, and a radical's own entry **Browse by stroke count**. The lookup needs no network beyond loading the character list once; it does not work offline.
+Results are grouped by total stroke count, at most 300 at first (**Show all N** shows the rest), and each links to its entry. The address keeps the selection (`/search/parts?r=85&p=口`), so a reload or a shared link shows the same list. A character entry links **All characters with this radical**, and a radical's own entry **Browse by stroke count**. The lookup needs no network beyond loading the character list once; it does not work offline.
 
 ## Find a character by drawing it
 
@@ -77,7 +77,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   the others, each with a "vulgar", "derogatory" or "slur" tag before the meaning it was found by (#789).
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
   which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
-  The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show more
+  The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more
   senses**; once several dictionaries show, each one's first meaning starts with its name. Cards show every
   dictionary at once, in your order, each under its name (the back may scroll on a phone); only vulgar and
   derogatory meanings stay behind **Show n more meanings**. A dictionary you switched off or keep out of the reader
@@ -119,6 +119,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   it agrees with the subject (я сказа́л, я сказа́ла), and an imperfective verb's page says its future is бу́ду with the
   infinitive. For Portuguese (`pt-words`): every tense with its persons, the personal infinitive, both imperatives,
   the gerund and the participle; the *vós* rows are folded as archaic or regional until you press **Show vós**. With **Case colours** on ([visual aids](Settings-tour#reading-aids)) each case row has its own colour.
+- **Character origin** (on a character's page, where the server has the origins pack): how the character's shape came about, from Wiktionary's "Glyph origin" sections: its kind (pictogram, phono-semantic compound …), its parts with their roles (meaning, sound), linked to their own entries, and the explanation, with the Wiktionary credit. Under it the character's historical forms in **Oracle bone script**, **Bronze script**, **Seal script** and **Clerical script**, as far as Wikimedia Commons' Ancient Chinese characters project has drawn them, each with its period, author and licence, drawn in the theme's text colour (the `glyph-forms` pack, #312; Sources lists the credits). Nothing shows when there is no data or no connection.
 - **Related** lists the dictionaries' cross-references to other words, linked to search.
 - **Grammar** lists the grammar lessons that name the word among their key words, each a link to the lesson (while Grammar is switched on). Once you pass one, the word gets no new Build the sentence or Fill the gap card of its own ([Grammar lessons](Grammar-lessons#review)).
 - **Word map** (a [visual aid](Settings-tour#reading-aids), on by default, signed in): the word in the middle and a branch for each kind of word around it: **Words with the same character** (for each character of the word, the words that contain it, words of your installed level lists first, each with its reading and meaning), **Related** (the dictionaries' cross-references), **Opposites** (JMdict's antonyms and CC-CEDICT's "opposite:" notes) and **Looks like** (the look-alike characters of the [look-alike drill](Practice-and-drills)). Each branch has its own line (solid, dashed, dotted, double) beside its name; every word is a link. **Show as text** lists the map line by line. Readings follow your romanisation settings. JMdict's opposites appear after the dictionary is imported again (`qinqin seed`). There are no synonyms: no openly licensed synonym list is bundled.
@@ -166,7 +167,7 @@ Press **+** (Add to deck, its name on hover) next to an entry's title. The card 
 
 ## Lookup history
 
-**Search → Lookup history** (`/lookups`, also linked from **Settings → Account → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
+**Search → Lookup history** (`/lookups`, also linked as **Words you looked up** on the Decks page and from **Settings → Account → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
 
 What counts as a lookup:
 

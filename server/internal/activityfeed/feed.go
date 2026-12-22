@@ -45,6 +45,8 @@ const (
 	MaxItemID = 300
 )
 
+// Feed errors: ErrNotFound for an item or group the user may not see,
+// ErrInput for a request the contract refuses.
 var (
 	ErrNotFound = errors.New("activityfeed: not found")
 	ErrInput    = errors.New("activityfeed: invalid input")

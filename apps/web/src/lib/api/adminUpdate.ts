@@ -28,10 +28,12 @@ export interface UpdateStatus {
 	};
 }
 
+/** GET /api/admin/update: the update check's state and settings. */
 export function getUpdateStatus(): Promise<UpdateStatus> {
 	return api<UpdateStatus, 'GET /api/admin/update'>('/api/admin/update');
 }
 
+/** PATCH /api/admin/update/settings: changes the given update settings. */
 export function patchUpdateSettings(patch: Partial<UpdateStatus['settings']>): Promise<UpdateStatus> {
 	return api<UpdateStatus, 'PATCH /api/admin/update/settings'>('/api/admin/update/settings', {
 		method: 'PATCH',
@@ -39,6 +41,7 @@ export function patchUpdateSettings(patch: Partial<UpdateStatus['settings']>): P
 	});
 }
 
+/** POST /api/admin/update/check: checks for a new release now. */
 export function checkUpdateNow(): Promise<UpdateStatus> {
 	return api<UpdateStatus, 'POST /api/admin/update/check'>('/api/admin/update/check', { method: 'POST' });
 }
@@ -120,10 +123,15 @@ export interface ApplyRequest {
 	skipBackup?: boolean;
 }
 
+/** GET /api/admin/update/apply: the state of the last update attempt. */
 export function getApplyStatus(): Promise<ApplyStatus> {
 	return api<ApplyStatus, 'GET /api/admin/update/apply'>('/api/admin/update/apply');
 }
 
+/**
+ * POST /api/admin/update/apply: starts an update; `waitSeconds` is how long to wait before polling the restarted
+ * server.
+ */
 export function applyUpdate(body: ApplyRequest): Promise<{ attempt: UpdateAttempt; waitSeconds: number }> {
 	return api<{ attempt: UpdateAttempt; waitSeconds: number }, 'POST /api/admin/update/apply'>(
 		'/api/admin/update/apply',
@@ -131,6 +139,7 @@ export function applyUpdate(body: ApplyRequest): Promise<{ attempt: UpdateAttemp
 	);
 }
 
+/** POST /api/admin/update/provider/test: checks that the update provider answers. */
 export function testUpdateProvider(): Promise<{ ok: boolean; reason?: ProviderFailure }> {
 	return api<{ ok: boolean; reason?: ProviderFailure }, 'POST /api/admin/update/provider/test'>(
 		'/api/admin/update/provider/test',
@@ -138,6 +147,7 @@ export function testUpdateProvider(): Promise<{ ok: boolean; reason?: ProviderFa
 	);
 }
 
+/** POST /api/admin/update/seed: starts the data seed run. */
 export function runSeed(): Promise<{ seed: ApplyStatus['seed'] }> {
 	return api<{ seed: ApplyStatus['seed'] }, 'POST /api/admin/update/seed'>('/api/admin/update/seed', {
 		method: 'POST'

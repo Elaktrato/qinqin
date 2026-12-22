@@ -2,8 +2,12 @@
 
 The **study plan** (`/plan`) turns an exam target into a daily pace. Pick a **level** of a level list installed for the
 workspace's language (HSK, the estimated JLPT words, a CEFR estimate, any level pack) and a **date**, for example
-"HSK 4 by 30 June", and qinqin works out how much to do from your own progress. Open it from the **Study plan** widget
-on Stats (or on Home, once a target is set) or from Settings → Study → Daily goal.
+"HSK 4 by 30 June", and qinqin works out how much to do from your own progress. Open it from Progress → Goals
+(**Set an exam target** or **Open your plan**), from the target's row on Progress → Forecast, or from the **Study plan**
+widget on Home once a target is set.
+
+Under **Set a target** choose the **Level list**, the **Level** and the **Date** (today or later) and press **Save target**;
+**Change the target** and **Remove target** (your progress stays) come later on the same page.
 
 One target per workspace. It is stored with your study data (synced to your other devices, in your backups, removed
 with the workspace); the plan itself is worked out again every time from what you studied.
@@ -12,7 +16,7 @@ with the workspace); the plan itself is worked out again every time from what yo
 
 - **Words** (or characters, for a character list) of every level up to the target: "HSK 4" means HSK 1 to 4. A word
   counts as started from its first review on a word card, or when you marked it known (also the words a course
-  placement or **Tell us which levels you know** marked known). The plan paces new words: a word does not have to be
+  placement or Settings → Study → **What you already know** marked known). The plan paces new words: a word does not have to be
   mature to count.
 - **Course units** of the workspace's course up to the target level, and the **grammar points** of those units: a
   point counts once you finish its lesson with 80 % or more, or its unit is done. Without a course (or with Courses
@@ -44,7 +48,8 @@ first, and neither follows the plan afterwards. Nothing else changes.
 
 - **Home:** the **Study plan** widget (in the default layout, after the daily goal) shows the target, the status and
   the words a day, and nothing while no target is set.
-- **Stats:** the same widget, with **Set a target** while there is none.
-- **Stats → Week:** for the current week, "This week: 15 of 40 new words".
+- **Progress → Goals:** the target with its status and pace, or **Set an exam target** while there is none.
+- **Progress → Forecast:** a row with the target and whether you are on track.
+- **Your week** (`/stats/week`, from Progress → Overview → **Time this week**): for the current week, "This week: 15 of 40 new words".
 
 The rules are the contract `docs/contracts/studyplan/`.

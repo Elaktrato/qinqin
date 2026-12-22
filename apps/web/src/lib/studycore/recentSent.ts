@@ -69,6 +69,10 @@ export function rememberSent(
 	}
 }
 
+/**
+ * The study events this device sent for the user's workspace within RECENT_SENT_TTL_MS; none when storage is
+ * missing.
+ */
 export function recentSentReviews(
 	userId: number,
 	workspaceId: number,
@@ -82,6 +86,7 @@ export function recentSentReviews(
 		.map((i) => i.event);
 }
 
+/** Forgets the recently sent events; a storage failure is ignored. */
 export function clearRecentSent(store: Storage | null = defaultStorage()): void {
 	try {
 		store?.removeItem(RECENT_SENT_KEY);

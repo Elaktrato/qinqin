@@ -38,6 +38,10 @@ export function tooBig(row: Pick<Row, 'state' | 'bytes' | 'deviceBytes'> | undef
 	return row !== undefined && row.state === 'ready' && free !== null && (row.deviceBytes ?? row.bytes) > free;
 }
 
+/**
+ * What a "Keep on this device" switch shows for a dictionary (#455): state, size or progress line, waiting update
+ * and room warning.
+ */
 export function keepView(
 	kept: Kept | undefined,
 	row: Row | undefined,

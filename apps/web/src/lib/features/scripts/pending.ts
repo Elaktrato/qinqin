@@ -81,6 +81,7 @@ export function readDropped(store: Store | null, workspaceId: number): number {
 	}
 }
 
+/** Resets the workspace's count of dropped offline answers; a storage failure is ignored. */
 export function clearDropped(store: Store | null, workspaceId: number): void {
 	try {
 		store?.removeItem(droppedKey(workspaceId));

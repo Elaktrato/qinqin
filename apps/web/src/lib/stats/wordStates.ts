@@ -41,6 +41,7 @@ export interface WordStatesResult {
 	decks: DeckWordStates[];
 }
 
+/** Word state counts of zero. */
 export function emptyCounts(): WordStateCounts {
 	return { new: 0, learning: 0, young: 0, mature: 0, mastered: 0, total: 0 };
 }

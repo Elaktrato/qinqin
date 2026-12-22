@@ -42,6 +42,7 @@ function firstDay(period: VacationPeriod): string {
 	return period.start > period.createdDay ? period.start : period.createdDay;
 }
 
+/** Whether a vacation period is scheduled, active or past on `today` (YYYY-MM-DD). */
 export function periodStatus(period: VacationPeriod, today: string): 'scheduled' | 'active' | 'past' {
 	if (firstDay(period) > today) return 'scheduled';
 	if (period.end !== null && period.end < today) return 'past';
@@ -68,6 +69,7 @@ export function vacationStatus(
 	return { run, open };
 }
 
+/** The banner line of a running vacation; null when there is none. */
 export function vacationBanner(state: VacationState | null, today: string): string | null {
 	if (state === null) return null;
 	if (state.open) return t('settings.vacation.openEnded');
@@ -81,6 +83,7 @@ export function vacationLine(state: VacationState | null, today: string): string
 	return t('settings.vacation.onUntil', { date: dateLabel(state.run.end, today) });
 }
 
+/** The note that a vacation starting now starts tomorrow (already studied today); '' otherwise. */
 export function startNowNote(startsTomorrow: boolean): string {
 	return startsTomorrow ? t('settings.vacation.startsTomorrow') : '';
 }
@@ -95,6 +98,7 @@ const ERRORS: Record<string, MessageKey> = {
 	started: 'settings.vacation.error.started'
 };
 
+/** The text of a vacation plan error code; a general failure for an unknown one. */
 export function errorText(code: string): string {
 	return t(Object.hasOwn(ERRORS, code) ? ERRORS[code] : 'settings.vacation.error.failed');
 }

@@ -56,10 +56,12 @@ export interface QueuedCounts {
 
 export const NO_QUEUED: QueuedCounts = { reviews: 0, newCards: 0, changes: 0 };
 
+/** Whether an outbox item is a queued study row write. */
 export function isRowItem(item: OutboxItem): item is RowItem {
 	return 'row' in item;
 }
 
+/** Whether an outbox item is a queued study event. */
 export function isEventItem(item: OutboxItem): item is EventItem {
 	return 'event' in item;
 }

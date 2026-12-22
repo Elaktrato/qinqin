@@ -81,10 +81,12 @@ export function vacationRuns(periods: readonly VacationPeriod[], workspaceId: nu
 	return runs;
 }
 
+/** Whether a date (YYYY-MM-DD) falls inside one of the runs. */
 export function isVacationDay(runs: readonly Run[], day: string): boolean {
 	return runs.some((r) => r.start <= day && day <= r.end);
 }
 
+/** The run that holds today; null when none does. */
 export function currentVacation(runs: readonly Run[], today: string): Run | null {
 	return runs.find((r) => r.start <= today && today <= r.end) ?? null;
 }
@@ -101,6 +103,10 @@ function scopeKey(s: VacationScope): string {
 	return s === 'all' ? 'all' : [...new Set(s.workspaces)].sort((a, b) => a - b).join(',');
 }
 
+/**
+ * The writes that add a vacation period, merged with the touching ones of the same scope, or an error code. A period
+ * starting now starts tomorrow when the learner already studied today.
+ */
 export function planCreate(
 	existing: readonly VacationPeriod[],
 	draft: Draft,

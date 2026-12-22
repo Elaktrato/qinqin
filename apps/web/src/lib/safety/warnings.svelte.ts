@@ -8,6 +8,7 @@ export interface WarningsDeps {
 	alive(): boolean;
 }
 
+/** The person's moderation warnings (#329), each shown once as a banner until closed. */
 export class Warnings {
 	readonly #deps: WarningsDeps;
 	#list = $state<Warning[]>([]);

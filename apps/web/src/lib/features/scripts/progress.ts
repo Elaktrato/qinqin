@@ -52,6 +52,7 @@ export function deriveProgress(
 	return map;
 }
 
+/** Whether an item has reached the known box. */
 export function isKnown(state: ItemState | undefined): boolean {
 	return state !== undefined && state.box >= KNOWN_BOX;
 }
@@ -66,6 +67,7 @@ export interface Summary {
 	due: number;
 }
 
+/** Whether an item is due at `now` (epoch milliseconds); an unseen item never is. */
 export function isDue(state: ItemState | undefined, now: number): boolean {
 	return state !== undefined && state.dueAt <= now;
 }

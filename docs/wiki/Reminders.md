@@ -6,14 +6,15 @@ only counts ("12 cards are due"). Settings, **Notifications** (`/settings?tab=no
 
 ## What you choose
 
-- **Reminders on or off** (the master switch). Off means nothing is sent or scheduled, whatever else is set.
-- **Which reminders:** due cards, goal not met, streak at risk.
-- **When:** up to three times of day in your own time zone (the one qinqin uses for your study day, see
+- **Send me reminders** (the master switch). Off means nothing is sent or scheduled, whatever else is set.
+- **What to remind me about:** **Cards that are due**, **My daily goal** (not met yet) and **My streak** (at risk).
+- **When:** up to three times of day (**Add a time**) in your own time zone (the one qinqin uses for your study day, see
   [Settings tour](Settings-tour)). The due-card reminder uses the first time that is allowed; the goal and streak
   reminders use the last one, the evening.
-- **Quiet hours:** a window with no reminders, default 22:00 to 08:00; it may cross midnight, and you can turn it off.
-- **Where:** each channel has its own switch: **email**, **web push** and, in the Android app, **device notifications**.
-- **Send a test** for a channel, to see that it works.
+- **Quiet hours:** a window with no reminders (**From**, **Until**), default 22:00 to 08:00; it may cross midnight, and **Use quiet hours** turns it off.
+- **Where to send them:** each channel has its own switch: **Email**, **Web push** and, in the Android app, **Device notifications**.
+- **Send test** for a channel, to see that it works (one test a minute).
+- **People:** the same page chooses which [notifications](Notifications#push) from other people are also pushed.
 
 At most **one reminder per kind per day** per channel. Nothing is sent when nothing is due, when the goal is met, or on
 a [vacation](Flashcards-decks-limits-vacation) day. A reminder is dropped if its time passed more than two hours

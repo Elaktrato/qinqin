@@ -78,6 +78,7 @@ export function ulidTime(id: string): number | null {
 	return time > TIME_MAX ? null : time;
 }
 
+/** A new ULID for a study event at `now` (epoch milliseconds). */
 export function newUlid(now: number = Date.now()): string {
 	return encodeTime(now) + encodeRandom();
 }

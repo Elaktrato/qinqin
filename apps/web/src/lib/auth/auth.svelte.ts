@@ -74,6 +74,7 @@ export type AuthListener = (state: AuthState, reason: SessionEndReason | undefin
 
 const SIGNED_OUT: AuthState = { token: null, user: null };
 
+/** The tab's auth state (record 0009): the session key and its user. */
 export class Auth {
 	readonly #deps: AuthDeps;
 	readonly #listener: AuthListener;

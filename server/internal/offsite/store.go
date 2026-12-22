@@ -28,6 +28,8 @@ const (
 // SecretState is what a reader may learn about the stored credential.
 type SecretState string
 
+// The credential is set and opens, absent, or sealed with another
+// QINQIN_SECRET.
 const (
 	SecretSet           SecretState = "set"
 	SecretNone          SecretState = "none"
@@ -96,6 +98,7 @@ type Input struct {
 // FieldError is a validation failure; Code is the API's error code.
 type FieldError struct{ Code string }
 
+// Error is "offsite: " and the code.
 func (e *FieldError) Error() string { return "offsite: " + e.Code }
 
 func field(code string) error { return &FieldError{Code: code} }

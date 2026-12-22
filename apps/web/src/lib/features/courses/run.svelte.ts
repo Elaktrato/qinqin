@@ -5,6 +5,9 @@
 
 import type { Answer, Step } from './flow';
 
+/**
+ * One pass through a lesson's steps: the current step, the answers, and a wrong question asked once more at the end.
+ */
 export class FlowRun {
 	#steps = $state<Step[]>([]);
 	#retries = $state<boolean[]>([]);

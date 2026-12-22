@@ -71,6 +71,10 @@ export interface AddInput {
 	unreadable?: ReadonlySet<string>;
 }
 
+/**
+ * Plans copying words into a learner's deck: the study rows to write and what was left alone. Pure and idempotent
+ * (decks/add-to-deck.json).
+ */
 export function planAddToDeck(input: AddInput): AddPlan {
 	const { target, existingDeck, rawCards, now, exclude } = input;
 	const unreadable = input.unreadable ?? new Set<string>();

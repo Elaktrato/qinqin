@@ -44,11 +44,13 @@ var (
 // BuiltInError refuses a change to a code-pack language.
 type BuiltInError struct{ Code string }
 
+// Error says the language is built in.
 func (e *BuiltInError) Error() string { return e.Code + " is built in." }
 
 // InUseError refuses removing a language something still uses.
 type InUseError struct{ Use Usage }
 
+// Error says what still uses the language.
 func (e *InUseError) Error() string {
 	return "The language is still used by: " + e.Use.Blockers() + "."
 }

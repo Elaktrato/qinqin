@@ -24,6 +24,7 @@ export interface SessionRow {
 	canRevoke: boolean;
 }
 
+/** The question asked before logging out everywhere. */
 export function logoutEverywhereConfirm(): string {
 	return t('account.sessions.logoutEverywhere');
 }
@@ -54,6 +55,7 @@ export function relativeTime(iso: string, now: Date, tz?: string): string {
 	return dateText(at, tz);
 }
 
+/** The Sessions table's rows. */
 export function sessionRows(list: SessionDto[], now: Date, tz?: string): SessionRow[] {
 	return list.map((s) => ({
 		id: s.id,

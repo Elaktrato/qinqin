@@ -241,7 +241,7 @@ func (u *Users) Create(ctx context.Context, actorID int64, nu NewUser) (model.Us
 	return created, tx.Commit()
 }
 
-// SetAdmin grants or removes the admin bit. Removing it is one guarded
+// setAdminTx grants or removes the admin bit. Removing it is one guarded
 // statement that refuses to leave the instance without an active admin
 // (ErrLastAdmin); granting or removing nothing is a no-op.
 func setAdminTx(ctx context.Context, tx *sql.Tx, actorID, id int64, admin bool) error {
@@ -281,6 +281,7 @@ func setAdminTx(ctx context.Context, tx *sql.Tx, actorID, id int64, admin bool) 
 	return nil
 }
 
+// SetAdmin runs setAdminTx in its own transaction.
 func (u *Users) SetAdmin(ctx context.Context, actorID, id int64, admin bool) error {
 	u.mu.Lock()
 	defer u.mu.Unlock()
@@ -295,7 +296,7 @@ func (u *Users) SetAdmin(ctx context.Context, actorID, id int64, admin bool) err
 	return tx.Commit()
 }
 
-// SetDisabled disables or re-enables an account. Disabling deletes ALL the
+// setDisabledTx disables or re-enables an account. Disabling deletes ALL the
 // user's sessions in the same transaction as disabled_at (a disabled user
 // never authenticates, and a re-enabled one starts with no session, so an
 // old token can never come back). Disabling the last active admin is
@@ -402,6 +403,8 @@ func restartInactivityClock(ctx context.Context, tx *sql.Tx, id int64) error {
 	return nil
 }
 
+// SetDisabled runs setDisabledTx in its own transaction, for an
+// administrator's action.
 func (u *Users) SetDisabled(ctx context.Context, actorID, id int64, disabled bool) error {
 	u.mu.Lock()
 	defer u.mu.Unlock()
@@ -416,7 +419,7 @@ func (u *Users) SetDisabled(ctx context.Context, actorID, id int64, disabled boo
 	return tx.Commit()
 }
 
-// SetEmail stores an address an administrator entered (verified) or clears
+// setEmailTx stores an address an administrator entered (verified) or clears
 // it (norm nil). ErrEmailTaken when another account has it.
 func setEmailTx(ctx context.Context, tx *sql.Tx, actorID, id int64, email, norm *string) error {
 	var err error
@@ -446,6 +449,8 @@ func setEmailTx(ctx context.Context, tx *sql.Tx, actorID, id int64, email, norm 
 	return nil
 }
 
+// SetEmail runs setEmailTx in its own transaction; a pending change of the
+// address is cancelled with it (#378).
 func (u *Users) SetEmail(ctx context.Context, actorID, id int64, email, norm *string) error {
 	u.mu.Lock()
 	defer u.mu.Unlock()

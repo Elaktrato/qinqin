@@ -36,6 +36,8 @@ var (
 // PasswordState is what a reader may learn about the stored password.
 type PasswordState string
 
+// The stored password is set and opens, absent, or sealed with another
+// QINQIN_SECRET.
 const (
 	PasswordSet           PasswordState = "set"
 	PasswordNone          PasswordState = "none"

@@ -13,6 +13,7 @@ export interface ZipMember {
 	offset: number;
 }
 
+/** A zip uses something the reader does not support (zip64, encryption, another method), or is malformed. */
 export class ZipError extends Error {}
 
 const EOCD = 0x06054b50;

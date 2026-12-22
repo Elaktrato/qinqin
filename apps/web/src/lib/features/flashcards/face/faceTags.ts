@@ -9,6 +9,10 @@ export interface FaceTag {
 	tone: 'neutral' | 'accent';
 }
 
+/**
+ * The study face header's tags: level, status, then deck, without duplicates; at most three, the rest counted in
+ * `more`.
+ */
 export function faceTags(input: { level?: string | null; deck?: string | null; status?: readonly string[] }): {
 	shown: FaceTag[];
 	more: number;

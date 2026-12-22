@@ -35,6 +35,7 @@ function isObject(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
+/** Whether a value is a lower-case #rrggbb colour, the only form a theme value may take. */
 export function isColor(v: unknown): v is string {
 	return typeof v === 'string' && COLOR.test(v);
 }
@@ -202,10 +203,12 @@ export function startFrom(
 	return { draft, editingId: own ? theme.id : null };
 }
 
+/** The draft theme with one colour changed. */
 export function withColor(draft: Theme, key: ColorKey, hex: string): Theme {
 	return { ...draft, colors: { ...draft.colors, [key]: hex } };
 }
 
+/** The draft theme with one accent's colour changed. */
 export function withAccent(draft: Theme, key: string, hex: string): Theme {
 	return {
 		...draft,

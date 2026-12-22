@@ -16,6 +16,7 @@ export const MAX_NOTE_RUNES = 2000;
 /** MAX_SNAPSHOT_RUNES is the server's limit for the text snapshot, in code points. */
 export const MAX_SNAPSHOT_RUNES = 500;
 
+/** Whether a value is one of the highlight colours. */
 export function isHighlightColor(value: unknown): value is HighlightColor {
 	return typeof value === 'string' && (HIGHLIGHT_COLORS as readonly string[]).includes(value);
 }

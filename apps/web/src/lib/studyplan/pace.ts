@@ -65,6 +65,7 @@ function mondayOf(day: string): string {
 	return addDays(day, -((weekday + 6) % 7));
 }
 
+/** The study plan's pace (#226): amounts a day and a week, the projected date, the status and this week's line. */
 export function planPace(input: PaceInput): PlanPace {
 	const { today, date, vacation } = input;
 	const isStudyDay = (day: string): boolean => !isVacationDay(vacation, day);

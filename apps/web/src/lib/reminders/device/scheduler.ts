@@ -57,6 +57,7 @@ export interface DeviceScheduler {
 	stop(): void;
 }
 
+/** Plans the shell's local reminder notifications from the server's plan; does nothing outside the shell. */
 export function createDeviceScheduler(deps: DeviceSchedulerDeps): DeviceScheduler {
 	const inShell = deps.isShell ?? shellPredicate;
 	let running: Promise<void> | null = null;

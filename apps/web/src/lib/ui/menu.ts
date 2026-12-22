@@ -10,10 +10,12 @@ export interface MenuContext {
 
 const KEY = Symbol('qinqin-menu');
 
+/** Gives a Menu's items the way to close it. */
 export function setMenuContext(ctx: MenuContext): void {
 	setContext(KEY, ctx);
 }
 
+/** The enclosing Menu's context; undefined outside a Menu. */
 export function getMenuContext(): MenuContext | undefined {
 	return getContext<MenuContext | undefined>(KEY);
 }

@@ -14,12 +14,15 @@ import { formatNumber } from '#lib/i18n/format.ts';
 export function licenceLabel(): string {
 	return t('packs.licence.label');
 }
+/** The note that a pack's licence was not recorded. */
 export function licenceNotRecorded(): string {
 	return t('packs.licence.notRecorded');
 }
+/** The checkbox text confirming the licence was read before installing. */
 export function licenceConfirmation(): string {
 	return t('packs.licence.confirmation');
 }
+/** The caution shown for a licence that may restrict use. */
 export function licenceCautionText(): string {
 	return t('packs.licence.caution');
 }
@@ -191,9 +194,11 @@ export function uninstallWarning(type: PackType): string {
 	return t(UNINSTALL[type]);
 }
 
+/** The note that packages are being built. */
 export function packagesBuilding(): string {
 	return t('packs.packages.building');
 }
+/** The note that the package state is not available. */
 export function packagesUnavailable(): string {
 	return t('packs.packages.unavailable');
 }

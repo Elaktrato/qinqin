@@ -3,6 +3,7 @@
 // the sign-up page: signing in remounts the app and the layout sends the session Home. Per tab and per device only.
 const KEY = 'qinqin.setupNext';
 
+/** Marks (or unmarks) this tab to open Setup next (#368); a storage failure is ignored. */
 export function markSetupNext(storage: Storage | null, on: boolean): void {
 	try {
 		if (on) storage?.setItem(KEY, '1');
@@ -12,6 +13,7 @@ export function markSetupNext(storage: Storage | null, on: boolean): void {
 	}
 }
 
+/** Whether this tab was marked to open Setup, clearing the mark. */
 export function takeSetupNext(storage: Storage | null): boolean {
 	try {
 		if (storage?.getItem(KEY) !== '1') return false;

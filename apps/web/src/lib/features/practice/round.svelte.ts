@@ -8,6 +8,7 @@ import type { DrillAnswerInput, RoundEntry } from './types';
 /** Records one answer; false when it was not kept (its workspace was deleted). */
 export type RecordAnswer = (entry: RoundEntry, answer: DrillAnswerInput) => Promise<boolean>;
 
+/** One round of questions: each entry is asked once and its answer recorded once. */
 export class PracticeRound {
 	readonly entries: readonly RoundEntry[];
 	#record: RecordAnswer;

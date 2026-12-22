@@ -7,6 +7,7 @@ import { MAX_VIDEO_MS, lineAt, replayEnd, type VideoLine } from './video';
 export const SPEEDS = [1, 0.75, 0.5] as const;
 export type Speed = (typeof SPEEDS)[number];
 
+/** Whether a value is one of the offered playback speeds. */
 export function isSpeed(v: unknown): v is Speed {
 	return SPEEDS.includes(v as Speed);
 }

@@ -132,6 +132,7 @@ export function lengthMatches(saved: number, chosen: number): boolean {
 /** What stops Start watching: no video, a video the browser cannot play, no subtitles, or subtitles over 20 MB. */
 export type VideoProblem = '' | 'needVideo' | 'unplayable' | 'needSubtitles' | 'tooLarge';
 
+/** What stops a video import: no video, an unplayable one, no subtitles, or subtitles too large; '' when it can go. */
 export function videoProblem(pick: {
 	video: File | null;
 	length: number | null;
