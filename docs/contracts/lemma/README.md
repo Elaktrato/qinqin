@@ -464,15 +464,15 @@ written, before any compound reading) by today's spellings it may stand for (`la
 letter keeping its case): first the word with ѣ, і, ѳ, ѵ written е, и, ф, и (a Latin i in a Cyrillic word, as some
 digitised books print it, written и) and a ъ at its end or before a hyphen dropped (хлѣбъ → хлеб, Россія → Россия,
 каѳедра → кафедра, какъ-то → как-то); онѣ, однѣ (and their forms) and ея, нея as они, одни, её, неё; then that
-spelling with the ending -аго written -ого then -его (новаго → нового, хорошаго → хорошего), -яго -его, -ыя -ые and,
+spelling with (after at least two letters, and in a capitalised word only when it had one of those letters: саго and Живаго stay) the ending -аго written -ого then -его (новаго → нового, хорошаго → хорошего), -яго -его, -ыя -ые and,
 only when the word had one of those letters, -ия -ие (синія → синие; здания stays), and with the з of a prefix (at the
 start or after не) written с: без, обез, чрез, через before any voiceless consonant (безполезный → бесполезный,
 обезпеченіе → обеспечение), воз, вз, из, низ, раз, роз only before с (разсказъ → рассказ; возка stays), each and
 both. The first an entry or the form index (`ru-forms`) matches whole wins, with reason `older spelling`; Russian has
 no search keys, so no `other accents` and no key queries. The results span the word as written. A capitalised word
 inside a sentence is read only when it has one of those letters (ѣ, і, ѳ, ѵ, a final ъ, a Latin i: Россія, Петръ),
-since one without may be a name; the same budget, cache and cap as Portuguese apply. Dictionary search does not read
-these spellings.
+since one without may be a name; the same budget, cache and cap as Portuguese apply. A word with ї, є, ґ or ў (Ukrainian or Belarusian:
+Київ) gets none. Dictionary search does not read these spellings.
 
 ## Android notes
 

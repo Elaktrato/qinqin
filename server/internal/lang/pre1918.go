@@ -69,7 +69,9 @@ const voiceless = "кпстфхцчшщ"
 // most maxOlderSpellings; none for a word without a Cyrillic letter. Some are
 // not words, so a caller tries them only when s itself matched nothing.
 func russianModernSpellings(s string) []string {
-	if !hasCyrillic(s) {
+	if !hasCyrillic(s) || strings.ContainsAny(strings.ToLower(s), "їєґў") {
+		// A Ukrainian or Belarusian word quoted in a Russian book (Київ)
+		// is no older Russian spelling.
 		return nil
 	}
 	var out []string
@@ -83,7 +85,7 @@ func russianModernSpellings(s string) []string {
 	}
 	base := modernLetters(s)
 	add(base)
-	ended := modernEndings(base, base != s)
+	ended := modernEndings(base, base != s, unicode.IsUpper([]rune(s)[0]))
 	for _, e := range ended {
 		add(e)
 	}
@@ -127,16 +129,21 @@ func modernLetters(s string) string {
 // modernEndings are s with its ending of preReformEndings written as today,
 // in the order given; none when it has none or nothing comes before it. The
 // ending -ия only when marked (the word had a letter of the older spelling:
-// синія), since здания and знания are words of today.
-func modernEndings(s string, marked bool) []string {
+// синія), since здания and знания are words of today; any ending only after
+// at least two letters (саго stays, not сего) and, in a capitalised word,
+// only when marked (Живаго is a name, not живого).
+func modernEndings(s string, marked, capital bool) []string {
 	runes := []rune(s)
 	lower := []rune(strings.ToLower(s))
+	if capital && !marked {
+		return nil
+	}
 	for _, e := range preReformEndings {
 		if e.old == "ия" && !marked {
 			continue
 		}
 		old := []rune(e.old)
-		if len(lower) <= len(old) || string(lower[len(lower)-len(old):]) != e.old {
+		if len(lower) < len(old)+2 || string(lower[len(lower)-len(old):]) != e.old {
 			continue
 		}
 		stem := runes[:len(runes)-len(old)]

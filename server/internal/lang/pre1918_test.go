@@ -20,7 +20,7 @@ func TestRussianOlderSpellings(t *testing.T) {
 		"Ѳедоръ":        {"Федор"},
 		"мѵро":          {"миро"},
 		"новаго":        {"нового", "новего"},
-		"Добраго":       {"Доброго", "Добрего"},
+		"Добраго":       nil, // capitalised without an older letter: maybe a name
 		"синяго":        {"синего"},
 		"новыя":         {"новые"},
 		"синія":         {"синия", "синие"},
@@ -41,6 +41,11 @@ func TestRussianOlderSpellings(t *testing.T) {
 		"какъ-то":       {"как-то"},
 		"онѣ":           {"они", "оне"},
 		"Ея":            {"Её"},
+		"саго":          nil, // two letters before an ending at least
+		"Живаго":        nil, // a capitalised word only with an older letter
+		"Київ":          nil, // a Ukrainian word quoted in a Russian book
+		"безопасный":    nil, // без before a vowel or a voiced consonant stays
+		"безумный":      nil,
 		"дом":           nil,
 		"разве":         nil,
 		"съ":            {"с"},

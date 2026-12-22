@@ -112,7 +112,7 @@ func TestRussianOlderSpellings(t *testing.T) {
 	var entries []entry
 	for w, g := range map[string]string{"хлеб": "bread", "Россия": "Russia", "новый": "new", "рассказ": "story",
 		"они": "they", "мир": "world", "кафедра": "chair", "Петр": "Peter", "её": "her", "небеспокойный": "untroubled",
-		"воск": "wax"} {
+		"воск": "wax", "хороший": "good", "синий": "blue", "сей": "this"} {
 		entries = append(entries, entry{Written: w, Kind: "word", Glosses: []string{g}})
 	}
 	body, err := json.Marshal(map[string]any{"entries": entries})
@@ -123,7 +123,10 @@ func TestRussianOlderSpellings(t *testing.T) {
 		License: "CC0-1.0", Attribution: "test", Format: "json"}, "dictionary.json", string(body))
 	installForms(t, sqlDB, "xr-forms", "ru", "нового\tновый\tadjective\tADJF,masc,sing,gent\n"+
 		"новые\tновый\tadjective\tADJF,plur,nomn\n"+
-		"воска\tвоск\tnoun\tNOUN,sing,gent\n")
+		"воска\tвоск\tnoun\tNOUN,sing,gent\n"+
+		"хорошего\tхороший\tadjective\tADJF,masc,sing,gent\n"+
+		"синие\tсиний\tadjective\tADJF,plur,nomn\n"+
+		"сего\tсей\tpronoun\tADJF,masc,sing,gent\n")
 	s := service(sqlDB)
 	for text, want := range map[string][]string{
 		"Нѣтъ хлѣбъ.":        {"хлеб (bread) [older spelling]"},
@@ -138,6 +141,10 @@ func TestRussianOlderSpellings(t *testing.T) {
 		"Это Петръ.":         {"Петр (Peter) [older spelling]"},
 		"Дом ея.":            {"её (her) [older spelling]"},
 		"Был небезпокойный.": {"небеспокойный (untroubled) [older spelling]"},
+		"Дом хорошаго.":      {"хороший (good) [older spelling; genitive masculine singular]"},
+		"Дома синія.":        {"синий (blue) [older spelling; nominative plural]"},
+		"Это РОССIЯ.":        {"Россия (Russia) [older spelling]"},
+		"Это саго.":          nil,
 		"Две возка.":         nil,
 		"Это хлеб.":          {"хлеб (bread) []"},
 		"Это ксызззъ.":       nil,
