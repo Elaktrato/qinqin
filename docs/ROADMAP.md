@@ -122,7 +122,7 @@ interface in German and Japanese. Then v1.0.0 is cut.
 Planned, not scheduled; each issue holds the detail.
 
 - More study languages (#201: Lithuanian, Spanish, Korean, Malay), frequency lists and CEFR estimates (#203), German
-  level lists, course and news feeds.
+  course.
 - Interface languages: Chinese beyond Simplified Chinese (#143).
 - Security: post-quantum signatures beyond passkeys, a watch list (#423).
 - Store presence: Play Store and F-Droid (#149).
