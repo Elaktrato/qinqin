@@ -405,5 +405,5 @@ keeps and the notice's wording; an adjudicator decided the point only one raised
 *Índia*; both teachers, blocking), *Borneo* (*Bornéu*) and *Havaí* (*Havai*; Pizza Havaí twice) are markers again
 (on `pre1990Words` and `brazilianWords`, which count inside a name), so those four sentences stay out; *espectro* left
 `pre1990Words` (adjudicator: AO90 gives Portugal both *espectro* and *espetro*), so 2616797, 10775716 and 11690377 come
-back (11510563 stays out by the review's skip list, *transtorno do espectro autista* being Brazil's term). No sentence
+back; 11510563 joined `skip-pt.tsv` (*transtorno do espectro autista* is Brazil's term, Portugal says *perturbação do espetro do autismo*). No sentence
 of the noun-subject rule was named, and the notice's wording stands.
