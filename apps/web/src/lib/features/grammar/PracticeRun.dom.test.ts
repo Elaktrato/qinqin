@@ -113,6 +113,22 @@ describe('grammar practice in the lighter look (#106)', () => {
 	});
 });
 
+describe('a lesson explained in another language (#766)', () => {
+	it("records the run under the point of the pack it translates", async () => {
+		const shown = await vi.mocked(loadDisplayLesson)('basics', 'l1');
+		vi.mocked(loadDisplayLesson).mockResolvedValue({
+			...shown,
+			view: { ...shown!.view, pack: { ...shown!.view.pack, packId: 'basics-de', translationOf: 'basics' } }
+		} as never);
+		render(PracticeRun, { props: { pack: 'basics-de', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: /^The は particle/ });
+		await fireEvent.click(screen.getByRole('button', { name: '学生' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Finish' }));
+		await screen.findByText('Best so far: 1/1');
+		expect(recordRun).toHaveBeenCalledWith(expect.anything(), 1, 'basics', 'l1', 1, 1, expect.anything());
+	});
+});
+
 describe('a run that ends on word-order exercises (#490)', () => {
 	afterEach(() => {
 		plan.withOrder = false;

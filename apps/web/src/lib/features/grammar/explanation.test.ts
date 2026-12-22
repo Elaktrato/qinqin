@@ -5,6 +5,7 @@ import {
 	chooseExplanation,
 	explanationLanguages,
 	grammarLanguagePatch,
+	oneLessonEach,
 	pointOf,
 	readGrammarLanguage,
 	shownPacks,
@@ -45,5 +46,18 @@ describe('grammarLanguagePatch', () => {
 	});
 	it('round-trips through readGrammarLanguage', () => {
 		expect(readGrammarLanguage(grammarLanguagePatch('pt'))).toBe('pt');
+	});
+});
+
+describe('oneLessonEach', () => {
+	const en = { point: 'ru-grammar:a', pack: 'ru-grammar', glossLanguage: 'en' };
+	const de = { point: 'ru-grammar:a', pack: 'ru-grammar-de', glossLanguage: 'de' };
+	const own = { point: 'ru-grammar:b', pack: 'ru-grammar' };
+	it('keeps one lesson per point, in the first preferred language', () => {
+		expect(oneLessonEach([en, de, own], [null, 'de', 'en'])).toEqual([de, own]);
+		expect(oneLessonEach([en, de, own], ['en'])).toEqual([en, own]);
+	});
+	it('keeps the first when no preference matches', () => {
+		expect(oneLessonEach([en, de], ['hr'])).toEqual([en]);
 	});
 });

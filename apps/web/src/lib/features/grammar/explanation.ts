@@ -107,3 +107,24 @@ export function shownPacks<T extends ExplainedPack>(packs: readonly T[], languag
 	}
 	return packs.filter((p) => keep.has(p));
 }
+
+/**
+ * oneLessonEach: of the lessons of the same point (one lesson in several explanation languages, a word page's lesson
+ * links), the one in the first of `prefer` that has it, else the first; in the lessons' order.
+ */
+export function oneLessonEach<T extends { point: string; glossLanguage?: string }>(
+	lessons: readonly T[],
+	prefer: readonly (string | null | undefined)[]
+): T[] {
+	const codes = prefer.map(primary).filter((c) => c !== '');
+	const best = new Map<string, T>();
+	const rank = (l: T): number => {
+		const i = codes.indexOf(primary(l.glossLanguage) || 'en');
+		return i < 0 ? codes.length : i;
+	};
+	for (const l of lessons) {
+		const held = best.get(l.point);
+		if (held === undefined || rank(l) < rank(held)) best.set(l.point, l);
+	}
+	return lessons.filter((l) => best.get(l.point) === l);
+}

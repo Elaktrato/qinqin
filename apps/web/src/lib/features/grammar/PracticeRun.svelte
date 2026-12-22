@@ -115,7 +115,7 @@
 		// The progress before this run, replayed from the workspace's events (#277);
 		// unreadable now (offline, no saved copy): this run starts it.
 		// A lesson explained in another language is recorded under its source's point (#766).
-		const source = sourceOf(data.view.pack);
+		const source = sourceOf({ packId: pack, translationOf: data.view.pack.translationOf });
 		const before = await loadProgress(session, ws.id).then(
 			(map) => map.get(progressKey(source, lessonId)),
 			() => undefined
@@ -142,7 +142,7 @@
 	$effect(() => {
 		const ws = session.workspaces.current;
 		if (ws === null || data === null) return;
-		const source = sourceOf(data.view.pack);
+		const source = sourceOf({ packId: pack, translationOf: data.view.pack.translationOf });
 		void loadProgress(session, ws.id).then(
 			(map) => (bestBefore = map.get(progressKey(source, lessonId)) ?? null),
 			() => (bestBefore = null)
