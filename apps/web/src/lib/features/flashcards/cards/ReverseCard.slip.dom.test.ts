@@ -45,7 +45,7 @@ describe('ReverseCard: a typed slip says what was corrected (#745)', () => {
 	});
 
 	it('a spelling from before 1990', async () => {
-		expect(await answer('acção')).toBe('Correct! That is the spelling from before 1990.');
+		expect(await answer('acção')).toBe('Correct! That is the spelling from before the 1990 agreement.');
 	});
 
 	it('hyphens', async () => {

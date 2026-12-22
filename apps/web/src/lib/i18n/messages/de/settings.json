@@ -484,7 +484,7 @@
 	"settings.ipaCards.back": "Mit der Antwort",
 	"settings.ipaCards.legend": "IPA auf Karten zeigen",
 	"settings.ipaCards.never": "Nie",
-	"settings.ipaCards.note": "IPA zeigt, wie ein Wort klingt. Wortseiten und Pop-ups zeigen sie immer.",
+	"settings.ipaCards.note": "Die Lautschrift IPA zeigt, wie ein Wort klingt. Auf Wortseiten und in Pop-ups steht sie immer.",
 	"settings.ipaCards.title": "IPA auf Karten",
 	"settings.keyboard.change": "Ändern",
 	"settings.keyboard.changeLabel": "Taste für „{action}“ ändern",

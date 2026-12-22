@@ -103,7 +103,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   it is animate, singular or plural only, or indeclinable; a verb's aspect, imperfective or perfective, with its
   aspect partner as a link to its page, where the dictionary pairs the two both ways. Portuguese: a noun's gender (in
   its colour), its plural and feminine; an adjective's feminine and plurals, or "one form for both genders". A word or
-  spelling of Brazil is labelled **Brazil** or **Brazilian spelling**, an old spelling **spelling before 1990**, with
+  spelling of Brazil is labelled **Brazil** or **Brazilian spelling**, an old spelling **spelling before the 1990 agreement**, with
   the word of Portugal as a link (*econômico*: "in Portugal: económico"; *acção*: "today: ação"). A meaning used only
   in Brazil has a **Brazil** label. The pronunciation of Portugal in IPA is under the headword and in the reader's
   popup; on cards it shows with the answer ([Settings › Reading aids](Settings-tour#reading-aids)).

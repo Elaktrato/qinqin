@@ -2095,3 +2095,20 @@ Applied: R2's „Schreibschrift“, the German name of school cursive (the lette
 geschrieben“ is not quite true; R1 had „handgeschrieben“): „Welcher Buchstabe ist hier in Schreibschrift
 geschrieben?“, mirroring „… kursiv geschrieben?“, and the hint „Buchstaben kursiv oder in Schreibschrift sehen,
 aufrechte Form wählen“ with the same term.
+
+## Portuguese word page and cards (2026-12-22, #745)
+21 new keys (`settings.ipaCards.*`, `entry.word.variety.*`, `entry.word.spelling.*`, `entry.word.forms.*`,
+`entry.word.uniform`, `entry.inflection.showPerson`/`hidePerson`, `flashcards.card.slip.*`), read by two reviewer
+agents (R1, R2, `claude -p --effort high`, no tools) with the screens described. **Agent reviews only; no person has
+reviewed these strings.** Applied, from both:
+- `settings.ipaCards.note` „Die Lautschrift IPA zeigt, wie ein Wort klingt. Auf Wortseiten und in Pop-ups steht sie
+  immer.“
+- `entry.word.spelling.usual` „üblich: …“; `entry.word.forms.femininePlural` „femininer Plural …“;
+  `entry.word.uniform` „maskulin und feminin gleich“.
+- `flashcards.card.slip.older` and `entry.word.variety.pre1990` name the agreement, as English now does (the year
+  alone reads as a date; Portugal applied the agreement from about 2009): „So schrieb man es vor dem Abkommen von
+  1990.“, „Schreibung vor dem Abkommen von 1990“.
+- Not applied: both proposed „Schreibweise“ for „Schreibung“ and both said to keep „Schreibung“ if the app already
+  uses it; it does (14 strings), so „brasilianische Schreibung“, „andere Schreibung“ stay.
+- OK from both: the rest („IPA auf Karten“, „Mit der Antwort“, „Nie“, „Brasilien“, „in Portugal: …“, „heute: …“,
+  „Plural …“, „feminin …“, „{pronoun} zeigen/ausblenden“, the two other slip notes).

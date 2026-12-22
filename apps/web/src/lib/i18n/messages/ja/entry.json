@@ -145,7 +145,7 @@
 	"entry.inflection.participlePt": "過去分詞（particípio passado）",
 	"entry.inflection.pastAgreement": "過去形は主語の性と数に一致します：男の人なら<word>{masculine}</word>、女の人なら<word>{feminine}</word>と言います。複数形は性の区別がなく、<word>{plural}</word>の一つだけです。",
 	"entry.inflection.show": "語形変化を表示",
-	"entry.inflection.showPerson": "{pronoun}を表示（古風・地方的）",
+	"entry.inflection.showPerson": "{pronoun}を表示（古語・一部地域）",
 	"entry.inflection.superlative": "最上級",
 	"entry.inflection.tense.conditional": "過去未来（condicional）",
 	"entry.inflection.tense.future": "未来形",
@@ -351,7 +351,7 @@
 	"entry.word.variety.brazil": "ブラジル",
 	"entry.word.variety.brazilianSpelling": "ブラジルでの綴り",
 	"entry.word.variety.otherSpelling": "別の綴り",
-	"entry.word.variety.pre1990": "1990年以前の綴り",
+	"entry.word.variety.pre1990": "1990年正書法協定前の綴り",
 	"entry.wordsWith.label": "{char}で始まる単語",
 	"entry.wordsWith.title": "単語"
 }

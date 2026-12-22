@@ -150,7 +150,7 @@ describe('WordFacts for Portuguese (#745)', () => {
 		cleanup();
 		open('pt', pt({ pos: 'noun' }, { variety: 'pre1990', spelling: 'ação' }), { hits });
 		await screen.findByRole('link', { name: 'ação' });
-		expect(line()).toBe('spelling before 1990 · today: ação');
+		expect(line()).toBe('spelling before the 1990 agreement · today: ação');
 		cleanup();
 		// A word of Portugal needs no label: it is the norm taught.
 		open('pt', pt({ pos: 'noun', gender: 'm', plural: ['autocarros'] }, { variety: 'PT' }));

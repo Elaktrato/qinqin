@@ -720,7 +720,7 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   cadela), an adjective's feminine, plural and feminine plural (bom: feminine boa · plural bons · feminine plural boas),
   or "one form for both genders" (feliz). A contraction's parts are not repeated (the lookup lists them, P3.4).
 - **P8.3 The variety label leads the line, from the entry's `variety` and `spelling` attrs**: "Brazil" (a Brazilian
-  word), "Brazilian spelling · in Portugal: económico", "spelling before 1990 · today: ação", "other spelling · usual
+  word), "Brazilian spelling · in Portugal: económico", "spelling before the 1990 agreement · today: ação", "other spelling · usual
   spelling: …"; the named headword links to its entry once a search finds it written so and not itself another
   spelling, and is plain text otherwise. A word of Portugal (`PT`) has no label: it is the norm taught. A Brazilian
   *word* (ônibus) names no word of Portugal: pt-words has no link for it (its `spelling` is for spellings), so
