@@ -296,6 +296,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   or derogatory meanings are labelled and come after the neutral ones (име́ть: haben, besitzen, then "(salopp) bumsen"
   …), never first. They also fix typos and add missing core meanings such as его́ "his" and всё "everything". The corrections
   live in a file the build reads; OpenRussian's text is not edited.
+- **Russian words under the right part of speech (#842).** About 185 words that OpenRussian files under the wrong
+  part of speech now show as what they are: adverbs such as до́низу no longer appear as adjectives, and nouns such as
+  виндсерфинг get their gender. Agents acting as native Russian teachers decided each one, not yet a person.
 - **Better first meanings on Russian cards (#799).** Agents acting as native Russian teachers, and for the German
   native German reviewers, checked the first meaning of every card of the Top 2000 and the A1–B1 levels in English and
   German (not yet a person): нога́ now leads with "Bein", гуля́ть with "go for a walk", муж with "Ehemann", па́спорт
