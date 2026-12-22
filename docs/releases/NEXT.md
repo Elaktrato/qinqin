@@ -100,6 +100,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   main meaning was lost now show it first (*médico* doctor, *casa* house, *comer* to eat, *carro* car, *chá* tea).
   A word's main German meaning is the plain word (*cão* Hund, not "Hund (Haustier, …)"), and core meanings no
   dictionary table gave were added (*em* in, *muito* sehr, *perceber* verstehen).
+- **Portuguese melhor, pior and vários are words, and Portugal's meanings come first (#835).** *melhor* (better,
+  best), *pior* (worse, worst) and *vários* (several) have entries of their own with English and German meanings, so
+  they reach the A2 level deck; *nos* reads "us; to us; ourselves" (no longer "we"), *scanner* is the word of Portugal
+  (*scâner* its Brazilian spelling), and Portugal's everyday sense comes first for *bicha* (queue), *pica* (kick,
+  buzz), *fação* (faction) and *manifestação* (demonstration). Brazilian slurs and vulgar senses (*boiola*, *buceta*,
+  *perereca*, *picudo*, *esporro*) are labelled and come last.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the

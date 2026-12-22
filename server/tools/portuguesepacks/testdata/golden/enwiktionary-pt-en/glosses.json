@@ -143,6 +143,10 @@
     {"word":"meia","key":"meia|noun","senses":[["(Portugal) obsolete unit of measure for liquids, equivalent to six pints"]]},
     {"word":"meia","key":"meia|noun|2","senses":[["sock (covering for the foot)"]]},
     {"word":"saia","key":"saia|noun","senses":[["a woman's skirt"]]},
+    {"word":"melhor","key":"melhor|adjective","senses":[["comparative degree of bom: better"],["(with definite article) superlative degree of bom: best"]]},
+    {"word":"melhor","key":"melhor|adverb","senses":[["comparative degree of bem: better"]]},
+    {"word":"vário","key":"vário|adjective","senses":[["(rarely in the singular) various, diverse"]]},
+    {"word":"vários","key":"vários|determiner","senses":[["masculine plural of vário"]]},
     {"word":"bica","key":"bica|noun","senses":[["(Portugal) espresso"]]},
     {"word":"saudade","key":"saudade|noun","senses":[["longing (strong desire)"],["nostalgia"]]},
     {"word":"petiscar","key":"petiscar|verb","senses":[["to nibble"]]}
