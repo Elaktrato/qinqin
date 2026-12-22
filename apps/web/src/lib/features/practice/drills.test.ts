@@ -85,7 +85,13 @@ describe('the drill registry', () => {
 	});
 
 	it('offers Portuguese its gender, plural and verb-form drills by its profile (#746), and Russian and German none of the last two', () => {
-		expect(availableDrillIds('pt', null)).toEqual(['sentence-dictation', 'genders', 'plurals', 'verb-forms']);
+		expect(availableDrillIds('pt', null)).toEqual([
+			'translation',
+			'sentence-dictation',
+			'genders',
+			'plurals',
+			'verb-forms'
+		]);
 		expect(availableDrillIds('pt-BR', null)).toContain('verb-forms');
 		for (const id of ['plurals', 'verb-forms']) {
 			expect(DRILL_LANGUAGES[id]('ru')).toBe(false);

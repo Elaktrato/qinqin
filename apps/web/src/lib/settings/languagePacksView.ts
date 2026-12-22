@@ -1,7 +1,7 @@
 // Pure view helpers of Server admin → Packs → Languages on this server: one row per study language the bundled packs
 // offer, what of it is installed, how much learners use it, and the warning before its packs go.
 import type { LanguagePackRow } from '#lib/api/adminSetup.ts';
-import { formatBytes } from '#lib/account/backupView.ts';
+import { formatBytes } from '#lib/i18n/format.ts';
 import { t } from '#lib/i18n/index.ts';
 
 /** The state of a set of packs: all, some or none installed, with their size on disk. */

@@ -24,9 +24,9 @@ function row(over: Partial<LanguagePackRow> = {}): LanguagePackRow {
 
 describe('language packs view', () => {
 	it('says how much of a language is installed', () => {
-		expect(installState(0, 3, 2048)).toBe('Not installed · 2 KiB');
-		expect(installState(3, 3, 2048)).toBe('Installed · 2 KiB');
-		expect(installState(1, 3, 2048)).toBe('1 of 3 packs installed · 2 KiB');
+		expect(installState(0, 3, 2048)).toBe('Not installed · 2 kB');
+		expect(installState(3, 3, 2048)).toBe('Installed · 2 kB');
+		expect(installState(1, 3, 2048)).toBe('1 of 3 packs installed · 2 kB');
 	});
 
 	it('counts the workspaces and cards that use a language', () => {
