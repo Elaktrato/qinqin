@@ -247,7 +247,7 @@ func seedChosen(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []stri
 	}
 	var found []seedPack
 	for _, p := range all {
-		if m := p.pack.Manifest; (demos && demoPacks[m.ID]) || choice.Wants(m.Language, m.Languages, m.GlossLanguage) {
+		if m := p.pack.Manifest; (demos && demoPacks[m.ID]) || choice.Wants(m.Language, m.Languages, m.ChoiceGloss()) {
 			found = append(found, p)
 		}
 	}

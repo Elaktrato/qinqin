@@ -2,6 +2,7 @@
 	"grammar.browse.allTopics": "All topics",
 	"grammar.browse.due": "due",
 	"grammar.browse.emptyTitle": "No grammar yet",
+	"grammar.browse.explainedIn": "Explanations in",
 	"grammar.browse.learned": "{learned} of {total} learned",
 	"grammar.browse.lessonDone": "Done",
 	"grammar.browse.noMatch": "No grammar point matches.",

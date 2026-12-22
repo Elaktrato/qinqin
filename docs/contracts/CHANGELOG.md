@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Russian in the Reader, translation exercises and stories (contract 251)
+## Russian in the Reader, translation exercises and stories (contract 252)
 
 - **`languages/profiles.json`: `ru` `wordCounts` and `translation` are true** (#728): the Reader reads Russian whole
   words through the form index (`ru-forms`): word counts, word states, the Words tab, the Library and the upload
@@ -21,6 +21,20 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - The script checks of AI output know Cyrillic (ru, uk, be, bg, mk): a correction, model translation, conversation
   partner reply or AI example sentence without a Cyrillic letter (a translation or reply: with fewer than half its
   letters Cyrillic) is refused as in the wrong script.
+
+## Grammar explanation language per workspace (contract 251)
+
+- **Grammar packs name their explanation language and the pack they translate** (`packages/` manifest, #766):
+  `glossLanguage` (now also for `grammar` packs; `en` when absent) and `translationOf` (grammar only: the pack whose
+  lessons this one explains under the same ids). `GET /api/grammar` and a lesson's `pack` carry `glossLanguage` always
+  and `translationOf` when set (migration 145 adds both columns to `grammar_packs`).
+- **One pack per group, one point per lesson** (`grammar/explanation.json`, new): a workspace sees, of a pack and its
+  translations, the one in its explanation language, and a run of a translation's lesson is recorded under the
+  source's point (`ru-grammar:<lessonId>`), so switching keeps the progress and the reviews.
+- **A new workspace-settings key `grammarLanguage`** (`settings/workspace-settings.json`): the chosen explanation
+  language; without it the meaning language, else the interface language.
+- **The entry answer's `grammar` links carry `glossLanguage`, and `point` is the source's** (`dictionary/entry.json`,
+  `grammar/README.md` "Key words"); a client links one lesson per point.
 
 ## Explicit words per gloss language and per dictionary (contract 250)
 

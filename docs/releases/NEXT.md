@@ -203,15 +203,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   one, the present and past, aspect, verbs of motion, short adjectives, comparatives, numbers with nouns, чтобы and
   бы, reported speech, participles and verbal adverbs to recognise, and more),
   each with example sentences marked for stress, translations and fill-the-gap exercises. A server that installs
-  Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
+  Russian gets both, and a workspace shows the lessons in one of the two languages (below). Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
 - **A Russian course** (#725). A Russian workspace gets a course, `ru-course`, from the Cyrillic alphabet to about
   B1, with titles, explanations and translations in English and German. It starts with "Before the words": the letters
   in five groups (each with practice in the Cyrillic trainer), stress and unstressed vowels, reading rules, hard and
   soft consonants and first phrases. Then come ≈ A1, ≈ A2 and ≈ B1, whose units the server fills from the installed
-  `ru-levels` list by theme, with the Russian grammar lessons (the German ones in a German interface, when
-  `ru-grammar-de` is installed) and, in ≈ A1 and ≈ A2, a short reading text with stress marks and its translation.
+  `ru-levels` list by theme, with the Russian grammar lessons (in the workspace's grammar explanation language, below,
+  when that pack is installed) and, in ≈ A1 and ≈ A2, a short reading text with stress marks and its translation.
   The course leaves out about twenty ≈ B1 words of war and literature. Written by AI and reviewed by AI agents acting
   as native Russian teachers (and native German editors for the German), not yet by a person. Its units fill once
   `ru-levels` is installed.
@@ -219,6 +219,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
   by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the
   Sources page credits OpenRussian for them.
+- **Grammar lessons in one explanation language per workspace** (#766). When a language's grammar comes explained in
+  more than one language (Russian and Portuguese, in English and in German), the Grammar page shows each lesson once,
+  in the workspace's language: its meaning language at first, and any other from the new "Explanations in" choice at
+  the top of the Grammar page. Practice, reviews, courses, the notebook and the word page follow it, and switching
+  keeps every lesson's progress and reviews. A grammar pack's manifest can now name its explanation language
+  (`glossLanguage`) and the pack it translates (`translationOf`).
 - **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
   (English) and `pt-grammar-de` (German), teach the same 91 grammar points of the Portuguese of Portugal from ≈ A1 to
   ≈ B1 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
