@@ -143,6 +143,10 @@
     {"written":"meia","key":"meia|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"/ˈmɐj.ɐ/"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"meias\"]}"}},
     {"written":"meia","key":"meia|noun|2","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"/ˈmɐj.ɐ/"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"meias\"]}"}},
     {"written":"saia","key":"saia|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"/ˈsaj.ɐ/"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"saias\"]}"}},
+    {"written":"melhor","key":"melhor|adjective","kind":"word","pos":["adjective"],"attrs":{"grammar":"{\"pos\":\"adjective\",\"uniform\":true,\"plural\":[\"melhores\"]}"}},
+    {"written":"melhor","key":"melhor|adverb","kind":"word","pos":["adverb"],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
+    {"written":"vário","key":"vário|adjective","kind":"word","pos":["adjective"],"readings":[{"type":"ipa","value":"/ˈva.ɾju/"}],"attrs":{"grammar":"{\"pos\":\"adjective\",\"plural\":[\"vários\"],\"feminine\":[\"vária\"],\"femininePlural\":[\"várias\"]}"}},
+    {"written":"vários","key":"vários|determiner","kind":"word","pos":["determiner"],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"bica","key":"bica|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"bicas\"]}","variety":"PT"}},
     {"written":"saudade","key":"saudade|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"saudades\"]}"}},
     {"written":"petiscar","key":"petiscar|verb","kind":"word","pos":["verb"],"attrs":{"grammar":"{\"pos\":\"verb\"}"}}

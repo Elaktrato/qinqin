@@ -146,7 +146,10 @@ choosing no topic (plan ruling P13.8: a point both name is applied, one only one
 - **Applied:** *trem* has no topic (the batch's `round2` entry; `buildLabels` leaves a word with no round-2 topic out,
   and `topic-coverage.test.mjs` names it).
 
-_Open: round 2 on the 204 new words of #873 (their labels are decided above; round 2 reads them for blocking points)._
+**Round 2 on the 204 new words of #873** (batches 19 and 20; one prompt per teacher, the same rules): one blocking
+point, named by both: *totó* is not hobbies (in Portugal it is a silly person; table football is *matraquilhos*, and
+*totó* for it is Brazilian). Teacher 1 gave character and people, teacher 2 character; the topic both named is applied
+(`round2` entry of batch 20: character, `changed`). Every other label of the two batches stands.
 
 ## Coverage
 
