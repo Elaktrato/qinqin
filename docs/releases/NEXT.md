@@ -108,6 +108,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (never as a hint on the front); Settings → Reading aids → **IPA on cards** can turn it off for cards. Conjugation
   tables fold *vós* as archaic or regional. A typed answer accepted with a slip now says what was corrected: the
   accents, a spelling from before 1990, or the hyphens.
+- **Estimated German level decks.** A German workspace now has four level decks under Ready-made decks, "≈ A1" to
+  "≈ B2" (697, 845, 1,402 and 2,015 words), from the bundled `de-levels` pack, "German levels, estimated (not official
+  Goethe levels)": no openly licensed German word list by level exists, so agents acting as native-speaker teachers
+  placed the 8,000 most frequent German words and reviewed each level, not yet a person.
 - **Estimated Portuguese level decks (#743).** Once the `pt-levels` pack is installed, a Portuguese workspace has four
   level decks under Ready-made decks, "≈ A1" to "≈ B2", named "Portuguese levels, estimated (not official Camões
   levels)": European Portuguese words only, A1 and A2 placed theme by theme (numbers, family, food, …), B1 and B2 the
