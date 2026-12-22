@@ -764,6 +764,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   link or sits inside a directory the container owns: keep it outside the data volume, as the install steps show
   (`/srv/qinqin/updates`).
 
+- **Import limits.** An epub upload now waits for the same one-import-at-a-time slot as the other imports, and one
+  tag or text run of an epub chapter is at most 1 MiB. A web page is not imported (nor read for its feed) when one
+  element has more than 64 attributes, the page more than 200,000 elements or one tag or text run over 4 MiB; a feed
+  is not read when an element has more than 64 attributes, an item more than 256 child elements or elements nest
+  more than 128 deep. A text, PDF or subtitle file over 500,000 paragraphs or 2,000 chapters is refused as soon as it
+  passes them. Real books, pages and feeds stay far below these.
+
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session
     included (#581). From Android 12, turning off backups no longer covered device-to-device transfer. Sign in again
