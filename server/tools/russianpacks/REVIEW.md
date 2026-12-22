@@ -260,8 +260,17 @@ one; the adjudicator decided спонсировать (both aspects, like фин
 (виндсерфинг, names of languages and letters such as пашто and те́та, given names), 45 adjectives (mostly filed as
 other), 22 other (adverbs filed as adjectives, such as до́низу and впотьма́х) and 10 verbs. The build reads them from
 `pos-overrides.tsv` (`posoverrides.go`); a moved word keeps its meanings and gets no inflection table, since the export
-has none for it. `frequency-stoplist.tsv` follows бля́дский to `|adjective`. The 10 notes on wrong export meanings stay
-open in #842.
+has none for it. `frequency-stoplist.tsv` follows бля́дский to `|adjective`. The notes on wrong export meanings are
+#855.
+
+## Round 9 (2026-12-22): the wrong export meanings (#855)
+
+The 10 meaning notes of round 7, drafted as corrections and read by both teachers; the adjudicator decided the four
+they changed. `gloss-overrides.tsv` (the lines marked #855): Чита́ is the city Tschita, not the cheetah; Фре́дди a male
+name; телепа́т "telepath"; Сизи́ф Sisyphos, not a beetle; гликози́д Glykosid, not Glykogen; карати́ст "karate
+practitioner (karateka)"; альфо́нс "von einer Frau ausgehaltener Mann", then Gigolo labelled abwertend (a labelled meaning never comes first); фи́фа loses FIFA (ФИФА́,
+another word), its leftover └ ┘ markup, and its glosses are labelled abwertend; мо's gloss gets the usual expansions of
+МО. тан and мо leave the frequency decks (`frequency-stoplist.tsv`): their counts come from fragments and names.
 
 # ru-frequency: teacher review of the Top 500, 1000 and 2000 (#715)
 
