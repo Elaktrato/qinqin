@@ -2,6 +2,7 @@
 	"grammar.browse.allTopics": "Sve teme",
 	"grammar.browse.due": "na redu",
 	"grammar.browse.emptyTitle": "Još nema gramatike",
+	"grammar.browse.explainedIn": "Objašnjenja na",
 	"grammar.browse.learned": "Naučeno: {learned} od {total}",
 	"grammar.browse.lessonDone": "Završeno",
 	"grammar.browse.noMatch": "Nijedna gramatička jedinica ne odgovara.",

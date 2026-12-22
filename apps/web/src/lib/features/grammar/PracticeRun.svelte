@@ -8,6 +8,7 @@
 	import ClozeChoice from '#lib/features/grammar/ClozeChoice.svelte';
 	import { buildExercises, clozeParts, firstTry, type Exercise } from './exercises';
 	import { loadDisplayLesson, type DisplayLesson } from './lessonData';
+	import { sourceOf } from './explanation';
 	import { loadProgress, progressKey, recordRun } from './progress';
 	import { isLearned } from '#lib/studycore/grammarReview.ts';
 	import { grammarHref } from './route';
@@ -113,13 +114,15 @@
 		if (ws === null || data === null) return;
 		// The progress before this run, replayed from the workspace's events (#277);
 		// unreadable now (offline, no saved copy): this run starts it.
+		// A lesson explained in another language is recorded under its source's point (#766).
+		const source = sourceOf(data.view.pack);
 		const before = await loadProgress(session, ws.id).then(
-			(map) => map.get(progressKey(pack, lessonId)),
+			(map) => map.get(progressKey(source, lessonId)),
 			() => undefined
 		);
 		try {
 			// A run that cannot be sent now waits in the outbox and is sent later.
-			saved = await recordRun(session, ws.id, pack, lessonId, score, exercises.length, before);
+			saved = await recordRun(session, ws.id, source, lessonId, score, exercises.length, before);
 		} catch {
 			// Its workspace was deleted: the run is lost.
 			saveError = t('grammar.practice.saveFailed');
@@ -138,9 +141,10 @@
 	let bestBefore = $state<Progress | null>(null);
 	$effect(() => {
 		const ws = session.workspaces.current;
-		if (ws === null) return;
+		if (ws === null || data === null) return;
+		const source = sourceOf(data.view.pack);
 		void loadProgress(session, ws.id).then(
-			(map) => (bestBefore = map.get(progressKey(pack, lessonId)) ?? null),
+			(map) => (bestBefore = map.get(progressKey(source, lessonId)) ?? null),
 			() => (bestBefore = null)
 		);
 	});

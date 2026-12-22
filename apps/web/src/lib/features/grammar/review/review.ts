@@ -27,18 +27,31 @@ import {
 	type GrammarProgress,
 	type GrammarRun
 } from '#lib/studycore/grammarRuns.ts';
+import { getLanguage } from '#lib/i18n/index.ts';
+import { meaningLanguageOf } from '#lib/workspace/dictionaryPrefs.ts';
 import { listGrammar } from '../api';
 import { hasCloze, type Exercise } from '../exercises';
+import { chooseExplanation, explanationLanguages, pointOf, readGrammarLanguage, shownPacks } from '../explanation';
 import type { Lesson, PackInfo } from '../types';
 
-/** candidatePoints: the points of the installed lessons, in pack and lesson order. */
+/**
+ * candidatePoints: the points of the installed lessons, in pack and lesson order; a lesson explained in another
+ * language (#766) is its source's point.
+ */
 export function candidatePoints(packs: readonly PackInfo[]): string[] {
-	return packs.flatMap((p) => (p.lessons ?? []).map((l) => grammarPoint(p.packId, l.id)));
+	return packs.flatMap((p) => (p.lessons ?? []).map((l) => pointOf(p, l.id)));
 }
 
 /** What the Grammar page and a round read. */
 export interface ReviewData {
+	/** The packs the workspace sees: of each group of translations, the one in its explanation language (#766). */
 	packs: PackInfo[];
+	/** The explanation languages the workspace can choose between (#766); empty when its packs offer no choice. */
+	languages: string[];
+	/** The chosen explanation language; null when there is no choice. */
+	language: string | null;
+	/** Each point's lesson as the workspace sees it (the pack it is shown from). */
+	lessons: Map<string, { packId: string; lessonId: string }>;
 	/** Each lesson's progress (lesson runs only). */
 	progress: Map<string, GrammarProgress>;
 	/** Each learned point's review state. */
@@ -53,26 +66,52 @@ export interface ReviewData {
  * and derives the states and the round at `now`.
  */
 export async function loadReview(
-	session: Pick<Session, 'study' | 'zone'>,
-	workspace: Pick<Workspace, 'id' | 'language'>,
+	session: Pick<Session, 'study' | 'zone'> & Partial<Pick<Session, 'dictionaries'>>,
+	workspace: Pick<Workspace, 'id' | 'language'> & Partial<Pick<Workspace, 'settings'>>,
 	now: number = Date.now(),
 	opts: { force?: boolean } = {}
 ): Promise<ReviewData> {
-	const [history, packs] = await Promise.all([
+	const [history, installed] = await Promise.all([
 		loadStudyHistory(session.study, workspace.id, opts),
 		listGrammar(workspace.language)
 	]);
 	const ctx = contextForData(session.zone, history, workspace.id, now);
 	const states = grammarPointStates(history.grammarRuns, ctx.clock);
+	const language = chooseExplanation(installed, explanationPrefs(session, workspace));
+	const packs = shownPacks(installed, language);
 	const titles = new Map<string, string>();
-	for (const p of packs) for (const l of p.lessons ?? []) titles.set(grammarPoint(p.packId, l.id), l.title);
+	const lessons = new Map<string, { packId: string; lessonId: string }>();
+	for (const p of packs)
+		for (const l of p.lessons ?? []) {
+			titles.set(pointOf(p, l.id), l.title);
+			lessons.set(pointOf(p, l.id), { packId: p.packId, lessonId: l.id });
+		}
 	return {
 		packs,
+		languages: explanationLanguages(installed),
+		language,
+		lessons,
 		progress: grammarProgress(history.grammarRuns),
 		states,
 		round: grammarReviewRound(candidatePoints(packs), states, now, ctx.day),
 		titles
 	};
+}
+
+/**
+ * explanationPrefs: the explanation languages a workspace prefers, in order (#766): its stored choice, its meaning
+ * language (the first of its dictionaries of its language), the interface language.
+ */
+export function explanationPrefs(
+	session: Partial<Pick<Session, 'dictionaries'>>,
+	workspace: Pick<Workspace, 'language'> & Partial<Pick<Workspace, 'settings'>>
+): (string | null)[] {
+	const dictionaries = session.dictionaries;
+	const meaning =
+		dictionaries === undefined
+			? null
+			: meaningLanguageOf(dictionaries.list, dictionaries.prefs(workspace as Workspace), workspace.language);
+	return [readGrammarLanguage(workspace.settings), meaning, getLanguage()];
 }
 
 /** The exercises of a point's review number `reviews`: the picked examples, a cloze's choices shuffled per review. */

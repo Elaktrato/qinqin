@@ -1,5 +1,6 @@
 {
 	"grammar.browse.allTopics": "The topic filter's first option: no filter, every lesson shows.",
+	"grammar.browse.explainedIn": "Label of the Grammar page's select of the language the grammar lessons are explained in (shown when the study language's lessons come in more than one, e.g. Russian lessons explained in English or in German); the options are language names. Saved per workspace.",
 	"grammar.browse.lessonDone": "Grammar page, the accessible name of the small check at the end of a lesson row: the learner has finished this lesson (at least one practice run), not merely opened it. Read by screen readers after the row's pattern and meaning; not shown as text.",
 	"grammar.browse.sameAs": "Grammar page, small line in a lesson row: another installed pack teaches the same point at another level. {title} is that lesson's title, {level} its level name, e.g. \"Level N4 · Everyday Japanese\".",
 	"grammar.browse.topic": "Label of the Grammar list's filter by grammar topic (a select listing the topics, e.g. \"Particles\", \"Conditions\").",
