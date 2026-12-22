@@ -180,6 +180,9 @@ func TestLanguagePacksInstallAndRemoveOneLanguage(t *testing.T) {
 		t.Fatalf("remove = %d", r.StatusCode)
 	}
 	got = readLanguagePacks(t, r)
+	if got.Running != nil {
+		t.Errorf("the removal's answer still shows %+v running", got.Running)
+	}
 	if got.Languages[0].Installed != 0 || got.Languages[0].Workspaces != 1 || got.Languages[0].Cards != 1 {
 		t.Errorf("after the removal: %+v", got.Languages[0])
 	}

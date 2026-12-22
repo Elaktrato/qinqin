@@ -226,7 +226,7 @@ func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(
 
 // recordChoice stores the languages whose bundled packs are installed now as
 // the server's choice (what `qinqin seed` installs without flags): each
-// offered language with a pack of its own installed and, since a choice's
+// language with a bundled pack of its own installed and, since a choice's
 // meaning languages count for all its languages, each meaning language that
 // every chosen language offering it has installed (or one has, when it was
 // chosen before). A stored "every pack", or none, stays while packs are
@@ -239,7 +239,7 @@ func (f *firstSeeder) recordChoice(ctx context.Context, adding bool) error {
 	if adding && (!ok || stored.All) {
 		return nil // no choice stored is every pack too
 	}
-	list, offered, err := f.bundle()
+	list, _, err := f.bundle()
 	if err != nil {
 		return err
 	}
@@ -251,8 +251,10 @@ func (f *firstSeeder) recordChoice(ctx context.Context, adding bool) error {
 	// gloss -> language -> whether a pack of it is installed
 	glosses := map[string]map[string]bool{}
 	for _, p := range list {
+		// Every language with a pack of its own installed, offered or not
+		// (a grammar pack of a language without a bundled dictionary).
 		s := p.study()
-		if len(s) != 1 || !offered[s[0]] {
+		if len(s) != 1 {
 			continue
 		}
 		_, in := installed[p.key()]

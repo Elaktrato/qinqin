@@ -95,7 +95,7 @@
 	async function follow(started = ''): Promise<void> {
 		if (following) return;
 		const language = started || list?.running?.language || '';
-		if (!language) return;
+		if (!started && !list?.running) return;
 		following = true;
 		const removing = !started && list?.running?.kind === 'remove';
 		try {
@@ -114,7 +114,8 @@
 				}
 			}
 			if (stopped || !list) return;
-			if (removing) {
+			if (removing || !language) {
+				// A removal or the Setup seed ended: no install of this page to report.
 				onchange?.();
 				return;
 			}

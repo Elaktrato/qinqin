@@ -118,6 +118,19 @@ describe('LanguagePacks', () => {
 		expect(screen.queryByText('Japanese is installed.')).toBeNull();
 	});
 
+	it('follows the Setup seed and enables the buttons once it ends', async () => {
+		let n = 0;
+		show({
+			get: async () =>
+				n++ === 0
+					? answer([ja, zh], { running: { language: '', kind: 'setup', done: 0, total: 0 } })
+					: answer([ja, zh])
+		});
+		await waitFor(() =>
+			expect((screen.getByRole('button', { name: 'Install Chinese' }) as HTMLButtonElement).disabled).toBe(false)
+		);
+	});
+
 	it('shows nothing when the server has no bundled languages', async () => {
 		const get = vi.fn(async () => answer([]));
 		show({ get });

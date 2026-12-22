@@ -327,6 +327,7 @@ func (s *adminAPI) handleRemoveLanguagePacks(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	f.mu.Lock()
+	f.job = nil // done: the answer shows nothing running
 	if f.jobFailed == code {
 		f.jobFailed = ""
 	}
