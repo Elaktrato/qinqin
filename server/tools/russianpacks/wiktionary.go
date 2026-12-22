@@ -339,7 +339,10 @@ var coarseSense = []string{"vulgar", "obscene", "derogatory", "pejorative", "off
 // already name it (English: in the leading bracket of English Wiktionary's
 // raw gloss, where a slur label names offensive; German: German
 // Wiktionary's own labels, where vulgär does not name obscene, мат being
-// stronger), and the German word put in front when none does.
+// stronger, and diskriminierend names offensive), and the German word put
+// in front when none does. A slur is „diskriminierend“, the senses
+// contract's slur word, not „beleidigend“, which the app reads as
+// derogatory (#799).
 type coarseLabel struct {
 	en, de []string
 	deWord string
@@ -350,8 +353,8 @@ var coarseTags = map[string]coarseLabel{
 	"obscene":    {[]string{"obscene"}, []string{"obszön"}, "obszön"},
 	"derogatory": {[]string{"derogatory", "pejorative"}, []string{"abwertend", "pejorativ"}, "abwertend"},
 	"pejorative": {[]string{"derogatory", "pejorative"}, []string{"abwertend", "pejorativ"}, "abwertend"},
-	"offensive":  {[]string{"offensive", "slur"}, []string{"beleidigend"}, "beleidigend"},
-	"slur":       {[]string{"slur"}, []string{"beleidigend"}, "beleidigend"},
+	"offensive":  {[]string{"offensive", "slur"}, []string{"beleidigend", "diskriminierend", "rassistisch"}, "beleidigend"},
+	"slur":       {[]string{"slur"}, []string{"diskriminierend", "rassistisch"}, "diskriminierend"},
 	"slang":      {[]string{"slang"}, []string{"slang"}, "Slang"},
 }
 
@@ -359,7 +362,7 @@ var coarseTags = map[string]coarseLabel{
 // or a label that names one) and which labels go in front of its gloss: the
 // tags of coarseSense its own label does not name, as English words (English
 // Wiktionary) or German ones (German Wiktionary), each once, in coarseSense's
-// order (German: vulgär, obszön, abwertend, beleidigend, Slang).
+// order (German: vulgär, obszön, abwertend, beleidigend, diskriminierend, Slang).
 func coarseLabels(s kSense, edition string) (bool, []string) {
 	var label []string // the sense's own label words, lower case
 	if edition == "de" {
@@ -388,6 +391,11 @@ func coarseLabels(s kSense, edition string) (bool, []string) {
 			continue
 		}
 		rough = rough || t != "slang"
+		// German: a slur's diskriminierend names offensive, one way only, as
+		// in English.
+		if edition == "de" && t == "offensive" && slices.Contains(s.Tags, "slur") {
+			continue
+		}
 		// Each word once; in English a tag of the same kind as one already
 		// added is named by it (derogatory, pejorative).
 		if !slices.Contains(add, word) && (edition == "de" || !slices.ContainsFunc(words, func(w string) bool { return slices.Contains(add, w) })) {

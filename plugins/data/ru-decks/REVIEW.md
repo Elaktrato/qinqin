@@ -41,7 +41,8 @@ ranked 135 candidate aspect pairs (pairs `ru-words` records, by the `ru-frequenc
 - **Stress:** до́брый ве́чер and роди́тели had none in the export; two lines in `server/tools/russianpacks/stress-overrides.tsv`
   (the topic label and level placement of до́брый ве́чер follow the new key).
 - **Meanings:** 79 lines of `gloss-overrides.tsv`. Blocking ones: по-неме́цки had no English meaning; the vulgar sense of
-  пе́рец was unlabelled (labelled `vulgär`, moved last); and the false friends' own meanings repeated the trap
+  пе́рец was unlabelled (labelled `vulgär`, moved last; since the merge with #799, "(salopp) Schwanz (Penis)", see
+  `server/tools/russianpacks/REVIEW.md`, "Merge with #726"); and the false friends' own meanings repeated the trap
   (ко́нкурс "Konkurs", мармела́д "Marmelade", аншла́г "Bekanntmachung", интеллиге́нтный "intelligent", дека́да "Dekade",
   аспира́нт "Aspirant", нове́лла "novel", гимна́зия "gymnasia", эффе́ктный "effective", бискви́т "biscuit", аккура́тный
   "exact", арти́ст "artist" …), removed or replaced.

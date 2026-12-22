@@ -13,6 +13,7 @@ func TestGlossOverrides(t *testing.T) {
 		"openrussian-de\tиме́ть|verb\tremove\tbumsen\t-\tvulgar",
 		"openrussian-en\tговори́ть|verb\treplace\ttalk gapirish\ttalk\tUzbek",
 		"openrussian-en\tсогла́сный|adjective\tfirst\tagree\t-\tthe core sense first",
+		"openrussian-de\tнога́|noun\tfirst\tBein\t-\tthe core gloss first in its sense (#799)",
 		"openrussian-en\tчува́к|noun\tadd\t-\tdude ; guy\tno English meaning",
 		"openrussian-en\tеё|other\tadd\t-\ther ; hers\tthe possessive",
 		"openrussian-en\tнет|other\tremove\tno such gloss\t-\tfinds nothing",
@@ -28,7 +29,10 @@ func TestGlossOverrides(t *testing.T) {
 		{Word: "согласный", Reading: "согла́сный", Key: "согла́сный|adjective", Senses: [][]string{{"consonantal"}, {"agree", "willing"}}},
 		{Word: "её", Reading: "её", Key: "её|other", Senses: [][]string{{"genitive of she"}}},
 	}
-	de := []glossLine{{Word: "иметь", Reading: "име́ть", Key: "име́ть|verb", Senses: [][]string{{"haben"}, {"bumsen", "ficken"}}}}
+	de := []glossLine{
+		{Word: "иметь", Reading: "име́ть", Key: "име́ть|verb", Senses: [][]string{{"haben"}, {"bumsen", "ficken"}}},
+		{Word: "нога", Reading: "нога́", Key: "нога́|noun", Senses: [][]string{{"Fuß", "Bein"}}},
+	}
 	known := func(k string) bool { return k != "нет|other" && k != "мимо|other" }
 	en = g.addMissing(idMeaningEN, g.apply(idMeaningEN, en), known)
 	de = g.addMissing(idMeaningDE, g.apply(idMeaningDE, de), known)
@@ -41,7 +45,8 @@ func TestGlossOverrides(t *testing.T) {
 		"согла́сный|adjective": {{"agree", "willing"}, {"consonantal"}},
 		"её|other":             {{"genitive of she"}, {"her", "hers"}},
 		"чува́к|noun":          {{"dude", "guy"}},
-		"име́ть|verb":          {{"haben"}}, // the emptied sense goes
+		"име́ть|verb":          {{"haben"}},       // the emptied sense goes
+		"нога́|noun":           {{"Bein", "Fuß"}}, // first puts the gloss first in its sense too
 	}
 	for k, w := range want {
 		if !slices.EqualFunc(got[k], w, slices.Equal) {
@@ -53,11 +58,11 @@ func TestGlossOverrides(t *testing.T) {
 			t.Errorf("an added line: %+v", l)
 		}
 	}
-	if g.count(idMeaningEN) != 4 || g.count(idMeaningDE) != 2 {
+	if g.count(idMeaningEN) != 4 || g.count(idMeaningDE) != 3 {
 		t.Errorf("counts en %d, de %d", g.count(idMeaningEN), g.count(idMeaningDE))
 	}
 	r := g.report()
-	if !strings.Contains(r, "9 lines, 6 applied; finding nothing: 3") || !strings.Contains(r, "нет|other remove no such gloss") {
+	if !strings.Contains(r, "10 lines, 7 applied; finding nothing: 3") || !strings.Contains(r, "нет|other remove no such gloss") {
 		t.Errorf("report %q", r)
 	}
 	if n := reviewedNotice("x; nothing was rewritten."); !strings.Contains(n, "nothing else was rewritten.") || !strings.Contains(n, "not yet by a person") {
@@ -92,6 +97,12 @@ func TestGlossOverrideLabels(t *testing.T) {
 		"openrussian-de\tиспо́ртить|verb\tadd\t-\tversauen\tsplit the register",
 		"openrussian-de\tиспо́ртить|verb\tlabel\tversauen\tsalopp\tsplit the register",
 		"openrussian-en\tкруто́й|adjective\tlabel\tbadass\tslang\ta slang meaning",
+		// #799: hand notes for glosses that are themselves offensive; a slur label moves like the others.
+		"openrussian-de\tнегр|noun\tadd\t-\tSchwarzer\ta neutral translation",
+		"openrussian-de\tнегр|noun\tfirst\tSchwarzer\t-\tthe neutral translation first",
+		"openrussian-de\tнегр|noun\tlabel\tNeger\tdiskriminierend\tthe German gloss is a slur",
+		"openrussian-en\tнегритёнок|noun\tlabel\tpickaninny\tslur\tthe English gloss is a slur",
+		"openrussian-de\tнегритя́нка|noun\tlabel\tFarbige\tbeleidigend\toffensive in German",
 	}, "\n")
 	g, err := readGlossOverrides(src)
 	if err != nil {
@@ -101,8 +112,13 @@ func TestGlossOverrideLabels(t *testing.T) {
 		{Key: "име́ть|verb", Senses: [][]string{{"bumsen", "haben"}, {"besitzen"}, {"ficken"}}},
 		{Key: "гей|noun", Senses: [][]string{{"Gay", "Schwuler", "Homo"}, {"hey"}}},
 		{Key: "испо́ртить|verb", Senses: [][]string{{"verderben / versauen"}, {"ruinieren"}}},
+		{Key: "негр|noun", Senses: [][]string{{"Neger"}}},
+		{Key: "негритя́нка|noun", Senses: [][]string{{"Schwarze", "Farbige"}}},
 	}
-	en := []glossLine{{Key: "круто́й|adjective", Senses: [][]string{{"steep"}, {"tough", "badass"}, {"cool"}}}}
+	en := []glossLine{
+		{Key: "круто́й|adjective", Senses: [][]string{{"steep"}, {"tough", "badass"}, {"cool"}}},
+		{Key: "негритёнок|noun", Senses: [][]string{{"Black child", "pickaninny"}}},
+	}
 	de = g.apply(idMeaningDE, de)
 	en = g.apply(idMeaningEN, en)
 	got := map[string][][]string{}
@@ -114,6 +130,9 @@ func TestGlossOverrideLabels(t *testing.T) {
 		"гей|noun":          {{"Gay", "Schwuler"}, {"hey"}, {"(abwertend) Homo"}},
 		"испо́ртить|verb":   {{"verderben"}, {"ruinieren"}, {"(salopp) versauen"}},
 		"круто́й|adjective": {{"steep"}, {"tough", "(slang) badass"}, {"cool"}}, // slang keeps its place
+		"негр|noun":         {{"Schwarzer"}, {"(diskriminierend) Neger"}},
+		"негритёнок|noun":   {{"Black child"}, {"(slur) pickaninny"}},
+		"негритя́нка|noun":  {{"Schwarze"}, {"(beleidigend) Farbige"}},
 	}
 	for k, w := range want {
 		if !slices.EqualFunc(got[k], w, slices.Equal) {
