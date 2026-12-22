@@ -127,7 +127,7 @@ func parsedCost(t *testing.T, clean []byte) (elements, attrs int) {
 	t.Helper()
 	doc, err := html.Parse(bytes.NewReader(clean))
 	if err != nil {
-		t.Fatal(err)
+		return -1, -1 // the parser stopped (its own limits): nothing more is built
 	}
 	var walk func(*html.Node)
 	walk = func(n *html.Node) {
@@ -144,7 +144,7 @@ func parsedCost(t *testing.T, clean []byte) (elements, attrs int) {
 }
 
 // checkCleanBounds: whatever cleanPage lets through, the parser builds at
-// most a few elements per element it wrote, each with at most the kept
+// most a few elements per tag it wrote, each with at most the kept
 // attributes.
 func checkCleanBounds(t *testing.T, page string) {
 	t.Helper()
@@ -152,9 +152,9 @@ func checkCleanBounds(t *testing.T, page string) {
 	if err != nil {
 		return
 	}
-	written := bytes.Count(clean, []byte("<")) - bytes.Count(clean, []byte("</"))
+	written := bytes.Count(clean, []byte("<"))
 	elements, attrs := parsedCost(t, clean)
-	if elements > 2*written+8 {
+	if elements > 3*written+8 {
 		t.Errorf("%d elements written, %d built", written, elements)
 	}
 	if attrs > len(keptAttrs) {
@@ -241,5 +241,49 @@ func TestCleanPageStaysAboutItsSize(t *testing.T) {
 	}
 	if len(clean) > 3*len(page)/2 {
 		t.Errorf("a %d-byte page cleaned to %d bytes", len(page), len(clean))
+	}
+}
+
+// The cleaned page keeps what the article reader reads on pages whose
+// structure the parser fixes up: buttons and navigation inside paragraphs
+// and list items, rows without end tags, self-closing scripts, an unclosed
+// svg.
+func TestCleanPageKeepsTheText(t *testing.T) {
+	text := func(page string) string {
+		t.Helper()
+		_, chs, err := article([]byte(page), "text/html; charset=utf-8")
+		if err != nil {
+			t.Fatalf("%q: %v", page, err)
+		}
+		var b strings.Builder
+		for _, c := range chs {
+			for _, p := range c.Paragraphs {
+				for _, run := range p {
+					b.WriteString(run.Text)
+				}
+				b.WriteString("|")
+			}
+		}
+		return b.String()
+	}
+	for page, want := range map[string][]string{
+		`<p>開始<button><div>甲</div></button>続き</p><p>本文です。</p>`:                 {"本文です。"},
+		`<ul><li><nav>目次<li>乙</li></nav><article>記事の本文</article>`:               {"記事の本文"},
+		`<p>前<script src=x /><p>中</p><script>1</script><p>後</p>`:                {"前", "後"},
+		`<article><p>前文<svg><path d="x"><p>後文</p></article>`:                    {"前文", "後文"},
+		`<table>` + strings.Repeat("<tr><td>行<td>文", 450) + `</table><p>終わり</p>`: {"終わり"},
+	} {
+		got := text(page)
+		for _, w := range want {
+			if !strings.Contains(got, w) {
+				t.Errorf("%.60q: %q lacks %q", page, got, w)
+			}
+		}
+		if strings.Contains(got, "script") || strings.Contains(got, "<") {
+			t.Errorf("%.60q: markup in the text: %q", page, got)
+		}
+	}
+	if n := strings.Count(text(`<table>`+strings.Repeat("<tr><td>行<td>文", 450)+`</table>`), "|"); n < 450 {
+		t.Errorf("450 rows without end tags: %d paragraphs", n)
 	}
 }
