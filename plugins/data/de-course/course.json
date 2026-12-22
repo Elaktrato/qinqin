@@ -2324,10 +2324,10 @@
      ],
      "text": {
       "title": "Hallo!",
-      "body": "— Hallo! Ich bin Ana. Und wer bist du?\n— Ich bin Jonas. Bist du neu hier?\n— Ja. Ich bin aus Kroatien, aus Split.\n— Und wo ist Split?\n— In Dalmatien, am Meer.",
+      "body": "— Hallo! Ich bin Ana. Wie heißt du?\n— Ich heiße Jonas. Bist du meine Nachbarin?\n— Ja, das bin ich. Willkommen, Jonas!\n— Danke, Ana!",
       "translation": {
-       "en": "“Hi! I'm Ana. And who are you?”\n“I'm Jonas. Are you new here?”\n“Yes. I'm from Croatia, from Split.”\n“And where is Split?”\n“In Dalmatia, by the sea.”",
-       "hr": "– Bok! Ja sam Ana. A tko si ti?\n– Ja sam Jonas. Jesi li nova ovdje?\n– Jesam. Iz Hrvatske sam, iz Splita.\n– A gdje je Split?\n– U Dalmaciji, na moru."
+       "en": "“Hi! I'm Ana. What's your name?”\n“My name is Jonas. Are you my neighbour?”\n“Yes, that's me. Welcome, Jonas!”\n“Thanks, Ana!”",
+       "hr": "– Bok! Ja sam Ana. Kako se zoveš?\n– Zovem se Jonas. Jesi li ti moja susjeda?\n– Da, to sam ja. Dobro došao, Jonase!\n– Hvala, Ana!"
       }
      }
     },
@@ -2350,11 +2350,11 @@
       "de-grammar-hr:a1-sie-sie-sie"
      ],
      "text": {
-      "title": "Ich lerne Deutsch",
-      "body": "Ich heiße Marko und ich wohne in Zagreb. Ich arbeite in einem Büro. Jetzt lerne ich Deutsch. Mein Kollege Tom kommt aus Wien. Kroatisch versteht er noch nicht, aber er lernt es auch.",
+      "title": "Ich spreche Deutsch",
+      "body": "Ich heiße Marko und ich arbeite im Büro. Ich spreche Kroatisch und Englisch, aber Deutsch spreche ich nicht so gut. Meine Nachbarin heißt Frau Weber. Sie spricht Deutsch und Französisch. Wir sprechen nur Deutsch, und sie sagt: „Sie machen das gut!“",
       "translation": {
-       "en": "My name is Marko and I live in Zagreb. I work in an office. Now I'm learning German. My colleague Tom comes from Vienna. He doesn't understand Croatian yet, but he is learning it too.",
-       "hr": "Zovem se Marko i živim u Zagrebu. Radim u uredu. Sada učim njemački. Moj kolega Tom dolazi iz Beča. Hrvatski još ne razumije, ali i on ga uči."
+       "en": "My name is Marko and I work in an office. I speak Croatian and English, but I don't speak German so well. My neighbour is called Mrs Weber. She speaks German and French. We only speak German, and she says: ‘You're doing well!’",
+       "hr": "Zovem se Marko i radim u uredu. Govorim hrvatski i engleski, ali njemački ne govorim tako dobro. Moja susjeda zove se gospođa Weber. Ona govori njemački i francuski. Govorimo samo njemački, a ona kaže: „Dobro vam ide!“"
       }
      }
     },
@@ -2401,10 +2401,10 @@
      ],
      "text": {
       "title": "Meine Familie",
-      "body": "Das ist meine Familie. Mein Vater ist Lehrer und meine Mutter ist Ärztin. Ich habe einen Bruder und eine Schwester. Mein Bruder hat zwei Kinder. Unsere Oma wohnt bei uns. Wir haben auch einen Hund.",
+      "body": "Das ist meine Familie. Mein Vater ist Lehrer und meine Mutter arbeitet im Büro. Ich habe einen Bruder und eine Schwester. Mein Bruder hat einen Sohn und eine Tochter. Unsere Oma lebt mit uns zusammen. Wir haben auch einen Hund.",
       "translation": {
-       "en": "This is my family. My father is a teacher and my mother is a doctor. I have a brother and a sister. My brother has two children. Our grandma lives with us. We also have a dog.",
-       "hr": "Ovo je moja obitelj. Otac mi je učitelj, a majka liječnica. Imam brata i sestru. Moj brat ima dvoje djece. Baka živi s nama. Imamo i psa."
+       "en": "This is my family. My father is a teacher and my mother works in an office. I have a brother and a sister. My brother has a son and a daughter. Our grandma lives with us. We also have a dog.",
+       "hr": "Ovo je moja obitelj. Otac mi je učitelj, a majka radi u uredu. Imam brata i sestru. Moj brat ima sina i kćer. Naša baka živi s nama. Imamo i psa."
       }
      }
     },
@@ -2473,10 +2473,10 @@
      ],
      "text": {
       "title": "Mein Tag",
-      "body": "Von Montag bis Freitag stehe ich um sechs Uhr auf. Ich frühstücke und um sieben fahre ich zur Arbeit. Ich arbeite bis vier. Am Abend kaufe ich ein und koche. Um elf Uhr gehe ich ins Bett.",
+      "body": "Von Montag bis Freitag stehe ich um sechs auf. Ich dusche und frühstücke, und um sieben gehe ich ins Büro. Um fünf kaufe ich ein und koche. Um elf gehe ich schlafen. Am Samstag und am Sonntag stehe ich um neun auf.",
       "translation": {
-       "en": "From Monday to Friday I get up at six o'clock. I have breakfast, and at seven I go to work. I work until four. In the evening I go shopping and cook. At eleven o'clock I go to bed.",
-       "hr": "Od ponedjeljka do petka ustajem u šest sati. Doručkujem, a u sedam idem na posao. Radim do četiri. Navečer idem u kupnju i kuham. U jedanaest sati idem u krevet."
+       "en": "From Monday to Friday I get up at six. I shower and have breakfast, and at seven I go to the office. At five I go shopping and cook. At eleven I go to bed. On Saturday and Sunday I get up at nine.",
+       "hr": "Od ponedjeljka do petka ustajem u šest. Tuširam se i doručkujem, a u sedam idem u ured. U pet idem u kupnju i kuham. U jedanaest idem spavati. U subotu i nedjelju ustajem u devet."
       }
      }
     },
@@ -2497,10 +2497,10 @@
      ],
      "text": {
       "title": "Am Wochenende",
-      "body": "Lena spielt gern Fußball, aber ihr Freund Paul liest lieber. Am Samstag fährt Lena Rad. Paul sieht oft fern oder er trifft Freunde. Am Sonntag schwimmen sie zusammen.",
+      "body": "Lena spielt gern Fußball, aber ihr Freund Paul liest lieber. Am Samstag läuft Lena. Paul sieht fern oder er spielt Gitarre. Am Sonntag schwimmen sie zusammen.",
       "translation": {
-       "en": "Lena likes playing football, but her boyfriend Paul prefers reading. On Saturday Lena goes cycling. Paul often watches TV or meets friends. On Sunday they go swimming together.",
-       "hr": "Lena rado igra nogomet, ali njezin dečko Paul radije čita. U subotu Lena vozi bicikl. Paul često gleda televiziju ili se sastaje s prijateljima. U nedjelju zajedno plivaju."
+       "en": "Lena likes playing football, but her boyfriend Paul prefers reading. On Saturday Lena goes running. Paul watches TV or plays the guitar. On Sunday they go swimming together.",
+       "hr": "Lena rado igra nogomet, ali njezin dečko Paul radije čita. U subotu Lena trči. Paul gleda televiziju ili svira gitaru. U nedjelju zajedno plivaju."
       }
      }
     },
@@ -2615,10 +2615,10 @@
      ],
      "text": {
       "title": "Wie geht es dir?",
-      "body": "— Hallo, Sara! Wie geht es dir?\n— Jetzt gut, danke. Aber letzte Woche war ich krank. Ich hatte Fieber.\n— Oh! Und deine Mutter? Wie geht es ihr?\n— Ihr geht es auch gut.",
+      "body": "— Hallo, Sara! Wie geht es dir?\n— Jetzt gut, danke. Aber letzte Woche war ich krank. Ich hatte Fieber.\n— Und deine Mutter? Wie geht es ihr?\n— Ihr geht es auch gut.",
       "translation": {
-       "en": "“Hi, Sara! How are you?”\n“Fine now, thanks. But last week I was ill. I had a fever.”\n“Oh! And your mother? How is she?”\n“She's fine too.”",
-       "hr": "– Bok, Sara! Kako si?\n– Sada dobro, hvala. Ali prošloga tjedna bila sam bolesna. Imala sam temperaturu.\n– O! A tvoja mama? Kako je ona?\n– I ona je dobro."
+       "en": "“Hi, Sara! How are you?”\n“Fine now, thanks. But last week I was ill. I had a fever.”\n“And your mother? How is she?”\n“She's fine too.”",
+       "hr": "– Bok, Sara! Kako si?\n– Sada dobro, hvala. Ali prošloga tjedna bila sam bolesna. Imala sam temperaturu.\n– A tvoja mama? Kako je ona?\n– I ona je dobro."
       }
      }
     }
