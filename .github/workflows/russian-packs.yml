@@ -83,7 +83,7 @@ jobs:
           up="$RUNNER_TEMP/wiktionary"
           mkdir -p "$up" "$RUNNER_TEMP/report"
           get() {
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$2" "$1"
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1"
           }
           text() {
             sed -e 's/<[^>]*>/ /g' "$1" | tr -s ' \t' ' ' | sed -e '/^ *$/d'
@@ -137,7 +137,7 @@ jobs:
           mkdir -p "$oc"
           pin=server/tools/russianpacks/opencorpora-pin.json
           # A failed download names its URL and HTTP status, so a moved file is found from the log alone.
-          get() { curl -fsSL --retry 3 -o "$1" "$2" || { echo "::error::download failed ($?): $2 (HTTP $(curl -s -o /dev/null -w '%{http_code}' "$2"))"; return 1; }; }
+          get() { curl -fsSL --retry 6 --retry-delay 20 -o "$1" "$2" || { echo "::error::download failed ($?): $2 (HTTP $(curl -s -o /dev/null -w '%{http_code}' "$2"))"; return 1; }; }
           get "$oc/pymorphy3-dicts-ru.tar.gz" "$(jq -r .url "$pin")"
           size="$(stat -c %s "$oc/pymorphy3-dicts-ru.tar.gz")"
           if [ "$size" != "$(jq -r .bytes "$pin")" ]; then echo "::error::pymorphy3-dicts-ru is $size bytes, not the pinned $(jq -r .bytes "$pin")"; exit 1; fi
@@ -180,7 +180,7 @@ jobs:
           set -euo pipefail
           pin=server/tools/russianpacks/frequency-pin.json
           url="https://raw.githubusercontent.com/hermitdave/FrequencyWords/$(jq -r .commit "$pin")/$(jq -r .path "$pin")"
-          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$RUNNER_TEMP/ru_full.txt" "$url"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$RUNNER_TEMP/ru_full.txt" "$url"
           printf -- '- %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$RUNNER_TEMP/ru_full.txt")" "$(sha256sum "$RUNNER_TEMP/ru_full.txt" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
       - name: Build ru-frequency
         working-directory: server
@@ -211,7 +211,7 @@ jobs:
           set -euo pipefail
           pin=server/tools/russianpacks/levels-pin.json
           url="$(jq -r '.files["openrussian-levels/words-levels.csv"].url' "$pin")"
-          if curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$RUNNER_TEMP/words-levels.csv" "$url"; then
+          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$RUNNER_TEMP/words-levels.csv" "$url"; then
             printf -- '- %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$RUNNER_TEMP/words-levels.csv")" "$(sha256sum "$RUNNER_TEMP/words-levels.csv" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
@@ -243,7 +243,7 @@ jobs:
           tat=https://downloads.tatoeba.org/exports
           printf '\n## Tatoeba\n\n' >> "$GITHUB_STEP_SUMMARY"
           fetch() {
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$2" "$1"
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1"
             printf -- '- %s (%s bytes, sha256 %s), read %s\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" "$(date -u +%F)" >> "$GITHUB_STEP_SUMMARY"
           }
           fetch https://tatoeba.org/en/downloads "$up/downloads.html"
@@ -266,7 +266,7 @@ jobs:
           # CC0: the per-language lists of the three languages, else the whole export's list.
           cc0=yes
           for l in rus eng deu; do
-            if ! curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/${l}_sentences_CC0.tsv.bz2" "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2"; then cc0=no; fi
+            if ! curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/${l}_sentences_CC0.tsv.bz2" "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2"; then cc0=no; fi
           done
           if [ "$cc0" = yes ]; then
             for l in rus eng deu; do printf -- '- %s\n' "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"; done
@@ -276,8 +276,8 @@ jobs:
             tar -xjf "$up/sentences_CC0.tar.bz2" -C "$up"
           fi
           # The links of the two pairs, else the whole links file (both directions, every language).
-          if curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/rus-eng_links.tsv.bz2" "$tat/per_language/rus/rus-eng_links.tsv.bz2" &&
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/rus-deu_links.tsv.bz2" "$tat/per_language/rus/rus-deu_links.tsv.bz2"; then
+          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/rus-eng_links.tsv.bz2" "$tat/per_language/rus/rus-eng_links.tsv.bz2" &&
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/rus-deu_links.tsv.bz2" "$tat/per_language/rus/rus-deu_links.tsv.bz2"; then
             printf -- '- %s\n- %s\n' "$tat/per_language/rus/rus-eng_links.tsv.bz2" "$tat/per_language/rus/rus-deu_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
           else
             rm -f "$up"/rus-*_links.tsv.bz2
