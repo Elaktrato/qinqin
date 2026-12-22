@@ -13,7 +13,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Lookups of older Portuguese spellings** (`lemma/README.md`, "Older Portuguese spellings"): a word no entry matches
   whole is looked up by the spellings it stands for in a text from before the reforms (ph, th, rh, y, doubled
   consonants, the silent c and p of 1990, accents by the search key); its results span the word as written and their
-  `reasons` start with `older spelling`.
+  `reasons` start with `older spelling` (or `other accents` when only the word's own accents differ).
 - **Reflexive senses first**: a verb read with the pronoun se joined to it (chama-se) lists, per dictionary, the senses
   labelled reflexive or pronominal first.
 - The AI prompts name Portuguese "European Portuguese"; the suggested feeds may be Portuguese (RTP Notícias).

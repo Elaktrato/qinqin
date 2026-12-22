@@ -29,6 +29,9 @@ type Cache struct {
 	// lemmaForms holds the form index's lemmas by key (forms.go), absent
 	// keys as nil.
 	lemmaForms map[string][]lemmaforms.Lemma
+	// older holds olderParts' answer for each word (oldspelling.go), at
+	// offsets 0 and the word's length; nil for none.
+	older map[string][]Result
 }
 
 // probeKey is a window and the limit buildProbes effectively had for it
@@ -58,6 +61,7 @@ func NewCache() *Cache {
 		forms: map[string][]lexicon.Entry{}, readings: map[string][]lexicon.Entry{},
 		freqs: map[int64][]Frequency{}, retired: map[int64]bool{}, names: map[int64]string{},
 		probes: map[probeKey]probed{}, lemmaForms: map[string][]lemmaforms.Lemma{},
+		older: map[string][]Result{},
 	}
 }
 

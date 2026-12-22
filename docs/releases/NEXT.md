@@ -178,8 +178,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   import texts, web pages and epubs, Project Gutenberg's Portuguese works (marked "Older spelling"), RTP Notícias as a
   suggested news feed, and a story from your words. With `pt-forms` and `pt-lemma` installed, the Words tab counts the
   words you know by dictionary form (falámos counts as falar, chama-se as chamar), word highlighting works, and the
-  browser add-on looks up Portuguese words whole. In older books a word written as before the spelling reforms is
-  looked up as today's (pharmacia is farmácia, elle ele, acção ação). A verb with se joined to it shows its reflexive
+  browser add-on looks up Portuguese words whole. A word written as before the spelling reforms, common in older
+  books, is looked up as today's (pharmacia is farmácia, elle ele, acção ação). A verb with se joined to it shows its reflexive
   meanings first (chama-se: "to be called"). Practice offers the translation exercises in Portuguese, and every AI
   feature of a Portuguese workspace is asked for European Portuguese.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation

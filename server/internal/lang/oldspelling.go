@@ -23,9 +23,9 @@ const doubledConsonants = "bdfglmnpt"
 
 // OlderSpellings returns, in a language whose profile folds ao1990
 // (Portuguese), the spellings a word written before the reforms may stand
-// for, as written first: s with ph, th and rh written f, t and r, y written i
-// and a doubled consonant written once (pharmacia is farmacia, theatro
-// teatro, estylo estilo, elle ele), then CurrentSpellings of s and of that
+// for, as written first: etymologicalSpelling (ph, th and rh written f, t
+// and r, y written i, a doubled consonant written once: pharmacia is
+// farmacia, theatro teatro, estylo estilo, elle ele), then CurrentSpellings of s and of that
 // spelling (acção is ação). Never s itself, at most maxOlderSpellings. Their
 // accents may still differ from the current word's (farmacia for farmácia):
 // a caller matches them by FormFold. Some are not words, so a caller tries
@@ -53,10 +53,11 @@ func OlderSpellings(language, s string) []string {
 	return out
 }
 
-// etymologicalSpelling rewrites the letters the 1911 reform dropped: ph, th
-// and rh as f, t and r, y as i, and a doubled consonant of doubledConsonants
-// as one. A letter keeps its case (Pharmacia is Farmacia, PHARMACIA
-// FARMACIA).
+// etymologicalSpelling rewrites the letters the 1911 reform dropped: ph and
+// rh as f and r, th as t in a word of at least five letters (theatro, not
+// the English the or them), y as i before a consonant (lyrio, estylo, not
+// the English pay or boy), and a doubled consonant of doubledConsonants as
+// one. A letter keeps its case (Pharmacia is Farmacia, PHARMACIA FARMACIA).
 func etymologicalSpelling(s string) string {
 	runes := []rune(s)
 	var b strings.Builder
@@ -68,13 +69,13 @@ func etymologicalSpelling(s string) string {
 			next = unicode.ToLower(runes[i+1])
 		}
 		switch {
-		case next == 'h' && (lower == 'p' || lower == 't' || lower == 'r'):
+		case next == 'h' && (lower == 'p' || lower == 'r' || lower == 't' && len(runes) >= 5):
 			if lower == 'p' {
 				r = withCase('f', r)
 			}
 			b.WriteRune(r)
 			i++
-		case lower == 'y':
+		case lower == 'y' && consonant(next):
 			b.WriteRune(withCase('i', r))
 		case next == lower && strings.ContainsRune(doubledConsonants, lower):
 			// The first of the two is dropped; the second is written on the next turn.
@@ -91,4 +92,10 @@ func withCase(lower, like rune) rune {
 		return unicode.ToUpper(lower)
 	}
 	return lower
+}
+
+// consonant reports whether r is a Latin letter that is no vowel (y counts
+// as a vowel: lyrio's y stands between consonants).
+func consonant(r rune) bool {
+	return unicode.IsLetter(r) && unicode.Is(unicode.Latin, r) && !strings.ContainsRune("aeiouyáàâãéêíóôõúü", unicode.ToLower(r))
 }

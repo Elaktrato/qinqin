@@ -14,7 +14,7 @@ import (
 // no entry matches as written is read through the spelling it stands for:
 // ph, th, y and doubled consonants (pharmacia, theatro, estylo, elle), a
 // silent c (acção), accents the older spelling wrote otherwise or left out
-// (pharmacia is farmácia, êle ele, pharmacias the form farmácias). A word
+// (pharmacia is farmácia, pharmacias the form farmácias; êle is ele with the reason "other accents"). A word
 // written as today is never rewritten (pacto stays pacto, not pato), and a
 // word matching nothing stays unmatched.
 func TestPortugueseOlderSpellings(t *testing.T) {
@@ -43,7 +43,7 @@ func TestPortugueseOlderSpellings(t *testing.T) {
 		"No theatro.":         {"teatro (theatre) [older spelling]"},
 		"Um estylo novo.":     {"estilo (style) [older spelling]"},
 		"E elle disse.":       {"ele (he) [older spelling]"},
-		"E êle disse.":        {"ele (he) [older spelling]"},
+		"E êle disse.":        {"ele (he) [other accents]"},
 		"O anno.":             {"ano (year) [older spelling]"},
 		"A acção.":            {"ação (action) [older spelling]"},
 		"As pharmacias.":      {"farmácia (pharmacy) [older spelling; plural]"},
@@ -56,6 +56,17 @@ func TestPortugueseOlderSpellings(t *testing.T) {
 		if !slices.Equal(got, want) {
 			t.Errorf("%q: %q, want %q", text, got, want)
 		}
+	}
+	// A word capitalised at a sentence's start is read: Elle disse.
+	if got := describe(run(t, s, "pt", "Fim. Elle disse.", 5)); !slices.Equal(got, []string{"ele (he) [older spelling]"}) {
+		t.Errorf("Elle at a sentence start: %q", got)
+	}
+	// A word capitalised inside a sentence is a name; at a sentence's start it is read.
+	if got := describe(run(t, s, "pt", "Disse que Elle veio.", 10)); got != nil {
+		t.Errorf("Elle inside a sentence: %q", got)
+	}
+	if got := describe(run(t, s, "pt", "Fim. Elle disse.", 5)); !slices.Equal(got, []string{"ele (he) [older spelling]"}) {
+		t.Errorf("Elle at a sentence start: %q", got)
 	}
 	// The results span the word as written.
 	rs := run(t, s, "pt", "A pharmacia.", 2)

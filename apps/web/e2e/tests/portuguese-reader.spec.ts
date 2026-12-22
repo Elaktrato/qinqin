@@ -117,16 +117,16 @@ test('a word of an older Portuguese spelling opens the word of today (#752)', as
 	await page.goto(`/reader/book/${bookId}/0`);
 	const paragraph = page.getByText(older);
 	await expect(paragraph).toBeVisible();
-	// [text pointed at, the word matched, the headword of today]: a doubled consonant, an accent written then.
-	for (const [text, matched, headword] of [
-		['Ella', 'Ella', 'ela'],
-		['lêr', 'lêr', 'ler']
+	// [text pointed at, the word matched, the headword of today, the reason]: a doubled consonant, an accent written then.
+	for (const [text, matched, headword, reason] of [
+		['Ella', 'Ella', 'ela', 'older spelling'],
+		['lêr', 'lêr', 'ler', 'other accents']
 	]) {
 		await pointAt(page, paragraph, text);
 		const popup = page.getByRole('dialog', { name: `Dictionary: ${matched}` });
 		await expect(popup, `${text} → ${headword}`).toBeVisible();
 		await expect(popup.getByRole('link', { name: `Open the entry for ${headword}` }).first()).toBeVisible();
-		await expect(popup).toContainText('older spelling');
+		await expect(popup).toContainText(reason);
 		await page.keyboard.press('Escape');
 		await expect(popup).toBeHidden();
 	}

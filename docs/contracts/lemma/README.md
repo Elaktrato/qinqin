@@ -440,14 +440,19 @@ lo, inside the verb)`.
 
 Most Portuguese books on Project Gutenberg predate the 1911, 1945 or 1990 reforms. A word no entry matches whole, in a
 language whose profile folds `ao1990`, is looked up (server, word mode, before any compound reading) by the spellings
-it may stand for (`lang.OlderSpellings`, at most 8): ph, th and rh written f, t and r, y written i and a doubled b, d,
-f, g, l, m, n, p or t written once, each letter keeping its case (pharmacia → farmacia, Estylo → Estilo, elle → ele;
-rr, ss and cc stay); then the current spellings of the word and of that spelling (`CurrentSpellings`: acção → ação).
-The first of them an entry matches whole wins; else the headwords and inflected forms (form index) whose search key
-(`FormFold`) is the word's or one of those spellings', at most 4 each (farmacia → farmácia, pharmacias → farmácias,
-êle → ele). Its results span the word as written (`matched` is the word) and their reasons start with `older
-spelling`. A word that matches as written is never rewritten (pacto stays pacto, never pato); one that matches none
-stays unmatched. Segmentation reads the same.
+it may stand for (`lang.OlderSpellings`, at most 8): ph and rh written f and r, th written t in a word of at least
+five letters, y written i before a consonant, and a doubled b, d, f, g, l, m, n, p or t written once, each letter
+keeping its case (pharmacia → farmacia, Estylo → Estilo, elle → ele; rr, ss and cc stay; the English the, them, pay,
+boy are left alone); then the current spellings of the word and of that spelling (`CurrentSpellings`: acção → ação).
+The first of them an entry matches whole wins (reason `older spelling`); else the headwords and inflected forms (form
+index) whose search key (`FormFold`) is the word's (reason `other accents`: êle → ele, lirio → lírio) or one of those
+spellings' (reason `older spelling`: farmacia → farmácia, pharmacias → farmácias), at most 4 each. Its results span
+the word as written (`matched` is the word) and their reasons start with that reason. It applies to every Portuguese
+text, not only old books. A word that matches as written is never rewritten (pacto stays pacto, never pato); one that
+matches none stays unmatched, and so does a word capitalised inside a sentence (a letter, digit, comma or semicolon
+before it: a name such as Thomas). Each lookup or search-key query tried costs `ProbeCost` of the request budget (none
+once it is spent), and a request's cache keeps each word's answer, so a word met again costs nothing. Segmentation
+reads the same.
 
 ## Android notes
 
