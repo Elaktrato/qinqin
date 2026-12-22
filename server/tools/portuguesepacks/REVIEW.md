@@ -165,3 +165,33 @@ The `portuguese-packs` job prints `filled.tsv` and `gaps.tsv` into its log. The 
 "read:" groups, the D11 words and the 200 most frequent filled words (D26). Fixes the check words can express (a meaning first, a Brazil label, a meaning dropped, a word held) go
 into `fill-checks.tsv`; a meaning to add by hand (haver "es gibt", sede "Durst") needs a new column, a follow-up if the
 read asks for it.
+
+## P2/P4: the first real build (2026-12-22)
+
+The first real build (workflow run 51006848694, kaikki 2026-12-22) was read mechanically by the builder before the
+teacher rounds. The rounds were **not run**: the build has faults in the tool that a teacher read cannot fix and that
+change most of what the reads cover, and the reviewer agents could not be started in that session. Nothing was
+changed in `fill-checks.tsv` or `variety-overrides.tsv`. The review batches and prompts are kept for the next round
+(`review-pt-reads.tgz` in the handoff folder).
+
+Faults found (tool follow-ups, in order of weight):
+
+1. **11 100 lines of the English extract do not decode** (`kEntry` unmarshal fails; REPORT.md "11100 unreadable").
+   They are common words' pages: contato, contacto, fato, setor, objeto, objetivo, projeto, fatura, arquiteto,
+   perspetiva, bica, bicha, pica, broche are missing from pt-words entirely; ten override lines name words "not in the
+   extracts" for this reason. The failing field is unknown (kaikki.org cannot be reached from the cloud); the build
+   should report the first decode errors (field path and word) so the next run names it.
+2. **1 865 headwords whose only English meanings are pointers** ("European Portuguese standard spelling of econômico"
+   352, "Brazilian Portuguese standard spelling of …" 610, others): the pages carry no `alt_of`/`form_of`, so they are
+   not read as spelling pages and nothing is inverted. económico, connosco, planear, registar, camião, quilómetro,
+   secção, cerimónia, húmido show no meaning; with the override `econômico BR económico`, económico's real meanings are
+   lost on both entries. acção and óptimo stay unlinked entries whose meaning is the pre-reform note.
+3. **Portugal-labelled alternative forms that are not spellings invert real headwords**: estar became "Brazilian
+   spelling of tar", bem of bãim, cheio of tcheio, telemóvel of tlmv, chover of tchover, outubro of oitubro, Madrid
+   of Madride, manifestação of manife; tar, bãim, tlmv and the rest took the real words' meanings. pt-frequency
+   therefore ranks estar, bem, cheio and telemóvel as Brazilian words.
+4. **Brazil-labelled abbreviations and contractions become "Brazilian spelling of"**: SE → Sergipe, BA → Bahia,
+   PM → polícia militar, xô → deixa, até (interjection) → "any farewell containing até", acabo → acabado.
+
+The P4 fill groups (held, dropped, "read:"), the D11 words, the 200 most frequent filled words, the gaps and the
+300-word sample are to be read on the first build without these faults.
