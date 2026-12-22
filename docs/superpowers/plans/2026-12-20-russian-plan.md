@@ -357,13 +357,38 @@ free; R19, R20 last.
 
 ## 6. Owner checks (before release)
 
-- The pins and release zips of every `ru-*` pack (upload, `data-release`, `remote-packs.tsv`).
-- Real Russian text in the Reader: stress marks (always/smart), lemmas of inflected forms, ambiguous forms, the popup.
-- A Russian deck through a study session, with typed answers with and without ё and stress, and the keyboard.
-- The Cyrillic trainer with italic/handwritten forms on the phone.
-- The first units of the course and the Starter words (the agents' review is not a person's).
-- The workspace emblem (ruling 7.8).
-- The screenshot set.
+The owner's checklist (R20, #729, 2026-12-22). The cloud items are done; what is left needs the owner's hands, a real
+device or the published data. **Publishing the Russian data waits for the owner's upload of the Russian zips**: until
+they are on the `data-*` pre-release and the pin lines of #858 are merged, `make data`, CI's real-data tests and the
+image have no `ru-*` remote pack, and a Russian workspace has its letters, course notes and grammar but no words.
+
+- [ ] **Publish the packs.** Run `russian-packs` on #858's branch, let the teacher review read the run's
+  `stress-filled.tsv`, flagged `gaps.tsv` lines and sentence sample (job log), commit its corrections and run again;
+  upload the zips (`ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `ru-levels`, `openrussian-en`,
+  `openrussian-de`, `enwiktionary-ru-en`, `dewiktionary-ru-de`, `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de`)
+  to the `data-<date>` pre-release; refresh #858's pin lines from that run and merge it; then `make data` and
+  `QINQIN_REAL_DATA_TESTS=1 go test ./cmd/qinqin -run RealPacks` (Appendix A.1). Check that each pack's licence still
+  reads as `docs/sources.md` says.
+- [ ] **Audio (local only).** `commons-audio-ru` from Lingua Libre on the owner's machine (Appendix A.3, #727); never
+  in git or a release.
+- [ ] **The whole path with the real packs**, on a phone and a desktop, in English and in German: Settings → new
+  Russian workspace (the emblem Я, ruling 8.8) → Scripts (italic and handwritten forms, Type with the phonetic layout
+  and the on-screen keys) → Courses ("Before the words", a letters unit's Script lesson, the first ≈ A1 unit) → the
+  Reader with real text (stress marks Always and Smart, lemmas of inflected forms, ambiguous forms with no mark, the
+  popup's **Deck**) → a deck through a study session (typed answers with and without ё and stress). The end-to-end
+  spec `apps/web/e2e/tests/russian-path.spec.ts` goes the same way on fixture packs.
+- [ ] **Voices.** The device's Russian voice says писа́ть, not пи́сать (the Starter set), and the trainer's words.
+- [ ] **Content a person has not read yet.** The first units of the course, the Starter words, the theme decks and
+  the drills' frames: everything was reviewed by agents acting as native Russian teachers, not by a person
+  (`humanReviewed: false` stays until one has).
+- [ ] **The screenshot set** (`apps/web/e2e/screenshots/baselines/<theme>/`, qinqin Day and Night at phone and
+  desktop, and Day at phone width in German and Japanese where the spec has them): `ru-header`, `cyrillic-overview`
+  (new in R20), `cyrillic-letter`, `cyrillic-rule`, `cyrillic-italic`, `cyrillic-type`, `cyrillic-trainer-faces`,
+  `cyrillic-reader-sans`, `cyrillic-reader-serif`, `ru-keyboard-card`, `ru-keyboard-search`, `ru-course-roadmap`,
+  `ru-course-note`, `ru-course-script` (new in R20), `ru-course-reading`, `ru-reader-text`, `ru-reader-display`,
+  `ru-search-meaning`, `ru-word-noun`, `ru-word-verb`, `ru-word-card`, `ru-drill-gender`, `ru-drill-aspect`,
+  `ru-drill-case`, `ru-starter-card`, `ru-ready-decks`, `ru-theme-deck`. They are drawn from fixture packs, so the
+  real packs' look is the path check above.
 
 ## 7. Not in scope
 
@@ -1012,6 +1037,19 @@ free; R19, R20 last.
   expressions, pronoun cases first; ≈ B1 starts with the plural cases and goes polite бы → е́сли бы → что́бы. A unit
   that gets overflow words is titled for what it holds (a2-nature "Animals, numbers and more").
 - **R16.8 Contract 247** (renumbered at merge: #803, #805, #813 and #816 took 243–246; `fillFormat` is `fill:247`).
+
+### R20 builder rulings (2026-12-22, #729)
+
+- **R20.1 One spec walks the path on fixture packs**, `apps/web/e2e/tests/russian-path.spec.ts`: the Russian Reader
+  and course fixtures with the bundled `ru-course` and `ru-grammar(-de)`, no remote pack. The learner makes the
+  workspace in Settings, plays the start section's first note and the first letters unit's Script lesson through the
+  player, practises a Recognise round in the trainer, is then placed into ≈ A1 by the placement event (the rest of
+  the start section is more of the same, and `courses.spec.ts` goes through the exams), plays the first word lesson,
+  looks up книгами in the Reader and adds it to the course's deck, and studies that deck. Reason: the issue's path,
+  with nothing that waits for the owner's upload; each step's details stay in its own spec.
+- **R20.2 New shots only where the path had none**: the trainer's page (`cyrillic-overview`) and a letters unit's
+  Script lesson (`ru-course-script`), as new screens of the existing Cyrillic and course shot specs. No other
+  baseline was regenerated. Reason: every other screen of the path already had baselines from its item.
 
 ## 9. Owner answers (2026-12-20)
 
