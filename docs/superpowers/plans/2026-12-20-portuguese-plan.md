@@ -562,6 +562,15 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P2.10 P0's records are written here** (P0 #734 is still open): `docs/sources.md` "Portuguese (European)",
   `LICENSING.md`, and rule m of `check-sources` (`PORTUGUESE_PACKS`, rule l's checks shared by one function, the
   Russian messages unchanged).
+- **P2.11 Fixes after the first real build (2026-12-22)**, recorded in `server/tools/portuguesepacks/REVIEW.md`:
+  `etymology_number` read as a number or a string, the first unreadable lines named in REPORT.md; a gloss that only
+  points at a spelling ("European Portuguese standard spelling of X", "pre-reform spelling (…) of X") read as that
+  link, Portugal's date choosing "former" or "obsolete"; a European "standard form" that differs from the Brazilian one
+  only in accents or a c or p is a spelling, another one two words (PT and BR, each with the meanings); variant forms
+  (abbreviations, clippings, contractions, dialect, eye-dialect, colloquial, nonstandard forms, misspellings) and
+  European spellings with a label beyond country and grammar are words of their own with Wiktionary's line, never
+  spellings or headwords. Reason: the real extract's shapes; these change what the teachers read, so their round on the
+  real build follows.
 
 ### P3 builder rulings (2026-12-21, #741)
 

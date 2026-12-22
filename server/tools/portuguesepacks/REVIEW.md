@@ -165,3 +165,43 @@ The `portuguese-packs` job prints `filled.tsv` and `gaps.tsv` into its log. The 
 "read:" groups, the D11 words and the 200 most frequent filled words (D26). Fixes the check words can express (a meaning first, a Brazil label, a meaning dropped, a word held) go
 into `fill-checks.tsv`; a meaning to add by hand (haver "es gibt", sede "Durst") needs a new column, a follow-up if the
 read asks for it.
+
+## Fixes after the first real build (2026-12-22)
+
+The first real build (workflow run 51006848694, kaikki.org 2026-12-22) showed four faults in the tool, not in the
+reviewed rules. Fixed before any teacher read of real data (the teacher round on these changes is still to come):
+
+1. **11 100 English lines did not decode**: the extract now writes `etymology_number` as a string ("1"), which the
+   tool read as a number; every page with numbered etymologies was lost (contacto, contato, fato, setor, objeto,
+   projeto, fatura, bica, bicha, pica, broche …). Both shapes read; REPORT.md names the first five unreadable lines
+   with their error.
+2. **Pages whose only meaning is a pointer** ("European Portuguese standard spelling of econômico", "Brazilian
+   Portuguese standard spelling of oxigénio", "pre-reform spelling (used until 1943 in Brazil and 1990 in Portugal) of
+   ação") carry no `alt_of` link; they are now read as the link they state, so económico, connosco, quilómetro,
+   cerimónia take the meanings and acção, acto, óptimo are `pre1990` spellings. The date for Portugal decides the
+   line: until 1990 "former spelling", earlier (1911, 1945, 1973) "obsolete spelling". Wiktionary also says
+   "European Portuguese standard *form* of": a pair that differs only in accents or in a c or p (contacto/contato,
+   perspetiva/perspectiva, bidé/bidê, secção/seção) is a spelling as above; another pair (planear/planejar,
+   registar/registrar, camião/caminhão, golo/gol, Madrid/Madri) is two words (the overrides' ruling): the European
+   word takes a copy of the meanings and `PT`, the Brazilian one keeps them and takes `BR`. An override line that joins
+   such a pair makes the European word the headword of both countries.
+3. **Variant forms are no spellings**: a sense labelled abbreviation, initialism, acronym, clipping, ellipsis,
+   contraction, eye dialect or pronunciation spelling, misspelling, nonstandard, dialectal, regional, colloquial,
+   informal, slang and the like (or whose gloss says so) is a word of its own with Wiktionary's line ("(chiefly
+   Portugal) clipping of estar"), never a spelling entry and never a headword over the standard word; a European
+   spelling with any label beyond the country and grammar (uncommon, proscribed, idiomatic, a region) likewise stays a
+   word of its own (Madride). estar, bem, cheio, telemóvel, chover, outubro, Madrid, manifestação keep their meanings;
+   tar, bãim, tcheio, tlmv, tchover, oitubro, Madride, manife have their own line. The country is read from the gloss
+   only before "spelling of" / "form of" ("eye dialect spelling of bem, representing Portugal Portuguese" names no
+   country of the spelling), and a link labelled both Brazil and Portugal is no variety's spelling.
+4. **Abbreviations and contractions labelled Brazil** (SE, BA, PM, xô, até "see you", acabo) follow 3: their own line,
+   variety BR when Wiktionary labels them so. Contractions read from their line now name their parts (ao: a + o; 101
+   in the real build, none before).
+
+Rulings rechecked on the real build: setor is the headword with sector `pre1990` (setor's "(Portugal, colloquial)
+teacher" homograph is `setor|noun|2`); fato "suit" is `fato|noun`, the goatherd homograph `fato|noun|2`, the
+Brazilian spelling of facto `fato|noun|3` (the key rule: words of both countries and Portugal first, then Brazilian
+words, then spellings); acção and óptimo get the "former spelling" line, never "obsolete". The override `conosco` named
+the part of speech `pronoun`; Wiktionary files conosco and connosco as adverbs, so the line now says `adverb`.
+espetador and espectador name each other as spellings; the override `espectador BR espetador` now makes espetador the
+headword with the meanings (before, neither had any).

@@ -14,6 +14,11 @@
   names), a hyphenated noun (guarda-chuva), form pages (pães, falámos, falaste of a verb with a table; minha and
   meus of the determiner meu, the diminutive casinha: pt-forms indexes them), a letter, another language and an
   unreadable line.
+  After the first real build (2026-12-22) it also holds lines in the real extract's shapes: `etymology_number` as a
+  string (fato), pages whose only meaning points at a spelling with no `alt_of` link (quilómetro, connosco, oxigênio,
+  acção, acto, óptimo, dahi; planear and Madrid, "standard form" pairs that are two words; bidé, a "form" that is a
+  spelling), an `alt_of` pre-reform spelling dated 1911 (theatro), and variant forms that are no spellings (tar, bãim,
+  tlmv, oitubro, Madride, SE, PM, até, ao).
 - `dewiktionary-pt.jsonl`: the same for German Wiktionary's Portuguese entries (German edition's schema): German
   meanings with Brasilien/Portugal labels and a register label, homographs with IPA, a Brazilian spelling's page
   (econômico), words English Wiktionary lacks (bica, saudade, with their forms table; petiscar, for the English fill), a form page and a German word.
