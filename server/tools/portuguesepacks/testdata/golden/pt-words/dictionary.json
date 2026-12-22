@@ -128,6 +128,9 @@
     {"written":"pêras","key":"pêras|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"peras","variety":"pre1990"}},
     {"written":"coadoção","key":"coadoção|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\"}"}},
     {"written":"coadopção","key":"coadopção|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"coadoção","variety":"pre1990"}},
+    {"written":"babaçu","key":"babaçu|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}},
+    {"written":"uaçu","key":"uaçu|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}},
+    {"written":"araçá","key":"araçá|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"araçás\"]}"}},
     {"written":"bica","key":"bica|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"bicas\"]}","variety":"PT"}},
     {"written":"saudade","key":"saudade|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"saudades\"]}"}},
     {"written":"petiscar","key":"petiscar|verb","kind":"word","pos":["verb"],"attrs":{"grammar":"{\"pos\":\"verb\"}"}}

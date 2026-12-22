@@ -73,6 +73,8 @@ func TestSpellingDates(t *testing.T) {
 		{"dêem|verb", varietyPre1990, "deem", "former spelling of deem (before the 1990 spelling reform)"},
 		{"taxi|noun", varietyPre1990, "táxi", "obsolete spelling of táxi"},
 		{"lapis|noun", varietyPre1990, "lápis", "obsolete spelling of lápis"},
+		// An obsolete "form of" link (form_of) is a word of its own too, not an inflected form.
+		{"uaçu|noun", "", "", "rare form of babaçu"},
 	})
 	de := meaningsOf(t, out, idMeaningDE)
 	if got, want := de["traquéia|noun"], "alte brasilianische Schreibweise von traqueia (vor der Rechtschreibreform von 1990)"; len(got) != 1 || got[0][0] != want {
@@ -80,13 +82,13 @@ func TestSpellingDates(t *testing.T) {
 	}
 }
 
-// D3: an obsolete spelling whose written form is a form of pt-forms with the same part of speech makes no entry (nos,
+// D3: an obsolete spelling (or obsolete form: araçás) whose written form is a form of pt-forms with the same part of speech makes no entry (nos,
 // a form of nós; darão, a form of dar); the form keeps its link to the lemma and REPORT.md names the dropped entries.
 // A former spelling stays (dêem).
 func TestObsoleteSpellingsOfForms(t *testing.T) {
 	out, report := buildSample(t, sampleOverrides)
 	keys, byWord := words(t, out)
-	for _, w := range []string{"nos", "darão"} {
+	for _, w := range []string{"nos", "darão", "araçás"} {
 		if ls := byWord[w]; len(ls) > 0 {
 			t.Errorf("%s: entries %v, want none (an obsolete spelling of a form)", w, ls)
 		}
@@ -95,12 +97,12 @@ func TestObsoleteSpellingsOfForms(t *testing.T) {
 		t.Error("dêem|verb dropped: a former spelling stays")
 	}
 	forms := string(gunzip(t, mustRead(t, filepath.Join(out, idForms, "forms.tsv.gz"))))
-	for _, want := range []string{"nos\tnós\tpronoun\t", "darão\tdar\tverb\t"} {
+	for _, want := range []string{"nos\tnós\tpronoun\t", "darão\tdar\tverb\t", "araçás\taraçá\tnoun\t"} {
 		if !strings.Contains(forms, want) {
 			t.Errorf("forms.tsv lacks %q", want)
 		}
 	}
-	if want := "- obsolete spellings left out as forms of another word (pt-forms links them): 2: darão|verb, nos|pronoun"; !strings.Contains(report, want) {
+	if want := "- obsolete spellings and forms left out as forms of another word (pt-forms links them): 3: araçás|noun, darão|verb, nos|pronoun"; !strings.Contains(report, want) {
 		t.Errorf("REPORT.md lacks %q:\n%s", want, report)
 	}
 }
@@ -121,6 +123,12 @@ func TestVarietyLabels(t *testing.T) {
 		{"bãim|adverb", varietyPT, "", "eye dialect spelling of bem, representing Portugal Portuguese"},
 		{"véio|adjective", varietyBR, "", "eye dialect spelling of velho, representing Caipira Portuguese"},
 	})
+	// A European spelling that takes a Brazilian page's meanings drops the label Brazil (it named the spelling), not
+	// a region's: bidé "(South Brazil) bedside table" stays Brazilian.
+	en := meaningsOf(t, out, idMeaningEN)
+	if got := en["bidé|noun"]; len(got) != 2 || got[1][0] != "(South Brazil) bedside table" {
+		t.Errorf("bidé (en) = %v, want the South Brazil sense labelled and last", got)
+	}
 }
 
 // D6: the overrides make pêras and coadopção (misspellings to Wiktionary) Portugal's former spellings.

@@ -21,7 +21,8 @@
   tlmv, oitubro, Madride, SE, PM, até, ao).
   For the native-teacher round 1 on the real build (REVIEW.md, D1–D7, D14–D16) it holds, in the same shapes:
   "(Portugal) alternative form" pairs (aspeto, a spelling pair; brócolos, terrar, friolento, other words), archaic,
-  dated and obsolete forms and spellings (pera, auga, durmir, Mecca), Brazilian and European pre-reform dates
+  dated and obsolete forms and spellings (pera, auga, durmir, Mecca, uaçu), an obsolete form that is a plural (araçás),
+  a Brazilian region's sense on a page a European spelling takes (bidê), Brazilian and European pre-reform dates
   (traquéia, sôbre, dêem), the 1931 agreement's prescribed spellings (taxi, lapis), obsolete spellings of forms (nos,
   darão), region labels (guri, bagual, caneco, rapazio, mandinga), a country inside a phrase (anarcopunk, logar), a
   misspelling (Azerbeijão), eye-dialect spellings (véio) and the misspellings an override makes former spellings

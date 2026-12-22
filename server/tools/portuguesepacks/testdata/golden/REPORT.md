@@ -2,40 +2,40 @@
 
 ## Read
 
-- English Wiktionary: https://kaikki.org/dictionary/Portuguese/ (85452 bytes, sha256 a35bc7d32585b3e1ea9f3fc39a639226df9c3b043860af006ab030f37f8744d7)
+- English Wiktionary: https://kaikki.org/dictionary/Portuguese/ (86473 bytes, sha256 ac1cb0df7e33f79706ea33dedfec076ef482336efff14bcb464f63246f5b3e65)
 - German Wiktionary: https://kaikki.org/dewiktionary/Portugiesisch/ (5118 bytes, sha256 b71a4464b5396e7bd29306b42d92ffb694f7f091e4083d082235bcc17be25f6d)
-- English extract: 141 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 138 Portuguese entries read
+- English extract: 145 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 142 Portuguese entries read
 - first unreadable lines of the English extract: line 65 (broken): json: cannot unmarshal string into Go struct field kEntry.senses of type []main.kSense
 - German extract: 27 lines (0 unreadable), 1 of other languages, 0 letters, affixes or symbols, 26 Portuguese entries read
-- form pages (no entry; the form index's): 9; English pages with meanings: 101
+- form pages (no entry; the form index's): 9; English pages with meanings: 105
 - other-spelling pages: 29 (BR 1, PT 11, PT form 3, pre1990 14)
 - European spellings made the headword of a word English Wiktionary files under its Brazilian spelling: 9
 - European forms given the meanings of the Brazilian form they name (another word: planear, planejar): 3
 - European alternative forms of another word kept with their own line (terrar, friolento): 2
 - other-spelling pages read from a gloss that only points at the spelling (no alt_of link): 15
-- alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 18
+- alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 20
 - other spellings linked to a headword in the extract: 10; to one it lacks, or European spellings with no Brazilian page (kept as entries): 5
-- obsolete spellings left out as forms of another word (pt-forms links them): 2: darão|verb, nos|pronoun
+- obsolete spellings and forms left out as forms of another word (pt-forms links them): 3: araçás|noun, darão|verb, nos|pronoun
 - variety overrides applied: 13; naming a word not in the extracts: 93 (caráter|noun, carácter|noun, dezesseis|numeral, dezessete|numeral, dezenove|numeral, quatorze|numeral, úmido|adjective, umidade|noun, contatar|verb, seção|noun); whose headword is ambiguous (two of its part of speech): 0
-- sense labels read: de BR 5, de PT 3, de common 25, en BR 15, en PT 18, en common 94
+- sense labels read: de BR 5, de PT 3, de common 25, en BR 16, en PT 18, en common 98
 - German pages: joined to an entry 22 (by IPA among homographs 2, via another spelling to its headword 1), new entries 3, without a meaning 0
 
 ## pt-words
 
-- entries: 131 (BR 12, BR (a spelling) 10, PT 19, common 75, pre1990 (a spelling) 15); keys over 100 characters left out: 0
-- IPA of Portugal: 55 entries; only a Brazilian pronunciation (none written): 10; none: 65; regional pronunciations left out: 1
-- grammar: 106; conjugations: 9; comparisons: 1
+- entries: 134 (BR 12, BR (a spelling) 10, PT 19, common 78, pre1990 (a spelling) 15); keys over 100 characters left out: 0
+- IPA of Portugal: 55 entries; only a Brazilian pronunciation (none written): 10; none: 69; regional pronunciations left out: 1
+- grammar: 110; conjugations: 9; comparisons: 1
 - tenses with fewer than six persons (kept, the cells empty): 9; Brazilian forms left out beside a European one: 2; verb forms with a space left out: 0
-- form tags read (the most common): noun|plural 33; verb|gerund 9; verb|participle,past,masculine,singular 9; verb|third-person,plural,present,indicative 9; verb|third-person,singular,present,indicative 9; verb|first-person,plural,present,indicative 8; verb|first-person,singular,present,indicative 8; verb|second-person,plural,present,indicative 8; verb|second-person,singular,present,indicative 8; verb|third-person,plural,conditional 8; verb|third-person,plural,future,indicative 8; verb|third-person,plural,future,subjunctive 8; verb|third-person,plural,imperfect,indicative 8; verb|third-person,plural,imperfect,subjunctive 8; verb|third-person,plural,infinitive,personal 8; verb|third-person,plural,present,subjunctive 8; verb|third-person,plural,preterite,indicative 8; verb|third-person,singular,conditional 8; verb|third-person,singular,future,indicative 8; verb|third-person,singular,future,subjunctive 8; verb|third-person,singular,imperfect,indicative 8; verb|third-person,singular,imperfect,subjunctive 8; verb|third-person,singular,infinitive,personal 8; verb|third-person,singular,present,subjunctive 8; verb|third-person,singular,preterite,indicative 8; verb|first-person,plural,conditional 7; verb|first-person,plural,future,indicative 7; verb|first-person,plural,future,subjunctive 7; verb|first-person,plural,imperative,affirmative 7; verb|first-person,plural,imperative,negative 7
+- form tags read (the most common): noun|plural 34; verb|gerund 9; verb|participle,past,masculine,singular 9; verb|third-person,plural,present,indicative 9; verb|third-person,singular,present,indicative 9; verb|first-person,plural,present,indicative 8; verb|first-person,singular,present,indicative 8; verb|second-person,plural,present,indicative 8; verb|second-person,singular,present,indicative 8; verb|third-person,plural,conditional 8; verb|third-person,plural,future,indicative 8; verb|third-person,plural,future,subjunctive 8; verb|third-person,plural,imperfect,indicative 8; verb|third-person,plural,imperfect,subjunctive 8; verb|third-person,plural,infinitive,personal 8; verb|third-person,plural,present,subjunctive 8; verb|third-person,plural,preterite,indicative 8; verb|third-person,singular,conditional 8; verb|third-person,singular,future,indicative 8; verb|third-person,singular,future,subjunctive 8; verb|third-person,singular,imperfect,indicative 8; verb|third-person,singular,imperfect,subjunctive 8; verb|third-person,singular,infinitive,personal 8; verb|third-person,singular,present,subjunctive 8; verb|third-person,singular,preterite,indicative 8; verb|first-person,plural,conditional 7; verb|first-person,plural,future,indicative 7; verb|first-person,plural,future,subjunctive 7; verb|first-person,plural,imperative,affirmative 7; verb|first-person,plural,imperative,negative 7
 
 ## enwiktionary-pt-en
 
-- words with meanings: 106 (131 senses); other spellings with their line: 25; entries without a meaning: 0
+- words with meanings: 109 (135 senses); other spellings with their line: 25; entries without a meaning: 0
 - senses left out: over 300 characters 0, past 32 0
 
 ## dewiktionary-pt-de
 
-- words with meanings: 43 (57 senses); other spellings with their line: 25; entries without a meaning: 63
+- words with meanings: 43 (57 senses); other spellings with their line: 25; entries without a meaning: 66
 - senses left out: over 300 characters 0, past 32 0
 
 ## enwiktionary-pt-en: the fill from English Wiktionary's English entries' translation tables
@@ -58,6 +58,6 @@
 
 ## pt-forms
 
-- 625 forms of 55 lemmas (89 grammeme lists): 9 verbs, 38 nouns and adjectives, 4 contractions
+- 626 forms of 56 lemmas (89 grammeme lists): 9 verbs, 39 nouns and adjectives, 4 contractions
 - from English Wiktionary's form pages: 7 forms; links to no word of the page's part of speech: 0
 - forms that are no single word, left out: 0 (); contraction parts with no preposition, article, pronoun, determiner or adverb entry: 1

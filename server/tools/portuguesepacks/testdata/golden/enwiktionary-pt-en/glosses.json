@@ -92,7 +92,7 @@
     {"word":"até","key":"até|interjection","senses":[["(Brazil, informal) short for any farewell containing até (até logo, até já): see you"]]},
     {"word":"ao","key":"ao|contraction","senses":[["contraction of a (“to”) + o m sg (“the”)"]]},
     {"word":"bidê","key":"bidê|noun","senses":[["Brazilian spelling of bidé"]]},
-    {"word":"bidé","key":"bidé|noun","senses":[["bidet"]]},
+    {"word":"bidé","key":"bidé|noun","senses":[["bidet"],["(South Brazil) bedside table"]]},
     {"word":"dahi","key":"dahi|contraction","senses":[["obsolete spelling of do"]]},
     {"word":"aterrar","key":"aterrar|verb","senses":[["to land (of an aircraft)"],["to fill or cover with earth"]]},
     {"word":"terrar","key":"terrar|verb","senses":[["(Portugal) alternative form of aterrar (“to fill or cover with earth”)"]]},
@@ -128,6 +128,9 @@
     {"word":"pêras","key":"pêras|noun","senses":[["former spelling of peras (before the 1990 spelling reform)"]]},
     {"word":"coadoção","key":"coadoção|noun","senses":[["co-adoption"]]},
     {"word":"coadopção","key":"coadopção|noun","senses":[["former spelling of coadoção (before the 1990 spelling reform)"]]},
+    {"word":"babaçu","key":"babaçu|noun","senses":[["babassu palm"]]},
+    {"word":"uaçu","key":"uaçu|noun","senses":[["rare form of babaçu"]]},
+    {"word":"araçá","key":"araçá|noun","senses":[["guava (of a native kind)"]]},
     {"word":"bica","key":"bica|noun","senses":[["(Portugal) espresso"]]},
     {"word":"saudade","key":"saudade|noun","senses":[["longing (strong desire)"],["nostalgia"]]},
     {"word":"petiscar","key":"petiscar|verb","senses":[["to nibble"]]}

@@ -239,7 +239,7 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 	fmt.Fprintf(&b, "- other-spelling pages read from a gloss that only points at the spelling (no alt_of link): %d\n", st.pointers)
 	fmt.Fprintf(&b, "- alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): %d\n", st.variantPages)
 	fmt.Fprintf(&b, "- other spellings linked to a headword in the extract: %d; to one it lacks, or European spellings with no Brazilian page (kept as entries): %d\n", st.altResolved, st.altUnresolved)
-	fmt.Fprintf(&b, "- obsolete spellings left out as forms of another word (pt-forms links them): %d: %s\n", len(st.formSpellings), strings.Join(st.formSpellings, ", "))
+	fmt.Fprintf(&b, "- obsolete spellings and forms left out as forms of another word (pt-forms links them): %d: %s\n", len(st.formSpellings), strings.Join(st.formSpellings, ", "))
 	fmt.Fprintf(&b, "- variety overrides applied: %d; naming a word not in the extracts: %d (%s); whose headword is ambiguous (two of its part of speech): %d\n",
 		st.overrides, st.overrideMissing, strings.Join(st.overrideExamples, ", "), st.overrideAmbiguous)
 	fmt.Fprintf(&b, "- sense labels read: %s\n", mapLine(st.senseLabels))

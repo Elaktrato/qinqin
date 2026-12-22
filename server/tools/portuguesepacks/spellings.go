@@ -189,7 +189,8 @@ func isFormPage(e kEntry) bool {
 		return false
 	}
 	for _, s := range e.Senses {
-		if len(s.FormOf) == 0 || isSpellingSense(s) {
+		// An archaic, dated or obsolete "form of" is a word of its own (D2: oabaçu, "rare form of babaçu", obsolete).
+		if len(s.FormOf) == 0 || isSpellingSense(s) || ageForm(s) && pointsElsewhere(s) {
 			return false
 		}
 	}
@@ -363,22 +364,32 @@ var accentFolder = strings.NewReplacer("á", "a", "à", "a", "â", "a", "ã", "a
 func foldAccents(s string) string { return accentFolder.Replace(strings.ToLower(s)) }
 
 // unlabelBrazil is the senses of a word filed under its Brazilian spelling, given to its European spelling: their
-// Brazil label named the spelling, not the word (fato "(Brazil) fact" is facto "fact").
+// Brazil label named the spelling, not the word (fato "(Brazil) fact" is facto "fact"). A region's label names the
+// meaning, and stays with its variety (bidé "(South Brazil) nightstand").
 func unlabelBrazil(ss []sense) []sense {
 	out := make([]sense, len(ss))
 	for i, s := range ss {
 		if s.variety == varietyBR {
-			s.gloss, s.variety = unlabel(s.gloss), ""
+			s.gloss = unlabel(s.gloss)
+			if !regionLabelled(s.gloss, varietyBR) {
+				s.variety = ""
+			}
 		}
 		out[i] = s
 	}
 	return out
 }
 
+// regionLabelled reports whether a gloss's leading label names a region of the variety's country.
+func regionLabelled(g, variety string) bool {
+	m := leadLabel.FindStringSubmatch(g)
+	return m != nil && slices.ContainsFunc(strings.Split(m[1], ","), func(p string) bool { return labelCountry(p) == variety })
+}
+
 var leadLabel = regexp.MustCompile(`^\(([^()]*)\) `)
 
 // unlabel drops Brazil from a gloss's leading label: "(Brazil) fact" is "fact", "(Brazil, informal) x" is
-// "(informal) x", "(Brasilien) wirtschaftlich" is "wirtschaftlich".
+// "(informal) x", "(Brasilien) wirtschaftlich" is "wirtschaftlich"; a region of Brazil stays ("(South Brazil) x").
 func unlabel(g string) string {
 	m := leadLabel.FindStringSubmatchIndex(g)
 	if m == nil {
@@ -387,7 +398,7 @@ func unlabel(g string) string {
 	var keep []string
 	for _, part := range strings.Split(g[m[2]:m[3]], ",") {
 		part = strings.TrimSpace(part)
-		if lp := strings.ToLower(part); part != "" && !strings.Contains(lp, "brazil") && !strings.Contains(lp, "brasil") {
+		if part != "" && !plainBrazil(part) {
 			keep = append(keep, part)
 		}
 	}
@@ -395,6 +406,16 @@ func unlabel(g string) string {
 		return g[m[1]:]
 	}
 	return "(" + strings.Join(keep, ", ") + ") " + g[m[1]:]
+}
+
+// plainBrazil reports whether a label part names Brazil itself, not a region of it ("Brazil", "chiefly Brazil",
+// "Brasilien").
+func plainBrazil(part string) bool {
+	p := strings.ToLower(strings.TrimSpace(part))
+	for q := labelQualifierRe.ReplaceAllString(p, ""); q != p; q = labelQualifierRe.ReplaceAllString(p, "") {
+		p = q
+	}
+	return slices.Contains([]string{"brazil", "brazilian", "brazilian portuguese", "brasilien", "brasilianisch"}, p)
 }
 
 // spellingGloss is the one meaning a spelling entry gets in each language: what spelling it is, and of which word
@@ -451,19 +472,21 @@ func formerInPortugal(br, head string) bool {
 	return false
 }
 
-// dropFormSpellings leaves out an obsolete spelling whose written form is a form of pt-forms of the same part of speech
-// (nos, a form of nós; chegarão, of chegar): the form index links it to its word (round 1 on the real build, D3). A
-// former spelling stays (dêem, pára).
+// dropFormSpellings leaves out an obsolete spelling, or an entry whose every sense is an obsolete form of a word,
+// whose written form is a form of another word of the same part of speech in pt-forms (nos, a form of nós; chegarão,
+// of chegar; araçás, the plural of araçá): the form index links it to its word (round 1 on the real build, D3). A
+// former spelling stays (dêem, pára), and so does a form of the entry's own word (estropear).
 func (lx *lexicon) dropFormSpellings() {
 	forms := map[string]bool{}
 	for _, row := range strings.Split(string(formsFile(dictionary(lx), lx.formPages, &formsStats{})), "\n") {
-		if f := strings.Split(row, "\t"); len(f) == 4 {
+		if f := strings.Split(row, "\t"); len(f) == 4 && f[0] != f[1] {
 			forms[f[0]+"\t"+f[2]] = true
 		}
 	}
 	kept := lx.lemmas[:0]
 	for _, l := range lx.lemmas {
-		if l.spelling != "" && l.variety == varietyPre1990 && l.obsolete && !l.varietyFixed && forms[l.word+"\t"+l.pos] {
+		obsolete := l.spelling != "" && l.variety == varietyPre1990 && l.obsolete || l.spelling == "" && l.obsoleteForm
+		if obsolete && !l.varietyFixed && forms[l.word+"\t"+l.pos] {
 			lx.st.formSpellings = append(lx.st.formSpellings, l.word+"|"+l.pos)
 			lx.byWord[l.word] = slices.DeleteFunc(lx.byWord[l.word], func(x *lemma) bool { return x == l })
 			continue

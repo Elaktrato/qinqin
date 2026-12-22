@@ -45,6 +45,7 @@ type lemma struct {
 	altExtra       string
 	obsolete       bool   // the alternative page's gloss says obsolete or names a reform before 1990 (pharmacia)
 	brazilFormer   bool   // a Brazilian pre-reform spelling of 1990 (traquéia), never Portugal's (D7)
+	obsoleteForm   bool   // every sense is an obsolete form of another word (araçás), D3
 	formOf         string // the Brazilian form whose meanings a European form took (planear: planejar), until an override joins them
 	varietyFixed   bool   // set by variety-overrides.tsv: finish leaves it
 	fromGerman     bool
@@ -160,6 +161,9 @@ func (lx *lexicon) addEnglish(e kEntry) {
 		lx.st.variantPages++ // every sense points at another word, and one is a variant form (tar, SE, ao)
 	}
 	lx.st.lemmas++
+	l.obsoleteForm = len(e.Senses) > 0 && !slices.ContainsFunc(e.Senses, func(s kSense) bool {
+		return !pointsElsewhere(s) || !ageForm(s) || !slices.Contains(s.Tags, "obsolete")
+	})
 	l.en = lx.englishSenses(e, len(e.Senses) > 1)
 	lx.push(l)
 }

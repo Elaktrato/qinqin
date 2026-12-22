@@ -110,7 +110,7 @@ func TestAlternativeFormsAreNoSpellings(t *testing.T) {
 	if g := keys["ao|contraction"].Attrs["grammar"]; !strings.Contains(g, `"parts":["a","o"]`) {
 		t.Errorf("ao grammar = %s, want parts a + o", g)
 	}
-	if !strings.Contains(report, "alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 18") {
+	if !strings.Contains(report, "alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 20") {
 		t.Errorf("REPORT.md lacks the count of alternative forms read as words:\n%s", report)
 	}
 }
