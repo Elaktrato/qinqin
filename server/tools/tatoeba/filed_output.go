@@ -394,10 +394,13 @@ func sha256Hex(b []byte) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// topicTags are the bare country tags (normTag), which owners also use for
-// a topic: never in keepTags or brazilTags. The report lists their
-// sentences, for the teachers to decide (rules round 4).
-var topicTags = map[string]bool{"brazil": true, "brasil": true, "portugal": true}
+// topicTags are the bare country tags (normTag) that owners might also use
+// for a topic: never in keepTags. The report lists their sentences, for the
+// teachers to decide. The teachers read the 40 of the 2026-12-22 export:
+// owners use a bare brazil or brasil for the variety, so those are on
+// brazilTags (rules round 4); portugal tags European Portuguese, but stays
+// out of keepTags while its two sentences pass the filter anyway.
+var topicTags = map[string]bool{"portugal": true}
 
 // topicTagReport lists every sentence of the language with a bare country
 // tag: its id, the tag, what the variety filter found (or "past the
@@ -406,7 +409,7 @@ func (r *filedRun) topicTagReport(b *strings.Builder) {
 	if len(r.topicTags) == 0 {
 		return
 	}
-	b.WriteString("\nsentences with a bare country tag (brazil, brasil, portugal; not used as a variety tag):\n")
+	b.WriteString("\nsentences with a bare country tag (portugal; not used as a variety tag):\n")
 	for _, id := range sortedIDs(r.topicTags) {
 		what := "not past the text filters"
 		if s := r.sentences[id]; s != nil {

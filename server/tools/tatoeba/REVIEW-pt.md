@@ -40,7 +40,7 @@ they raised (the prompts and answers stayed in the builder's session; this secti
   clause's end, *o celular*, *suco de laranja* …), matched against each sentence of a text with Unicode word bounds.
 - **Tags.** The lists of European and Brazilian tags, compared without case, accents and brackets. A European tag
   saves a sentence from every marker except a spelling from before 1990; a sentence with both kinds goes through the
-  markers; the bare tags *Portugal*, *Brazil*, *Brasil* name a topic and are not used.
+  markers; the bare tag *Portugal* is not used (*Brazil* and *Brasil* joined `brazilTags` in rules round 4).
 - **Filing.** A verb form spelled like another word (*como*, *gosto*, *casa*, *jantar*) is the noun only after an
   article, determiner or preposition it agrees with (*esta casa*, *os gostos*; never an infinitive after *a*, *para*,
   *sem o* …), the verb only after a subject, *não* or an object pronoun it agrees with (*ele casa*); *o*, *a*, *os*,
@@ -201,7 +201,11 @@ the end are for them). What changed:
   blocked there), so its 37 sentences could not be sampled here. `report-pt.txt` now lists every sentence with a bare
   country tag (*brazil*, *brasil*, *portugal*) with what the filter found. **Decided for now:** it stays a topic tag,
   used for nothing (never in `keepTags`); the teachers read that list in the next run and decide whether it joins
-  `brazilTags`.
+  `brazilTags`. **Decided after the run on this branch (2026-12-22):** both teachers read the 40 sentences with a bare
+  country tag: owners use *brazil* and *brasil* for the variety (nearly every one is Brazilian Portuguese about
+  something else: *legal*, *grana*, *vem vagando*, *câmera*, proclisis), so both joined `brazilTags` and the seven
+  such sentences that passed the filter leave the packs. *portugal* marks European Portuguese too, but stays out of
+  `keepTags` (its two sentences pass anyway); the report lists only it now.
 - **Shared check tags (Russian):** left alone. The real tag names stay in `portuguese.dropTags`; the shared
   `dropTags` keeps *@translation check*, which the Russian fixture uses. The Russian review decides.
 
