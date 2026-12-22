@@ -70,6 +70,13 @@ them (смог, нача́л, наде́л, победи́т, той, ра́да
 about the name Том, which both teachers marked). The adjudicator decided the other 77 flagged lines: 17 kept, 60 skip
 lines added.
 
+## Round 3 (2026-12-22): the sentences after round 2 and the part-of-speech corrections
+
+Run 51070054817 (with the part-of-speech corrections of #842) had 116 sentences in `review-ru.tsv` that no earlier
+round had read. Both teachers read them all and flagged 36; the adjudicator decided all 36 as skips (14 for the
+Russian, among them three violent ones one teacher kept, 19 filed under the wrong word, such as настоящий under
+настоя́щее "the present", 1 English and 2 German translations). 36 skip lines added, marked `(round 3)`.
+
 ## Running the real review (after the first `russian-packs` run)
 
 1. **Get the sample.** From the run's `russian-packs-report` artifact (`review-ru.tsv`), or from the job log, where the
