@@ -92,7 +92,7 @@ jobs:
           set -euo pipefail
           up="$RUNNER_TEMP/upstream"
           go run ./tools/germanpacks build --wiktionary "$up/wiktionary.download" --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs" \
-            --freq "$up/de_full.txt" \
+            --freq "$up/de_full.txt" --answered tools/germanpacks/ai-glosses.jsonl.gz \
             --tatoeba-de "$up/deu.tsv" --tatoeba-hr "$up/hrv.tsv" --tatoeba-links "$up/links.tsv" --tatoeba-version "$(date -u +%F)"
           cat "$RUNNER_TEMP/packs/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
           # The AI pack: the committed AI answers for the words of this build's gaps.tsv.

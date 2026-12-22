@@ -56,13 +56,13 @@ func (lx *lexicon) usable(w string) bool {
 // itself, then the capitalised form of a lower-case word (a noun in a
 // lower-case list) or the lower-case form of a capitalised one. At the
 // start of a sentence the lower-case form comes first.
-func caseKeys(word string, start bool) []string {
+func (lx *lexicon) caseKeys(word string, start bool) []string {
 	r, n := utf8.DecodeRuneInString(word)
 	switch {
 	case n == 0:
 		return nil
 	case unicode.IsLower(r):
-		return []string{word, capitaliseParts(word)}
+		return []string{word, lx.capitalised(word)}
 	case unicode.IsUpper(r):
 		lower := string(unicode.ToLower(r)) + word[n:]
 		if start {
@@ -73,14 +73,32 @@ func caseKeys(word string, start bool) []string {
 	return []string{word}
 }
 
-// capitaliseParts writes each hyphen-joined part of a lower-case word with
-// a capital, as German writes a noun of such parts (t-shirt → T-Shirt,
-// e-mail → E-Mail); a word without a hyphen gets a capital first letter.
-func capitaliseParts(word string) string {
+// capitalised is a lower-case word with a capital first letter, or with
+// a capital on each hyphen-joined part when only that spelling is a
+// headword or a form (t-shirt → T-Shirt, but make-up → Make-up).
+func (lx *lexicon) capitalised(word string) string {
+	first := capitaliseParts(word, 1)
+	if all := capitaliseParts(word, -1); all != first && !lx.known(first) && lx.known(all) {
+		return all
+	}
+	return first
+}
+
+// known reports whether w is a headword or a listed form.
+func (lx *lexicon) known(w string) bool {
+	return lx.lemmas[w] != nil || len(lx.formOf[w]) > 0
+}
+
+// capitaliseParts writes the first n hyphen-joined parts of a word with a
+// capital (n < 0: every part).
+func capitaliseParts(word string, n int) string {
 	parts := strings.Split(word, "-")
 	for i, p := range parts {
-		if r, n := utf8.DecodeRuneInString(p); n > 0 {
-			parts[i] = string(unicode.ToUpper(r)) + p[n:]
+		if n >= 0 && i >= n {
+			break
+		}
+		if r, size := utf8.DecodeRuneInString(p); size > 0 {
+			parts[i] = string(unicode.ToUpper(r)) + p[size:]
 		}
 	}
 	return strings.Join(parts, "-")
@@ -92,7 +110,7 @@ func capitaliseParts(word string) string {
 // count. caseless: the word comes from a list that writes every word in
 // lower case, so its capitalised spelling is as likely.
 func (lx *lexicon) lemmasOf(word string, start, caseless bool, idx map[string][]string, rules *lemma.Table) []string {
-	keys := caseKeys(word, start)
+	keys := lx.caseKeys(word, start)
 	var out []string
 	add := func(ws ...string) {
 		for _, w := range ws {
@@ -110,12 +128,23 @@ func (lx *lexicon) lemmasOf(word string, start, caseless bool, idx map[string][]
 	// is sein, not the noun Ist; "vater" is Vater, not a form of the rare
 	// verb vatern.
 	if add(keys[0]); len(out) > 0 {
-		if l := lx.lemmas[keys[min(1, len(keys)-1)]]; caseless && len(keys) > 1 && l != nil && slices.Contains(l.pos, "noun") {
+		if caseless && len(keys) > 1 && lx.isNoun(keys[1]) {
 			add(keys[1])
 		}
 		return out
 	}
 	add(idx[keys[0]]...)
+	if len(out) > 0 && caseless && len(keys) > 1 && lx.isNoun(keys[1]) && lx.cased[keys[0]] != nil {
+		// "ansage" is a form of ansagen (dass ich ansage) and the noun
+		// Ansage: both, shared by how the examples write it, unless the
+		// verb is a rare one beside the noun ("vater": vatern).
+		add(keys[1])
+		out = lx.established(out)
+		if !slices.Contains(out, keys[1]) {
+			out = append(out, keys[1])
+		}
+		return out
+	}
 	if len(keys) > 1 {
 		add(keys[1])
 		if len(out) == 0 {
@@ -137,6 +166,12 @@ func (lx *lexicon) lemmasOf(word string, start, caseless bool, idx map[string][]
 		}
 	}
 	return nil
+}
+
+// isNoun reports whether w is a noun headword.
+func (lx *lexicon) isNoun(w string) bool {
+	l := lx.lemmas[w]
+	return l != nil && slices.Contains(l.pos, "noun")
 }
 
 // established keeps the candidates whose weight is at least half the
@@ -162,8 +197,8 @@ type freqStats struct {
 // readFrequency reads a FrequencyWords list ("word count" per line, lower
 // case, most frequent first) and ranks the lemmas: each word's count goes
 // to every lemma it may be a form of (the index, else the rule table); a
-// word that is both a lower-case and a capitalised headword is shared
-// between them by caseShare.
+// word that is both a capitalised noun and a lower-case headword or form
+// is shared between them by caseShare.
 func (lx *lexicon) readFrequency(r io.Reader, idx map[string][]string, rules *lemma.Table) ([]ranked, freqStats) {
 	var st freqStats
 	counts := map[string]int64{}
@@ -187,11 +222,11 @@ func (lx *lexicon) readFrequency(r io.Reader, idx map[string][]string, rules *le
 		}
 		st.mapped++
 		lower := strings.ToLower(f[0])
-		capital := capitaliseParts(lower)
-		split := capital != lower && slices.Contains(ws, lower) && slices.Contains(ws, capital)
+		capital := lx.capitalised(lower)
+		split := capital != lower && len(ws) > 1 && slices.Contains(ws, capital) && (slices.Contains(ws, lower) || lx.cased[lower] != nil)
 		for _, w := range ws {
 			switch {
-			case split && w == lower:
+			case split && w != capital:
 				counts[w] += int64(math.Round(float64(n) * (1 - lx.caseShare(lower))))
 			case split && w == capital:
 				counts[w] += int64(math.Round(float64(n) * lx.caseShare(lower)))

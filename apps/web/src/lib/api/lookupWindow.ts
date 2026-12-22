@@ -80,7 +80,8 @@ export function lookupWindow(
 			while (from > 0 && !CLAUSE_BREAK.test(points[from - 1])) from--;
 			let to = end;
 			while (to < points.length && !CLAUSE_BREAK.test(points[to])) to++;
-			if (to - from <= LOOKUP_CLAUSE) return { window: points.slice(from, to).join(''), at: offset - from, base: from };
+			if (to - from <= LOOKUP_CLAUSE)
+				return { window: points.slice(from, to).join(''), at: offset - from, base: from };
 		}
 		return { window: points.slice(start, end).join(''), at: offset - start, base: start };
 	}

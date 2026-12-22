@@ -7707,7 +7707,7 @@ Answer 201: [Book](API-Types#book)
 
 ### GET /api/lookup
 
-Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {"results": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the whole word around the offset is read (the part of a compound holding it; lemma/README.md, "Alphabetic languages").
+Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {"results": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the whole word around the offset is read (the part of a compound holding it; lemma/README.md, "Alphabetic languages"); in a language with separable verbs (German) the text is the clause around the word, and a clause ending in a particle also finds the verb written with it ("Separable verbs").
 
 Who: Signed-in user · Token: read · Owner: server
 

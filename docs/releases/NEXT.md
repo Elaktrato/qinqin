@@ -194,6 +194,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   never cut into a shorter one (no Kinder inside Kindergarten). New and learning German words are underlined, and the
   Words tab counts how much of a chapter you know. Other alphabetic languages (Spanish, Russian) get the same
   whole-word lookups; Chinese and Japanese are unchanged.
+- **German separable verbs and missing basic words.** In the reader and the add-on, a German verb split in a sentence
+  is found from either part: in "Er steht um sieben auf" both *steht* and *auf* show *aufstehen* first (labelled
+  separable verb). The German–Croatian dictionary gains basic nouns it lacked because the frequency list writes every
+  word in lower case (*Abendessen*, *Klasse*, *T-Shirt*, *Fest*, *Recht*, *Schnupfen*, *S-Bahn* and about 530 more,
+  with AI-written Croatian meanings), 58 of them with an estimated level (≈ A1 *Abendessen*, *Klasse*, *T-Shirt*).
+  Slang and rude meanings in it now carry a Croatian note (*žargon*, *vulgarno*, *pogrdno*), so *schwul* in the sense
+  "uncool" and *geil* are marked; the new packs need the next German data release.
 - **Suggested news feeds in German and Russian.** The reader's News page now suggests German feeds (DW's Top-Thema
   with vocabulary, ≈ B1, and its slowly spoken news, ≈ B2, then DW Deutsch and tagesschau) and Russian ones (BBC News
   Русская служба, DW на русском, Медуза), with CEFR levels beside the HSK and JLPT ones. Neither language has a

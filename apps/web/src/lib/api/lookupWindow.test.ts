@@ -22,7 +22,11 @@ describe('lookupWindow', () => {
 
 	it('sends the clause around the word in a language with separable verbs, when asked', () => {
 		const text = 'Gestern stand er um sieben auf, dann ging er.';
-		expect(lookupWindow('de', text, 9, 12, true)).toEqual({ window: 'Gestern stand er um sieben auf', at: 9, base: 0 });
+		expect(lookupWindow('de', text, 9, 12, true)).toEqual({
+			window: 'Gestern stand er um sieben auf',
+			at: 9,
+			base: 0
+		});
 		expect(lookupWindow('de', text, 37, 12, true)).toEqual({ window: ' dann ging er', at: 6, base: 31 });
 		// Without asking, and in a language without separable verbs, the word alone.
 		expect(lookupWindow('de', text, 9, 12)).toEqual({ window: 'stand', at: 1, base: 8 });
