@@ -1,12 +1,14 @@
 package lookup_test
 
 import (
+	"context"
 	"encoding/json"
 	"slices"
 	"strings"
 	"testing"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/lookup"
 	"qinqin/internal/pack"
 )
 
@@ -73,6 +75,19 @@ func TestPortugueseOlderSpellings(t *testing.T) {
 	}
 	if got := describe(run(t, s, "pt", "Fim. Elle disse.", 5)); !slices.Equal(got, []string{"ele (he) [older spelling]"}) {
 		t.Errorf("Elle at a sentence start: %q", got)
+	}
+	// A request's cache reads each word once, and at most MaxOlderWords words.
+	l := lookup.LangOf("pt")
+	l.Cache = lookup.NewCache()
+	for i := 0; i < 2; i++ {
+		parts, err := s.Parts(context.Background(), l, []rune("A pharmacia."), 2, 11, nil)
+		if err != nil || len(parts) != 1 || parts[0].Start != 2 || parts[0].End != 11 {
+			t.Fatalf("cached pharmacia %d: %+v %v", i, parts, err)
+		}
+	}
+	lookup.SetOlderLeft(l.Cache, 0)
+	if parts, err := s.Parts(context.Background(), l, []rune("O theatro."), 2, 9, nil); err != nil || parts != nil {
+		t.Fatalf("past the cap: %+v %v", parts, err)
 	}
 	// The results span the word as written.
 	rs := run(t, s, "pt", "A pharmacia.", 2)

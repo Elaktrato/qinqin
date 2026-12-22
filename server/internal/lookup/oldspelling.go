@@ -17,6 +17,10 @@ const (
 	otherAccentsReason  = "other accents"
 )
 
+// MaxOlderWords caps the distinct words one request (a cached segmentation)
+// reads through olderParts.
+const MaxOlderWords = 256
+
 // maxFoldSpellings caps the dictionary spellings one spelling is matched by
 // through its search key.
 const maxFoldSpellings = 4
@@ -32,7 +36,7 @@ const maxFoldSpellings = 4
 // the word is capitalised inside a sentence (a name: Thomas, Henry), or the
 // request budget cannot pay for it: each lookup or query tried costs
 // ProbeCost. A request's cache remembers each word's answer, so a word met
-// again costs nothing.
+// again costs nothing, and reads at most MaxOlderWords distinct words.
 func (s Service) olderParts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
 	word := string(runes[start:end])
 	if lang.FormFold(l.Code, word) == "" || nameInSentence(runes, start) {
@@ -42,6 +46,10 @@ func (s Service) olderParts(ctx context.Context, l Lang, runes []rune, start, en
 		if hit, ok := l.Cache.older[word]; ok {
 			return placed(hit, start, end), nil
 		}
+		if l.Cache.olderLeft <= 0 {
+			return nil, nil
+		}
+		l.Cache.olderLeft--
 	}
 	results, err := s.olderResults(ctx, l, word, kinds)
 	if err != nil {
