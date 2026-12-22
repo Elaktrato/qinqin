@@ -24,6 +24,14 @@ type kEntry struct {
 	Senses          []kSense   `json:"senses"`
 	Sounds          []kSound   `json:"sounds"`
 	Forms           []kForm    `json:"forms"`
+	HeadTemplates   []kHead    `json:"head_templates"`
+}
+
+// kHead is a head template of English Wiktionary's extract: its name (pt-noun) and its arguments (a noun's genders in
+// "1": "m,f<l:obsolete>"). An argument that is no string is ignored.
+type kHead struct {
+	Name string         `json:"name"`
+	Args map[string]any `json:"args"`
 }
 
 type kSense struct {

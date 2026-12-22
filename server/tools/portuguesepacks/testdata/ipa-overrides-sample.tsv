@@ -1,0 +1,4 @@
+# The sample build's IPA overrides (#750): one line that applies, one that finds no entry.
+word	pos	ipa	reason
+equipa	noun	/iˈki.pɐ/; [ɨˈki.pɐ]	test
+camião	noun	/kɐˈmjɐ̃w̃/	test: not in the sample

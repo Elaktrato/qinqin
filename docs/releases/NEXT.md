@@ -71,6 +71,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Portuguese rude meanings labelled, with Brazil warnings (#799).** In the Portuguese meaning packs, vulgar meanings
   Wiktionary left unlabelled (cu, merda, foder, puta …) are now labelled and folded, and neutral words that are rude in
   the other country say so: *rapariga* (girl; rude in Brazil), *broche*, *bicha*, *pica*, *veado*, *camisola* and more.
+- **More and better first meanings in the Portuguese meaning packs (#742, #736).** About 2,400 more Portuguese words
+  have German meanings (*mesa* Tisch, *filha* Tochter, *pé* Fuß, *família* Familie, *metro* U-Bahn), and words whose
+  main meaning was lost now show it first (*médico* doctor, *casa* house, *comer* to eat, *carro* car, *chá* tea).
+  A word's main German meaning is the plain word (*cão* Hund, not "Hund (Haustier, …)"), and core meanings no
+  dictionary table gave were added (*em* in, *muito* sehr, *perceber* verstehen).
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
@@ -108,6 +113,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (never as a hint on the front); Settings → Reading aids → **IPA on cards** can turn it off for cards. Conjugation
   tables fold *vós* as archaic or regional. A typed answer accepted with a slip now says what was corrected: the
   accents, a spelling from before 1990, or the hyphens.
+- **Estimated German level decks.** A German workspace now has four level decks under Ready-made decks, "≈ A1" to
+  "≈ B2" (697, 845, 1,402 and 2,015 words), from the bundled `de-levels` pack, "German levels, estimated (not official
+  Goethe levels)": no openly licensed German word list by level exists, so agents acting as native-speaker teachers
+  placed the 8,000 most frequent German words and reviewed each level, not yet a person.
 - **Estimated Portuguese level decks (#743).** Once the `pt-levels` pack is installed, a Portuguese workspace has four
   level decks under Ready-made decks, "≈ A1" to "≈ B2", named "Portuguese levels, estimated (not official Camões
   levels)": European Portuguese words only, A1 and A2 placed theme by theme (numbers, family, food, …), B1 and B2 the
@@ -119,7 +128,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   forms of address, and false friends for English speakers (*constipação*, *puxar*, *pretender*) and for German
   speakers (*ginásio*, *marmelada*, *concurso*). The lists, and the meanings their words show (the sense used in
   Portugal first, Brazilian senses labelled), were reviewed by agents acting as native European Portuguese teachers and
-  native German and English speakers, not yet by a person.
+  native German and English speakers, not yet by a person. Their words' data was corrected after that review: German
+  meanings for every deck word that showed English (*olá* hallo, *bica* Espresso, *travão* Bremse, *ônibus*
+  "(Brasilien) Bus — in Portugal autocarro") and for *martelo* (Hammer), *melhorar* (verbessern) and *depois de*
+  (nach), the genders of *duche* and *mapa* (masculine) and of about 90 more nouns (*wok* and *cookie* masculine), no
+  more masculine forms or the label "metaphonic" listed as plurals (*filha*, *avó*, *desporto*), the Portugal IPA of
+  *dezassete*, *camião*, *amanhã* and *equipa*, and German meaning lists the reviewers corrected (*esposa* Ehefrau,
+  Gattin; *comum* without "platt"); a German word's other senses stay meanings of their own (*apagar*: löschen a fire,
+  a light, data).
 
 - **More German meanings for Portuguese words (#742).** German Wiktionary has far fewer Portuguese entries than English
   Wiktionary, so `dewiktionary-pt-de` now also gives a word with no German meaning of its own the German words whose
@@ -135,8 +151,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   five a word, shortest first. Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral
   Portuguese is kept: a sentence with a Brazilian word or spelling, a spelling from before 1990, *estou falando* or a
   pronoun before the verb at the start (*Me diga*) is left out. Words with a Brazilian meaning (*fato*, *propina*) get
-  no examples yet, and a sentence that uses one is shown under none of its words. The sentences are reviewed by agents acting as native European Portuguese teachers before the
-  packs are pinned (not yet a person). Administrators: the packs become available once their zips are pinned (`make
+  no examples yet, and a sentence that uses one is shown under none of its words. The sentences shown for the 1,500
+  most frequent words and those with such a word were read by agents acting as native European Portuguese teachers
+  (not yet a person): about 4,300 Brazilian, unnatural or unsuitable sentences, wrong translations and sentences under
+  the wrong word are left out. Administrators: the packs become available once their zips are pinned (`make
   data`); maintainers: the `portuguese-packs` workflow builds them.
 
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
@@ -190,11 +208,20 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   never cut into a shorter one (no Kinder inside Kindergarten). New and learning German words are underlined, and the
   Words tab counts how much of a chapter you know. Other alphabetic languages (Spanish, Russian) get the same
   whole-word lookups; Chinese and Japanese are unchanged.
+- **Suggested news feeds in German and Russian.** The reader's News page now suggests German feeds (DW's Top-Thema
+  with vocabulary, ≈ B1, and its slowly spoken news, ≈ B2, then DW Deutsch and tagesschau) and Russian ones (BBC News
+  Русская служба, DW на русском, Медуза), with CEFR levels beside the HSK and JLPT ones. Neither language has a
+  beginner feed yet.
 - **A new server asks which languages to install.** The first administrator's Setup opens with **Languages on this
   server**: pick the study languages (Chinese and Japanese start picked) and any meaning languages besides English,
   and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and
   `QINQIN_SEED_MEANINGS`) decide it without asking, and an image built with `--build-arg DATA_LANGUAGES=...` only
   downloads those languages' packs. Existing servers are not affected.
+- **Add or remove one language later.** Server admin → Packs now starts with **Languages on this server**: each
+  language the image bundles, how much of it is installed and how many workspaces and cards use it. **Install** adds
+  one language (with meanings in other languages if you switch them on) and **Remove** takes its dictionaries and
+  data off again, after your password. Learners keep their workspaces, cards and progress; the meanings come back
+  when the language is installed again.
 - **The interface in Croatian.** qinqin now speaks hrvatski: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Croatian gets it by default; anyone can
   choose it in Settings → Account (Interface language) or per workspace. Croatian is also an explanation language for
@@ -282,6 +309,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   from a list of 100 common pairs) and **Case endings** (put a noun into a short sentence such as Э́то для ___. by
   choosing its form). Their pairs and sentences were reviewed by agents acting as native Russian teachers, not yet by a
   person.
+- **Portuguese drills (#746).** Practice has three drills for European Portuguese, built from the words you study:
+  **Noun gender** (o or a), **Plurals** (nouns in -ão, -l and -m: o cão → os cães, o papel → os papéis, o homem → os
+  homens) and **Verb forms** (the present, preterite and imperfect for eu, tu, ele, nós and eles). Their word lists and
+  person cues were reviewed by agents acting as native European Portuguese teachers, not yet by a person.
 - **Russian example sentences (#720).** Two new packs, `ru-sentences-tatoeba-en` and `ru-sentences-tatoeba-de`, put
   Tatoeba's Russian sentences under the words they use, with an English or a German translation (one pack per
   language; the German one comes with German meanings), each credited to its owner. A sentence is filed under the

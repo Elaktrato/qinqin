@@ -24,7 +24,7 @@ export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
  */
 export type GenderAid = 'article' | 'grammar' | '';
 /** A grammar drill a profile can name (#722). */
-export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings';
+export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings' | 'plurals' | 'verb-forms';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -61,7 +61,8 @@ export interface LanguageProfile {
 	/**
 	 * The Practice drills of the language's grammar that read its own drill data (#722): `genders` (a noun's masculine,
 	 * feminine or neuter gender), `aspect-pairs` (a verb's aspect partner) and `case-endings` (a noun's case in a short
-	 * sentence), Russian's. Portuguese has a gender aid (#745) but none of these; its o/a drill is P9's.
+	 * sentence), Russian's; `genders` (by the article o or a), `plurals` (a noun's plural in -ão, -l or -m) and
+	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746).
 	 */
 	grammarDrills: readonly GrammarDrill[];
 	/**
@@ -280,7 +281,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: false,
 		translation: false,
 		compounds: false,
-		grammarDrills: [],
+		grammarDrills: ['genders', 'plurals', 'verb-forms'],
 		clitics: PT_CLITICS,
 		ipa: true
 	},

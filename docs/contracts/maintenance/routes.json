@@ -74,6 +74,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/admin/language-packs/{code}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/admin/languages/{code}",
 			"class": "write"
 		},
@@ -411,6 +415,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/invites",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/language-packs",
 			"class": "read"
 		},
 		{
@@ -1407,6 +1415,10 @@
 		},
 		{
 			"pattern": "POST /api/admin/invites",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/language-packs/{code}",
 			"class": "write"
 		},
 		{
