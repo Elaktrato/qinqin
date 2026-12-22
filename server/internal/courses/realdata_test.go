@@ -17,13 +17,14 @@ import (
 	"qinqin/internal/freq"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemmaforms"
+	"qinqin/internal/lemmapack"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/lookup"
 	"qinqin/internal/segment"
 )
 
 // bundledCourses are the shipped course packs (plugins/data).
-var bundledCourses = []string{"zh-course", "ja-course", "ru-course"}
+var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "pt-course"}
 
 // maxNewWords is how many words a unit's reading text may have that the learner has not reached by then: words the
 // segmenter finds whose entry is not among the words of this unit and the units before it (plan #223, ruling 12).
@@ -55,6 +56,11 @@ func TestBundledCoursesRealFill(t *testing.T) {
 	lang.Register(lang.Ja{})
 	// Russian is looked up through its form index (lemma-forms packs), live once loaded (#716).
 	if err := lemmaforms.Reload(context.Background(), db); err != nil {
+		t.Fatal(err)
+	}
+	// Portuguese takes attached pronouns off a verb (chamo-me, vejo-os) by its lemma-rules pack, as the reader does
+	// (#741).
+	if err := lemmapack.Reload(context.Background(), db); err != nil {
 		t.Fatal(err)
 	}
 	root := os.Getenv("QINQIN_COURSE_PACKS")

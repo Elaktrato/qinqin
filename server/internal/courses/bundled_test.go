@@ -10,6 +10,7 @@ import (
 
 	"qinqin/internal/courses"
 	"qinqin/internal/grammar"
+	"qinqin/internal/lang"
 	"qinqin/internal/pack"
 )
 
@@ -33,6 +34,9 @@ var bundledCourseList = []bundledCourse{
 		written: []string{"n5", "n4"}},
 	// Russian (#725): no characters; titles, notes and translations in English and German.
 	{id: "ru-course", language: "ru", grammarPack: "ru-grammar", wordScheme: "ru-levels", written: []string{"a1", "a2"},
+		languages: []string{"en", "de"}},
+	// European Portuguese (#749): as Russian; the start section opens pt-grammar's sounds lessons.
+	{id: "pt-course", language: "pt", grammarPack: "pt-grammar", wordScheme: "pt-levels", written: []string{"a1", "a2"},
 		languages: []string{"en", "de"}},
 }
 
@@ -96,6 +100,8 @@ func TestBundledCourses(t *testing.T) {
 				written[s] = true
 			}
 			used := map[string]int{}
+			// A text in a language written in Latin letters (Portuguese) has them; elsewhere they are romanisation.
+			latin := lang.ProfileOf(b.language).Script == lang.ScriptLatin
 			for _, s := range c.Sections {
 				levels := map[string]bool{}
 				for _, u := range s.Units {
@@ -120,7 +126,7 @@ func TestBundledCourses(t *testing.T) {
 					if written[s.ID] != hasText {
 						t.Errorf("unit %s: reading text with a translation %v, want %v", u.ID, hasText, written[s.ID])
 					}
-					if u.Text != nil && strings.ContainsFunc(u.Text.Body, func(r rune) bool { return r < 0x80 && unicode.IsLetter(r) }) {
+					if u.Text != nil && !latin && strings.ContainsFunc(u.Text.Body, func(r rune) bool { return r < 0x80 && unicode.IsLetter(r) }) {
 						t.Errorf("unit %s: the text has Latin letters", u.ID)
 					}
 				}
