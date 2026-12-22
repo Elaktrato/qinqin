@@ -355,13 +355,13 @@ stays `false`. Credited on the Sources page under Practice.
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json` and `de.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json` and `pt.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
-are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict and OpenRussian words whose senses the
-agents read, all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the CC-CEDICT
-community), JMdict (EDRDG) or OpenRussian (OpenRussian.org and its contributors) and OpenMoji, as each file's
-`attribution` gives it:
+are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict, OpenRussian, German Wiktionary and
+English Wiktionary words, all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the
+CC-CEDICT community), JMdict (EDRDG), OpenRussian (OpenRussian.org and its contributors), German Wiktionary or English
+Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` gives it:
 
 - Words of HSK 1–4 (the bundled `hsk-words` list, used only to choose which words to label; no levels are copied)
   and ≈ N5–N3 (the estimated JLPT word list of #219) were labelled by an agent from their CC-CEDICT or JMdict senses
@@ -392,6 +392,19 @@ community), JMdict (EDRDG) or OpenRussian (OpenRussian.org and its contributors)
   differently). The agents read the packs' Croatian meanings; the batches keep only the words and the answers.
   Reviewers: `de-labeller`, two teacher agents (a Croatian teacher of German, a native German teacher in Croatia) and
   an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/de/REVIEW.md`).
+- **European Portuguese** (#747, read 2026-12-22): the words of ≈ A1–≈ B1 of `pt-levels` (the teachers' placements and
+  FrequencyWords' `pt_full.txt` at commit `525f9b5`, CC BY-SA 4.0, #743; used only to choose the words) and the other
+  `pt-levels` words that have an OpenMoji picture, 2,659 words, each keyed to the `pt-words` entry its form resolves to
+  (`<headword>|<part of speech>`, `|<n>` for a numbered homograph; English Wiktionary via kaikki.org, CC BY-SA 4.0) and
+  labelled as a whole word (no sense rows, no reading). The agents read the word and its part of speech only; the
+  batches keep only the words and the answers. Portuguese has no picture mapping, so the words with a picture were found
+  as for Russian, from `enwiktionary-pt-en`'s English meanings and CLDR 49's emoji names of `pt` with those of `pt-PT`
+  over them (autocarro, not ônibus; `cldr-annotations-full/annotations/pt` and `pt-PT`, Unicode License v3, pinned in
+  `scripts/images/pins.json`, read only for this); the picture's group is a hint and every word is teacher-reviewed.
+  Reviewers: `pt-labeller`, two teacher agents of European Portuguese (Lisbon; Porto and Germany) and an adjudicator
+  (`scripts/topics/reviewers.json`; `scripts/topics/pt/REVIEW.md`). `pt-words`, `enwiktionary-pt-en` and `pt-levels`
+  are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a local `portuguesepacks` build (`--pt <dir>`), and
+  `topic-agents.mjs rekey pt` moves the batches to the keys of a later build.
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under

@@ -41,13 +41,15 @@ A server accepts a file when: `version` is 1; `language` is `[a-z]{2,3}`; `licen
 is set; reviewer ids are `[a-z0-9][a-z0-9-]{0,39}` and distinct; there are 1–50,000 labels; and each label has:
 
 - `key` — the dictionary entry key (zh: the simplified form; ja: `j:<ent_seq>`; ru: the `ru-words` key `<stressed
-  form>|<part of speech>`, #723), and `form` — the word as a level list writes it, both 1–100 bytes; `reading` optional
-  (the list's reading, ≤ 100 bytes; Chinese labels carry none, a label is the whole simplified-form entry with all its
-  readings; Russian labels carry the stressed form);
+  form>|<part of speech>`, #723; pt: the `pt-words` key `<headword>|<part of speech>`, with `|<n>` for a numbered
+  homograph, #747), and `form` — the word as a level list writes it, both 1–100 bytes; `reading` optional (the list's
+  reading, ≤ 100 bytes; Chinese labels carry none, a label is the whole simplified-form entry with all its readings;
+  Russian labels carry the stressed form; Portuguese labels carry none, as `pt-levels` names none);
 - `sense` — absent (0) for the whole word, else 1–99: the 1-based sense of the entry as the importer numbers it (one
   CC-CEDICT line per sense; JMdict senses with an English gloss). A sense row exists only where a common sense
-  belongs to a different topic than the word. Russian labels have none: a Russian word's senses come from its meaning
-  pack (`openrussian-en` or `openrussian-de`), so a sense number would name another meaning in each workspace;
+  belongs to a different topic than the word. Russian and Portuguese labels have none: their senses come from the
+  meaning pack (`openrussian-en` or `openrussian-de`; `enwiktionary-pt-en` or `dewiktionary-pt-de`), so a sense number
+  would name another meaning in each workspace;
 - `topics` — 1 to 3 distinct ids of the list, best first;
 - `confidence` — in (0, 1]: the outcome of the review (below), not a probability;
 - `basis` — `agent` (suggested by an agent, reviewed by teacher agents), `picture` (the topic of the group of the

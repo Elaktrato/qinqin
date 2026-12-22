@@ -7,6 +7,12 @@ uninstall strings). Read by one native-Chinese reviewer agent (a localiser; `cla
 person has reviewed these strings.** Applied: `packs.uninstall.decks` 「它的牌组…」, 「已复制出的副本」, 「卡片也会保留」; the other
 three OK.
 
+## Topic labels credit names European Portuguese (2026-12-22, #747)
+1 changed key (`sources.core.topicLabels`): the teachers' languages now 「中文、日语、俄语和欧洲葡萄牙语」, the sources
+「CC-CEDICT、JMdict、OpenRussian 和英文 Wiktionary」. Read by one native-Chinese reviewer agent (a localiser; `claude -p
+--effort high`, no tools) with the English before and after. **Agent review only; no person has reviewed this string.**
+OK. Applied for consistency: 「英文 Wiktionary」, as the app writes Wiktionary elsewhere.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`): the teachers' languages now 「中文、日语和俄语」, the dictionaries
 「CC-CEDICT、JMdict 和 OpenRussian」. Read by one native-Mandarin reviewer agent (a localiser; `claude -p --effort high`,

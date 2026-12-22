@@ -117,6 +117,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
   spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
   pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
+- **Portuguese typed answers know more words apart (#812).** The `pt-frequency` list now counts a word the subtitles
+  wrote without its accents (*numero*, *policia*) for the word it is (*número*, *polícia*), not for a rare verb spelled
+  so. With that pack installed, a typed answer that drops the accents and lands on a form of another frequent word
+  (*pratica* for *prática*, *copia* for *cópia*) is marked wrong, as the curated pairs were; a slip that makes no
+  frequent word stays a slip with a correction. European Portuguese teachers checked the borderline pairs.
 - **The Portuguese word page and cards (#745).** A Portuguese noun shows its gender in its colour (with **Gender
   colours** on) and its plural, an adjective its feminine and plurals; cards mark a noun m, f or m/f. Brazilian words
   and spellings and spellings from before 1990 are labelled, with the word of Portugal as a link, and meanings used
@@ -300,6 +305,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
   by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the
   Sources page credits OpenRussian for them.
+- **Topics for European Portuguese words** (#747). The server now knows the themes of 2,659 Portuguese words: every
+  word of ≈ A1 to ≈ B1 and the other levelled words that have a picture, so a Portuguese course can fill its units by
+  theme. Suggested by AI and reviewed by AI agents acting as native teachers of European Portuguese, not yet by a
+  person; the Sources page credits English Wiktionary for them.
 - **Grammar lessons in one explanation language per workspace** (#766). When a language's grammar comes explained in
   more than one language (Russian and Portuguese, in English and in German), the Grammar page shows each lesson once,
   in the workspace's language: its meaning language at first, and any other from the new "Explanations in" choice at

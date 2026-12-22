@@ -65,6 +65,13 @@ tools). **Agent reviews only; no person has reviewed this string.** OK from both
 word that disparages a group, stronger than 軽蔑的, in the 〜語 series of 卑語 and 俗語; 差別的 (a tone, milder), 侮蔑語
 (any insult) and 蔑称 (names only) set aside.
 
+## Topic labels credit names European Portuguese (2026-12-22, #747)
+1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
+languages now 「中国語、日本語、ロシア語、ヨーロッパ・ポルトガル語」, the sources 「CC-CEDICT、JMdict、OpenRussian、英語版Wiktionary」.
+Read by two native-Japanese reviewer agents (`claude -p --effort high`, no tools) with the English before and after.
+**Agent reviews only; no person has reviewed this string.** Both: OK. Applied for consistency: 「英語版Wiktionary」, since
+the app writes Wiktionary in Latin letters everywhere.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
 languages now 「中国語、日本語、ロシア語」, the dictionaries 「CC-CEDICT、JMdict、OpenRussian」. Read by two native-Japanese

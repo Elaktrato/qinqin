@@ -66,6 +66,13 @@ for group slurs (Neger, Zigeuner), an adjective like the other chips; „rassist
 abwertend), „Beleidigung“ (a noun, any insult) and „Schimpfwort für eine Gruppe“ (too long) set aside. Both: the chip
 must not break inside the word (it does not: chips cut with an ellipsis and the button's text wraps between words).
 
+## Topic labels credit names European Portuguese (2026-12-22, #747)
+1 changed key (`sources.core.topicLabels`, the notice under „qinqin topic labels“ on the Sources page): the teachers'
+languages now „Chinesisch, Japanisch, Russisch und europäisches Portugiesisch“, the sources „CC-CEDICT, JMdict,
+OpenRussian und dem englischen Wiktionary“. Read by two native-German reviewer agents (`claude -p --effort high`, no
+tools) with the English before and after. **Agent reviews only; no person has reviewed this string.** Both: OK as
+drafted.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under „qinqin topic labels“ on the Sources page): the teachers'
 languages now „Chinesisch, Japanisch und Russisch“, the dictionaries „CC-CEDICT, JMdict und OpenRussian“. Read by two
