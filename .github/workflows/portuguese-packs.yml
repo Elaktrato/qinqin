@@ -15,10 +15,10 @@ name: portuguese-packs
 # kaikki.org's extracts of German Wiktionary's German entries and English Wiktionary's English entries), and
 # `portuguesepacks coverage` reports, for the 5,000 most frequent words, the meanings before and after that fill, with
 # gaps.tsv of the words still without one.
-# It records each extract's URL, size and SHA-256 and kaikki.org's own text about the data (its licence statement,
-# read at pin time; the run stops when it names no CC BY-SA licence), uploads the pack folders, the report with the
-# teachers' review sample and the release zips as workflow artifacts, with the report and the pin lines in the job
-# summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits the pins
+# It records each extract's URL, size and SHA-256, the Wiktionary edition's licence page (read at pin time; the run
+# stops when it names no CC BY-SA licence, #830) and kaikki.org's own text about the data, uploads the pack folders,
+# the report with the teachers' review sample and the release zips as workflow artifacts, with the report and the pin
+# lines in the job summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits the pins
 # (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `portuguese-packs`.
 on:
   pull_request:
@@ -50,18 +50,31 @@ jobs:
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
-      # extract BASE NAME OUT: the JSONL that kaikki.org's page BASE links for the language NAME (its file name has
-      # changed over time: .jsonl or .jsonl.gz), downloaded to OUT with a generic User-Agent; the URL, the size, the
-      # SHA-256 and the page's text about the data go into the summary, and the URL into OUT.url.
-      - name: Download the Wiktionary extracts
+      # extract BASE NAME OUT LICENCE: the JSONL that kaikki.org's page BASE links for the language NAME (its file name
+      # has changed over time: .jsonl or .jsonl.gz), downloaded to OUT with a generic User-Agent; the URL into OUT.url.
+      # The licence is read at pin time from the Wiktionary edition's own licence page LICENCE (kaikki.org's pages link
+      # the extracts but do not state the licence; #830, as russian-packs does): the run stops before the download
+      # unless it names CC BY-SA. The URL, the size, the SHA-256, the licence page's lines that name the licence and
+      # kaikki.org's page text go into the summary, and both pages' text into the report.
+      - name: Download the Wiktionary extracts and read their licences
         run: |
           set -euo pipefail
           up="$RUNNER_TEMP/upstream"
-          mkdir -p "$up"
+          mkdir -p "$up" "$RUNNER_TEMP/report"
           printf '## Inputs\n\n' >> "$GITHUB_STEP_SUMMARY"
+          text() {
+            sed -e 's/<[^>]*>/ /g' "$1" | tr -s ' \t' ' ' | sed -e '/^ *$/d'
+          }
           extract() {
-            base="$1" name="$2" out="$3"
+            base="$1" name="$2" out="$3" licence="$4"
+            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$out.licence.html" "$licence"
+            text "$out.licence.html" > "$RUNNER_TEMP/report/licence-$name-wiktionary.txt"
+            if ! grep -qiE 'CC[ -]BY-SA|Creative Commons (Attribution-ShareAlike|Namensnennung)' "$RUNNER_TEMP/report/licence-$name-wiktionary.txt"; then
+              echo "$licence does not name CC BY-SA: read it and docs/sources.md, 'Portuguese (European)', before building."
+              exit 1
+            fi
             curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$out.html" "$base"
+            text "$out.html" > "$RUNNER_TEMP/report/licence-$name-kaikki.txt"
             # The JSONL of all the language's entries, not one of its by-part-of-speech files, when the page names it.
             file="$(grep -oE "href=\"[^\"]*kaikki\\.org-dictionary-$name\\.jsonl(\\.gz)?\"" "$out.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
             if [ -z "$file" ]; then
@@ -79,25 +92,23 @@ jobs:
             esac
             curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$out" "$url"
             printf '%s' "$url" > "$out.url"
-            text="$(sed -e 's/<[^>]*>/ /g' "$out.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d')"
             {
-              printf -- '- %s: %s (%s bytes, sha256 %s)\n' "$name" "$url" "$(stat -c %s "$out")" "$(sha256sum "$out" | cut -d' ' -f1)"
-              printf -- '- kaikki.org page text about the data (%s):\n\n```\n' "$base"
-              printf '%s' "$text" | head -c 4000
+              printf -- '- %s: %s (%s bytes, sha256 %s), read %s\n' "$name" "$url" "$(stat -c %s "$out")" "$(sha256sum "$out" | cut -d' ' -f1)" "$(date -u +%F)"
+              printf -- '- its licence page %s, the lines that name the licence:\n\n```\n' "$licence"
+              grep -iE 'CC[ -]BY-SA|Creative Commons|GFDL|GNU Free' "$RUNNER_TEMP/report/licence-$name-wiktionary.txt" | head -c 1500 || true
+              printf '\n```\n- kaikki.org page text about the data (%s):\n\n```\n' "$base"
+              head -c 3000 "$RUNNER_TEMP/report/licence-$name-kaikki.txt"
               printf '\n```\n'
             } >> "$GITHUB_STEP_SUMMARY"
-            # The licence is read at pin time: the page must name Wiktionary's CC BY-SA licence (docs/sources.md).
-            if ! printf '%s' "$text" | grep -qiE 'CC[- ]BY[- ]SA|Creative Commons Attribution-ShareAlike'; then
-              echo "$base names no CC BY-SA licence: read it and docs/sources.md, 'Portuguese (European)', before building."
-              exit 1
-            fi
           }
-          extract https://kaikki.org/dictionary/Portuguese/ Portuguese "$up/enwikt.download"
-          extract https://kaikki.org/dewiktionary/Portugiesisch/ Portugiesisch "$up/dewikt.download"
+          en=https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+          de=https://de.wiktionary.org/wiki/Wiktionary:Lizenzbestimmungen
+          extract https://kaikki.org/dictionary/Portuguese/ Portuguese "$up/enwikt.download" "$en"
+          extract https://kaikki.org/dewiktionary/Portugiesisch/ Portugiesisch "$up/dewikt.download" "$de"
           # The translation tables of the fill-in (#742): German Wiktionary's German entries, English Wiktionary's
           # English entries (gigabytes; the build streams them).
-          extract https://kaikki.org/dewiktionary/Deutsch/ Deutsch "$up/dewikt-de.download"
-          extract https://kaikki.org/dictionary/English/ English "$up/enwikt-en.download"
+          extract https://kaikki.org/dewiktionary/Deutsch/ Deutsch "$up/dewikt-de.download" "$de"
+          extract https://kaikki.org/dictionary/English/ English "$up/enwikt-en.download" "$en"
       - name: Build the packs
         working-directory: server
         run: |
