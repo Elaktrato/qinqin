@@ -1,5 +1,13 @@
 # Review record: German interface catalogue (de, #144)
 
+## Starter-Wörter: europäisches Portugiesisch (2026-12-22, #748)
+1 changed key (`sources.core.starterWords`: European Portuguese added to the languages of the Starter words and to the
+teachers who reviewed them), read by one native-German reviewer agent (an editor of interface texts) against the
+English and the glossary. **Agent review only; no person has reviewed this string.** No blocking points.
+- OK: „europäisches Portugiesisch“ (as in `settings.audio.voiceBrazilianOnly`), „Starter-Wörter“ / „Starter-Modus“
+  (glossary), „jeweils … für“ for "for each of".
+- Not applied: shortening the second list of languages (the English names all four twice).
+
 ## Russische Übungen: Genus, Aspektpaare, Kasusendungen (2026-12-21, #722)
 23 keys (`practice.genders.*`, `practice.aspectPairs.*`, `practice.caseEndings.*`: the three Russian drills of Üben;
 `activity.source.drill.genders|aspectPairs|caseEndings.label|count`; `sources.credit.grammarDrills`), read by two

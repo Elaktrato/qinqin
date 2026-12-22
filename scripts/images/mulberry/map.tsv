@@ -1800,6 +1800,57 @@ ja	j:2858813	1	back	75	gloss	裏面
 ja	j:2859936	1	why	75	gloss	何故
 ja	j:2860960	1	cereal	75	gloss	シリアル
 ja	j:2869620	3	smooth	75	gloss	気持ちがいい
+pt	amarelo|adjective	0	yellow	100	manual	#748 Starter: yellow
+pt	avó|noun	0	grandmother	100	manual	#748 Starter: grandmother
+pt	avô|noun	0	grandfather	100	manual	#748 Starter: grandfather
+pt	azul|adjective	0	blue_dark	100	manual	#748 Starter: blue
+pt	beber|verb	0	drink_to	100	manual	#748 Starter: to drink
+pt	branco|adjective	0	white	100	manual	#748 Starter: white
+pt	cabeça|noun	0	head	100	manual	#748 Starter: head
+pt	café|noun	0	coffee	100	manual	#748 Starter: coffee
+pt	calças|noun	0	trousers	100	manual	#748 Starter: trousers
+pt	camisa|noun	0	shirt	100	manual	#748 Starter: shirt
+pt	castanho|adjective	0	brown	100	manual	#748 Starter: brown
+pt	chá|noun	0	teapot	100	manual	#748 Starter: tea
+pt	cinco|numeral	0	five	100	manual	#748 Starter: five
+pt	copo|noun	0	glass_drinking	100	manual	#748 Starter: glass
+pt	cor-de-rosa|adjective	0	pink	100	manual	#748 Starter: pink
+pt	correr|verb	0	run_to	100	manual	#748 Starter: to run
+pt	cozinhar|verb	0	cook_to	100	manual	#748 Starter: to cook
+pt	dez|numeral	0	ten	100	manual	#748 Starter: ten
+pt	dinheiro|noun	0	money	100	manual	#748 Starter: money
+pt	dois|numeral	0	two	100	manual	#748 Starter: two
+pt	filha|noun	0	daughter	100	manual	#748 Starter: daughter
+pt	filho|noun	0	son	100	manual	#748 Starter: son
+pt	frigorífico|noun	0	fridge	100	manual	#748 Starter: fridge
+pt	garfo|noun	0	fork	100	manual	#748 Starter: fork
+pt	inverno|noun	0	winter	100	manual	#748 Starter: winter
+pt	irmã|noun	0	sister	100	manual	#748 Starter: sister
+pt	irmão|noun	0	brother	100	manual	#748 Starter: brother
+pt	laranja|noun	0	orange	100	manual	#748 Starter: orange
+pt	leite|noun	0	milk_bottle	100	manual	#748 Starter: milk
+pt	loja|noun	0	shop	100	manual	#748 Starter: shop
+pt	mãe|noun	0	mum_parent	100	manual	#748 Starter: mother
+pt	médico|noun	0	doctor_1a	100	manual	#748 Starter: doctor
+pt	mesa|noun	0	table	100	manual	#748 Starter: table
+pt	nadar|verb	0	swim_to	100	manual	#748 Starter: to swim
+pt	nove|numeral	0	nine	100	manual	#748 Starter: nine
+pt	oito|numeral	0	eight	100	manual	#748 Starter: eight
+pt	ouvir|verb	0	hear_to	100	manual	#748 Starter: to hear
+pt	pai|noun	0	dad_parent	100	manual	#748 Starter: father
+pt	pequeno-almoço|noun	0	breakfast_1	100	manual	#748 Starter: breakfast
+pt	preto|adjective	0	black	100	manual	#748 Starter: black
+pt	quatro|numeral	0	four	100	manual	#748 Starter: four
+pt	saia|noun	0	skirt	100	manual	#748 Starter: skirt
+pt	seis|numeral	0	six	100	manual	#748 Starter: six
+pt	sete|numeral	0	seven	100	manual	#748 Starter: seven
+pt	sopa|noun	0	soup	100	manual	#748 Starter: soup
+pt	três|numeral	0	three	100	manual	#748 Starter: three
+pt	um|numeral	0	one	100	manual	#748 Starter: one
+pt	verão|noun	0	summer	100	manual	#748 Starter: summer
+pt	verde|adjective	0	green	100	manual	#748 Starter: green
+pt	vermelho|adjective	0	red	100	manual	#748 Starter: red
+pt	zero|numeral	0	Zero	100	manual	#748 Starter: zero
 ru	ба́бушка|noun	0	grandmother	100	manual	#724 Starter: grandmother
 ru	бе́лый|adjective	0	white	100	manual	#724 Starter: white
 ru	брат|noun	0	brother	100	manual	#724 Starter: brother

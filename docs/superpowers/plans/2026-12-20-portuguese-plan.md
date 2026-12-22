@@ -894,6 +894,22 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   its sentences were kept: *rapariga* (24 of 25), *peão* (19 of 32, no skip for the Brazilian meaning) and *camisola*
   (4 of 6, the two Brazilian ones skipped by line); the other 14 stay.
 
+### P15 builder rulings (2026-12-22, #748)
+
+- **P15.1 Stages as Russian's** (`STARTER_THRESHOLDS.pt = [0, 2, 4]`, the same three stages), and the stage-1
+  "reading" is **the noun with its definite article** from the entry's `grammar`: m `o`, f `a`, plural-only `os`/`as`;
+  common gender, no gender and every other part of speech stay bare. IPA is never on a front (P8.5). Contract
+  `docs/contracts/starter/stages.json` gains `pt` and a `ptArticles` table.
+- **P15.2 A set word names its `pt-words` entry by key** (`gato|noun`, `sumo|noun|2`) and carries no reading; the
+  front is computed, so a gender fix in the pack fixes the card.
+- **P15.3 `server/tools/portuguesepacks/grammar-overrides.tsv`** (#860's format) gains a `number` column to mark a
+  noun plural-only where Wiktionary's head templates don't (óculos, calças plural-only; bebé masculine), each line
+  with a reason; the build report counts the lines applied.
+- **P15.4 Picture rows are hand-made, keyed by the `pt-words` key** (`scripts/images/<pack>/manual.tsv`); the matcher
+  does not run for Portuguese.
+- **P15.5 The set test asks for a meaning in both meaning packs** (as Russian's): the German fill's gaps block the set.
+- **P15.6 Contract 256 at PR time** (develop was at 255); renumbered at merge.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Spelling:** the 1990 agreement as Portugal applies it (ação, ótimo, but facto, receção). Pre-1990 spellings

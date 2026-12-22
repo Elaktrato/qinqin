@@ -8,7 +8,8 @@ import {
 	replayStarter,
 	stageSpec,
 	type StarterProfile,
-	type StarterReview
+	type StarterReview,
+	withArticle
 } from './starter';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 
@@ -29,11 +30,12 @@ describe('starter contract: the rule constants', () => {
 		expect(finalStage('zh', { usuallyKana: true })).toBe(fixture.finalStage.zh.normal);
 		expect(finalStage('ru', { usuallyKana: false })).toBe(fixture.finalStage.ru.normal);
 		expect(finalStage('ru', { usuallyKana: true })).toBe(fixture.finalStage.ru.normal);
+		expect(finalStage('pt', { usuallyKana: false })).toBe(fixture.finalStage.pt.normal);
 	});
 });
 
 describe('starter contract: what each stage shows', () => {
-	for (const profile of ['ja', 'zh', 'ru'] as StarterProfile[]) {
+	for (const profile of ['ja', 'zh', 'ru', 'pt'] as StarterProfile[]) {
 		for (const row of fixture.stages[profile]) {
 			it(`${profile} stage ${row.stage}`, () => {
 				const spec = stageSpec(profile, row.stage, { usuallyKana: false });
@@ -56,6 +58,15 @@ describe('starter contract: histories', () => {
 				toReviews(h.reviews)
 			);
 			expect(got).toEqual(h.expect);
+		});
+	}
+});
+
+describe('starter contract: a Portuguese noun with its article (#748)', () => {
+	for (const row of fixture.ptArticles) {
+		it(row.name, () => {
+			const attrs = 'grammar' in row && row.grammar !== undefined ? { grammar: row.grammar } : undefined;
+			expect(withArticle({ language: 'pt', written: row.written, readings: [], attrs })).toBe(row.reading);
 		});
 	}
 });

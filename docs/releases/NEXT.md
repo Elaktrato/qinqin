@@ -199,6 +199,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
   addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
   signing"); a release published without them keeps its unsigned zip.
+- **Starter mode for European Portuguese (#748).** A Portuguese workspace now gets Starter mode and its offer on Home:
+  151 common words of Portugal with pictures (autocarro, comboio, telemóvel, pequeno-almoço; never the Brazilian
+  word). Each card shows the picture and the word with its article (o gato, a casa, os óculos) first, then the word
+  with the picture as a hint, then the normal card; the back shows the meaning of your English or German Portuguese
+  dictionary and the IPA. The words, articles, English and German glosses and pictures were reviewed by agents acting
+  as native European Portuguese teachers (and German reviewers), not yet by a person. The pictures come with the
+  images packs, which now also map these Portuguese words. The Portuguese dictionary now marks óculos and calças as
+  plural-only and bebé as masculine, as Portugal uses them.
 - **Starter mode for Russian (#724).** A Russian workspace now gets Starter mode and its offer on Home: 150 common
   words with pictures from the A1–A2 words (people and family, numbers, food, the home, the body, clothes, transport,
   places, nature, colours, a few verbs and animals). Each card shows the picture and the word with its stress mark
