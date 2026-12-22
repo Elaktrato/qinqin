@@ -99,6 +99,10 @@ func (s Service) olderResults(ctx context.Context, l Lang, word string, kinds []
 			return rs, err
 		}
 	}
+	// A language without search keys (Russian) has no spellings to find by them.
+	if lang.FormFold(l.Code, word) == "" {
+		return nil, nil
+	}
 	for i, c := range append([]string{word}, spellings...) {
 		if !pay() {
 			return nil, nil

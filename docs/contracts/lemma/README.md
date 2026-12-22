@@ -461,16 +461,18 @@ reads the same.
 Most Russian books on Project Gutenberg were printed before the 1918 reform. In a language whose profile folds
 `pre1918` (Russian), a word no entry matches whole is looked up the same way (`lookup.Parts`, after the word as
 written, before any compound reading) by today's spellings it may stand for (`lang.OlderSpellings`, at most 8, each
-letter keeping its case): first the word with ѣ, і, ѳ, ѵ written е, и, ф, и (a Latin i between Cyrillic letters, as
-some digitised books print it, written и) and a ъ at its end or before a hyphen dropped (хлѣбъ → хлеб, Россія →
-Россия, какъ-то → как-то); онѣ, однѣ (and their forms) and ея, нея as они, одни, её, неё; then that spelling with
-the ending -аго written -ого then -его (новаго → нового, хорошаго → хорошего), -яго -его, -ыя -ые and -ия -ие (новыя →
-новые, синія → синие), and with the з of a prefix (без, воз, вз, из, низ, раз, роз, чрез, через; at the start or after
-не) written с before a voiceless consonant (разсказъ → рассказ), each and both. The first an entry or the form index
-(`ru-forms`) matches whole wins, with reason `older spelling`; Russian has no search keys, so no `other accents`. The
-results span the word as written. A capitalised word inside a sentence is read only when it has one of those letters
-(ѣ, і, ѳ, ѵ, a final ъ, a Latin i: Россія, Петръ), since one without may be a name; the same budget, cache and cap as
-Portuguese apply. Dictionary search does not read these spellings.
+letter keeping its case): first the word with ѣ, і, ѳ, ѵ written е, и, ф, и (a Latin i in a Cyrillic word, as some
+digitised books print it, written и) and a ъ at its end or before a hyphen dropped (хлѣбъ → хлеб, Россія → Россия,
+каѳедра → кафедра, какъ-то → как-то); онѣ, однѣ (and their forms) and ея, нея as они, одни, её, неё; then that
+spelling with the ending -аго written -ого then -его (новаго → нового, хорошаго → хорошего), -яго -его, -ыя -ые and,
+only when the word had one of those letters, -ия -ие (синія → синие; здания stays), and with the з of a prefix (at the
+start or after не) written с: без, обез, чрез, через before any voiceless consonant (безполезный → бесполезный,
+обезпеченіе → обеспечение), воз, вз, из, низ, раз, роз only before с (разсказъ → рассказ; возка stays), each and
+both. The first an entry or the form index (`ru-forms`) matches whole wins, with reason `older spelling`; Russian has
+no search keys, so no `other accents` and no key queries. The results span the word as written. A capitalised word
+inside a sentence is read only when it has one of those letters (ѣ, і, ѳ, ѵ, a final ъ, a Latin i: Россія, Петръ),
+since one without may be a name; the same budget, cache and cap as Portuguese apply. Dictionary search does not read
+these spellings.
 
 ## Android notes
 

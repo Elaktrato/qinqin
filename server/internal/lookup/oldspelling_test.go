@@ -111,7 +111,8 @@ func TestRussianOlderSpellings(t *testing.T) {
 	}
 	var entries []entry
 	for w, g := range map[string]string{"хлеб": "bread", "Россия": "Russia", "новый": "new", "рассказ": "story",
-		"они": "they", "мир": "world", "театр": "theatre"} {
+		"они": "they", "мир": "world", "кафедра": "chair", "Петр": "Peter", "её": "her", "небеспокойный": "untroubled",
+		"воск": "wax"} {
 		entries = append(entries, entry{Written: w, Kind: "word", Glosses: []string{g}})
 	}
 	body, err := json.Marshal(map[string]any{"entries": entries})
@@ -121,19 +122,25 @@ func TestRussianOlderSpellings(t *testing.T) {
 	importPack(t, sqlDB, pack.Manifest{ID: "xr-words", Name: "words", Version: "1", Type: "dictionary", Language: "ru",
 		License: "CC0-1.0", Attribution: "test", Format: "json"}, "dictionary.json", string(body))
 	installForms(t, sqlDB, "xr-forms", "ru", "нового\tновый\tadjective\tADJF,masc,sing,gent\n"+
-		"новые\tновый\tadjective\tADJF,plur,nomn\n")
+		"новые\tновый\tadjective\tADJF,plur,nomn\n"+
+		"воска\tвоск\tnoun\tNOUN,sing,gent\n")
 	s := service(sqlDB)
 	for text, want := range map[string][]string{
-		"Нѣтъ хлѣбъ.":   {"хлеб (bread) [older spelling]"},
-		"Вся Россія.":   {"Россия (Russia) [older spelling]"},
-		"Вся Россiя.":   {"Россия (Russia) [older spelling]"},
-		"Это міръ.":     {"мир (world) [older spelling]"},
-		"Дом новаго.":   {"новый (new) [older spelling; genitive masculine singular]"},
-		"Дома новыя.":   {"новый (new) [older spelling; nominative plural]"},
-		"Мой разсказъ.": {"рассказ (story) [older spelling]"},
-		"И онѣ пошли.":  {"они (they) [older spelling]"},
-		"Это хлеб.":     {"хлеб (bread) []"},
-		"Это ксызззъ.":  nil,
+		"Нѣтъ хлѣбъ.":        {"хлеб (bread) [older spelling]"},
+		"Вся Россія.":        {"Россия (Russia) [older spelling]"},
+		"Вся Россiя.":        {"Россия (Russia) [older spelling]"},
+		"Это міръ.":          {"мир (world) [older spelling]"},
+		"Дом новаго.":        {"новый (new) [older spelling; genitive masculine singular]"},
+		"Дома новыя.":        {"новый (new) [older spelling; nominative plural]"},
+		"Мой разсказъ.":      {"рассказ (story) [older spelling]"},
+		"И онѣ пошли.":       {"они (they) [older spelling]"},
+		"Эта каѳедра.":       {"кафедра (chair) [older spelling]"},
+		"Это Петръ.":         {"Петр (Peter) [older spelling]"},
+		"Дом ея.":            {"её (her) [older spelling]"},
+		"Был небезпокойный.": {"небеспокойный (untroubled) [older spelling]"},
+		"Две возка.":         nil,
+		"Это хлеб.":          {"хлеб (bread) []"},
+		"Это ксызззъ.":       nil,
 	} {
 		word := strings.Fields(text)[1]
 		word = strings.TrimRight(word, ".")

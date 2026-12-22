@@ -1,13 +1,14 @@
 package lang
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 )
 
 // Russian spelling from before the 1918 reform. Most Russian books on Project
 // Gutenberg and in other public-domain libraries were printed before it: they
-// write хлѣбъ for хлеб, Россія for Россия, ѳеатръ for феатр (театр), міръ for
+// write хлѣбъ for хлеб, Россія for Россия, каѳедра for кафедра, міръ for
 // мир, новаго for нового, добрыя for добрые, разсказъ for рассказ. A word of
 // such a text that no entry matches as written is looked up by the spellings
 // OlderSpellings gives (lookup.Parts), as in Portuguese.
@@ -42,18 +43,26 @@ var preReformEndings = []struct {
 	{"ия", []string{"ие"}},
 }
 
-// zPrefixes are the prefixes the reform writes with с before a voiceless
-// consonant (разсказъ is рассказ, безполезный бесполезный, изтощить
-// истощить), at a word's start or after не.
-var zPrefixes = []string{"без", "воз", "вз", "из", "низ", "раз", "роз", "чрез", "через"}
+// zPrefixes are the prefixes the older spelling wrote with з where today's
+// writes с, each with the letters it did so before: без, обез, чрез and
+// через before every voiceless consonant (безполезный is бесполезный,
+// обезпеченіе обеспечение, черезчуръ чересчур), the others only before с
+// (разсказъ is рассказ, возстаніе восстание; расходъ, испугъ were already
+// written with с, and возка, низко are words of today).
+var zPrefixes = []struct {
+	prefix, before string
+}{
+	{"обез", voiceless}, {"без", voiceless}, {"чрез", voiceless}, {"через", voiceless},
+	{"воз", "с"}, {"вз", "с"}, {"из", "с"}, {"низ", "с"}, {"раз", "с"}, {"роз", "с"},
+}
 
-// voiceless are the consonants before which a prefix's з is written с.
+// voiceless are the consonants before which без's з is written с.
 const voiceless = "кпстфхцчшщ"
 
 // russianModernSpellings returns the spellings of today a word printed before
 // the 1918 reform may stand for, each letter keeping its case: first the word
-// with ѣ, і, ѳ, ѵ written е, и, ф, и (a Latin i between Cyrillic letters, as
-// some digitised books have it, written и too) and a ъ at its end or before a
+// with ѣ, і, ѳ, ѵ written е, и, ф, и (a Latin i in a Cyrillic word, as some
+// digitised books have it, written и too) and a ъ at its end or before a
 // hyphen dropped (modernLetters: хлѣбъ is хлеб); a word of preReformWords
 // (онѣ is они); then that spelling with its ending (preReformEndings) and its
 // prefix's з (zPrefixes) written as today, each and both. Never s itself, at
@@ -65,12 +74,7 @@ func russianModernSpellings(s string) []string {
 	}
 	var out []string
 	add := func(c string) {
-		if c != "" && c != s && !strings.ContainsRune(c, ' ') && len(out) < maxOlderSpellings {
-			for _, o := range out {
-				if o == c {
-					return
-				}
-			}
+		if c != "" && c != s && !strings.ContainsRune(c, ' ') && !slices.Contains(out, c) && len(out) < maxOlderSpellings {
 			out = append(out, c)
 		}
 	}
@@ -79,7 +83,7 @@ func russianModernSpellings(s string) []string {
 	}
 	base := modernLetters(s)
 	add(base)
-	ended := modernEndings(base)
+	ended := modernEndings(base, base != s)
 	for _, e := range ended {
 		add(e)
 	}
@@ -98,7 +102,7 @@ func PreReformLetters(language, s string) bool {
 }
 
 // modernLetters is s with the letters of preReformLetters written as today,
-// a Latin i or I between Cyrillic letters written и or И, and a ъ that ends
+// a Latin i or I in a Cyrillic word written и or И, and a ъ that ends
 // the word or comes before a hyphen dropped.
 func modernLetters(s string) string {
 	runes := []rune(s)
@@ -108,7 +112,7 @@ func modernLetters(s string) string {
 			b.WriteRune(m)
 			continue
 		}
-		if (r == 'i' || r == 'I') && i > 0 && i+1 < len(runes) && unicode.Is(unicode.Cyrillic, runes[i-1]) && unicode.Is(unicode.Cyrillic, runes[i+1]) {
+		if (r == 'i' || r == 'I') && latinIInCyrillic(runes, i) {
 			b.WriteRune(withCase('и', r))
 			continue
 		}
@@ -121,11 +125,16 @@ func modernLetters(s string) string {
 }
 
 // modernEndings are s with its ending of preReformEndings written as today,
-// in the order given; none when it has none or nothing comes before it.
-func modernEndings(s string) []string {
+// in the order given; none when it has none or nothing comes before it. The
+// ending -ия only when marked (the word had a letter of the older spelling:
+// синія), since здания and знания are words of today.
+func modernEndings(s string, marked bool) []string {
 	runes := []rune(s)
 	lower := []rune(strings.ToLower(s))
 	for _, e := range preReformEndings {
+		if e.old == "ия" && !marked {
+			continue
+		}
 		old := []rune(e.old)
 		if len(lower) <= len(old) || string(lower[len(lower)-len(old):]) != e.old {
 			continue
@@ -146,8 +155,8 @@ func modernEndings(s string) []string {
 }
 
 // modernPrefix is s with the з of its prefix (zPrefixes, at the start or
-// after не) written с before a voiceless consonant; s itself when it has
-// none.
+// after не) written с before the letters it was so written before; s itself
+// when it has none.
 func modernPrefix(s string) string {
 	runes := []rune(s)
 	lower := strings.ToLower(s)
@@ -158,8 +167,8 @@ func modernPrefix(s string) string {
 	for _, try := range []int{0, at} {
 		rest := []rune(lower)[try:]
 		for _, p := range zPrefixes {
-			pr := []rune(p)
-			if len(rest) > len(pr)+1 && string(rest[:len(pr)]) == p && strings.ContainsRune(voiceless, rest[len(pr)]) {
+			pr := []rune(p.prefix)
+			if len(rest) > len(pr)+1 && string(rest[:len(pr)]) == p.prefix && strings.ContainsRune(p.before, rest[len(pr)]) {
 				z := try + len(pr) - 1
 				out := append([]rune{}, runes...)
 				out[z] = withCase('с', runes[z])
@@ -170,14 +179,25 @@ func modernPrefix(s string) string {
 	return s
 }
 
-// likeCase is w in the case of like's first letter (Онѣ gives Они).
+// likeCase is w with each letter in the case of like's letter at its place
+// (Онѣ gives Они, ОНѢ ОНИ); w and like have as many letters.
 func likeCase(w, like string) string {
 	lr := []rune(like)
 	wr := []rune(w)
-	if len(lr) > 0 && len(wr) > 0 && unicode.IsUpper(lr[0]) {
-		wr[0] = unicode.ToUpper(wr[0])
+	for i := range wr {
+		if i < len(lr) {
+			wr[i] = withCase(wr[i], lr[i])
+		}
 	}
 	return string(wr)
+}
+
+// latinIInCyrillic reports whether the letter at i stands beside a Cyrillic
+// letter, before and after it or at a word's edge (Россiя, iюня).
+func latinIInCyrillic(runes []rune, i int) bool {
+	cyr := func(j int) bool { return j >= 0 && j < len(runes) && unicode.Is(unicode.Cyrillic, runes[j]) }
+	edge := func(j int) bool { return j < 0 || j >= len(runes) || !unicode.IsLetter(runes[j]) }
+	return cyr(i-1) && (cyr(i+1) || edge(i+1)) || edge(i-1) && cyr(i+1)
 }
 
 // hasCyrillic reports whether s has a Cyrillic letter.
