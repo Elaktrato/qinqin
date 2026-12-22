@@ -495,7 +495,7 @@ func tokenErr(z *html.Tokenizer) error {
 // handling and output caps as an epub chapter and a wider set of block
 // elements (lists, tables, quotes, sections). Scripts and styles are
 // skipped. ErrInvalid: the output caps are exceeded, or a tag or text run
-// is over the tokenizer buffer (1 MiB).
+// is over the tokenizer buffer (lim.Token, 4 MiB).
 func ExtractHTML(content []byte) (string, []library.Paragraph, error) {
 	return extract(content, &budget{text: lim.Text, runs: lim.Runs, paras: lim.Paragraphs}, true)
 }

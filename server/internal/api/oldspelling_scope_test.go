@@ -42,24 +42,33 @@ func TestOlderSpellingLookupReadsOnlyVisibleDictionaries(t *testing.T) {
 	}
 	// cat (no group with ann) uploads a personal pt dictionary of four spellings
 	// that fold like farmacia and sort before farmácia.
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
 	zip := yomitanZip(t, func(dir string) {
 		for _, f := range []string{"term_bank_2.json", "kanji_bank_1.json", "kanji_meta_bank_1.json", "term_meta_bank_1.json"} {
-			os.Remove(filepath.Join(dir, f))
+			_ = os.Remove(filepath.Join(dir, f)) // some test zips lack one
 		}
-		idx, _ := os.ReadFile(filepath.Join(dir, "index.json"))
-		os.WriteFile(filepath.Join(dir, "index.json"), bytes.ReplaceAll(idx, []byte(`"sourceLanguage": "ja"`), []byte(`"sourceLanguage": "pt"`)), 0o644)
-		os.WriteFile(filepath.Join(dir, "term_bank_1.json"), []byte(`[
+		idx, err := os.ReadFile(filepath.Join(dir, "index.json"))
+		must(err)
+		must(os.WriteFile(filepath.Join(dir, "index.json"), bytes.ReplaceAll(idx, []byte(`"sourceLanguage": "ja"`), []byte(`"sourceLanguage": "pt"`)), 0o644))
+		must(os.WriteFile(filepath.Join(dir, "term_bank_1.json"), []byte(`[
  ["FARMACIA", "", "", "", 0, ["x1"], 1, ""],
  ["Farmacia", "", "", "", 0, ["x2"], 2, ""],
  ["fARMACIA", "", "", "", 0, ["x3"], 3, ""],
- ["farmacia", "", "", "", 0, ["x4"], 4, ""]]`), 0o644)
+ ["farmacia", "", "", "", 0, ["x4"], 4, ""]]`), 0o644))
 	})
 	var buf bytes.Buffer
 	mw := multipart.NewWriter(&buf)
-	mw.WriteField("language", "pt")
-	part, _ := mw.CreateFormFile("pack", "dict.zip")
-	part.Write(zip)
-	mw.Close()
+	must(mw.WriteField("language", "pt"))
+	part, err := mw.CreateFormFile("pack", "dict.zip")
+	must(err)
+	_, err = part.Write(zip)
+	must(err)
+	must(mw.Close())
 	req, _ := http.NewRequest(http.MethodPost, e.ts.URL+"/api/account/dictionaries", &buf)
 	req.Header.Set("Content-Type", mw.FormDataContentType())
 	req.Header.Set("Authorization", "Bearer "+e.cat)

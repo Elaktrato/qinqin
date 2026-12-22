@@ -109,19 +109,20 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	in.Video = video
-	if lines := formField(up, r, "lines"); lines != "" {
-		s.importSubtitleLines(w, r, up, in, lines)
-		return
-	}
 	// Every import takes the user's one import slot (shared with the
 	// source and feed imports and the book upload): one person parses one
-	// text at a time, and a fetch's outbound requests stay bounded.
+	// text at a time (a video's subtitle lines too), and a fetch's
+	// outbound requests stay bounded.
 	releaseImport, ok := s.imports.acquire(u.ID, 1)
 	if !ok {
 		writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
 		return
 	}
 	defer releaseImport()
+	if lines := formField(up, r, "lines"); lines != "" {
+		s.importSubtitleLines(w, r, up, in, lines)
+		return
+	}
 	switch in.Kind {
 	case textimport.KindPaste, textimport.KindFile, textimport.KindPDF:
 		if !up.Present {
