@@ -48,7 +48,18 @@ and applied:
   verbs (matched from a noun or adjective: solar, militar, popular …).
 
 Minor, applied: numerals, letters, function words and adjectives the dictionary also lists as nouns. In all: 187
-gender skips, 20 plural skips, 73 verb skips.
+gender skips, 20 plural skips, 73 verb skips (75 after round 2).
+
+## Round 2
+
+The same two teachers on the applied file, samples made again from the real data and the phone screens (English and
+German). Blocking, applied: `acercar` and `esforçar` are said only with a pronoun (acercar-se, esforçar-se) and join
+the verb skips (rule of round 1). Teacher 1 found the nine `word:gender` skips without effect: the sample script had
+not passed the gender, the app does (unit test `cor:m`); the sample made again shows them gone. No other blocking
+point; the screens were found right. Minor: both noted that German speakers know Imperfekt and Präteritum as one
+tense; the Portuguese names in brackets tell them apart (`docs/i18n/de/REVIEW.md`).
+
+## Follow-ups
 
 Follow-ups (data and later design, not in `pt.json`): entries with the same article or plural as the good one but an
 odd or offensive sense (cão "khan", dano "Dane", bife, preto) cannot be singled out by `word:detail` and stay, the

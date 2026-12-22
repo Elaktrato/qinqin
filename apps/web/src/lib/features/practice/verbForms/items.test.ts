@@ -28,14 +28,22 @@ describe('verbFormItems', () => {
 	it('asks the drill data’s tenses for eu, tu, ele, nós and eles, never vós', () => {
 		const items = verbFormItems([1], bases, data);
 		expect(items.map((i) => i.key)).toEqual(
-			['present', 'preterite', 'imperfect'].flatMap((t) => ['1s', '2s', '3s', '1p', '3p'].map((p) => `1:${t}:${p}`))
+			['present', 'preterite', 'imperfect'].flatMap((t) =>
+				['1s', '2s', '3s', '1p', '3p'].map((p) => `1:${t}:${p}`)
+			)
 		);
 	});
 
 	it('offers the tense’s forms of the five persons, each once, with the frame cut at its gap', () => {
 		const items = verbFormItems([1], bases, data);
 		const tu = items.find((i) => i.key === '1:preterite:2s')!.data!;
-		expect(tu).toMatchObject({ written: 'falar', gloss: 'to speak', tense: 'preterite', person: '2s', answer: 'falaste' });
+		expect(tu).toMatchObject({
+			written: 'falar',
+			gloss: 'to speak',
+			tense: 'preterite',
+			person: '2s',
+			answer: 'falaste'
+		});
 		expect([...tu.choices].sort()).toEqual(['falaram', 'falaste', 'falei', 'falou', 'falámos'].sort());
 		expect(tu.frame).toEqual({ before: 'tu ', after: '' });
 		// The imperfect's eu and ele are one form: it is offered once, as the answer.

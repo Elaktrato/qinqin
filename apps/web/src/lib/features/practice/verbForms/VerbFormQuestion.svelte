@@ -40,8 +40,10 @@
 	<p class="frame" {lang} data-testid="verb-frame">
 		{data.frame.before}{#if done}<strong>{data.answer}</strong>{:else}<span
 				class="gap"
-				aria-label={t('practice.verbForms.gap')}>___</span
-			>{/if}{data.frame.after}
+				aria-label={t('practice.verbForms.gap')}
+			>
+				___
+			</span>{/if}{data.frame.after}
 	</p>
 </div>
 <ChoiceGrid

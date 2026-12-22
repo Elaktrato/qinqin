@@ -14,14 +14,7 @@ import type { EntryBaseRow } from '#lib/api/types.ts';
 import { parseConjugation } from '#lib/entry/inflection.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { GAP, stableOrder } from '../grammarData/drillData';
-import {
-	PT_PERSONS,
-	ptKey,
-	ptSkipped,
-	type PtDrillData,
-	type PtPerson,
-	type PtTense
-} from '../grammarData/portuguese';
+import { PT_PERSONS, ptKey, ptSkipped, type PtDrillData, type PtPerson, type PtTense } from '../grammarData/portuguese';
 import type { DrillItem } from '../types';
 
 export const VERB_FORMS_DRILL = 'verb-forms';

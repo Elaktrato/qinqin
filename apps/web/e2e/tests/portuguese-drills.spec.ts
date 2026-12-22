@@ -66,7 +66,9 @@ test('the Portuguese drills: a noun’s article, its plural and a verb’s form,
 	await expect(page.locator('.prompt')).toHaveText(/^\s*o\s+cão\b/);
 	await expect(page.locator('.prompt .gender.der')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice/genders (answer)');
-	await expect.poll(() => drillEvents('drill.genders')).toEqual([{ item: cao, mode: 'choose', grade: 3, given: 'm' }]);
+	await expect
+		.poll(() => drillEvents('drill.genders'))
+		.toEqual([{ item: cao, mode: 'choose', grade: 3, given: 'm' }]);
 
 	// Plurals: o cão, os ___, among cães, cões and cãos.
 	await page.goto('/practice/plurals');

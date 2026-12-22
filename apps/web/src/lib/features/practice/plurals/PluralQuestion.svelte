@@ -32,8 +32,9 @@
 	<p class="ask">{t('practice.plurals.ask')}</p>
 	<p class="frame" {lang} data-testid="plural-frame">
 		{data.pluralArticle}
-		{#if done}<strong>{data.answer}</strong>{:else}<span class="gap" aria-label={t('practice.plurals.gap')}>___</span
-			>{/if}
+		{#if done}<strong>{data.answer}</strong>{:else}<span class="gap" aria-label={t('practice.plurals.gap')}>
+				___
+			</span>{/if}
 	</p>
 </div>
 <ChoiceGrid

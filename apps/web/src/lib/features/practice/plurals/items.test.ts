@@ -66,9 +66,13 @@ describe('pluralItems', () => {
 	});
 
 	it('never offers one of the noun’s own forms as a wrong choice', () => {
-		const leao = new Map([[1, ptBase(1, 'leão', { pos: 'noun', gender: 'm', plural: ['leões'], feminine: ['leoa'] })]]);
+		const leao = new Map([
+			[1, ptBase(1, 'leão', { pos: 'noun', gender: 'm', plural: ['leões'], feminine: ['leoa'] })]
+		]);
 		expect(pluralItems([1], leao, data)[0].data!.choices.sort()).toEqual(['leães', 'leãos', 'leões']);
-		const pao = new Map([[1, ptBase(1, 'pão', { pos: 'noun', gender: 'm', plural: ['pães'], feminine: ['pões'] })]]);
+		const pao = new Map([
+			[1, ptBase(1, 'pão', { pos: 'noun', gender: 'm', plural: ['pães'], feminine: ['pões'] })]
+		]);
 		expect(pluralItems([1], pao, data)).toEqual([]);
 	});
 

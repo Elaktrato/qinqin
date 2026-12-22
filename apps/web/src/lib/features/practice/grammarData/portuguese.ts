@@ -27,10 +27,10 @@ export type PtTense = (typeof VERB_TENSES)[number] & Tense;
 export interface PtDrillData {
 	language: string;
 	/**
- * The words left out, by their letters (lowercased, accents kept): `all`, or per drill. In the gender and plural drills
- * an entry `word:detail` leaves out only the entries of the word with that gender (`cor:m`) or that plural (`cão:cãos`):
- * a homograph entry with a wrong article or plural, beside the right one (entry ids differ between servers).
- */
+	 * The words left out, by their letters (lowercased, accents kept): `all`, or per drill. In the gender and plural drills
+	 * an entry `word:detail` leaves out only the entries of the word with that gender (`cor:m`) or that plural (`cão:cãos`):
+	 * a homograph entry with a wrong article or plural, beside the right one (entry ids differ between servers).
+	 */
 	skip: { all: Set<string> } & Record<PtDrill, Set<string>>;
 	/** Each gender's definite article, singular and plural (o, os; a, as). */
 	articles: Record<PtGender, { singular: string; plural: string }>;
