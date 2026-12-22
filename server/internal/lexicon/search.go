@@ -64,7 +64,10 @@ const rankOrder = ` ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id`
 // language the query's other spellings (lang.WrittenSpellings); in
 // Portuguese the forms whose key is the query's (lang.FormFold: cafe finds
 // café) and, only when nothing was found so far, the current spellings of a
-// spelling from before 1990 (lang.CurrentSpellings: acção finds ação); when the query
+// spelling from before 1990 (lang.CurrentSpellings: acção finds ação); in
+// Russian, only when nothing was found so far, today's spellings of a word
+// printed before the 1918 reform (lang.PreReformSearchSpellings: хлѣбъ finds
+// хлеб); when the query
 // gives tones (lang.ToneRanker: "ma3", "wo3men"), the exact plain readings
 // with those tones; exact plain reading; when the query gives tones, the
 // plain-reading prefixes with them; plain-reading prefix (bopomofo
@@ -365,6 +368,14 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 		if len(folds) > 0 {
 			t = writtenTier(`f.fold IN (`+placeholders(len(folds))+`) AND f.fold != ''`, filter, with(anys(folds)...))
 		}
+		t.fallback = true
+		tiers = append(tiers, t)
+	}
+	// Russian: only when nothing was found, the spellings of today of a word
+	// printed before the 1918 reform (хлѣбъ finds хлеб, разсказъ рассказ:
+	// lang.PreReformSearchSpellings).
+	if older := lang.PreReformSearchSpellings(q.Lang, text); len(older) > 0 {
+		t := writtenTier(`f.text IN (`+placeholders(len(older))+`)`, filter, with(anys(older)...))
 		t.fallback = true
 		tiers = append(tiers, t)
 	}

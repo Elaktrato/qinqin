@@ -238,7 +238,7 @@ unverified facts marked unverified) must stay the same in both places.
 - **European Portuguese course (≈ A1–B1)** (`pt-course`, type `course`; bundled, #749): the course skeleton (a start
   section "Sounds and spelling" that opens the `pt-grammar` pronunciation lessons, with first phrases and numbers;
   sections ≈ A1–B1, units, themes, the placement of the `pt-grammar` lessons, checkpoints), the start section's notes
-  and checks and the reading texts of ≈ A1–A2 with their English and German translations, **written for qinqin by
+  and checks and the reading texts of ≈ A1–B1 with their English and German translations, **written for qinqin by
   the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
   https://github.com/Elaktrato/qinqin; `plugins/data/pt-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
   The selection and order are qinqin's own, not taken from a textbook, a CAPLE syllabus or a published list. The pack

@@ -217,10 +217,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   nasal vowels, the special consonants, each with IPA), then first phrases (greetings, *tu* and *o senhor / a
   senhora*, please and thank you) and numbers to 20. Then come ≈ A1, ≈ A2 and ≈ B1, whose units the server fills from
   the installed `pt-levels` list by theme, with the Portuguese grammar lessons (the German ones in a German interface)
-  and, in ≈ A1 and ≈ A2, a short reading text set in Portugal with its translation. The course leaves out about 100
-  words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI agents acting as
-  native European Portuguese teachers (and native German editors for the German), not yet by a person. Its units fill
-  once `pt-levels` is installed.
+  and, in every unit of ≈ A1, ≈ A2 and ≈ B1, a short reading text set in Portugal with its translation (the ≈ B1
+  texts use the unit's grammar: the conjuntivo, conditions, reported speech, pronouns joined to the verb). The course
+  leaves out about 100 words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI
+  agents acting as native European Portuguese teachers (and native German editors for the German), not yet by a
+  person. Its units fill once `pt-levels` is installed.
+- **Set phrases count as met in a course's reading texts.** Once you have met a set phrase the course teaches as one
+  word, such as *bom dia* or *faz favor*, its words no longer show a reading and a meaning where the phrase stands in a
+  unit's text. The Portuguese texts now greet with *Bom dia!* and order *por favor*.
 
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
   lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated
@@ -280,7 +284,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   feature of a Portuguese workspace is asked for European Portuguese.
 - **Older Russian books in the Reader.** A word printed in the spelling from before 1918 (ѣ, і, ѳ, ѵ, a final ъ,
   endings such as -аго and -ыя), as in most of Project Gutenberg's Russian books, is looked up and counted as today's
-  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way.
+  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way, and
+  dictionary search finds today's word when the old spelling finds nothing (`хлѣбъ` finds хлеб), on the device too.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without

@@ -16,7 +16,7 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
  * Portuguese (#735, docs/contracts/languages/diacritics.json): `diacritics` (accents, tilde and cedilla ignored in
  * search; a typed slip in them is corrected unless it spells another word), `ao1990` (a spelling from before the 1990
  * agreement is taken as the current one: acção is ação); Russian: `pre1918` (a word printed before the 1918 reform is
- * looked up as today's spelling by the server: хлѣбъ is хлеб).
+ * looked up as today's spelling by the server, and searched as one: хлѣбъ is хлеб; offline/pre1918.ts).
  */
 export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918';
 /**

@@ -1,6 +1,6 @@
 # European Portuguese course: review notes (#749)
 
-`course.json` (a start section "Sounds and spelling" of 8 units, ≈ A1 11 units, ≈ A2 16 units, ≈ B1 15 units, 27
+`course.json` (a start section "Sounds and spelling" of 8 units, ≈ A1 11 units, ≈ A2 16 units, ≈ B1 15 units, 42
 reading texts) was written for qinqin and **reviewed by agents acting as native-speaker teachers of European
 Portuguese, and its German by agents acting as native German editors, not yet by a person**; the manifest's
 attribution and notice say so, and `humanReviewed` is false. The owner checks the first units in use (plan §6).
@@ -100,11 +100,47 @@ só há livros*, *Um galão e uma tosta de queijo*); the adjudicator accepted bo
 - The form index's false lemmas (*aquelar*, *quartar*, *humanar* and others) come from `pt-forms`; fixing them at the
   source would clean `pt-levels` ≈ B1 for every user, not only the course. Done there too: `pt-forms` leaves out a
   rare verb's forms that are another word's; `pt-levels` had already lost these verbs (#873) and does not change.
-- ≈ B1 reading texts (drafts in the round 1 reviews).
-- The fill and its new-word count (round 3, not done here as they change every course): count a multiword entry
-  (*bom dia*, *faz favor*, *por favor*) as met in a text, then use *Bom dia* in the greeting and café texts, *por
-  favor* in the café order and *tosta mista*; keep a unit's grammar headword and closed sets (numbers to *cem*,
+- The fill (round 3, not done here as it changes every course): keep a unit's grammar headword and closed sets (numbers to *cem*,
   months, weekdays) in the unit that teaches them; put *gripe*, *tosse*, *constipação* into the health unit; count a
   feminine or plural adjective (*muita*) as its listed form; *menina* and *doutor* belong in ≈ A2 (level list).
 
+## Set phrases (after round 3)
+
+A set phrase the course teaches as one word (*bom dia*, *faz favor*, *por favor*, *casa de banho*) now counts as met
+where it stands whole in a reading text, every word of it, in the reading lesson and in the new-word count (round 3's
+F1). With it, round 3's F6, F15, F16 and F17 are applied: *Bom dia!* opens the greeting and the café texts, the café
+order ends *por favor*, and the toastie is a *tosta mista* again. New words: a1-hello Rita, como, Paulo, Costa;
+a1-cafe pastel, nata, mista.
+
 The review inputs and outputs are kept beside the builder's worktree, not in git.
+
+## B1 texts
+
+The 15 ≈ B1 units now have a reading text each, as ≈ A1–A2 do (round 1's follow-up; the teachers' round 1 drafts were
+not among the review files kept beside the worktree, so the builder wrote new ones): 70–100 words, set in Portugal,
+in the unit's grammar and themes, with English and German translations. A Christmas letter (*espero que*, *oxalá*);
+nerves before an interview (*é normal que*, *não acho que*, *talvez*); a surprise party (*sem que*, *embora*,
+*caso*, *até que*, the personal infinitive); flat hunting (*que tenha*, *cujo*, *na qual*); a birthday dinner
+(*quando tiveres*, *assim que souber*, *hei de*); *se fosse rico*, *quem me dera*; a fado night in the
+*mais-que-perfeito*; a news item in reported speech and the passive (*foram aceites*); a wedding list (*mandou-ma*,
+*ta mostro*, *damos-lha*, *ficar-vos-emos*); a bad day (*alguém me ligou*, *ninguém o conseguia arranjar*, *estou a
+ligar-te*); a new life (*ando a correr*, *cheguei a pensar*, *pôs-se a rir*, *venha a fazer*); security cameras
+(*já que*, *apesar de*, *embora*, *aliás*, *ou seja*); two brothers (*quanto mais*, *cada vez mais*, *qualquer*,
+*ambos*); an office (*a senhora engenheira*, *está para*, *ficou de*, *por fazer*, *é para*, *tratar por tu*); the
+Serra da Estrela (*ao chegarmos*, *seguindo*, *foi mudando*, *pensando bem*). On the real fill (`realdata_test.go`
+with the local `pt-words`, `pt-forms`, `pt-frequency` and `pt-levels` builds) each has at most three new words,
+mostly names (*Luís*, *Lisboa*, *Cascais*, *Pedro*, *João*) or words the text is about (*oxalá*, *cujo*, *fado*,
+*fadista*, *freguesia*, *serra*). `bundled_test.go` now counts ≈ B1 among the written sections. **Not yet reviewed**
+by the teachers or the German editors.
+
+**Review.** Two agents acting as native teachers of European Portuguese read the 15 texts with their grammar points and
+English translations, two acting as native German editors read the German, and an adjudicator decided the points only
+one raised. Nothing was blocking. Applied: *pede que* is "is asking me to" in English; the flat's price before *tanto*
+(*E o dono pede 1200 euros por mês!*); *cantava com muita alma*; *Estou a brincar…* for the Brazilian-sounding bare
+*Brincadeira…*; "there's no need to be so formal with me" for *trate-me por tu*, and a note on *senhora engenheira*
+(a polite address by profession; the German keeps „Frau Ingenieurin“ on purpose); "holds the table"; robberies /
+Überfälle for *assaltos*; German „War nur ein Scherz“, „Eben.“, „laufen gegangen bin“, „Dorf aus Steinhäusern“, „am
+Tag der Hochzeit“, „Jackentasche“, „hatte zugesagt“ (*ficou de*) and „Diesen Bericht soll er unterschreiben“. The
+real fill still places every word; *b1-stories* now meets four new words (*Lisboa*, *muita*, *fadista*, *fado*), the
+limit.
+
