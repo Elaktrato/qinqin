@@ -190,8 +190,10 @@ D17 left out a new Wiktionary lemma whose every sense was vulgar, offensive or s
   bracket of its own, in the order vulgar, obscene, derogatory, pejorative, offensive, slur, slang ("(vulgar)
   (colloquial) to come"; derogatory and pejorative are one kind, and a slur label names offensive, one way only).
   German Wiktionary: its own labels first, then the German word of each tag whose kind they do not name, each once, in
-  the order vulgär, obszön, abwertend, beleidigend, Slang (vulgar → vulgär, obscene → obszön, derogatory and
-  pejorative → abwertend, offensive and slur → beleidigend, slang → Slang; vulgär, derb and obszön name vulgar,
+  the order vulgär, obszön, abwertend, beleidigend, diskriminierend, Slang (vulgar → vulgär, obscene → obszön, derogatory and
+  pejorative → abwertend, offensive → beleidigend, slur → diskriminierend (since #799; before, beleidigend, which the
+  app reads as derogatory; diskriminierend names beleidigend's kind, one way only, as a slur label names offensive in
+  English), slang → Slang; vulgär, derb and obszön name vulgar,
   only obszön names obscene).
 - OpenRussian (`build.go`, `words.go`) drops no word or meaning for being vulgar: its export has no such labels (three
   in the whole export, at the end of a sense), and сука, жопа, блядь, хуй, кончить keep every meaning in its order. The
@@ -501,11 +503,131 @@ one card) with none skipped.
 
 ## Follow-ups (outside this pack)
 
-- **Dictionary data (`ru-words`):** "добрый вечер" (now A1) has no stress marks (до́брый ве́чер); стринги́ should be
-  стри́нги (`stress-overrides.tsv`; the adjudicator ranks the first as soon, neither blocking).
+- **Dictionary data (`ru-words`):** "добрый вечер" (now A1) had no stress marks (до́брый ве́чер; fixed in
+  `stress-overrides.tsv` by the R17 deck review, #726); стринги́ should be стри́нги (`stress-overrides.tsv`; neither
+  blocking).
 - **Missing headwords:** наш, ваш, своё, во, со (#717, `ru-forms`); the teachers also missed дешёво.
 - **The есть card** covers "there is" and "to eat": the course should make sure learners meet the verb.
 - **B1 stays a frequency band** with a war and literary lean; the course (R16) should not draw its B1 words from it
   unfiltered.
 - **A level row cannot name its entry**: words of one written form are one card (R5a.4); a row that named its
   `ru-words` key would let за́мок and замо́к, or the noun and the verb стать, have levels of their own.
+
+# First meanings (#799)
+
+The first meaning of every card of the Top 2000 and the A1–B1 levels (2,236 words), in English and German, built
+locally from the pinned export (50e210c) and the levels asset `data-2026-12-21/words-levels.csv` (size and SHA-256
+match `levels-pin.json`). Sole question: is the first meaning shown right for a learner? The German cards were then
+read by native-German reviewers. **Agent reviews only; no person has reviewed these lines.**
+
+- **Round 1 (2026-12-21):** ru-teacher-1 and ru-teacher-2 (`claude -p --effort high`, no tools) read five lists of
+  about 450 cards and the issue's special items (гуля́ть, стул, the starter-set review's first meanings, испо́ртить,
+  ублю́док, the hand notes on негр, цыга́н and their families, кавка́зец, чернота́, инвали́д); ru-adjudicator decided
+  368 lines (200 first, 74 replace, 42 add, 44 label, 8 remove), appended to `gloss-overrides.tsv`. They changed 138
+  English and 140 German cards.
+- **Not applied:** испо́ртить (en) "mar" (the adjudicator: "spoil, corrupt, ruin" is a right first meaning; a sense
+  "mar" alone would read as a separate meaning); дива́н, ма́льчик, телефо́н, ро́зовый, нос (later senses only).
+- **Round 2 (2026-12-21), the 140 changed German cards:** two native-German reviewers (de-reviewer-1, a lexicographer
+  who worked on Duden's Universalwörterbuch; de-reviewer-2, a Volkshochschule teacher of Russian to German adults;
+  `claude -p --effort high`, no tools) read each card before and after round 1, with round 1's lines (25 and 34
+  points, 3 and 3 blocking). The adjudicator (a native-German lexicographer fluent in Russian, so the Russian-side
+  questions were his too) decided every point. With round 3's fixes, 18 round-1 lines are edited, 3 deleted and 49 added (their
+  reasons end in `(#799 round 2)` or `(#799 round 3)`). Applied:
+  - Labels by Duden's scale: гуля́ть "sich einen hinter die Binde kippen" umgangssprachlich and in its drinking sense
+    (salopp had moved it among the sexual senses), "es (mit jemandem) treiben" umgangssprachlich, bumsen salopp (as on
+    име́ть, #778); дерьмо́ "(derb) Scheiße", then the four insults for a person together as abwertend (register
+    labels alone would have put Scheiße in one sense with Dreckskerl); шля́па "(salopp) Schlappschwanz";
+    негритя́нка "(diskriminierend) Farbige" (Duden: often felt as discriminating); umgangssprachlich on blaumachen,
+    Schlafmütze, veräppeln, link "shady", boah, Kumpel, Freundchen, Promenadenmischung; "(salopp) Saufabend",
+    "(abwertend) Lümmel".
+  - Wrong or invented German: пе́рец "(vulgär) Pullermann (als Benennung des männlichen Gliedes)" becomes
+    "(salopp) Schwanz (Penis)" (Pullermann is nursery language, never vulgär); гуля́ть "(mit jemandem) auf die Bude
+    gehen" (not a German idiom) becomes "fremdgehen", "mit jemandem gehen" (to date) is added, "Aufstand haben (von
+    Kranken)" becomes "wieder auf den Beinen sein"; ублю́док leads with "Mischling (bei Tieren)", not the jokey
+    Promenadenmischung; дружо́к "kleiner Freund" (a euphemism for penis) becomes "Freund (Koseform)", first.
+  - чернота́ (people): the round-2 adjudicator took its slur to mean people from the Caucasus and Central Asia only,
+    removed "Schwarze", "Farbige" and "Neger" and added "(diskriminierend) Kanaken (…)"; round 5 below corrects the
+    referent. негритя́нка loses "Afrikanerin" (африка́нка).
+  - Clearer fronts: предста́вить "sich etwas vorstellen; jemanden vorstellen" (bare "sich vorstellen" reads as
+    представиться); созда́ть "schaffen (schuf, geschaffen)"; взя́ться "sich an etwas machen" first; заключённый
+    "Häftling" first; ну́жный "nötig"; уезжа́ть "wegfahren" and худо́й "dünn" as one gloss each (a replace does not split
+    on " ; "); пиро́г adds "Pirogge; Pastete", сыно́к "mein Junge (Anrede)"; молоде́ц "Gut gemacht!".
+  - Articles and spelling left in the first sense: Vorgesetzter, Insasse, Häftling, älteste, jüngste, untere,
+    ehemalige, schlimmste, Sekret, siebente, dritte (bare, like the other ordinals); Anlass, Entschluss, misshandeln,
+    "in Russisch", Ausschluss; "Voraussetzungen (Fähigkeiten, Anlagen)" without the English "specs".
+- **Not applied:** the grammar notes left in later senses of его́, их, мне, меня́, ему́ (#778's adjudicator kept them
+  on purpose; the first sense is now a translation); "erschaffen" first on созда́ть (elevated); a label on дерьмо́'s
+  front "Dreck" (a front gloss is never labelled).
+- **Rounds 3 and 4 (the adjudicator, re-reading the 35 cards round 2 changed, then the six his round-3 lines changed):**
+  round 3 found two blocking faults of round 2's own lines (" ; " inside a replaced gloss on уезжа́ть and худо́й;
+  дерьмо́'s mixed sense) and three minor ones (es treiben, "für" in чернота́'s note, Lümmel); all applied. Round 4:
+  **blocking left: none.**
+- **Round 5 (2026-12-21): чернота́, чу́рка and the related slur words.** Trigger: the owner passed on one native
+  Russian speaker's remark that чернота́ targets Black foreigners and perhaps Arabs, and that чу́рка is the word for
+  people from Central Asia and the Caucasus (one person's remark, weighed, not a ruling). Two ru-teachers and two
+  de-reviewers read чернота́, чу́рка, кавка́зец, хач, чернома́зый and чурба́н in both languages; the adjudicator decided.
+  - Russian facts as decided: чернота́ (people) is a collective slur for dark-skinned non-Slavs: in Russia mostly
+    people from the Caucasus and Central Asia (the slang dictionaries, all four reviewers), also Black people and
+    Arabs (the remark, growing among younger speakers), so the card names both; чу́рка "block of wood", rude "dimwit",
+    and today the strongest slur for Central Asians, also for people from the Caucasus; хач a slur for people from the
+    Caucasus (first Armenians) with no neutral meaning; чернома́зый "dirty-faced", contemptuous "swarthy", as a noun a
+    racist slur for Black and other dark-skinned people (not a word for Roma); чурба́н "block", insult "blockhead";
+    кавка́зец neutral (unchanged).
+  - English: descriptive glosses with the slur label, not English slurs ("wog", "darkie", "blacks" each narrow or
+    shift the referent). German: „Kanake“ (a living umbrella slur for "southern" migrants) with a note on the
+    referent; „Neger“ restored on чернота́, labelled diskriminierend.
+  - Cards now: чернота́ en "blackness | (slur) dark-skinned people, as a group (mainly from the Caucasus and Central
+    Asia, also Black people and Arabs)", de "Schwärze; Dunkelheit; Finsternis | (diskriminierend) Kanaken (für Menschen
+    aus dem Kaukasus und Zentralasien, auch für Araber); (diskriminierend) Neger"; чу́рка en "block of wood | (slur)
+    person from Central Asia or the Caucasus | (derogatory) blockhead" (was "chock"), de "Holzklotz; Klotz |
+    (diskriminierend) Kanake (für Menschen aus Zentralasien und dem Kaukasus) | (abwertend) Vollidiot" (was
+    "Kaukasier | Vollidiot", a neutral word on the front of a slur); хач, which has no neutral meaning, leads with an
+    unlabelled description ("racist slur for people from the Caucasus", „rassistisches Schimpfwort für Menschen aus
+    dem Kaukasus“) and then the labelled slur sense (it showed „Kaukasier; Kaukasusbewohner“, and no English meaning);
+    чернома́зый leads with "dirty-faced" / „mit schmutzigem Gesicht“, the slur and the contemptuous "swarthy" labelled
+    („Zigeuner-“ removed: wrong referent); чурба́н loses „Ekelpaket“ and „Stummel“ (wrong referents), its insults
+    labelled.
+  - Not applied: "darkies", "wog" (English slurs that narrow the referent); „Dunkelhäutige“ for чернота́ (neutral German
+    for a hate word); the dog breed for кавка́зец (outside this issue); чурба́н as a variant of чу́рка (rare).
+  - The cards built from the real export are the ones the adjudicator predicted. **Blocking left: none.** The хач
+    pattern (a descriptive first gloss for a word that is only a slur) is the adjudicator's, within the current build
+    rule that a labelled meaning is never first; the owner may decide otherwise later.
+- All 1,016 lines of the file find their gloss in the real export ("1016 applied; finding nothing: 0"), and no
+  labelled meaning comes first.
+- **How the labels order in this tool.** Here every label but slang, colloquial, Slang and umgangssprachlich moves its
+  gloss to a sense after the neutral ones, so a `salopp` or `derb` gloss comes after the neutral senses. The app's
+  display (#789.2, `docs/contracts/senses`) keeps salopp and derb in place as register labels; it does not move
+  them back, so these cards show them where this tool put them.
+
+# ru-decks: the theme decks' words and meanings (#726)
+
+The review of the Russian theme decks (`plugins/data/ru-decks/REVIEW.md`, four rounds: the two teachers, native German
+and English reviewers for the false friends, the adjudicator) changed three files of this tool: two stresses in
+`stress-overrides.tsv` (до́брый ве́чер, роди́тели; `levels-overrides.tsv` and the topic label of до́брый ве́чер follow its new
+key), and 205 lines of `gloss-overrides.tsv` (marked "R17 deck review"): the meanings the deck words show, above all
+the false friends' meanings, which repeated the look-alike (ко́нкурс "Konkurs", мармела́д "Marmelade", нове́лла "novel"),
+two unlabelled vulgar senses (пе́рец, класть, labelled and moved last as the owner's ruling says), and register and
+spelling fixes. The decks themselves come from `theme-decks.json` (`decks.go`).
+
+## Merge with #726 (2026-12-21)
+
+#799 (first meanings) and #726 (the theme decks) corrected 17 words independently; merged, their lines repeated or
+contradicted each other (до свида́ния twice, two replaces of one gloss on уезжа́ть and проспе́кт, журна́л's "magazine"
+removed by one and put first by the other). For each word all old lines were replaced by one set at the end of
+`gloss-overrides.tsv`, decided by the German adjudicator (12 German cards) and ru-adjudicator (5 English cards), who saw
+the export's card, each review's card and both reviews' lines (`claude -p --effort high`, no tools). Kept lines keep
+their reasons; changed ones end in "(#799 merge with #726)". **Agent decisions only.**
+
+- **Same change in both (one line kept):** меню́ "Speisekarte", фрукт "Obst" and "(umgangssprachlich) Früchtchen", до
+  свида́ния "goodbye", реши́ть's spelling.
+- **#726's version:** здра́вствуйте "Guten Tag (zu jemandem, den man siezt, oder zu mehreren)"; муж "Ehemann („mein
+  Mann“)"; проспе́кт "breite Hauptstraße; Boulevard; Avenue | Prospekt; Broschüre"; по-ру́сски drops "in russisch".
+- **#799's version:** пе́рец "(abwertend) Lümmel | (salopp) Schwanz (Penis)" (Pullermann is nursery language);
+  реши́ть "entscheiden" first; слу́шать "hören (Musik, Radio)"; уезжа́ть "wegfahren" (#726's single gloss kept
+  "fortfahren", continue); вокза́л "railway station; train station | station building"; до́брый день "good afternoon;
+  hello | good day"; ноль "zero; nought | nil" (#726's replaces put "a; b; c" on the front as one gloss).
+- **Both together:** кабине́т "Arbeitszimmer; Zimmer; Büro; Fachraum | Sprechzimmer (beim Arzt); Behandlungszimmer"
+  (Zimmer kept: "Zimmer 205"); пиро́г "Pirogge; gefüllter Kuchen (süß oder herzhaft); Pastete" as three glosses;
+  журна́л "magazine; periodical; journal (scholarly); logbook; register (e.g. class register)".
+- The file: 1,199 lines, all applied to the real export ("finding nothing: 0"); no labelled meaning first; no " ; "
+  inside a gloss. **Blocking left: none.**

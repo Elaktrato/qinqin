@@ -818,6 +818,10 @@ export interface ApiAnswers {
 		courses: CoursesPack[];
 	};
 	'POST /api/csp-report': void;
+	'GET /api/deck-packs': {
+		packs: DeckPackBody[];
+	};
+	'GET /api/deck-packs/{id}': DeckPackDecksBody;
 	'GET /api/dictation/sentences': {
 		sentences: DictationSentence[];
 	};
@@ -3315,6 +3319,55 @@ export interface Deck {
 	type: string;
 	packId?: string;
 	level?: string;
+}
+
+export interface DeckBody {
+	id: string;
+	title: Record<string, string>;
+	note: Record<string, string>;
+	entries: DeckEntryBody[];
+}
+
+export interface DeckEntryBody {
+	id: number;
+	language: string;
+	kind: string;
+	written: string;
+	readings: ModelReading[];
+	attrs: Record<string, string>;
+	radicalId: number | null;
+	updatedAt: string;
+	deletedAt: string | null;
+	gloss: string;
+}
+
+export interface DeckPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	decks: DeckPackDeckBody[];
+}
+
+export interface DeckPackDeckBody {
+	id: string;
+	title: Record<string, string>;
+	note: Record<string, string>;
+	size: number;
+}
+
+export interface DeckPackDecksBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	decks: DeckBody[];
 }
 
 export interface DeckRef {

@@ -1,0 +1,11 @@
+{
+  "id": "ru-decks",
+  "name": "Russian theme decks",
+  "version": "2026-12-21",
+  "type": "decks",
+  "language": "ru",
+  "license": "CC-BY-4.0",
+  "attribution": "Russian theme decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers): a selection of words of OpenRussian's dictionary (ru-words) chosen for qinqin; qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). Reviewed by agents acting as native-speaker teachers and by agents acting as native German and English speakers, not yet by a person (REVIEW.md).",
+  "format": "decks-json",
+  "notice": "Eight ready-made Russian decks chosen for qinqin and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, and false friends for German and for English speakers. Credit: qinqin contributors, CC BY 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe pack holds the choice of words, their order and the deck titles and notes. The words themselves, their stress and their meanings are shown from the installed dictionary: [OpenRussian](https://en.openrussian.org)'s words and meanings (CC BY-SA 4.0, the ru-words, openrussian-en and openrussian-de packs), with the meanings of these decks' words corrected where they misled. The lists, titles, notes and corrections were reviewed by agents acting as native-speaker teachers of Russian and, for the false friends, by agents acting as native German and English speakers, not yet by a person; corrections are welcome."
+}

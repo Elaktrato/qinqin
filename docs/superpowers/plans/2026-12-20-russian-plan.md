@@ -839,6 +839,37 @@ free; R19, R20 last.
   `sources.core.topicLabels` in every catalogue, read by reviewer agents). Reason: the labels are keyed to OpenRussian's
   words under CC BY-SA 4.0.
 
+### R17 builder rulings (2026-12-21, #726)
+
+- **R17.1 The theme decks are a new pack type, `decks`, not a levels pack** (ruling 8.7). A levels pack's scheme feeds
+  far more than level decks: the level badges of lookups, search, the word page and the card browser's filter, the
+  level check and the known-level settings, the study plan, the course fill and the derived character levels, and its
+  import keeps one membership per word and scheme (the lowest level), so идти́ could not be in both the motion and the
+  aspect deck. Keeping a scheme out of all of these would be a flag read in about ten places; a deck pack is one
+  registry table, two routes (`GET /api/deck-packs`, `GET /api/deck-packs/{id}`) and one section of Ready-made decks
+  (`docs/contracts/deck-packs/`, contract 246, migration 144; renumbered at merge). Reason: no level badge that is not a level, and the smallest mechanism.
+- **R17.2 A deck's words are resolved when it is asked for**, by `ru-words` entry key, then by form and reading; nothing
+  is stored per word. Reason: the pack may be installed before or after its dictionary, a rebuilt `ru-words` shows at
+  once, and a stress homograph (за́мок, замо́к) is told apart only by its key.
+- **R17.3 A learner's copy is an ordinary deck** with the id `d-thm-<slug(packId)>-<fnv1a32(packId NUL deckId)>` and the
+  existing level source variant (`{type: "level", packId, level: <English title>}`, "Copied from ru-decks · Numbers").
+  Reason: no sync-row change for a label; level milestones key on `d-lvl-` ids, so a copy counts for none.
+- **R17.4 A deck may carry a short note** (English and German) on its page; cards carry none. Reason: a deck lists
+  dictionary forms (извини́ть for извини́те, ребёнок for де́ти) and the teachers asked for that to be said once; what
+  teaches a false friend is the meaning on the back.
+- **R17.5 The meanings the decks show are corrected in `gloss-overrides.tsv`, not in the pack** (205 lines in three
+  rounds), and two stresses in `stress-overrides.tsv` (до́брый ве́чер, роди́тели; the topic label and the level placement
+  of до́брый ве́чер follow the new key). Reason: §4 and ruling 778.1; the false friends' own meanings repeated the trap
+  (ко́нкурс "Konkurs", мармела́д "Marmelade", нове́лла "novel"), so the decks could not ship without them. The vulgar
+  senses of класть shown on an aspect card got their labels (owner ruling of 2026-12-21: labelled, never removed).
+- **R17.6 Titles and notes in English and German only**; other interface languages show the English ones, as the
+  course does (§9.3). Reason: the decks are for English- and German-speaking learners; a Japanese title would need its
+  own review.
+- **R17.7 The aspect deck is a reviewed frequency list**: the imperfective–perfective pairs `ru-words` records, ranked
+  by the subtitle-corpus rank of the pair's rarer verb, minus the reviewers' removals (subtitle artefacts such as
+  убива́ть — уби́ть, delimitatives and non-pairs, конча́ть — ко́нчить for its vulgar sense) plus their additions (закрыва́ть
+  — закры́ть, класть — положи́ть, учи́ть — вы́учить …), exactly 100 pairs. Its title says "common", not "most frequent".
+
 ### R15 builder rulings (2026-12-21, #724)
 
 - **R15.1 Russian Starter stages are the picture letting go, not a script**: thresholds `[0, 2, 4]`, final stage 3:
@@ -869,7 +900,7 @@ free; R19, R20 last.
 - **R9.1 Three drills, `genders`, `aspect-pairs`, `case-endings`, shown by the profile.** `genders` applies where
   `genderAid` is `grammar` (the article drill keeps `article`); the other two where the new profile member
   `grammarDrills` lists them (Russian only; `languages/profiles.json`, Go `lang.Profile`). Items: the noun or verb's
-  entry id, and `<entryId>:<case>` for the case drill. Contract 246 (renumbered at merge). Reason: one id per skill,
+  entry id, and `<entryId>:<case>` for the case drill. Contract 248. Reason: one id per skill,
   so the notebook and the schedule keep them apart; a profile member instead of a language check in the web code.
 - **R9.2 Nouns and the singular only; no adjectives, no verbs of motion yet.** The case drill reads the noun's
   `declension` attr; adjective tables and идти́/ходи́ть are follow-ups. Reason: the plan allows "later if time"; one
@@ -933,6 +964,54 @@ free; R19, R20 last.
   decks keep мат and slurs out (stoplist). Labels for such words, with мат word families in the stoplist, are a
   follow-up (`docs/contracts/senses/REVIEW.md`). Reason: no data to label them with; no guessing.
 - **#789.8 Contract 240** (235–238 are taken by the open #759, #760, #779 and #777; 239 is kept for R7, #719).
+
+### #799 builder rulings (2026-12-21)
+
+- **#799.1 A `first` line moves its gloss to the front of its sense, not only the sense to the front** of the word
+  (`gloss-overrides.tsv`). Reason: a card shows the first gloss of the first sense, so moving the sense alone left
+  нога́ (de) as "Fuß; Bein" and the line's gloss second; test seen red first (`TestGlossOverrides`).
+- **#799.2 Hand notes on glosses that are themselves offensive are `label` lines with the labels slur (en),
+  diskriminierend and beleidigend (de)**, read by the senses rule as its slur and derogatory marks (#789.1, #789.3);
+  like the other coarse labels they move the gloss after the neutral senses, and the neutral word (en "Black person",
+  de „Schwarzer“) comes first. The gloss itself stays (owner, 2026-12-21: slurs stay, labelled, never first). Reason:
+  no new field and no contract change; the app already folds and tags these labels.
+- **#799.3 `dewiktionary-ru-de` writes an English Wiktionary "slur" tag as „diskriminierend“, not „beleidigend“.**
+  diskriminierend names beleidigend's kind, one way only (as a slur label names offensive in English), so a sense
+  labelled both shows „diskriminierend“ once. Reason: the senses rule reads „beleidigend“ as derogatory and
+  „diskriminierend“ as a slur (#789.3); German learners now get the slur chip as English learners do.
+
+### R16 builder rulings (2026-12-21, #725)
+
+- **R16.1 A Russian text or example carries its stress as a reading.** A unit text may give `titleReading` and
+  `reading` (its title and body with U+0301), an example's `reading` is its text with marks, and the parser checks that
+  stripping the marks gives the text back exactly, in a language whose profile has a stress reading only. The client
+  draws them with `StressedText` and shows no reading line or ruby for a reading written in the word. Reason: R14.1's
+  rule for the grammar examples; the stress is reviewed with the text, and running-text stress from the server leaves
+  ambiguous forms unmarked (ruling 8.5), which a course text written for learners need not.
+- **R16.2 ≈ B1 is filtered by a `skip` list in the course, not in `ru-levels`.** The course names the written forms of
+  the level words its fill leaves out (22 after the teacher review: military, literary and bookish words, a register
+  problem such as ку́шать, and variants such as об, ко, чтоб); they are no candidates, not unplaced. The teachers kept
+  война́, а́рмия, власть, па́ртия, сове́тский, бог and уби́ть, which B1 learners meet in news and conversation. Reason:
+  R5b's follow-up; the level decks keep OpenRussian's B1, only the course chooses.
+- **R16.3 The grammar lessons in German come through `grammarLanguages`.** The course names `ru-grammar` per point and
+  maps it to `ru-grammar-de`; a filled grammar lesson carries `in` (the German point and whether it is installed), and
+  the player opens the one of the interface language. Tests keep the English gap items. Reason: owner answer §9.3
+  (German first-class) without a per-workspace explanation-language setting, which R14.3 leaves for later.
+- **R16.4 One course with English and German titles, notes, checks and translations**, CC BY 4.0 like the other
+  courses: its `skip` list names a few common words, not a copy of the level list. `TestBundledCourses` checks that
+  every title, note, check and translation has both languages.
+- **R16.5 The four-new-word check counts an unknown word of a space-separated language as one new word** (a name such
+  as А́нна or Макс), not one per letter; zh and ja are unchanged. The check ran on a local build without OpenCorpora,
+  where pronoun forms (меня́, мне, тебе́) are words of their own and count as new: stricter than the real packs.
+  Multi-word level entries (до свида́ния, до́брое у́тро) are not matched in running text, so texts do not rely on them.
+- **R16.6 The letter units open the Cyrillic trainer's overview** (a script lesson with `scripts: ["cyrillic"]`, no
+  characters): the course groups the letters for teaching (familiar, false friends, new shapes, new sounds, я ё ю and
+  the signs) and the trainer keeps its own groups and progress. No sentence-building lessons in Russian (free word
+  order, R14.2). Reason: no new trainer route in the course item; R10 (#760) owns the trainer.
+- **R16.7 Unit order and grammar placement follow the teacher review** (REVIEW.md): ≈ A2 counts before dates and time
+  expressions, pronoun cases first; ≈ B1 starts with the plural cases and goes polite бы → е́сли бы → что́бы. A unit
+  that gets overflow words is titled for what it holds (a2-nature "Animals, numbers and more").
+- **R16.8 Contract 247** (renumbered at merge: #803, #805, #813 and #816 took 243–246; `fillFormat` is `fill:247`).
 
 ## 9. Owner answers (2026-12-20)
 

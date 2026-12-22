@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "rule": "deck-packs/pack",
+ "note": "decks.json files a deck pack may hold (valid: true) or that its import refuses (valid: false). file is the file's text. The limits: 64 decks, 1000 entries per deck, 200 bytes per title, form, reading and key, 600 per note, 1 MiB per file.",
+ "cases": [
+  {"name": "smallest", "valid": true, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\"},\"entries\":[{\"form\":\"да\"}]}]}"},
+  {"name": "key, reading, note and several titles", "valid": true, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"numbers-1\",\"title\":{\"en\":\"Numbers\",\"de\":\"Zahlen\",\"zh-Hans\":\"数字\"},\"note\":{\"en\":\"First the numbers.\",\"de\":\"Erst die Zahlen.\"},\"entries\":[{\"key\":\"оди́н|other\",\"form\":\"один\",\"reading\":\"оди́н\"}]}]}"},
+  {"name": "version 2", "valid": false, "file": "{\"version\":2,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\"},\"entries\":[{\"form\":\"да\"}]}]}"},
+  {"name": "no language", "valid": false, "file": "{\"version\":1,\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\"},\"entries\":[{\"form\":\"да\"}]}]}"},
+  {"name": "no decks", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[]}"},
+  {"name": "an id with a capital", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"A\",\"title\":{\"en\":\"A\"},\"entries\":[{\"form\":\"да\"}]}]}"},
+  {"name": "an id twice", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\"},\"entries\":[{\"form\":\"да\"}]},{\"id\":\"a\",\"title\":{\"en\":\"B\"},\"entries\":[{\"form\":\"нет\"}]}]}"},
+  {"name": "a title without English", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"de\":\"A\"},\"entries\":[{\"form\":\"да\"}]}]}"},
+  {"name": "an empty title", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"\"},\"entries\":[{\"form\":\"да\"}]}]}"},
+  {"name": "a title in no language", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\",\"English\":\"A\"},\"entries\":[{\"form\":\"да\"}]}]}"},
+  {"name": "a note without English", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\"},\"note\":{\"de\":\"N\"},\"entries\":[{\"form\":\"да\"}]}]}"},
+  {"name": "no entries", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\"},\"entries\":[]}]}"},
+  {"name": "an entry without a form", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\"},\"entries\":[{\"key\":\"да|other\"}]}]}"},
+  {"name": "an unknown member", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\"},\"level\":\"A1\",\"entries\":[{\"form\":\"да\"}]}]}"},
+  {"name": "data after the object", "valid": false, "file": "{\"version\":1,\"language\":\"ru\",\"decks\":[{\"id\":\"a\",\"title\":{\"en\":\"A\"},\"entries\":[{\"form\":\"да\"}]}]} {}"}
+ ]
+}

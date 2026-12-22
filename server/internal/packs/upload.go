@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 
+	"qinqin/internal/deckpacks"
 	"qinqin/internal/fonts"
 	"qinqin/internal/images"
 	"qinqin/internal/lemmaforms"
@@ -91,6 +92,10 @@ func ReviewUpload(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (UploadReview
 		}
 	case pack.TypeLemmaForms:
 		if _, _, err := lemmaforms.CheckPack(p); err != nil {
+			return rv, err
+		}
+	case pack.TypeDecks:
+		if _, _, err := deckpacks.CheckPack(p); err != nil {
 			return rv, err
 		}
 	}

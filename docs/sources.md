@@ -210,6 +210,20 @@ unverified facts marked unverified) must stay the same in both places.
   a course or a syllabus. The packs contain **no level-list words**: each server fills the units from its installed
   `hsk-words` or `jlpt-words` list, which keep their own licences (above). The content was **reviewed by agents
   acting as native-speaker teachers, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
+  reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
+  themes, the placement of the `ru-grammar` lessons, checkpoints), the start section's notes and checks and the
+  reading texts of ≈ A1–A2 with their stress marks and their English and German translations, **written for qinqin
+  by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/ru-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
+  The selection and order are qinqin's own, not taken from a textbook, a ТРКИ (TORFL) syllabus or a published list.
+  The pack contains **no level-list words** for its units: each server fills them from its installed `ru-levels`
+  (OpenRussian levels, CC BY-SA 4.0, above), the Russian topic labels and `ru-frequency`. Its `skip` list names a
+  few dozen common words, written forms only, that the fill leaves out of ≈ B1 (a frequency band leaning to war,
+  politics and literary words; R5b's follow-up); that is the project's choice, not a copy of the list. The grammar
+  points name `ru-grammar` and, for a German interface, `ru-grammar-de`. The content was **reviewed by agents acting
+  as native-speaker teachers of Russian, and its German by agents acting as native German editors, not yet by a
+  person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -681,7 +695,7 @@ never pinned.
 | **Russian grammar** (`ru-grammar`) | project, English | Grammar lessons ≈ A1–B1 explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
 | **Russian grammar in German** (`ru-grammar-de`) | project, German (`de`) | The same lessons explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
 | **Russian course** (`ru-course`) | project | The course ≈ A1–B1 with its Cyrillic start section; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | R16 #725 |
-| **Russian theme decks** (`ru-decks`) | project | About eight project-chosen word lists of OpenRussian words (only if they can stay out of level badges, the plan's ruling 8.7) | CC BY 4.0 (qinqin contributors; the selection) | written for qinqin | R17 #726 |
+| **Russian theme decks** (`ru-decks`) | project | Eight project-chosen decks of `ru-words` entries by key (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), a `decks` pack (`plugins/data/ru-decks`, built from `server/tools/russianpacks/theme-decks.json`; not a levels pack, ruling R17.1); their stress and meanings are shown from `ru-words` and the meaning packs, whose glosses for these words the review corrected in `gloss-overrides.tsv` | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | R17 #726 |
 | **Lingua Libre recordings** (`commons-audio-ru`) | local-only | Word recordings for `ru-words`, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | R18 #727 |
 
 The project-written content outside packs (the Cyrillic trainer data and the Russian Starter set) is CC BY 4.0 under
@@ -742,7 +756,7 @@ German Wiktionary (`kaikki.org/dewiktionary/Russisch/`), which the `russian-pack
   Wiktionary's labels quoted in front of it). Vulgar, obscene, offensive and derogatory senses are kept, after the
   others, and slang senses in Wiktionary's order (common slang is a normal meaning), each with a label in front:
   Wiktionary's own, or the word of its tag where its label does not name it ("(vulgar)", German "(vulgär)",
-  "(obszön)", "(abwertend)", "(beleidigend)", "(Slang)"; owner, 2026-12-21, #783). Left
+  "(obszön)", "(abwertend)", "(beleidigend)", "(diskriminierend)" for a slur (#799), "(Slang)"; owner, 2026-12-21, #783). Left
   out: German senses that describe rather than translate (more than four words), and "diminutive of …" senses of a
   lemma that has others.
 - **`ru-words-wiktionary`.** The lemmas whose spelling no `ru-words` word has, and the homographs the export lacks

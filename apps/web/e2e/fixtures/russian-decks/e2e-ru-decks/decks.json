@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "language": "ru",
+  "decks": [
+    {"id": "numbers", "title": {"en": "Numbers", "de": "Zahlen"}, "entries": [
+      {"key": "оди́н|other", "form": "один", "reading": "оди́н"},
+      {"key": "два|other", "form": "два", "reading": "два"},
+      {"key": "три|other", "form": "три", "reading": "три"}
+    ]},
+    {"id": "ff-en", "title": {"en": "False friends for English speakers", "de": "Falsche Freunde für Englischsprachige"},
+     "note": {"en": "Russian words that look like English words but mean something else.", "de": "Russische Wörter, die wie englische aussehen, aber etwas anderes bedeuten."},
+     "entries": [
+      {"key": "магази́н|noun", "form": "магазин", "reading": "магази́н"},
+      {"key": "фами́лия|noun", "form": "фамилия", "reading": "фами́лия"},
+      {"key": "арти́ст|noun", "form": "артист", "reading": "арти́ст"},
+      {"key": "нет|other", "form": "нет"}
+    ]}
+  ]
+}

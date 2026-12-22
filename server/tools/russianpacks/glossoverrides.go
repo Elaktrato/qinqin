@@ -26,7 +26,7 @@ const (
 	glossRemove  = "remove"  // drop the gloss; a sense left empty, and a word left without senses, go
 	glossReplace = "replace" // put the new text in the gloss's place
 	glossAdd     = "add"     // add a sense of the new glosses (separated by " ; ") at the end
-	glossFirst   = "first"   // move the sense that holds the gloss to the front
+	glossFirst   = "first"   // move the gloss to the front of its sense, and that sense to the front (#799)
 	glossLabel   = "label"   // write the label in front of the gloss; unless it is slang, move it to a sense after the neutral ones
 )
 
@@ -36,10 +36,14 @@ const (
 // count as an everyday one.
 
 // registerLabels are the labels a label line may write, by the pack's
-// language: the English and German Wiktionaries' register labels.
+// language: the English and German Wiktionaries' register labels, and the
+// slur and offensive labels of the hand notes on glosses that are themselves
+// offensive (slur, diskriminierend, beleidigend: негр "Neger", #799), which
+// the senses rule (docs/contracts/senses) reads as its slur and derogatory
+// marks.
 var registerLabels = map[string][]string{
-	"en": {"vulgar", "slang", "derogatory", "offensive", "rude", "colloquial"},
-	"de": {"vulgär", "derb", "salopp", "abwertend", "umgangssprachlich", "Slang"},
+	"en": {"vulgar", "slang", "derogatory", "offensive", "rude", "colloquial", "slur"},
+	"de": {"vulgär", "derb", "salopp", "abwertend", "umgangssprachlich", "Slang", "diskriminierend", "beleidigend"},
 }
 
 // packLang is the language of a meaning pack's glosses.
@@ -223,7 +227,7 @@ func (g glossOverrides) applyOne(o glossOverride, l *glossLine) bool {
 			s[gi] = o.value
 			l.Senses[si] = s
 		case glossFirst:
-			moved := l.Senses[si]
+			moved := slices.Insert(slices.Delete(slices.Clone(sense), gi, gi+1), 0, o.gloss)
 			l.Senses = slices.Insert(slices.Delete(l.Senses, si, si+1), 0, moved)
 		case glossLabel:
 			if slices.Contains(inPlaceLabels, o.value) {

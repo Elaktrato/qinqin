@@ -1006,6 +1006,18 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/deck-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/deck-packs/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/dictation/sentences",
 			"access": "user",
 			"token": null,

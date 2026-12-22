@@ -16,13 +16,14 @@ import (
 
 	"qinqin/internal/freq"
 	"qinqin/internal/lang"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/lookup"
 	"qinqin/internal/segment"
 )
 
 // bundledCourses are the shipped course packs (plugins/data).
-var bundledCourses = []string{"zh-course", "ja-course"}
+var bundledCourses = []string{"zh-course", "ja-course", "ru-course"}
 
 // maxNewWords is how many words a unit's reading text may have that the learner has not reached by then: words the
 // segmenter finds whose entry is not among the words of this unit and the units before it (plan #223, ruling 12).
@@ -33,7 +34,8 @@ const maxNewWords = 4
 var grammarPOS = map[string]bool{"prt": true, "cop": true, "aux": true, "aux-v": true, "aux-adj": true}
 
 // TestBundledCoursesRealFill fills the shipped courses from a database seeded with the bundled packs
-// (`qinqin seed --packs plugins/data`), when QINQIN_COURSE_DB names its qinqin.db, and checks that the fill places
+// (`qinqin seed --packs plugins/data`; for Russian, with the packs a local russianpacks build wrote, #725), when
+// QINQIN_COURSE_DB names its qinqin.db, and checks that the fill places
 // the words, that every grammar point is installed, and that every reading text stays within the words reached by
 // its unit (at most maxNewWords others, which the reading lesson shows with a reading and a gloss). It logs the
 // counts per section and each text's new words. QINQIN_COURSE_PACKS overrides the packs' root (a draft) and
@@ -51,6 +53,10 @@ func TestBundledCoursesRealFill(t *testing.T) {
 	defer db.Close()
 	lang.Register(lang.Zh{})
 	lang.Register(lang.Ja{})
+	// Russian is looked up through its form index (lemma-forms packs), live once loaded (#716).
+	if err := lemmaforms.Reload(context.Background(), db); err != nil {
+		t.Fatal(err)
+	}
 	root := os.Getenv("QINQIN_COURSE_PACKS")
 	if root == "" {
 		root = filepath.Join("..", "..", "..", "plugins", "data")
@@ -194,6 +200,7 @@ func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language,
 		entry              int64
 	}
 	runes := []rune(text)
+	spaced := lang.ProfileOf(language).Segmentation == "spaces"
 	best := make([]*step, len(runes)+1)
 	best[0] = &step{prev: -1}
 	relax := func(to int, from int, add int, token, mark string, entry int64) {
@@ -221,6 +228,15 @@ func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language,
 			t.Fatal(err)
 		}
 		relax(i+1, i, 1, string(runes[i]), "*", -1)
+		// In a language written with spaces (Russian), a word the dictionary does not know (a name) is one new word,
+		// not one per letter.
+		if spaced && (i == 0 || !unicode.IsLetter(runes[i-1])) {
+			j := i
+			for j < len(runes) && (unicode.IsLetter(runes[j]) || runes[j] == '-' && j+1 < len(runes) && unicode.IsLetter(runes[j+1])) {
+				j++
+			}
+			relax(j, i, 1, string(runes[i:j]), "*", -1)
+		}
 		for _, res := range results {
 			switch {
 			case reached[res.EntryID] || forms[res.Matched] || forms[res.Lemma] || (res.Stem != "" && forms[res.Stem]):
@@ -240,12 +256,18 @@ func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language,
 			continue
 		}
 		tokens = append(tokens, st.token+st.mark)
-		key := st.token
+		keys := []string{st.token}
 		if st.entry > 0 {
-			key = fmt.Sprint(st.entry)
+			keys[0] = fmt.Sprint(st.entry)
 		}
-		if st.mark == "*" && !seen[key] {
-			seen[key] = true
+		if spaced {
+			// A capital at the start of a sentence is the same word (Вы, вы).
+			keys = append(keys, strings.ToLower(st.token))
+		}
+		if st.mark == "*" && !slices.ContainsFunc(keys, func(k string) bool { return seen[k] }) {
+			for _, k := range keys {
+				seen[k] = true
+			}
 			news = append(news, st.token)
 		}
 	}

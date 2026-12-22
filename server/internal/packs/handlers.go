@@ -9,6 +9,7 @@ import (
 	"qinqin/internal/audio"
 	"qinqin/internal/components"
 	"qinqin/internal/courses"
+	"qinqin/internal/deckpacks"
 	"qinqin/internal/dict"
 	"qinqin/internal/fonts"
 	"qinqin/internal/freq"
@@ -350,6 +351,19 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return lemmaforms.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeDecks,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := deckpacks.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d decks, %d words", r.Decks, r.Entries), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return deckpacks.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"slices"
 	"sort"
+	"strings"
 	"unicode"
 )
 
@@ -148,8 +149,16 @@ type LessonSpec struct {
 	Scripts    []string
 	Point      string
 	Available  bool
-	Note       *FilledNote
-	Build      []FilledBuild
+	// In is the grammar lesson in other explanation languages (the course's grammarLanguages), by language code.
+	In    map[string]GrammarIn
+	Note  *FilledNote
+	Build []FilledBuild
+}
+
+// GrammarIn is a grammar lesson in another explanation language: its point and whether it is installed.
+type GrammarIn struct {
+	Point     string `json:"point"`
+	Available bool   `json:"available"`
 }
 
 // FilledNote is a note lesson's content as served: the note with each example's bopomofo worked out.
@@ -204,11 +213,12 @@ func (l LessonSpec) MarshalJSON() ([]byte, error) {
 		}{l.ID, l.Kind, orEmpty(l.Characters), orEmpty(l.Scripts)})
 	case KindGrammar:
 		return json.Marshal(struct {
-			ID        string `json:"id"`
-			Kind      string `json:"kind"`
-			Point     string `json:"point"`
-			Available bool   `json:"available"`
-		}{l.ID, l.Kind, l.Point, l.Available})
+			ID        string               `json:"id"`
+			Kind      string               `json:"kind"`
+			Point     string               `json:"point"`
+			Available bool                 `json:"available"`
+			In        map[string]GrammarIn `json:"in,omitempty"`
+		}{l.ID, l.Kind, l.Point, l.Available, l.In})
 	case KindNote:
 		n := l.Note
 		if n == nil {
@@ -345,9 +355,13 @@ func candidates(c *Course, in Input, src *Source) (map[int][]candidate, map[int]
 			}
 		}
 	}
+	skip := map[string]bool{}
+	for _, f := range c.Skip {
+		skip[f] = true
+	}
 	order := 0
 	add := func(w ListWord, level int) {
-		if seen[w.Key] {
+		if seen[w.Key] || skip[w.Form] {
 			return
 		}
 		seen[w.Key] = true
@@ -559,7 +573,15 @@ func fillUnit(u Unit, words []candidate, grammar map[string]bool, c *Course) Fil
 	}
 	notes(KindScript)
 	grammarLesson := func(point string) LessonSpec {
-		return LessonSpec{ID: "grammar-" + grammarLessonID(point), Kind: KindGrammar, Point: point, Available: grammar[point]}
+		l := LessonSpec{ID: "grammar-" + grammarLessonID(point), Kind: KindGrammar, Point: point, Available: grammar[point]}
+		id := grammarLessonID(point)
+		for language, alt := range c.GrammarLanguages[strings.TrimSuffix(point, ":"+id)] {
+			if l.In == nil {
+				l.In = map[string]GrammarIn{}
+			}
+			l.In[language] = GrammarIn{Point: alt + ":" + id, Available: grammar[alt+":"+id]}
+		}
+		return l
 	}
 	wl := wordLessons("words", keys)
 	g := len(u.Grammar)

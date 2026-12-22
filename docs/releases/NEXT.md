@@ -165,6 +165,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
+- **A Russian course** (#725). A Russian workspace gets a course, `ru-course`, from the Cyrillic alphabet to about
+  B1, with titles, explanations and translations in English and German. It starts with "Before the words": the letters
+  in five groups (each with practice in the Cyrillic trainer), stress and unstressed vowels, reading rules, hard and
+  soft consonants and first phrases. Then come ≈ A1, ≈ A2 and ≈ B1, whose units the server fills from the installed
+  `ru-levels` list by theme, with the Russian grammar lessons (the German ones in a German interface, when
+  `ru-grammar-de` is installed) and, in ≈ A1 and ≈ A2, a short reading text with stress marks and its translation.
+  The course leaves out about twenty ≈ B1 words of war and literature. Written by AI and reviewed by AI agents acting
+  as native Russian teachers (and native German editors for the German), not yet by a person. Its units fill once
+  `ru-levels` is installed.
 - **Topics for Russian words** (#723). The server now knows the themes (food, family, travel …) of 1,244 Russian
   words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
   by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the
@@ -253,6 +262,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   or derogatory meanings are labelled and come after the neutral ones (име́ть: haben, besitzen, then "(salopp) bumsen"
   …), never first. They also fix typos and add missing core meanings such as его́ "his" and всё "everything". The corrections
   live in a file the build reads; OpenRussian's text is not edited.
+- **Better first meanings on Russian cards (#799).** Agents acting as native Russian teachers, and for the German
+  native German reviewers, checked the first meaning of every card of the Top 2000 and the A1–B1 levels in English and
+  German (not yet a person): нога́ now leads with "Bein", гуля́ть with "go for a walk", муж with "Ehemann", па́спорт
+  with "Pass"; stray articles and garbage are gone from the first meaning. Glosses that are themselves offensive
+  (German „Neger“ on негр) stay, labelled „diskriminierend“ or "offensive" and after the neutral word („Schwarzer“).
+  German Wiktionary meanings tagged as a slur are now labelled „diskriminierend“ instead of „beleidigend“, so they get
+  the slur tag. Administrators: the packs change once their zips are pinned again (`make data`).
 - **Russian words from Wiktionary fill the gaps (#717).** The `russian-packs` workflow also reads English and German
   Wiktionary (via kaikki.org, CC BY-SA 4.0): the rarer OpenRussian words that had no stress mark get Wiktionary's
   stress where it gives one; `ru-words-wiktionary` adds the words OpenRussian lacks, with their stress, grammar and
@@ -273,6 +289,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   acting as native Russian teachers moved 370 words: basic words OpenRussian placed high (быть, кни́га, молоко́, the
   months, numbers and colours) now sit at A1 or A2, and rare or military words moved up (not yet checked by a person).
   The `russian-packs` workflow builds it once the export is uploaded to the `data-2026-12-21` pre-release.
+- **Russian theme decks (#726).** Ready-made decks now has a third kind of deck besides the level and Top decks:
+  theme decks from a new kind of data pack. The bundled `ru-decks` pack gives a Russian workspace eight of them:
+  survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, and false friends for
+  German and for English speakers. Each deck shows its licence and a short note; adding one makes an ordinary deck that
+  says where it came from. Unlike level decks, theme decks give words no level badge. The lists, and the meanings their
+  words show (above all the false friends' meanings), were reviewed by AI agents acting as native Russian teachers
+  and, for the false friends, native German and English speakers, not yet by a person. Administrators: deck packs are a
+  new pack type (`decks`) in Server admin → Packs; the Russian decks need the `ru-words` and meaning packs, and the
+  meaning corrections reach a server with the next build of the Russian packs.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

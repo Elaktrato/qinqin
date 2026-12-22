@@ -19,7 +19,7 @@
 пока́	A1	pairs with привет
 до́брое у́тро	A1	greeting set, with здравствуйте/до свидания
 до́брый день	A1	greeting set
-добрый вечер	A1	greeting set (stress fix is a follow-up)
+до́брый ве́чер	A1	greeting set (its stress fixed in stress-overrides.tsv by the R17 deck review, #726)
 ру́сский	A1	"русский язык", first lesson
 язы́к	A1	"русский язык", first lesson
 кни́га	A1	basic noun

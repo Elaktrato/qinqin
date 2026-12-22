@@ -150,6 +150,19 @@ describe('the roadmap model (#222)', () => {
 			['1', null],
 			['2', null]
 		]);
+		// An estimate of the level ("≈ A1" for the level A1, #725) says it once as well.
+		const estimated = {
+			...course,
+			sections: course.sections.map((s) =>
+				s.levelName === null ? s : { ...s, title: { en: `≈ ${s.levelName}` } }
+			)
+		};
+		const e = roadmap(estimated, courseState(estimated, { courseEvents: [], known: [] }));
+		expect(e.sections.map((s) => [s.title, s.levelName])).toEqual([
+			['Start', null],
+			['≈ 1', null],
+			['≈ 2', null]
+		]);
 	});
 
 	it('titleText picks the interface language, else English', () => {

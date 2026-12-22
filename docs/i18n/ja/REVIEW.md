@@ -18,6 +18,13 @@ reviewed these strings.** Applied:
 - OK from both: 名詞の性, 格変化, 男性・女性・中性, 完了体・不完了体, 「この名詞の性は？」, 「対になる完了体／不完了体の動詞は？」,
   「性を選ぶ」, 「ペアの動詞を選ぶ」, 空欄, and the counts with `other` only.
 
+## テーマ別デッキ (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck` 「テーマ別デッキ」, `flashcards.theme.loadFailed`, `packs.type.decks`,
+`packs.uninstall.decks`: the theme decks of deck packs under 「用意されたデッキ」 and their pack type in the admin's pack
+list), read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher who edits UI texts for language-learning
+apps; `claude -p --effort high`, no tools) with the related starter-deck and pack strings. **Agent reviews only; no
+person has reviewed these strings.** OK from both as drafted.
+
 ## ロシア語の単語ページとカード (2026-12-21, #721)
 27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
 line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the
