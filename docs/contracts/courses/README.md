@@ -61,7 +61,9 @@ Unknown members are refused (so is a `words` list).
 - **`text`**: the unit's reading text in the course's language (body at most 8000 bytes), with optional translations
   (`{language code: text}`, `en` required, each at most 8000 bytes like the body).
   Words of the text the learner has not reached show a reading and a gloss (plan §4, #224); the client works that out
-  from the dictionary and the state's `met` and `known`. In a language that writes its stress in the word (the
+  from the dictionary and the state's `met` and `known`. A course word of several words (a set phrase: Portuguese *bom
+  dia*) that the learner has reached counts as reached where it stands whole in the text (whole words, case aside),
+  every word the segmenter finds in it: the segmenter reads such a text a word at a time. In a language that writes its stress in the word (the
   language profile's `stress` reading: Russian, #725), `titleReading` and `reading` are the title and the body with
   stress marks (U+0301 after the stressed vowel), each optional; stripping the marks gives the title and the body back
   exactly. A client draws the marks over the text (`StressedText`); a reading written in the word is never ruby. In
