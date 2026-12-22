@@ -260,8 +260,8 @@ one; the adjudicator decided спонсировать (both aspects, like фин
 (виндсерфинг, names of languages and letters such as пашто and те́та, given names), 45 adjectives (mostly filed as
 other), 22 other (adverbs filed as adjectives, such as до́низу and впотьма́х) and 10 verbs. The build reads them from
 `pos-overrides.tsv` (`posoverrides.go`); a moved word keeps its meanings and gets no inflection table, since the export
-has none for it. `frequency-stoplist.tsv` follows бля́дский to `|adjective`. The 10 notes on wrong export meanings stay
-open in #842.
+has none for it. `frequency-stoplist.tsv` follows бля́дский to `|adjective`. The notes on wrong export meanings are
+#855.
 
 # ru-frequency: teacher review of the Top 500, 1000 and 2000 (#715)
 
