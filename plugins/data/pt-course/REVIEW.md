@@ -112,7 +112,7 @@ a1-cafe pastel, nata, mista.
 
 The review inputs and outputs are kept beside the builder's worktree, not in git.
 
-## B1 texts (to be reviewed)
+## B1 texts
 
 The 15 ≈ B1 units now have a reading text each, as ≈ A1–A2 do (round 1's follow-up; the teachers' round 1 drafts were
 not among the review files kept beside the worktree, so the builder wrote new ones): 70–100 words, set in Portugal,
@@ -130,3 +130,15 @@ with the local `pt-words`, `pt-forms`, `pt-frequency` and `pt-levels` builds) ea
 mostly names (*Luís*, *Lisboa*, *Cascais*, *Pedro*, *João*) or words the text is about (*oxalá*, *cujo*, *fado*,
 *fadista*, *freguesia*, *serra*). `bundled_test.go` now counts ≈ B1 among the written sections. **Not yet reviewed**
 by the teachers or the German editors.
+
+**Review.** Two agents acting as native teachers of European Portuguese read the 15 texts with their grammar points and
+English translations, two acting as native German editors read the German, and an adjudicator decided the points only
+one raised. Nothing was blocking. Applied: *pede que* is "is asking me to" in English; the flat's price before *tanto*
+(*E o dono pede 1200 euros por mês!*); *cantava com muita alma*; *Estou a brincar…* for the Brazilian-sounding bare
+*Brincadeira…*; "there's no need to be so formal with me" for *trate-me por tu*, and a note on *senhora engenheira*
+(a polite address by profession; the German keeps „Frau Ingenieurin“ on purpose); "holds the table"; robberies /
+Überfälle for *assaltos*; German „War nur ein Scherz“, „Eben.“, „laufen gegangen bin“, „Dorf aus Steinhäusern“, „am
+Tag der Hochzeit“, „Jackentasche“, „hatte zugesagt“ (*ficou de*) and „Diesen Bericht soll er unterschreiben“. The
+real fill still places every word; *b1-stories* now meets four new words (*Lisboa*, *muita*, *fadista*, *fado*), the
+limit.
+

@@ -212,7 +212,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   texts use the unit's grammar: the conjuntivo, conditions, reported speech, pronouns joined to the verb). The course
   leaves out about 100 words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI
   agents acting as native European Portuguese teachers (and native German editors for the German), not yet by a
-  person; the ≈ B1 texts are newer and still to be reviewed. Its units fill once `pt-levels` is installed.
+  person. Its units fill once `pt-levels` is installed.
 - **Set phrases count as met in a course's reading texts.** Once you have met a set phrase the course teaches as one
   word, such as *bom dia* or *faz favor*, its words no longer show a reading and a meaning where the phrase stands in a
   unit's text. The Portuguese texts now greet with *Bom dia!* and order *por favor*.
