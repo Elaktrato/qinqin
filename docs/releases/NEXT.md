@@ -484,6 +484,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Each provider can name its groups claim and a list of rules: an exact group value at the provider gives a qinqin
   group or the server administrator role when the account is made. Only the listed values do anything, and an approval
   never makes an administrator.
+- **The Android app no longer closes when Google Play services restarts (#770).** The app used to load its emoji
+  font from Play services at start, and Android closes every app that does so whenever Play services restarts or
+  updates; on a phone this looked like a random crash. The app now loads no font from Play services; emoji look the
+  same, as the page draws its own.
 - **The Android app works offline on a plain-http server (#456).** On a server reached over plain `http://` on
   your own network, the app now runs the web app built into it, which Android lets keep its files and your cards
   offline: it starts, studies and looks words up without the server, as on an https server. It signs in with a
