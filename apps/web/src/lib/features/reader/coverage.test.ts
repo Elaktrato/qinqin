@@ -63,7 +63,12 @@ describe('coverage (reader/coverage.json)', () => {
 			reading: { type: 'stress', value: 'кни́гами' }
 		};
 		const tally = tallyChapter(0, 'ru', ['книгами'], new Map([[0, [m]]]));
-		expect(tally.types.get(9)).toEqual({ entryId: 9, count: 1, lemma: 'книга', first: { chapter: 0, p: 0, start: 0 } });
+		expect(tally.types.get(9)).toEqual({
+			entryId: 9,
+			count: 1,
+			lemma: 'книга',
+			first: { chapter: 0, p: 0, start: 0 }
+		});
 	});
 
 	it('mergeTallies keeps the earliest first occurrence', () => {

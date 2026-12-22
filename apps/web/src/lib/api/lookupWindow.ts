@@ -11,6 +11,7 @@ export const LOOKUP_WORD = 48;
 const ALPHABETIC = /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]$/u;
 const LETTER = /^\p{L}$/u;
 const WORD_RUNE = /^[\p{L}\p{Mn}]$/u;
+const MARK = /^\p{Mn}$/u;
 
 /** wordMode: a lookup at an alphabetic letter outside Chinese and Japanese reads the whole word (words.go WordMode). */
 export function wordMode(lang: string, point: string | undefined): boolean {
@@ -41,8 +42,8 @@ export function wordSpan(points: readonly string[], offset: number): { start: nu
 /**
  * lookupWindow is the text a lookup at code point `offset` of `text` sends: `window`, the offset in it (`at`) and
  * where the window starts in `text` (`base`). In an alphabetic language the window is the word around the offset
- * (the server answers the part of a compound under it); otherwise `size` code points from the offset, at 0. Null
- * when the offset is out of range.
+ * (the server answers the part of a compound under it); otherwise `size` code points from the offset, at 0. An offset
+ * at a combining mark after a letter (a Russian stress mark) is that letter's. Null when the offset is out of range.
  */
 export function lookupWindow(
 	lang: string,
@@ -53,6 +54,8 @@ export function lookupWindow(
 	if (!Number.isInteger(offset) || offset < 0) return null;
 	const points = Array.from(text);
 	if (offset >= points.length) return null;
+	// A combining mark belongs to the letter before it (a stress mark: кни́гу, #728): the lookup starts there.
+	while (offset > 0 && MARK.test(points[offset]) && LETTER.test(points[offset - 1] ?? '')) offset--;
 	if (wordMode(lang, points[offset])) {
 		const { start, end } = wordSpan(points, offset);
 		return { window: points.slice(start, end).join(''), at: offset - start, base: start };

@@ -27,6 +27,8 @@
 	import { deleteExercise } from './api';
 	import { mistakes, type Exercise } from './exercise';
 	import PromptSourceLine from './PromptSourceLine.svelte';
+	import StressedText from '#lib/components/StressedText.svelte';
+	import { useSentenceStress } from '#lib/languages/useSentenceStress.svelte.ts';
 
 	let {
 		workspaceId,
@@ -49,6 +51,9 @@
 	const ws = untrack(() => workspaceId);
 	const id = untrack(() => exercise.id);
 	const language = untrack(() => session.workspaces.current?.language ?? '');
+	// Russian (#728): the corrections, model translations and original show their stress, drawn from the dictionaries
+	// (the server drops a model's own marks); the learner's answer stays as typed.
+	const stress = useSentenceStress();
 	const followups = new FollowupsState(
 		{
 			load: () => getFollowups(ws, 'exercise', id),
@@ -127,7 +132,7 @@
 						</s>
 						<span aria-hidden="true">→</span>
 						<span class="visually-hidden">{t('journal.review.correction')} </span><b lang={studyLang}>
-							{a.correction}
+							<StressedText text={a.correction} marks={stress.marks(language, a.correction)} />
 						</b>
 					</p>
 					{#if a.explanation}<p class="why" lang={explanationLang}>{a.explanation}</p>{/if}
@@ -166,13 +171,18 @@
 	<SectionHeading id="ex-translations" text={t('practice.translation.translations')} />
 	<ul class="translations">
 		{#each exercise.translations as tr, i (i)}
-			<li lang={studyLang}>{tr}</li>
+			<li lang={studyLang}><StressedText text={tr} marks={stress.marks(language, tr)} /></li>
 		{/each}
 	</ul>
 	{#if exercise.prompt.original}
 		<p class="original">
 			<span class="muted">{t('practice.translation.original')}:</span>
-			<span lang={studyLang}>{exercise.prompt.original}</span>
+			<span lang={studyLang}>
+				<StressedText
+					text={exercise.prompt.original}
+					marks={stress.marks(language, exercise.prompt.original)}
+				/>
+			</span>
 		</p>
 	{/if}
 </section>
