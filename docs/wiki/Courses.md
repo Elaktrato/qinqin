@@ -8,7 +8,8 @@ for your language says so.
 
 ## The bundled courses
 
-qinqin ships four courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`, `de-course`):
+qinqin ships five courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -36,6 +37,14 @@ qinqin ships four courses, installed with the other bundled packs (`zh-course`, 
   with every Croatian-explained grammar lesson (`de-grammar-hr`). The words come from `de-levels` (estimated levels,
   not the official Goethe levels). Titles, explanations and translations are in Croatian (and in English for an
   English interface).
+- **European Portuguese (≈ A1–B1):** the Portuguese of Portugal. A start section "Sounds and spelling": stress and the
+  written accents, the weak vowels, open and closed vowels, nasal vowels and the special consonants (the
+  pronunciation lessons of the Portuguese grammar, each sound written in IPA), then first phrases (greetings, *tu*
+  and *o senhor / a senhora*, please and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (16) and ≈ B1 (15).
+  The words come from `pt-levels` (estimated levels, not the official Camões levels) once your server has it; the
+  course leaves out about 240 ≈ B1 words (word forms, names, Brazilian-only and genre words of a frequency band).
+  Titles, explanations and translations are in English and in German, and a German interface opens the German grammar
+  lessons (`pt-grammar-de`) when they are installed. The reading texts are set in Portugal.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
 ≈ N5–N4 and ≈ A1–A2 (Russian and German) each end with a short reading text written for the course, with a translation; it uses the words you have met

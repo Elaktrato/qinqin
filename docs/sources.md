@@ -235,6 +235,20 @@ unverified facts marked unverified) must stay the same in both places.
   Croatian speakers"), the German topic labels and `de-frequency`. The content was **reviewed by agents acting as
   Croatian-speaking teachers of German, native German teachers and a Croatian copy editor, not yet by a person**
   (`REVIEW.md`); errors are possible.
+- **European Portuguese course (≈ A1–B1)** (`pt-course`, type `course`; bundled, #749): the course skeleton (a start
+  section "Sounds and spelling" that opens the `pt-grammar` pronunciation lessons, with first phrases and numbers;
+  sections ≈ A1–B1, units, themes, the placement of the `pt-grammar` lessons, checkpoints), the start section's notes
+  and checks and the reading texts of ≈ A1–A2 with their English and German translations, **written for qinqin by
+  the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/pt-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
+  The selection and order are qinqin's own, not taken from a textbook, a CAPLE syllabus or a published list. The pack
+  contains **no level-list words** for its units: each server fills them from its installed `pt-levels` (estimated
+  levels, CC BY-SA 4.0, below), the Portuguese topic labels and `pt-frequency`. Its `skip` list names the written
+  forms of about 240 ≈ B1 words the fill leaves out (inflected forms, false lemmas, names, Brazilian-only, vulgar and
+  genre words of a band that is partly the next most frequent subtitle words); that is the project's choice, not a
+  copy of the list. The grammar points name `pt-grammar` and, for a German interface, `pt-grammar-de`. The content
+  was **reviewed by agents acting as native-speaker teachers of European Portuguese, and its German by agents acting
+  as native German editors, not yet by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -1004,7 +1018,7 @@ the one below, and a local-only pack is never pinned.
 | **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`, `por-deu_links`) | P6 #744 (built, see below) |
 | **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
 | **Portuguese grammar in German** (`pt-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
-| **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start | CC BY 4.0 (qinqin contributors) | written for qinqin | P16 #749 |
+| **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German editors, not yet by a person | P16 #749 (bundled) |
 | **Portuguese theme decks** (`pt-decks`) | project | Eight decks of `pt-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil (61 pairs), forms of address, false friends for English and for German speakers; their pronunciation and meanings come from the installed Wiktionary packs, with these words' meanings corrected in `server/tools/portuguesepacks/gloss-overrides.tsv` | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin | P17 #750 (bundled: `plugins/data/pt-decks`; reviewed by agents acting as native European Portuguese teachers and native German and English speakers, `REVIEW.md`) |
 | **Lingua Libre recordings** (`commons-audio-pt`) | local-only | Word recordings by speakers from Portugal, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | P18 #751 |
 

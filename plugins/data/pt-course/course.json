@@ -1,0 +1,2092 @@
+{
+ "version": 1,
+ "language": "pt",
+ "title": {
+  "en": "European Portuguese from the first sounds to ≈ B1",
+  "de": "Europäisches Portugiesisch von den ersten Lauten bis ≈ B1"
+ },
+ "levels": {
+  "scheme": "pt-levels"
+ },
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 30,
+   "passPercent": 75
+  }
+ },
+ "sections": [
+  {
+   "id": "pt-start",
+   "level": null,
+   "title": {
+    "en": "Sounds and spelling",
+    "de": "Aussprache und Schreibung"
+   },
+   "units": [
+    {
+     "id": "pt-start-welcome",
+     "title": {
+      "en": "Welcome to European Portuguese",
+      "de": "Willkommen beim europäischen Portugiesisch"
+     },
+     "test": false,
+     "grammar": [
+      "pt-grammar:sounds-ipa"
+     ],
+     "notes": [
+      {
+       "id": "portugal",
+       "title": {
+        "en": "The Portuguese of Portugal",
+        "de": "Das Portugiesisch Portugals"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "This course teaches European Portuguese: the Portuguese of Portugal, as it is spoken in Lisbon and taught across the country. Brazilian Portuguese is the same language, but it sounds quite different and uses some other words and forms. Where the two differ, the course teaches the Portuguese of Portugal, and the dictionary labels Brazilian words \"Brazil\".\n\nPortuguese is written in the Latin alphabet with ç and a few accents: á, â, à, ã, é, ê, í, ó, ô, õ, ú. The spelling is that of the 1990 spelling agreement as Portugal applies it: ação and ótimo, but facto. You will still meet the older spellings (acção, óptimo) in texts printed before about 2012, and even today in some newspapers and books whose writers keep them; the dictionary finds them too.",
+          "de": "Dieser Kurs lehrt europäisches Portugiesisch: das Portugiesisch Portugals, wie man es in Lissabon spricht und im ganzen Land unterrichtet. Brasilianisches Portugiesisch ist dieselbe Sprache, klingt aber deutlich anders und hat zum Teil andere Wörter und Formen. Wo sich beide unterscheiden, lehrt der Kurs das Portugiesisch Portugals; brasilianische Wörter sind im Wörterbuch mit „Brasilien“ gekennzeichnet.\n\nPortugiesisch wird mit dem lateinischen Alphabet geschrieben, dazu kommen ç und einige Akzente: á, â, à, ã, é, ê, í, ó, ô, õ, ú. Die Rechtschreibung folgt dem Rechtschreibabkommen von 1990, so wie Portugal es anwendet: ação und ótimo, aber facto. Die ältere Schreibung (acção, óptimo) findest du in Texten, die vor etwa 2012 gedruckt wurden, und bis heute in manchen Zeitungen und Büchern, deren Autoren bei ihr bleiben; das Wörterbuch findet auch sie."
+         },
+         "examples": [
+          {
+           "text": "Olá!",
+           "reading": "",
+           "translation": {
+            "en": "Hello!",
+            "de": "Hallo!"
+           }
+          },
+          {
+           "text": "Bom dia!",
+           "reading": "",
+           "translation": {
+            "en": "Good morning!",
+            "de": "Guten Morgen!"
+           }
+          },
+          {
+           "text": "Portugal",
+           "reading": "",
+           "translation": {
+            "en": "Portugal",
+            "de": "Portugal"
+           }
+          },
+          {
+           "text": "Lisboa e Porto",
+           "reading": "",
+           "translation": {
+            "en": "Lisbon and Porto",
+            "de": "Lissabon und Porto"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "European Portuguese is spoken quickly, and its unstressed vowels are weak: many of them shrink to a short sound or disappear. That is why the language can be hard to follow at first, even when you can read it. This section takes the sounds one at a time, from the stress and the weak vowels to the nasal vowels and the special consonants.\n\nThe lessons write sounds in the International Phonetic Alphabet (IPA), between slashes. The first lesson explains the dozen symbols you will meet. Tap the speaker button to hear a word; for the clearest sounds, install a Portuguese (Portugal) voice on your device. A Brazilian voice reads the words with Brazilian sounds.",
+          "de": "Europäisches Portugiesisch wird schnell gesprochen, und die unbetonten Vokale sind schwach: Viele werden zu einem kurzen Laut oder fallen ganz weg. Deshalb ist die Sprache anfangs schwer zu verstehen, auch wenn du sie schon lesen kannst. Dieser Abschnitt nimmt sich die Laute einzeln vor, von der Betonung und den schwachen Vokalen bis zu den Nasalvokalen und den besonderen Konsonanten.\n\nDie Lektionen geben die Laute im Internationalen Phonetischen Alphabet (IPA) wieder, zwischen Schrägstrichen. Die erste Lektion erklärt die etwa zwölf Zeichen, die dir begegnen werden. Tippe auf das Lautsprechersymbol, um ein Wort zu hören; am deutlichsten klingt es, wenn du auf deinem Gerät eine Stimme für Portugiesisch (Portugal) installierst. Eine brasilianische Stimme liest die Wörter mit brasilianischen Lauten."
+         }
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which Portuguese does this course teach?",
+          "de": "Welches Portugiesisch lehrt dieser Kurs?"
+         },
+         "answer": {
+          "en": "The Portuguese of Portugal",
+          "de": "Das Portugiesisch Portugals"
+         },
+         "wrong": [
+          {
+           "en": "The Portuguese of Brazil",
+           "de": "Das Portugiesisch Brasiliens"
+          },
+          {
+           "en": "A mix of both",
+           "de": "Eine Mischung aus beiden"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is \"action\" spelt in Portugal today?",
+          "de": "Wie schreibt man das portugiesische Wort für „Handlung“ heute in Portugal?"
+         },
+         "answer": {
+          "en": "ação",
+          "de": "ação"
+         },
+         "wrong": [
+          {
+           "en": "acção",
+           "de": "acção"
+          },
+          {
+           "en": "açao",
+           "de": "açao"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pt-start-stress",
+     "title": {
+      "en": "Stress and the written accents",
+      "de": "Betonung und Akzentzeichen"
+     },
+     "test": false,
+     "grammar": [
+      "pt-grammar:sounds-stress"
+     ]
+    },
+    {
+     "id": "pt-start-weak-vowels",
+     "title": {
+      "en": "The weak vowels",
+      "de": "Die schwachen Vokale"
+     },
+     "test": false,
+     "grammar": [
+      "pt-grammar:sounds-weak-a",
+      "pt-grammar:sounds-weak-e",
+      "pt-grammar:sounds-weak-o"
+     ]
+    },
+    {
+     "id": "pt-start-open-closed",
+     "title": {
+      "en": "Open and closed vowels, diphthongs",
+      "de": "Offene und geschlossene Vokale, Diphthonge"
+     },
+     "test": false,
+     "grammar": [
+      "pt-grammar:sounds-open-closed",
+      "pt-grammar:sounds-diphthongs"
+     ]
+    },
+    {
+     "id": "pt-start-nasal",
+     "title": {
+      "en": "Nasal vowels",
+      "de": "Nasalvokale"
+     },
+     "test": false,
+     "grammar": [
+      "pt-grammar:sounds-nasal",
+      "pt-grammar:sounds-nasal-diphthongs"
+     ]
+    },
+    {
+     "id": "pt-start-consonants",
+     "title": {
+      "en": "The special consonants",
+      "de": "Die besonderen Konsonanten"
+     },
+     "test": false,
+     "grammar": [
+      "pt-grammar:sounds-s-z-x",
+      "pt-grammar:sounds-lh-nh-ch",
+      "pt-grammar:sounds-l-r"
+     ]
+    },
+    {
+     "id": "pt-start-greetings",
+     "title": {
+      "en": "First phrases",
+      "de": "Erste Wendungen"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "hello",
+       "title": {
+        "en": "Hello and goodbye",
+        "de": "Hallo und auf Wiedersehen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Olá is hello at any time of day. Bom dia is said in the morning, until lunch; boa tarde from lunch until it gets dark; boa noite in the evening and at night, both to greet someone and to say goodbye. With people you don't know, bom dia, boa tarde or boa noite is more polite than olá.\n\nTo say goodbye, adeus is always right; até logo (see you later), até amanhã (see you tomorrow) and até já (see you in a minute) are just as common. Among friends you will also hear tchau.",
+          "de": "Olá ist „Hallo“ und passt zu jeder Tageszeit. Bom dia sagt man morgens bis zum Mittagessen, boa tarde vom Mittagessen bis zum Einbruch der Dunkelheit, boa noite am Abend und in der Nacht, zur Begrüßung wie zum Abschied. Bei Menschen, die du nicht kennst, ist bom dia, boa tarde oder boa noite höflicher als olá.\n\nZum Abschied passt adeus immer; até logo (bis später), até amanhã (bis morgen) und até já (bis gleich) sind genauso üblich. Unter Freunden hörst du auch tchau."
+         },
+         "examples": [
+          {
+           "text": "Olá!",
+           "reading": "",
+           "translation": {
+            "en": "Hello!",
+            "de": "Hallo!"
+           }
+          },
+          {
+           "text": "Bom dia!",
+           "reading": "",
+           "translation": {
+            "en": "Good morning!",
+            "de": "Guten Morgen!"
+           }
+          },
+          {
+           "text": "Boa tarde!",
+           "reading": "",
+           "translation": {
+            "en": "Good afternoon!",
+            "de": "Guten Tag!"
+           }
+          },
+          {
+           "text": "Boa noite!",
+           "reading": "",
+           "translation": {
+            "en": "Good evening! / Good night!",
+            "de": "Guten Abend! / Gute Nacht!"
+           }
+          },
+          {
+           "text": "Adeus!",
+           "reading": "",
+           "translation": {
+            "en": "Goodbye!",
+            "de": "Auf Wiedersehen!"
+           }
+          },
+          {
+           "text": "Até logo!",
+           "reading": "",
+           "translation": {
+            "en": "See you later!",
+            "de": "Bis später!"
+           }
+          },
+          {
+           "text": "Até amanhã!",
+           "reading": "",
+           "translation": {
+            "en": "See you tomorrow!",
+            "de": "Bis morgen!"
+           }
+          },
+          {
+           "text": "Até já!",
+           "reading": "",
+           "translation": {
+            "en": "See you in a minute!",
+            "de": "Bis gleich!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You meet a neighbour at 10 in the morning. What do you say?",
+          "de": "Du triffst um 10 Uhr morgens eine Nachbarin. Was sagst du?"
+         },
+         "answer": {
+          "en": "Bom dia!",
+          "de": "Bom dia!"
+         },
+         "wrong": [
+          {
+           "en": "Boa tarde!",
+           "de": "Boa tarde!"
+          },
+          {
+           "en": "Boa noite!",
+           "de": "Boa noite!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does Até amanhã mean?",
+          "de": "Was bedeutet Até amanhã?"
+         },
+         "answer": {
+          "en": "See you tomorrow!",
+          "de": "Bis morgen!"
+         },
+         "wrong": [
+          {
+           "en": "See you later!",
+           "de": "Bis später!"
+          },
+          {
+           "en": "Good morning!",
+           "de": "Guten Morgen!"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "tu-senhor",
+       "title": {
+        "en": "Tu, o senhor and a senhora",
+        "de": "Tu, o senhor und a senhora"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Portuguese has several ways to say you. Tu is for family, friends and children, and among young people; most of its verb forms end in -s: Como estás? (How are you?).\n\nTo a stranger, an older person or in a shop, people in Portugal say o senhor to a man and a senhora to a woman, with the verb form of ele and ela: Como está o senhor? Most often they leave the word out and just use that verb form: Como está?\n\nVocê exists too, but in Portugal it can sound distant or even rude, so the course uses o senhor, a senhora or the verb alone. For more than one person, say vocês: Como estão?",
+          "de": "Im Portugiesischen gibt es mehrere Wörter für „du“ und „Sie“. Tu ist das „du“: für Familie, Freunde und Kinder und unter jungen Leuten; die meisten Verbformen dazu enden auf -s: Como estás? (Wie geht es dir?).\n\nFremde und ältere Menschen, auch im Geschäft, redet man in Portugal mit o senhor (zu einem Mann) oder a senhora (zu einer Frau) an, mit der Verbform von ele und ela: Como está o senhor? (Wie geht es Ihnen?) Meist lässt man die Anrede weg und benutzt nur diese Verbform: Como está?\n\nEs gibt auch você, doch in Portugal kann es distanziert oder sogar unhöflich klingen; der Kurs benutzt deshalb o senhor, a senhora oder nur das Verb. Zu mehreren Personen sagst du vocês: Como estão?"
+         },
+         "examples": [
+          {
+           "text": "Como estás?",
+           "reading": "",
+           "translation": {
+            "en": "How are you? (to a friend)",
+            "de": "Wie geht es dir?"
+           }
+          },
+          {
+           "text": "Como está?",
+           "reading": "",
+           "translation": {
+            "en": "How are you? (polite)",
+            "de": "Wie geht es Ihnen?"
+           }
+          },
+          {
+           "text": "Como está a senhora?",
+           "reading": "",
+           "translation": {
+            "en": "How are you? (to a woman, polite)",
+            "de": "Wie geht es Ihnen? (zu einer Frau)"
+           }
+          },
+          {
+           "text": "Bem, obrigado. E tu?",
+           "reading": "",
+           "translation": {
+            "en": "Fine, thanks. And you?",
+            "de": "Gut, danke. Und dir?"
+           }
+          },
+          {
+           "text": "Como estão?",
+           "reading": "",
+           "translation": {
+            "en": "How are you? (to several people)",
+            "de": "Wie geht es euch? / Wie geht es Ihnen?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To give your name, say Chamo-me … (literally \"I call myself …\"). To ask someone's name: Como te chamas? to a friend, Como se chama? politely.",
+          "de": "Deinen Namen nennst du mit Chamo-me … (wörtlich „ich nenne mich …“). Nach dem Namen fragst du mit Como te chamas? (Wie heißt du?) oder höflich mit Como se chama? (Wie heißen Sie?)."
+         },
+         "examples": [
+          {
+           "text": "Chamo-me Ana.",
+           "reading": "",
+           "translation": {
+            "en": "My name is Ana.",
+            "de": "Ich heiße Ana."
+           }
+          },
+          {
+           "text": "Como te chamas?",
+           "reading": "",
+           "translation": {
+            "en": "What's your name? (to a friend)",
+            "de": "Wie heißt du?"
+           }
+          },
+          {
+           "text": "Como se chama?",
+           "reading": "",
+           "translation": {
+            "en": "What's your name? (polite)",
+            "de": "Wie heißen Sie?"
+           }
+          },
+          {
+           "text": "Muito prazer!",
+           "reading": "",
+           "translation": {
+            "en": "Nice to meet you!",
+            "de": "Freut mich!"
+           }
+          },
+          {
+           "text": "Igualmente!",
+           "reading": "",
+           "translation": {
+            "en": "Likewise! / Nice to meet you too!",
+            "de": "Ganz meinerseits!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you ask an older man you don't know how he is?",
+          "de": "Wie fragst du einen älteren Herrn, den du nicht kennst, wie es ihm geht?"
+         },
+         "answer": {
+          "en": "Como está?",
+          "de": "Como está?"
+         },
+         "wrong": [
+          {
+           "en": "Como estás?",
+           "de": "Como estás?"
+          },
+          {
+           "en": "Como estão?",
+           "de": "Como estão?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does Chamo-me Rui mean?",
+          "de": "Was bedeutet Chamo-me Rui?"
+         },
+         "answer": {
+          "en": "My name is Rui.",
+          "de": "Ich heiße Rui."
+         },
+         "wrong": [
+          {
+           "en": "I'm calling Rui.",
+           "de": "Ich rufe Rui an."
+          },
+          {
+           "en": "Rui is my friend.",
+           "de": "Rui ist mein Freund."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "please-thanks",
+       "title": {
+        "en": "Please, thank you, sorry",
+        "de": "Bitte, danke, Entschuldigung"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Por favor is please. In a café or a shop you will often hear se faz favor, and faz favor! is how you call the waiter.\n\nThank you agrees with the person who says it: a man says obrigado, a woman says obrigada. The answer is de nada (you're welcome); you will also hear não tem de quê.\n\nDesculpe! is sorry, or excuse me to get someone's attention; to a friend, desculpa! Com licença is excuse me when you want to get past or come into a room; people also ask Dá licença?",
+          "de": "Por favor heißt „bitte“. Im Café oder im Geschäft hörst du oft se faz favor, und mit faz favor! rufst du den Kellner.\n\n„Danke“ richtet sich nach der Person, die es sagt: Ein Mann sagt obrigado, eine Frau sagt obrigada. Die Antwort ist de nada (gern geschehen); du hörst auch não tem de quê.\n\nDesculpe! heißt „Entschuldigung!“, auch um jemanden anzusprechen; zu Freunden sagst du desculpa! Com licença sagst du, wenn du an jemandem vorbeimusst oder einen Raum betrittst; man fragt auch Dá licença?"
+         },
+         "examples": [
+          {
+           "text": "Um café, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "A coffee, please.",
+            "de": "Einen Kaffee, bitte."
+           }
+          },
+          {
+           "text": "Faz favor!",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me! (to call the waiter)",
+            "de": "Entschuldigung! (um den Kellner zu rufen)"
+           }
+          },
+          {
+           "text": "Obrigado!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you! (said by a man)",
+            "de": "Danke! (sagt ein Mann)"
+           }
+          },
+          {
+           "text": "Obrigada!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you! (said by a woman)",
+            "de": "Danke! (sagt eine Frau)"
+           }
+          },
+          {
+           "text": "De nada.",
+           "reading": "",
+           "translation": {
+            "en": "You're welcome.",
+            "de": "Gern geschehen."
+           }
+          },
+          {
+           "text": "Desculpe!",
+           "reading": "",
+           "translation": {
+            "en": "Sorry! / Excuse me!",
+            "de": "Entschuldigung!"
+           }
+          },
+          {
+           "text": "Com licença.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me. (to get past)",
+            "de": "Darf ich mal vorbei?"
+           }
+          },
+          {
+           "text": "Sim. Não.",
+           "reading": "",
+           "translation": {
+            "en": "Yes. No.",
+            "de": "Ja. Nein."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A woman thanks you. What does she say?",
+          "de": "Eine Frau bedankt sich. Was sagt sie?"
+         },
+         "answer": {
+          "en": "Obrigada!",
+          "de": "Obrigada!"
+         },
+         "wrong": [
+          {
+           "en": "Obrigado!",
+           "de": "Obrigado!"
+          },
+          {
+           "en": "De nada.",
+           "de": "De nada."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone is in your way on the bus. What do you say?",
+          "de": "Im Bus steht dir jemand im Weg. Was sagst du?"
+         },
+         "answer": {
+          "en": "Com licença.",
+          "de": "Com licença."
+         },
+         "wrong": [
+          {
+           "en": "De nada.",
+           "de": "De nada."
+          },
+          {
+           "en": "Boa tarde!",
+           "de": "Boa tarde!"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pt-start-numbers",
+     "title": {
+      "en": "Numbers from 0 to 20",
+      "de": "Zahlen von 0 bis 20"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "to-ten",
+       "title": {
+        "en": "From 0 to 10",
+        "de": "Von 0 bis 10"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "One and two have a masculine and a feminine form, which agree with the thing you count: um café, uma água; dois cafés, duas águas. The other numbers do not change.",
+          "de": "Eins und zwei haben eine männliche und eine weibliche Form, die sich nach dem richten, was man zählt: um café, uma água; dois cafés, duas águas. Die anderen Zahlen ändern sich nicht."
+         },
+         "examples": [
+          {
+           "text": "zero",
+           "reading": "",
+           "translation": {
+            "en": "zero",
+            "de": "null"
+           }
+          },
+          {
+           "text": "um, uma",
+           "reading": "",
+           "translation": {
+            "en": "one",
+            "de": "eins (ein, eine)"
+           }
+          },
+          {
+           "text": "dois, duas",
+           "reading": "",
+           "translation": {
+            "en": "two",
+            "de": "zwei"
+           }
+          },
+          {
+           "text": "três, quatro, cinco",
+           "reading": "",
+           "translation": {
+            "en": "three, four, five",
+            "de": "drei, vier, fünf"
+           }
+          },
+          {
+           "text": "seis, sete, oito",
+           "reading": "",
+           "translation": {
+            "en": "six, seven, eight",
+            "de": "sechs, sieben, acht"
+           }
+          },
+          {
+           "text": "nove, dez",
+           "reading": "",
+           "translation": {
+            "en": "nine, ten",
+            "de": "neun, zehn"
+           }
+          },
+          {
+           "text": "Um café e duas águas, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "One coffee and two waters, please.",
+            "de": "Einen Kaffee und zwei Wasser, bitte."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say \"two bottles\" (a garrafa)?",
+          "de": "Wie sagt man „zwei Flaschen“ (a garrafa)?"
+         },
+         "answer": {
+          "en": "duas garrafas",
+          "de": "duas garrafas"
+         },
+         "wrong": [
+          {
+           "en": "dois garrafas",
+           "de": "dois garrafas"
+          },
+          {
+           "en": "duas garrafa",
+           "de": "duas garrafa"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "to-twenty",
+       "title": {
+        "en": "From 11 to 20",
+        "de": "Von 11 bis 20"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "From 16 to 19, Portugal writes dezasseis, dezassete, dezoito and dezanove. Brazil writes dezesseis, dezessete and dezenove, so you will see both spellings.",
+          "de": "Von 16 bis 19 schreibt man in Portugal dezasseis, dezassete, dezoito und dezanove. In Brasilien schreibt man dezesseis, dezessete und dezenove; du wirst also beide Schreibweisen sehen."
+         },
+         "examples": [
+          {
+           "text": "onze, doze, treze",
+           "reading": "",
+           "translation": {
+            "en": "eleven, twelve, thirteen",
+            "de": "elf, zwölf, dreizehn"
+           }
+          },
+          {
+           "text": "catorze, quinze",
+           "reading": "",
+           "translation": {
+            "en": "fourteen, fifteen",
+            "de": "vierzehn, fünfzehn"
+           }
+          },
+          {
+           "text": "dezasseis, dezassete",
+           "reading": "",
+           "translation": {
+            "en": "sixteen, seventeen",
+            "de": "sechzehn, siebzehn"
+           }
+          },
+          {
+           "text": "dezoito, dezanove",
+           "reading": "",
+           "translation": {
+            "en": "eighteen, nineteen",
+            "de": "achtzehn, neunzehn"
+           }
+          },
+          {
+           "text": "vinte",
+           "reading": "",
+           "translation": {
+            "en": "twenty",
+            "de": "zwanzig"
+           }
+          },
+          {
+           "text": "Tenho dezanove anos.",
+           "reading": "",
+           "translation": {
+            "en": "I'm nineteen.",
+            "de": "Ich bin neunzehn."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How does Portugal write 16?",
+          "de": "Wie schreibt man 16 in Portugal?"
+         },
+         "answer": {
+          "en": "dezasseis",
+          "de": "dezasseis"
+         },
+         "wrong": [
+          {
+           "en": "dezesseis",
+           "de": "dezesseis"
+          },
+          {
+           "en": "dezaseis",
+           "de": "dezaseis"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is quinze?",
+          "de": "Welche Zahl ist quinze?"
+         },
+         "answer": {
+          "en": "15",
+          "de": "15"
+         },
+         "wrong": [
+          {
+           "en": "5",
+           "de": "5"
+          },
+          {
+           "en": "50",
+           "de": "50"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "level": 1,
+   "title": {
+    "en": "≈ A1",
+    "de": "≈ A1"
+   },
+   "units": [
+    {
+     "id": "a1-hello",
+     "title": {
+      "en": "Hello!",
+      "de": "Hallo!"
+     },
+     "topics": [
+      "greetings",
+      "people"
+     ],
+     "grammar": [
+      "pt-grammar:a1-subject-pronouns",
+      "pt-grammar:a1-address"
+     ],
+     "text": {
+      "title": "Muito prazer!",
+      "body": "— Bom dia! Chamo-me Rita. E o senhor, como se chama?\n— Chamo-me Paulo. Muito prazer.\n— Igualmente! O senhor mora aqui?\n— Moro, sim. E a Rita?\n— Eu também!",
+      "translation": {
+       "en": "“Good morning! My name is Rita. And you, what's your name?”\n“My name is Paulo. Nice to meet you.”\n“Likewise! Do you live here?”\n“Yes, I do. And you, Rita?”\n“So do I!”",
+       "de": "„Guten Morgen! Ich heiße Rita. Und Sie, wie heißen Sie?“\n„Ich heiße Paulo. Freut mich.“\n„Ganz meinerseits! Wohnen Sie hier?“\n„Ja, ich wohne hier. Und Sie, Rita?“\n„Ich auch!“"
+      }
+     }
+    },
+    {
+     "id": "a1-who",
+     "title": {
+      "en": "Who is it?",
+      "de": "Wer ist das?"
+     },
+     "topics": [
+      "people",
+      "geography",
+      "language"
+     ],
+     "grammar": [
+      "pt-grammar:a1-ser",
+      "pt-grammar:a1-gender",
+      "pt-grammar:a1-articles"
+     ],
+     "text": {
+      "title": "Quem é?",
+      "body": "— Quem é aquele rapaz?\n— É o Tiago, um amigo do Porto. É estudante.\n— E a rapariga?\n— É a irmã dele. É médica e fala muito bem inglês.",
+      "translation": {
+       "en": "“Who's that young man?”\n“That's Tiago, a friend from Porto. He's a student.”\n“And the young woman?”\n“She's his sister. She's a doctor and speaks very good English.”",
+       "de": "„Wer ist der junge Mann da?“\n„Das ist Tiago, ein Freund aus Porto. Er ist Student.“\n„Und die junge Frau?“\n„Das ist seine Schwester. Sie ist Ärztin und spricht sehr gut Englisch.“"
+      }
+     }
+    },
+    {
+     "id": "a1-how",
+     "title": {
+      "en": "How are you?",
+      "de": "Wie geht’s?"
+     },
+     "topics": [
+      "feelings",
+      "health",
+      "qualities"
+     ],
+     "grammar": [
+      "pt-grammar:a1-estar",
+      "pt-grammar:a1-ser-estar",
+      "pt-grammar:a1-adjectives"
+     ],
+     "text": {
+      "title": "Como estás?",
+      "body": "— Olá, Rita! Como estás?\n— Estou cansada. E tu?\n— Eu estou bem, mas estou com fome.\n— Então vamos ao café! O café aqui é muito bom.",
+      "translation": {
+       "en": "“Hi, Rita! How are you?”\n“I'm tired. And you?”\n“I'm fine, but I'm hungry.”\n“Then let's go to the café! The coffee here is very good.”",
+       "de": "„Hallo, Rita! Wie geht’s?“\n„Ich bin müde. Und du?“\n„Mir geht’s gut, aber ich habe Hunger.“\n„Dann gehen wir ins Café! Der Kaffee hier ist sehr gut.“"
+      }
+     }
+    },
+    {
+     "id": "a1-numbers",
+     "title": {
+      "en": "Numbers and prices",
+      "de": "Zahlen und Preise"
+     },
+     "topics": [
+      "numbers",
+      "money",
+      "shopping"
+     ],
+     "grammar": [
+      "pt-grammar:a1-numbers",
+      "pt-grammar:a1-indefinite",
+      "pt-grammar:a1-plural"
+     ],
+     "text": {
+      "title": "Quanto custa?",
+      "body": "— Bom dia! Quanto custa o pão?\n— Custa trinta cêntimos.\n— Então, quatro pães e duas garrafas de água, se faz favor.\n— São dois euros e vinte. Mais alguma coisa?\n— Não, obrigada.",
+      "translation": {
+       "en": "“Good morning! How much is a roll?”\n“It's thirty cents.”\n“Then four rolls and two bottles of water, please.”\n“That's two euros twenty. Anything else?”\n“No, thank you.”",
+       "de": "„Guten Morgen! Was kostet ein Brötchen?“\n„Dreißig Cent.“\n„Dann vier Brötchen und zwei Flaschen Wasser, bitte.“\n„Das macht zwei Euro zwanzig. Sonst noch etwas?“\n„Nein, danke.“"
+      }
+     }
+    },
+    {
+     "id": "a1-cafe",
+     "title": {
+      "en": "At the café",
+      "de": "Im Café"
+     },
+     "topics": [
+      "drink",
+      "food"
+     ],
+     "grammar": [
+      "pt-grammar:a1-present-ar",
+      "pt-grammar:a1-questions",
+      "pt-grammar:a1-irregular-2"
+     ],
+     "text": {
+      "title": "No café",
+      "body": "— Faz favor!\n— Bom dia. O que vai ser?\n— Queria um café e um pastel de nata, por favor.\n— E para a senhora?\n— Para mim, um galão e uma tosta mista.\n— Mais alguma coisa?\n— Não, obrigado. Posso pagar com cartão?\n— Pode, sim.",
+      "translation": {
+       "en": "“Excuse me!”\n“Good morning. What will it be?”\n“I'd like an espresso and a custard tart, please.”\n“And for you, madam?”\n“A milky coffee and a ham and cheese toastie for me.”\n“Anything else?”\n“No, thank you. Can I pay by card?”\n“Yes, you can.”",
+       "de": "„Entschuldigung!“\n„Guten Morgen. Was darf es sein?“\n„Ich hätte gern einen Espresso und ein Pastel de Nata, bitte.“\n„Und für Sie?“\n„Für mich einen Milchkaffee und einen Schinken-Käse-Toast.“\n„Sonst noch etwas?“\n„Nein, danke. Kann ich mit Karte zahlen?“\n„Ja, natürlich.“"
+      }
+     }
+    },
+    {
+     "id": "a1-family",
+     "title": {
+      "en": "My family",
+      "de": "Meine Familie"
+     },
+     "topics": [
+      "family",
+      "relationships"
+     ],
+     "grammar": [
+      "pt-grammar:a1-ter",
+      "pt-grammar:a1-possessives"
+     ],
+     "text": {
+      "title": "A minha família",
+      "body": "Esta é a minha família. O meu pai é professor e a minha mãe é médica. Tenho um irmão e uma irmã. O meu irmão tem vinte anos e estuda em Coimbra. A minha irmã ainda é pequena: tem seis anos. Também temos um cão!",
+      "translation": {
+       "en": "This is my family. My father is a teacher and my mother is a doctor. I have a brother and a sister. My brother is twenty and studies in Coimbra. My sister is still little: she is six. We also have a dog!",
+       "de": "Das ist meine Familie. Mein Vater ist Lehrer und meine Mutter ist Ärztin. Ich habe einen Bruder und eine Schwester. Mein Bruder ist zwanzig und studiert in Coimbra. Meine Schwester ist noch klein: Sie ist sechs. Wir haben auch einen Hund!"
+      }
+     }
+    },
+    {
+     "id": "a1-home",
+     "title": {
+      "en": "Where is it?",
+      "de": "Wo ist das?"
+     },
+     "topics": [
+      "home",
+      "position"
+     ],
+     "grammar": [
+      "pt-grammar:a1-ha",
+      "pt-grammar:a1-prepositions-place",
+      "pt-grammar:a1-contractions-de-em",
+      "pt-grammar:a1-demonstratives"
+     ],
+     "text": {
+      "title": "Onde está a chave?",
+      "body": "— Mãe, onde está a chave do carro?\n— Está na mesa da cozinha, ao lado do telemóvel.\n— Não está. Só há um livro e uma chávena.\n— Então está no teu quarto, em cima da cama.\n— Ah, sim! Está aqui!",
+      "translation": {
+       "en": "“Mum, where's the car key?”\n“It's on the kitchen table, next to the mobile phone.”\n“It isn't. There's only a book and a cup.”\n“Then it's in your room, on the bed.”\n“Oh, yes! Here it is!”",
+       "de": "„Mama, wo ist der Autoschlüssel?“\n„Auf dem Küchentisch, neben dem Handy.“\n„Da ist er nicht. Da liegen nur ein Buch und eine Tasse.“\n„Dann ist er in deinem Zimmer, auf dem Bett.“\n„Ach ja! Hier ist er!“"
+      }
+     }
+    },
+    {
+     "id": "a1-town",
+     "title": {
+      "en": "In town",
+      "de": "In der Stadt"
+     },
+     "topics": [
+      "city",
+      "transport",
+      "travel"
+     ],
+     "grammar": [
+      "pt-grammar:a1-ir",
+      "pt-grammar:a1-contractions-a-por",
+      "pt-grammar:a1-negation"
+     ],
+     "text": {
+      "title": "Na cidade",
+      "body": "Hoje vou ao centro da cidade. Não vou de carro: vou de metro, porque é mais fácil. Depois do trabalho, vou à farmácia e ao supermercado. À noite, apanho o autocarro para casa.",
+      "translation": {
+       "en": "Today I'm going into the town centre. I'm not going by car: I'm taking the metro, because it's easier. After work I'm going to the chemist's and the supermarket. In the evening I take the bus home.",
+       "de": "Heute fahre ich ins Stadtzentrum. Ich fahre nicht mit dem Auto, sondern mit der U-Bahn, weil das einfacher ist. Nach der Arbeit gehe ich in die Apotheke und in den Supermarkt. Abends nehme ich den Bus nach Hause."
+      }
+     }
+    },
+    {
+     "id": "a1-likes",
+     "title": {
+      "en": "What I like",
+      "de": "Was ich mag"
+     },
+     "topics": [
+      "hobbies",
+      "sports",
+      "feelings"
+     ],
+     "grammar": [
+      "pt-grammar:a1-gostar-de",
+      "pt-grammar:a1-ir-infinitive",
+      "pt-grammar:a1-conjunctions"
+     ],
+     "text": {
+      "title": "Gostas de futebol?",
+      "body": "— Gostas de futebol?\n— Não, não gosto muito. Gosto mais de ler e de ir à praia.\n— Eu também gosto da praia! Amanhã vou nadar. Queres vir?\n— Quero, sim! Mas a água está fria…\n— Não faz mal!",
+      "translation": {
+       "en": "“Do you like football?”\n“No, not much. I prefer reading and going to the beach.”\n“I like the beach too! I'm going swimming tomorrow. Do you want to come?”\n“Yes, I'd love to! But the water's cold…”\n“Never mind!”",
+       "de": "„Magst du Fußball?“\n„Nein, nicht besonders. Ich lese lieber oder gehe an den Strand.“\n„Ich mag den Strand auch! Morgen gehe ich schwimmen. Kommst du mit?“\n„Ja, gern! Aber das Wasser ist kalt …“\n„Macht nichts!“"
+      }
+     }
+    },
+    {
+     "id": "a1-time",
+     "title": {
+      "en": "Time and days",
+      "de": "Uhrzeit und Tage"
+     },
+     "topics": [
+      "time",
+      "calendar",
+      "weather"
+     ],
+     "grammar": [
+      "pt-grammar:a1-time",
+      "pt-grammar:a1-days-dates"
+     ],
+     "text": {
+      "title": "Que horas são?",
+      "body": "— Que horas são?\n— São nove e meia.\n— Já? A aula começa às dez!\n— Hoje é sábado. Não há aulas ao sábado.\n— Ah, claro! Então vamos à praia? Está sol!",
+      "translation": {
+       "en": "“What time is it?”\n“Half past nine.”\n“Already? The class starts at ten!”\n“It's Saturday today. There are no classes on Saturdays.”\n“Oh, of course! Shall we go to the beach, then? It's sunny!”",
+       "de": "„Wie spät ist es?“\n„Halb zehn.“\n„Schon? Der Unterricht fängt um zehn an!“\n„Heute ist Samstag. Samstags ist kein Unterricht.“\n„Ach, natürlich! Gehen wir dann an den Strand? Die Sonne scheint!“"
+      }
+     }
+    },
+    {
+     "id": "a1-day",
+     "title": {
+      "en": "My day",
+      "de": "Mein Tag"
+     },
+     "topics": [
+      "routine",
+      "actions",
+      "work"
+     ],
+     "grammar": [
+      "pt-grammar:a1-present-er-ir",
+      "pt-grammar:a1-irregular-1",
+      "pt-grammar:a1-estar-a",
+      "pt-grammar:a1-reflexive"
+     ],
+     "text": {
+      "title": "O meu dia",
+      "body": "Levanto-me às sete. Tomo o pequeno-almoço em casa: um café com leite e pão com manteiga. Às oito e meia, apanho o metro para o trabalho. Trabalho num escritório no centro. À uma, almoço com os colegas. À noite, janto com a minha família e leio um livro. Agora estou a escrever sobre o meu dia!",
+      "translation": {
+       "en": "I get up at seven. I have breakfast at home: a coffee with milk and bread and butter. At half past eight I take the metro to work. I work in an office in the centre. At one I have lunch with my colleagues. In the evening I have dinner with my family and read a book. Right now I'm writing about my day!",
+       "de": "Ich stehe um sieben auf. Ich frühstücke zu Hause: Es gibt Milchkaffee und Brot mit Butter. Um halb neun nehme ich die U-Bahn zur Arbeit. Ich arbeite in einem Büro im Zentrum. Um eins esse ich mit meinen Kollegen zu Mittag. Am Abend esse ich mit meiner Familie, dann lese ich ein Buch. Gerade schreibe ich über meinen Tag!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "level": 2,
+   "title": {
+    "en": "≈ A2",
+    "de": "≈ A2"
+   },
+   "units": [
+    {
+     "id": "a2-family",
+     "title": {
+      "en": "Family and friends",
+      "de": "Familie und Freunde"
+     },
+     "topics": [
+      "family",
+      "relationships",
+      "people"
+     ],
+     "grammar": [
+      "pt-grammar:a2-direct-pronouns",
+      "pt-grammar:a2-indirect-pronouns",
+      "pt-grammar:a2-clitic-placement"
+     ],
+     "text": {
+      "title": "Os meus avós",
+      "body": "Os meus avós moram numa aldeia perto de Viseu. Não os vejo muito, mas telefono-lhes todos os domingos. A minha avó conta-me sempre as notícias da aldeia, e o meu avô pergunta-me pelo trabalho. No verão, visito-os com os meus primos. A avó faz um bolo e comemos todos no jardim.",
+      "translation": {
+       "en": "My grandparents live in a village near Viseu. I don't see them much, but I phone them every Sunday. My grandmother always tells me the village news, and my grandfather asks me about work. In summer I visit them with my cousins. Grandma makes a cake and we all eat in the garden.",
+       "de": "Meine Großeltern wohnen in einem Dorf bei Viseu. Ich sehe sie selten, aber ich rufe sie jeden Sonntag an. Meine Oma erzählt mir immer die Neuigkeiten aus dem Dorf, und mein Opa fragt mich nach meiner Arbeit. Im Sommer besuche ich sie mit meinen Cousins und Cousinen. Oma backt einen Kuchen, und wir essen alle im Garten."
+      }
+     }
+    },
+    {
+     "id": "a2-home",
+     "title": {
+      "en": "At home",
+      "de": "Zu Hause"
+     },
+     "topics": [
+      "home"
+     ],
+     "grammar": [
+      "pt-grammar:a2-prepositional-pronouns",
+      "pt-grammar:a2-answers"
+     ],
+     "text": {
+      "title": "A casa nova",
+      "body": "A Marta vive num apartamento novo no Porto. O apartamento tem dois quartos, uma sala pequena e uma varanda com vista para o rio. Ainda não tem sofá, por isso, quando os amigos a visitam, sentam-se no chão. Quando lhe pergunto se gosta da casa, ela diz-me: «Adoro! Para mim, a varanda é o melhor sítio da cidade.»",
+      "translation": {
+       "en": "Marta lives in a new flat in Porto. The flat has two bedrooms, a small living room and a balcony overlooking the river. She doesn't have a sofa yet, so when her friends visit her, they sit on the floor. When I ask her if she likes the flat, she tells me: “I love it! For me, the balcony is the best place in town.”",
+       "de": "Marta wohnt in einer neuen Wohnung in Porto. Die Wohnung hat zwei Schlafzimmer, ein kleines Wohnzimmer und einen Balkon mit Blick auf den Fluss. Ein Sofa hat sie noch nicht, deshalb sitzen ihre Freunde auf dem Boden, wenn sie zu Besuch kommen. Wenn ich sie frage, ob ihr die Wohnung gefällt, sagt sie: „Ich liebe sie! Für mich ist der Balkon der schönste Ort der Stadt.“"
+      }
+     }
+    },
+    {
+     "id": "a2-weekend",
+     "title": {
+      "en": "Last weekend",
+      "de": "Letztes Wochenende"
+     },
+     "topics": [
+      "routine",
+      "time",
+      "hobbies"
+     ],
+     "grammar": [
+      "pt-grammar:a2-perfeito-regular",
+      "pt-grammar:a2-perfeito-irregular"
+     ],
+     "text": {
+      "title": "Um sábado em Sintra",
+      "body": "No sábado, fui a Sintra com o Tiago. Apanhámos o comboio de manhã cedo. Visitámos o castelo e almoçámos num pequeno restaurante. À tarde, choveu um pouco, mas não fez mal. Voltámos a Lisboa às oito, cansados mas contentes.",
+      "translation": {
+       "en": "On Saturday I went to Sintra with Tiago. We caught the train early in the morning. We visited the castle and had lunch in a small restaurant. In the afternoon it rained a little, but it didn't matter. We got back to Lisbon at eight, tired but happy.",
+       "de": "Am Samstag bin ich mit Tiago nach Sintra gefahren. Wir haben früh am Morgen den Zug genommen. Wir haben die Burg besichtigt und in einem kleinen Restaurant zu Mittag gegessen. Am Nachmittag hat es ein bisschen geregnet, aber das war nicht schlimm. Um acht waren wir wieder in Lissabon, müde, aber zufrieden."
+      }
+     }
+    },
+    {
+     "id": "a2-childhood",
+     "title": {
+      "en": "When I was little",
+      "de": "Als ich klein war"
+     },
+     "topics": [
+      "family",
+      "school",
+      "character"
+     ],
+     "grammar": [
+      "pt-grammar:a2-imperfeito",
+      "pt-grammar:a2-perfeito-imperfeito"
+     ],
+     "text": {
+      "title": "Quando eu era pequeno",
+      "body": "Quando eu era pequeno, vivia com os meus pais numa casa perto do mar, no Algarve. Todos os dias, ia a pé para a escola. No verão não havia aulas, e eu passava as tardes na praia com os meus amigos. Um dia, encontrei um cão na praia e levei-o para casa. A minha mãe não ficou contente, mas o cão ficou connosco dez anos.",
+      "translation": {
+       "en": "When I was little, I lived with my parents in a house near the sea, in the Algarve. Every day I walked to school. In summer there were no classes, and I spent the afternoons on the beach with my friends. One day I found a dog on the beach and took it home. My mother wasn't pleased, but the dog stayed with us for ten years.",
+       "de": "Als ich klein war, wohnte ich mit meinen Eltern in einem Haus am Meer, an der Algarve. Jeden Tag ging ich zu Fuß zur Schule. Im Sommer war keine Schule, und ich verbrachte die Nachmittage mit meinen Freunden am Strand. Eines Tages fand ich am Strand einen Hund und nahm ihn mit nach Hause. Meine Mutter war nicht begeistert, aber der Hund blieb zehn Jahre bei uns."
+      }
+     }
+    },
+    {
+     "id": "a2-lately",
+     "title": {
+      "en": "Lately",
+      "de": "In letzter Zeit"
+     },
+     "topics": [
+      "work",
+      "routine",
+      "travel"
+     ],
+     "grammar": [
+      "pt-grammar:a2-perfeito-composto",
+      "pt-grammar:a2-participles",
+      "pt-grammar:a2-ja-ainda"
+     ],
+     "text": {
+      "title": "Ultimamente",
+      "body": "Ultimamente tenho trabalhado muito e tenho dormido pouco. Já marquei férias para agosto, mas ainda não escolhi para onde ir. Um colega meu já esteve nos Açores e diz que as ilhas são lindas. Acho que também vou para lá!",
+      "translation": {
+       "en": "Lately I've been working a lot and sleeping little. I've already booked time off for August, but I haven't chosen where to go yet. A colleague of mine has been to the Azores and says the islands are beautiful. I think I'll go there too!",
+       "de": "In letzter Zeit arbeite ich viel und schlafe wenig. Meinen Urlaub habe ich schon für August festgelegt, aber wohin es geht, habe ich noch nicht entschieden. Ein Kollege von mir war schon auf den Azoren und sagt, die Inseln seien wunderschön. Ich glaube, da fliege ich auch hin!"
+      }
+     }
+    },
+    {
+     "id": "a2-food",
+     "title": {
+      "en": "At the market",
+      "de": "Auf dem Markt"
+     },
+     "topics": [
+      "food",
+      "shopping",
+      "measures"
+     ],
+     "grammar": [
+      "pt-grammar:a2-diminutives",
+      "pt-grammar:a2-indefinites"
+     ],
+     "text": {
+      "title": "No mercado",
+      "body": "Ao sábado de manhã, vou ao mercado do bairro. Compro fruta, legumes e, às vezes, peixe fresco. A senhora da fruta já me conhece bem.\n— Bom dia, menina! Hoje tenho umas laranjas muito docinhas. Quer um quilo?\n— Quero, sim. E dois quilos de batatas, se faz favor.\n— Mais alguma coisa?\n— Mais nada, obrigada.",
+      "translation": {
+       "en": "On Saturday mornings I go to the local market. I buy fruit, vegetables and sometimes fresh fish. The fruit lady knows me well by now.\n“Good morning, dear! Today I've got some lovely sweet oranges. Would you like a kilo?”\n“Yes, please. And two kilos of potatoes.”\n“Anything else?”\n“Nothing else, thank you.”",
+       "de": "Samstagvormittags gehe ich auf den Markt in meinem Viertel. Ich kaufe Obst, Gemüse und manchmal frischen Fisch. Die Obstverkäuferin kennt mich inzwischen gut.\n„Guten Morgen, junge Frau! Heute habe ich ganz süße Orangen. Möchten Sie ein Kilo?“\n„Ja, gern. Und zwei Kilo Kartoffeln, bitte.“\n„Sonst noch etwas?“\n„Nichts weiter, danke.“"
+      }
+     }
+    },
+    {
+     "id": "a2-plans",
+     "title": {
+      "en": "Plans",
+      "de": "Pläne"
+     },
+     "topics": [
+      "calendar",
+      "time",
+      "thinking"
+     ],
+     "grammar": [
+      "pt-grammar:a2-futuro",
+      "pt-grammar:a2-periphrases"
+     ],
+     "text": {
+      "title": "Planos para o verão",
+      "body": "Este verão, vamos passar duas semanas no Gerês com uns amigos. Acabámos de reservar uma casa pequena na montanha. Faremos passeios todos os dias e tomaremos banho no rio. Em setembro, começarei a procurar um emprego novo. Mas isso fica para depois!",
+      "translation": {
+       "en": "This summer we're spending two weeks in Gerês with some friends. We've just booked a small house in the mountains. We'll go walking every day and swim in the river. In September, I'll start looking for a new job. But that can wait!",
+       "de": "Diesen Sommer verbringen wir mit ein paar Freunden zwei Wochen im Nationalpark Peneda-Gerês. Wir haben gerade ein kleines Haus in den Bergen gebucht. Wir werden jeden Tag wandern und im Fluss baden. Im September werde ich anfangen, eine neue Stelle zu suchen. Aber das hat noch Zeit!"
+      }
+     }
+    },
+    {
+     "id": "a2-restaurant",
+     "title": {
+      "en": "At a restaurant",
+      "de": "Im Restaurant"
+     },
+     "topics": [
+      "drink",
+      "food",
+      "money"
+     ],
+     "grammar": [
+      "pt-grammar:a2-polite-requests",
+      "pt-grammar:a2-condicional"
+     ],
+     "text": {
+      "title": "Ao jantar",
+      "body": "— Boa noite. Queríamos uma mesa para dois, se faz favor.\n— Com certeza. Pode ser junto à janela?\n— Pode ser, obrigado. Podia trazer-nos a ementa?\n— Claro. Hoje temos bacalhau com natas e sardinhas assadas.\n— Eu gostaria de provar o bacalhau. E tu?\n— Eu preferia as sardinhas. E um vinho verde, por favor.",
+      "translation": {
+       "en": "“Good evening. We'd like a table for two, please.”\n“Certainly. Is by the window all right?”\n“Yes, thank you. Could you bring us the menu?”\n“Of course. Today we have salt cod with cream and grilled sardines.”\n“I'd like to try the cod. And you?”\n“I'd rather have the sardines. And a vinho verde, please.”",
+       "de": "„Guten Abend. Wir hätten gern einen Tisch für zwei, bitte.“\n„Selbstverständlich. Ist Ihnen ein Tisch am Fenster recht?“\n„Gern, danke. Könnten Sie uns die Speisekarte bringen?“\n„Natürlich. Heute gibt es gegrillte Sardinen und Bacalhau (Klippfisch) mit Sahne.“\n„Ich würde gern den Bacalhau probieren. Und du?“\n„Ich hätte lieber die Sardinen. Und einen Vinho Verde, bitte.“"
+      }
+     }
+    },
+    {
+     "id": "a2-clothes",
+     "title": {
+      "en": "Clothes and colours",
+      "de": "Kleidung und Farben"
+     },
+     "topics": [
+      "clothing",
+      "colours",
+      "shopping"
+     ],
+     "grammar": [
+      "pt-grammar:a2-comparatives",
+      "pt-grammar:a2-superlatives"
+     ],
+     "text": {
+      "title": "Às compras",
+      "body": "— Gosto desta camisola azul. É mais bonita do que a verde.\n— Mas é muito mais cara! A verde custa só vinte euros.\n— É verdade… Posso experimentar as duas?\n— Pode, sim. Os provadores ficam ali ao fundo.\n— Esta fica-me muito bem! Levo a azul. É a mais cara, mas é lindíssima!",
+      "translation": {
+       "en": "“I like this blue jumper. It's nicer than the green one.”\n“But it's much more expensive! The green one is only twenty euros.”\n“That's true… Can I try both on?”\n“Yes, of course. The fitting rooms are over there at the back.”\n“This one really suits me! I'll take the blue one. It's the most expensive, but it's gorgeous!”",
+       "de": "„Mir gefällt dieser blaue Pullover. Er ist schöner als der grüne.“\n„Aber er ist viel teurer! Der grüne kostet nur zwanzig Euro.“\n„Stimmt … Kann ich beide anprobieren?“\n„Ja, natürlich. Die Umkleiden sind dort hinten.“\n„Der steht mir sehr gut! Ich nehme den blauen. Er ist der teuerste, aber wunderschön!“"
+      }
+     }
+    },
+    {
+     "id": "a2-city",
+     "title": {
+      "en": "Around the city",
+      "de": "Unterwegs in der Stadt"
+     },
+     "topics": [
+      "city",
+      "position",
+      "movement"
+     ],
+     "grammar": [
+      "pt-grammar:a2-imperative-tu",
+      "pt-grammar:a2-imperative-polite"
+     ],
+     "text": {
+      "title": "Como vou para a Sé?",
+      "body": "— Desculpe, como é que vou para a Sé?\n— É um bocado longe e a rua sobe muito. Não vá a pé: apanhe o elétrico.\n— E onde é a paragem?\n— Siga sempre em frente até à praça e depois vire à esquerda. A paragem do 28 é logo na esquina. E tenha cuidado com a carteira!",
+      "translation": {
+       "en": "“Excuse me, how do I get to the cathedral?”\n“It's quite far and the street is very steep. Don't walk: take the tram.”\n“And where's the stop?”\n“Go straight on to the square and then turn left. The stop for the 28 is right on the corner. And watch your wallet!”",
+       "de": "„Entschuldigung, wie komme ich zur Kathedrale?“\n„Das ist ziemlich weit, und die Straße ist sehr steil. Gehen Sie nicht zu Fuß, nehmen Sie die Straßenbahn.“\n„Und wo ist die Haltestelle?“\n„Gehen Sie immer geradeaus bis zum Platz und dann nach links. Die Haltestelle der Linie 28 ist gleich an der Ecke. Und passen Sie auf Ihr Portemonnaie auf!“"
+      }
+     }
+    },
+    {
+     "id": "a2-transport",
+     "title": {
+      "en": "Trains and travel",
+      "de": "Züge und Reisen"
+     },
+     "topics": [
+      "transport",
+      "travel"
+     ],
+     "grammar": [
+      "pt-grammar:a2-por-para",
+      "pt-grammar:a2-time-expressions"
+     ],
+     "text": {
+      "title": "De comboio para o Porto",
+      "body": "Moro em Lisboa há dois anos, mas a minha família é do Porto. Vou lá de comboio uma vez por mês. A viagem demora quase três horas. Durante a viagem, leio ou olho pela janela. Daqui a duas semanas, vou ao Porto para o aniversário da minha mãe. Já comprei o bilhete pela internet.",
+      "translation": {
+       "en": "I've lived in Lisbon for two years, but my family is from Porto. I go there by train once a month. The journey takes almost three hours. On the way I read or look out of the window. In two weeks I'm going to Porto for my mother's birthday. I've already bought the ticket online.",
+       "de": "Ich wohne seit zwei Jahren in Lissabon, aber meine Familie kommt aus Porto. Einmal im Monat fahre ich mit dem Zug hin. Die Fahrt dauert fast drei Stunden. Unterwegs lese ich oder schaue aus dem Fenster. In zwei Wochen fahre ich zum Geburtstag meiner Mutter nach Porto. Die Fahrkarte habe ich schon im Internet gekauft."
+      }
+     }
+    },
+    {
+     "id": "a2-health",
+     "title": {
+      "en": "Body and health",
+      "de": "Körper und Gesundheit"
+     },
+     "topics": [
+      "body",
+      "health"
+     ],
+     "grammar": [
+      "pt-grammar:a2-obligation",
+      "pt-grammar:a2-ficar"
+     ],
+     "text": {
+      "title": "No médico",
+      "body": "— Bom dia, doutora. Tenho dores de cabeça e febre desde ontem.\n— Deixe-me ver… É uma gripe. Tem de ficar em casa três ou quatro dias e precisa de beber muita água.\n— Posso ir trabalhar amanhã?\n— Não, não deve. Fique na cama e tome este medicamento de oito em oito horas.\n— Obrigado, doutora.",
+      "translation": {
+       "en": "“Good morning, doctor. I've had a headache and a temperature since yesterday.”\n“Let me see… It's flu. You have to stay at home for three or four days and you need to drink lots of water.”\n“Can I go to work tomorrow?”\n“No, you shouldn't. Stay in bed and take this medicine every eight hours.”\n“Thank you, doctor.”",
+       "de": "„Guten Tag, Frau Doktor. Ich habe seit gestern Kopfschmerzen und Fieber.“\n„Lassen Sie mich mal sehen … Das ist eine Grippe. Sie müssen drei oder vier Tage zu Hause bleiben und viel Wasser trinken.“\n„Kann ich morgen zur Arbeit gehen?“\n„Nein, das sollten Sie nicht. Bleiben Sie im Bett und nehmen Sie dieses Medikament alle acht Stunden.“\n„Danke, Frau Doktor.“"
+      }
+     }
+    },
+    {
+     "id": "a2-study",
+     "title": {
+      "en": "Learning languages",
+      "de": "Sprachen lernen"
+     },
+     "topics": [
+      "school",
+      "language",
+      "communication"
+     ],
+     "grammar": [
+      "pt-grammar:a2-saber-conhecer",
+      "pt-grammar:a2-se-impersonal"
+     ],
+     "text": {
+      "title": "Aprender português",
+      "body": "A Anna é alemã e está a aprender português em Lisboa. Já sabe falar um pouco, mas ainda não conhece muitas palavras. Às vezes pergunta: «Como se diz isto em português?» Na escola, fala-se português nas aulas, mas no intervalo os alunos falam inglês. A Anna diz que se aprende mais no café do que na aula!",
+      "translation": {
+       "en": "Anna is German and is learning Portuguese in Lisbon. She can already speak a little, but she doesn't know many words yet. Sometimes she asks: “How do you say this in Portuguese?” At the language school, Portuguese is spoken in class, but in the break the students speak English. Anna says you learn more in the café than in class!",
+       "de": "Anna ist Deutsche und lernt in Lissabon Portugiesisch. Sie kann schon ein bisschen sprechen, kennt aber noch nicht viele Wörter. Manchmal fragt sie: „Wie sagt man das auf Portugiesisch?“ In der Sprachschule wird im Unterricht Portugiesisch gesprochen, aber in der Pause sprechen die Kursteilnehmer Englisch. Anna sagt, im Café lerne man mehr als im Unterricht!"
+      }
+     },
+     "notes": [
+      {
+       "id": "false-friends",
+       "title": {
+        "en": "Words that trick you",
+        "de": "Wörter, die täuschen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Some Portuguese words look like English or German words but mean something else. Estar constipado means to have a cold, not to be constipated. Propina is the fee you pay at university (in Spanish it means a tip); a tip is a gorjeta. In Portugal, apelido is your surname (in Brazil, it is a nickname). Esquisito means strange, not exquisite. Pretender means to intend; to pretend is fingir. Atualmente means currently, not actually; actually is na verdade. And on doors, puxe means pull, not push; push is empurre.",
+          "de": "Manche portugiesischen Wörter sehen aus wie englische oder deutsche, bedeuten aber etwas anderes. Estar constipado heißt „erkältet sein“, nicht „Verstopfung haben“. Propina ist die Studiengebühr (im Spanischen heißt es „Trinkgeld“); das Trinkgeld heißt gorjeta. In Portugal ist apelido der Nachname (in Brasilien der Spitzname). Esquisito heißt „seltsam“, nicht „exquisit“. Pretender heißt „vorhaben“; „vortäuschen“ heißt fingir. Atualmente heißt „zurzeit“ und nicht, wie das englische actually, „eigentlich“; „eigentlich“ heißt na verdade. Und an Türen heißt puxe „ziehen“, nicht „drücken“ (auch wenn es wie das englische push aussieht); „drücken“ heißt empurre."
+         },
+         "examples": [
+          {
+           "text": "Estou constipado.",
+           "reading": "",
+           "translation": {
+            "en": "I've got a cold.",
+            "de": "Ich bin erkältet."
+           }
+          },
+          {
+           "text": "Qual é o seu apelido?",
+           "reading": "",
+           "translation": {
+            "en": "What's your surname?",
+            "de": "Wie ist Ihr Nachname?"
+           }
+          },
+          {
+           "text": "Pretendo mudar de casa.",
+           "reading": "",
+           "translation": {
+            "en": "I intend to move house.",
+            "de": "Ich habe vor umzuziehen."
+           }
+          },
+          {
+           "text": "Atualmente vivo em Lisboa.",
+           "reading": "",
+           "translation": {
+            "en": "I currently live in Lisbon.",
+            "de": "Zurzeit wohne ich in Lissabon."
+           }
+          },
+          {
+           "text": "Puxe. Empurre.",
+           "reading": "",
+           "translation": {
+            "en": "Pull. Push.",
+            "de": "Ziehen. Drücken."
+           }
+          },
+          {
+           "text": "Que comida tão esquisita!",
+           "reading": "",
+           "translation": {
+            "en": "What strange food!",
+            "de": "Was für ein seltsames Essen!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A door says Puxe. What do you do?",
+          "de": "An einer Tür steht Puxe. Was tust du?"
+         },
+         "answer": {
+          "en": "Pull it",
+          "de": "Ziehen"
+         },
+         "wrong": [
+          {
+           "en": "Push it",
+           "de": "Drücken"
+          },
+          {
+           "en": "Knock",
+           "de": "Klopfen"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does Estou constipado mean?",
+          "de": "Was bedeutet Estou constipado?"
+         },
+         "answer": {
+          "en": "I've got a cold.",
+          "de": "Ich bin erkältet."
+         },
+         "wrong": [
+          {
+           "en": "I'm constipated.",
+           "de": "Ich habe Verstopfung."
+          },
+          {
+           "en": "I'm tired.",
+           "de": "Ich bin müde."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2-work",
+     "title": {
+      "en": "Work",
+      "de": "Arbeit"
+     },
+     "topics": [
+      "work",
+      "business",
+      "people"
+     ],
+     "grammar": [
+      "pt-grammar:a2-relatives"
+     ],
+     "text": {
+      "title": "No trabalho",
+      "body": "Trabalho numa empresa que vende azulejos. O meu chefe, que é muito simpático, está sempre ao telefone. A colega com quem trabalho chama-se Sofia. O restaurante onde almoçamos fica ao lado do escritório. Aquilo de que mais gosto no meu trabalho são as pessoas.",
+      "translation": {
+       "en": "I work for a company that sells tiles. My boss, who is very nice, is always on the phone. The colleague I work with is called Sofia. The restaurant where we have lunch is next to the office. What I like most about my job is the people.",
+       "de": "Ich arbeite in einer Firma, die Azulejos (bemalte Fliesen) verkauft. Mein Chef, der sehr nett ist, telefoniert ständig. Die Kollegin, mit der ich zusammenarbeite, heißt Sofia. Das Restaurant, in dem wir zu Mittag essen, ist gleich neben dem Büro. Was mir an meiner Arbeit am besten gefällt, sind die Menschen."
+      }
+     }
+    },
+    {
+     "id": "a2-free-time",
+     "title": {
+      "en": "Free time",
+      "de": "Freizeit"
+     },
+     "topics": [
+      "hobbies",
+      "sports",
+      "arts",
+      "media"
+     ],
+     "grammar": [
+      "pt-grammar:a2-a-gente"
+     ],
+     "text": {
+      "title": "Ao fim de semana",
+      "body": "— O que é que fazes ao fim de semana?\n— Depende. Às vezes a gente vai ao cinema, outras vezes fica em casa a ver séries.\n— Gostas de música?\n— Gosto! No sábado vou a um concerto de fado. Queres vir?\n— Posso levar a minha irmã?\n— Podes, claro.",
+      "translation": {
+       "en": "“What do you do at the weekend?”\n“It depends. Sometimes we go to the cinema, other times we stay at home and watch series.”\n“Do you like music?”\n“I do! On Saturday I'm going to a fado concert. Do you want to come?”\n“Can I bring my sister?”\n“Of course you can.”",
+       "de": "„Was machst du am Wochenende?“\n„Kommt drauf an. Manchmal gehen wir ins Kino, manchmal bleiben wir zu Hause und schauen Serien.“\n„Magst du Musik?“\n„Ja, sehr! Am Samstag gehe ich zu einem Fado-Konzert. Kommst du mit?“\n„Darf ich meine Schwester mitbringen?“\n„Klar.“"
+      }
+     }
+    },
+    {
+     "id": "a2-nature",
+     "title": {
+      "en": "Weather and nature",
+      "de": "Wetter und Natur"
+     },
+     "topics": [
+      "weather",
+      "nature",
+      "animals",
+      "plants"
+     ],
+     "grammar": [
+      "pt-grammar:a2-adverbs"
+     ],
+     "text": {
+      "title": "O tempo nos Açores",
+      "body": "Nos Açores, o tempo muda muito rapidamente. De manhã está sol, à tarde chove e à noite há nevoeiro. As ilhas são muito verdes e há vacas por todo o lado. Na ilha de São Miguel, há lagoas lindíssimas no meio das montanhas. Se gostas da natureza, tens de ir lá!",
+      "translation": {
+       "en": "In the Azores the weather changes very quickly. In the morning it's sunny, in the afternoon it rains and at night there's fog. The islands are very green and there are cows everywhere. On the island of São Miguel there are beautiful lakes in the middle of the mountains. If you like nature, you have to go there!",
+       "de": "Auf den Azoren ändert sich das Wetter sehr schnell. Morgens scheint die Sonne, nachmittags regnet es, und nachts ist es neblig. Die Inseln sind sehr grün, und überall stehen Kühe. Auf der Insel São Miguel gibt es wunderschöne Seen mitten in den Bergen. Wenn du die Natur magst, musst du unbedingt hin!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "level": 3,
+   "title": {
+    "en": "≈ B1",
+    "de": "≈ B1"
+   },
+   "units": [
+    {
+     "id": "b1-wishes",
+     "title": {
+      "en": "Wishes and requests",
+      "de": "Wünsche und Bitten"
+     },
+     "topics": [
+      "communication",
+      "festivals"
+     ],
+     "grammar": [
+      "pt-grammar:b1-conjuntivo-forms",
+      "pt-grammar:b1-conjuntivo-wishes"
+     ]
+    },
+    {
+     "id": "b1-feelings",
+     "title": {
+      "en": "Feelings and doubts",
+      "de": "Gefühle und Zweifel"
+     },
+     "topics": [
+      "feelings",
+      "thinking"
+     ],
+     "grammar": [
+      "pt-grammar:b1-conjuntivo-doubt",
+      "pt-grammar:b1-conjuntivo-impersonal"
+     ]
+    },
+    {
+     "id": "b1-plans",
+     "title": {
+      "en": "Plans and purposes",
+      "de": "Pläne und Absichten"
+     },
+     "topics": [
+      "thinking",
+      "work"
+     ],
+     "grammar": [
+      "pt-grammar:b1-conjuntivo-conjunctions",
+      "pt-grammar:b1-personal-infinitive"
+     ]
+    },
+    {
+     "id": "b1-looking",
+     "title": {
+      "en": "Looking for something",
+      "de": "Auf der Suche"
+     },
+     "topics": [
+      "home",
+      "shopping",
+      "people"
+     ],
+     "grammar": [
+      "pt-grammar:b1-conjuntivo-relative",
+      "pt-grammar:b1-relatives-2"
+     ]
+    },
+    {
+     "id": "b1-when-if",
+     "title": {
+      "en": "When and if",
+      "de": "Wenn und falls"
+     },
+     "topics": [
+      "time",
+      "calendar"
+     ],
+     "grammar": [
+      "pt-grammar:b1-futuro-conjuntivo",
+      "pt-grammar:b1-haver-de"
+     ]
+    },
+    {
+     "id": "b1-if-only",
+     "title": {
+      "en": "If only",
+      "de": "Wenn doch nur"
+     },
+     "topics": [
+      "thinking",
+      "qualities"
+     ],
+     "grammar": [
+      "pt-grammar:b1-imperfeito-conjuntivo",
+      "pt-grammar:b1-conditions"
+     ]
+    },
+    {
+     "id": "b1-stories",
+     "title": {
+      "en": "Stories from the past",
+      "de": "Geschichten von früher"
+     },
+     "topics": [
+      "arts",
+      "culture"
+     ],
+     "grammar": [
+      "pt-grammar:b1-mais-que-perfeito"
+     ]
+    },
+    {
+     "id": "b1-news",
+     "title": {
+      "en": "Who said what",
+      "de": "Wer hat was gesagt?"
+     },
+     "topics": [
+      "media",
+      "communication",
+      "technology"
+     ],
+     "grammar": [
+      "pt-grammar:b1-reported-speech",
+      "pt-grammar:b1-passive",
+      "pt-grammar:b1-double-participles"
+     ]
+    },
+    {
+     "id": "b1-favours",
+     "title": {
+      "en": "Favours and presents",
+      "de": "Gefallen und Geschenke"
+     },
+     "topics": [
+      "relationships",
+      "festivals"
+     ],
+     "grammar": [
+      "pt-grammar:b1-clitic-contractions",
+      "pt-grammar:b1-mesoclisis"
+     ]
+    },
+    {
+     "id": "b1-everyday",
+     "title": {
+      "en": "Everyday speech",
+      "de": "Alltagssprache"
+     },
+     "topics": [
+      "routine",
+      "actions",
+      "movement"
+     ],
+     "grammar": [
+      "pt-grammar:b1-clitic-placement-2"
+     ]
+    },
+    {
+     "id": "b1-habits",
+     "title": {
+      "en": "Habits and changes",
+      "de": "Gewohnheiten und Veränderungen"
+     },
+     "topics": [
+      "health",
+      "body",
+      "sports"
+     ],
+     "grammar": [
+      "pt-grammar:b1-andar-ficar",
+      "pt-grammar:b1-verb-prepositions"
+     ]
+    },
+    {
+     "id": "b1-opinions",
+     "title": {
+      "en": "Opinions",
+      "de": "Meinungen"
+     },
+     "topics": [
+      "society",
+      "law",
+      "thinking"
+     ],
+     "grammar": [
+      "pt-grammar:b1-cause-concession",
+      "pt-grammar:b1-connectors"
+     ]
+    },
+    {
+     "id": "b1-character",
+     "title": {
+      "en": "People and character",
+      "de": "Menschen und Charakter"
+     },
+     "topics": [
+      "character",
+      "people",
+      "qualities"
+     ],
+     "grammar": [
+      "pt-grammar:b1-comparison-2",
+      "pt-grammar:b1-qualquer-cada"
+     ]
+    },
+    {
+     "id": "b1-work",
+     "title": {
+      "en": "Work and formal Portuguese",
+      "de": "Arbeit und förmliches Portugiesisch"
+     },
+     "topics": [
+      "work",
+      "business",
+      "society"
+     ],
+     "grammar": [
+      "pt-grammar:b1-formal-address",
+      "pt-grammar:b1-ser-estar-3"
+     ]
+    },
+    {
+     "id": "b1-travel",
+     "title": {
+      "en": "Travel and nature",
+      "de": "Reisen und Natur"
+     },
+     "topics": [
+      "travel",
+      "nature",
+      "geography",
+      "weather"
+     ],
+     "grammar": [
+      "pt-grammar:b1-gerund"
+     ]
+    }
+   ]
+  }
+ ],
+ "grammarLanguages": {
+  "pt-grammar": {
+   "de": "pt-grammar-de"
+  }
+ },
+ "skip": [
+  "abaixar",
+  "abençoar",
+  "acabaram",
+  "acercar",
+  "acontece",
+  "adoro",
+  "ajudá-lo",
+  "aliar",
+  "alta",
+  "alvejar",
+  "amantar",
+  "amarelar",
+  "ambientar",
+  "amo",
+  "amo-te",
+  "anda",
+  "aquelar",
+  "armado",
+  "as",
+  "assassinato",
+  "atirador",
+  "bala",
+  "bandido",
+  "basta",
+  "boa",
+  "boas",
+  "bolar",
+  "bolas",
+  "bombar",
+  "bordar",
+  "branca",
+  "brigar",
+  "bruxa",
+  "cabra",
+  "cadáver",
+  "capitão",
+  "cavaleiro",
+  "cavalheiro",
+  "cegar",
+  "cela",
+  "chamo-me",
+  "chance",
+  "chega",
+  "chegaram",
+  "cheia",
+  "chinar",
+  "clara",
+  "comandante",
+  "começaram",
+  "comprimir",
+  "conseguiram",
+  "corar",
+  "coronel",
+  "criatura",
+  "curtir",
+  "céus",
+  "danar",
+  "daquelas",
+  "daqueles",
+  "deixaram",
+  "demónio",
+  "deram",
+  "desertar",
+  "dessas",
+  "desses",
+  "destas",
+  "destes",
+  "detalhar",
+  "detetive",
+  "diabos",
+  "diga",
+  "digamos",
+  "digitar",
+  "digo",
+  "disseram",
+  "drogar",
+  "dum",
+  "duma",
+  "dá",
+  "encontraram",
+  "era",
+  "escravo",
+  "espada",
+  "espião",
+  "esquece",
+  "essa",
+  "estiveram",
+  "estou",
+  "estranhar",
+  "excitar",
+  "fala",
+  "far",
+  "federal",
+  "feitiço",
+  "feito",
+  "ficaram",
+  "filhos",
+  "finar",
+  "fitar",
+  "fizeram",
+  "foram",
+  "frescar",
+  "fundir",
+  "garota",
+  "garoto",
+  "general",
+  "gira",
+  "girar",
+  "governador",
+  "graças",
+  "guerreiro",
+  "henry",
+  "humanar",
+  "ia",
+  "ido",
+  "imbecil",
+  "inocentar",
+  "inteirar",
+  "interrogar",
+  "irar",
+  "jack",
+  "jesus",
+  "juro",
+  "lamento",
+  "levaram",
+  "locar",
+  "madame",
+  "majestade",
+  "major",
+  "maldito",
+  "maldição",
+  "mama",
+  "mano",
+  "mataram",
+  "meus",
+  "milhões",
+  "minar",
+  "modelar",
+  "morreram",
+  "muita",
+  "nave",
+  "negra",
+  "nick",
+  "nossos",
+  "notícias",
+  "noutro",
+  "nova",
+  "objetivar",
+  "obrigada",
+  "olha",
+  "os",
+  "ouviram",
+  "papar",
+  "parir",
+  "partes",
+  "passa",
+  "passaram",
+  "paul",
+  "pedi",
+  "peitar",
+  "pequena",
+  "perfazer",
+  "pertence",
+  "planar",
+  "poucos",
+  "premir",
+  "presa",
+  "princesa",
+  "prisioneiro",
+  "privar",
+  "projetar",
+  "prostituta",
+  "príncipe",
+  "quantos",
+  "quartar",
+  "quartos",
+  "quer",
+  "quero",
+  "quão",
+  "ratar",
+  "regras",
+  "revistar",
+  "riscar",
+  "rock",
+  "rotar",
+  "ruar",
+  "sacana",
+  "santa",
+  "sarar",
+  "sargento",
+  "secretar",
+  "segunda",
+  "senador",
+  "seus",
+  "sexy",
+  "sitiar",
+  "soldar",
+  "somente",
+  "suar",
+  "sujeitar",
+  "sumir",
+  "super",
+  "surpreendido",
+  "sê",
+  "tem",
+  "tenente",
+  "teres",
+  "teus",
+  "teve",
+  "tive",
+  "tiver",
+  "tiveram",
+  "tivesse",
+  "tivessem",
+  "tiveste",
+  "todos",
+  "torturar",
+  "traidor",
+  "traseira",
+  "tropa",
+  "uns",
+  "vamos",
+  "vampiro",
+  "vazia",
+  "veio",
+  "velar",
+  "velha",
+  "vem",
+  "vezes",
+  "vieram",
+  "vim",
+  "viram",
+  "viva",
+  "vossos",
+  "vário",
+  "vê",
+  "ás",
+  "é",
+  "égua",
+  "índio",
+  "última"
+ ]
+}
