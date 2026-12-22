@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { formatBytes } from '#lib/i18n/format.ts';
 import {
 	ADMIN_GROUPS,
 	ADMIN_SECTIONS,
@@ -9,7 +10,6 @@ import {
 	adminUserHref,
 	parseAdminSection
 } from './sections';
-import { formatSize } from './storageView';
 
 describe('admin sections (#367)', () => {
 	it('opens the home without a section, and for an unknown one', () => {
@@ -82,7 +82,7 @@ describe('admin sections (#367)', () => {
 		expect(tile('problems').badge).toBe('3');
 		expect(tile('problems').badgeLabel).toBe('3 new problem reports');
 		expect(tile('health').badge).toBe('1');
-		expect(tile('storage').badge).toBe(formatSize(2048));
+		expect(tile('storage').badge).toBe(formatBytes(2048));
 		expect(tile('packs').href).toBe('/settings?tab=admin&section=packs');
 		expect(tile('languages').href).toBe('/settings?tab=admin&section=languages');
 		expect(tile('ai').href).toBe('/settings?tab=admin&section=ai');

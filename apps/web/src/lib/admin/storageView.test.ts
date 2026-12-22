@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { formatBytes } from '#lib/i18n/format.ts';
 import fixture from '../../../../../docs/contracts/storage/storage.json';
 import type { StorageAnswer, StorageUser } from '#lib/api/adminStorage.ts';
 import {
@@ -7,7 +8,6 @@ import {
 	USER_CATEGORIES,
 	canClearAIAudio,
 	categoryRows,
-	formatSize,
 	groupRows,
 	itemLine,
 	packTitle,
@@ -35,14 +35,14 @@ describe('the contract', () => {
 	});
 });
 
-describe('formatSize', () => {
+describe('formatBytes', () => {
 	it('uses decimal units in the format locale', () => {
-		expect(formatSize(0)).toBe('0 B');
-		expect(formatSize(999)).toBe('999 B');
-		expect(formatSize(1500)).toBe('1.5 kB');
-		expect(formatSize(52_000_000)).toBe('52 MB');
-		expect(formatSize(1_771_000_000)).toBe('1.8 GB');
-		expect(formatSize(3_200_000_000_000)).toBe('3.2 TB');
+		expect(formatBytes(0)).toBe('0 B');
+		expect(formatBytes(999)).toBe('999 B');
+		expect(formatBytes(1500)).toBe('1.5 kB');
+		expect(formatBytes(52_000_000)).toBe('52 MB');
+		expect(formatBytes(1_771_000_000)).toBe('1.8 GB');
+		expect(formatBytes(3_200_000_000_000)).toBe('3.2 TB');
 	});
 });
 

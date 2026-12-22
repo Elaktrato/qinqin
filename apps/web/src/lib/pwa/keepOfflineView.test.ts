@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest';
 import type { DictionaryRecord } from '#lib/offline/db.ts';
 import { keepView, sizeLine, tooBig } from './keepOfflineView';
 
-const MB = 1024 * 1024;
+const MB = 1_000_000;
 const ready = { state: 'ready' as const, bytes: 7.2 * MB, revision: 1 };
-const withDevice = { ...ready, deviceBytes: 142_113_600 };
+const withDevice = { ...ready, deviceBytes: 136_000_000 };
 
 function kept(revision: number | null): Pick<DictionaryRecord, 'active' | 'installing' | 'updateAvailable' | 'error'> {
 	return {

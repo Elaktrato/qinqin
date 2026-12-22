@@ -605,6 +605,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with a squashed lotus in some browsers; they spread over the row again.
 - **The Study all switches no longer flicker in a level session.** Each switch read the level again, and while it
   loaded every card type showed for a moment; the level is now read only when it changes.
+- **File sizes read the same everywhere.** The app showed sizes three ways (KB counted in 1,024s in Settings → App,
+  KiB on the Your data page, kB in Server admin). Every size now uses decimal units in your interface language's
+  number format (`1.5 kB`, `136 MB`, German `1,5 kB`), with one decimal under 10 and whole units above.
 - **Accessibility.** The grade buttons are named by what they show ("Good 10m"), so voice control finds them by
   what you see; screen readers still hear the next review and the key after it. The Settings and admin screens'
   headings follow the page outline (no level skipped), the Sources tables and the conversation partner's topic ideas

@@ -7,10 +7,9 @@
 	// API: <AdminHome />
 	import { getDashboard, type DashboardAnswer } from '#lib/api/dashboard.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatNumber } from '#lib/i18n/format.ts';
+	import { formatNumber, formatBytes } from '#lib/i18n/format.ts';
 	import { Button, IconTile, PageHead, SectionHeading, Stat, resource } from '#lib/ui/index.ts';
 	import { adminSectionHref, adminTiles, type AdminTotals } from './sections';
-	import { formatSize } from './storageView';
 
 	const dashboard = resource<DashboardAnswer>(() => getDashboard(30));
 	const STAT_LABELS = [
@@ -48,7 +47,10 @@
 			<div class="stats">
 				<Stat value={formatNumber(d.users.total)} label={t('admin.home.stat.people')} />
 				<Stat value={formatNumber(d.users.active7)} label={t('admin.home.stat.active7')} />
-				<Stat value={d.storage ? formatSize(d.storage.totalBytes) : '–'} label={t('admin.home.stat.storage')} />
+				<Stat
+					value={d.storage ? formatBytes(d.storage.totalBytes) : '–'}
+					label={t('admin.home.stat.storage')}
+				/>
 				<Stat value={formatNumber(d.queues.openReports)} label={t('admin.home.stat.reports')} />
 			</div>
 			<p class="more">

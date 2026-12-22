@@ -80,7 +80,7 @@ function catalogue(building: boolean, withError = false) {
 				revision: 3,
 				contentHash: `sha256:${'a'.repeat(64)}`,
 				sha256: 'b'.repeat(64),
-				bytes: 24117248,
+				bytes: 23_000_000,
 				url: '/api/packages/lexicon.zh/3',
 				state: 'ready',
 				builtAt: '2026-11-16T10:00:00Z',
@@ -133,7 +133,7 @@ describe('Settings > Data: package state per pack', () => {
 	it('shows each pack its package (revision, size in MB, state) and that packages are being built', async () => {
 		show();
 		const item = (await screen.findByText('CC-CEDICT', { selector: '.label' })).closest('li')!;
-		await waitFor(() => expect(within(item).getByText(/lexicon\.zh: revision 3, 23\.0 MB, ready/)).toBeTruthy());
+		await waitFor(() => expect(within(item).getByText(/lexicon\.zh: revision 3, 23 MB, ready/)).toBeTruthy());
 		const sentences = screen.getByText('Demo sentences', { selector: '.label' }).closest('li')!;
 		expect(within(sentences).getByText(/sentences\.zh-demo: being built/)).toBeTruthy();
 		// the building notice is a status (#106)
