@@ -1,16 +1,20 @@
-# The gender and plural of Portugal of nouns whose English Wiktionary head gives others (#860, the ready-made decks'
+# The gender, plural and number of Portugal of nouns whose English Wiktionary head gives others (#860, the ready-made decks'
 # review of the word data), read by `portuguesepacks build` (--grammar-overrides); the extracts are never edited. One
 # line per entry: its key as the packs write it (word|noun[|n]), the gender (m, f or common; empty keeps the build's),
-# the plurals ("; " between two; empty keeps the build's) and the reason. A line that finds no entry is listed in
+# the plurals ("; " between two; empty keeps the build's), the number (plural-only or singular-only; empty keeps the
+# build's; #748, the Starter words' articles: os óculos) and the reason. A line that finds no entry is listed in
 # REPORT.md. Reviewed by agents acting as native European Portuguese teachers (REVIEW.md "The decks' word data", W34–
-# W136), not yet by a person.
-key	gender	plural	reason
-cookie|noun	m		os cookies in Portugal (web) and Brazil (biscuit); Priberam gives the noun as masculine; the head reads Portugal f (W34)
-cover|noun	m	covers	coveres is not used; the plural in use is covers (W36)
-cover|noun|2	common	covers	coveres is not used; the plural in use is covers (W36)
-mestre de cerimónias|noun	common		o mestre de cerimónias, and a woman is a mestre de cerimónias; the head reads f (W75)
-patinete|noun	m		the Brazilian word is o patinete (Portugal says a trotinete); the head reads Portugal f (W92)
-síndrome|noun	f		a síndrome in Portugal and Brazil; the head reads common from a gender note (#835)
-síndrome da imunodeficiência adquirida|noun	f		a síndrome da imunodeficiência adquirida, as a SIDA; the head reads Portugal m (W115)
-time-lapse|noun	m		um time-lapse in Portugal, as English loans default to masculine; the head reads f first (W125)
-wok|noun	m		o wok in Portugal and Brazil; the head reads f first (W136)
+# W136; the #748 lines: server/internal/starter/sets/REVIEW.md, European Portuguese), not yet by a person.
+key	gender	plural	number	reason
+cookie|noun	m			os cookies in Portugal (web) and Brazil (biscuit); Priberam gives the noun as masculine; the head reads Portugal f (W34)
+cover|noun	m	covers		coveres is not used; the plural in use is covers (W36)
+cover|noun|2	common	covers		coveres is not used; the plural in use is covers (W36)
+mestre de cerimónias|noun	common			o mestre de cerimónias, and a woman is a mestre de cerimónias; the head reads f (W75)
+patinete|noun	m			the Brazilian word is o patinete (Portugal says a trotinete); the head reads Portugal f (W92)
+síndrome|noun	f			a síndrome in Portugal and Brazil; the head reads common from a gender note (#835)
+síndrome da imunodeficiência adquirida|noun	f			a síndrome da imunodeficiência adquirida, as a SIDA; the head reads Portugal m (W115)
+time-lapse|noun	m			um time-lapse in Portugal, as English loans default to masculine; the head reads f first (W125)
+wok|noun	m			o wok in Portugal and Brazil; the head reads f first (W136)
+bebé|noun	m			o bebé in Portugal (a bebé for a girl is also heard); the head reads common gender (#748, the Starter words' review)
+calças|noun			plural-only	as calças: the garment is plural in Portugal; the head gives no number (#748)
+óculos|noun			plural-only	os óculos: the glasses are plural in Portugal; the head gives no number (#748)

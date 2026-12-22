@@ -1,7 +1,7 @@
 // Package topics holds the fixed topic list and the topic labels of words (#220): which themes (food, family,
 // travel …) a word belongs to, so a course can fill its units by theme (#221). The labels are written for this
 // project and released under CC BY-SA 4.0 (LICENSING.md: they draw on OpenMoji's groups and are keyed to CC-CEDICT,
-// JMdict and OpenRussian, all CC BY-SA 4.0): suggested by an agent, reviewed by agents acting as
+// JMdict, OpenRussian and English Wiktionary, all CC BY-SA 4.0): suggested by an agent, reviewed by agents acting as
 // native-language teachers, or taken from the group of the word's OpenMoji picture; the owner reviews them later
 // (`humanReviewed`). The files are built by scripts/build-topic-labels.mjs and embedded here.
 //
@@ -241,7 +241,7 @@ func (f *File) TopicsFor(form, reading string) []string {
 }
 
 // TopicsForKey returns the topics of a dictionary entry by its key (zh: the simplified form; ja: `j:<ent_seq>`; ru:
-// `<stressed form>|<part of speech>`): every label row of the key, the word row first, then the sense rows in sense
+// `<stressed form>|<part of speech>`; pt: `<headword>|<part of speech>`, `|<n>` for a numbered homograph): every label row of the key, the word row first, then the sense rows in sense
 // order; each topic once. The course fill rule (#221) reads the labels this way, since it starts from entries, not
 // from a list's forms. Nil when no row matches.
 func (f *File) TopicsForKey(key string) []string {

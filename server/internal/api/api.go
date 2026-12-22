@@ -528,7 +528,7 @@ const (
 	maxSegmentBody    = 256 << 10 // POST /api/segment body bytes
 	maxSegmentRunes   = 5000      // POST /api/segment text code points
 	maxSegmentAtRunes = 64        // GET /api/segment/at text code points (the client sends <= 16)
-	maxLookupRunes    = 64        // GET /api/lookup text code points
+	maxLookupRunes    = 200       // GET /api/lookup text code points (a German word's clause, lookupWindow.ts)
 )
 
 // readBodyErr reads the whole request body, at most limit bytes, and

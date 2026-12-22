@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LOOKUP_WORD, lookupWindow, wordMode, wordSpan } from './lookupWindow';
+import { LOOKUP_CLAUSE, LOOKUP_WORD, lookupWindow, wordMode, wordSpan } from './lookupWindow';
 
 describe('lookupWindow', () => {
 	it('sends the code points from the offset in Chinese and Japanese', () => {
@@ -18,6 +18,26 @@ describe('lookupWindow', () => {
 		expect(lookupWindow('ru', 'её\u0308\u0301', 3, 12)).toEqual({ window: 'её\u0308\u0301', at: 1, base: 0 });
 		expect(lookupWindow('ru', ' \u0301', 1, 12)).toEqual({ window: '\u0301', at: 0, base: 1 });
 		expect(lookupWindow('ru', 'кто-то пришёл', 4, 12)).toEqual({ window: 'кто-то', at: 4, base: 0 });
+	});
+
+	it('sends the clause around the word in a language with separable verbs, when asked', () => {
+		const text = 'Gestern stand er um sieben auf, dann ging er.';
+		expect(lookupWindow('de', text, 9, 12, true)).toEqual({
+			window: 'Gestern stand er um sieben auf',
+			at: 9,
+			base: 0
+		});
+		expect(lookupWindow('de', text, 37, 12, true)).toEqual({ window: ' dann ging er', at: 6, base: 31 });
+		// Without asking, and in a language without separable verbs, the word alone.
+		expect(lookupWindow('de', text, 9, 12)).toEqual({ window: 'stand', at: 1, base: 8 });
+		expect(lookupWindow('pt', 'Ele levanta-se cedo, sempre.', 5, 12, true)).toEqual({
+			window: 'levanta-se',
+			at: 1,
+			base: 4
+		});
+		// A clause longer than LOOKUP_CLAUSE sends the word alone.
+		const long = 'Er ' + 'sehr '.repeat(LOOKUP_CLAUSE / 5) + 'auf';
+		expect(lookupWindow('de', long, 0, 12, true)).toEqual({ window: 'Er', at: 0, base: 0 });
 	});
 
 	it('keeps the window rule off letters: digits and Han in a German text', () => {

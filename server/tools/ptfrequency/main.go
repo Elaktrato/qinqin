@@ -23,6 +23,9 @@
 //     #741);
 //   - an entry that is a form of another word (vamos, pais, velha, é: formentries.go, #743) takes no count of its
 //     own: the form counts for that word (ir, pai, velho, ser);
+//   - a form written without the accents of a more frequent listed form counts for that form's word when its own
+//     words have, from their other forms, under a twentieth of its count as evidence (historia, numero for
+//     história, número, not historiar, numerar: unaccented.go, #812);
 //   - the words and listed forms of stoplist.tsv (a stoplisted name's lower-case form too: jack for Jack) (names, subtitle junk,
 //     vulgar words; REVIEW.md) take no count, and so do the Brazilian-only
 //     words of brazilian.tsv that pt-words does not mark as Brazilian.

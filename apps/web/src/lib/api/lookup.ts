@@ -25,7 +25,7 @@ export async function lookupAt(
 	kinds?: string[],
 	signal?: AbortSignal
 ): Promise<LookupResult[]> {
-	const sent = lookupWindow(lang, text, offset, LOOKUP_WINDOW);
+	const sent = lookupWindow(lang, text, offset, LOOKUP_WINDOW, true);
 	if (sent === null) return [];
 	const query = new URLSearchParams({ lang, text: sent.window, offset: String(sent.at) });
 	for (const kind of kinds ?? []) query.append('kind', kind);

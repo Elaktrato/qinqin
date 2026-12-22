@@ -56,9 +56,23 @@ const OthersBlockRank = 5000
 // whose lemma counts leave out every form that is another word's form
 // without its marks (historia is história written without its accent, not a
 // form of historiar to count). A pack whose counts include them would rank
-// historiar among frequent words and fail historia for história. None yet:
-// pt-frequency (P5a, #777) adds its id once it counts so.
-var OthersFrequencyPacks = map[string]bool{}
+// historiar among frequent words and fail historia for história.
+// pt-frequency counts so since #812.
+var OthersFrequencyPacks = map[string]bool{"pt-frequency": true}
+
+// OthersReviewed is the teachers' verdict on the blocking pairs ranked 2,000
+// to 8,000 (#812, lemmaforms.Reviewed), by primary subtag: where a pair of
+// the answer, the form and its lemma has one, it stands over OthersBlockRank
+// (true blocks, false lets the form be a slip of the answer's marks).
+var OthersReviewed = mustReviewed()
+
+func mustReviewed() map[string]map[lemmaforms.ReviewedPair]bool {
+	r, err := lemmaforms.Reviewed()
+	if err != nil {
+		panic(err) // the embedded list is checked by lemmaforms' tests
+	}
+	return r
+}
 
 // lemmaFormOthersBody is the answer of GET /api/lemma-forms/others.
 type lemmaFormOthersBody struct {
@@ -77,7 +91,8 @@ type lemmaFormOthersBody struct {
 // leem), and a form of another word when that word is among the
 // OthersBlockRank most frequent of a frequency pack in OthersFrequencyPacks
 // (pratica of praticar for prática; not numero of the rare numerar for
-// número) — as {"others": [form, ...], "known": bool}, each once, in the
+// número), or, for a ranked word, as the teachers' verdict on the pair says
+// (OthersReviewed, #812) — as {"others": [form, ...], "known": bool}, each once, in the
 // index's order; known says whether q itself is a form of the index. Empty
 // for a language whose profile does not fold diacritics or without a form
 // index. lang and q are required (400), q at most 64 code points (413).
@@ -115,6 +130,7 @@ func (s *dictAPI) handleLemmaFormOthers(w http.ResponseWriter, r *http.Request) 
 		writeInternal(w, r, err)
 		return
 	}
+	reviewed := OthersReviewed[lang.ProfileOf(language).Code]
 	for _, f := range forms {
 		// Another form of q's own word, not a spelling of the same form (lêem and leem, both ler's present 3rd
 		// person plural: the older spelling of the same form; teacher review).
@@ -124,7 +140,11 @@ func (s *dictAPI) handleLemmaFormOthers(w http.ResponseWriter, r *http.Request) 
 			})
 		})
 		rank, ranked := ranks[f.Lemma]
-		if (ownWord || ranked && rank <= OthersBlockRank) && !slices.Contains(out.Others, f.Form) {
+		block := ranked && rank <= OthersBlockRank
+		if verdict, ok := reviewed[lemmaforms.ReviewedPair{Answer: key, Form: f.Form, Lemma: f.Lemma}]; ok && ranked {
+			block = verdict
+		}
+		if (ownWord || block) && !slices.Contains(out.Others, f.Form) {
 			out.Others = append(out.Others, f.Form)
 		}
 	}
