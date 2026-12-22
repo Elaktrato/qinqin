@@ -9,6 +9,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/lang"
 )
 
 // Limits of a checked story.
@@ -82,21 +83,24 @@ func Paragraphs(in []string) []string {
 // when the text contains it (case ignored), or when the model named it as
 // used with a form that the text contains (an inflected verb). A form only
 // counts for a word the request gave (formCounts), so a form the model made
-// up from other words is not enough.
-func Uses(words []string, text string, used []ai.StoryUse) (in, out []string) {
+// up from other words is not enough. Text, words and forms are compared as
+// the language folds them (lang.FoldPlain: in Russian without stress marks
+// and with ё as е, #728).
+func Uses(language string, words []string, text string, used []ai.StoryUse) (in, out []string) {
+	fold := func(s string) string { return lang.FoldPlain(language, strings.ToLower(s)) }
 	form := map[string][]string{}
 	for _, u := range used {
-		w, f := line(u.Word), line(u.Form)
+		w, f := fold(line(u.Word)), fold(line(u.Form))
 		if formCounts(w, f) {
 			form[wordKey(w)] = append(form[wordKey(w)], f)
 		}
 	}
 	// Case is ignored: a word may open a sentence.
-	lower := strings.ToLower(text)
+	lower := fold(text)
 	for _, w := range words {
-		ok := strings.Contains(lower, strings.ToLower(w))
-		for _, f := range form[wordKey(w)] {
-			ok = ok || strings.Contains(lower, strings.ToLower(f))
+		ok := strings.Contains(lower, fold(w))
+		for _, f := range form[wordKey(fold(w))] {
+			ok = ok || strings.Contains(lower, f)
 		}
 		if ok {
 			in = append(in, w)
@@ -107,19 +111,27 @@ func Uses(words []string, text string, used []ai.StoryUse) (in, out []string) {
 	return in, out
 }
 
-// Clean checks the reply against the words asked for. It reports false for
-// a reply without paragraphs or one that uses fewer than half of the words.
-func Clean(words []string, rep ai.StoryReply) (Story, bool) {
-	paras := Paragraphs(rep.Paragraphs)
+// Clean checks the reply against the words asked for, in the story's
+// language. It reports false for a reply without paragraphs or one that uses
+// fewer than half of the words. A language that writes its reading in the word
+// (Russian) loses the model's stress marks in the paragraphs and the title:
+// the Reader draws stress from the dictionaries (#728).
+func Clean(language string, words []string, rep ai.StoryReply) (Story, bool) {
+	plain := func(s string) string { return lang.WithoutWrittenReading(language, s) }
+	written := make([]string, len(rep.Paragraphs))
+	for i, p := range rep.Paragraphs {
+		written[i] = plain(p)
+	}
+	paras := Paragraphs(written)
 	if len(paras) == 0 {
 		return Story{}, false
 	}
 	text := strings.Join(paras, "\n")
-	in, out := Uses(words, text, rep.Used)
+	in, out := Uses(language, words, text, rep.Used)
 	if 2*len(in) < len(words) {
 		return Story{}, false
 	}
-	title := capRunes(line(rep.Title), MaxTitleRunes)
+	title := capRunes(line(plain(rep.Title)), MaxTitleRunes)
 	if title == "" {
 		title = capRunes(paras[0], fallbackTitleRunes)
 	}

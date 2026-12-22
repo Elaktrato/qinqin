@@ -103,6 +103,17 @@ func StripStress(s string) string {
 	return norm.NFC.String(b.String())
 }
 
+// WithoutWrittenReading is text an AI wrote in language without the reading
+// the language writes in the word (Russian stress marks, #728): the marks the
+// app shows come from the dictionaries and the form index (R7), never from a
+// model. Any other language is unchanged.
+func WithoutWrittenReading(language, s string) string {
+	if !ProfileOf(language).StressReading() {
+		return s
+	}
+	return StripStress(s)
+}
+
 // FoldStressYo is what Russian search and typed answers compare: the stress
 // marks stripped and ё written е (Ё as Е). Case is unchanged.
 func FoldStressYo(s string) string {

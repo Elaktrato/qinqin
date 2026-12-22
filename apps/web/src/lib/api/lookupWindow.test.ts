@@ -11,6 +11,13 @@ describe('lookupWindow', () => {
 		expect(lookupWindow('de', 'Die Hundehütte, bitte.', 9, 12)).toEqual({ window: 'Hundehütte', at: 5, base: 4 });
 		expect(lookupWindow('de', 'eine E-Mail-Adresse', 7, 12)).toEqual({ window: 'E-Mail-Adresse', at: 2, base: 5 });
 		expect(lookupWindow('ru', 'мой дом', 5, 12)).toEqual({ window: 'дом', at: 1, base: 4 });
+		// Russian (#728): a stress mark is part of the word, and an offset at it is its vowel's; a hyphenated word is one.
+		expect(lookupWindow('ru', 'Я читаю кни\u0301гу.', 9, 12)).toEqual({ window: 'кни\u0301гу', at: 1, base: 8 });
+		expect(lookupWindow('ru', 'Я читаю кни\u0301гу.', 11, 12)).toEqual({ window: 'кни\u0301гу', at: 2, base: 8 });
+		// Two marks on one letter (е + diaeresis + acute, decomposed): the second is the letter's too.
+		expect(lookupWindow('ru', 'её\u0308\u0301', 3, 12)).toEqual({ window: 'её\u0308\u0301', at: 1, base: 0 });
+		expect(lookupWindow('ru', ' \u0301', 1, 12)).toEqual({ window: '\u0301', at: 0, base: 1 });
+		expect(lookupWindow('ru', 'кто-то пришёл', 4, 12)).toEqual({ window: 'кто-то', at: 4, base: 0 });
 	});
 
 	it('keeps the window rule off letters: digits and Han in a German text', () => {
