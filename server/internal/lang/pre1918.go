@@ -91,6 +91,48 @@ func russianModernSpellings(s string) []string {
 	return out
 }
 
+// PreReformSearchSpellings returns, in a language whose profile folds
+// pre1918 (Russian), the spellings of today a search query printed before
+// the 1918 reform may stand for: those russianModernSpellings gives the query
+// without stress marks and in lower case (Хлѣбъ is хлеб), then each with its
+// other written spellings (WrittenSpellings: capitalised, е and ё as each
+// other). Never the query itself, at most maxSpellings; none in another
+// language. Some are not words, so search tries them only when no tier
+// before found one (lexicon.Store.Search; the device's copy is
+// apps/web/src/lib/languages/pre1918.ts).
+func PreReformSearchSpellings(language, query string) []string {
+	if !ProfileOf(language).Folds(FoldPre1918) || query == "" {
+		return nil
+	}
+	plain := StripStress(query)
+	var bases []string
+	for _, s := range []string{plain, strings.ToLower(plain)} {
+		for _, c := range russianModernSpellings(s) {
+			if !slices.Contains(bases, c) {
+				bases = append(bases, c)
+			}
+		}
+	}
+	out := []string{}
+	add := func(c string) {
+		if c != query && !slices.Contains(out, c) && len(out) < maxSpellings {
+			out = append(out, c)
+		}
+	}
+	for _, c := range bases {
+		add(c)
+	}
+	for _, c := range bases {
+		for _, w := range WrittenSpellings(language, c) {
+			add(w)
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
+}
+
 // PreReformLetters reports whether s, in a language whose profile folds
 // pre1918 (Russian), has a letter only a spelling from before the 1918 reform
 // writes (modernLetters changes it: Россія, Петръ), so it is no name of

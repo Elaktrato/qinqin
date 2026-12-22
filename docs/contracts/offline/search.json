@@ -1,5 +1,5 @@
 {
- "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: languages/stress.json). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first ([entryId, source, mark] for a gloss hit found only by rude meanings, ranked after the other gloss hits: senses/README.md, #789); offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress marks and each е also as ё and ё as е) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Portuguese (#735, languages/diacritics.json): after the spellings, the forms whose key (lower case without accents, tilde or cedilla: lang.FormFold) is the query's, and with the prefixes the forms whose key the query's begins; then, only when no tier so far found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: acção finds ação, pacto never pato). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
+ "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: languages/stress.json). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first ([entryId, source, mark] for a gloss hit found only by rude meanings, ranked after the other gloss hits: senses/README.md, #789); offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress marks and each е also as ё and ё as е) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Portuguese (#735, languages/diacritics.json): after the spellings, the forms whose key (lower case without accents, tilde or cedilla: lang.FormFold) is the query's, and with the prefixes the forms whose key the query's begins; then, only when no tier so far found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: acção finds ação, pacto never pato). Russian: then, only when no tier so far found a word, the forms written as a spelling of today of the query as one printed before the 1918 reform (preReform: lang.PreReformSearchSpellings, the query without stress marks and in lower case through the Reader's lang.OlderSpellings, then each with its written spellings: хлѣбъ finds хлеб). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
  "cases": [
   {
    "name": "zh: an exact written form",
@@ -1012,6 +1012,111 @@
    ]
   },
   {
+   "name": "ru: a word printed before 1918 finds today's spelling",
+   "lang": "ru",
+   "query": "хлѣбъ",
+   "expect": [
+    [
+     86,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: an older word capitalised",
+   "lang": "ru",
+   "query": "Хлѣбъ",
+   "expect": [
+    [
+     86,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: an older word with a stress mark",
+   "lang": "ru",
+   "query": "хлѣ́бъ",
+   "expect": [
+    [
+     86,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: і for и",
+   "lang": "ru",
+   "query": "міръ",
+   "expect": [
+    [
+     87,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: an older ending",
+   "lang": "ru",
+   "query": "новаго",
+   "expect": [
+    [
+     88,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: зс is сс",
+   "lang": "ru",
+   "query": "разсказъ",
+   "expect": [
+    [
+     89,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: без before a voiceless consonant",
+   "lang": "ru",
+   "query": "безполезный",
+   "expect": [
+    [
+     90,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: онѣ is они",
+   "lang": "ru",
+   "query": "онѣ",
+   "expect": [
+    [
+     91,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: today's spelling as typed comes first",
+   "lang": "ru",
+   "query": "хлеб",
+   "expect": [
+    [
+     86,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: an older spelling of no word finds nothing",
+   "lang": "ru",
+   "query": "домъ",
+   "expect": []
+  },
+  {
    "name": "pt: an exact written form",
    "lang": "pt",
    "query": "café",
@@ -1534,6 +1639,24 @@
     "[\"e\",85,\"word\",0,false,{},[[\"деньги\",[],0]],[]]",
     "[\"s\",85,0,[],[],[\"money\"],[],\"\"]"
    ]
+  },
+  {
+   "id": 7,
+   "language": "ru",
+   "lines": [
+    "[\"e\",86,\"word\",0,false,{},[[\"хлеб\",[],0]],[]]",
+    "[\"s\",86,0,[],[],[\"bread\"],[],\"\"]",
+    "[\"e\",87,\"word\",0,false,{},[[\"мир\",[],0]],[]]",
+    "[\"s\",87,0,[],[],[\"world; peace\"],[],\"\"]",
+    "[\"e\",88,\"word\",0,false,{},[[\"нового\",[],0]],[]]",
+    "[\"s\",88,0,[],[],[\"new (genitive)\"],[],\"\"]",
+    "[\"e\",89,\"word\",0,false,{},[[\"рассказ\",[],0]],[]]",
+    "[\"s\",89,0,[],[],[\"story\"],[],\"\"]",
+    "[\"e\",90,\"word\",0,false,{},[[\"бесполезный\",[],0]],[]]",
+    "[\"s\",90,0,[],[],[\"useless\"],[],\"\"]",
+    "[\"e\",91,\"word\",0,false,{},[[\"они\",[],0]],[]]",
+    "[\"s\",91,0,[],[],[\"they\"],[],\"\"]"
+   ]
   }
  ],
  "plain": [
@@ -1891,6 +2014,410 @@
    "lang": "pt",
    "plain": "pôr",
    "query": "pôr"
+  }
+ ],
+ "preReform": [
+  {
+   "lang": "ru",
+   "query": "хлѣбъ",
+   "spellings": [
+    "хлеб",
+    "Хлеб",
+    "хлёб",
+    "Хлёб"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "Хлѣбъ",
+   "spellings": [
+    "Хлеб",
+    "хлеб",
+    "Хлёб",
+    "хлёб"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "ХЛѢБЪ",
+   "spellings": [
+    "ХЛЕБ",
+    "хлеб",
+    "Хлеб",
+    "ХЛЁБ",
+    "хлёб",
+    "Хлёб"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "хлѣ́бъ",
+   "spellings": [
+    "хлеб",
+    "Хлеб",
+    "хлёб",
+    "Хлёб"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "Россія",
+   "spellings": [
+    "Россия",
+    "Россие",
+    "россия",
+    "россие",
+    "Россиё",
+    "россиё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "Россiя",
+   "spellings": [
+    "Россия",
+    "Россие",
+    "россия",
+    "россие",
+    "Россиё",
+    "россиё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "міръ",
+   "spellings": [
+    "мир",
+    "Мир"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "каѳедра",
+   "spellings": [
+    "кафедра",
+    "Кафедра",
+    "кафёдра",
+    "Кафёдра"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "Ѳедоръ",
+   "spellings": [
+    "Федор",
+    "федор",
+    "Фёдор",
+    "фёдор"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "мѵро",
+   "spellings": [
+    "миро",
+    "Миро"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "новаго",
+   "spellings": [
+    "нового",
+    "новего",
+    "Нового",
+    "Новего",
+    "новёго",
+    "Новёго"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "Новаго",
+   "spellings": [
+    "нового",
+    "новего",
+    "Нового",
+    "Новего",
+    "новёго",
+    "Новёго"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "синяго",
+   "spellings": [
+    "синего",
+    "Синего",
+    "синёго",
+    "Синёго"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "новыя",
+   "spellings": [
+    "новые",
+    "Новые",
+    "новыё",
+    "Новыё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "синія",
+   "spellings": [
+    "синия",
+    "синие",
+    "Синия",
+    "Синие",
+    "синиё",
+    "Синиё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "здания",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "query": "возка",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "query": "разсказаннаго",
+   "spellings": [
+    "разсказанного",
+    "разсказаннего",
+    "рассказаннаго",
+    "рассказанного",
+    "рассказаннего",
+    "Разсказанного",
+    "Разсказаннего",
+    "разсказаннёго",
+    "Разсказаннёго",
+    "Рассказаннаго",
+    "Рассказанного",
+    "Рассказаннего",
+    "рассказаннёго",
+    "Рассказаннёго"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "iюня",
+   "spellings": [
+    "июня",
+    "Июня"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "какъ-то",
+   "spellings": [
+    "как-то",
+    "Как-то"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "какъ‑то",
+   "spellings": [
+    "как‑то",
+    "Как‑то"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "онѣ",
+   "spellings": [
+    "они",
+    "оне",
+    "Они",
+    "Оне",
+    "онё",
+    "Онё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "ОНѢ",
+   "spellings": [
+    "ОНИ",
+    "ОНЕ",
+    "они",
+    "оне",
+    "Они",
+    "Оне",
+    "ОНЁ",
+    "онё",
+    "Онё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "Ея",
+   "spellings": [
+    "Её",
+    "её",
+    "Ее",
+    "Ёё",
+    "Ёе",
+    "ее",
+    "ёё",
+    "ёе"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "обезпеченіе",
+   "spellings": [
+    "обезпечение",
+    "обеспечение",
+    "Обезпечение",
+    "обезпечениё",
+    "обезпечёние",
+    "обезпечёниё",
+    "обезпёчение",
+    "обезпёчениё",
+    "обезпёчёние",
+    "обезпёчёниё",
+    "обёзпечение",
+    "обёзпечениё",
+    "обёзпечёние",
+    "обёзпечёниё",
+    "обёзпёчение",
+    "обёзпёчениё",
+    "обёзпёчёние",
+    "обёзпёчёниё",
+    "Обезпечениё",
+    "Обезпечёние",
+    "Обезпечёниё",
+    "Обезпёчение",
+    "Обезпёчениё",
+    "Обезпёчёние",
+    "Обезпёчёниё",
+    "Обёзпечение",
+    "Обёзпечениё",
+    "Обёзпечёние",
+    "Обёзпечёниё",
+    "Обёзпёчение",
+    "Обёзпёчениё",
+    "Обёзпёчёние"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "небезпокойный",
+   "spellings": [
+    "небеспокойный",
+    "Небеспокойный",
+    "небёспокойный",
+    "нёбеспокойный",
+    "нёбёспокойный",
+    "Небёспокойный",
+    "Нёбеспокойный",
+    "Нёбёспокойный"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "черезчуръ",
+   "spellings": [
+    "черезчур",
+    "чересчур",
+    "Черезчур",
+    "черёзчур",
+    "чёрезчур",
+    "чёрёзчур",
+    "Черёзчур",
+    "Чёрезчур",
+    "Чёрёзчур",
+    "Чересчур",
+    "черёсчур",
+    "чёресчур",
+    "чёрёсчур",
+    "Черёсчур",
+    "Чёресчур",
+    "Чёрёсчур"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "безопасный",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "query": "саго",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "query": "Живаго",
+   "spellings": [
+    "живого",
+    "живего",
+    "Живого",
+    "Живего",
+    "живёго",
+    "Живёго"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "Київ",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "query": "дом",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "query": "хлеб",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "query": "съ",
+   "spellings": [
+    "с",
+    "С"
+   ]
+  },
+  {
+   "lang": "ru",
+   "query": "ъ",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "query": "Thomas",
+   "spellings": []
+  },
+  {
+   "lang": "ru",
+   "query": "",
+   "spellings": []
+  },
+  {
+   "lang": "pt",
+   "query": "pharmacia",
+   "spellings": []
+  },
+  {
+   "lang": "pt",
+   "query": "хлѣбъ",
+   "spellings": []
+  },
+  {
+   "lang": "de",
+   "query": "хлѣбъ",
+   "spellings": []
   }
  ],
  "rule": "offline/search",

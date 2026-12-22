@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Russian search reads the spelling from before 1918 (contract 259)
+
+- **`GET /api/search` in Russian** (`offline/search.json`, new member `preReform`): when no tier before it found a
+  word, a last written tier finds the forms written as a spelling of today of the query read as one printed before
+  the 1918 reform (`lang.PreReformSearchSpellings`: `хлѣбъ` finds хлеб, `разсказъ` рассказ, `онѣ` они), before the
+  reading and gloss tiers. The answer's shape is unchanged; a device search ports the tier (`offline/pre1918.ts`).
 ## European Portuguese course (contract 258)
 
 - **A bundled `pt-course`** (#749): the course list (`GET /api/courses`) can now hold a Portuguese course, with a start

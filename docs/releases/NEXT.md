@@ -247,7 +247,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   feature of a Portuguese workspace is asked for European Portuguese.
 - **Older Russian books in the Reader.** A word printed in the spelling from before 1918 (ѣ, і, ѳ, ѵ, a final ъ,
   endings such as -аго and -ыя), as in most of Project Gutenberg's Russian books, is looked up and counted as today's
-  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way.
+  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way, and
+  dictionary search finds today's word when the old spelling finds nothing (`хлѣбъ` finds хлеб), on the device too.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
