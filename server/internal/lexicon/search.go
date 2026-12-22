@@ -74,8 +74,20 @@ const rankOrder = ` ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id`
 // tier, with Source naming that match. The query text normalizes through
 // the language pack's SearchPlain, so zh matches toneless pinyin and ja
 // accepts romaji or kana; the bopomofo tier matches the lowercased query
-// as typed, since bopomofo plain forms are the reading itself.
+// as typed, since bopomofo plain forms are the reading itself. In a
+// language with a live form index, a query written as an entry that only
+// points at another word (VariantOnly) and as an inflected form of a word
+// finds that word first (lemmasFirst, #835).
 func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
+	hits, err := s.search(ctx, q)
+	if err != nil || len(hits) == 0 {
+		return hits, err
+	}
+	return s.lemmasFirst(ctx, q, hits)
+}
+
+// search is Search without lemmasFirst.
+func (s Store) search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 	text := strings.TrimSpace(q.Text)
 	q.Lang = strings.ToLower(q.Lang)
 	if q.Lang == "" {
