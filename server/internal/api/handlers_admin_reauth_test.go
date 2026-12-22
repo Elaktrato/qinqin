@@ -176,6 +176,9 @@ func adminReauthRoutes() []adminReauthRoute {
 			}
 			return "DELETE", "/api/admin/languages/" + code, map[string]any{}
 		}},
+		{"remove a language's packs", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			return "DELETE", "/api/admin/language-packs/ja", map[string]any{}
+		}},
 		{"prune the safety backups", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
 			return "POST", "/api/admin/storage/backups/prune", map[string]any{}
 		}},

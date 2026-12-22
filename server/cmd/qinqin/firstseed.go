@@ -32,6 +32,10 @@ type firstSeeder struct {
 	mu     sync.Mutex
 	loaded bool
 	offer  api.SeedOffer // the languages of the roots' packs; they do not change while serving
+	// The roots' packs and the languages offered, read once for Server
+	// admin → Packs → Languages (languagepacks.go).
+	bundled []bundledPack
+	offered map[string]bool
 }
 
 // languages reads what the bundled packs offer, once it succeeds (a failed

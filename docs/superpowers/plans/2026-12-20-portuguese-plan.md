@@ -775,7 +775,7 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 
 ### P9 builder rulings (2026-12-22, #746)
 
-- **P9.1 Three drills by the profile: `genders`, `plurals`, `verb-forms`** (`grammarDrills` of `pt`; contract 254).
+- **P9.1 Three drills by the profile: `genders`, `plurals`, `verb-forms`** (`grammarDrills` of `pt`; contract 255).
   `genders` is Russian's drill asked by the article: two buttons, o and a, from `grammarData/pt.json`, the noun shown
   with its article after the answer. `plurals` item: the entry id; `verb-forms` item: `<entryId>:<tense>:<person>`.
   Reason: R9.1's rule, one id per skill and a profile member instead of a language check.
