@@ -6,9 +6,9 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs';
 
 import { instantOf, isValidReview, sortedReviews } from './reviewOrder';
+import { soonerSchedule } from './sooner';
 import { weightsKey } from './fsrsParams';
 import { feedInstants, type StudyClock } from './studyClock';
-import { soonerSchedule } from './sooner';
 import type { ReviewEvent, ReviewGrade, StudyCard } from './types';
 
 /** The derived schedule of one card. `due` is an RFC 3339 instant. */

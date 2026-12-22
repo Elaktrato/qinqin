@@ -7,7 +7,7 @@
 	// API: <AdminHome />
 	import { getDashboard, type DashboardAnswer } from '#lib/api/dashboard.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatNumber, formatBytes } from '#lib/i18n/format.ts';
+	import { formatBytes, formatNumber } from '#lib/i18n/format.ts';
 	import { Button, IconTile, PageHead, SectionHeading, Stat, resource } from '#lib/ui/index.ts';
 	import { adminSectionHref, adminTiles, type AdminTotals } from './sections';
 
