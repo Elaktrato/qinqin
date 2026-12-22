@@ -168,7 +168,10 @@ Every annotation is `{id, quote, prefix, suffix, correction, explanation, catego
 `prefix` and `suffix` are computed by the server from the entry text, never taken
 from the model. `quote` and `correction` are the learner's language; `explanation`
 is the explanation language; `category` is free text cut to 40 code points (the
-schema asks for `grammar`, `word choice`, `spelling`, `style`, `other`).
+schema asks for `grammar`, `word choice`, `spelling`, `style`, `other`). In a language whose reading is
+written in the word (Russian) the server drops the model's stress marks from a
+correction (a correction that only adds them is `noChange`): the client draws
+stress from the dictionaries (#728).
 
 `kind` is the closed set **`mistake` | `suggestion`**:
 

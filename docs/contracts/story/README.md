@@ -58,5 +58,10 @@ checks refuse is 422 `bad_reply`, and nothing is stored.
   at least two characters and starts with the word's stem: its first half, at least one character and at most all
   but the last (食べた for 食べる, 行った for 行く, comió for comer; never 学生 for 学校 or 食事 for 食べる). A story that uses fewer than half of the words
   is a bad reply.
+- Russian (a language whose reading is written in the word, #728): the model's stress marks are dropped from the
+  paragraphs and the title before every other check, so the Reader draws stress from the dictionaries as in any
+  Russian text (the words sent keep their stressed reading in parentheses: it tells the model which homograph is
+  meant). Uses compares text, words and forms as the language folds them (`lang.FoldPlain`: no stress marks, ё as е);
+  the case's optional `language` says which.
 - Ruling: the model's own list counts only with a form that is in the story — a model may claim a word it did not
   use — cost: an inflected form starting differently (an irregular verb in some languages) counts as missed.

@@ -39,7 +39,7 @@ func TestUsesReadsTheTextAndCheckedForms(t *testing.T) {
 		{Word: "鳥", Form: "学校"},       // a word not asked for: ignored
 		{Word: "猫", Form: "not here"}, // in the text anyway
 	}
-	in, out := Uses(words, text, used)
+	in, out := Uses("", words, text, used)
 	if strings.Join(in, ",") != "食べる,学校,Casa,猫" || strings.Join(out, ",") != "犬" {
 		t.Fatalf("in %q, out %q", in, out)
 	}
@@ -48,20 +48,20 @@ func TestUsesReadsTheTextAndCheckedForms(t *testing.T) {
 func TestCleanNeedsParagraphsAndHalfTheWords(t *testing.T) {
 	words := []string{"学校", "认识", "朋友", "老师"}
 	rep := ai.StoryReply{Title: " 学校\n的一天 ", TitleTranslation: "A day", Paragraphs: []string{"今天我去学校。", "我认识了朋友。"}}
-	s, ok := Clean(words, rep)
+	s, ok := Clean("", words, rep)
 	if !ok || s.Title != "学校 的一天" || len(s.Used) != 3 || strings.Join(s.Missed, ",") != "老师" {
 		t.Fatalf("story = %+v, %v", s, ok)
 	}
 	rep.Paragraphs = []string{"今天我去学校。"}
-	if _, ok := Clean(words, rep); ok {
+	if _, ok := Clean("", words, rep); ok {
 		t.Error("a story with one word of four passed")
 	}
 	rep.Paragraphs = []string{" ", ""}
-	if _, ok := Clean(words, rep); ok {
+	if _, ok := Clean("", words, rep); ok {
 		t.Error("a story without paragraphs passed")
 	}
 	rep = ai.StoryReply{Paragraphs: []string{strings.Repeat("学校认识", 10)}}
-	s, ok = Clean(words[:2], rep)
+	s, ok = Clean("", words[:2], rep)
 	if !ok || s.Title != strings.Repeat("学校认识", 5) {
 		t.Errorf("fallback title = %q, %v", s.Title, ok)
 	}

@@ -29,7 +29,9 @@ func ResolveAnnotations(text, lang string, raw []ai.RawAnnotation) ([]Annotation
 	var spans []span
 	for _, r := range raw {
 		quote := strings.TrimSpace(r.Quote)
-		corr := strings.TrimSpace(r.Correction)
+		// A model's stress marks are never kept (Russian, #728): the app draws stress from its dictionaries, so a
+		// correction that only adds them changes nothing.
+		corr := strings.TrimSpace(langpkg.WithoutWrittenReading(lang, r.Correction))
 		switch {
 		case quote == "":
 			drop.Empty++

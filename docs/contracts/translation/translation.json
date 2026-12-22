@@ -182,6 +182,20 @@
    ]
   },
   {
+   "why": "Russian: the model's stress marks are dropped (the app draws stress from its dictionaries, #728), English dropped, ё kept",
+   "language": "ru",
+   "raw": [
+    "Я чита́ю кни́гу.",
+    "Я читаю книгу.",
+    "I read a book.",
+    "Я прочёл её."
+   ],
+   "expect": [
+    "Я читаю книгу.",
+    "Я прочёл её."
+   ]
+  },
+  {
    "why": "none left (the server answers bad_reply)",
    "language": "zh",
    "raw": [
