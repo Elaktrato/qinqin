@@ -44,7 +44,7 @@
     {"written":"contato","key":"contato|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"contacto","variety":"BR"}},
     {"written":"contacto","key":"contacto|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[kõˈtak.tu]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"contactos\"]}"}},
     {"written":"bebê","key":"bebê|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"bebé","variety":"BR"}},
-    {"written":"bebé","key":"bebé|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[bɛˈβɛ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"common\",\"plural\":[\"bebés\"]}"}},
+    {"written":"bebé","key":"bebé|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[bɛˈβɛ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"bebés\"]}"}},
     {"written":"ótimo","key":"ótimo|adjective","kind":"word","pos":["adjective"],"readings":[{"type":"ipa","value":"[ˈɔ.ti.mu]"}],"attrs":{"grammar":"{\"pos\":\"adjective\",\"plural\":[\"ótimos\"],\"feminine\":[\"ótima\"],\"femininePlural\":[\"ótimas\"]}"}},
     {"written":"óptimo","key":"óptimo|adjective","kind":"word","pos":["adjective"],"attrs":{"grammar":"{\"pos\":\"adjective\"}","spelling":"ótimo","variety":"pre1990"}},
     {"written":"comboio","key":"comboio|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[kõˈbɔ.ju]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"comboios\"]}"}},

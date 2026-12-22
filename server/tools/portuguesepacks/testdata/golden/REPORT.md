@@ -17,6 +17,7 @@
 - other spellings linked to a headword in the extract: 10; to one it lacks, or European spellings with no Brazilian page (kept as entries): 5
 - obsolete spellings and forms left out as forms of another word (pt-forms links them): 2: araçás|noun, darão|verb
 - variety overrides applied: 19; naming a word not in the extracts: 134 (dezesseis|numeral, dezessete|numeral, dezenove|numeral, quatorze|numeral, úmido|adjective, umidade|noun, contatar|verb, seção|noun, recepção|noun, recepcionista|noun); whose headword is ambiguous (two of its part of speech): 0
+- grammar overrides applied (grammar-overrides.tsv: gender, plural-only): 1
 - sense labels read: de BR 5, de PT 3, de common 25, en BR 16, en PT 18, en common 99
 - German pages: joined to an entry 22 (by IPA among homographs 2, via another spelling to its headword 1), new entries 3, without a meaning 0
 

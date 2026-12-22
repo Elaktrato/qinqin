@@ -104,6 +104,7 @@ type wordStats struct {
 	pointers                                           int      // senses read as a spelling link from their gloss alone
 	variantPages                                       int      // pages of variant forms, read as words of their own
 	overrides, overrideMissing, overrideAmbiguous      int
+	grammarOverrides                                   int // the grammar-overrides.tsv lines that named a word (#748)
 	overrideExamples                                   []string
 	ipa                                                ipaStats
 	senseLabels                                        map[string]int // English and German senses by variety label
@@ -120,6 +121,8 @@ type lexicon struct {
 	// formPages are English Wiktionary's pages of an inflected form (minha: feminine singular of meu; casinha:
 	// diminutive of casa), which make no entry: pt-forms indexes them (#741).
 	formPages []formPage
+	// grammarOverrides are grammar-overrides.tsv's lines (#748), applied when finish writes the grammar.
+	grammarOverrides []grammarOverride
 }
 
 func newLexicon() *lexicon {
@@ -272,12 +275,15 @@ func (lx *lexicon) finish() {
 			if l.fromGerman {
 				// German Wiktionary's own forms table (Singular, Plural) gives the plural.
 				g := nominalGrammar(l.pos, l.entry, l.de, &lx.st.tables)
+				lx.overrideGrammar(l, &g)
 				l.attrs = map[string]string{"grammar": encodeGrammar(g)}
 				lx.st.tables.grammars++
 			}
 			continue
 		}
-		l.attrs = map[string]string{"grammar": encodeGrammar(nominalGrammar(l.pos, l.entry, l.en, &lx.st.tables))}
+		g := nominalGrammar(l.pos, l.entry, l.en, &lx.st.tables)
+		lx.overrideGrammar(l, &g)
+		l.attrs = map[string]string{"grammar": encodeGrammar(g)}
 		lx.st.tables.grammars++
 		switch l.pos {
 		case "verb":
@@ -288,6 +294,16 @@ func (lx *lexicon) finish() {
 			if c := comparison(l.entry.Forms, &lx.st.tables); c != "" {
 				l.attrs["comparison"] = c
 			}
+		}
+	}
+}
+
+// overrideGrammar applies the grammar-overrides.tsv line that names the word, if one does (#748).
+func (lx *lexicon) overrideGrammar(l *lemma, g *grammar) {
+	for _, o := range lx.grammarOverrides {
+		if o.apply(l.word, l.pos, g) {
+			lx.st.grammarOverrides++
+			return
 		}
 	}
 }

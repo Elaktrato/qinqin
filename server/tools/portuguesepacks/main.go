@@ -3,7 +3,7 @@
 //
 //	go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir>
 //	    [--enwikt-url <url>] [--dewikt-url <url>] [--overrides tools/portuguesepacks/variety-overrides.tsv] [--sample 300]
-//	    [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>]
+//	    [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>] [--grammar-overrides <tsv>]
 //
 // build reads kaikki.org's extracts (wiktextract JSONL, plain or .gz) of English Wiktionary's and German Wiktionary's
 // Portuguese entries and writes into <dir>:
@@ -59,7 +59,7 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>]
+  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>] [--grammar-overrides <tsv>]
   go run ./tools/portuguesepacks coverage --packs <dir> [--filled <tsv>] [--top N] [--out <dir>]
   go run ./tools/portuguesepacks clitic-rules [--out <rules.json>]`
 
@@ -102,6 +102,7 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.enENURL, "enwikt-en-url", "https://kaikki.org/dictionary/English/", "where the English entries' extract was downloaded (for ATTRIBUTION.md)")
 	fs.StringVar(&c.fillChecks, "fill-checks", "tools/portuguesepacks/fill-checks.tsv", "the teacher review's check words for the fill (#742)")
 	fs.StringVar(&c.glossOverrides, "gloss-overrides", "tools/portuguesepacks/gloss-overrides.tsv", "the teacher review's register labels and region warnings (#799)")
+	fs.StringVar(&c.grammarOverrides, "grammar-overrides", "tools/portuguesepacks/grammar-overrides.tsv", "the teacher review's genders and plural-only nouns (#748)")
 	fs.IntVar(&c.sample, "sample", 300, "the lines of review-sample.tsv")
 	if err := fs.Parse(rest); err != nil {
 		return err

@@ -1,0 +1,11 @@
+# Genders and plural-only nouns Wiktionary's head leaves unmarked or marks otherwise than Portugal uses them (#748), read
+# by `portuguesepacks build` (--grammar-overrides); the extracts are never edited. One line per word and part of speech
+# (a part of speech the build does not write fails the build): gender m, f or common (- keeps the extract's), number
+# plural-only or singular-only (- keeps the extract's), and the reason. The article a Starter card shows comes from the
+# gender and number ("os óculos", "as calças", "o bebé"), so a line here changes what learners read.
+# Reviewed by agents acting as native European Portuguese teachers (two) and an adjudicator
+# (server/internal/starter/sets/REVIEW.md "Portuguese"), not yet by a person.
+word	pos	gender	number	reason
+óculos	noun	-	plural-only	os óculos: no singular in use; the head reads as masculine singular
+calças	noun	-	plural-only	as calças (trousers): the plural is the garment; calça alone is Brazilian
+bebé	noun	m	-	o bebé in Portugal for a boy or a girl; the head says either gender

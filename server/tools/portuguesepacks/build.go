@@ -20,6 +20,7 @@ type buildConfig struct {
 	// Wiktionary's English entries; each is optional.
 	dewiktDE, enwiktEN, deDEURL, enENURL, fillChecks string
 	glossOverrides                                   string // gloss-overrides.tsv (#799)
+	grammarOverrides                                 string // grammar-overrides.tsv (#748)
 	sample                                           int
 }
 
@@ -47,7 +48,12 @@ func build(c buildConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
+	govr, err := readGrammarOverrides(c.grammarOverrides)
+	if err != nil {
+		return err
+	}
 	lx := newLexicon()
+	lx.grammarOverrides = govr
 	var enSt, deSt readStats
 	enSrc, err := readFile(c.enwikt, lx.addEnglish, &enSt)
 	if err != nil {
@@ -251,6 +257,7 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 	fmt.Fprintf(&b, "- obsolete spellings and forms left out as forms of another word (pt-forms links them): %d: %s\n", len(st.formSpellings), strings.Join(st.formSpellings, ", "))
 	fmt.Fprintf(&b, "- variety overrides applied: %d; naming a word not in the extracts: %d (%s); whose headword is ambiguous (two of its part of speech): %d\n",
 		st.overrides, st.overrideMissing, strings.Join(st.overrideExamples, ", "), st.overrideAmbiguous)
+	fmt.Fprintf(&b, "- grammar overrides applied (grammar-overrides.tsv: gender, plural-only): %d\n", st.grammarOverrides)
 	fmt.Fprintf(&b, "- sense labels read: %s\n", mapLine(st.senseLabels))
 	fmt.Fprintf(&b, "- German pages: joined to an entry %d (by IPA among homographs %d, via another spelling to its headword %d), new entries %d, without a meaning %d\n",
 		st.deMatched, st.deByIPA, st.deRedirected, st.deNew, st.deDropped)
