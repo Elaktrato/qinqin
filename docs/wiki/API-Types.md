@@ -3298,6 +3298,7 @@ interface LanguageInfo {
 ```ts
 interface LanguageJob {
 	language: string;
+	kind: string;
 	done: number;
 	total: number;
 }

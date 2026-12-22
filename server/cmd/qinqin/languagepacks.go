@@ -175,7 +175,7 @@ func (f *firstSeeder) Install(ctx context.Context, language string, meanings []s
 		log.Printf("packs: %-14s %-10s %s", p.pack.ID, p.pack.Type, line)
 		progress(i+1, len(todo))
 	}
-	return len(todo), f.recordChoice(ctx)
+	return len(todo), f.recordChoice(ctx, true)
 }
 
 // Remove uninstalls the installed bundled packs of language alone, in the
@@ -209,14 +209,23 @@ func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(
 		}
 	}
 	log.Printf("packs: removed %d bundled packs of %s", n, language)
-	return n, f.recordChoice(ctx)
+	return n, f.recordChoice(ctx, false)
 }
 
 // recordChoice stores the languages whose bundled packs are installed now as
 // the server's choice (what `qinqin seed` installs without flags): each
-// offered language with a pack of its own installed, and the meaning
-// languages of its installed dictionaries.
-func (f *firstSeeder) recordChoice(ctx context.Context) error {
+// offered language with a pack of its own installed and, since a choice's
+// meaning languages count for all its languages, each meaning language that
+// every chosen language offering it has installed. A stored "every pack"
+// stays while packs are only added.
+func (f *firstSeeder) recordChoice(ctx context.Context, adding bool) error {
+	if adding {
+		if stored, ok, err := packs.StoredSeedChoice(ctx, f.db); err != nil {
+			return err
+		} else if ok && stored.All {
+			return nil
+		}
+	}
 	list, offered, err := f.bundle()
 	if err != nil {
 		return err
@@ -226,20 +235,37 @@ func (f *firstSeeder) recordChoice(ctx context.Context) error {
 		return err
 	}
 	var c seedchoice.Choice
+	// gloss -> language -> whether a pack of it is installed
+	glosses := map[string]map[string]bool{}
 	for _, p := range list {
 		s := p.study()
 		if len(s) != 1 || !offered[s[0]] {
 			continue
 		}
-		if _, ok := installed[p.key()]; !ok {
-			continue
-		}
-		c.Languages = append(c.Languages, s[0])
+		_, in := installed[p.key()]
 		if g := p.gloss(); g != "" {
-			c.Meanings = append(c.Meanings, g)
+			if glosses[g] == nil {
+				glosses[g] = map[string]bool{}
+			}
+			glosses[g][s[0]] = glosses[g][s[0]] || in
+		}
+		if in {
+			c.Languages = append(c.Languages, s[0])
 		}
 	}
 	c = c.Normal()
+	for g, by := range glosses {
+		some, all := false, true
+		for _, l := range c.Languages {
+			if in, offers := by[l]; offers {
+				some = some || in
+				all = all && in
+			}
+		}
+		if some && all {
+			c.Meanings = append(c.Meanings, g)
+		}
+	}
 	sort.Strings(c.Languages)
 	sort.Strings(c.Meanings)
 	return packs.SaveSeedChoice(ctx, f.db, c)

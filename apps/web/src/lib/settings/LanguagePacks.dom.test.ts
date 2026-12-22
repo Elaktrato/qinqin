@@ -57,11 +57,13 @@ describe('LanguagePacks', () => {
 
 	it('installs a language with the meanings switched on and follows the progress', async () => {
 		const reads = [
-			answer([ja, zh], { running: { language: 'ja', done: 1, total: 2 } }),
+			answer([ja, zh], { running: { language: 'ja', kind: 'install', done: 1, total: 2 } }),
 			answer([{ ...ja, meanings: [{ code: 'de', packs: 1, installed: 1, bytes: 1024 }] }, zh])
 		];
 		let first = true;
-		const install = vi.fn(async () => answer([ja, zh], { running: { language: 'ja', done: 0, total: 2 } }));
+		const install = vi.fn(async () =>
+			answer([ja, zh], { running: { language: 'ja', kind: 'install', done: 0, total: 2 } })
+		);
 		const { onchange } = show({
 			get: async () => (first ? ((first = false), answer([ja, zh])) : reads.shift()!),
 			install
@@ -78,7 +80,7 @@ describe('LanguagePacks', () => {
 		show({
 			get: async () =>
 				n++ === 0
-					? answer([ja, zh], { running: { language: 'zh', done: 1, total: 2 } })
+					? answer([ja, zh], { running: { language: 'zh', kind: 'install', done: 1, total: 2 } })
 					: answer([ja, zh], { failed: 'zh' })
 		});
 		expect(await screen.findByText(/Installing Chinese stopped partway/)).toBeTruthy();
@@ -94,6 +96,18 @@ describe('LanguagePacks', () => {
 		await waitFor(() => expect(remove).toHaveBeenCalledWith('ja', { currentPassword: 'own-pw' }));
 		expect(await screen.findByText('Japanese was removed.')).toBeTruthy();
 		expect(onchange).toHaveBeenCalled();
+	});
+
+	it('a removal under way says so and claims no install', async () => {
+		let n = 0;
+		const { onchange } = show({
+			get: async () =>
+				n++ === 0
+					? answer([ja, zh], { running: { language: 'ja', kind: 'remove', done: 0, total: 0 } })
+					: answer([{ ...ja, installed: 0 }, zh])
+		});
+		await waitFor(() => expect(onchange).toHaveBeenCalled());
+		expect(screen.queryByText('Japanese is installed.')).toBeNull();
 	});
 
 	it('shows nothing when the server has no bundled languages', async () => {

@@ -61,8 +61,10 @@ func WithLanguagePacks(l LanguagePacks) Option {
 // languageJob is a running or failed per-language install.
 type languageJob struct {
 	Language string `json:"language"`
-	Done     int    `json:"done"`
-	Total    int    `json:"total"`
+	// Kind is install or remove (a removal shows no progress).
+	Kind  string `json:"kind"`
+	Done  int    `json:"done"`
+	Total int    `json:"total"`
 }
 
 // languagePackRow is one language of GET /api/admin/language-packs: what is
@@ -207,7 +209,7 @@ func (s *adminAPI) handleInstallLanguagePacks(w http.ResponseWriter, r *http.Req
 		writeError(w, http.StatusConflict, "seed_running", "Packs are already being installed.")
 		return
 	}
-	f.job = &languageJob{Language: code}
+	f.job = &languageJob{Language: code, Kind: "install"}
 	f.jobFailed = ""
 	f.mu.Unlock()
 	parent := s.bg
@@ -292,21 +294,26 @@ func (s *adminAPI) handleRemoveLanguagePacks(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	// Held as a job so no install starts meanwhile; a removal shows no progress.
-	f.job = &languageJob{Language: code}
+	f.job = &languageJob{Language: code, Kind: "remove"}
 	f.mu.Unlock()
 	defer func() {
 		f.mu.Lock()
 		f.job = nil
 		f.mu.Unlock()
 	}()
-	s.dictArea.packMu.Lock()
+	// The removal and its audit rows finish even when the client goes away.
+	ctx := context.WithoutCancel(r.Context())
 	var auditErr error
-	_, err = f.languages.Remove(context.WithoutCancel(r.Context()), code, func(typ, packID string) {
-		if aErr := s.auditUninstall(r, u.ID, typ, packID); aErr != nil && auditErr == nil {
-			auditErr = aErr
-		}
-	})
-	s.dictArea.packMu.Unlock()
+	err = func() error {
+		s.dictArea.packMu.Lock()
+		defer s.dictArea.packMu.Unlock()
+		_, err := f.languages.Remove(ctx, code, func(typ, packID string) {
+			if aErr := s.auditUninstall(r.WithContext(ctx), u.ID, typ, packID); aErr != nil && auditErr == nil {
+				auditErr = aErr
+			}
+		})
+		return err
+	}()
 	if err == nil {
 		err = auditErr
 	}

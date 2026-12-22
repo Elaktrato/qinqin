@@ -75,6 +75,7 @@
 	"packs.languages.remove": "Remove",
 	"packs.languages.removeNamed": "Remove {language}",
 	"packs.languages.removedNotice": "{language} was removed.",
+	"packs.languages.removing": "Removing {language}…",
 	"packs.languages.startFailed": "Installing did not start. Try again.",
 	"packs.languages.title": "Languages on this server",
 	"packs.languages.usage": "{workspaces} · {cards}",

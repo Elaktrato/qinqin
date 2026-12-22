@@ -75,6 +75,7 @@
 	"packs.languages.remove": "削除",
 	"packs.languages.removeNamed": "{language}を削除",
 	"packs.languages.removedNotice": "{language}を削除しました。",
+	"packs.languages.removing": "{language}を削除中…",
 	"packs.languages.startFailed": "インストールを開始できませんでした。もう一度お試しください。",
 	"packs.languages.title": "このサーバーの言語",
 	"packs.languages.usage": "{workspaces} · {cards}",

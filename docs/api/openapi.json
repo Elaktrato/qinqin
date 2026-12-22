@@ -7895,6 +7895,9 @@
 					"language": {
 						"type": "string"
 					},
+					"kind": {
+						"type": "string"
+					},
 					"done": {
 						"type": "number"
 					},
@@ -7904,6 +7907,7 @@
 				},
 				"required": [
 					"language",
+					"kind",
 					"done",
 					"total"
 				],

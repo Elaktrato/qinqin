@@ -4349,6 +4349,7 @@ export interface LanguageInfo {
 
 export interface LanguageJob {
 	language: string;
+	kind: string;
 	done: number;
 	total: number;
 }

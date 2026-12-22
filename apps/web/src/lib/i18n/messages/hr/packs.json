@@ -75,6 +75,7 @@
 	"packs.languages.remove": "Ukloni",
 	"packs.languages.removeNamed": "Ukloni jezik {language}",
 	"packs.languages.removedNotice": "Jezik {language} je uklonjen.",
+	"packs.languages.removing": "Uklanja se jezik {language}…",
 	"packs.languages.startFailed": "Instalacija nije započela. Pokušajte ponovno.",
 	"packs.languages.title": "Jezici na ovom poslužitelju",
 	"packs.languages.usage": "{workspaces} · {cards}",

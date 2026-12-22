@@ -7,6 +7,7 @@ import (
 
 	"qinqin/internal/api"
 	"qinqin/internal/packs"
+	"qinqin/internal/seedchoice"
 )
 
 func bundledByCode(t *testing.T, f *firstSeeder) map[string]api.BundledLanguage {
@@ -86,5 +87,30 @@ func TestLanguagePacksInstallAndRemoveOneLanguage(t *testing.T) {
 	}
 	if _, err := f.Install(ctx, "xx", nil, func(int, int) {}); err == nil {
 		t.Error("a language the packs do not offer must fail")
+	}
+}
+
+// A server that installs every pack keeps that choice while a language is
+// only added; a removal narrows it to what is installed.
+func TestLanguagePacksKeepEveryPackUntilARemoval(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	f := &firstSeeder{db: sqlDB, dataDir: dir, roots: []string{autoSeedRoot(t)}, on: true}
+	if err := packs.SaveSeedChoice(ctx, sqlDB, seedchoice.Every); err != nil {
+		t.Fatal(err)
+	}
+	for _, code := range []string{"ja", "zh"} {
+		if _, err := f.Install(ctx, code, nil, func(int, int) {}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if c, _, _ := packs.StoredSeedChoice(ctx, sqlDB); !c.All {
+		t.Errorf("after installs: %+v, want every pack", c)
+	}
+	if _, err := f.Remove(ctx, "zh", func(string, string) {}); err != nil {
+		t.Fatal(err)
+	}
+	if c, _, _ := packs.StoredSeedChoice(ctx, sqlDB); c.All || strings.Join(c.Languages, ",") != "ja" {
+		t.Errorf("after removing zh: %+v, want ja", c)
 	}
 }

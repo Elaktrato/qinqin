@@ -50,10 +50,10 @@ export type LanguagePackRow = {
 	cards: number;
 };
 
-/** The languages of Server admin → Packs, the install running (null: none) and the language whose last install failed. */
+/** The languages of Server admin → Packs, the install or removal (`kind`) running (null: none) and the language whose last install failed. */
 export type LanguagePacks = {
 	languages: LanguagePackRow[];
-	running: { language: string; done: number; total: number } | null;
+	running: { language: string; kind: string; done: number; total: number } | null;
 	failed: string;
 };
 

@@ -95,6 +95,7 @@
 		if (following) return;
 		following = true;
 		const language = list?.running?.language ?? '';
+		const removing = list?.running?.kind === 'remove';
 		try {
 			let misses = 0;
 			while (!stopped && list?.running) {
@@ -111,6 +112,10 @@
 				}
 			}
 			if (stopped || !list) return;
+			if (removing) {
+				onchange?.();
+				return;
+			}
 			if (list.failed === language) error = t('packs.languages.failed', { language: languageLabel(language) });
 			else notice = t('packs.languages.installedNotice', { language: languageLabel(language) });
 			picked = { ...picked, [language]: [] };
@@ -196,7 +201,9 @@
 					{/each}
 					{#if running?.language === row.code}
 						<div class="progress" role="status">
-							{#if running.total > 0}
+							{#if running.kind === 'remove'}
+								<p>{t('packs.languages.removing', { language: name })}</p>
+							{:else if running.total > 0}
 								<ProgressLine
 									label={t('packs.languages.installing', { language: name })}
 									value={running.done}

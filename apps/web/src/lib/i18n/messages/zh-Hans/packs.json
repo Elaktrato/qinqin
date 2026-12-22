@@ -75,6 +75,7 @@
 	"packs.languages.remove": "移除",
 	"packs.languages.removeNamed": "移除{language}",
 	"packs.languages.removedNotice": "{language}已移除。",
+	"packs.languages.removing": "正在移除{language}…",
 	"packs.languages.startFailed": "安装未能开始。请重试。",
 	"packs.languages.title": "此服务器上的语言",
 	"packs.languages.usage": "{workspaces} · {cards}",
