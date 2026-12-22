@@ -366,17 +366,41 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 
 ## 6. Owner checks (before release)
 
-- The pins and release zips of every `pt-*` pack (upload, `data-release`, `remote-packs.tsv`).
-- `pt-frequency`'s report: the Top 500 as the decks take it reviewed (P5a.6, `server/tools/ptfrequency/REVIEW.md`).
-- `pt-levels`' report: the placements naming no word or refused, and the first B1/B2 words by frequency, reviewed
-  (round 3, P5b.6, `server/tools/ptfrequency/REVIEW.md`, "pt-levels").
-- Real European Portuguese text in the Reader (a Público or RTP article): lemmas of inflected forms, clitics
-  (*disse-lhe*, *dar-lhe-ei*), contractions, ambiguous forms, Brazil labels where they belong and nowhere else.
-- A Portuguese deck through a study session: typed answers with and without accents, a minimal pair, a
-  pre-1990 spelling.
-- The device voice on the phone: European, not Brazilian.
-- The first units of the course and the Starter words (the agents' review is not a person's).
-- The workspace emblem (ruling 8.8), the screenshot set.
+The owner's checklist (P20, #753, 2026-12-22). The cloud items are done; what is left needs the owner's hands, a real
+device or the published data. **Publishing the Portuguese data waits for the owner's upload of the Portuguese zips**:
+until they are on the `data-*` pre-release and the pin lines of #858 are merged, `make data`, CI's real-data tests and
+the image have no `pt-*` remote pack, and a Portuguese workspace has its course notes and its sounds and grammar
+lessons but no words. The course (#749, PR #848), the topic labels (#747, PR #856) and the Starter words
+(#748, PR #852) merge before the release.
+
+- [ ] **Publish the packs.** Upload the zips of `pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de`, `pt-forms`,
+  `pt-frequency`, `pt-levels`, `pt-sentences-tatoeba-en` and `pt-sentences-tatoeba-de` from a `portuguese-packs` run
+  to the `data-<date>` pre-release; refresh #858's pin lines from that run and merge it; then `make data` and
+  `QINQIN_REAL_DATA_TESTS=1 go test ./cmd/qinqin -run RealPacks` and `go test ./internal/courses -run RealFill`
+  (the course's four-new-word check on the real `pt-levels`). Check that each pack's licence still reads as
+  `docs/sources.md` says.
+- [ ] **The reports.** `pt-frequency`'s Top 500 as the decks take it (P5a.6, `server/tools/ptfrequency/REVIEW.md`);
+  `pt-levels`' placements naming no word or refused and the first B1/B2 words by frequency (round 3, P5b.6, same
+  file, "pt-levels").
+- [ ] **Audio (local only).** `commons-audio-pt` from Lingua Libre, speakers from Portugal only, on the owner's
+  machine (Appendix A.3, #751); never in git or a release.
+- [ ] **The whole path with the real packs**, on a phone and a desktop, in English and in German: Settings → new
+  Portuguese workspace (the flag of Portugal, ruling 8.8) → Courses ("Sounds and spelling": the note, reading IPA,
+  stress, the first ≈ A1 unit and its reading text) → the Reader with a Público or RTP article (lemmas of inflected
+  forms, clitics such as *disse-lhe* and *dar-lhe-ei*, contractions, ambiguous forms, Brazil labels where they belong
+  and nowhere else, the popup's **Deck**) → a Portuguese deck through a study session (typed answers with and without
+  accents, a minimal pair such as *avô*/*avó*, a pre-1990 spelling). The end-to-end spec
+  `apps/web/e2e/tests/portuguese-path.spec.ts` goes the same way on fixture packs.
+- [ ] **Voices.** The device voice on the phone speaks European, not Brazilian, Portuguese; with only a Brazilian
+  voice installed, Settings → Audio says so (ruling 8.9).
+- [ ] **Content a person has not read yet.** The first units of the course, the sounds lessons, the Starter words, the
+  theme decks and the drills' items: everything was reviewed by agents acting as native European Portuguese teachers,
+  not by a person (`humanReviewed: false` stays until one has).
+- [ ] **The screenshot set** (`apps/web/e2e/screenshots/baselines/<theme>/`, qinqin Day and Night at phone and
+  desktop, and Day at phone width in German and Japanese where the spec has them): `pt-header`, `ipa-entry-pt`,
+  `ipa-card-pt`, `pt-word-noun`, `pt-word-verb`, `pt-word-brazil`, `pt-word-card`, `pt-drill-gender`,
+  `pt-drill-plural`, `pt-drill-verb`, and, new in P20, `pt-course-roadmap`, `pt-course-sounds`, `pt-course-reading`
+  and `pt-reader-clitic`. They are drawn from fixture packs, so the real packs' look is the path check above.
 
 ## 7. Not in scope
 
@@ -903,6 +927,22 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   the batch files stay out of the repository as in the Russian round 1. A held word leaves `heldWords` when most of
   its sentences were kept: *rapariga* (24 of 25), *peão* (19 of 32, no skip for the Brazilian meaning) and *camisola*
   (4 of 6, the two Brazilian ones skipped by line); the other 14 stay.
+
+### P20 builder rulings (2026-12-22, #753)
+
+- **P20.1 One spec walks the path on fixture packs**, `apps/web/e2e/tests/portuguese-path.spec.ts`: the Portuguese
+  Reader fixture (words and forms), a new course fixture (six words and a level list, `fixtures/portuguese-course`),
+  and the bundled `pt-course`, `pt-grammar(-de)` and `pt-lemma`, no remote pack. The learner makes the workspace in
+  Settings, plays the start section's first note, its lesson on reading IPA and the first sounds unit (stress, every
+  fill-the-gap question answered and recorded as a grammar run), is then placed into ≈ A1 by the placement event (the
+  rest of the start section is more of the same, and `courses.spec.ts` goes through the exams), plays the first word
+  lesson, looks up *chama-se* and *dar-lhe-ei* in the Reader and adds *dar* to the course's deck, and studies that
+  deck. Reason: the issue's path, with nothing that waits for the owner's upload; each step's details stay in its own
+  spec. The course is on #848's branch, so this branch merges it and waits for it.
+- **P20.2 New shots only where the path had none**: the course page, a sounds lesson with its IPA examples and the
+  first unit's reading text (`screenshots/portuguese-course.spec.ts`), and the Reader popup of *dar-lhe-ei*
+  (`screenshots/portuguese-reader.spec.ts`). No other baseline was regenerated. Reason: the word page, cards, drills,
+  IPA face and header already had baselines from their items.
 
 ### P15 builder rulings (2026-12-22, #748)
 

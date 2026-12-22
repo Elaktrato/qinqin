@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {"written": "olá", "kind": "word", "pos": ["interjection"], "readings": [{"type": "ipa", "value": "[ɔˈla]"}], "glosses": ["hello"]},
+    {"written": "obrigado", "kind": "word", "pos": ["interjection"], "readings": [{"type": "ipa", "value": "[ɔ.bɾiˈɣa.ðu]"}], "glosses": ["thank you"]},
+    {"written": "sim", "kind": "word", "pos": ["adverb"], "readings": [{"type": "ipa", "value": "[ˈsĩ]"}], "glosses": ["yes"]},
+    {"written": "não", "kind": "word", "pos": ["adverb"], "readings": [{"type": "ipa", "value": "[ˈnɐ̃w̃]"}], "glosses": ["no"]},
+    {"written": "adeus", "kind": "word", "pos": ["interjection"], "readings": [{"type": "ipa", "value": "[ɐˈðewʃ]"}], "glosses": ["goodbye"]},
+    {"written": "desculpe", "kind": "word", "pos": ["interjection"], "readings": [{"type": "ipa", "value": "[dɨʃˈkuɫ.pɨ]"}], "glosses": ["sorry"]}
+  ]
+}

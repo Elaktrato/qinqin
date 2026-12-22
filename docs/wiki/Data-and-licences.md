@@ -483,6 +483,22 @@ go run ./tools/tatoeba portuguese --sentences por_sentences_detailed.tsv.bz2 --s
   --out /tmp/pt-packs --reports /tmp/pt-report
 ```
 
+**What comes with the server.** The Portuguese content written or chosen for qinqin is committed and installed with
+the other bundled packs, each reviewed by agents acting as native European Portuguese teachers (not yet by a person,
+`humanReviewed` false, notes in the `REVIEW.md` beside it): the course `pt-course` ([Courses](Courses), CC BY 4.0),
+the grammar lessons with the sounds-and-spelling lessons the course's start section opens, `pt-grammar` and
+`pt-grammar-de` ([Grammar lessons](Grammar-lessons)), the theme decks `pt-decks` (above), the clitic rules `pt-lemma`
+and the drills' articles and person cues (`docs/sources.md`, "Practice: the Portuguese grammar drills"). IPA is set in
+the committed IPA face `noto-sans-ipa` (Noto Sans, SIL Open Font License 1.1, `docs/sources.md`, "IPA font"). The
+words all of these use come from the remote packs above.
+
+**Publishing.** The remote Portuguese packs (`pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de`, `pt-forms`,
+`pt-frequency`, `pt-levels` and the two sentence packs) reach a server only once their zips are uploaded to a `data-*`
+pre-release and their lines are committed to `plugins/data/remote-packs.tsv`; until then `make data` and the image
+fetch none of them, and an administrator who wants Portuguese builds them with the workflow or the commands above and
+installs them (an upload in Server admin → Packs, or `qinqin seed --packs <folder>`). The course fills its units' words
+from `pt-levels`: before it is installed, its units have their grammar lessons and reading texts but no word lessons.
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".
