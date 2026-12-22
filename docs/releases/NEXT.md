@@ -124,7 +124,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   forms of address, and false friends for English speakers (*constipação*, *puxar*, *pretender*) and for German
   speakers (*ginásio*, *marmelada*, *concurso*). The lists, and the meanings their words show (the sense used in
   Portugal first, Brazilian senses labelled), were reviewed by agents acting as native European Portuguese teachers and
-  native German and English speakers, not yet by a person.
+  native German and English speakers, not yet by a person. Their words' data was corrected after that review: German
+  meanings for about 80 deck words that showed English (*olá* hallo, *sim* ja, *travão* Bremse, *ônibus* "(Brasilien)
+  Bus — in Portugal autocarro"), the genders of *duche* and *mapa* (masculine) and of about 90 more nouns, no more
+  masculine forms listed as plurals of feminine nouns (*filha*, *avó*), the Portugal IPA of *dezassete*, *camião*,
+  *amanhã* and *equipa*, and German meanings that repeated one word (*conta*: Konto three times) shown once.
 
 - **More German meanings for Portuguese words (#742).** German Wiktionary has far fewer Portuguese entries than English
   Wiktionary, so `dewiktionary-pt-de` now also gives a word with no German meaning of its own the German words whose

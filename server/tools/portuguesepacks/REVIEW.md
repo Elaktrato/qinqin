@@ -515,3 +515,54 @@ replacement is final). The #750 lines follow the Starter lines, and:
 
 Result (local build, the extracts of 2026-12-22): every override line applies (en 435, de 671; none finds no gloss),
 and `decks --words` over the build's pt-words writes the committed `plugins/data/pt-decks/decks.json` unchanged.
+
+## The decks' word data (2026-12-22, #750 follow-ups)
+
+The reviewers of the ready-made decks (`plugins/data/pt-decks/REVIEW.md`) left points outside that pack: the genders of
+duche and mapa, the IPA of dezassete, camião, amanhã and equipa, odd plural fields (filha, avó), deck words with no
+German meaning (the card shows English) and repeated German senses (conta, esposa, receção). Each was traced to its
+cause and fixed there, red tests first (`deckwords_test.go`); the golden sample changes only by equipa's IPA (the
+sample's `ipa-overrides-sample.tsv`).
+
+- **duche f (should be m): the parser.** English Wiktionary files duche as "European Portuguese standard form of
+  ducha" with its gender on the sense; the European form took ducha's senses, and with them ducha's feminine. The
+  European page now keeps the gender its own page gives (`spellings.go`; also hormona adrenocorticotrófica f, mole
+  "mol" f, tempura f, caqui uniform). One Wiktionary page is itself wrong and now shows it: mestre de cerimónias is
+  marked f on its page (a follow-up for Wiktionary, not overridden).
+- **mapa common (should be m): the parser.** The head "mapa m or (obsolete) f" puts both genders on the senses. A
+  pt-noun head that qualifies a gender (`m,f<l:obsolete>`, `m<l:Brazil>,f<l:Portugal>`, `f,m<l:nonstandard>`) now gives
+  the genders with no qualifier or one naming Portugal (`tables.go`, `headGender`): about 90 nouns go from common to
+  one gender (drive, app, sitcom, quiche f; cônjuge, ioga, grama "gram" m). The fill's gender check (D13) still takes a
+  table line of either gender such a head names (Kaugummi: o chiclete, Brazil), so no meaning is lost.
+- **filha "filhas/filhos", avó "avós/avôs": the parser.** A feminine noun's masculine forms (its counterpart: filho,
+  filhos) were read as plurals. They are left out (`tables.go`); 49 nouns (filha, avó, tia, neta, rainha, égua …).
+- **IPA: the data.** Wiktionary's Portugal transcriptions are wrong for camião (/kaˈmjɐ̃w̃/: the unstressed a is [ɐ])
+  and amanhã (/a.mɐˈɲɐ̃/), equipa's first is the Brazilian /eˈki.pɐ/, and dezassete's first phonetic one is the
+  fast-speech [d͡zɐˈsɛt]. The tool had no IPA fix; `ipa-overrides.tsv` (new, the pattern of `variety-overrides.tsv`,
+  `--ipa-overrides`) gives six entries their transcriptions: dezassete /dɨ.zɐˈsɛ.tɨ/ [d͡zɐˈsɛ.tɨ], camião /kɐˈmjɐ̃w̃/,
+  amanhã /ɐ.mɐˈɲɐ̃/, equipa /iˈki.pɐ/. A line that finds no entry is listed in REPORT.md.
+- **Repeated German senses: the fill.** A Portuguese word named in several sense tables of one German word took each
+  as a meaning (conta: Konto (Bankwesen), Konto (Buchhaltung), Konto (EDV); Berlin five times). The fill now leaves
+  out another sense of the same German entry after one with a bracket, the bare word after it, and a word an earlier
+  bracket names (esposa: Ehefrau after "Frau (verheiratete Frau, Ehefrau)"); a bracketed sense after the bare word
+  stays (merda) and so does another German entry of the same word (Bank, Bank) (`fillapply.go`, `repeatsEarlier`).
+  About 180 words' German meanings get shorter. Nine override lines followed: the repeats they removed are gone (chá,
+  arroz, metro, carregar "belasten"), governo's and conta's lines now name the gloss the fill writes, and three senses
+  the rule left out are added back last as reviewed (vir's labelled "(vulgär) kommen", sorvete "(Portugal) Sorbet",
+  xícara "Tasse (Inhalt)"); a bare repeat the rule let in goes (carregar "aufladen").
+- **Deck words with no German meaning: the data** (no German table names them). **Hand-added (84 lines, 81 words;
+  plain German words or the deck's pair pattern, not Wiktionary text, `humanReviewed` false):** the survival and
+  number words (olá hallo, sim ja, não nein, por favor bitte, de nada gern geschehen, desculpar entschuldigen, polícia
+  Polizei, cem hundert, mil tausend, segundo zweiter …), family (sobrinho Neffe, namorado Freund, miúdo Kind), food
+  (salada Salat, ementa Speisekarte, fiambre Kochschinken, tosta Toast), the Portugal half of the pairs (travão Bremse,
+  duche Dusche, montra Schaufenster, equipa Mannschaft, Team …) and the Brazilian half as the deck's other Brazilian
+  words ("(Brasilien) Bus — in Portugal autocarro"). **Left** (38 deck rows): words whose German needs a description or
+  a trap note, for the teachers to write: the café and dishes (bica, pingado, meia de leite, imperial, fino, vinho
+  verde, pastel de nata, caldo verde, bifana, prego, francesinha, lanche), the forms of address (o senhor, senhora, a
+  gente, dona, doutor, excelentíssimo, atenciosamente, pá), the false friends (excitado, educado, assistir, atender,
+  colégio, deceção, intoxicação, novela, oficina, marmelada, renda, pastel), rapariga and camisola (a Brazil warning).
+
+Result (local build, the extracts of 2026-12-22): every override line applies (en 435, de 753; none finds no gloss),
+every IPA line applies, and `decks --words` over the build's pt-words writes the committed
+`plugins/data/pt-decks/decks.json` unchanged. The changed rows went to the teachers (pt-teacher-1, pt-teacher-2) and
+de-1 for review (prompts outside the repository); their outcome follows in a later round.

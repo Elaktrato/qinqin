@@ -34,7 +34,8 @@ func buildSample(t *testing.T, overrides string) (string, string) {
 	out := filepath.Join(t.TempDir(), "packs")
 	var log bytes.Buffer
 	err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "kaikki-sample", "--out", out,
-		"--overrides", overrides, "--dewikt-de", sampleDEDE, "--enwikt-en", sampleENEN, "--fill-checks", "fill-checks.tsv", "--gloss-overrides", "testdata/gloss-overrides-sample.tsv"}, &log)
+		"--overrides", overrides, "--dewikt-de", sampleDEDE, "--enwikt-en", sampleENEN, "--fill-checks", "fill-checks.tsv", "--gloss-overrides", "testdata/gloss-overrides-sample.tsv",
+		"--ipa-overrides", "testdata/ipa-overrides-sample.tsv"}, &log)
 	if err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
@@ -448,7 +449,7 @@ func TestBuildRefusesAnotherExtract(t *testing.T) {
 	if err := os.WriteFile(empty, []byte("{\"word\":\"Haus\",\"lang_code\":\"de\"}\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := run([]string{"build", "--enwikt", empty, "--dewikt", sampleDE, "--version", "v", "--out", t.TempDir(), "--overrides", ""}, &bytes.Buffer{}); err == nil || !strings.Contains(err.Error(), "no Portuguese entry") {
+	if err := run([]string{"build", "--enwikt", empty, "--dewikt", sampleDE, "--version", "v", "--out", t.TempDir(), "--overrides", "", "--ipa-overrides", ""}, &bytes.Buffer{}); err == nil || !strings.Contains(err.Error(), "no Portuguese entry") {
 		t.Errorf("an extract without Portuguese: %v", err)
 	}
 }

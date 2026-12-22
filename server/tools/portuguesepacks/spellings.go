@@ -296,8 +296,12 @@ func (lx *lexicon) resolveSpellings() {
 		// The European page's own head: its forms (never the Brazilian page's, spelled the Brazilian way), its gender
 		// and IPA when it gives them, else the Brazilian page's.
 		own := l.entry
-		if g, _ := entryGender(own); g == "" {
+		switch g, _ := entryGender(own); g {
+		case "":
 			own.Tags = append(slices.Clone(own.Tags), t.entry.Tags...)
+		default:
+			// The gender its page gives, also on its sense, which the Brazilian page's senses replace (duche m, ducha f).
+			own.Tags = append(slices.Clone(own.Tags), genderNames(g)...)
 		}
 		if len(portugalIPA(own.Sounds, &ipaStats{})) == 0 {
 			own.Sounds = t.entry.Sounds

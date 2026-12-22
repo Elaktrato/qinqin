@@ -63,6 +63,11 @@
 - applied: en 3, de 3; finding no gloss: 1
   - line 6: en cão|noun "cat"
 
+## IPA overrides (ipa-overrides.tsv, #750)
+
+- applied: 1; finding no entry: 1
+  - camião|noun
+
 ## pt-forms
 
 - 633 forms of 62 lemmas (89 grammeme lists): 9 verbs, 45 nouns and adjectives, 4 contractions

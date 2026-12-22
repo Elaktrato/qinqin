@@ -179,9 +179,7 @@ de	bolo|noun	Torte; Kuchen	Kuchen, Torte	Starter (P15): Kuchen first
 de	igreja|noun	Kirche	Kirche (Gebäude)	Starter (P15): the building, beside the community
 de	galinha|noun	Henne	Huhn, Henne	Starter (P15): Huhn first
 de	chá|noun	Tee (Lebensmittel: Genussmittel)	Tee	Starter (P15): no "(Lebensmittel: …)"
-de	chá|noun	Tee (Lebensmittel: Heißgetränk)	Tee (Getränk)	Starter (P15): no "(Lebensmittel: …)"
 de	arroz|noun	Reis (Lebensmittel: Getreide)	Reis	Starter (P15): no "(Lebensmittel: …)"
-de	arroz|noun	Reis (Botanik: Gras)	Reis (Pflanze)	Starter (P15): plain bracket
 de	banana|noun	Frucht des Bananengewächses; Dessertbanane, Obstbanane f	Banane	Starter (P15): the word; a stray "f"
 de	banana|noun	Bananengewächs; Bananen f	Bananenstaude	Starter (P15): a stray "f"
 de	azul|adjective	die Farbe vom Himmel habend; blau	blau	Starter (P15): the word, not a definition
@@ -267,7 +265,6 @@ de	cadeira|noun	+	Stuhl	fill review S31: kept first
 de	cadeira|noun	+	Fach (Universität)	hand-added, fill review S31: cadeira as a university subject is everyday in Portugal
 de	beber|verb	+last	Geld für Getränke ausgeben; „Geld versaufen“	fill review S37: the money sense is marginal; last
 de	metro|noun|2	Untergrundbahn (U-Bahn-Linie)	-	fill review S63: a dated repeat of U-Bahn with a wrong bracket
-de	metro|noun|2	Untergrundbahn	-	fill review S63: a dated repeat of U-Bahn
 de	galinha|noun	Hähnchen	-	fill review S65: Hähnchen is frango in Portugal
 de	correr|verb	+	rennen	fill review S80: rennen first makes correr plainly to run; laufen is to walk for many Germans
 de	professor|noun	der jenige, der eine Kunst, ein Werk, eine Wissenschaft, Aktivität, Sprache, usw. lehrt; Lehrer; Meister	derjenige, der eine Kunst, ein Werk, eine Wissenschaft, Aktivität, Sprache, usw. lehrt; Lehrer; Meister	fill review S91: typo
@@ -334,7 +331,7 @@ de	porque|adverb	+	weshalb	fill review G21: reordered: the everyday meanings fir
 de	porque|adverb	+	wozu	fill review G21: reordered: the everyday meanings first
 de	então|adverb	+	dann	fill review G26: reordered: the everyday meanings first
 de	então|adverb	+	also	fill review G26: reordered: the everyday meanings first
-de	vir|verb	kommen (einen Orgasmus erleben)	(vulgär) kommen (einen Orgasmus erleben)	fill review G32: labelled
+de	vir|verb	+last	(vulgär) kommen (einen Orgasmus erleben)	fill review G32: labelled; the fill now leaves out a repeated sense (#750, the decks' word data), so the labelled sense is added back last
 de	vir|verb	+	kommen (beginnen, sich ereignen, sich ergeben)	fill review G32: reordered: the everyday meanings first
 de	vir|verb	+	herkommen	fill review G32: reordered: the everyday meanings first
 de	vir|verb	+	kommen (verursacht werden durch)	fill review G32: reordered: the everyday meanings first
@@ -416,7 +413,7 @@ de	ação|noun	+	Handeln	fill review G244: reordered: the everyday meanings firs
 de	agarrar|verb	+	greifen	fill review G249: reordered: the everyday meanings first
 de	agarrar|verb	+	greifen (jemanden fassen, gefangen nehmen)	fill review G249: reordered: the everyday meanings first
 de	agarrar|verb	+	raffen	fill review G249: reordered: the everyday meanings first
-de	governo|noun	Regierung (Politik: leitendes Organ eines Staates)	-	fill review G250: a wrong, misleading, dated or repeated meaning out
+de	governo|noun	Regierung (Politik: leitendes Organ eines Staates)	Regierung	fill review G250: the plain word; the fill now leaves out a repeated sense (#750, the decks' word data), so the bare Regierung is no longer written
 de	exército|noun	+	Armee	fill review G253: reordered: the everyday meanings first
 de	exército|noun	+	Heer	fill review G253: reordered: the everyday meanings first
 de	contacto|noun	Berührung (Handlung, Dinge in Kontakt zu bringen)	-	fill review G255: a wrong, misleading, dated or repeated meaning out
@@ -441,7 +438,7 @@ de	imagem|noun	+	Bild	fill review G289: reordered: the everyday meanings first
 de	inteligente|adjective	einsichtig	-	fill review G292: a wrong, misleading, dated or repeated meaning out
 de	inteligente|adjective	patent	-	fill review G292: a wrong, misleading, dated or repeated meaning out
 de	carregar|verb	herunterladen	-	fill review G294: a wrong, misleading, dated or repeated meaning out
-de	carregar|verb	belasten	-	fill review G294: a wrong, misleading, dated or repeated meaning out
+de	carregar|verb	aufladen	-	fill review G294: a bare repeat of the aufladen senses put back; the fill now leaves out a repeated sense (#750, the decks' word data)
 de	carregar|verb	+	tragen	fill review G294: reordered: the everyday meanings first
 de	carregar|verb	+	aufladen (etwas auf etwas heben/laden)	fill review G294: Wiktionary meaning put back
 de	carregar|verb	+	aufladen (etwas mit elektrischer Energie versehen)	fill review G294: Wiktionary meaning put back
@@ -685,7 +682,8 @@ en	farmácia|noun	pharmacy (a place where prescription drugs are dispensed)	medi
 de	farmácia|noun	Pharmazie	Apotheke; Pharmazie (Fach)	a traveller needs Apotheke; Pharmazie is the subject (#750)
 en	conta|noun	(mathematics) operation, calculation	bill; check (in a restaurant or shop: a conta, se faz favor)	the bill is why it is in survival and food (#750)
 en	conta|noun	bill; check (document that lists values to be paid)	sum, calculation	swapped with [1] (#750)
-de	conta|noun	Rechnung (mathematische Operation oder Berechnung)	Rechnung (im Restaurant: a conta, se faz favor); Berechnung	the bracket turned Rechnung into arithmetic (#750)
+de	conta|noun	Rechnung	Rechnung (im Restaurant: a conta, se faz favor); Berechnung	the bill first; the fill now leaves out a repeated sense (#750, the decks' word data)
+de	conta|noun	Rechnung (mathematische Operation oder Berechnung)	-	the bracket turned Rechnung into arithmetic, and repeated Rechnung (#750)
 en	estação|noun	season	station	survival needs station first (#750)
 en	estação|noun	station	season	swapped (#750)
 de	estação|noun	Haltestelle	Station (Metro, U-Bahn)	a Haltestelle is a paragem in Portugal (#750)
@@ -826,7 +824,7 @@ en	suco|noun	(Brazil) juice (liquid from a plant, especially a fruit)	(physiolog
 en	sorvete|noun	sorbet (frozen fruit juice)	(Brazil) ice cream — in Portugal gelado	pair labels (#750)
 en	sorvete|noun	ice cream (dessert)	(Portugal) sorbet	pair labels (#750)
 de	sorvete|noun	Eis (Speiseeis, eine gefrorene Süßspeise)	(Brasilien) Speiseeis, Eiscreme	pair label (#750)
-de	sorvete|noun	Speiseeis	(Portugal) Sorbet	Portugal sense (#750)
+de	sorvete|noun	+last	(Portugal) Sorbet	Portugal sense (#750); the fill now leaves out a repeated sense (#750, the decks' word data) (Speiseeis after Eis (Speiseeis, …)), so it is added last
 de	sorvete|noun	Eiscreme	-	duplicate (#750)
 en	bala|noun	bullet, projectile (part of the ammunition for firearms)	(Brazil) sweet, candy	pair sense first (#750)
 en	bala|noun	(Brazil) candy, sweet	bullet	swapped (#750)
@@ -1047,7 +1045,7 @@ en	posto de gasolina|noun	petrol station, garage, filling station, gas station, 
 en	xícara|noun	a teacup or mug (vessel with a handle for hot beverages)	(Brazil) cup — in Portugal chávena	label (#750)
 en	xícara|noun	cup, cupful (the amount of liquid that fits a cup)	cupful	shorter (#750)
 de	xícara|noun	Tasse (Inhalt eines solchen Trinkgefäßes)	(Brasilien) Tasse — in Portugal chávena	label; the cup itself first (#750)
-de	xícara|noun	Tasse (Trinkgefäß mit dazugehöriger Untertasse)	Tasse (Inhalt)	reordered (#750)
+de	xícara|noun	+last	Tasse (Inhalt)	reordered (#750); the fill now leaves out a repeated sense (#750, the decks' word data), so it is added last
 en	chiclete|noun	gum (single piece of chewing gum)	(chiefly Brazil) chewing gum — in Portugal pastilha elástica	label (#750)
 en	vitrine|noun	shop window (large window at the front of a shop used to display goods)	(Brazil) shop window — in Portugal montra (a vitrine there is a glass display case)	a real difference (#750)
 de	vitrine|noun	Schaufenster	(Brasilien) Schaufenster — in Portugal montra	label (#750)
@@ -1130,3 +1128,89 @@ de	aberto|adjective	offen	-	merged with the fill fix, which now writes the bare 
 de	farmácia|noun	Apotheke	-	merged with the fill fix, which now writes the bare word as its own sense: the #750 line's fuller sense stands for it (#750)
 de	ecrã|noun	Bildschirm	-	merged with the fill fix, which now writes the bare word as its own sense: the #750 line's fuller sense stands for it (#750)
 de	bilhete|noun	Fahrkarte	-	merged with the fill fix, which now writes the bare word as its own sense: the #750 line's fuller sense stands for it (#750)
+# Hand-added German meanings of the ready-made decks' words with none (#750, the decks' word data): single plain
+# German words or the deck's pair pattern, not Wiktionary text; read by the teachers (REVIEW.md), humanReviewed false.
+de	olá|interjection	+	hallo	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	boa tarde|interjection	+	guten Tag (am Nachmittag)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	boa noite|interjection	+	guten Abend	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	boa noite|interjection	+	gute Nacht	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	até logo|interjection	+	bis später; bis dann	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	obrigada|interjection	+	danke (von einer Frau gesagt)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	por favor|interjection	+	bitte	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	se faz favor|interjection	+	bitte (auch, um jemanden anzusprechen: se faz favor!)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	de nada|interjection	+	gern geschehen; bitte	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	desculpar|verb	+	entschuldigen; verzeihen (desculpe!: Entschuldigung!)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	desculpar|verb	+	sich entschuldigen (desculpar-se)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	com licença|phrase	+	Entschuldigung, darf ich? (um vorbeizugehen oder einzutreten)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	sim|interjection	+	ja	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	não|interjection	+	nein	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	está bem|interjection	+	in Ordnung; okay	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	claro|interjection	+	klar; natürlich	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	pois|adverb	+	(Portugal, zustimmend) ja; genau; eben (pois, pois é)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	socorro|interjection	+	Hilfe!	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	quanto|pronoun	+	wie viel	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	como|adverb	+	wie	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	porquê|adverb	+	warum (am Satzende: porquê?)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	o que|pronoun	+	was (o que é isto?: was ist das?)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	polícia|noun	+	Polizei	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	polícia|noun	+	Polizist, Polizistin	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	multibanco|noun	+	(Portugal) Geldautomat; Kartenzahlung (pagar com multibanco)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	esquerda|noun	+	linke Seite (à esquerda: links)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	direita|noun	+	rechte Seite (à direita: rechts)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	fechado|adjective	+	geschlossen; zu	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	dezoito|numeral	+	achtzehn	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	setenta|numeral	+	siebzig	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	cem|adjective	+	hundert	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	duzentos|adjective	+	zweihundert	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	quinhentos|adjective	+	fünfhundert	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	mil|adjective	+	tausend	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	segundo|adjective	+	zweiter, zweite, zweites	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	terceiro|adjective	+	dritter, dritte, drittes	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	meio|adjective	+	halb	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	meio-dia|noun	+	Mittag (zwölf Uhr)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	sobrinho|noun	+	Neffe	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	namorado|noun	+	Freund (fester Freund)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	miúdo|noun	+	(Portugal, umgangssprachlich) Kind	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	salada|noun	+	Salat	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	batata frita|noun	+	Pommes frites; Chips (batatas fritas de pacote)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	ementa|noun	+	(Portugal) Speisekarte	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	fiambre|noun	+	(Portugal) Kochschinken (in Scheiben)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	tosta|noun	+	Toast (tosta mista: mit Schinken und Käse)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	carrinha|noun	+	(Portugal) Lieferwagen, Kleintransporter	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	travão|noun	+	Bremse	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	talho|noun	+	(Portugal) Metzgerei, Fleischerei	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	palhinha|noun	+	(Portugal) Trinkhalm, Strohhalm	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	autoclismo|noun	+	(Portugal) Toilettenspülung	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	duche|noun	+	(Portugal) Dusche (tomar um duche: duschen)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	lixívia|noun	+	(Portugal) Bleichmittel, Chlorreiniger	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	ficheiro|noun	+	(Portugal) Datei	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	utilizador|noun	+	(Portugal) Benutzer, Benutzerin	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	equipa|noun	+	(Portugal) Mannschaft, Team	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	desporto|noun	+	(Portugal) Sport	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	montra|noun	+	(Portugal) Schaufenster	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	relvado|noun	+	Rasen; Spielfeld (Fußball)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	t-shirt|noun	+	T-Shirt	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	bomba de gasolina|noun	+	(Portugal) Tankstelle	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	ônibus|noun	+	(Brasilien) Bus — in Portugal autocarro	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	trem|noun	+	(Brasilien) Zug — in Portugal comboio	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	caminhão|noun	+	(Brasilien) Lastwagen, Lkw — in Portugal camião	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	faixa de pedestres|noun	+	(Brasilien) Zebrastreifen — in Portugal passadeira	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	freio|noun	+	(Brasilien) Bremse — in Portugal travão	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	pedágio|noun	+	(Brasilien) Maut — in Portugal portagem	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	posto de gasolina|noun	+	(v. a. Brasilien) Tankstelle — in Portugal bomba de gasolina	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	café da manhã|noun	+	(Brasilien) Frühstück — in Portugal pequeno-almoço	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	canudo|noun	+	(Brasilien) Trinkhalm — in Portugal palhinha	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	geladeira|noun	+	(Brasilien) Kühlschrank — in Portugal frigorífico	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	água sanitária|noun	+	(Brasilien) Bleichmittel, Chlorreiniger — in Portugal lixívia	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	tela|noun	+	(Brasilien) Bildschirm — in Portugal ecrã	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	time|noun	+	(Brasilien) Mannschaft, Team — in Portugal equipa	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	gol|noun	+	(Brasilien) Tor (Treffer) — in Portugal golo	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	gramado|noun	+	(Brasilien) Rasen; Spielfeld (Fußball) — in Portugal relvado	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	técnico|noun	+	(Brasilien, Sport) Trainer — in Portugal treinador	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	camiseta|noun	+	(Brasilien) T-Shirt — in Portugal t-shirt	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	resfriado|noun	+	(Brasilien) Erkältung — in Portugal constipação	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	garota|noun	+	(v. a. Brasilien) Mädchen — in Portugal rapariga	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	registro|noun	+	(Brasilien) Registrierung; Eintrag — in Portugal registo	hand-added (#750, the decks' word data): no German table names it; the pair sense as on the deck's other Brazilian words
+de	constipação|noun	+	(Portugal) Erkältung	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	fixe|adjective	+	(Portugal, umgangssprachlich) cool, toll	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	gajo|noun	+	(Portugal, umgangssprachlich) Typ, Kerl	hand-added (#750, the decks' word data): no German table names it; the plain German word

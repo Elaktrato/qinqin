@@ -21,7 +21,7 @@
     {"written":"fato","key":"fato|noun|2","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"facto","variety":"BR"}},
     {"written":"fato","key":"fato|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[ˈfa.tu]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"fatos\"]}","variety":"PT"}},
     {"written":"facto","key":"facto|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[ˈfak.tu]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"factos\"]}"}},
-    {"written":"equipa","key":"equipa|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[iˈki.pɐ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"equipas\"]}","variety":"PT"}},
+    {"written":"equipa","key":"equipa|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"/iˈki.pɐ/"},{"type":"ipa","value":"[ɨˈki.pɐ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"equipas\"]}","variety":"PT"}},
     {"written":"time","key":"time|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"times\"]}","variety":"BR"}},
     {"written":"rapariga","key":"rapariga|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[ʁɐ.pɐˈɾi.ɣɐ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"raparigas\"]}"}},
     {"written":"ação","key":"ação|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[aˈsɐ̃w̃]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"ações\"]}"}},

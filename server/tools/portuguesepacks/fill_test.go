@@ -100,7 +100,7 @@ func TestFillCheckWordHeld(t *testing.T) {
 	}
 	out := filepath.Join(t.TempDir(), "packs")
 	var log bytes.Buffer
-	if err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", out, "--overrides", sampleOverrides, "--gloss-overrides", "",
+	if err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", out, "--overrides", sampleOverrides, "--gloss-overrides", "", "--ipa-overrides", "",
 		"--dewikt-de", sampleDEDE, "--fill-checks", checks}, &log); err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
@@ -144,7 +144,7 @@ func TestFillCap(t *testing.T) {
 func TestFillOptional(t *testing.T) {
 	out := filepath.Join(t.TempDir(), "packs")
 	var log bytes.Buffer
-	if err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", out, "--overrides", sampleOverrides, "--gloss-overrides", ""}, &log); err != nil {
+	if err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", out, "--overrides", sampleOverrides, "--gloss-overrides", "", "--ipa-overrides", ""}, &log); err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
 	if got := glossesOf(t, out, idMeaningDE)["feliz|adjective"]; got != nil {
@@ -159,7 +159,7 @@ func TestFillOptional(t *testing.T) {
 // translation (the Portuguese entries' extract given by mistake).
 func TestFillRefusesAnotherExtract(t *testing.T) {
 	var log bytes.Buffer
-	err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", t.TempDir(), "--overrides", sampleOverrides, "--gloss-overrides", "",
+	err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", t.TempDir(), "--overrides", sampleOverrides, "--gloss-overrides", "", "--ipa-overrides", "",
 		"--dewikt-de", sampleDE, "--fill-checks", "fill-checks.tsv"}, &log)
 	if err == nil || !strings.Contains(err.Error(), "German Wiktionary's German entries") {
 		t.Fatalf("err = %v", err)

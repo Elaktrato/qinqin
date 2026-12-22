@@ -43,5 +43,7 @@
   music; saia is a check word), Portuguese homographs a German table's English words tell apart (metro: U-Bahn,
   subway; meia: Socke, sock) and a German page among homographs with no usable IPA (meia "die Socke"); in
   `gloss-overrides-sample.tsv`, a meaning removed and added first, one added last and one added to a word with none.
+- For the ready-made decks' review (#750): `ipa-overrides-sample.tsv`, one line that replaces equipa's IPA and one that
+  finds no entry.
 - `golden/`: what `build` writes for them with `../variety-overrides.tsv` (`go test ./tools/portuguesepacks -run Golden
   -update` rewrites it after a deliberate change; read the diff).

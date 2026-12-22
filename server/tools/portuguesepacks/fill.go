@@ -416,8 +416,13 @@ func lineGender(t tTranslation) string {
 	return ""
 }
 
-// nounGender is a noun entry's gender (m, f, common) or "" when it has none (it changes with the meaning).
+// nounGender is a noun entry's gender (m, f, common) or "" when it has none (it changes with the meaning). A head that
+// names both genders, one of them qualified (chiclete: Brazil m, Portugal f), is common here: a table line of either
+// gender names the word.
 func nounGender(l *lemma) string {
+	if g, _ := tagGender(l.entry); g == "common" {
+		return g
+	}
 	var g grammar
 	if json.Unmarshal([]byte(l.attrs["grammar"]), &g) != nil {
 		return ""
