@@ -6,6 +6,7 @@ import { course, courses } from '#lib/api/courses.ts';
 import { loadSharedBooks } from '#lib/api/libraryShare.ts';
 import { listSharedDecks } from '#lib/api/sharedDecks.ts';
 import { listGrammar } from '#lib/features/grammar/api.ts';
+import { pointOf, shownPacks } from '#lib/features/grammar/explanation.ts';
 
 export interface TargetOption {
 	value: string;
@@ -48,12 +49,13 @@ export async function loadTargets(kind: AssignmentKind, groupId: number, languag
 			return [{ label: '', options }];
 		}
 		case 'grammarLesson': {
-			const packs = await listGrammar();
+			// A lesson in several explanation languages is one point, the source pack's (#766): listed once.
+			const packs = shownPacks(await listGrammar(), null);
 			return packs
 				.map((p) => ({
 					label: p.name,
 					options: (p.lessons ?? []).map((l) => ({
-						value: `${p.packId}:${l.id}`,
+						value: pointOf(p, l.id),
 						label: l.level ? `${l.level} · ${l.title}` : l.title
 					}))
 				}))

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildLessonFlow, scoreOf, shortGloss, wordGrades, type Question, type WordInfo } from './flow';
+import { buildLessonFlow, grammarIn, scoreOf, shortGloss, wordGrades, type Question, type WordInfo } from './flow';
 import { testCourse } from './testing/course';
 
 const course = testCourse();
@@ -223,5 +223,25 @@ describe('lesson flows (#222)', () => {
 		expect(shortGloss(senses, [2, 1])).toBe('escuela');
 		expect(shortGloss(senses, [3])).toBe('school');
 		expect(shortGloss(senses)).toBe('school');
+	});
+});
+
+describe('grammarIn: the course grammar lesson in the workspace explanation language (#766)', () => {
+	const lesson = {
+		point: 'ru-grammar:cases',
+		available: true,
+		in: { de: { point: 'ru-grammar-de:cases', available: true } }
+	};
+	it('takes the first preferred language that has the lesson', () => {
+		expect(grammarIn(lesson, ['de', 'en'])).toEqual({ point: 'ru-grammar-de:cases', available: true });
+		expect(grammarIn(lesson, ['hr', 'de'])).toEqual({ point: 'ru-grammar-de:cases', available: true });
+	});
+	it('a preferred English keeps the lesson as named, before a later German', () => {
+		expect(grammarIn(lesson, ['en', 'de'])).toEqual({ point: 'ru-grammar:cases', available: true });
+	});
+	it('an uninstalled translation keeps the lesson as named', () => {
+		expect(
+			grammarIn({ ...lesson, in: { de: { point: 'ru-grammar-de:cases', available: false } } }, ['de'])
+		).toEqual({ point: 'ru-grammar:cases', available: true });
 	});
 });

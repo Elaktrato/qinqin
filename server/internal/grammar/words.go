@@ -19,13 +19,17 @@ import (
 
 // WordLesson is a lesson that names a word among its key words.
 type WordLesson struct {
-	// Point is the grammar point, "<packId>:<lessonId>".
+	// Point is the grammar point, "<packId>:<lessonId>": of the pack the
+	// lesson's pack translates when it names one (translationOf, #766),
+	// so the same lesson in two explanation languages shares its point.
 	Point  string `json:"point"`
 	Pack   string `json:"pack"`
 	Lesson string `json:"lesson"`
 	Title  string `json:"title"`
 	// Level is the lesson's level id in its pack.
 	Level string `json:"level"`
+	// GlossLanguage is the language the pack explains its lessons in (#766).
+	GlossLanguage string `json:"glossLanguage"`
 }
 
 // KeyWordEntry returns the dictionary entry a key word names: the best
@@ -62,7 +66,7 @@ func LessonsNaming(ctx context.Context, sqlDB *sql.DB, language string, entryID 
 	}
 	args := append([]any{strings.ToLower(strings.TrimSpace(language))}, wanted...)
 	rows, err := sqlDB.QueryContext(ctx, `
-		SELECT p.pack_id, l.lesson_id, l.title, l.level_id, w.word
+		SELECT p.pack_id, l.lesson_id, l.title, l.level_id, w.word, p.gloss_language, p.translation_of
 		FROM grammar_lesson_words w
 		JOIN grammar_lessons l ON l.id = w.lesson_id AND l.deleted_at IS NULL
 		JOIN grammar_packs p ON p.id = l.pack_id AND p.deleted_at IS NULL
@@ -77,12 +81,15 @@ func LessonsNaming(ctx context.Context, sqlDB *sql.DB, language string, entryID 
 	}
 	var found []candidate
 	for rows.Next() {
-		var c candidate
-		if err := rows.Scan(&c.lesson.Pack, &c.lesson.Lesson, &c.lesson.Title, &c.lesson.Level, &c.word); err != nil {
+		var (
+			c      candidate
+			source string
+		)
+		if err := rows.Scan(&c.lesson.Pack, &c.lesson.Lesson, &c.lesson.Title, &c.lesson.Level, &c.word, &c.lesson.GlossLanguage, &source); err != nil {
 			rows.Close()
 			return nil, fmt.Errorf("grammar lessons naming a word: %w", err)
 		}
-		c.lesson.Point = c.lesson.Pack + ":" + c.lesson.Lesson
+		c.lesson.Point = SourcePoint(c.lesson.Pack, source, c.lesson.Lesson)
 		found = append(found, c)
 	}
 	if err := rows.Err(); err != nil {
@@ -101,12 +108,22 @@ func LessonsNaming(ctx context.Context, sqlDB *sql.DB, language string, entryID 
 			}
 			resolved[c.word], names[c.word] = true, ok && id == entryID
 		}
-		if names[c.word] && !added[c.lesson.Point] {
-			added[c.lesson.Point] = true
+		if key := c.lesson.Pack + ":" + c.lesson.Lesson; names[c.word] && !added[key] {
+			added[key] = true
 			out = append(out, c.lesson)
 		}
 	}
 	return out, nil
+}
+
+// SourcePoint is the grammar point of a lesson of packID (#766): of the
+// pack it translates (translationOf, "" for a pack of its own), so a lesson
+// keeps one point in every explanation language.
+func SourcePoint(packID, translationOf, lessonID string) string {
+	if translationOf != "" {
+		packID = translationOf
+	}
+	return packID + ":" + lessonID
 }
 
 // LearnedPoints returns the grammar points userID has learned in any of
@@ -170,7 +187,7 @@ func LearnedWords(ctx context.Context, sqlDB *sql.DB, userID int64) (map[string]
 		return map[string]map[string]bool{}, err
 	}
 	rows, err := sqlDB.QueryContext(ctx, `
-		SELECT p.language, p.pack_id, l.lesson_id, w.word
+		SELECT p.language, p.pack_id, p.translation_of, l.lesson_id, w.word
 		FROM grammar_lesson_words w
 		JOIN grammar_lessons l ON l.id = w.lesson_id AND l.deleted_at IS NULL
 		JOIN grammar_packs p ON p.id = l.pack_id AND p.deleted_at IS NULL`)
@@ -180,11 +197,13 @@ func LearnedWords(ctx context.Context, sqlDB *sql.DB, userID int64) (map[string]
 	defer rows.Close()
 	out := map[string]map[string]bool{}
 	for rows.Next() {
-		var language, packID, lessonID, word string
-		if err := rows.Scan(&language, &packID, &lessonID, &word); err != nil {
+		var language, packID, source, lessonID, word string
+		if err := rows.Scan(&language, &packID, &source, &lessonID, &word); err != nil {
 			return nil, fmt.Errorf("learned grammar words: %w", err)
 		}
-		if !points[packID+":"+lessonID] {
+		// A run of a lesson in another explanation language is recorded under its source's point (#766); an
+		// older run under the translation's own point counts too.
+		if !points[SourcePoint(packID, source, lessonID)] && !points[packID+":"+lessonID] {
 			continue
 		}
 		if out[language] == nil {

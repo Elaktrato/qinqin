@@ -4,6 +4,8 @@
   "version": "1.2",
   "type": "grammar",
   "language": "pt",
+  "glossLanguage": "de",
+  "translationOf": "pt-grammar",
   "license": "CC-BY-4.0",
   "attribution": "European Portuguese grammar lessons explained in German, written for qinqin by an AI model (Claude, Anthropic); qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). The selection and order of grammar points per level are qinqin's own; the CEFR levels are estimates. Reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md).",
   "format": "json",

@@ -4,6 +4,7 @@
   "version": "1.0",
   "type": "grammar",
   "language": "de",
+  "glossLanguage": "hr",
   "license": "CC-BY-4.0",
   "attribution": "German grammar lessons explained in Croatian, written for qinqin by an AI model (Claude, Anthropic) and checked by AI reviewers; qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). The selection and order of grammar points per level are qinqin's own; the CEFR levels are estimates. Not reviewed by a native speaker.",
   "format": "json",

@@ -1,0 +1,35 @@
+package main
+
+import (
+	"path/filepath"
+	"testing"
+
+	"qinqin/internal/seedchoice"
+)
+
+// TestBundledPacksKeepEveryGrammarPackOfALanguage (#766): a grammar pack's
+// explanation language does not narrow seeding: a Russian server without
+// German meanings still gets ru-grammar-de, and a German one without Croatian
+// meanings de-grammar-hr.
+func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
+	root := filepath.Join("..", "..", "..", "plugins", "data")
+	for language, want := range map[string][]string{
+		"ru": {"ru-grammar", "ru-grammar-de"},
+		"pt": {"pt-grammar", "pt-grammar-de"},
+		"de": {"de-grammar-hr"},
+	} {
+		found, err := bundledPacks([]string{root}, seedchoice.Choice{Languages: []string{language}}, "", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids := map[string]bool{}
+		for _, p := range found {
+			ids[p.pack.Manifest.ID] = true
+		}
+		for _, id := range want {
+			if !ids[id] {
+				t.Errorf("choice %s without meanings: %s not seeded", language, id)
+			}
+		}
+	}
+}
