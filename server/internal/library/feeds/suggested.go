@@ -14,6 +14,9 @@ const (
 	LevelAdvanced     = "advanced"
 )
 
+// suggestedLanguages are the study languages a suggested feed may be in: the ones whose reader reads words.
+var suggestedLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true}
+
 // SuggestedFeed is one feed the reader suggests.
 type SuggestedFeed struct {
 	ID        string `json:"id"`
@@ -53,7 +56,7 @@ func parseSuggestions(data []byte) ([]SuggestedFeed, error) {
 			return nil, fmt.Errorf("feeds: suggestion id %q empty or repeated", s.ID)
 		case err != nil || u.Scheme != "https" || u.Host == "":
 			return nil, fmt.Errorf("feeds: suggestion %s: url must be https", s.ID)
-		case s.Language != "zh" && s.Language != "ja":
+		case !suggestedLanguages[s.Language]:
 			return nil, fmt.Errorf("feeds: suggestion %s: language %q", s.ID, s.Language)
 		case s.Level != LevelBeginner && s.Level != LevelIntermediate && s.Level != LevelAdvanced:
 			return nil, fmt.Errorf("feeds: suggestion %s: level %q", s.ID, s.Level)
