@@ -10,61 +10,64 @@ import (
 	"unicode/utf8"
 )
 
-// Further filter steps of the Russian packs, after filterLanguage's.
+// Further filter steps of the filed packs, after filterLanguage's.
 const (
-	stepRuCoverage = "words the form index does not know"
-	stepRuNoWord   = "no word that files"
-	stepRuSkip     = "skip list (teacher review)"
+	stepFiledCoverage = "words the form index does not know"
+	stepFiledNoWord   = "no word that files"
+	stepFiledSkip     = "skip list (teacher review)"
 )
 
-// ruSentence is a Russian sentence that passed the text filters of at
+// filedSentence is a sentence that passed the text filters of at
 // least one pack, with what the filing found.
-type ruSentence struct {
-	tokens   []ruToken
-	words    []ruWord // the entries it is filed under, in sentence order
+type filedSentence struct {
+	tokens   []wordToken
+	words    []entryWord // the entries it is filed under, in sentence order
 	coverage float64
 }
 
-// ruPack is one pack's result.
-type ruPack struct {
-	rules    RussianPack
+// filedPack is one pack's result.
+type filedPack struct {
+	rules    FiledPack
 	read     int
 	drops    *counter
 	filtered int
-	groups   []ruGroup
+	groups   []filedGroup
 	bundled  []*candidate // every sentence in some group, by id
 }
 
-type ruGroup struct {
-	word      ruWord
+type filedGroup struct {
+	word      entryWord
 	sentences []*candidate
 }
 
-// ruRun is the whole run: both packs and the filing statistics.
-type ruRun struct {
-	cfg       russianConfig
-	words     *ruWords
-	forms     *ruForms
-	packs     []*ruPack
-	links     map[ruLink]int    // words by what the filing found
-	ambiguous map[string]int    // "word: lemma, lemma" → count
-	homograph map[string]int    // keys → count
-	noWord    map[string]int    // lemma → count
-	unknown   map[string]int    // word → count
-	frequency map[string]int    // entry key → sentences filed under it (before the cap and the skip list)
-	byKey     map[string]ruWord // every entry filed under
-	skips     []skipLine        // the skip list
-	skipUsed  map[int]bool      // skip lines that matched a sentence
-	sentences map[int64]*ruSentence
+// filedRun is the whole run: both packs and the filing statistics.
+type filedRun struct {
+	cfg       filedConfig
+	words     *wordIndex
+	forms     *formIndex
+	packs     []*filedPack
+	links     map[linkKind]int     // words by what the filing found
+	ambiguous map[string]int       // "word: lemma, lemma" → count
+	homograph map[string]int       // keys → count
+	noWord    map[string]int       // lemma → count
+	unknown   map[string]int       // word → count
+	frequency map[string]int       // entry key → sentences filed under it (before the cap and the skip list)
+	byKey     map[string]entryWord // every entry filed under
+	skips     []skipLine           // the skip list
+	skipUsed  map[int]bool         // skip lines that matched a sentence
+	sentences map[int64]*filedSentence
 }
 
-// buildRussian reads the files, filters, files and writes both packs and
-// the reports.
-func buildRussian(c russianConfig) error {
+// buildFiled reads the files, filters, files and writes the language's
+// packs and the reports.
+func buildFiled(c filedConfig) error {
 	if err := c.checkLicencePage(); err != nil {
 		return err
 	}
-	rr := c.Rules.Russian
+	rr := c.lang.section(c.Rules)
+	if rr == nil {
+		return fmt.Errorf("the rules have no %s section", c.lang.code)
+	}
 	skips, err := readSkipList(c.Skip, rr)
 	if err != nil {
 		return err
@@ -78,12 +81,12 @@ func buildRussian(c russianConfig) error {
 	if err != nil {
 		return err
 	}
-	run := &ruRun{
-		cfg: c, links: map[ruLink]int{}, ambiguous: map[string]int{}, homograph: map[string]int{}, noWord: map[string]int{},
-		unknown: map[string]int{}, frequency: map[string]int{}, byKey: map[string]ruWord{}, skips: skips, skipUsed: map[int]bool{},
-		sentences: map[int64]*ruSentence{},
+	run := &filedRun{
+		cfg: c, links: map[linkKind]int{}, ambiguous: map[string]int{}, homograph: map[string]int{}, noWord: map[string]int{},
+		unknown: map[string]int{}, frequency: map[string]int{}, byKey: map[string]entryWord{}, skips: skips, skipUsed: map[int]bool{},
+		sentences: map[int64]*filedSentence{},
 	}
-	if run.words, err = loadRuWords(c.Words); err != nil {
+	if run.words, err = loadWords(c.Words, c.lang.code); err != nil {
 		return err
 	}
 
@@ -95,23 +98,23 @@ func buildRussian(c russianConfig) error {
 		rules.TranslationLanguage = p.Translation
 		list, read, drops := filterLanguage(ex, rules, lr)
 		kept[p.PackID] = list
-		run.packs = append(run.packs, &ruPack{rules: p, read: read, drops: drops, filtered: len(list)})
+		run.packs = append(run.packs, &filedPack{rules: p, read: read, drops: drops, filtered: len(list)})
 		for _, cand := range list {
 			if run.sentences[cand.s.ID] == nil {
-				run.sentences[cand.s.ID] = &ruSentence{tokens: ruTokens(cand.s.Text)}
+				run.sentences[cand.s.ID] = &filedSentence{tokens: splitWords(cand.s.Text, c.lang)}
 			}
 		}
 	}
 
-	// Names are told from common words by every Russian sentence read, the
+	// Names are told from common words by every sentence of the language read, the
 	// filtered-out ones too (more evidence, nothing shown).
-	names := newRuNames()
+	names := newNameCounts()
 	need := map[string]bool{}
 	for _, s := range ex.sentences {
 		if s.Lang != rr.Tatoeba {
 			continue
 		}
-		toks := ruTokens(s.Text)
+		toks := splitWords(s.Text, c.lang)
 		names.add(toks)
 		if run.sentences[s.ID] != nil {
 			for _, t := range toks {
@@ -120,14 +123,14 @@ func buildRussian(c russianConfig) error {
 		}
 	}
 	fmt.Fprintf(c.Log, "reading the form index for %d distinct words\n", len(need))
-	if run.forms, err = loadRuForms(c.Forms, need); err != nil {
+	if run.forms, err = loadForms(c.Forms, c.lang.code, need); err != nil {
 		return err
 	}
 	skipWords := map[string]bool{}
 	for _, w := range rr.SkipWords {
 		skipWords[w] = true
 	}
-	linker := &ruLinker{forms: run.forms, words: run.words, names: names, rules: rr, skip: skipWords}
+	linker := &wordLinker{forms: run.forms, words: run.words, names: names, rules: rr, skip: skipWords}
 	for _, id := range sortedIDs(run.sentences) {
 		s := run.sentences[id]
 		known := 0
@@ -137,7 +140,7 @@ func buildRussian(c russianConfig) error {
 			switch how {
 			case linkFiled:
 				known++
-				if !slices.ContainsFunc(s.words, func(o ruWord) bool { return o.key == w.key }) {
+				if !slices.ContainsFunc(s.words, func(o entryWord) bool { return o.key == w.key }) {
 					s.words = append(s.words, w)
 				}
 				run.byKey[w.key] = w
@@ -181,16 +184,16 @@ func buildRussian(c russianConfig) error {
 // file groups a pack's sentences under their words: the coverage rule, the
 // skip list, then at most maxPerWord a word, shortest first (then a native
 // owner, then the lower id).
-func (r *ruRun) file(p *ruPack, list []*candidate) {
-	rr := r.cfg.Rules.Russian
-	for _, step := range []string{stepRuCoverage, stepRuNoWord, stepRuSkip} {
+func (r *filedRun) file(p *filedPack, list []*candidate) {
+	rr := r.cfg.lang.section(r.cfg.Rules)
+	for _, step := range []string{stepFiledCoverage, stepFiledNoWord, stepFiledSkip} {
 		p.drops.add(step, 0)
 	}
 	byKey := map[string][]*candidate{}
 	for _, c := range list {
 		s := r.sentences[c.s.ID]
 		if s.coverage < rr.MinCoverage || len(s.tokens) == 0 {
-			p.drops.add(stepRuCoverage, 1)
+			p.drops.add(stepFiledCoverage, 1)
 			continue
 		}
 		filed := false
@@ -203,9 +206,9 @@ func (r *ruRun) file(p *ruPack, list []*candidate) {
 		}
 		if !filed {
 			if len(s.words) > 0 {
-				p.drops.add(stepRuSkip, 1)
+				p.drops.add(stepFiledSkip, 1)
 			} else {
-				p.drops.add(stepRuNoWord, 1)
+				p.drops.add(stepFiledNoWord, 1)
 			}
 		}
 	}
@@ -231,7 +234,7 @@ func (r *ruRun) file(p *ruPack, list []*candidate) {
 		if len(cs) > r.cfg.Rules.MaxPerWord {
 			cs = cs[:r.cfg.Rules.MaxPerWord]
 		}
-		p.groups = append(p.groups, ruGroup{word: r.byKey[key], sentences: cs})
+		p.groups = append(p.groups, filedGroup{word: r.byKey[key], sentences: cs})
 		for _, c := range cs {
 			inPack[c.s.ID] = c
 		}
@@ -272,7 +275,7 @@ type skipLine struct {
 
 // skipped reports whether the skip list leaves the sentence out under the
 // word in the pack, and records the lines that matched.
-func (r *ruRun) skipped(id int64, key, pack string) bool {
+func (r *filedRun) skipped(id int64, key, pack string) bool {
 	hit := false
 	for _, s := range r.skips {
 		if s.id == id && (s.key == "*" || s.key == key) && (s.pack == "*" || s.pack == pack) {
@@ -286,7 +289,7 @@ func (r *ruRun) skipped(id int64, key, pack string) bool {
 // readSkipList reads the skip list: "#" lines are comments; every other
 // line is id, entry key or "*", pack ("en", "de" … or "*") and the reason,
 // tab separated. A missing file is an empty list.
-func readSkipList(file string, rr *RussianRules) ([]skipLine, error) {
+func readSkipList(file string, rr *FiledRules) ([]skipLine, error) {
 	f, err := os.Open(file)
 	if os.IsNotExist(err) {
 		return nil, nil

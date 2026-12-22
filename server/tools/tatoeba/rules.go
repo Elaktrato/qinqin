@@ -39,7 +39,7 @@ type Rules struct {
 	// russian command from per-language files the russian-packs workflow
 	// downloads; the shared fields above (tags, reviews, orphans, the cap)
 	// apply to them too.
-	Russian *RussianRules `json:"russian,omitempty"`
+	Russian *FiledRules `json:"russian,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -71,15 +71,16 @@ type LangRules struct {
 	DefaultReadings map[string]string `json:"defaultReadings"`
 }
 
-// RussianRules are the rules of the Russian packs (#720): one Tatoeba
-// language (rus), lemmatised through the ru-forms index and filed under the
-// ru-words entries, one pack per translation language (the one-pair rule).
-type RussianRules struct {
+// FiledRules are the rules of the filed packs of one language (Russian
+// #720, European Portuguese #744): one Tatoeba language (rus, por),
+// lemmatised through the language's form index and filed under its words
+// pack entries, one pack per translation language (the one-pair rule).
+type FiledRules struct {
 	Notes    []string `json:"notes,omitempty"`
 	Tatoeba  string   `json:"tatoeba"`
 	MinRunes int      `json:"minRunes"`
 	// MaxRunes bounds a sentence (and maxTranslationRunes its
-	// translation); at most 200 (plan R6).
+	// translation); at most 200 (plans R6, P6).
 	MaxRunes int `json:"maxRunes"`
 	// MinCoverage is the share of a sentence's words the form index must
 	// know (a name counts as known).
@@ -95,14 +96,14 @@ type RussianRules struct {
 	// SkipWords are lemmas (as written) that get no group.
 	SkipWords []string `json:"skipWords"`
 	// ReviewWords is how many of the most frequent words the teacher
-	// review sample covers (review-ru.tsv).
-	ReviewWords int           `json:"reviewWords"`
-	Packs       []RussianPack `json:"packs"`
+	// review sample covers (review-<lang>.tsv).
+	ReviewWords int         `json:"reviewWords"`
+	Packs       []FiledPack `json:"packs"`
 }
 
-// RussianPack is one Russian pack: its translations' Tatoeba code and its
+// FiledPack is one filed pack: its translations' Tatoeba code and its
 // glossLanguage ("" for English, the default).
-type RussianPack struct {
+type FiledPack struct {
 	PackID        string `json:"packId"`
 	Name          string `json:"name"`
 	Translation   string `json:"translation"`
@@ -111,42 +112,42 @@ type RussianPack struct {
 
 // gloss is the pack's meaning language as the skip list and the review
 // name it: its glossLanguage, else en.
-func (p RussianPack) gloss() string {
+func (p FiledPack) gloss() string {
 	if p.GlossLanguage == "" {
 		return "en"
 	}
 	return p.GlossLanguage
 }
 
-// maxRussianRunes is the plan's bound on a Russian sentence (R6).
-const maxRussianRunes = 200
+// maxFiledRunes is the plans' bound on a filed sentence (R6, P6).
+const maxFiledRunes = 200
 
-func (r *RussianRules) check() error {
+func (r *FiledRules) check(name string) error {
 	switch {
 	case r.Tatoeba == "":
-		return fmt.Errorf("russian: tatoeba is required")
-	case r.MinRunes < 1 || r.MaxRunes < r.MinRunes || r.MaxRunes > maxRussianRunes:
-		return fmt.Errorf("russian: need 1 <= minRunes <= maxRunes <= %d", maxRussianRunes)
+		return fmt.Errorf("%s: tatoeba is required", name)
+	case r.MinRunes < 1 || r.MaxRunes < r.MinRunes || r.MaxRunes > maxFiledRunes:
+		return fmt.Errorf("%s: need 1 <= minRunes <= maxRunes <= %d", name, maxFiledRunes)
 	case r.MinCoverage < 0 || r.MinCoverage > 1:
-		return fmt.Errorf("russian: minCoverage must be between 0 and 1")
+		return fmt.Errorf("%s: minCoverage must be between 0 and 1", name)
 	case r.NameShare <= 0 || r.NameShare > 1 || r.NameMinCount < 1:
-		return fmt.Errorf("russian: need 0 < nameShare <= 1 and nameMinCount >= 1")
+		return fmt.Errorf("%s: need 0 < nameShare <= 1 and nameMinCount >= 1", name)
 	case r.ReviewWords < 1:
-		return fmt.Errorf("russian: reviewWords must be at least 1")
+		return fmt.Errorf("%s: reviewWords must be at least 1", name)
 	case len(r.Packs) == 0:
-		return fmt.Errorf("russian: no packs")
+		return fmt.Errorf("%s: no packs", name)
 	}
 	ids, glosses := map[string]bool{}, map[string]bool{}
 	for i, p := range r.Packs {
 		switch {
 		case p.PackID == "" || p.Name == "" || p.Translation == "":
-			return fmt.Errorf("russian: pack %d: packId, name and translation are required", i)
+			return fmt.Errorf("%s: pack %d: packId, name and translation are required", name, i)
 		case ids[p.PackID] || glosses[p.gloss()]:
-			return fmt.Errorf("russian: pack %s: one pack per id and per translation language", p.PackID)
+			return fmt.Errorf("%s: pack %s: one pack per id and per translation language", name, p.PackID)
 		case p.GlossLanguage == "en":
-			return fmt.Errorf("russian: pack %s: English is the default; leave glossLanguage out", p.PackID)
+			return fmt.Errorf("%s: pack %s: English is the default; leave glossLanguage out", name, p.PackID)
 		case p.GlossLanguage != "" && !glossCode.MatchString(p.GlossLanguage):
-			return fmt.Errorf("russian: pack %s: glossLanguage %q is not a code like de", p.PackID, p.GlossLanguage)
+			return fmt.Errorf("%s: pack %s: glossLanguage %q is not a code like de", name, p.PackID, p.GlossLanguage)
 		}
 		ids[p.PackID], glosses[p.gloss()] = true, true
 	}
@@ -193,7 +194,7 @@ func (r Rules) check() error {
 		return fmt.Errorf("no languages")
 	}
 	if r.Russian != nil {
-		if err := r.Russian.check(); err != nil {
+		if err := r.Russian.check("russian"); err != nil {
 			return err
 		}
 	}
