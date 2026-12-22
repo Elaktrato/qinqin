@@ -2688,6 +2688,6 @@
   {"key":"câmbio|noun","form":"câmbio","topics":["money","travel"],"confidence":0.9,"basis":"agent","review":"changed","by":["pt-teacher-1","pt-teacher-2"],"note":"câmbio as gearbox/gear stick is Brazilian; in Portugal it is currency exchange | gear change (câmbio) is Brazilian; in Portugal it is caixa de velocidades"},
   {"key":"vulcão|noun","form":"vulcão","topics":["geography","nature"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["pt-teacher-1","pt-teacher-2"]},
   {"key":"cocó|noun|2","form":"cocó","topics":["body","animals"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["pt-teacher-1","pt-teacher-2"]},
-  {"key":"totó|noun","form":"totó","topics":["hobbies","character"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["pt-teacher-1","pt-teacher-2"]}
+  {"key":"totó|noun","form":"totó","topics":["character"],"confidence":0.9,"basis":"agent","review":"changed","by":["pt-teacher-1","pt-teacher-2"],"note":"round 2: round 2, both teachers: in Portugal totó is a silly person (dork); table football is matraquilhos and totó for it is Brazilian, so not hobbies; teacher 1 also named people, teacher 2 only character, so the topic both named"}
  ]
 }
