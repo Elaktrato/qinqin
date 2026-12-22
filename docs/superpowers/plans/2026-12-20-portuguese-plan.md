@@ -932,6 +932,12 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   topic (R13's round-2 prompt with the teacher's role), blocking points only; a blocking word is applied when both
   name it, else the adjudicator decides. The PR stays a draft until both answer `{"none": true}` or their points are
   applied (`scripts/topics/pt/REVIEW.md`, "Round 2").
+- **P13.9 The labels follow the levels of #873** (2026-12-22): the batches are keyed to a local build of
+  `feature/pt-data-v014`; `prune pt` drops the words that build no longer names (200, with their answers), `plan pt`
+  adds the new ones (204, batches 19 and 20), which go through every stage and round 2. A round-2 point is written to
+  the batch's `round2` list with who named it (both teachers, or the adjudicator); `buildLabels` applies it as
+  `changed` (both) or `adjudicated`, and a point with no topic leaves the word without a label (*trem*, which
+  `topic-coverage.test.mjs` names).
 
 ## 9. Owner answers (2026-12-20)
 

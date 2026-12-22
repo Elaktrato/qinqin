@@ -253,7 +253,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
   by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the
   Sources page credits OpenRussian for them.
-- **Topics for European Portuguese words** (#747). The server now knows the themes of 2,655 Portuguese words: every
+- **Topics for European Portuguese words** (#747). The server now knows the themes of 2,659 Portuguese words: every
   word of ≈ A1 to ≈ B1 and the other levelled words that have a picture, so a Portuguese course can fill its units by
   theme. Suggested by AI and reviewed by AI agents acting as native teachers of European Portuguese, not yet by a
   person; the Sources page credits English Wiktionary for them.

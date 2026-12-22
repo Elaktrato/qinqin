@@ -8,14 +8,12 @@
   "c": "pt-adjudicator"
  },
  "items": [
-  {"i":2551,"key":"rotar|verb","form":"rotar"},
   {"i":2552,"key":"recomendar|verb","form":"recomendar"},
   {"i":2553,"key":"imediato|adjective","form":"imediato"},
   {"i":2554,"key":"boneca|noun","form":"boneca"},
   {"i":2555,"key":"medicina|noun","form":"medicina"},
   {"i":2556,"key":"incidente|adjective","form":"incidente"},
   {"i":2557,"key":"consertar|verb","form":"consertar"},
-  {"i":2558,"key":"vazia|noun","form":"vazia"},
   {"i":2559,"key":"manchar|verb","form":"manchar"},
   {"i":2560,"key":"picar|verb","form":"picar"},
   {"i":2561,"key":"conferência|noun","form":"conferência"},
@@ -38,7 +36,6 @@
   {"i":2578,"key":"tigre|noun","form":"tigre","picture":["animals"]},
   {"i":2579,"key":"transmissão|noun","form":"transmissão","picture":["law"]},
   {"i":2580,"key":"tarte|noun","form":"tarte","picture":["food"]},
-  {"i":2581,"key":"pasta|noun","form":"pasta","picture":["work"]},
   {"i":2582,"key":"infantil|adjective","form":"infantil","picture":["people"]},
   {"i":2583,"key":"barata|noun","form":"barata","picture":["animals"]},
   {"i":2584,"key":"motel|noun","form":"motel","picture":["city"]},
@@ -115,14 +112,12 @@
   {"i":2655,"key":"calendário|noun","form":"calendário","picture":["work"]}
  ],
  "suggest": [
-  {"i":2551,"t":["movement","actions"]},
   {"i":2552,"t":["communication","thinking"]},
   {"i":2553,"t":["time"]},
   {"i":2554,"t":["hobbies"]},
   {"i":2555,"t":["health","science","school"]},
   {"i":2556,"t":["law"]},
   {"i":2557,"t":["home","actions"]},
-  {"i":2558,"t":["qualities"]},
   {"i":2559,"t":["clothing","home"]},
   {"i":2560,"t":["food","animals","health"]},
   {"i":2561,"t":["work","communication","media"]},
@@ -145,7 +140,6 @@
   {"i":2578,"t":["animals"]},
   {"i":2579,"t":["media","transport"]},
   {"i":2580,"t":["food"]},
-  {"i":2581,"t":["school","work","technology"]},
   {"i":2582,"t":["people","qualities"]},
   {"i":2583,"t":["animals"]},
   {"i":2584,"t":["travel"]},
@@ -222,14 +216,12 @@
   {"i":2655,"t":["calendar"]}
  ],
  "a": [
-  {"i":2551,"v":"ok"},
   {"i":2552,"v":"ok"},
   {"i":2553,"v":"ok"},
   {"i":2554,"v":"ok"},
   {"i":2555,"v":"ok"},
   {"i":2556,"v":"ok"},
   {"i":2557,"v":"ok"},
-  {"i":2558,"v":"ok"},
   {"i":2559,"v":"ok"},
   {"i":2560,"v":"ok"},
   {"i":2561,"v":"ok"},
@@ -252,7 +244,6 @@
   {"i":2578,"v":"ok"},
   {"i":2579,"v":"ok"},
   {"i":2580,"v":"ok"},
-  {"i":2581,"v":"change","t":["school","technology","routine"],"n":"pasta de dentes is A1 routine vocabulary; schoolbag and computer folder cover the other uses"},
   {"i":2582,"v":"ok"},
   {"i":2583,"v":"ok"},
   {"i":2584,"v":"ok"},
@@ -329,14 +320,12 @@
   {"i":2655,"v":"ok"}
  ],
  "b": [
-  {"i":2551,"v":"ok"},
   {"i":2552,"v":"ok"},
   {"i":2553,"v":"ok"},
   {"i":2554,"v":"ok"},
   {"i":2555,"v":"ok"},
   {"i":2556,"v":"ok"},
   {"i":2557,"v":"ok"},
-  {"i":2558,"v":"ok"},
   {"i":2559,"v":"ok"},
   {"i":2560,"v":"ok"},
   {"i":2561,"v":"ok"},
@@ -359,7 +348,6 @@
   {"i":2578,"v":"ok"},
   {"i":2579,"v":"change","t":["media"],"n":"broadcast is the learner's meaning; the gearbox sense is technical"},
   {"i":2580,"v":"ok"},
-  {"i":2581,"v":"ok"},
   {"i":2582,"v":"ok"},
   {"i":2583,"v":"ok"},
   {"i":2584,"v":"ok"},
@@ -438,7 +426,9 @@
  "c": [
   {"i":2574,"t":["culture"],"n":"A dragon is a mythical creature from legends; it does not belong in the animals unit."},
   {"i":2577,"t":["school","technology","work"],"n":"In Portugal ficha is a worksheet or form (ficha de trabalho, ficha de inscrição) and an electric plug; health is a minor use."},
-  {"i":2579,"t":["media"],"n":"Broadcast (transmissão em direto) is the learner's meaning; the gearbox sense is technical."},
-  {"i":2581,"t":["school","technology","routine"],"n":"Pasta de dentes is A1 routine vocabulary, and the schoolbag and computer folder cover the other common uses; work is covered by the folder sense."}
+  {"i":2579,"t":["media"],"n":"Broadcast (transmissão em direto) is the learner's meaning; the gearbox sense is technical."}
+ ],
+ "round2": [
+  {"i":2643,"t":[],"by":["pt-teacher-1","pt-teacher-2"],"n":"round 2, both teachers: trem as the train is Brazilian (Portugal: comboio) and its other senses (trem de cozinha, trem de aterragem) are rare at A1-B1; no topic"}
  ]
 }

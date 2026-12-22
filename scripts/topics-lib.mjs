@@ -275,6 +275,17 @@ export function ptRekey(items, info) {
 }
 
 /**
+ * A batch without the words a new build no longer lists (`keep`: the forms the build's targets name), each stage's
+ * answers about them dropped too. Returns the batch and the keys it dropped.
+ */
+export function ptPrune(batch, keep) {
+	const kept = new Set(batch.items.filter((it) => keep.has(it.form)).map((it) => it.i));
+	const out = { ...batch, items: batch.items.filter((it) => kept.has(it.i)) };
+	for (const stage of ['suggest', 'a', 'b', 'c', 'd', 'round2']) if (Array.isArray(batch[stage])) out[stage] = batch[stage].filter((x) => kept.has(x.i));
+	return { batch: out, dropped: batch.items.filter((it) => !kept.has(it.i)).map((it) => it.key) };
+}
+
+/**
  * An agent stage run by hand (topic-agents.mjs run … --answers <dir>), where `claude -p` cannot be called: batch N's
  * prompt is written to <dir>/prompts/<stage>/<NNN>.md and its answer read from <dir>/answers/<stage>/<NNN>.out. `have`
  * names the files in <dir>/answers/<stage>/. Returns batch N's answer files in the order they were asked (<NNN>.out,
@@ -396,12 +407,27 @@ export function buildLabels(language, batches, picture, ids, meta) {
 		const b = readAnswers(batch.b ?? [], ids, opt);
 		const c = readAnswers(batch.c ?? [], ids, opt);
 		const senseCheck = new Map((batch.d ?? []).filter((x) => Number.isInteger(x.i) && Array.isArray(x.keep)).map((x) => [x.i, x.keep.map(Number)]));
+		const round2 = new Map((batch.round2 ?? []).filter((x) => Number.isInteger(x.i)).map((x) => [x.i, x]));
 		const r = batch.reviewers;
 		for (const item of batch.items) {
 			const s = suggest.get(item.i);
 			if (!s || s.ok) continue;
 			const d = decide(s, { a: a.get(item.i), b: b.get(item.i), c: c.get(item.i) });
 			const by = [r.a, r.b, ...(c.has(item.i) && d.review === 'adjudicated' ? [r.c] : [])];
+			// round 2 (the whole result read again): a point both teachers named, or one the adjudicator decided,
+			// replaces the label; no topics leaves the word out
+			const second = round2.get(item.i);
+			if (second) {
+				const named = second.by ?? [];
+				const both = named.includes(r.a) && named.includes(r.b);
+				if (!both && !named.includes(r.c)) throw new Error(`batch ${batch.batch}, word ${item.i}: a round 2 change needs both teachers or the adjudicator`);
+				const t = cleanTopics(second.t ?? [], ids);
+				if (t.length !== (second.t ?? []).length) throw new Error(`batch ${batch.batch}, word ${item.i}: round 2 names a topic the list lacks`);
+				if (!t.length) continue;
+				Object.assign(d, { t, confidence: both ? CONFIDENCE.changed : CONFIDENCE.adjudicated, review: both ? 'changed' : 'adjudicated', note: `round 2: ${second.n ?? ''}`.trim().slice(0, MAX_NOTE) });
+				delete d.s;
+				if (!both && !by.includes(r.c)) by.push(r.c);
+			}
 			// the sense check: a teacher keeps only the sense rows a learner of these levels needs
 			const check = senseCheck.get(item.i);
 			if (check && d.s) {

@@ -17,6 +17,7 @@ import {
 	overlayAnnotations,
 	parseJsonLines,
 	pictureTopics,
+	ptPrune,
 	ptRekey,
 	ptTargets,
 	ptWordInfo,
@@ -423,4 +424,71 @@ test('exchangeFiles: a stage run by hand reads every answer file of a batch in o
 		answer: '/x/answers/a/003-3.out'
 	});
 	assert.throws(() => exchangeFiles('/x', 'e', 1, []), /stage/);
+});
+
+test('buildLabels: a round-2 entry both teachers named replaces the label, and an empty one leaves the word out (#747)', () => {
+	const batch = {
+		language: 'pt',
+		batch: 1,
+		reviewers: { suggest: 'pt-labeller', a: 'pt-teacher-1', b: 'pt-teacher-2', c: 'pt-adjudicator' },
+		items: [
+			{ i: 1, key: 'pão|noun', form: 'pão' },
+			{ i: 2, key: 'trem|noun', form: 'trem' },
+			{ i: 3, key: 'vinho|noun', form: 'vinho' }
+		],
+		suggest: [{ i: 1, t: ['food'] }, { i: 2, t: ['work'] }, { i: 3, t: ['food'] }],
+		a: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }, { i: 3, v: 'ok' }],
+		b: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }, { i: 3, v: 'ok' }],
+		round2: [
+			{ i: 2, t: [], by: ['pt-teacher-1', 'pt-teacher-2'], n: 'Brazilian' },
+			{ i: 3, t: ['drink', 'food'], by: ['pt-teacher-1', 'pt-teacher-2'], n: 'a drink first' }
+		]
+	};
+	const file = buildLabels('pt', [batch], new Map(), IDS, { attribution: 'A', reviewers: [] });
+	assert.deepEqual(file.labels, [
+		{ key: 'pão|noun', form: 'pão', topics: ['food'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['pt-teacher-1', 'pt-teacher-2'] },
+		{ key: 'vinho|noun', form: 'vinho', topics: ['drink', 'food'], confidence: 0.9, basis: 'agent', review: 'changed', by: ['pt-teacher-1', 'pt-teacher-2'], note: 'round 2: a drink first' }
+	]);
+	// a point only one teacher named counts once the adjudicator decided it
+	const one = { ...batch, round2: [{ i: 3, t: ['drink'], by: ['pt-teacher-1', 'pt-adjudicator'], n: 'drink' }] };
+	assert.deepEqual(buildLabels('pt', [one], new Map(), IDS, { attribution: 'A', reviewers: [] }).labels[2], {
+		key: 'vinho|noun',
+		form: 'vinho',
+		topics: ['drink'],
+		confidence: 0.8,
+		basis: 'agent',
+		review: 'adjudicated',
+		by: ['pt-teacher-1', 'pt-teacher-2', 'pt-adjudicator'],
+		note: 'round 2: drink'
+	});
+	assert.throws(() => buildLabels('pt', [{ ...batch, round2: [{ i: 3, t: ['drink'], by: ['pt-teacher-1'], n: 'x' }] }], new Map(), IDS, { attribution: 'A', reviewers: [] }), /round 2/);
+});
+
+test('ptPrune: the words a new build no longer lists leave the batch with their answers', () => {
+	const batch = {
+		language: 'pt',
+		batch: 1,
+		items: [
+			{ i: 1, key: 'pão|noun', form: 'pão' },
+			{ i: 2, key: 'jack|noun', form: 'jack' }
+		],
+		suggest: [{ i: 1, t: ['food'] }, { i: 2, t: ['people'] }],
+		a: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }],
+		b: [{ i: 1, v: 'ok' }, { i: 2, v: 'change', t: ['work'] }],
+		c: [{ i: 2, t: ['people'] }],
+		round2: [{ i: 2, t: [], by: ['pt-teacher-1', 'pt-teacher-2'] }]
+	};
+	const r = ptPrune(batch, new Set(['pão', 'vinho']));
+	assert.deepEqual(r.dropped, ['jack|noun']);
+	assert.deepEqual(r.batch, {
+		language: 'pt',
+		batch: 1,
+		items: [{ i: 1, key: 'pão|noun', form: 'pão' }],
+		suggest: [{ i: 1, t: ['food'] }],
+		a: [{ i: 1, v: 'ok' }],
+		b: [{ i: 1, v: 'ok' }],
+		c: [],
+		round2: []
+	});
+	assert.deepEqual(ptPrune(batch, new Set(['pão', 'jack'])).dropped, []);
 });

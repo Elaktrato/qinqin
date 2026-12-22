@@ -22,6 +22,10 @@
 //       moves the Portuguese batch items to the keys of another pt-words
 //       build (the entry each form resolves to) and lists what changed: run
 //       it on each new build before plan pt, then label the changed items.
+//   node scripts/topic-agents.mjs prune pt --pt <dir> --cache <dir>
+//       drops the Portuguese batch items (and every stage's answers about them)
+//       whose form the build's words no longer name (it left ≈ A1-≈ B1 and has
+//       no picture), and lists them: run it with rekey, before plan pt.
 //   node scripts/topic-agents.mjs run <zh|ja|ru|pt> <suggest|a|b|c|d> [--list <levels.json>] [--ru <dir> --cache <dir>] [--jobs N] [--batches 1,3] [--answers <dir>]
 //       asks the stage's agent (scripts/topics/reviewers.json) about every
 //       batch and writes its answers into the batch file: `suggest` labels
@@ -51,7 +55,7 @@ import { openmojiConcepts, parseJMdict, parseTsv, svgLooksPlain } from './images
 import { fetchPinned, zipExtract, zipList } from './images-io.mjs';
 import { matchEntries } from './picture-match.mjs';
 import { batchFiles, inputs, root } from './build-topic-labels.mjs';
-import { GROUP_TOPICS_HEADER, cedictSenses, decide, exchangeFiles, groupRows, groupTopics, jaTargets, overlayAnnotations, parseJsonLines, pictureTopics, ptRekey, ptTargets, ptWordInfo, readAnswers, ruTargets, senseRows, zhTargets } from './topics-lib.mjs';
+import { GROUP_TOPICS_HEADER, cedictSenses, decide, exchangeFiles, groupRows, groupTopics, jaTargets, overlayAnnotations, parseJsonLines, pictureTopics, ptPrune, ptRekey, ptTargets, ptWordInfo, readAnswers, ruTargets, senseRows, zhTargets } from './topics-lib.mjs';
 
 const BATCH = 150;
 const JA_LEVELS = ['≈ N5', '≈ N4', '≈ N3'];
@@ -336,7 +340,7 @@ function exchangeBatch(lang, stage, file, byWord, role, dir) {
 /** A batch file: the header as JSON, one item or answer per line. */
 export function formatBatch(b) {
 	const list = (xs) => `[\n${xs.map((x) => '  ' + JSON.stringify(x)).join(',\n')}\n ]`;
-	const keys = ['items', 'suggest', 'a', 'b', 'c', 'd'].filter((k) => b[k]);
+	const keys = ['items', 'suggest', 'a', 'b', 'c', 'd', 'round2'].filter((k) => b[k]);
 	const head = { ...b };
 	for (const k of keys) delete head[k];
 	const top = JSON.stringify(head, null, 1).replace(/\n}$/, '');
@@ -345,7 +349,7 @@ export function formatBatch(b) {
 
 async function main() {
 	const [cmd, lang, ...rest] = process.argv.slice(2);
-	if (!['zh', 'ja', 'ru', 'pt'].includes(lang)) throw new Error('usage: topic-agents.mjs plan|run|rekey <zh|ja|ru|pt> ...');
+	if (!['zh', 'ja', 'ru', 'pt'].includes(lang)) throw new Error('usage: topic-agents.mjs plan|run|rekey|prune <zh|ja|ru|pt> ...');
 	if (cmd === 'rekey') {
 		const o = opts(rest);
 		if (lang !== 'pt' || !o.pt) throw new Error('usage: topic-agents.mjs rekey pt --pt <portuguesepacks build>');
@@ -356,6 +360,18 @@ async function main() {
 			for (const c of r.changed) console.log(`${f.split('/').pop()}: ${c.form} ${c.from} -> ${c.to}`);
 			for (const m of r.missing) console.log(`${f.split('/').pop()}: ${m}: no pt-words entry`);
 			if (r.changed.length) writeFileSync(f, formatBatch({ ...b, items: r.items }));
+		}
+		return;
+	}
+	if (cmd === 'prune') {
+		const o = opts(rest);
+		if (lang !== 'pt' || !o.pt || !o.cache) throw new Error('usage: topic-agents.mjs prune pt --pt <portuguesepacks build> --cache <dir>');
+		const keep = new Set((await ptTargetList(o)).map((w) => w.form));
+		for (const f of batchFiles('pt')) {
+			const r = ptPrune(JSON.parse(readFileSync(f, 'utf8')), keep);
+			if (!r.dropped.length) continue;
+			console.log(`${f.split('/').pop()}: ${r.dropped.length} dropped: ${r.dropped.join(' ')}`);
+			writeFileSync(f, formatBatch(r.batch));
 		}
 		return;
 	}

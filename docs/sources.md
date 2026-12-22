@@ -373,7 +373,7 @@ contributors) and OpenMoji, as each file's `attribution` gives it:
   local `russianpacks` build (`--ru <dir>`).
 - **European Portuguese** (#747, read 2026-12-22): the words of ≈ A1–≈ B1 of `pt-levels` (the teachers' placements and
   FrequencyWords' `pt_full.txt` at commit `525f9b5`, CC BY-SA 4.0, #743; used only to choose the words) and the other
-  `pt-levels` words that have an OpenMoji picture, 2,655 words, each keyed to the `pt-words` entry its form resolves to
+  `pt-levels` words that have an OpenMoji picture, 2,659 words, each keyed to the `pt-words` entry its form resolves to
   (`<headword>|<part of speech>`, `|<n>` for a numbered homograph; English Wiktionary via kaikki.org, CC BY-SA 4.0) and
   labelled as a whole word (no sense rows, no reading). The agents read the word and its part of speech only; the
   batches keep only the words and the answers. Portuguese has no picture mapping, so the words with a picture were found
