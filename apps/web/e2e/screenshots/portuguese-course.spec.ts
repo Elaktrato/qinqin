@@ -119,7 +119,7 @@ async function shoot(
 	} else {
 		await page.goto(`/courses/play/${COURSE}/a1-hello/reading`);
 		await page.getByRole('button', { name: text['courses.start.begin'] }).click();
-		await expect(page.locator('.reading-text .body')).toContainText('Chamo-me Rita.');
+		await expect(page.locator('.reading-text .body')).toContainText('Eu chamo-me Rita.');
 	}
 	await expect(page.locator('html')).toHaveAttribute('data-scheme', t.scheme);
 	await page.mouse.move(0, 0);
