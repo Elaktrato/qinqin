@@ -63,7 +63,8 @@ test('the Portuguese drills: a noun’s article, its plural and a verb’s form,
 	const articles = page.getByRole('list', { name: msg('practice.genders.choicesLabel') }).getByRole('button');
 	await expect(articles).toHaveText(['o', 'a']);
 	await articles.first().click();
-	await expect(page.locator('.prompt')).toHaveText(/^\s*o\s+cão\s*$/);
+	await expect(page.locator('.prompt')).toHaveText(/^\s*o\s+cão\b/);
+	await expect(page.locator('.prompt .gender.der')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice/genders (answer)');
 	await expect.poll(() => drillEvents('drill.genders')).toEqual([{ item: cao, mode: 'choose', grade: 3, given: 'm' }]);
 
