@@ -159,7 +159,7 @@
    "wordCounts": false,
    "translation": false,
    "compounds": false,
-   "grammarDrills": [],
+   "grammarDrills": ["genders", "plurals", "verb-forms"],
    "clitics": {"me": "pronoun", "te": "pronoun", "se": "pronoun", "nos": "pronoun", "vos": "pronoun", "lhe": "pronoun", "lhes": "pronoun", "o": "pronoun", "a": "pronoun", "os": "pronoun", "as": "pronoun", "mo": "contraction", "ma": "contraction", "mos": "contraction", "mas": "contraction", "to": "contraction", "ta": "contraction", "tos": "contraction", "tas": "contraction", "lho": "contraction", "lha": "contraction", "lhos": "contraction", "lhas": "contraction"},
    "ipa": true,
    "separableParticles": []
