@@ -137,6 +137,8 @@ test('a Portuguese deck goes through a study session with typed answers', async 
 		await expect(page.getByText(new RegExp(`^${n} / [34]$`))).toBeVisible();
 		const card = page.getByRole('article', { name: /card$/ });
 		const box = card.getByRole('textbox', { name: msg('flashcards.card.typeWord') });
+		// The counter shows before the card's word has loaded: wait for the front, a word or a field, then read it.
+		await expect(box.or(card.locator('.fp-word'))).toBeVisible();
 		if ((await box.count()) > 0) {
 			const meaning = await text(page, '.front');
 			const status = card.getByRole('status');

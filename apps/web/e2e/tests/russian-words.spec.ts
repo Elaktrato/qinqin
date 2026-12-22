@@ -122,7 +122,10 @@ test('a Russian deck goes through a study session, its cards marking gender and 
 	for (let n = 1; n <= 3; n++) {
 		await expect(page.getByText(new RegExp(`^${n} / 3$`))).toBeVisible();
 		const card = page.getByRole('article', { name: /card$/ });
-		const recall = (await card.getByRole('textbox', { name: msg('flashcards.card.typeWord') }).count()) > 0;
+		const box = card.getByRole('textbox', { name: msg('flashcards.card.typeWord') });
+		// The counter shows before the card's word has loaded: wait for the front, a word or a field, then read it.
+		await expect(box.or(card.locator('.fp-word'))).toBeVisible();
+		const recall = (await box.count()) > 0;
 		if (recall) {
 			// A reverse card asks for учитель by its meaning; the mark comes with the answer.
 			await expect(card.getByRole('region', { name: msg('flashcards.card.meaning') })).toContainText('teacher');
