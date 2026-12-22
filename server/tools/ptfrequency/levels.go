@@ -520,7 +520,7 @@ func levelsReport(c levelsConfig, ps []placement, st levelsStats) string {
 		fmt.Fprintf(&b, "- %s: %d by frequency (ranks %d–%d)\n", levelCodes[i], st.filled[i], st.firstRank[i], st.lastRank[i])
 	}
 	fmt.Fprintf(&b, "- not taught (Brazilian or pre-1990 in pt-words), passed over: %s\n", all(st.passedOver))
-	fmt.Fprintf(&b, "- rude (a first sense labelled vulgar, offensive, derogatory or a slur; only a placement line gives one a level), passed over: %s\n", all(st.rude))
+	fmt.Fprintf(&b, "- rude (the first sense of every entry labelled vulgar, offensive or a slur; only a placement line gives one a level), passed over: %s\n", all(st.rude))
 	for i := 2; i < len(levelCodes); i++ {
 		fmt.Fprintf(&b, "\nThe first %d %s words by frequency, for the teachers' B1/B2 sample (REVIEW.md):\n\n%s\n",
 			len(st.firstFilled[i]), levelCodes[i], strings.Join(st.firstFilled[i], ", "))

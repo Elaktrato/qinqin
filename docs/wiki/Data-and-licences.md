@@ -367,7 +367,9 @@ go run ./tools/portuguesepacks coverage --packs /tmp/pt-packs --filled /tmp/pt-p
   FrequencyWords list for Portuguese (OpenSubtitles 2018, European; the commit, size and SHA-256 are in
   `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
   before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb the bundled
-  clitic rules (`pt-lemma`) read in it, and with `--forms` every form of the `pt-forms` index counts too (#741). It gives a
+  clitic rules (`pt-lemma`) read in it, and with `--forms` every form of the `pt-forms` index counts too (#741). An entry
+  that is only a form of another word (#743: *vamos*, *pais*, *é* the letter, a verb form with no table; with `--glosses`
+  the English meanings of `enwiktionary-pt-en` say which) takes no count of its own: its form counts for that word. It gives a
   Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
   `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
   spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in
@@ -379,7 +381,7 @@ at the pinned commit and run, from `server/`:
 
 ```sh
 curl -sLo /tmp/pt_full.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_full.txt
-go run ./tools/ptfrequency --words <packs>/pt-words --forms <packs>/pt-forms --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
+go run ./tools/ptfrequency --words <packs>/pt-words --forms <packs>/pt-forms --glosses <packs>/enwiktionary-pt-en --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
 ```
 
 The build refuses a list whose size or SHA-256 differs from the pin. Check `REPORT-frequency.md` (its "Top 500 as the
@@ -393,13 +395,15 @@ decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines
   Camões / CAPLE levels", as four level decks "≈ A1" to "≈ B2" under Ready-made decks. A1 and A2 are the words agents
   acting as native European Portuguese teachers placed by hand, theme by theme (`server/tools/ptfrequency/
   levels-placements.tsv`, review in `REVIEW.md`); B1 and B2 add the most frequent remaining words of `pt-frequency` up
-  to 1,300 and 2,000 words. Brazilian words and spellings from before 1990 never get a level.
+  to 1,300 and 2,000 words. Brazilian words and spellings from before 1990 never get a level, and with `--glosses` the
+  fill passes over rude words (every entry's first meaning vulgar, offensive or a slur): only a placement line gives
+  one a level.
 
 The `portuguese-packs` workflow builds both after `pt-words` (the list downloaded at the pinned commit, the reports in
 `portuguese-packs-report`, the zips in `portuguese-packs-release`). Locally, after the command above:
 
 ```sh
-go run ./tools/ptfrequency levels --words <packs>/pt-words --frequency /tmp/pt-freq/pt-frequency --version <version> --out /tmp/pt-levels
+go run ./tools/ptfrequency levels --words <packs>/pt-words --glosses <packs>/enwiktionary-pt-en --frequency /tmp/pt-freq/pt-frequency --version <version> --out /tmp/pt-levels
 ```
 
 Check `REPORT-levels.md` (the placements refused or naming no word, the first B1 and B2 words by frequency) before

@@ -11,15 +11,19 @@ package main
 //     preterite indicative of ir", "plural of rei"), a misspelling, an eye-dialect, pronunciation, nonstandard,
 //     text-messaging, obsolete, archaic or dated form or spelling (far, "obsolete form of fazer"), or a letter's name
 //     (é, ele); "alternative form of" alone is not enough (cobarde, the pt-PT word, is one of covarde);
-//   - with --glosses, a sense says the entry is the plural or the feminine of a taught word Y (pais "plural of pai",
-//     velha "female equivalent of velho", muita "feminine singular of muito"): h counts for Y;
 //   - a verb with no table of its own whose headword is a form of another verb (vamos, dá, tem);
-//   - an interjection, pronoun, determiner or article with no form of its own whose headword is a form of another
-//     word (é and estou of ser and estar, boa of bom, os of o, todos of todo);
-//   - a noun whose headword is a form of an adjective, determiner, pronoun or article (clara of claro, nova of novo).
+//   - an interjection whose headword is a form of another word and the headword of no other counted entry (é and
+//     estou of ser and estar; not ajuda!, a use of the noun ajuda, nor ótimo!);
+//   - a pronoun, determiner or article with no form of its own whose headword is a form of another one (os of the
+//     article o, todos of todo; not nada, a form of the verb nadar);
+//   - with --glosses, in rank once the evidence is known (markFormsOf): a sense says the entry is the plural or the
+//     feminine of a taught word Y (pais "plural of pai", muita "feminine singular of muito", velha "female
+//     equivalent of" the adjective velho; a female noun such as amiga is a word of its own), h is made a form of Y,
+//     and Y has at least half h's listed count as evidence (not música beside the rarer músico).
 //
-// A preposition, a conjunction, an adverb and a noun whose headword is a verb's form or a noun's plural keep their
-// count (para, caso, casa, férias): the counts cannot tell those apart, and the teachers' lines can.
+// A preposition, a conjunction, an adverb and a noun whose headword is a verb's or an adjective's form keep their
+// count (para, caso, casa, férias; clara, the egg white, of claro; vista of visto): the counts cannot tell casa from
+// clara, so stoplist.tsv names the noun entries that take an adjective's or a verb's count (#743).
 
 import (
 	"encoding/json"
@@ -40,11 +44,10 @@ const maxGlossesFile = 1 << 30
 
 // Reasons an entry takes no count, for the report.
 const (
-	reasonGloss     = "every sense a form or a variant"
-	reasonPluralOf  = "the plural or feminine of a word"
-	reasonVerbForm  = "a verb form with no table"
-	reasonFormWord  = "an interjection, pronoun or determiner that is a form"
-	reasonAdjective = "a noun that is an adjective's form"
+	reasonGloss    = "gloss"     // every sense a form or a variant
+	reasonPluralOf = "plural-of" // the plural or feminine of a word (markFormsOf)
+	reasonVerbForm = "verb-form" // a verb form with no table
+	reasonFormWord = "form-word" // an interjection, pronoun, determiner or article that is a form
 )
 
 var (
@@ -62,8 +65,10 @@ var (
 	textSpellingRe = regexp.MustCompile(`(?i)^\((?:[^)]*\b)?(text messaging|internet slang)\b[^)]*\)\s*.*\balternative spelling of\b`)
 	// pluralOfRe names the word a form entry is the plural or the feminine of.
 	pluralOfRe = regexp.MustCompile(`(?i)^((masculine|feminine) )?(plural|singular|feminine|masculine|female equivalent) of ([\p{L}-]+)`)
-	// rudeRe is a label in front of a sense that marks a rude word.
-	rudeRe = regexp.MustCompile(`(?i)\b(vulgar|offensive|derogatory|slur|obscene|pejorative)\b`)
+	// rudeRe is a label in front of a sense that marks a rude word; mildRe one that softens it ("sometimes
+	// offensive").
+	rudeRe = regexp.MustCompile(`(?i)\b(vulgar|offensive|slur|obscene)\b`)
+	mildRe = regexp.MustCompile(`(?i)\b(sometimes|possibly|often|mildly|rarely)\s+(vulgar|offensive)\b`)
 )
 
 // glossLine is an entry of a glosses pack's glosses.json: its key and its senses, each a list of glosses.
@@ -120,6 +125,19 @@ func (ix *index) othersOf(i int) []int {
 	return out
 }
 
+// hasSibling reports whether another entry written as the word at i takes a count (reasons: the other rules').
+func (ix *index) hasSibling(i int, reasons []string) bool {
+	w := ix.words[i]
+	return slices.ContainsFunc(ix.byWritten[formKey(w.written)], func(j int) bool {
+		return j != i && ix.words[j].written == w.written && reasons[j] == ""
+	})
+}
+
+// hasPOS reports whether one of the words ws has one of the parts of speech pos.
+func (ix *index) hasPOS(ws []int, pos ...string) bool {
+	return slices.ContainsFunc(ws, func(j int) bool { return slices.Contains(pos, ix.words[j].pos) })
+}
+
 // pluralTarget is the taught lower-case word a sense names as the entry's singular or masculine ("plural of pai").
 func (ix *index) pluralTarget(i int) (int, bool) {
 	for _, s := range ix.senses[i] {
@@ -128,7 +146,12 @@ func (ix *index) pluralTarget(i int) (int, bool) {
 			continue
 		}
 		for _, j := range ix.byWritten[formKey(m[4])] {
-			if w := ix.words[j]; j != i && w.written == m[4] && w.taught() && w.isLower() {
+			w := ix.words[j]
+			// A female noun is a word of its own (amiga); an adjective's is its form (velha).
+			if strings.EqualFold(m[3], "female equivalent") && w.pos != "adjective" {
+				continue
+			}
+			if j != i && w.written == m[4] && w.taught() && w.isLower() {
 				return j, true
 			}
 		}
@@ -136,45 +159,63 @@ func (ix *index) pluralTarget(i int) (int, bool) {
 	return 0, false
 }
 
-var (
-	formWordPOS = []string{"interjection", "pronoun", "determiner", "article"}
-	adjPOS      = []string{"adjective", "determiner", "pronoun", "article", "numeral"}
-)
+// formWordPOS: the parts of speech of the closed classes a form word belongs to (os, todos).
+var formWordPOS = []string{"pronoun", "determiner", "article"}
 
 // markFormEntries sets noCount on the entries that are a form of another word (the rules at the top of the file).
 // It runs after the forms are read (addWords, addForms) and the glosses (addGlosses), before rank.
 func (ix *index) markFormEntries() {
 	reasons := make([]string, len(ix.words))
+	ix.formOf = map[int]int{}
 	for i, w := range ix.words {
 		if !w.isLower() {
 			continue
 		}
 		others := ix.othersOf(i)
-		hasPOS := func(pos []string) bool {
-			return slices.ContainsFunc(others, func(j int) bool { return slices.Contains(pos, ix.words[j].pos) })
-		}
 		ss := ix.senses[i]
 		switch {
 		case len(ss) > 0 && !slices.ContainsFunc(ss, func(s string) bool { return !formSense(s) }):
 			reasons[i] = reasonGloss
-		case w.pos == "verb" && ix.formless(i) && hasPOS([]string{"verb"}):
+		case w.pos == "verb" && ix.formless(i) && ix.hasPOS(others, "verb"):
 			reasons[i] = reasonVerbForm
-		case slices.Contains(formWordPOS, w.pos) && ix.formless(i) && len(others) > 0:
+		case slices.Contains(formWordPOS, w.pos) && ix.formless(i) && ix.hasPOS(others, formWordPOS...):
 			reasons[i] = reasonFormWord
-		case w.pos == "noun" && hasPOS(adjPOS):
-			reasons[i] = reasonAdjective
-		}
-		if reasons[i] != "" {
-			continue
-		}
-		if j, ok := ix.pluralTarget(i); ok {
-			reasons[i] = reasonPluralOf
-			ix.add(w.written, j)
+		case w.pos != "interjection":
+			if j, ok := ix.pluralTarget(i); ok {
+				ix.formOf[i] = j
+				ix.add(w.written, j)
+			}
 		}
 	}
+	// An interjection last: it is a use of its own headword's word when another entry written so takes a count.
+	for i, w := range ix.words {
+		if w.isLower() && w.pos == "interjection" && reasons[i] == "" && len(ix.othersOf(i)) > 0 && !ix.hasSibling(i, reasons) {
+			reasons[i] = reasonFormWord
+		}
+	}
+	ix.hidden = map[string]bool{}
 	for i, r := range reasons {
 		ix.words[i].noCount = r
 	}
+	for f, ws := range ix.forms {
+		if slices.ContainsFunc(ws, func(i int) bool { return reasons[i] != "" }) {
+			ix.hidden[f] = true
+		}
+	}
+}
+
+// markFormsOf marks the entries a sense calls the plural or the feminine of a word Y (formOf) when Y has at least
+// half the entry's headword's listed count (headCount) as evidence, and returns them with that count, for the report.
+func (ix *index) markFormsOf(evidence map[int]int64, headCount map[string]int64) []string {
+	var out []string
+	for _, i := range slices.Sorted(maps.Keys(ix.formOf)) {
+		j, w := ix.formOf[i], ix.words[i]
+		if n := headCount[formKey(w.written)]; w.noCount == "" && n > 0 && 2*evidence[j] >= n {
+			ix.words[i].noCount = reasonPluralOf
+			out = append(out, fmt.Sprintf("%s (%s) %d", w.key, ix.words[j].written, n))
+		}
+	}
+	return out
 }
 
 // formEntryCounts is how many entries take no count, by reason, for the report.
@@ -201,7 +242,7 @@ func (ix *index) noteFormEntries(form string, n int64, st *freqStats) {
 	}
 	for _, i := range ix.forms[form] {
 		if w := ix.words[i]; w.noCount != "" && ix.isHead(i, form) {
-			st.formEntries = append(st.formEntries, fmt.Sprintf("%s %d", w.key, n))
+			st.formEntries = append(st.formEntries, fmt.Sprintf("%s (%s) %d", w.key, w.noCount, n))
 		}
 	}
 }
@@ -219,18 +260,22 @@ func (s stoplist) nameForms() map[string]string {
 	return out
 }
 
-// rude reports whether a taught word written so has a first sense labelled rude (vulgar, offensive, derogatory, a
-// slur): the level fill never takes it, and only a placement line gives it a level (owner, 2026-12-21: rude words stay
-// in the dictionary, labelled, never first).
+// rude reports whether every taught entry written so (with meanings) has a first sense labelled vulgar, offensive or
+// a slur (merda, queca; not esquisito, "strange", beside the derogatory noun "weirdo", nor anão, "sometimes
+// offensive"): the level fill never takes it, and only a placement line gives it a level (owner, 2026-12-21: rude
+// words stay in the dictionary, labelled, never first).
 func (ix *index) rude(written string) bool {
+	n := 0
 	for _, i := range ix.byWritten[formKey(written)] {
 		w := ix.words[i]
 		if w.written != written || !w.taught() || len(ix.senses[i]) == 0 {
 			continue
 		}
-		if l := labelsRe.FindString(ix.senses[i][0]); l != "" && rudeRe.MatchString(l) {
-			return true
+		l := labelsRe.FindString(ix.senses[i][0])
+		if !rudeRe.MatchString(l) || mildRe.MatchString(l) {
+			return false
 		}
+		n++
 	}
-	return false
+	return n > 0
 }

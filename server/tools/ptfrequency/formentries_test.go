@@ -37,7 +37,33 @@ const formWordsDict = `{"entries":[
 {"written":"féria","key":"féria|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"férias\"]}"}},
 {"written":"férias","key":"férias|noun","pos":["noun"]},
 {"written":"jack","key":"jack|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"jacks\"]}"}},
+{"written":"caro","key":"caro|adjective","pos":["adjective"],"attrs":{"grammar":"{\"pos\":\"adjective\",\"feminine\":[\"cara\"]}"}},
+{"written":"cara","key":"cara|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"caras\"]}"}},
+{"written":"nadar","key":"nadar|verb","pos":["verb"],"attrs":{"conjugation":"{\"indicative\":{\"present\":[\"nado\",\"nada\"]}}"}},
+{"written":"nada","key":"nada|pronoun","pos":["pronoun"]},
+{"written":"músico","key":"músico|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"feminine\":[\"música\"]}"}},
+{"written":"música","key":"música|noun","pos":["noun"]},
+{"written":"mente","key":"mente|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"mentes\"]}"}},
+{"written":"mentir","key":"mentir|verb","pos":["verb"],"attrs":{"conjugation":"{\"indicative\":{\"present\":[\"minto\",\"mente\"],\"preterite\":[\"mentiu\"]}}"}},
+{"written":"minto","key":"minto|verb","pos":["verb"]},
+{"written":"mentiu","key":"mentiu|verb","pos":["verb"]},
+{"written":"todo","key":"todo|adjective","pos":["adjective"],"attrs":{"grammar":"{\"pos\":\"adjective\",\"plural\":[\"todos\"],\"feminine\":[\"toda\"]}"}},
+{"written":"todo","key":"todo|determiner","pos":["determiner"],"attrs":{"grammar":"{\"pos\":\"determiner\",\"plural\":[\"todos\"],\"feminine\":[\"toda\"]}"}},
+{"written":"toda","key":"toda|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"todas\"]}"}},
+{"written":"toda","key":"toda|adjective","pos":["adjective"],"attrs":{"grammar":"{\"pos\":\"adjective\",\"plural\":[\"todas\"]}"}},
+{"written":"rapaz","key":"rapaz|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"rapazes\"],\"feminine\":[\"rapariga\"]}"}},
+{"written":"rapariga","key":"rapariga|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"raparigas\"]}"}},
+{"written":"ter","key":"ter|verb","pos":["verb"],"attrs":{"conjugation":"{\"indicative\":{\"present\":[\"tenho\"],\"imperfect\":[\"tinha\"]}}"}},
+{"written":"tinha","key":"tinha|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"tinhas\"]}"}},
+{"written":"ajudar","key":"ajudar|verb","pos":["verb"],"attrs":{"conjugation":"{\"indicative\":{\"present\":[\"ajudo\",\"ajuda\"]}}"}},
+{"written":"ajuda","key":"ajuda|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"ajudas\"]}"}},
+{"written":"ajuda","key":"ajuda|interjection","pos":["interjection"]},
+{"written":"amigo","key":"amigo|noun","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"feminine\":[\"amiga\"]}"}},
+{"written":"amiga","key":"amiga|noun","pos":["noun"]},
 {"written":"merda","key":"merda|noun","pos":["noun"]},
+{"written":"esquisito","key":"esquisito|adjective","pos":["adjective"]},
+{"written":"esquisito","key":"esquisito|noun","pos":["noun"]},
+{"written":"anão","key":"anão|noun","pos":["noun"]},
 {"written":"gato","key":"gato|noun","pos":["noun"]}
 ]}`
 
@@ -58,7 +84,12 @@ const formWordsGlosses = `{"entries":[
 {"word":"casa","key":"casa|noun","senses":[["house"]]},
 {"word":"férias","key":"férias|noun","senses":[["vacation (period taken off work or education)"]]},
 {"word":"jack","key":"jack|noun","senses":[["(electronics) jack (switch for a jack plug)"]]},
+{"word":"música","key":"música|noun","senses":[["music"],["female equivalent of músico"]]},
+{"word":"amiga","key":"amiga|noun","senses":[["female equivalent of amigo"]]},
 {"word":"merda","key":"merda|noun","senses":[["(vulgar) shit"],["a mess"]]},
+{"word":"esquisito","key":"esquisito|adjective","senses":[["strange; weird"]]},
+{"word":"esquisito","key":"esquisito|noun","senses":[["(derogatory) weirdo"]]},
+{"word":"anão","key":"anão|noun","senses":[["(sometimes offensive) short person"]]},
 {"word":"gato","key":"gato|noun","senses":[["cat"]]}
 ]}`
 
@@ -78,13 +109,34 @@ clara 350
 velho 300
 claro 250
 férias 200
-pai 150
+pai 500
 o 140
 faria 120
 casou 100
 paro 90
 faço 80
 merda 70
+cara 1000
+caro 50
+nada 2000
+nado 10
+música 900
+rapaz 300
+rapazes 200
+rapariga 150
+tenho 1000
+tinha 150
+ajudo 1000
+ajuda 300
+amigo 500
+amiga 300
+toda 1000
+todo 300
+todos 200
+músico 20
+mentiu 300
+minto 200
+mente 100
 gato 60
 quartei 1
 `
@@ -128,20 +180,28 @@ func formWordsRows(t *testing.T, ix *index, stop stoplist) map[string]int64 {
 }
 
 // A form counts toward its real lemma (#743, the ≈ B1 findings): an entry whose headword is a frequent form of another
-// word gets no rank of its own (é, vamos, pais, velha, clara, os), nor does an obsolete form (far); a rare verb whose
-// forms are common words is not established by them (quartar); a preposition, a noun and a plural-only noun keep
-// their counts (para, casa, férias).
+// word gets no rank of its own (é, vamos, pais, velha, os), nor does an obsolete form (far); a rare verb whose forms
+// are common words is not established by them (quartar keeps only quartei's count), nor are entries written as a
+// word's form when that word has evidence of its own (toda, the noun and the adjective, of todo); a preposition, a noun and a
+// plural-only noun keep their counts (para, casa, férias), and so do a noun that is an adjective's form (clara, cara:
+// the counts cannot tell them from casa; stoplist.tsv names such entries), a pronoun that is a verb's form (nada
+// beside nadar), a noun a sense calls the feminine of a rarer word (música beside músico), and a noun whose headword
+// is a verb's form (mente, the mind, of mentir): the pages of minto and mentiu take no count, and that leaves the
+// verb no more evidence than before; a headword with a fifth of the best evidence counts for its word (rapariga
+// beside rapaz, whose feminine it is; not tinha, ringworm, beside ter); and an interjection that is a use of its own
+// headword's noun keeps its count (ajuda!, not a form of ajudar), and so does a female noun (amiga, "female
+// equivalent of amigo": velha counts for velho because velho is an adjective).
 func TestFormsCountForTheirRealLemma(t *testing.T) {
 	ix := formWordsIndex(t)
 	rows := formWordsRows(t, ix, stoplist{words: map[string]string{}, forms: map[string]string{}, matched: map[string]bool{}})
-	for _, w := range []string{"é", "vamos", "pais", "velha", "clara", "os", "far"} {
+	for _, w := range []string{"é", "vamos", "pais", "velha", "os", "far", "toda", "tinha"} {
 		if n, ok := rows[w]; ok {
 			t.Errorf("%s has its own row (count %d), want none", w, n)
 		}
 	}
 	for w, want := range map[string]int64{
-		"quartar": 1, "ser": 6000, "ir": 3900, "pai": 950, "velho": 800, "claro": 600, "o": 840, "fazer": 200,
-		"quarto": 600, "para": 4000, "casa": 400, "férias": 200,
+		"quartar": 1, "ser": 6000, "ir": 3900, "pai": 1300, "velho": 800, "claro": 600, "o": 840, "fazer": 200, "música": 900, "mente": 100, "mentir": 500, "todo": 1500, "rapariga": 150, "rapaz": 650, "ter": 1150, "ajuda": 300, "amiga": 300,
+		"quarto": 600, "para": 4000, "casa": 400, "férias": 200, "cara": 1000, "nada": 2000,
 	} {
 		if rows[w] != want {
 			t.Errorf("%s: count %d, want %d", w, rows[w], want)
@@ -149,7 +209,7 @@ func TestFormsCountForTheirRealLemma(t *testing.T) {
 	}
 }
 
-// Without the glosses the rules that need no gloss still hold (vamos, os, quartar, velha and clara).
+// Without the glosses the rules that need no gloss still hold (vamos, os, quartar).
 func TestFormRulesWithoutGlosses(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "dictionary.json"), []byte(formWordsDict), 0o644); err != nil {
@@ -161,7 +221,7 @@ func TestFormRulesWithoutGlosses(t *testing.T) {
 	}
 	ix.markFormEntries()
 	rows := formWordsRows(t, ix, stoplist{words: map[string]string{}, forms: map[string]string{}, matched: map[string]bool{}})
-	for _, w := range []string{"vamos", "os", "velha", "clara"} {
+	for _, w := range []string{"vamos", "os"} {
 		if _, ok := rows[w]; ok {
 			t.Errorf("%s has its own row without the glosses", w)
 		}
@@ -185,12 +245,18 @@ func TestStoplistedNameStopsItsForm(t *testing.T) {
 	}
 }
 
-// A rude word (its first sense labelled vulgar, offensive, derogatory or a slur) is never filled into a level: it
-// stays in the dictionary, and only a placement line gives it a level (#743; owner, 2026-12-21).
+// A rude word (the first sense of each of its entries labelled vulgar, offensive or a slur) is never filled into a
+// level: it stays in the dictionary, and only a placement line gives it a level (#743; owner, 2026-12-21). A word
+// with a neutral entry (esquisito, "strange", beside the derogatory noun) or "sometimes offensive" (anão) is not.
 func TestRudeWordsAreNotFilled(t *testing.T) {
 	ix := formWordsIndex(t)
-	if !ix.rude("merda") || ix.rude("gato") || ix.rude("casa") {
-		t.Errorf("rude: merda %v, gato %v, casa %v", ix.rude("merda"), ix.rude("gato"), ix.rude("casa"))
+	if !ix.rude("merda") {
+		t.Error("merda is not rude")
+	}
+	for _, w := range []string{"gato", "casa", "esquisito", "anão"} {
+		if ix.rude(w) {
+			t.Errorf("%s is rude", w)
+		}
 	}
 	rows := []freqEntry{{"merda", 1}, {"gato", 2}}
 	var st levelsStats

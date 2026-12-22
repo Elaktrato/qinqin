@@ -153,6 +153,24 @@ senses) and kept ruim `-` (in pt-PT it is marked, "wicked"; its subtitle frequen
 English, 22 Brazilian, 19 abbreviations, 11 misspellings, 10 interjections, 8 subtitle-credit words, 7 strong
 obscenities and slurs, and a few others).
 
+## Builder fix (2026-12-22): forms, false lemmas and names in ≈ B1 (plan P5b.8)
+
+Two reviewer sets and the course's skip list (PR #848, 241 ≈ B1 words) found the ≈ B1 frequency fill full of inflected
+forms (é, estou, vamos, passa), rare verbs that took the count of common words (aquelar, quartar, humanar, soldar,
+secretar, ratar, inteirar, bolar), feminine nouns (velha, clara), English names filed as nouns (jack, henry, paul,
+nick), an obsolete form (far) and the letter *a*. The build now counts a form toward its real word
+(`formentries.go`, `evidence.go`, ruling P5b.8), keeps a stoplisted name's lower-case form out, and passes rude words
+over in the fill. Entries the counts cannot tell from real nouns (essa the catafalque, olha the stew, preciso the
+adjective, quero, era, boa, chega …) are key lines in `stoplist.tsv`, marked as the builder's. On the local build of
+develop's packs: ≈ A1 502, ≈ A2 762, ≈ B1 1,300, ≈ B2 2,000 (sizes unchanged); 149 ≈ B1 words changed; of the 241 skip
+words, 137 left the level decks (104 stay: the genre words the round-2 teachers kept as real B1 vocabulary, the
+contractions, garoto/garota, curtir, chance, and phrases such as chamo-me). **Not yet read by the teachers**: round 4
+below reads the changed rows and a sample of the new ≈ B1.
+
+Left for other items: `melhor`, `pior` and `vários` are no `pt-words` headword (melhor and pior are only forms of bom
+and mau there, vários of vário), so their A1/A2 lines match nothing; *em frente*, *grelhado* and *calções* likewise.
+The server's level import takes a form's first `pt-words` entry, which for *a* is the letter (P2's entry order).
+
 ## To check at pin time (round 4, owner check)
 
 The real build's `REPORT-levels.md` lists the placements naming no `pt-words` word (feminine forms, multiword phrases

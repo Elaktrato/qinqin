@@ -74,3 +74,45 @@ list:foda	guarantees no count to foder or the foda noun
 list:foda-se	guarantees no count whichever lemma takes it
 list:caralho	belt and braces beside STOP_WORD
 list:cabrão	belt and braces beside STOP_WORD
+
+# Entries whose headword is a frequent form of another word, so that its count is that word's (#743, the ≈ B1 review
+# of pt-levels; added by the builder from the build's list of ≈ B1 homographs, 2026-12-22, for the teachers' round 4).
+# The automatic rules (formentries.go) cannot tell these from casa or forma: a key line keeps the rare entry's rank
+# out, and the form still counts for its word. The entries stay in the dictionary.
+quero|noun	alternative form of kero; the count is querer's (quero)
+quer|conjunction	quer … quer; the count is querer's (quer)
+preciso|adjective	precise; the count is precisar's (preciso, "I need")
+essa|noun	catafalque; the count is esse's (essa)
+olha|noun	a stew; the count is olhar's (olha)
+anda|noun	stilt; the count is andar's (anda)
+nova|noun	news, a nova; the count is novo's (nova)
+última|noun	latest news (slang); the count is último's (última)
+cheia|noun	flood; the count is cheio's (cheia)
+branca|noun	brain freeze; the count is branco's (branca)
+lamento|noun	lament; the count is lamentar's (lamento)
+adoro|noun	a rare noun; the count is adorar's (adoro)
+amo|noun	master; the count is amar's (amo)
+juro|noun	interest (juros); the count is jurar's (juro)
+pertence|noun	belongings (pertences); the count is pertencer's (pertence)
+veio|noun	vein; the count is vir's (veio)
+veio|noun|2	alternative form of véio; the count is vir's (veio)
+veio|adjective	alternative form of véio; the count is vir's (veio)
+ido|noun	the language Ido; the count is ir's (ido)
+diga|phrase	the count is dizer's (diga)
+esquece|phrase	forget it; the count is esquecer's (esquece)
+ajudá-lo|verb	a verb with a clitic pronoun; the count is ajudar's
+vezes|preposition	times (multiplied by); the count is vez's (vezes)
+milhões|noun	the plural of milhão
+milhões|adverb	the plural of milhão
+regras|noun	menstruation; the count is regra's (regras)
+partes|noun	the count is parte's (partes)
+quartos|noun	the plural of quarto
+ás|noun	ace; the count is the pre-1990 spelling of às
+teres|noun	alternative form of tereré; the count is ter's (teres)
+era|noun	an era; the count is ser's (era, "was")
+alta|noun	discharge (from hospital); the count is alto's (alta)
+boa|interjection	good one!; the count is bom's (boa)
+chega|interjection	enough!; the count is chegar's (chega)
+passa|interjection	(Brazil) shoo!; the count is passar's (passa)
+veio|interjection	alternative form of véio; the count is vir's (veio)
+amo|interjection	the count is amar's (amo)

@@ -90,6 +90,8 @@ func (w word) isLower() bool { return strings.ToLower(w.written) == w.written }
 type index struct {
 	rules     *lemma.Table
 	senses    map[int][]string // word -> its English senses (--glosses)
+	formOf    map[int]int      // word -> the word a sense calls it the plural or feminine of (markFormEntries)
+	hidden    map[string]bool  // forms an entry that takes no count is a form of (markFormEntries)
 	words     []word
 	byKey     map[string]int
 	byWritten map[string][]int // lower-case headword -> words
@@ -407,6 +409,7 @@ type freqStats struct {
 	stoppedForms                      []string // listed forms the stoplist kept out
 	stoppedNames                      []string // listed forms of a stoplisted name (Jack: jack)
 	formEntries                       []string // entries that are a form of another word, with their headword's count
+	formsOf                           []string // entries a sense calls the plural or feminine of a word (markFormsOf)
 	notEstablished                    int      // counts not given to a word that is not established for the form
 	words, rows                       int
 	brazilian, pre1990                []string // untaught words with a count, the most frequent first
@@ -450,20 +453,13 @@ func (ix *index) resolve(form string, sp spellings) ([]int, string) {
 // rank reads the list ("form count" per line, lower case, most frequent
 // first) and sums each form's count into the words it is a form of
 // (resolve). A form of several words counts for the established ones:
-// those whose evidence (the counts of the forms that are theirs alone, and
-// of their headword: quarto the room and the ordinal, not the verb
-// quartar, whose forms quarto and quarta are, #743) is at
-// least half the best one's, and for those that have no other form (an
-// adverb, a preposition), whose evidence is their one form's count. So
-// "para" counts for the preposition, and the verb parar keeps the counts of
-// its own forms.
+// those whose evidence (evidence.go) is at least half the best one's, the
+// words whose headword it is with a fifth of it (rapariga beside rapaz, #743),
+// and those that have no other form (an adverb, a preposition), whose
+// evidence is their one form's count. So "para" counts for the preposition,
+// and the verb parar keeps the counts of its own forms.
 func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st *freqStats) ([]freqRow, error) {
-	type listed struct {
-		form  string
-		count int64
-		words []int
-	}
-	var mapped []listed
+	var mapped []listedForm
 	usedSpelling := map[string]bool{}
 	names := stop.nameForms()
 	sc := bufio.NewScanner(r)
@@ -521,7 +517,7 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			}
 			continue
 		}
-		mapped = append(mapped, listed{form, n, ws})
+		mapped = append(mapped, listedForm{form, n, ws})
 	}
 	if err := sc.Err(); err != nil {
 		return nil, err
@@ -531,14 +527,12 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			st.unusedSpellings = append(st.unusedSpellings, k)
 		}
 	}
-	evidence := map[int]int64{}
+	evidence := ix.evidence(mapped)
+	headCount := map[string]int64{}
 	for _, m := range mapped {
-		for _, i := range m.words {
-			if len(m.words) == 1 || ix.formless(i) || ix.isHead(i, m.form) {
-				evidence[i] += m.count
-			}
-		}
+		headCount[m.form] += m.count
 	}
+	st.formsOf = ix.markFormsOf(evidence, headCount)
 	counts := map[int]int64{}
 	for _, m := range mapped {
 		top := int64(0)
@@ -546,7 +540,10 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			top = max(top, evidence[i])
 		}
 		for _, i := range m.words {
-			if 2*evidence[i] >= top || ix.formless(i) {
+			if ix.words[i].noCount != "" {
+				continue
+			}
+			if 2*evidence[i] >= top || ix.formless(i) || (ix.isHead(i, m.form) && homographShare*evidence[i] >= top) {
 				counts[i] += m.count
 			} else {
 				st.notEstablished++
@@ -727,6 +724,7 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	fmt.Fprintf(&b, "- listed forms kept out by the stoplist: %d (%s)\n", len(st.stoppedForms), strings.Join(st.stoppedForms, ", "))
 	fmt.Fprintf(&b, "- listed forms of a stoplisted name, kept out (a lower-case word written alike takes no name's count): %d (%s)\n", len(st.stoppedNames), first(st.stoppedNames, 40))
 	fmt.Fprintf(&b, "- entries that are a form of another word and take no count of their own (formentries.go; their form counts for that word): %s; the most frequent: %s\n", ix.formEntryCounts(), first(st.formEntries, 80))
+	fmt.Fprintf(&b, "- entries a sense calls the plural or feminine of a word with at least half their headword's count as evidence, no count of their own: %d: %s\n", len(st.formsOf), first(st.formsOf, 80))
 	fmt.Fprintf(&b, "- no word: %d (%s%%)\n", st.unmapped, pct(st.unmappedCount))
 	fmt.Fprintf(&b, "- counts not given to a word of the form that is not established (under half the best one's evidence): %d\n", st.notEstablished)
 	fmt.Fprintf(&b, "- spellings.tsv lines that matched no listed form or no word: %d %s\n", len(st.unusedSpellings), strings.Join(st.unusedSpellings, ", "))
