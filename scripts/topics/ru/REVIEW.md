@@ -80,3 +80,12 @@ meanings choosing no topic (owner, 2026-12-21). **Blocking left: none** (`{"none
 - A Russian picture mapping for the images packs (with its own picture review, #274) would let the build add
   picture-basis labels for words outside the levels; nothing here depends on it.
 - The owner's check (plan §6): the course units the labels fill.
+
+## Course follow-ups (2026-12-22)
+
+The course review's follow-ups (`server/tools/russianpacks/REVIEW.md`, "Course follow-ups and aspect partners"), read by
+the same two teachers and the adjudicator with the units filled before and after: `round2` lines in batches 1, 3 and 4
+put city first for суперма́ркет (the a1-town text), the four direction words and поли́ция, food first for счёт (the money
+unit's room goes to рубль) and shopping first for креди́тная ка́рта; спра́ва is keyed as an adverb (`pos-overrides.tsv`).
+Batch 10 labels the words that `levels-overrides.tsv` round 3 brings into ≈ A1–A2: о́зеро, приро́да, живо́тное, до́лжен
+(the builder's draft as the suggestion; both teachers agreed).

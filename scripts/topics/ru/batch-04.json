@@ -621,5 +621,10 @@
   {"i":556,"t":["function"],"n":"При is a grammar preposition (при университете, при Петре I), not a word for locating things."},
   {"i":587,"t":["qualities","character","language"],"n":"It means look, kind or view (у него усталый вид, вид спорта). Verb aspect (вид глагола) is a core grammar term from A2."},
   {"i":592,"t":["society","law"],"n":"War is taught with history and society; the military sense comes second."}
+ ],
+ "round2": [
+  {"i":526,"t":["shopping","money"],"by":["ru-teacher-1","ru-teacher-2"],"n":"paying in a shop; at ≈ B1 it goes to b1-shopping (course follow-ups, 2026-12-22)"},
+  {"i":483,"t":["city","position"],"by":["ru-teacher-1","ru-teacher-2"],"n":"directions in town, the four together in a1-town (course follow-ups, 2026-12-22)"},
+  {"i":484,"t":["city","position"],"by":["ru-teacher-1","ru-teacher-2"],"n":"directions in town, the four together in a1-town (course follow-ups, 2026-12-22)"}
  ]
 }

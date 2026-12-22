@@ -1,0 +1,35 @@
+{
+ "language": "ru",
+ "batch": 10,
+ "reviewers": {
+  "suggest": "ru-labeller",
+  "a": "ru-teacher-1",
+  "b": "ru-teacher-2",
+  "c": "ru-adjudicator"
+ },
+ "items": [
+  {"i":1245,"key":"о́зеро|noun","form":"озеро","reading":"о́зеро"},
+  {"i":1246,"key":"приро́да|noun","form":"природа","reading":"приро́да"},
+  {"i":1247,"key":"живо́тное|noun","form":"животное","reading":"живо́тное"},
+  {"i":1248,"key":"до́лжен|adjective","form":"должен","reading":"до́лжен"}
+ ],
+ "suggest": [
+  {"i":1245,"t":["nature","geography"]},
+  {"i":1246,"t":["nature"]},
+  {"i":1247,"t":["animals"]},
+  {"i":1248,"t":["function"]}
+ ],
+ "a": [
+  {"i":1245,"v":"ok"},
+  {"i":1246,"v":"ok"},
+  {"i":1247,"v":"ok"},
+  {"i":1248,"v":"ok"}
+ ],
+ "b": [
+  {"i":1245,"v":"ok"},
+  {"i":1246,"v":"ok"},
+  {"i":1247,"v":"ok"},
+  {"i":1248,"v":"ok"}
+ ],
+ "c": []
+}
