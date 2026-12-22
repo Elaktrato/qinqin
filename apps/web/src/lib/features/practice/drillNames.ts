@@ -19,5 +19,7 @@ export const DRILL_NAMES: Readonly<Record<string, MessageKey>> = Object.freeze({
 	articles: 'practice.articles.title',
 	genders: 'practice.genders.title',
 	'aspect-pairs': 'practice.aspectPairs.title',
-	'case-endings': 'practice.caseEndings.title'
+	'case-endings': 'practice.caseEndings.title',
+	plurals: 'practice.plurals.title',
+	'verb-forms': 'practice.verbForms.title'
 });

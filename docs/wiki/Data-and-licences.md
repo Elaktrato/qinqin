@@ -163,12 +163,13 @@ go run ./tools/glosspacks handedict --src handedict.u8.gz --version YYYY-MM-DD -
 
 ## German for Croatian speakers
 
-German is a study language with Croatian meanings, built from open data plus AI-written meanings where the open data has none. `server/tools/germanpacks` writes four dictionary-side packs and the bundled rule table `de-lemma`:
+German is a study language with Croatian meanings, built from open data plus AI-written meanings where the open data has none. `server/tools/germanpacks` writes four dictionary-side packs, the bundled level pack `de-levels` and the bundled rule table `de-lemma`:
 
 - `dewiktionary-hr`: every German word German Wiktionary lists a Croatian translation for (kaikki.org's extract of the German edition, CC BY-SA 4.0), one sense per translated meaning, with the article and plural of nouns as a reading (`das Haus, die Häuser`) and the IPA. Irregular forms (ging, gegangen, Häuser, besser) that the rule table does not lead back to their word get a short Croatian entry of their own ("preterit glagola „gehen“ – ići").
 - `de-frequency`: Hermit Dave's FrequencyWords list for German (OpenSubtitles 2018, CC BY-SA 4.0), each form's count added to the words it is a form of, so starter decks and lookups have an order.
 - `de-sentences-tatoeba-hr`: Tatoeba's German sentences with a Croatian translation (CC BY 2.0 FR), at most five per word, shortest first, each with its owners.
 - `de-hr-ai`: Croatian meanings for the most frequent words that have no Croatian translation on Wiktionary, written by an AI model from Wiktionary's German definitions. Its notice says they are AI-written and unchecked; it carries Wiktionary's licence. The AI's answers are committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, and the workflow builds the pack from them.
+- `de-levels` (committed): estimated A1–B2 word levels ("not the official Goethe-Institut levels"), 4,959 words placed by agents acting as native-speaker teachers of German, each level in `de-frequency` order; CC BY-SA 4.0. A German workspace gets the level decks ≈ A1 to ≈ B2 under Ready-made decks. Rebuild it after changing `server/tools/germanpacks/levels-placements.tsv` (with the remote packs from `make data`; remove `../plugins/data/de-levels` first): `go run ./tools/germanpacks levels --frequency ../plugins/data/de-frequency --dict ../plugins/data/dewiktionary-hr --dict ../plugins/data/de-hr-ai --version YYYY-MM-DD --out ../plugins/data`.
 - `de-lemma` (committed): suffix rules for regular German inflection (Kindern, machte, sammelst), CC BY 4.0.
 
 **Building them** (maintainers): label a pull request `german-packs` (or run the `german-packs` workflow by hand once it is on the default branch). It downloads the extract named on `https://kaikki.org/dewiktionary/Deutsch/`, the FrequencyWords list and Tatoeba's per-language exports, records each file's URL, size and SHA-256 in its summary with the build report, builds `de-hr-ai` from the committed answers, uploads the packs as `german-packs`, `gaps.tsv` as `german-packs-gaps` and the zips as `german-packs-release`, and prints the `remote-packs.tsv` lines that pin them. To add AI meanings for new gaps (after a new extract), give the AI the lines of `gaps.tsv` that `ai-glosses.jsonl.gz` has no answer for, add its answers to that file (sorted by word), and check the result locally, from `server/`:
@@ -326,15 +327,24 @@ the Reader, lookups, the browser add-on and segmentation lead a verb with its pr
 and name the pronoun (*chama-se*: *chamar* and *se*; *dar-lhe-ei*: *dar* and *lhe*).
 
 The teacher review's fixes of variety labels and spelling links are in
-`server/tools/portuguesepacks/variety-overrides.tsv`, with the review in `REVIEW.md` beside it; the extracts are never
-edited by hand.
+`server/tools/portuguesepacks/variety-overrides.tsv`, and of meanings (a label, a meaning added, moved or removed) in
+`gloss-overrides.tsv`, of the IPA of Portugal where Wiktionary's is not Portugal's in `ipa-overrides.tsv` (*camião*,
+*amanhã*, *equipa*, *dezassete*), and of a noun's gender and plural where Wiktionary's head gives others in
+`grammar-overrides.tsv` (*wok*, *cookie*, *cover*), with the review in `REVIEW.md` beside them; the extracts are never edited by hand. A
+noun's gender is the one its head gives for Portugal (*mapa* is masculine: Wiktionary's "m or (obsolete) f"). A sense that
+English Wiktionary splits into sub-senses keeps its own meaning before them (*médico* "doctor, physician", then
+"consulting room").
 
 German Wiktionary has far fewer Portuguese entries than English Wiktionary, so a word with no meaning in a pair takes
 the German (English) words whose translation table lists it (#742): *Frühstück* → Portugiesisch: *pequeno-almoço*
 gives *pequeno-almoço* "(Portugal) Frühstück". Only a word with no meaning of its own is filled, only the one entry of
-the same written form and part of speech (two homographs take none). Labels in front describe the Portuguese word (the
+the same written form and part of speech; of two homographs, the one whose English meanings name an English word of
+the German table's sense (*U-Bahn*: subway gives *metro* "subway", not *metro* "metre"), else none. The same English
+words move a German Wiktionary page joined to the wrong homograph (*meia* "die Socke" to *meia* "sock"). Labels in front describe the Portuguese word (the
 table's Brazil/Portugal qualifier, and vulgär, abwertend, beleidigend or diskriminierend from the word's meanings in
-the other language); brackets behind describe the German word ("Zug (Eisenbahn)", "(österreichisch)"). At most five
+the other language); brackets behind describe the German word ("Bank (Geldinstitut)", "(österreichisch)"), and a German
+word with other senses needs one, unless the line names the first sense of a word with one entry: that one is always
+the bare word (*Tisch* for *mesa*, *Zug* for *comboio*). At most five
 per word, rude ones last. The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4"); the
 check words of `fill-checks.tsv` (false friends such as *constipação*, *propina*) must get their meaning of Portugal
 first. The meaning packs' `ATTRIBUTION.md` count them as "from the German word's translations", and the build's

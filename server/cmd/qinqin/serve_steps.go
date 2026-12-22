@@ -344,6 +344,8 @@ func (in *instance) stopWorkers() {
 // them.
 func (in *instance) apiOptions() []api.Option {
 	cfg := in.cfg
+	// One seeder serves Setup's first-start choice and Packs → Languages.
+	seeder := &firstSeeder{db: in.db, dataDir: in.data, roots: in.roots, on: cfg.AutoSeed, chosen: cfg.SeedChosen, onChange: in.pkgs.PackChanged}
 	opts := []api.Option{
 		api.WithAI(in.ai),
 		api.WithMail(in.mail),
@@ -367,7 +369,8 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithUpdateChecker(update.NewChecker(update.Config{Token: cfg.Update.Token})),
 		api.WithUpdateProvider(update.NewProvider(in.updates), update.ParseImage(cfg.Update.Image)),
 		api.WithReseeder(&bundledReseeder{db: in.db, dataDir: in.data, roots: in.roots, onChange: in.pkgs.PackChanged}),
-		api.WithFirstSeeder(&firstSeeder{db: in.db, dataDir: in.data, roots: in.roots, on: cfg.AutoSeed, chosen: cfg.SeedChosen, onChange: in.pkgs.PackChanged}),
+		api.WithFirstSeeder(seeder),
+		api.WithLanguagePacks(seeder),
 		api.WithOffsite(in.offsite),
 		api.WithMaintenance(cfg.Maintenance),
 		api.WithDoctorSettings(cfg.Doctor),

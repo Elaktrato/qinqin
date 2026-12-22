@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Typed answers read pt-frequency (contract 254)
+## Typed answers read pt-frequency (contract 256)
 
 - **`GET /api/lemma-forms/others` reads `pt-frequency`** (#812, `cards/typed-answers.json`): the pack now counts a form
   written without the accents of a more frequent form for that form's word (numero for número, not numerar), so it is
@@ -13,6 +13,32 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `others`, unless the teachers' verdict on the pair (`server/internal/lemmaforms/reviewed-pt.tsv`, pairs ranked 2,000
   to 8,000) makes it a slip; a verdict can also make a pair ranked beyond 5,000 block. The answer's shape is unchanged;
   a client keeps reading `others` as before.
+
+## Portuguese grammar drills: noun gender, plurals and verb forms (contract 255)
+
+- **Two drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;
+  `notebook/notebook.json` group `grammar`; #746): `plurals` (a Portuguese noun's plural, item `<entryId>`) and
+  `verb-forms` (a Portuguese verb's form for a tense and person, item `<entryId>:<tense>:<person>`, tense `present`,
+  `preterite` or `imperfect`, person `1s`, `2s`, `3s`, `1p` or `3p`); mode `choose`, grade 3 or 1 with the extra member
+  `given` (the form picked).
+- **`grammarDrills` of Portuguese** (`languages/profiles.json`): `genders`, `plurals` and `verb-forms`. The `genders`
+  drill asks a Portuguese noun by its article; `given` is the gender picked, `m` or `f`.
+
+## One language at a time on the Packs page (contract 254)
+
+- **`GET /api/admin/language-packs`, `POST` and `DELETE /api/admin/language-packs/{code}`** (admin;
+  `auth/permissions.json`): each study language the bundled packs offer with its packs with English meanings
+  (`packs`, `installed`, `bytes`), its dictionaries in other meaning languages (`meanings`), and every user's
+  `workspaces` and live `cards` in it (numbers only); `running` is the job under way (`{language, kind, done, total}`,
+  kind `install` or `remove`, or `setup` with no language while the first-start seed runs; progress in packs; null:
+  none), `failed` the language whose last install failed. The POST `{meanings}` installs, in the background, the
+  language's bundled packs that are not installed in their bundled version (202; `404 not_found` for a language not
+  offered, `400` for a meaning language it does not offer, `409 seed_running` while a job, the first-start seed or the
+  update's reseed runs; audited `packs_seeded` with the `language`). The DELETE re-authenticates
+  (`auth/admin-reauth.json`) and uninstalls the installed bundled packs of that language alone (`404` when none is,
+  `409 seed_running` as above; each audited `pack_uninstalled`); learners' workspaces, cards and progress stay. Both
+  record the server's language choice from what is installed (an install leaves a stored or default "every pack" as
+  it is), which a plain `qinqin seed` follows unless `QINQIN_SEED_LANGUAGES` is set.
 
 ## Portuguese theme decks (contract 253)
 

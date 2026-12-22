@@ -1,5 +1,5 @@
 Tatoeba European Portuguese sentences (#744), downloaded 2026-12-22, version tatoeba@2026-12-22+qinqin@fixture
-rules SHA-256 d25efcc941ddb49a068c0722e133bf838638342df78358b252479816855ecc42, max 5 per word, 4 to 200 characters
+rules SHA-256 068ff3552aac6d494e8bafb055242680b55a60bfdaf30be672842c5b745f41e4, max 5 per word, 4 to 200 characters
 words: pt-words fixture; form index: pt-forms fixture (51 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 
@@ -82,8 +82,6 @@ held for the teacher review (heldWords; review-pt.tsv lists their sentences unde
   fato: 1
   apelido: 0 (no sentence to review: hand-pick its examples)
   propina: 0 (no sentence to review: hand-pick its examples)
-  camisola: 0 (no sentence to review: hand-pick its examples)
-  rapariga: 0 (no sentence to review: hand-pick its examples)
   bicha: 0 (no sentence to review: hand-pick its examples)
   terno: 0 (no sentence to review: hand-pick its examples)
   legal: 0 (no sentence to review: hand-pick its examples)
@@ -91,7 +89,6 @@ held for the teacher review (heldWords; review-pt.tsv lists their sentences unde
   grama: 0 (no sentence to review: hand-pick its examples)
   dirigir: 0 (no sentence to review: hand-pick its examples)
   pegar: 1
-  peão: 0 (no sentence to review: hand-pick its examples)
   sítio: 0 (no sentence to review: hand-pick its examples)
   concreto: 0 (no sentence to review: hand-pick its examples)
   trem: 1

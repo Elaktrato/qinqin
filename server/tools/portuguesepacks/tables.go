@@ -111,10 +111,14 @@ type tableStats struct {
 	formTags                                                                                   map[string]int
 }
 
+// formLabels are the head labels wiktextract reads as forms: desporto's "metaphonic" (its plural's open ó) stands in
+// the plural list of about 570 nouns and adjectives (#860, the decks' review D29).
+var formLabels = []string{"metaphonic"}
+
 // formOK is a form's clean text, or "" when no table keeps it.
 func formOK(f kForm) string {
 	form := packkit.CleanText(f.Form)
-	if form == "" || form == "-" || form == "—" || len(form) > maxWordBytes {
+	if form == "" || form == "-" || form == "—" || len(form) > maxWordBytes || slices.Contains(formLabels, form) {
 		return ""
 	}
 	for _, t := range f.Tags {
@@ -285,6 +289,15 @@ func genderTags(tags []string) (m, f bool) {
 // genders on the head is one form for both (common for a noun, uniform for an adjective); senses that differ (o/a
 // capital) give none.
 func entryGender(e kEntry) (gender string, both bool) {
+	if m, f, ok := headGender(e.HeadTemplates); ok {
+		return genderOf(m, f)
+	}
+	return tagGender(e)
+}
+
+// tagGender is the gender the entry's tags give, every gender its head names (mapa: common, its obsolete feminine
+// included): the fill's gender check (D13) takes a table line of either (Landkarte: a mapa).
+func tagGender(e kEntry) (gender string, both bool) {
 	m, f := genderTags(e.Tags)
 	if !m && !f {
 		first := true
@@ -300,6 +313,10 @@ func entryGender(e kEntry) (gender string, both bool) {
 			}
 		}
 	}
+	return genderOf(m, f)
+}
+
+func genderOf(m, f bool) (gender string, both bool) {
 	switch {
 	case m && f:
 		return "common", true
@@ -309,6 +326,71 @@ func entryGender(e kEntry) (gender string, both bool) {
 		return "f", false
 	}
 	return "", false
+}
+
+// genderNames is the tags of a gender entryGender reads.
+func genderNames(g string) []string {
+	switch g {
+	case "m":
+		return []string{"masculine"}
+	case "f":
+		return []string{"feminine"}
+	case "common":
+		return []string{"masculine", "feminine"}
+	}
+	return nil
+}
+
+// headGenderRe is one gender of a pt-noun head ("m", "f", "mf", "m-p") and its inline modifiers ("<l:obsolete>",
+// "<q:less common>").
+var headGenderRe = regexp.MustCompile(`^(m|f|mf)(?:-p)?((?:<[^<>]*>)*)$`)
+
+// headGender is the gender of Portugal a pt-noun head gives when it qualifies one of its genders (#750, the decks'
+// review: "mapa m or (obsolete) f" is masculine, not common): the genders with no qualifier or one naming Portugal.
+// ok is false for a head that qualifies none, or keeps none (flat: Brazil m, Mozambique f): the tags decide.
+func headGender(heads []kHead) (m, f, ok bool) {
+	for _, h := range heads {
+		if h.Name != "pt-noun" {
+			continue
+		}
+		spec, _ := h.Args["1"].(string)
+		if !strings.Contains(spec, "<") {
+			return false, false, false
+		}
+		for _, item := range splitOutside(spec) {
+			mm := headGenderRe.FindStringSubmatch(strings.TrimSpace(item))
+			if mm == nil {
+				return false, false, false
+			}
+			if mm[2] != "" && !strings.Contains(mm[2], "Portugal") {
+				continue
+			}
+			m = m || strings.Contains(mm[1], "m")
+			f = f || strings.Contains(mm[1], "f")
+		}
+		return m, f, m || f
+	}
+	return false, false, false
+}
+
+// splitOutside splits a head's gender list at the commas outside its modifiers ("f<l:Portugal,Brazil>,m<l:Brazil>").
+func splitOutside(s string) []string {
+	var out []string
+	depth, start := 0, 0
+	for i, r := range s {
+		switch r {
+		case '<':
+			depth++
+		case '>':
+			depth--
+		case ',':
+			if depth == 0 {
+				out = append(out, s[start:i])
+				start = i + 1
+			}
+		}
+	}
+	return append(out, s[start:])
 }
 
 var contractionRe = regexp.MustCompile(`(?i)^contraction of (\S+?)[ ,(].*?\+ ?(\S+?)(?:[ ,(:;.]|$)`)
@@ -338,6 +420,9 @@ func nominalGrammar(pos string, e kEntry, senses []sense, st *tableStats) gramma
 			st.formTags[pos+"|"+strings.Join(f.Tags, ",")]++
 			v := senseVariety(f.Tags, f.RawTags)
 			switch {
+			case pos == "noun" && gender == "f" && slices.Contains(f.Tags, "masculine") && !fem:
+				// A feminine noun's masculine forms are its counterpart's (filha: filho, filhos), not its plurals.
+				continue
 			case pl && fem && (pos == "adjective" || gender == "m"):
 				sf.add("femininePlural", form, v)
 			case pl:

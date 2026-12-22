@@ -2130,3 +2130,15 @@ reviewed these strings.** Applied, from both:
   uses it; it does (14 strings), so „brasilianische Schreibung“, „andere Schreibung“ stay.
 - OK from both: the rest („IPA auf Karten“, „Mit der Antwort“, „Nie“, „Brasilien“, „in Portugal: …“, „heute: …“,
   „Plural …“, „feminin …“, „{pronoun} zeigen/ausblenden“, the two other slip notes).
+
+## Portuguese grammar drills (2026-12-22, #746)
+20 new keys (`practice.genders.askArticle`/`descriptionPt`, `practice.plurals.*`, `practice.verbForms.*`,
+`activity.source.drill.plurals.*`/`verbForms.*`, `sources.credit.ptGrammarDrills`), read by two reviewer agents (A,
+B) with the phone screens. **Agent reviews only; no person has reviewed these strings.** Applied, from both:
+- `practice.genders.askArticle` „Welchen Artikel hat dieses Nomen?“ (as `practice.genders.ask`; „es“ pointed nowhere).
+- `practice.plurals.description` „Der Plural der portugiesischen Nomen auf -ão, -l oder -m, die du lernst.“
+- Not applied: B proposed „Perfekt (pretérito perfeito)“, the name German grammars of Portuguese use. A and both
+  Portuguese teacher agents keep „Präteritum“ (the German Perfekt is a compound tense; Portugal's perfeito composto
+  means something else); the Portuguese name in brackets tells the two past tenses apart.
+- OK from both: the rest („Pluralformen“, „Verbformen“, „Präsens (presente)“, „Imperfekt (pretérito imperfeito)“, the
+  counts, the credit).
