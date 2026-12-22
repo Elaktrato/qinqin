@@ -95,9 +95,11 @@ só há livros*, *Um galão e uma tosta de queijo*); the adjudicator accepted bo
 ## Follow-ups (outside this pack)
 
 - Dictionary labels: *bica* (Lisbon), *garoto* (the pt-PT coffee), *rapariga* (Brazil: vulgar), *propina* (Brazil:
-  bribe), the pt-PT noun senses of *baixa*, *cabra* and *mano*.
+  bribe), the pt-PT noun senses of *baixa*, *cabra* and *mano*. Done in `server/tools/portuguesepacks`
+  (`gloss-overrides.tsv`; its REVIEW.md, "The course review's follow-ups").
 - The form index's false lemmas (*aquelar*, *quartar*, *humanar* and others) come from `pt-forms`; fixing them at the
-  source would clean `pt-levels` ≈ B1 for every user, not only the course.
+  source would clean `pt-levels` ≈ B1 for every user, not only the course. Done there too: `pt-forms` leaves out a
+  rare verb's forms that are another word's; `pt-levels` had already lost these verbs (#873) and does not change.
 - ≈ B1 reading texts (drafts in the round 1 reviews).
 - The fill and its new-word count (round 3, not done here as they change every course): count a multiword entry
   (*bom dia*, *faz favor*, *por favor*) as met in a text, then use *Bom dia* in the greeting and café texts, *por

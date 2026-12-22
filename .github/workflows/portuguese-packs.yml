@@ -3,7 +3,8 @@ name: portuguese-packs
 # Builds the European Portuguese packs with `go run ./tools/portuguesepacks build` (#736): pt-words (the language-only
 # words: headword, IPA of Portugal, grammar, conjugation tables, variety labels; no meanings), enwiktionary-pt-en and
 # dewiktionary-pt-de (one meaning pack per language pair), and pt-forms (#741: the form index of pt-words' tables and
-# English Wiktionary's pages of inflected forms), from kaikki.org's extracts of English and German Wiktionary; then
+# English Wiktionary's pages of inflected forms, without a rare verb's forms that are another word's by FrequencyWords'
+# counts), from kaikki.org's extracts of English and German Wiktionary; then
 # pt-frequency (#737, `go run ./tools/ptfrequency`: the frequency ranks of the pt-words words, from FrequencyWords'
 # pinned pt_full.txt, with pt-forms' forms and enwiktionary-pt-en's meanings) and pt-levels (#743, `go run
 # ./tools/ptfrequency levels`: estimated A1–B2 levels, "not official Camões levels", from pt-frequency and the teachers'
@@ -115,13 +116,21 @@ jobs:
         run: |
           set -euo pipefail
           up="$RUNNER_TEMP/upstream"
+          # FrequencyWords' list, downloaded at the commit server/tools/ptfrequency/pin.json names (the build refuses a
+          # file whose size or SHA-256 differs): pt-forms leaves out a rare verb's forms that are another word's, and
+          # pt-frequency is built from it below.
+          commit="$(jq -r .commit tools/ptfrequency/pin.json)"
+          path="$(jq -r .path tools/ptfrequency/pin.json)"
+          url="https://raw.githubusercontent.com/hermitdave/FrequencyWords/$commit/$path"
+          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/pt_full.txt" "$url"
+          printf -- '- FrequencyWords: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/pt_full.txt")" "$(sha256sum "$up/pt_full.txt" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
           # The version names the extracts' download date and the tool's (overrides') last commit.
           version="kaikki-$(date -u +%F)+qinqin@$(git log -1 --format=%h -- tools/portuguesepacks)"
           go run ./tools/portuguesepacks build --enwikt "$up/enwikt.download" --dewikt "$up/dewikt.download" \
             --enwikt-url "$(cat "$up/enwikt.download.url")" --dewikt-url "$(cat "$up/dewikt.download.url")" \
             --dewikt-de "$up/dewikt-de.download" --dewikt-de-url "$(cat "$up/dewikt-de.download.url")" \
             --enwikt-en "$up/enwikt-en.download" --enwikt-en-url "$(cat "$up/enwikt-en.download.url")" \
-            --version "$version" --out "$RUNNER_TEMP/packs"
+            --frequency-list "$up/pt_full.txt" --version "$version" --out "$RUNNER_TEMP/packs"
           mkdir -p "$RUNNER_TEMP/report"
           mv "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/packs/review-sample.tsv" "$RUNNER_TEMP/packs/filled.tsv" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
@@ -142,18 +151,14 @@ jobs:
           set -euo pipefail
           go run ./tools/portuguesepacks decks --words "$RUNNER_TEMP/packs/pt-words" --out "$RUNNER_TEMP/decks.json"
           cmp "$RUNNER_TEMP/decks.json" ../plugins/data/pt-decks/decks.json
-      # pt-frequency and pt-levels, from the pt-words just built. The list is downloaded at the commit
-      # server/tools/ptfrequency/pin.json names; the build refuses a file whose size or SHA-256 differs.
+      # pt-frequency and pt-levels, from the pt-words just built and the FrequencyWords list the build step downloaded
+      # (the build refuses a file whose size or SHA-256 differs from server/tools/ptfrequency/pin.json).
       - name: Build pt-frequency and pt-levels
         working-directory: server
         run: |
           set -euo pipefail
           up="$RUNNER_TEMP/upstream"
           commit="$(jq -r .commit tools/ptfrequency/pin.json)"
-          path="$(jq -r .path tools/ptfrequency/pin.json)"
-          url="https://raw.githubusercontent.com/hermitdave/FrequencyWords/$commit/$path"
-          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/pt_full.txt" "$url"
-          printf -- '- FrequencyWords: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/pt_full.txt")" "$(sha256sum "$up/pt_full.txt" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
           version="frequencywords@${commit:0:7}+$(jq -r .version "$RUNNER_TEMP/packs/pt-words/manifest.json")"
           # The English meanings say which pt-words entries are a form of another word (#743: vamos, pais, é the letter).
           go run ./tools/ptfrequency --words "$RUNNER_TEMP/packs/pt-words" --forms "$RUNNER_TEMP/packs/pt-forms" \
