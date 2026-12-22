@@ -43,18 +43,14 @@ var preReformEndings = []struct {
 	{"ия", []string{"ие"}},
 }
 
-// zPrefixes are the prefixes the older spelling wrote with з where today's
-// writes с, each with the letters it did so before: без, обез, чрез and
-// через before every voiceless consonant (безполезный is бесполезный,
-// обезпеченіе обеспечение, черезчуръ чересчур), the others only before с
-// (разсказъ is рассказ, возстаніе восстание; расходъ, испугъ were already
-// written with с, and возка, низко are words of today).
-var zPrefixes = []struct {
-	prefix, before string
-}{
-	{"обез", voiceless}, {"без", voiceless}, {"чрез", voiceless}, {"через", voiceless},
-	{"воз", "с"}, {"вз", "с"}, {"из", "с"}, {"низ", "с"}, {"раз", "с"}, {"роз", "с"},
-}
+// zPrefixes are the prefixes the older spelling wrote with з before every
+// voiceless consonant, where today's writes с (безполезный is бесполезный,
+// обезпеченіе обеспечение, черезчуръ чересчур). Other prefixes (воз, вз, из,
+// низ, раз, роз) kept з only before с, anywhere in the word (разсказъ is
+// рассказ, предразсудокъ предрассудок): modernPrefix writes every зс as сс,
+// a pair today's spelling never has. расходъ and испугъ were already written
+// with с, and возка, низко are words of today.
+var zPrefixes = []string{"обез", "без", "чрез", "через"}
 
 // voiceless are the consonants before which без's з is written с.
 const voiceless = "кпстфхцчшщ"
@@ -161,29 +157,33 @@ func modernEndings(s string, marked, capital bool) []string {
 	return nil
 }
 
-// modernPrefix is s with the з of its prefix (zPrefixes, at the start or
-// after не) written с before the letters it was so written before; s itself
-// when it has none.
+// modernPrefix is s with each з before с written с (зс is сс), and the з of a
+// prefix of zPrefixes, at the start or after не, written с before a voiceless
+// consonant; s itself when it has none.
 func modernPrefix(s string) string {
 	runes := []rune(s)
-	lower := strings.ToLower(s)
-	at := 0
-	if strings.HasPrefix(lower, "не") {
-		at = 2
+	lower := []rune(strings.ToLower(s))
+	out := slices.Clone(runes)
+	for i := 0; i+1 < len(lower); i++ {
+		if lower[i] == 'з' && lower[i+1] == 'с' {
+			out[i] = withCase('с', runes[i])
+		}
 	}
-	for _, try := range []int{0, at} {
-		rest := []rune(lower)[try:]
+	starts := []int{0}
+	if strings.HasPrefix(string(lower), "не") {
+		starts = append(starts, 2)
+	}
+	for _, at := range starts {
+		rest := string(lower[at:])
 		for _, p := range zPrefixes {
-			pr := []rune(p.prefix)
-			if len(rest) > len(pr)+1 && string(rest[:len(pr)]) == p.prefix && strings.ContainsRune(p.before, rest[len(pr)]) {
-				z := try + len(pr) - 1
-				out := append([]rune{}, runes...)
-				out[z] = withCase('с', runes[z])
+			n := len([]rune(p))
+			if strings.HasPrefix(rest, p) && len(lower) > at+n+1 && strings.ContainsRune(voiceless, lower[at+n]) {
+				out[at+n-1] = withCase('с', runes[at+n-1])
 				return string(out)
 			}
 		}
 	}
-	return s
+	return string(out)
 }
 
 // likeCase is w with each letter in the case of like's letter at its place

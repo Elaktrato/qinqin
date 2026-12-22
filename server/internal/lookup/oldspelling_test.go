@@ -112,7 +112,7 @@ func TestRussianOlderSpellings(t *testing.T) {
 	var entries []entry
 	for w, g := range map[string]string{"хлеб": "bread", "Россия": "Russia", "новый": "new", "рассказ": "story",
 		"они": "they", "мир": "world", "кафедра": "chair", "Петр": "Peter", "её": "her", "небеспокойный": "untroubled",
-		"воск": "wax", "хороший": "good", "синий": "blue", "сей": "this"} {
+		"воск": "wax", "хороший": "good", "синий": "blue", "сей": "this", "предрассудок": "prejudice"} {
 		entries = append(entries, entry{Written: w, Kind: "word", Glosses: []string{g}})
 	}
 	body, err := json.Marshal(map[string]any{"entries": entries})
@@ -144,6 +144,7 @@ func TestRussianOlderSpellings(t *testing.T) {
 		"Дом хорошаго.":      {"хороший (good) [older spelling; genitive masculine singular]"},
 		"Дома синія.":        {"синий (blue) [older spelling; nominative plural]"},
 		"Это РОССIЯ.":        {"Россия (Russia) [older spelling]"},
+		"Это предразсудокъ.": {"предрассудок (prejudice) [older spelling]"},
 		"Это саго.":          nil,
 		"Две возка.":         nil,
 		"Это хлеб.":          {"хлеб (bread) []"},

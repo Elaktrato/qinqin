@@ -41,6 +41,8 @@ func TestRussianOlderSpellings(t *testing.T) {
 		"какъ-то":       {"как-то"},
 		"онѣ":           {"они", "оне"},
 		"Ея":            {"Её"},
+		"предразсудокъ": {"предразсудок", "предрассудок"},
+		"безразсудный":  {"безрассудный"},
 		"саго":          nil, // two letters before an ending at least
 		"Живаго":        nil, // a capitalised word only with an older letter
 		"Київ":          nil, // a Ukrainian word quoted in a Russian book
