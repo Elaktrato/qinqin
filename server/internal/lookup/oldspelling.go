@@ -124,8 +124,11 @@ func placed(results []Result, start, end int) []Part {
 }
 
 // nameInSentence reports whether the word at start is capitalised and not the
-// first of a sentence: a letter, a digit or a comma comes before it, past
-// spaces and quotes. Such a word is a name more often than an older spelling.
+// first of a sentence: a letter, a digit, a comma or a semicolon comes before
+// it on its line, past spaces and quotes (a line's first word may start a verse
+// or follow a heading). Such a word is a name more often than an older
+// spelling. Only a segmentation sees the text before a word: a lookup the
+// learner points at sends the word alone, and reads it.
 func nameInSentence(runes []rune, start int) bool {
 	if start >= len(runes) || !unicode.IsUpper(runes[start]) {
 		return false
@@ -133,6 +136,8 @@ func nameInSentence(runes []rune, start int) bool {
 	for i := start - 1; i >= 0; i-- {
 		r := runes[i]
 		switch {
+		case r == '\n' || r == '\r' || r == '\u2028' || r == '\u2029':
+			return false
 		case unicode.IsSpace(r) || unicode.Is(unicode.Pi, r) || unicode.Is(unicode.Ps, r) || r == '"' || r == '\'':
 			continue
 		case unicode.IsLetter(r) || unicode.IsDigit(r) || r == ',' || r == ';':

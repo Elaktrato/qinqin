@@ -450,7 +450,8 @@ spellings' (reason `older spelling`: farmacia → farmácia, pharmacias → farm
 the word as written (`matched` is the word) and their reasons start with that reason. It applies to every Portuguese
 text, not only old books. A word that matches as written is never rewritten (pacto stays pacto, never pato); one that
 matches none stays unmatched, and so does a word capitalised inside a sentence (a letter, digit, comma or semicolon
-before it: a name such as Thomas). Each lookup or search-key query tried costs `ProbeCost` of the request budget (none
+before it on its line: a name such as Thomas); only a segmentation sees the text before a word, so a lookup the
+learner points at (which sends the word alone) reads it. Each lookup or search-key query tried costs `ProbeCost` of the request budget (none
 once it is spent), and a request's cache keeps each word's answer, so a word met again costs nothing. Segmentation
 reads the same.
 

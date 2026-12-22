@@ -58,12 +58,18 @@ func TestPortugueseOlderSpellings(t *testing.T) {
 		}
 	}
 	// A word capitalised at a sentence's start is read: Elle disse.
+	if got := describe(run(t, s, "pt", "verso,\nElle disse.", 7)); !slices.Equal(got, []string{"ele (he) [older spelling]"}) {
+		t.Errorf("Elle at a line's start: %q", got)
+	}
 	if got := describe(run(t, s, "pt", "Fim. Elle disse.", 5)); !slices.Equal(got, []string{"ele (he) [older spelling]"}) {
 		t.Errorf("Elle at a sentence start: %q", got)
 	}
 	// A word capitalised inside a sentence is a name; at a sentence's start it is read.
 	if got := describe(run(t, s, "pt", "Disse que Elle veio.", 10)); got != nil {
 		t.Errorf("Elle inside a sentence: %q", got)
+	}
+	if got := describe(run(t, s, "pt", "verso,\nElle disse.", 7)); !slices.Equal(got, []string{"ele (he) [older spelling]"}) {
+		t.Errorf("Elle at a line's start: %q", got)
 	}
 	if got := describe(run(t, s, "pt", "Fim. Elle disse.", 5)); !slices.Equal(got, []string{"ele (he) [older spelling]"}) {
 		t.Errorf("Elle at a sentence start: %q", got)
