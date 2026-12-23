@@ -400,10 +400,10 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
   `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
   local `russianpacks` build (`--ru <dir>`).
-- **German** (2026-12-22): the 2,944 words of ≈ A1–B1 of `de-levels` (used only to choose the words; ≈ B2 is not
-  labelled yet and fills by order), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
+- **German** (2026-12-22): the 5,017 words of ≈ A1–B2 of `de-levels` (used only to choose the words), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
   German Wiktionary, CC BY-SA 4.0; `de-hr-ai`) and labelled as whole words (the two packs number their senses
-  differently). The agents read the packs' Croatian meanings; the batches keep only the words and the answers.
+  differently). The agents read the packs' Croatian meanings (for ≈ B2 also the English ones of
+  `enwiktionary-de-en`); the batches keep only the words and the answers.
   Reviewers: `de-labeller`, two teacher agents (a Croatian teacher of German, a native German teacher in Croatia) and
   an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/de/REVIEW.md`).
 - **European Portuguese** (#747, read 2026-12-22): the words of ≈ A1–≈ B1 of `pt-levels` (the teachers' placements and
@@ -689,6 +689,7 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
 | **Wiktionary German–Croatian** (`dewiktionary-hr`) | German words with the Croatian translations German Wiktionary lists, the article and plural of nouns, IPA, short Croatian entries for irregular forms (ging, gegangen, Häuser, besser), and the inflection tables (declension, conjugation, comparison) of German Wiktionary | CC BY-SA 4.0 (German Wiktionary contributors) | https://kaikki.org/dewiktionary/Deutsch/ (wiktextract extract of https://de.wiktionary.org) |
+| **Wiktionary German–English** (`enwiktionary-de-en`) | German words with their English meanings from English Wiktionary (qualifiers such as "(colloquial)" or "(vulgar)" kept in front, rude meanings never first), the article and plural of nouns, IPA, and English entries for irregular forms (ging, wurde, Häuser) the rule table does not lead back to; the first meaning of 33 frequent words (ja "yes", bitte "please") moved to the front by `server/tools/germanpacks/english-first.tsv`, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (English Wiktionary contributors; Wiktionary's text is also under the GFDL, qinqin uses CC BY-SA 4.0 as for `enwiktionary-pt-en`) | https://kaikki.org/dictionary/German/ (wiktextract extract of https://en.wiktionary.org, `kaikki.org-dictionary-German.jsonl.gz`) |
 | **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
 | **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 5,017 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
