@@ -49,7 +49,7 @@ func TestSeedImportsFrequencyAfterDictionariesBeforeLevels(t *testing.T) {
 		return -1
 	}
 	f := at("aaa-freq")
-	for _, d := range []string{"es-demo", "ja-mini", "zh-mini"} {
+	for _, d := range []string{"es-mini", "ja-mini", "zh-mini"} {
 		if at(d) > f {
 			t.Errorf("dictionary %s imported after the frequency pack", d)
 		}

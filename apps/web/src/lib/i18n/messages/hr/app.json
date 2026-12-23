@@ -70,7 +70,7 @@
 	"app.home.level.toNext": "Još {xp} XP do razine {level}",
 	"app.home.levelCheckAction": "Otvori provjeru razine",
 	"app.home.levelCheckLater": "Ne sada",
-	"app.home.levelCheckText": "Zanima te koliko si blizu razine HSK ili JLPT? Kratka samoprocjena na uzorku riječi koje već učiš daje okvirnu procjenu. To je gruba smjernica, a ne rezultat ispita.",
+	"app.home.levelCheckText": "Zanima te na kojoj si razini? Kratka samoprocjena na uzorku riječi koje već učiš daje okvirnu procjenu. To je gruba smjernica, a ne rezultat ispita.",
 	"app.home.levelCheckTitle": "Provjeri svoju razinu",
 	"app.home.loadFailed": "Učitavanje povijesti učenja nije uspjelo.",
 	"app.home.loading": "Učitavanje povijesti učenja",

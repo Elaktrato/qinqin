@@ -10,7 +10,7 @@
 	import { Button, InlineChoice, StateNote, Tag } from '#lib/ui/index.ts';
 	import { apiErrorMessage } from '../errors';
 	import { bookHref } from '../route';
-	import { KIND_KEYS, levelChoices, textsAt } from './catalogue';
+	import { KIND_KEYS, lengthKey, levelChoices, textsAt } from './catalogue';
 
 	let {
 		language,
@@ -106,7 +106,7 @@
 							<Tag>{text.levelName}</Tag>
 						</span>
 						<span class="meta">
-							{t(KIND_KEYS[text.kind])} · {t('reader.graded.length', {
+							{t(KIND_KEYS[text.kind])} · {t(lengthKey(text.language), {
 								count: text.length
 							})}{#if !text.humanReviewed}
 								· {t('reader.graded.reviewedByAgents')}{/if}

@@ -1,5 +1,5 @@
 // Package exampacks stores exam packs (#659): a collection of practice-exam questions for one level of one
-// language (ja-exam-n1 to ja-exam-n3: JLPT N1 to N3, zh-exam-hsk3: HSK 3), each tagged with its section, question type and the word or grammar lesson it
+// language (ja-exam-n1 to ja-exam-n3: JLPT N1 to N3, zh-exam-hsk3 and zh-exam-hsk4: HSK 3 and 4), each tagged with its section, question type and the word or grammar lesson it
 // tests, and the paper the level's exam follows (minutes, items per question type). The pack's exam.json is stored
 // as imported, like a deck pack; an exam is drawn from it when one is started. A reading text and its questions are
 // one item, so they are always drawn together. Format: docs/contracts/exam-packs/README.md.
@@ -78,6 +78,9 @@ const (
 	// ShapePinyin: one question whose stem holds one gap with the pinyin of the character to write, （yě）; the
 	// answer is typed and right when it is one of accept.
 	ShapePinyin
+	// ShapeBankBlanks: ShapeBank with a text whose numbered blanks [1], [2], … the questions fill in order (sentences
+	// into a passage); a question's stem may be empty.
+	ShapeBankBlanks
 )
 
 // QuestionType is one question type: its section and shape.
@@ -108,6 +111,7 @@ var Types = []QuestionType{
 	{ID: "info-search", Section: SectionReading, Shape: ShapeText, MinTexts: 1},
 	{ID: "match-reply", Section: SectionReading, Shape: ShapeBank},
 	{ID: "word-bank", Section: SectionReading, Shape: ShapeBankGap},
+	{ID: "passage-sentences", Section: SectionReading, Shape: ShapeBankBlanks, MinTexts: 1},
 	{ID: "write-character", Section: SectionWriting, Shape: ShapePinyin},
 }
 
@@ -125,7 +129,7 @@ func TypeOf(id string) (QuestionType, bool) {
 func (s Shape) IsText() bool { return s == ShapeBlanks || s == ShapeText }
 
 // IsBank reports whether items of the shape are bank items (options and the questions that choose from them).
-func (s Shape) IsBank() bool { return s == ShapeBank || s == ShapeBankGap }
+func (s Shape) IsBank() bool { return s == ShapeBank || s == ShapeBankGap || s == ShapeBankBlanks }
 
 var (
 	languageRe = regexp.MustCompile(`^[a-z]{2,3}$`)
@@ -413,20 +417,8 @@ func CheckItem(it Item, level string, choices int) error {
 		return fmt.Errorf("%d questions, want 1 to %d", len(it.Questions), MaxQuestions)
 	}
 	if t.Shape == ShapeBlanks {
-		var nums []int
-		for _, tx := range it.Passage.Texts {
-			for _, m := range numberedRe.FindAllStringSubmatch(tx.Text, -1) {
-				n, _ := strconv.Atoi(m[1])
-				nums = append(nums, n)
-			}
-		}
-		if len(nums) != len(it.Questions) {
-			return fmt.Errorf("%d blanks [n] in the text, %d questions: one question per blank", len(nums), len(it.Questions))
-		}
-		for i, n := range nums {
-			if n != i+1 {
-				return fmt.Errorf("the blanks are numbered %v, want [1], [2], … in order", nums)
-			}
+		if err := checkBlanks(it); err != nil {
+			return err
 		}
 	}
 	for i, q := range it.Questions {
@@ -440,10 +432,40 @@ func CheckItem(it Item, level string, choices int) error {
 	return nil
 }
 
+// checkBlanks: the item's texts number their blanks [1], [2], … in order, one per question.
+func checkBlanks(it Item) error {
+	var nums []int
+	for _, tx := range it.Passage.Texts {
+		for _, m := range numberedRe.FindAllStringSubmatch(tx.Text, -1) {
+			n, _ := strconv.Atoi(m[1])
+			nums = append(nums, n)
+		}
+	}
+	if len(nums) != len(it.Questions) {
+		return fmt.Errorf("%d blanks [n] in the text, %d questions: one question per blank", len(nums), len(it.Questions))
+	}
+	for i, n := range nums {
+		if n != i+1 {
+			return fmt.Errorf("the blanks are numbered %v, want [1], [2], … in order", nums)
+		}
+	}
+	return nil
+}
+
 // checkBankItem checks a bank item: 3 to 7 different options, and 1 to 10 questions (no more than options), each
-// choosing a different option.
+// choosing a different option; a passage-sentences item also has a text whose blanks the questions fill.
 func checkBankItem(it Item, t QuestionType, choices int) error {
-	if it.Passage != nil {
+	if t.Shape == ShapeBankBlanks {
+		if it.Passage == nil {
+			return errors.New("no passage")
+		}
+		if err := it.Passage.check(t); err != nil {
+			return fmt.Errorf("passage: %w", err)
+		}
+		if err := checkBlanks(it); err != nil {
+			return err
+		}
+	} else if it.Passage != nil {
 		return fmt.Errorf("a %s item has no passage", t.ID)
 	}
 	if len(it.Bank) < MinBank || len(it.Bank) > MaxBank {
@@ -495,7 +517,7 @@ func checkQuestion(q Question, t QuestionType, parent *Item, choices int) error 
 		return fmt.Errorf("stem longer than %d bytes", maxStemBytes)
 	}
 	stem := strings.TrimSpace(q.Stem)
-	if stem == "" && t.Shape != ShapeBlanks {
+	if stem == "" && t.Shape != ShapeBlanks && t.Shape != ShapeBankBlanks {
 		return errors.New("no stem")
 	}
 	switch t.Shape {

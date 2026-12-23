@@ -23,6 +23,20 @@
 	}
 
 	const bigStar = star(5, 5, 3);
+
+	/** sunStar returns the Malaysian flag's fourteen-pointed star centred at (cx, cy). */
+	function sunStar(cx: number, cy: number, r: number): string {
+		const points: string[] = [];
+		for (let i = 0; i < 28; i++) {
+			const radius = i % 2 === 0 ? r : r * 0.5;
+			const angle = ((-90 + i * (360 / 28)) * Math.PI) / 180;
+			points.push(`${(cx + radius * Math.cos(angle)).toFixed(2)},${(cy + radius * Math.sin(angle)).toFixed(2)}`);
+		}
+		return points.join(' ');
+	}
+	// Malaysia (#210): fourteen red and white stripes, a blue canton over the top eight with a yellow crescent and star.
+	const stripe = 20 / 14;
+	const malayStar = sunStar(10.6, (stripe * 8) / 2, 2.6);
 	const smallStars = [star(10, 2, 1, 23), star(12, 4, 1, 46), star(12, 7, 1, 70), star(10, 9, 1, 21)];
 </script>
 
@@ -80,6 +94,15 @@
 		<rect width="30" height="6.67" fill="#fdb913" />
 		<rect y="6.67" width="30" height="6.67" fill="#006a44" />
 		<rect y="13.33" width="30" height="6.67" fill="#c1272d" />
+	{:else if kind === 'my'}
+		<rect width="30" height="20" fill="#ffffff" />
+		{#each [0, 2, 4, 6, 8, 10, 12] as i (i)}
+			<rect y={i * stripe} width="30" height={stripe} fill="#cc0001" />
+		{/each}
+		<rect width="15" height={stripe * 8} fill="#010066" />
+		<circle cx="5.6" cy={(stripe * 8) / 2} r="3.9" fill="#ffcc00" />
+		<circle cx="6.6" cy={(stripe * 8) / 2} r="3.3" fill="#010066" />
+		<polygon points={malayStar} fill="#ffcc00" />
 	{:else if kind === 'ya'}
 		<!-- A letter badge, drawn as strokes (no font needed): the letter Я in an outline, in the text colour. -->
 		<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">

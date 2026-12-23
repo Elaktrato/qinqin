@@ -5,9 +5,9 @@ flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
-[der, die or das](#der-die-or-das-german) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, Spanish, with
-[noun gender, plurals and verb forms](#spanish-grammar-drills) and translation, Korean, Lithuanian and Malay with translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
+[der, die or das](#der-die-or-das-german), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
+[noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
+[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Korean and Malay with translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -90,6 +90,32 @@ through its forms.
   a verb does not use are not asked (分かる has no potential, ござる only its polite forms). The word class comes from
   JMdict's part of speech, so a dictionary without parts of speech gives no conjugation items. The forms were reviewed
   by agents acting as Japanese teachers, not yet by a person.
+
+### Conjugation in German, Spanish, Portuguese, Russian and Lithuanian
+
+In these workspaces **Conjugation** drills the verbs you study, read from their conjugation tables (the ones the word
+page shows; a verb without a table is not asked). Each verb has an item per **tense** you switch on in Settings →
+Study → More study options → Conjugation; at the start these are on:
+
+| Language | On at the start | Off until you switch them on |
+| --- | --- | --- |
+| German | present, perfect (Perfekt) | simple past (Präteritum), Konjunktiv II |
+| Spanish | present, preterite (pretérito indefinido) | imperfect, future, conditional, present and imperfect subjunctive |
+| Portuguese | present, preterite (pretérito perfeito) | imperfect, future, conditional, present, imperfect and future subjunctive |
+| Russian | present, future (a perfective verb's), past | |
+| Lithuanian | present, past, future | past frequentative, conditional |
+
+Within a tense the questions take turns through its persons (European Portuguese vós is never asked; Spanish asks
+vosotros). A **new** item, or one you just got wrong, shows a form (hablaste) and asks whose it is: tap the pronoun
+(where two persons share the form, as German wir and sie gehen, only the one asked is among the choices, and a wrong
+answer names both). After that you **type the form** for
+the pronoun shown (tú ___) and press Enter or **Check**; **Show choices** offers up to four forms, one per spelling (Hard when right). Case,
+extra spaces and a final full stop do not count. Russian stress marks are optional and е is right for ё; Lithuanian
+accent marks are optional too. Spanish and Portuguese accents are spelling, so hablo is not habló. Where a cell has
+two forms (Lithuanian einame and einam), the second is right and the answer names the first.
+
+German has tables only for the verbs of the German Wiktionary dictionary (German with Croatian meanings), so a German
+workspace with only English meanings gets few or no items.
 
 ## Measure words (Chinese)
 
@@ -289,7 +315,7 @@ Spanish dictionary (`es-words`).
 ## Practice exams (Japanese and Chinese)
 
 **Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1, N2 and N3, `ja-exam-n1` to `ja-exam-n3`; HSK 3, `zh-exam-hsk3`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3),
+the workspace's language (bundled: JLPT N1, N2 and N3, `ja-exam-n1` to `ja-exam-n3`; HSK 3 and 4, `zh-exam-hsk3` and `zh-exam-hsk4`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -311,8 +337,10 @@ a connection, and a handed-in exam is sent when you are back online.
 
 For Chinese, the exams follow the new HSK (in force from July 2026, the levels of the app's HSK word lists): a
 **full exam** has reading (matching replies, words for the gaps, short and mid-length texts, three choices each) and
-writing (the character for the pinyin in brackets, typed), 40 minutes at HSK 3. In the matching parts the options
-stand beside the questions and each is used once at most. There is no listening and no free writing. The pack is
+writing (the character for the pinyin in brackets, typed), 40 minutes at HSK 3. HSK 4 is reading only (its writing
+is free writing): words for the gaps, short and mid-length texts with four choices, and sentences to put into the
+numbered gaps of a text, 30 minutes. In the matching parts the options stand beside the questions and each is used
+once at most. There is no listening and no free writing. The pack is
 written in simplified characters; a workspace that reads traditional sees each exam converted, and a typed character
 counts in either script. The **report** scores each section taken out of 100 and estimates a pass at 60% of their
 total.

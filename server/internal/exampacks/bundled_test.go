@@ -132,3 +132,36 @@ func TestBundledChineseHSK3Import(t *testing.T) {
 		}
 	}
 }
+
+// The committed zh-exam-hsk4 pack imports: an HSK-scored, four-choice reading paper whose every question type has
+// enough items for a full exam, with passage-sentences items (a text and a bank together).
+func TestBundledChineseHSK4Import(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/zh-exam-hsk4")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	if _, err := exampacks.Import(ctx, sqlDB, p); err != nil {
+		t.Fatal(err)
+	}
+	got, err := exampacks.Get(ctx, sqlDB, "zh-exam-hsk4")
+	if err != nil || got.File == nil || got.Level != "hsk4" || got.Language != "zh" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	if got.File.Paper.ScoringOf() != exampacks.ScoringHSK || got.File.Paper.ChoicesOf() != 4 {
+		t.Errorf("paper scoring %q, choices %d", got.File.Paper.ScoringOf(), got.File.Paper.ChoicesOf())
+	}
+	count := map[string]int{}
+	for _, it := range got.File.Items {
+		count[it.Type]++
+		if it.Type == "passage-sentences" && (it.Passage == nil || len(it.Bank) != len(it.Questions)) {
+			t.Errorf("%s: want a passage and one sentence per blank", it.ID)
+		}
+	}
+	for _, pt := range got.File.Paper.Types {
+		if count[pt.Type] < pt.Items {
+			t.Errorf("%s: %d items, a full exam draws %d", pt.Type, count[pt.Type], pt.Items)
+		}
+	}
+}

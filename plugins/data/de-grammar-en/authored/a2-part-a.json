@@ -1,0 +1,1961 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "The dative: dem, der, einem, den ...-n (plural)",
+      "lesson": {
+        "id": "a2-dative-articles",
+        "level": "a2",
+        "title": "The dative: dem, der, einem, den ...-n",
+        "summary": "The dative answers the question wem? (to whom?). The article changes: masculine and neuter dem/einem, feminine der/einer, plural den, and a plural noun adds -n.",
+        "pattern": [
+          "m/n: dem / einem / meinem · f: der / einer / meiner",
+          "plural: den + noun + -n (den Kindern, den Freunden)"
+        ],
+        "body": [
+          "The dative is the case of the indirect object: the person you give something to, help or show something to. Its question word is wem? (to whom?). The dative also follows certain verbs and prepositions, which you will meet in the next lessons. In English the indirect object hardly changes form: you say \"I give the child a ball\" or \"I give a ball to the child\", and \"the\" stays \"the\". In German the article shows the case, so you have to change it.",
+          "The forms: masculine and neuter use dem and einem (der Mann becomes dem Mann, das Kind becomes dem Kind), feminine uses der and einer (die Frau becomes der Frau). The same endings work for kein and the possessives: keinem, meinem, deinem, unserem, and keiner, meiner, ihrer. In the plural the article is den and the noun adds -n: die Kinder becomes den Kindern, die Freunde becomes den Freunden. If the plural already ends in -n or -s, nothing is added: den Frauen, den Autos.",
+          "A common trap: the feminine dative der looks exactly like the masculine nominative der, so it is easy to think the noun is masculine. Remember: der Frau is not masculine, it is feminine in the dative. The other frequent mistake is forgetting the plural -n (den Kinder instead of den Kindern).",
+          "The contrast example Ich frage den Lehrer has an accusative, because fragen takes an accusative object (whom am I asking?). Compare den Lehrer (accusative, masculine singular) with den Gästen (dative plural): both start with den, but in the dative plural the noun adds -n, and the masculine singular dative would be dem."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-articles-1",
+            "text": "Ich helfe dem Kind.",
+            "translation": "I'm helping the child.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "das",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-2",
+            "text": "Wir fahren mit der Straßenbahn.",
+            "translation": "We're going by tram.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-3",
+            "text": "Das Fahrrad gehört einem Freund von mir.",
+            "translation": "The bike belongs to a friend of mine.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein",
+              "eine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-4",
+            "text": "Ana zeigt den Kindern die Stadt.",
+            "translation": "Ana is showing the children the town.",
+            "focus": "Kindern",
+            "distractors": [
+              "Kinder",
+              "Kind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-articles-5",
+            "text": "Ich spreche mit einer Kollegin.",
+            "translation": "I'm talking to a colleague.",
+            "focus": "einer",
+            "distractors": [
+              "eine",
+              "einem",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-6",
+            "text": "Das Essen schmeckt den Gästen.",
+            "translation": "The guests like the food.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "den Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-7",
+            "text": "Ich frage den Lehrer.",
+            "translation": "I'm asking the teacher.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Verbs with a dative object (helfen, gefallen, gehören, danken, schmecken)",
+      "lesson": {
+        "id": "a2-dative-verbs",
+        "level": "a2",
+        "title": "Verbs with the dative: helfen, gefallen, gehören, danken, schmecken",
+        "summary": "Some verbs take a dative object, not an accusative one: Ich helfe dir, Das gefällt mir, Die Tasche gehört ihm. Learn each of these verbs together with its case.",
+        "pattern": [
+          "jemandem helfen / danken / gratulieren / antworten",
+          "etwas gefällt / gehört / schmeckt + jemandem (mir, dir, ihm ...)"
+        ],
+        "body": [
+          "Most German verbs take an accusative object. A small but very common group takes the dative instead: helfen (help), danken (thank), gratulieren (congratulate), antworten (answer), gefallen (please, be liked by), gehören (belong to) and schmecken (taste good to). Learn them with the case: jemandem helfen, jemandem danken.",
+          "This group is tricky for English speakers, because in English you help someone, thank someone and answer someone with a plain direct object. So the natural mistake is Ich helfe dich or Ich danke dich. In German it has to be Ich helfe dir, Ich danke dir.",
+          "With gefallen and schmecken the structure is turned around, a bit like English \"please\": the thing that is liked is the subject, and the person who likes it is in the dative. Der Film gefällt mir means \"the film pleases me\", that is, \"I like the film\". The verb agrees with the film (gefällt), not with the person. Das Essen schmeckt mir means \"I like the food\" (it tastes good to me). In the plural: Die Schuhe gefallen mir. Gehören works the same way: Die Tasche gehört mir (the bag belongs to me).",
+          "The dative pronouns are mir, dir, ihm, ihr, ihm, uns, euch, ihnen and polite Ihnen. In the contrast example Ich rufe dich morgen an, the verb anrufen takes the accusative (dich). Compare Ich helfe dir (dative) and Ich rufe dich an (accusative). Besuchen, fragen and sehen also take the accusative."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-verbs-1",
+            "text": "Ich helfe meiner Mutter.",
+            "translation": "I'm helping my mother.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-2",
+            "text": "Der Film gefällt mir.",
+            "translation": "I like the film.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-3",
+            "text": "Gehört die Tasche dir?",
+            "translation": "Is that bag yours?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-4",
+            "text": "Wir danken Ihnen für die Hilfe.",
+            "translation": "We'd like to thank you (polite) for your help.",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "Do you like the soup?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-6",
+            "text": "Ich gratuliere dir zum Geburtstag.",
+            "translation": "Happy birthday! (literally: I congratulate you on your birthday.)",
+            "focus": "gratuliere dir",
+            "distractors": [
+              "gratuliere dich",
+              "gratuliert dich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-7",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "I'll call you tomorrow.",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "helfen",
+          "gefallen",
+          "gehören",
+          "danken",
+          "schmecken",
+          "gratulieren",
+          "antworten"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Verbs with dative and accusative (geben, schenken, zeigen) and object order",
+      "lesson": {
+        "id": "a2-dative-accusative",
+        "level": "a2",
+        "title": "Dative and accusative together: geben, schenken, zeigen and object order",
+        "summary": "Geben, schenken, zeigen, bringen and erklären take two objects: the person in the dative and the thing in the accusative. Two nouns: dative before accusative. An accusative pronoun comes before the dative.",
+        "pattern": [
+          "Ich gebe + dative (dem Mann) + accusative (das Buch)",
+          "Ich gebe + es / ihn / sie + dative (dir, dem Mann)"
+        ],
+        "body": [
+          "Verbs like geben (give), schenken (give as a present), zeigen (show), bringen (bring), erklären (explain) and schicken (send) have two objects, just as in English: the person who receives something (dative) and the thing (accusative). Ich schenke meiner Schwester ein Buch means \"I'm giving my sister a book\". The question for the person is wem? (to whom?), for the thing was? (what?).",
+          "The order of the objects follows rules. When both objects are nouns, the dative usually comes first and the accusative second, the same order as English \"I give the child the ball\": Ich gebe dem Kind den Ball. When one object is a pronoun, the pronoun comes before the noun: Kannst du mir das Foto zeigen? When both are pronouns, the accusative comes before the dative: Ich gebe es dir, Ich zeige ihn dir. English does something similar with \"I give it to you\", but German has no \"to\": the dative ending does the job.",
+          "In the contrast example Ich gebe es meinem Bruder, the thing is the pronoun es (accusative), so it comes before the dative meinem Bruder. Compare Ich gebe meinem Bruder das Geld (two nouns, dative first) and Ich gebe es meinem Bruder (accusative pronoun first). A typical mistake is putting the pronoun after the dative, as with two nouns: Ich gebe meinem Bruder es is wrong."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-accusative-1",
+            "text": "Ich schenke meiner Schwester ein Buch.",
+            "translation": "I'm giving my sister a book.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-2",
+            "text": "Ich gebe es meinem Bruder.",
+            "translation": "I'm giving it to my brother.",
+            "focus": "es",
+            "distractors": [
+              "ihm",
+              "er"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-3",
+            "text": "Kannst du mir das Foto zeigen?",
+            "translation": "Can you show me the photo?",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-4",
+            "text": "Wem gibst du die Blumen?",
+            "translation": "Who are you giving the flowers to?",
+            "focus": "Wem",
+            "distractors": [
+              "Wen",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-5",
+            "text": "Petra zeigt den Gästen ihre Wohnung.",
+            "translation": "Petra is showing the guests her flat.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-6",
+            "text": "Der Kellner bringt uns die Rechnung.",
+            "translation": "The waiter brings us the bill.",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "geben",
+          "schenken",
+          "zeigen",
+          "bringen",
+          "erklären",
+          "wem"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Prepositions with the accusative (für, ohne, durch, gegen, um)",
+      "lesson": {
+        "id": "a2-accusative-prepositions",
+        "level": "a2",
+        "title": "Prepositions with the accusative: für, ohne, durch, gegen, um",
+        "summary": "After für (for), ohne (without), durch (through), gegen (against, into) and um (around, at + time) you always use the accusative: für meinen Vater, ohne den Hund.",
+        "pattern": [
+          "für / ohne / durch / gegen / um + accusative",
+          "für den / einen / meinen Vater · für die Mutter · für das Kind"
+        ],
+        "body": [
+          "Five common prepositions always take the accusative: für (for), ohne (without), durch (through), gegen (against; into, when something hits something) and um (around; um acht Uhr, at eight o'clock). They are easy to remember as a group, for example with the made-up word FUDGO: für, um, durch, gegen, ohne.",
+          "In the accusative only the masculine visibly changes: der Vater becomes den Vater, ein Freund becomes einen Freund, mein Bruder becomes meinen Bruder. Feminine, neuter and plural stay the same as in the nominative: für die Mutter, für das Kind, für die Kinder. So the masculine is where English speakers, used to an unchanging \"the\", most often forget the ending: für mein Vater is wrong, für meinen Vater is right.",
+          "A few points on meaning. Ohne is often used without an article: Kaffee ohne Zucker. Um also means around something in space: Die Kinder laufen um das Haus. Gegen means against, but also into, when you crash into something: gegen einen Baum fahren (to drive into a tree).",
+          "The contrast example has mit, which takes the dative: mit ihrem Bruder. Compare the opposites mit and ohne: mit meinem Freund (dative), ohne meinen Freund (accusative). They mean opposite things and take different cases, so learn them separately."
+        ],
+        "examples": [
+          {
+            "id": "a2-accusative-prepositions-1",
+            "text": "Das Geschenk ist für meinen Vater.",
+            "translation": "The present is for my father.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-2",
+            "text": "Wir gehen ohne den Hund spazieren.",
+            "translation": "We're going for a walk without the dog.",
+            "focus": "den Hund",
+            "distractors": [
+              "dem Hund",
+              "der Hund"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-accusative-prepositions-3",
+            "text": "Wir fahren durch den Tunnel.",
+            "translation": "We're driving through the tunnel.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-4",
+            "text": "Der Bus ist gegen einen Baum gefahren.",
+            "translation": "The bus crashed into a tree.",
+            "focus": "einen",
+            "distractors": [
+              "einem",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-5",
+            "text": "Die Kinder laufen um das Haus.",
+            "translation": "The children are running around the house.",
+            "focus": "das",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-6",
+            "text": "Ana geht mit ihrem Bruder ins Kino.",
+            "translation": "Ana is going to the cinema with her brother.",
+            "focus": "ihrem",
+            "distractors": [
+              "ihren",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "für",
+          "ohne",
+          "durch",
+          "gegen",
+          "um"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Prepositions with the dative (mit, bei, von, zu, aus, nach, seit, gegenüber)",
+      "lesson": {
+        "id": "a2-dative-prepositions",
+        "level": "a2",
+        "title": "Prepositions with the dative: mit, bei, von, zu, aus, nach, seit, gegenüber",
+        "summary": "After aus, bei, mit, nach, seit, von, zu and gegenüber you always use the dative, even when there is movement: zum Arzt, aus der Schweiz, mit dem Bus.",
+        "pattern": [
+          "aus / bei / mit / nach / seit / von / zu / gegenüber + dative",
+          "zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
+        ],
+        "body": [
+          "Eight common prepositions always take the dative: aus (from, out of), bei (at someone's place, near), mit (with; by for transport), nach (after; to with cities and most countries), seit (since, for), von (from, of), zu (to) and gegenüber (opposite). The dative stays even when you talk about movement: Ich gehe zum Arzt (I'm going to the doctor), Ich komme aus der Schweiz. Don't switch to the accusative just because someone is going somewhere.",
+          "Some of them merge with the article: zu dem becomes zum, zu der becomes zur, bei dem becomes beim, von dem becomes vom. Ich gehe zum Arzt, Sie fährt zur Arbeit. Gegenüber can also come after the noun, and with a pronoun it always does: mir gegenüber.",
+          "Seit is for something that started in the past and is still going on, and it takes the present tense: Seit einem Jahr lerne ich Deutsch. English uses the present perfect here (\"I have been learning German for a year\"), so English speakers often reach for the Perfekt. Ich habe seit einem Jahr Deutsch gelernt is wrong here: for something that is still going on, German uses the present tense with seit.",
+          "The forms after mit are where mistakes happen most: mit der Straßenbahn, mit dem Bus, mit meinen Freunden. The contrast example has ohne, a preposition with the accusative: ohne meinen Freund. Compare mit meinem Freund (dative) and ohne meinen Freund (accusative)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-prepositions-1",
+            "text": "Marko kommt aus der Schweiz.",
+            "translation": "Marko is from Switzerland.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-2",
+            "text": "Ich wohne bei meinen Eltern.",
+            "translation": "I live with my parents.",
+            "focus": "meinen Eltern",
+            "distractors": [
+              "meine Eltern",
+              "meiner Eltern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-3",
+            "text": "Nach dem Unterricht gehen wir nach Hause.",
+            "translation": "After class we go home.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-4",
+            "text": "Seit einem Jahr lerne ich Deutsch.",
+            "translation": "I've been learning German for a year.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-5",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "I'm going to the doctor today.",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "zu den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-6",
+            "text": "Die Apotheke ist gegenüber dem Bahnhof.",
+            "translation": "The chemist's is opposite the station.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-7",
+            "text": "Ich komme ohne meinen Freund.",
+            "translation": "I'm coming without my boyfriend.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aus",
+          "bei",
+          "mit",
+          "nach",
+          "seit",
+          "von",
+          "zu",
+          "gegenüber"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Two-way prepositions: wo? + dative, wohin? + accusative (in, an, auf, unter, über, vor, hinter, neben, zwischen)",
+      "lesson": {
+        "id": "a2-two-way-prepositions",
+        "level": "a2",
+        "title": "Two-way prepositions: wo? and wohin?",
+        "summary": "Nine prepositions (in, an, auf, unter, über, vor, hinter, neben, zwischen) take the dative for wo? (where?) and the accusative for wohin? (where to?). It is like English in versus into, on versus onto.",
+        "pattern": [
+          "wo? → preposition + dative: auf dem Tisch, im Garten",
+          "wohin? → preposition + accusative: auf den Tisch, ins Kino"
+        ],
+        "body": [
+          "The prepositions in, an, auf, unter, über, vor, hinter, neben and zwischen are called two-way prepositions (Wechselpräpositionen). When something is at a place and you ask wo? (where?), they take the dative: Das Buch liegt auf dem Tisch. When something moves towards a place and you ask wohin? (where to?), they take the accusative: Ich lege das Buch auf den Tisch.",
+          "English makes a similar distinction with in and into, on and onto: \"The children are playing in the garden\", but \"The children are running into the garden\". German makes it with the case, and it does so for all nine prepositions: unter dem Tisch (under the table, location), unter den Tisch (under the table, movement). English often uses the same words for both (\"put it under the table\", \"it is under the table\"), so ask yourself each time: is there movement to a new place?",
+          "Some forms merge with the article: in dem becomes im, in das becomes ins, an dem becomes am, an das becomes ans. That is why it is Wir gehen ins Kino (where to?), but Wir sind im Kino (where?).",
+          "In the contrast example Wir fahren morgen zur Oma, the preposition is zu, which always takes the dative even though there is movement (where to?). The wo/wohin rule applies only to the nine prepositions in this lesson. Zu, nach and aus always take the dative, and für, durch and um always take the accusative, whatever the question."
+        ],
+        "examples": [
+          {
+            "id": "a2-two-way-prepositions-1",
+            "text": "Das Buch liegt auf dem Tisch.",
+            "translation": "The book is on the table.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-2",
+            "text": "Ich lege das Buch auf den Tisch.",
+            "translation": "I'm putting the book on the table.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-3",
+            "text": "Wir gehen heute Abend ins Kino.",
+            "translation": "We're going to the cinema this evening.",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-two-way-prepositions-4",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "The children are playing in the garden.",
+            "focus": "im",
+            "distractors": [
+              "ins",
+              "in den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-5",
+            "text": "Hängst du das Bild an die Wand?",
+            "translation": "Will you hang the picture on the wall?",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-6",
+            "text": "Die Katze schläft unter dem Bett.",
+            "translation": "The cat is sleeping under the bed.",
+            "focus": "dem",
+            "distractors": [
+              "das",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-7",
+            "text": "Wir fahren morgen zur Oma.",
+            "translation": "We're going to Grandma's tomorrow.",
+            "focus": "zur",
+            "distractors": [
+              "zum",
+              "zu die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "in",
+          "an",
+          "auf",
+          "unter",
+          "über",
+          "vor",
+          "hinter",
+          "neben",
+          "zwischen",
+          "wo",
+          "wohin"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Position verbs: stellen/stehen, legen/liegen, setzen/sitzen, hängen",
+      "lesson": {
+        "id": "a2-stellen-stehen",
+        "level": "a2",
+        "title": "Position verbs: stellen and stehen, legen and liegen, setzen and sitzen, hängen",
+        "summary": "These verb pairs separate the action (stellen, legen, setzen + accusative, wohin?) from the state (stehen, liegen, sitzen + dative, wo?). Hängen is used for both.",
+        "pattern": [
+          "stellen / legen / setzen / hängen + wohin? + accusative",
+          "stehen / liegen / sitzen / hängen + wo? + dative"
+        ],
+        "body": [
+          "German says how something is positioned: upright (stehen), lying flat (liegen), sitting (sitzen) or hanging (hängen). English usually just says \"put\" and \"is\", but German picks the verb by position. A bottle in the fridge stands (steht), a phone on the table lies (liegt), a picture on the wall hangs (hängt).",
+          "Each position has two verbs. The action verb says that someone moves something: stellen (put upright), legen (lay down), setzen (sit someone down), hängen (hang up). It goes with wohin? and the accusative: Ich stelle die Flasche in den Kühlschrank. The state verb says where something already is: stehen, liegen, sitzen, hängen. It goes with wo? and the dative: Die Flasche steht im Kühlschrank. The action verbs are regular (stellte, gestellt), the state verbs irregular (stand, gestanden). For people you use sich setzen: Ana setzt sich auf den Stuhl, and then Ana sitzt auf dem Stuhl.",
+          "English has the same kind of pairs in lay/lie and set/sit, and they get mixed up in English too. In German the typical mistake is Ich liege das Handy auf den Tisch instead of Ich lege das Handy auf den Tisch. A rule that helps: the action verbs (legen, setzen, stellen) have an accusative object and take the accusative after the preposition (wohin?); the state verbs (liegen, sitzen, stehen) have no object and take the dative (wo?). Also, liegen and sitzen have an i, legen and setzen an e.",
+          "In the contrast example Ich hänge die Lampe über den Tisch, hängen has the same present-tense form for the action and the state. You see the difference from the object and the case: über den Tisch (accusative, where am I hanging it?) and an der Wand (dative, where is it hanging?). In the Perfekt they differ: ich habe gehängt (action) and es hat gehangen (state)."
+        ],
+        "examples": [
+          {
+            "id": "a2-stellen-stehen-1",
+            "text": "Ich stelle die Flasche in den Kühlschrank.",
+            "translation": "I'm putting the bottle in the fridge.",
+            "focus": "stelle",
+            "distractors": [
+              "stehe",
+              "steht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-2",
+            "text": "Die Flasche steht im Kühlschrank.",
+            "translation": "The bottle is in the fridge.",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-3",
+            "text": "Leg das Handy bitte auf den Tisch!",
+            "translation": "Put the phone on the table, please!",
+            "focus": "Leg",
+            "distractors": [
+              "Lieg",
+              "Liegt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-stellen-stehen-4",
+            "text": "Das Handy liegt auf dem Sofa.",
+            "translation": "The phone is on the sofa.",
+            "focus": "liegt",
+            "distractors": [
+              "legt",
+              "liegen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-5",
+            "text": "Ana setzt sich auf den Stuhl.",
+            "translation": "Ana sits down on the chair.",
+            "focus": "setzt",
+            "distractors": [
+              "sitzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-6",
+            "text": "Luka sitzt am Fenster.",
+            "translation": "Luka is sitting by the window.",
+            "focus": "sitzt",
+            "distractors": [
+              "setzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-7",
+            "text": "Das Bild hängt an der Wand.",
+            "translation": "The picture is hanging on the wall.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-8",
+            "text": "Ich hänge die Lampe über den Tisch.",
+            "translation": "I'm hanging the lamp above the table.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stellen",
+          "stehen",
+          "legen",
+          "liegen",
+          "setzen",
+          "sitzen",
+          "hängen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Reflexive verbs with the accusative (sich freuen, sich waschen, sich interessieren)",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "Reflexive verbs: ich freue mich, du interessierst dich",
+        "summary": "Reflexive verbs have a reflexive pronoun that changes with the person: mich, dich, sich, uns, euch, sich, like English myself, yourself. Many more verbs are reflexive in German than in English.",
+        "pattern": [
+          "ich freue mich · du freust dich · er/sie/es freut sich",
+          "wir freuen uns · ihr freut euch · sie/Sie freuen sich"
+        ],
+        "body": [
+          "A reflexive verb (reflexives Verb) has a pronoun that refers back to the subject, like English \"I wash myself\": sich freuen (be glad, look forward to), sich waschen (wash), sich interessieren für (be interested in), sich treffen (meet), sich beeilen (hurry), sich setzen (sit down). The dictionary lists the verb with sich, but in a sentence the pronoun changes with the person: mich, dich, sich, uns, euch, sich. Sich is used only for the third person (er, sie, es, plural sie, and nouns like Marko or die Kinder) and for polite Sie. Ich freue sich is a common beginner's mistake.",
+          "Many verbs that are reflexive in German are not reflexive in English: you just \"hurry\", \"sit down\", \"meet\" or \"remember\", but in German it is sich beeilen, sich setzen, sich treffen, sich erinnern. Others: sich verspäten (be late), sich bedanken (say thank you). So learn each verb together with its sich.",
+          "In a main clause the reflexive pronoun comes straight after the verb: Ich freue mich auf das Wochenende. In a question or after inversion it comes after a subject pronoun: Interessierst du dich für Fußball? Morgen treffen wir uns. Many reflexive verbs have a fixed preposition: sich freuen auf (look forward to), sich interessieren für, sich erinnern an. Learn them with the preposition.",
+          "In the contrast example Die Kinder lachen über den Witz, lachen (laugh) is not reflexive, so there is no sich. Once you have learned a few reflexive verbs, it is tempting to add sich to others, but lachen, spielen (play) and zurückkommen (come back) are not reflexive. Lachen über is simply \"laugh at\" or \"laugh about\"."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Ich freue mich auf das Wochenende.",
+            "translation": "I'm looking forward to the weekend.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "Interessierst du dich für Fußball?",
+            "translation": "Are you interested in football?",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Wir treffen uns um acht Uhr.",
+            "translation": "We're meeting at eight o'clock.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Marko wäscht sich jeden Morgen.",
+            "translation": "Marko has a wash every morning.",
+            "focus": "sich",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Ihr müsst euch beeilen!",
+            "translation": "You (plural) have to hurry!",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "Setz dich bitte!",
+            "translation": "Sit down, please!",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Die Kinder lachen über den Witz.",
+            "translation": "The children are laughing at the joke.",
+            "focus": "lachen",
+            "distractors": [
+              "lachen sich",
+              "lacht",
+              "lachst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "freuen",
+          "waschen",
+          "interessieren",
+          "treffen",
+          "beeilen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Reflexive pronouns in the dative (Ich wasche mir die Hände.)",
+      "lesson": {
+        "id": "a2-reflexive-dative",
+        "level": "a2",
+        "title": "Reflexive pronouns in the dative: Ich wasche mir die Hände",
+        "summary": "When a reflexive verb has another object in the accusative, the reflexive pronoun moves into the dative: ich wasche mich, but ich wasche mir die Hände. The difference shows only with ich (mir) and du (dir).",
+        "pattern": [
+          "ich wasche mich → ich wasche mir die Hände",
+          "dative: mir, dir, sich, uns, euch, sich"
+        ],
+        "body": [
+          "When I wash myself, the pronoun is in the accusative: Ich wasche mich. When I wash a part of my body, or do something for myself, that body part or thing (die Hände, eine Jacke) is the accusative object, and the reflexive pronoun moves into the dative: Ich wasche mir die Hände, Ich kaufe mir eine Jacke. These verbs cannot have two accusative objects, so \"myself\" becomes dative (to or for myself).",
+          "The dative reflexive pronouns are mir, dir, sich, uns, euch, sich. They differ from the accusative only for ich (mich and mir) and du (dich and dir). For er, sie, es, wir, ihr, sie and Sie the form is the same, so you don't need to worry there. Common phrases: sich die Zähne putzen (brush your teeth), sich die Haare kämmen (comb your hair), sich etwas kaufen (buy yourself something), sich etwas wünschen (wish for something), sich etwas ansehen (have a look at something).",
+          "Watch the body parts. English says \"I wash my hands\" with a possessive. German usually says it with a dative pronoun and the definite article: Ich wasche mir die Hände. Ich wasche meine Hände isn't wrong, but it is less usual. Where English can say \"myself\" (\"I'm buying myself a jacket\"), German has the dative: Ich kaufe mir eine Jacke.",
+          "In the contrast example Ich wasche mich jeden Abend, there is no other object, so the reflexive pronoun is accusative (mich). Compare Ich wasche mich (I have a wash) and Ich wasche mir die Hände (I wash my hands)."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-dative-1",
+            "text": "Ich wasche mir die Hände.",
+            "translation": "I'm washing my hands.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "meine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-2",
+            "text": "Putzt du dir die Zähne?",
+            "translation": "Are you brushing your teeth?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-3",
+            "text": "Ich kaufe mir eine neue Jacke.",
+            "translation": "I'm buying myself a new jacket.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-4",
+            "text": "Kämm dir die Haare!",
+            "translation": "Comb your hair!",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-5",
+            "text": "Ana wünscht sich ein Fahrrad.",
+            "translation": "Ana wants a bike (as a present).",
+            "focus": "sich",
+            "distractors": [
+              "sie",
+              "er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-6",
+            "text": "Wir sehen uns den Film an.",
+            "translation": "We're watching the film.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-7",
+            "text": "Ich wasche mich jeden Abend.",
+            "translation": "I have a wash every evening.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sich",
+          "waschen",
+          "putzen",
+          "kaufen",
+          "wünschen",
+          "ansehen"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Subordinate clauses with weil: the verb goes to the end",
+      "lesson": {
+        "id": "a2-weil",
+        "level": "a2",
+        "title": "Clauses with weil: the verb goes to the end",
+        "summary": "Weil (because) starts a subordinate clause, and in it the conjugated verb goes to the end: Ich bleibe zu Hause, weil ich krank bin.",
+        "pattern": [
+          "main clause, weil + subject + ... + verb (at the end).",
+          "Weil + ... + verb, verb + subject + ..."
+        ],
+        "body": [
+          "Weil means because and gives a reason. After weil comes a subordinate clause (Nebensatz), and in it the conjugated verb goes right to the end: Ich bleibe zu Hause, weil ich krank bin. In English the word order after \"because\" doesn't change (\"because I am ill\"), so English speakers tend to say weil ich bin krank. You will sometimes hear that in casual speech, but in standard German and in exams it is wrong.",
+          "A subordinate clause is always separated by a comma, so when weil follows the main clause there is a comma before it. If there is more than one verb in the clause, the conjugated verb comes last and the infinitive or participle just before it: weil ich arbeiten muss, weil sie schlecht geschlafen hat. A separable verb is not split in a subordinate clause: weil er morgen anruft.",
+          "The weil clause can also come first. Then the whole clause takes the first position in the sentence, so the verb of the main clause comes straight after the comma, followed by the subject: Weil es regnet, nehmen wir den Bus. This is the verb-second rule at work: the weil clause counts as position one.",
+          "The contrast example has denn, which also means because but joins two main clauses. After denn the word order stays normal, with the verb in second position: Ich bleibe zu Hause, denn ich bin krank. Compare weil ich krank bin (verb at the end) and denn ich bin krank (verb second). A denn clause cannot come at the start of the sentence."
+        ],
+        "examples": [
+          {
+            "id": "a2-weil-1",
+            "text": "Ich bleibe zu Hause, weil ich krank bin.",
+            "translation": "I'm staying at home because I'm ill.",
+            "focus": "weil",
+            "distractors": [
+              "denn",
+              "aber",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-2",
+            "text": "Marko lernt Deutsch, weil er in Wien arbeitet.",
+            "translation": "Marko is learning German because he works in Vienna.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-3",
+            "text": "Weil es regnet, nehmen wir den Bus.",
+            "translation": "Because it's raining, we're taking the bus.",
+            "focus": "Weil",
+            "distractors": [
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-4",
+            "text": "Ich komme nicht, weil ich arbeiten muss.",
+            "translation": "I'm not coming because I have to work.",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-5",
+            "text": "Lena ist müde, weil sie schlecht geschlafen hat.",
+            "translation": "Lena is tired because she slept badly.",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "I'm staying at home, because I'm ill.",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "weil",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Subordinate clauses with dass",
+      "lesson": {
+        "id": "a2-dass",
+        "level": "a2",
+        "title": "Clauses with dass",
+        "summary": "Dass (that) starts a subordinate clause after verbs of thinking and saying (glauben, wissen, sagen, hoffen). The conjugated verb goes to the end: Ich weiß, dass du recht hast.",
+        "pattern": [
+          "glauben / wissen / sagen / hoffen, dass + ... + verb (at the end).",
+          "Es ist schön / wichtig, dass + ... + verb."
+        ],
+        "body": [
+          "Dass corresponds to English \"that\" in sentences like \"I think that he's coming\". It follows verbs such as glauben (believe, think), denken (think), wissen (know), sagen (say), hoffen (hope) and finden (find, think), and phrases like Es ist schön, dass ... or Es ist wichtig, dass ... As with weil, there is a comma before dass and the conjugated verb goes to the end: Ich glaube, dass Luka heute kommt. The typical mistake is keeping English word order: dass du hast recht. The verb belongs at the end: dass du recht hast.",
+          "In English you can often leave \"that\" out (\"I think he's coming\"). German can drop dass too, but then the clause keeps main-clause word order: Ich glaube, Luka kommt heute. With dass the verb goes to the end; without it, the verb is second. Don't mix the two.",
+          "With möchten and wollen, English says \"I want you to come\". German can't copy that: it uses dass when the subjects are different: Ich möchte, dass du kommst. When the subject is the same, German uses an infinitive, as English does: Ich möchte kommen, not Ich möchte, dass ich komme.",
+          "In the contrast example Ich weiß das nicht, das has one s: it is a pronoun (that, this) or an article, not a conjunction. Dass with double s is only a conjunction, and a whole subordinate clause always follows it. A test: if you could replace the word with dieses or welches, write das. Compare Ich weiß das (I know that) and Ich weiß, dass er kommt (I know that he's coming)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dass-1",
+            "text": "Ich glaube, dass Luka heute kommt.",
+            "translation": "I think Luka is coming today.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dass-2",
+            "text": "Ich weiß, dass du recht hast.",
+            "translation": "I know you're right.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-3",
+            "text": "Es ist schön, dass ihr da seid.",
+            "translation": "It's lovely that you (plural) are here.",
+            "focus": "seid",
+            "distractors": [
+              "seit",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-4",
+            "text": "Petra sagt, dass sie keine Zeit hat.",
+            "translation": "Petra says she doesn't have time.",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-5",
+            "text": "Wir hoffen, dass das Wetter gut wird.",
+            "translation": "We hope the weather will be good.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-6",
+            "text": "Ich weiß das nicht.",
+            "translation": "I don't know that.",
+            "focus": "das",
+            "distractors": [
+              "dass",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dass",
+          "glauben",
+          "wissen",
+          "hoffen",
+          "sagen"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "wenn for conditions and repeated events",
+      "lesson": {
+        "id": "a2-wenn",
+        "level": "a2",
+        "title": "Wenn: conditions and repeated events",
+        "summary": "Wenn means if (a condition) or when, whenever (something that happens repeatedly). It starts a subordinate clause, so the verb goes to the end: Wenn ich Zeit habe, rufe ich dich an.",
+        "pattern": [
+          "Wenn + ... + verb, verb + subject + ...",
+          "main clause, wenn + ... + verb."
+        ],
+        "body": [
+          "Wenn has two main meanings. The first is a condition, English if: Wenn ich Zeit habe, rufe ich dich an (If I have time, I'll call you). The second is something that happens repeatedly or is always true, English when or whenever: Immer wenn ich müde bin, trinke ich Kaffee. As in English, the present tense is normal after wenn even when you mean the future: wenn ich morgen Zeit habe, like \"if I have time tomorrow\".",
+          "Wenn starts a subordinate clause, so the conjugated verb goes to the end: wenn du Fragen hast. When the wenn clause comes first, the main clause starts with its verb: Wenn es regnet, bleiben wir zu Hause. The typical mistake is to say wir bleiben after the comma, as in English \"we stay at home\". In German the whole wenn clause takes first position, so the verb has to follow it immediately. For a single event in the past German uses als, not wenn; you will learn that at B1.",
+          "The contrast example Wann beginnt der Kurs? has the question word wann (when?), which asks about time. English \"when\" covers both meanings, but German keeps them apart: wann is for questions (also indirect ones: Ich weiß nicht, wann er kommt), and wenn is the conjunction for conditions and repeated events. Don't be misled by the spelling: wenn looks like English \"when\" but in questions you need wann."
+        ],
+        "examples": [
+          {
+            "id": "a2-wenn-1",
+            "text": "Wenn ich Zeit habe, rufe ich dich an.",
+            "translation": "If I have time, I'll call you.",
+            "focus": "Wenn",
+            "distractors": [
+              "Wann",
+              "Als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-2",
+            "text": "Wenn es regnet, bleiben wir zu Hause.",
+            "translation": "When it rains, we stay at home.",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleibt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-3",
+            "text": "Du kannst mich anrufen, wenn du Fragen hast.",
+            "translation": "You can call me if you have any questions.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-4",
+            "text": "Immer wenn ich müde bin, trinke ich Kaffee.",
+            "translation": "Whenever I'm tired, I drink coffee.",
+            "focus": "wenn",
+            "distractors": [
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-5",
+            "text": "Wenn das Wetter schön ist, gehen wir schwimmen.",
+            "translation": "If the weather is nice, we'll go swimming.",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "When does the course start?",
+            "focus": "Wann",
+            "distractors": [
+              "Wenn",
+              "Als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wenn",
+          "wann"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Indirect questions with ob and question words (Weißt du, ob/wo ...)",
+      "lesson": {
+        "id": "a2-indirect-questions",
+        "level": "a2",
+        "title": "Indirect questions with ob and question words",
+        "summary": "An indirect question starts with a question word (wo, wann, warum, wie viel) or with ob (whether, if) for yes/no questions. The verb goes to the end: Weißt du, wo Marko wohnt?",
+        "pattern": [
+          "Weißt du / Ich weiß nicht, + question word + ... + verb (at the end).",
+          "Weißt du, ob + ... + verb (at the end)?"
+        ],
+        "body": [
+          "An indirect question is a question placed inside another sentence, often to make it more polite: Kannst du mir sagen, wann der Zug kommt? It also follows phrases like Ich weiß nicht or Ich frage mich (I wonder). If the direct question has a question word (wo, wann, warum, wie, wie viel, wer, was), the same word starts the indirect question. If the direct question is a yes/no question (Ist der Supermarkt offen?), the indirect question starts with ob, English whether or if: Weißt du, ob der Supermarkt heute offen ist?",
+          "An indirect question is a subordinate clause, so the conjugated verb goes to the end, and there is a comma before the question word or ob: Ich weiß nicht, wo Marko wohnt. A separable verb stays joined: warum sie nicht anruft. The punctuation at the end depends on the main clause: after Weißt du ... there is a question mark, after Ich weiß nicht ... a full stop.",
+          "English also drops the question word order in indirect questions (\"Where does Marko live?\" but \"I don't know where Marko lives\"), but German goes further and moves the verb to the end. Two typical mistakes: keeping direct-question order (Ich weiß nicht, wo wohnt Marko), and using wenn for English \"if\". In an indirect yes/no question, if means whether, and that is always ob. In the contrast example Wo wohnt Marko?, the question is direct: the verb comes right after the question word, in second position. Compare Wo wohnt Marko? and Ich weiß nicht, wo Marko wohnt."
+        ],
+        "examples": [
+          {
+            "id": "a2-indirect-questions-1",
+            "text": "Weißt du, ob der Supermarkt heute offen ist?",
+            "translation": "Do you know if the supermarket is open today?",
+            "focus": "ob",
+            "distractors": [
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-indirect-questions-2",
+            "text": "Ich weiß nicht, wo Marko wohnt.",
+            "translation": "I don't know where Marko lives.",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-3",
+            "text": "Kannst du mir sagen, wann der Zug kommt?",
+            "translation": "Can you tell me when the train is coming?",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-4",
+            "text": "Ich frage mich, warum sie nicht anruft.",
+            "translation": "I wonder why she isn't calling.",
+            "focus": "anruft",
+            "distractors": [
+              "ruft an",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-5",
+            "text": "Wissen Sie, wie viel das kostet?",
+            "translation": "Do you (polite) know how much that costs?",
+            "focus": "kostet",
+            "distractors": [
+              "kosten",
+              "kostest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-6",
+            "text": "Wo wohnt Marko?",
+            "translation": "Where does Marko live?",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ob",
+          "wo",
+          "wann",
+          "warum",
+          "wie",
+          "wissen"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Comparative and superlative (schneller, am schnellsten; gut, besser, am besten)",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "Comparative and superlative: schneller, am schnellsten",
+        "summary": "The comparative adds -er (schneller), the superlative uses am ... -sten (am schnellsten). Short adjectives often add an umlaut (alt, älter), and some are irregular (gut, besser, am besten).",
+        "pattern": [
+          "schnell → schneller → am schnellsten",
+          "alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
+        ],
+        "body": [
+          "To form the comparative, add -er to the adjective: schnell, schneller (faster), billig, billiger (cheaper). The superlative without a noun (after a verb) has the form am ... -sten: am schnellsten (fastest), am billigsten. If the adjective ends in -t, -d, -s, -z or -ß, an e is added: alt, am ältesten, heiß, am heißesten. The exception is groß, am größten. Many short adjectives take an umlaut: alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
+          "Learn the irregular forms by heart: gut, besser, am besten (good, better, best), viel, mehr, am meisten (much, more, most), gern, lieber, am liebsten, hoch, höher, am höchsten. Gern and lieber are for what you like doing: Ich trinke lieber Tee als Kaffee (I prefer tea to coffee). With a comparative, als introduces what you compare with; the next lesson covers that.",
+          "In the contrast example Ich habe mehr Zeit als du, mehr is the comparative of viel and is used only for amounts (more time, more money). English forms the comparative of long adjectives with \"more\" (more interesting), so English speakers are tempted to say mehr interessant or even mehr schnell. In German even long adjectives just add -er: interessanter, komplizierter."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Der Zug ist schneller als der Bus.",
+            "translation": "The train is faster than the bus.",
+            "focus": "schneller",
+            "distractors": [
+              "schnell",
+              "am schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Im Sommer sind die Tage länger.",
+            "translation": "The days are longer in summer.",
+            "focus": "länger",
+            "distractors": [
+              "langer",
+              "länge"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Meine Schwester ist älter als ich.",
+            "translation": "My sister is older than me.",
+            "focus": "älter",
+            "distractors": [
+              "alter",
+              "älteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Mein Bruder läuft am schnellsten.",
+            "translation": "My brother runs the fastest.",
+            "focus": "am schnellsten",
+            "distractors": [
+              "am schnellste",
+              "schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Ich trinke lieber Tee als Kaffee.",
+            "translation": "I prefer tea to coffee.",
+            "focus": "lieber",
+            "distractors": [
+              "gerner",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Das Essen hier ist besser als zu Hause.",
+            "translation": "The food here is better than at home.",
+            "focus": "besser",
+            "distractors": [
+              "guter",
+              "am besten",
+              "güter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Ich habe mehr Zeit als du.",
+            "translation": "I have more time than you.",
+            "focus": "mehr",
+            "distractors": [
+              "viel",
+              "vieler"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gut",
+          "besser",
+          "viel",
+          "mehr",
+          "gern",
+          "lieber"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Comparisons with als and so ... wie",
+      "lesson": {
+        "id": "a2-als-wie",
+        "level": "a2",
+        "title": "Comparisons: als and so ... wie",
+        "summary": "After a comparative you use als (than): größer als ich. For equality you use so ... wie (as ... as): so alt wie Ivana. Nicht so ... wie means not as ... as.",
+        "pattern": [
+          "comparative + als: größer als, besser als",
+          "(nicht) so / genauso + adjective + wie"
+        ],
+        "body": [
+          "When two things are different, the comparative is followed by als, English than: Mein Bruder ist größer als ich (My brother is taller than me). After als comes the same case as in the first part of the sentence, usually the nominative: größer als ich. English often says \"than me\", but German needs ich here, not mich. When two things are equal, use so ... wie (as ... as): Ana ist so alt wie Ivana. Genauso ... wie stresses that they are exactly equal: genauso gut wie (just as good as).",
+          "Nicht so ... wie means that something has the quality to a lesser degree: Der Kaffee ist nicht so gut wie gestern (The coffee isn't as good as it was yesterday). Watch the order: so comes before the adjective and wie after it. In casual speech you may hear größer wie, but in standard German only als follows a comparative.",
+          "The contrast example Ana ist so alt wie Ivana shows a comparison of equality. A rule to remember: a comparative (-er) takes als, and the basic form of the adjective with so or genauso takes wie. Because als looks a bit like English \"as\", it is easy to mix the two up: als means than, so ... wie means as ... as. Compare älter als Ivana (older than Ivana) and so alt wie Ivana (as old as Ivana)."
+        ],
+        "examples": [
+          {
+            "id": "a2-als-wie-1",
+            "text": "Mein Bruder ist größer als ich.",
+            "translation": "My brother is taller than me.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-2",
+            "text": "Ana ist so alt wie Ivana.",
+            "translation": "Ana is as old as Ivana.",
+            "focus": "wie",
+            "distractors": [
+              "als",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-3",
+            "text": "Der Kaffee ist nicht so gut wie gestern.",
+            "translation": "The coffee isn't as good as it was yesterday.",
+            "focus": "so",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-4",
+            "text": "Heute ist es kälter als gestern.",
+            "translation": "It's colder today than yesterday.",
+            "focus": "kälter",
+            "distractors": [
+              "kalt",
+              "kälteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-als-wie-5",
+            "text": "Die Prüfung war leichter als der Test.",
+            "translation": "The exam was easier than the test.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-6",
+            "text": "Luka spricht genauso gut Deutsch wie Petra.",
+            "translation": "Luka speaks German just as well as Petra.",
+            "focus": "genauso",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "als",
+          "wie",
+          "so",
+          "genauso"
+        ]
+      }
+    }
+  ]
+}

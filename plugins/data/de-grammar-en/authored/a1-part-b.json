@@ -1,0 +1,1353 @@
+{
+  "level": { "id": "a1" },
+  "rows": [
+    {
+      "row": 17,
+      "label": "möchten for polite wishes (Ich möchte einen Kaffee.)",
+      "lesson": {
+        "id": "a1-moechten",
+        "level": "a1",
+        "title": "möchten for polite wishes (Ich möchte einen Kaffee.)",
+        "summary": "Use möchten (would like) to say politely what you want. It is followed by a noun in the accusative or by an infinitive at the end of the sentence.",
+        "pattern": [
+          "ich möchte / du möchtest / er, sie, es möchte",
+          "wir möchten / ihr möchtet / sie, Sie möchten",
+          "Subject + möchte (position 2) + ... + infinitive (at the end)"
+        ],
+        "body": [
+          "Möchten means 'would like'. It is the polite way to say what you want: in a café, in a shop, at a counter. After it comes either a noun in the accusative (Ich möchte einen Kaffee. I'd like a coffee.) or an infinitive at the end of the sentence (Ich möchte nach Hause gehen. I'd like to go home.). With an infinitive, möchten works like a modal verb: it stands in second position, and the infinitive closes the sentence at the end. This two-part frame is called the Satzklammer (sentence bracket).",
+          "The forms are: ich möchte, du möchtest, er, sie, es möchte, wir möchten, ihr möchtet, sie and Sie möchten. Note that ich and er share the same form, with no -t, just like the modal verbs (ich kann, er kann). Common mistakes are er möchtet and ich möchtest. In a yes/no question the verb comes first (Möchtest du ein Glas Wasser?); with a question word it comes second (Was möchten Sie trinken?).",
+          "English speakers often say Ich will einen Kaffee, thinking of 'I want'. Watch out: ich will is not 'I will', it means 'I want', and when you order something it sounds very direct, even rude. In a café or shop, say ich möchte. The contrast example uses the verb mögen (ich mag, du magst). Möchten actually comes from mögen, but the meaning is different: mögen means to like something in general (Ich mag Kaffee mit Milch. I like coffee with milk.), while möchten expresses a wish right now (I'd like a coffee)."
+        ],
+        "examples": [
+          {
+            "id": "a1-moechten-1",
+            "text": "Ich möchte einen Kaffee.",
+            "translation": "I'd like a coffee.",
+            "focus": "möchte",
+            "distractors": ["möchtest", "möchten", "möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-moechten-2",
+            "text": "Möchtest du ein Glas Wasser?",
+            "translation": "Would you like a glass of water?",
+            "focus": "Möchtest",
+            "distractors": ["Möchte", "Möchten", "Möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-moechten-3",
+            "text": "Wir möchten heute Abend ins Kino gehen.",
+            "translation": "We'd like to go to the cinema this evening.",
+            "focus": "möchten",
+            "distractors": ["möchte", "möchtest", "möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-moechten-4",
+            "text": "Was möchten Sie trinken?",
+            "translation": "What would you like to drink? (polite)",
+            "focus": "möchten",
+            "distractors": ["möchte", "möchtest", "möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-moechten-5",
+            "text": "Lena möchte eine Pizza bestellen.",
+            "translation": "Lena would like to order a pizza.",
+            "focus": "möchte",
+            "distractors": ["möchtest", "möchten", "möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-moechten-6",
+            "text": "Ich mag Kaffee mit Milch.",
+            "translation": "I like coffee with milk.",
+            "focus": "mag",
+            "distractors": ["magst", "mögen", "möchtest"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["möchten", "mögen"]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Separable verbs (aufstehen: Ich stehe um 7 Uhr auf.)",
+      "lesson": {
+        "id": "a1-separable",
+        "level": "a1",
+        "title": "Separable verbs: Ich stehe um 7 Uhr auf.",
+        "summary": "Separable verbs (aufstehen, anrufen, anfangen, fernsehen) split in the present tense: the verb stands in second position and the prefix goes to the end of the sentence.",
+        "pattern": [
+          "Subject + stehe (position 2) + ... + auf (at the end)",
+          "Subject + muss (position 2) + ... + aufstehen (at the end, as one word)"
+        ],
+        "body": [
+          "Many German verbs have a prefix that can come off: aufstehen (to get up), anrufen (to call, ring up), anfangen (to begin), einkaufen (to go shopping), fernsehen (to watch TV), aussteigen (to get off/out of a vehicle), mitkommen (to come along). These are separable verbs (trennbare Verben). In the dictionary they are one word, and the stress always falls on the prefix: auf-, an-, ein-, fern-. They are a bit like English phrasal verbs such as 'get up' or 'ring up', where a small word changes the meaning.",
+          "In a main clause in the present tense the verb splits in two. The conjugated part (stehe, rufst, fängt) stands in second position, and the prefix goes to the very end of the sentence: Ich stehe um sieben Uhr auf. This creates the same sentence bracket (Satzklammer) as with modal verbs. Questions work the same way: Steigt Marko in Zagreb aus? A common mistake is to forget the prefix (Ich stehe um sieben Uhr) or to leave it attached to the verb (Ich aufstehe). Without the prefix the verb means something else: stehen means to stand, aufstehen means to get up.",
+          "The contrast example has a modal verb: Ich muss morgen früh aufstehen. Here nothing splits, because the whole infinitive goes to the end, written as one word. Also note that verbs with the prefixes be-, ver- and er- (besuchen, verstehen, erklären) never separate, so you say Ich verstehe dich."
+        ],
+        "examples": [
+          {
+            "id": "a1-separable-1",
+            "text": "Ich stehe um sieben Uhr auf.",
+            "translation": "I get up at seven o'clock.",
+            "focus": "stehe",
+            "distractors": ["aufstehe", "stehst", "aufstehen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-separable-2",
+            "text": "Der Film fängt um acht Uhr an.",
+            "translation": "The film starts at eight o'clock.",
+            "focus": "fängt",
+            "distractors": ["anfängt", "fangen", "fängst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-separable-3",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "I'll call you tomorrow.",
+            "focus": "rufe",
+            "distractors": ["anrufe", "ruft", "rufen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-4",
+            "text": "Wir sehen am Abend fern.",
+            "translation": "We watch TV in the evening.",
+            "focus": "sehen",
+            "distractors": ["fernsehen", "seht", "sieht"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-separable-5",
+            "text": "Ich muss morgen früh aufstehen.",
+            "translation": "I have to get up early tomorrow.",
+            "focus": "aufstehen",
+            "distractors": ["stehen auf", "aufstehe", "stehe auf"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-6",
+            "text": "Steigt Marko in Zagreb aus?",
+            "translation": "Is Marko getting off in Zagreb?",
+            "focus": "Steigt",
+            "distractors": ["Aussteigt", "Steigst", "Steigen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["aufstehen", "anfangen", "anrufen", "fernsehen", "aussteigen"]
+      }
+    },
+    {
+      "row": 19,
+      "label": "The imperative (Komm! Kommt! Kommen Sie!)",
+      "lesson": {
+        "id": "a1-imperative",
+        "level": "a1",
+        "title": "The imperative: Komm! Kommt! Kommen Sie!",
+        "summary": "Use the imperative to give instructions, make requests and give advice. German has three forms: for du (Komm!), for ihr (Kommt!) and for Sie (Kommen Sie!).",
+        "pattern": [
+          "du: Komm! / Lies! / Steh auf!",
+          "ihr: Kommt! / Lest! / Steht auf!",
+          "Sie: Kommen Sie! / Lesen Sie! / Stehen Sie auf!"
+        ],
+        "body": [
+          "The imperative is the form for instructions, requests, advice and orders. The verb comes first, and the sentence often ends with an exclamation mark. The word bitte (please) makes a request friendlier: Nehmen Sie bitte Platz! (Please take a seat.) English has one imperative form ('Come!'), whoever you are talking to. German has three: one for a single person you call du, one for several people you call du (ihr), and one for the polite Sie.",
+          "For du, take the present-tense form, drop du and drop the ending -st: du kommst becomes Komm!, du machst becomes Mach! Verbs that change e to i or ie keep that change: du liest, Lies!; du nimmst, Nimm!; du isst, Iss! Verbs that change a to ä lose it in the imperative: du fährst, but Fahr! For ihr, the imperative is the same as the present tense, just without ihr: ihr kommt, Kommt! For Sie, take the present-tense form and put Sie after the verb: Kommen Sie! If the stem ends in -t or -d, the du form adds -e: Warte! Arbeite! With separable verbs the prefix goes to the end: Steh auf! The verb sein is irregular: Sei leise!, Seid leise!, Seien Sie leise!",
+          "Typical mistakes are Les! instead of Lies!, because the change from e to ie gets lost, and Kommst! instead of Komm!, because the -st ending stays on. In the Sie form, remember that Sie must stay in the sentence. The contrast example is a question: Kommst du heute mit? Here too the verb comes first, but it has the -st ending and the pronoun du, because it is a question, not an imperative."
+        ],
+        "examples": [
+          {
+            "id": "a1-imperative-1",
+            "text": "Luka, komm bitte her!",
+            "translation": "Luka, come here, please!",
+            "focus": "komm",
+            "distractors": ["kommst", "kommt", "kommen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-2",
+            "text": "Petra, lies bitte den Text!",
+            "translation": "Petra, read the text, please!",
+            "focus": "lies",
+            "distractors": ["liest", "les", "lest"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-3",
+            "text": "Kinder, seid bitte leise!",
+            "translation": "Children, please be quiet!",
+            "focus": "seid",
+            "distractors": ["sind", "sei", "seien"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-4",
+            "text": "Öffnen Sie das Fenster!",
+            "translation": "Open the window! (polite)",
+            "focus": "Öffnen",
+            "distractors": ["Öffne", "Öffnet", "Öffnest"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-imperative-5",
+            "text": "Steh jetzt auf!",
+            "translation": "Get up now!",
+            "focus": "Steh",
+            "distractors": ["Stehst", "Aufsteh", "Stehen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-imperative-6",
+            "text": "Kommst du heute mit?",
+            "translation": "Are you coming along today?",
+            "focus": "Kommst",
+            "distractors": ["Komm", "Kommt", "Kommen"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["kommen", "lesen", "sein", "öffnen", "aufstehen", "bitte"]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Time prepositions am, um, im (am Montag, um acht Uhr, im Mai)",
+      "lesson": {
+        "id": "a1-time-prepositions",
+        "level": "a1",
+        "title": "Time prepositions: am Montag, um acht Uhr, im Mai",
+        "summary": "Use am with days and parts of the day (am Montag), um with clock times (um acht Uhr), and im with months and seasons (im Mai, im Winter).",
+        "pattern": [
+          "am + day / part of the day / date: am Montag, am Abend, am 3. Mai",
+          "um + clock time: um acht Uhr, um halb neun",
+          "im + month / season: im Mai, im Winter"
+        ],
+        "body": [
+          "English uses on, at and in for time: on Monday, at eight o'clock, in May. German has three prepositions too, and for these basic cases they match neatly: am = on, um = at, im = in. Am is short for an dem and im is short for in dem; for now, just learn them as fixed forms.",
+          "Am goes with days of the week (am Montag, am Wochenende), parts of the day (am Morgen, am Vormittag, am Nachmittag, am Abend) and dates (am 3. Mai). Here English differs: it says 'in the evening' but German says am Abend, and 'at the weekend' (or 'on the weekend') is am Wochenende. Um goes with clock times: um acht Uhr, um halb neun, um Mitternacht. Im goes with months (im Mai, im August) and seasons (im Sommer, im Winter). A year has no preposition (Ich fahre 2026 nach Wien.) or uses im Jahr (im Jahr 2026); never say in 2026. A time expression can stand in first position, and then the verb stays in second: Im Winter ist es kalt.",
+          "The contrast example shows the exception in der Nacht (at night): even though night is a part of the day, you don't say am Nacht. Also remember that heute, morgen and gestern need no preposition, just like English today, tomorrow and yesterday: Ich arbeite heute."
+        ],
+        "examples": [
+          {
+            "id": "a1-time-prepositions-1",
+            "text": "Ich habe am Montag einen Termin.",
+            "translation": "I have an appointment on Monday.",
+            "focus": "am",
+            "distractors": ["um", "im", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-2",
+            "text": "Der Kurs beginnt um acht Uhr.",
+            "translation": "The course starts at eight o'clock.",
+            "focus": "um",
+            "distractors": ["am", "im", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-time-prepositions-3",
+            "text": "Wir fahren im August nach Kroatien.",
+            "translation": "We're going to Croatia in August.",
+            "focus": "im",
+            "distractors": ["am", "um", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-4",
+            "text": "Im Winter ist es kalt.",
+            "translation": "It's cold in winter.",
+            "focus": "Im",
+            "distractors": ["Am", "Um", "In"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-time-prepositions-5",
+            "text": "Petra lernt am Abend Deutsch.",
+            "translation": "Petra studies German in the evening.",
+            "focus": "am",
+            "distractors": ["um", "im", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-6",
+            "text": "Das Baby schläft in der Nacht nicht.",
+            "translation": "The baby doesn't sleep at night.",
+            "focus": "in",
+            "distractors": ["am", "um", "im"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["an", "um", "in"]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Where to and where: in, nach, zu, aus (Ich fahre nach Berlin. Ich komme aus Kroatien.)",
+      "lesson": {
+        "id": "a1-place-in-nach-zu",
+        "level": "a1",
+        "title": "Where to, where and where from: in, nach, zu, aus",
+        "summary": "With cities and most countries you show direction with nach (nach Berlin), with people and many places with zu (zum Arzt), with buildings with in (ins Kino), and origin with aus (aus Kroatien).",
+        "pattern": [
+          "Wohin? nach Berlin / nach Kroatien / nach Hause",
+          "Wohin? zum Arzt / zur Arbeit / ins Kino / in die Türkei",
+          "Wo? in Berlin / zu Hause; Woher? aus Kroatien"
+        ],
+        "body": [
+          "English uses 'to' for almost every direction: to Berlin, to the doctor, to the cinema. German chooses different prepositions. For the question wohin? (where to?) with cities and countries that have no article, use nach: nach Berlin, nach Zagreb, nach Kroatien, nach Österreich. In the same way you say nach Hause (home, as in 'I'm going home'). For the question wo? (where?) with cities and countries, use in: Ich wohne in Berlin, Wir sind in Kroatien.",
+          "Countries with an article (die Schweiz, die Türkei) take in: Petra fliegt in die Türkei. Buildings and rooms you go into also take in: ins Kino, ins Büro (ins is short for in das). People and many places take zu: zu Ana, zum Arzt, zum Bahnhof, zur Arbeit, zur Schule. Zum is used with masculine and neuter nouns, zur with feminine nouns. For the question woher? (where from?) answer with aus: Ich komme aus Kroatien, Ana kommt aus Split.",
+          "The most common mistake is to say in Berlin when you mean where to: the correct form is Ich fahre nach Berlin. The contrast example shows zu Hause: it means at home and answers the question wo? (Ich bleibe zu Hause.). Nach Hause means home in the sense of 'going home' and answers wohin? (Ich gehe nach Hause.). English does the same with 'at home' versus 'go home'. You will learn the cases after these prepositions later; for now, learn the phrases as whole chunks."
+        ],
+        "examples": [
+          {
+            "id": "a1-place-in-nach-zu-1",
+            "text": "Ich fliege morgen nach Zagreb.",
+            "translation": "I'm flying to Zagreb tomorrow.",
+            "focus": "nach",
+            "distractors": ["zu", "ins", "zum"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-2",
+            "text": "Ana kommt aus Kroatien.",
+            "translation": "Ana is from Croatia.",
+            "focus": "aus",
+            "distractors": ["zu", "ins", "im"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a1-place-in-nach-zu-3",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "I'm going to the doctor today.",
+            "focus": "zum",
+            "distractors": ["nach", "ins", "zur"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-4",
+            "text": "Wir gehen am Samstag ins Kino.",
+            "translation": "We're going to the cinema on Saturday.",
+            "focus": "ins",
+            "distractors": ["nach", "im", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-5",
+            "text": "Am Sonntag bleibe ich zu Hause.",
+            "translation": "On Sunday I'm staying at home.",
+            "focus": "zu",
+            "distractors": ["nach", "in", "bei"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-place-in-nach-zu-6",
+            "text": "Luka geht nach Hause.",
+            "translation": "Luka is going home.",
+            "focus": "nach",
+            "distractors": ["zu", "in", "zum"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-place-in-nach-zu-7",
+            "text": "Petra fliegt in die Türkei.",
+            "translation": "Petra is flying to Turkey.",
+            "focus": "in",
+            "distractors": ["nach", "zu", "aus"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["in", "nach", "zu", "aus"]
+      }
+    },
+    {
+      "row": 22,
+      "label": "es gibt + accusative",
+      "lesson": {
+        "id": "a1-es-gibt",
+        "level": "a1",
+        "title": "es gibt + accusative: there is, there are",
+        "summary": "Use es gibt to say that something exists or is available. The verb is always gibt, for singular and plural, and it is followed by the accusative.",
+        "pattern": [
+          "Es gibt + accusative: Es gibt einen Park.",
+          "Hier gibt es + accusative: Hier gibt es keinen Parkplatz.",
+          "Gibt es + accusative ...? Gibt es hier ein Café?"
+        ],
+        "body": [
+          "Es gibt corresponds to English 'there is' and 'there are': In Zagreb gibt es einen Zoo (There is a zoo in Zagreb). Literally it means 'it gives'. Es is a dummy subject and never changes, and the verb geben is always in the third person singular: es gibt. Unlike English, which switches from 'there is' to 'there are', German says es gibt for the plural as well: Es gibt viele Parks, never es geben.",
+          "The thing that exists is not the subject but the object, so it is in the accusative (the case of the direct object). That is why masculine nouns take einen or keinen: Es gibt einen Zoo, Es gibt keinen Parkplatz. Feminine and neuter nouns don't change (eine Bank, ein Café). If you put something else first, such as In Zagreb or Hier, the verb stays in second position and es comes right after it: In Zagreb gibt es ... In a question gibt comes first: Gibt es hier ein Café? You also use es gibt for food on the menu: Heute gibt es Fisch (We're having fish today).",
+          "Two mistakes are common: using the nominative (Es gibt ein Zoo) and dropping es when it is not at the start (In Zagreb gibt einen Zoo). The contrast example is the question Wo ist der Bahnhof? When you talk about one particular thing and where it is, use sein and the nominative. Es gibt answers whether something exists at all; sein says where a specific thing is."
+        ],
+        "examples": [
+          {
+            "id": "a1-es-gibt-1",
+            "text": "In Zagreb gibt es einen Zoo.",
+            "translation": "There's a zoo in Zagreb.",
+            "focus": "einen",
+            "distractors": ["ein", "eine", "einem"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-es-gibt-2",
+            "text": "Es gibt hier keinen Parkplatz.",
+            "translation": "There's no car park here.",
+            "focus": "keinen",
+            "distractors": ["kein", "keine", "nicht"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-3",
+            "text": "Gibt es hier ein Café?",
+            "translation": "Is there a café here?",
+            "focus": "Gibt",
+            "distractors": ["Gibst", "Geben", "Sind"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-4",
+            "text": "In der Stadt gibt es viele Parks.",
+            "translation": "There are lots of parks in the town.",
+            "focus": "gibt es",
+            "distractors": ["es gibt", "geben es", "es geben"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-es-gibt-5",
+            "text": "Heute gibt es Fisch mit Reis.",
+            "translation": "Today there's fish with rice.",
+            "focus": "gibt",
+            "distractors": ["geben", "gibst", "gebt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-es-gibt-6",
+            "text": "Wo ist der Bahnhof?",
+            "translation": "Where is the station?",
+            "focus": "ist",
+            "distractors": ["gibt", "gibt es", "hat"],
+            "contrast": true,
+            "kinds": ["clearly-wrong"]
+          }
+        ],
+        "words": ["geben", "es"]
+      }
+    },
+    {
+      "row": 23,
+      "label": "gern, lieber, am liebsten with verbs (Ich spiele gern Tennis.)",
+      "lesson": {
+        "id": "a1-gern",
+        "level": "a1",
+        "title": "gern, lieber, am liebsten: Ich spiele gern Tennis.",
+        "summary": "Add gern to a verb to say that you like doing something. Lieber means 'prefer to' and am liebsten means 'like doing most of all'.",
+        "pattern": [
+          "Subject + verb + gern + ...: Ich spiele gern Tennis.",
+          "lieber ... als ...: Ich trinke lieber Tee als Kaffee.",
+          "Am liebsten + verb + subject + ...: Am liebsten lese ich."
+        ],
+        "body": [
+          "English says 'I like swimming' or 'I like to swim'. German expresses this with the adverb gern next to the verb: Ich schwimme gern. The verb says what you do, and gern says that you enjoy doing it. Gern goes after the verb, usually before the object noun: Ich spiele gern Tennis. The negative is nicht gern: Ich koche nicht gern (I don't like cooking). There is also the form gerne with the same meaning, common in speech.",
+          "Gern has irregular comparison forms: gern, lieber (prefer, rather), am liebsten (most of all). Lieber often goes with als (than): Marko isst lieber Fisch als Fleisch (Marko prefers fish to meat). Am liebsten often goes in first position, and then the verb stays in second: Am liebsten trinke ich Kaffee. The forms mehr gern and am gernsten don't exist.",
+          "English speakers often translate 'I like' word for word and say Ich mag Tennis spielen or Ich liebe Tennis spielen, which sounds unnatural. For an activity, the natural German is Ich spiele gern Tennis. The contrast example uses the verb mögen: Ich mag Schokolade. Mögen goes with a noun and says that you like something or someone; gern goes with a verb. Compare: Ich mag Tee, but Ich trinke gern Tee."
+        ],
+        "examples": [
+          {
+            "id": "a1-gern-1",
+            "text": "Ich spiele gern Tennis.",
+            "translation": "I like playing tennis.",
+            "focus": "gern",
+            "distractors": ["mag", "liebe", "gefällt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-2",
+            "text": "Marko isst lieber Fisch als Fleisch.",
+            "translation": "Marko prefers fish to meat.",
+            "focus": "lieber",
+            "distractors": ["gern", "am liebsten", "mehr gern"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-3",
+            "text": "Am liebsten trinke ich Kaffee.",
+            "translation": "Most of all I like drinking coffee.",
+            "focus": "Am liebsten",
+            "distractors": ["Am gernsten", "Am lieber", "Am meisten gern"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-gern-4",
+            "text": "Trinkst du gern Tee?",
+            "translation": "Do you like drinking tea?",
+            "focus": "gern",
+            "distractors": ["mag", "liebst", "gefällt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-5",
+            "text": "Ich koche nicht gern.",
+            "translation": "I don't like cooking.",
+            "focus": "nicht gern",
+            "distractors": ["gern nicht", "kein gern", "nicht mag"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-gern-6",
+            "text": "Ich mag Schokolade.",
+            "translation": "I like chocolate.",
+            "focus": "mag",
+            "distractors": ["gern", "mögen", "magst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["gern", "lieber", "am liebsten", "mögen"]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Conjunctions und, aber, oder, denn, sondern (position zero, no change in word order)",
+      "lesson": {
+        "id": "a1-und-aber-oder",
+        "level": "a1",
+        "title": "Conjunctions und, aber, oder, denn, sondern",
+        "summary": "The conjunctions und, aber, oder, denn and sondern join two main clauses. They stand in position zero, so the word order after them doesn't change: the verb is still in second position.",
+        "pattern": [
+          "Main clause + und / aber / oder / denn + subject + verb + ...",
+          "Ich bleibe zu Hause, denn ich bin krank.",
+          "nicht / kein ..., sondern ..."
+        ],
+        "body": [
+          "These five conjunctions join two main clauses or two parts of a sentence: und (and), aber (but), oder (or), denn (because, for), sondern (but rather). The conjunction doesn't count as a position in the sentence; we say it stands in position zero. So what follows is a normal main clause, usually the subject and then the verb in second position: Ich bleibe zu Hause, denn ich bin krank. In this respect they behave much like English and, but, or.",
+          "Put a comma before aber, denn and sondern. Before und and oder between two full clauses a comma is optional, and between two single words there is none (Tee oder Kaffee). Denn gives a reason, and the denn clause always comes second: it cannot open the sentence. Use sondern only after a negative (nicht, kein) when you correct what was said: Lena wohnt nicht in Wien, sondern in Graz (not in Vienna but in Graz). Aber simply adds a contrast: Das Hotel ist klein, aber sehr schön. English uses 'but' for both meanings; German splits them: after nicht or kein, when you replace one thing with another, 'but' is almost always sondern.",
+          "Learners often mix up denn and weil, which both mean 'because'. After weil the verb goes to the end; after denn it stays in second position (you will learn weil later). The contrast example has the adverb dann (then): Wir essen zuerst, dann gehen wir ins Kino. Dann is not a conjunction but part of the sentence and takes first position, so the verb comes straight after it and the subject after the verb. English says 'then we go', but German says dann gehen wir. Compare: und wir gehen, but dann gehen wir."
+        ],
+        "examples": [
+          {
+            "id": "a1-und-aber-oder-1",
+            "text": "Ich trinke Kaffee und Ana trinkt Tee.",
+            "translation": "I drink coffee and Ana drinks tea.",
+            "focus": "und",
+            "distractors": ["sondern", "weil", "dass"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-2",
+            "text": "Das Hotel ist klein, aber sehr schön.",
+            "translation": "The hotel is small but very nice.",
+            "focus": "aber",
+            "distractors": ["sondern", "denn", "weil"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-3",
+            "text": "Möchtest du Tee oder Kaffee?",
+            "translation": "Would you like tea or coffee?",
+            "focus": "oder",
+            "distractors": ["aber", "sondern", "denn"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-4",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "I'm staying at home because I'm ill.",
+            "focus": "denn",
+            "distractors": ["dass", "sondern", "deshalb"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-und-aber-oder-5",
+            "text": "Lena wohnt nicht in Wien, sondern in Graz.",
+            "translation": "Lena doesn't live in Vienna but in Graz.",
+            "focus": "sondern",
+            "distractors": ["aber", "oder", "denn"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-und-aber-oder-6",
+            "text": "Wir essen zuerst, dann gehen wir ins Kino.",
+            "translation": "We'll eat first, then we'll go to the cinema.",
+            "focus": "gehen wir",
+            "distractors": ["wir gehen", "wir geht", "geht wir"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          }
+        ],
+        "words": ["und", "aber", "oder", "denn", "sondern"]
+      }
+    },
+    {
+      "row": 25,
+      "label": "The Perfekt with haben (Ich habe gearbeitet.)",
+      "lesson": {
+        "id": "a1-perfekt-haben",
+        "level": "a1",
+        "title": "The Perfekt with haben: Ich habe gearbeitet.",
+        "summary": "The Perfekt is the main past tense in conversation. Most verbs form it with the helping verb haben in second position and the Partizip II at the end of the sentence.",
+        "pattern": [
+          "Subject + haben (position 2) + ... + Partizip II (at the end)",
+          "ich habe, du hast, er hat, wir haben, ihr habt, sie haben + gemacht"
+        ],
+        "body": [
+          "When you talk about the past in spoken German, you usually use the Perfekt: Ich habe gestern gearbeitet. The Perfekt has two parts: the helping verb haben in the present tense and the Partizip II (past participle) of the main verb. Haben changes with the person (ich habe, du hast, er hat, wir haben, ihr habt, sie haben), but the participle always stays the same.",
+          "Haben stands in second position, and the participle goes to the end of the sentence, after objects and adverbs. This creates the sentence bracket (Satzklammer): Wir haben am Wochenende Fußball gespielt. In a yes/no question haben comes first (Hast du schon gegessen?); with a question word it comes second (Was habt ihr am Samstag gemacht?). How to form the participle is covered in a separate lesson.",
+          "Ich habe gearbeitet looks like English 'I have worked', but it is used differently. English can't say 'I have worked yesterday'; German can: Ich habe gestern gearbeitet means 'I worked yesterday'. So the German Perfekt usually translates as the English simple past. Almost all verbs with an accusative object, and most other verbs, take haben. The contrast example has the verb gehen: Ich bin nach Hause gegangen. Verbs of movement from one place to another form the Perfekt with sein, which the next lesson covers."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-haben-1",
+            "text": "Ich habe viel gearbeitet.",
+            "translation": "I worked a lot.",
+            "focus": "habe",
+            "distractors": ["bin", "hat", "hast"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-haben-2",
+            "text": "Hast du schon gegessen?",
+            "translation": "Have you eaten yet?",
+            "focus": "Hast",
+            "distractors": ["Bist", "Hat", "Habe"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-haben-3",
+            "text": "Wir haben am Wochenende Fußball gespielt.",
+            "translation": "We played football at the weekend.",
+            "focus": "gespielt",
+            "distractors": ["spielen", "gespielen", "spielt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-4",
+            "text": "Marko hat eine Pizza bestellt.",
+            "translation": "Marko ordered a pizza.",
+            "focus": "hat",
+            "distractors": ["ist", "habe", "hast"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-haben-5",
+            "text": "Was habt ihr am Samstag gemacht?",
+            "translation": "What did you do on Saturday? (to several people)",
+            "focus": "habt",
+            "distractors": ["seid", "haben", "hat"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-haben-6",
+            "text": "Ana hat heute Deutsch gelernt.",
+            "translation": "Ana studied German today.",
+            "focus": "gelernt",
+            "distractors": ["lernt", "gelernen", "lernen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-7",
+            "text": "Ich bin nach Hause gegangen.",
+            "translation": "I went home.",
+            "focus": "bin",
+            "distractors": ["habe", "hat", "ist"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["haben"]
+      }
+    },
+    {
+      "row": 26,
+      "label": "The Perfekt with sein (Ich bin gefahren. Er ist gekommen.)",
+      "lesson": {
+        "id": "a1-perfekt-sein",
+        "level": "a1",
+        "title": "The Perfekt with sein: Ich bin gefahren. Er ist gekommen.",
+        "summary": "Verbs of movement from one place to another and verbs of change of state form the Perfekt with the helping verb sein. So do sein, bleiben and passieren.",
+        "pattern": [
+          "Subject + sein (position 2) + ... + Partizip II (at the end)",
+          "ich bin, du bist, er ist, wir sind, ihr seid, sie sind + gefahren"
+        ],
+        "body": [
+          "A smaller group of verbs forms the Perfekt with sein instead of haben. These are above all verbs of movement from one place to another, without an accusative object: gehen (gegangen), kommen (gekommen), fahren (gefahren), fliegen (geflogen), laufen (gelaufen). The second group are verbs that describe a change of state: werden (geworden), einschlafen (to fall asleep), aufwachen (to wake up), sterben (to die). The third group is sein (gewesen), bleiben (geblieben) and passieren (passiert).",
+          "The word order is the same as with haben: the form of sein stands in second position and the participle at the end. Er ist gestern spät gekommen. Seid ihr nach Wien geflogen? English uses 'have' for every verb, so English speakers tend to say Ich habe gefahren. Don't read Ich bin gegangen as 'I am gone': it simply means 'I went' or 'I have gone'. Learn the helping verb together with each new verb; dictionaries list it.",
+          "The contrast example has the verb schlafen: Ich habe gut geschlafen. Sleeping is neither movement nor a change of state, so it takes haben. Compare: einschlafen (to fall asleep) is a change of state and takes sein, while schlafen (to sleep) takes haben. Note also that bleiben (to stay) takes sein even though you don't move: Wir sind zu Hause geblieben."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-sein-1",
+            "text": "Ich bin mit dem Zug gefahren.",
+            "translation": "I went by train.",
+            "focus": "bin",
+            "distractors": ["habe", "ist", "bist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-sein-2",
+            "text": "Er ist gestern spät gekommen.",
+            "translation": "He came late yesterday.",
+            "focus": "ist",
+            "distractors": ["hat", "bist", "sind"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-sein-3",
+            "text": "Seid ihr nach Wien geflogen?",
+            "translation": "Did you fly to Vienna? (to several people)",
+            "focus": "Seid",
+            "distractors": ["Habt", "Sind", "Ist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-sein-4",
+            "text": "Wir sind zu Hause geblieben.",
+            "translation": "We stayed at home.",
+            "focus": "sind",
+            "distractors": ["haben", "seid", "ist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-sein-5",
+            "text": "Was ist passiert?",
+            "translation": "What happened?",
+            "focus": "ist",
+            "distractors": ["hat", "sind", "bist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-sein-6",
+            "text": "Petra ist letztes Jahr Mutter geworden.",
+            "translation": "Petra became a mother last year.",
+            "focus": "ist",
+            "distractors": ["hat", "habe", "bist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-perfekt-sein-7",
+            "text": "Ich habe gut geschlafen.",
+            "translation": "I slept well.",
+            "focus": "habe",
+            "distractors": ["bin", "hat", "hast"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["sein", "gehen", "kommen", "fahren", "fliegen", "bleiben", "passieren", "werden"]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Forming the Partizip II (ge-...-t, ge-...-en; no ge- for -ieren and be-/ver-)",
+      "lesson": {
+        "id": "a1-partizip",
+        "level": "a1",
+        "title": "The Partizip II: gemacht, gefahren, studiert, besucht",
+        "summary": "Regular verbs form the Partizip II with ge- and the ending -t, irregular verbs with ge- and the ending -en. Verbs ending in -ieren and verbs with the prefixes be-, ver-, er- have no ge-.",
+        "pattern": [
+          "regular: ge + stem + t: machen, gemacht; arbeiten, gearbeitet",
+          "irregular: ge + stem + en: fahren, gefahren; schreiben, geschrieben",
+          "no ge-: studieren, studiert; besuchen, besucht; verstehen, verstanden"
+        ],
+        "body": [
+          "Regular (weak) verbs form the Partizip II by adding ge- to the front of the stem and -t to the end: machen, gemacht; kochen, gekocht; spielen, gespielt; kaufen, gekauft. This is like the English -ed ending (cook, cooked). If the stem ends in -t or -d, add -et so that it is easier to say: arbeiten, gearbeitet; warten, gewartet. The same goes for some stems ending in -n, such as öffnen, geöffnet.",
+          "Irregular (strong) verbs take ge- and -en, and the stem often changes: fahren, gefahren; kommen, gekommen; sehen, gesehen; schreiben, geschrieben; trinken, getrunken; gehen, gegangen. As with English sing, sung or write, written, you can't guess the vowel change, so learn the participle of irregular verbs together with the infinitive. Some verbs mix both types: they change the stem but still take -t: bringen, gebracht; denken, gedacht; wissen, gewusst.",
+          "Two groups have no ge-. The first is verbs ending in -ieren: studieren, studiert; telefonieren, telefoniert; passieren, passiert. The second is verbs with the unstressed prefixes be-, ver-, er-, ent-, ge-, zer-: besuchen, besucht; bezahlen, bezahlt; verstehen, verstanden; erzählen, erzählt; gehören, gehört. Common mistakes are gestudiert and geverstanden. Separable verbs put ge- in the middle, between the prefix and the stem (eingekauft, aufgestanden).",
+          "The contrast example has a modal verb: Ich kann heute nicht kommen. After a modal verb the infinitive goes to the end of the sentence, not the participle. The Partizip II goes with the helping verbs haben and sein in the Perfekt: Ich bin gekommen, but Ich kann kommen."
+        ],
+        "examples": [
+          {
+            "id": "a1-partizip-1",
+            "text": "Ich habe das Abendessen gekocht.",
+            "translation": "I cooked dinner.",
+            "focus": "gekocht",
+            "distractors": ["gekochen", "kochen", "kocht"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-partizip-2",
+            "text": "Wir haben drei Stunden gearbeitet.",
+            "translation": "We worked for three hours.",
+            "focus": "gearbeitet",
+            "distractors": ["gearbeitt", "gearbeiten", "arbeitet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-partizip-3",
+            "text": "Ana hat einen Brief geschrieben.",
+            "translation": "Ana wrote a letter.",
+            "focus": "geschrieben",
+            "distractors": ["geschreibt", "geschriebt", "schreibt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-partizip-4",
+            "text": "Luka hat in Zagreb Medizin studiert.",
+            "translation": "Luka studied medicine in Zagreb.",
+            "focus": "studiert",
+            "distractors": ["gestudiert", "studieren", "gestudieren"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-partizip-5",
+            "text": "Hast du die Frage verstanden?",
+            "translation": "Did you understand the question?",
+            "focus": "verstanden",
+            "distractors": ["geverstanden", "verstehen", "verstandet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-partizip-6",
+            "text": "Am Sonntag haben wir meine Oma besucht.",
+            "translation": "On Sunday we visited my grandma.",
+            "focus": "besucht",
+            "distractors": ["gebesucht", "besuchen", "besuchte"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-partizip-7",
+            "text": "Ich kann heute nicht kommen.",
+            "translation": "I can't come today.",
+            "focus": "kommen",
+            "distractors": ["gekommen", "komme", "kommt"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          }
+        ],
+        "words": ["machen", "arbeiten", "schreiben", "studieren", "verstehen", "besuchen"]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Präteritum of sein and haben (war, hatte)",
+      "lesson": {
+        "id": "a1-war-hatte",
+        "level": "a1",
+        "title": "The Präteritum of sein and haben: war, hatte",
+        "summary": "For the past of sein and haben, German usually uses the Präteritum instead of the Perfekt, even in conversation: Ich war krank. Wir hatten keine Zeit.",
+        "pattern": [
+          "ich war, du warst, er war, wir waren, ihr wart, sie waren",
+          "ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten"
+        ],
+        "body": [
+          "In conversation you put most verbs in the Perfekt, but sein and haben are an exception: for them, people usually use the Präteritum (simple past), even in speech. Ich war gestern krank sounds more natural than Ich bin gestern krank gewesen, and Wir hatten keine Zeit more natural than Wir haben keine Zeit gehabt. The Perfekt of these verbs exists and is not wrong, but it is less common. Conveniently, war and hatte look and sound much like English 'was' and 'had'.",
+          "The forms are: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie and Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie and Sie hatten. Note that ich and er share the same form, with no ending (ich war, er war, ich hatte, er hatte). Don't confuse ihr wart with ihr wartet: wartet is a form of the verb warten (to wait).",
+          "The Präteritum is a single verb in second position, with no participle at the end: Wo warst du am Wochenende? The contrast example has the present tense with morgen: Morgen habe ich keine Zeit. For the present and the future you keep the present tense (bin, habe); use war and hatte only for the past, often with gestern, letztes Jahr or am Wochenende."
+        ],
+        "examples": [
+          {
+            "id": "a1-war-hatte-1",
+            "text": "Ich war gestern krank.",
+            "translation": "I was ill yesterday.",
+            "focus": "war",
+            "distractors": ["bin", "warst", "waren"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-war-hatte-2",
+            "text": "Wo warst du am Wochenende?",
+            "translation": "Where were you at the weekend?",
+            "focus": "warst",
+            "distractors": ["war", "wart", "waren"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-war-hatte-3",
+            "text": "Wir hatten keine Zeit.",
+            "translation": "We didn't have time.",
+            "focus": "hatten",
+            "distractors": ["hatte", "hattet", "habt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-war-hatte-4",
+            "text": "Hattest du gestern Geburtstag?",
+            "translation": "Was it your birthday yesterday?",
+            "focus": "Hattest",
+            "distractors": ["Hatte", "Hattet", "Hast"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-5",
+            "text": "Die Kinder waren sehr müde.",
+            "translation": "The children were very tired.",
+            "focus": "waren",
+            "distractors": ["war", "wart", "warst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-war-hatte-6",
+            "text": "Ihr wart gestern nicht im Kurs.",
+            "translation": "You weren't in class yesterday. (to several people)",
+            "focus": "wart",
+            "distractors": ["wartet", "waren", "war"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-7",
+            "text": "Morgen habe ich keine Zeit.",
+            "translation": "I don't have time tomorrow.",
+            "focus": "habe",
+            "distractors": ["hatte", "hat", "hattest"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          }
+        ],
+        "words": ["sein", "haben"]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Dative personal pronouns in fixed phrases (Wie geht es dir? Das gefällt mir.)",
+      "lesson": {
+        "id": "a1-dative-pronouns",
+        "level": "a1",
+        "title": "Dative pronouns in common phrases: Wie geht es dir?",
+        "summary": "In phrases such as Wie geht es dir? and Das gefällt mir, the personal pronoun is in the dative: mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen.",
+        "pattern": [
+          "mir, dir, ihm, ihr, ihm / uns, euch, ihnen, Ihnen",
+          "Wie geht es dir / Ihnen? Mir geht es gut.",
+          "Das gefällt mir. Schmeckt dir die Suppe?"
+        ],
+        "body": [
+          "Some very common phrases need a pronoun in the dative, the case of the indirect object (roughly 'to me', 'for me'). To ask how someone is, you say Wie geht es dir? (How are you?) or politely Wie geht es Ihnen?, and you answer Mir geht es gut, danke. Literally this is 'How goes it to you? To me it goes well.'",
+          "The dative forms are: ich, mir; du, dir; er, ihm; sie, ihr; es, ihm; wir, uns; ihr, euch; sie, ihnen; Sie, Ihnen. The verbs gefallen (to be pleasing to: Die Jacke gefällt mir, I like the jacket) and schmecken (to taste good: Schmeckt dir die Suppe?) take the dative, and so does the phrase es geht mir gut. Watch out: the thing you like is the subject, so the verb agrees with it: Die Schuhe gefallen mir (I like the shoes). Think of it as 'The shoes please me.'",
+          "English 'me' covers both mich (accusative) and mir (dative), and 'you' covers dich and dir, so English speakers often mix them up. The contrast example has the accusative: Ich besuche dich morgen. Besuchen takes a direct object in the accusative, so it is dich, not dir. Also note ihr: it is the dative of sie (to her), but also the pronoun ihr (you, plural)."
+        ],
+        "examples": [
+          {
+            "id": "a1-dative-pronouns-1",
+            "text": "Wie geht es dir?",
+            "translation": "How are you?",
+            "focus": "dir",
+            "distractors": ["dich", "du", "dein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-dative-pronouns-2",
+            "text": "Mir geht es gut, danke.",
+            "translation": "I'm fine, thanks.",
+            "focus": "Mir",
+            "distractors": ["Ich", "Mich", "Mein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-dative-pronouns-3",
+            "text": "Die Jacke gefällt mir.",
+            "translation": "I like the jacket.",
+            "focus": "mir",
+            "distractors": ["mich", "ich", "mein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-dative-pronouns-4",
+            "text": "Wie geht es Ihnen, Frau Horvat?",
+            "translation": "How are you, Mrs Horvat? (polite)",
+            "focus": "Ihnen",
+            "distractors": ["Sie", "Ihre"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-dative-pronouns-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "Do you like the soup?",
+            "focus": "dir",
+            "distractors": ["dich", "du", "deine"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-6",
+            "text": "Das Buch gefällt ihm nicht.",
+            "translation": "He doesn't like the book.",
+            "focus": "ihm",
+            "distractors": ["ihn", "er", "sein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-7",
+            "text": "Ich besuche dich morgen.",
+            "translation": "I'll visit you tomorrow.",
+            "focus": "dich",
+            "distractors": ["dir", "du", "dein"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["gefallen", "schmecken", "gehen"]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Compound nouns take the gender of the last part (das Haus + die Tür = die Haustür)",
+      "lesson": {
+        "id": "a1-compounds",
+        "level": "a1",
+        "title": "Compound nouns: the last part decides the gender (die Haustür)",
+        "summary": "German compound nouns join two or more words into one noun. The gender and plural always come from the last part: das Haus + die Tür = die Haustür.",
+        "pattern": [
+          "das Haus + die Tür = die Haustür",
+          "die Bahn + der Hof = der Bahnhof",
+          "die Arbeit + s + der Tag = der Arbeitstag"
+        ],
+        "body": [
+          "German very often joins words into one long noun, a compound (Kompositum). The last part is the base word and says what the thing is; the first part says what kind: die Haustür is the front door of a house, die Kaffeemaschine is a coffee machine. English has compounds too, but often writes them as separate words (coffee machine, front door). German writes them as one word, with a capital letter at the start.",
+          "The gender rule is simple: a compound has the gender of its last part. Die Bahn and der Hof give der Bahnhof, der Kaffee and die Maschine give die Kaffeemaschine, fahren and die Karte give die Fahrkarte, die Wörter and das Buch give das Wörterbuch. The same goes for the plural: die Bahnhöfe, die Wörterbücher. The stress is usually on the first part.",
+          "Sometimes a linking sound -s- or -n- goes between the parts: der Arbeitstag (die Arbeit and der Tag), die Straßenbahn (die Straße and die Bahn). A common mistake is to take the gender of the first part because you hear it first: das Haustür. In the contrast example the noun Haus stands alone, so it has its own gender: das Haus. As soon as it becomes the first part of a compound, it no longer decides the gender."
+        ],
+        "examples": [
+          {
+            "id": "a1-compounds-1",
+            "text": "Die Haustür ist offen.",
+            "translation": "The front door is open.",
+            "focus": "Die",
+            "distractors": ["Das", "Der"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-2",
+            "text": "Der Bahnhof ist nicht weit.",
+            "translation": "The station isn't far.",
+            "focus": "Der",
+            "distractors": ["Die", "Das"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-3",
+            "text": "Ich kaufe eine Fahrkarte.",
+            "translation": "I'm buying a ticket.",
+            "focus": "eine",
+            "distractors": ["einen", "ein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-4",
+            "text": "Wir brauchen ein Wörterbuch.",
+            "translation": "We need a dictionary.",
+            "focus": "ein",
+            "distractors": ["eine", "einen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-5",
+            "text": "Die Kaffeemaschine ist kaputt.",
+            "translation": "The coffee machine is broken.",
+            "focus": "Die",
+            "distractors": ["Der", "Das"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-6",
+            "text": "Mein Arbeitstag beginnt um acht.",
+            "translation": "My working day starts at eight.",
+            "focus": "Mein",
+            "distractors": ["Meine", "Meinen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-compounds-7",
+            "text": "Das Haus hat einen Garten.",
+            "translation": "The house has a garden.",
+            "focus": "Das",
+            "distractors": ["Die", "Der"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["Haustür", "Bahnhof", "Fahrkarte", "Wörterbuch", "Kaffeemaschine", "Arbeitstag"]
+      }
+    },
+    {
+      "row": 31,
+      "label": "The pronoun man (Hier spricht man Deutsch.)",
+      "lesson": {
+        "id": "a1-man",
+        "level": "a1",
+        "title": "The pronoun man: Hier spricht man Deutsch.",
+        "summary": "Use man to talk about people in general, when it doesn't matter who does something. The verb with man is in the third person singular. English often uses 'you', 'one', 'they' or the passive instead.",
+        "pattern": [
+          "man + verb (3rd person singular): man spricht, man isst, man kann",
+          "Hier spricht man Deutsch. / Kann man hier ...?"
+        ],
+        "body": [
+          "Man means people in general, someone or everyone. Use it when it doesn't matter who does something: In Deutschland isst man viel Brot. English has no single word for this; depending on the sentence it uses 'you' (you can pay by card here), 'one', 'they' (they say that ...) or the passive (German is spoken here). In German, all of these are simply man.",
+          "The verb with man is always in the third person singular, as with er or sie: man spricht, man sagt, man muss, man kann. Man is the subject, so it goes where other subjects go: in first position or right after the verb (Hier spricht man Deutsch. Kann man hier mit Karte bezahlen?). As a subject man never changes its form, and it is written with one n and a small letter (except at the start of a sentence).",
+          "A common mistake is a plural verb (man sprechen), because man refers to many people. The contrast example has the noun der Mann (man, male person): it is written with a capital letter and two n's and has an article. Der Mann spricht Deutsch is about one particular man; Hier spricht man Deutsch is about people in general. Don't let English 'man' mislead you: the pronoun man is not about men."
+        ],
+        "examples": [
+          {
+            "id": "a1-man-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "German is spoken here.",
+            "focus": "man",
+            "distractors": ["Mann", "wir", "ihr"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-man-2",
+            "text": "Wie sagt man das auf Deutsch?",
+            "translation": "How do you say that in German?",
+            "focus": "sagt",
+            "distractors": ["sagen", "sagst", "sage"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-man-3",
+            "text": "Im Museum muss man leise sein.",
+            "translation": "You have to be quiet in the museum.",
+            "focus": "muss",
+            "distractors": ["müssen", "musst", "müsst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-man-4",
+            "text": "Kann man hier mit Karte bezahlen?",
+            "translation": "Can you pay by card here?",
+            "focus": "Kann",
+            "distractors": ["Können", "Kannst", "Könnt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-man-5",
+            "text": "In Deutschland isst man viel Brot.",
+            "translation": "In Germany people eat a lot of bread.",
+            "focus": "isst",
+            "distractors": ["essen", "esst", "isse"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a1-man-6",
+            "text": "Der Mann spricht Deutsch.",
+            "translation": "The man speaks German.",
+            "focus": "Mann",
+            "distractors": ["man", "Männer", "Mannes"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["man"]
+      }
+    },
+    {
+      "row": 32,
+      "label": "sie (she), sie (they) and Sie (formal you): telling them apart by the verb",
+      "lesson": {
+        "id": "a1-sie-sie-sie",
+        "level": "a1",
+        "title": "sie, sie or Sie: she, they or you (polite)",
+        "summary": "German has three sie: sie (she) with a verb ending in -t, and sie (they) and Sie (polite you) with a verb ending in -en. The verb and the capital letter help you tell them apart.",
+        "pattern": [
+          "sie (she) + verb -t: sie wohnt, sie hat, sie ist",
+          "sie (they) + verb -en: sie wohnen, sie haben, sie sind",
+          "Sie (you, polite) + verb -en: Sie wohnen, Haben Sie ...?"
+        ],
+        "body": [
+          "The word sie can mean three things. Sie meaning 'she' takes a verb in the third person singular, ending in -t: Ivana ist krank, sie hat Fieber. Sie meaning 'they' takes a verb in the third person plural, ending in -en: Meine Eltern sind in Rente, sie wohnen jetzt in Split. Sie with a capital letter is the polite form of 'you' and has the same verb form as the plural: Haben Sie Zeit? English has three different words here (she, they, you); German uses one word and lets the verb and the capital letter do the work.",
+          "How do you tell them apart? First look at the verb: kommt or hat means 'she'; kommen or haben means 'they' or polite 'you'. Some verbs don't have these regular endings (sie kann without -t, sie sind without -en), but even with them the form for 'she' differs from the form for 'they' and 'you'. Then look at the letter: in the middle of a sentence, Sie with a capital letter is always polite 'you'. At the start of a sentence everything has a capital letter, so the context decides: who you are speaking to and who you are talking about. You use Sie both for one person and for several people you address formally.",
+          "Common mistakes are sie kommen when you mean one woman, and Sie kommt when you address someone formally. The contrast example has the pronoun ihr (you, when you speak to two or more people you call du): Ana und Marko, kommt ihr heute mit? Ihr takes the ending -t, Sie takes -en: kommt ihr, but kommen Sie."
+        ],
+        "examples": [
+          {
+            "id": "a1-sie-sie-sie-1",
+            "text": "Meine Schwester ist Ärztin, sie arbeitet in Graz.",
+            "translation": "My sister is a doctor; she works in Graz.",
+            "focus": "arbeitet",
+            "distractors": ["arbeiten", "arbeitest", "arbeite"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-sie-sie-sie-2",
+            "text": "Meine Eltern sind in Rente, sie wohnen jetzt in Split.",
+            "translation": "My parents are retired; they live in Split now.",
+            "focus": "wohnen",
+            "distractors": ["wohnt", "wohnst", "wohne"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-3",
+            "text": "Frau Kovač, haben Sie heute Zeit?",
+            "translation": "Mrs Kovač, do you have time today? (polite)",
+            "focus": "haben",
+            "distractors": ["hat", "hast", "habt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-4",
+            "text": "Herr Novak, sprechen Sie Englisch?",
+            "translation": "Mr Novak, do you speak English? (polite)",
+            "focus": "sprechen",
+            "distractors": ["spricht", "sprichst", "sprecht"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-sie-sie-sie-5",
+            "text": "Ivana ist krank, sie hat Fieber.",
+            "translation": "Ivana is ill; she has a temperature.",
+            "focus": "hat",
+            "distractors": ["haben", "hast", "habt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-sie-sie-sie-6",
+            "text": "Ana und Marko, kommt ihr heute mit?",
+            "translation": "Ana and Marko, are you coming along today?",
+            "focus": "kommt",
+            "distractors": ["kommen", "kommst", "komme"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["sie", "Sie", "ihr"]
+      }
+    }
+  ]
+}

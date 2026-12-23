@@ -28,7 +28,7 @@ the import shows a preview first (title, detected language, format, encoding, le
 stores the book only when you confirm. The format comes from the file name's extension, else from the content
 (a zip is an epub, `WEBVTT` is WebVTT, `[Script Info]` is ASS, a numbered timing block is SRT, anything else is
 text); a picture or other binary content is refused. A PDF chosen there is read on the device instead (next paragraph). A text is split into chapters at heading lines such as
-第一章; subtitles become chapters of ten minutes, one paragraph per cue, each with its time on the video (formatting
+第一章, 제1장, "Chapter 1", "Kapitel 2", "Глава 3", "Bab 4", "Capítulo V", "6 skyrius" or "Poglavlje 7"; subtitles become chapters of ten minutes, one paragraph per cue, each with its time on the video (formatting
 tags, ASS override blocks and ASS drawings are dropped). A subtitle file sent from the video page is a *video text*
 (source `video`), linked to the video's file name and length; the video itself never reaches the server. A web page is fetched by the server through its
 network guard (no login, at most 20 seconds and 5 redirects; private addresses only when the administrator allows

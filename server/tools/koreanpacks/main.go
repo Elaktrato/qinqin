@@ -25,7 +25,8 @@
 //
 //   - krdict-en and krdict-es: one meaning pack per language pair (format
 //     glosses-json), each sense's equivalent split into short meanings
-//     (meanings in words.go has the rule), corrected by overrides.tsv;
+//     (meanings in words.go has the rule), corrected by overrides.tsv,
+//     then cleared of placeholder and repeated senses (senses.go);
 //
 //   - REPORT.md: the counts.
 //
@@ -65,6 +66,12 @@
 // hanja (K9) writes ko-hanja-chars (a Korean character entry for every Hanja
 // Unihan gives a Hangul reading) and ko-hanja (the 1,800 education Hanja as
 // a levels pack) from the Unicode Unihan database (hanja.go).
+//
+//	go run ./tools/koreanpacks decks --out ../plugins/data/ko-decks/decks.json [--words <dir>/ko-words]
+//
+// decks (K17) writes the ko-decks theme decks' decks.json from
+// theme-decks.json and, with --words, checks every deck word's krdict key
+// against a ko-words build (decks.go).
 package main
 
 import (
@@ -102,6 +109,8 @@ func run(args []string, stdout, stderr io.Writer) error {
 			return runWiktionary(args[1:], stdout)
 		case "hanja":
 			return runHanja(args[1:], stdout)
+		case "decks":
+			return runDecks(args[1:], stdout)
 		}
 	}
 	if len(args) == 0 || args[0] != "build" {

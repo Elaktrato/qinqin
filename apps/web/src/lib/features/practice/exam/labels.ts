@@ -30,6 +30,7 @@ const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
 	'info-search': 'practice.exam.type.infoSearch',
 	'match-reply': 'practice.exam.type.matchReply',
 	'word-bank': 'practice.exam.type.wordBank',
+	'passage-sentences': 'practice.exam.type.passageSentences',
 	'write-character': 'practice.exam.type.writeCharacter'
 };
 
