@@ -587,6 +587,7 @@ From those and two more sources the same tool builds:
   of the most basic krdict level (사과 "apple" before 사과 "apology"), then the reading the fewest rules make, then a
   main word before an auxiliary and a noun before a verb; a tie is not filed. `rules.json`'s `korean` section holds
   the rules, `skip-ko.tsv` the teacher review's leave-outs (`REVIEW-ko.md`; not reviewed yet).
+
 Two bundled packs come from the Unicode Unihan database (Unicode License v3) instead, built from the pinned `unihan`
 pack by `go run ./tools/koreanpacks hanja --unihan ../plugins/data/unihan/Unihan.zip --version <Unihan version> --out
 ../plugins/data` (K9):
