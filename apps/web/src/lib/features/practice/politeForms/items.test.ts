@@ -31,6 +31,23 @@ describe('polite-form items', () => {
 		]);
 	});
 
+	it("never offers another verb's real form (나요 of 나다 for 낫다, 졌어요 of 지다 for 짓다)", () => {
+		const others = ['나요', '났어요', '져요', '졌어요'];
+		expect(politeChoices(verb('낫다', 'ㅅ', '나아요', '나았어요'), 'present', others)).toEqual([
+			'나아요',
+			'낫아요',
+			'나어요',
+			'나았어요'
+		]);
+		expect(politeChoices(verb('낫다', 'ㅅ', '나아요', '나았어요'), 'past', others)).toEqual([
+			'나았어요',
+			'낫았어요',
+			'나었어요',
+			'나아요'
+		]);
+		expect(politeChoices(verb('짓다', 'ㅅ', '지어요', '지었어요'), 'past', others)).not.toContain('졌어요');
+	});
+
 	it('asks each verb in both tenses, alternating in two passes', () => {
 		const items = politeFormItems({
 			verbs: [verb('먹다', 'regular', '먹어요', '먹었어요'), verb('듣다', 'ㄷ', '들어요', '들었어요')]

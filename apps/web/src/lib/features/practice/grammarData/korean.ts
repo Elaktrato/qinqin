@@ -1,7 +1,9 @@
 // The data of the Korean drills (Korean plan K19; docs/contracts/drills/README.md, "Grammar drills"): the particle
 // drill's short frames (`{n}` the noun with its blank: 누가 왔어요? — {n} 왔어요.), each with the function its blank asks
-// (subject 이/가, topic 은/는, object 을/를) and the nouns it is asked with; the verbs and adjectives of the polite-form
-// drill with their class and their polite present and past (checked against the class's rule, politeForms/conjugate.ts);
+// (subject 이/가, topic 은/는, object 을/를), the functions never offered as wrong there because the frame allows them
+// too (오늘은 시간은 없어요, a contrast), and the nouns it is asked with; the verbs and adjectives of the polite-form
+// drill with their class and their polite present and past (checked against the class's rule, politeForms/conjugate.ts),
+// and the other common verbs whose real forms are never offered as wrong (나다: 나요, 났어요 are no mistake for 낫다);
 // the counters of the number drill with the system they take (native 한 개, Sino-Korean 삼 층) and the numbers asked.
 // Written for the project (CC BY 4.0), REVIEW-ko.md. A file with a problem is never used: the drills then have no items.
 
@@ -31,6 +33,8 @@ export interface ParticleFrame {
 	/** The text before and after the noun with its blank. */
 	before: string;
 	after: string;
+	/** The other functions not offered as wrong choices, because the frame allows them too. */
+	notOffered: ParticleRole[];
 	nouns: string[];
 }
 
@@ -56,6 +60,8 @@ export interface KoreanDrillData {
 	language: 'ko';
 	particles: ParticleFrame[];
 	verbs: KoreanVerb[];
+	/** The polite present and past of the other verbs (regular ones): real Korean, so never a wrong choice. */
+	otherVerbForms: string[];
 	counters: KoreanCounter[];
 }
 
@@ -74,11 +80,16 @@ function parseFrame(v: unknown): ParticleFrame | null {
 	if (at < 0 || v.text.indexOf(NOUN_SLOT, at + 1) >= 0) return null;
 	if (!Array.isArray(v.nouns) || v.nouns.length === 0 || !v.nouns.every(isHangulWord)) return null;
 	if (new Set(v.nouns).size !== v.nouns.length) return null;
+	const notOffered = v.notOffered === undefined ? [] : v.notOffered;
+	if (!Array.isArray(notOffered) || new Set(notOffered).size !== notOffered.length) return null;
+	// Only another function, and one at most: the blank keeps its two forms and at least one other function's.
+	if (notOffered.length > 1 || !notOffered.every((r) => PARTICLE_ROLES.includes(r) && r !== v.role)) return null;
 	return {
 		id: v.id,
 		role: v.role as ParticleRole,
 		before: v.text.slice(0, at),
 		after: v.text.slice(at + NOUN_SLOT.length),
+		notOffered: [...(notOffered as ParticleRole[])],
 		nouns: [...(v.nouns as string[])]
 	};
 }
@@ -90,6 +101,19 @@ function parseVerb(v: unknown): KoreanVerb | null {
 	// The forms written in the file must be the ones the class's rule makes: a wrong class or a typo is a problem.
 	if (v.present !== politeForm(v.verb, cls, 'present') || v.past !== politeForm(v.verb, cls, 'past')) return null;
 	return { verb: v.verb, class: cls, kind: v.kind, present: v.present as string, past: v.past as string };
+}
+
+/** The polite forms of the other verbs (each a regular verb), or null. */
+function parseOtherVerbs(v: unknown): string[] | null {
+	if (!Array.isArray(v) || new Set(v).size !== v.length || !v.every(isHangulWord)) return null;
+	const out: string[] = [];
+	for (const verb of v) {
+		const present = politeForm(verb, 'regular', 'present');
+		const past = politeForm(verb, 'regular', 'past');
+		if (present === null || past === null) return null;
+		out.push(present, past);
+	}
+	return out;
 }
 
 /** A number both systems read (native Korean numbers stop at 99). */
@@ -125,9 +149,10 @@ export function parseKoreanDrillData(raw: unknown): KoreanDrillData | null {
 	if (!isObject(raw) || raw.language !== 'ko') return null;
 	const particles = parseAll(raw.particles, parseFrame, (f) => f.id);
 	const verbs = parseAll(raw.verbs, parseVerb, (v) => v.verb);
+	const otherVerbForms = parseOtherVerbs(raw.otherVerbs === undefined ? [] : raw.otherVerbs);
 	const counters = parseAll(raw.numbers, parseCounter, (c) => c.counter);
-	if (particles === null || verbs === null || counters === null) return null;
-	return { language: 'ko', particles, verbs, counters };
+	if (particles === null || verbs === null || otherVerbForms === null || counters === null) return null;
+	return { language: 'ko', particles, verbs, otherVerbForms, counters };
 }
 
 /** loadKoreanDrillData: the Korean drills' data for a workspace language (its primary subtag ko), or null. */

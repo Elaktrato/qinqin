@@ -24,6 +24,21 @@ describe('number items', () => {
 		expect(numberChoices({ counter: '살', system: 'native' }, 20)).toEqual(['스무 살', '이십 살', '스물 살']);
 	});
 
+	it('asks a count of months only from 6 up (세 개월 is heard in speech)', () => {
+		expect(numberChoices({ counter: '개월', system: 'sino' }, 3)).toEqual(['삼 개월']);
+		expect(
+			numberItems({ counters: [{ counter: '개월', system: 'sino', context: '', numbers: [3, 6] }] }).map(
+				(i) => i.key
+			)
+		).toEqual(['개월:6']);
+		expect(numberChoices({ counter: '개월', system: 'sino' }, 6)).toEqual(['육 개월', '여섯 개월']);
+		expect(numberChoices({ counter: '개월', system: 'sino' }, 24)).toEqual([
+			'이십사 개월',
+			'스물네 개월',
+			'스물넷 개월'
+		]);
+	});
+
 	it('builds items in passes, with the context word and a stable order', () => {
 		const data = {
 			counters: [

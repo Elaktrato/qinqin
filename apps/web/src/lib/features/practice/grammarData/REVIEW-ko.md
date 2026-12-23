@@ -8,7 +8,8 @@ drills it reads no dictionary: every item is in the file. Licence: CC BY 4.0 (`N
 **Status: reviewed by agents acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`). The
 agent that wrote the file read it twice in the role of a Seoul teacher of Korean to adult beginners (rounds 1 and 2
 below); then an independent agent in the same role read all 332 items and an independent agent reviewed the code
-("Independent round 1"), and their findings are applied. The review prompt and the item lists (the current one is
+("Independent round 1"), and their findings are applied; a second independent teacher agent read the new list
+("Independent round 2"), and its findings are applied too. The review prompt and the item lists (the current one is
 `k19-items-final.md`, generated from the code) are kept outside the repository (project files, `korean/k19/`).
 
 ## How the file was made
@@ -22,7 +23,9 @@ Written by hand from the rules of Korean grammar; no dictionary, textbook or wor
   that asks the object (뭐 먹어요?, 뭘 샀어요?, 누구를 만났어요?, 무슨 운동을 좋아해요?): 을/를; a contrast after
   "X는 …. 그런데" (고기는 맛있어요. 그런데 생선은 맛없어요): 은/는. Frames where 은/는 and 이/가 are both natural
   (N이/가 뭐예요?, self-introductions with 제 이름은/이) are left out. The four choices are the right particle, its
-  other form (the final consonant: 친구이) and the other two functions in the form that fits (친구는, 친구를).
+  other form (the final consonant: 친구이) and the other two functions in the form that fits (친구는, 친구를). A frame
+  where the frame allows another function too lists it in `notOffered` and offers 에 in its place: `no-time` and
+  `become` allow a contrastive 은/는 (오늘은 시간은 없어요, 의사는 되고 싶어요), so they offer 시간에, 의사에.
 - **Polite forms**: 68 verbs and adjectives (136 items): regular consonant stems (먹다, 앉다, 좋다, 없다, and 입다,
   닫다, 웃다, 씻다, the regular verbs in ㅂ, ㄷ and ㅅ), regular vowel stems with each contraction (가다, 서다, 켜다,
   오다, 보다, 배우다, 주다, 마시다, 기다리다, 가르치다, 되다; 쉬다 without one), ㄹ verbs (regular before -아/어),
@@ -32,13 +35,15 @@ Written by hand from the rules of Korean grammar; no dictionary, textbook or wor
 - **Wrong forms**: generated from each class's typical mistakes, two of them, then the other tense: the irregular verb
   as a regular one (덥어요, 듣어요, 짓어요, 모라요, 그렇어요, 쓰어요, 공부하요), a regular verb in ㅂ/ㄷ/ㅅ as an
   irregular one (이워요, 달아요, 우어요), ㅎ dropped without the vowel change (빨가요), ㅅ dropped and contracted
-  (져요), the other vowel (먹아요, 바뻐요, 배와요, 몰러요), the stem with 요 (먹요, 되요, 마시요, 쓰요), 됬어요, an
+  (져요), the other vowel (먹아요, 예빠요, 배와요, 몰러요; not 바뻐요 or 아퍼요, said all the time, so a ㅡ stem after
+  ㅏ or ㅗ gets the uncontracted 바쁘아요 instead), the stem with 요 (먹요, 되요, 마시요, 쓰요), 됬어요, an
   uncontracted 가아요 or 켜어요 (Korean always contracts ㅏ, ㅓ, ㅕ stems), the past without 어 (먹었요). Never a
   standard spelling: the long forms Korean allows (보아요, 배우어요, 마시어요, 되어요, 하여요) are never offered (a test
-  checks it).
+  checks it), and never a real form of another common verb: `otherVerbs` lists 나다 and 지다, so 나요, 났어요 (for
+  낫다) and 져요, 졌어요 (for 짓다) are not offered.
 - **Numbers**: 14 counters (100 items), all numbers 1 to 99 so both readings exist. Native: 개 (with 사과), 명 (학생),
   살, 시, 마리 (고양이), 잔 (커피), 권 (책), 시간. Sino-Korean: 분 (지하철로 5분), 원, 층 (사무실은 3층), 월, 일,
-  개월. The choices are the right reading, the other system's, the native whole form where it differs (셋 개, 스물 살)
+  개월 (6, 10, 12, 18, 24: below 6 the native 세 개월 is heard in speech, so the code gives such a count no item). The choices are the right reading, the other system's, the native whole form where it differs (셋 개, 스물 살)
   and, for June and October, 육월 and 십월. From 20 up a native count (개, 명) offers no Sino-Korean reading, which
   Seoul speech also uses that high (이십 명); ages keep it (이십 살 is wrong). 년 is not asked: its native misreadings
   (한 년, 두 년) read as a slur.
@@ -112,6 +117,31 @@ about 21 items. It found every particle key and every polite form right and the 
 The counts stay 96, 136 and 100 items (332). The item list for the next round is `k19-items-final.md`, regenerated
 from the new data. To check in the next round: 세 개월 and 열두 개월 are heard in casual speech; if a reviewer finds
 them natural, 개월 should keep only the larger numbers or go.
+
+### Independent round 2 (2026-12-23)
+
+An independent agent acting as a Seoul teacher of Korean read all 332 items of `k19-items-final.md` (96 particle,
+136 polite-form, 100 number items): 6 blocking and 17 minor findings. It found every answer right and among the
+choices. Applied as rules of the generator, not per item:
+
+1. Blocking (6 items): `no-time` (오늘은 시간___ 없어요) offered 시간은, but 오늘은 시간은 없어요 is a natural
+   contrastive double topic (시간은 없는데 돈은 있어요). Minor (6 items): `become` offered 의사는, grammatical as a
+   contrast (다른 건 몰라도 의사는 되고 싶어요). A frame now names the functions it allows too (`notOffered`), and
+   such a function is replaced by 에, as the reviewer proposed: 시간에, 의사에 (`particles/items.ts`, `STAND_IN`).
+   The particle items keep four choices.
+2. Minor (6 items): 바뻐요/바뻤어요, 아퍼요/아펐어요, 배고퍼요/배고펐어요 are common casual spellings, not clearly a
+   learner's error. A ㅡ stem after ㅏ or ㅗ no longer gets the other vowel; it gets the ㅡ left uncontracted with 아:
+   바쁘아요, 아프았어요, 배고프아요 (`conjugate.ts`). After other vowels the other vowel stays (예빠요).
+3. Minor (4 items): 났어요 and 나요 (offered for 낫다) are real forms of 나다, 져요 and 졌어요 (for 짓다) of 지다.
+   The data lists such verbs (`otherVerbs`: 나다, 지다) and their polite forms are never offered as wrong. 낫다 now
+   offers 나어요/나었어요 as the reviewer proposed; 짓다 offers 지아요/지았어요 (the other vowel) where the reviewer
+   suggested 짓아요; both are non-standard.
+4. Minor (1 item): 세 개월 for 3개월 is heard in speech for small amounts (두세 개월). A count of months below 6
+   offers no native reading and so has no item; 3개월 is replaced by 24개월 (이십사 개월 against 스물네 개월, 스물넷
+   개월). 6, 10, 12 and 18개월 were confirmed fine.
+
+The counts stay 96, 136 and 100 items (332). Tests cover each rule (`notOffered` and its parser checks, the 으-class
+pattern, the `otherVerbs` exclusion, 개월 from 6 up). The item list is regenerated as `k19-items-final.md`.
 
 ## Open points for a person
 

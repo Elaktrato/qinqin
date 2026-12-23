@@ -57,7 +57,8 @@ describe('politeForm', () => {
 		expect(infinitive('먹다', 'regular', true)).toBe('먹아');
 		expect(infinitive('배우다', 'regular', true)).toBe('배와');
 		expect(infinitive('가다', 'regular', true)).toBeNull();
-		expect(infinitive('바쁘다', '으', true)).toBe('바뻐');
+		expect(infinitive('바쁘다', '으', true)).toBeNull();
+		expect(infinitive('예쁘다', '으', true)).toBe('예빠');
 		expect(infinitive('쓰다', '으', true)).toBeNull();
 		expect(infinitive('모르다', '르', true)).toBe('몰러');
 		expect(infinitive('덥다', 'ㅂ', true)).toBe('더와');
@@ -80,6 +81,15 @@ describe('mistakes', () => {
 		expect(mistakes('닫다', 'regular', 'past')).toContain('달았어요');
 		expect(mistakes('먹다', 'regular', 'past')).toContain('먹었요');
 		expect(mistakes('공부하다', '하', 'present')).toContain('공부하요');
+	});
+
+	it('offers the uncontracted 바쁘아요, never 바뻐요 or 아퍼요 (common in casual speech)', () => {
+		expect(mistakes('바쁘다', '으', 'present').slice(0, 2)).toEqual(['바쁘어요', '바쁘아요']);
+		expect(mistakes('아프다', '으', 'past').slice(0, 2)).toEqual(['아프었어요', '아프았어요']);
+		expect(mistakes('배고프다', '으', 'present').slice(0, 2)).toEqual(['배고프어요', '배고프아요']);
+		for (const verb of ['바쁘다', '아프다', '배고프다'])
+			for (const tense of ['present', 'past'] as const)
+				for (const m of mistakes(verb, '으', tense)) expect(m).not.toMatch(/[뻐퍼][요]|[뻤펐]어요/u);
 	});
 
 	it('never offers the right form or a standard spelling', () => {

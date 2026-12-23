@@ -33,12 +33,14 @@
 			"id": "become",
 			"role": "subject",
 			"text": "저는 {n} 되고 싶어요.",
+			"notOffered": ["topic"],
 			"nouns": ["의사", "가수", "선생님", "경찰관", "요리사", "공무원"]
 		},
 		{
 			"id": "no-time",
 			"role": "subject",
 			"text": "오늘은 {n} 없어요.",
+			"notOffered": ["topic"],
 			"nouns": ["시간", "돈", "수업", "숙제", "회의", "약속"]
 		},
 		{
@@ -102,6 +104,7 @@
 			"nouns": ["부산", "제주도", "대만", "하와이", "베트남", "오사카"]
 		}
 	],
+	"otherVerbs": ["나다", "지다"],
 	"verbs": [
 		{
 			"verb": "먹다",
@@ -656,7 +659,7 @@
 		{
 			"counter": "개월",
 			"system": "sino",
-			"numbers": [3, 6, 10, 12, 18]
+			"numbers": [6, 10, 12, 18, 24]
 		}
 	]
 }

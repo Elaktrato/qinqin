@@ -160,7 +160,9 @@ the spec's, or whose frames do not name exactly the spec's persons, is not used.
 learner's cards: every item of the language's drill data (`grammarData/ko.json`, parsed by `grammarData/korean.ts`) is
 a candidate from the start. The file holds the particle frames (an id, the function `subject`, `topic` or `object`, a
 text with one noun slot `{n}` and the nouns it is asked with: answers to a question asking the subject or the object,
-and contrasts after `X는 …. 그런데`, so one function is clearly right), the verbs and adjectives (dictionary form, class
+and contrasts after `X는 …. 그런데`, so one function is clearly right; an optional `notOffered`, one other function
+the frame allows too, such as a contrastive `topic` in 오늘은 시간___ 없어요), an optional `otherVerbs` (regular
+verbs whose real polite forms are never offered as wrong: 나다, 지다), the verbs and adjectives (dictionary form, class
 `regular`, `ㄹ`, `하`, `ㅂ`, `ㄷ`, `ㅅ`, `르`, `ㅎ` or `으`, `verb` or `adjective`, and the polite present and past,
 which must be the forms the class's rule makes, `politeForms/conjugate.ts`) and the counters (the counter, the system
 `native` or `sino`, an optional context word shown before the number, the numbers asked, 1 to 99). A file with a
@@ -168,19 +170,21 @@ problem is not used.
 
 - **`particles`**: per frame and noun (in passes: each frame's first noun, then each frame's second …). The right
   particle is the function's form after a final consonant (이, 은, 을) or a vowel (가, 는, 를); the four choices are it,
-  the function's other form and the forms of the two other functions that fit the noun, each shown on the noun, in an
-  order fixed by the item. `given` is the particle picked.
+  the function's other form and the forms of the two other functions that fit the noun (a `notOffered` function
+  replaced by 에: 시간에), each shown on the noun, in an order fixed by the item. `given` is the particle picked.
 - **`polite-forms`**: per verb, the polite present (the 아/어 form + 요) and the polite past (the 아/어 form with ㅆ +
   어요), in two passes of alternating tenses. The choices are the right form, the first two of the class's mistakes
   that are neither it nor the other tense's form (an irregular verb as a regular one: 덥어요; a regular verb in ㅂ, ㄷ
-  or ㅅ as an irregular one: 이워요; ㅎ dropped without the vowel change: 빨가요; ㅅ dropped and contracted: 져요; the
-  other vowel: 먹아요, 바뻐요; the stem with 요: 되요, 마시요; 됬어요; an uncontracted 가아요, 켜어요; the past without
-  어: 먹었요) and the other tense's form, in an order fixed by the item; never a standard spelling (보아요, 되어요).
+  or ㅅ as an irregular one: 이워요; ㅎ dropped without the vowel change: 빨가요; ㅅ dropped and contracted; the
+  other vowel: 먹아요, 예빠요; the stem with 요: 되요, 마시요; 됬어요; an uncontracted 가아요, 켜어요, 바쁘아요; the past
+  without 어: 먹었요) and the other tense's form, in an order fixed by the item; never a standard spelling (보아요,
+  되어요), a spelling common in speech (바뻐요, 아퍼요) or a real form of an `otherVerbs` verb (나요, 져요).
   `given` is the form picked.
 - **`number-readings`**: per counter and number (in passes). The right reading is the native number in its form
   before a counter (한, 두, 세, 네, 스무; 스물두) or the Sino-Korean one (일, 이, 삼; 십오), a space, the counter; a month
   is one word (삼월; 유월, 시월). The choices are it, the other system's reading, the native number's whole form where it
-  differs (셋 개, 스물 살) and the months 6 and 10 as they are not said (육월, 십월), distinct, at least two, in an order
+  differs (셋 개, 스물 살) and the months 6 and 10 as they are not said (육월, 십월), distinct, at least two (개월 below 6 has none and no
+  item: 세 개월 is heard in speech), in an order
   fixed by the item. `given` is the reading picked.
 
 ## Schedule (`schedule.json`)

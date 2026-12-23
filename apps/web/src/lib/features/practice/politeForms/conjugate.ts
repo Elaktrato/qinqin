@@ -3,9 +3,10 @@
 // present (해요체) and the 아/어 form with ㅆ and -어요 for the polite past (먹었어요, 갔어요, 했어요). The classes are the
 // regular verbs (ㄹ-final ones are regular before -아/어), 하다, and the irregular ㅂ, ㄷ, ㅅ, 르, ㅎ and 으 classes. The
 // wrong forms are the mistakes a beginner makes: an irregular verb conjugated as a regular one (덥어요, 듣어요), the
-// other vowel (먹아요, 바뻐요), the stem with -요 alone (되요, 마시요; 됬어요), a vowel left uncontracted where Korean always
-// contracts (가아요, 켜어요), and the other tense. None of them is a standard spelling (보아요, 배우어요, 마시어요, 되어요 and
-// 하여요 are, and the drill never offers them). Pure.
+// other vowel (먹아요, 예빠요), the stem with -요 alone (되요, 마시요; 됬어요), a vowel left uncontracted where Korean always
+// contracts (가아요, 켜어요, 바쁘아요), and the other tense. None of them is a standard spelling (보아요, 배우어요,
+// 마시어요, 되어요 and 하여요 are, and the drill never offers them), and none a spelling common in speech: 바뻐요, 아퍼요
+// (a ㅡ stem after ㅏ or ㅗ with 어) are said all the time, so those stems get 바쁘아요 instead. Pure.
 
 import { composeSyllable, decomposeSyllable, type SyllableParts } from '#lib/languages/hangul.ts';
 
@@ -126,9 +127,10 @@ export function infinitive(verb: string, cls: VerbClass, flip = false): string |
 		}
 		case '으': {
 			if (last.medial !== 'ㅡ' || last.final !== '') return null;
-			// One syllable (쓰다, 크다) takes 어 and has no other vowel a learner picks.
-			if (before.length === 0 && flip) return null;
+			// One syllable (쓰다, 크다) takes 어 and has no other vowel a learner picks; after ㅏ or ㅗ the other vowel
+			// (바뻐요, 아퍼요) is common in casual speech, so it is no mistake to offer (mistakes() has 바쁘아요 instead).
 			const prev = before.at(-1);
+			if (flip && (prev === undefined || BRIGHT.has(prev.medial))) return null;
 			const medial = prev !== undefined && BRIGHT.has(prev.medial) !== flip ? 'ㅏ' : 'ㅓ';
 			return join([...before, { ...last, medial }]);
 		}
@@ -206,6 +208,11 @@ export function mistakes(verb: string, cls: VerbClass, tense: PoliteTense): stri
 	if (cls === 'ㅅ') {
 		// ㅅ dropped and the vowels contracted: 짓다 → 져요, 낫다 → 나요.
 		out.push(inTense(regular([...before, { ...last, final: '' }], false), tense));
+	}
+	if (cls === '으' && before.length > 0 && BRIGHT.has(before[before.length - 1].medial)) {
+		// The ㅡ left uncontracted with the 아 of the vowel before it: 바쁘아요, 아프았어요.
+		const s = join(stem);
+		out.push(s === null ? null : inTense(`${s}아`, tense));
 	}
 	out.push(inTense(infinitive(verb, cls, true), tense));
 	const vowelFinal = last.final === '';

@@ -5,7 +5,12 @@ import { particleItems } from '../particles/items';
 import { politeFormItems } from '../politeForms/items';
 import { numberItems } from '../numberReadings/items';
 
-type RawFile = typeof raw & { language: string; verbs: { class: string }[]; particles: { role: string }[] };
+type RawFile = typeof raw & {
+	language: string;
+	verbs: { class: string }[];
+	particles: { role: string; notOffered?: string[] }[];
+	otherVerbs: string[];
+};
 type RawCounter = { counter: string; system: string; numbers: number[] };
 const clone = (): RawFile => JSON.parse(JSON.stringify(raw));
 
@@ -44,6 +49,33 @@ describe('the Korean drill data', () => {
 		expect(parseKoreanDrillData(raw)!.counters.map((c) => c.counter)).not.toContain('년');
 	});
 
+	it('offers 에, not 은/는, where the frame allows a contrastive topic (오늘은 시간은 없어요, 의사는 되고 싶어요)', () => {
+		const data = parseKoreanDrillData(raw)!;
+		const items = particleItems(data);
+		for (const id of ['no-time', 'become']) {
+			const frame = data.particles.find((f) => f.id === id)!;
+			expect(frame.notOffered).toEqual(['topic']);
+			for (const item of items.filter((i) => i.key.startsWith(`${id}:`))) {
+				expect(item.data!.choices).toContain('에');
+				expect(item.data!.choices).not.toContain('은');
+				expect(item.data!.choices).not.toContain('는');
+			}
+		}
+	});
+
+	it("never offers another common verb's real form as a wrong polite form", () => {
+		const data = parseKoreanDrillData(raw)!;
+		expect(data.otherVerbForms).toEqual(['나요', '났어요', '져요', '졌어요']);
+		for (const item of politeFormItems(data))
+			for (const c of item.data!.choices)
+				if (c !== item.data!.answer) expect(data.otherVerbForms).not.toContain(c);
+	});
+
+	it('asks 개월 only from 6 months up', () => {
+		const months = parseKoreanDrillData(raw)!.counters.find((c) => c.counter === '개월')!;
+		expect(Math.min(...months.numbers)).toBeGreaterThanOrEqual(6);
+	});
+
 	it('mixes nouns with and without a final consonant in each frame', () => {
 		for (const frame of parseKoreanDrillData(raw)!.particles) {
 			const forms = new Set(frame.nouns.map((n) => particleFor(frame.role, n)));
@@ -65,6 +97,11 @@ describe('the Korean drill data', () => {
 		expect(broken((d) => (d.particles[0].text = '{n} {n}'))).toBeNull();
 		expect(broken((d) => (d.particles[0].role = 'dative'))).toBeNull();
 		expect(broken((d) => (d.particles[0].nouns = ['친 구']))).toBeNull();
+		expect(broken((d) => (d.particles[0].notOffered = ['subject']))).toBeNull();
+		expect(broken((d) => (d.particles[0].notOffered = ['topic', 'object']))).toBeNull();
+		expect(broken((d) => (d.particles[0].notOffered = ['dative']))).toBeNull();
+		expect(broken((d) => (d.otherVerbs = ['먹 다']))).toBeNull();
+		expect(broken((d) => (d.otherVerbs = ['바쁘다']))).toBeNull();
 		expect(broken((d) => (d.numbers[0].numbers = [100]))).toBeNull();
 		expect(broken((d) => ((d.numbers[0] as RawCounter).system = 'both'))).toBeNull();
 		expect(broken((d) => d.numbers.find((c) => c.counter === '월')?.numbers.push(13))).toBeNull();

@@ -2,14 +2,18 @@
 // drills"): every frame of the Korean drill data with each of its nouns, in passes (each frame's first noun, then each
 // frame's second …). A question shows the frame with the noun and a blank and asks its particle among four: the right
 // one, the same function's other form (책가, 사과를 → 사과을: the final consonant decides), and the forms of the two other
-// functions that fit the noun's ending (책은, 책을: the frame decides), in an order fixed by the item. The item is
-// `<frame id>:<noun>`.
+// functions that fit the noun's ending (책은, 책을: the frame decides), in an order fixed by the item. A frame that
+// allows another function too (오늘은 시간은 없어요, a contrast; its `notOffered`) offers 에 in its place (시간에), which
+// is wrong there. The item is `<frame id>:<noun>`.
 
 import { stableOrder } from '../grammarData/drillData';
 import { PARTICLE_ROLES, PARTICLES, particleFor, type KoreanDrillData, type ParticleRole } from '../grammarData/korean';
 import type { DrillItem } from '../types';
 
 export const PARTICLES_DRILL = 'particles';
+
+/** The particle offered in place of a function the frame allows too: 에 (place, time), wrong in every frame that does. */
+export const STAND_IN = '에';
 
 export interface ParticleItemData {
 	noun: string;
@@ -22,11 +26,17 @@ export interface ParticleItemData {
 	choices: string[];
 }
 
-/** particleChoices: the right particle, its other form and the other functions' forms after the noun. */
-export function particleChoices(role: ParticleRole, noun: string): string[] {
+/**
+ * particleChoices: the right particle, its other form and the other functions' forms after the noun; a function the
+ * frame allows too (`notOffered`) is replaced by 에.
+ */
+export function particleChoices(role: ParticleRole, noun: string, notOffered: readonly ParticleRole[] = []): string[] {
 	const right = particleFor(role, noun);
 	const twin = right === PARTICLES[role].batchim ? PARTICLES[role].vowel : PARTICLES[role].batchim;
-	return [right, twin, ...PARTICLE_ROLES.filter((r) => r !== role).map((r) => particleFor(r, noun))];
+	const others = PARTICLE_ROLES.filter((r) => r !== role).map((r) =>
+		notOffered.includes(r) ? STAND_IN : particleFor(r, noun)
+	);
+	return [...new Set([right, twin, ...others])];
 }
 
 /** particleItems: the frames' items, noun by noun in passes. */
@@ -46,7 +56,7 @@ export function particleItems(data: Pick<KoreanDrillData, 'particles'>): DrillIt
 					before: frame.before,
 					after: frame.after,
 					answer: particleFor(frame.role, noun),
-					choices: stableOrder(particleChoices(frame.role, noun), key)
+					choices: stableOrder(particleChoices(frame.role, noun, frame.notOffered), key)
 				}
 			});
 		}

@@ -9,6 +9,11 @@ describe('particle items', () => {
 		expect(particleChoices('topic', '친구')).toEqual(['는', '은', '가', '를']);
 	});
 
+	it('offers 에 in place of a function the frame allows too (오늘은 시간은 없어요)', () => {
+		expect(particleChoices('subject', '시간', ['topic'])).toEqual(['이', '가', '에', '을']);
+		expect(particleChoices('subject', '의사', ['topic'])).toEqual(['가', '이', '에', '를']);
+	});
+
 	it('builds items frame by frame in passes, the noun before the blank', () => {
 		const data = {
 			particles: [
@@ -17,6 +22,7 @@ describe('particle items', () => {
 					role: 'object' as const,
 					before: '뭐 먹어요? — ',
 					after: ' 먹어요.',
+					notOffered: [],
 					nouns: ['밥', '사과']
 				},
 				{
@@ -24,6 +30,7 @@ describe('particle items', () => {
 					role: 'subject' as const,
 					before: '누가 왔어요? — ',
 					after: ' 왔어요.',
+					notOffered: [],
 					nouns: ['친구']
 				}
 			]

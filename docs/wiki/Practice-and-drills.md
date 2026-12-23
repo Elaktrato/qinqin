@@ -297,7 +297,8 @@ Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake
   between 이 and 가, 은 and 는, 을 and 를) and the two other particles in the form that fits the noun (친구는, 친구를: the
   sentence decides). The sentences make one function clear: the answer to a question asking who or what does something
   (이/가), the answer to a question asking what or whom someone eats, buys or meets (을/를), and a contrast after
-  "X는 …. 그런데" (은/는).
+  "X는 …. 그런데" (은/는). Where a sentence also allows 은/는 as a contrast (오늘은 시간은 없어요), 에 is offered in
+  its place.
 - **Polite forms** shows a verb or adjective in its dictionary form (듣다) and asks its polite present (들어요) or
   polite past (들었어요) among up to four forms: the right one, the mistakes its class invites (듣어요 for an irregular
   verb conjugated as a regular one, 이워요 for a regular verb treated as irregular, 먹아요 with the other vowel, 되요 and
@@ -306,7 +307,8 @@ Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake
 - **Korean numbers** shows a number in digits with its counter (사과 3개, 사무실은 3층, 6월) and asks how it is read:
   native Korean before 개, 명, 살, 시, 마리, 잔, 권 and 시간 (세 개, with 한, 두, 세, 네 and 스무 before a counter, not
   하나, 둘, 셋, 넷, 스물), Sino-Korean before 분, 원, 층, 월, 일 and 개월 (삼 층; June and October are 유월 and 시월).
-  From 20 up a count of things or people does not offer the Sino-Korean reading as wrong (이십 명 is heard too).
+  From 20 up a count of things or people does not offer the Sino-Korean reading as wrong (이십 명 is heard too), and
+  개월 is asked from 6 months up (세 개월 is heard too).
 
 The sentences, verbs with their classes and forms, and counters are in
 `apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
