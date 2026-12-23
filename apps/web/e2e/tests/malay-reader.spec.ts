@@ -25,7 +25,7 @@ const test = base.extend<object, { server: RunningServer }>({
 });
 
 const first = 'Saya membaca buku-buku itu di rumahnya.';
-const second = 'Nasi itu dimakan oleh adik.';
+const second = 'Nasi itu dimakan oleh adik bersama makanan lain.';
 
 test('each word of a Malay paragraph in the Reader opens its root', async ({ page, learner }) => {
 	const bookId = await addBook(learner, 'ms', 'Buku', [first, second]);
@@ -46,7 +46,9 @@ test('each word of a Malay paragraph in the Reader opens its root', async ({ pag
 		['Nasi', two, 'Nasi', 'nasi', ['cooked rice']],
 		['dimakan', two, 'dimakan', 'makan', ['to eat', 'passive']],
 		['oleh', two, 'oleh', 'oleh', ['by']],
-		['adik', two, 'adik', 'adik', ['younger sibling']]
+		['adik', two, 'adik', 'adik', ['younger sibling']],
+		// A word the dictionary has whole is its own entry first (makanan, food), not its root's.
+		['makanan', two, 'makanan', 'makanan', ['food']]
 	];
 	for (const [text, paragraph, matched, headword, shown] of words) {
 		await pointAt(page, paragraph, text);

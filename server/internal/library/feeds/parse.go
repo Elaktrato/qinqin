@@ -36,7 +36,7 @@ const (
 	// FullTextMin is how many Han and kana characters an item's own text needs to be read as the article itself
 	// instead of fetching the item's page.
 	FullTextMin = 400
-	// FullTextWordsMin is the same for a language written with words (German, Russian, Portuguese): how many words
+	// FullTextWordsMin is the same for a language written with words (German, Russian, Portuguese, Malay): how many words
 	// of letters other than Han and kana an item's own text needs. Only content:encoded or Atom content counts: a
 	// description or summary is where a feed puts its teaser (one or two sentences, 20 to 50 words, or a longer cut).
 	// A short news item carried whole is about 100.
