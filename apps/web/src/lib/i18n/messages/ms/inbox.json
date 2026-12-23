@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "Permintaan rakan, sorakan, balasan dan berita daripada kumpulan anda dipaparkan di sini.",
+	"inbox.empty.title": "Tiada yang baharu",
+	"inbox.group.earlier": "Lebih awal",
+	"inbox.group.today": "Hari ini",
+	"inbox.group.week": "Minggu ini",
+	"inbox.item.announcement": "Pengumuman: {title}",
+	"inbox.item.challengeHalfway": "{group}: \"{challenge}\" sudah separuh jalan",
+	"inbox.item.challengeLastDay": "{group}: hari terakhir \"{challenge}\"",
+	"inbox.item.challengeStart": "{group}: \"{challenge}\" bermula hari ini",
+	"inbox.item.cheer": "{name} memberi anda semangat",
+	"inbox.item.correctionAccepted": "Pembetulan anda untuk {word} telah diterima",
+	"inbox.item.deckComment": "{count, plural, other {# komen pada \"{deck}\", terkini daripada {name}}}",
+	"inbox.item.deckReply": "{name} membalas komen anda pada \"{deck}\"",
+	"inbox.item.friendRequest": "{name} mahu berkawan",
+	"inbox.item.journalComment": "{count, plural, other {# komen baharu pada entri jurnal anda yang dikongsi (terkini daripada {name})}}",
+	"inbox.item.journalCorrection": "{count, plural, other {{name} mencadangkan # pembetulan pada entri jurnal anda}}",
+	"inbox.item.studyTogether": "{name} mengajak belajar bersama",
+	"inbox.item.upvote": "{count, plural, other {# orang memberi undi naik kepada mnemonik anda untuk {word}}}",
+	"inbox.markAll": "Tandakan semua sebagai dibaca",
+	"inbox.settings": "Pilih perkara yang dimaklumkan kepada anda",
+	"inbox.unread": "Belum dibaca"
+}

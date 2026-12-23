@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 265)
+## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 266)
 
 - **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
   rule's `from`, `to` and stem `notSuffix` entries are read as conjoining jamo, each candidate is composed back into
@@ -30,6 +30,13 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   these ways (no Korean dictionary has shipped yet).
 - **`cards/typed-answers.json`**: Korean cases (conjoining jamo are the syllable, spaces are not judged, a
   romanization is never an answer). The journal's and the AI's script check takes Hanja in Korean text as Korean.
+
+## Malay interface and explanation language (contract 265)
+
+- **`journal/entries.json`**: `explanationLanguages` gains `ms` (Malay, #210), so the journal's AI can explain in
+  Malay; `interfaceLanguages` gains `ms`, the new interface catalogue (`i18n/README.md`: the supported list is now
+  `["en", "de", "es", "hr", "ja", "ms", "zh-Hans"]`). A browser asking for `ms-MY` gets Malay; Indonesian (`id`) still
+  gets English.
 
 ## Exam packs (contract 264)
 

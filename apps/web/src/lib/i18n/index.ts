@@ -24,7 +24,7 @@ type Catalogue = Readonly<Record<string, string>>;
 /**
  * The catalogues, one lazily loaded chunk per language (#477, #592): `messages/<lang>/index.ts` merges that language's
  * key-area files. In a build each also says how many English keys it lacks (`missing`, scripts/catalogue.mjs): English
- * is loaded for a language only when it lacks some, as the per-key fallback; a German, Spanish, Croatian, Japanese or Chinese first load does not
+ * is loaded for a language only when it lacks some, as the per-key fallback; a German, Spanish, Croatian, Japanese, Malay or Chinese first load does not
  * download it otherwise.
  */
 const loaders = import.meta.glob<{ default: Catalogue; missing?: number }>('./messages/*/index.ts');

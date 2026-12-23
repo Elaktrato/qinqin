@@ -330,6 +330,7 @@
 	"settings.audio.natural.unavailableNow": "지금은 자연스러운 음성을 쓸 수 없어서, 다시 쓸 수 있을 때까지 기기 음성으로 읽어요.",
 	"settings.audio.title": "오디오",
 	"settings.audio.voiceBrazilianOnly": "이 기기에 유럽 포르투갈어 음성이 없어서 브라질 포르투갈어 음성을 사용해요.",
+	"settings.audio.voiceLatinAmericanOnly": "이 기기에는 스페인 스페인어 음성이 없어서 중남미 스페인어 음성을 사용해요.",
 	"settings.audio.voiceMissing": "이 휴대폰에 설치된 {language} 음성이 없어서 기기 음성이 재생되지 않아요. Android의 텍스트 음성 변환 설정에서 음성 팩을 설치하세요(사용 중인 엔진 → 음성 데이터 설치).",
 	"settings.audio.voiceSettings": "음성 설정 열기",
 	"settings.conjugation.intro": "‘연습’의 활용 연습 문제에서 학습 중인 동사와 형용사에 대해 묻는 형태예요. 켠 형태는 단어별로 각자의 일정에 따라 연습해요.",

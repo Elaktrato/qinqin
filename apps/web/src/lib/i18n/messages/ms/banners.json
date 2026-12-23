@@ -1,0 +1,17 @@
+{
+	"banners.appUpdate.allow": "Benarkan",
+	"banners.appUpdate.allowNeeded": "Android memerlukan kebenaran anda supaya qinqin boleh memasang kemas kini.",
+	"banners.appUpdate.confirm": "Android meminta anda mengesahkan kemas kini.",
+	"banners.appUpdate.downloading": "Memuat turun… {percent} %",
+	"banners.appUpdate.heading": "Versi {version} sudah sedia",
+	"banners.appUpdate.later": "Kemudian",
+	"banners.appUpdate.page": "Halaman keluaran",
+	"banners.appUpdate.update": "Kemas kini",
+	"banners.dismiss": "Ketepikan",
+	"banners.email.add": "Tambah",
+	"banners.email.heading": "Tambah alamat e-mel",
+	"banners.next": "Seterusnya",
+	"banners.nudge.study": "Belajar sekarang",
+	"banners.place": "{n} daripada {total}",
+	"banners.update.heading": "Versi baharu"
+}
