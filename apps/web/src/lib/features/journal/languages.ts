@@ -19,6 +19,7 @@ export const EXPLANATION_LANGUAGES: { code: string; readonly label: string }[] =
 	'es',
 	'hr',
 	'it',
+	'ms',
 	'pt',
 	'nl',
 	'ru',

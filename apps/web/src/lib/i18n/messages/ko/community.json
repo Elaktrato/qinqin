@@ -1,0 +1,9 @@
+{
+	"community.lately": "최근 소식",
+	"community.shared.anonymous": "익명",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "덱",
+	"community.shared.mnemonics": "내 단어의 암기법",
+	"community.shared.noDecks": "이 언어로 공유된 덱이 아직 없어요.",
+	"community.shared.words": "{count, plural, other {단어 #개}}"
+}

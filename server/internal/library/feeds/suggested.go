@@ -15,7 +15,7 @@ const (
 )
 
 // suggestedLanguages are the study languages a suggested feed may be in: the ones whose reader reads words.
-var suggestedLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true}
+var suggestedLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "ms": true}
 
 // SuggestedFeed is one feed the reader suggests.
 type SuggestedFeed struct {

@@ -21,9 +21,9 @@ import (
 )
 
 type buildConfig struct {
-	extract, freq, wordnet, wordnetEn, answered, tokens string
-	version, out                                        string
-	gapLimit                                            int
+	extract, freq, wordnet, wordnetEn, answered, tokens, senseFirst string
+	version, out                                                    string
+	gapLimit                                                        int
 }
 
 // dictLine is one line of a dictionary.json (format json).
@@ -94,8 +94,15 @@ func build(c buildConfig, out io.Writer) error {
 	rep.line("- extract: %d lines (%d unreadable), %d Malay entries, %d words; %d Jawi spellings and %d names, letters and symbols left out",
 		lx.st.lines, lx.st.bad, lx.st.entries, len(lx.order), lx.st.jawi, lx.st.skipped)
 
-	lines := dictionary(lx)
-	rep.line("- %s: %d lines", idDictionary, len(lines))
+	first, err := readSenseFirst(c.senseFirst)
+	if err != nil {
+		return err
+	}
+	lines, unmatched := dictionary(lx, first)
+	rep.line("- %s: %d lines; %d of %d sense-first lines applied", idDictionary, len(lines), len(first)-len(unmatched), len(first))
+	if len(unmatched) > 0 {
+		rep.line("- sense-first lines that match no meaning (the extract changed: review them): %s", strings.Join(unmatched, ", "))
+	}
 	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		return err
@@ -245,13 +252,16 @@ func rank(s sense) int {
 }
 
 // dictionary makes enwiktionary-ms-en's lines: per word in extract order,
-// one line per meaning, at most maxSenses.
-func dictionary(lx *lexicon) []dictLine {
+// one line per meaning, at most maxSenses, the meaning sense-first names
+// first. It also returns the words of first whose meaning it did not find.
+func dictionary(lx *lexicon, first senseFirst) ([]dictLine, []string) {
 	var out []dictLine
+	applied := map[string]bool{}
 	for _, k := range lx.order {
 		w := lx.words[k]
 		ss := slices.Clone(w.senses)
 		slices.SortStableFunc(ss, func(a, b sense) int { return rank(a) - rank(b) })
+		applied[k] = first.apply(k, ss)
 		var rs []dictReading
 		if w.ipa != "" {
 			rs = []dictReading{{Type: "ipa", Value: w.ipa}}
@@ -274,7 +284,14 @@ func dictionary(lx *lexicon) []dictLine {
 			out = append(out, dictLine{Written: k, Key: k, Kind: "word", POS: []string{s.pos}, Readings: rs, Glosses: []string{g}})
 		}
 	}
-	return out
+	var unmatched []string
+	for k := range first {
+		if !applied[k] {
+			unmatched = append(unmatched, k)
+		}
+	}
+	slices.Sort(unmatched)
+	return out, unmatched
 }
 
 // validForm reports whether s may stand in forms.tsv as a form or a lemma:

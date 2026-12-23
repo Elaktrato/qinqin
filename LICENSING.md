@@ -165,7 +165,8 @@ CC BY-SA, which asks for share-alike). They are listed, with links and pinned ve
 and an `ATTRIBUTION.md` in `plugins/data/<pack>/`.
 
 CC BY-SA 3.0 and 4.0 are both accepted for bundled data (owner, 2026-12-20); a 3.0 source needs no separate
-decision. A pack keeps its source's version and says which in `LICENSE`, `ATTRIBUTION.md` and its manifest notice.
+decision. CC BY-SA 2.0 KR is accepted for the Korean packs built from the Basic Korean Dictionary (owner, 2026-12-22;
+"Korean data" below). A pack keeps its source's version and says which in `LICENSE`, `ATTRIBUTION.md` and its manifest notice.
 
 The large packs built from upstream data (CC-CEDICT, Unihan, JMdict and its German and Spanish adaptations,
 KANJIDIC2, HanDeDict, the Jiten frequency list, the Tatoeba and OpenJLPT sentences, OpenJLPT's short meanings, the
@@ -332,6 +333,31 @@ from Tatoeba's files of the day, only when Tatoeba's downloads page, read then, 
 owner, Tatoeba id and licence (`credits.tsv`), the CC BY 2.0 FR URI and the CC0 1.0 legal code in `LICENSE`, and the
 filing under words credited to `pt-forms` (CC BY-SA 4.0). A variety filter keeps European and neutral Portuguese only;
 it chooses sentences and never edits them.
+
+### Korean data (planned, #209): CC BY-SA 2.0 KR, accepted; CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
+
+Nothing Korean is bundled yet; the packs are planned in `docs/superpowers/plans/2026-12-22-korean-plan.md` and
+recorded, with every source, in `docs/sources.md`, "Korean". **CC BY-SA 2.0 KR is accepted** for the packs built from
+the Basic Korean Dictionary (krdict) of the National Institute of Korean Language (owner, 2026-12-22, plan answer Q1): the
+same share-alike, attribution-only family as the 3.0 and 4.0 licences accepted above. Section 4(b) of 2.0 KR allows
+adaptations under the same licence or another jurisdiction's BY-SA 2.0; whether that reaches 4.0 is not clear from its
+wording, so those packs stay **under CC BY-SA 2.0 KR itself**, ship its legal code as `LICENSE`, and are kept apart from
+CC BY-SA 4.0 packs (one source per pack). krdict's audio, pictures and video are not open and never ship. Licences as
+read on 2026-12-22, to be read again at every pin:
+
+| Packs | Licence | From |
+|---|---|---|
+| `ko-words`, `krdict-en`, `krdict-es`, `ko-levels` | CC BY-SA 2.0 KR | the Basic Korean Dictionary (한국어기초사전, NIKL), its text since 2019-03-11 |
+| `ko-de-ai` | CC BY-SA 2.0 KR | German meanings an AI model writes for qinqin from krdict's text, so under its licence |
+| `ko-words-wiktionary`, `enwiktionary-ko-en` | CC BY-SA 4.0 | English Wiktionary, via kaikki.org |
+| `ko-frequency` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018) |
+| `ko-hanja` | Unicode License v3 | Unihan (the pinned `unihan` pack) |
+| `ko-sentences-tatoeba-en`, `ko-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+| `ko-lemma`, `ko-grammar`, `ko-grammar-de`, `ko-course`, `ko-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers) |
+| `commons-audio-ko` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |
+
+Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
+APK.
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 

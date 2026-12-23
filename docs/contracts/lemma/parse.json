@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "lemma/parse",
- "_doc": "Whole-table decoding (README.md, Table format): text is the exact file content. A table must be exactly one JSON object (whitespace around it allowed), with no key twice in any object, and no unknown key. invalid cases are refused whole; reason names the rule.",
+ "_doc": "Whole-table decoding (README.md, Table format): text is the exact file content. A table must be exactly one JSON object (whitespace around it allowed), with no key twice in any object, and no unknown key. invalid cases are refused whole; reason names the rule. Format 3 (Korean, #209) adds the table flag jamo, the predicate lastIn and the scripts jamo-vowel and jamo-final; a format-2 table naming any of them is refused.",
  "cases": [
   {
    "name": "a valid table",
@@ -48,6 +48,29 @@
    "text": "{\"format\": 2, \"language\": \"xb\", \"version\": \"t\", \"maxDepth\": 1, \"classes\": {\"w\": {\"any\": true}}, \"hints\": {}, \"extra\": 1, \"rules\": [{\"from\": \"a\", \"to\": \"b\", \"reason\": \"r\", \"out\": \"w\"}]}",
    "valid": false,
    "reason": "unknown field"
+  },
+  {
+   "name": "a jamo table with a lastIn predicate (format 3)",
+   "text": "{\"format\": 3, \"language\": \"xk\", \"version\": \"t\", \"maxDepth\": 1, \"jamo\": true, \"classes\": {\"w\": {\"any\": true}}, \"hints\": {}, \"rules\": [{\"from\": \"\\u1161\", \"to\": \"\\u1161\\ub2e4\", \"reason\": \"r\", \"out\": \"w\", \"stem\": {\"lastIn\": \"jamo-vowel\"}}]}",
+   "valid": true
+  },
+  {
+   "name": "jamo in a format-2 table",
+   "text": "{\"format\": 2, \"language\": \"xk\", \"version\": \"t\", \"maxDepth\": 1, \"jamo\": true, \"classes\": {\"w\": {\"any\": true}}, \"hints\": {}, \"rules\": [{\"from\": \"\\u1161\", \"to\": \"\\u1161\\ub2e4\", \"reason\": \"r\", \"out\": \"w\"}]}",
+   "valid": false,
+   "reason": "need format 3"
+  },
+  {
+   "name": "lastIn in a format-2 table",
+   "text": "{\"format\": 2, \"language\": \"xk\", \"version\": \"t\", \"maxDepth\": 1, \"classes\": {\"w\": {\"any\": true}}, \"hints\": {}, \"rules\": [{\"from\": \"\\u1161\", \"to\": \"\\u1161\\ub2e4\", \"reason\": \"r\", \"out\": \"w\", \"stem\": {\"lastIn\": \"jamo-final\"}}]}",
+   "valid": false,
+   "reason": "need format 3"
+  },
+  {
+   "name": "lastIn with an unknown script",
+   "text": "{\"format\": 3, \"language\": \"xk\", \"version\": \"t\", \"maxDepth\": 1, \"classes\": {\"w\": {\"any\": true}}, \"hints\": {}, \"rules\": [{\"from\": \"\\u1161\", \"to\": \"\\u1161\\ub2e4\", \"reason\": \"r\", \"out\": \"w\", \"stem\": {\"lastIn\": \"hangul\"}}]}",
+   "valid": false,
+   "reason": "unknown script"
   }
  ]
 }

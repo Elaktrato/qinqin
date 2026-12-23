@@ -5,6 +5,7 @@
 // keep the marks that tell two words apart (avô/avó). The Go side is server/internal/lang/diacritics.go; both read the
 // fixture.
 
+import { hangulQueryKey, hangulSearchKey } from './hangul';
 import { folds } from './profiles';
 
 /** The current spellings of one query at most (the Go side's maxCurrentSpellings). */
@@ -49,6 +50,26 @@ export function stripDiacritics(s: string): string {
 export function formFold(language: string | null | undefined, text: string): string {
 	if (!folds(language, 'diacritics')) return '';
 	return stripDiacritics(goLower(text));
+}
+
+/**
+ * formKey: the search key a written form is stored with (the device's form index, the server's forms.fold): formFold,
+ * and in Korean (`hangul`, #209) the form's Revised Romanization (hangulSearchKey: 사람 is saram), which only search
+ * reads. The other readers of formFold (typed-answer partners) mean the folding of marks, which Korean has none of.
+ */
+export function formKey(language: string | null | undefined, text: string): string {
+	if (folds(language, 'hangul')) return hangulSearchKey(text);
+	return formFold(language, text);
+}
+
+/**
+ * queryFold: the key search looks a query up by among the forms' keys (formKey): the query's formFold, except in
+ * Korean, where only a query typed in Latin letters is looked up by its romanization (hangulQueryKey: saram finds 사람);
+ * a Hangul query is matched as written.
+ */
+export function queryFold(language: string | null | undefined, query: string): string {
+	if (folds(language, 'hangul')) return hangulQueryKey(query);
+	return formFold(language, query);
 }
 
 /** silentConsonant: cur, between prev and next, is a c or p the 1990 agreement no longer writes. */

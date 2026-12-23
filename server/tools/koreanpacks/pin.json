@@ -1,0 +1,21 @@
+{
+  "note": "The krdict (한국어기초사전) full XML export the Korean packs are built from (#209). Clone the mirror at this commit and pass its krdict/ folder to go run ./tools/koreanpacks build --krdict; build checks every file against these hashes. Licence read on 2026-12-22 from the mirror's README (NIKL distributes krdict, stdict and opendict under CC BY-SA 2.0 KR since 2019-03-11; media files are not open) and NIKL's copyright policy page https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo (to be re-read at pin time from a host that reaches it).",
+  "repository": "https://github.com/spellcheck-ko/korean-dict-nikl",
+  "commit": "42c0d01889f34536e9cf94fe57f62bd2055b1bde",
+  "exportDate": "2026-06-19",
+  "licence": "CC BY-SA 2.0 KR",
+  "licenceRead": "2026-12-22",
+  "files": {
+    "001.xml": "6afb7140dba366f26cd0ea9939e988b9cd7e92ad791cdf48882d9a970461542b",
+    "002.xml": "767c025e635ff564f069f9883a9c7f90f11a90027539dc3f91ef86145d9d6a59",
+    "003.xml": "4f4e9cc63335552f0328823ea5ce71ded3235638036bfa9ba55f8f55c092bba8",
+    "004.xml": "8f81f9746d1f36002a3b70f2b709e3fa4d0aab97f2d8a2e0f6db4e75fe1c4970",
+    "005.xml": "d4335b24fb3cc6de4b738dd1ebd91b866f201b0949ebb76ee3eb78022e988dbb",
+    "006.xml": "91f6624556499121907c7aba5e04542b2b4493e95a11ebc46a80ffe8f53d55fa",
+    "007.xml": "eb13f91d3560d2a5542eeb67e99d2382df18b4e4811c460d97e816b54ca41254",
+    "008.xml": "e2ecaa74595a74b4bea7b8e1f84a61c095772a6f7153290c7af9c9f633ed69e3",
+    "009.xml": "66508a3725cbd572777bfc9130304f90e2cadd6d2372a8cbdd2e73572160b23b",
+    "010.xml": "c79c3835fc50f16fbec8a465631d16d382823789edc7b0f0ba287424d9d1f36b",
+    "011.xml": "5129db19f52b58970a8eea7614824ef7a1fe1ab0edced7aa8f72f2c7912aa7d6"
+  }
+}

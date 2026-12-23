@@ -1,0 +1,3269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE LexicalResource SYSTEM "https://krdict.korean.go.kr/dtd/DTD_LMF_REV_16.dtd">
+<LexicalResource dtdVersion="16">
+	<GlobalInformation>
+		<feat att="label" val="한국어기초사전 - 국립국어원 제공" />
+	</GlobalInformation>
+	<Lexicon>
+		<feat att="language" val="kor" />
+		<LexicalEntry att="id" val="66341">
+			<feat att="homonym_number" val="3" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="조사" />
+			<Lemma>
+				<feat att="writtenForm" val="가" />
+			</Lemma>
+			<feat att="vocabularyLevel" val="없음" />
+			<feat att="annotation" val="받침 없는 말 뒤에 붙여 쓴다." />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="높임말" />
+					<feat att="id" val="73012" />
+					<feat att="lemma" val="께서" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="86289" />
+					<feat att="lemma" val="이" />
+					<feat att="homonymNumber" val="7" />
+				</SenseRelation>
+				<feat att="annotation" val="받침 없는 명사 뒤에 붙여 쓴다. " />
+				<feat att="definition" val="어떤 상태나 상황에 놓인 대상이나 동작의 주체를 나타내는 조사." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="คำชี้ประธาน" />
+					<feat att="definition" val="คำชี้ที่ใช้แสดงสิ่งที่อยู่ในสถานการณ์หรือสภาพใด ๆ หรือผู้ที่เป็นประธานของอากัปกริยา" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="ga" />
+					<feat att="definition" val="A postpositional particle referring to a subject under a certain state or situation, or the subject of an act." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Posposición que  se usa para indicar el objeto de cierto estado o situación o el agente de un movimiento." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="86289" />
+					<feat att="lemma" val="이" />
+					<feat att="homonymNumber" val="7" />
+				</SenseRelation>
+				<feat att="annotation" val="받침 없는 명사 뒤에 붙여 쓴다. 주로 '되다', '아니다'와 함께 쓴다." />
+				<feat att="definition" val="바뀌게 되는 대상이나 부정하는 대상임을 나타내는 조사." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="คำชี้ประธาน" />
+					<feat att="definition" val="คำชี้ที่แสดงสิ่งที่เปลี่ยนไปหรือสิ่งที่เป็นปฏิเสธ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="ga" />
+					<feat att="definition" val="A postpositional particle referring to the subject that is to be changed, or the subject that one denies." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Posposición que  se usa para indicar el objeto de cierto estado o situación o el agente de un movimiento." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="86289" />
+					<feat att="lemma" val="이" />
+					<feat att="homonymNumber" val="7" />
+				</SenseRelation>
+				<feat att="annotation" val="받침 없는 명사나 부사어 뒤에 붙여 쓴다." />
+				<feat att="definition" val="앞말을 강조하는 뜻을 나타내는 조사." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="คำเน้นย้ำคำในประโยค" />
+					<feat att="definition" val="คำชี้ที่ใช้แสดงความหมายที่เน้นย้ำคำข้างหน้า" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="ga" />
+					<feat att="definition" val="A postpositional particle used to emphasize the preceding statement." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Posposición que pone énfasis en la palabra antecedente." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="14956">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="동사" />
+			<Lemma>
+				<feat att="writtenForm" val="가감하다" />
+			</Lemma>
+			<feat att="origin" val="加減하다" />
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="가감하다" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/giyeok_2006/gagamhada.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="가감한" />
+				<feat att="pronunciation" val="가감한" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="가감하여" />
+				<feat att="pronunciation" val="가감하여" />
+				<FormRepresentation>
+					<feat att="type" val="준말" />
+					<feat att="writtenForm" val="가감해" />
+					<feat att="pronunciation" val="가감해" />
+				</FormRepresentation>
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="가감하니" />
+				<feat att="pronunciation" val="가감하니" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="가감합니다" />
+				<feat att="pronunciation" val="가감함니다" />
+			</WordForm>
+			<RelatedForm>
+				<feat att="type" val="☞(가 보라)" />
+				<feat att="id" val="14890" />
+				<feat att="writtenForm" val="가감" />
+			</RelatedForm>
+			<feat att="vocabularyLevel" val="고급" />
+			<feat att="semanticCategory" val="경제 생활 > 경제 행위" />
+			<Sense att="id" val="1">
+				<feat att="syntacticPattern" val="1이 2를 가감하다" />
+				<feat att="definition" val="더하거나 빼다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เพิ่มหรือลด, บวกหรือลบ" />
+					<feat att="definition" val="เพิ่มขึ้นหรือลดลง " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="add and subtract; adjust" />
+					<feat att="definition" val="To add or subtract." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="adicionar o reducir " />
+					<feat att="definition" val="Agregar o disminuir. " />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="27500">
+			<feat att="homonym_number" val="1" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="동사" />
+			<Lemma>
+				<feat att="writtenForm" val="가다" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="가다" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/21000/28764_gada.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="가는" />
+				<feat att="pronunciation" val="가는" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="가" />
+				<feat att="pronunciation" val="가" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/20000/18000/28764_ga.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="가니" />
+				<feat att="pronunciation" val="가니" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/20000/18000/28764_gani.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="갑니다" />
+				<feat att="pronunciation" val="감니다" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/20000/18000/62334_gamnida.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="인간 > 신체 행위" />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="반대말" />
+					<feat att="id" val="69514" />
+					<feat att="lemma" val="오다" />
+					<feat att="homonymNumber" val="1" />
+				</SenseRelation>
+				<feat att="syntacticPattern" val="1이 2에/에게/로/를 가다" />
+				<feat att="definition" val="한 곳에서 다른 곳으로 장소를 이동하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไป" />
+					<feat att="definition" val="เคลื่อนออกจากสถานที่แห่งใดแห่งหนึ่งไปยังสถานที่อื่น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go; travel" />
+					<feat att="definition" val="To move from one place to another place." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Ir" />
+					<feat att="definition" val="Trasladarse de un lugar a otro." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<SenseRelation>
+					<feat att="type" val="반대말" />
+					<feat att="id" val="69514" />
+					<feat att="lemma" val="오다" />
+					<feat att="homonymNumber" val="1" />
+				</SenseRelation>
+				<feat att="syntacticPattern" val="1이 2에/에게/로/를 가다" />
+				<feat att="definition" val="배, 비행기, 자동차 등이 일정한 곳을 다니다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไป" />
+					<feat att="definition" val="เรือ เครื่องบิน รถยนต์ เป็นต้น เคลื่อนออกไปยังสถานที่ที่กำหนด" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go; head for; be bound for" />
+					<feat att="definition" val="For ships, planes, cars, etc., to travel to or from a specific place." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Ir" />
+					<feat att="definition" val="Trayecto regular de barcos, aviones o coches." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<feat att="syntacticPattern" val="1이 2에/를 가다" />
+				<feat att="definition" val="어떤 목적을 가진 모임에 참석하기 위해 이동하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไปร่วม" />
+					<feat att="definition" val="เคลื่อนที่ไปเพื่อเข้าร่วมกิจกรรมตามวัตถุประสงค์ใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go" />
+					<feat att="definition" val="To move to attend a certain meeting that has a specific purpose." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Ir" />
+					<feat att="definition" val="Trasladarse para participar en una reunión que se celebra con objetivo determinado." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="6">
+				<feat att="syntacticPattern" val="1이 2에/에게/로/를 가다" />
+				<feat att="definition" val="어떤 목적을 가지고 일정한 곳으로 움직이다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไป" />
+					<feat att="definition" val="มีวัตถุประสงค์ใด ๆ และเคลื่อนที่ไปตามสถานที่ที่กำหนด" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go" />
+					<feat att="definition" val="To move to a certain place with a specific purpose." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Ir" />
+					<feat att="definition" val="Trasladarse a cierto lugar  con  objetivo determinado." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="8">
+				<feat att="syntacticPattern" val="1이 2에/를 가다" />
+				<feat att="definition" val="어떤 단체나 기관에 소속되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไป, เข้า" />
+					<feat att="definition" val="อยู่ในสังกัดของหน่วยงานหรือกลุ่มใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go; enter; join" />
+					<feat att="definition" val="To become a member of a certain group or organization." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Asociarse" />
+					<feat att="definition" val="Adherirse a un órgano o institución." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="7">
+				<feat att="syntacticPattern" val="1이 2에/로 가다" />
+				<feat att="definition" val="특정한 일을 맡아서 하기 위해 다른 곳으로 옮기다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไป" />
+					<feat att="definition" val="เคลื่อนที่ไปยังสถานที่อื่นเพราะได้รับมอบหมายให้ทำงานที่กำหนดพิเศษ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go; transfer" />
+					<feat att="definition" val="To transfer to another place to undertake a specific work." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Transmitirse" />
+					<feat att="definition" val="Trasladarse a otra posición para asumir un trabajo especial." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="5">
+				<SenseRelation>
+					<feat att="type" val="반대말" />
+					<feat att="id" val="69514" />
+					<feat att="lemma" val="오다" />
+					<feat att="homonymNumber" val="1" />
+				</SenseRelation>
+				<feat att="syntacticPattern" val="1이 2에/에게/로 가다" />
+				<feat att="definition" val="물건이나 권리 등이 누구의 소유가 되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ได้" />
+					<feat att="definition" val="สิ่งของหรืออำนาจ เป็นต้น ตกเป็นของคนใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go" />
+					<feat att="definition" val="For objects, rights, etc., to belong to someone." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Apoderarse" />
+					<feat att="definition" val="Ser la propiedad de alguien los objetos o derechos." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="4">
+				<SenseRelation>
+					<feat att="type" val="반대말" />
+					<feat att="id" val="69514" />
+					<feat att="lemma" val="오다" />
+					<feat att="homonymNumber" val="1" />
+				</SenseRelation>
+				<feat att="syntacticPattern" val="1이 2에/에게/로 가다" />
+				<feat att="definition" val="관심이나 눈길이 어떤 대상에 끌리다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เกิดความ..., มีความ..., ...ไปหา" />
+					<feat att="definition" val="ความสนใจหรือสายตาถูกดึงดูดไปยังสิ่งใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="be drawn to; be attracted" />
+					<feat att="definition" val="For one's attention or gaze to be drawn to a certain object." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Tener el interés" />
+					<feat att="definition" val="Atraer un objeto los intereses o las miradas de alguien." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="19">
+				<SenseRelation>
+					<feat att="type" val="반대말" />
+					<feat att="id" val="69514" />
+					<feat att="lemma" val="오다" />
+					<feat att="homonymNumber" val="1" />
+				</SenseRelation>
+				<feat att="syntacticPattern" val="1이 2에/에게 가다" />
+				<feat att="definition" val="말이나 소식 등이 알려지거나 전해지다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="แพร่ออกไป, ส่งออกไป, กระจายออกไป" />
+					<feat att="definition" val="คำพูดหรือข่าว เป็นต้น ถูกประกาศหรือเผยแพร่ออกไป" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="be sent; be delivered" />
+					<feat att="definition" val="For words, news, etc., to be known or delivered." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Darse el aviso" />
+					<feat att="definition" val="Conocerse o transmitirse las palabras o noticias." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="9">
+				<feat att="syntacticPattern" val="1이 2에/로 가다" />
+				<feat att="definition" val="어떤 상태나 상황을 향해 나아가다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไปสู่" />
+					<feat att="definition" val="ไปตามสภาพหรือสถานการณ์ใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="move toward; go toward" />
+					<feat att="definition" val="To move toward a certain state or situation." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Avanzar" />
+					<feat att="definition" val="Avanzar hacia un estado o situación." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="11">
+				<feat att="syntacticPattern" val="1이 2에/가 가다" />
+				<feat att="syntacticAnnotation" val="'2에/가' 대신에 '중간 정도', '최고' 등도 쓴다." />
+				<feat att="definition" val="어떤 수준이나 정도에 이르다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ถึง" />
+					<feat att="definition" val="ไปได้ถึงระดับหรือมาตรฐานใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="reach; rank" />
+					<feat att="definition" val="To reach a certain level or degree." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Alcanzar" />
+					<feat att="definition" val="Llegar a un nivel o grado." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="10">
+				<feat att="syntacticPattern" val="1이 2에 가다" />
+				<feat att="definition" val="어느 때가 되거나 어느 곳에 이르다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ถึง" />
+					<feat att="definition" val="ถึงช่วงใด ๆ หรือถึงที่ใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="reach; come" />
+					<feat att="definition" val="To reach a certain point of time or a place." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Llegar" />
+					<feat att="definition" val="Venirse un tiempo determinado o llegarse a un lugar alguno." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="12">
+				<feat att="syntacticPattern" val="1이 2를 가다" />
+				<feat att="definition" val="어떤 현상이나 상태가 유지되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="อยู่ได้..." />
+					<feat att="definition" val="ปรากฏการณ์หรือสภาพใด ๆ ยังคงอยู่" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="last; hold" />
+					<feat att="definition" val="For a certain phenomenon or state to be maintained." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Mantenerse" />
+					<feat att="definition" val="Mantenerse un fenómeno o estado." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="13">
+				<feat att="syntacticPattern" val="1이 2를 가다" />
+				<feat att="definition" val="어떤 경로를 통해 움직이다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เดินไปตาม, เดินอยู่ใน" />
+					<feat att="definition" val="เคลื่อนไหวโดยผ่านเส้นทางใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go; walk; travel" />
+					<feat att="definition" val="To travel through a certain route." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Moverse" />
+					<feat att="definition" val="Trasladarse por los caminos determinados." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="14">
+				<feat att="syntacticPattern" val="1이 2에/로 3을 가다" />
+				<feat att="definition" val="어떤 일을 하기 위해서 다른 곳으로 이동하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไป" />
+					<feat att="definition" val="เคลื่อนย้ายไปยังสถานที่อื่นเพื่อทำสิ่งใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go; move" />
+					<feat att="definition" val="To move to another place to do a certain task." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Transmitirse" />
+					<feat att="definition" val="Trasladarse a otro lugar para realizar un trabajo." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="16">
+				<feat att="syntacticPattern" val="1이 2에/로 가다" />
+				<feat att="definition" val="어떤 곳으로 향하거나 이어지다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไป..." />
+					<feat att="definition" val="ต่อเนื่องหรือมุ่งไปยังที่ใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="lead to" />
+					<feat att="definition" val="To head for or lead to a certain place." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Dirigirse" />
+					<feat att="definition" val="Dirigirse o continuarse hacia un lugar." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="17">
+				<feat att="syntacticPattern" val="1이 2에/로 가다" />
+				<feat att="definition" val="없어져 보이지 않게 되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="หายไป" />
+					<feat att="definition" val="หายไปทำให้มองไม่เห็น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="be gone; vanish" />
+					<feat att="definition" val="To disappear and become invisible." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Irse" />
+					<feat att="definition" val="Desaparecer o no verse." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="18">
+				<feat att="syntacticPattern" val="1이 2로/에 가다" />
+				<feat att="definition" val="일이 진행되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ดำเนิน" />
+					<feat att="definition" val="เรื่องใด ๆ ดำเนินไป" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="proceed" />
+					<feat att="definition" val="For a certain task or job to move forward." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Irse" />
+					<feat att="definition" val="Avanzarse un trabajo." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="20">
+				<feat att="syntacticPattern" val="1에/에게 2가 가다" />
+				<feat att="definition" val="어떤 대상에게 이익이나 손해 등이 생기다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เกิด.." />
+					<feat att="definition" val="ผลประโยชน์หรือความเสียหาย เป็นต้น เกิดขึ้นกับสิ่งใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="be done; be inflicted; occur" />
+					<feat att="definition" val="For good or harm to be done to someone or something." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Producirse" />
+					<feat att="definition" val="Producirse a alguien un beneficio o daño." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="21">
+				<feat att="syntacticPattern" val="1에 2가 가다" />
+				<feat att="definition" val="건강에 해가 되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เสีย, แย่" />
+					<feat att="definition" val="เป็นผลเสียต่อสุขภาพ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="be done; be inflicted; occur" />
+					<feat att="definition" val="For harm to be done to someone's health." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Dañarse" />
+					<feat att="definition" val="Ser perjudicial para la salud." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="22">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="어떤 일을 할 때 수고가 많이 들다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ใช้...มาก, ล้า...มาก" />
+					<feat att="definition" val="มีความเหน็ดเหนื่อยเป็นอย่างมากเมื่อทำสิ่งใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="require; necessitate" />
+					<feat att="definition" val="For certain work to require a lot of effort" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Gastarse" />
+					<feat att="definition" val="Gastarse mucho la fuerza para hacer un trabajo." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="23">
+				<feat att="syntacticPattern" val="1에 2가 가다" />
+				<feat att="definition" val="줄, 주름, 흠집 등이 생기다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เป็นรอย, ร้าว, ย่น" />
+					<feat att="definition" val="ริ้วรอย รอยเหี่ยวย่นหรือรอยแผล เป็นต้น เกิดขึ้น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="come into being" />
+					<feat att="definition" val="For lines, wrinkles, scratches, etc., to be formed." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Producirse" />
+					<feat att="definition" val="Producirse línea, arruga o defecto, etc." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="24">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="어떤 것에 대해 생각이나 이해가 되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="...ออก" />
+					<feat att="definition" val="นึกออกหรือเข้าใจเกี่ยวกับสิ่งใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="occur; inspire; become possible" />
+					<feat att="definition" val="To come to think of or understand a certain thing." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Entenderse" />
+					<feat att="definition" val="Pensarse o comprenderse algo." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="25">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="어떤 대상에 작용하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ใช้" />
+					<feat att="definition" val="กระทำต่อสิ่งใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go; be drawn to" />
+					<feat att="definition" val="To be applied to a certain object." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Aplicarse" />
+					<feat att="definition" val="Aplicarse a un objeto." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="26">
+				<feat att="syntacticPattern" val="1에 2가 가다" />
+				<feat att="definition" val="어떤 대상에 노력이나 힘이 미치다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ได้รับ..." />
+					<feat att="definition" val="ความพยายามและกำลังส่งผลต่อสิ่งใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go; be drawn to" />
+					<feat att="definition" val="For efforts or force to reach a certain object." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Influir" />
+					<feat att="definition" val="Aplicarse a un objeto." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="27">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="시간이 지나거나 흐르다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ผ่านไป" />
+					<feat att="definition" val="เวลาผ่านไปหรือเลยไป" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="pass; flow" />
+					<feat att="definition" val="For time to pass or flow." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Pasar" />
+					<feat att="definition" val="Pasar o correr el tiempo." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="28">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="기계 등이 움직이거나 작동하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ติดเครื่อง, เดินเครื่อง, ทำงาน" />
+					<feat att="definition" val="เครื่องจักร เป็นต้น ทำงานหรือเดินเครื่อง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="work; operate; move" />
+					<feat att="definition" val="For machines, etc., to work or operate." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Operarse" />
+					<feat att="definition" val="Moverse o funcionar una máquina, etc." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="29">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="상하거나 변질되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เปลี่ยน, เสีย" />
+					<feat att="definition" val="อาหารเสียหรือรสชาติเปลี่ยน" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go bad; go sour" />
+					<feat att="definition" val="To go bad or spoil." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Cambiarse" />
+					<feat att="definition" val="Pudrirse o cambiarse una cosa." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="30">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="때나 얼룩이 잘 지워지다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="หายไป, หมดไป" />
+					<feat att="definition" val="คราบไคลหรือรอยเปื้อนถูกขจัดไปอย่างง่ายดาย" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="come off" />
+					<feat att="definition" val="For stains or spots to be easily removed." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Borrarse" />
+					<feat att="definition" val="Borrarse bien la suciedad o mancha." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="31">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="충격이나 다른 것으로부터의 영향으로 정신을 제대로 못 차리게 되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="กระเจิง" />
+					<feat att="definition" val="ไม่สามารถตั้งสติได้เพราะเป็นผลมาจากความกระทบกระเทือนหรือสิ่งอื่น ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="be affected" />
+					<feat att="definition" val="To lose one's senses, being shocked or affected by something." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Perderse" />
+					<feat att="definition" val="Perderse la conciencia siendo afectado por un choque u otros." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="32">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="통신이 연결되었다는 신호 소리가 들리다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ดัง" />
+					<feat att="definition" val="ได้ยินเสียงสัญญาณเนื่องจากการสื่อสารถูกเชื่อมต่อ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="reach" />
+					<feat att="definition" val="To hear a signal sound indicating connection in communication." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Oírse" />
+					<feat att="definition" val="Oírse la señal que indica que la comunicación está conectada." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="33">
+				<feat att="annotation" val="주로 '가면' '가다가'로 쓴다." />
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="어떤 상태로 계속되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="คง" />
+					<feat att="definition" val="อยู่ในสภาพใด ๆ อย่างต่อเนื่อง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="go on; last; continue" />
+					<feat att="definition" val="To continue to be in a certain state." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Mantenerse" />
+					<feat att="definition" val="Continuarse un estado." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="34">
+				<feat att="syntacticPattern" val="1이 가다" />
+				<feat att="definition" val="사람이 죽다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ตาย, จากไป, ไป" />
+					<feat att="definition" val="คนเสียชีวิต" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="die; pass away" />
+					<feat att="definition" val="For a person to die." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="Morir" />
+					<feat att="definition" val="Morir" />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="27500">
+			<Lemma>
+				<feat att="writtenForm" val="갈 길이 멀다" />
+			</Lemma>
+			<feat att="lexicalUnit" val="관용구" />
+			<Sense att="id" val="1">
+				<feat att="syntacticPattern" val="1이 갈 길이 멀다" />
+				<feat att="definition" val="어떤 일을 마치기 위해 앞으로 해야 할 일이 많이 남아 있다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="(ป.ต.)หนทางที่จะไปยังอีกไกล ; ยังอีกยาวไกล, หนทางอีกยาวไกล" />
+					<feat att="definition" val="ยังเหลือสิ่งที่ต้องทำในวันหน้าอีกมากมายเพื่อให้งานใดงานหนึ่งสำเร็จ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="have a long way to go" />
+					<feat att="definition" val="To have much work to do in order to complete a certain task." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="quedar mucho por caminar" />
+					<feat att="definition" val="Quedar un montón de trabajo para concluir una cosa." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<feat att="syntacticPattern" val="1이 갈길이 멀다" />
+				<feat att="definition" val="앞으로 살아갈 날이 많이 남아 있다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="(ป.ต.)หนทางที่จะไปยังอีกไกล ; ยังอีกยาวไกล, หนทางอีกยาวไกล" />
+					<feat att="definition" val="ยังเหลือเวลาที่จะมีชีวิตอยู่ในวันหน้าอีกยาวไกล" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="have a long way to go" />
+					<feat att="definition" val="To have a long time before one's life ends." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="quedar mucho por caminar" />
+					<feat att="definition" val="Quedarse mucho tiempo para vivir." />
+				</Equivalent>
+			</Sense>
+				</LexicalEntry>
+		<LexicalEntry att="id" val="27500">
+			<Lemma>
+				<feat att="writtenForm" val="갈수록 태산" />
+			</Lemma>
+			<feat att="lexicalUnit" val="속담" />
+			<Sense att="id" val="1">
+				<feat att="definition" val="갈수록 더 어려운 상황이 됨." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="(ป.ต.)ยิ่งไปยิ่งเป็นภูเขาใหญ่ ; แย่ลงกว่าเดิม, หนักกว่าเดิม" />
+					<feat att="definition" val="ยิ่งเวลาผ่านไปสถานการณ์ยิ่งแย่ลงกว่าเดิม" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="Higher hills are ahead after climbing over hills; from smoke into smother" />
+					<feat att="definition" val="For a situation to become more serious or difficult, as time goes by." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="montaña por encima de montaña" />
+					<feat att="definition" val="Dícese de una circunstancia: hacerse cada vez más difícil o complicada." />
+				</Equivalent>
+			</Sense>
+				</LexicalEntry>
+		<LexicalEntry att="id" val="20178">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="값" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="갑" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/giyeok_2005/gap.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="값이" />
+				<feat att="pronunciation" val="갑씨" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/20000/18000/20178_gapssi.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="값도" />
+				<feat att="pronunciation" val="갑또" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/40000/32000/14862_gaptto.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="값만" />
+				<feat att="pronunciation" val="감만" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/40000/32000/14862_gamman.wav" />
+			</WordForm>
+			<RelatedForm>
+				<feat att="type" val="파생어" />
+				<feat att="id" val="23032" />
+				<feat att="writtenForm" val="값하다" />
+			</RelatedForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="경제 생활 > 경제 수단" />
+			<feat att="subjectCategiory" val="물건 사기" />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="62450" />
+					<feat att="lemma" val="가격" />
+					<feat att="homonymNumber" val="2" />
+				</SenseRelation>
+				<feat att="definition" val="사고파는 물건에 일정하게 매겨진 돈의 액수." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ราคา" />
+					<feat att="definition" val="จำนวนเงินที่กำหนดตายตัวในการซื้อขายสินค้า" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="price" />
+					<feat att="definition" val="The amount of money for which an item was sold, indicating its value in the marketplace." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="precio, coste, importe " />
+					<feat att="definition" val="Cantidad de dinero establecida o estipulada para la compra y venta de cosas. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<feat att="definition" val="물건을 사고팔 때 주고받는 돈." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เงิน, ราคา" />
+					<feat att="definition" val="เงินที่ใช้ในการซื้อขายสินค้า" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="payment" />
+					<feat att="definition" val="Money changing hands in a transaction." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="dinero " />
+					<feat att="definition" val="Moneda que se entrega y se recibe al vender y comprar cosas. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<feat att="definition" val="어떠한 일을 하고 난 뒤 받는 대가." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ค่า" />
+					<feat att="definition" val="ค่าตอบแทนที่ได้รับหลังจากการทำงานใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="wage" />
+					<feat att="definition" val="The compensation for a service that has been rendered." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="compensación, remuneración, indemnización " />
+					<feat att="definition" val="Lo que se recibe a cambio después de realizar un trabajo. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="4">
+				<feat att="definition" val="일정한 수치." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ค่า" />
+					<feat att="definition" val="ค่าตัวเลขที่กำหนด" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="value" />
+					<feat att="definition" val="A certain number or value." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="número, valor numérico " />
+					<feat att="definition" val="Determinada cantidad. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="5">
+				<feat att="definition" val="수학에서 수 또는 셈을 해서 나온 수." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ค่า" />
+					<feat att="definition" val="จำนวนที่ได้จากการคิดคำนวณหรือจำนวนในทางคณิตศาสตร์" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="value" />
+					<feat att="definition" val="In mathematics, a number or the result of a calculation." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="cuenta, valor " />
+					<feat att="definition" val="En matemáticas, número que resulta de las operaciones de suma o resta. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="6">
+				<feat att="definition" val="어떠한 것의 가치나 중요성." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ค่า" />
+					<feat att="definition" val="ความสำคัญหรือคุณค่าของสิ่งใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="value; worth" />
+					<feat att="definition" val="The value or importance of something." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="valor" />
+					<feat att="definition" val="Importancia o significación de algo. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="7">
+				<feat att="definition" val="어떠한 것에 합당하게 맞는 가치나 구실." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ค่า" />
+					<feat att="definition" val="คุณค่าหรือหน้าที่ที่เหมาะสมกับสิ่งใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="cause" />
+					<feat att="definition" val="The value or reason that motivates the pursuit of a certain thing." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="excusa, razón, pretexto " />
+					<feat att="definition" val="Justificación o pretexto para algo." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="8">
+				<feat att="annotation" val="일부 명사 뒤에 붙여 쓴다." />
+				<feat att="definition" val="가격, 대금, 비용을 나타내는 말." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ค่า" />
+					<feat att="definition" val="คำที่แสดงราคา ค่าตอบแทน ค่าใช้จ่าย เป็นต้น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="price; payment; cost" />
+					<feat att="definition" val="A term referring to a price, payment, or expense." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="precio, coste, importe " />
+					<feat att="definition" val="Término que expresa el precio, importe o coste. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="9">
+				<feat att="annotation" val="일부 명사 뒤에 붙여 쓴다." />
+				<feat att="definition" val="수치를 나타내는 말." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ค่า" />
+					<feat att="definition" val="คำที่ใช้แสดงค่าตัวเลข" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="number; quantity" />
+					<feat att="definition" val="A term referring to a number." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="número, valor numérico " />
+					<feat att="definition" val="Término que expresa el valor numérico. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="10">
+				<feat att="annotation" val="주로 ‘-ㄹ 값에’ 구성으로 쓴다." />
+				<feat att="definition" val="앞의 내용을 가정하거나 인정하지만 뒤의 내용과는 관계가 없거나 영향을 끼치지 않음을 나타내는 말." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="แม้...แต่" />
+					<feat att="definition" val="คำที่แสดงว่าแม้ว่าจะสันนิษฐานหรือยอมรับเนื้อความข้างหน้า แต่ไม่มีความเกี่ยวข้องหรือไม่ส่งผลกระทบต่อเนื้อความข้างหลัง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="nonetheless" />
+					<feat att="definition" val="A term used to indicate the speaker assumes or accepts the preceding statement, while making it manifest that it is not related to or does not affect the following statement." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Término que da por sentado o supuesto lo antes dicho pero que introduce algo que no tiene relación o no influye con lo posterior.  " />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="66503">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="문법‧표현" />
+			<feat att="partOfSpeech" val="품사 없음" />
+			<Lemma>
+				<feat att="writtenForm" val="-거든요" />
+			</Lemma>
+			<feat att="vocabularyLevel" val="없음" />
+			<feat att="annotation" val="‘이다’, '아니다', 동사와 형용사 또는 ‘-으시-’, ‘-었-’ 뒤에 붙여 쓴다." />
+			<Sense att="id" val="1">
+				<feat att="definition" val="(두루높임으로) 앞의 내용에 대해 말하는 사람이 생각한 이유나 원인, 근거를 나타내는 표현." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เพราะ..., เพราะว่า..." />
+					<feat att="definition" val="(ใช้ในการยกย่องอย่างไม่เป็นทางการ)สำนวนที่ผู้พูดแสดงมูลเหต เหตุผล สาเหตุเกี่ยวกับเนื้อหาข้างหน้า" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="-geodeunnyo" />
+					<feat att="definition" val="(informal addressee-raising) An expression used to indicate the speaker's reasoning or the basis for the preceding content." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="(TRATAMIENTO HONORÍFICO GENERAL) Expresión que se usa cuando el hablante quiere mostrar su propia opinión sobre la causa o el fundamento de lo que se ha dicho en el comentario anterior de la cláusula." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<feat att="definition" val="(두루높임으로) 앞으로 이어질 내용의 전제를 이야기하면서 뒤에 이야기가 계속 이어짐을 나타내는 표현." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="น่ะครับ(ค่ะ)" />
+					<feat att="definition" val="(ใช้ในการยกย่องอย่างไม่เป็นทางการ)วิภัตติปัจจัยลงท้ายประโยคที่แสดงการพูดถึงเงื่อนไขของสิ่งที่จะเกิดต่อไปในขณะที่เชื่อมโยงต่อเนื่องกับเรื่องที่จะพูดต่อไปด้วย" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="-geodeunnyo" />
+					<feat att="definition" val="(informal addressee-raising) An expression used to express the premise of the following content, indicating that the story continues later." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="(TRATAMIENTO HONORÍFICO GENERAL) Expresión que usa el hablante para insinuar que lo que acaba de hablar es la premisa de lo que va a decir a continuación, y que su historia continúa." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="77329">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="문법‧표현" />
+			<feat att="partOfSpeech" val="품사 없음" />
+			<Lemma>
+				<feat att="writtenForm" val="-게 되다" />
+			</Lemma>
+			<feat att="vocabularyLevel" val="없음" />
+			<Sense att="id" val="1">
+				<feat att="annotation" val="동사와 형용사 또는 ‘-으시-’ 뒤에 붙여 쓴다." />
+				<feat att="definition" val="앞말이 나타내는 상태나 상황이 됨을 나타내는 표현" />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="กลายเป็น..., กลายเป็นได้..., ได้... " />
+					<feat att="definition" val="สำนวนที่แสดงว่าคำพูดข้างหน้าได้กลายเป็นสภาพหรือสถานการณ์ที่ปรากฏ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="-ge doeda" />
+					<feat att="definition" val="An expression used to indicate that something will become the state or situation mentioned in the preceding statement." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Expresión que se usa para mostrar se ha llegado a un estado o una situación descrita previamente." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="23394">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="동사" />
+			<Lemma>
+				<feat att="writtenForm" val="공부하다" />
+			</Lemma>
+			<feat att="origin" val="工夫하다" />
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="공부하다" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/40000/37000/23394_gongbuhada.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="공부하는" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="공부하여" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="공부하니" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="공부합니다" />
+				<feat att="pronunciation" val="공부함니다" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/40000/37000/23394_gongbuhamnida.wav" />
+			</WordForm>
+			<RelatedForm>
+				<feat att="type" val="☞(가 보라)" />
+				<feat att="id" val="36672" />
+				<feat att="writtenForm" val="공부" />
+			</RelatedForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="교육 > 교수 학습 행위" />
+			<Sense att="id" val="1">
+				<feat att="syntacticPattern" val="1이 2를 공부하다" />
+				<feat att="definition" val="학문이나 기술을 배워서 지식을 얻다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เรียน, ศึกษา, เรียนรู้     " />
+					<feat att="definition" val="เรียนวิชาหรือทักษะและได้รับความรู้" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="study" />
+					<feat att="definition" val="To gain knowledge by learning studies or techniques." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="estudiar" />
+					<feat att="definition" val="Adquirir un conocimiento o una técnica mediante el estudio." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="61178">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="형용사" />
+			<Lemma>
+				<feat att="writtenForm" val="그렇다" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="그러타" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/giyeok_2005/geureota.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="그런" />
+				<feat att="pronunciation" val="그런" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/22000/89808_geureon.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="그래" />
+				<feat att="pronunciation" val="그래" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/20000/15000/37062_geurae.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="그러니" />
+				<feat att="pronunciation" val="그러니" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/22000/36272_geureoni.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="그렇습니다" />
+				<feat att="pronunciation" val="그러씀니다" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/20000/15000/61178_geureosseumnida.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="개념 > 지시" />
+			<feat att="subjectCategiory" val="위치 표현하기" />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="작은말" />
+					<feat att="id" val="23658" />
+					<feat att="lemma" val="고렇다" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="71157" />
+					<feat att="lemma" val="이렇다" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="71226" />
+					<feat att="lemma" val="저렇다" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="본말" />
+					<feat att="id" val="36281" />
+					<feat att="lemma" val="그러하다" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="syntacticPattern" val="1이 그렇다" />
+				<feat att="definition" val="상태, 모양, 성질 등이 그와 같다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เป็นอย่างนั้น, เป็นเช่นนั้น, เป็นแบบนั้น" />
+					<feat att="definition" val="สภาพ รูปร่าง ลักษณะ เป็นต้น เหมือนดังเช่นนั้น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="so; as such; like that" />
+					<feat att="definition" val="A state, appearance, characteristic, etc. being as such." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="tal, semejante" />
+					<feat att="definition" val="Que es de tal estado, forma o naturaleza." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="4">
+				<feat att="syntacticPattern" val="1이 그렇다" />
+				<feat att="definition" val="특별한 변화가 없다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เป็นอย่างนั้น, เป็นเช่นนั้น, เป็นแบบนั้น" />
+					<feat att="definition" val="ไม่มีการเปลี่ยนแปลงที่พิเศษ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="same" />
+					<feat att="definition" val="Not changed much." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="así así" />
+					<feat att="definition" val="Sin cambios significativos." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="5">
+				<feat att="syntacticPattern" val="1이 그렇다" />
+				<feat att="definition" val="좋지 않거나 만족스럽지 못하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่เป็นที่พอใจ, ไม่เป็นที่ถูกใจ" />
+					<feat att="definition" val="ไม่ดีหรือไม่เป็นที่น่าพอใจ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="so so" />
+					<feat att="definition" val="Not good, nor satisfactory." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="insatisfactorio, desfavorable" />
+					<feat att="definition" val="Que no es favorable o satisfactorio." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="74104">
+			<feat att="homonym_number" val="1" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="동사" />
+			<Lemma>
+				<feat att="writtenForm" val="듣다" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="듣따" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/20000/19000/50557_deuttta.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="듣는" />
+				<feat att="pronunciation" val="든는" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/30000/74104_deunneun.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="들어" />
+				<feat att="pronunciation" val="드러" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/30000/49855_deureo.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="들으니" />
+				<feat att="pronunciation" val="드르니" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/30000/74104_deureuni.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="듣습니다" />
+				<feat att="pronunciation" val="듣씀니다" />
+			</WordForm>
+			<RelatedForm>
+				<feat att="type" val="파생어" />
+				<feat att="id" val="70783" />
+				<feat att="writtenForm" val="들리다" />
+			</RelatedForm>
+			<RelatedForm>
+				<feat att="type" val="파생어" />
+				<feat att="id" val="49875" />
+				<feat att="writtenForm" val="들리다" />
+			</RelatedForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="자연 > 기상 및 기후" />
+			<Sense att="id" val="1">
+				<feat att="syntacticPattern" val="1이 2를 듣다" />
+				<feat att="definition" val="귀로 소리를 알아차리다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ฟัง, ได้ยิน" />
+					<feat att="definition" val="เข้าใจเสียงได้ด้วยหู" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="hear" />
+					<feat att="definition" val="To sense a sound with ears." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="oír" />
+					<feat att="definition" val="Percibir los sonidos a través del oído." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<feat att="syntacticPattern" val="1이 2를 듣다" />
+				<feat att="definition" val="다른 사람의 말이나 소리 등에 귀를 기울이다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ฟัง, ได้ยิน" />
+					<feat att="definition" val="เอียงหูไปที่คำพูดหรือเสียง เป็นต้น ของผู้อื่น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="listen to" />
+					<feat att="definition" val="To listen carefully with strained ears to others&amp;apos; words or sounds." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="escuchar" />
+					<feat att="definition" val="Prestar atención a lo que se le dice." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="9">
+				<feat att="syntacticPattern" val="1이 2를 듣다" />
+				<feat att="definition" val="수업이나 강의 등에 참여하여 어떤 내용을 배우다." />
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="attend" />
+					<feat att="definition" val="To learn something by participating in a class or lecture." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="aisistir" />
+					<feat att="definition" val="Aprender algo asistiendo a una clase o conferencia." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<feat att="annotation" val="주로 '말을 듣다', '말씀을 듣다'로 쓴다." />
+				<feat att="syntacticPattern" val="1이 2를 듣다" />
+				<feat att="definition" val="다른 사람이 말하는 대로 따르다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ฟัง, เชื่อฟัง, ทำตาม, ปฏิบัติตาม" />
+					<feat att="definition" val="ทำตามที่ผู้อื่นบอก" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="follow; obey; heed" />
+					<feat att="definition" val="To follow what others say." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="condescender" />
+					<feat att="definition" val="Adaptarse por bondad al gusto y voluntad ajenos." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="8">
+				<feat att="annotation" val="주로 '말을 듣다'로 쓴다." />
+				<feat att="syntacticPattern" val="1이 2를 듣다" />
+				<feat att="definition" val="기계, 장치 등이 정상적으로 움직이다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ทำงาน" />
+					<feat att="definition" val="เครื่องจักร กลไก เป็นต้น ทำงานเป็นปกติ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="work" />
+					<feat att="definition" val="For a machine, equipment, etc., to operate normally." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="funcionar" />
+					<feat att="definition" val="Dícese de una máquina o un aparato: Ejecutar normalmente sus funciones." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="4">
+				<feat att="syntacticPattern" val="1이 2에서/에게서/에게/로부터 3을 듣다" />
+				<feat att="syntacticPattern" val="1이 2에서/에게서/에게/로부터 3-고 듣다" />
+				<feat att="definition" val="다른 사람에게서 말로 어떤 내용을 전달받다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ฟัง, ได้ยิน, ได้ฟัง, รับรู้" />
+					<feat att="definition" val="ได้รับการส่งเนื้อหาใด ๆ ด้วยคำพูดจากผู้อื่น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="hear; learn" />
+					<feat att="definition" val="To receive a certain news or story from others orally." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="comunicarse" />
+					<feat att="definition" val="Hacerle saber a uno alguna cosa." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="5">
+				<feat att="syntacticPattern" val="1이 2에서/에게서/에게/로부터 3을 듣다" />
+				<feat att="definition" val="주로 윗사람에게 꾸지람을 맞거나 칭찬을 받다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ได้รับ(คำชม, คำตำหนิ, การติเตียน, การว่ากล่าว)" />
+					<feat att="definition" val="ได้รับคำชมหรือคำตำหนิจากผู้อาวุโส" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="receive; get" />
+					<feat att="definition" val="To get scolded or praised usually by an elder." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="recibir reprimenda o alabanza" />
+					<feat att="definition" val="Brindarle a alguien palabras de alabanza o regaños, por algo que ha hecho." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="6">
+				<feat att="syntacticPattern" val="1이 2를 3으로 듣다" />
+				<feat att="syntacticPattern" val="1이 2를 3-게 듣다" />
+				<feat att="definition" val="어떤 것을 무엇으로 이해하거나 받아들이다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เข้าใจว่า..., เข้าใจเป็น..., ฟังเป็น..." />
+					<feat att="definition" val="เข้าใจหรือยอมรับสิ่งใด ๆ เป็นสิ่งอื่น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="regard; understand; get" />
+					<feat att="definition" val="To understand or regard something as a certain thing or in a certain way." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="interpretar" />
+					<feat att="definition" val="Formarse una idea personal de lo que se escucha." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="7">
+				<feat att="syntacticPattern" val="1이 2에/에게 듣다" />
+				<feat att="definition" val="약 등이 효과를 보이다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ได้ผล, เป็นผล, มีผล" />
+					<feat att="definition" val="เห็นประสิทธิผลของยา เป็นต้น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="work" />
+					<feat att="definition" val="For something such as a medicine to take effect." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="funcionar" />
+					<feat att="definition" val="Tener efectos benéficos, especialmente las medicinas, etc." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="70811">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="형용사" />
+			<Lemma>
+				<feat att="writtenForm" val="맛있다" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="마딛따" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/mieum_2005/madittta.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="마싣따" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/mieum_2005/masittta.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="맛있는" />
+				<feat att="pronunciation" val="마딘는" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/70811_madinneun.wav" />
+				<feat att="pronunciation" val="마신는" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/70811_masinneun.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="맛있어" />
+				<feat att="pronunciation" val="마디써" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/70811_madisseo.wav" />
+				<feat att="pronunciation" val="마시써" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/70811_masisseo.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="맛있으니" />
+				<feat att="pronunciation" val="마디쓰니" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/70811_madisseuni.wav" />
+				<feat att="pronunciation" val="마시쓰니" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/70811_masisseuni.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="맛있습니다" />
+				<feat att="pronunciation" val="마딛씀니다" />
+				<feat att="pronunciation" val="마싣씀니다" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="식생활 > 맛" />
+			<feat att="subjectCategiory" val="음식 주문하기" />
+			<Sense att="id" val="1">
+				<feat att="syntacticPattern" val="1이 맛있다" />
+				<feat att="definition" val="맛이 좋다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="อร่อย, รสชาติดี " />
+					<feat att="definition" val="รสชาติดี " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="tasty; delicious" />
+					<feat att="definition" val="Tasting good." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="sabroso, delicioso, rico, apetitoso" />
+					<feat att="definition" val="Que sabe bien. " />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="15983">
+			<feat att="homonym_number" val="1" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="동사" />
+			<Lemma>
+				<feat att="writtenForm" val="먹다" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="먹따" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/20000/19000/15983_meoktta.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="먹어" />
+				<feat att="pronunciation" val="머거" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/15983_meogeo.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="먹으니" />
+				<feat att="pronunciation" val="머그니" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/15983_meogeuni.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="먹는" />
+				<feat att="pronunciation" val="멍는" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/15983_meongneun.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="고급" />
+			<feat att="semanticCategory" val="삶 > 병과 증상" />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="78722" />
+					<feat att="lemma" val="처먹다" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="syntacticPattern" val="1이 먹다" />
+				<feat att="definition" val="귀로 소리를 듣지 못하게 되다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="หูหนวก" />
+					<feat att="definition" val="หูที่ไม่สามารถได้ยินเสียง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="be deaf" />
+					<feat att="definition" val="To become unable to hear sounds through one's ears." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="quedarse sordo" />
+					<feat att="definition" val="Privarse o disminuirse la facultad de oír. " />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="29712">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="동사" />
+			<Lemma>
+				<feat att="writtenForm" val="모르다" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="모ː르다" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/20000/13000/29712_mo-reuda.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="모르는" />
+				<feat att="pronunciation" val="모ː르는" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="몰라" />
+				<feat att="pronunciation" val="몰ː라" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/29712_mor-ra.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="모르니" />
+				<feat att="pronunciation" val="모ː르니" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/30000/27000/29712_mo-reuni.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="모릅니다" />
+				<feat att="pronunciation" val="모ː름니다" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="인간 > 인지 행위" />
+			<feat att="subjectCategiory" val="학교생활" />
+			<Sense att="id" val="1">
+				<feat att="syntacticPattern" val="1이 2를 모르다" />
+				<feat att="definition" val="사람이나 사물, 사실 등을 알지 못하거나 이해하지 못하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่รู้จัก, ไม่รู้, ไม่ทราบ, ไม่เข้าใจ" />
+					<feat att="definition" val="ไม่รู้จักหรือไม่สามารถเข้าใจคน วัตถุ หรือข้อเท็จจริง เป็นต้น " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="not know" />
+					<feat att="definition" val="To have no knowledge or understanding of a person, object or fact." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="desconocer" />
+					<feat att="definition" val="No conocer algo o a alguien, o no comprenderlos. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<SenseRelation>
+					<feat att="type" val="반대말" />
+					<feat att="id" val="89445" />
+					<feat att="lemma" val="알다" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="syntacticPattern" val="1이 2를 모르다" />
+				<feat att="definition" val="어떤 지식이나 기능, 기술을 가지고 있지 못하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่รู้, ไม่รู้จัก, ทำไม่เป็น" />
+					<feat att="definition" val="ไม่มีความรู้ ประสิทธิภาพ หรือความชำนาญใด ๆ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="be unable to; cannot" />
+					<feat att="definition" val="To not have certain knowledge, function or skill." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="ser incapaz" />
+					<feat att="definition" val="No poseer ni tener conocimiento, técnica o habilidad para hacer algo. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<feat att="syntacticPattern" val="1이 2를 모르다" />
+				<feat att="definition" val="경험을 하지 못하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่มีประสบการณ์" />
+					<feat att="definition" val="ไม่เคยมีประสบการณ์มาก่อน" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="have no experience of; have never experienced" />
+					<feat att="definition" val="To have no experience of doing something." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="no experimentar" />
+					<feat att="definition" val="No conocer algo por experiencia propia." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="4">
+				<feat att="syntacticPattern" val="1이 2밖에 모르다" />
+				<feat att="definition" val="어떤 것 외에 다른 것을 중요하게 생각하지 않다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="รู้จักแต่เพียงอย่างเดียวโดยไม่รู้จักสิ่งอื่น" />
+					<feat att="definition" val="นอกเหนือจากสิ่งใด ๆ แล้วไม่คิดว่าสิ่งอื่นสำคัญ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="only care about" />
+					<feat att="definition" val="To disregard everything except for a certain thing." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="polarizar" />
+					<feat att="definition" val="Concentrar la atención o el interés en una sola cosa sin tener en cuenta otras." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="5">
+				<feat att="syntacticPattern" val="1이 2-ㄴ지/-는지/-ㄹ지 모르다" />
+				<feat att="definition" val="확실하지 않은 내용을 추측하거나 짐작하여 말하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่แน่ใจว่า..., ไม่รู้ว่า..." />
+					<feat att="definition" val="พูดคาดเดาหรือคาดคะเนเนื้อหาที่ไม่แน่นอน" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="be not sure; may" />
+					<feat att="definition" val="To say something by guessing or assuming something one is not sure of." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="conjeturar" />
+					<feat att="definition" val="Decir o formarse una opinión por indicios o datos inciertos." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="6">
+				<feat att="annotation" val="주로 '얼마나 -ㄴ지/-는지 모르다'로 쓴다." />
+				<feat att="syntacticPattern" val="1이 2-ㄴ지/-는지 모르다" />
+				<feat att="definition" val="말로 표현할 수 없을 만큼 대단하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่รู้ว่าจะพูดอย่างไรดี" />
+					<feat att="definition" val="มากเกินกว่าที่จะสามารถอธิบายเป็นคำพูดออกมาได้" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="will never know; cannot imagine" />
+					<feat att="definition" val="To be incredible beyond description." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val=" quedarse sin palabras" />
+					<feat att="definition" val="Sentir una emoción tan grande e impresionante que no se puede  verbalizar o explicar. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="7">
+				<feat att="syntacticPattern" val="1이 2-어도/-면 모르다" />
+				<feat att="definition" val="상관이 없다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่เกี่ยว, ไม่เกี่ยวข้อง" />
+					<feat att="definition" val="ไม่เกี่ยวข้อง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="not care; does not matter" />
+					<feat att="definition" val="To not care." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="desconsiderar" />
+					<feat att="definition" val="No guardar la debida consideración por algo o alguien." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="8">
+				<feat att="annotation" val="주로 '모르게', '모르는'으로 쓴다." />
+				<feat att="syntacticPattern" val="1이 모르다" />
+				<feat att="definition" val="의식하지 못하는 중에 저절로 어떤 행동이나 말을 하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่รู้ตัวเอง, ไม่รู้ตัว " />
+					<feat att="definition" val="แสดงพฤติกรรมหรือคำพูดใด ๆ ออกมาโดยที่ไม่รู้ตัว" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="not realize" />
+					<feat att="definition" val="To do or say something without even realizing it." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="hacer algo sin darse cuenta" />
+					<feat att="definition" val="Actuar o decir algo sin pensar. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="9">
+				<feat att="syntacticPattern" val="1이 2를 모르다" />
+				<feat att="syntacticPattern" val="1이 2-ㄴ지/-는지/-ㄹ지 모르다" />
+				<feat att="definition" val="느끼지 않다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่รู้สึก " />
+					<feat att="definition" val="ไม่รู้สึก" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="not feel; not realize" />
+					<feat att="definition" val="To not feel." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="insensibilizarse" />
+					<feat att="definition" val="No sentir nada. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="10">
+				<feat att="syntacticPattern" val="1이 2를 모르다" />
+				<feat att="definition" val="마땅히 해야 할 일을 하지 않다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ไม่ทำ, ไม่รู้จัก..." />
+					<feat att="definition" val="ไม่ทำในเรื่องที่ควรจะต้องทำ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="fail to do; would not do" />
+					<feat att="definition" val="To fail to do something one should." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="ignorar" />
+					<feat att="definition" val="No hacer caso de los deberes o responsabilidades." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="20211">
+			<feat att="homonym_number" val="1" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="배" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="배" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/40000/33000/15901_bae.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="인간 > 신체 부위" />
+			<feat att="subjectCategiory" val="외모 표현하기" />
+			<Sense att="id" val="1">
+				<feat att="definition" val="사람이나 동물의 몸에서, 가슴 아래에서 다리 위까지의 부분." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ท้อง" />
+					<feat att="definition" val="ส่วนหนึ่งของร่างกายคนและสัตว์อยู่บริเวณใต้อกจนถึงบริเวณต้นขา" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="abdomen; belly" />
+					<feat att="definition" val="The part between the chest and legs on the human or animal body." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="abdomen, panza, vientre" />
+					<feat att="definition" val="En una persona o un animal, parte por debajo del pecho hasta arriba de la pierna." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<feat att="definition" val="사람이나 동물의 몸에서 음식을 소화시키는 위장, 창자 등의 내장이 있는 곳." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ท้อง, พุง" />
+					<feat att="definition" val="ส่วนหนึ่งของร่างกายคนหรือสัตว์เป็นส่วนที่ประกอบไปด้วยลำไส้และกระเพาะอาหาร เป็นต้น ที่ช่วยในการย่อยอาหาร" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="stomach; belly" />
+					<feat att="definition" val="The place where the digestive organs, such as the stomach and intestines, are located in the human or animal body." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="panza" />
+					<feat att="definition" val="Lugar donde se encuentra el estómago y los intestinos que digieren la comida dentro del cuerpo de una persona o un animal." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<feat att="definition" val="여성의 몸에서 아이가 들어서는 부분." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ท้อง, ครรภ์" />
+					<feat att="definition" val="ส่วนของร่างกายสตรี ซึ่งเป็นส่วนที่ทารกอยู่" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="uterus; womb" />
+					<feat att="definition" val="The part in the female body where a baby  is conceived." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="panza, vientre" />
+					<feat att="definition" val="Parte del cuerpo de una mujer donde se concibe un bebé." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="4">
+				<feat att="definition" val="물건의 가운데 부분." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ตรงกลาง" />
+					<feat att="definition" val="ส่วนที่อยู่ตรงกลางของวัตถุ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="middle" />
+					<feat att="definition" val="The middle part of something." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="centro, eje central" />
+					<feat att="definition" val="Parte central de un objeto." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="5">
+				<feat att="annotation" val="수량을 나타내는 말 뒤에 쓴다." />
+				<feat att="definition" val="짐승이 새끼나 알을 낳는 횟수를 세는 단위." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ท้อง, ครอก(ลักษณนาม)" />
+					<feat att="definition" val="หน่วยนับจำนวนครั้งที่สัตว์ออกลูกหรือไข่" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="time" />
+					<feat att="definition" val="The unit of counting the number of times an animal bears offspring or lays eggs." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Unidad para contar la cantidad de crías o huevos de un animal." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="20211">
+			<Lemma>
+				<feat att="writtenForm" val="배가 부르다" />
+			</Lemma>
+			<feat att="lexicalUnit" val="관용구" />
+			<Sense att="id" val="1">
+				<feat att="syntacticPattern" val="1이 배가 부르다" />
+				<feat att="definition" val="형편이 넉넉하여 아쉬울 것이 없다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="(ป.ต.)อิ่มท้อง ; ร่ำรวย, รวย" />
+					<feat att="definition" val="ไม่มีสิ่งที่ขาดแคลนและอยู่ในสภาพที่พอเพียง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="have a full stomach" />
+					<feat att="definition" val="To lack nothing because one makes a good living." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="tener la panza llena" />
+					<feat att="definition" val="No tener de qué quejarse al vivir abundantemente." />
+				</Equivalent>
+			</Sense>
+				</LexicalEntry>
+		<LexicalEntry att="id" val="29729">
+			<feat att="homonym_number" val="2" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="배" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="배" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/40000/33000/15901_bae.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="사회 생활 > 교통 수단" />
+			<feat att="subjectCategiory" val="교통 이용하기" />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="63136" />
+					<feat att="lemma" val="선박" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="definition" val="사람이나 물건을 싣고 물 위를 다니는 교통수단." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เรือ" />
+					<feat att="definition" val="ยานพาหนะที่ใช้บรรทุกคนหรือสิ่งของสัญจรไปมาในนํ้า" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="boat; ship; vessel" />
+					<feat att="definition" val="A means of transportation that travels on the water, carrying people or goods. " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="barco" />
+					<feat att="definition" val="Medio de transporte que navega por el agua cargando personas o artículos. " />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="31454">
+			<feat att="homonym_number" val="3" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="배" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="배" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/40000/33000/15901_bae.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="식생활 > 과일" />
+			<feat att="subjectCategiory" val="음식 주문하기" />
+			<Sense att="id" val="1">
+				<feat att="definition" val="껍질은 누렇고 속은 희며 수분이 많고 단맛이 나는, 가을에 나는 둥근 과일." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="สาลี่" />
+					<feat att="definition" val="ผลไม้ทรงกลมที่ออกผลในช่วงฤดูใบไม้ร่วง เปลือกสีเหลือง เนื้อผลไม้สีขาว มีรสหวาน มีน้ำชุ่ม" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="pear" />
+					<feat att="definition" val="A round sweet juicy fruit with yellow skin and white insides, which is produced in the fall." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="pera asiática" />
+					<feat att="definition" val="Fruta redonda que se cosecha en el otoño jugosa y dulce, con cáscara de color amarillento y pulpa blanca" />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="15901">
+			<feat att="homonym_number" val="4" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="배" />
+			</Lemma>
+			<feat att="origin" val="倍" />
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="배ː" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/50000/47000/58782_bae-.wav" />
+			</WordForm>
+			<RelatedForm>
+				<feat att="type" val="파생어" />
+				<feat att="id" val="0" />
+				<feat att="writtenForm" val="배하다" />
+			</RelatedForm>
+			<feat att="vocabularyLevel" val="고급" />
+			<feat att="semanticCategory" val="개념 > 세는 말" />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="23023" />
+					<feat att="lemma" val="갑절" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="27913" />
+					<feat att="lemma" val="곱" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="18648" />
+					<feat att="lemma" val="곱절" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="definition" val="어떤 수나 양을 두 번 합한 만큼." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="สองเท่า, ทวีคูณ, เท่าตัว  " />
+					<feat att="definition" val="เท่ากับจำนวนหรือปริมาณใด ๆ ที่รวมกันสองครั้ง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="double; two times" />
+					<feat att="definition" val="A state of being twice as much in number or amount. " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="doble, duplo" />
+					<feat att="definition" val="Una cantidad o número multiplicado por dos." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="27913" />
+					<feat att="lemma" val="곱" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="18648" />
+					<feat att="lemma" val="곱절" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="annotation" val="주로 고유어 수 뒤에 쓴다." />
+				<feat att="definition" val="어떤 수량을 몇 번 합친 수량을 나타내는 단위." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เท่า" />
+					<feat att="definition" val="หน่วยที่ใช้แสดงปริมาณตัวเลขที่เป็นการบวกเพิ่มปริมาณตัวเลขใด ๆ กี่ครั้ง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="times" />
+					<feat att="definition" val="The unit indicating the number of instances by which a certain number or amount is multiplied " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Unidad que representa el resultado de sumas de una misma cantidad." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="58079">
+			<feat att="homonym_number" val="5" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="의존 명사" />
+			<Lemma>
+				<feat att="writtenForm" val="배" />
+			</Lemma>
+			<feat att="origin" val="杯" />
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="배" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/bieup_2006/bae.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="개념 > 세는 말" />
+			<Sense att="id" val="1">
+				<feat att="definition" val="술이나 음료를 담은 잔을 세는 단위." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="แก้ว(ลักษณนาม)" />
+					<feat att="definition" val="หน่วยนับจำนวนแก้วที่ใส่เครื่องดื่มหรือเหล้า" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="glass" />
+					<feat att="definition" val="A bound noun that serves as a unit for counting the number of glasses containing liquor or beverage." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Unidad de conteo de la copa de vino o bebida." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<feat att="annotation" val="'~ 배'로 쓴다." />
+				<feat att="definition" val="운동 경기나 대회 등에서 우승한 팀이나 사람에게 주는 트로피." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ถ้วยรางวัล, รางวัล" />
+					<feat att="definition" val="ถ้วยที่มอบให้คนหรือทีมชนะเลิศในการประกวดหรือแข่งขันกีฬา เป็นต้น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="trophy" />
+					<feat att="definition" val="A bound noun meaning a trophy awarded to a winning team or winner in a sports game or competition, etc." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Dicho de partido o competición de deporte, el trofeo que se le otorga a una persona o equipo ganador." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="66649">
+			<feat att="homonym_number" val="1" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="사랑" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="사랑" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/siot_2005/sarang.wav" />
+			</WordForm>
+			<RelatedForm>
+				<feat att="type" val="파생어" />
+				<feat att="id" val="62743" />
+				<feat att="writtenForm" val="사랑하다" />
+			</RelatedForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="인간 > 감정" />
+			<feat att="subjectCategiory" val="감정, 기분 표현하기" />
+			<Sense att="id" val="1">
+				<feat att="definition" val="상대에게 성적으로 매력을 느껴 열렬히 좋아하는 마음." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ความรัก" />
+					<feat att="definition" val="จิตใจที่รู้สึกได้ถึงเสน่ห์ของฝ่ายตรงข้ามและชอบอย่างจริงจัง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="love" />
+					<feat att="definition" val="The state of being sexually attracted to and having strong affection for a person." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="amor" />
+					<feat att="definition" val="Sentimiento de gustar ardientemente por sentir atracción sexual del otro." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<feat att="definition" val="아끼고 소중히 여겨 정성을 다해 위하는 마음." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ความรัก" />
+					<feat att="definition" val="จิตใจที่หวงแหน นับว่าเป็นสิ่งสำคัญ และทำให้ทุกสิ่งทุกอย่าง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="love" />
+					<feat att="definition" val="The attitude of sincerely caring about someone out of affection." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="amor" />
+					<feat att="definition" val="Sentimiento de afecto con devoción por considerarlo valioso y precioso." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<feat att="definition" val="남을 돕고 이해하려는 마음." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ความรัก, ความเห็นใจ" />
+					<feat att="definition" val="จิตใจที่พยายามที่จะเข้าใจและช่วยเหลือผู้อื่น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="care" />
+					<feat att="definition" val="The attitude of trying to help and understand others." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="amor" />
+					<feat att="definition" val="Sentimiento de querer ayudar y entender al otro." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="4">
+				<feat att="definition" val="무엇을 매우 좋아하거나 즐기는 마음." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ความรัก, ความชอบ" />
+					<feat att="definition" val="จิตใจที่ชอบและเพลิดเพลินกับสิ่งใด ๆ เป็นอย่างยิ่ง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="love" />
+					<feat att="definition" val="The attitude of liking or enjoying something very much." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="amor" />
+					<feat att="definition" val="Sentimiento de disfrutar o querer mucho algo." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="5">
+				<feat att="definition" val="많이 좋아하고 아끼는 사람." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="คนรัก" />
+					<feat att="definition" val="คนที่ชอบและหวงแหนเป็นอย่างมาก" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="love" />
+					<feat att="definition" val="A person that one loves and cares about dearly.." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="amor" />
+					<feat att="definition" val="Persona que valora y quiere mucho." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="66649">
+			<Lemma>
+				<feat att="writtenForm" val="사랑은 내리사랑" />
+			</Lemma>
+			<feat att="lexicalUnit" val="속담" />
+			<Sense att="id" val="1">
+				<feat att="definition" val="윗사람이 아랫사람을 사랑하기는 쉬워도 아랫사람이 윗사람을 사랑하기는 어렵다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="(ป.ต.)ความรักนั้นคือความรักของผู้อาวุโสที่มีต่อผู้อ่อนอาวุโส" />
+					<feat att="definition" val="ผู้อาวุโสจะรักผู้น้อยเป็นเรื่องง่าย แต่ผู้น้อยรักผู้อาวุโสเป็นเรื่องยาก" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="Love is the elders' love for the young" />
+					<feat att="definition" val="A senior tends to give love to his/her junior, but not vice versa." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="el amor es de generación a generación" />
+					<feat att="definition" val="Es fácil que una persona mayor ame a alguien menor pero no difícil que alguien menor ame a alguien mayor." />
+				</Equivalent>
+			</Sense>
+				</LexicalEntry>
+		<LexicalEntry att="id" val="61680">
+			<feat att="homonym_number" val="2" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="사랑" />
+			</Lemma>
+			<feat att="origin" val="舍廊" />
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="사랑" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/siot_2005/sarang.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="고급" />
+			<feat att="semanticCategory" val="주생활 > 주택 구성" />
+			<Sense att="id" val="1">
+				<feat att="definition" val="집의 안채와 떨어져 있는, 주로 집안의 남자 주인이 머물며 손님을 맞는 곳." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ห้องรับรองแขกสมัยโบราณ" />
+					<feat att="definition" val="ที่ที่อยู่ห่างจากบ้านหลังใน โดยมากเจ้าของบ้านผู้ชายใช้พักอาศัยและใช้รับรองแขกด้วย" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="guest room; reception room" />
+					<feat att="definition" val="A room where usually a master of a house stays and receives his guests, being detached from a main building of the house. " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="sala de recepción" />
+					<feat att="definition" val="Lugar dentro de la casa que está ubicado separadamente, donde generalmente el jefe de la familia permanece y recibe al invitado." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="80220">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="어미" />
+			<Lemma>
+				<feat att="writtenForm" val="-아서" />
+			</Lemma>
+			<feat att="vocabularyLevel" val="없음" />
+			<feat att="annotation" val="끝음절의 모음이 ‘ㅏ, ㅗ’인 동사와 형용사 뒤에 붙여 쓴다." />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="80215" />
+					<feat att="lemma" val="-어서" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="80210" />
+					<feat att="lemma" val="-여서" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="definition" val="앞말과 뒤의 말이 순차적으로 일어남을 나타내는 연결 어미." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="แล้ว..., แล้วก็..., และ... " />
+					<feat att="definition" val="วิภัตติปัจจัยเชื่อมระหว่างประโยคที่แสดงการที่คำพูดในประโยคหน้าและประโยคหลังเกิดขึ้นตามลำดับ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="-aseo" />
+					<feat att="definition" val="A connective ending used to indicate that the preceding event and the following one happened sequentially." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Desinencia conectora que se usa cuando la palabra anterior y la posterior ocurren consecutivamente." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="80211" />
+					<feat att="lemma" val="-라서" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="80215" />
+					<feat att="lemma" val="-어서" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="80210" />
+					<feat att="lemma" val="-여서" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="definition" val="이유나 근거를 나타내는 연결 어미." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เพราะ...จึง..." />
+					<feat att="definition" val="วิภัตติปัจจัยเชื่อมระหว่างประโยคที่แสดงเหตุผลหรือสาเหตุ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="-aseo" />
+					<feat att="definition" val="A connective ending used for a reason or cause." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Desinencia conectora que se usa para indicar causa o fundamento." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="80215" />
+					<feat att="lemma" val="-어서" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="80210" />
+					<feat att="lemma" val="-여서" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="definition" val="수단이나 방법을 나타내는 연결 어미." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ด้วยการ..., โดยการ... " />
+					<feat att="definition" val="วิภัตติปัจจัยเชื่อมระหว่างประโยคที่แสดงวิธีการหรือวิธีทำ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="-aseo" />
+					<feat att="definition" val="A connective ending used for ways or means." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Desinencia conectora que se usa para indicar medios o métodos." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="86289">
+			<feat att="homonym_number" val="7" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="조사" />
+			<Lemma>
+				<feat att="writtenForm" val="이" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/ieung_2005/i.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="없음" />
+			<feat att="annotation" val="받침 있는 말 뒤에 붙여 쓴다." />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="높임말" />
+					<feat att="id" val="73012" />
+					<feat att="lemma" val="께서" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="66341" />
+					<feat att="lemma" val="가" />
+					<feat att="homonymNumber" val="3" />
+				</SenseRelation>
+				<feat att="annotation" val="받침 있는 명사 뒤에 붙여 쓴다." />
+				<feat att="definition" val="어떤 상태나 상황의 대상이나 동작의 주체를 나타내는 조사." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ตัวชี้ประธาน" />
+					<feat att="definition" val="คำชี้ที่ใช้แสดงสิ่งที่อยู่ในสถานการณ์หรือสภาพใด ๆ หรือผู้ที่เป็นประธานของอากัปกริยา" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="i" />
+					<feat att="definition" val="A postpositional particle referring to a subject under a certain state or situation, or the agent of an action." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Posposición que  se usa para indicar el objeto de cierto estado o situación o el agente de un movimiento." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="66341" />
+					<feat att="lemma" val="가" />
+					<feat att="homonymNumber" val="3" />
+				</SenseRelation>
+				<feat att="annotation" val="받침 있는 명사 뒤에 붙여 쓴다. 주로 '되다', '아니다'와 함께 쓴다." />
+				<feat att="definition" val="바뀌게 되는 대상이나 부정하는 대상임을 나타내는 조사." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ตัวชี้ประธาน" />
+					<feat att="definition" val="คำชี้ที่แสดงสิ่งที่เปลี่ยนไปหรือสิ่งที่เป็นปฏิเสธ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="i" />
+					<feat att="definition" val="A postpositional particle referring to the subject that is to be changed, or the subject that one denies." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Posposición que  se usa para indicar el objeto en que se convierte o se niega." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="66341" />
+					<feat att="lemma" val="가" />
+					<feat att="homonymNumber" val="3" />
+				</SenseRelation>
+				<feat att="annotation" val="받침 있는 명사나 부사어 뒤에 붙여 쓴다." />
+				<feat att="definition" val="앞말을 강조하는 뜻을 나타내는 조사." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ตัวชี้ประธาน" />
+					<feat att="definition" val="คำชี้ที่แสดงความหมายที่เน้นย้ำคำพูดข้างหน้า" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="i" />
+					<feat att="definition" val="A postpositional particle used to emphasize the preceding statement." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="(No hay expresión equivalente)" />
+					<feat att="definition" val="Posposición que pone énfasis en la palabra antecedente." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="92457">
+			<feat att="homonym_number" val="1" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="동사" />
+			<Lemma>
+				<feat att="writtenForm" val="이다" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="이다" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/ieung_2005/ida.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="이는" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="이어" />
+				<feat att="pronunciation" val="이어" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/ieung_2005/ieo.wav" />
+				<feat att="pronunciation" val="이여" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/ieung_2005/iyeo.wav" />
+				<FormRepresentation>
+					<feat att="type" val="준말" />
+					<feat att="writtenForm" val="여" />
+					<feat att="pronunciation" val="여ː" />
+					<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/ieung_2005/yeo-.wav" />
+				</FormRepresentation>
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="이니" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="입니다" />
+				<feat att="pronunciation" val="임니다" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/40000/39000/92457_imnida.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="고급" />
+			<feat att="semanticCategory" val="인간 > 신체 행위" />
+			<Sense att="id" val="1">
+				<feat att="syntacticPattern" val="1이 2에 3을 이다" />
+				<feat att="definition" val="물건을 머리 위에 얹다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ทูน, เทิน, ทุนหัว, ทุนศีรษะ" />
+					<feat att="definition" val="วางสิ่งของไว้บนหัว" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="put on the head" />
+					<feat att="definition" val="To place an object on one's head." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="poner sobre la cabeza" />
+					<feat att="definition" val="Colocar algún objeto sobre la cabeza." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="66585">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="동사" />
+			<Lemma>
+				<feat att="writtenForm" val="짓다" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="짇ː따" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/50000/48000/66585_jid-tta.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="지어" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="지으니" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="짓는" />
+				<feat att="pronunciation" val="진ː는" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/50000/50000/66585_jin-neun.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="삶 > 삶의 행위" />
+			<Sense att="id" val="1">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="재료를 가지고 밥, 옷, 집 등을 만들다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="สร้าง, หุง, ปลูก " />
+					<feat att="definition" val="ทำบ้าน เสื้อผ้า ข้าวหรือสิ่งอื่นด้วยนำเอาวัสดุ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="make" />
+					<feat att="definition" val="To make food, clothes, buildings, etc., with necessary ingredients or components." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="elaborar, preparar, producir, construir, edificar, confeccionar" />
+					<feat att="definition" val="Hacer comida, ropa o casa con ingredientes o materiales." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="2">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="여러 가지 재료를 섞어 약을 만들다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ปรุง, ทำ" />
+					<feat att="definition" val="ทำยาขึ้นโดยผสมส่วนประกอบหลายอย่าง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="make" />
+					<feat att="definition" val="To make medicine by mixing several ingredients." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="preparar, elaborar, producir" />
+					<feat att="definition" val="Elaborar un medicamento utilizando varios ingredientes. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="3">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="시, 소설, 편지, 노래 가사 등의 글을 쓰다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="แต่ง, ประพันธ์" />
+					<feat att="definition" val="เขียนเนื้อเรื่อง เช่น กลอน นิยาย จดหมาย เนื้อเพลง เป็นต้น " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="write" />
+					<feat att="definition" val="To write a poem, novel, letter, song, etc." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="escribir, componer, producir, redactar" />
+					<feat att="definition" val="Escribir la letra de una canción, una carta, una novela o un poema." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="4">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="노래의 곡조를 만들다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เขียน, ประพันธ์ " />
+					<feat att="definition" val="เขียนทำนองเพลง" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="compose" />
+					<feat att="definition" val="To write the melody of a song." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="componer " />
+					<feat att="definition" val="Producir el ritmo de una canción." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="5">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="여럿이 모여 줄이나 무리를 이루다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="รวมตัว, จัดกลุ่ม" />
+					<feat att="definition" val="หลายคนที่มารวมตัวกันแล้วประกอบกันเป็นกลุ่มหรือแถว" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="cluster" />
+					<feat att="definition" val="For many to form a line or group." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="conformar, integrar, agrupar" />
+					<feat att="definition" val="Crear una fila o una agrupación reuniendo varias personas. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="6">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="농사를 하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เพาะปลูก, ทำการเกษตร" />
+					<feat att="definition" val="ทำการเกษตร" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="farm" />
+					<feat att="definition" val="To do farming." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="cultivar" />
+					<feat att="definition" val="Realizar actividades agrícolas. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="7">
+				<feat att="annotation" val="주로 '지어(서)'로 쓴다." />
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="거짓으로 꾸미다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="กุ, สร้าง" />
+					<feat att="definition" val="สร้างเรื่องโกหก " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="lie; fabricate" />
+					<feat att="definition" val="To tell, say, or make up something that is not true." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="engañar, fingir, inventar" />
+					<feat att="definition" val="Inventar algo de mentira." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="8">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="어떤 표정이나 태도 등을 얼굴이나 몸에 나타내다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="เผย, สร้าง" />
+					<feat att="definition" val="ทำให้ปรากฎสีหน้าใดหรือท่าทางใด เป็นต้น ออกบนหน้าตาหรือร่างกาย" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="put on; wear" />
+					<feat att="definition" val="To express a certain expression, attitude, etc., through one's face or body." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="expresar, mostrar" />
+					<feat att="definition" val="Aparecer en la cara o en el cuerpo alguna expresión o actitud.  " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="9">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="죄를 저지르다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="สร้าง, ก่อ " />
+					<feat att="definition" val=" ก่อให้เกิดบาปกรรม " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="commit" />
+					<feat att="definition" val="To do a crime." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="cometer" />
+					<feat att="definition" val="Protagonizar un delito. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="10">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="끈 같은 것을 이용하여 매듭을 만들다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="มัด, ผูก " />
+					<feat att="definition" val=" ทำปมโดยใช้สิ่งคล้ายกับเชือกหรือสิ่งอื่น" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="tie a knot" />
+					<feat att="definition" val="To make a knot with a string, etc." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="entretejer, enredar, hilar" />
+					<feat att="definition" val="Hacer nudos utilizando cordones." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="11">
+				<feat att="syntacticPattern" val="1이 2를 짓다 " />
+				<feat att="definition" val="해 온 일이나 말 등의 끝을 내다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="ลง, จบ, สร้าง " />
+					<feat att="definition" val=" ทำให้คำพูดหรือเรื่องใดที่ได้ทำมา เป็นต้นจบลงไป" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="conclude" />
+					<feat att="definition" val="To finish an action, speech, etc., in progress." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="terminar, finalizar, acabar" />
+					<feat att="definition" val="Poner punto final a un trabajo o un comentario que se estaba realizando. " />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="12">
+				<feat att="syntacticPattern" val="1이 2를 3으로 짓다" />
+				<feat att="syntacticPattern" val="1이 2를 3-고 짓다 " />
+				<feat att="definition" val="이름 등을 정하다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="สร้าง, ตั้ง " />
+					<feat att="definition" val="กำหนดชื่อหรือสิ่งอื่น " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="name" />
+					<feat att="definition" val="To decide on a name, etc." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="decidir, poner, definir, designar " />
+					<feat att="definition" val="Elegir un nombre." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="13">
+				<feat att="syntacticPattern" val="1이 (2와) 3를 짓다" />
+				<feat att="syntacticPattern" val="1이 2를 3을 짓다 " />
+				<feat att="syntacticAnnotation" val="'2와'가 없으면 1에 복수를 나타내는 말이 온다." />
+				<feat att="definition" val="관계를 맺거나 짝을 이루다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="จับ, กำหนด, สร้าง " />
+					<feat att="definition" val="สร้างความสัมพันธ์หรือทำให้เกิดคู่" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="pair" />
+					<feat att="definition" val="To engage in a relationship or pair up." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="establecer, entablar" />
+					<feat att="definition" val="Mantener relaciones o conformar una pareja." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="72146">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="형용사" />
+			<Lemma>
+				<feat att="writtenForm" val="춥다" />
+			</Lemma>
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="춥따" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/chieut_2005/chuptta.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="추운" />
+				<feat att="pronunciation" val="추운" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="추워" />
+				<feat att="pronunciation" val="추워" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/50000/50000/72146_chuwo.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="추우니" />
+				<feat att="pronunciation" val="추우니" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/50000/50000/72146_chuuni.wav" />
+			</WordForm>
+			<WordForm>
+				<feat att="type" val="활용" />
+				<feat att="writtenForm" val="춥습니다" />
+				<feat att="pronunciation" val="춥씀니다" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="자연 > 기상 및 기후" />
+			<feat att="subjectCategiory" val="날씨와 계절" />
+			<Sense att="id" val="2">
+				<SenseRelation>
+					<feat att="type" val="반대말" />
+					<feat att="id" val="44484" />
+					<feat att="lemma" val="덥다" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="definition" val="대기의 온도가 낮다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="หนาว" />
+					<feat att="definition" val="อุณหภูมิของอากาศต่ำ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="cold" />
+					<feat att="definition" val="(temperature) Low." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="frío" />
+					<feat att="definition" val="Que es baja la temperatura atmosférica." />
+				</Equivalent>
+			</Sense>
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="반대말" />
+					<feat att="id" val="44484" />
+					<feat att="lemma" val="덥다" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="syntacticPattern" val="1이 춥다" />
+				<feat att="definition" val="몸으로 느끼기에 기온이 낮다." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="หนาว, เย็น" />
+					<feat att="definition" val="อุณหภูมิต่ำที่รู้สึกด้วยร่างกาย" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="cold; chilly" />
+					<feat att="definition" val="For one's body to feel that the air is cold and the temperature low." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="frío" />
+					<feat att="definition" val="Con baja temperatura que se siente por el cuerpo." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="27373">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="텔레비전" />
+			</Lemma>
+			<feat att="origin" val="television" />
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="주생활 > 생활 용품" />
+			<feat att="subjectCategiory" val="집 구하기" />
+			<Lemma>
+			<feat att="variant" val="테레비, 텔레비, 텔레비젼" />
+			</Lemma>
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="71302" />
+					<feat att="lemma" val="티브이" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<SenseRelation>
+					<feat att="type" val="참고어" />
+					<feat att="id" val="57568" />
+					<feat att="lemma" val="바보상자" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="definition" val="방송국에서 전파로 보내오는 영상과 소리를 받아서 보여 주는 기계." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="โทรทัศน์, ทีวี" />
+					<feat att="definition" val="เครื่องที่มีหน้าที่เปลี่ยนคลื่นแม่เหล็กไฟฟ้าหรือคลื่นวิทยุที่ได้รับจากสถานีโทรทัศน์หรือวิทยุให้เป็นเสียงและภาพ" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="TV; television" />
+					<feat att="definition" val="A machine that delivers the images and sound that were sent in waves by a broadcasting station." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="televisión, televisor" />
+					<feat att="definition" val="Aparato electrónico que muestra los contenidos audiovisuales transmitidos o retransmitidos desde las emisoras de televisión. " />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="73276">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="학교" />
+			</Lemma>
+			<feat att="origin" val="學校" />
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="학꾜" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/sound_file/hieut_2005/hakkkyo.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="교육 > 교육 기관" />
+			<feat att="subjectCategiory" val="학교생활" />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="72425" />
+					<feat att="lemma" val="학원" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="definition" val="일정한 목적, 교과 과정, 제도 등에 따라 학생을 교육하는 기관." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="โรงเรียน, สถาบันศึกษา" />
+					<feat att="definition" val="หน่วยงานที่มีอาจารย์สอนนักเรียนด้วยระบบ หลักสูตรและวัตถุประสงค์ที่กำหนดไว้" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="school" />
+					<feat att="definition" val="An institution that educates students according to a specific purpose, curriculum, system, etc." />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="escuela, colegio" />
+					<feat att="definition" val="Establecimiento en el que imparten educación a los alumnos de acuerdo con sus respectivos propósitos, planes de estudios y sistemas." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+		<LexicalEntry att="id" val="31670">
+			<feat att="homonym_number" val="0" />
+			<feat att="lexicalUnit" val="단어" />
+			<feat att="partOfSpeech" val="명사" />
+			<Lemma>
+				<feat att="writtenForm" val="학생" />
+			</Lemma>
+			<feat att="origin" val="學生" />
+			<WordForm>
+				<feat att="type" val="발음" />
+				<feat att="pronunciation" val="학쌩" />
+				<feat att="sound" val="https://dicmedia.korean.go.kr/multimedia/naver/2016/10000/02000/31670_hakssaeng.wav" />
+			</WordForm>
+			<feat att="vocabularyLevel" val="초급" />
+			<feat att="semanticCategory" val="교육 > 교수 학습 주체" />
+			<feat att="subjectCategiory" val="소개하기(자기소개)" />
+			<Sense att="id" val="1">
+				<SenseRelation>
+					<feat att="type" val="유의어" />
+					<feat att="id" val="84214" />
+					<feat att="lemma" val="학도" />
+					<feat att="homonymNumber" val="0" />
+				</SenseRelation>
+				<feat att="definition" val="학교에 다니면서 공부하는 사람." />
+				<Equivalent>
+					<feat att="language" val="타이어" />
+					<feat att="lemma" val="นักเรียน" />
+					<feat att="definition" val="บุคคลที่ไปโรงเรียนเพื่อศึกษาเล่าเรียน" />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="영어" />
+					<feat att="lemma" val="student; learner" />
+					<feat att="definition" val="A person who studies in a school. " />
+				</Equivalent>
+				<Equivalent>
+					<feat att="language" val="스페인어" />
+					<feat att="lemma" val="estudiante, alumno" />
+					<feat att="definition" val="Persona que estudia en una escuela." />
+				</Equivalent>
+			</Sense>
+		</LexicalEntry>
+	</Lexicon>
+</LexicalResource>

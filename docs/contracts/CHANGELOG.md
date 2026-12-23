@@ -5,6 +5,39 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 266)
+
+- **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
+  rule's `from`, `to` and stem `notSuffix` entries are read as conjoining jamo, each candidate is composed back into
+  syllables), the stem predicate `lastIn` (the stem's last code point is in a script) and the scripts `jamo-vowel` and
+  `jamo-final`. A format-2 table that uses any of them is refused; an engine of format 2 keeps its bundled copy of a
+  format-3 table (`parse.json` and `budget.json` gain cases).
+- **New `lemma/ko.json`**: decomposition and composition cases and Korean deinflections derived from the grammar
+  (particles, the polite, past and formal endings, honorific 시, the -아/-어 form of irregular verbs), with the work and
+  candidates of the table on hard words. The table is the bundled `ko-lemma` pack (`plugins/data/ko-lemma/rules.json`,
+  #209, Korean plan K3); Go and the web engine run it unit for unit.
+- **Korean interface** (`journal/entries.json` `interfaceLanguages`, `i18n/README.md`): `ko` is an interface
+  language (web catalogue, mails, Android widget and first-run screen).
+- **`languages/profiles.json`, `ko`**: `readings` `["pron"]` (the standard pronunciation in Hangul, not a
+  romanisation), `folding` `["hangul"]`, `compounds` false (#209, Korean plan K1).
+- **New `languages/hangul.json`**: syllable blocks and their jamo, initial consonants, batchim, NFC, the Revised
+  Romanization (only search reads it: owner answer Q3 b), a form's and a query's search key, initial-consonant queries.
+- **`GET /api/search` and the device search** (`offline/search.json`): in Korean the query is read in NFC; a query in
+  Latin letters finds the forms whose Revised Romanization it is or begins (`saram` and `sar` find 사람; the server
+  keeps the key in `forms.fold`, the device in its form index), and an initial-consonant query, also mixed with
+  syllables, finds the forms that begin with syllables of those initials (`ㅅㄹ` and `사ㄹ` find 사랑), after the
+  spellings. The answer's shape is unchanged. A Korean dictionary kept on a device needs installing again to be found
+  these ways (no Korean dictionary has shipped yet).
+- **`cards/typed-answers.json`**: Korean cases (conjoining jamo are the syllable, spaces are not judged, a
+  romanization is never an answer). The journal's and the AI's script check takes Hanja in Korean text as Korean.
+
+## Malay interface and explanation language (contract 265)
+
+- **`journal/entries.json`**: `explanationLanguages` gains `ms` (Malay, #210), so the journal's AI can explain in
+  Malay; `interfaceLanguages` gains `ms`, the new interface catalogue (`i18n/README.md`: the supported list is now
+  `["en", "de", "es", "hr", "ja", "ms", "zh-Hans"]`). A browser asking for `ms-MY` gets Malay; Indonesian (`id`) still
+  gets English.
+
 ## Exam packs (contract 264)
 
 - **A new pack type `exam`** (format `exam-json`, registry `exam_packs`; `exam-packs/README.md`, fixture

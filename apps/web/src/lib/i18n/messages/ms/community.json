@@ -1,0 +1,9 @@
+{
+	"community.lately": "Baru-baru ini",
+	"community.shared.anonymous": "tanpa nama",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "Dek",
+	"community.shared.mnemonics": "Mnemonik untuk perkataan anda",
+	"community.shared.noDecks": "Belum ada dek dikongsi dalam bahasa ini.",
+	"community.shared.words": "{count, plural, other {# perkataan}}"
+}

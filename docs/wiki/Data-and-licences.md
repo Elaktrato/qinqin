@@ -189,7 +189,7 @@ go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses tools/germanpacks/ai
 
 Malay (`ms`) is a study language with English meanings: Standard Malay of Malaysia in Latin (Rumi) script, kept apart from Indonesian (Tatoeba's Indonesian sentences are never read, and Wiktionary's Indonesian-only meanings keep their "(Indonesia)" label). Open Malay dictionary data is thinner than for the other languages, so an AI fills the gaps of the most frequent words. `server/tools/malaypacks` writes:
 
-- `enwiktionary-ms-en`: English Wiktionary's Malay words with their English meanings and IPA (kaikki.org's extract, CC BY-SA 4.0); Jawi spellings are left out, and a form or spelling page points to its word ("passive of makan – to eat").
+- `enwiktionary-ms-en`: English Wiktionary's Malay words with their English meanings and IPA (kaikki.org's extract, CC BY-SA 4.0); Jawi spellings are left out, and a form or spelling page points to its word ("passive of makan – to eat"). For 287 frequent words whose first Wiktionary meaning is a rare one, a reviewed list (`sense-first.tsv`, `REVIEW-senses.md`) puts the everyday meaning first (buku: book before "a lumpy joint").
 - `ms-forms`: the form index that leads an affixed or doubled word to its root (mengatakan, dimakan, rumahnya, buku-buku), from Wiktionary's forms and qinqin's affix rules (meN-, di-, ber-, ter-, peN-, ke-...-an, -kan, -i, -an, -nya, -lah, doubling). The server's rule tables only rewrite suffixes, so the rules run at build time over the frequency list's and the sentences' words, each led to the nearest word the dictionaries have (memberikan to memberi). A passive (di-), an active (meN-) and a doubled noun are named as such in a lookup.
 - `ms-frequency`: FrequencyWords' Malay list (OpenSubtitles 2018, CC BY-SA 4.0, pinned in `server/tools/malaypacks/pin.json`), each word's count added to the word it is or comes from; Indonesian-only words take none.
 - `ms-en-ai`: English meanings for the frequent words no dictionary has, written by an AI model with the root's meaning and Wordnet Bahasa's English words as hints, then reviewed by agents acting as Malay teachers. The answers are committed as `server/tools/malaypacks/ai-glosses.jsonl.gz` (`{"word", "pos", "senses": [...]}`, or `{"word", "skip": true, "why"}` for a name, an English word or a plain clitic form), and the workflow builds the pack from them.
@@ -528,6 +528,33 @@ pre-release and their lines are committed to `plugins/data/remote-packs.tsv`; un
 fetch none of them, and an administrator who wants Portuguese builds them with the workflow or the commands above and
 installs them (an upload in Server admin → Packs, or `qinqin seed --packs <folder>`). The course fills its units' words
 from `pt-levels`: before it is installed, its units have their grammar lessons and reading texts but no word lessons.
+
+## Korean
+
+Korean is a study language with English or Spanish meanings (#209; German follows as an AI-written pack). The backbone
+is the Basic Korean Dictionary (한국어기초사전, krdict) of the National Institute of Korean Language, whose text is under
+CC BY-SA 2.0 KR; its packs stay under that licence and ship its Korean legal code as `LICENSE`. krdict's audio, pictures
+and video are not open: the builder never reads them into a pack. `server/tools/koreanpacks` builds, from the full XML
+export as mirrored at `github.com/spellcheck-ko/korean-dict-nikl` (the commit and file hashes in
+`server/tools/koreanpacks/pin.json`):
+
+- `ko-words` (language-only, no meanings): one entry per krdict entry, keyed `krdict:<id>` so homonyms stay apart (배
+  belly, ship, pear, times, glass); idioms and proverbs, which the export lists under their head word's id, are keyed
+  `krdict:<id>/<headword>`. Each has its part of speech, its standard pronunciation as readings of type `pron` (vowel
+  length marks dropped), and attrs: `unit` (phrase, idiom, proverb or grammar), `homonym`, `level` (krdict's own
+  beginner, intermediate or advanced, not TOPIK), `category`, `topic`, `usage` (krdict's note on what the word follows),
+  `origin` and `originKind` (Hanja, Hanja with Hangul, or a loanword's source), `forms` (krdict's sample conjugated
+  forms with their pronunciation) and `related` (derivatives, synonyms, antonyms, honorific and short forms). Grammar
+  expressions such as -게 되다 are entries of part of speech `grammar`.
+- `krdict-en` and `krdict-es`: each sense's English or Spanish equivalent, split into short meanings at its commas and
+  semicolons, one pack per language pair (`glosses-json` with `senses`), keyed to the `ko-words` entries. Corrections
+  go into `server/tools/koreanpacks/overrides.tsv`.
+
+```sh
+git clone https://github.com/spellcheck-ko/korean-dict-nikl && git -C korean-dict-nikl checkout 42c0d01889f3
+go run ./tools/koreanpacks build --krdict korean-dict-nikl/krdict --version krdict@42c0d01 --out /tmp/ko-packs
+QINQIN_KRDICT=$PWD/korean-dict-nikl/krdict go test ./tools/koreanpacks -run TestRealExport   # builds and imports the whole export
+```
 
 ## Spanish
 
