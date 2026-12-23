@@ -48,8 +48,8 @@ function lineAt(src: string, index: number): number {
 /** The markup of a .svelte file: `<script>`, `<style>` and HTML comments blanked, positions kept. */
 export function markupOnly(src: string): string {
 	return src
-		.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, blank)
-		.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, blank)
+		.replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, blank)
+		.replace(/<style\b[^>]*>[\s\S]*?<\/style\b[^>]*>/gi, blank)
 		.replace(/<!--[\s\S]*?-->/g, blank);
 }
 
@@ -57,7 +57,7 @@ export function markupOnly(src: string): string {
 export function scriptOnly(src: string): string {
 	let out = '';
 	let last = 0;
-	for (const m of src.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/g)) {
+	for (const m of src.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script\b[^>]*>/gi)) {
 		const start = (m.index ?? 0) + m[1].length;
 		out += blank(src.slice(last, start)) + m[2];
 		last = start + m[2].length;
