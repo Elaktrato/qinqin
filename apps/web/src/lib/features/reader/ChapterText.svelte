@@ -183,6 +183,8 @@
 			class:w-end={s.wordEnd}
 			class:tcy={s.upright}
 			class:stress-mark={s.stress}
+			class:accent-grave={s.stress && s.accent === 'grave'}
+			class:accent-tilde={s.stress && s.accent === 'tilde'}
 			class:concealed={s.stress && s.concealed}
 		>
 			{s.text}

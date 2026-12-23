@@ -151,9 +151,9 @@ func buildFiled(c filedConfig) error {
 				}
 			}
 		}
-		if c.lang.variety {
+		if c.lang.variety != nil {
 			for _, t := range ex.tags[s.ID] {
-				if varietyTag(t) {
+				if c.lang.variety.varietyTag(t) {
 					run.tagCounts[t]++
 				}
 				if topicTags[normTag(t)] {
@@ -181,8 +181,8 @@ func buildFiled(c filedConfig) error {
 		linker.context = newContextLinker(rr.Context, run.words)
 	}
 	var vf *varietyFilter
-	if c.lang.variety {
-		vf = newVarietyFilter(rr.Variety, linker)
+	if c.lang.variety != nil {
+		vf = newVarietyFilter(rr.Variety, c.lang.variety, linker)
 	}
 	for _, id := range sortedIDs(run.sentences) {
 		s := run.sentences[id]
@@ -249,8 +249,8 @@ func buildFiled(c filedConfig) error {
 func (r *filedRun) file(p *filedPack, list []*candidate) {
 	rr := r.cfg.lang.section(r.cfg.Rules)
 	steps := []string{stepFiledCoverage}
-	if r.cfg.lang.variety {
-		steps = append(steps, varietyMarks...)
+	if r.cfg.lang.variety != nil {
+		steps = append(steps, r.cfg.lang.variety.marks...)
 	}
 	steps = append(steps, stepFiledNoWord, stepFiledSkip)
 	if len(rr.HeldWords) > 0 {

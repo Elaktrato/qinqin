@@ -51,6 +51,8 @@ which the image downloads and checks when it is built):
 | Russian theme decks (`ru-decks`) | Eight ready-made Russian decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), chosen for qinqin from OpenRussian's words; their stress and meanings come from the installed dictionary packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | European Portuguese grammar (≈ A1–B1) (`pt-grammar`) | Grammar lessons for the Portuguese of Portugal ≈ A1 to B1 explained in English, with IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| Spanish grammar (Spain, ≈ A1–B1) (`es-grammar`) | Grammar lessons for the Spanish of Spain ≈ A1 to B1 explained in English, with the sounds-and-spelling lessons and IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Spanische Grammatik auf Deutsch (Spanien, ≈ A1–B1) (`es-grammar-de`) | The same Spanish grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 | Malay grammar (≈ A1–B1) (`ms-grammar`) | Grammar lessons for Standard Malay of Malaysia ≈ A1 to B1 explained in English, with six sounds-and-spelling lessons in IPA, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
@@ -559,6 +561,62 @@ export as mirrored at `github.com/spellcheck-ko/korean-dict-nikl` (the commit an
 git clone https://github.com/spellcheck-ko/korean-dict-nikl && git -C korean-dict-nikl checkout 42c0d01889f3
 go run ./tools/koreanpacks build --krdict korean-dict-nikl/krdict --version krdict@42c0d01 --out /tmp/ko-packs
 QINQIN_KRDICT=$PWD/korean-dict-nikl/krdict go test ./tools/koreanpacks -run TestRealExport   # builds and imports the whole export
+```
+
+## Spanish
+
+Spanish is a study language with English or German meanings (#207), the Spanish of **Spain** taught (Castilian:
+*vosotros*, Spain's words, the IPA of Madrid); Latin American words and senses are shown with a label. The Portuguese
+rules apply: one language pair per dictionary pack, the shared data in language-only packs. `server/tools/spanishpacks`
+builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0):
+
+- `es-words` (language-only, no meanings): every word with the IPA of Spain as its reading (type `ipa`: English
+  Wiktionary lists Spain's distinción first, *hacer* /aˈθeɾ/), its part of speech and grammar (gender, `common` for
+  *el/la estudiante*, plural and feminine forms) and its conjugation tables without voseo's forms
+  ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)), and
+  the attrs `variety` (`ES` Spain only, `LatAm` Latin America only, `old` a spelling no longer used) and `spelling`
+  (the headword of another spelling: *zebra* leads to *cebra*). Misspellings are left out.
+- `enwiktionary-es-en` and `dewiktionary-es-de`: the English and German meanings, one pack per language pair, keyed to
+  the `es-words` entries; Spain's and common senses first, Latin American ones last with their label ("(Latin America)
+  car", "(Peru) bus"). German Wiktionary has few Spanish entries, so a word with no meaning in a pair takes the German
+  (English) words whose translation table lists it, by the Portuguese rules above (the shared
+  `server/tools/internal/wiktfill`; the check words in `server/tools/spanishpacks/fill-checks.tsv`).
+- `es-forms` (language-only, type `lemma-forms`): the form index that leads a conjugated verb (voseo's *hablás* too), a
+  verb with pronouns joined (*dámelo*: *dar*; *háblame*: *hablar*), a plural or a feminine to its word (*fui*: *ir* and
+  *ser*) and a contraction to its parts (*del*: *de*, *el*)
+  ([lemma contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/lemma/README.md), "Spanish
+  grammemes").
+- `es-frequency` (#207, plan S3) and `es-levels` (#203): the frequency ranks of the `es-words` words, from Hermit
+  Dave's FrequencyWords list for Spanish (OpenSubtitles 2018, CC BY-SA 4.0 content; pinned in
+  `server/tools/ptfrequency/es/pin.json`), and estimated A1–B2 levels, "not official Instituto Cervantes levels".
+  `go run ./tools/ptfrequency --language es` builds them with the Portuguese rules (forms count for their words, the
+  stoplist `es/stoplist.tsv`), plus two Spanish ones: a short form before the noun (*muy*, *gran*, *primer*) keeps its
+  own count, and a spelling no longer used counts for today's (*sólo* for *solo*). Latin American words keep a rank but
+  never enter the Top decks or a level. A1 and A2 are the teachers' placements (`es/levels-placements.tsv`, reviewed
+  by agents acting as native teachers of Spanish from Spain, not yet by a person); B1 and B2 are filled by frequency.
+- `es-sentences-tatoeba-en` and `es-sentences-tatoeba-de` (plan S4): Tatoeba's Spanish sentences (CC BY 2.0 FR, some
+  CC0) with English or German translations, filed under the `es-words` entries through `es-forms`
+  (`go run ./tools/tatoeba spanish`). Tatoeba does not tell Spain's Spanish from Latin America's, so a variety filter
+  drops the sentences tagged Latin American and those with a Latin American word or phrase (rules.json's `spanish`
+  section; `server/tools/tatoeba/REVIEW-es.md`); a sentence with *ustedes* comes after the others of its word.
+- `es-grammar` and `es-grammar-de` (plan S5, bundled, CC BY 4.0, written for qinqin): 11 sounds-and-spelling lessons
+  and 91 grammar points (≈ A1–B1) of Spain's Spanish, explained in English and in German, lesson for lesson the same
+  ([Grammar lessons](Grammar-lessons)); built from `authored/` by `node scripts/build-grammar-pack.mjs --pack es` and
+  `--pack es-de`; reviewed by agents acting as native teachers of Spanish from Spain (and native German speakers for
+  the German pack), not yet by a person (each pack's `REVIEW.md`).
+
+**Building them** (maintainers): label a pull request `spanish-packs` (or run the `spanish-packs` workflow by hand once
+it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/Spanish/` and
+`https://kaikki.org/dewiktionary/Spanisch/` and, for the fill-in, German Wiktionary's German entries and English
+Wiktionary's English entries, reads each Wiktionary's licence page (and stops when it names no CC BY-SA licence),
+records each file's URL, size and SHA-256 in its summary, downloads the pinned FrequencyWords list and Tatoeba's Spanish, English and German sentences, builds the eight packs, writes the build report and the
+`remote-packs.tsv` lines (language `es`; gloss `-` except `de` for `dewiktionary-es-de`) and uploads the pack folders as
+`spanish-packs`, the report with `review-sample.tsv` and `filled.tsv` as `spanish-packs-report` and the zips as
+`spanish-packs-release`. Locally, from `server/`:
+
+```sh
+go run ./tools/spanishpacks build --enwikt kaikki.org-dictionary-Spanish.jsonl --dewikt kaikki.org-dictionary-Spanisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/es-packs \
+  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
 ```
 
 ## Local-only packs

@@ -6,7 +6,7 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|ms] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|es|es-de|ms] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
@@ -100,6 +100,22 @@ export const PT_DE_LEVELS = [
 	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
 ];
 
+// The Spanish packs' levels (#207, Spanish plan S5): the same ids in both explanation languages; estimates, without a
+// badge (es-levels names words, not grammar). The first, sounds, holds the sounds-and-spelling lessons of Spain's
+// Spanish.
+export const ES_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 11 },
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Level A2 · Everyday Spanish', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
+];
+export const ES_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 11 },
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Stufe A2 · Spanisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
+];
+
 const ZH_SOURCE =
 	'Topic coverage follows the grammar outline (语法大纲) of the 《HSK 考试大纲》 / Syllabus for the\n' +
 	'Chinese Proficiency Test, CLEC/CTI, 2025-11 (effective 2026-07). The outline is used as a topic\n' +
@@ -153,6 +169,15 @@ const PT_SOURCE_TAIL =
 	'and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker\n' +
 	'teachers, not yet by a person (REVIEW.md).';
 const PT_SOURCE = 'European Portuguese grammar explained in English. ' + PT_SOURCE_TAIL;
+const ES_SOURCE_TAIL =
+	'The variety taught is the Spanish of Spain (Castilian: vosotros, the pretérito perfecto as Spain uses it, the\n' +
+	'distinción of c/z and s); Latin American forms are named as Latin American, never taught as the norm. The CEFR\n' +
+	'describes what a learner can do, not which grammar to teach, and no Instituto Cervantes text is reproduced: the\n' +
+	'selection and order of grammar points per level are qinqin\u2019s own, and the levels are estimates. Explanations,\n' +
+	'examples, IPA, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents\n' +
+	'acting as native-speaker teachers, not yet by a person (REVIEW.md).';
+const ES_SOURCE = 'Spanish grammar (Spain) explained in English. ' + ES_SOURCE_TAIL;
+const ES_DE_SOURCE = 'Spanish grammar (Spain) explained in German, for German speakers. ' + ES_SOURCE_TAIL;
 const PT_DE_SOURCE = 'European Portuguese grammar explained in German, for German speakers. ' + PT_SOURCE_TAIL;
 
 // PACKS describes each grammar pack the script builds: its directory, its
@@ -275,6 +300,37 @@ export const PACKS = {
 		soundsLevel: 'sounds',
 		twin: 'pt-grammar'
 	},
+	es: {
+		dir: 'es-grammar',
+		levels: ES_LEVELS,
+		scheme: null,
+		heading: '# Spanish grammar (Spain) — coverage',
+		source: ES_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: 'es',
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'es-de': {
+		dir: 'es-grammar-de',
+		levels: ES_DE_LEVELS,
+		scheme: null,
+		heading: '# Spanish grammar (Spain) explained in German — coverage',
+		source: ES_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: 'es',
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds',
+		twin: 'es-grammar'
+	},
 	ms: {
 		dir: 'ms-grammar',
 		levels: MS_LEVELS,
@@ -300,8 +356,22 @@ export const PACKS = {
 // and ã (European Portuguese writes the nasal a ɐ̃) are refused.
 const PT_IPA = new Set([...'aɐeɛɨiɔouəjwbdfɡklʎmnɲpɾʁrsʃtvzʒɫβðɣ\u0303ˈˌ‿ː. ']);
 
-// checkIpa returns '' when reading is a Portuguese IPA transcription by the rule above, else the first problem.
-export function checkIpa(reading) {
+// The IPA of the Spanish packs (#207): a broad transcription of the Spanish of Spain (Madrid: distinción θ, yeísmo
+// ʝ), as es-words' phonemic line writes it, between slashes: the letters below, the tie bar of t͡ʃ (U+0361), the
+// stress marks, the linking mark, the syllable dot and spaces; β ð ɣ for the sounds lessons' softened b, d, g, and ʎ
+// for the lleísmo they mention. A letter of the spelling (c, z, v, y, ñ, h) is refused.
+const ES_IPA = new Set([...'aeiouojwbdfɡklʎmnɲpɾrsθxʝʃtβðɣ\u0361ˈˌ‿. ']);
+
+// checkIpa returns '' when reading is an IPA transcription of the language (pt by default; es) by the rules above,
+// else the first problem.
+export function checkIpa(reading, lang = 'pt') {
+	if (lang === 'es') {
+		if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈaβlo espaˈɲol/';
+		for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+			if (!ES_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the Spanish IPA (spelling letters, capitals and punctuation are refused)`;
+		}
+		return '';
+	}
 	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈʃɐmu mɨ ˈɐnɐ/';
 	const chars = Array.from(reading.slice(1, -1).normalize('NFD'));
 	for (const [i, ch] of chars.entries()) {
@@ -456,7 +526,7 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		if (pack.readings) checkText(`${ep}.reading`, ex.reading, true, 500);
 		else if (pack.ipa && (ex.reading !== undefined || sounds)) {
 			checkText(`${ep}.reading`, ex.reading, true, 500);
-			const problem = (pack.ipaCheck ?? checkIpa)(ex.reading);
+			const problem = pack.ipaCheck ? pack.ipaCheck(ex.reading) : checkIpa(ex.reading, pack.ipa === 'es' ? 'es' : 'pt');
 			if (problem) fail(`${ep}.reading: ${problem}`);
 		} else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
 		if (pack.stress && typeof ex.text === 'string') {

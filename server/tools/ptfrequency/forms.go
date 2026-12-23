@@ -21,7 +21,7 @@ func (ix *index) addForms(dir string) error {
 		return err
 	}
 	defer f.Close()
-	_, err = lemmaforms.Scan("pt", f, func(r lemmaforms.Row) error {
+	_, err = lemmaforms.Scan(lg.code, f, func(r lemmaforms.Row) error {
 		if slices.Contains(r.Tags, lemmaforms.PartTag) {
 			return nil
 		}

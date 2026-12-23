@@ -3,7 +3,7 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import { hasInWordReadings } from '#lib/languages/profiles.ts';
-	import { stripStress } from '#lib/languages/stress.ts';
+	import { stripReading } from '#lib/languages/stress.ts';
 	import { useSentenceStress } from '#lib/languages/useSentenceStress.svelte.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { segmentBatch } from '#lib/api/segment.ts';
@@ -123,7 +123,7 @@
 					marks={stress.marks(entry.language, sentence.hanzi, sentence.pinyin)}
 				/>
 			</p>
-			{#if roman.text(sentence.pinyin, entry.language) && !(hasInWordReadings(entry.language) && stripStress(sentence.pinyin) === sentence.hanzi)}
+			{#if roman.text(sentence.pinyin, entry.language) && !(hasInWordReadings(entry.language) && stripReading(entry.language, sentence.pinyin) === sentence.hanzi)}
 				<p class="fa-reading">{sentence.pinyin}</p>
 			{/if}
 			{#if sentence.translation}

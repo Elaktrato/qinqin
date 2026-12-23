@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"qinqin/tools/internal/wiktfill"
 	"strconv"
 	"strings"
 )
@@ -114,7 +115,7 @@ func readFilled(path string) (map[string]map[string]bool, error) {
 	for i, line := range strings.Split(strings.TrimRight(string(b), "\n"), "\n") {
 		f := strings.Split(line, "\t")
 		if i == 0 {
-			if line != filledHeader {
+			if line != wiktfill.FilledHeader {
 				return nil, fmt.Errorf("%s: header %q", path, line)
 			}
 			continue
@@ -122,7 +123,7 @@ func readFilled(path string) (map[string]map[string]bool, error) {
 		if len(f) != 6 {
 			return nil, fmt.Errorf("%s: line %d has %d fields, want 6", path, i+1, len(f))
 		}
-		if f[0] != reasonFilled {
+		if f[0] != wiktfill.ReasonFilled {
 			continue
 		}
 		if out[f[1]] == nil {

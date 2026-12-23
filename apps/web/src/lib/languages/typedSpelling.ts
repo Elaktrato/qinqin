@@ -7,6 +7,7 @@
 // that differs only in them, or is spelled as before 1990, is right all the same. Other languages are unchanged;
 // nothing is ever transliterated (moloko is not молоко).
 
+import { stripAccents } from './accents';
 import { currentSpellings, stripDiacritics } from './diacritics';
 import { optionalAccent } from './minimalPairs';
 import { folds } from './profiles';
@@ -22,12 +23,13 @@ export function typesSpelledOut(language: string | null | undefined): boolean {
 /**
  * spelledOut: an answer (already normalised and lower-cased) as the language's folding compares it: in German ä ö ü
  * ß written ae oe ue ss (a decomposed umlaut, u + U+0308, counts as ü); in Russian without stress marks and with ё
- * written е. The text unchanged in any other language.
+ * written е; in Lithuanian without accent marks (vaĩkas is vaikas, #206). The text unchanged in any other language.
  */
 export function spelledOut(text: string, language: string | null | undefined): string {
 	let out = text;
 	if (typesSpelledOut(language)) out = out.normalize('NFC').replace(/[äöüßẞ]/gu, (c) => GERMAN_LETTERS[c]);
 	if (folds(language, 'stress')) out = stripStress(out);
+	if (folds(language, 'accents')) out = stripAccents(out);
 	if (folds(language, 'yo')) out = foldYo(out.normalize('NFC'));
 	return out;
 }

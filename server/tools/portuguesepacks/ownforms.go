@@ -27,7 +27,7 @@ func (lx *lexicon) addOwnDeterminers() {
 		if len(words) == 0 || slices.ContainsFunc(words, func(l *lemma) bool { return l.pos == "determiner" }) {
 			continue
 		}
-		lx.st.ownForms = append(lx.st.ownForms, e.Word+"|"+posName(e.Pos))
+		lx.st.ownForms = append(lx.st.ownForms, e.Word+"|"+packkit.PosName(e.Pos))
 		lx.addLemma(e)
 	}
 	lx.detForms = nil

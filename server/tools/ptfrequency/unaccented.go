@@ -46,7 +46,7 @@ func (ix *index) unaccented(mapped []listedForm) ([]listedForm, []string) {
 			}
 		}
 		if best < 0 || m.count >= mapped[best].count || slices.ContainsFunc(m.words, func(i int) bool {
-			return ix.isHead(i, m.form) && ix.words[i].variety != varietyPre1990
+			return ix.isHead(i, m.form) && ix.words[i].variety != lg.old
 		}) {
 			continue
 		}
