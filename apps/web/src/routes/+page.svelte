@@ -74,9 +74,21 @@
 		if (user === null || ws === null) return false;
 		if (setupOffered(deviceStorage(), user) || !looksNew(session.workspaces.list)) return false;
 		try {
-			const history = await loadStudyHistory(session.study, ws.id);
-			const fresh =
-				history.cards.length === 0 && (history.known?.length ?? 0) === 0 && history.courseEvents.length === 0;
+			// Every workspace, not only the current one: a learner who studied in another language is not new. Stops
+			// at the first one with anything in it; once per device, so the loads are paid at most once.
+			let fresh = true;
+			for (const w of session.workspaces.list) {
+				const h = await loadStudyHistory(session.study, w.id);
+				fresh =
+					h.cards.length === 0 &&
+					h.reviews.length === 0 &&
+					(h.known?.length ?? 0) === 0 &&
+					h.courseEvents.length === 0 &&
+					h.grammarRuns.length === 0 &&
+					(h.drillAnswers?.length ?? 0) === 0 &&
+					(h.practice?.length ?? 0) === 0;
+				if (!fresh) break;
+			}
 			// Asked once per device either way: a learner who already studies here is not checked again.
 			markSetupOffered(deviceStorage(), user);
 			return fresh;

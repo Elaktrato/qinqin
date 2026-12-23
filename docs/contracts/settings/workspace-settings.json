@@ -95,6 +95,12 @@
    "owner": "apps/web/src/lib/languages/hanScript.ts"
   },
   {
+   "key": "setupStart",
+   "shape": "boolean: Setup asked where the learner starts in this workspace (Home then offers only the course start and the starter set); anything but true is false",
+   "default": false,
+   "owner": "apps/web/src/lib/starter/startOffer.ts"
+  },
+  {
    "key": "interfaceLanguage",
    "shape": "string: a language tag (i18n/language-tags.json, not empty)",
    "default": "absent: use the account's interface language; see settings/interface-language.json",
