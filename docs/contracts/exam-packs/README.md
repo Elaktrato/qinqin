@@ -135,6 +135,8 @@ above holds, unknown members included, and nothing follows the object.
   `short`, `instruction`, and `available`, the items the pack holds of the type).
 - `GET /api/exam-packs/{id}` (signed in): the same pack and its `items` as exam.json writes them, answers and
   explanations included. 404 for an unknown pack.
+- Offline: the service worker keeps both GETs per signed-in session (`apps/web/src/lib/pwa/sw/classify.ts`), and the
+  exams screen fetches every listed pack once while online, so an exam can be started without a connection.
 - `POST /api/exam-packs/words` `{language, words: [{form, reading?}]}` (signed in, at most 200 words): per word, in
   order, the dictionary entry it resolves to as a deck pack's word does (`decks`, "Resolving"), as a deck entry with one
   gloss, or `null`.
