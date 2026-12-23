@@ -13,6 +13,9 @@ import {
 	groupRows,
 	groupTopics,
 	jaTargets,
+	koSuggest,
+	koTargets,
+	koTopics,
 	exchangeFiles,
 	overlayAnnotations,
 	parseJsonLines,
@@ -509,4 +512,101 @@ test('msTargets: A1-B1 placements in level then file order, each word once, keye
 		[1, 2, 3, 4]
 	);
 	assert.deepEqual(t[0].senses, []);
+});
+
+test('decide: a word no teacher has read yet keeps the suggestion as suggested (Korean, #209)', () => {
+	const d = decide({ t: ['food'], n: 'the tables give drink' }, {});
+	assert.deepEqual(d, { t: ['food'], confidence: 0.4, review: 'suggested', note: 'the tables give drink' });
+});
+
+test('koTargets: beginner then intermediate entries in dictionary order, keyed by entry, with category, topic and four meanings', () => {
+	const entries = [
+		{ key: 'krdict:3', written: '사과', pos: ['noun'], attrs: { level: 'intermediate', category: '사회 생활 > 언어 행위' } },
+		{ key: 'krdict:1', written: '사과', pos: ['noun'], attrs: { level: 'beginner', category: '식생활 > 과일', topic: '음식 주문하기' } },
+		{ key: 'krdict:2', written: '가결', pos: ['noun'], attrs: { level: 'advanced' } },
+		{ key: 'krdict:4/가스 요금', written: '가스 요금', pos: ['phrase'], attrs: { level: 'intermediate' } }
+	];
+	const glosses = new Map([['krdict:1', [['apple'], ['b'], ['c'], ['d'], ['e']]]]);
+	const t = koTargets(entries, glosses);
+	assert.deepEqual(
+		t.map((w) => w.key),
+		['krdict:1', 'krdict:3', 'krdict:4/가스 요금']
+	);
+	assert.deepEqual(t[0], { key: 'krdict:1', form: '사과', pos: 'noun', senses: [1, 2, 3, 4].map((n) => ({ n, glosses: [['apple'], ['b'], ['c'], ['d']][n - 1] })), picture: [], category: '식생활 > 과일', topic: '음식 주문하기' });
+	assert.equal(t[2].category, undefined);
+});
+
+test('koTopics: the category row for the part of speech wins over `*`; the krdict topic only stands in for a missing category', () => {
+	const ids = ['food', 'drink', 'actions', 'function', 'qualities', 'greetings'];
+	const of = koTopics(
+		[
+			{ category: '식생활 > 과일', pos: '*', topics: 'food' },
+			{ category: '개념 > 정도', pos: '*', topics: 'qualities' },
+			{ category: '개념 > 정도', pos: 'adverb', topics: 'function,qualities' }
+		],
+		[
+			{ topic: '음식 주문하기', topics: 'food,drink' },
+			{ topic: '인사하기', topics: 'greetings' },
+			{ topic: '한국 생활', topics: '' }
+		],
+		ids
+	);
+	assert.deepEqual(of({ form: '사과', category: '식생활 > 과일', topic: '인사하기', pos: 'noun' }), ['food']);
+	assert.deepEqual(of({ form: '너무', category: '개념 > 정도', pos: 'adverb' }), ['function', 'qualities']);
+	assert.deepEqual(of({ form: '심하다', category: '개념 > 정도', pos: 'adjective' }), ['qualities']);
+	assert.deepEqual(of({ form: '주문', topic: '음식 주문하기', pos: 'noun' }), ['food', 'drink']);
+	assert.deepEqual(of({ form: '한국', topic: '한국 생활', pos: 'noun' }), []);
+	assert.deepEqual(of({ form: '-가', pos: 'affix' }), []);
+	assert.throws(() => of({ form: 'x', key: 'k', category: '새 범주', pos: 'noun' }), /not in ko-categories.tsv/);
+	assert.throws(() => of({ form: 'x', key: 'k', topic: '새 주제', pos: 'noun' }), /not in ko-krdict-topics.tsv/);
+	assert.throws(() => koTopics([{ category: 'a', pos: '*', topics: 'sports' }], [], ids), /unknown topic sports/);
+});
+
+test('koTopics: a row naming the word wins over the part of speech and `*`; a row with no topics leaves its words to the labeller', () => {
+	const ids = ['money', 'business', 'shopping', 'actions', 'numbers', 'time', 'character'];
+	const of = koTopics(
+		[
+			{ category: '경제 행위', pos: '*', words: '', topics: 'money,business' },
+			{ category: '경제 행위', pos: '*', words: '사다, 팔다', topics: 'shopping,money' },
+			{ category: '경제 행위', pos: 'verb', words: '빌리다', topics: 'money,actions' },
+			{ category: '태도', pos: '*', words: '', topics: '' },
+			{ category: '태도', pos: 'adjective', words: '', topics: 'character' }
+		],
+		[],
+		ids
+	);
+	assert.deepEqual(of({ form: '투자', category: '경제 행위', pos: 'noun' }), ['money', 'business']);
+	assert.deepEqual(of({ form: '팔다', category: '경제 행위', pos: 'verb' }), ['shopping', 'money']);
+	assert.deepEqual(of({ form: '빌리다', category: '경제 행위', pos: 'verb' }), ['money', 'actions']);
+	assert.deepEqual(of({ form: '빌리다', category: '경제 행위', pos: 'noun' }), ['money', 'business'], 'the word row is for its part of speech only');
+	assert.deepEqual(of({ form: '착하다', category: '태도', pos: 'adjective' }), ['character']);
+	assert.deepEqual(of({ form: '함부로', category: '태도', pos: 'adverb' }), [], 'the labeller labels it');
+	assert.throws(
+		() => koTopics([{ category: 'a', pos: '*', words: 'x', topics: 'money' }, { category: 'a', pos: '*', words: 'y,x', topics: 'time' }], [], ids),
+		/a \(\*, x\) twice/
+	);
+});
+
+test('koSuggest: the labeller\'s own answers stand; the tables suggest for the other items; a word they leave bare has none', () => {
+	const batch = {
+		language: 'ko',
+		batch: 1,
+		reviewers: { suggest: 'ko-labeller' },
+		items: [
+			{ i: 1, key: 'krdict:1', form: '사과', pos: 'noun', category: 'fruit' },
+			{ i: 2, key: 'krdict:2', form: '사과', pos: 'noun', category: 'speech' },
+			{ i: 3, key: 'krdict:3', form: '-가', pos: 'affix' }
+		],
+		suggest: [{ i: 2, t: ['feelings'], n: 'the tables give work' }]
+	};
+	const topicOf = (it) => (it.category === 'fruit' ? ['food'] : it.category === 'speech' ? ['work'] : []);
+	const full = koSuggest(batch, topicOf);
+	assert.deepEqual(full.suggest, [{ i: 1, t: ['food'] }, { i: 2, t: ['feelings'], n: 'the tables give work' }]);
+	assert.equal(batch.suggest.length, 1, 'the batch itself is left as it is');
+	const file = buildLabels('ko', [full], new Map(), IDS, { license: 'CC-BY-SA-2.0-KR', attribution: 'A', reviewers: [] });
+	assert.equal(file.license, 'CC-BY-SA-2.0-KR');
+	assert.deepEqual(file.labels, [
+		{ key: 'krdict:1', form: '사과', topics: ['food'], confidence: 0.4, basis: 'agent', review: 'suggested', by: ['ko-labeller'] },
+		{ key: 'krdict:2', form: '사과', topics: ['feelings'], confidence: 0.4, basis: 'agent', review: 'suggested', by: ['ko-labeller'], note: 'the tables give work' }
+	]);
 });

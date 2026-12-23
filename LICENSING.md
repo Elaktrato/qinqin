@@ -144,7 +144,7 @@ not yet by a person (`REVIEW-pt.md` beside it).
 
 ### The topic labels: CC BY-SA 4.0
 
-The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json`, `pt.json` (#747) and `ms.json` (#210)) are written for the project
+The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json`, `pt.json` (#747), `ms.json` (#210) and `ko.json` (#209)) are written for the project
 (the topics were suggested by an agent and reviewed by agents acting as native-language teachers, or taken from the
 group of the word's OpenMoji picture through the project's own group → topic table) and are shared under
 **CC BY-SA 4.0**, not the project's CC BY 4.0 (orchestrator ruling, 2026-11-28, under the owner's "licensing first"
@@ -154,6 +154,17 @@ CC BY-SA 4.0). Each file's `attribution` credits qinqin contributors, CC-CEDICT,
 or English Wiktionary (with FrequencyWords), and OpenMoji; the group table `scripts/topics/openmoji-groups.tsv`, the group → topic table and the review batches in
 `scripts/topics/` are under the same licence (`scripts/topics/NOTICE.md`). The owner may loosen this later. The topic
 list itself (`docs/contracts/topics/topics.json`, ids and scopes) is the project's and stays CC BY 4.0.
+
+The **Korean** topic labels (`ko.json`, #209) are the exception: they are made from the Basic Korean Dictionary's own
+semantic categories (through the project's tables `scripts/topics/ko-categories.tsv` and `ko-krdict-topics.tsv`) and
+keyed to its entries, so they are an adaptation of krdict, and, as for the Korean packs ("Korean data" below, where
+whether 2.0 KR reaches 4.0 is left open), they stay under **CC BY-SA 2.0 KR**: the file's `license` is
+`CC-BY-SA-2.0-KR`, its `attribution` credits NIKL's Basic Korean Dictionary, and the Korean batches
+(`scripts/topics/ko/`) and the two tables are under the same licence (`scripts/topics/NOTICE.md`). Like the other
+labels files (CC BY-SA 4.0) it is embedded in the server, whereas the BY-SA packs are only served by it; the owner
+confirmed on 2026-12-23 that the CC BY-SA 2.0 KR labels file is embedded the same way. They are suggested
+labels reviewed by agents acting as Korean teachers, **not yet by a person** (`scripts/topics/ko/REVIEW.md`). Credited apart on the Sources page
+("qinqin Korean topic labels").
 
 ## Third-party data keeps its own licence
 

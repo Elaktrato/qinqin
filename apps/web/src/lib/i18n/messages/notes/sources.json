@@ -1,6 +1,7 @@
 {
 	"sources.audio.aiVoice": "On the Sources page under Audio: how AI voices (#301) are made and that they are never redistributed.",
 	"sources.core.pdfjs": "Sources page, under pdf.js: what it does in the app and the licences of the parts the app ships. Keep the licence names in English.",
+	"sources.core.topicLabelsKo": "Sources page, under qinqin Korean topic labels: how the Korean topic labels were made and their licence. Keep the dictionary's name (Basic Korean Dictionary, 한국어기초사전 in Korean), the institute's name and the licence name CC BY-SA 2.0 KR; say plainly that they are suggestions reviewed by agents acting as Korean teachers, not yet by a person.",
 	"sources.credit.grammarDrills": "Sources page, under Practice: the notice of the Russian grammar drills' own data (aspect pairs, sentence frames), credited to the project; reviewed by AI agents acting as native Russian teachers, not yet by a human.",
 	"sources.credit.ptGrammarDrills": "Sources page, under Practice: the notice of the Portuguese grammar drills' own data (articles, person cues, skip lists), credited to the project; reviewed by AI agents acting as native European Portuguese teachers, not yet by a human.",
 	"sources.dictionaries.hint": "<code> wraps a command; keep it untranslated.",

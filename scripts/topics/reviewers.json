@@ -53,5 +53,12 @@
    { "id": "ms-teacher-2", "kind": "agent", "stage": "review", "role": "A native Malay speaker from Johor Bahru who trains teachers of Malay as a foreign language and writes graded readers for beginners and intermediate learners; watches for Indonesian meanings taken for Malaysian ones." },
    { "id": "ms-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native Malay speaker who heads the Malay department of a Kuala Lumpur language centre and designs its A1-B1 curriculum; decides where the two teachers disagree." }
   ]
+ },
+ "ko": {
+  "license": "CC-BY-SA-2.0-KR",
+  "attribution": "Topic labels for Korean words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 2.0 KR: topics taken from each word's semantic category and topic in the Basic Korean Dictionary through the project's tables, or suggested by an agent where the tables give none; suggested labels reviewed by agents acting as Korean teachers, not yet by a person. Adapted from: the Basic Korean Dictionary (한국어기초사전, National Institute of Korean Language (국립국어원), https://krdict.korean.go.kr, CC BY-SA 2.0 KR), whose entries key the labels, whose learner levels chose the words, whose semantic categories and topics give most of the topics and whose English meanings (krdict-en) the agent read. Licence: https://creativecommons.org/licenses/by-sa/2.0/kr/",
+  "reviewers": [
+   { "id": "ko-labeller", "kind": "agent", "stage": "suggest", "role": "A lexicographer and teacher of Korean as a foreign language who wrote the tables from the Basic Korean Dictionary's semantic categories and topics to the topic list, and labels the words the tables leave without a topic (and the ones where they are wrong), using their krdict-en meanings." }
+  ]
  }
 }

@@ -3,7 +3,7 @@
 // picture matcher: it needs the `claude` command line and is never part of a
 // build or a test.
 //
-//   node scripts/topic-agents.mjs plan <zh|ja|ru|pt|ms> [--list <levels.json>] [--ru <dir> --cache <dir>] [--pt <dir> --cache <dir>] [--ms <dir>]
+//   node scripts/topic-agents.mjs plan <zh|ja|ru|pt|ms|ko> [--list <levels.json>] [--ru <dir> --cache <dir>] [--pt <dir> --cache <dir>] [--ms <dir>] [--ko <dir>]
 //       puts the words no batch has yet into new batches
 //       scripts/topics/<lang>/batch-NN.json (items only); existing batches
 //       are kept, so a changed list only adds work. Chinese: HSK 1-4 of plugins/data/hsk-words. Japanese:
@@ -20,6 +20,14 @@
 //       Russian, with CLDR's pt and pt-PT names. Malay (#210): A1-B1 of the
 //       ms-levels placements, each keyed by its written form, the English
 //       meanings from --ms <dir> (a malaypacks build; run ms needs it too).
+//       Korean (#209): the beginner and intermediate entries of ko-words (the
+//       Basic Korean Dictionary's own levels), each keyed by its entry key
+//       (krdict:<id>) with its part of speech, semantic category and krdict
+//       topic, the English meanings from krdict-en, from --ko <dir> (a
+//       directory with the unpacked ko-words and krdict-en packs; run ko needs
+//       it too). Their suggestion is mostly the tables' (ko-categories.tsv,
+//       ko-krdict-topics.tsv): run ko suggest asks only for the words the
+//       tables leave without a topic.
 //   node scripts/topic-agents.mjs rekey pt --pt <dir>
 //       moves the Portuguese batch items to the keys of another pt-words
 //       build (the entry each form resolves to) and lists what changed: run
@@ -57,7 +65,7 @@ import { openmojiConcepts, parseJMdict, parseTsv, svgLooksPlain } from './images
 import { fetchPinned, zipExtract, zipList } from './images-io.mjs';
 import { matchEntries } from './picture-match.mjs';
 import { batchFiles, inputs, root } from './build-topic-labels.mjs';
-import { GROUP_TOPICS_HEADER, cedictSenses, decide, exchangeFiles, groupRows, groupTopics, jaTargets, msTargets, overlayAnnotations, parseJsonLines, pictureTopics, ptPrune, ptRekey, ptTargets, ptWordInfo, readAnswers, ruTargets, senseRows, zhTargets } from './topics-lib.mjs';
+import { GROUP_TOPICS_HEADER, cedictSenses, decide, exchangeFiles, groupRows, groupTopics, jaTargets, koSuggest, koTargets, msTargets, overlayAnnotations, parseJsonLines, pictureTopics, ptPrune, ptRekey, ptTargets, ptWordInfo, readAnswers, ruTargets, senseRows, zhTargets } from './topics-lib.mjs';
 
 const BATCH = 150;
 const JA_LEVELS = ['≈ N5', '≈ N4', '≈ N3'];
@@ -68,12 +76,13 @@ const MS_LEVELS = ['A1', 'A2', 'B1'];
 const MAX_PER_CONCEPT = 12;
 
 function opts(a) {
-	const o = { list: '', ru: '', pt: '', ms: '', cache: '', answers: '', jobs: 4, batches: null };
+	const o = { list: '', ru: '', pt: '', ms: '', ko: '', cache: '', answers: '', jobs: 4, batches: null };
 	for (let i = 0; i < a.length; i += 2) {
 		if (a[i] === '--list') o.list = a[i + 1];
 		else if (a[i] === '--ru') o.ru = a[i + 1];
 		else if (a[i] === '--pt') o.pt = a[i + 1];
 		else if (a[i] === '--ms') o.ms = a[i + 1];
+		else if (a[i] === '--ko') o.ko = a[i + 1];
 		else if (a[i] === '--cache') o.cache = a[i + 1];
 		else if (a[i] === '--answers') o.answers = resolve(a[i + 1]);
 		else if (a[i] === '--jobs') o.jobs = Number(a[i + 1]);
@@ -198,8 +207,16 @@ function msTargetList(o) {
 	return msTargets(placements, senses, MS_LEVELS);
 }
 
+/** The Korean targets (#209): koTargets on the ko-words and krdict-en packs of --ko <dir> (neither is in git). */
+function koTargetList(o) {
+	if (!o.ko) throw new Error('Korean needs --ko <dir> (the unpacked ko-words and krdict-en packs)');
+	const glosses = new Map(entriesOfPack(join(o.ko, 'krdict-en'), 'glosses.json').map((g) => [g.key, g.senses]));
+	return koTargets(entriesOfPack(join(o.ko, 'ko-words'), 'dictionary.json'), glosses);
+}
+
 async function targets(lang, o, cmd) {
 	if (lang === 'ru') return ruTargetList(o);
+	if (lang === 'ko') return koTargetList(o);
 	if (lang === 'ms') return msTargetList(o);
 	if (lang === 'pt') return cmd === 'plan' ? ptTargetList(o) : ptBatchWords();
 	const list = o.list;
@@ -215,7 +232,7 @@ async function targets(lang, o, cmd) {
 	return jaTargets(JSON.parse(readFileSync(file, 'utf8')), jmdict, picture, JA_LEVELS);
 }
 
-const LANGUAGE = { zh: 'Mandarin Chinese', ja: 'Japanese', ru: 'Russian', pt: 'European Portuguese (the Portuguese of Portugal)', ms: 'Malay (Standard Malay of Malaysia)' };
+const LANGUAGE = { zh: 'Mandarin Chinese', ja: 'Japanese', ru: 'Russian', pt: 'European Portuguese (the Portuguese of Portugal)', ms: 'Malay (Standard Malay of Malaysia)', ko: 'Korean (the standard Korean of South Korea)' };
 
 function topicBlock() {
 	const list = JSON.parse(readFileSync(join(root, 'docs/contracts/topics/topics.json'), 'utf8')).topics;
@@ -234,7 +251,9 @@ const wordLine = (w) =>
 		? `${w.i} | ${w.form} (${w.pos}) | picture: ${w.picture.join(', ') || '-'}`
 		: w.lang === 'ms'
 			? `${w.i} | ${w.form} | ${sensesText(w)}`
-			: `${w.i} | ${w.form} | ${w.reading ?? ''}${w.pos ? ` (${w.pos})` : ''} | ${sensesText(w)} | picture: ${w.picture.join(', ') || '-'}`;
+			: w.lang === 'ko'
+				? `${w.i} | ${w.form} (${w.pos}) | ${sensesText(w)}`
+				: `${w.i} | ${w.form} | ${w.reading ?? ''}${w.pos ? ` (${w.pos})` : ''} | ${sensesText(w)} | picture: ${w.picture.join(', ') || '-'}`;
 
 const RULES_COMMON = `Rules for labels:
 - 1 to 3 topic ids per word, the best fit first: the theme a teacher would teach the word in.
@@ -259,7 +278,12 @@ const RULES_MS = RULES_COMMON.replace(
 	/- The word is labelled as a whole by "t"[^\n]*\n/,
 	'- The word is labelled as a whole by "t", as a course of Standard Malay of Malaysia means it: the word and the meanings a learner at A1-B1 (beginner to intermediate) meets in Malaysia. There are no sense entries: when two common meanings belong to clearly different topics (buku: book and knuckle; bulan: moon and month), give both topics in "t", the more common first. Indonesian-only, rare, figurative and vulgar meanings do not choose a topic; common colloquial words count as normal. An affixed word (pekerjaan, berjalan) is labelled by its own meaning, not its root\'s.\n'
 ).replace(/- "picture" is the topic of an emoji picture[^\n]*\n/, '');
-const rules = (lang) => (lang === 'ru' ? RULES_RU : lang === 'pt' ? RULES_PT : lang === 'ms' ? RULES_MS : RULES_COMMON);
+// Korean labels are whole words too (topics-lib.mjs senseRows): one Basic Korean Dictionary entry each
+const RULES_KO = RULES_COMMON.replace(
+	/- The word is labelled as a whole by "t"[^\n]*\n/,
+	'- The word is one entry of the Basic Korean Dictionary (a homograph is another entry), labelled as a whole by "t", as a course of Korean means it: the word with the part of speech given and the meanings a learner at beginner to intermediate level meets in South Korea. There are no sense entries: when two common meanings belong to clearly different topics, give both topics in "t", the more common first. Rare, figurative and vulgar meanings do not choose a topic. A -하다 verb or a derived word is labelled by its own meaning; affixes, endings and auxiliary verbs are "function" unless their meaning clearly belongs to a theme; an idiom (phrase) by what it means, not by its literal words.\n'
+).replace(/- "picture" is the topic of an emoji picture[^\n]*\n/, '');
+const rules = (lang) => (lang === 'ru' ? RULES_RU : lang === 'pt' ? RULES_PT : lang === 'ms' ? RULES_MS : lang === 'ko' ? RULES_KO : RULES_COMMON);
 
 function prompt(lang, stage, role, words, batch) {
 	const head = `You are ${role[0].toLowerCase()}${role.slice(1)}\n\nA language-learning app for ${LANGUAGE[lang]} fills its course units by theme. Each word gets topics from this fixed list (id: what belongs to it):\n\n${topicBlock()}\n\n${rules(lang)}\n\n`;
@@ -269,7 +293,9 @@ function prompt(lang, stage, role, words, batch) {
 			? 'Each word line is: number | word (part of speech) | picture topic.'
 			: lang === 'ms'
 				? 'Each word line is: number | word | its English dictionary meanings (numbered; meanings marked AI were written by an AI model).'
-				: 'Each word line is: number | word | reading | dictionary senses (numbered) | picture topic.';
+				: lang === 'ko'
+					? 'Each word line is: number | word (part of speech) | its English dictionary meanings (numbered).'
+					: 'Each word line is: number | word | reading | dictionary senses (numbered) | picture topic.';
 	// Russian labels have no sense entries (topics-lib.mjs senseRows)
 	const s = senseRows(lang) ? ', "s": {...} (only if needed)' : '';
 	if (stage === 'suggest') {
@@ -291,7 +317,7 @@ function prompt(lang, stage, role, words, batch) {
 
 /** Which listed word a batch item is: the form (Chinese, one item per form), the form and reading (Japanese), or the
  * ru-words entry (Russian, one item per entry). */
-const identity = (lang, w) => (lang === 'zh' || lang === 'pt' || lang === 'ms' ? w.form : lang === 'ru' ? w.key : `${w.form}\t${w.reading ?? ''}`);
+const identity = (lang, w) => (lang === 'zh' || lang === 'pt' || lang === 'ms' ? w.form : lang === 'ru' || lang === 'ko' ? w.key : `${w.form}\t${w.reading ?? ''}`);
 
 let idList;
 const ids = () => (idList ??= inputs().ids);
@@ -324,7 +350,9 @@ function pending(lang, stage, batch) {
 
 /** The words of a batch this stage still has to answer, as the prompt shows them. */
 function todoOf(lang, stage, file, byWord) {
-	const batch = JSON.parse(readFileSync(file, 'utf8'));
+	const raw = JSON.parse(readFileSync(file, 'utf8'));
+	// a Korean batch holds only the labeller's own answers: the tables give the rest of the suggestion
+	const batch = lang === 'ko' ? koSuggest(raw, inputs().koTopicOf) : raw;
 	// a word the current list no longer has is left as it is
 	const todo = pending(lang, stage, batch).filter((it) => byWord.has(identity(lang, it)));
 	return { batch, todo, words: todo.map((it) => ({ ...byWord.get(identity(lang, it)), lang, i: it.i, decided: it.decided })) };
@@ -387,7 +415,7 @@ export function formatBatch(b) {
 
 async function main() {
 	const [cmd, lang, ...rest] = process.argv.slice(2);
-	if (!['zh', 'ja', 'ru', 'pt', 'ms'].includes(lang)) throw new Error('usage: topic-agents.mjs plan|run|rekey|prune <zh|ja|ru|pt|ms> ...');
+	if (!['zh', 'ja', 'ru', 'pt', 'ms', 'ko'].includes(lang)) throw new Error('usage: topic-agents.mjs plan|run|rekey|prune <zh|ja|ru|pt|ms|ko> ...');
 	if (cmd === 'rekey') {
 		const o = opts(rest);
 		if (lang !== 'pt' || !o.pt) throw new Error('usage: topic-agents.mjs rekey pt --pt <portuguesepacks build>');
@@ -435,6 +463,8 @@ async function main() {
 				if (w.reading) it.reading = w.reading;
 				// Portuguese: run pt reads the words from the batches, so the picture hint is kept with the item
 				if (lang === 'pt' && w.picture.length) it.picture = w.picture;
+				// Korean: what the tables read (koTopics)
+				if (lang === 'ko') Object.assign(it, { pos: w.pos }, w.category ? { category: w.category } : {}, w.topic ? { topic: w.topic } : {});
 				return it;
 			});
 			const number = first + n + 1;
