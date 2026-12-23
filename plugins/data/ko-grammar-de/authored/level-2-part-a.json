@@ -1,0 +1,1480 @@
+{
+ "level": {
+  "id": "level-2"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "Formal style: -(스)ㅂ니다",
+   "lesson": {
+    "id": "l2-hamnida",
+    "level": "level-2",
+    "title": "Die förmliche Form: -습니다, -ㅂ니다",
+    "summary": "Die förmlich-höfliche Form hört man in Durchsagen, Nachrichten, Vorträgen, beim Militär und gegenüber Kunden. Aussagen enden auf -습니다 nach Konsonant und -ㅂ니다 nach Vokal, Fragen auf -습니까 und -ㅂ니까.",
+    "pattern": [
+     "Stamm (Konsonant) + 습니다/습니까: 먹습니다, 있습니까?",
+     "Stamm (Vokal) + ㅂ니다/ㅂ니까: 갑니다, 학생입니다",
+     "ㄹ-Stämme verlieren ㄹ: 살다 → 삽니다, 알다 → 압니까?"
+    ],
+    "body": [
+     "Neben der alltäglich höflichen 해요-Form gibt es eine förmlichere, 합니다체. Man hört sie in Geschäften und Banken (어서 오십시오), in den Nachrichten, in Reden und Besprechungen, und in Briefen an Fremde ist sie die sichere Wahl. Nach Konsonant kommt -습니다 (먹습니다, 좋습니다), nach Vokal -ㅂ니다 (갑니다, 감사합니다); die Kopula wird bei jedem Nomen zu 입니다: 학생입니다, 의사입니다.",
+     "Fragen enden auf -습니까? oder -ㅂ니까?: 무엇을 드시겠습니까? (Was darf es sein?). Stämme auf ㄹ verlieren es vor ㅂ: 만들다 → 만듭니다. Die Vergangenheit ist -았습니다/-었습니다: 끝났습니다. Die Endung wird nasal gesprochen: 합니다 (gesprochen 함니다), 먹습니다 (gesprochen 먹씀니다). Viele mischen beide Formen: 합니다 in festen Wendungen wie 감사합니다, 해요 für den Rest."
+    ],
+    "examples": [
+     {
+      "id": "l2-hamnida-1",
+      "text": "감사합니다.",
+      "reading": "감사함니다.",
+      "translation": "Danke.",
+      "focus": "감사합니다",
+      "distractors": [
+       "감사해습니다",
+       "감사하습니다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-hamnida-2",
+      "text": "저는 김민수입니다.",
+      "reading": "저는 김민수임니다.",
+      "translation": "Ich bin Kim Minsu.",
+      "focus": "김민수입니다",
+      "distractors": [
+       "김민수습니다",
+       "김민수예습니다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-hamnida-3",
+      "text": "회의가 끝났습니다.",
+      "reading": "회의가 끈나씀니다.",
+      "translation": "Die Besprechung ist zu Ende.",
+      "focus": "끝났습니다",
+      "distractors": [
+       "끝났ㅂ니다",
+       "끝나습니다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-hamnida-4",
+      "text": "질문이 있습니까?",
+      "reading": "질무니 이씀니까?",
+      "translation": "Gibt es Fragen?",
+      "focus": "있습니까",
+      "distractors": [
+       "있ㅂ니까",
+       "있습니다까"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-hamnida-5",
+      "text": "저는 서울에 삽니다.",
+      "reading": "저는 서우레 삼니다.",
+      "translation": "Ich wohne in Seoul.",
+      "focus": "삽니다",
+      "distractors": [
+       "살습니다",
+       "살ㅂ니다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-hamnida-6",
+      "text": "이 김치는 제가 만듭니다.",
+      "reading": "이 김치는 제가 만듬니다.",
+      "translation": "Dieses Kimchi mache ich selbst.",
+      "focus": "만듭니다",
+      "distractors": [
+       "만들습니다",
+       "만들ㅂ니다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "Future and plans: -(으)ㄹ 거예요",
+   "lesson": {
+    "id": "l2-geoyeyo",
+    "level": "level-2",
+    "title": "Pläne und Zukunft: -(으)ㄹ 거예요",
+    "summary": "Stamm + -(으)ㄹ 거예요 spricht über Pläne und das, was geschehen wird: 내일 갈 거예요 (ich werde morgen gehen). Nach Vokal -ㄹ 거예요, nach Konsonant -을 거예요.",
+    "pattern": [
+     "Stamm (Vokal) + ㄹ 거예요: 볼 거예요, 공부할 거예요",
+     "Stamm (Konsonant) + 을 거예요: 먹을 거예요, 읽을 거예요",
+     "ㄹ-Stämme: 살다 → 살 거예요"
+    ],
+    "body": [
+     "-(으)ㄹ 거예요 ist das alltägliche Futur. Bei eigenen Handlungen nennt es einen Plan: 이번 주말에 영화를 볼 거예요 (dieses Wochenende sehe ich mir einen Film an), 내년에 한국에 갈 거예요 (nächstes Jahr fahre ich nach Korea). Bei anderen Personen, Adjektiven oder dem Wetter ist es eine Vermutung: 내일은 비가 올 거예요 (morgen regnet es wohl), 아마 바쁠 거예요 (er ist wahrscheinlich beschäftigt).",
+     "Nach Vokal kommt -ㄹ 거예요, nach Konsonant -을 거예요; ein Stamm auf ㄹ nimmt einfach 거예요 (만들 거예요). Gesprochen klingt 거예요 wie (gesprochen 꺼예요) und wird darum oft falsch so geschrieben; richtig ist 거예요. Die förmliche Form ist -(으)ㄹ 것입니다 oder -(으)ㄹ 겁니다. Für ein schnelles Versprechen an das Gegenüber nimmt man lieber -(으)ㄹ게요 (spätere Lektion)."
+    ],
+    "examples": [
+     {
+      "id": "l2-geoyeyo-1",
+      "text": "이번 주말에 영화를 볼 거예요.",
+      "reading": "이번 주마레 영화를 볼 꺼예요.",
+      "translation": "Dieses Wochenende sehe ich mir einen Film an.",
+      "focus": "볼",
+      "distractors": [
+       "보을",
+       "봐"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-geoyeyo-2",
+      "text": "저녁에 비빔밥을 먹을 거예요.",
+      "reading": "저녀게 비빔빠블 머글 꺼예요.",
+      "translation": "Heute Abend esse ich Bibimbap.",
+      "focus": "먹을",
+      "distractors": [
+       "먹ㄹ",
+       "먹는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-geoyeyo-3",
+      "text": "내일은 비가 올 거예요.",
+      "reading": "내이른 비가 올 꺼예요.",
+      "translation": "Morgen regnet es wohl.",
+      "focus": "올",
+      "distractors": [
+       "오을",
+       "온"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-geoyeyo-4",
+      "text": "내년에 한국에서 살 거예요.",
+      "reading": "내녀네 한구게서 살 꺼예요.",
+      "translation": "Nächstes Jahr werde ich in Korea wohnen.",
+      "focus": "살",
+      "distractors": [
+       "살을",
+       "사를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-geoyeyo-5",
+      "text": "오늘은 집에서 공부할 거예요.",
+      "reading": "오느른 지베서 공부할 꺼예요.",
+      "translation": "Heute lerne ich zu Hause.",
+      "focus": "공부할",
+      "distractors": [
+       "공부하을",
+       "공부한"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-을 것"
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "Intention and guess: -겠-",
+   "lesson": {
+    "id": "l2-gesseoyo",
+    "level": "level-2",
+    "title": "Ich werde, das muss wohl: -겠-",
+    "summary": "-겠- drückt eine Absicht aus (제가 하겠습니다, ich werde es tun) oder eine Vermutung über etwas Gesehenes oder Gehörtes (맛있겠어요, das sieht lecker aus). Es steckt auch in festen höflichen Wendungen: 알겠습니다 (verstanden), 처음 뵙겠습니다.",
+    "pattern": [
+     "Stamm + 겠어요/겠습니다: 하겠어요, 가겠습니다",
+     "Vermutung: 힘들겠어요, 바쁘시겠어요",
+     "feste Wendungen: 알겠습니다, 잘 먹겠습니다, 모르겠어요"
+    ],
+    "body": [
+     "-겠- steht zwischen Stamm und Endung, ohne Unterschied nach Konsonant oder Vokal. Mit „ich“ ist es eine feste Absicht, oft förmlich: 열심히 하겠습니다 (ich werde mich anstrengen), 다음 주에 연락하겠습니다 (ich melde mich nächste Woche). Bei etwas Wahrgenommenem ist es eine Vermutung: 와, 맛있겠어요! (Oh, das sieht lecker aus!), 많이 피곤하겠어요 (du musst sehr müde sein).",
+     "Viele höfliche Wendungen benutzen es: 알겠습니다 (verstanden, wird gemacht), 모르겠어요 (ich weiß nicht, weicher als 몰라요), 잘 먹겠습니다 (vor dem Essen gesagt), 처음 뵙겠습니다 (freut mich, Sie kennenzulernen). In Durchsagen beschreibt es, was gleich geschieht: 곧 출발하겠습니다 (wir fahren gleich ab)."
+    ],
+    "examples": [
+     {
+      "id": "l2-gesseoyo-1",
+      "text": "열심히 하겠습니다.",
+      "reading": "열씸히 하겓씀니다.",
+      "translation": "Ich werde mich anstrengen.",
+      "focus": "하겠습니다",
+      "distractors": [
+       "하습니다",
+       "하겠니다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-gesseoyo-2",
+      "text": "와, 정말 맛있겠어요!",
+      "reading": "와, 정말 마시껟써요!",
+      "translation": "Oh, das sieht wirklich lecker aus!",
+      "focus": "맛있겠어요",
+      "distractors": [
+       "맛있어겠요",
+       "맛있겠다요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-gesseoyo-3",
+      "text": "네, 알겠습니다.",
+      "reading": "네, 알겓씀니다.",
+      "translation": "Ja, verstanden.",
+      "focus": "알겠습니다",
+      "distractors": [
+       "알습니다",
+       "알았겠습니다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-gesseoyo-4",
+      "text": "잘 모르겠어요.",
+      "reading": "잘 모르겓써요.",
+      "translation": "Ich weiß es nicht so genau.",
+      "focus": "모르겠어요",
+      "distractors": [
+       "몰라겠어요",
+       "모르어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-gesseoyo-5",
+      "text": "곧 출발하겠습니다.",
+      "reading": "곧 출발하겓씀니다.",
+      "translation": "Wir fahren gleich ab.",
+      "focus": "출발하겠습니다",
+      "distractors": [
+       "출발했습니다",
+       "출발하습니다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-gesseoyo-6",
+      "text": "어제 늦게 잤어요? 많이 피곤하겠어요.",
+      "reading": "어제 늗께 자써요? 마니 피곤하겓써요.",
+      "translation": "Bist du gestern spät ins Bett? Du musst sehr müde sein.",
+      "focus": "피곤하겠어요",
+      "distractors": [
+       "피곤할 거예요겠",
+       "피곤해겠어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "Long negation: -지 않다",
+   "lesson": {
+    "id": "l2-ji-anta",
+    "level": "level-2",
+    "title": "Nicht, die lange Form: -지 않아요",
+    "summary": "Stamm + -지 않아요 bedeutet dasselbe wie 안 + Verb, klingt aber etwas sorgfältiger und passt gut zu langen Verben: 가지 않아요 = 안 가요. In geschriebener Sprache ist es die übliche Verneinung.",
+    "pattern": [
+     "Stamm + 지 않아요: 먹지 않아요, 비싸지 않아요",
+     "Vergangenheit: 가지 않았어요; förmlich: 오지 않습니다",
+     "= 안 + Verb: 안 먹어요"
+    ],
+    "body": [
+     "-지 않다 hängt an jeden Stamm und wird wie 않다 konjugiert (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (ich trinke keinen Kaffee), 그 영화는 재미있지 않았어요 (der Film war nicht interessant). Es sagt dasselbe wie die kurze Verneinung mit 안, ist aber häufiger in Schrift, in förmlicher Rede und bei langen Verben und Adjektiven, wo 안 in der Mitte ungeschickt klänge: 깨끗하지 않아요.",
+     "Die Aussprache ist gespannt: 먹지 않아요 (gesprochen 먹찌 아나요). In Fragen bittet -지 않아요? um Zustimmung wie „nicht wahr?“: 이거 좀 비싸지 않아요? (Ist das nicht ein bisschen teuer?). Für „nicht können“ heißt die lange Form -지 못하다 (nächste Lektion), für „bitte nicht“ -지 마세요."
+    ],
+    "examples": [
+     {
+      "id": "l2-ji-anta-1",
+      "text": "저는 커피를 마시지 않아요.",
+      "reading": "저는 커피를 마시지 아나요.",
+      "translation": "Ich trinke keinen Kaffee.",
+      "focus": "마시지",
+      "distractors": [
+       "마셔지",
+       "마시고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ji-anta-2",
+      "text": "그 영화는 재미있지 않았어요.",
+      "reading": "그 영화는 재미읻찌 아나써요.",
+      "translation": "Der Film war nicht interessant.",
+      "focus": "재미있지",
+      "distractors": [
+       "재미있어지",
+       "재미있고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ji-anta-3",
+      "text": "방이 깨끗하지 않아요.",
+      "reading": "방이 깨끄타지 아나요.",
+      "translation": "Das Zimmer ist nicht sauber.",
+      "focus": "깨끗하지",
+      "distractors": [
+       "깨끗해지",
+       "깨끗하고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ji-anta-4",
+      "text": "이거 좀 비싸지 않아요?",
+      "reading": "이거 좀 비싸지 아나요?",
+      "translation": "Ist das nicht ein bisschen teuer?",
+      "focus": "않아요",
+      "distractors": [
+       "안아요",
+       "않어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ji-anta-5",
+      "text": "오늘은 비가 오지 않습니다.",
+      "reading": "오느른 비가 오지 안씀니다.",
+      "translation": "Heute regnet es nicht.",
+      "focus": "오지",
+      "distractors": [
+       "와지",
+       "오고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-지 않다"
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "Cannot, long form: -지 못하다",
+   "lesson": {
+    "id": "l2-ji-mothada",
+    "level": "level-2",
+    "title": "Nicht können, die lange Form: -지 못해요",
+    "summary": "Stamm + -지 못해요 heißt „nicht können“, wie 못 + Verb: 가지 못해요 = 못 가요. Häufig in Schrift und förmlicher Rede.",
+    "pattern": [
+     "Stamm + 지 못해요: 자지 못했어요, 가지 못합니다",
+     "= 못 + Verb: 못 자요",
+     "bei 하다-Verben: 수영하지 못해요"
+    ],
+    "body": [
+     "-지 못하다 ist das lange Gegenstück zu 못: 어제는 바빠서 운동하지 못했어요 (gestern hatte ich zu tun, darum konnte ich keinen Sport machen), 죄송하지만 참석하지 못합니다 (leider kann ich nicht teilnehmen). Wie 못 steht es bei Verben, und der Grund kommt oft davor mit -아서/-어서 oder -(으)니까.",
+     "Nach -지 schreibt man 못하다 zusammen, in der kurzen Form aber getrennt: 못 가요. 못해요 wird (gesprochen 모태요). Verwechsle es nicht mit dem eigenständigen Verb 못하다, „schlecht in etwas sein“: 노래를 못해요 (ich singe schlecht)."
+    ],
+    "examples": [
+     {
+      "id": "l2-ji-mothada-1",
+      "text": "어제는 바빠서 운동하지 못했어요.",
+      "reading": "어제는 바빠서 운동하지 모태써요.",
+      "translation": "Gestern hatte ich zu tun, darum konnte ich keinen Sport machen.",
+      "focus": "운동하지",
+      "distractors": [
+       "운동해지",
+       "운동하고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ji-mothada-2",
+      "text": "죄송하지만 참석하지 못합니다.",
+      "reading": "죄송하지만 참서카지 모탐니다.",
+      "translation": "Leider kann ich nicht teilnehmen.",
+      "focus": "못합니다",
+      "distractors": [
+       "못 합니다다",
+       "안합니다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ji-mothada-3",
+      "text": "밤새 자지 못했어요.",
+      "reading": "밤새 자지 모태써요.",
+      "translation": "Ich konnte die ganze Nacht nicht schlafen.",
+      "focus": "자지",
+      "distractors": [
+       "자고",
+       "잤지"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ji-mothada-4",
+      "text": "아직 숙제를 끝내지 못했어요.",
+      "reading": "아직 숙쩨를 끈내지 모태써요.",
+      "translation": "Ich habe die Hausaufgaben noch nicht fertig bekommen.",
+      "focus": "못했어요",
+      "distractors": [
+       "않았어요",
+       "못해요었"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ji-mothada-5",
+      "text": "저는 노래를 못해요.",
+      "reading": "저는 노래를 모태요.",
+      "translation": "Ich singe schlecht.",
+      "focus": "못해요",
+      "distractors": [
+       "못 해지요",
+       "안 해요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-지 못하다"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "From – to: 부터/까지",
+   "lesson": {
+    "id": "l2-buteo-kkaji",
+    "level": "level-2",
+    "title": "Von und bis: 부터, 까지, 에서",
+    "summary": "까지 heißt „bis“. 부터 heißt „ab, von“ einer Zeit, 에서 „von“ einem Ort: 아홉 시부터 여섯 시까지 (von neun bis sechs), 집에서 학교까지 (von zu Hause bis zur Schule).",
+    "pattern": [
+     "Zeit + 부터 … Zeit + 까지: 월요일부터 금요일까지",
+     "Ort + 에서 … Ort + 까지: 서울에서 부산까지",
+     "까지 allein: 내일까지 (bis morgen), 끝까지 (bis zum Ende)"
+    ],
+    "body": [
+     "Bei einer Zeitspanne bekommt der Anfang 부터 und das Ende 까지: 수업은 아홉 시부터 열두 시까지예요 (der Unterricht ist von neun bis zwölf), 월요일부터 금요일까지 일해요 (ich arbeite von Montag bis Freitag). Bei einer Strecke zwischen Orten nimmt der Anfang meist 에서: 집에서 회사까지 한 시간 걸려요 (von zu Hause bis zur Arbeit dauert es eine Stunde).",
+     "까지 allein setzt eine Grenze, „bis“: 내일까지 보내 주세요 (bitte schicken Sie es bis morgen), 역까지 걸어갔어요 (ich bin bis zum Bahnhof gelaufen). 부터 allein sagt, wo etwas beginnt: 오늘부터 운동할 거예요 (ab heute mache ich Sport), 저부터 할게요 (ich fange an). 까지 kann auch „sogar“ heißen: 동생까지 왔어요 (sogar mein jüngeres Geschwister ist gekommen)."
+    ],
+    "examples": [
+     {
+      "id": "l2-buteo-kkaji-1",
+      "text": "수업은 아홉 시부터 열두 시까지예요.",
+      "translation": "Der Unterricht ist von neun bis zwölf.",
+      "focus": "시부터",
+      "distractors": [
+       "시에서부터",
+       "시까지부터"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-buteo-kkaji-2",
+      "text": "월요일부터 금요일까지 일해요.",
+      "reading": "워료일부터 그묘일까지 일해요.",
+      "translation": "Ich arbeite von Montag bis Freitag.",
+      "focus": "금요일까지",
+      "distractors": [
+       "금요일부터",
+       "금요일에서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-buteo-kkaji-3",
+      "text": "집에서 회사까지 한 시간 걸려요.",
+      "reading": "지베서 회사까지 한 시간 걸려요.",
+      "translation": "Von zu Hause bis zur Arbeit dauert es eine Stunde.",
+      "focus": "집에서",
+      "distractors": [
+       "집부터",
+       "집까지"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-buteo-kkaji-4",
+      "text": "내일까지 보내 주세요.",
+      "translation": "Bitte schicken Sie es bis morgen.",
+      "focus": "내일까지",
+      "distractors": [
+       "내일부터",
+       "내일에서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-buteo-kkaji-5",
+      "text": "오늘부터 운동할 거예요.",
+      "reading": "오늘부터 운동할 꺼예요.",
+      "translation": "Ab heute mache ich Sport.",
+      "focus": "오늘부터",
+      "distractors": [
+       "오늘까지",
+       "오늘에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "부터",
+     "까지"
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "Direction and means: (으)로",
+   "lesson": {
+    "id": "l2-euro",
+    "level": "level-2",
+    "title": "In Richtung, mit Hilfe von: (으)로",
+    "summary": "(으)로 markiert eine Richtung (오른쪽으로 가세요, gehen Sie nach rechts), ein Mittel oder Werkzeug (버스로, mit dem Bus; 한국어로, auf Koreanisch) und eine Veränderung. 로 nach Vokal oder ㄹ, 으로 nach anderem Konsonanten.",
+    "pattern": [
+     "Richtung: 위로, 집으로, 서울로 가요",
+     "Mittel: 지하철로, 펜으로, 영어로",
+     "nach ㄹ: 연필로, 지하철로 (nicht 지하철으로)"
+    ],
+    "body": [
+     "(으)로 hat drei Hauptverwendungen. Es zeigt die Richtung einer Bewegung, etwa „in Richtung, nach“: 오른쪽으로 가세요 (gehen Sie nach rechts), 이쪽으로 오세요 (kommen Sie hier entlang). 에 nennt dagegen das Ziel: 학교에 가요 (ich gehe zur Schule) und 학교로 가요 (ich gehe Richtung Schule) sind oft austauschbar.",
+     "Es nennt auch das Mittel, Werkzeug oder die Sprache: 버스로 가요 (ich fahre mit dem Bus), 젓가락으로 먹어요 (ich esse mit Stäbchen), 한국어로 말해 주세요 (sagen Sie es bitte auf Koreanisch). Und es markiert eine Veränderung oder Wahl: 커피로 주세요 (ich nehme Kaffee). Nach Vokal oder ㄹ steht 로 (차로, 지하철로), nach anderen Konsonanten 으로 (손으로, 숟가락으로)."
+    ],
+    "examples": [
+     {
+      "id": "l2-euro-1",
+      "text": "오른쪽으로 가세요.",
+      "reading": "오른쪼그로 가세요.",
+      "translation": "Gehen Sie nach rechts.",
+      "focus": "오른쪽으로",
+      "distractors": [
+       "오른쪽로",
+       "오른쪽에서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-euro-2",
+      "text": "지하철로 회사에 가요.",
+      "translation": "Ich fahre mit der U-Bahn zur Arbeit.",
+      "focus": "지하철로",
+      "distractors": [
+       "지하철으로",
+       "지하철에"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-euro-3",
+      "text": "젓가락으로 먹어요.",
+      "reading": "젇까라그로 머거요.",
+      "translation": "Ich esse mit Stäbchen.",
+      "focus": "젓가락으로",
+      "distractors": [
+       "젓가락로",
+       "젓가락에서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-euro-4",
+      "text": "한국어로 말해 주세요.",
+      "reading": "한구거로 말해 주세요.",
+      "translation": "Sagen Sie es bitte auf Koreanisch.",
+      "focus": "한국어로",
+      "distractors": [
+       "한국어으로",
+       "한국어에"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-euro-5",
+      "text": "저는 커피로 할게요.",
+      "reading": "저는 커피로 할께요.",
+      "translation": "Ich nehme Kaffee.",
+      "focus": "커피로",
+      "distractors": [
+       "커피으로",
+       "커피를로"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-euro-6",
+      "text": "연필로 쓰세요.",
+      "translation": "Schreiben Sie mit einem Bleistift.",
+      "focus": "연필로",
+      "distractors": [
+       "연필으로",
+       "연필에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "으로"
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "To a person: 에게, 한테, 께",
+   "lesson": {
+    "id": "l2-ege",
+    "level": "level-2",
+    "title": "An und von einer Person: 에게, 한테, 께",
+    "summary": "Nach einer Person oder einem Tier heißt „an, zu“ 에게 (schriftlich, neutral), 한테 (gesprochen) oder 께 (ehrend). „Von“ einer Person ist 에게서 oder 한테서: 친구에게 편지를 보냈어요 (ich habe einem Freund einen Brief geschickt).",
+    "pattern": [
+     "Person + 에게/한테: 동생한테 줬어요",
+     "ehrend: 할머니께 드렸어요",
+     "von: 친구한테서 받았어요 (에게서, 한테서)"
+    ],
+    "body": [
+     "Bei Orten steht 에, bei Personen und Tieren aber 에게 oder 한테 (oft wie der deutsche Dativ): 친구에게 전화했어요 (ich habe einen Freund angerufen), 고양이한테 밥을 줬어요 (ich habe der Katze Futter gegeben). 에게 ist schriftlich und neutral, 한테 gesprochen sehr häufig. Bei einer Person, die man ehrt, steht 께 mit einem ehrenden Verb: 선생님께 여쭤봤어요 (ich habe den Lehrer gefragt), 할아버지께 선물을 드렸어요 (ich habe meinem Großvater ein Geschenk gegeben).",
+     "Für „von einer Person“ kommt 서 dazu: 에게서, 한테서, wie in 엄마한테서 문자가 왔어요 (ich habe eine Nachricht von Mama bekommen). Mit 받다 (bekommen) gehen auch die Kurzformen ohne 서: 친구한테 받았어요. Für Orte benutzt man 에게 nicht: 회사에 전화했어요 (ich habe in der Firma angerufen)."
+    ],
+    "examples": [
+     {
+      "id": "l2-ege-1",
+      "text": "친구에게 편지를 보냈어요.",
+      "reading": "친구에게 편지를 보내써요.",
+      "translation": "Ich habe einem Freund einen Brief geschickt.",
+      "focus": "친구에게",
+      "distractors": [
+       "친구에",
+       "친구를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ege-2",
+      "text": "고양이한테 밥을 줬어요.",
+      "reading": "고양이한테 바블 줘써요.",
+      "translation": "Ich habe der Katze Futter gegeben.",
+      "focus": "고양이한테",
+      "distractors": [
+       "고양이에",
+       "고양이가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ege-3",
+      "text": "할아버지께 선물을 드렸어요.",
+      "reading": "하라버지께 선무를 드려써요.",
+      "translation": "Ich habe meinem Großvater ein Geschenk gegeben.",
+      "focus": "할아버지께",
+      "distractors": [
+       "할아버지한테께",
+       "할아버지에"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ege-4",
+      "text": "엄마한테서 문자가 왔어요.",
+      "reading": "엄마한테서 문짜가 와써요.",
+      "translation": "Ich habe eine Nachricht von Mama bekommen.",
+      "focus": "엄마한테서",
+      "distractors": [
+       "엄마에서",
+       "엄마한테로"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-ege-5",
+      "text": "회사에 전화했어요.",
+      "reading": "회사에 전화해써요.",
+      "translation": "Ich habe in der Firma angerufen.",
+      "focus": "회사에",
+      "distractors": [
+       "회사에게",
+       "회사한테"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "에게",
+     "한테",
+     "께"
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "Comparison: 보다 더",
+   "lesson": {
+    "id": "l2-boda",
+    "level": "level-2",
+    "title": "Mehr als: 보다 (더)",
+    "summary": "Zum Vergleichen steht 보다 nach dem, womit man vergleicht: 서울이 부산보다 커요 (Seoul ist größer als Busan). Oft kommt 더 (mehr) dazu; 덜 heißt weniger, 가장 oder 제일 am meisten.",
+    "pattern": [
+     "A이/가 B보다 (더) + Adjektiv: 차가 버스보다 빨라요",
+     "덜 (weniger), 가장/제일 (am meisten): 제일 좋아요",
+     "B보다 A가 …: die Reihenfolge ist frei"
+    ],
+    "body": [
+     "Das Adjektiv selbst ändert sich beim Vergleich nicht. Der Vergleichsmaßstab bekommt 보다, und 더 (mehr) kann dazukommen: 오늘이 어제보다 (더) 추워요 (heute ist es kälter als gestern), 저는 커피보다 차를 더 좋아해요 (ich mag Tee lieber als Kaffee). Weil 보다 den Maßstab markiert, ist die Reihenfolge frei: 어제보다 오늘이 추워요 heißt dasselbe.",
+     "Für den Superlativ steht 가장 (schriftlich) oder 제일 (gesprochen) vor dem Adjektiv oder Verb: 한국에서 제일 높은 산 (der höchste Berg Koreas), 가장 좋아하는 음식 (mein Lieblingsessen). 덜 heißt „weniger“: 이게 덜 매워요 (das ist weniger scharf). 보다 ist hier eine Partikel; 보다 ist auch das Verb „sehen“."
+    ],
+    "examples": [
+     {
+      "id": "l2-boda-1",
+      "text": "서울이 부산보다 커요.",
+      "reading": "서우리 부산보다 커요.",
+      "translation": "Seoul ist größer als Busan.",
+      "focus": "부산보다",
+      "distractors": [
+       "부산이보다",
+       "부산을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-boda-2",
+      "text": "오늘이 어제보다 더 추워요.",
+      "reading": "오느리 어제보다 더 추워요.",
+      "translation": "Heute ist es kälter als gestern.",
+      "focus": "더",
+      "distractors": [
+       "덜",
+       "제일"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-boda-3",
+      "text": "저는 커피보다 차를 더 좋아해요.",
+      "reading": "저는 커피보다 차를 더 조아해요.",
+      "translation": "Ich mag Tee lieber als Kaffee.",
+      "focus": "커피보다",
+      "distractors": [
+       "커피가보다",
+       "커피를보다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-boda-4",
+      "text": "이게 제일 맛있어요.",
+      "reading": "이게 제일 마시써요.",
+      "translation": "Das hier schmeckt am besten.",
+      "focus": "제일",
+      "distractors": [
+       "더",
+       "보다"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-boda-5",
+      "text": "이 김치가 덜 매워요.",
+      "translation": "Dieses Kimchi ist weniger scharf.",
+      "focus": "덜",
+      "distractors": [
+       "더",
+       "제일"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "Like: 처럼, 같이",
+   "lesson": {
+    "id": "l2-cheoreom",
+    "level": "level-2",
+    "title": "Wie: 처럼 und 같이",
+    "summary": "처럼 oder 같이 nach einem Nomen heißt „wie“: 가수처럼 노래해요 (sie singt wie eine Sängerin), 눈처럼 하얘요 (weiß wie Schnee). N 같은 + Nomen ergibt „ein … wie N“: 꿈 같은 이야기.",
+    "pattern": [
+     "Nomen + 처럼/같이 + Verb: 아이처럼 웃어요",
+     "Nomen + 같은 + Nomen: 천사 같은 사람",
+     "같이 allein (Adverb, gesprochen 가치) = zusammen"
+    ],
+    "body": [
+     "처럼 und 같이 hängen beide an ein Nomen und vergleichen, wie etwas ist oder getan wird: 그 사람은 한국 사람처럼 한국말을 해요 (er spricht Koreanisch wie ein Koreaner), 얼음같이 차가워요 (es ist kalt wie Eis). 처럼 ist schriftlich etwas häufiger; 같이 wird (gesprochen 가치).",
+     "Vor einem Nomen steht 같은, vom Adjektiv 같다 (gleich sein, wie sein): 영화 같은 이야기 (eine Geschichte wie ein Film), 엄마 같은 선생님 (eine Lehrerin wie eine Mutter). Als eigenes Wort heißt 같이 „zusammen“: 같이 가요 (gehen wir zusammen)."
+    ],
+    "examples": [
+     {
+      "id": "l2-cheoreom-1",
+      "text": "그 사람은 가수처럼 노래해요.",
+      "translation": "Diese Person singt wie ein Profi.",
+      "focus": "가수처럼",
+      "distractors": [
+       "가수보다",
+       "가수를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-cheoreom-2",
+      "text": "얼음같이 차가워요.",
+      "reading": "어름가치 차가워요.",
+      "translation": "Es ist kalt wie Eis.",
+      "focus": "얼음같이",
+      "distractors": [
+       "얼음보다",
+       "얼음이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-cheoreom-3",
+      "text": "영화 같은 이야기예요.",
+      "reading": "영화 가튼 이야기예요.",
+      "translation": "Es ist eine Geschichte wie im Film.",
+      "focus": "같은",
+      "distractors": [
+       "같이",
+       "처럼"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-cheoreom-4",
+      "text": "아이처럼 웃었어요.",
+      "reading": "아이처럼 우서써요.",
+      "translation": "Sie lachte wie ein Kind.",
+      "focus": "아이처럼",
+      "distractors": [
+       "아이가",
+       "아이보다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-cheoreom-5",
+      "text": "우리 같이 가요.",
+      "reading": "우리 가치 가요.",
+      "translation": "Gehen wir zusammen.",
+      "focus": "같이",
+      "distractors": [
+       "처럼",
+       "같은"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "처럼"
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "So, and then: -아서/어서",
+   "lesson": {
+    "id": "l2-aseo",
+    "level": "level-2",
+    "title": "Weil, und dann: -아서/-어서",
+    "summary": "-아서/-어서 verbindet zwei Satzteile als Grund (바빠서 못 가요, ich habe zu tun, darum kann ich nicht kommen) oder als Folge, bei der die zweite Handlung auf der ersten aufbaut (가서 만나요, hingehen und treffen). Es nimmt selbst nie die Vergangenheit.",
+    "pattern": [
+     "Stämme mit ㅏ/ㅗ + 아서, andere + 어서, 하다 → 해서",
+     "Grund: 늦어서 죄송해요",
+     "Folge: 친구를 만나서 영화를 봤어요"
+    ],
+    "body": [
+     "-아서/-어서 wird wie die höfliche Endung ohne 요 gebildet: 가다 → 가서, 먹다 → 먹어서, 피곤하다 → 피곤해서. Als Grund ist es im Alltag die natürlichste Art, „darum“ oder „weil“ zu sagen: 배가 고파서 라면을 먹었어요 (ich hatte Hunger, darum habe ich Ramyeon gegessen), 늦어서 죄송합니다 (entschuldigen Sie die Verspätung). Die Vergangenheit steht nur am letzten Verb: nie 늦었어서.",
+     "Als Folge sagt -아서, dass die erste Handlung die Grundlage der zweiten ist, meist derselbe Ort oder dieselbe Sache: 학교에 가서 공부해요 (ich gehe zur Schule und lerne dort), 사과를 씻어서 먹었어요 (ich habe den Apfel gewaschen und gegessen). -고 zählt dagegen nur auf. Eine Grenze: Nach einem Grund mit -아서 kann keine Aufforderung oder kein Vorschlag folgen; dafür steht -(으)니까 (nächste Lektion)."
+    ],
+    "examples": [
+     {
+      "id": "l2-aseo-1",
+      "text": "배가 고파서 라면을 먹었어요.",
+      "reading": "배가 고파서 라며늘 머거써요.",
+      "translation": "Ich hatte Hunger, darum habe ich Ramyeon gegessen.",
+      "focus": "고파서",
+      "distractors": [
+       "고프어서",
+       "고팠어서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aseo-2",
+      "text": "늦어서 죄송합니다.",
+      "reading": "느저서 죄송함니다.",
+      "translation": "Entschuldigen Sie die Verspätung.",
+      "focus": "늦어서",
+      "distractors": [
+       "늦었어서",
+       "늦아서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aseo-3",
+      "text": "학교에 가서 공부해요.",
+      "reading": "학꾜에 가서 공부해요.",
+      "translation": "Ich gehe zur Schule und lerne dort.",
+      "focus": "가서",
+      "distractors": [
+       "가고서",
+       "가아서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aseo-4",
+      "text": "사과를 씻어서 먹었어요.",
+      "reading": "사과를 씨서서 머거써요.",
+      "translation": "Ich habe den Apfel gewaschen und gegessen.",
+      "focus": "씻어서",
+      "distractors": [
+       "씻아서",
+       "씻고서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-aseo-5",
+      "text": "너무 피곤해서 일찍 잤어요.",
+      "reading": "너무 피곤해서 일찍 자써요.",
+      "translation": "Ich war so müde, dass ich früh ins Bett gegangen bin.",
+      "focus": "피곤해서",
+      "distractors": [
+       "피곤하서",
+       "피곤했어서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-어서",
+     "-아서"
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "Because: -(으)니까",
+   "lesson": {
+    "id": "l2-nikka",
+    "level": "level-2",
+    "title": "Weil, da: -(으)니까",
+    "summary": "-(으)니까 nennt einen Grund, oft einen, den das Gegenüber einsehen soll, und anders als -아서 darf danach eine Bitte oder ein Vorschlag stehen: 비가 오니까 우산을 가져가세요 (es regnet, also nimm einen Schirm mit).",
+    "pattern": [
+     "Stamm (Vokal/ㄹ) + 니까: 가니까, 바쁘니까, 머니까",
+     "Stamm (Konsonant) + 으니까: 먹으니까, 있으니까",
+     "Vergangenheit erlaubt: 늦었으니까 택시를 타요"
+    ],
+    "body": [
+     "-(으)니까 hängt -니까 an einen Vokal und -으니까 an einen Konsonanten; Stämme auf ㄹ verlieren es (멀다 → 머니까). Es betont den Grund und ist die Form vor einer Aufforderung, einem Vorschlag oder Versprechen: 시간이 없으니까 빨리 가요 (wir haben keine Zeit, also beeilen wir uns), 추우니까 창문을 닫아 주세요 (es ist kalt, schließ bitte das Fenster).",
+     "Anders als -아서/-어서 darf es die Vergangenheit tragen: 어제 많이 걸었으니까 오늘은 쉬어요 (gestern bin ich viel gelaufen, darum ruhe ich mich heute aus). In höflichen Wendungen wie Entschuldigung und Dank steht es nicht; dort ist -아서 richtig: 도와줘서 고마워요. Eine zweite Bedeutung ist die Entdeckung, „als ich …, da“: 집에 가니까 아무도 없었어요 (als ich nach Hause kam, war niemand da)."
+    ],
+    "examples": [
+     {
+      "id": "l2-nikka-1",
+      "text": "비가 오니까 우산을 가져가세요.",
+      "reading": "비가 오니까 우사늘 가저가세요.",
+      "translation": "Es regnet, also nimm einen Schirm mit.",
+      "focus": "오니까",
+      "distractors": [
+       "와서",
+       "오으니까"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-nikka-2",
+      "text": "시간이 없으니까 빨리 가요.",
+      "reading": "시가니 업쓰니까 빨리 가요.",
+      "translation": "Wir haben keine Zeit, also beeilen wir uns.",
+      "focus": "없으니까",
+      "distractors": [
+       "없니까",
+       "없어서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-nikka-3",
+      "text": "추우니까 창문을 닫아 주세요.",
+      "reading": "추우니까 창무늘 다다 주세요.",
+      "translation": "Es ist kalt, schließ bitte das Fenster.",
+      "focus": "추우니까",
+      "distractors": [
+       "춥으니까",
+       "추워서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-nikka-4",
+      "text": "어제 많이 걸었으니까 오늘은 쉬어요.",
+      "reading": "어제 마니 거러쓰니까 오느른 쉬어요.",
+      "translation": "Gestern bin ich viel gelaufen, darum ruhe ich mich heute aus.",
+      "focus": "걸었으니까",
+      "distractors": [
+       "걷었으니까",
+       "걸어서었"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-nikka-5",
+      "text": "도와줘서 고마워요.",
+      "translation": "Danke, dass du mir geholfen hast.",
+      "focus": "도와줘서",
+      "distractors": [
+       "도와주니까",
+       "도와줬으니까"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-nikka-6",
+      "text": "집에 가니까 아무도 없었어요.",
+      "reading": "지베 가니까 아무도 업써써요.",
+      "translation": "Als ich nach Hause kam, war niemand da.",
+      "focus": "가니까",
+      "distractors": [
+       "가서",
+       "가고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으니까"
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "But: -지만",
+   "lesson": {
+    "id": "l2-jiman",
+    "level": "level-2",
+    "title": "Aber: -지만",
+    "summary": "Stamm + -지만 heißt „aber, obwohl“: 비싸지만 맛있어요 (es ist teuer, aber lecker). Anders als -아서 darf es die Vergangenheit tragen: 갔지만 없었어요.",
+    "pattern": [
+     "Stamm + 지만: 작지만, 어렵지만",
+     "Vergangenheit: 공부했지만 시험이 어려웠어요",
+     "이다: 학생이지만, 친구지만; feste Wendung: 죄송하지만"
+    ],
+    "body": [
+     "-지만 hängt an jeden Stamm und stellt zwei Satzteile gegenüber: 한국어는 어렵지만 재미있어요 (Koreanisch ist schwer, aber es macht Spaß), 그 식당은 비싸지만 맛있어요 (das Restaurant ist teuer, aber gut). Der erste Teil darf in der Vergangenheit stehen: 열심히 공부했지만 시험을 못 봤어요 (ich habe fleißig gelernt, aber die Prüfung lief schlecht). Nach Konsonant wird es gespannt gesprochen: 작지만 (gesprochen 작찌만).",
+     "죄송하지만 und 실례지만 sind höfliche Einleitungen, „Entschuldigung, aber“: 실례지만 성함이 어떻게 되세요? (Entschuldigen Sie, wie ist Ihr Name?). Am Satzanfang heißen 하지만 oder 그렇지만 „aber“: 맛있어요. 하지만 너무 비싸요."
+    ],
+    "examples": [
+     {
+      "id": "l2-jiman-1",
+      "text": "한국어는 어렵지만 재미있어요.",
+      "reading": "한구거는 어렵찌만 재미이써요.",
+      "translation": "Koreanisch ist schwer, aber es macht Spaß.",
+      "focus": "어렵지만",
+      "distractors": [
+       "어려워지만",
+       "어려워서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-jiman-2",
+      "text": "그 식당은 비싸지만 맛있어요.",
+      "reading": "그 식땅은 비싸지만 마시써요.",
+      "translation": "Das Restaurant ist teuer, aber gut.",
+      "focus": "비싸지만",
+      "distractors": [
+       "비싸서",
+       "비싸고만"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-jiman-3",
+      "text": "열심히 공부했지만 시험을 못 봤어요.",
+      "reading": "열씸히 공부핻찌만 시허믈 몯 뽜써요.",
+      "translation": "Ich habe fleißig gelernt, aber die Prüfung lief schlecht.",
+      "focus": "공부했지만",
+      "distractors": [
+       "공부해서",
+       "공부하지만었"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-jiman-4",
+      "text": "실례지만 성함이 어떻게 되세요?",
+      "reading": "실례지만 성하미 어떠케 되세요?",
+      "translation": "Entschuldigen Sie, wie ist Ihr Name?",
+      "focus": "실례지만",
+      "distractors": [
+       "실례해서",
+       "실례니까"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l2-jiman-5",
+      "text": "저는 학생이지만 일도 해요.",
+      "reading": "저는 학쌩이지만 일도 해요.",
+      "translation": "Ich bin Student, aber ich arbeite auch.",
+      "focus": "학생이지만",
+      "distractors": [
+       "학생지만",
+       "학생이라서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-지만"
+    ]
+   }
+  }
+ ]
+}

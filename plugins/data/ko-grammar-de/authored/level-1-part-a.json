@@ -1,0 +1,1442 @@
+{
+ "level": {
+  "id": "level-1"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "Polite present: -아요/어요/해요",
+   "lesson": {
+    "id": "l1-haeyo",
+    "level": "level-1",
+    "title": "Die höfliche Form: -아요, -어요, 해요",
+    "summary": "Im höflichen Alltagskoreanisch endet ein Verb oder Adjektiv auf -아요, -어요 oder 해요. Man nimmt den Stamm (das Wort ohne -다) und wählt die Endung nach seinem letzten Vokal: ㅏ oder ㅗ bekommt -아요, jeder andere Vokal -어요, und 하다 wird zu 해요.",
+    "pattern": [
+     "Stamm mit ㅏ/ㅗ + 아요: 가다 → 가요, 보다 → 봐요",
+     "andere Stämme + 어요: 먹다 → 먹어요, 마시다 → 마셔요",
+     "하다 → 해요: 공부하다 → 공부해요"
+    ],
+    "body": [
+     "Koreanische Verben und Adjektive stehen im Wörterbuch mit -다: 가다 (gehen), 먹다 (essen), 좋다 (gut sein). Ohne -다 bleibt der Stamm. In der höflichen Form, die man mit Fremden, Kollegen und Älteren benutzt, bekommt der Stamm -아요 oder -어요. Entscheidend ist der letzte Vokal des Stamms: Bei ㅏ oder ㅗ kommt -아요 (좋다 → 좋아요, 앉다 → 앉아요), bei jedem anderen Vokal -어요 (먹다 → 먹어요, 읽다 → 읽어요). Jedes Verb auf 하다 wird zu 해요: 공부하다 → 공부해요, 일하다 → 일해요.",
+     "Endet der Stamm auf einen Vokal, verschmelzen die beiden Vokale meist: 가 + 아요 → 가요, 보 + 아요 → 봐요, 마시 + 어요 → 마셔요, 배우 + 어요 → 배워요, 되 + 어요 → 돼요. Dieselbe Form ist Aussage, Frage und Vorschlag; nur die Satzmelodie ändert sich: 가요. (Ich gehe.) 가요? (Gehst du?). Ein eigenes Verlaufspräsens gibt es hier nicht: 먹어요 heißt „ich esse“ und „ich esse gerade“, und das Subjekt fällt oft weg, wenn es klar ist."
+    ],
+    "examples": [
+     {
+      "id": "l1-haeyo-1",
+      "text": "저는 매일 커피를 마셔요.",
+      "translation": "Ich trinke jeden Tag Kaffee.",
+      "focus": "마셔요",
+      "distractors": [
+       "마시아요",
+       "마셔다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-2",
+      "text": "동생이 책을 읽어요.",
+      "reading": "동생이 채글 일거요.",
+      "translation": "Mein jüngeres Geschwister liest ein Buch.",
+      "focus": "읽어요",
+      "distractors": [
+       "읽아요",
+       "읽어다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-3",
+      "text": "오늘 날씨가 좋아요.",
+      "reading": "오늘 날씨가 조아요.",
+      "translation": "Das Wetter ist heute schön.",
+      "focus": "좋아요",
+      "distractors": [
+       "좋어요",
+       "좋해요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-4",
+      "text": "우리는 도서관에서 공부해요.",
+      "translation": "Wir lernen in der Bibliothek.",
+      "focus": "공부해요",
+      "distractors": [
+       "공부하어요",
+       "공부하아요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-5",
+      "text": "친구가 학교에 가요.",
+      "reading": "친구가 학꾜에 가요.",
+      "translation": "Mein Freund geht zur Schule.",
+      "focus": "가요",
+      "distractors": [
+       "가아요",
+       "가어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-6",
+      "text": "언니가 한국어를 배워요.",
+      "reading": "언니가 한구거를 배워요.",
+      "translation": "Meine ältere Schwester lernt Koreanisch.",
+      "focus": "배워요",
+      "distractors": [
+       "배우아요",
+       "배우요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "The copula: 이에요/예요",
+   "lesson": {
+    "id": "l1-ieyo",
+    "level": "level-1",
+    "title": "Sagen, was etwas ist: 이에요 und 예요",
+    "summary": "Für „A ist B“ setzt man 이에요 oder 예요 hinter das Nomen B: nach einem Konsonanten 이에요 (학생이에요), nach einem Vokal 예요 (의사예요). Es ist die höfliche Form von 이다 und wird mit dem Nomen zusammengeschrieben.",
+    "pattern": [
+     "Nomen auf Konsonant + 이에요: 학생이에요, 책이에요",
+     "Nomen auf Vokal + 예요: 의사예요, 커피예요",
+     "Frage: 학생이에요? 뭐예요?"
+    ],
+    "body": [
+     "이다 (sein) verbindet ein Nomen mit dem, was es ist, und wird wie eine Endung an das Nomen geschrieben. In der höflichen Form heißt es nach einem Konsonanten 이에요 (선생님이에요, 한국 사람이에요) und nach einem Vokal 예요 (친구예요, 가수예요). Mit Fragezeichen und steigender Stimme fragt dieselbe Form: 이거 뭐예요? (Was ist das?).",
+     "Zwei typische Fehler: 이에요 steht nicht nach Adjektiven, die ihre eigenen Endungen haben (예뻐요, nicht 예쁘이에요), und es bedeutet nicht „es gibt“, das ist 있어요. Beachte auch die Aussprache: Nach einem Konsonanten wird dieser hinübergezogen, 학생이에요 (gesprochen 학쌩이에요), 책이에요 (gesprochen 채기에요). Die Verneinung ist 아니에요 (nächste Lektion)."
+    ],
+    "examples": [
+     {
+      "id": "l1-ieyo-1",
+      "text": "저는 학생이에요.",
+      "reading": "저는 학쌩이에요.",
+      "translation": "Ich bin Student.",
+      "focus": "학생이에요",
+      "distractors": [
+       "학생예요",
+       "학생이요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-2",
+      "text": "제 언니는 의사예요.",
+      "translation": "Meine ältere Schwester ist Ärztin.",
+      "focus": "의사예요",
+      "distractors": [
+       "의사이에요",
+       "의사이요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-3",
+      "text": "이거 뭐예요?",
+      "translation": "Was ist das?",
+      "focus": "뭐예요",
+      "distractors": [
+       "뭐이에요",
+       "뭐있어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-4",
+      "text": "여기가 우리 집이에요.",
+      "reading": "여기가 우리 지비에요.",
+      "translation": "Das ist unser Haus.",
+      "focus": "집이에요",
+      "distractors": [
+       "집예요",
+       "집있어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-5",
+      "text": "그 사람은 가수예요.",
+      "translation": "Diese Person ist Sängerin.",
+      "focus": "가수예요",
+      "distractors": [
+       "가수이에요",
+       "가수있어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "Negative copula: 아니에요",
+   "lesson": {
+    "id": "l1-anieyo",
+    "level": "level-1",
+    "title": "Sagen, was etwas nicht ist: 이/가 아니에요",
+    "summary": "Die Verneinung von 이에요 ist ein eigenes Wort, 아니에요 (von 아니다). Das Nomen davor bekommt die Subjektpartikel: 이 nach Konsonant, 가 nach Vokal: 학생이 아니에요, 의사가 아니에요.",
+    "pattern": [
+     "Nomen (Konsonant) + 이 아니에요: 학생이 아니에요",
+     "Nomen (Vokal) + 가 아니에요: 커피가 아니에요",
+     "아니요 = nein (Antwort)"
+    ],
+    "body": [
+     "Vor 이에요 kann man nicht einfach 안 setzen. Um zu sagen, dass etwas etwas nicht ist, steht 아니에요 nach dem Nomen, und das Nomen bekommt 이 oder 가: 저는 학생이 아니에요 (Ich bin kein Student), 이건 커피가 아니에요 (Das ist kein Kaffee). Anders als 이에요 ist 아니에요 ein eigenes Wort mit Leerzeichen davor.",
+     "Verwechsle 아니에요 nicht mit 아니요, dem Wort „nein“ als Antwort. Ein typischer Wortwechsel: 학생이에요? – 아니요, 학생이 아니에요. 회사원이에요. (Bist du Student? – Nein, ich bin kein Student. Ich bin Büroangestellter.) Gesprochen fällt die Partikel oft weg: 학생 아니에요."
+    ],
+    "examples": [
+     {
+      "id": "l1-anieyo-1",
+      "text": "저는 학생이 아니에요.",
+      "reading": "저는 학쌩이 아니에요.",
+      "translation": "Ich bin kein Student.",
+      "focus": "아니에요",
+      "distractors": [
+       "아니요",
+       "안이에요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-2",
+      "text": "이건 커피가 아니에요.",
+      "translation": "Das ist kein Kaffee.",
+      "focus": "커피가",
+      "distractors": [
+       "커피이",
+       "커피를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-3",
+      "text": "그 사람은 의사가 아니에요.",
+      "translation": "Diese Person ist kein Arzt.",
+      "focus": "의사가",
+      "distractors": [
+       "의사이",
+       "의사는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-4",
+      "text": "여기는 제 방이 아니에요.",
+      "translation": "Das ist nicht mein Zimmer.",
+      "focus": "방이",
+      "distractors": [
+       "방가",
+       "방을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-5",
+      "text": "아니요, 한국 사람이 아니에요.",
+      "translation": "Nein, ich bin kein Koreaner.",
+      "focus": "아니요",
+      "distractors": [
+       "아니에요",
+       "안요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "아니다"
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "Topic particle 은/는",
+   "lesson": {
+    "id": "l1-topic",
+    "level": "level-1",
+    "title": "Das Thema: 은 und 는",
+    "summary": "은 oder 는 nach einem Nomen markiert, worum es im Satz geht: „was X betrifft“. 은 steht nach Konsonant, 는 nach Vokal: 저는, 오늘은. Es stellt auch eines einem anderen gegenüber: 커피는 좋아요 (Kaffee mag ich).",
+    "pattern": [
+     "Nomen (Konsonant) + 은: 이름은, 오늘은",
+     "Nomen (Vokal) + 는: 저는, 친구는",
+     "Kontrast: 고기는 안 먹어요, 생선은 먹어요"
+    ],
+    "body": [
+     "Ein koreanischer Satz beginnt oft mit seinem Thema, markiert mit 은 nach Konsonant oder 는 nach Vokal. 저는 마리아예요 heißt „Was mich betrifft, ich bin Maria“ und ist die übliche Art, sich vorzustellen. Das Thema ist etwas Bekanntes oder gerade Besprochenes, und der Rest sagt etwas darüber: 서울은 커요 (Seoul ist groß), 오늘은 바빠요 (Heute bin ich beschäftigt).",
+     "Die zweite Verwendung ist der Kontrast. 는/은 kann an fast jedem Satzteil stehen, nicht nur am Subjekt, um ihn von etwas anderem abzuheben: 고기는 안 먹어요. 생선은 먹어요. (Fleisch esse ich nicht. Fisch esse ich.) Den Unterschied zur Subjektpartikel 이/가 zeigt die nächste Lektion. Als Faustregel: 은/는 führt ein Thema ein oder stellt gegenüber, 이/가 zeigt auf neue Information."
+    ],
+    "examples": [
+     {
+      "id": "l1-topic-1",
+      "text": "저는 마리아예요.",
+      "translation": "Ich bin Maria.",
+      "focus": "저는",
+      "distractors": [
+       "저은",
+       "저가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-2",
+      "text": "오늘은 날씨가 추워요.",
+      "reading": "오느른 날씨가 추워요.",
+      "translation": "Heute ist es kalt.",
+      "focus": "오늘은",
+      "distractors": [
+       "오늘는",
+       "오늘이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-3",
+      "text": "서울은 정말 커요.",
+      "translation": "Seoul ist wirklich groß.",
+      "focus": "서울은",
+      "distractors": [
+       "서울는",
+       "서울을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-4",
+      "text": "고기는 안 먹어요.",
+      "reading": "고기는 안 머거요.",
+      "translation": "Fleisch esse ich nicht.",
+      "focus": "고기는",
+      "distractors": [
+       "고기은",
+       "고기를"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-5",
+      "text": "제 이름은 민수예요.",
+      "reading": "제 이르믄 민수예요.",
+      "translation": "Mein Name ist Minsu.",
+      "focus": "이름은",
+      "distractors": [
+       "이름는",
+       "이름이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "Subject particle 이/가",
+   "lesson": {
+    "id": "l1-subject",
+    "level": "level-1",
+    "title": "Das Subjekt: 이 und 가",
+    "summary": "이 oder 가 markiert das Subjekt: 이 nach Konsonant, 가 nach Vokal. Es zeigt auf neue Information oder antwortet auf „wer?“ oder „was?“. 나, 너 und 저 ändern sich vor 가: 내가, 네가, 제가.",
+    "pattern": [
+     "Nomen (Konsonant) + 이: 책이, 사람이",
+     "Nomen (Vokal) + 가: 친구가, 날씨가",
+     "저 + 가 → 제가, 나 + 가 → 내가, 누구 + 가 → 누가"
+    ],
+    "body": [
+     "이 und 가 markieren, wer oder was etwas tut oder in einem Zustand ist: 친구가 와요 (Ein Freund kommt), 비가 와요 (Es regnet, wörtlich „Regen kommt“). Sie stehen bei neuer Information, bei der Antwort auf ein Fragewort und bei 있다/없다 und Adjektiven, die einen Zustand beschreiben: 누가 왔어요? – 민수가 왔어요. (Wer ist gekommen? – Minsu.) 시간이 없어요. (Ich habe keine Zeit, wörtlich „Zeit ist nicht da“.)",
+     "Einige Pronomen ändern sich vor 가: 저 (ich, bescheiden) wird zu 제가, 나 (ich) zu 내가, 너 (du) zu 네가, oft 니가 gesprochen, und 누구 (wer) zu 누가. Im Vergleich zu 은/는: 저는 학생이에요 stellt mich als Thema vor, 제가 학생이에요 antwortet auf „Wer von euch ist der Student?“: Ich bin es."
+    ],
+    "examples": [
+     {
+      "id": "l1-subject-1",
+      "text": "친구가 집에 와요.",
+      "reading": "친구가 지베 와요.",
+      "translation": "Ein Freund kommt zu mir nach Hause.",
+      "focus": "친구가",
+      "distractors": [
+       "친구이",
+       "친구는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-2",
+      "text": "시간이 없어요.",
+      "reading": "시가니 업써요.",
+      "translation": "Ich habe keine Zeit.",
+      "focus": "시간이",
+      "distractors": [
+       "시간가",
+       "시간을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-3",
+      "text": "누가 왔어요?",
+      "reading": "누가 와써요?",
+      "translation": "Wer ist gekommen?",
+      "focus": "누가",
+      "distractors": [
+       "누구가",
+       "누구이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-4",
+      "text": "제가 할게요.",
+      "reading": "제가 할께요.",
+      "translation": "Ich mache das.",
+      "focus": "제가",
+      "distractors": [
+       "저가",
+       "나가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-5",
+      "text": "비가 와요.",
+      "translation": "Es regnet.",
+      "focus": "비가",
+      "distractors": [
+       "비이",
+       "비를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-6",
+      "text": "저는 학생이에요. 제가 아니라 민수가 선생님이에요.",
+      "reading": "저는 학쌩이에요. 제가 아니라 민수가 선생니미에요.",
+      "translation": "Ich bin Student. Nicht ich, Minsu ist der Lehrer.",
+      "focus": "민수가",
+      "distractors": [
+       "민수는",
+       "민수이"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "Object particle 을/를",
+   "lesson": {
+    "id": "l1-object",
+    "level": "level-1",
+    "title": "Das Objekt: 을 und 를",
+    "summary": "을 oder 를 markiert das Objekt, worauf sich ein Verb richtet: 을 nach Konsonant, 를 nach Vokal. Das Verb steht am Ende, das Objekt davor: 밥을 먹어요 (Ich esse Reis).",
+    "pattern": [
+     "Nomen (Konsonant) + 을: 밥을, 책을",
+     "Nomen (Vokal) + 를: 커피를, 영화를",
+     "Reihenfolge: Subjekt – Objekt – Verb"
+    ],
+    "body": [
+     "Die koreanische Wortstellung ist Subjekt, Objekt, Verb: 저는 사과를 먹어요 (Ich esse einen Apfel). Das Objekt bekommt 을 nach Konsonant (물을 마셔요, ich trinke Wasser) und 를 nach Vokal (영화를 봐요, ich sehe einen Film). Weil die Partikeln die Rollen zeigen, können Subjekt und Objekt die Plätze tauschen, ohne dass sich die Bedeutung ändert: 사과를 저는 먹어요 ist ungewöhnlich, aber verständlich.",
+     "Manche Verben nehmen 을/를, wo das Deutsche eine Präposition oder einen anderen Fall hat: 친구를 만나요 (ich treffe einen Freund), 버스를 타요 (ich fahre mit dem Bus). In lockerer Rede fällt die Partikel oft weg: 밥 먹었어요? (Hast du schon gegessen?). Nach Vokal wird 를 gesprochen manchmal zu ㄹ: 날 (= 나를, mich)."
+    ],
+    "examples": [
+     {
+      "id": "l1-object-1",
+      "text": "저는 사과를 먹어요.",
+      "reading": "저는 사과를 머거요.",
+      "translation": "Ich esse einen Apfel.",
+      "focus": "사과를",
+      "distractors": [
+       "사과을",
+       "사과가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-2",
+      "text": "물을 마셔요.",
+      "reading": "무를 마셔요.",
+      "translation": "Ich trinke Wasser.",
+      "focus": "물을",
+      "distractors": [
+       "물를",
+       "물이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-3",
+      "text": "주말에 영화를 봐요.",
+      "reading": "주마레 영화를 봐요.",
+      "translation": "Am Wochenende sehe ich einen Film.",
+      "focus": "영화를",
+      "distractors": [
+       "영화을",
+       "영화가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-4",
+      "text": "내일 친구를 만나요.",
+      "translation": "Morgen treffe ich einen Freund.",
+      "focus": "친구를",
+      "distractors": [
+       "친구에",
+       "친구가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-5",
+      "text": "매일 버스를 타요.",
+      "translation": "Ich fahre jeden Tag mit dem Bus.",
+      "focus": "버스를",
+      "distractors": [
+       "버스에서",
+       "버스가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "있어요/없어요",
+   "lesson": {
+    "id": "l1-itda",
+    "level": "level-1",
+    "title": "Es gibt, ich habe: 있어요 und 없어요",
+    "summary": "있다 heißt „da sein, existieren“ und auch „haben“; das Gegenteil ist 없다. Was da ist oder was man hat, bekommt 이/가: 시간이 있어요 (ich habe Zeit), 돈이 없어요 (ich habe kein Geld).",
+    "pattern": [
+     "N이/가 있어요: es gibt N, ich habe N",
+     "N이/가 없어요: es gibt kein N, ich habe kein N",
+     "Ort에 있어요: ist an einem Ort"
+    ],
+    "body": [
+     "있어요 und 없어요 decken „es gibt“, „haben“ und „irgendwo sein“ ab. 고양이가 있어요 kann „Da ist eine Katze“ oder „Ich habe eine Katze“ heißen. Die Sache bekommt 이 oder 가, der Besitzer, falls genannt, meist 은/는: 저는 동생이 있어요 (Ich habe ein jüngeres Geschwister). Für den Ort kommt 에 dazu: 화장실이 어디에 있어요? (Wo ist die Toilette?).",
+     "Für „es gibt nicht“ benutzt man nicht 아니에요, sondern 없어요. Viele nützliche Wörter beruhen auf den beiden: 재미있어요 (es macht Spaß) und 재미없어요 (es ist langweilig), 맛있어요 (es schmeckt gut) und 맛없어요 (es schmeckt nicht). Aussprache: 있어요 (gesprochen 이써요), 없어요 (gesprochen 업써요), 맛있어요 (gesprochen 마시써요)."
+    ],
+    "examples": [
+     {
+      "id": "l1-itda-1",
+      "text": "저는 동생이 있어요.",
+      "reading": "저는 동생이 이써요.",
+      "translation": "Ich habe ein jüngeres Geschwister.",
+      "focus": "있어요",
+      "distractors": [
+       "이에요",
+       "있다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-2",
+      "text": "오늘은 시간이 없어요.",
+      "reading": "오느른 시가니 업써요.",
+      "translation": "Heute habe ich keine Zeit.",
+      "focus": "없어요",
+      "distractors": [
+       "아니에요",
+       "안 있어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-3",
+      "text": "화장실이 어디에 있어요?",
+      "reading": "화장시리 어디에 이써요?",
+      "translation": "Wo ist die Toilette?",
+      "focus": "있어요",
+      "distractors": [
+       "이에요",
+       "해요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-4",
+      "text": "이 식당은 정말 맛있어요.",
+      "reading": "이 식땅은 정말 마시써요.",
+      "translation": "Dieses Restaurant ist wirklich gut.",
+      "focus": "맛있어요",
+      "distractors": [
+       "맛이에요",
+       "맛있어다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-5",
+      "text": "집에 고양이가 없어요.",
+      "reading": "지베 고양이가 업써요.",
+      "translation": "Zu Hause gibt es keine Katze.",
+      "focus": "고양이가",
+      "distractors": [
+       "고양이를",
+       "고양이는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "없다"
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "Place and destination: 에",
+   "lesson": {
+    "id": "l1-e-place",
+    "level": "level-1",
+    "title": "Wo etwas ist und wohin man geht: 에",
+    "summary": "에 nach einem Ort sagt, wo etwas ist (mit 있다/없다) und wohin man geht (mit 가다, 오다): 집에 있어요 (ich bin zu Hause), 학교에 가요 (ich gehe zur Schule). Es bleibt nach Konsonant und Vokal gleich.",
+    "pattern": [
+     "Ort + 에 있어요/없어요: ist (nicht) in/an",
+     "Ort + 에 가요/와요: gehen/kommen nach/zu",
+     "어디에 가요? = Wohin gehst du?"
+    ],
+    "body": [
+     "에 markiert einen Ort in zwei Fällen: wo jemand oder etwas ist, mit 있다 und 없다 (책이 가방에 있어요, das Buch ist in der Tasche), und das Ziel einer Bewegung, mit Verben wie 가다 (gehen), 오다 (kommen), 다니다 (besuchen, regelmäßig hingehen) und 도착하다 (ankommen): 내일 부산에 가요 (Morgen fahre ich nach Busan). 에 ändert sich nach Konsonant oder Vokal nicht.",
+     "Wenn an einem Ort etwas getan wird, steht 에서 (eigene Lektion): 도서관에 가요 (ich gehe in die Bibliothek), aber 도서관에서 공부해요 (ich lerne in der Bibliothek). Ortswörter verbinden sich mit 에: 책상 위에 (auf dem Tisch), 집 앞에 (vor dem Haus), 가방 안에 (in der Tasche). Gesprochen wird 어디에 oft zu 어디: 어디 가요?"
+    ],
+    "examples": [
+     {
+      "id": "l1-e-place-1",
+      "text": "저는 지금 집에 있어요.",
+      "reading": "저는 지금 지베 이써요.",
+      "translation": "Ich bin jetzt zu Hause.",
+      "focus": "집에",
+      "distractors": [
+       "집에서",
+       "집을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-2",
+      "text": "내일 부산에 가요.",
+      "reading": "내일 부사네 가요.",
+      "translation": "Morgen fahre ich nach Busan.",
+      "focus": "부산에",
+      "distractors": [
+       "부산에서",
+       "부산이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-3",
+      "text": "책이 가방 안에 있어요.",
+      "reading": "채기 가방 아네 이써요.",
+      "translation": "Das Buch ist in der Tasche.",
+      "focus": "안에",
+      "distractors": [
+       "안에서",
+       "안을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-4",
+      "text": "동생은 대학교에 다녀요.",
+      "reading": "동생은 대학꾜에 다녀요.",
+      "translation": "Mein jüngeres Geschwister studiert an der Uni.",
+      "focus": "대학교에",
+      "distractors": [
+       "대학교를",
+       "대학교에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-5",
+      "text": "도서관에 가요. 거기에서 공부해요.",
+      "translation": "Ich gehe in die Bibliothek. Dort lerne ich.",
+      "focus": "도서관에",
+      "distractors": [
+       "도서관에서",
+       "도서관을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "Place of action: 에서",
+   "lesson": {
+    "id": "l1-eseo",
+    "level": "level-1",
+    "title": "Wo etwas geschieht: 에서",
+    "summary": "에서 nach einem Ort sagt, wo eine Handlung stattfindet: 식당에서 먹어요 (ich esse im Restaurant). Es bedeutet auch „aus, von“ einem Ort: 한국에서 왔어요 (ich komme aus Korea).",
+    "pattern": [
+     "Ort + 에서 + Handlung: 집에서 쉬어요",
+     "Ort + 에서 왔어요: kommt aus",
+     "에 (sein in, gehen nach) ↔ 에서 (tun in, kommen aus)"
+    ],
+    "body": [
+     "에서 steht beim Ort, an dem man etwas tut: 회사에서 일해요 (ich arbeite in einer Firma), 카페에서 친구를 만나요 (ich treffe einen Freund im Café). Im Gegensatz dazu steht 에 beim Sein an einem Ort und beim Hingehen: 집에 있어요 (ich bin zu Hause), aber 집에서 쉬어요 (ich ruhe mich zu Hause aus).",
+     "Die zweite Bedeutung ist der Ausgangspunkt, „aus, von“: 어디에서 왔어요? (Woher kommst du? wörtlich „Von wo bist du gekommen?“), 독일에서 왔어요 (Ich komme aus Deutschland). Mit 까지 ergibt sich eine Strecke: 서울에서 부산까지 (von Seoul bis Busan). Gesprochen wird 에서 nach 여기, 거기, 저기 und 어디 oft zu 서: 어디서 왔어요?"
+    ],
+    "examples": [
+     {
+      "id": "l1-eseo-1",
+      "text": "저는 회사에서 일해요.",
+      "translation": "Ich arbeite in einer Firma.",
+      "focus": "회사에서",
+      "distractors": [
+       "회사에",
+       "회사를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-2",
+      "text": "주말에 집에서 쉬어요.",
+      "reading": "주마레 지베서 쉬어요.",
+      "translation": "Am Wochenende ruhe ich mich zu Hause aus.",
+      "focus": "집에서",
+      "distractors": [
+       "집에",
+       "집을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-3",
+      "text": "독일에서 왔어요.",
+      "reading": "도기레서 와써요.",
+      "translation": "Ich komme aus Deutschland.",
+      "focus": "독일에서",
+      "distractors": [
+       "독일에",
+       "독일을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-4",
+      "text": "카페에서 친구를 만나요.",
+      "translation": "Ich treffe einen Freund im Café.",
+      "focus": "카페에서",
+      "distractors": [
+       "카페에",
+       "카페가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-5",
+      "text": "서울에서 부산까지 기차로 가요.",
+      "reading": "서우레서 부산까지 기차로 가요.",
+      "translation": "Ich fahre mit dem Zug von Seoul nach Busan.",
+      "focus": "서울에서",
+      "distractors": [
+       "서울에",
+       "서울로"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "에서"
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "Time: 에",
+   "lesson": {
+    "id": "l1-e-time",
+    "level": "level-1",
+    "title": "Wann etwas geschieht: 에 nach einer Zeitangabe",
+    "summary": "에 nach einem Zeitwort sagt, wann: 세 시에 (um drei Uhr), 월요일에 (am Montag), 아침에 (am Morgen). Einige Zeitwörter nehmen nie 에: 오늘, 내일, 어제, 지금, 매일.",
+    "pattern": [
+     "Zeit + 에: 일곱 시에, 주말에, 2025년에",
+     "kein 에: 오늘, 어제, 내일, 지금, 매일, 언제",
+     "Zeit에 + Ort에 가요: 세 시에 학교에 가요"
+    ],
+    "body": [
+     "Dasselbe 에, das einen Ort markiert, markiert auch einen Zeitpunkt: 아홉 시에 일어나요 (ich stehe um neun auf), 토요일에 만나요 (treffen wir uns am Samstag), 겨울에 추워요 (im Winter ist es kalt). Die Zeitangabe steht meist weit vorn im Satz, vor dem Ort: 저는 아침 여덟 시에 회사에 가요.",
+     "Wörter, die schon eine Zeit relativ zu jetzt angeben, nehmen kein 에: 오늘 (heute), 내일 (morgen), 어제 (gestern), 지금 (jetzt), 매일 (jeden Tag), 언제 (wann). Man sagt 내일 만나요, nicht 내일에 만나요. Bei 저녁 (Abend) und 아침 (Morgen) ist 에 üblich: 저녁에 운동해요."
+    ],
+    "examples": [
+     {
+      "id": "l1-e-time-1",
+      "text": "저는 아홉 시에 일어나요.",
+      "reading": "저는 아홉 시에 이러나요.",
+      "translation": "Ich stehe um neun auf.",
+      "focus": "시에",
+      "distractors": [
+       "시에서",
+       "시를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-2",
+      "text": "토요일에 만나요.",
+      "reading": "토요이레 만나요.",
+      "translation": "Treffen wir uns am Samstag.",
+      "focus": "토요일에",
+      "distractors": [
+       "토요일에서",
+       "토요일이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-3",
+      "text": "내일 영화를 봐요.",
+      "translation": "Morgen sehe ich einen Film.",
+      "focus": "내일",
+      "distractors": [
+       "내일에",
+       "내일에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-4",
+      "text": "저녁에 운동해요.",
+      "reading": "저녀게 운동해요.",
+      "translation": "Abends mache ich Sport.",
+      "focus": "저녁에",
+      "distractors": [
+       "저녁에서",
+       "저녁을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-5",
+      "text": "겨울에 한국은 추워요.",
+      "reading": "겨우레 한구근 추워요.",
+      "translation": "Im Winter ist es in Korea kalt.",
+      "focus": "겨울에",
+      "distractors": [
+       "겨울에서",
+       "겨울을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-6",
+      "text": "지금 바빠요.",
+      "translation": "Ich bin gerade beschäftigt.",
+      "focus": "지금",
+      "distractors": [
+       "지금에",
+       "지금에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "Also: 도",
+   "lesson": {
+    "id": "l1-do",
+    "level": "level-1",
+    "title": "Auch: 도",
+    "summary": "도 nach einem Nomen heißt „auch“. Es ersetzt 이/가, 은/는 und 을/를: 저도 학생이에요 (ich bin auch Student), 커피도 마셔요 (ich trinke auch Kaffee).",
+    "pattern": [
+     "Nomen + 도 (statt 이/가, 은/는, 을/를): 저도, 물도",
+     "mit anderen Partikeln: 집에서도, 친구에게도",
+     "mit Verneinung: 저도 안 가요 = ich gehe auch nicht"
+    ],
+    "body": [
+     "도 fügt ein Nomen zu etwas schon Gesagtem hinzu: 민수는 학생이에요. 저도 학생이에요. (Minsu ist Student. Ich bin auch Student.) 도 ersetzt die Partikeln 이/가, 은/는 und 을/를; 저는도 oder 커피를도 sagt man nie. Das Nomen kann Subjekt, Objekt oder anderes sein: 빵도 사요 (ich kaufe auch Brot), 주말에도 일해요 (ich arbeite auch am Wochenende).",
+     "Andere Partikeln wie 에, 에서 und 에게 bleiben, und 도 kommt dahinter: 학교에서도 (auch in der Schule), 동생에게도 (auch meinem jüngeren Geschwister). Mit verneintem Verb heißt 도 „auch nicht“: 저도 안 먹어요 (ich esse es auch nicht). Mit einem Wort für eins oder wenig und Verneinung heißt es „nicht einmal“: 하나도 없어요 (es gibt nicht einmal eins)."
+    ],
+    "examples": [
+     {
+      "id": "l1-do-1",
+      "text": "저도 학생이에요.",
+      "reading": "저도 학쌩이에요.",
+      "translation": "Ich bin auch Student.",
+      "focus": "저도",
+      "distractors": [
+       "저는도",
+       "제가도"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-2",
+      "text": "빵도 사요.",
+      "translation": "Ich kaufe auch Brot.",
+      "focus": "빵도",
+      "distractors": [
+       "빵을도",
+       "빵만"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-3",
+      "text": "주말에도 일해요.",
+      "reading": "주마레도 일해요.",
+      "translation": "Ich arbeite auch am Wochenende.",
+      "focus": "주말에도",
+      "distractors": [
+       "주말도에",
+       "주말에를"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-4",
+      "text": "저도 고기를 안 먹어요.",
+      "reading": "저도 고기를 안 머거요.",
+      "translation": "Ich esse auch kein Fleisch.",
+      "focus": "저도",
+      "distractors": [
+       "저만",
+       "저를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-5",
+      "text": "돈이 하나도 없어요.",
+      "reading": "도니 하나도 업써요.",
+      "translation": "Ich habe überhaupt kein Geld.",
+      "focus": "하나도",
+      "distractors": [
+       "하나를",
+       "하나만"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "Only: 만",
+   "lesson": {
+    "id": "l1-man",
+    "level": "level-1",
+    "title": "Nur: 만",
+    "summary": "만 nach einem Nomen heißt „nur“. Wie 도 ersetzt es 이/가 und 을/를, andere Partikeln bleiben davor: 물만 마셔요 (ich trinke nur Wasser), 주말에만 (nur am Wochenende).",
+    "pattern": [
+     "Nomen + 만: 물만, 저만",
+     "Partikel + 만: 집에서만, 친구에게만",
+     "danach selten 은/는 oder 이/가: 저만은, 이것만이"
+    ],
+    "body": [
+     "만 beschränkt eine Aussage auf eine Sache: 저는 물만 마셔요 (ich trinke nur Wasser), 동생만 왔어요 (nur mein jüngeres Geschwister ist gekommen). Es ersetzt 이/가 und 을/를, also ist 물만 „nur Wasser“ als Objekt und 동생만 „nur das Geschwister“ als Subjekt. Orts- und Personenpartikeln bleiben, und 만 folgt: 주말에만 쉬어요 (ich ruhe mich nur am Wochenende aus), 엄마에게만 말했어요 (ich habe es nur Mama gesagt).",
+     "Für „nur, nicht mehr als“ bei Mengen mit verneinender Bedeutung benutzt man 밖에 mit verneintem Verb (spätere Lektion): 천 원밖에 없어요 (ich habe nur 1.000 Won). Vergleiche: 천 원만 주세요 (Geben Sie mir bitte nur 1.000 Won)."
+    ],
+    "examples": [
+     {
+      "id": "l1-man-1",
+      "text": "저는 물만 마셔요.",
+      "translation": "Ich trinke nur Wasser.",
+      "focus": "물만",
+      "distractors": [
+       "물을만",
+       "물도"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-2",
+      "text": "동생만 왔어요.",
+      "reading": "동생만 와써요.",
+      "translation": "Nur mein jüngeres Geschwister ist gekommen.",
+      "focus": "동생만",
+      "distractors": [
+       "동생이만",
+       "동생도"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-3",
+      "text": "주말에만 쉬어요.",
+      "reading": "주마레만 쉬어요.",
+      "translation": "Ich ruhe mich nur am Wochenende aus.",
+      "focus": "주말에만",
+      "distractors": [
+       "주말만에",
+       "주말에도"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-4",
+      "text": "엄마에게만 말했어요.",
+      "reading": "엄마에게만 말해써요.",
+      "translation": "Ich habe es nur Mama gesagt.",
+      "focus": "엄마에게만",
+      "distractors": [
+       "엄마만에게",
+       "엄마를만"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-5",
+      "text": "천 원만 주세요.",
+      "translation": "Geben Sie mir bitte nur 1.000 Won.",
+      "focus": "원만",
+      "distractors": [
+       "원을만",
+       "원밖에"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "And/with nouns: 와/과, 하고, (이)랑",
+   "lesson": {
+    "id": "l1-and-with",
+    "level": "level-1",
+    "title": "Und, mit: 와/과, 하고, (이)랑",
+    "summary": "Drei Partikeln verbinden Nomen als „und“ oder bedeuten „mit“: 와/과 (schriftlich, förmlich: 와 nach Vokal, 과 nach Konsonant), 하고 (gesprochen, unveränderlich) und 랑/이랑 (locker: 랑 nach Vokal, 이랑 nach Konsonant).",
+    "pattern": [
+     "A와/과 B: 빵과 우유, 커피와 차",
+     "A하고 B: 빵하고 우유",
+     "A(이)랑 B: 빵이랑 우유; 친구랑 같이 = mit einem Freund"
+    ],
+    "body": [
+     "Um zwei Nomen aufzuzählen, steht eine dieser Partikeln nach dem ersten: 빵과 우유 (Brot und Milch), 커피와 차 (Kaffee und Tee). 와/과 ist in Schrift und förmlicher Rede üblich, 하고 ist neutral und gesprochen sehr häufig (사과하고 배), 랑/이랑 ist freundlich und locker (떡볶이랑 김밥). Nach Konsonant 과 und 이랑, nach Vokal 와 und 랑; 하고 ändert sich nie.",
+     "Dieselben Partikeln heißen auch „mit“ einer Person, oft gefolgt von 같이 oder 함께 (zusammen): 친구하고 같이 영화를 봐요 (ich sehe mit einem Freund einen Film), 가족과 함께 살아요 (ich wohne mit meiner Familie). Verben oder Sätze verbinden sie nicht; dafür gibt es -고 (spätere Lektion): 먹고 마셔요."
+    ],
+    "examples": [
+     {
+      "id": "l1-and-with-1",
+      "text": "빵과 우유를 사요.",
+      "translation": "Ich kaufe Brot und Milch.",
+      "focus": "빵과",
+      "distractors": [
+       "빵와",
+       "빵고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-2",
+      "text": "커피와 차가 있어요.",
+      "reading": "커피와 차가 이써요.",
+      "translation": "Es gibt Kaffee und Tee.",
+      "focus": "커피와",
+      "distractors": [
+       "커피과",
+       "커피고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-3",
+      "text": "친구하고 같이 영화를 봐요.",
+      "reading": "친구하고 가치 영화를 봐요.",
+      "translation": "Ich sehe mit einem Freund einen Film.",
+      "focus": "친구하고",
+      "distractors": [
+       "친구고",
+       "친구를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-4",
+      "text": "떡볶이랑 김밥 주세요.",
+      "reading": "떡뽀끼랑 김밥 주세요.",
+      "translation": "Tteokbokki und Gimbap, bitte.",
+      "focus": "떡볶이랑",
+      "distractors": [
+       "떡볶이이랑",
+       "떡볶이과"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-5",
+      "text": "가족과 함께 살아요.",
+      "reading": "가족꽈 함께 사라요.",
+      "translation": "Ich wohne mit meiner Familie.",
+      "focus": "가족과",
+      "distractors": [
+       "가족와",
+       "가족랑"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-6",
+      "text": "동생이랑 같이 가요.",
+      "reading": "동생이랑 가치 가요.",
+      "translation": "Ich gehe mit meinem jüngeren Geschwister.",
+      "focus": "동생이랑",
+      "distractors": [
+       "동생랑",
+       "동생와"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "하고"
+    ]
+   }
+  }
+ ]
+}
