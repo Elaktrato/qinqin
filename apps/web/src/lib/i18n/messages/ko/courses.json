@@ -121,6 +121,7 @@
 	"courses.roadmap.takeExam": "섹션 시험 보기",
 	"courses.roadmap.takeTest": "단원 평가 보기",
 	"courses.roadmap.uncarded": "{count, plural, other {만난 단어 중 #개는 아직 카드가 없어요.}}",
+	"courses.roadmap.unitLesson": "{unit} · {lesson}",
 	"courses.roadmap.wordCount": "{count, plural, other {단어 #개}}",
 	"courses.roadmap.words": "단어 {total}개 중 {met}개 만남",
 	"courses.start.begin": "레슨 시작",

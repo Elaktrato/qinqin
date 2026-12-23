@@ -3,13 +3,13 @@
 	// suggested feeds of the workspace language with a level filter (open one, or add it to Your feeds). The list is
 	// the workspace-settings key readerFeeds (./feedList.ts); an address is checked by reading it before it is kept.
 	import { t } from '#lib/i18n/index.ts';
-	import { readFeed, suggestedFeeds } from '#lib/api/library.ts';
+	import { listSources, readFeed, suggestedFeeds } from '#lib/api/library.ts';
 	import type { SuggestedFeed, Workspace } from '#lib/api/types.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { Button, Field, IconButton, InlineChoice, SectionHeading, StateNote, Tag } from '#lib/ui/index.ts';
 	import { apiErrorMessage } from '../errors';
 	import { sourceTabHref } from '../route';
-	import { GRADED_SOURCE } from '../graded/catalogue';
+	import { GRADED_SOURCE, gradedServes } from '../graded/catalogue';
 	import {
 		MAX_FEEDS,
 		feedsPatch,
@@ -39,6 +39,24 @@
 	let busy = $state(false);
 	let actionError = $state('');
 	let status = $state('');
+
+	// The "Just starting?" link only where the graded readers have texts in this language; null (not known yet,
+	// offline) keeps it, as the Read place keeps its Graded tile.
+	let graded = $state<boolean | null>(null);
+	$effect(() => {
+		const lang = language;
+		graded = null;
+		let stale = false;
+		listSources().then(
+			(sources) => {
+				if (!stale) graded = gradedServes(sources, lang);
+			},
+			() => {}
+		);
+		return () => {
+			stale = true;
+		};
+	});
 
 	$effect(() => {
 		const lang = language;
@@ -210,7 +228,7 @@
 				</li>
 			{/each}
 		</ul>
-		{#if level === 'beginner' || !levels.includes('beginner')}
+		{#if graded !== false && (level === 'beginner' || !levels.includes('beginner'))}
 			<p class="hint">
 				{t('reader.feeds.gradedHint')} <a href={sourceTabHref(GRADED_SOURCE)}>{t('reader.feeds.gradedLink')}</a>
 			</p>
