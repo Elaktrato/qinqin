@@ -51,7 +51,9 @@ type Profile struct {
 	// Compounds: in word mode (an alphabet), a word no entry matches whole
 	// is read as a compound of dictionary words (Hundehütte, lookup.Parts).
 	// False for Portuguese (#735), whose hyphenated words and clitics are
-	// read otherwise (Portuguese plan P3).
+	// read otherwise (Portuguese plan P3), and for Spanish (#207), whose
+	// compounds are dictionary words and whose clitic forms (dámelo) its form
+	// index lists.
 	Compounds bool `json:"compounds"`
 	// GrammarDrills are the Practice drills of the language's grammar that
 	// read its own drill data (#722): "genders" (a noun's masculine,
@@ -94,6 +96,8 @@ const (
 	// (cafe finds café, #735); a typed answer with only a slip in its marks
 	// is right and corrected unless the dictionary has another word that
 	// differs from it only in its marks (avô/avó; web typedSpelling.ts).
+	// Spanish folds them too (#207), the tilde of ñ included (nino finds niño
+	// after the words as typed: ano before año).
 	FoldDiacritics = "diacritics"
 	// FoldAO1990: a spelling from before the 1990 agreement with a silent c
 	// or p before c, ç or t is taken as the current one (acção is ação,
@@ -164,12 +168,13 @@ var Profiles = []Profile{
 		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"bopomofo"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ja", Script: ScriptHan, Readings: []string{"kana"}, Romanisations: []string{"romaji"}, Segmentation: "dictionary", Kana: true,
 		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
-	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: deParticles},
 	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo, FoldPre1918}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: []string{"genders", "aspect-pairs", "case-endings"}, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: ptClitics, IPA: true, SeparableParticles: noParticles},
 	{Code: "lt", Script: ScriptLatin, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldAccents, FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "ms", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 }
 

@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Lithuanian: profile and accent marks (contract 262)
+## Lithuanian: profile and accent marks (contract 264)
 
 - **`languages/profiles.json`** gains the `lt` profile (#206): Latin script, `readings: ["stress"]` (the accented
   spelling written in the word), `folding: ["accents", "diacritics"]`, gender from the `grammar` attr, word counts.
@@ -14,6 +14,21 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   word as `stress.json`'s apply does, now with the mark the spelling writes (acute, grave or tilde), not only U+0301.
 - **`languages/diacritics.json`**: `strip` also removes the ogonek, caron, dot above and macron (ą č ė ū), so a
   Lithuanian form's search key folds them (zmogus finds žmogus); Portuguese keys are unchanged.
+
+## Spanish search ignores accents (contract 263)
+
+- **Spanish's profile** (`languages/profiles.json`, #207): `folding` is `["diacritics"]`, `translation` true and
+  `compounds` false. Search ignores accents, the diaeresis and the tilde of ñ (`languages/diacritics.json`: árbol is
+  `arbol`, niño `nino`), after the forms as typed (`offline/search.json`: `ano` lists *ano* before *año*); migration
+  147 gives the Spanish forms already stored their key. Typed answers take a slip of marks as right with a correction
+  unless the typed form is another word (`cards/typed-answers.json`: *nino* for *niño* is right, *ano* for *año*
+  wrong). The answers' shapes are unchanged.
+
+## A Malay language profile (contract 264)
+
+- **`languages/profiles.json` gains `ms`** (#210): Standard Malay of Malaysia in Latin script, read word by word
+  (`wordCounts`), with translation exercises and no compounds. `ms`, `ms-MY` and `ms_BN` resolve to it; Indonesian
+  (`id`) keeps the fallback profile. Clients that copy the table add the profile; nothing else changes.
 
 ## A word before an entry that only points at another (contract 261)
 
