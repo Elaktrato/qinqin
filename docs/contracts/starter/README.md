@@ -63,7 +63,7 @@ romanisation on cards, the Russian plan's owner answer 9.2). The picture stays o
 256) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (o gato, a
 casa, os óculos and as calças for a plural-only noun; `ptArticles` in `stages.json`): a noun of common gender (estudante)
 or with no gender in the data (capital) and every other word stay bare. IPA is never on a front (the Portuguese plan's
-P8.5). Korean (#209, contract 271) has Russian's thresholds: 1 picture + the written word, 2 the written word
+P8.5). Korean (#209, contract 270) has Russian's thresholds: 1 picture + the written word, 2 the written word
 (picture a hint), 3 the normal card. Hangul is the only script, so the stages let go of the picture; below the word
 stands its standard pronunciation (the entry's `pron` reading) in brackets where the sound differs from the spelling
 (학교 [학꾜]; `koFronts` in `stages.json`), never as ruby over it, and a word that sounds as written (나무) or has no
