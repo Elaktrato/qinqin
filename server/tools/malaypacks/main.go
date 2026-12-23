@@ -7,6 +7,7 @@
 //	    [--tokens <Tatoeba zsm sentences>]
 //	go run ./tools/malaypacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl.gz --version <version> --out <dir>
 //	go run ./tools/malaypacks levels --frequency <ms-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>
+//	go run ./tools/malaypacks decks --dict <dictionary pack dir> [--dict <dir> ...] [--decks <decks.json>]
 //
 // build reads kaikki.org's extract of English Wiktionary's Malay entries
 // (wiktextract JSONL, plain or .gz) and Hermit Dave's FrequencyWords list
@@ -40,6 +41,9 @@
 // dictionary packs are pinned): it checks
 // every placed word against the dictionary packs and orders each level by
 // ms-frequency's ranks (REVIEW-levels.md).
+//
+// decks (decks.go) checks that every word of the committed theme decks
+// (plugins/data/ms-decks) is a word of the dictionary packs.
 package main
 
 import (
@@ -63,7 +67,8 @@ const usage = `usage (from server/):
       [--wordnet wn-data-zsm.tab --wordnet-en <WordNet 3.0 dict dir>] [--answered <ai-glosses.jsonl.gz>] [--tokens <zsm sentences tsv>]
       [--gap-limit N]
   go run ./tools/malaypacks aipack --gaps gaps.tsv --glosses <ai-glosses.jsonl.gz> --version <version> --out <dir>
-  go run ./tools/malaypacks levels --frequency <ms-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir> [--placements <tsv>]`
+  go run ./tools/malaypacks levels --frequency <ms-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir> [--placements <tsv>]
+  go run ./tools/malaypacks decks --dict <dictionary pack dir> [--dict <dir> ...] [--decks <decks.json>]`
 
 var dateRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 
@@ -124,6 +129,17 @@ func run(args []string, out io.Writer) error {
 		}
 		c.dicts, c.version, c.out = dicts, *version, *dir
 		return buildLevels(c, out)
+	case "decks":
+		var dicts stringList
+		decks := fs.String("decks", "../plugins/data/ms-decks/decks.json", "the theme decks to check")
+		fs.Var(&dicts, "dict", "a Malay dictionary pack (a directory with dictionary.json); repeat the flag")
+		if err := fs.Parse(rest); err != nil {
+			return err
+		}
+		if len(dicts) == 0 || *decks == "" || fs.NArg() > 0 {
+			return errors.New(usage)
+		}
+		return checkDecks(*decks, dicts, out)
 	}
 	return errors.New(usage)
 }

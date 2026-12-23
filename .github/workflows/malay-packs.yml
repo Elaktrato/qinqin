@@ -184,6 +184,14 @@ jobs:
             gzip -9n < "$RUNNER_TEMP/report/$f" | base64
             echo "--- $f.gz.b64 end ---"
           done
+      # The committed theme decks (plugins/data/ms-decks) name dictionary words: a build that drops one fails here.
+      - name: Check ms-decks against the dictionary packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          dicts=(--dict "$RUNNER_TEMP/packs/enwiktionary-ms-en")
+          if [ -d "$RUNNER_TEMP/packs/ms-en-ai" ]; then dicts+=(--dict "$RUNNER_TEMP/packs/ms-en-ai"); fi
+          go run ./tools/malaypacks decks "${dicts[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
       - name: Build the release zips and their pins
         working-directory: server
