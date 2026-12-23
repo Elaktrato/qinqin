@@ -410,7 +410,7 @@ entries and the pictures they point at stay under their own licences (see
 the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209) and 148 (Lithuanian, #206) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
-teacher agents per language and an adjudicator read every word, its dictionary entry
+teacher agents per language and an adjudicator (for Malay and Lithuanian one teacher agent) read every word, its dictionary entry
 and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, for Korean the homograph each key names and both glosses, and two German
 reviewer agents the German glosses; for Lithuanian one teacher agent of Standard Lithuanian read words, accents,
 pictures and both glosses in two rounds; for Korean the first two rounds were played by the agent that built the set and
@@ -2759,7 +2759,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows. **Malay** (#210) likewise: the 158 Starter words by their
   `enwiktionary-ms-en` key (`kucing`), 111 OpenMoji and 47 Mulberry rows. **Korean** (#209)
   likewise: the 153 Starter words by their `ko-words` key (`krdict:18779`), 105 OpenMoji and 48 Mulberry rows.
-  **Lithuanian** (#206) likewise: the 148 Starter words by their `lt-words` key (`katė|noun`), 88 OpenMoji and 60
+  **Lithuanian** (#206) likewise: the 148 Starter words by their `lt-words` (or `lt-words-ai`) key (`katė|noun`), 88 OpenMoji and 60
   Mulberry rows.
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
