@@ -50,6 +50,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   default (Indonesian keeps English); anyone can choose it in Settings → Account (Interface language) or per
   workspace. Malay is also an explanation language for the journal's AI. Translated and reviewed by AI agents acting as
   Malaysian localisers and teachers; no person has reviewed it yet (`docs/i18n/ms/`).
+- **The lotus opens with your day** (#107): the owner's drawings replace the stand-in lotus. Today's lotus on the home
+  page and in This week goes from a lone pad through a small closed flower, a bud and an opening flower to full bloom as
+  you reach your daily goal (without a goal, as you study), and rests as a moon on a vacation day. The month calendar
+  shows the lotus on every day that had a goal. Petals follow your accent colour, everything else the theme.
 - **Japanese practice exams (#659).** Practice → Practice exams draws a timed N1 exam in the style of the JLPT (full,
   short or one part; no listening) from a new question pack, `ja-exam-n1`. A reading text keeps all its questions on
   one screen. The report estimates the scaled scores and a pass, breaks the results down by question type, explains
