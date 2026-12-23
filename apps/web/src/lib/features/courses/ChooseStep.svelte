@@ -3,6 +3,7 @@
 	// `script` setting) or how to see the sounds (Chinese: pinyin, bopomofo or both; Japanese: romaji or kana only;
 	// the workspace's romanisation setting). The pick is saved at once and can be changed later in Settings → Reading aids; the lesson goes on once
 	// a pick is saved.
+	import { browserStorage, saveVariant } from '#lib/features/reader/prefs.ts';
 	import type { CourseChoice } from '#lib/api/courses.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -85,6 +86,8 @@
 					? hanScriptPatch(next === 'traditional' ? 'traditional' : 'simplified')
 					: readingChoicePatch(next as ReadingChoice);
 			await session.workspaces.setSettings(workspaceId, patch);
+			// The Reader on this device follows the script choice too (it keeps its own switch afterwards).
+			if (!romaji && choice === 'script') saveVariant(browserStorage(), next === 'traditional' ? 'traditional' : 'simplified');
 			saved = true;
 			onpick(next);
 		} catch {

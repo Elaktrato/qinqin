@@ -22,10 +22,14 @@ export function looksNew(list: readonly NewWorkspace[]): boolean {
 	return list.length > 0 && list.every((w) => w.name === '' && Object.keys(w.settings ?? {}).length === 0);
 }
 
-/** Whether Home already opened Setup for this account on this device (true when storage cannot be read: no loop). */
+/**
+ * Whether Home already opened Setup for this account on this device (true when storage cannot be read: no loop).
+ * `qinqin.setupOffered.*` stands for every account: a device that should never be sent there on its own (the browser
+ * tests set it, e2e/support/fixtures.ts, so their fresh accounts land on Home).
+ */
 export function setupOffered(storage: Storage | null, user: number): boolean {
 	try {
-		return storage === null || storage.getItem(OFFERED + user) === '1';
+		return storage === null || storage.getItem(OFFERED + user) === '1' || storage.getItem(`${OFFERED}*`) === '1';
 	} catch {
 		return true;
 	}

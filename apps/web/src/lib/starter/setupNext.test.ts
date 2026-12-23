@@ -49,6 +49,8 @@ describe('Setup for an account that never saw it', () => {
 		expect(setupOffered(s, 7)).toBe(true);
 		expect(setupOffered(s, 8)).toBe(false);
 		expect(setupOffered(null, 7)).toBe(true);
+		s.setItem('qinqin.setupOffered.*', '1');
+		expect(setupOffered(s, 8)).toBe(true);
 		expect(() => markSetupOffered(null, 7)).not.toThrow();
 	});
 });

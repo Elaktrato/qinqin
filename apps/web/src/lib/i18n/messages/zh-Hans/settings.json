@@ -772,7 +772,7 @@
 	"settings.screens.twostep": "两步验证",
 	"settings.screens.workspaces": "工作区",
 	"settings.screens.yourdata": "我的数据",
-	"settings.script.intro": "课程显示词语和文本时使用的字体。",
+	"settings.script.intro": "课程和卡片显示中文时使用的字体。在这里选择也会改变这台设备上阅读器的字体。",
 	"settings.script.simplified": "简体（简体字）",
 	"settings.script.title": "汉字字体",
 	"settings.script.traditional": "繁体（繁體字）",
