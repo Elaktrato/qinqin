@@ -53,6 +53,7 @@ which the image downloads and checks when it is built):
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 | Spanish grammar (Spain, ≈ A1–B1) (`es-grammar`) | Grammar lessons for the Spanish of Spain ≈ A1 to B1 explained in English, with the sounds-and-spelling lessons and IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Spanische Grammatik auf Deutsch (Spanien, ≈ A1–B1) (`es-grammar-de`) | The same Spanish grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| Spanish theme decks (Spain) (`es-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `es-words`; their pronunciation and meanings come from the installed packs; drafted by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
@@ -79,9 +80,9 @@ The dictionary files are redistributed **unmodified** (except the gloss packs `j
 - **Kanji alive example-word audio** (`kanjialive-audio`): 10,156 Japanese clips, CC BY 4.0, fetched and checksum-checked at build time ([AI providers and offline OCR](Admin-AI-and-OCR#audio-in-the-image)).
 
 - **Pictures for words** (`images-openmoji`, `images-mulberry`): [OpenMoji](https://openmoji.org) 17.0.0 black-outline emoji ("All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0") and [Mulberry Symbols](https://mulberrysymbols.org) 3.6.1 by Steve Lee (CC BY-SA 4.0), each its own pack with its own licence and credits; the word mappings use the Unicode CLDR emoji annotations (Unicode License v3) and English glosses. Built by `scripts/prepare-images-pack.mjs` from pinned releases; served by the server, never compiled into the binary or bundled in the web build, because share-alike reaches the pictures and their recoloured copies but not the MIT code (`docs/sources.md`, "Pictures").
-- **Starter words** (`server/internal/starter/sets/`): about 150 common, picturable words per language (146 Chinese, 145 Japanese, #275; 150 Russian, #724, each naming its `ru-words` entry by key, with an English and a German review gloss; 151 European Portuguese, #748, named by `pt-words` key the same way), chosen for this project and released under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0"; the dictionary data and pictures they point at keep their own licences). Reviewed by agents acting as native-speaker teachers, not yet by a person (the files say `humanReviewed: false`; notes in `REVIEW.md` beside them); credited on the Sources page.
+- **Starter words** (`server/internal/starter/sets/`): about 150 common, picturable words per language (146 Chinese, 145 Japanese, #275; 150 Russian, #724, each naming its `ru-words` entry by key, with an English and a German review gloss; 151 European Portuguese, #748, named by `pt-words` key the same way; 151 words of the Spanish of Spain, #207, named by `es-words` key), chosen for this project and released under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0"; the dictionary data and pictures they point at keep their own licences). Reviewed by agents acting as native-speaker teachers, not yet by a person (the files say `humanReviewed: false`; notes in `REVIEW.md` beside them); credited on the Sources page.
 - **Graded readers** (`server/internal/library/sources/graded/texts/`, #231): 35 short texts (five a level, ≈ HSK 1–4 and ≈ N5–N3) embedded in the server and offered in the Reader's Sources page; written for this project under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0") and reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md` beside them). Format and level rule: `docs/contracts/graded/README.md`; sources: `docs/sources.md` "Graded readers".
-- **Topic labels** (`server/internal/topics/labels/`, #220): the themes of words (food, family, travel …) that courses fill their units by; written for this project and shared under CC BY-SA 4.0 (adapted in part from OpenMoji's groups, keyed to CC-CEDICT, JMdict, OpenRussian and English Wiktionary words; Chinese, Japanese, Russian and European Portuguese). Suggested by an agent and reviewed by agents acting as native-speaker teachers (not yet by a person), or taken from the group of the word's OpenMoji picture. Format: `docs/contracts/topics/README.md`; sources: `docs/sources.md` "Topic labels".
+- **Topic labels** (`server/internal/topics/labels/`, #220): the themes of words (food, family, travel …) that courses fill their units by; written for this project and shared under CC BY-SA 4.0 (adapted in part from OpenMoji's groups, keyed to CC-CEDICT, JMdict, OpenRussian and English Wiktionary words; Chinese, Japanese, Russian, European Portuguese and Spanish). Suggested by an agent and reviewed by agents acting as native-speaker teachers (not yet by a person), or taken from the group of the word's OpenMoji picture. Format: `docs/contracts/topics/README.md`; sources: `docs/sources.md` "Topic labels".
 
 **Credited on the Sources page as part of the app:** the stroke player `hanzi-writer`, the FSRS library `ts-fsrs`, the Reader's script converter `opencc-js` (MIT code with Apache-2.0 dictionary data; both licence texts ship as `/OPENCC-JS-LICENSE.TXT` and `/OPENCC-APACHE-2.0.TXT`), the interface font Figtree (SIL Open Font License 1.1, shipped unmodified with its licence text `/FIGTREE-OFL.TXT`, never loaded from another host), and the icon set. The Reader's PDF reading (#469) is **pdf.js** (Apache-2.0, `/PDFJS-LICENSE.TXT`) with the Adobe CMaps for Chinese and Japanese text (BSD-3-Clause, `/PDFJS-CMAPS-LICENSE.TXT`) and the JavaScript builds of its JBIG2 decoder from PDFium (BSD-3-Clause, `/PDFIUM-JBIG2-LICENSE.TXT`) and of OpenJPEG (BSD-2-Clause, `/OPENJPEG-LICENSE.TXT`, `/PDFJS-OPENJPEG-LICENSE.TXT`), all copied verbatim from the `pdfjs-dist` package; its WebAssembly builds, standard fonts (Foxit, Liberation), ICC profile and QuickJS are not shipped. pdf.js is loaded only when a PDF is opened, from its own folder of the build. Every data package a client downloads carries the licence texts of its packs ([Data packs on the server](Admin-data-packs#licence-texts-in-packages)).
 
@@ -578,7 +579,10 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   the `es-words` entries; Spain's and common senses first, Latin American ones last with their label ("(Latin America)
   car", "(Peru) bus"). German Wiktionary has few Spanish entries, so a word with no meaning in a pair takes the German
   (English) words whose translation table lists it, by the Portuguese rules above (the shared
-  `server/tools/internal/wiktfill`; the check words in `server/tools/spanishpacks/fill-checks.tsv`).
+  `server/tools/internal/wiktfill`; the check words in `server/tools/spanishpacks/fill-checks.tsv`). The teacher
+  review's meaning fixes for the Starter and deck words (a vulgar sense removed or labelled, the sense of Spain first, a
+  missing German meaning added) are lines of `server/tools/spanishpacks/gloss-overrides.tsv`, applied by the build as
+  Portuguese's are; Wiktionary's text is not edited.
 - `es-forms` (language-only, type `lemma-forms`): the form index that leads a conjugated verb (voseo's *hablás* too), a
   verb with pronouns joined (*dámelo*: *dar*; *háblame*: *hablar*), a plural or a feminine to its word (*fui*: *ir* and
   *ser*) and a contraction to its parts (*del*: *de*, *el*)
@@ -602,6 +606,17 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   ([Grammar lessons](Grammar-lessons)); built from `authored/` by `node scripts/build-grammar-pack.mjs --pack es` and
   `--pack es-de`; reviewed by agents acting as native teachers of Spanish from Spain (and native German speakers for
   the German pack), not yet by a person (each pack's `REVIEW.md`).
+- `es-decks` (project, `decks`, #207; committed in `plugins/data/es-decks`, CC BY 4.0): eight theme decks under
+  Ready-made decks (survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin
+  America, forms of address, false friends for English and for German speakers), each word an `es-words` key, as
+  `pt-decks` has them. The Spain and Latin America deck is pairs, the word of Spain first and a Latin American word for
+  the same thing second, to recognise (coche/carro, ordenador/computadora, móvil/celular). `go run ./tools/spanishpacks
+  decks` writes its `decks.json` from `theme-decks.json` and stops on a missing key, an obsolete word, another spelling
+  or a Latin American word anywhere but the second slot of a pair; the `spanish-packs` workflow checks every key against
+  the `es-words` it builds. Drafted by an AI model, then reviewed by agents acting as native-speaker teachers of the
+  Spanish of Spain and an adjudicator, not yet by a person (`REVIEW.md` of the pack); their meaning fixes are lines of
+  `server/tools/spanishpacks/gloss-overrides.tsv`, which the build applies to the meaning packs. Like
+  `ru-decks`, the decks give words no level badge.
 
 **Building them** (maintainers): label a pull request `spanish-packs` (or run the `spanish-packs` workflow by hand once
 it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/Spanish/` and
@@ -615,6 +630,7 @@ records each file's URL, size and SHA-256 in its summary, downloads the pinned F
 ```sh
 go run ./tools/spanishpacks build --enwikt kaikki.org-dictionary-Spanish.jsonl --dewikt kaikki.org-dictionary-Spanisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/es-packs \
   --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
+go run ./tools/spanishpacks decks --words /tmp/es-packs/es-words --out ../plugins/data/es-decks/decks.json   # es-decks
 ```
 
 ## Local-only packs

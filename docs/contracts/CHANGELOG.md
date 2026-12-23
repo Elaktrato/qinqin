@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Spanish: the word page, IPA on cards and the gender, plural and verb-form drills (contract 268)
+## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels and theme decks (contract 268)
 
 - **`languages/profiles.json`, `es`**: `genderAid` `grammar` (a noun's gender from es-words' `grammar` attr), `ipa`
   true (its IPA readings follow Show IPA on cards, `settings/ipa-cards.json` gains Spanish cases) and `grammarDrills`
@@ -16,6 +16,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   agua); `plurals` asks a noun ending in a consonant whose plural changes a letter or an accent, with the -es and -s
   forms of the word with and without its accents (and -ces for -z) as the other choices; `verb-forms` asks six persons.
   The drill ids and events are unchanged.
+- `GET /api/starter-sets` lists the new set `starter-es` (151 words of the Spanish of Spain named by `es-words` key,
+  #207); its answers are unchanged. Spanish has no Starter profile yet (`starter/README.md`), so no Starter deck or
+  Starter mode appears for it.
+- **`topics/`** (`README.md`): Spanish labels (`labels/es.json`) are keyed to `es-words` entries like the Portuguese
+  ones; review `disputed` (0.50) also marks a word no teacher has read yet, with `by` naming only the labeller.
+- **A bundled deck pack, `es-decks`** (#207): eight theme decks of the Spanish of Spain in the `decks-json` format of
+  `deck-packs/`, each word an `es-words` entry key with its `form` and no `reading`, as `pt-decks` has them; the Spain
+  and Latin America deck in pairs. No change to the routes or the format.
 
 ## Lithuanian: profile and accent marks (contract 267)
 

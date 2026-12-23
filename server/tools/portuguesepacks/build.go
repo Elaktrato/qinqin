@@ -120,7 +120,7 @@ func build(c buildConfig, out io.Writer) error {
 	var en, de meaningStats
 	enLines := meanings(lx, "en", &en)
 	deLines := meanings(lx, "de", &de)
-	govs, err := readGlossOverrides(c.glossOverrides)
+	govs, err := packkit.ReadGlossOverrides(c.glossOverrides)
 	if err != nil {
 		return err
 	}
@@ -129,10 +129,10 @@ func build(c buildConfig, out io.Writer) error {
 	for _, l := range lines {
 		keys[l.Key] = l.Written
 	}
-	enLines, enApplied, enMissed := applyGlossOverrides(enLines, "en", govs, keys)
-	deLines, deApplied, deMissed := applyGlossOverrides(deLines, "de", govs, keys)
+	enLines, enApplied, enMissed := packkit.ApplyGlossOverrides(enLines, "en", govs, keys)
+	deLines, deApplied, deMissed := packkit.ApplyGlossOverrides(deLines, "de", govs, keys)
 	applied["en"], applied["de"] = enApplied, deApplied
-	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de) + fillText + glossOverridesReport(applied, append(enMissed, deMissed...)) +
+	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de) + fillText + packkit.GlossOverridesReport("#799", applied, append(enMissed, deMissed...)) +
 		ipaOverridesReport(ipaOvs, ipaMissed) + grammarOverridesReport(grammarOvs, grammarMissed)
 	fmt.Fprint(out, report)
 	if err := os.MkdirAll(c.out, 0o755); err != nil {

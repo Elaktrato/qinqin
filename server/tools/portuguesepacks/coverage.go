@@ -3,13 +3,13 @@ package main
 import (
 	"bufio"
 	"encoding/csv"
-	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"qinqin/tools/internal/packkit"
 	"qinqin/tools/internal/wiktfill"
 	"strconv"
 	"strings"
@@ -53,21 +53,6 @@ func runCoverage(args []string, out io.Writer) error {
 		return err
 	}
 	return os.WriteFile(filepath.Join(c.out, "REPORT-coverage.md"), []byte(report), 0o644)
-}
-
-// readPackEntries reads a pack file of the shape {"entries": [...]}.
-func readPackEntries[T any](path string) ([]T, error) {
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-	var f struct {
-		Entries []T `json:"entries"`
-	}
-	if err := json.Unmarshal(b, &f); err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
-	}
-	return f.Entries, nil
 }
 
 // readFreqTerms reads pt-frequency's freq.csv: its terms in rank order, with their ranks.
@@ -135,7 +120,7 @@ func readFilled(path string) (map[string]map[string]bool, error) {
 }
 
 func coverage(c coverageConfig) (report, gaps string, err error) {
-	words, err := readPackEntries[dictLine](filepath.Join(c.packs, idWords, "dictionary.json"))
+	words, err := packkit.ReadEntries[dictLine](filepath.Join(c.packs, idWords, "dictionary.json"))
 	if err != nil {
 		return "", "", err
 	}
@@ -158,7 +143,7 @@ func coverage(c coverageConfig) (report, gaps string, err error) {
 	pairs := []string{idMeaningEN, idMeaningDE}
 	has := map[string]map[string]bool{}
 	for _, p := range pairs {
-		lines, err := readPackEntries[glossLine](filepath.Join(c.packs, p, "glosses.json"))
+		lines, err := packkit.ReadEntries[glossLine](filepath.Join(c.packs, p, "glosses.json"))
 		if err != nil {
 			return "", "", err
 		}

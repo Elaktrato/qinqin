@@ -316,25 +316,31 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json` and `starter-pt.json` (embedded in
-the server) are short word lists for Starter mode: a written form, an optional
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json` and `starter-es.json`
+(embedded in the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
 gloss beside the English one; its 150 words come from the A1–A2 words of `ru-levels`, and the card shows the meaning
 of the installed meaning pack (`openrussian-en` or `openrussian-de`), not the list's gloss. The European Portuguese list
 (#748) names each word's `pt-words` entry by its key the same way, with an English and a German gloss; its 151 words
 are pt-PT words of `pt-levels` (A1–A2 but one), never a Brazilian word, and the card shows the meaning of
-`enwiktionary-pt-en` or `dewiktionary-pt-de` and the article the noun's `pt-words` grammar gives. The **project wrote them**: the choice and order of words, the
+`enwiktionary-pt-en` or `dewiktionary-pt-de` and the article the noun's `pt-words` grammar gives. The Spanish list (#207)
+names each word's `es-words` entry by its key the same way, with an English and a German gloss; its 151 words are words
+of the Spanish of Spain (coche, zumo, móvil, ordenador, patata), never one `es-words` labels Latin American, and it
+reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); Spanish has no Starter mode
+yet. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724) and 151 (European Portuguese, #748) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748) and 151 (Spanish, #207) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
 and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, and two German
 reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
-`false` until the owner has read them, and each file's `attribution` says so.
+`false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
+acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
+German-speaking, and an adjudicator); its `attribution` says so.
 Licence confirmed by the owner on 2026-11-26.
 
 ## Counters and measure words (Practice, #179)
@@ -404,7 +410,7 @@ native teachers of the Spanish of Spain, and not yet reviewed by a person** (not
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json` and `pt.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json` and `es.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
 are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict, OpenRussian, German Wiktionary and
@@ -454,6 +460,14 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   (`scripts/topics/reviewers.json`; `scripts/topics/pt/REVIEW.md`). `pt-words`, `enwiktionary-pt-en` and `pt-levels`
   are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a local `portuguesepacks` build (`--pt <dir>`), and
   `topic-agents.mjs rekey pt` moves the batches to the keys of a later build.
+- **Spanish** (#207, read 2026-12-23): the 2,662 words of ≈ A1–≈ B1 of `es-levels` (the teachers' placements,
+  `server/tools/ptfrequency/es/levels-placements.tsv`, and FrequencyWords' `es_full.txt` at commit `525f9b5`, CC BY-SA
+  4.0; used only to choose the words), each keyed to the `es-words` entry its form resolves to (`<headword>|<part of
+  speech>`, `|<n>` for a numbered homograph; English Wiktionary via kaikki.org, CC BY-SA 4.0) and labelled as a whole
+  word for the Spanish of Spain (no sense rows, no reading, no picture hint). Suggested by `es-labeller`, an agent acting
+  as a native-speaker teacher of the Spanish of Spain, then reviewed by two teacher agents and an adjudicator
+  (`scripts/topics/reviewers.json`; `scripts/topics/es/REVIEW.md`), not yet by a person. `es-words`, `enwiktionary-es-en` and `es-levels` are not in git;
+  `topic-agents.mjs` and `topic-coverage.mjs` read a local build or the release packs (`--es <dir>`).
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under
@@ -1345,6 +1359,7 @@ kept)
 | `es-demo` | the hand-written demo dictionary, retired once the packs above are pinned | CC0 1.0 | hand-written |
 | `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
 | `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
+| `es-decks` | eight theme decks of `es-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first), forms of address, false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/es-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/spanishpacks/gloss-overrides.tsv`) | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/spanishpacks decks` from `server/tools/spanishpacks/theme-decks.json` |
 
 ## Pitch accent (#182)
 
