@@ -281,3 +281,47 @@ func TestKangxiRadicalCharacters(t *testing.T) {
 		}
 	}
 }
+
+// The Korean fields (#209, K9): kHangul's readings with their source
+// letters, in order; the education and given-name lists by their year.
+func TestUnihanParseKorean(t *testing.T) {
+	data, err := dict.ParseUnihan(strings.NewReader(strings.Join([]string{
+		"U+5B78\tkHangul\t학:0E",
+		"U+349A\tkHangul\t온:N 은:N",
+		"U+6A02\tkHangul\t락:0E 악:0E 요:0E",
+		"U+4E00\tkHangul\t일",
+		"U+5B78\tkKoreanEducationHanja\t2007",
+		"U+349A\tkKoreanName\t2015",
+	}, "\n")))
+	if err != nil {
+		t.Fatalf("ParseUnihan: %v", err)
+	}
+	want := map[string][]dict.HangulReading{
+		"學": {{Hangul: "학", Sources: "0E"}},
+		"㒚": {{Hangul: "온", Sources: "N"}, {Hangul: "은", Sources: "N"}},
+		"樂": {{Hangul: "락", Sources: "0E"}, {Hangul: "악", Sources: "0E"}, {Hangul: "요", Sources: "0E"}},
+		"一": {{Hangul: "일"}},
+	}
+	if !reflect.DeepEqual(data.Hangul, want) {
+		t.Errorf("Hangul = %v, want %v", data.Hangul, want)
+	}
+	if !data.Hangul["學"][0].Education() || data.Hangul["㒚"][0].Education() {
+		t.Errorf("Education() of 學 學 / 㒚 온 = %v / %v, want true / false", data.Hangul["學"][0].Education(), data.Hangul["㒚"][0].Education())
+	}
+	if !reflect.DeepEqual(data.KoreanEducation, map[string]string{"學": "2007"}) {
+		t.Errorf("KoreanEducation = %v", data.KoreanEducation)
+	}
+	if !reflect.DeepEqual(data.KoreanName, map[string]string{"㒚": "2015"}) {
+		t.Errorf("KoreanName = %v", data.KoreanName)
+	}
+}
+
+// A kHangul value that is not Hangul syllables is an error naming its line.
+func TestUnihanParseRejectsMalformedHangul(t *testing.T) {
+	for _, value := range []string{"hak:0E", "학교:0E", "ㅎ:0E", ":0E"} {
+		_, err := dict.ParseUnihan(strings.NewReader("U+5B78\tkHangul\t" + value + "\n"))
+		if err == nil || !strings.Contains(err.Error(), "line 1") {
+			t.Errorf("kHangul %q: err = %v, want a line 1 error", value, err)
+		}
+	}
+}

@@ -352,6 +352,7 @@
 	"entry.word.variety.brazilianSpelling": "브라질 철자",
 	"entry.word.variety.otherSpelling": "다른 철자",
 	"entry.word.variety.pre1990": "1990년 정서법 협정 이전 철자",
+	"entry.wordsWith.hanjaLabel": "한자로 {char} 글자를 쓰는 단어",
 	"entry.wordsWith.label": "{char} 글자로 시작하는 단어",
 	"entry.wordsWith.title": "단어"
 }

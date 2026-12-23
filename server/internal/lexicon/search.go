@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"qinqin/internal/lang"
@@ -44,8 +45,10 @@ type SearchQuery struct {
 }
 
 // SearchHit is one search result: the matching entry, fully loaded, and
-// why it matched. Source is "written" (a form matched), "gloss", or the
-// type of the matching reading ("pinyin", "bopomofo", "kana", ...).
+// why it matched. Source is "written" (a form matched), "gloss",
+// "origin" (Korean: the Hanja of the word's origin attr hold the query,
+// originTier), or the type of the matching reading ("pinyin", "bopomofo",
+// "kana", ...).
 type SearchHit struct {
 	Entry  Entry
 	Source string
@@ -367,6 +370,11 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 	if t := initialTier(q.Lang, text, filter, with); t != nil {
 		tiers = append(tiers, *t)
 	}
+	// Korean (#209, K9): a query of Han characters finds the words whose
+	// Hanja (the origin attr) hold it (學 finds 학교 and 학생).
+	if t := originTier(q.Lang, text, filter, with); t != nil {
+		tiers = append(tiers, *t)
+	}
 	if current := lang.CurrentSpellings(q.Lang, text); len(current) > 0 {
 		var folds []string
 		for _, c := range current {
@@ -611,6 +619,37 @@ func initialTier(language, text, filter string, with func(...any) []any) *search
 			GROUP BY e.id ORDER BY MIN(length(f.text)) > ? , (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, MIN(length(f.text)), e.id`,
 		args: append(with(args...), len(ranges)),
 	}
+}
+
+// originTier finds the words of a language that keeps the Hanja of its
+// words in their origin attr (lang.Profile.Hanja: Korean's 學校 on 학교)
+// whose origin holds a query of Han characters only: the origins that
+// begin with the query first, then by rank, then the shortest origin. Nil
+// for any other query or language.
+func originTier(language, text, filter string, with func(...any) []any) *searchTier {
+	if !lang.ProfileOf(language).Hanja || !allHan(text) {
+		return nil
+	}
+	const origin = `json_extract(e.attrs, '$.origin')`
+	return &searchTier{
+		query: `SELECT e.id, 'origin' FROM entries e
+			WHERE instr(` + origin + `, ?) > 0` + filter + `
+			ORDER BY instr(` + origin + `, ?) != 1, (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, length(` + origin + `), e.id`,
+		args: append(with(text), text),
+	}
+}
+
+// allHan reports whether text is one or more Han characters and nothing else.
+func allHan(text string) bool {
+	if text == "" {
+		return false
+	}
+	for _, r := range text {
+		if !unicode.Is(unicode.Han, r) {
+			return false
+		}
+	}
+	return true
 }
 
 // writtenTier is a tier of the written forms matching cond (over alias f),

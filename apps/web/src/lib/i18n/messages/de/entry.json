@@ -352,6 +352,7 @@
 	"entry.word.variety.brazilianSpelling": "brasilianische Schreibung",
 	"entry.word.variety.otherSpelling": "andere Schreibung",
 	"entry.word.variety.pre1990": "Schreibung vor dem Abkommen von 1990",
+	"entry.wordsWith.hanjaLabel": "Wörter, die in Hanja mit {char} geschrieben werden",
 	"entry.wordsWith.label": "Wörter, die mit {char} beginnen",
 	"entry.wordsWith.title": "Wörter"
 }

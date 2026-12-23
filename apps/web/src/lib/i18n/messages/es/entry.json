@@ -306,6 +306,7 @@
 	"entry.translation.none": "Aún no hay traducción.",
 	"entry.translation.saveFailed": "No se pudo guardar la traducción.",
 	"entry.translation.tooLong": "Una traducción puede tener como máximo {max} caracteres.",
+	"entry.wordsWith.hanjaLabel": "Palabras que se escriben con {char} en hanja",
 	"entry.wordsWith.label": "Palabras que empiezan por {char}",
 	"entry.wordsWith.title": "Palabras"
 }

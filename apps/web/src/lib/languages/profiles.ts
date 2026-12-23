@@ -81,6 +81,12 @@ export interface LanguageProfile {
 	 */
 	ipa: boolean;
 	/**
+	 * The language writes words of Chinese origin in Hangul and keeps their Han characters in the word's `origin` attr
+	 * (Korean, #209 K9): a search of Han characters also finds the words whose origin holds them (學 finds 학교), and a
+	 * character page lists those words instead of the words that start with the character.
+	 */
+	hanja: boolean;
+	/**
 	 * The particles a separable verb leaves at the end of its clause (German: "Er steht um sieben auf" is aufstehen). A
 	 * lookup sends the clause around the word (lookupWindow.ts) and the server also finds the verb written with its
 	 * particle. Empty elsewhere.
@@ -249,6 +255,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
+		hanja: false,
 		separableParticles: []
 	},
 	{
@@ -272,6 +279,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
+		hanja: false,
 		separableParticles: []
 	},
 	{
@@ -295,6 +303,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
+		hanja: false,
 		separableParticles: []
 	},
 	{
@@ -318,6 +327,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
+		hanja: false,
 		separableParticles: DE_PARTICLES
 	},
 	{
@@ -341,6 +351,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
+		hanja: true,
 		separableParticles: []
 	},
 	{
@@ -364,6 +375,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: ['genders', 'aspect-pairs', 'case-endings'],
 		clitics: {},
 		ipa: false,
+		hanja: false,
 		separableParticles: []
 	},
 	{
@@ -387,6 +399,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: ['genders', 'plurals', 'verb-forms'],
 		clitics: PT_CLITICS,
 		ipa: true,
+		hanja: false,
 		separableParticles: []
 	},
 	{
@@ -410,6 +423,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
+		hanja: false,
 		separableParticles: []
 	},
 	{
@@ -433,6 +447,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,
+		hanja: false,
 		separableParticles: []
 	}
 ];

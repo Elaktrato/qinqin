@@ -24,7 +24,9 @@ const unihanFile = "dictionary.txt"
 // and kDefinition and kTGHZ2013 in the readings file — these three are
 // required. kGB0 lives in the other-mappings file and kGradeLevel in the
 // dictionary-like-data file; an older archive without them still imports,
-// just without those attrs.
+// just without those attrs. Korean (#209, K9): kHangul lives in the
+// readings file, kKoreanEducationHanja and kKoreanName in the
+// other-mappings file.
 const unihanZipFile = "Unihan.zip"
 
 var (
@@ -56,7 +58,28 @@ type UnihanData struct {
 	// Attrs holds each character's level and stroke attrs (see
 	// unihanAttrKeys): kTotalStrokes, kTGHZ2013, kGB0 and kGradeLevel.
 	Attrs map[string]map[string]string
+	// Korean (#209, K9): the Hangul readings of a Hanja (kHangul), in the
+	// database's order; the 1,800 Hanja of the Korean education list
+	// (kKoreanEducationHanja: the year of the list, "2007"); and the Hanja
+	// allowed in Korean given names (kKoreanName: the year of the list).
+	// The zh import ignores them; koreanpacks builds the Korean Hanja
+	// packs from them.
+	Hangul          map[string][]HangulReading
+	KoreanEducation map[string]string
+	KoreanName      map[string]string
 }
+
+// HangulReading is one kHangul reading: the Hangul syllable and the
+// database's source letters (0 KS X 1001, 1 KS X 1002, N a given-name
+// reading, E the reading of the Korean education list, X another source).
+type HangulReading struct {
+	Hangul  string
+	Sources string
+}
+
+// Education reports whether r is the reading the Korean education list
+// teaches (source letter E).
+func (r HangulReading) Education() bool { return strings.Contains(r.Sources, "E") }
 
 // ParseUnihan parses Unihan database lines from r: each data line is a
 // tab-separated triple of a U+XXXX codepoint, a field name, and the
@@ -69,11 +92,14 @@ type UnihanData struct {
 // accepted as the same thing spelled out.
 func ParseUnihan(r io.Reader) (UnihanData, error) {
 	data := UnihanData{
-		Radicals:     map[string]int{},
-		TradVariants: map[string][]string{},
-		SimpVariants: map[string][]string{},
-		Definitions:  map[string]string{},
-		Attrs:        map[string]map[string]string{},
+		Radicals:        map[string]int{},
+		TradVariants:    map[string][]string{},
+		SimpVariants:    map[string][]string{},
+		Definitions:     map[string]string{},
+		Attrs:           map[string]map[string]string{},
+		Hangul:          map[string][]HangulReading{},
+		KoreanEducation: map[string]string{},
+		KoreanName:      map[string]string{},
 	}
 	var lineNo int
 	sc := bufio.NewScanner(r)
@@ -100,6 +126,12 @@ func ParseUnihan(r io.Reader) (UnihanData, error) {
 			data.SimpVariants[ch], err = parseVariants(parts[2])
 		case "kDefinition":
 			data.Definitions[ch], err = parseDefinition(parts[2])
+		case "kHangul":
+			data.Hangul[ch], err = parseHangul(parts[2])
+		case "kKoreanEducationHanja":
+			data.KoreanEducation[ch] = parts[2]
+		case "kKoreanName":
+			data.KoreanName[ch] = parts[2]
 		case "kTotalStrokes", "kTGHZ2013", "kGB0", "kGradeLevel":
 			var key, value string
 			if key, value, err = parseUnihanAttr(parts[1], parts[2]); err == nil && key != "" {
@@ -200,6 +232,25 @@ func parseUnihanAttr(field, value string) (key, attr string, err error) {
 	return "", "", nil
 }
 
+// parseHangul reads a kHangul value: space-separated readings, each a
+// Hangul syllable, a colon and its source letters (학:0E). A reading
+// without sources (an older database's 학) has none.
+func parseHangul(value string) ([]HangulReading, error) {
+	var out []HangulReading
+	for _, token := range strings.Fields(value) {
+		syllable, sources, _ := strings.Cut(token, ":")
+		r, size := utf8.DecodeRuneInString(syllable)
+		if size != len(syllable) || r < 0xAC00 || r > 0xD7A3 {
+			return nil, fmt.Errorf("kHangul value %q: %q is not one Hangul syllable", value, syllable)
+		}
+		out = append(out, HangulReading{Hangul: syllable, Sources: sources})
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("kHangul value %q carries no reading", value)
+	}
+	return out, nil
+}
+
 // parseVariants reads a kSimplifiedVariant or kTraditionalVariant value:
 // space-separated characters, as U+XXXX codepoints or spelled out.
 func parseVariants(value string) ([]string, error) {
@@ -231,6 +282,18 @@ func parseDefinition(value string) (string, error) {
 		return "", fmt.Errorf("kDefinition value %q carries no definition", value)
 	}
 	return def, nil
+}
+
+// ReadUnihanZip reads and parses the upstream Unihan.zip at path (the
+// members of unihanZipMembers, and of unihanZipOptionalMembers when
+// present), for the tools that build packs from it.
+func ReadUnihanZip(path string) (UnihanData, error) {
+	f, err := openZipMembers(path, unihanZipMembers, unihanZipOptionalMembers)
+	if err != nil {
+		return UnihanData{}, err
+	}
+	defer f.Close()
+	return ParseUnihan(f)
 }
 
 // readUnihanPack reads and parses the data of the format "unihan" pack in
