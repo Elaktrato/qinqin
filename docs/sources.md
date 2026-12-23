@@ -146,6 +146,14 @@ unverified facts marked unverified) must stay the same in both places.
   of the JLPT N1 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Version 0.1 holds sample questions only. It **has not been reviewed by a native speaker**.
+- **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
+  and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
+  (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
+  CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk3`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 3 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
+  official HSK exam: scores are estimates. Version 0.1 holds one sample exam. It **has not been reviewed by a native
+  speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,

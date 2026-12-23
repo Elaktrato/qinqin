@@ -37,7 +37,12 @@
 	const info = $derived(packs.find((p) => p.packId === selected) ?? packs[0]);
 	const tabs = $derived(packs.map((p) => ({ id: p.packId, label: levelLabel(p.level) })));
 	const latest = $derived(history.exams.filter((e) => e.pack === info?.packId).slice(0, 3));
-	const ICONS: Record<ExamSection, IconName> = { vocab: 'words', grammar: 'grammar', reading: 'reader' };
+	const ICONS: Record<ExamSection, IconName> = {
+		vocab: 'words',
+		grammar: 'grammar',
+		reading: 'reader',
+		writing: 'edit'
+	};
 	const typesOf = (s: ExamSection) =>
 		(info?.types ?? [])
 			.filter((x) => x.section === s)
@@ -90,6 +95,7 @@
 				</Button>
 				<p class="line">
 					{t('practice.exam.home.fullLine', {
+						parts: sectionsOf(pack.types).map(sectionLabel).join(' · '),
 						questions: planQuestions(pack, { mode: 'full' }),
 						minutes: planMinutes(pack, { mode: 'full' })
 					})}

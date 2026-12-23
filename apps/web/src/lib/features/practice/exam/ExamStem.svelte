@@ -41,6 +41,8 @@
 		line-height: 1.9;
 		color: var(--text);
 		text-align: start;
+		/* A dialogue stem (A：… / B：…) keeps its lines. */
+		white-space: pre-line;
 	}
 	.l {
 		font-size: var(--font-size-l);

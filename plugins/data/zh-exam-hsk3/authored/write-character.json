@@ -1,0 +1,7 @@
+[
+	{"id": "hsk3-write-character-0001", "section": "writing", "type": "write-character", "stem": "我们下个月要（bān）家了，新家离公司很近。", "accept": ["搬"], "explanation": {"en": "搬 \"to move\": 搬家 \"to move house\"."}},
+	{"id": "hsk3-write-character-0002", "section": "writing", "type": "write-character", "stem": "我从早上到现在什么都没吃，太（è）了。", "accept": ["饿"], "explanation": {"en": "饿 \"hungry\": nothing eaten since morning."}},
+	{"id": "hsk3-write-character-0003", "section": "writing", "type": "write-character", "stem": "这双（xié）有点儿小，能换一双大的吗？", "accept": ["鞋"], "explanation": {"en": "鞋 \"shoe\": 一双鞋 \"a pair of shoes\"."}},
+	{"id": "hsk3-write-character-0004", "section": "writing", "type": "write-character", "stem": "听了他的话，大家都（xiào）了。", "accept": ["笑"], "explanation": {"en": "笑 \"to laugh\": everyone laughed at what he said."}},
+	{"id": "hsk3-write-character-0005", "section": "writing", "type": "write-character", "stem": "外面下雪了，你多（chuān）一件衣服吧。", "accept": ["穿"], "explanation": {"en": "穿 \"to wear\": 穿衣服 \"put on clothes\"."}}
+]

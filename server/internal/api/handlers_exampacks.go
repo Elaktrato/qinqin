@@ -23,7 +23,8 @@ type examPaperTypeBody struct {
 }
 
 // examPackBody is one installed exam pack as GET /api/exam-packs serves it: its credits, level, the full and the
-// short exam's minutes and its paper. Minutes 0 and no types: a stored file this server cannot read.
+// short exam's minutes, how it is scored ("jlpt" or "hsk") and its paper. Minutes 0 and no types: a stored file this
+// server cannot read.
 type examPackBody struct {
 	PackID       string              `json:"packId"`
 	Name         string              `json:"name"`
@@ -36,16 +37,19 @@ type examPackBody struct {
 	Hash         string              `json:"hash"`
 	Minutes      int                 `json:"minutes"`
 	ShortMinutes int                 `json:"shortMinutes"`
+	Scoring      string              `json:"scoring"`
 	Types        []examPaperTypeBody `json:"types"`
 }
 
 func examPackBodyOf(p exampacks.Pack) examPackBody {
 	b := examPackBody{PackID: p.ID, Name: p.Name, Version: p.Version, Language: p.Language, Level: p.Level,
-		License: p.License, Attribution: p.Attribution, Notice: p.Notice, Hash: p.Hash, Types: []examPaperTypeBody{}}
+		License: p.License, Attribution: p.Attribution, Notice: p.Notice, Hash: p.Hash, Scoring: exampacks.ScoringJLPT,
+		Types: []examPaperTypeBody{}}
 	if p.File == nil {
 		return b
 	}
 	b.Minutes, b.ShortMinutes = p.File.Paper.Minutes, p.File.Paper.ShortMinutes
+	b.Scoring = p.File.Paper.ScoringOf()
 	count := map[string]int{}
 	for _, it := range p.File.Items {
 		count[it.Type]++

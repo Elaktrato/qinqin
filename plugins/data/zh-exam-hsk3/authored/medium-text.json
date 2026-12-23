@@ -1,0 +1,22 @@
+[
+	{
+		"id": "hsk3-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我家旁边新开了一家小饭馆。饭馆不大，只有六张桌子，但是每天中午来吃饭的人都很多。这里的菜不但好吃，而且很便宜，一碗面才十二块钱。开饭馆的是个年轻人，他说，他想让附近上班的人花不多的钱就能吃得饱、吃得好。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0001-1", "stem": "关于这家饭馆，可以知道：", "choices": ["中午吃饭的人很多", "饭馆很大", "一碗面要二十块"], "answer": 0, "explanation": {"en": "每天中午来吃饭的人都很多: many people come to eat there every lunchtime. It has only six tables and the food is cheap."}},
+			{"id": "hsk3-medium-text-0001-2", "stem": "那个年轻人开饭馆是为了让上班的人：", "choices": ["多点几个菜", "少吃一点儿", "花钱少也能吃好"], "answer": 2, "explanation": {"en": "花不多的钱就能吃得饱、吃得好: eat well without spending much."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "很多人觉得，早上起床以后马上去跑步对身体最好。其实，刚起床的时候，身体还没有准备好，最好先喝一杯水，做几分钟简单的运动，然后再去跑步。还有，跑步以后不要马上洗澡，应该先休息二十分钟。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0002-1", "stem": "起床以后，最好先：", "choices": ["马上出门跑步", "喝点儿水", "吃早饭"], "answer": 1, "explanation": {"en": "最好先喝一杯水: drink a glass of water first, then warm up."}},
+			{"id": "hsk3-medium-text-0002-2", "stem": "跑步以后应该：", "choices": ["马上洗澡", "再跑二十分钟", "先不要洗澡"], "answer": 2, "explanation": {"en": "应该先休息二十分钟: rest for twenty minutes before showering."}}
+		]
+	}
+]
