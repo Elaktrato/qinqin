@@ -119,7 +119,7 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			}
 			raw, more := z.TagName()
 			name := string(raw)
-			fontBreakout := false
+			fontBreakout, hidden := false, false
 			var attrs strings.Builder
 			for n := 0; more; n++ {
 				if n == PageMaxAttrs {
@@ -132,6 +132,14 @@ func cleanPage(r io.Reader) ([]byte, error) {
 						return nil, ErrTooLarge
 					}
 					writeAttr(&attrs, string(k), v)
+				}
+				switch string(k) {
+				case "hidden":
+					hidden = true
+				case "aria-hidden":
+					hidden = hidden || string(v) == "true"
+				case "role":
+					hidden = hidden || droppedRoles[string(v)]
 				}
 				if name == "font" && (string(k) == "color" || string(k) == "face" || string(k) == "size") {
 					fontBreakout = true
@@ -161,6 +169,11 @@ func cleanPage(r io.Reader) ([]byte, error) {
 					skip, skipDepth = name, 1
 				}
 			case unwrapped[name]:
+				// prune would drop a hidden one with its text; without the
+				// tag it cannot, so it goes here.
+				if hidden && tt == html.StartTagToken {
+					skip, skipDepth = name, 1
+				}
 			default:
 				// The parser ignores the slash of a self-closing tag that is
 				// not void, so every tag is written as a start tag.

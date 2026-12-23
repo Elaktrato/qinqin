@@ -821,7 +821,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   link or sits inside a directory the container owns: keep it outside the data volume, as the install steps show
   (`/srv/qinqin/updates`).
 
-- **Import limits.** Every import (a file, a paste, a web page, an epub upload) now takes your one import slot: while
+- **Import limits.** Every library import (a file, a paste, a web page, an epub upload) now takes your one import slot: while
   another import of yours runs, a new one is refused with "another import is running". One tag or text run of an epub
   chapter is at most 4 MiB. A web page is not imported (nor read for its feed) when one
   element has more than 64 attributes, the page more than 200,000 tags or one tag or text run over 4 MiB; a feed

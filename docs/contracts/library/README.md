@@ -125,10 +125,12 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   checked after DNS, each redirect (at most 5) before it is followed, no proxy; 20 s and `maxBytes`. Private
   addresses only with `QINQIN_IMPORT_ALLOW_PRIVATE`; link-local, metadata, unspecified and multicast never. A refused
   address 422 `url_blocked`; no answer, a timeout, too many redirects or a non-2xx status 502 `fetch_failed`. A fetch
-  holds the user's one import slot (429 `import_busy`), as every import kind does (a paste, a file, a PDF too). A page with a tag or text run over 4 MiB, an element with
-  more than 64 attributes, more than 200,000 tags (start and end tags) or more than 200,000 kept attributes is 413
-  `too_large` before it is parsed. The parser reads a cleaned copy: every other start and end tag as it came, with
-  only the attributes the reader looks at (values cut at 2 KiB), inline formatting tags left out (their text kept),
+  holds the user's one import slot (429 `import_busy`), as every import kind does (a paste, a file, a PDF too). A page with a tag or text run over 4 MiB (an inline script
+  counts), an element with more than 64 attributes, more than 200,000 tags (start tags, and end tags outside skipped
+  content other than those of inline formatting) or more than 200,000 kept attributes, or whose cleaned copy would
+  grow past twice the page, is 413 `too_large` before it is parsed. The parser reads a cleaned copy: every other start
+  and end tag as it came, with only the attributes the reader looks at (values cut at 2 KiB), inline formatting tags
+  left out (their text kept, unless the tag is hidden: then left out whole),
   comments, scripts, styles, `svg`, `math` and embedded content left out whole. The article: chrome (`nav`, `header`, `footer`, `aside`,
   forms, scripts, hidden elements and their roles) removed, the longest `<article>`, else `<main>`, else `<body>`;
   the title `og:title`, `<title>`, the first heading, the host.

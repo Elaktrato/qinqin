@@ -25,6 +25,7 @@ func TestDropRelatedLinksOnlyParsesCheapItems(t *testing.T) {
 		"self-closing formatting tags":  "<p>" + strings.Repeat(`<b id="k"/>`, 480) + strings.Repeat("<p>x", 400) + related,
 		"stray end tags":                "<p>" + strings.Repeat("<b id=k>"+"</a>", 480) + strings.Repeat("<p>x", 400) + related,
 		"tags hidden in raw text":       "<p><svg><style>" + strings.Repeat("<b id=k>", 480) + strings.Repeat("<p>x", 1000) + related,
+		"attributes beside raw text":    "<style></style><p><b" + attrs.String() + "></p>" + strings.Repeat("<p>x", 150) + related,
 		"many tags":                     strings.Repeat("<p>x</p>", fragmentMaxTags) + related,
 		"many attributes":               "<p" + attrs.String() + ">x</p>" + related,
 	} {
@@ -36,7 +37,10 @@ func TestDropRelatedLinksOnlyParsesCheapItems(t *testing.T) {
 		}
 	}
 	links := strings.Repeat(`<li><a href="/n">Ссылка</a></li>`, 40)
-	if !fragmentCheap("<p>Текст.</p><ul>" + links + "</ul>") {
-		t.Error("an item with 40 links is not parsed")
+	paragraphs := strings.Repeat(`<p>Абзац <a href="/x">ссылка</a> и <strong>слово</strong>.</p>`, 30)
+	for _, embed := range []string{"", `<iframe src="https://video.example/embed/1"></iframe>`, `<blockquote>твит</blockquote><script src="https://x.example/w.js"></script>`} {
+		if !fragmentCheap(paragraphs + embed + "<ul>" + links + "</ul>") {
+			t.Errorf("an item with links and %q is not parsed", embed)
+		}
 	}
 }

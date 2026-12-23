@@ -268,15 +268,16 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 		return b.String()
 	}
 	for page, want := range map[string][]string{
-		`<p>開始<button><div>甲</div></button>続き</p><p>本文です。</p>`:                   {"本文です。"},
-		`<ul><li><nav>目次<li>乙</li></nav><article>記事の本文</article>`:                {"記事の本文"},
-		`<p>前<script src=x /><p>中</p><script>1</script><p>後</p>`:                 {"前", "後"},
-		`<article><p>前文<svg><path d="x"><p>後文</p></article>`:                     {"前文", "後文"},
-		`<table>` + strings.Repeat("<tr><td>行<td>文", 450) + `</table><p>終わり</p>`: {"終わり"},
-		`<article><p>導入。</p><embed src="x.swf"><p>第二段落です。</p></article>`:         {"導入。", "第二段落です。"},
-		`<p>前置き</p><svg><title/><path/></svg><p>図の後の本文。</p>`:                     {"前置き", "図の後の本文。"},
-		`<p>前置き</p><svg><style><path/></svg><p>様式の後の本文。</p>`:                     {"前置き", "様式の後の本文。"},
-		`<p>前置き</p><svg><font color=red>赤い本文。</font></svg>`:                      {"前置き", "赤い本文。"},
+		`<p>開始<button><div>甲</div></button>続き</p><p>本文です。</p>`:                                                                                               {"本文です。"},
+		`<ul><li><nav>目次<li>乙</li></nav><article>記事の本文</article>`:                                                                                            {"記事の本文"},
+		`<p>前<script src=x /><p>中</p><script>1</script><p>後</p>`:                                                                                             {"前", "後"},
+		`<article><p>前文<svg><path d="x"><p>後文</p></article>`:                                                                                                 {"前文", "後文"},
+		`<table>` + strings.Repeat("<tr><td>行<td>文", 450) + `</table><p>終わり</p>`:                                                                             {"終わり"},
+		`<article><p>導入。</p><embed src="x.swf"><p>第二段落です。</p></article>`:                                                                                     {"導入。", "第二段落です。"},
+		`<p>前置き</p><svg><title/><path/></svg><p>図の後の本文。</p>`:                                                                                                 {"前置き", "図の後の本文。"},
+		`<p>前置き</p><svg><style><path/></svg><p>様式の後の本文。</p>`:                                                                                                 {"前置き", "様式の後の本文。"},
+		`<p>前置き</p><svg><font color=red>赤い本文。</font></svg>`:                                                                                                  {"前置き", "赤い本文。"},
+		`<h2>見出し<a aria-hidden="true">¶</a></h2><p>本文です<i class="icon" aria-hidden="true">chevron_right</i>続き<b hidden>隠し</b><a role=navigation>次へ</a>。</p>`: {"本文です続き。"},
 	} {
 		got := text(page)
 		for _, w := range want {
@@ -284,7 +285,7 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 				t.Errorf("%.60q: %q lacks %q", page, got, w)
 			}
 		}
-		if strings.Contains(got, "script") || strings.Contains(got, "<") {
+		if strings.Contains(got, "script") || strings.Contains(got, "<") || strings.ContainsAny(got, "¶隠") {
 			t.Errorf("%.60q: markup in the text: %q", page, got)
 		}
 	}

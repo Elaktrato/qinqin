@@ -214,9 +214,9 @@ var fragmentFormatting = map[string]bool{
 	"s": true, "small": true, "strike": true, "strong": true, "tt": true, "u": true,
 }
 
-// fragmentRawText are the elements whose content the tokenizer reads as text up to their end tag. The parser reads
-// some of them otherwise (as tags in svg or math), so in an item that names one a tokenizer cannot see every tag the
-// parser will build.
+// fragmentRawText are the elements whose content the tokenizer reads as text up to their end tag. In svg or math the
+// parser reads them otherwise (their content as tags), so in an item that names one of them and svg or math the
+// tokenizer cannot see every tag the parser will build.
 var fragmentRawText = map[string]bool{
 	"iframe": true, "noembed": true, "noframes": true, "noscript": true, "plaintext": true, "script": true,
 	"style": true, "textarea": true, "title": true, "xmp": true,
@@ -224,14 +224,14 @@ var fragmentRawText = map[string]bool{
 
 // fragmentCheap reports whether s has at most fragmentMaxTags tags, formatting elements (each start or self-closing
 // tag with its attributes, never lowered by an end tag) whose weight times the tags stays within fragmentMaxCopies, no
-// element of more than textimport.PageMaxAttrs attributes and no token over textimport.PageMaxToken. In an item that
-// names a raw-text element, every formatting tag name in it weighs as if it had textimport.PageMaxAttrs attributes.
+// element of more than textimport.PageMaxAttrs attributes and no token over textimport.PageMaxToken. An item that
+// names both a raw-text element and svg or math is never cheap.
 func fragmentCheap(s string) bool {
 	tags := strings.Count(s, "<")
 	if tags > fragmentMaxTags {
 		return false
 	}
-	formatting, rawText := 0, false
+	rawText, foreign := false, false
 	for rest := s; ; {
 		i := strings.IndexByte(rest, '<')
 		if i < 0 {
@@ -243,11 +243,11 @@ func fragmentCheap(s string) bool {
 			n++
 		}
 		name := strings.ToLower(rest[:n])
-		formatting += b2i(fragmentFormatting[name])
 		rawText = rawText || fragmentRawText[name]
+		foreign = foreign || name == "svg" || name == "math"
 	}
-	if rawText {
-		return formatting*(1+textimport.PageMaxAttrs)*tags <= fragmentMaxCopies
+	if rawText && foreign {
+		return false
 	}
 	z := html.NewTokenizer(strings.NewReader(s))
 	z.SetMaxBuf(textimport.PageMaxToken)
@@ -278,11 +278,4 @@ func fragmentCheap(s string) bool {
 // isNameByte reports whether c continues a tag name as fragmentCheap reads one.
 func isNameByte(c byte) bool {
 	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9'
-}
-
-func b2i(b bool) int {
-	if b {
-		return 1
-	}
-	return 0
 }
