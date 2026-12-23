@@ -115,7 +115,7 @@
 						"focus": "bet kas",
 						"distractors": [
 							"bet ką",
-							"bet kam",
+							"bet kieno",
 							"niekas"
 						],
 						"noOrder": true,
@@ -792,7 +792,7 @@
 		},
 		{
 			"row": 20,
-			"label": "Time clauses: kai, kol, kai tik, prieš tai kai?",
+			"label": "Time clauses: kai, kol, kai tik, prieš tai, kai",
 			"lesson": {
 				"id": "b1-time-clauses",
 				"level": "b1",
@@ -804,7 +804,7 @@
 					"kai tik = as soon as; po to, kai = after; prieš tai, kai = before"
 				],
 				"body": [
-					"kai (when) joins a time clause to the main clause, with a comma between them: Kai buvau mažas, gyvenau kaime (when I was little, I lived in the country). When the action is still to come, Lithuanian puts the future in both clauses, where English uses the present after when: Kai grįšiu namo, tau paskambinsiu (when I get home, I will call you), Kai baigsi darbą, pasakyk (tell me when you finish work). Kai grįžtu, paskambinu with the present means something else: whenever I come home, I call, as a habit. The question word is kada (when?), but the joining word in a statement is kai: Kada grįši? Kai baigsiu darbą.",
+					"kai (when) joins a time clause to the main clause, with a comma between them: Kai buvau mažas, gyvenau kaime (when I was little, I lived in the country). When the action is still to come, Lithuanian puts the future in both clauses, where English uses the present after when: Kai grįšiu namo, tau paskambinsiu (when I get home, I will call you), Kai baigsi darbą, pasakyk (tell me when you finish work). Kai grįžtu, paskambinu with the present means something else: whenever I come home, I call, as a habit. The question word is kada (when?), and the usual joining word in a statement is kai: Kada grįši? Kai baigsiu darbą. You will also hear kada as the joining word, Kada grįšiu, paskambinsiu, which is correct too, but kai is the more common and neutral choice.",
 					"kol has two meanings. For something going on at the same time it means while, as long as: Kol tu ilsiesi, aš paruošiu vakarienę (while you rest, I will make dinner), Kol esu jaunas, noriu keliauti (while I am young, I want to travel). With an end point it means until: Palauk, kol ateisiu (wait until I come), Sėdėsime čia, kol baigsis lietus (we will sit here until the rain stops). In the until meaning you will also hear ne- on the verb, especially after a negative main clause: Neišeisiu, kol nebaigsiu (I won't leave until I have finished). This ne- does not turn the meaning round; both Palauk, kol ateisiu and Palauk, kol neateisiu are Lithuanian, and the form without ne- is the simpler one to use.",
 					"kai tik (as soon as) says that the second action follows at once: Kai tik sužinosiu, tau parašysiu (as soon as I find out, I will write to you). po to, kai (after) and prieš tai, kai (before) put the two events in order: Po to, kai baigė universitetą, jis išvažiavo į Londoną (after he finished university, he moved to London), Prieš tai, kai atvažiavau į Lietuvą, nemokėjau lietuviškai (before I came to Lithuania, I did not speak Lithuanian). The comma may also stand before the whole group, po to kai, prieš tai kai, when the two words are not stressed; both ways are correct.",
 					"For past events the time clause takes the past: Kai atėjau, jis jau miegojo (when I arrived, he was already asleep). The time clause may stand first or second, with the comma either way: Paskambinsiu, kai grįšiu. Remember the future after kai and kai tik, and after kol in its until meaning, whenever the event is still ahead: using the present there, as English does, is the most common mistake English speakers make here. Only kol in its while meaning often keeps the present, as in Kol tu ilsiesi."
@@ -1914,7 +1914,7 @@
 					"Case endings show the role of each word, so Lithuanian can move words around without losing who did what to whom: Šuo kandė katę and Katę kandė šuo both mean that the dog bit the cat, because šuo (dog) is in the nominative and katę (cat) in the accusative. The neutral order is the same as in English, subject, verb, object: Jonas skaito knygą (Jonas is reading a book). But the order is not random: it shows what the sentence is about and what is new.",
 					"The rule of thumb is that what is already known, the topic, comes first and the new, important information goes at the end. Vakar perskaičiau knygą (yesterday I read a book) answers what did you do yesterday? Knygą perskaičiau vakar (I read the book yesterday) answers when did you read the book?, and the book is already known. In the same way Į Vilnių atvažiavo prezidentas (the president has come to Vilnius) tells us who has come, while Prezidentas atvažiavo į Vilnių tells us where the president went. English does this with stress or a different construction; Lithuanian simply moves the word to the end.",
 					"Unstressed object pronouns (mane, tave, jį, ją, man, tau, jam and so on) usually stand before the verb: Aš jį mačiau (I saw him), Ji man labai padėjo (she helped me a lot), Aš tave myliu (I love you). Putting the pronoun after the verb is also correct, but it stresses the pronoun: Aš mačiau jį, ne ją (I saw him, not her). Words of time and place often open the sentence and set the scene: Vakar, Šiandien, Lietuvoje.",
-					"Some orders are fixed. Adjectives, possessives and nouns in the genitive come before their noun: gražus senas miestas (a beautiful old town), mano brolis (my brother), brolio namas (my brother's house); after the noun they sound poetic or marked. Prepositions stand before their noun, ne stands right before the word it negates, and question words and ar come first: Kur tu gyveni? In a clause with kad, kuris or nes, that word comes first and the rest is free."
+					"Some orders are fixed. Adjectives, possessives and nouns in the genitive come before their noun: gražus senas miestas (a beautiful old town), mano brolis (my brother), brolio namas (my brother's house); after the noun they sound poetic or marked. Prepositions stand before their noun, ne stands right before the word it negates, and question words and ar normally come first: Kur tu gyveni? In casual speech a known topic often goes in front of the question word: Tu kur gyveni? In a clause with kad, kuris or nes, that word comes first and the rest is free."
 				],
 				"examples": [
 					{

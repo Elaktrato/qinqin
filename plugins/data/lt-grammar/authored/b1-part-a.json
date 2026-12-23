@@ -586,7 +586,7 @@
 				"pattern": [
 					"naujas → naujasis, nauja → naujoji; plural naujieji, naujosios",
 					"names and kinds: Naujieji metai, baltasis vynas, Didžioji Britanija",
-					"after būti only the plain form: Namas senas."
+					"after būti, saying what it is like, the plain form: Namas senas."
 				],
 				"body": [
 					"Lithuanian has no article, but adjectives have a second, longer set of forms, called definite or pronominal, because an old pronoun is fused onto the ending. In the nominative: naujas (new) becomes naujasis, nauja becomes naujoji, and in the plural naujieji and naujosios. Geras (good) gives gerasis and geroji; gražus (beautiful) gives gražusis and gražioji. The long forms decline through all the cases, and the pronoun part changes too: naujojo, naujajam, naująjį, naujuoju, naujajame in the masculine, naujosios, naujajai, naująją, naująja, naujojoje in the feminine; Naujųjų metų is the genitive plural.",
@@ -889,7 +889,7 @@
 						"text": "Ši knyga parašyta žinomo rašytojo.",
 						"translation": "This book was written by a famous writer.",
 						"focus": "žinomo rašytojo",
-						"distractors": ["žinomas rašytojas", "žinomam rašytojui", "su žinomu rašytoju"],
+						"distractors": ["žinomas rašytojas", "žinomam rašytojui", "žinomą rašytoją"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]

@@ -1432,7 +1432,7 @@
 						"translation": "What's the date today?",
 						"focus": "Kelinta",
 						"distractors": [
-							"Kelintas",
+							"Kelinti",
 							"Kelintą",
 							"Kuri"
 						],
@@ -2211,9 +2211,9 @@
 						"translation": "How beautiful it is here!",
 						"focus": "gražu",
 						"distractors": [
-							"gražus",
-							"graži",
-							"gražūs"
+							"gražią",
+							"gražaus",
+							"gražiam"
 						],
 						"contrast": false,
 						"noOrder": true,
@@ -2262,9 +2262,9 @@
 						"translation": "It was very hot yesterday.",
 						"focus": "karšta",
 						"distractors": [
-							"karštas",
+							"karštą",
 							"karštai",
-							"karšti"
+							"karštų"
 						],
 						"contrast": false,
 						"noOrder": true,

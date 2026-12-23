@@ -555,7 +555,7 @@
 						"distractors": [
 							"knygoms",
 							"knygas",
-							"knygą"
+							"knygai"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1698,7 +1698,7 @@
 						"distractors": [
 							"jį",
 							"jame",
-							"juo"
+							"jo"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -2208,7 +2208,7 @@
 						"focus": "savo",
 						"distractors": [
 							"save",
-							"sau",
+							"savimi",
 							"savęs"
 						],
 						"noOrder": true,
@@ -2368,7 +2368,7 @@
 						"translation": "Children, don't run in the corridor!",
 						"focus": "nebėgiokite",
 						"distractors": [
-							"nebėgiojate",
+							"nebėgiotkite",
 							"nebėgiojo",
 							"nebėgios"
 						],
