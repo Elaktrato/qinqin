@@ -10,6 +10,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Easy reading in German, Russian and Portuguese.** The Reader's graded readers now have fifteen short texts in
+  each of these languages, five at each of A1, A2 and B1: stories, dialogues and simple texts about everyday life
+  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares),
+  each checked against the language's word levels, with the few harder words explained. Open them from the **Graded**
+  tile. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
   words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
   home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and

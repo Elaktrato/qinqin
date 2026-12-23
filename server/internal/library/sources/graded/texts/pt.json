@@ -23,7 +23,7 @@
     "— Sim, um sumo de laranja.",
     "— Muito bem. É para comer aqui?",
     "— Sim, é para comer aqui.",
-    "— Aqui está. São quatro euros e cinquenta.",
+    "— Aqui está. São cinco euros e cinquenta.",
     "— Posso pagar com cartão?",
     "— Claro que sim.",
     "— Obrigado. Bom dia!",
@@ -32,8 +32,8 @@
    "names": [],
    "glosses": [
     {
-     "word": "mista",
-     "reading": "tosta mista",
+     "word": "tosta mista",
+     "reading": "a tosta mista",
      "meaning": "ham and cheese toastie"
     }
    ]
@@ -80,7 +80,7 @@
     "— Eu sou o Miguel. És portuguesa?",
     "— Não, sou espanhola, mas moro no Porto. Estudo aqui na universidade.",
     "— Que bom! Eu também estudo lá! O que estudas?",
-    "— Estudo inglês. E tu?",
+    "— Estudo português. E tu?",
     "— Eu estudo para ser professor. Queres tomar um café?",
     "— Agora não posso, tenho aula às três. Mas amanhã está bem.",
     "— Então até amanhã!"
@@ -112,8 +112,8 @@
    "glosses": [
     {
      "word": "acordo",
-     "reading": "acordar",
-     "meaning": "to wake up (acordo: I wake up)"
+     "reading": "",
+     "meaning": "I wake up (acordar: to wake up)"
     },
     {
      "word": "colegas",
@@ -134,7 +134,7 @@
    "title": "Lisboa",
    "paragraphs": [
     "Lisboa é a capital de Portugal. É uma cidade antiga e muito bonita.",
-    "Em Lisboa há muitos cafés, restaurantes e lojas. As pessoas gostam de beber uma bica: é o café de Lisboa.",
+    "Em Lisboa há muitos cafés, restaurantes e lojas. As pessoas gostam de beber uma bica: é o nome do café em Lisboa.",
     "Na cidade há também o elétrico vinte e oito. É amarelo e velho, e muitas pessoas querem andar nele.",
     "Em Lisboa, há sol muitos dias por ano. No verão, faz muito calor e as pessoas vão à praia."
    ],
@@ -150,7 +150,7 @@
     },
     {
      "word": "antiga",
-     "reading": "antigo",
+     "reading": "",
      "meaning": "old"
     },
     {
@@ -167,9 +167,9 @@
    "title": "O telemóvel perdido",
    "paragraphs": [
     "Ontem foi um dia complicado para o Pedro. De manhã, apanhou o autocarro para o trabalho, como sempre. Quando chegou ao escritório, procurou o telemóvel no bolso, mas não o encontrou.",
-    "Primeiro, pensou que estava em casa. Depois lembrou-se: estava a falar ao telemóvel no autocarro! Ficou muito preocupado, porque tinha lá todas as fotografias das férias.",
-    "Uma colega emprestou-lhe o telemóvel dela, e o Pedro ligou para o seu número. Depois de algum tempo, um senhor atendeu.",
-    "— Bom dia! Encontrei este telemóvel no autocarro — disse o senhor. — Estou agora no café da estação.",
+    "Primeiro, pensou que o tinha deixado em casa. Depois lembrou-se: estava a falar ao telemóvel no autocarro! Ficou muito preocupado, porque tinha lá todas as fotografias das férias.",
+    "Uma colega emprestou-lhe o telemóvel dela, e o Pedro ligou para o número dele. Depois de algum tempo, um senhor atendeu.",
+    "— Bom dia! Encontrei este telemóvel no autocarro — disse o senhor. — Estou no café da estação até à hora do almoço.",
     "O Pedro foi lá à hora do almoço. O senhor estava à espera dele, a sorrir. O Pedro agradeceu-lhe muito e pagou-lhe um café e um pastel de nata."
    ],
    "names": [
@@ -194,8 +194,8 @@
     "— Tem febre?",
     "— Ontem à noite tinha um pouco de febre.",
     "— Abra a boca, por favor. Sim, a garganta está vermelha. É uma constipação.",
-    "— É mau?",
-    "— Não, não é nada de mau. Vou receitar-lhe um medicamento para a febre. Tome um comprimido três vezes por dia, depois das refeições. E beba bastante água e chá.",
+    "— É grave?",
+    "— Não, não é nada grave. Vou receitar-lhe um medicamento para a febre. Tome um comprimido três vezes por dia, depois das refeições. E beba bastante água e chá.",
     "— Posso ir trabalhar amanhã?",
     "— É melhor ficar em casa dois ou três dias. As melhoras!",
     "— Muito obrigado, senhor doutor."
@@ -213,6 +213,11 @@
      "word": "doutor",
      "reading": "o doutor",
      "meaning": "doctor (how a doctor is addressed)"
+    },
+    {
+     "word": "grave",
+     "reading": "",
+     "meaning": "serious"
     },
     {
      "word": "receitar",
@@ -234,11 +239,11 @@
    "paragraphs": [
     "— Joana, sabes que o Rui faz anos no sábado?",
     "— Sei, claro! Vamos fazer alguma coisa?",
-    "— Estava a pensar numa festa surpresa. Podemos fazer lá em casa.",
+    "— Estava a pensar numa festa surpresa. Podemos fazê-la lá em casa.",
     "— Boa ideia! Eu faço o bolo. O Rui adora bolo de chocolate.",
     "— Ótimo. Eu compro as bebidas e convido os amigos. Mas ele não pode saber de nada!",
     "— E como é que ele vai lá a casa sem saber?",
-    "— Eu digo-lhe que vamos ver um filme juntos. Ele chega às oito e já estamos todos lá.",
+    "— Eu digo-lhe que vamos ver um filme lá em casa. Ele chega às oito e já estamos todos lá.",
     "— Perfeito! Espero que ninguém diga nada."
    ],
    "names": [
@@ -260,15 +265,17 @@
    "title": "Uma viagem de comboio",
    "paragraphs": [
     "No mês passado, a Inês e a irmã fizeram uma viagem de comboio de Lisboa ao Porto. A viagem demorou cerca de três horas.",
-    "No comboio, as duas irmãs conversaram muito, comeram sandes e viram as paisagens pela janela: campos verdes, pequenas aldeias e, às vezes, o mar.",
+    "No comboio, as duas irmãs conversaram muito, comeram sandes e viram as paisagens pela janela: campos verdes, pequenas aldeias e, perto do Porto, o mar.",
     "No Porto, ficaram num hotel perto do rio Douro. À noite, comeram numa tasca típica e provaram uma francesinha, um prato muito famoso da cidade.",
-    "No dia seguinte, atravessaram a ponte a pé e visitaram as caves do vinho do Porto. Ao fim da tarde, voltaram para Lisboa, cansadas mas muito contentes."
+    "No dia seguinte, atravessaram a ponte D. Luís a pé e visitaram as caves do vinho do Porto, em Gaia. Ao fim da tarde, voltaram para Lisboa, cansadas mas muito contentes."
    ],
    "names": [
     "Inês",
     "Lisboa",
     "Porto",
-    "Douro"
+    "Douro",
+    "D. Luís",
+    "Gaia"
    ],
    "glosses": [
     {
@@ -296,7 +303,7 @@
    "paragraphs": [
     "Em junho, há festas em muitas cidades de Portugal. Chamam-se Santos Populares. Em Lisboa, a festa mais importante é na noite de doze para treze de junho, a noite de Santo António.",
     "Nessa noite, as ruas dos bairros antigos estão cheias de gente, de música e de luzes de muitas cores. As pessoas dançam, cantam e comem sardinhas assadas com pão.",
-    "No Porto, a grande festa é a de São João, na noite de vinte e três para vinte e quatro de junho. Nessa noite, as pessoas andam pelas ruas até de manhã.",
+    "No Porto, a grande festa é a de São João, na noite de vinte e três para vinte e quatro de junho. Aí também se anda pelas ruas até de manhã.",
     "Para muitos portugueses, os Santos Populares são a melhor altura do ano para estar com os amigos na rua até tarde."
    ],
    "names": [
@@ -310,7 +317,7 @@
    "glosses": [
     {
      "word": "assadas",
-     "reading": "assado",
+     "reading": "",
      "meaning": "grilled"
     }
    ]
@@ -322,7 +329,7 @@
    "title": "O primeiro dia de trabalho",
    "paragraphs": [
     "Na segunda-feira, o Hugo começou a trabalhar numa empresa de informática em Braga. Tinha acabado o curso há alguns meses e estava muito nervoso.",
-    "Acordou às seis da manhã, porque não queria chegar atrasado de maneira nenhuma. Mesmo assim, estava tão ansioso que mal conseguiu tomar o pequeno-almoço.",
+    "Acordou às seis da manhã, porque não queria chegar atrasado de maneira nenhuma. Estava tão ansioso que mal conseguiu tomar o pequeno-almoço.",
     "Na empresa, a chefe dele, a engenheira Marta, mostrou-lhe o escritório e apresentou-o aos colegas. Todos foram simpáticos, mas o Hugo não conseguiu fixar os nomes de toda a gente.",
     "À hora de almoço, foram todos juntos à cantina. Um colega mais velho contou que, no seu primeiro dia, tinha confundido o diretor com um estagiário novo. Toda a gente se riu e o Hugo finalmente conseguiu relaxar.",
     "À noite, ligou à mãe. — Então, como correu? — perguntou ela. — Foi cansativo — respondeu o Hugo —, mas acho que vou gostar de trabalhar lá."
@@ -373,12 +380,12 @@
    "paragraphs": [
     "— Malta, temos de falar. A cozinha está horrível. A loiça suja está no lava-loiça há três dias!",
     "— Não é minha, Beatriz. Esta semana quase não comi em casa.",
-    "— Eu sei, Duarte. Não estou a culpar ninguém, mas assim não pode continuar. Proponho que façamos uma escala de limpeza.",
+    "— Eu sei, Duarte. Não estou a culpar ninguém, mas assim não pode ser. Proponho que façamos uma escala de limpeza.",
     "— E como é que isso funciona?",
     "— É simples: somos três, por isso há três tarefas. Um limpa a cozinha, outro limpa a casa de banho e o terceiro leva o lixo e aspira o corredor. Todas as semanas trocamos.",
     "— Parece-me justo. Mas o que acontece se alguém se esquecer?",
     "— Nesse caso, tem de fazer o jantar para todos na semana seguinte — disse a Beatriz, a rir.",
-    "— Está bem, isso é razão suficiente. Vou já pôr o plano no frigorífico."
+    "— Está bem, assim ninguém se esquece. Vou já pôr a escala no frigorífico."
    ],
    "names": [
     "Beatriz",
@@ -414,9 +421,9 @@
    "title": "O café em Portugal",
    "paragraphs": [
     "Em Portugal, o café faz parte do dia a dia. Muitas pessoas bebem vários cafés por dia: de manhã, depois do almoço e a meio da tarde.",
-    "O café mais comum é a bica, como se diz em Lisboa, ou o cimbalino, como se diz no Porto. É um café curto e forte, servido numa chávena pequena. Quem prefere café com leite pede um galão, que vem num copo alto.",
-    "Normalmente, os portugueses bebem o café ao balcão, em pé, e não demoram muito. Mas o café é também um local onde as pessoas se juntam, leem o jornal e discutem futebol com os vizinhos.",
-    "Apesar de os preços subirem, um café em Portugal continua a ser bastante barato, sobretudo quando comparado com outros países. Por isso, convidar alguém para um café é uma forma simples de passar um bocado com essa pessoa."
+    "O café mais comum é o expresso: em Lisboa chama-se bica e no Porto, às vezes, cimbalino. É um café curto e forte, servido numa chávena pequena. Quem prefere café com leite pede um galão, que vem num copo alto.",
+    "Normalmente, os portugueses bebem o café ao balcão, em pé, e não demoram muito. Mas os cafés são também locais onde as pessoas se juntam, leem o jornal e discutem futebol com os vizinhos.",
+    "Mesmo com os preços mais altos dos últimos anos, um café em Portugal continua a ser bastante barato, sobretudo em comparação com outros países. Por isso, convidar alguém para um café é uma forma simples de passar um bocado com essa pessoa."
    ],
    "names": [
     "Portugal",
@@ -428,6 +435,16 @@
      "word": "comum",
      "reading": "",
      "meaning": "common"
+    },
+    {
+     "word": "expresso",
+     "reading": "o expresso",
+     "meaning": "espresso"
+    },
+    {
+     "word": "comparação",
+     "reading": "a comparação",
+     "meaning": "comparison"
     },
     {
      "word": "cimbalino",
@@ -449,7 +466,7 @@
    "paragraphs": [
     "A minha avó tem oitenta e três anos e vive sozinha numa aldeia no Alentejo. No aniversário dela, demos-lhe um telemóvel novo, para ela nos poder ver mais vezes.",
     "Ao princípio, não ficou nada entusiasmada. — Para que é que eu quero isto? — perguntou. — Eu já tenho telefone, e funciona perfeitamente!",
-    "Por isso, no fim de semana seguinte fui visitá-la e expliquei-lhe tudo com calma: como fazer chamadas, como tirar fotografias e como escrever mensagens. Ao início carregava muitas vezes nos botões errados e ficava irritada, mas não desistiu.",
+    "Por isso, no fim de semana seguinte fui visitá-la e expliquei-lhe tudo com calma: como fazer chamadas, como tirar fotografias e como escrever mensagens. Ao início, ela carregava muitas vezes nos botões errados e ficava irritada, mas não desistiu.",
     "Duas semanas depois, recebi a primeira mensagem dela. Era curta e tinha muitos erros, mas no fim aparecia uma cara a sorrir.",
     "Hoje em dia, liga-nos quase todas as noites por videochamada e já resolve sozinha quase todos os problemas com o telemóvel. Há pouco tempo, começou até a mandar fotografias das flores do quintal. Às vezes pergunto-me, sinceramente, quem é que ensinou quem."
    ],
@@ -459,7 +476,7 @@
    "glosses": [
     {
      "word": "entusiasmada",
-     "reading": "entusiasmado",
+     "reading": "",
      "meaning": "enthusiastic"
     },
     {
@@ -486,9 +503,9 @@
    "title": "A cortiça",
    "paragraphs": [
     "Portugal produz mais cortiça do que qualquer outro país do mundo. Este material vem de uma árvore, o sobreiro, que cresce sobretudo no Alentejo.",
-    "O mais interessante é que não é preciso cortar a árvore. A parte de fora da árvore é tirada à mão, normalmente de nove em nove anos, e depois volta a crescer. Uma árvore destas pode viver mais de duzentos anos.",
+    "O mais interessante é que não é preciso cortar a árvore. A casca da árvore é tirada à mão, normalmente de nove em nove anos, e depois volta a crescer. Uma árvore destas pode viver mais de duzentos anos.",
     "A maior parte deste material é usada para fazer rolhas para garrafas de vinho. Mas hoje em dia também se fazem com ele sapatos, malas, chapéus e até materiais para casas.",
-    "Como as árvores não são destruídas, a cortiça é considerada um material amigo da natureza. Por isso, os sobreiros são protegidos por lei em Portugal."
+    "Como as árvores não são destruídas, a cortiça é considerada um material amigo do ambiente. Além disso, o sobreiro é a árvore nacional de Portugal e é protegido por lei."
    ],
    "names": [
     "Portugal",
@@ -504,6 +521,11 @@
      "word": "sobreiro",
      "reading": "o sobreiro",
      "meaning": "cork oak"
+    },
+    {
+     "word": "casca",
+     "reading": "a casca",
+     "meaning": "bark"
     },
     {
      "word": "rolhas",

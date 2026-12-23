@@ -18,7 +18,7 @@
    "title": "Die neue Wohnung",
    "paragraphs": [
     "Ich heiße Anna und ich bin neu in der Stadt. Meine Wohnung ist klein, aber schön. Sie hat ein Zimmer, eine Küche und ein Bad.",
-    "Am Morgen trinke ich Kaffee und esse ein Brot. Dann fahre ich mit dem Bus zur Arbeit. Ich arbeite in einem Büro.",
+    "Am Morgen trinke ich Kaffee und esse ein Brötchen. Dann fahre ich mit dem Bus zur Arbeit. Ich arbeite in einem Büro.",
     "Am Abend koche ich. Manchmal kommt meine Freundin Lena. Wir essen zusammen und sprechen viel. Die Wohnung ist klein, aber ich bin hier glücklich."
    ],
    "names": [
@@ -43,7 +43,7 @@
     "„Guten Morgen. Ich möchte vier Brötchen, bitte.“",
     "„Gern. Noch etwas?“",
     "„Ja, ein Stück Kuchen. Was kostet der Kuchen?“",
-    "„Der Apfelkuchen kostet zwei Euro.“",
+    "„Ein Stück Apfelkuchen kostet zwei Euro.“",
     "„Gut, dann nehme ich ein Stück Apfelkuchen.“",
     "„Das macht dann vier Euro achtzig.“",
     "„Hier, bitte. Danke schön!“",
@@ -85,10 +85,10 @@
     "„Hallo Tom, hast du am Samstag Zeit?“",
     "„Hallo Sara! Am Samstag arbeite ich bis drei Uhr. Warum?“",
     "„Ich gehe am Abend ins Kino. Kommst du mit?“",
-    "„Ja, gern! Welcher Film ist das?“",
+    "„Ja, gern! Was für ein Film ist das?“",
     "„Eine Komödie. Der Film ist um acht Uhr.“",
     "„Super. Wollen wir auch etwas essen?“",
-    "„Gut! Ich kenne ein kleines Restaurant am Markt.“",
+    "„Gute Idee! Ich kenne ein kleines Restaurant am Markt.“",
     "„Dann treffen wir uns um sieben Uhr am Markt. Bis Samstag!“",
     "„Bis Samstag, Tom!“"
    ],
@@ -101,6 +101,11 @@
      "word": "Komödie",
      "reading": "die Komödie",
      "meaning": "comedy"
+    },
+    {
+     "word": "Idee",
+     "reading": "die Idee",
+     "meaning": "idea"
     }
    ]
   },
@@ -110,12 +115,18 @@
    "kind": "info",
    "title": "Der Sonntag in Deutschland",
    "paragraphs": [
-    "In Deutschland arbeiten am Sonntag nicht viele Menschen. Die meisten Supermärkte sind am Sonntag zu. Man kann dann nicht einkaufen.",
-    "Aber viele Bäckereien sind am Morgen auf. Viele Menschen kaufen am Sonntag Brötchen und frühstücken lange mit der Familie.",
-    "Am Nachmittag gehen viele Leute in den Park oder fahren Fahrrad. Oft trinken sie Kaffee und essen Kuchen. Am Montag sind die Supermärkte wieder auf."
+    "In Deutschland arbeiten am Sonntag nicht viele Menschen. Die meisten Supermärkte sind am Sonntag geschlossen. Man kann dann nicht im Supermarkt einkaufen.",
+    "Aber viele Bäckereien sind am Morgen offen. Viele Menschen kaufen am Sonntag Brötchen und frühstücken lange mit der Familie.",
+    "Am Nachmittag gehen viele Leute in den Park oder fahren Fahrrad. Oft trinken sie Kaffee und essen Kuchen. Am Montag sind die Supermärkte wieder offen."
    ],
    "names": [],
-   "glosses": []
+   "glosses": [
+    {
+     "word": "offen",
+     "reading": "",
+     "meaning": "open"
+    }
+   ]
   },
   {
    "id": "de-a2-lost-key",
@@ -124,10 +135,10 @@
    "title": "Der Schlüssel",
    "paragraphs": [
     "Gestern hatte Jonas einen schlechten Tag. Er kam spät von der Arbeit nach Hause und wollte die Tür aufmachen. Aber sein Schlüssel war nicht in der Tasche.",
-    "Er suchte in seiner Jacke und in seinem Rucksack. Nichts! Dann rief er seine Nachbarin an. Frau Weber hat nämlich einen zweiten Schlüssel für seine Wohnung.",
+    "Er suchte in seiner Jacke und in seinem Rucksack. Nichts! Dann klingelte er bei seiner Nachbarin. Frau Weber hat nämlich einen zweiten Schlüssel für seine Wohnung.",
     "Leider war Frau Weber nicht zu Hause. Jonas wartete eine Stunde vor dem Haus. Es war kalt, und er hatte Hunger.",
-    "Endlich kam Frau Weber. „Jonas! Warten Sie schon lange?“, fragte sie. Sie gab ihm den Schlüssel, und er konnte endlich in seine Wohnung.",
-    "Am nächsten Morgen fand Jonas seinen Schlüssel im Büro. Er lag unter dem Schreibtisch. Jetzt hat er immer einen Schlüssel im Auto."
+    "Endlich kam Frau Weber. „Jonas! Wartest du schon lange?“, fragte sie. Sie gab ihm den Schlüssel, und er konnte in seine Wohnung.",
+    "Am nächsten Morgen fand Jonas seinen Schlüssel im Büro. Er lag unter dem Schreibtisch. Jetzt schaut er jeden Abend in seine Tasche, wenn er aus dem Büro geht."
    ],
    "names": [
     "Jonas",
@@ -142,7 +153,7 @@
     {
      "word": "nämlich",
      "reading": "",
-     "meaning": "you see, namely"
+     "meaning": "you see (gives a reason)"
     }
    ]
   },
@@ -153,7 +164,7 @@
    "title": "Beim Arzt",
    "paragraphs": [
     "„Guten Tag, Frau Schmidt. Was fehlt Ihnen denn?“",
-    "„Guten Tag, Herr Wagner. Ich habe seit drei Tagen Kopfschmerzen und Fieber.“",
+    "„Guten Tag, Herr Doktor. Ich habe seit drei Tagen Kopfschmerzen und Fieber.“",
     "„Haben Sie auch Husten?“",
     "„Ja, ein bisschen. Und mein Hals tut weh.“",
     "„Machen Sie bitte den Mund auf. Ja, der Hals ist rot. Sie haben eine Erkältung.“",
@@ -161,13 +172,17 @@
     "„Ich schreibe Ihnen ein Medikament gegen das Fieber auf. Nehmen Sie es dreimal am Tag nach dem Essen. Trinken Sie viel Tee und bleiben Sie im Bett.“",
     "„Kann ich morgen arbeiten?“",
     "„Nein, besser nicht. Ich schreibe Sie bis Freitag krank. Gute Besserung!“",
-    "„Vielen Dank, Herr Wagner.“"
+    "„Vielen Dank, Herr Doktor.“"
    ],
    "names": [
-    "Schmidt",
-    "Wagner"
+    "Schmidt"
    ],
    "glosses": [
+    {
+     "word": "Doktor",
+     "reading": "der Doktor",
+     "meaning": "doctor (Herr Doktor: how patients address a doctor)"
+    },
     {
      "word": "Gute Besserung",
      "reading": "",
@@ -181,11 +196,11 @@
    "kind": "info",
    "title": "Müll trennen",
    "paragraphs": [
-    "In Deutschland trennen die Menschen ihren Müll. Zu Hause gibt es deshalb mehrere Mülltonnen in vielen Farben.",
-    "Papier kommt in die blaue Mülltonne, zum Beispiel alte Zeitungen. Verpackungen kommen in die gelbe Mülltonne.",
+    "In Deutschland trennen die Menschen ihren Müll. Vor dem Haus stehen deshalb mehrere Mülltonnen in vier Farben. Das ist am Anfang nicht leicht, aber man lernt es schnell.",
+    "Papier kommt in die blaue Mülltonne, zum Beispiel alte Zeitungen. Dosen und Verpackungen aus Plastik kommen in die gelbe Mülltonne.",
     "Altes Essen, Obst und Gemüse gehören in die braune Mülltonne. Alles andere kommt in die graue oder schwarze Mülltonne.",
-    "Glas kommt nicht in eine Mülltonne. Für Glas gibt es auf der Straße große Glascontainer, für weißes, grünes und braunes Glas.",
-    "Für viele Flaschen bezahlt man im Geschäft etwas mehr, das Pfand. Bringt man die leere Flasche zurück, bekommt man das Geld wieder."
+    "Glas kommt nicht in eine Mülltonne. Für Glas gibt es an der Straße große Glascontainer, für weißes, grünes und braunes Glas.",
+    "Für viele Flaschen und Dosen bezahlt man im Geschäft etwas mehr, das Pfand. Wenn man die leere Flasche zurückbringt, bekommt man das Geld zurück."
    ],
    "names": [],
    "glosses": [
@@ -198,6 +213,11 @@
      "word": "Verpackungen",
      "reading": "die Verpackung",
      "meaning": "packaging"
+    },
+    {
+     "word": "Plastik",
+     "reading": "das Plastik",
+     "meaning": "plastic"
     },
     {
      "word": "Glascontainer",
@@ -218,7 +238,7 @@
    "title": "Der Zug hat Verspätung",
    "paragraphs": [
     "Lisa wohnt in Köln. Am Freitag wollte sie ihre Eltern in München besuchen. Sie kaufte ein Ticket im Internet und fuhr früh zum Bahnhof.",
-    "Auf dem Bahnhof hörte sie eine Durchsage: „Der Zug nach München hat circa vierzig Minuten Verspätung.“ Lisa war nicht froh, aber sie hatte ein Buch dabei.",
+    "Am Bahnhof hörte sie eine Durchsage: „Der Zug nach München hat circa vierzig Minuten Verspätung.“ Lisa fand das nicht schön, aber sie hatte ein Buch dabei.",
     "Sie kaufte sich einen Kaffee und setzte sich auf eine Bank. Neben ihr saß eine alte Frau. Die Frau wollte auch nach München fahren, zu ihrer Enkelin.",
     "Die beiden sprachen lange. Die Zeit ging schnell vorbei. Endlich kam der Zug, und sie fuhren zusammen nach München.",
     "Am Abend war Lisa bei ihren Eltern. „Wie war die Fahrt?“, fragte ihre Mutter. „Lang“, sagte Lisa, „aber sehr nett.“"
@@ -258,7 +278,7 @@
     "„Super. Ich backe einen Kuchen. Mia mag doch Schokolade, oder?“",
     "„Ja, sehr! Ich kaufe die Getränke und lade die anderen Freunde ein.“",
     "„Und wie kommt Mia zu dir? Sie darf ja nichts wissen.“",
-    "„Ich frage sie, ob sie am Samstag mit mir einen Film sieht. Dann kommt sie um acht, und alle sind schon da.“",
+    "„Ich frage sie, ob sie am Samstag bei mir einen Film sehen will. Dann kommt sie um acht, und alle sind schon da.“",
     "„Perfekt. Hoffentlich sagt niemand etwas!“"
    ],
    "names": [
@@ -284,9 +304,9 @@
    "kind": "info",
    "title": "Weihnachtsmärkte",
    "paragraphs": [
-    "Im Dezember gibt es in fast jeder deutschen Stadt einen Weihnachtsmarkt. Die ersten Märkte öffnen meistens Ende November, und die meisten schließen kurz vor Weihnachten.",
+    "Im Dezember gibt es in fast jeder deutschen Stadt einen Weihnachtsmarkt. Die meisten Märkte öffnen Ende November, und viele schließen kurz vor Weihnachten.",
     "Auf dem Markt stehen viele kleine Häuser aus Holz. Dort verkauft man Geschenke, Kerzen und schöne Dinge für die Wohnung. Überall riecht es nach Bratwurst und Lebkuchen.",
-    "Das typische Getränk ist der Glühwein, ein heißer roter Wein mit Zimt. Für Kinder gibt es heißen Saft ohne Alkohol. Oft trinkt man aus einer bunten Tasse, und viele Leute nehmen sie als Erinnerung mit nach Hause.",
+    "Das typische Getränk ist der Glühwein, ein heißer roter Wein mit Zimt. Für Kinder gibt es heißen Saft ohne Alkohol. Oft trinkt man aus einer bunten Tasse. Man bezahlt etwas mehr dafür und bekommt das Geld zurück, wenn man die Tasse zurückbringt. Viele Leute behalten sie aber als Erinnerung.",
     "Einer der bekanntesten Märkte ist der Christkindlesmarkt in Nürnberg. Jedes Jahr besuchen ihn sehr viele Menschen aus der ganzen Welt.",
     "Für viele Deutsche gehört der Besuch auf dem Weihnachtsmarkt einfach zur Zeit vor Weihnachten. Man trifft sich nach der Arbeit mit Freunden, auch wenn es ziemlich kalt ist."
    ],
@@ -303,7 +323,7 @@
     {
      "word": "Bratwurst",
      "reading": "die Bratwurst",
-     "meaning": "fried sausage"
+     "meaning": "grilled sausage"
     },
     {
      "word": "Lebkuchen",
@@ -329,10 +349,10 @@
    "title": "Der erste Arbeitstag",
    "paragraphs": [
     "Am Montag begann für Ahmet ein neues Leben. Nach seinem Studium hatte er endlich eine Stelle als Ingenieur gefunden, in einer Firma in Stuttgart.",
-    "Er stand sehr früh auf, weil er auf keinen Fall zu spät kommen wollte. Trotzdem war er so nervös, dass er sein Frühstück kaum essen konnte. Er hatte keine Ahnung, was ihn erwartete.",
+    "Er stand sehr früh auf, weil er auf keinen Fall zu spät kommen wollte. Er war so nervös, dass er sein Frühstück kaum essen konnte. Er hatte keine Ahnung, was ihn erwartete.",
     "In der Firma wartete schon seine Chefin, Frau Keller. Sie zeigte ihm sein Büro und stellte ihn den Kollegen vor. Alle waren freundlich, aber Ahmet konnte sich die vielen Namen einfach nicht merken. Das war ihm ziemlich peinlich.",
-    "Zum Mittagessen gingen alle gemeinsam in die Kantine. Dort erzählte ein älterer Kollege von seiner eigenen Erfahrung: An seinem ersten Tag hatte er den Chef aus Versehen für einen neuen Praktikanten gehalten. Alle lachten, und Ahmet konnte sich endlich ein bisschen entspannen.",
-    "Am Abend rief er seine Mutter an. „Und, wie war es?“, wollte sie wissen. „Anstrengend“, antwortete er, „aber ich habe einen guten Eindruck. Ich glaube, ich werde es hier schaffen.“"
+    "Zum Mittagessen gingen alle gemeinsam in die Kantine. Dort erzählte ein älterer Kollege von seiner eigenen Erfahrung: An seinem ersten Tag hatte er den Chef für einen neuen Praktikanten gehalten. Alle lachten, und Ahmet konnte sich endlich ein bisschen entspannen.",
+    "Am Abend rief er seine Mutter an. „Und, wie war es?“, wollte sie wissen. „Anstrengend“, antwortete er, „aber ich habe ein gutes Gefühl. Ich glaube, ich werde es hier schaffen.“"
    ],
    "names": [
     "Ahmet",
@@ -349,11 +369,6 @@
      "word": "Kantine",
      "reading": "die Kantine",
      "meaning": "staff canteen"
-    },
-    {
-     "word": "Versehen",
-     "reading": "aus Versehen",
-     "meaning": "by mistake"
     },
     {
      "word": "Praktikanten",
@@ -373,20 +388,25 @@
    "kind": "dialogue",
    "title": "Der Putzplan",
    "paragraphs": [
-    "„Leute, wir müssen reden. Die Küche sieht furchtbar aus. Seit Tagen steht das schmutzige Geschirr in der Spüle.“",
-    "„Das ist nicht von mir, Julia. Ich habe die ganze Woche fast nur in der Uni gegessen.“",
+    "„Leute, wir müssen reden. Die Küche sieht furchtbar aus. Seit Tagen steht schmutziges Geschirr in der Spüle.“",
+    "„Das ist nicht von mir, Julia. Ich habe die ganze Woche fast nur in der Mensa gegessen.“",
     "„Ich weiß, Max. Ich will auch niemandem die Schuld geben. Aber so geht es nicht weiter. Ich schlage einen Putzplan vor.“",
     "„Und wie soll der aussehen?“",
     "„Ganz einfach: Wir sind zu dritt, also gibt es drei Aufgaben. Einer putzt die Küche, einer das Bad, und einer bringt den Müll raus und saugt den Flur. Jede Woche wechseln wir.“",
     "„Klingt fair. Aber was passiert, wenn jemand seine Aufgabe vergisst?“",
     "„Dann muss er in der nächsten Woche für alle kochen“, sagte Julia und lachte.",
-    "„Na gut, das ist ein guter Grund, nichts zu vergessen. Ich hänge den Plan gleich an den Kühlschrank.“"
+    "„Okay, das ist ein guter Grund, nichts zu vergessen. Ich hänge den Plan gleich an den Kühlschrank“, sagte Max."
    ],
    "names": [
     "Julia",
     "Max"
    ],
    "glosses": [
+    {
+     "word": "Mensa",
+     "reading": "die Mensa",
+     "meaning": "university canteen"
+    },
     {
      "word": "Putzplan",
      "reading": "der Putzplan",
@@ -420,10 +440,10 @@
    "kind": "info",
    "title": "Mit dem Fahrrad durch die Stadt",
    "paragraphs": [
-    "In vielen deutschen Städten fahren immer mehr Menschen mit dem Fahrrad zur Arbeit, zur Schule oder zum Einkaufen. Das Fahrrad ist billig, gesund und gut für die Umwelt.",
+    "In vielen deutschen Städten fahren immer mehr Menschen mit dem Fahrrad zur Arbeit, zur Schule oder zum Einkaufen. Fahrrad fahren ist billig, gesund und gut für die Umwelt.",
     "Besonders bekannt dafür ist Münster in Nordrhein-Westfalen. Dort gibt es mehr Fahrräder als Einwohner, und um die Altstadt führt ein breiter Weg nur für Radfahrer und Fußgänger.",
     "Wer in Deutschland Fahrrad fährt, muss einige Regeln kennen. Man fährt auf dem Radweg, wenn es einen gibt, sonst meistens auf der Straße. Im Dunkeln braucht das Fahrrad Licht, und beim Abbiegen gibt man mit der Hand ein Zeichen.",
-    "Ein Helm ist in Deutschland keine Pflicht, aber viele Experten empfehlen ihn. Gerade Kinder tragen fast immer einen Helm.",
+    "Ein Helm ist in Deutschland keine Pflicht, aber viele Experten empfehlen ihn. Vor allem Kinder tragen meistens einen Helm.",
     "Immer mehr Leute kaufen sich außerdem ein E-Bike. Damit kann man auch weite Strecken oder Berge ohne große Mühe schaffen."
    ],
    "names": [
@@ -444,7 +464,7 @@
     {
      "word": "Radweg",
      "reading": "der Radweg",
-     "meaning": "cycle lane"
+     "meaning": "cycle path"
     },
     {
      "word": "Pflicht",
@@ -466,17 +486,12 @@
    "paragraphs": [
     "Meine Oma ist über achtzig Jahre alt und wohnt allein in einem kleinen Dorf. Zum Geburtstag haben wir ihr ein Handy geschenkt, damit sie uns öfter sehen kann.",
     "Zuerst war sie gar nicht begeistert. „Was soll ich denn mit so einem Ding?“, fragte sie. „Ich habe doch ein Telefon.“",
-    "Also bin ich am Wochenende zu ihr gefahren und habe ihr alles erklärt: wie man anruft, wie man Fotos macht und wie man Nachrichten schreibt. Am Anfang drückte sie oft auf die falschen Tasten, aber sie gab nicht auf.",
+    "Also bin ich am Wochenende zu ihr gefahren und habe ihr alles erklärt: wie man anruft, wie man Fotos macht und wie man Nachrichten schreibt. Am Anfang tippte sie oft auf die falschen Stellen, aber sie gab nicht auf.",
     "Zwei Wochen später bekam ich die erste Nachricht von ihr. Sie war ziemlich kurz und hatte viele Fehler, aber am Ende stand ein lachendes Gesicht.",
-    "Heute ruft sie uns fast jeden Abend mit Video an. Neulich hat sie sogar angefangen, Fotos von ihrem Garten zu schicken. Manchmal frage ich mich, wer hier eigentlich wem etwas beigebracht hat."
+    "Heute ruft sie uns fast jeden Abend per Video an. Neulich hat sie sogar angefangen, Fotos von ihrem Garten zu schicken. Manchmal frage ich mich, wer hier eigentlich wem etwas beigebracht hat."
    ],
    "names": [],
    "glosses": [
-    {
-     "word": "Tasten",
-     "reading": "die Taste, die Tasten",
-     "meaning": "key, button"
-    },
     {
      "word": "lachendes Gesicht",
      "reading": "",
