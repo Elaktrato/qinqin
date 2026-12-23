@@ -4,7 +4,7 @@
 section of 30 units, 50 reading texts with English and German translations) was written for qinqin by an AI model.
 The author checked it in two passes acting as Korean teachers, and **it was reviewed by agents acting as native-speaker
 teachers (a Seoul teacher of Korean and a German teacher of Korean, independent agents given only the course content),
-not yet by a person** (independent rounds 1 and 2 below). The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
+not yet by a person** (independent rounds 1 to 3 below). The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
 
 ## How it was made
 
@@ -123,6 +123,15 @@ Fresh agents, again a Seoul teacher and a German teacher of Korean, given only t
   (as for round 1 Seoul 9). Seoul 12's optional part (children joining the bows at 차례) was left out: the sentence
   models -는 동안, and the honorific fix was taken. Seoul 4, 7 and 8 concern `ko-grammar` lesson notes (below).
 
+## Independent round 3 (2026-12-23)
+
+A Seoul teacher, a fresh independent agent given only the content after round 2 (`review-ind3-seoul.md` with the
+project's Korean plan files, `korean/k16/`): 0 blocking, 1 minor, ready.
+
+- **Kept, with a note.** ko-b-plans 저녁도 같이 먹읍시다: between two acquaintances who speak 해요체 the reviewer would
+  say 같이 먹어요. The text keeps 먹읍시다 because -(으)ㅂ시다 is the unit's grammar point (l2-eupsida); the usage note
+  goes to the `ko-grammar` lesson (below).
+
 ## Still to do
 
 - **Word forms the lookup does not take apart yet** (`ko-lemma`), seen in the texts: 아니에요 (아니다), -기로
@@ -137,6 +146,8 @@ From independent round 2 (Seoul teacher); the course text stays as it is because
   note that -시- is added for teachers and parents later (l2-honorific-si), or teach 가르치세요 as a chunk.
 - **l2-eupsida (Seoul 7).** ko-b-plans 저녁도 같이 먹읍시다: warn that -(으)ㅂ시다 is not used to elders or superiors,
   and that friends say 먹어요.
+- **l2-eupsida usage (independent round 3).** -(으)ㅂ시다 is used to equals or juniors, or to a group, and never to
+  elders or superiors; with elders use -(으)시지요 or a 해요체 suggestion (같이 먹어요).
 - **l2-gesseoyo (Seoul 8).** ko-b-now 내일 제가 전화하겠어요: say that a promise to a friend is usually -(으)ㄹ게요, and
   that -겠어요 / -겠습니다 sounds more formal.
 
