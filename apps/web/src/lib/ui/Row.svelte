@@ -6,11 +6,12 @@
 	//   action row  `onclick`: a button whose label is bolder (700), no chevron ("Sign out everywhere")
 	//   info row    neither: plain text with its value ("Dictionary · Installed packs")
 	//
-	// API: <Row label sub? value? tone? href? onclick? current? chevron? danger? disabled? lead? trail? lang? />
+	// API: <Row label sub? value? tone? href? onclick? current? chevron? expanded? danger? disabled? lead? trail? lang? />
 	//   onclick   on a link row, runs as it is followed too (a sheet closing itself)
 	//   current   a link row to the page being shown: aria-current="page", the label in the accent
 	//   tone      the value's colour: 'muted' (default) | 'accent' | 'good' | 'bad' (text says it too: never colour alone)
 	//   chevron   force the chevron on or off (default: on for a link row)
+	//   expanded  an action row that shows or hides details under it: aria-expanded, the chevron turned down when open
 	//   danger    an action row in red text (a destructive action that opens a confirm sheet)
 	//   lead      a snippet before the label (an icon, a Face, a StageMark)
 	//   trail     a snippet after the value (a Tag, a MasteryRing); not interactive inside a link or action row
@@ -27,6 +28,7 @@
 		onclick,
 		current = false,
 		chevron,
+		expanded,
 		danger = false,
 		disabled = false,
 		lead,
@@ -41,6 +43,7 @@
 		onclick?: (e: MouseEvent) => void;
 		current?: boolean;
 		chevron?: boolean;
+		expanded?: boolean;
 		danger?: boolean;
 		disabled?: boolean;
 		lead?: Snippet;
@@ -60,7 +63,7 @@
 	</span>
 	{#if value}<span class="value {tone}">{value}</span>{/if}
 	{#if trail}<span class="trail">{@render trail()}</span>{/if}
-	{#if showChevron}<span class="chevron"><Icon name="forward" size={18} /></span>{/if}
+	{#if showChevron}<span class="chevron" class:open={expanded}><Icon name="forward" size={18} /></span>{/if}
 {/snippet}
 
 {#if kind === 'link'}
@@ -74,12 +77,17 @@
 		{@render inner()}
 	</a>
 {:else if kind === 'action'}
-	<button type="button" class="row action" class:danger {disabled} {onclick}>{@render inner()}</button>
+	<button type="button" class="row action" class:danger {disabled} {onclick} aria-expanded={expanded}>
+		{@render inner()}
+	</button>
 {:else}
 	<div class="row info">{@render inner()}</div>
 {/if}
 
 <style>
+	.chevron.open {
+		transform: rotate(90deg);
+	}
 	.row {
 		box-sizing: border-box;
 		display: flex;

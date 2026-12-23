@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parsePracticeRoute, practiceHref } from './route';
+import { parsePracticeRoute, practiceHref, type PracticeRoute } from './route';
 
 describe('parsePracticeRoute', () => {
 	it('is the list by default', () => {
@@ -59,5 +59,32 @@ describe('parsePracticeRoute', () => {
 		expect(
 			parsePracticeRoute(practiceHref({ view: 'drill', drill: 'sample' }).slice('/practice/'.length), ['sample'])
 		).toEqual({ view: 'drill', drill: 'sample' });
+	});
+});
+
+describe('practice exam routes (#659)', () => {
+	const id = '01KQ0000000000000000000000';
+	const cases: [string, PracticeRoute][] = [
+		['exam', { view: 'exam' }],
+		['exam/start/ja-exam-n1/full', { view: 'examStart', pack: 'ja-exam-n1', plan: 'full' }],
+		['exam/start/ja-exam-n1/short', { view: 'examStart', pack: 'ja-exam-n1', plan: 'short' }],
+		['exam/start/ja-exam-n1/reading', { view: 'examStart', pack: 'ja-exam-n1', plan: 'reading' }],
+		['exam/run', { view: 'examRun' }],
+		['exam/reports', { view: 'examReports' }],
+		[`exam/${id}`, { view: 'examReport', id }],
+		[`exam/${id}/print`, { view: 'examPrint', id }]
+	];
+
+	it('reads each exam address and writes it back', () => {
+		for (const [path, route] of cases) {
+			expect(parsePracticeRoute(path, [])).toEqual(route);
+			expect(practiceHref(route)).toBe(`/practice/${path}`);
+		}
+	});
+
+	it('falls back to the exam home for an unknown exam address', () => {
+		expect(parsePracticeRoute('exam/start/ja-exam-n1/listening', [])).toEqual({ view: 'exam' });
+		expect(parsePracticeRoute('exam/nope', [])).toEqual({ view: 'exam' });
+		expect(parsePracticeRoute('exam/not-a-ulid/print', [])).toEqual({ view: 'exam' });
 	});
 });
