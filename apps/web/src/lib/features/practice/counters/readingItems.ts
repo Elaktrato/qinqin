@@ -10,6 +10,7 @@ export interface ReadingItemData {
 	number: NumberReadings;
 }
 
+/** The readings drill's items: one per number of each counter. */
 export function readingItems(counters: readonly CounterReadings[]): DrillItem<ReadingItemData>[] {
 	return counters.flatMap((counter) =>
 		counter.numbers.map((number) => ({ key: readingItem(counter.id, number.number), data: { counter, number } }))

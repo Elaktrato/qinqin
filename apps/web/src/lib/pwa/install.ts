@@ -10,6 +10,7 @@ export function isIos(userAgent: string, maxTouchPoints: number): boolean {
 	return /Macintosh/.test(userAgent) && maxTouchPoints > 1;
 }
 
+/** Whether the app runs installed (display-mode standalone, or iOS's navigator.standalone). */
 export function isStandalone(env: {
 	matchMedia: ((query: string) => { matches: boolean }) | undefined;
 	standalone: boolean | undefined;
@@ -54,10 +55,15 @@ export function currentStandalone(): boolean {
 	});
 }
 
+/** Whether this browser runs on iOS or iPadOS. */
 export function currentIos(): boolean {
 	return typeof navigator !== 'undefined' && isIos(navigator.userAgent, navigator.maxTouchPoints ?? 0);
 }
 
+/**
+ * requestPersistOnce for this browser: asks once for persistent storage when the app runs installed (the Android
+ * shell counts).
+ */
 export function persistOnceNow(): Promise<void> {
 	if (typeof navigator === 'undefined') return Promise.resolve();
 	let storage: Storage | null;

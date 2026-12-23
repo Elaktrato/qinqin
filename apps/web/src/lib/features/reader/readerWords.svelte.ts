@@ -18,6 +18,7 @@ import { addWords, markWords } from './wordActions';
 import { displayRuns, paragraphString } from './paragraphText';
 import type { BookReader } from './bookReader.svelte';
 
+/** The book reader's Words panel and word states (#68): what each word's familiarity is and the bulk actions. */
 export class ReaderWords {
 	readonly #r: BookReader;
 

@@ -122,6 +122,10 @@ export interface AnnotationLoader {
 	abort(): void;
 }
 
+/**
+ * A loader of dictionary matches for a chapter's paragraphs, chunked, with a few requests in flight and a small LRU
+ * cache.
+ */
 export function createAnnotationLoader(opts: {
 	segment: SegmentFn;
 	concurrency?: number;

@@ -11,6 +11,10 @@ export interface AnnouncementsDeps {
 	document: VisibilitySource | null;
 }
 
+/**
+ * The person's announcements (#320): loaded at the start and when the tab comes back; dismissing hides at once and
+ * tells the server.
+ */
 export class Announcements {
 	readonly #deps: AnnouncementsDeps;
 	#list = $state<AnnouncementItem[]>([]);

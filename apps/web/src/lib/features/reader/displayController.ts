@@ -15,6 +15,10 @@ export interface DisplayController {
 	destroy(): void;
 }
 
+/**
+ * Holds the reader's display settings for a workspace: changes show at once and are saved together after a short
+ * pause; a failed save keeps them.
+ */
 export function createDisplayController(opts: {
 	settings: () => Record<string, unknown> | null;
 	localFurigana: () => boolean | null;

@@ -36,6 +36,7 @@ var ErrNotFound = errors.New("journal: not found")
 // is safe to show.
 type InvalidError struct{ Msg string }
 
+// Error is the reason, safe to show.
 func (e *InvalidError) Error() string { return e.Msg }
 
 func invalid(format string, args ...any) error {

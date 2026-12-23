@@ -39,6 +39,7 @@ export interface Reveal {
 	attach(container: HTMLElement): () => void;
 }
 
+/** Reveals concealed readings on tap (for a while) or all at once by key; only a class changes, so nothing moves. */
 export function createReveal(opts: { onAll?: (shown: boolean) => void } = {}): Reveal {
 	const timers = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
 	let all = false;

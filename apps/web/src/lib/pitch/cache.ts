@@ -4,6 +4,7 @@
 import { getEntryPitch } from '#lib/api/pitch.ts';
 import type { ReadingPitch } from './answer';
 
+/** The session's pitch accents by entry (#281): asked once, none remembered, failures asked again. */
 export class PitchCache {
 	readonly loaded = new Map<number, ReadingPitch[]>();
 	readonly inFlight = new Map<number, Promise<ReadingPitch[]>>();

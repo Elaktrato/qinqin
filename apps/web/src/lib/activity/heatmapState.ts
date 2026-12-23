@@ -25,6 +25,7 @@ export interface PrefsState {
 	dirty: boolean;
 }
 
+/** The heatmap's preferences before they are loaded: this workspace, nothing hidden. */
 export function initialPrefs(): PrefsState {
 	return { stored: { scope: 'workspace' }, loaded: false, dirty: false };
 }

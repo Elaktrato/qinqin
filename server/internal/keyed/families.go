@@ -15,6 +15,8 @@ import (
 // Scope is where a family's rows live.
 type Scope string
 
+// A family's rows belong to one workspace, or to the user across all of
+// them.
 const (
 	ScopeWorkspace Scope = "workspace"
 	ScopeGlobal    Scope = "user-global"

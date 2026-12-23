@@ -69,6 +69,7 @@ export async function loadNoteCfg(ws: number): Promise<NoteCfg> {
 	return parseNoteCfg(rows.find((r) => r.key === NOTE_CFG_KEY)?.data ?? null);
 }
 
+/** Saves whether notes show on the answer side in the workspace. */
 export async function saveNoteCfg(
 	ws: number,
 	onAnswer: boolean,

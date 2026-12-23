@@ -16,6 +16,7 @@
 import { errorText } from '#lib/api/apiErrors.ts';
 import { t } from '#lib/i18n/index.ts';
 
+/** The load and save state of a permission screen (#319): only the newest answer of a scope applies. */
 export class PermissionsForm<T, V = unknown> {
 	data = $state.raw<T | null>(null);
 	error = $state('');

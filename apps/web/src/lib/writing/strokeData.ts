@@ -39,6 +39,10 @@ export type StrokeResult =
 // One promise per character and language; ok and missing results are cached so a known
 // character is not refetched on every render. Transient errors are not.
 
+/**
+ * A character's stroke data, one request per character and language; found and missing results are cached, transient
+ * errors are not.
+ */
 export function fetchStrokeData(
 	cache: StrokeCache,
 	ch: string,
@@ -70,6 +74,7 @@ export function fetchStrokeData(
 	return pending;
 }
 
+/** A character's stroke data; null when it is missing or could not be fetched. */
 export async function loadStrokeData(
 	cache: StrokeCache,
 	ch: string,

@@ -5,6 +5,7 @@
 
 import type { UnreadableCounts, UnreadableReport } from './unreadable';
 
+/** The last study load's unreadable rows, for the study page's notice; warns once in the console per new report. */
 export class UnreadableRows {
 	#report = $state.raw<UnreadableReport | null>(null);
 	#lastWarned = '';

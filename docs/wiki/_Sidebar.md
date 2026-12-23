@@ -25,6 +25,7 @@
 - [Milestones](Milestones)
 - [Friends and profiles](Friends)
 - [Notifications](Notifications)
+- [Groups](Groups)
 - [Group challenges](Group-challenges)
 - [Journal sharing](Journal-sharing)
 - [Shared library](Shared-library)

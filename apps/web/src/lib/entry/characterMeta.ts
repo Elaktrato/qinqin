@@ -11,6 +11,7 @@ export function levelLabel(level: SearchLevel | undefined): string {
 	return [level.scheme, level.level].filter(Boolean).join(' ');
 }
 
+/** The line under a word's character: radical, strokes and level, each only when known (#104). */
 export function characterMeta(character: EntryCharacter): string {
 	const parts: string[] = [];
 	if (character.radical) parts.push(t('entry.char.meta', { radical: character.radical.written }));

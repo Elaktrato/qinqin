@@ -6,6 +6,7 @@ import { existingApp } from '#lib/context/context.ts';
 import { hasInWordReadings } from './profiles';
 import { sentenceMarks } from './sentenceStress';
 
+/** SentenceStressView: the stress marks of sentences, loaded once per text from the session's cache. */
 export class SentenceStressView {
 	readonly #cache: () => Map<string, Promise<number[]>> | null;
 	#marks = $state.raw(new Map<string, readonly number[]>());

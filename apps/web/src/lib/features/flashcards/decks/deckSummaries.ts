@@ -32,6 +32,7 @@ export interface SummarizeInput {
 	kindsFor: (deckIds: string[]) => StudyCardKind[];
 }
 
+/** The decks list's rows with their numbers (General only when it holds cards), and the overall numbers. */
 export function summarizeDecks(input: SummarizeInput): { overall: DeckNumbers; decks: DeckSummary[] } {
 	const { kindsFor, ...shared } = input;
 	const numbersFor = (deckId: string | null, kinds: StudyCardKind[]): DeckNumbers =>

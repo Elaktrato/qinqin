@@ -17,6 +17,7 @@ export interface StudyDaysDeps {
 	put?: (zone: string, ifUnset?: boolean) => Promise<TimeZoneResponse>;
 }
 
+/** The learner's zone history and StudyDay for the session; a load for an earlier user is dropped. */
 export class StudyDays {
 	readonly #deps: StudyDaysDeps;
 	#user: number | null = null;

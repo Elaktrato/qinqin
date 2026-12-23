@@ -136,14 +136,17 @@ export function parseOffsite(raw: unknown): OffsiteAnswer | null {
 	return raw as unknown as OffsiteAnswer;
 }
 
+/** GET /api/admin/offsite-backup: the off-site backup settings and recent runs. */
 export function getOffsite(): Promise<OffsiteAnswer> {
 	return api<OffsiteAnswer, 'GET /api/admin/offsite-backup'>('/api/admin/offsite-backup');
 }
 
+/** PUT /api/admin/offsite-backup: saves the off-site backup settings. */
 export function putOffsite(body: OffsitePut): Promise<OffsiteAnswer> {
 	return api<OffsiteAnswer, 'PUT /api/admin/offsite-backup'>('/api/admin/offsite-backup', { method: 'PUT', body });
 }
 
+/** POST /api/admin/offsite-backup/key: sets a new encryption passphrase; the administrator re-authenticates. */
 export function newOffsiteKey(body: {
 	passphrase: string;
 	currentPassword?: string;
@@ -156,12 +159,14 @@ export function newOffsiteKey(body: {
 	});
 }
 
+/** POST /api/admin/offsite-backup/run: starts a backup run now; returns its id. */
 export function runOffsite(): Promise<{ run: number }> {
 	return api<{ run: number }, 'POST /api/admin/offsite-backup/run'>('/api/admin/offsite-backup/run', {
 		method: 'POST'
 	});
 }
 
+/** POST /api/admin/offsite-backup/restore-test: starts a test restore with the passphrase; returns the run id. */
 export function testOffsiteRestore(passphrase: string): Promise<{ run: number }> {
 	return api<{ run: number }, 'POST /api/admin/offsite-backup/restore-test'>(
 		'/api/admin/offsite-backup/restore-test',

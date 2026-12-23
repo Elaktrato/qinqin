@@ -61,6 +61,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the Reader, and study the words in decks, with English or German meanings.
   [Getting started](https://github.com/Elaktrato/qinqin/wiki/Getting-started#learning-russian-from-the-alphabet)
   walks through it; the entries below say what each part does. An end-to-end test now goes through this path.
+- **Russian course and verb pairs tidied (#721, #725).** Everyday words the level list put at B1 (тот, свой, сам,
+  тут, дать, взять, жизнь, мо́ре) come earlier, до́лжен replaces the bookish до́лжный, the directions, classroom things
+  and nature words land in the units about them, and about 220 frequent verbs now show their aspect partner on the
+  word page (ви́деть – уви́деть, идти́ – пойти́). Reviewed by agents acting as native Russian teachers, not yet by a
+  person. Needs the next Russian data packs.
 - **European Portuguese from the first sounds (#732, #753).** A Portuguese workspace now goes the whole way: learn
   how the Portuguese of Portugal sounds and is spelt in the course's start section (IPA, stress, the weak and nasal
   vowels), follow the course to about B1, read with lookups of inflected words and of verbs with their pronouns
@@ -716,7 +721,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   list, pitch accents and KanjiVG parts are now zips on `data-*` releases, each with its licence and attribution
   inside, pinned by SHA-256 in `plugins/data/remote-packs.tsv`. Nothing changes for servers: the image downloads and
   checks them when it is built and still seeds offline. From a checkout, run `make data` once before seeding or
-  testing. A server without internet can install a pack's zip in Settings → Data.
+  testing. A server without internet can install a pack's zip in Server admin → Packs (**Upload a pack**).
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.

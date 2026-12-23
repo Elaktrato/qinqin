@@ -24,6 +24,10 @@ function parse(raw: unknown): Decisions {
 	return out;
 }
 
+/**
+ * The person's permissions (#319), one per session; every key counts as allowed until the answer is in or when it
+ * fails.
+ */
 export class Permissions {
 	readonly #deps: PermissionsDeps;
 	#value = $state.raw<{ decisions: Decisions; status: 'idle' | 'loading' | 'ready' | 'error' }>({

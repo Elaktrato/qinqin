@@ -19,6 +19,7 @@ import (
 // Level is a finding's level.
 type Level string
 
+// The levels, from fine to needing action.
 const (
 	OK      Level = "ok"
 	Warning Level = "warning"
@@ -30,6 +31,7 @@ const (
 // compares sizes.
 type Mode string
 
+// The modes; see Mode.
 const (
 	Full  Mode = "full"
 	Quick Mode = "quick"
@@ -191,8 +193,10 @@ type Settings struct {
 // %v/%+v/%#v.
 func (s Settings) String() string { return "doctor.Settings{…}" }
 
+// GoString keeps %#v free of secrets.
 func (s Settings) GoString() string { return s.String() }
 
+// Format prints the redacted form for every verb.
 func (s Settings) Format(f fmt.State, _ rune) { fmt.Fprint(f, s.String()) }
 
 func (e Env) now() time.Time {

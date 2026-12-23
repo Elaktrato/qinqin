@@ -18,6 +18,7 @@ export interface RegistrationRow {
 	providerAdmin: boolean;
 }
 
+/** The rows of the waiting sign-ups. */
 export function registrationRows(requests: readonly RegistrationRequest[]): RegistrationRow[] {
 	return requests.map((r) => ({
 		id: r.id,

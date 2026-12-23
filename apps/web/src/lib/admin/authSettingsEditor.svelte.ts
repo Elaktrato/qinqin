@@ -60,6 +60,10 @@ export function patchFromId(id: string): SettingsPatch | null {
 	}
 }
 
+/**
+ * The sign-in settings as Security and Sign-up change them: one PATCH per change, through the confirm sheet when
+ * re-authentication is needed.
+ */
 export class AuthSettingsEditor {
 	settings = $state<AuthSettings | null>(null);
 	error = $state('');

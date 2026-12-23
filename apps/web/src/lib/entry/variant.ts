@@ -7,6 +7,7 @@ import { profileOf } from '#lib/languages/profiles.ts';
 
 export type VariantLabel = 'traditional' | 'simplified' | 'variant';
 
+/** The label of a Chinese variant beside the entry's word: traditional, simplified or plain variant (#104). */
 export function variantLabel(
 	entry: {
 		language: string;

@@ -1822,7 +1822,8 @@
      "topics": [
       "actions",
       "work",
-      "thinking"
+      "thinking",
+      "school"
      ],
      "grammar": [
       "ru-grammar:a1-modal",
@@ -1903,7 +1904,8 @@
      "topics": [
       "city",
       "transport",
-      "travel"
+      "travel",
+      "position"
      ],
      "grammar": [
       "ru-grammar:a1-possessives",

@@ -15,6 +15,7 @@ export interface AddWordsResult {
 	missing: number;
 }
 
+/** Adds the words to a deck through the idempotent add-to-deck plan, in the book's workspace (#68). */
 export async function addWords(o: {
 	workspaceId: number;
 	entryIds: readonly number[];

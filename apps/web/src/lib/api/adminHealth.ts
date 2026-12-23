@@ -42,10 +42,12 @@ export interface RepairAnswer {
 	running: boolean;
 }
 
+/** GET /api/admin/health: the server's health checks. */
 export function getHealth(): Promise<HealthAnswer> {
 	return api<HealthAnswer, 'GET /api/admin/health'>('/api/admin/health');
 }
 
+/** POST /api/admin/health/repair: runs one of the offered repairs. */
 export function runRepair(repair: HealthRepair): Promise<RepairAnswer> {
 	return api<RepairAnswer, 'POST /api/admin/health/repair'>('/api/admin/health/repair', {
 		method: 'POST',

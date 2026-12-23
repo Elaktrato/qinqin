@@ -36,6 +36,7 @@ const ALLOWED: Readonly<Record<GroupAction, readonly Standing[]>> = {
 	revokeInvite: ['groupAdmin']
 };
 
+/** A member's standing in a group: pending, group admin or member. */
 export function standingOf(role: GroupRole, status: GroupStatus): Standing {
 	if (status === 'pending') return 'pending';
 	return role === 'groupAdmin' ? 'groupAdmin' : 'member';
@@ -87,10 +88,12 @@ export function adminNames(admins: readonly { name: string }[]): string {
 	return formatList(admins.map((a) => a.name));
 }
 
+/** The label of a group role. */
 export function roleLabel(role: GroupRole): string {
 	return role === 'groupAdmin' ? t('groups.role.groupAdmin') : t('groups.role.member');
 }
 
+/** The label of a group membership status. */
 export function statusLabel(status: GroupStatus): string {
 	return status === 'pending' ? t('groups.status.pending') : t('groups.status.active');
 }

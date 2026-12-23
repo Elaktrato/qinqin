@@ -41,6 +41,9 @@ const (
 	MaxSettings = 64 << 10
 )
 
+// Workspace errors. ErrLastWorkspace refuses deleting a user's only
+// workspace; ErrSettingsTooLarge is a merge over MaxSettings;
+// ErrUnknownLanguage is a well-formed code the server has not set up.
 var (
 	ErrNotFound         = errors.New("workspaces: no such workspace")
 	ErrExists           = errors.New("workspaces: a workspace with this name already exists")
@@ -55,6 +58,7 @@ var (
 // person who typed it.
 type NameError struct{ Reason string }
 
+// Error is the reason, for the person who typed the name.
 func (e *NameError) Error() string { return e.Reason }
 
 // ValidName trims a requested name and checks it: at most 40 code points,

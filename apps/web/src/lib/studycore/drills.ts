@@ -147,6 +147,7 @@ export function drillItemKey(drill: string, item: string): string {
 
 export type DrillStates = ReadonlyMap<string, DrillItemState>;
 
+/** A drill item's schedule state; undefined while it was never answered. */
 export function stateOf(states: DrillStates, drill: string, item: string): DrillItemState | undefined {
 	return states.get(drillItemKey(drill, item));
 }
@@ -203,6 +204,7 @@ export function retrievability(
 	return forgettingCurve(DEFAULT_W, elapsed, state.stability);
 }
 
+/** Whether a drill item is due at `now` (epoch milliseconds). */
 export function isDrillDue(state: Pick<DrillItemState, 'due'>, now: number): boolean {
 	return Date.parse(state.due) <= now;
 }

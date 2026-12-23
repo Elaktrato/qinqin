@@ -73,7 +73,10 @@ type CodeError struct {
 	Retry        time.Duration // ErrResendTooSoon / ErrTooManySends: how long to wait
 }
 
+// Error is the text of the wrapped refusal.
 func (e *CodeError) Error() string { return e.Err.Error() }
+
+// Unwrap returns the refusal (ErrCodeWrong, ErrResendTooSoon, ...).
 func (e *CodeError) Unwrap() error { return e.Err }
 
 // NewChallenge stores a challenge and returns its token (shown once, the

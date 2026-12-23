@@ -63,7 +63,8 @@ type buildStats struct {
 	skipped           map[string]int // reason -> words left out
 	skippedExamples   map[string][]string
 	overrides         int
-	posOverrides      int // words moved to another part of speech (posoverrides.go)
+	posOverrides      int         // words moved to another part of speech (posoverrides.go)
+	aspects           aspectStats // the aspect partner lists set by aspect-overrides.tsv
 	stress            stressStats
 	tables            tableStats
 }

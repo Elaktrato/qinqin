@@ -59,6 +59,7 @@ export function loadLastColor(storage: PrefsStorage | null): HighlightColor {
 	}
 }
 
+/** Remembers the last highlight colour; a storage failure is ignored. */
 export function saveLastColor(storage: PrefsStorage | null, color: HighlightColor): void {
 	try {
 		storage?.setItem(COLOR_KEY, color);
@@ -138,15 +139,19 @@ export type HighlightPlan =
 	| { kind: 'existing'; highlight: Highlight; exact: boolean; clamped: boolean }
 	| { kind: 'create'; body: NewHighlight; clamped: boolean };
 
+/** The notice that only the first paragraph of a selection was highlighted. */
 export function clampNotice(): string {
 	return t('reader.highlights.clamp');
 }
+/** The notice that a selection is too long to highlight. */
 export function tooLongNotice(): string {
 	return t('reader.highlights.tooLong');
 }
+/** The notice that the selection overlaps a highlight saved in another tab or device. */
 export function elsewhereNotice(): string {
 	return t('reader.highlights.elsewhere');
 }
+/** The notice that the selection overlaps an existing highlight, which was opened instead. */
 export function overlapNotice(): string {
 	return t('reader.highlights.overlap');
 }

@@ -174,6 +174,7 @@ export function isThemeId(v: unknown): v is string {
 	return typeof v === 'string' && v.length <= 64 && THEME_ID.test(v);
 }
 
+/** Whether a value is a well-formed accent key. */
 export function isAccentKey(v: unknown): v is string {
 	return typeof v === 'string' && ACCENT_KEY.test(v);
 }

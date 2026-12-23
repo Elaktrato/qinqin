@@ -95,6 +95,7 @@ export interface StudyRows {
 	anonymous: Map<string, Counted>;
 }
 
+/** An empty set of a workspace's study rows. */
 export function emptyRows(): StudyRows {
 	return { typed: new Map(), keyed: new Map(), unreadable: new Map(), anonymous: new Map() };
 }

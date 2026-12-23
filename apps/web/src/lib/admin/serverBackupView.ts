@@ -39,6 +39,7 @@ const TEXT: Record<string, MessageKey> = {
 	forbidden: 'admin.backup.error.forbidden'
 };
 
+/** The text of a backup error code; `fallback` for an unknown one. */
 export function backupError(code: string | undefined, fallback: string): string {
 	return code && Object.hasOwn(TEXT, code) ? t(TEXT[code]) : fallback;
 }
@@ -53,6 +54,7 @@ export function restoreSteps(): string[] {
 	];
 }
 
+/** The note that a server backup holds secrets and must be stored like QINQIN_SECRET. */
 export function securityNote(): string {
 	return t('admin.backup.securityNote');
 }

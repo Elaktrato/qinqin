@@ -4,6 +4,10 @@
 
 const PRESSURE_SLACK = 2;
 
+/**
+ * The plain, quadratic reference form of `spaceOut`, step by step as the contract states it; tests compare the fast
+ * one with it.
+ */
 export function spaceOutReference<T extends { entryId: number }>(
 	items: readonly T[],
 	gap: number,

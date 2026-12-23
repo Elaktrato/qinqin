@@ -32,6 +32,10 @@ export interface ConnectivityDeps {
 	browserOnline(): boolean;
 }
 
+/**
+ * What the UI knows about connectivity: online or not, answers from the saved copy, reviews waiting, what was
+ * prepared.
+ */
 export class Connectivity implements OfflineState {
 	readonly #deps: ConnectivityDeps;
 	online = $state(true);

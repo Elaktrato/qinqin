@@ -50,9 +50,9 @@ var (
 type SecretState string
 
 const (
-	SecretNone          SecretState = "none"
-	SecretSet           SecretState = "set"
-	SecretUndecryptable SecretState = "undecryptable"
+	SecretNone          SecretState = "none"          // no client secret stored
+	SecretSet           SecretState = "set"           // stored, and this server's secret opens it
+	SecretUndecryptable SecretState = "undecryptable" // sealed with another QINQIN_SECRET: enter it again
 )
 
 // OIDC limits.

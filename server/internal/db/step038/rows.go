@@ -23,6 +23,7 @@ const Namespace = "qinqin-flashcards"
 // Family is a typed study collection, named as on the wire.
 type Family string
 
+// The families, by their wire names.
 const (
 	Cards        Family = "cards"
 	Decks        Family = "decks"
@@ -162,31 +163,65 @@ type FsrsActiveRow struct {
 	Meta
 }
 
-func (r *Card) Family() Family            { return Cards }
-func (r *Deck) Family() Family            { return Decks }
-func (r *DeckSettingsRow) Family() Family { return DeckSettings }
-func (r *LimitsRow) Family() Family       { return Limits }
-func (r *FsrsSet) Family() Family         { return FsrsSets }
-func (r *FsrsActiveRow) Family() Family   { return FsrsActive }
+// Family returns Cards.
+func (r *Card) Family() Family { return Cards }
 
-func (r *Card) Identity() string            { return r.ID }
-func (r *Deck) Identity() string            { return r.ID }
+// Family returns Decks.
+func (r *Deck) Family() Family { return Decks }
+
+// Family returns DeckSettings.
+func (r *DeckSettingsRow) Family() Family { return DeckSettings }
+
+// Family returns Limits.
+func (r *LimitsRow) Family() Family { return Limits }
+
+// Family returns FsrsSets.
+func (r *FsrsSet) Family() Family { return FsrsSets }
+
+// Family returns FsrsActive.
+func (r *FsrsActiveRow) Family() Family { return FsrsActive }
+
+// Identity returns the card id.
+func (r *Card) Identity() string { return r.ID }
+
+// Identity returns the deck id.
+func (r *Deck) Identity() string { return r.ID }
+
+// Identity returns the deck id the settings belong to.
 func (r *DeckSettingsRow) Identity() string { return r.DeckID }
+
+// Identity returns the deck id of a deck's limits, or "" for the
+// workspace limits.
 func (r *LimitsRow) Identity() string {
 	if r.DeckID == nil {
 		return ""
 	}
 	return *r.DeckID
 }
-func (r *FsrsSet) Identity() string       { return r.ID }
+
+// Identity returns the set id.
+func (r *FsrsSet) Identity() string { return r.ID }
+
+// Identity returns "": a workspace has one active-set row.
 func (r *FsrsActiveRow) Identity() string { return "" }
 
-func (r *Card) M() *Meta            { return &r.Meta }
-func (r *Deck) M() *Meta            { return &r.Meta }
+// M returns the sync part of a card.
+func (r *Card) M() *Meta { return &r.Meta }
+
+// M returns the sync part of a deck.
+func (r *Deck) M() *Meta { return &r.Meta }
+
+// M returns the sync part of a deck settings row.
 func (r *DeckSettingsRow) M() *Meta { return &r.Meta }
-func (r *LimitsRow) M() *Meta       { return &r.Meta }
-func (r *FsrsSet) M() *Meta         { return &r.Meta }
-func (r *FsrsActiveRow) M() *Meta   { return &r.Meta }
+
+// M returns the sync part of a limits row.
+func (r *LimitsRow) M() *Meta { return &r.Meta }
+
+// M returns the sync part of an FSRS parameter set.
+func (r *FsrsSet) M() *Meta { return &r.Meta }
+
+// M returns the sync part of the active-set row.
+func (r *FsrsActiveRow) M() *Meta { return &r.Meta }
 
 // New returns an empty row of family f (nil for an unknown family).
 func New(f Family) Row {
@@ -223,42 +258,54 @@ func extraOrEmpty(e json.RawMessage) json.RawMessage {
 	return e
 }
 
+// MarshalJSON writes every key, with nil skip kinds and deck ids as []
+// and an empty extra as {}.
 func (r Card) MarshalJSON() ([]byte, error) {
 	type plain Card
 	r.SkipKinds, r.DeckIDs, r.Extra = orEmpty(r.SkipKinds), orEmpty(r.DeckIDs), extraOrEmpty(r.Extra)
 	return json.Marshal(plain(r))
 }
 
+// MarshalJSON writes every key, with an empty extra as {}.
 func (r Deck) MarshalJSON() ([]byte, error) {
 	type plain Deck
 	r.Extra = extraOrEmpty(r.Extra)
 	return json.Marshal(plain(r))
 }
 
+// MarshalJSON writes every key, with nil card types as [] and an empty
+// extra as {}.
 func (r DeckSettingsRow) MarshalJSON() ([]byte, error) {
 	type plain DeckSettingsRow
 	r.CardTypes, r.Extra = orEmpty(r.CardTypes), extraOrEmpty(r.Extra)
 	return json.Marshal(plain(r))
 }
 
+// MarshalJSON writes every key, with an empty extra as {}.
 func (r LimitsRow) MarshalJSON() ([]byte, error) {
 	type plain LimitsRow
 	r.Extra = extraOrEmpty(r.Extra)
 	return json.Marshal(plain(r))
 }
 
+// MarshalJSON writes every key, with nil weights as [] and an empty extra
+// as {}.
 func (r FsrsSet) MarshalJSON() ([]byte, error) {
 	type plain FsrsSet
 	r.W, r.Extra = orEmpty(r.W), extraOrEmpty(r.Extra)
 	return json.Marshal(plain(r))
 }
 
+// MarshalJSON writes every key, with an empty extra as {}.
 func (r FsrsActiveRow) MarshalJSON() ([]byte, error) {
 	type plain FsrsActiveRow
 	r.Extra = extraOrEmpty(r.Extra)
 	return json.Marshal(plain(r))
 }
 
+// MarshalJSON writes exactly the members of the source's variant (level, plugin
+// or frequency);
+// any other type is ErrInvalid.
 func (s DeckSource) MarshalJSON() ([]byte, error) {
 	switch s.Type {
 	case "level":
@@ -316,6 +363,7 @@ func (s *DeckSource) UnmarshalJSON(raw []byte) error {
 	return nil
 }
 
+// MarshalJSON writes packId only for the level order.
 func (o NewOrder) MarshalJSON() ([]byte, error) {
 	if o.By == "level" {
 		return json.Marshal(map[string]string{"by": o.By, "packId": o.PackID})

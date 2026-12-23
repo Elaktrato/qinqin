@@ -11,6 +11,10 @@ export interface FacePrimary {
 	disabled?: boolean;
 }
 
+/**
+ * The study face's context (#101): the card on it registers its main action, which the face docks as the one primary
+ * button.
+ */
 export class CardFace {
 	primary = $state.raw<FacePrimary | null>(null);
 	/** The docked button's element, while it is rendered (keyboard focus fallback). */

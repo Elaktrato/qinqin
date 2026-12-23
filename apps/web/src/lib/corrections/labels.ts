@@ -2,6 +2,7 @@
 import type { CorrectionKind, CorrectionStatus } from '#lib/api/corrections.ts';
 import { t } from '#lib/i18n/index.ts';
 
+/** The label of a correction kind. */
 export function kindLabel(kind: CorrectionKind): string {
 	switch (kind) {
 		case 'reading':
@@ -22,6 +23,7 @@ export function scopeLabel(group: { name: string } | null | undefined): string {
 	return group ? t('entry.corrections.group', { group: group.name }) : t('entry.corrections.server');
 }
 
+/** The label of a correction's status. */
 export function statusLabel(status: CorrectionStatus): string {
 	switch (status) {
 		case 'approved':

@@ -73,6 +73,8 @@ func (w translateWire) reply(model string, usage Usage, calls []CallUsage) Trans
 	return TranslateReply{Translation: w.Translation, Model: model, Usage: usage, Calls: calls}
 }
 
+// Translate asks Claude for the translation of one sentence (1500 tokens,
+// low effort); a reply that does not decode is ErrBadReply.
 func (c *Claude) Translate(ctx context.Context, cr Credentials, r TranslateRequest) (TranslateReply, error) {
 	text, model, usage, err := c.call(ctx, "translate", cr, translateSystemPrompt, translateSchema, 1500, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(translateUserMessage(r, newNonce()))})
@@ -86,6 +88,8 @@ func (c *Claude) Translate(ctx context.Context, cr Credentials, r TranslateReque
 	return out.reply(model, usage, nil), nil
 }
 
+// Translate asks an OpenAI-compatible provider for the translation, with
+// one repair call; on an error the reply still carries the usage for the log.
 func (o *OpenAICompat) Translate(ctx context.Context, cr Credentials, r TranslateRequest) (TranslateReply, error) {
 	var out translateWire
 	msg := translateUserMessage(r, newNonce())
@@ -96,6 +100,8 @@ func (o *OpenAICompat) Translate(ctx context.Context, cr Credentials, r Translat
 	return out.reply(model, usage, calls), nil
 }
 
+// Translate asks Gemini for the translation, with one repair call; on an
+// error the reply still carries the usage for the log.
 func (g *Gemini) Translate(ctx context.Context, cr Credentials, r TranslateRequest) (TranslateReply, error) {
 	var out translateWire
 	msg := translateUserMessage(r, newNonce())

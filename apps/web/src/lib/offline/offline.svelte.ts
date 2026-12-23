@@ -68,9 +68,15 @@ export interface Progress {
 	total: number;
 }
 
+/** The progress key of a dictionary's download. */
 export const dictionaryKey = (id: number) => `d${id}`;
+/** The progress key of a language's stroke file download. */
 export const strokesKey = (language: string) => `s${language}`;
 
+/**
+ * The dictionaries kept on this device (#455): what is kept, the catalogue, progress and the actions, run one at a
+ * time.
+ */
 export class OfflineDictionaries {
 	/** False where the browser has no IndexedDB: the screens hide the switches. */
 	readonly supported: boolean;

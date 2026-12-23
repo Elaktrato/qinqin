@@ -17,6 +17,10 @@ import { repairSetup, setupDeckIds, setupKinds } from './setup';
 import { createSetupData } from './setupData.svelte';
 import { planSetup } from './setupPlan';
 
+/**
+ * The saved study setup planned for today (#358), so every Study count follows one rule; create it during a
+ * component's init, it runs effects while `active`.
+ */
 export function createSetupPlanner(session: Session, app: AppContext, opts: { active: () => boolean }) {
 	const data = createSetupData(session, { fresh: false });
 

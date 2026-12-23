@@ -98,12 +98,12 @@ export interface ProblemDraft {
 	attach: boolean;
 }
 
-/** problemInput: the body of a draft; null while the summary is empty or a text is too long. */
 /** dropControls: s without the control characters the server refuses (line breaks become \n; tabs stay). */
 function dropControls(s: string): string {
 	return s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029]/g, '');
 }
 
+/** problemInput: the body of a draft; null while the summary is empty or a text is too long. */
 export function problemInput(draft: ProblemDraft, diagnostics: () => ProblemDiagnostics): ProblemInput | null {
 	const summary = dropControls(draft.summary).replace(/\s+/g, ' ').trim();
 	const details = dropControls(draft.details).trim();

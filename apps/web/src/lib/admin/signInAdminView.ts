@@ -113,6 +113,7 @@ export function withKind(d: ProviderDraft, kind: ProviderKind): ProviderDraft {
 	};
 }
 
+/** An empty sign-in provider form. */
 export function blankDraft(): ProviderDraft {
 	return {
 		kind: 'oidc',
@@ -131,6 +132,7 @@ export function blankDraft(): ProviderDraft {
 	};
 }
 
+/** The sign-in provider form for a stored provider; the client secret starts empty (kept unless typed). */
 export function draftOf(p: AdminProvider): ProviderDraft {
 	return {
 		kind: p.kind,

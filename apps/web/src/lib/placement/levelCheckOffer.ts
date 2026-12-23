@@ -15,6 +15,10 @@ export interface LevelCheckOfferFacts {
 	dismissed: boolean;
 }
 
+/**
+ * Whether Home offers the level check: a started learner in a language with a level list who did not snooze it
+ * (#82).
+ */
 export function shouldOfferLevelCheck(facts: LevelCheckOfferFacts): boolean {
 	return (facts.cards >= LEVEL_CHECK_MIN_CARDS || facts.marks > 0) && facts.schemes > 0 && !facts.dismissed;
 }

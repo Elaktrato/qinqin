@@ -30,6 +30,7 @@ export function parseKnownMark(key: string, raw: unknown): number | null {
 	return id;
 }
 
+/** The keyed-row key of an entry's "I know this word" mark; throws when the id is not a positive safe integer. */
 export function knownMarkKey(entryId: number): string {
 	if (!Number.isSafeInteger(entryId) || entryId <= 0) throw new Error(`not an entry id: ${entryId}`);
 	return `${KNOWN_PREFIX}${entryId}`;

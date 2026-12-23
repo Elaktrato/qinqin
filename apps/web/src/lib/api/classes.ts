@@ -40,6 +40,7 @@ export interface StudentProgress {
 	doneCount: number;
 }
 
+/** GET /api/groups/{id}/assignments: a class's assignments. */
 export async function groupAssignments(groupId: number): Promise<Assignment[]> {
 	return (
 		(
@@ -50,6 +51,7 @@ export async function groupAssignments(groupId: number): Promise<Assignment[]> {
 	);
 }
 
+/** POST /api/groups/{id}/assignments: creates an assignment. */
 export async function createAssignment(groupId: number, input: AssignmentInput): Promise<Assignment> {
 	return (
 		await api<{ assignment: Assignment }, 'POST /api/groups/{id}/assignments'>(
@@ -62,6 +64,7 @@ export async function createAssignment(groupId: number, input: AssignmentInput):
 	).assignment;
 }
 
+/** PATCH /api/groups/{id}/assignments/{assignmentId}: changes an assignment's note or due date (null clears it). */
 export async function editAssignment(
 	groupId: number,
 	id: number,
@@ -75,12 +78,14 @@ export async function editAssignment(
 	).assignment;
 }
 
+/** DELETE /api/groups/{id}/assignments/{assignmentId}: deletes an assignment. */
 export function deleteAssignment(groupId: number, id: number): Promise<void> {
 	return api<void, 'DELETE /api/groups/{id}/assignments/{assignmentId}'>(`/api/groups/${groupId}/assignments/${id}`, {
 		method: 'DELETE'
 	});
 }
 
+/** PUT /api/groups/{id}/assignments/{assignmentId}/done: marks an assignment done or not done for the person. */
 export async function markAssignment(groupId: number, id: number, done: boolean): Promise<Assignment> {
 	return (
 		await api<{ assignment: Assignment }, 'PUT /api/groups/{id}/assignments/{assignmentId}/done'>(
@@ -90,6 +95,7 @@ export async function markAssignment(groupId: number, id: number, done: boolean)
 	).assignment;
 }
 
+/** GET /api/groups/{id}/assignments/progress: each student's progress on the class's assignments. */
 export async function assignmentProgress(groupId: number): Promise<StudentProgress[]> {
 	return (
 		(
@@ -100,6 +106,7 @@ export async function assignmentProgress(groupId: number): Promise<StudentProgre
 	);
 }
 
+/** GET /api/assignments: the person's assignments across their classes. */
 export async function myAssignments(): Promise<Assignment[]> {
 	return (await api<{ assignments: Assignment[] }, 'GET /api/assignments'>('/api/assignments')).assignments ?? [];
 }

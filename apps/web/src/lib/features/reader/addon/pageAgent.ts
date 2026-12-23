@@ -34,6 +34,7 @@ interface Hovered {
 	cut: PageCut;
 }
 
+/** The add-on's content script (#58): cuts the hovered sentence and hands it to the popup frame over a private port. */
 export class PageAgent {
 	#browser: AddonBrowser;
 	#win: Window;

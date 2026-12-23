@@ -51,6 +51,7 @@ export type SetupNote = 'levelGone' | 'decksGone' | 'typesGone';
 const MAX_LIMIT = 999;
 const DEFAULT_KINDS: readonly StudyCardKind[] = ['vocab'];
 
+/** The study setup used when none is stored. */
 export function defaultSetup(): StudySetup {
 	return {
 		version: 1,

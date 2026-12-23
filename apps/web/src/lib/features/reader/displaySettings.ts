@@ -29,6 +29,7 @@ export function readerFaces(font: ReaderFont, lang: string): string[] {
 	return [font];
 }
 
+/** fontStack: the CSS font-family of the reader's text for `font` in language `lang`, with the installed faces. */
 export function fontStack(font: ReaderFont, lang: string, installed: InstalledFaces = NO_FACES): string {
 	if (font === 'default') {
 		const script = studyScript(lang);

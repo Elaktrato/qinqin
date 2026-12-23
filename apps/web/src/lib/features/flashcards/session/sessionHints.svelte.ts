@@ -57,6 +57,7 @@ export interface SessionHintsOptions {
 	history: () => readonly ReviewEvent[];
 }
 
+/** The hints of the session's card on screen (#215): settings, the card's hint state and the Picture hint. */
 export class SessionHints {
 	readonly #session: Session;
 	readonly #cardHints: () => CardHints | null;

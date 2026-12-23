@@ -18,6 +18,7 @@ import (
 // upload; Error is the text the admin reads.
 type NotUploadableError struct{ Reason string }
 
+// Error is the reason, as the administrator reads it.
 func (e *NotUploadableError) Error() string { return e.Reason }
 
 // CheckUploadType refuses a pack type an upload cannot install, with a

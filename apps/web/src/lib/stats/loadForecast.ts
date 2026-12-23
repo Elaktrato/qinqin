@@ -39,6 +39,7 @@ export interface ForecastData {
 	plan: PlanView | null;
 }
 
+/** Everything Progress, Forecast shows for a workspace (#363), from the shared study history; `force` reads fresh. */
 export async function loadForecast(
 	session: Session,
 	workspace: { id: number; language: string },

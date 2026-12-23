@@ -58,6 +58,7 @@ function asState(s: string): NotificationPermission {
 	return s === 'granted' || s === 'denied' || s === 'prompt' ? s : 'denied';
 }
 
+/** The shell's notification permission; 'unsupported' in a browser or when asking fails. */
 export async function notificationPermission(): Promise<NotificationPermission> {
 	const s = shell();
 	if (s === null) return 'unsupported';
@@ -146,10 +147,12 @@ export async function replaceAllNotifications(
 	}
 }
 
+/** Cancels a scheduled notification; does nothing in a browser and never throws. */
 export async function cancelNotification(id: number): Promise<void> {
 	await Promise.resolve(shell()?.cancel({ id })).catch(() => undefined);
 }
 
+/** Cancels every scheduled notification; does nothing in a browser and never throws. */
 export async function cancelAllNotifications(): Promise<void> {
 	await Promise.resolve(shell()?.cancelAll()).catch(() => undefined);
 }

@@ -114,6 +114,7 @@ function personRows(v: unknown, persons: readonly Person[]): PersonForms[] | nul
 	return rows;
 }
 
+/** parseDeclension: a `declension` attr as its table (cases by number), or null when it is missing or malformed. */
 export function parseDeclension(raw: string | undefined): Declension | null {
 	const o = parseObj(raw);
 	if (o === null) return null;
@@ -138,6 +139,7 @@ export function parseDeclension(raw: string | undefined): Declension | null {
 	return { numbers: cols.map((x) => x.number), rows };
 }
 
+/** parseConjugation: a `conjugation` attr as its tenses and other forms, or null when it is missing or malformed. */
 export function parseConjugation(raw: string | undefined): Conjugation | null {
 	const o = parseObj(raw);
 	if (o === null) return null;
@@ -167,6 +169,7 @@ export function parseConjugation(raw: string | undefined): Conjugation | null {
 	return { tenses, imperative, negativeImperative, gerund, participle, auxiliary };
 }
 
+/** parseComparison: a `comparison` attr as comparatives and superlatives, or null when it is missing, empty or malformed. */
 export function parseComparison(raw: string | undefined): Comparison | null {
 	const o = parseObj(raw);
 	if (o === null) return null;

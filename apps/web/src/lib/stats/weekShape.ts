@@ -21,6 +21,7 @@ export function shapeStorage(): ShapeStorage | null {
 	}
 }
 
+/** loadWeekShape: the week chart shape kept on this device; bars when none is kept or storage refuses. */
 export function loadWeekShape(storage: ShapeStorage | null): WeekShape {
 	try {
 		const raw = storage?.getItem(KEY);
@@ -30,6 +31,7 @@ export function loadWeekShape(storage: ShapeStorage | null): WeekShape {
 	}
 }
 
+/** saveWeekShape: keeps the chosen week chart shape on this device (a refusal keeps it for this visit only). */
 export function saveWeekShape(storage: ShapeStorage | null, shape: WeekShape): void {
 	try {
 		storage?.setItem(KEY, shape);

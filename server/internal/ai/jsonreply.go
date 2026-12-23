@@ -16,7 +16,10 @@ type ErrNeedsRepair struct {
 	Err error
 }
 
+// Error names the decode failure, never the reply text.
 func (e *ErrNeedsRepair) Error() string { return "ai: reply needs repair: " + e.Err.Error() }
+
+// Unwrap returns the decode error.
 func (e *ErrNeedsRepair) Unwrap() error { return e.Err }
 
 // stripFence removes one surrounding ``` or ```json fence.

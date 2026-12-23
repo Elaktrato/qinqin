@@ -44,6 +44,7 @@ function sameSwitch(a: FeatureSwitch, b: FeatureSwitch): boolean {
 	return a.id === b.id && a.enabled === b.enabled && a.updatedAt === b.updatedAt;
 }
 
+/** The session's feature switches: fetched once, with the current workspace's overrides applied in `list`. */
 export class FeatureSwitches implements FeatureSwitchesValue {
 	readonly #deps: FeatureSwitchesDeps;
 	#value = $state.raw<FeatureSwitchesValue>({ list: [], status: 'idle' });

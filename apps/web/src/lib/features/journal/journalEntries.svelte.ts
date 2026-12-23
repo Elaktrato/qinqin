@@ -21,6 +21,7 @@ function sortEntries(entries: JournalEntry[]): JournalEntry[] {
 	return [...entries].sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt.localeCompare(a.updatedAt));
 }
 
+/** The entries list of one workspace, loaded once and then kept in step with saves, deletes and reviews. */
 export class JournalEntries {
 	items = $state<JournalEntry[]>([]);
 	/** Per entry: its review's summary, null when it has none; absent while not read. */

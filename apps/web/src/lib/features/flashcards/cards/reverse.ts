@@ -67,11 +67,6 @@ export function acceptedReverseAnswers(
 }
 
 /**
- * Nothing typed: no suggestion (self-grade). Accepted, or in Portuguese an accepted answer with a slip of its marks or
- * spelled as before 1990 (typedSlip; `others`: the dictionary's other words such a slip could hit, slips.ts): Good.
- * Not accepted: Again. Never Easy. A hint lowers it afterwards (hints.ts `lowerForHints`).
- */
-/**
  * reverseSlip: what a typed answer graded right as a slip had wrong (#745: the card says so): its marks, an older
  * spelling or its hyphens (typedSlip), or null when it is exact, wrong or empty.
  */
@@ -90,6 +85,11 @@ export function reverseSlip(result: {
 	return null;
 }
 
+/**
+ * suggestReverseGrade: the grade a typed answer suggests. Nothing typed: no suggestion (self-grade). Accepted, or in Portuguese an accepted answer with a slip of its marks or
+ * spelled as before 1990 (typedSlip; `others`: the dictionary's other words such a slip could hit, slips.ts): Good.
+ * Not accepted: Again. Never Easy. A hint lowers it afterwards (hints.ts `lowerForHints`).
+ */
 export function suggestReverseGrade(result: {
 	typed: string;
 	accepted: ReadonlySet<string>;

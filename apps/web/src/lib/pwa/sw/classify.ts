@@ -180,6 +180,7 @@ const HANZI = /^\/hanzi\/U[0-9A-F]+\.json$/;
 /** A font pack slice: named by the sha256 of its bytes, public (docs/contracts/fonts). */
 const FONT = /^\/fonts\/[0-9a-f]{64}\.woff2$/;
 
+/** What the service worker may do with a request; anything not named, and every non-GET, is `bypass`. */
 export function classify(req: ReqLike, ctx: ClassifyCtx): Kind {
 	if (req.method !== 'GET') return 'bypass';
 	let url: URL;

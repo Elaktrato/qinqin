@@ -8,6 +8,10 @@ import type { LevelItemsCache } from '#lib/context/caches.ts';
 import { loadLevelItems } from '../decks/systemDeckItems';
 import { levelDecks } from '../decks/systemDecks';
 
+/**
+ * An entry's level key in the scheme (the ord of its first level), loaded through the level item cache; null outside
+ * the scheme.
+ */
 export async function loadLevelKeys(
 	cache: LevelItemsCache,
 	scheme: Scheme

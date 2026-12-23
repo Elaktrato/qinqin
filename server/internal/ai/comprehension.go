@@ -149,6 +149,8 @@ func (w judgeWire) reply(model string, usage Usage, calls []CallUsage) JudgeRepl
 	return JudgeReply{Correct: w.Correct, Explanation: w.Explanation, Quote: w.Quote, Model: model, Usage: usage, Calls: calls}
 }
 
+// Comprehension asks Claude for questions on r.Text (4000 tokens, low
+// effort); a reply that does not decode is ErrBadReply.
 func (c *Claude) Comprehension(ctx context.Context, cr Credentials, r ComprehensionRequest) (ComprehensionReply, error) {
 	text, model, usage, err := c.call(ctx, "comprehension", cr, comprehensionSystemPrompt, comprehensionSchema, 4000, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(comprehensionUserMessage(r, newNonce()))})
@@ -162,6 +164,9 @@ func (c *Claude) Comprehension(ctx context.Context, cr Credentials, r Comprehens
 	return out.reply(model, usage, nil), nil
 }
 
+// Comprehension asks an OpenAI-compatible provider for questions on r.Text,
+// with one repair call when the reply does not decode. On an error the reply
+// still carries the model, usage and calls made, for the call log.
 func (o *OpenAICompat) Comprehension(ctx context.Context, cr Credentials, r ComprehensionRequest) (ComprehensionReply, error) {
 	var out comprehensionWire
 	msg := comprehensionUserMessage(r, newNonce())
@@ -172,6 +177,9 @@ func (o *OpenAICompat) Comprehension(ctx context.Context, cr Credentials, r Comp
 	return out.reply(model, usage, calls), nil
 }
 
+// Comprehension asks Gemini for questions on r.Text, with one repair call
+// when the reply does not decode. On an error the reply still carries the
+// model, usage and calls made, for the call log.
 func (g *Gemini) Comprehension(ctx context.Context, cr Credentials, r ComprehensionRequest) (ComprehensionReply, error) {
 	var out comprehensionWire
 	msg := comprehensionUserMessage(r, newNonce())
@@ -182,6 +190,8 @@ func (g *Gemini) Comprehension(ctx context.Context, cr Credentials, r Comprehens
 	return out.reply(model, usage, calls), nil
 }
 
+// JudgeAnswer asks Claude whether r.Answer answers r.Question (1500 tokens,
+// low effort); a reply that does not decode is ErrBadReply.
 func (c *Claude) JudgeAnswer(ctx context.Context, cr Credentials, r JudgeRequest) (JudgeReply, error) {
 	text, model, usage, err := c.call(ctx, "comprehension-judge", cr, judgeSystemPrompt, judgeSchema, 1500, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(judgeUserMessage(r, newNonce()))})
@@ -195,6 +205,8 @@ func (c *Claude) JudgeAnswer(ctx context.Context, cr Credentials, r JudgeRequest
 	return out.reply(model, usage, nil), nil
 }
 
+// JudgeAnswer asks an OpenAI-compatible provider to judge r.Answer, with one
+// repair call; on an error the reply still carries the usage for the log.
 func (o *OpenAICompat) JudgeAnswer(ctx context.Context, cr Credentials, r JudgeRequest) (JudgeReply, error) {
 	var out judgeWire
 	msg := judgeUserMessage(r, newNonce())
@@ -205,6 +217,8 @@ func (o *OpenAICompat) JudgeAnswer(ctx context.Context, cr Credentials, r JudgeR
 	return out.reply(model, usage, calls), nil
 }
 
+// JudgeAnswer asks Gemini to judge r.Answer, with one repair call; on an
+// error the reply still carries the usage for the log.
 func (g *Gemini) JudgeAnswer(ctx context.Context, cr Credentials, r JudgeRequest) (JudgeReply, error) {
 	var out judgeWire
 	msg := judgeUserMessage(r, newNonce())

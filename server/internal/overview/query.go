@@ -29,11 +29,14 @@ var (
 
 // AdminSorts and GroupSorts are the sort keys of each view.
 func AdminSorts() []string { return slices.Clone(adminSorts) }
+
+// GroupSorts returns a copy of the group overview's sort keys.
 func GroupSorts() []string { return slices.Clone(groupSorts) }
 
 // QueryError is a bad query parameter; the message names it.
 type QueryError struct{ Msg string }
 
+// Error is the message, which names the parameter.
 func (e *QueryError) Error() string { return e.Msg }
 
 // Query is a parsed page request.
