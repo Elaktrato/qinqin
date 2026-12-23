@@ -32,7 +32,7 @@ test('a Chinese learner picks an HSK 2 text and reads it', async ({ page, learne
 	await expect(doctor).toContainText('HSK 2');
 	await expect(doctor).toContainText('Dialogue');
 	await expect(doctor).toContainText('Reviewed by agents');
-	await doctor.getByText('2 new words').click();
+	await doctor.getByText('2 words above the level').click();
 	await expect(doctor).toContainText('不用');
 	await expect(doctor).toContainText('bùyòng');
 	await expectNoSidewaysScroll(page, '/reader/sources (new words open)');
@@ -58,7 +58,7 @@ test('with pinyin hidden the new words show without it', async ({ page, learner 
 	await page.goto('/reader/sources');
 	await page.getByRole('radiogroup', { name: 'Level' }).getByRole('radio', { name: 'HSK 2' }).click();
 	const doctor = page.getByTestId('graded-texts').getByRole('listitem').filter({ hasText: '看病' });
-	await doctor.getByText('2 new words').click();
+	await doctor.getByText('2 words above the level').click();
 	await expect(doctor).toContainText('不用');
 	await expect(doctor).toContainText('no need to');
 	await expect(doctor).not.toContainText('bùyòng');

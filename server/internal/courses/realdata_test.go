@@ -24,7 +24,7 @@ import (
 )
 
 // bundledCourses are the shipped course packs (plugins/data).
-var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course"}
+var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course"}
 
 // maxNewWords is how many words a unit's reading text may have that the learner has not reached by then: words the
 // segmenter finds whose entry is not among the words of this unit and the units before it (plan #223, ruling 12).

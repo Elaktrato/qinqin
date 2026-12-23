@@ -134,6 +134,50 @@ describe('EntryInflection', () => {
 		expect(text).not.toContain('Partizip');
 	});
 
+	it('draws a Spanish verb with vosotros, its tenses named as Spain names them and usted in the imperative (#207)', async () => {
+		const row = (f: string[]) => ({
+			'1s': [f[0]],
+			'2s': [f[1]],
+			'3s': [f[2]],
+			'1p': [f[3]],
+			'2p': [f[4]],
+			'3p': [f[5]]
+		});
+		const conjugation = {
+			present: row(['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan']),
+			preterite: row(['hablé', 'hablaste', 'habló', 'hablamos', 'hablasteis', 'hablaron']),
+			imperfect: row(['hablaba', 'hablabas', 'hablaba', 'hablábamos', 'hablabais', 'hablaban']),
+			'future-subjunctive': row(['hablare', 'hablares', 'hablare', 'habláremos', 'hablareis', 'hablaren']),
+			imperative: { '2s': ['habla'], '3s': ['hable'], '1p': ['hablemos'], '2p': ['hablad'], '3p': ['hablen'] },
+			gerund: ['hablando'],
+			participle: ['hablado']
+		};
+		await open({ conjugation: JSON.stringify(conjugation) }, 'es');
+		const captions = screen.getAllByRole('table').map((t) => t.querySelector('caption')?.textContent?.trim());
+		expect(captions).toEqual([
+			'Present (presente)',
+			'Preterite (pretérito indefinido)',
+			'Imperfect (pretérito imperfecto)',
+			'Future subjunctive (futuro de subjuntivo, archaic)'
+		]);
+		const present = screen.getByRole('table', { name: 'Present (presente)' });
+		// vosotros is taught in Spain: its row is shown, not folded.
+		expect(within(present).getAllByRole('row').map(cells)).toEqual([
+			'yo | hablo',
+			'tú | hablas',
+			'él/ella/usted | habla',
+			'nosotros/nosotras | hablamos',
+			'vosotros/vosotras | habláis',
+			'ellos/ellas/ustedes | hablan'
+		]);
+		expect(screen.queryByRole('button', { name: /^Show / })).toBeNull();
+		const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
+		expect(text).toContain('Imperative (imperativo) habla (tú) · hable (usted) · hablemos (nosotros/nosotras)');
+		expect(text).toContain('Gerund (gerundio) hablando');
+		expect(text).toContain('Past participle (participio) hablado');
+		expect(text).not.toContain('gerúndio');
+	});
+
 	it('draws an impersonal Portuguese verb with its third persons only (#736)', async () => {
 		await open(attrsOf('chover'), 'pt');
 		const present = screen.getByRole('table', { name: 'Present (presente)' });

@@ -46,3 +46,8 @@ export function seedSize(
 	}
 	return total;
 }
+
+/** byLabel: the items sorted by their label in the interface language (Chinese, German, Japanese…), not by code. */
+export function byLabel<T>(items: readonly T[], label: (item: T) => string, locale: string): T[] {
+	return [...items].sort((a, b) => label(a).localeCompare(label(b), locale, { sensitivity: 'base' }));
+}

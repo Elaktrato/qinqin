@@ -14,6 +14,7 @@ import {
 	meaningWrite,
 	meaningOrder,
 	parseSetupUrl,
+	pickedFirst,
 	setupHref,
 	stepWrites,
 	type SetupState
@@ -278,5 +279,17 @@ describe('the meaning language (step 2)', () => {
 	it('merges into a stored order: the ids of other dictionaries stay after the chosen ones', () => {
 		expect(meaningWrite(dicts, { language: 'ja', storedOrder: [9, 2] }, 'de', 'es')).toEqual([3, 1, 2, 9]);
 		expect(meaningWrite(dicts, { language: 'ja', storedOrder: [3, 1, 2, 9] }, 'de', 'es')).toBeNull();
+	});
+});
+
+describe('pickedFirst', () => {
+	it('puts the languages picked first, the others after them as they were', () => {
+		expect(pickedFirst([1, 2, 3, 4], [2])).toEqual([2, 1, 3, 4]);
+		expect(pickedFirst([1, 2, 3, 4], [3, 1])).toEqual([3, 1, 2, 4]);
+	});
+
+	it('changes nothing when the order already starts with them', () => {
+		expect(pickedFirst([2, 1, 3], [2])).toBeNull();
+		expect(pickedFirst([1, 2], [])).toBeNull();
 	});
 });

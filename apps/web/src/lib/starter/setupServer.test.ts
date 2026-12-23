@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultServerLanguages, meaningsFor, seedSize } from './setupServer';
+import { byLabel, defaultServerLanguages, meaningsFor, seedSize } from './setupServer';
 
 const offer = {
 	languages: [
@@ -40,5 +40,19 @@ describe('seedSize', () => {
 		expect(seedSize(offer, ['zh'], ['de'])).toBe(60);
 		expect(seedSize(offer, ['zh', 'ja'], ['de', 'es'])).toBe(178);
 		expect(seedSize(offer, [], ['de'])).toBe(0);
+	});
+});
+
+describe('byLabel', () => {
+	it('lists the languages by name, not by code', () => {
+		const names: Record<string, string> = {
+			de: 'German',
+			ja: 'Japanese',
+			pt: 'Portuguese',
+			ru: 'Russian',
+			zh: 'Chinese'
+		};
+		const sorted = byLabel(['de', 'ja', 'pt', 'ru', 'zh'], (c) => names[c] ?? c, 'en');
+		expect(sorted).toEqual(['zh', 'de', 'ja', 'pt', 'ru']);
 	});
 });

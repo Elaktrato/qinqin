@@ -525,11 +525,7 @@ func germanLabelled(g, variety string, raw []string) string {
 
 // glossLine is one line of a meaning pack's glosses.json (format glosses-json): the word, its pt-words key and its
 // senses in one language. No reading: the key holds no IPA (R2's key rule).
-type glossLine struct {
-	Word   string     `json:"word"`
-	Key    string     `json:"key"`
-	Senses [][]string `json:"senses"`
-}
+type glossLine = packkit.GlossLine
 
 // meaningStats counts one meaning pack.
 type meaningStats struct {

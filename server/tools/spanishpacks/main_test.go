@@ -37,7 +37,8 @@ func buildSample(t *testing.T) string {
 	out := filepath.Join(t.TempDir(), "packs")
 	var log bytes.Buffer
 	err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "kaikki-sample", "--out", out,
-		"--dewikt-de", sampleDEDE, "--enwikt-en", sampleENEN, "--fill-checks", "fill-checks.tsv"}, &log)
+		"--dewikt-de", sampleDEDE, "--enwikt-en", sampleENEN, "--fill-checks", "fill-checks.tsv",
+		"--gloss-overrides", "testdata/gloss-overrides-sample.tsv"}, &log)
 	if err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
@@ -356,7 +357,8 @@ func TestFormsInstallAndLookup(t *testing.T) {
 		want   []string // term: reasons
 	}{
 		{"Yo fui allí.", 3, []string{"ir: preterite 1st person singular", "ser: preterite 1st person singular"}},
-		{"¡Dámelo!", 2, []string{"dar: imperative 2nd person singular"}},
+		// The pronouns joined to the verb (lookup encliticProbes): dar, then me (the fixture has no lo).
+		{"¡Dámelo!", 2, []string{"dar: pronoun me; pronoun lo; imperative 2nd person singular", "me: attached pronoun"}},
 		{"Vos hablás.", 4, []string{"hablar: present 2nd person singular"}},
 		{"la casa del pueblo", 8, []string{"del: ", "de: part of a contraction", "el: part of a contraction"}},
 		{"las casas", 4, []string{"casa: plural", "casar: present 2nd person singular"}},

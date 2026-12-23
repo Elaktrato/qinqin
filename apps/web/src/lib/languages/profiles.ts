@@ -23,7 +23,7 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
 export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918' | 'accents' | 'hangul';
 /**
  * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
- * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
+ * `grammar` attr, Russian, #721, Portuguese, #745, and Spanish, #207), or none.
  */
 export type GenderAid = 'article' | 'grammar' | '';
 /** A grammar drill a profile can name (#722). */
@@ -64,8 +64,8 @@ export interface LanguageProfile {
 	/**
 	 * The Practice drills of the language's grammar that read its own drill data (#722): `genders` (a noun's masculine,
 	 * feminine or neuter gender), `aspect-pairs` (a verb's aspect partner) and `case-endings` (a noun's case in a short
-	 * sentence), Russian's; `genders` (by the article o or a), `plurals` (a noun's plural in -ão, -l or -m) and
-	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746).
+	 * sentence), Russian's; `genders` (by the article o or a, el or la), `plurals` (a noun's plural that is not just -s) and
+	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746) and Spanish's (#207).
 	 */
 	grammarDrills: readonly GrammarDrill[];
 	/**
@@ -76,8 +76,8 @@ export interface LanguageProfile {
 	clitics: Readonly<Record<string, string>>;
 	/**
 	 * The dictionaries give IPA transcriptions (readings of type `ipa`) that follow the workspace's Show IPA on cards
-	 * setting (Portuguese, #745, ipaCards.ts): never a hint on a card's front, shown with the answer unless the setting
-	 * says never, and the first one in the lookup popup. German's IPA stays a plain reading.
+	 * setting (Portuguese, #745, Spanish, #207, ipaCards.ts): never a hint on a card's front, shown with the answer
+	 * unless the setting says never, and the first one in the lookup popup. German's IPA stays a plain reading.
 	 */
 	ipa: boolean;
 	/**
@@ -181,6 +181,21 @@ const DE_PARTICLES: readonly string[] = [
 	'zuvor',
 	'über'
 ];
+
+/** The Spanish object pronouns joined to an infinitive, a gerund or an affirmative imperative without a hyphen (#207: dámelo, levantarse). */
+const ES_CLITICS: Readonly<Record<string, string>> = {
+	me: 'pronoun',
+	te: 'pronoun',
+	se: 'pronoun',
+	nos: 'pronoun',
+	os: 'pronoun',
+	lo: 'pronoun',
+	la: 'pronoun',
+	los: 'pronoun',
+	las: 'pronoun',
+	le: 'pronoun',
+	les: 'pronoun'
+};
 
 /** The European Portuguese object pronouns a clitic rule names (#741; o for -lo and -no too), and two joined (mo, lho). */
 const PT_CLITICS: Readonly<Record<string, string>> = {
@@ -296,13 +311,13 @@ export const PROFILES: readonly LanguageProfile[] = [
 		practiceModes: ['decks', 'levels'],
 		writingSystems: [],
 		folding: ['diacritics'],
-		genderAid: '',
-		wordCounts: false,
+		genderAid: 'grammar',
+		wordCounts: true,
 		translation: true,
 		compounds: false,
-		grammarDrills: [],
-		clitics: {},
-		ipa: false,
+		grammarDrills: ['genders', 'plurals', 'verb-forms'],
+		clitics: ES_CLITICS,
+		ipa: true,
 		hanja: false,
 		separableParticles: []
 	},
@@ -345,8 +360,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		writingSystems: ['hangul'],
 		folding: ['hangul'],
 		genderAid: '',
-		wordCounts: false,
-		translation: false,
+		wordCounts: true,
+		translation: true,
 		compounds: false,
 		grammarDrills: [],
 		clitics: {},

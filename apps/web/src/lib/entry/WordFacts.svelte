@@ -5,7 +5,8 @@
 	// verb's aspect and its aspect partner, a link to the partner's entry, shown only when the pairing is mutual
 	// (aspectPartners.ts, R8.2). A Portuguese word (#745) adds its plural and feminine forms (an adjective with one form
 	// for both genders says so), and leads with its variety: a word or spelling of Brazil, or a spelling from before 1990,
-	// with the headword of Portugal it names linked to its entry (variety.ts). A language whose gender aid is not
+	// with the headword of Portugal it names linked to its entry (variety.ts). A Spanish word (#207) does the same with
+	// es-words' forms and a word or spelling of Latin America or an old spelling. A language whose gender aid is not
 	// `grammar` (German: its article line) or a word without grammar or variety draws nothing.
 	import { genderOf } from '#lib/aids/genders.ts';
 	import { useVisualAids } from '#lib/aids/useAids.ts';
@@ -49,6 +50,9 @@
 		brazil: () => t('entry.word.variety.brazil'),
 		brazilianSpelling: () => t('entry.word.variety.brazilianSpelling'),
 		pre1990: () => t('entry.word.variety.pre1990'),
+		latinAmerica: () => t('entry.word.variety.latinAmerica'),
+		latinAmericanSpelling: () => t('entry.word.variety.latinAmericanSpelling'),
+		oldSpelling: () => t('entry.word.variety.oldSpelling'),
 		otherSpelling: () => t('entry.word.variety.otherSpelling')
 	};
 
@@ -126,15 +130,18 @@
 		};
 	});
 
-	// The headword of Portugal an entry spells another way: named at once, linked once its entry is found (#745).
+	// The headword of Portugal (or Spain, #207) an entry spells another way: named at once, linked once its entry is
+	// found (#745).
 	const spellingKey = $derived(
 		variety.spelling === null
 			? null
-			: variety.label === 'pre1990'
+			: variety.label === 'pre1990' || variety.label === 'oldSpelling'
 				? 'entry.word.spelling.today'
 				: variety.label === 'otherSpelling'
 					? 'entry.word.spelling.usual'
-					: 'entry.word.spelling.inPortugal'
+					: variety.label === 'latinAmericanSpelling'
+						? 'entry.word.spelling.inSpain'
+						: 'entry.word.spelling.inPortugal'
 	);
 	let spellingLink = $state<string | null>(null);
 	$effect(() => {

@@ -93,7 +93,7 @@ test('a learner finishes the first word lesson of the course and the path moves 
 	// The next step is the unit's next lesson.
 	await page.getByRole('link', { name: 'Back to the course' }).click();
 	await expect(page.getByText('2 of 3 words met')).toBeVisible();
-	await expect(page.getByRole('link', { name: /^Continue: Practice$/ })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^Continue: .+ · Practice$/ })).toBeVisible();
 
 	// The words are cards in the course's deck.
 	// In the app (the session holds the rows it wrote; a reload within the same second could miss them, the pull's
@@ -172,7 +172,9 @@ test('with no voice, a unit shows no listening lesson and can still be finished 
 	await expectNoSidewaysScroll(page, 'the course without a voice');
 
 	for (const name of ['New words 1', 'Practice']) {
-		await page.getByRole('link', { name: `Continue: ${name}` }).click();
+		// A lesson known only by its kind names its unit ("Continue: <unit> · Practice").
+		const label = name === 'Practice' ? /^Continue: .+ · Practice$/ : `Continue: ${name}`;
+		await page.getByRole('link', { name: label }).click();
 		await page.getByRole('button', { name: 'Start lesson' }).click();
 		if (name === 'New words 1') {
 			await expect(page.getByLabel('New word')).toBeVisible();

@@ -1,0 +1,617 @@
+# Sentences of lt-sentences-tatoeba-en and lt-sentences-tatoeba-de left out after the teacher review (#206,
+# REVIEW-lt.md): <Tatoeba id>\t<the lt-words entry key it is filed under, or * for every word>\t<en, de or * for both
+# packs>\t<why>. From the review of the sentences shown for the most frequent words (review-lt.tsv of a
+# lithuanian-packs run); a line may also be added by hand, with its reason. The report lists the lines that matched no
+# sentence.
+557317	*	*	grammar: "tik ką" should be "ką tik"
+563448	*	*	grammar: misspelling "Prancuziją" (Prancūziją)
+563481	tylėti|verb	*	wrong-entry: adjective "tyli" (from tylus), not the verb tylėti
+565217	*	en	translation-en: uždaryti = close, not lock
+566970	*	*	grammar: colloquial "valgom" (standard "valgome")
+567201	*	*	grammar: dangling "prieš išvykstant" (should be "prieš išvykdamas") and bare "anglų"
+567228	*	*	unnatural: "virš mano supratimo ribų" (natural: už mano supratimo ribų)
+568871	*	*	grammar: missing comma before kurią
+570107	*	*	offensive: suicide, unsuitable as a learner example
+571153	*	*	grammar: missing comma before "kad"
+571233	*	*	grammar: missing comma before "o"
+571248	balta|noun	*	wrong-entry: adjective "balta" (from baltas), not the noun
+571303	*	*	grammar: missing comma before "kodėl"
+571310	šviesus|adjective	*	wrong-entry: adverb "šviesiai" (light brown), not the adjective
+571314	*	*	grammar: missing comma before "o"
+571454	kartus|adjective	*	wrong-entry: kartus = accusative plural of kartas (times), not 'bitter'
+571460	*	*	grammar: missing comma before "apie kurį"
+572720	tiesus|adjective	*	wrong-entry: adverb "tiesiai", not the adjective
+572722	*	*	grammar: colloquial forms "kitoj ... pusėj" (standard "kitoje ... pusėje")
+575047	*	*	grammar: missing comma before "kad"
+575160	amžinas|adjective	*	wrong-entry: adverb "amžinai" (forever), not the adjective
+579143	žiaurus|adjective	*	wrong-entry: adverb "žiauriai" (awfully), not the adjective
+624288	*	*	grammar: missing comma before kad
+624333	amžinas|adjective	*	wrong-entry: adverb "amžinai" (forever), not the adjective
+624644	*	*	unnatural: calque "pakankamai suaugusi keliauti" (old enough to)
+630565	*	*	grammar: missing comma before kas
+630586	*	*	grammar: missing comma before "kad"
+630612	ilgus|verb	*	wrong-entry: "ilgus" is a form of the adjective ilgas, not a verb
+631812	*	*	grammar: "nepamiršti apie" is a barbarism; use "Nepamiršk mūsų"
+632723	*	*	grammar: missing comma before kai; en also says "here" for ten
+632743	*	*	grammar: missing comma before "kai"
+948552	smarkus|adjective	*	wrong-entry: adverb "smarkiai", not the adjective
+962022	*	*	grammar: missing comma before kad
+1148650	šviesus|adjective	*	wrong-entry: adverb "šviesiai" (light brown), not the adjective
+1148652	*	*	grammar: stray spacing and punctuation "Juokauji !?"
+1216673	*	*	grammar: missing comma before "kad"
+1219439	*	*	grammar: missing commas before "kad" and "kuris"
+1219801	*	*	grammar: missing comma before "kad"
+1261336	*	*	grammar: missing comma before "kad"
+1261387	vargšas|noun	*	wrong-entry: feminine "vargšė" is a separate lemma
+1283322	žiaurus|adjective	*	wrong-entry: adverb "žiauriai" (awfully), not the adjective
+1283327	žiaurus|adjective	*	wrong-entry: adverb "žiauriai" (awfully), not the adjective
+1473212	*	*	grammar: "dvejų minučių" should be "dviejų minučių"
+1474522	*	*	grammar: missing comma before kad
+1501563	*	*	grammar: missing comma before ką
+1501602	patenkinti|verb	*	wrong-entry: adjective/participle "patenkintas" (satisfied), not the verb
+1502679	*	en	translation-en: "Tikiu tavimi" = I believe in you, not "I believe you"
+1502697	*	*	grammar: missing comma before kad
+1502749	*	*	grammar: missing comma before "kaip"
+1505190	*	*	grammar: question ends with a full stop
+1509358	*	*	grammar: missing comma before relative ką
+1510378	*	*	grammar: missing comma before relative kur
+1525023	*	*	grammar: missing comma before "ar ne"
+1570433	*	en	translation-en: drops "together" (kartu) and adds "all"
+1570450	*	*	grammar: missing comma before "kokioje"
+1570468	sveiki|adverb	*	wrong-entry: sveiki = healthy (adjective sveikas), not the greeting
+1570480	skubus|adjective	*	wrong-entry: adverb "skubiai", not the adjective
+1570481	skubus|adjective	*	wrong-entry: adverb "skubiai", not the adjective
+1570681	*	*	grammar: missing comma before "kai"
+1570686	*	*	grammar: missing comma before kol
+1572133	*	*	grammar: missing comma before "kiek"
+1572201	*	*	grammar: missing comma before "kur"
+1572228	ilgus|verb	*	wrong-entry: "ilgus" is a form of the adjective ilgas, not a verb
+1572235	balta|noun	*	wrong-entry: adjective "balta" (balta spalva), not the noun
+1572273	salota|noun	*	wrong-entry: "lėkštę salotų" is the dish salotos (salad), not salota (lettuce)
+1572279	salota|noun	*	wrong-entry: "salotų" here is the dish salotos (salad), not salota (lettuce)
+1572322	*	*	grammar: negation needs genitive ("negali atsinešti savo katės")
+1572339	*	de	translation-de: roles reversed (ji waits for him; de says he waits for her)
+1572347	*	*	grammar: "Jį slepia" garbled (Ji slepia)
+1572358	tam|adverb	*	wrong-entry: dative pronoun of "tas" (tam žmogui), not the adverb
+1572362	tam|adverb	*	wrong-entry: dative pronoun of "tas" (tam žmogui), not the adverb
+1572371	pačiam|adverb	*	wrong-entry: "pačiam" is the dative of the pronoun pats, not an adverb
+1572374	pati|noun	*	wrong-entry: emphatic pronoun "pati", not the noun
+1572409	*	*	grammar: missing comma before "kad"
+1572446	pilka|noun	*	wrong-entry: adjective "pilka" (from pilkas), not a noun
+1572513	juoda|noun	*	wrong-entry: feminine adjective "juoda" (from juodas), not a noun
+1579982	*	en	translation-en: "He" but ji = she
+1587674	patenkinti|verb	*	wrong-entry: adjective/participle "patenkintas" (pleased), not the verb
+1588068	smarkus|adjective	*	wrong-entry: adverb "smarkiai", not the adjective
+1589080	*	*	grammar: missing comma in "ne todėl, kad"
+1589109	*	*	grammar: missing comma before kol
+1594212	kol|conjunction	*	wrong-entry: fixed phrase "kol kas" (for now), not the conjunction
+1594213	kol|conjunction	*	wrong-entry: fixed phrase "kol kas" (for now), not the conjunction
+1595061	*	*	grammar: missing commas before "kad" and "kurį"
+1595128	*	*	grammar: missing comma in "Žinoma, kad"
+1595139	*	*	grammar: missing comma in "Žinoma, kad"
+1595145	*	*	grammar: missing comma after žinoma (Žinoma, kad)
+1597800	*	*	grammar: missing comma before "kai tik"
+1597868	*	*	unnatural: calque of "great to meet you" (Malonu susipažinti)
+1597869	*	*	unnatural: calque of "great to meet you" (Malonu susipažinti)
+1597906	sveiki|adverb	*	wrong-entry: sveiki = healthy (adjective sveikas), not the greeting
+1597907	sveikas|interjection	*	wrong-entry: adjective "sveikas" (healthy), not the greeting
+1597908	sveikas|interjection	*	wrong-entry: adjective/adverb "sveika" (healthy), not the greeting
+1597932	*	*	grammar: missing commas before "kurie"
+1599211	*	*	grammar: "Ka" missing diacritic (Ką)
+1599227	*	*	grammar: missing comma after prašau
+1599238	*	*	grammar: missing comma before "ką" (and a needless comma after "Iš pradžių")
+1599248	*	*	grammar: missing comma before kai
+1599264	*	*	grammar: missing comma before kad
+1599266	*	*	grammar: calque "Yra aišku" and missing comma before "kad"
+1599269	*	*	grammar: calque "Yra aišku" and missing comma before "kad"
+1599271	*	*	grammar: missing commas before both "kuris"
+1599277	*	*	grammar: non-standard "virš penkiasdešimt" for "more than" (daugiau kaip)
+1599287	*	*	offensive: vulgar "Šūdas" (shit)
+1600638	*	*	grammar: "su Merė" should be "su Mere"
+1600725	*	*	grammar: should be genitive ("Neįmanoma sustabdyti laiko")
+1600739	*	*	grammar: sentence ends with a comma
+1600768	*	*	grammar: calque "reiškia" without comma (natural: vadinasi, tau rūpi)
+1600769	*	*	grammar: missing comma before "ką"
+1600823	*	*	grammar: missing commas before "nes" and "kad"
+1600866	*	*	grammar: missing comma before "kas"
+1601850	*	*	grammar: missing comma before "kokią"
+1601860	*	*	grammar: missing comma before "ką"
+1601864	*	*	grammar: missing comma before "kaip"
+1601891	*	*	grammar: "Britų" should be lowercase "britų"
+1602048	*	*	grammar: needs a dash before "tai" (Tūkstantis dolerių – tai)
+1602053	*	*	grammar: missing comma before "kad"
+1602737	*	*	grammar: missing comma before "kai"
+1602835	*	en	translation-en: uodas = mosquito, not insect
+1603466	*	*	grammar: "išmokė manęs" should be "išmokė mane"
+1603521	*	*	grammar: missing comma before "kad"
+1603530	žiaurus|adjective	*	wrong-entry: adverb "žiauriai" (awfully), not the adjective
+1603547	pilka|noun	*	wrong-entry: adjective "pilka" (from pilkas), not a noun
+1603559	*	*	grammar: missing comma before kuris
+1603741	*	*	grammar: missing comma before kad
+1603742	*	*	grammar: missing comma before kad
+1603747	*	*	grammar: missing comma before "kas"
+1603800	*	*	grammar: should be "dviejų užsienio kalbų" (gender and genitive after mokytis)
+1603839	*	*	unnatural: "išvalyti savo dantis" (natural: išsivalyti dantis)
+1603869	*	*	grammar: missing comma before ką
+1603885	*	*	grammar: "laikyti omeny" is a non-standard calque, and missing comma before "ką"
+1603896	*	*	grammar: missing comma before "kad"
+1603920	*	en	translation-en: Lithuanian "aš buvau" = I was, English says "she was"
+1604013	*	*	grammar: missing comma in "tol, kol"
+1604014	*	*	grammar: missing comma in "tol, kol"; colloquial "Turim ... gyvenam"
+1604023	*	*	grammar: missing comma before kas
+1604030	*	*	grammar: parenthetical "tu manai" needs commas
+1604031	*	*	grammar: parenthetical "tu manai" needs commas
+1604152	*	*	grammar: missing comma before "kad"
+1604158	*	*	grammar: missing comma before kad
+1604160	*	*	grammar: missing comma before "kad"; "Amerikietis" should be lowercase
+1604203	*	*	grammar: missing comma before "kad"
+1604214	*	*	grammar: "grojo pianiną" should be "grojo pianinu"
+1604216	*	*	grammar: language adjective is lowercase (japonų kalbą)
+1604320	*	*	grammar: missing comma before relative ką
+1604332	*	*	unnatural: plural "iš visų sportų" (natural: iš visų sporto šakų)
+1604356	*	*	grammar: missing comma after prašau
+1604362	*	*	grammar: missing comma before "kad"
+1604364	*	*	grammar: missing comma before "kad"
+1605083	tiek|adverb	*	wrong-entry: fixed phrase šiek tiek, not tiek 'so much'
+1605085	tiek|adverb	*	wrong-entry: fixed phrase šiek tiek, not tiek 'so much'
+1605096	*	*	grammar: missing comma before "kad"
+1605142	*	*	grammar: missing commas around "ką turime padaryti" and before "todėl kad"
+1605147	*	*	grammar: calque "Šiose sąlygose" (standard "Tokiomis/Šiomis sąlygomis")
+1605154	*	*	grammar: negation needs genitive ("negalime pasodinti jauno berniuko")
+1605211	*	*	grammar: "Aš ... buvo" (wrong person), and English says "she"
+1605342	*	*	grammar: missing comma before "ką"
+1605343	*	*	grammar: missing comma before "ką"
+1605353	*	*	grammar: missing comma before ką
+1605358	*	*	grammar: missing comma before kuri
+1605359	*	*	grammar: missing comma between imperatives (Ateik, padėk)
+1605368	rimtas|adjective	*	wrong-entry: adverb "rimtai", not the adjective
+1605539	kalba|noun	*	wrong-entry: kalba is the verb kalbėti here
+1605541	*	*	grammar: missing comma before "iš kur"
+1605544	*	*	grammar: missing comma before "kol"
+1605627	*	*	grammar: missing commas ("Kokie, tu manai, yra šansai, kad")
+1605631	*	*	grammar: missing comma before "o"; English translation is wrong
+1605772	*	*	grammar: missing comma before "ar"
+1605803	*	*	grammar: "tik tai" should be "tiktai" (or "tik")
+1607095	silpnas|adjective	*	wrong-entry: adverb "silpnai", not the adjective
+1607122	*	*	grammar: "Eime su mumis" is ungrammatical (should be "Eik su mumis")
+1607323	bendras|adjective	*	wrong-entry: adverb "bendrai" (calque "Bendrai kalbant"), not the adjective
+1607344	*	*	grammar: missing comma before "kuri"
+1607402	*	*	unnatural: calque "pakankamai suaugusi keliauti" (old enough to)
+1607481	*	*	grammar: missing comma before "kad"
+1607489	*	*	grammar: missing comma before "kaip"
+1607526	*	*	grammar: missing comma before "kad"
+1607569	*	*	grammar: missing comma before kol
+1607590	*	*	grammar: missing comma before kad
+1607591	*	*	grammar: missing comma before kad
+1607730	*	*	unnatural: calque "paėmė nuotrauką" (= grabbed a photo); should be "nufotografavo"
+1607823	*	*	grammar: missing comma before "bet"
+1607936	anksti|adverb	*	wrong-entry: anksčiau = formerly, not anksti 'early'
+1609547	tiesus|adjective	*	wrong-entry: adverb "tiesiai", not the adjective
+1609587	*	*	grammar: name "Roy" rendered as "Rojus" (paradise); missing comma before "kada"
+1609641	*	*	grammar: "brangių fotoaparatą" (should be "brangų")
+1609659	*	*	grammar: missing comma before kad
+1609735	*	*	grammar: missing comma before "kokioje"
+1609980	amžinas|adjective	*	wrong-entry: adverb "amžinai" (forever), not the adjective
+1610124	a|interjection	*	wrong-entry: the letter "A", not the interjection
+1610922	*	*	grammar: missing comma before "ką"
+1610952	*	*	grammar: missing comma before kas
+1611239	*	*	grammar: should be genitive ("atsikratyti šio kilimo")
+1611373	*	*	grammar: missing comma before "kuris"
+1619120	*	en	translation-en: miršta is present, en has "died"
+1619121	*	en	translation-en: miršta is present, en has "died"
+1619148	*	*	grammar: missing comma before "kas"
+1619372	*	*	grammar: missing comma before "išskyrus"
+1620550	*	*	grammar: missing comma before "todėl kad"
+1620607	*	*	grammar: missing comma before kur
+1620652	sveikas|interjection	*	wrong-entry: adjective "sveikas" (healthy), not the greeting
+1620720	*	*	grammar: missing commas before "kad" and "kodėl"
+1620721	*	*	grammar: missing commas before kad and kodėl
+1620759	*	*	grammar: missing comma before "kodėl"
+1620773	*	*	grammar: missing comma before "kad"; English adds "try to"
+1620828	*	en	translation-en: turime is present, en has "had"
+1621265	*	*	grammar: nationality noun is lowercase in Lithuanian (turkas)
+1621340	*	*	grammar: typo "A" for "Aš"
+1622715	*	*	offensive: "God is bad" is an unsuitable example for learners
+1622723	*	*	grammar: missing comma before "jei"
+1622725	*	*	grammar: missing comma before "jei"
+1622733	*	*	grammar: missing comma before "kad"
+1622735	sveikas|interjection	*	wrong-entry: adjective "sveikas" (healthy), not the greeting
+1622840	*	*	grammar: "Pagal tave" for "in your opinion" is a non-standard use of "pagal"
+1622881	*	*	grammar: "Pagal mokslininkus" is non-standard (mokslininkų teigimu)
+1622884	*	*	grammar: "Pagal radiją" is non-standard (per radiją pranešė)
+1622893	*	*	grammar: "Pagal Džoną" for "according to John" is non-standard (Džono teigimu)
+1624177	*	*	grammar: missing comma before "kad"
+1624437	*	*	grammar: non-standard "vis vien" (standard "vis tiek")
+1624452	*	*	grammar: missing comma before kad
+1624462	tolus|adjective	*	wrong-entry: adverb "toli", not the adjective "tolus"
+1624463	tolus|adjective	*	wrong-entry: adverb "toli", not the adjective "tolus"
+1625242	*	*	grammar: "laiškas nuo ko" is nonstandard (kieno laiškas / iš ko)
+1626571	tolus|adjective	*	wrong-entry: adverb "toli", not the adjective "tolus"
+1626574	tolus|adjective	*	wrong-entry: adverb "toli", not the adjective "tolus"
+1626611	pati|noun	*	wrong-entry: emphatic pronoun "pati", not the noun
+1635316	*	*	grammar: missing comma before "kad"
+1639927	*	*	grammar: missing comma before "kaip tu manai"
+1641512	*	*	grammar: missing comma before kuris
+1641556	*	*	grammar: missing comma before "nes"
+1646171	šokti|verb	*	wrong-entry: šoko is genitive of the noun šokas (shock)
+1659702	*	*	grammar: missing comma before "kad"
+1659755	laukti|verb	*	wrong-entry: lauk is the adverb 'out', not laukti
+1659793	*	*	grammar: missing comma before kad
+1659815	piniginis|adjective	*	wrong-entry: noun "piniginė" (wallet), not the adjective "piniginis"
+1659817	*	*	grammar: garbled "virus" (should be "visur"); not the verb virti
+1659849	*	*	unnatural: "lėktuvas išvyko" (should be išskrido), and English "after several delays" does not match "po kelių dienų"
+1659895	kelis|noun	*	wrong-entry: "kelis" = several (from keli), not the noun "kelis" (knee)
+1659976	*	*	grammar: missing comma before "kokį"
+1660068	*	*	grammar: missing comma before "ką"
+1660070	*	*	grammar: missing commas around "ką galvoju"
+1660608	*	en	translation-en: "vidurdienį" is midday, not "afternoon"
+1660617	sveikas|interjection	*	wrong-entry: adjective "sveikas" (healthy), not the greeting
+1660634	aplankas|noun	*	wrong-entry: "aplanko" is the verb aplankyti, not the noun aplankas
+1660760	skubus|adjective	*	wrong-entry: adverb "skubiai", not the adjective
+1662016	*	*	grammar: missing comma before "kurį"
+1662020	*	*	grammar: "dvejų" with a singular choice; should be "dviejų"
+1662048	*	en	translation-en: "Ji" is she, English says "He"
+1662054	*	*	grammar: missing comma after prašau
+1662486	*	*	unnatural: calque "policijos stotis" (policijos komisariatas)
+1662561	*	*	grammar: missing comma before "kad"
+1662674	*	*	grammar: missing comma before "ką"
+1662690	*	*	grammar: missing comma before relative ką
+1663645	kalba|noun	*	wrong-entry: kalba is the verb kalbėti here
+1665444	*	*	grammar: missing commas around "ką ji pasakė"
+1665458	*	*	grammar: missing commas around "ką ji pasakė"
+1665467	*	*	grammar: "mokė manęs" should be "mokė mane"
+1665476	*	*	unnatural: "Panelė Tomas" (Miss with a male first name)
+1665522	*	*	grammar: "pas mane" for possession is a known error (man baigėsi pinigai)
+1665523	*	*	grammar: "pas Tomą" for possession is a known error (Tomui baigėsi pinigai)
+1665691	*	*	grammar: missing comma before "jei"
+1665693	*	*	grammar: "padarysiu tą pati" garbled, stray comma; also pronoun, not the noun
+1665698	*	*	grammar: missing commas around "ką tu pasakei"
+1665703	*	*	grammar: missing comma in "tą, ką"
+1665707	*	*	grammar: missing commas before "kad" and around "ką tu pasakei"
+1665771	*	*	grammar: missing commas around "ką tu pasakei"
+1665993	*	*	grammar: missing commas before both "kad"
+1666013	*	*	unnatural: calque of "great to meet you" (Malonu susipažinti)
+1666024	*	*	grammar: missing commas around "kas skrenda"
+1666048	*	*	grammar: missing comma before "kiek"
+1666097	*	*	grammar: missing comma before kaip
+1666098	*	*	grammar: missing comma before "kad"
+1666117	garsas|noun	*	wrong-entry: "garsu" is from adjective garsus (loud), not the noun
+1666727	*	*	grammar: missing comma before ką
+1666917	*	*	grammar: missing comma before "kad"
+1666920	tolus|adjective	*	wrong-entry: adverb "toli", not the adjective "tolus"
+1667850	*	*	grammar: missing comma before "kad"
+1667851	*	*	grammar: missing comma before "kad"
+1667861	piniginis|adjective	*	wrong-entry: noun "piniginė" (wallet), not the adjective "piniginis"
+1667862	*	*	grammar: missing comma before "kas"
+1667875	*	*	unnatural: "prabėgo visi metai" does not mean "a year has passed"
+1668111	*	*	grammar: missing comma before "kad"
+1668304	*	*	grammar: missing comma before "kuris"
+1672622	*	*	grammar: missing comma before "ką"
+1673195	*	*	grammar: missing comma before kur
+1673202	*	*	grammar: missing comma before "ką"
+1673575	*	*	grammar: missing comma before "kad"
+1673576	*	*	grammar: missing comma before "kad"
+1673902	kairė|noun	*	wrong-entry: adjective "kairę" (from kairys), not the noun
+1673906	*	*	grammar: "Aš gavai" should be "Aš gavau"
+1673917	*	*	grammar: missing comma before "kuri"
+1675383	kinas|noun	*	wrong-entry: "kinų" is from kinas 'Chinese person', not 'cinema'
+1677319	*	*	grammar: missing comma before "kad"
+1677320	*	*	grammar: missing comma before "kieno"
+1678100	*	*	unnatural: "sunkiai sninga"; say "smarkiai sninga"
+1678108	*	*	grammar: missing comma before "kad"
+1797598	*	*	offensive: religious creed, unsuitable as a neutral learner example
+2016764	ilgus|verb	*	wrong-entry: "ilgus" is a form of the adjective ilgas, not a verb
+2119039	patenkinti|verb	*	wrong-entry: adjective/participle "patenkintas" (satisfied), not the verb
+2119311	*	*	grammar: missing comma before "ką"
+2143621	*	*	grammar: skauda needs accusative ranką
+2151377	*	*	grammar: missing comma before "lyg"
+2151415	*	*	grammar: missing comma before "kai"
+2151416	*	*	grammar: missing comma before "kai"
+2152089	*	*	grammar: missing comma before "kam"
+2152827	*	*	unnatural: "sapnuoju apie Vokietiją" (sapnuoti takes accusative; the meaning here is svajoti)
+2152836	*	*	grammar: missing comma before "kai"
+2152840	dominti|verb	*	wrong-entry: "domino" (dominoes), not the verb dominti
+2152845	*	*	grammar: missing comma before "kai"
+2152846	*	*	grammar: missing comma before kai
+2153411	*	*	unnatural: word-for-word calque of English idiom "hold your horses"
+2153419	*	*	grammar: missing comma between clauses ("prisiekiu, aš ketinau")
+2153593	*	*	grammar: non-standard "būna geroje nuotaikoje" (standard: būna geros nuotaikos)
+2153754	*	*	grammar: missing comma before "kad"
+2153755	*	*	grammar: missing comma before "kad"
+2154405	piniginis|adjective	*	wrong-entry: noun "piniginė" (wallet), not the adjective "piniginis"
+2155580	*	*	grammar: missing commas around the relative clause "kurį tėvas gali padaryti"
+2156672	*	*	grammar: missing comma before kad
+2156742	*	*	grammar: verb missing ("Aš čia tave išgelbėti")
+2157648	*	*	grammar: sentence starts with a lowercase letter
+2158012	*	de	translation-de: tikras = real, not bloß
+2158078	*	*	grammar: "Po to stalų" garbled (should be "Po tuo stalu")
+2158249	pati|noun	*	wrong-entry: emphatic pronoun "pati" (herself), not the noun
+2159431	*	de	translation-de: jūsų rendered as deine
+2162202	kartus|adjective	*	wrong-entry: kartus = accusative plural of kartas (times), not 'bitter'
+2162493	*	*	grammar: missing comma before "kad"
+2162528	*	*	grammar: "duosiu tau nuspręsti" is a calque; use "leisiu"
+2167324	*	*	grammar: idiom is "nei iš šio, nei iš to", not "nė ... nė"
+2169747	*	*	unnatural: slang calque of "Cool story, bro"
+2169827	*	*	grammar: missing comma before participle phrase "sėdintis..."
+2173167	piniginis|adjective	*	wrong-entry: noun "piniginė" (wallet), not the adjective "piniginis"
+2173213	piniginis|adjective	*	wrong-entry: noun "piniginė" (wallet), not the adjective "piniginis"
+2173372	*	en	translation-en: "they fall asleep" should be past "fell"
+2174567	tiesus|adjective	*	wrong-entry: adverb "tiesiai", not the adjective
+2184215	juoda|noun	*	wrong-entry: feminine adjective "juoda" (from juodas), not a noun
+2184248	balta|noun	*	wrong-entry: adjective "balta" (from baltas), not the noun
+2191853	kinas|noun	*	wrong-entry: "kinų kalba" is from kinas 'Chinese person', not 'cinema'
+2191907	kinas|noun	*	wrong-entry: "kinu" here is 'Chinese person', not 'cinema'
+2202086	*	*	grammar: "sekantis lėktuvas" is a known error for "kitas"
+2205103	*	de	translation-de: jos draugai ... jos = her friends ... her, not seine/ihn
+2208067	*	*	unnatural: "Baterija numirė" (natural: išsikrovė)
+2219648	anksti|adverb	*	wrong-entry: anksčiau = formerly/before, not a form of anksti 'early'
+2225031	*	*	grammar: missing comma before "kaip"
+2226184	*	*	grammar: missing comma before "kad"
+2227531	*	*	grammar: missing comma before "kad"
+2227549	*	*	grammar: missing comma before "kad"
+2227552	*	*	grammar: missing comma before "kad"
+2227556	*	*	grammar: missing commas before "kad" and "ko"
+2362314	*	*	grammar: missing comma before ką
+2362318	*	*	grammar: parenthetical "tu manai" needs commas
+2458024	*	*	unnatural: calque "Šiuo momentu" (standard: šiuo metu)
+2462162	ilgus|verb	*	wrong-entry: "ilgus" is a form of the adjective ilgas, not a verb
+2462367	*	*	unnatural: "dėl ko tu gailėsiesi" (gailėtis takes the genitive: ko)
+2462367	gailėti|verb	*	wrong-entry: "gailėsiesi" is reflexive gailėtis (regret), not gailėti
+2586355	piniginis|adjective	*	wrong-entry: noun "piniginė" (wallet), not the adjective "piniginis"
+2586443	*	*	grammar: non-standard "randasi" (Russianism; standard "yra")
+2590110	*	de	translation-de: beveik visi = fast alle, not die meisten
+2598350	*	*	grammar: "Universitete" should be lowercase; English adds "and his wife is French"
+2598350	*	en	translation-en: adds "and his wife is French", not in the Lithuanian
+2608534	*	*	grammar: "su taksi" calque; say "važiuosiu taksi"
+2616437	*	*	grammar: comma before "negu" in a verbless comparison
+2620293	*	*	grammar: no comma after štai
+2628318	*	*	unnatural: calque "darau nuotraukas" (fotografuoju)
+2658088	tam|adverb	*	wrong-entry: fixed pronoun phrase "tam tikras", not the adverb
+2666412	*	*	unnatural: "keliavo aplink Europą" calque (po Europą)
+2670885	piniginis|adjective	*	wrong-entry: noun "piniginė" (wallet), not the adjective "piniginis"
+2676833	*	*	unnatural: calque "prarado interesą" (prarado susidomėjimą)
+2679396	*	*	unnatural: calque "Muziejus vertas į jį nueiti"
+2687157	vargas|noun	*	wrong-entry: "vargu ar" is a particle phrase, not the noun
+2695610	*	*	grammar: no comma before negu in a simple comparison
+2700737	*	*	grammar: should be "nei patvirtinti, nei paneigti"
+2701457	*	en	translation-en: English adds "in German", not in the Lithuanian
+2713836	*	en	translation-en: English drops "tomato" (pomidorų padažo = tomato sauce)
+2714576	*	*	grammar: nonsense ("Tu matai mene" = you see in art); English "You see me"
+2725454	*	en	translation-en: "black eyes" means bruised eyes in English; say "dark eyes"
+2725456	*	en	translation-en: "black eyes" means bruised eyes in English; say "dark eyes"
+2727788	*	de	translation-de: tu rendered as Sie
+2754437	patenkinti|verb	*	wrong-entry: adjective/participle "nepatenkintas", not the verb
+2775108	*	en	translation-en: "Ji" is she, English says "He"
+3090960	kalba|noun	*	wrong-entry: kalba is the verb kalbėti here
+3095230	atidus|adjective	*	wrong-entry: adverb "atidžiai", not the adjective
+3095847	pati|noun	*	wrong-entry: emphatic pronoun "pati", not the noun
+3097191	*	*	grammar: "mano merginos" should be reflexive "savo merginos"
+3101646	*	*	grammar: "žinutė nuo Tomo" is nonstandard (Tomo žinutė / iš Tomo)
+3138739	*	*	grammar: "randasi" is a known error for "yra"
+3138744	*	*	grammar: misspelling "Braziijoje"
+3182748	*	de	translation-de: "tavimi tikėti" = an dich glauben, not "dir glauben"
+3183073	*	en	translation-en: English drops "even" (net)
+3183252	*	*	unnatural: "vaizdas pro balkoną" (view from the balcony = iš balkono)
+3186431	*	en	translation-en: "gali būti tobula" = can be perfect, not "can be perfected"
+3187352	*	de	translation-de: pasus is plural, and "ihren" should be "Ihre"
+3217193	*	*	grammar: "žemėlapi" missing ogonek (žemėlapį); "Pasaulio" should be lowercase
+3225657	*	en	translation-en: "manimi tikėti" = believe in me, not "believe me"
+3227326	*	de	translation-de: "aber" should be "sondern"
+3252141	*	en	translation-en: "Tomą" is Tom, English says John
+3317136	*	*	grammar: duplicated word "per per"
+3321111	*	*	unnatural: garbled word order "daugiau yra narių vyrų nei moterų"
+3343868	*	*	offensive: "Long live the Soviet Union", politically loaded for Lithuanian learners
+3489892	*	*	grammar: "jei" is a misspelling of "jai" (to her)
+3561832	*	*	unnatural: calque "Spėju pamatysiu tave vėliau", missing comma
+3578878	*	*	unnatural: calque "Naudok savo kitą ranką taip pat"
+3586047	*	*	grammar: wrong comma before "kaip" in a comparison
+3586106	*	*	grammar: no comma before kaip in "toks pat ... kaip"
+3588789	*	*	offensive: insults a teacher ("tikra idiotė")
+3588789	idiotas|noun	*	wrong-entry: feminine "idiotė" is a separate lemma
+3590143	*	*	grammar: missing comma after prašau; "čia dėžę" is garbled
+3594591	*	*	unnatural: calque "daviau užsakymą" (natural: pateikiau užsakymą)
+3600412	*	en	translation-en: geria is present, en has "drank"
+3600488	*	*	grammar: "O kaip dėl manęs?" is a known calque (O aš?)
+3604395	keisti|verb	*	wrong-entry: adjective "keisti" (weird, plural of keistas), not the verb
+3684486	*	*	grammar: reply should start with a capital (Žinoma)
+3694933	*	*	grammar: "Žeme" missing ogonek (Žemę)
+3894391	*	*	grammar: "vaikščioja" is nonstandard (vaikšto)
+3945339	tiek|adverb	*	wrong-entry: fixed phrase šiek tiek, not tiek 'so much'
+3955307	*	*	unnatural: "užėjau per toli" (idiom is "nuėjau per toli")
+3958913	*	de	translation-de: svarstau = I am considering; also "ein Laden" is wrong German
+4005040	juoda|noun	*	wrong-entry: feminine adjective "juoda" (from juodas), not a noun
+4115760	skubus|adjective	*	wrong-entry: adverb "skubiai", not the adjective
+4140006	*	*	grammar: missing comma closing the relative clause (kuriuos sutinku,)
+4159243	*	en	translation-en: kam = for whom; "why" is misleading
+4171300	rimtas|adjective	*	wrong-entry: adverb "rimtai", not the adjective
+4190425	*	*	translation-en: "po dešimties minučių" is 10 minutes; en and de say 10 seconds
+4190425	*	de	translation-de: minučių = Minuten, not Sekunden
+4424087	*	*	unnatural: word order "tik yra vyras"; say "Jis tik vyras"
+4591469	*	*	unnatural: calque "džiaugiuosi už jus" (natural: dėl jūsų)
+4636720	*	de	translation-de: "įtarimus" is suspicions (Verdacht), not "Zweifel"
+4648743	*	*	grammar: "ne turi" should be "neturi"
+4648808	*	en	translation-en: "answered back" means talked back; atsakė = answered
+4723442	raudona|noun	*	wrong-entry: adjective "raudona" (from raudonas), not the noun
+4784295	*	*	grammar: "metuose" should be genitive "metų"
+4927196	*	*	grammar: missing comma before kur
+4932684	atsiprašau|interjection	*	wrong-entry: verb atsiprašyti with a complement, not the interjection
+5205008	pačiam|adverb	*	wrong-entry: "pačiam" is the dative of the pronoun pats, not an adverb
+5205020	*	en	translation-en: "elgesys" is behaviour, not "attitude"
+5207288	atidus|adjective	*	wrong-entry: adverb "atidžiai", not the adjective
+5207336	*	en	translation-en: čia = here, not there
+5222881	*	*	unnatural: calque "pristatyti save" (natural: prisistatyti)
+5316679	*	de	translation-de: "Er" but ji = she
+5890187	*	*	grammar: "vaikščioja" is nonstandard (vaikšto)
+5995272	*	en	translation-en: English is an unrelated sentence
+6317300	*	*	grammar: colloquial "lovoj" (standard "lovoje")
+6359691	*	de	translation-de: "jo butas" is his flat, not "ihre Wohnung"
+6377748	kalba|noun	*	wrong-entry: kalba is the verb kalbėti here
+6403573	*	*	unnatural: "Čia kaip padaryti..." is a garbled calque
+6403578	*	*	grammar: missing comma before jog
+6403621	*	*	unnatural: uola = rock/cliff, not cave (ola/urvas)
+6405189	skubėti|verb	*	wrong-entry: skubu here is the adjective skubus (urgent)
+6405195	*	*	grammar: "iki kol" is redundant/nonstandard (kol or iki)
+6405209	*	de	translation-de: "tavo dėka" = dank dir, not "deinetwegen"
+6405218	*	*	offensive: death wish "Mirk!"
+6441585	*	de	translation-de: dvynys = twin, not Doppelgänger
+6464786	*	*	grammar: "laišką nuo Marijos" is nonstandard (iš Marijos / Marijos laišką)
+6464787	*	*	grammar: garbled ("Tarp abiejų Marijo"); should be "Iš jų dviejų Mario"
+6586794	akivaizdus|adjective	*	wrong-entry: adverb "akivaizdžiai", not the adjective
+6586825	*	*	grammar: comma before "negu" in a verbless comparison
+6844008	*	*	grammar: missing comma after "tikėtina"
+7739476	*	en	translation-en: "jai tinka" = suits her, not "she likes"
+8073865	*	*	fragment: one-word "Visuomet." (and German "Jederzeit" means anytime)
+8083817	*	*	grammar: "Aš kartu su Tomu ... leidome" (singular subject, plural verb; natural: Mes su Tomu)
+8104482	*	de	translation-de: "tuo nesu įsitikinęs" = I'm not sure of it, not "bei nichts"
+8122545	paskui|adverb	*	wrong-entry: "paskui mane" is the preposition, not the adverb
+8122550	paskui|adverb	*	wrong-entry: "paskui mane" is the preposition, not the adverb
+8168064	*	de	translation-de: Lithuanian says "you really know the solution", German "Du weißt wirklich Bescheid"
+8184822	*	*	grammar: missing space after comma ("nuomone,jis")
+8185017	anksti|adverb	*	wrong-entry: anksčiau = formerly, not anksti 'early'
+8187978	anksti|adverb	*	wrong-entry: anksčiau = formerly, not anksti 'early'
+8193420	*	*	unnatural: "Koncertą labai gerai lankė" is not idiomatic (gausiai lankomas)
+8225792	*	en	translation-en: "Su kuo sutiksi?" = "Whom will you agree with?", not "meeting"
+8304980	*	de	translation-de: jus (plural/polite) rendered as du
+8307393	*	*	grammar: "tuojaus" is nonstandard (tuojau)
+8310924	*	*	unnatural: "kelia iš miego" (natural: žadina)
+8312316	*	de	translation-de: vainikas = Kranz, not Krone
+8312318	*	de	translation-de: vainikas = Kranz, not Krone
+8350075	*	*	unnatural: "žinau direktorių" for knowing a person (natural: pažįstu)
+8362852	*	*	grammar: missing comma before kaip
+8364559	*	de	translation-de: "Wohin gehen Sie?" (formal you) should be "sie" (they)
+8368960	*	*	fragment: one-word sentence "Ruduo." shows no usage
+8387925	*	*	grammar: "mokausi slovėnų kalbą" (standard: mokausi slovėnų kalbos)
+8387930	*	*	grammar: mokytis takes the genitive (italų kalbos)
+8389990	*	*	grammar: "atėjome, kad tave atvesti" (should be "kad tave atvestume")
+8391692	*	de	translation-de: "Sie sind" (you) but ji = she
+8396697	*	*	grammar: sentence ends with a comma
+8432251	*	*	unnatural: mixes Dovanokite (polite) with tu
+8432252	*	*	unnatural: mixes Atleiskite (polite) with tu
+8435273	*	*	unnatural: calque of "so viel das Herz begehrt"
+8435274	*	*	unnatural: calque of "so viel das Herz begehrt"
+8435276	*	*	unnatural: calque of "so viel das Herz begehrt"
+8435277	*	*	unnatural: calque of "so viel das Herz begehrt"
+8441500	*	*	unnatural: "Dar ne pabaiga to įvykio" is not idiomatic
+8443870	*	*	unnatural: "ateina tiksliai" for punctual (natural: laiku)
+8443888	*	*	unnatural: "ateina tiksliai" for punctual (natural: laiku)
+8463807	*	*	grammar: missing commas around prašau
+8486984	*	*	unnatural: "tas yra vertas" is not idiomatic for "it's worth it"
+8491116	*	*	grammar: no comma after the phrase "Iš trijų vaikinų"
+8500706	*	*	grammar: stray full stop "tas. ko"; calque "tiksliai tas"
+8686707	*	*	offensive: body-shaming insult; German "gemeiner Schuft" also wrong
+8759500	raudona|noun	*	wrong-entry: adjective "raudona" (from raudonas), not the noun
+8770257	kartus|adjective	*	wrong-entry: kartus = accusative plural of kartas (times), not 'bitter'
+8776415	*	de	translation-de: "krūtinę" is chest, German says "Brüste"
+8776421	*	*	offensive: sexual content ("slepi savo krūtis"), unsuitable for learners
+8790043	*	*	translation-en: "Pusę dienos" is half the day; en says "all day" and de "den ganzen Tag"
+8790043	*	de	translation-de: pusę dienos = half the day, not den ganzen Tag
+8794384	*	*	grammar: "daugiau kaip trys šimtai kilometrų ... greičiu" needs genitive (trijų šimtų)
+8823654	*	*	unnatural: "einu pirkti" without object (natural: einu apsipirkti)
+8828045	*	de	translation-de: šilčiausia = the warmest, not "einer der heißesten"
+8839872	*	de	translation-de: "Er" but ji = she
+8916669	*	de	translation-de: "wissen" is wrong (mokėti = pay / know how)
+8926282	*	*	unnatural: calque "Šiuo momentu" (standard: šiuo metu)
+8943792	*	*	grammar: agreement, "Tai nėra nepaprasta" (neuter)
+8943812	*	de	translation-de: "aktorius" is Schauspieler, not "Künstler"
+8946089	*	en	translation-en: "išsiaiškinsiu" is I'll find out, not "I'll clarify"
+8955042	*	de	translation-de: gyvas = alive, not awake
+8964943	*	de	translation-de: sakau is present, de has past "sagte"
+8980368	*	*	grammar: "sekantį kartą" is a known error for "kitą kartą"
+8980374	*	*	grammar: non-standard "sekantį kartą" for "next time" (standard "kitą kartą")
+8986962	*	de	translation-de: laisvas = frei, not leer
+8987530	akivaizdus|adjective	*	wrong-entry: adverb "akivaizdžiai", not the adjective
+8987598	*	*	grammar: "ypatingai" used for "ypač" (especially) is a recognised error
+8987600	*	*	grammar: "ypatingai" used for "ypač" (especially) is a recognised error
+8992875	*	*	grammar: superfluous commas around "kiekvieną rytą prieš pusryčius"
+9005395	*	de	translation-de: pakankamai = genug, not ziemlich
+9015191	jaunas|adjective	*	wrong-entry: jaunasis = bridegroom (noun)
+9050871	*	de	translation-de: "gailestingų" is merciful, German says "arglose"
+9075902	*	de	translation-de: "der richtige Mensch" is wrong; tikras vyras = ein echter Mann
+9126804	*	*	unnatural: "Viską padaryti, man prireikė..." (natural: Kad viską padaryčiau)
+9164396	*	*	unnatural: calque "džiaugiuosi už jus" (natural: dėl jūsų)
+9186877	*	*	unnatural: calque "užgauni mano intelektą" (insult my intelligence)
+9186900	*	*	unnatural: calque "užgauni mano išsilavinimą"; German says "Intelligenz"
+9254647	*	de	translation-de: nesimato = is not around, not unsichtbar
+9312708	*	de	translation-de: dėžė = Kasten, not Dose
+9341583	*	*	grammar: temporal "kada" should be "kai"; de also has "ihres Vater"
+9350789	*	*	fragment: relative clause without main clause; de is an unrelated joke
+9404394	*	en	translation-en: "Thanks to you" means "because of you"; should be "Thank you"
+9464438	*	*	unnatural: "yra su barzda" calque; say "turi barzdą"
+9477734	*	de	translation-de: "Sie" but jis = he
+9515903	jaunas|adjective	*	wrong-entry: jaunoji = bride (noun)
+9522646	anksti|adverb	*	wrong-entry: anksčiau = formerly, not anksti 'early'
+9630547	*	de	translation-de: laisvas = frei, not leer
+9698546	*	*	unnatural: calque of English idiom (Lithuanian: vienu šūviu du zuikius)
+9698548	*	en	translation-en: Lithuanian says "I will change your mind", English says "you might change your mind"
+9702078	*	*	grammar: temporal "kada" should be "kai"
+9723889	*	de	translation-de: pirmas aukštas = Erdgeschoss, not erster Stock
+9733973	*	*	unnatural: išėjimas is a physical exit; idiom needs išeitis
+9777703	*	de	translation-de: "Jūs ne ispanas" is polite singular; German has plural "Ihr seid keine Spanier"
+9810420	tapti|verb	*	wrong-entry: tapo is from tapyti (to paint)
+9850907	*	*	unnatural: "kvaila per visą pilvą" is not an idiom; also demeaning
+9998707	*	de	translation-de: žavios = charming, not magisch
+10054459	*	*	unnatural: "Viskas!" does not mean "never mind"
+10057248	*	*	unnatural: "jau iš naujo yra anksti"
+10084134	kelis|noun	*	wrong-entry: "kelis" = several (from keli), not the noun "kelis" (knee)
+10132652	*	de	translation-de: pakankamai = genug, not ziemlich
+10201581	tiesus|adjective	*	wrong-entry: adverb "tiesiai", not the adjective
+10214573	*	de	translation-de: "teisingai" is right/correct, not "gerecht" (fair)
+10283178	girti|verb	*	wrong-entry: adjective "girti" (drunk, plural of girtas), not the verb girti (praise)
+10300476	*	*	unnatural: "iš naujo juokėsi" for "laughed again"
+10300478	*	*	unnatural: "iš naujo juokėsi" for "laughed again"
+10332966	*	de	translation-de: anūką is singular, "meine Enkel" is plural
+10346191	*	*	grammar: "ypatingai" used for "ypač" (very) is a recognised error
+10346367	*	de	translation-de: "tvirtą sprandą" is a strong neck, not "steifen Nacken"
+10348453	*	*	grammar: no comma before ar in an alternative question
+10351878	*	de	translation-de: pakankamai = genug, not ziemlich
+10360248	*	*	unnatural: odd word order "svarstau tą į prancūzų kalbą išversti"
+10497632	*	*	unnatural: "tiesą sakant" (to be honest) misused for "actually"
+10501803	kartus|adjective	*	wrong-entry: kartus = accusative plural of kartas (times), not 'bitter'
+10501803	kelis|noun	*	wrong-entry: "kelis" = several (from keli), not the noun "kelis" (knee)
+10501808	kartus|adjective	*	wrong-entry: kartus = accusative plural of kartas (times), not 'bitter'
+10501808	kelis|noun	*	wrong-entry: "kelis" = several (from keli), not the noun "kelis" (knee)
+10520114	*	*	grammar: "pastoviai" is a known error for "nuolat"
+10522280	*	de	translation-de: blogas oras = schlechtes Wetter, not Unwetter
+10524865	*	*	grammar: no comma before kaip in a simple comparison
+10526512	*	*	unnatural: calque "saulės šviesa" for "sunshine" as a term of endearment
+10577111	*	de	translation-de: prie pianino = am Klavier, not auf dem Klavier
+10584840	namo|adverb	*	wrong-entry: namo is genitive of namas, not the adverb
+10659184	*	de	translation-de: pirmas aukštas = Erdgeschoss, not erster Stock
+10662566	juoda|noun	*	wrong-entry: feminine adjective "juoda" (from juodas), not a noun
+10681262	*	*	grammar: needs adjective geresnė, not adverb geriau
+10745017	*	de	translation-de: pakankamai = genug, not ziemlich
+10749061	*	*	grammar: parenthetical matyt needs commas
+10841796	liūdnas|adjective	*	wrong-entry: adverb "liūdnai", not the adjective
+10844403	*	de	translation-de: tu rendered as Sie
+10871511	*	*	unnatural: "Dar Tomas kalba" for "Tom also speaks"
+10968815	*	*	unnatural: "didelį kiekį avių" (kiekis is for mass nouns)
+10995930	*	*	unnatural: garbled word order ("vieną su kitu abu kabelius")
+11323001	baisus|adjective	*	wrong-entry: adverb "baisiai" (terribly), not the adjective
+11334858	*	de	translation-de: prie stalo = am Tisch, not auf dem Tisch
+11350727	kartus|adjective	*	wrong-entry: kartus = accusative plural of kartas (times), not 'bitter'
+11905901	*	*	unnatural: dreaming in sleep is sapnuoti, not svajoti
+11914829	*	*	grammar: no comma before negu in a simple comparison
+11986647	*	*	grammar: missing comma (Daryk, kaip nori); en also mistranslates
+11986851	kartus|adjective	*	wrong-entry: kartus = accusative plural of kartas (times), not 'bitter'
+11988146	*	*	grammar: missing comma before kaip
+11990065	*	*	grammar: parenthetical atrodo needs commas
+12300039	raudona|noun	*	wrong-entry: adjective "raudona" (from raudonas), not the noun
+12841196	maistas|noun	*	fragment: one word "Maistas!"
+12841197	labai|adverb	*	fragment: one word "Labai!"
+12841245	*	*	grammar: colloquial imperative "Balsuokit" (standard "Balsuokite")
+12976469	kalba|noun	*	wrong-entry: kalba is the verb kalbėti here
+13006539	*	*	grammar: "beveik toks pat kaip" is ungrammatical (taip pat gerai kaip); names undeclined
+13018921	*	*	grammar: untranslated name "Tom" (Lithuanian Tomas)
+13669003	*	de	translation-de: klaida = Fehler, not Schuld
+13885956	*	*	offensive: vulgar "kekšė" (whore)
+13885958	*	*	offensive: vulgar "kekšė" (whore)
+14017213	*	*	unnatural: foreign name Andy left undeclined
+14049088	*	*	offensive: political slogan, unsuitable as a learner example
+14055150	*	*	grammar: sentence ends with a comma
+14058127	*	de	translation-de: jūsų rendered as deinen
+14080943	*	de	translation-de: "laut wie Teufel" is not correct German
+14080943	garsas|noun	*	wrong-entry: "garsu" is from adjective garsus (loud), not the noun
+14086002	paskui|adverb	*	wrong-entry: "paskui tave" is the preposition, not the adverb
+14095087	patenkinti|verb	*	wrong-entry: adjective/participle "patenkintas" (satisfied), not the verb
+14144283	girti|verb	*	wrong-entry: adjective "girti" (drunk, plural of girtas), not the verb girti (praise)
+14144294	*	*	unnatural: "Ohajas buvo visiškai miškas"

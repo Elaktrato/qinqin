@@ -39,11 +39,12 @@ type Profile struct {
 	Folding []string `json:"folding"`
 	// GenderAid is where a noun's gender comes from for the gender aids
 	// (colours, the articles drill, the article on a reverse card):
-	// GenderArticle (German), GenderGrammar (Russian, #721; Portuguese, #745), or "" for none.
+	// GenderArticle (German), GenderGrammar (Russian, #721; Portuguese, #745;
+	// Spanish, #207), or "" for none.
 	GenderAid string `json:"genderAid"`
 	// WordCounts: the Reader reads whole words of the language (dictionary
 	// segmentation, a shipped lemmatizer table, or a form index pack:
-	// Russian's ru-forms, #728): word counts, word states, the Words tab and
+	// Russian's ru-forms, #728; Spanish's es-forms, #207): word counts, word states, the Words tab and
 	// the Reader's upload language.
 	WordCounts bool `json:"wordCounts"`
 	// Translation: the translation exercises' AI review is written for it.
@@ -62,17 +63,22 @@ type Profile struct {
 	// and "case-endings" (a noun's case in a short sentence), Russian's;
 	// "genders" (by the article o or a), "plurals" (a noun's plural in -ão,
 	// -l or -m) and "verb-forms" (a verb's form for a person and tense),
-	// Portuguese's (#746). Empty elsewhere.
+	// Portuguese's (#746); Spanish has the same three (#207: el or la,
+	// plurals that change a letter or an accent). Empty elsewhere.
 	GrammarDrills []string `json:"grammarDrills"`
 	// Clitics are the object pronouns a clitic rule can take off a verb
 	// joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo,
 	// dar-lhe-ei), each with the part of speech of its dictionary entry: a
 	// lookup of such a word lists, after the verb, the pronoun each rule's
-	// reason names (lookup cliticProbes). Empty elsewhere.
+	// reason names (lookup cliticProbes); the object pronouns Spanish
+	// joins to an infinitive, a gerund or an affirmative imperative
+	// without a hyphen (#207: dámelo, levantarse, diciéndole), which a
+	// lookup reads off a verb form the form index knows (EncliticReadings,
+	// lookup encliticProbes). Empty elsewhere.
 	Clitics map[string]string `json:"clitics"`
 	// IPA: the language's dictionaries give IPA transcriptions as readings
 	// of type ipa that follow the workspace's Show IPA on cards setting
-	// (Portuguese, #745): never a hint on a card's front, shown after the
+	// (Portuguese, #745; Spanish, #207): never a hint on a card's front, shown after the
 	// answer unless the setting says never, and the first one in the lookup
 	// popup. German's IPA stays a plain reading.
 	IPA bool `json:"ipa"`
@@ -184,9 +190,9 @@ var Profiles = []Profile{
 		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"bopomofo"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ja", Script: ScriptHan, Readings: []string{"kana"}, Romanisations: []string{"romaji"}, Segmentation: "dictionary", Kana: true,
 		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
-	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: esClitics, IPA: true, SeparableParticles: noParticles},
 	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: deParticles},
-	{Code: "ko", Script: ScriptOther, Readings: []string{ReadingPron}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: []string{FoldHangul}, Hanja: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "ko", Script: ScriptOther, Readings: []string{ReadingPron}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: []string{FoldHangul}, WordCounts: true, Translation: true, Hanja: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo, FoldPre1918}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: []string{"genders", "aspect-pairs", "case-endings"}, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: ptClitics, IPA: true, SeparableParticles: noParticles},
 	{Code: "lt", Script: ScriptLatin, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldAccents, FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},

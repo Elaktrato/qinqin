@@ -503,6 +503,21 @@ word's form without its marks (historia counted for história, not for historiar
 `server/internal/lemmaforms/reviewed-pt.tsv`, stands over the rank), and whether q itself is a form of the index (`known`: pedia, for pedi-a typed
 without its hyphen).
 
+### Lithuanian grammemes (#206)
+
+`lt-forms` (`server/tools/lithuanianpacks`, from lt-words' declension and conjugation tables and English and German
+Wiktionary's pages of inflected forms) writes no part of speech grammeme, then: tense `pres`, `past`, `freq` (the past
+frequentative: ėjo is `past`, eidavo `freq`), `futr`, `cond`; `impr`; person and number as Russian; case `nomn`,
+`gent`, `datv`, `accs`, `ablt` (instrumental), `loc2` (the locative, labelled "locative"), `voct`; `masc`, `femn` (an
+adjective's forms; a noun's carry none); `COMP`, `Supr`. Labels: `freq` past frequentative, the others as above
+("past frequentative 1st person singular", "locative plural"). Each row's fifth field is the form with its accent marks
+(acute, grave or tilde: `docs/contracts/languages/accents.json`), which the profile folds out of the key like Russian
+stress; an adjective's definite (pronominal) forms are rows of the adjective (geroji: geras), its comparative and
+superlative forms too, with `COMP` and `Supr` (geresnis: `COMP,nomn,masc,sing`). A page of several forms at once (lies:
+3rd person future singular and plural) is written without a number; English Wiktionary's "subjunctive" is the
+conditional (`cond`); a page's past frequentative is `freq` alone, as in the tables; a negated form adds `neg` (labelled
+"negative"); a page that names no grammeme (a diminutive, a noun's feminine) is a word of its own and makes no row.
+
 ### Portuguese clitics (#741)
 
 The object pronouns of European Portuguese lean on the verb with hyphens: enclisis (chama-se, diz-me, comprei-o), the
@@ -543,6 +558,31 @@ lo, inside the verb)`.
   (inside the verb)`: chama-se, chamar-se-á) lists, within each dictionary, the senses labelled reflexive or pronominal
   first (a tag, or a first gloss starting with such a label in parentheses: "(pronominal, transitive) to be called";
   German Wiktionary's "reflexiv"), the others after them in their order. Another pronoun (chama-me) changes nothing.
+
+### Spanish enclitic pronouns (#207)
+
+Spanish writes the object pronouns of an infinitive, a gerund or an affirmative imperative joined to the verb, without
+a hyphen: dámelo (da + me + lo), levantarse, diciéndole, hazlo, comérselo, vámonos (vamos, its s dropped before nos),
+sentaos (sentad, its d dropped before os). No rule table reads them: `es-forms` already lists most such forms under
+their verb (dámelo: `VERB,impr,2per,sing` of dar), and `lang.EncliticReadings` (`server/internal/lang/enclitic.go`)
+splits a word into a verb form and one or two pronouns of the profile's `clitics` (me, te, se, nos, os, lo, la, los,
+las, le, les; a pair is me, te, se, nos or os before another), the most pronouns first. The stem is written without
+the accent the pronouns made the word take, or with one the form writes alone (oírlo: oír); a reading whose accent
+breaks the spelling rules is left out (each pronoun adds a syllable after the stressed one, and a word stressed on its
+third syllable from the end or earlier writes the accent: hablase is no habla + se, which is háblase).
+
+- **Through the index** (`lookup.encliticProbes`). The first reading whose stem the index lists as an infinitive
+  (`INFN`), a gerund (`GER`) or an affirmative imperative (`impr` without `neg`) of a verb gives that verb, held to
+  verbs, with the chain `pronoun me`, `pronoun lo` and then the form's reason (dámelo → dar [pronoun me, pronoun lo,
+  imperative 2nd person singular]); a verb the index already gives the word itself has the chain put before its
+  reasons. A word the index gives other verbs only is no clitic form (sale is salir's, not sa + le); a word with no
+  such reading stays as it is (pelo, hola, dimes).
+- **The pronouns** become **part** probes of the whole word, in the word's order, held to `pronoun`, with the reason
+  `attached pronoun`, each followed by the pronoun the index leads it to (os: vosotros; les: ustedes). As for
+  Portuguese, a pronoun alone is no result, and parts rank after the verb.
+- **Reflexive senses first**, as for Portuguese, for a reason `pronoun se` (levantarse lists "(reflexive) to get up"
+  first).
+- **Bound.** At most two pronouns; each index probe costs 16 units and counts against the 128 probes.
 
 ### Older Portuguese spellings (#752)
 

@@ -49,6 +49,11 @@
 - words filled: 4 with 4 meanings (labelled rude: 0); past 5 per word: 0
 - filled.tsv: filled 4
 
+## Gloss overrides (gloss-overrides.tsv, #207)
+
+- applied: en 5, de 3; finding no gloss: 1
+  - line 6: en mar|noun "cat"
+
 ## es-forms
 
 - 143 forms of 28 lemmas (71 grammeme lists): 6 verbs, 19 nouns and adjectives, 2 contractions
