@@ -17,6 +17,7 @@ vi.mock('#lib/api/adminSetup.ts', () => ({ getServerLanguages: vi.fn(), installS
 vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage: vi.fn() }));
 
 import { getServerLanguages } from '#lib/api/adminSetup.ts';
+import { listLanguages } from '#lib/api/languages.ts';
 import { setUrl } from '#lib/testing/appState.svelte.ts';
 import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import type { Workspace } from '#lib/api/types.ts';
@@ -114,6 +115,21 @@ describe('Setup', () => {
 		expect(deps.createWorkspace.mock.calls.map((c) => c[0])).toEqual(['zh', 'ja']);
 		// The app language was left as it is: nothing written, no reload.
 		expect(deps.setAppLanguage).not.toHaveBeenCalled();
+	});
+
+	it('step 1: a language without a dictionary is offered only with a workspace of it', async () => {
+		// The server always knows Chinese and Japanese (code languages), also where only Malay was installed.
+		vi.mocked(listLanguages).mockResolvedValueOnce([
+			{ code: 'zh', name: 'Chinese', installed: false },
+			{ code: 'ja', name: 'Japanese', installed: false },
+			{ code: 'ms', name: 'Malay', installed: true }
+		] as never);
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(30, 'ja')], current: null }));
+		setUrl('/setup');
+		show();
+		expect(await screen.findByRole('checkbox', { name: 'Malay' })).toBeTruthy();
+		expect(screen.getByRole('checkbox', { name: 'Japanese (no dictionary installed)' })).toBeTruthy();
+		expect(screen.queryByRole('checkbox', { name: /Chinese/ })).toBeNull();
 	});
 
 	it('step 1: the default workspaces of languages not picked go while they hold nothing', async () => {

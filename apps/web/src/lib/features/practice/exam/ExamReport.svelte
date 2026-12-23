@@ -33,6 +33,7 @@
 	import ExamStem from './ExamStem.svelte';
 	import { choiceMark, examTitle, sectionLabel, typeLabel } from './labels';
 	import {
+		COMBINED_MAX,
 		HSK_PART_MAX,
 		PART_MAX,
 		PART_MINIMUM,
@@ -94,7 +95,7 @@
 		)
 	);
 	const underMinimum = $derived(
-		!s.partOnly && s.total >= s.passMark && !s.passed
+		!s.partOnly && !s.combined && s.total >= s.passMark && !s.passed
 			? s.knowledge.scaled < PART_MINIMUM
 				? t('practice.exam.report.underKnowledge', { min: PART_MINIMUM })
 				: t('practice.exam.report.underReading', { min: PART_MINIMUM })
@@ -226,7 +227,9 @@
 			? t('practice.exam.report.estimateHsk')
 			: s.partOnly
 				? t('practice.exam.report.estimatePart')
-				: t('practice.exam.report.estimate')}
+				: s.combined
+					? t('practice.exam.report.estimateCombined')
+					: t('practice.exam.report.estimate')}
 	</p>
 
 	<Section title={t('practice.exam.report.byPart')}>
@@ -240,7 +243,22 @@
 					: t('practice.exam.report.partRight', { right: p.right, total: p.total })}
 			/>
 		{/each}
-		{#if s.scoring === 'jlpt' && s.knowledge.total > 0}
+		{#if s.combined && s.questions > 0}
+			<BarRow
+				label={s.knowledge.total === 0
+					? t('practice.exam.report.reading')
+					: s.reading.total === 0
+						? t('practice.exam.report.knowledge')
+						: t('practice.exam.report.combined')}
+				value={t('practice.exam.report.ofMax', { score: s.total, max: COMBINED_MAX })}
+				share={s.total / COMBINED_MAX}
+				sub={t('practice.exam.report.partRight', {
+					right: s.knowledge.right + s.reading.right,
+					total: s.knowledge.total + s.reading.total
+				})}
+			/>
+		{/if}
+		{#if s.scoring === 'jlpt' && !s.combined && s.knowledge.total > 0}
 			<BarRow
 				label={t('practice.exam.report.knowledge')}
 				value={t('practice.exam.report.ofMax', { score: s.knowledge.scaled, max: PART_MAX })}
@@ -254,7 +272,7 @@
 				})}
 			/>
 		{/if}
-		{#if s.scoring === 'jlpt' && s.reading.total > 0}
+		{#if s.scoring === 'jlpt' && !s.combined && s.reading.total > 0}
 			<BarRow
 				label={t('practice.exam.report.reading')}
 				value={t('practice.exam.report.ofMax', { score: s.reading.scaled, max: PART_MAX })}
@@ -404,7 +422,7 @@
 						{#if openQ[m.q.id] || paper}
 							{@const why = explanationOf(m.q, installed.get(m.q.id), getLanguage())}
 							<div class="detail">
-								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.q.stem === '')}
+								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.item.type === 'passage-sentences' || m.q.stem === '')}
 									<ExamPassage texts={m.item.texts} {lang} />
 								{/if}
 								{#if m.q.stem}<ExamStem text={m.q.stem} {lang} size="m" />{/if}

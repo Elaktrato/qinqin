@@ -45,13 +45,14 @@ qinqin ships seven courses, installed with the other bundled packs (`zh-course`,
   explanations and translations are in English and in German (your interface language), and a German interface opens
   the German grammar lessons (`ru-grammar-de`) when they are installed. Examples and texts carry stress marks over the
   stressed vowel; ordinary Russian text does not.
-- **German (≈ A1–B2), for Croatian speakers:** a start section "Before the words" (Prije riječi): the alphabet and
+- **German (≈ A1–B2), for Croatian and English speakers:** a start section "Before the words" (Prije riječi): the alphabet and
   spelling, long and short vowels, ä ö ü, ei ie eu au, consonants (the two kinds of ch, r, ng, final devoicing),
   stress, words that differ in Austria, Switzerland and the north, du and Sie with first phrases, numbers and the
   clock, with listening checks such as schon or schön; then ≈ A1 (13 units), ≈ A2 (15), ≈ B1 (13) and ≈ B2 (11),
-  with every Croatian-explained grammar lesson (`de-grammar-hr`). The words come from `de-levels` (estimated levels,
-  not the official Goethe levels). Titles, explanations and translations are in Croatian (and in English for an
-  English interface).
+  with every German grammar lesson, explained in Croatian (`de-grammar-hr`) or in English (`de-grammar-en`) by the
+  workspace's explanation language. The words come from `de-levels` (estimated levels, not the official Goethe
+  levels). Titles, explanations and translations are in Croatian for a Croatian interface and in English, written for
+  English speakers, otherwise.
 - **European Portuguese (≈ A1–B1):** the Portuguese of Portugal. A start section "Sounds and spelling": stress and the
   written accents, the weak vowels, open and closed vowels, nasal vowels and the special consonants (the
   pronunciation lessons of the Portuguese grammar, each sound written in IPA), then first phrases (greetings, *tu*

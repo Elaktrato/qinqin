@@ -134,7 +134,7 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
 
 **Source.** A specialised course: `listed`. With the level pack: `levels`. Without it, with a frequency pack and an `estimate`: `frequency` (a row's
 level is the first `i` with `rank <= estimate[i]`; beyond the last, out of scope; a key's best row counts). Else
-`none`, and no unit has words.
+`none`, and only listed words fill units.
 
 **Candidates.** A section's candidates are the words of its level (out-of-scope levels are not reported), first
 occurrence of a key only, never a word whose `form` the course's `skip` names (it is not unplaced and not counted), in **teaching order**: frequency rank (lower first; no rank after every ranked word), then
@@ -143,7 +143,7 @@ the source's order, then the key.
 **Listed words.** A unit of a section without a level gets the words it lists, in its order: a spelling in no
 dictionary is **unplaced** (`{key: "", form, reading, level: 0, reason: "not-in-dictionary"}`, after the level words'
 unplaced); a word whose entry an earlier listed word took is taught once, where it comes first; a listed word is no
-candidate of any level. Its rank and topics are a level word's. `counts.candidates` counts every listed spelling.
+candidate of any level, and neither `skip` nor characters first holds it back. Its rank and topics are a level word's. `counts.candidates` counts every listed spelling.
 
 **Characters first.** A word may go only to units at or after the last unit that introduces one of its Han
 characters (characters no unit introduces do not constrain). A word whose character comes in a later section is
@@ -163,7 +163,9 @@ and hyphens dropped, else `""`), `script` (if the unit has characters or scripts
 lessons `words-1` … (`ceil(n/7)` lessons, sizes differing by at most one, the larger first: 5–7 words from 10 words
 on, one lesson of 1–7, two of 4–5 for 8 or 9), each grammar lesson `grammar-<lessonId>` (`{point, available}`, and `in` when `grammarLanguages` names the point's
 pack: `{language: {point, available}}`, the same lesson id in that language's pack and whether it is installed; a
-client shows the one of its interface language when it is installed, else the point as named) after
+client shows the one of its interface language when it is installed, else the point as named; and `explained`, the
+language the named lesson is explained in, when the named lesson is installed and its pack is not explained in English, so a client
+does not take the named lesson for the English one: de-course names de-grammar-hr, `explained: "hr"`) after
 word lesson `ceil(j·W/G)` (`j` its 1-based place, `W` word lessons, `G` grammar lessons; right after the script when
 the unit has no words), `build` (if the unit has sentences to build: `{items: [{tiles, reading, taiwan,
 bopomofo, translation}]}`, the readings as an example's), `practice` (if the unit has words), `listening`/`speaking` (its focus, if the unit has words),

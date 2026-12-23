@@ -4,11 +4,13 @@
 //   node scripts/build-topic-labels.mjs [--check]
 //       the labels files server/internal/topics/labels/<lang>.json from the
 //       committed inputs (no network, no agent): the batches in
-//       scripts/topics/<lang>/batch-NN.json (zh, ja, ru, de, pt, es, ms), the picture mapping
+//       scripts/topics/<lang>/batch-NN.json (zh, ja, ru, de, pt, es, ms, ko, lt), the picture mapping
 //       scripts/images/openmoji/map.tsv, the concept groups
-//       scripts/topics/openmoji-groups.tsv and the group -> topic table
-//       scripts/topics/openmoji-topics.tsv. --check fails when a committed
-//       file differs from a fresh build.
+//       scripts/topics/openmoji-groups.tsv, the group -> topic table
+//       scripts/topics/openmoji-topics.tsv and, for Korean, the tables from the
+//       Basic Korean Dictionary's categories and topics to topics
+//       (scripts/topics/ko-categories.tsv, ko-krdict-topics.tsv). --check fails
+//       when a committed file differs from a fresh build.
 //   node scripts/build-topic-labels.mjs --groups <openmoji.json>
 //       rewrites scripts/topics/openmoji-groups.tsv from the pinned OpenMoji
 //       data file (scripts/images/pins.json, checked by SHA-256 here).
@@ -22,16 +24,20 @@ import { formatTsv, parseTsv, MAP_HEADER } from './images-lib.mjs';
 import {
 	GROUPS_HEADER,
 	GROUP_TOPICS_HEADER,
+	KO_CATEGORIES_HEADER,
+	KO_TOPICS_HEADER,
 	buildLabels,
 	formatLabels,
 	groupRows,
 	groupTopics,
+	koSuggest,
+	koTopics,
 	pictureTopics,
 	topicIds
 } from './topics-lib.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt', 'es', 'ms', 'lt'];
+export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt', 'es', 'ms', 'ko', 'lt'];
 const OUT = (lang) => join(root, 'server/internal/topics/labels', `${lang}.json`);
 
 /** Everything the build and the agent step read, from the committed files. */
@@ -44,9 +50,12 @@ export function inputs() {
 	const topicOf = groupTopics(table, ids);
 	// Portuguese labels come only from the reviewed batches (ruling P13.3); 852's picture rows are for cards. Spanish
 	// labels likewise (#207): the Starter set's picture rows label no word. Malay's labels come only from the reviewed
-	// batches too (#210), and Lithuanian's (#206).
-	const picture = (lang) => (lang === 'pt' || lang === 'es' || lang === 'ms' || lang === 'lt' ? new Map() : pictureTopics(map, lang, groups, topicOf));
-	return { ids, picture, reviewers };
+	// batches too (#210), as do Lithuanian's (#206); Korean's from its batches (#209): its Starter pictures are for cards.
+	const picture = (lang) =>
+		lang === 'pt' || lang === 'es' || lang === 'ms' || lang === 'ko' || lang === 'lt' ? new Map() : pictureTopics(map, lang, groups, topicOf);
+	const koTable = (name, header) => parseTsv(readFileSync(join(root, 'scripts/topics', name), 'utf8'), header);
+	const koTopicOf = koTopics(koTable('ko-categories.tsv', KO_CATEGORIES_HEADER), koTable('ko-krdict-topics.tsv', KO_TOPICS_HEADER), ids);
+	return { ids, picture, reviewers, koTopicOf };
 }
 
 export function batchFiles(lang) {
@@ -58,11 +67,12 @@ export function batchFiles(lang) {
 		.map((n) => join(dir, n));
 }
 
-export function build(lang, { ids, picture, reviewers }) {
-	const batches = batchFiles(lang).map((f) => JSON.parse(readFileSync(f, 'utf8')));
+export function build(lang, { ids, picture, reviewers, koTopicOf }) {
+	// Korean batches hold only the labeller's own answers; the tables give the rest of the suggestion
+	const batches = batchFiles(lang).map((f) => JSON.parse(readFileSync(f, 'utf8'))).map((b) => (lang === 'ko' ? koSuggest(b, koTopicOf) : b));
 	const meta = reviewers[lang];
 	return formatLabels(
-		buildLabels(lang, batches, picture(lang), ids, { attribution: meta.attribution, reviewers: meta.reviewers })
+		buildLabels(lang, batches, picture(lang), ids, { license: meta.license, attribution: meta.attribution, reviewers: meta.reviewers })
 	);
 }
 

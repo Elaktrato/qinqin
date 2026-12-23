@@ -106,11 +106,15 @@ func ImportPack(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error
 		// by form alone; an unknown key falls back to the next.
 		var e *lexicon.Entry
 		err = lexicon.ErrNotFound
-		if g.Key != "" {
+		if g.Kind == kindCharacter {
+			// A character group (zh-sentences-tatoeba-chars: 是, 我) files
+			// its sentences under the character entry, never a word.
+			e, err = store.Best(ctx, m.Language, kindCharacter, g.Word)
+		} else if g.Key != "" {
 			e, err = store.KeyedWord(ctx, m.Language, g.Key)
 		}
 		switch {
-		case !errors.Is(err, lexicon.ErrNotFound):
+		case !errors.Is(err, lexicon.ErrNotFound) || g.Kind == kindCharacter:
 		case g.Reading != "":
 			e, err = store.BestWordReading(ctx, m.Language, g.Word, g.Reading)
 		default:
@@ -372,8 +376,8 @@ func Get(ctx context.Context, sqlDB *sql.DB, id, viewerID int64) (model.Sentence
 
 // AddUser stores s as user userID's sentence on entry entryID and
 // returns its id. s.Source, when set, is stored with it (#280; the caller
-// checked it with CheckSource; a book gone since is left out, see ownBook). The entry may be of any kind: only pack sentences are
-// bound to word entries, while a user also saves sentences on characters
+// checked it with CheckSource; a book gone since is left out, see ownBook). The entry may be of any kind: pack sentences are bound
+// to word entries (and, in a "character" group, to character entries), while a user also saves sentences on characters
 // and phrases (the reader saves book sentences on whatever was looked up). The row carries its owner and no source pack, so
 // pack imports and uninstalls never touch it.
 func AddUser(ctx context.Context, sqlDB *sql.DB, userID, entryID int64, s model.Sentence) (int64, error) {
@@ -463,11 +467,17 @@ type packCredit struct {
 	TBy string
 }
 
+// kindCharacter is the kind of a group filed under a character entry.
+const kindCharacter = "character"
+
 // packEntry is one word group of sentences.json: the word its
 // sentences exemplify, optionally its reading (#373) and its entry key
-// (#720), and those sentences.
+// (#720), and those sentences. Kind "character" files the group under the
+// character entry of its word instead (a Chinese word written with one
+// character: CC-CEDICT lists those as characters).
 type packEntry struct {
 	Word      string         `json:"word"`
+	Kind      string         `json:"kind"`
 	Reading   string         `json:"reading"`
 	Key       string         `json:"key"`
 	Sentences []packSentence `json:"sentences"`
@@ -512,6 +522,9 @@ func readPack(dir string) ([]packEntry, error) {
 	for i, g := range p.Entries {
 		if strings.TrimSpace(g.Word) == "" {
 			return nil, fmt.Errorf("%w: %s of %s: entry %d needs a word", pack.ErrInvalidPack, sentencesFile, dir, i)
+		}
+		if g.Kind != "" && g.Kind != kindCharacter {
+			return nil, fmt.Errorf("%w: %s of %s: entry %d (%s) has kind %q (want \"character\" or none)", pack.ErrInvalidPack, sentencesFile, dir, i, g.Word, g.Kind)
 		}
 		p.Entries[i].Reading = strings.TrimSpace(g.Reading)
 		p.Entries[i].Key = strings.TrimSpace(g.Key)

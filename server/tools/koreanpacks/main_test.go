@@ -364,6 +364,8 @@ func TestSplitGlosses(t *testing.T) {
 		"go (to a place), travel":      {"go (to a place)", "travel"},
 		"pear,  pear, ":                {"pear"},
 		"[go, come] together; join in": {"[go, come] together", "join in"},
+		`say "pil, pil"; chirp`:        {`say "pil, pil"`, "chirp"},
+		`12" screen, monitor; display`: {`12" screen`, "monitor", "display"},
 	} {
 		if got := splitGlosses(in, &st); !slices.Equal(got, want) {
 			t.Errorf("splitGlosses(%q) = %q, want %q", in, got, want)

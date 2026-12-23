@@ -386,7 +386,7 @@
 	"reader.import.tab.paste": "Įklijuoti",
 	"reader.import.tab.url": "Tinklalapio adresas",
 	"reader.import.tabs": "Iš kur gaunamas tekstas",
-	"reader.import.textHint": "Skyriaus antraštė, pvz., 第一章, atskiroje eilutėje pradeda naują skyrių.",
+	"reader.import.textHint": "Antraštė atskiroje eilutėje, pvz., „Skyrius 1“, „Chapter 1“ arba 第一章, pradeda naują skyrių.",
 	"reader.import.textLabel": "Tekstas",
 	"reader.import.titleLabel": "Pavadinimas",
 	"reader.import.urlHint": "Serveris atsisiunčia puslapį ir pasilieka tik straipsnio tekstą.",

@@ -70,7 +70,7 @@
 	"app.home.level.toNext": "레벨 {level}까지 {xp} XP",
 	"app.home.levelCheckAction": "실력 점검 열기",
 	"app.home.levelCheckLater": "나중에",
-	"app.home.levelCheckText": "HSK나 JLPT 급에 얼마나 가까운지 궁금한가요? 이미 학습 중인 단어로 짧은 자가 평가를 하면 급을 추정해 드려요. 대략적인 기준일 뿐 시험 결과는 아니에요.",
+	"app.home.levelCheckText": "지금 어느 수준인지 궁금한가요? 이미 학습 중인 단어로 짧은 자가 평가를 하면 수준을 추정해 드려요. 대략적인 기준일 뿐 시험 결과는 아니에요.",
 	"app.home.levelCheckTitle": "실력 점검",
 	"app.home.loadFailed": "학습 기록을 불러올 수 없어요.",
 	"app.home.loading": "학습 기록을 불러오는 중",

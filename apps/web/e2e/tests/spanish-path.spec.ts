@@ -104,8 +104,8 @@ test('a new learner goes from a new Spanish workspace through the sounds, the co
 	await picker.click();
 	await page.getByRole('menuitemradio', { name: 'Spanish' }).click();
 	await expect(page.getByRole('button', { name: 'Workspace: Spanish' })).toBeVisible();
-	// The overview lists the workspace language's courses, the base course first: open its roadmap.
-	await page.getByTestId('course-card').first().click();
+	// The overview lists the workspace language's courses: open the course's roadmap from its card.
+	await page.locator(`[data-testid="course-card"][href="/courses/${COURSE}"]`).click();
 	await expect(page).toHaveURL(new RegExp(`/courses/${COURSE}$`));
 
 	// 2. The course starts with the sounds: a note on the Spanish of Spain and its checks, then the five vowels.

@@ -70,7 +70,7 @@
 	"app.home.level.toNext": "{xp} XP iki {level} lygio",
 	"app.home.levelCheckAction": "Atverti lygio patikrinimą",
 	"app.home.levelCheckLater": "Ne dabar",
-	"app.home.levelCheckText": "Įdomu, kiek jums dar trūksta iki HSK ar JLPT lygio? Trumpa žodžių atranka, kurią įsivertinate patys, jį įvertina pagal žodžius, kurių jau mokotės. Tai tik apytikslės gairės, o ne egzamino rezultatas.",
+	"app.home.levelCheckText": "Įdomu, kokį lygį jau pasiekėte? Trumpa žodžių atranka, kurią įsivertinate patys, jį įvertina pagal žodžius, kurių jau mokotės. Tai tik apytikslės gairės, o ne egzamino rezultatas.",
 	"app.home.levelCheckTitle": "Patikrinti lygį",
 	"app.home.loadFailed": "Nepavyko įkelti jūsų mokymosi istorijos.",
 	"app.home.loading": "Įkeliama jūsų mokymosi istorija",

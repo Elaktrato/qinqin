@@ -1,0 +1,1290 @@
+[
+	{
+		"id": "n2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この料理は材料を一晩水につけておかなければならないので、少し（　　）がかかる。",
+		"choices": [
+			"手入れ",
+			"手段",
+			"手順",
+			"手間"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "手間がかかる: to take time and effort, as soaking ingredients overnight does. 手入れ is looking after something (手入れをする), 手段 is a means, and 手順 is the order of steps; none of them is used with がかかる to mean that a task takes trouble.",
+			"ja": "材料を一晩水につけるのは時間と労力が必要なので、「手間がかかる」が合う。「手入れ」は道具や庭などの世話をすること、「手段」は目的のための方法、「手順」は作業の順番で、どれも「〜がかかる」の形で労力を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手間",
+				"reading": "てま"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "初めて行く町なので、駅から歩いて何分くらいかかるのか、まったく（　　）がつかない。",
+		"choices": [
+			"見当",
+			"見物",
+			"見学",
+			"見方"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "見当がつかない: to have no idea, unable even to guess. 見物 is sightseeing or watching an event, 見学 is visiting a place to learn, and 見方 is a way of looking at something; none forms がつかない with the meaning \"cannot guess\".",
+			"ja": "「見当がつかない」は、だいたいの予想もできないという意味の決まった言い方である。「見物」は名所や催しを見ること、「見学」は実際に行って学ぶこと、「見方」は物事のとらえ方で、「〜がつかない」とは結びつかない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見当",
+				"reading": "けんとう"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "計画はまだ細かい点が決まっておらず、改善の（　　）が十分にある。",
+		"choices": [
+			"余裕",
+			"余分",
+			"余地",
+			"余計"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "改善の余地がある: there is room for improvement. 余裕 is spare time, money or composure, 余分 is an extra amount, and 余計 is something unnecessary; only 余地 means room for something still to be done.",
+			"ja": "「改善の余地がある」は、まだよくする可能性が残っているという意味である。「余裕」は時間・お金・気持ちのゆとり、「余分」は必要以上の量、「余計」は不要なことを表し、「改善の〜」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "余地",
+				"reading": "よち"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "警察は事件の（　　）を探すため、近所の人たちに話を聞いて回った。",
+		"choices": [
+			"手続き",
+			"手当て",
+			"手入れ",
+			"手がかり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "手がかり: a clue, something that helps solve a problem, and 手がかりを探す is how police look for leads. 手続き is an official procedure, 手当て is medical treatment or an allowance, and 手入れ is looking after something; none of them is searched for to solve a case.",
+			"ja": "事件を解決するためのきっかけになるものを「手がかり」といい、「手がかりを探す」と言う。「手続き」は役所などで必要な事務、「手当て」はけがの処置や給料以外のお金、「手入れ」は物の世話をすることで、事件を調べる場面には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手がかり",
+				"reading": "てがかり"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "遅刻した理由を聞かれた彼は、電車が遅れたからだと（　　）をした。",
+		"choices": [
+			"言い伝え",
+			"言い訳",
+			"言いつけ",
+			"言葉遣い"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "言い訳をする: to make an excuse, here blaming the train for being late. 言い伝え is a legend handed down, 言いつけ is an order from a parent or superior, and 言葉遣い is the way one speaks; none is something one does to explain away being late.",
+			"ja": "自分の失敗の理由を説明して許してもらおうとすることを「言い訳をする」という。「言い伝え」は昔から伝わる話、「言いつけ」は目上の人からの命令、「言葉遣い」は話し方のことで、遅刻の理由を述べる場面には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "言い訳",
+				"reading": "いいわけ"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "参加の申し込みの（　　）は来週の金曜日です。遅れないように気をつけてください。",
+		"choices": [
+			"期間",
+			"期限",
+			"延期",
+			"学期"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "申し込みの期限: the deadline for applying, a single day one must not miss. 期間 is a span of time, not a single day; 延期 is a postponement and 学期 a school term, neither of which can be \"next Friday\".",
+			"ja": "締め切りの日を表すのは「申し込みの期限」で、「遅れないように」とも合う。「期間」は始まりから終わりまでの長さなので一つの日付では言えず、「延期」は予定を先に延ばすこと、「学期」は学校の一年の区切りで、どれも合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "期限",
+				"reading": "きげん"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "先生が手を挙げたのを（　　）に、生徒たちは一斉に走り出した。",
+		"choices": [
+			"合図",
+			"目印",
+			"手本",
+			"見本"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜を合図に: taking something as the signal to start; the raised hand tells the pupils when to run. 目印 is a mark that helps you find a place, while 手本 and 見本 are a model or sample to copy; none signals the moment to act.",
+			"ja": "手を挙げることが走り出すきっかけの知らせになっているので「合図」が合う。「目印」は場所や物を見つけるためのしるし、「手本」「見本」はまねをするための例で、行動を始める時を知らせるものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "合図",
+				"reading": "あいず"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "初めて来る人にも分かるように、家の前の赤いポストを（　　）にして道を説明した。",
+		"choices": [
+			"目線",
+			"目印",
+			"目次",
+			"目安"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "目印: a landmark used to find a place, here the red postbox in front of the house. 目線 is the direction of one's gaze, 目次 a table of contents, and 目安 a rough standard or guide figure; none is a thing you look for on the way.",
+			"ja": "道を説明するときに、見つけやすい物として使うのは「目印」である。「目線」は見る方向、「目次」は本の内容の一覧、「目安」はおおよその基準で、道案内に使う物を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "目印",
+				"reading": "めじるし"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "発売されたばかりの車にブレーキの（　　）が見つかり、メーカーは回収を始めた。",
+		"choices": [
+			"欠席",
+			"欠乏",
+			"欠陥",
+			"欠員"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "欠陥: a defect in how something is made, which leads a maker to recall a product. 欠席 is being absent, 欠乏 is a shortage of something needed, and 欠員 is an unfilled post; none can be found in a car's brakes.",
+			"ja": "製品の作りに問題があるのが「欠陥」で、メーカーが回収する理由になる。「欠席」は出席しないこと、「欠乏」は必要な物が足りないこと、「欠員」は人数が定員に足りないことで、ブレーキについては言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "欠陥",
+				"reading": "けっかん"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "そんなことをしたら（　　）に笑われるよ、と母によく言われた。",
+		"choices": [
+			"世間",
+			"世代",
+			"世紀",
+			"世話"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "世間に笑われる: to be laughed at by people in general, by society. 世代 is a generation, 世紀 a century, and 世話 looking after someone; none of them stands for the people around you who might laugh.",
+			"ja": "「世間」は自分の周りの社会や人々を表し、「世間に笑われる」で人から笑い者にされるという意味になる。「世代」は同じ年ごろの人々の層、「世紀」は百年の単位、「世話」は面倒を見ることで、笑う主体にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "世間",
+				"reading": "せけん"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "部屋の中は静かで、人がいる（　　）はまったくなかった。",
+		"choices": [
+			"気分",
+			"気配",
+			"気候",
+			"気味"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "気配: a sign or feeling that someone is there, sensed without seeing them. 気分 is one's mood, 気候 the climate, and 気味 a slight feeling or tendency (風邪気味); none means a sign of someone's presence.",
+			"ja": "見えなくても何かがいると感じられる様子を「気配」という。「気分」は心の状態、「気候」はある地域の天気の傾向、「気味」は「風邪気味」のように少しそういう感じがあることで、人がいる様子は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "気配",
+				"reading": "けはい"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このシャツは汗をよく吸う（　　）で作られているので、夏でも快適だ。",
+		"choices": [
+			"資源",
+			"素材",
+			"材木",
+			"燃料"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "素材: the material something is made of, here a cloth that absorbs sweat. 資源 is natural resources such as oil or water, 材木 is timber, and 燃料 is fuel; none is what a shirt is made of.",
+			"ja": "シャツを作っている布などの材料は「素材」である。「資源」は石油や水など自然から得られるもの、「材木」は建物などに使う木、「燃料」は燃やしてエネルギーを得るもので、シャツの材料にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "素材",
+				"reading": "そざい"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "子どものころ、彼は一度も親に（　　）ことがなかったそうだ。",
+		"choices": [
+			"反した",
+			"断った",
+			"逆らった",
+			"拒んだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "親に逆らう: to go against or disobey one's parents. 反する takes a rule or expectation (規則に反する), not a person; 断る and 拒む take what is refused with を (頼みを断る), so 親に断った and 親に拒んだ do not work.",
+			"ja": "親の言うことに従わないことを「親に逆らう」という。「反する」は「規則に反する」のように決まりなどに使い、人には使わない。「断る」「拒む」は「頼みを断る」のように「〜を」をとるので、「親に〜」の形にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "逆らう",
+				"reading": "さからう"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎日の確認を（　　）ことが、大きな事故の原因になった。",
+		"choices": [
+			"失った",
+			"劣った",
+			"怠った",
+			"損ねた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "怠る: to neglect a duty one should do, here the daily check. 失う is to lose something one had, 劣る is to be inferior and takes no object, and 損ねる is to spoil or harm (機嫌を損ねる); none means failing to do a regular task.",
+			"ja": "するべきことをしないでおくことを「怠る」といい、「確認を怠る」は自然な組み合わせである。「失う」は持っていた物をなくすこと、「劣る」は他より程度が低いことで目的語をとらず、「損ねる」は「機嫌を損ねる」のように悪くすることで、確認には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "怠る",
+				"reading": "おこたる"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "病気で休んでいた間の遅れを（　　）ために、毎日遅くまで勉強している。",
+		"choices": [
+			"取り上げる",
+			"取り出す",
+			"取り替える",
+			"取り戻す"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "遅れを取り戻す: to make up for lost ground, to catch up. 取り上げる is to take something away or to take up a topic, 取り出す is to take something out, and 取り替える is to exchange or replace; none of them goes with 遅れ to mean catching up.",
+			"ja": "失ったものや遅れを元の状態に戻すことを「取り戻す」といい、「遅れを取り戻す」は決まった言い方である。「取り上げる」は人から物を奪うことや話題として扱うこと、「取り出す」は中から出すこと、「取り替える」は別の物と替えることで、「遅れ」とは結びつかない。"
+		},
+		"tests": {
+			"word": {
+				"form": "取り戻す",
+				"reading": "とりもどす"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "電車でお年寄りが立っていたので、席を（　　）。",
+		"choices": [
+			"許した",
+			"渡った",
+			"任せた",
+			"譲った"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "席を譲る: to give up one's seat to someone. 許す is to allow or forgive, 渡る is to cross and takes a place, and 任せる is to leave a job to someone; none means letting someone else have your seat.",
+			"ja": "自分の席を他の人に使わせることを「席を譲る」という。「許す」は認めたり罪をとがめなかったりすること、「渡る」は川や道を越えること、「任せる」は仕事などを人にやってもらうことで、席には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "譲る",
+				"reading": "ゆずる"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "地震に（　　）、家に水や食料を用意している。",
+		"choices": [
+			"応じて",
+			"加えて",
+			"備えて",
+			"沿って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜に備える: to prepare for something that may happen, such as an earthquake. 〜に応じて is \"according to\", 〜に加えて \"in addition to\", and 〜に沿って \"along\" or \"in line with\"; none gives the reason for storing water and food.",
+			"ja": "これから起こるかもしれないことに対して準備することを「〜に備える」という。「〜に応じて」は状況に合わせて、「〜に加えて」はそれに足して、「〜に沿って」は線や方針に従ってという意味で、水や食料を用意する理由を表せない。"
+		},
+		"tests": {
+			"word": {
+				"form": "備える",
+				"reading": "そなえる"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "暑い部屋に置いたままにしていたら、買ってきた桃が（　　）しまった。",
+		"choices": [
+			"枯れて",
+			"濁って",
+			"傷んで",
+			"薄れて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "傷む: of food, to go bad or bruise, as fruit does when left in a hot room. 枯れる is said of plants that dry up and die, not of picked fruit; 濁る is said of water or liquids that become cloudy, and 薄れる of feelings, colours or memories that fade.",
+			"ja": "果物や食べ物が悪くなることを「傷む」という。「枯れる」は木や草が水分を失って死ぬことで、収穫した果物には使わない。「濁る」は水などが透明でなくなること、「薄れる」は記憶や色などが弱くなることで、桃には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "傷む",
+				"reading": "いたむ"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "将来のために、若いうちから少しずつお金を（　　）おくといい。",
+		"choices": [
+			"蓄えて",
+			"構えて",
+			"整えて",
+			"支えて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "お金を蓄える: to save up money little by little. 構える is to set up a house or shop or take a stance, 整える is to put in order, and 支える is to hold up or support; none means putting money aside.",
+			"ja": "お金を少しずつためておくことを「蓄える」という。「構える」は家や店を持ったり姿勢をとったりすること、「整える」はきちんとした状態にすること、「支える」は倒れないように持つことや助けることで、お金をためる意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "蓄える",
+				"reading": "たくわえる"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "「次は必ず受かるよ」と言って、試験に落ちた友人を（　　）。",
+		"choices": [
+			"勧めた",
+			"褒めた",
+			"励ました",
+			"責めた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "励ます: to encourage someone so they keep trying; \"You'll pass next time\" is encouragement. 勧める is to recommend something to someone, 褒める is to praise a success, and 責める is to blame; none matches those words to a friend who failed.",
+			"ja": "「次は必ず受かる」と元気づける言葉なので「励ます」が合う。「勧める」は何かをするように言うこと、「褒める」はよい点を評価すること、「責める」は失敗をとがめることで、落ちた友人にかけたこの言葉とは合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "励ます",
+				"reading": "はげます"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟の部屋はいつも服や本が（　　）いて、足の踏み場もない。",
+		"choices": [
+			"片付いて",
+			"散らかって",
+			"伝わって",
+			"縮まって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "散らかる: for things to lie scattered in a mess, so there is nowhere to step. 片付く means the room is tidy, the opposite of 足の踏み場もない; 伝わる is for news or feelings to be passed on, and 縮まる is for a gap or distance to close.",
+			"ja": "物があちこちに置かれて部屋が乱れている様子を「散らかる」という。「片付く」は整理されていることなので「足の踏み場もない」と矛盾する。「伝わる」は情報や気持ちが届くこと、「縮まる」は距離や差が小さくなることで、部屋の様子には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "散らかる",
+				"reading": "ちらかる"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "値段が高かったので、買うかどうか少し（　　）が、結局買うことにした。",
+		"choices": [
+			"ためらった",
+			"悔やんだ",
+			"慌てた",
+			"諦めた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ためらう: to hesitate before deciding, here whether to buy something expensive. 悔やむ is to regret something already done, 慌てる is to be flustered and hurry, and 諦める is to give up, which clashes with 結局買う; none describes hesitating.",
+			"ja": "決心がつかず迷うことを「ためらう」といい、「買うかどうか」と合う。「悔やむ」はすでにしたことを後悔すること、「慌てる」は急いで落ち着きをなくすこと、「諦める」はやめることで、最後に買ったこととも合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ためらう",
+				"reading": "ためらう"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "仕事で帰りが遅くなり、楽しみにしていたドラマの最終回を（　　）しまった。",
+		"choices": [
+			"見上げて",
+			"見逃して",
+			"見直して",
+			"見慣れて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "見逃す: to miss seeing something, here because of coming home late. 見上げる is to look up at, 見直す is to look at again or to think better of, and 見慣れる is to get used to seeing; none means failing to watch the programme.",
+			"ja": "帰りが遅くなって見ることができなかったので、「見逃す」が合う。「見上げる」は上の方を見ること、「見直す」はもう一度見たり評価を改めたりすること、「見慣れる」は何度も見て珍しくなくなることで、見られなかったという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見逃す",
+				"reading": "みのがす"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "長い間誰にも言えなかった悩みを、ようやく親友に（　　）。",
+		"choices": [
+			"打ち消した",
+			"打ち合わせた",
+			"打ち切った",
+			"打ち明けた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "打ち明ける: to confide something one has kept to oneself. 打ち消す is to deny or cancel out, 打ち合わせる is to discuss plans beforehand, and 打ち切る is to cut short or end; none means telling a secret worry to a friend.",
+			"ja": "隠していたことを正直に話すことを「打ち明ける」という。「打ち消す」は否定すること、「打ち合わせる」は前もって相談すること、「打ち切る」は途中で終わりにすることで、悩みを親友に話す意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "打ち明ける",
+				"reading": "うちあける"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "熱があるせいか、体が（　　）、朝から何もする気になれない。",
+		"choices": [
+			"だるくて",
+			"緩くて",
+			"粗くて",
+			"渋くて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "だるい: sluggish and heavy, the tired feeling that comes with a fever. 緩い is loose (a loose belt or knot), 粗い is coarse or rough, and 渋い is astringent or understated; none of them describes how a feverish body feels.",
+			"ja": "熱などで体が重く、動くのがおっくうな感じを「だるい」という。「緩い」はひもや服がきつくない様子、「粗い」は細かくない様子、「渋い」は味や好みについて使う言葉で、体の調子には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "だるい",
+				"reading": "だるい"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "人前で大声を出して店員に文句を言うなんて、（　　）からやめなさい。",
+		"choices": [
+			"待ち遠しい",
+			"みっともない",
+			"慌ただしい",
+			"めでたい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "みっともない: shameful, unseemly to look at, which is why one should stop shouting at a shop assistant in public. 待ち遠しい is looking forward to something, 慌ただしい is hectic, and めでたい is happy or worth celebrating; none of them is a reason to stop.",
+			"ja": "人に見られて恥ずかしいような様子を「みっともない」という。人前で大声で文句を言う行動に合い、「やめなさい」の理由になる。「待ち遠しい」は早く来てほしい気持ち、「慌ただしい」は忙しく落ち着かない様子、「めでたい」は祝うべき様子で、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "みっともない",
+				"reading": "みっともない"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "新しく入った社員はまだ若いが、仕事が早く正確で、とても（　　）。",
+		"choices": [
+			"騒がしい",
+			"図々しい",
+			"頼もしい",
+			"慌ただしい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "頼もしい: reliable, someone you can count on, which fits fast and accurate work. 騒がしい is noisy, 図々しい is cheeky or shameless, and 慌ただしい is hectic; none is praise for good work.",
+			"ja": "仕事が早く正確で、任せて安心できる人を「頼もしい」という。「騒がしい」はうるさいこと、「図々しい」は遠慮がないこと、「慌ただしい」は落ち着かず忙しいことで、仕事ぶりをほめる言葉にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "頼もしい",
+				"reading": "たのもしい"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "まだ使えるのに捨ててしまうのは（　　）。",
+		"choices": [
+			"申し訳ない",
+			"物足りない",
+			"もったいない",
+			"欠かせない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "もったいない: wasteful, a pity to throw away what can still be used. 申し訳ない is an apology, 物足りない is somewhat unsatisfying, and 欠かせない is indispensable; none expresses the regret at waste that まだ使えるのに sets up.",
+			"ja": "使えるものをむだにすることを惜しむ気持ちは「もったいない」で表す。「申し訳ない」は謝る気持ち、「物足りない」は何かが少し足りず満足できないこと、「欠かせない」はなくてはならないことで、「まだ使えるのに」という残念な気持ちと合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "もったいない",
+				"reading": "もったいない"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "駅前は工事の音や車の音で一日中（　　）。",
+		"choices": [
+			"懐かしい",
+			"騒がしい",
+			"恐ろしい",
+			"若々しい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "騒がしい: noisy, full of sound from the construction and traffic. 懐かしい is dear and bringing back memories, 恐ろしい is frightening, and 若々しい is youthful; none describes a place filled with noise.",
+			"ja": "工事や車の音で静かでない様子は「騒がしい」で表す。「懐かしい」は昔を思い出して心がひかれること、「恐ろしい」はこわいこと、「若々しい」は若く見えることで、音が多い場所の様子には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "騒がしい",
+				"reading": "さわがしい"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "初めての海外旅行だったが、現地に詳しい友人が一緒だったので（　　）。",
+		"choices": [
+			"心細かった",
+			"心苦しかった",
+			"疑わしかった",
+			"心強かった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "心強い: reassured, feeling safe because someone reliable is with you. 心細い is the opposite (lonely and uneasy), 心苦しい is feeling bad about troubling someone, and 疑わしい is doubtful; with a knowledgeable friend there, only 心強い fits.",
+			"ja": "頼れる人がそばにいて安心できる気持ちは「心強い」である。「心細い」は頼るものがなく不安なことで、反対の意味になる。「心苦しい」は相手に迷惑をかけてすまないと思うこと、「疑わしい」は本当かどうか怪しいことで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "心強い",
+				"reading": "こころづよい"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "大切な契約なので、内容をよく確認して（　　）に判断したい。",
+		"choices": [
+			"慎重",
+			"頑固",
+			"軽率",
+			"乱暴"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "慎重に: carefully, without haste, which fits checking an important contract. 軽率 is rash, the opposite of checking well; 頑固 is stubborn and 乱暴 is rough or violent; none matches careful checking.",
+			"ja": "よく確認して注意深く決めることを「慎重に判断する」という。「軽率」はよく考えずに行動することで、「よく確認して」と矛盾する。「頑固」は自分の考えを変えないこと、「乱暴」は荒っぽいことで、判断の仕方として合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "慎重",
+				"reading": "しんちょう"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼は大きな賞をもらっても威張ることがなく、いつも（　　）な態度を忘れない。",
+		"choices": [
+			"謙虚",
+			"頑固",
+			"派手",
+			"生意気"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "謙虚: modest, humble, the opposite of showing off after a prize. 頑固 is stubborn, 派手 is showy, and 生意気 is cheeky; 派手 and 生意気 contradict 威張ることがなく, and 頑固 has nothing to do with not boasting.",
+			"ja": "自分を偉いと思わず、控えめにする様子を「謙虚」といい、「威張ることがない」と合う。「頑固」は自分の考えを変えない様子で、威張らないこととは関係がない。「派手」は目立つ様子、「生意気」は偉そうな様子で、文の内容と反対になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "謙虚",
+				"reading": "けんきょ"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼の返事はいつも（　　）で、賛成なのか反対なのかよく分からない。",
+		"choices": [
+			"明確",
+			"素直",
+			"曖昧",
+			"正直"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "曖昧: vague and unclear, so one cannot tell whether he agrees. 明確 is clear, the opposite; 素直 is frank or obedient and 正直 is honest, and both would make his opinion easy to know.",
+			"ja": "はっきりしないことを「曖昧」といい、賛成か反対か分からない返事に合う。「明確」ははっきりしていることで反対の意味である。「素直」「正直」は気持ちをそのまま表すことで、意見がよく分からないという内容と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "曖昧",
+				"reading": "あいまい"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この町は昔から漁業が（　　）で、新鮮な魚が安く手に入る。",
+		"choices": [
+			"豊富",
+			"盛ん",
+			"賑やか",
+			"器用"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "漁業が盛ん: fishing is a thriving industry. 豊富 is plentiful and is said of resources or knowledge (魚が豊富), not of an industry; 賑やか is lively and crowded, said of places or people, and 器用 is skilful with one's hands.",
+			"ja": "ある産業や活動が活発に行われていることを「盛ん」という。「豊富」は「魚が豊富」のように物の量が多いことで、産業には使わない。「賑やか」は人が多くて明るい様子、「器用」は手先がうまく使えることで、漁業については言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "盛ん",
+				"reading": "さかん"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "姉は手先が（　　）で、自分で服を作ったりアクセサリーを作ったりする。",
+		"choices": [
+			"器用",
+			"上品",
+			"有能",
+			"優秀"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "手先が器用: good with one's hands, able to make clothes and accessories. 上品 is elegant, while 有能 and 優秀 are capable or excellent at a job or school; none of them is said of 手先.",
+			"ja": "手や指を上手に使えることを「手先が器用」という。「上品」は品があること、「有能」「優秀」は能力や成績がすぐれていることで、どれも「手先が〜」の形では使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "器用",
+				"reading": "きよう"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ちょっと転んだだけなのに、弟は骨が折れたかのように（　　）に騒いだ。",
+		"choices": [
+			"大げさ",
+			"大まか",
+			"大幅",
+			"大胆"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "大げさ: exaggerated, making far too much of something small. 大まか is rough and not detailed, 大幅 is large in amount (大幅な値下げ), and 大胆 is bold or daring; none describes overreacting to a small fall.",
+			"ja": "小さなことを実際より大きく言ったりしたりすることを「大げさ」という。「大まか」は細かくないこと、「大幅」は変化の量が大きいこと、「大胆」は思い切りがよいことで、少し転んだだけで騒ぐ様子には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "大げさ",
+				"reading": "おおげさ"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "旅行の初日に財布を盗まれたなんて、本当に（　　）な話だ。",
+		"choices": [
+			"気楽",
+			"気軽",
+			"気長",
+			"気の毒"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "気の毒: unfortunate, making you feel sorry for the person. 気楽 is carefree, 気軽 is casual and without hesitation, and 気長 is patient; none expresses sympathy for someone who was robbed.",
+			"ja": "人の不幸に同情する気持ちを「気の毒」という。「気楽」は心配がなくのんびりしていること、「気軽」はためらわずに簡単に行うこと、「気長」はあせらずに待つことで、財布を盗まれた話には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "気の毒",
+				"reading": "きのどく"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎日同じ作業の繰り返しで、仕事が（　　）に感じられる。",
+		"choices": [
+			"単調",
+			"単独",
+			"不調",
+			"濃厚"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "単調: monotonous, which is how doing the same task every day feels. 単独 is alone or single-handed, 不調 is out of order or in poor form, and 濃厚 is rich or thick (a taste) or strong (a likelihood); none follows from repetition.",
+			"ja": "同じことの繰り返しで変化がないことを「単調」という。「単独」は一人で行うこと、「不調」は調子が悪いこと、「濃厚」は味が濃いことや可能性が高いことで、繰り返しの作業から感じることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "単調",
+				"reading": "たんちょう"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ノックもせずに、弟が（　　）部屋に入ってきた。",
+		"choices": [
+			"いよいよ",
+			"いっそう",
+			"いずれ",
+			"いきなり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "いきなり: suddenly, without warning, as when someone comes in without knocking. いよいよ is \"at last\" for something long awaited, いっそう \"even more\", and いずれ \"some day\"; none describes a sudden entrance.",
+			"ja": "前触れもなく急に何かをする様子を「いきなり」という。「いよいよ」は待っていたことがついに来る様子、「いっそう」は程度がさらに増す様子、「いずれ」はそのうちという意味で、ノックせずに入る様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "いきなり",
+				"reading": "いきなり"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）料理を作ったのに、家族はだれも食べてくれなかった。",
+		"choices": [
+			"わざと",
+			"せめて",
+			"あいにく",
+			"せっかく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "せっかく〜のに: after going to the trouble of doing something, which makes the disappointment clear. わざと is \"on purpose\", せめて \"at least\", and あいにく \"unfortunately\", which describes bad luck and is not used with an effort one made; none goes with 〜のに here.",
+			"ja": "「せっかく〜のに」は、苦労してしたことが無駄になった残念な気持ちを表す。「わざと」は意図して、「せめて」は少なくとも、「あいにく」は都合が悪くという意味で、自分がした努力について「〜のに」と続ける形には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "せっかく",
+				"reading": "せっかく"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "新商品は発売されると（　　）売り切れてしまった。",
+		"choices": [
+			"たちまち",
+			"しばらく",
+			"いまだに",
+			"かつて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "たちまち: in no time, right away. しばらく is \"for a while\", いまだに \"still\" (with a continuing state), and かつて \"once, in the past\"; none describes selling out at once after release.",
+			"ja": "あっという間に変化が起こる様子を「たちまち」という。「しばらく」は少しの間、「いまだに」は今でもまだ、「かつて」は以前という意味で、発売直後に売り切れた様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "たちまち",
+				"reading": "たちまち"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "傘を電車の中に（　　）忘れてきてしまった。",
+		"choices": [
+			"じっくり",
+			"ぴったり",
+			"うっかり",
+			"すっきり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うっかり: carelessly, without noticing, which goes with forgetting something. じっくり is slowly and thoroughly, ぴったり is exactly or fitting perfectly, and すっきり is refreshed or neat; none describes absent-mindedness.",
+			"ja": "注意が足りずに失敗する様子を「うっかり」といい、「忘れる」とよく結びつく。「じっくり」は時間をかけて丁寧に、「ぴったり」はちょうど合う様子、「すっきり」は気分や見た目がさわやかな様子で、忘れ物には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "うっかり",
+				"reading": "うっかり"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "十年ぶりに会った先生は、（　　）元気で、昔と同じように笑っていた。",
+		"choices": [
+			"相次いで",
+			"改めて",
+			"相変わらず",
+			"前もって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "相変わらず: as always, unchanged since before, matching 昔と同じように. 相次いで is \"one after another\", 改めて \"anew, once more\", and 前もって \"in advance\"; none says that the teacher has not changed.",
+			"ja": "以前と変わらない様子を「相変わらず」といい、「昔と同じように」と合う。「相次いで」は次々と続けて、「改めて」はもう一度新しく、「前もって」は事前にという意味で、変わらず元気だという内容を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "相変わらず",
+				"reading": "あいかわらず"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夕方になると、空は（　　）暗くなっていった。",
+		"choices": [
+			"直ちに",
+			"一斉に",
+			"一応",
+			"次第に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "次第に: gradually, which goes with 〜ていった for a slow change. 直ちに is \"immediately\", 一斉に \"all at once\" (many people or things together), and 一応 \"for the time being, just in case\"; none describes the sky slowly darkening.",
+			"ja": "少しずつ変化する様子を「次第に」といい、「暗くなっていった」と合う。「直ちに」はすぐに、「一斉に」は多くのものが同時に、「一応」は十分ではないがひとまずという意味で、空がゆっくり暗くなる様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "次第に",
+				"reading": "しだいに"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "箱の中にはチョコレートが（　　）詰まっていた。",
+		"choices": [
+			"ぐっすり",
+			"ぎっしり",
+			"がっかり",
+			"ゆったり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ぎっしり: packed tightly with no space left, a common partner of 詰まる. ぐっすり describes sleeping soundly, がっかり being disappointed, and ゆったり being roomy or relaxed; none describes a box full to the brim.",
+			"ja": "すき間なくいっぱいに入っている様子を「ぎっしり」といい、「詰まる」とよく結びつく。「ぐっすり」はよく眠る様子、「がっかり」は残念に思う様子、「ゆったり」は余裕がある様子で、箱にいっぱい入っている様子は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぎっしり",
+				"reading": "ぎっしり"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "休みの日は、どこへも出かけずに家で（　　）過ごすのが好きだ。",
+		"choices": [
+			"うんざり",
+			"はらはら",
+			"のんびり",
+			"びっしょり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "のんびり: in a relaxed, unhurried way, how one likes to spend a day off at home. うんざり is being fed up, はらはら is being anxious while watching something, and びっしょり is soaking wet; none is a pleasant way to spend a holiday.",
+			"ja": "心配事もなくゆっくりする様子を「のんびり」という。「うんざり」はいやになる様子、「はらはら」は危なくて心配する様子、「びっしょり」はひどくぬれた様子で、好きな休日の過ごし方には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "のんびり",
+				"reading": "のんびり"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "合格発表の日、彼は朝から（　　）して、何も手につかない様子だった。",
+		"choices": [
+			"そわそわ",
+			"ぶらぶら",
+			"ぺこぺこ",
+			"ひりひり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "そわそわ: restless and unable to settle while waiting for something. ぶらぶら is wandering about aimlessly, ぺこぺこ is bowing repeatedly or being very hungry, and ひりひり is a stinging pain; none explains being too nervous to do anything.",
+			"ja": "結果が気になって落ち着かない様子を「そわそわ」といい、「何も手につかない」と合う。「ぶらぶら」は目的なく歩く様子、「ぺこぺこ」は何度も頭を下げる様子や空腹の様子、「ひりひり」は皮膚が痛む様子で、発表を待つ気持ちは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "そわそわ",
+				"reading": "そわそわ"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "十一月に入ってから、朝晩が（　　）寒くなった。",
+		"choices": [
+			"うっすら",
+			"ぼんやり",
+			"こっそり",
+			"めっきり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "めっきり: noticeably, describing a clear change such as the weather getting cold. うっすら is faintly or thinly, ぼんやり is vaguely or absent-mindedly, and こっそり is secretly; none describes a marked change in temperature.",
+			"ja": "変化がはっきり分かるほど進む様子を「めっきり」といい、季節の変わり目によく使う。「うっすら」はかすかに、「ぼんやり」ははっきりしない様子、「こっそり」は人に知られないようにする様子で、寒くなる変化には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "めっきり",
+				"reading": "めっきり"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "細かい問題はまだ残っているが、（　　）これで作業を終わりにしよう。",
+		"choices": [
+			"たびたび",
+			"ひとまず",
+			"めったに",
+			"わざと"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ひとまず: for now, for the time being, even though problems remain. たびたび is \"often\", めったに \"rarely\" and needs a negative, and わざと \"on purpose\"; none fits stopping work for the moment.",
+			"ja": "完全ではないが、とりあえず一区切りつける様子を「ひとまず」という。「たびたび」は何度も、「めったに」は後ろに否定の形が必要で、「わざと」は意図的にという意味なので、作業をいったん終える文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ひとまず",
+				"reading": "ひとまず"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼女はこの仕事を二十年続けている（　　）で、どんな問題にも落ち着いて対応できる。",
+		"choices": [
+			"アマチュア",
+			"ライバル",
+			"ベテラン",
+			"ルーキー"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ベテラン: a veteran, someone with long experience such as twenty years in a job. アマチュア is an amateur and ルーキー a newcomer, both the opposite; ライバル is a rival, which says nothing about experience.",
+			"ja": "長い経験があって仕事に慣れている人を「ベテラン」という。「アマチュア」は専門家でない人、「ルーキー」は新人で、二十年の経験と矛盾する。「ライバル」は競争相手で、経験の長さとは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ベテラン",
+				"reading": "べてらん"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "面接では、自分の長所を具体的な例を挙げて（　　）することが大切だ。",
+		"choices": [
+			"アドバイス",
+			"リクエスト",
+			"コメント",
+			"アピール"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "アピールする: to present one's strengths so others notice them. アドバイス is advice to someone else, リクエスト is a request, and コメント a remark about something; none means showing off one's own good points at an interview.",
+			"ja": "自分のよいところを相手に強く伝えることを「アピールする」という。「アドバイス」は人に助言すること、「リクエスト」は要望、「コメント」は意見を述べることで、面接で長所を示す意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "アピール",
+				"reading": "あぴーる"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "健康への関心が高まり、一時期は朝のジョギングがちょっとした（　　）になった。",
+		"choices": [
+			"ムード",
+			"ブーム",
+			"テーマ",
+			"ショック"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ブーム: a boom, something that suddenly becomes popular for a time (一時期). ムード is an atmosphere, テーマ a theme or topic, and ショック a shock; none describes a passing craze.",
+			"ja": "ある時期に急にはやることを「ブーム」といい、「一時期」と合う。「ムード」は雰囲気、「テーマ」は主題、「ショック」は強い驚きで、ジョギングが一時的にはやった様子は表せない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ブーム",
+				"reading": "ぶーむ"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "校長先生の話はいつも（　　）があって、生徒たちを笑わせる。",
+		"choices": [
+			"ユーモア",
+			"ボリューム",
+			"ポリシー",
+			"スタミナ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ユーモア: humour, which is what makes the students laugh. ボリューム is volume or quantity, ポリシー a policy or principle, and スタミナ stamina; none of them makes people laugh.",
+			"ja": "人を笑わせるおかしさを「ユーモア」という。「ボリューム」は量や音の大きさ、「ポリシー」は方針や信念、「スタミナ」は体力で、どれも生徒を笑わせる理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ユーモア",
+				"reading": "ゆーもあ"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "マラソンでは、最初から飛ばしすぎず、自分の（　　）を守って走ることが大切だ。",
+		"choices": [
+			"ポーズ",
+			"ペース",
+			"サイズ",
+			"ベース"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ペース: one's pace, the speed one can keep up over a long run. ポーズ is a pose, サイズ a size, and ベース a base or foundation; none is something a runner keeps to during a marathon.",
+			"ja": "一定の速さで進むことを「ペース」といい、「自分のペースを守る」はよく使われる表現である。「ポーズ」は姿勢、「サイズ」は大きさ、「ベース」は土台で、走り方について守るものにはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ペース",
+				"reading": "ぺーす"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "他人の写真を許可なくインターネットに載せるのは、（　　）の侵害になる。",
+		"choices": [
+			"プライド",
+			"ボランティア",
+			"セキュリティ",
+			"プライバシー"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "プライバシーの侵害: an invasion of privacy, which posting someone's photo without permission is. プライド is pride, ボランティア volunteer work, and セキュリティ security of a system or building; posting a photo does not breach any of these.",
+			"ja": "他人の私生活をその人の許可なく公開することは「プライバシーの侵害」になる。「プライド」は誇り、「ボランティア」は自分から進んで行う社会活動、「セキュリティ」は安全を守る仕組みで、写真を勝手に載せることとは結びつかない。"
+		},
+		"tests": {
+			"word": {
+				"form": "プライバシー",
+				"reading": "ぷらいばしー"
+			}
+		}
+	},
+	{
+		"id": "n2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "営業部では毎月の売り上げの（　　）が決められていて、達成できないと上司に注意される。",
+		"choices": [
+			"マナー",
+			"モラル",
+			"ブランド",
+			"ノルマ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ノルマ: a quota, a target one must reach (達成する). マナー is manners, モラル morals, and ブランド a brand; none is a monthly sales figure to achieve.",
+			"ja": "決められた量の仕事や目標を「ノルマ」といい、「達成できない」と合う。「マナー」は礼儀、「モラル」は道徳、「ブランド」は商品の名前や銘柄で、売り上げの目標として達成するものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ノルマ",
+				"reading": "のるま"
+			}
+		}
+	}
+]

@@ -196,8 +196,10 @@ kind), optional `vacation` runs, `limits` rows (`scheduler/`), `deckSettings` (d
    oldest first (`createdAt`, then id), one item per selected companion kind it has no card of: `sentence`,
    `writing`, `tone`, then the opt-in `reverse`, `cloze`, `listening` and `dictation`. Never for a kind the word skips, a `kind:entryId`
    in `skip` (ruled out by the eligibility index, below), a kind buried today, or writing when the vocab card's
-   `written` snapshot has no Han character (no snapshot: decided when shown). Character vocab cards (`entryKind: "character"`)
-   get only writing, from the learner day after their first review. Opt-in kinds: only from a session deck that
+   `written` snapshot has no Han character (no snapshot: decided when shown). Character vocab cards (`entryKind: "character"`, a
+   Chinese word written with one character such as 是, or a script lesson's character) get sentence, tone and the
+   opt-in cloze as a word does, their writing card only from the learner day after their first review, and never
+   reverse, listening, dictation or speaking. Opt-in kinds: only from a session deck that
    enables them, never for a word with a queued real card, **at most one per word, reverse preferred** (cloze
    when reverse cannot be planned, listening when neither can, dictation when none of the three can). Items are taken round-robin by kind (one of each kind per round, in kind
    order). **Offline nothing is planned** (a companion becomes a card by a row write; the offline outbox

@@ -108,8 +108,8 @@ test('a new learner goes from a new Russian workspace through the trainer, the c
 	await picker.click();
 	await page.getByRole('menuitemradio', { name: 'Russian' }).click();
 	await expect(page.getByRole('button', { name: 'Workspace: Russian' })).toBeVisible();
-	// The overview lists the workspace language's courses, the base course first: open its roadmap.
-	await page.getByTestId('course-card').first().click();
+	// The overview lists the workspace language's courses: open the course's roadmap from its card.
+	await page.locator(`[data-testid="course-card"][href="/courses/${COURSE}"]`).click();
 	await expect(page).toHaveURL(new RegExp(`/courses/${COURSE}$`));
 
 	// 2. The course starts before the words, with a note on the alphabet and its checks.

@@ -15,7 +15,7 @@ export const MAX_TOPICS = 3;
 const MAX_NOTE = 300;
 
 /** Confidence of a label by how its review went (README "Confidence"). */
-export const CONFIDENCE = { confirmed: 0.95, changed: 0.9, adjudicated: 0.8, adjudicatedOwn: 0.7, disputed: 0.5, picture: 0.6 };
+export const CONFIDENCE = { confirmed: 0.95, changed: 0.9, adjudicated: 0.8, adjudicatedOwn: 0.7, disputed: 0.5, suggested: 0.4, picture: 0.6 };
 
 /** The ids of docs/contracts/topics/topics.json, in list order. */
 export function topicIds(list) {
@@ -179,9 +179,11 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
  * meanings come from two packs (dewiktionary-hr, de-hr-ai) that number their senses differently, and so do Malay's
  * (enwiktionary-ms-en, ms-en-ai, #210), and Lithuanian's (enwiktionary-lt-en or lt-en-ai, dewiktionary-lt-de or lt-de-ai,
  * #206). Spanish (#207) is as Portuguese (enwiktionary-es-en or dewiktionary-es-de).
+ * Korean labels (#209) are whole words: they start from the Basic Korean Dictionary's classification of the entry, which
+ * is not given per sense.
  */
 export function senseRows(language) {
-	return !['ru', 'de', 'pt', 'es', 'ms', 'lt'].includes(language);
+	return !['ru', 'de', 'pt', 'es', 'ms', 'ko', 'lt'].includes(language);
 }
 
 const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;
@@ -373,9 +375,17 @@ const notes = (...xs) => xs.map((x) => x?.n).filter(Boolean).join(' | ').slice(0
 
 /**
  * The review decision of one word (README "Review"): the suggestion, two teachers' answers (a, b) and, where they
- * differ, an adjudicator's (c). Returns the topics, sense topics, confidence, review state and the notes.
+ * differ, an adjudicator's (c). Returns the topics, sense topics, confidence, review state and the notes. `teachers`
+ * false: the batch has no teacher stage at all (Korean, #209, until its review), so the labeller's suggestion stands as
+ * it is, review "suggested"; in a batch with teachers a missing answer leaves the word "disputed".
  */
-export function decide(suggestion, { a, b, c }) {
+export function decide(suggestion, { a, b, c }, { teachers = true } = {}) {
+	if (!teachers) {
+		if (a || b || c) throw new Error('decide: answers of teachers in a batch without a teacher stage');
+		const d = { t: suggestion.t, confidence: CONFIDENCE.suggested, review: 'suggested', note: notes(suggestion) };
+		if (suggestion.s && Object.keys(suggestion.s).length) d.s = suggestion.s;
+		return d;
+	}
 	const va = a?.ok ? suggestion : a;
 	const vb = b?.ok ? suggestion : b;
 	const out = (v, confidence, review, note) => {
@@ -399,7 +409,8 @@ export function decide(suggestion, { a, b, c }) {
 /**
  * Batches (items, the suggestion, teacher answers a and b, adjudication c, the sense check d) and the picture topics -> the labels file of
  * a language. Words come in batch and item order, each followed by its sense rows; the words the pictures label and no
- * batch covers follow, by key. Same inputs, same file.
+ * batch covers follow, by key. Same inputs, same file. `meta`: the file's licence (CC-BY-SA-4.0 unless given; Korean's is
+ * CC-BY-SA-2.0-KR, its source's), attribution and reviewers.
  */
 export function buildLabels(language, batches, picture, ids, meta) {
 	const labels = [];
@@ -413,14 +424,21 @@ export function buildLabels(language, batches, picture, ids, meta) {
 		const senseCheck = new Map((batch.d ?? []).filter((x) => Number.isInteger(x.i) && Array.isArray(x.keep)).map((x) => [x.i, x.keep.map(Number)]));
 		const round2 = new Map((batch.round2 ?? []).filter((x) => Number.isInteger(x.i)).map((x) => [x.i, x]));
 		const r = batch.reviewers;
+		// a batch without teachers (no reviewers a and b) keeps the labeller's suggestions, review "suggested"
+		const teachers = Boolean(r.a || r.b);
+		if (!teachers && !r.suggest) throw new Error(`batch ${batch.batch}: no teachers and no suggest reviewer`);
 		for (const item of batch.items) {
 			const s = suggest.get(item.i);
 			if (!s || s.ok) continue;
-			const d = decide(s, { a: a.get(item.i), b: b.get(item.i), c: c.get(item.i) });
+			const d = decide(s, { a: a.get(item.i), b: b.get(item.i), c: c.get(item.i) }, { teachers });
 			// `by` names who decided: the teachers who answered (and the adjudicator); a word no teacher has read yet
-			// (a batch waiting for its review, #207) is the labeller's suggestion alone, review `disputed`
+			// (a batch waiting for its review, #207) is the labeller's suggestion alone, review `disputed`; a batch with no
+			// teacher stage at all (Korean, #209) is the labeller's suggestion, review `suggested`
 			const read = [...(a.has(item.i) ? [r.a] : []), ...(b.has(item.i) ? [r.b] : [])];
-			const by = [...(read.length ? read : [r.suggest]), ...(c.has(item.i) && d.review === 'adjudicated' ? [r.c] : [])];
+			const by =
+				d.review === 'suggested'
+					? [r.suggest]
+					: [...(read.length ? read : [r.suggest]), ...(c.has(item.i) && d.review === 'adjudicated' ? [r.c] : [])];
 			// round 2 (the whole result read again): a point both teachers named, or one the adjudicator decided,
 			// replaces the label; no topics leaves the word out
 			const second = round2.get(item.i);
@@ -472,7 +490,7 @@ export function buildLabels(language, batches, picture, ids, meta) {
 	return {
 		version: 1,
 		language,
-		license: 'CC-BY-SA-4.0',
+		license: meta.license ?? 'CC-BY-SA-4.0',
 		attribution: meta.attribution,
 		humanReviewed: false,
 		reviewers: meta.reviewers,
@@ -568,4 +586,79 @@ export function ltTargets(placements, senses, levelNames) {
 		senses: (senses.get(key) ?? []).slice(0, 4).map((g, i) => ({ n: i + 1, glosses: [g] })),
 		picture: []
 	}));
+}
+
+// ---- Korean (#209)
+
+export const KO_CATEGORIES_HEADER = ['category', 'pos', 'words', 'topics'];
+export const KO_TOPICS_HEADER = ['topic', 'topics'];
+export const KO_LEVELS = ['beginner', 'intermediate'];
+
+/**
+ * The Korean words to label (#209): the ko-words entries (the Basic Korean Dictionary) whose own learner level is one
+ * of `levelNames`, in level then dictionary order, each keyed by its entry key (`krdict:<id>`: homographs are separate
+ * entries), with its first part of speech, the dictionary's semantic category and topic (when it has them) and, from
+ * `glosses` (key -> senses, as krdict-en writes them), the first four meanings shown to the agents.
+ */
+export function koTargets(entries, glosses, levelNames = KO_LEVELS) {
+	const byLevel = new Map(levelNames.map((l) => [l, []]));
+	for (const e of entries) byLevel.get(e.attrs?.level)?.push(e);
+	return [...byLevel.values()].flat().map((e) => {
+		const w = { key: e.key, form: e.written, pos: e.pos?.[0] ?? '', senses: numbered(glosses.get(e.key)).slice(0, 4), picture: [] };
+		if (e.attrs.category) w.category = e.attrs.category;
+		if (e.attrs.topic) w.topic = e.attrs.topic;
+		return w;
+	});
+}
+
+/**
+ * The project's tables from the Basic Korean Dictionary's classification to topics (scripts/topics/ko-categories.tsv and
+ * ko-krdict-topics.tsv) as a function of a batch item: the topics of its semantic category, where a row naming the
+ * word (`words`, a comma-separated list of forms) wins over a row for its part of speech, and that over the category's
+ * `*` row; for a word without a category, those of its krdict topic (a situation such as "ordering food", given to
+ * fewer words and often loosely); [] when it has neither. A row with no topics gives its words none: the labeller
+ * labels them (a category too mixed for one answer). A category or krdict topic the tables lack is an error, so a new
+ * one is never labelled by accident.
+ */
+export function koTopics(categories, krdictTopics, ids) {
+	const listOf = (r, what) => {
+		const t = r.topics.split(',').map((s) => s.trim()).filter(Boolean);
+		for (const x of t) if (!ids.includes(x)) throw new Error(`${what}: unknown topic ${x}`);
+		return t;
+	};
+	const cat = new Map();
+	for (const r of categories) {
+		const words = (r.words ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+		for (const w of words.length ? words : ['']) {
+			const k = `${r.category}\t${r.pos}\t${w}`;
+			if (cat.has(k)) throw new Error(`ko-categories.tsv: ${r.category} (${r.pos}${w ? `, ${w}` : ''}) twice`);
+			cat.set(k, listOf(r, `ko-categories.tsv ${r.category}`));
+		}
+	}
+	const top = new Map();
+	for (const r of krdictTopics) {
+		if (top.has(r.topic)) throw new Error(`ko-krdict-topics.tsv: ${r.topic} twice`);
+		top.set(r.topic, listOf(r, `ko-krdict-topics.tsv ${r.topic}`));
+	}
+	return (item) => {
+		const c = item.category;
+		const pos = item.pos ?? '';
+		const fromCategory = c
+			? (cat.get(`${c}\t${pos}\t${item.form}`) ?? cat.get(`${c}\t*\t${item.form}`) ?? cat.get(`${c}\t${pos}\t`) ?? cat.get(`${c}\t*\t`))
+			: [];
+		if (!fromCategory) throw new Error(`${item.form} (${item.key}): category ${c} is not in ko-categories.tsv`);
+		const fromTopic = item.topic ? top.get(item.topic) : [];
+		if (!fromTopic) throw new Error(`${item.form} (${item.key}): krdict topic ${item.topic} is not in ko-krdict-topics.tsv`);
+		return (c ? fromCategory : fromTopic).slice(0, MAX_TOPICS);
+	};
+}
+
+/**
+ * A Korean batch with its whole suggestion: the labeller's own answers (`suggest`: the words the tables leave without
+ * a topic, and the words where the labeller overrode them) and, for every other item, the topics the tables give.
+ */
+export function koSuggest(batch, topicOf) {
+	const own = new Set((batch.suggest ?? []).map((x) => x.i));
+	const fromTables = batch.items.filter((it) => !own.has(it.i)).map((it) => ({ i: it.i, t: topicOf(it) })).filter((x) => x.t.length);
+	return { ...batch, suggest: [...(batch.suggest ?? []), ...fromTables].sort((x, y) => x.i - y.i) };
 }

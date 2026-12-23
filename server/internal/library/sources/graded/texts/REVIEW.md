@@ -103,3 +103,65 @@ Checked by two Japanese teacher agents (2026-11-30, with the level review), only
 考えられています。」; ja-n4-wallet 「お店の人が取っておいてくれた。」 (大切に持つ is for one's own things); つながる glossed "to
 come together, to be connected". With the reviewed overrides (回 ≈ N5, おばあちゃん ≈ N4) the glosses for 回 (ja-n4-doctor)
 and おばあちゃん (ja-n3-letter) are gone; the letter keeps its wording. ja-n4-party and ja-n3-festival as reworded: natural.
+
+## German, Russian and European Portuguese (2026-12-23)
+
+`de.json`, `ru.json` and `pt.json`: fifteen texts each, five at each of the first three levels of the language's word
+level list (`de-levels` ≈ A1–B1, `ru-levels` A1–B1, `pt-levels` ≈ A1–B1), stories, dialogues and informational texts
+about everyday life and the country today (a Sunday in Germany, sorting rubbish, Christmas markets, cycling in Münster;
+a dacha weekend, the Moscow metro, tea, winter; a Lisbon café, the Santos Populares, a train trip to Porto, coffee,
+cork). Russian A1 is tiny (about 150 words), so its texts are short and simple.
+
+1. **Draft and level check (the builder).** Each text was tuned with the level check until its computed level was its
+   declared level. A word language is read word by word with the shipped dictionary and form index packs
+   (`words_test.go`); German irregular forms (`bin`, `dem`, `gegangen`) count at the level of the lemma their form entry
+   names. Glosses are exactly the words the check finds above the level; German and Portuguese readings are the noun
+   with its article or empty, Russian readings the dictionary form with its stress.
+2. **Two teachers per language, independently** (subagents, no tools but the packet): a Hamburg Volkshochschule
+   teacher and a Munich university DaF teacher; a Moscow РКИ teacher and a St Petersburg university teacher; a Lisbon
+   PLE teacher and a Porto university teacher. Every reviewer had every text, its names, glosses and check result.
+3. **Adjudication and fixes (the builder).** Every must and every should both teachers shared was applied, and most
+   single-teacher shoulds. Where a suggested word was far above the level (Russian `длиться`, `кататься`, `испугаться`
+   and others sit at C1–C2 in OpenRussian's list), it was taken with a gloss when the text had room, or the sentence
+   was rephrased with level words. Main changes: German logic and facts (the key story, the yellow bin takes plastic
+   and metal packaging, the Pfand on market mugs, "Trotzdem" removed, "ein gutes Gefühl", "Herr Doktor", "am
+   Bahnhof", a touchscreen has no keys); Russian collocations and facts («зима длится», «лепить снеговика», «кататься
+   на санках», «купаться», «грели в самоваре», «повод», the metro hours, «Собака убежала… испугалась»); Portuguese
+   idiom and facts («É grave?», «Estudo português», the D. Luís bridge and the port cellars in Gaia, the cork oak as
+   the national tree, «amigo do ambiente»).
+4. **A third, fresh teacher per language** (Cologne, Kazan, Coimbra) read the revised set: no must, 37 of 45 texts
+   clean; their eight small shoulds were applied (the German Sunday shopping line, the key story's ending and
+   «du» with a first name; the Russian samovar heats the water, «повесили объявление», «на Крещение», the metro line,
+   «такой холодной зимы»; the Portuguese «em comparação com»).
+
+Findings for others:
+- ru-levels puts many everyday perfective verbs above A2 (`пойти`, `сделать`, `увидеть`, `приехать` at B1) and
+  `ловить`, `кататься`, `длиться` at C1–C2; A2 texts lean on imperfective verbs because of it.
+- ru-forms leads `вареньем` to `варение` (boiling), not `варенье` (jam); the level check lists the wrong lemma.
+- de-levels lists no irregular or inflected form (`bin`, `war`, `dem`, `meine`); the Reader leaves them without a level
+  unless the dictionary's form entry is read (the level check does).
+- The segmenter reads `lava-loiça` as `lava` + `loiça` and German compounds with a linking s whole
+  (`Weihnachtsmarkt`), so such words count as above the level even when their parts are known.
+
+## Malay (2026-12-23)
+
+`ms.json`: fifteen texts, five at each of ≈ A1–B1 of `ms-levels` (estimated, not an official list), in the Standard
+Malay of Malaysia: a new friend, breakfast at a kedai makan, rain, Kuala Lumpur; a lost phone, the doctor, Hari Raya
+and balik kampung, a birthday, the train to Ipoh; a first day at work, renting a room, durian, grandma's first
+smartphone, batik. Made the same way as the German, Russian and Portuguese texts: the level check with
+`enwiktionary-ms-en`, `ms-en-ai` and `ms-forms` (a reduplicated word, `kadang-kadang`, counts at its base word's
+level), two independent teachers (a Kuala Lumpur teacher of Malay to foreigners and a Penang university lecturer),
+adjudication, then a fresh third teacher (Johor Bahru).
+
+What the review changed: the quotation marks („…“ became “…”); `meminjamkan telefonnya kepada Amir` (lent, not gave)
+and the phone coming back; `ladang kelapa sawit`; `bercakap dalam bahasa Melayu`; `Awak pula?`; `Berapa semuanya?`
+and paying after the meal at the kedai makan (and a lower price); `sijil cuti sakit`; `solat Hari Raya`; `menyebut
+... sebagai “balik kampung”`; `pertengahan tahun`; `ada banyak salah ejaan`; `tanya nenek` after a quote; batik:
+`Batik Malaysia terkenal`, `Sekarang`, `Bagi cara pertama`, `mewarnakan`, and civil servants' batik days are a
+national rule (no "in some places", no "every month"). The teachers disagreed on `merasa` / `merasai` for tasting
+fruit; the third teacher's `merasa` (Kamus Dewan: to taste) was kept. The third teacher found no must; their two
+shoulds were applied.
+
+Findings for others:
+- `ms-forms` lacks many passive and affixed forms (`dibuat`, `digunakan`); words built on a known root then count as
+  unknown unless the dictionary has them whole.

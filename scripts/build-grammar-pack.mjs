@@ -6,12 +6,13 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
 // plugins/data/ja-grammar; de: plugins/data/de-grammar-hr, German explained
-// in Croatian; ru: plugins/data/ru-grammar, Russian explained in English;
+// in Croatian; de-en: plugins/data/de-grammar-en, the same lessons explained
+// in English, built after de-grammar-hr; ru: plugins/data/ru-grammar, Russian explained in English;
 // ru-de: plugins/data/ru-grammar-de, Russian explained in German, the same
 // lessons as ru-grammar, built first; pt: plugins/data/pt-grammar, European
 // Portuguese explained in English; pt-de: plugins/data/pt-grammar-de, the same
@@ -69,6 +70,14 @@ export const DE_LEVELS = [
 	{ id: 'a2', name: 'Razina A2 · Svakodnevni njemački', schemeLevel: 'A2', rows: 30 },
 	{ id: 'b1', name: 'Razina B1 · Povezani govor', schemeLevel: 'B1', rows: 26 },
 	{ id: 'b2', name: 'Razina B2 · Nijanse i stil', schemeLevel: 'B2', rows: 21 }
+];
+// The same levels for the German pack explained in English (de-grammar-en), which teaches the lessons of
+// de-grammar-hr under the same ids.
+export const DE_EN_LEVELS = [
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 32 },
+	{ id: 'a2', name: 'Level A2 · Everyday German', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 26 },
+	{ id: 'b2', name: 'Level B2 · Nuance and style', schemeLevel: 'B2', rows: 21 }
 ];
 
 // The Russian packs' levels (#714): the same ids in both explanation languages, as both packs teach the same
@@ -150,6 +159,13 @@ const DE_SOURCE =
 	'grammar points per level are qinqin\u2019s own, and the levels are estimates. Explanations, examples,\n' +
 	'translations and exercises were written by an AI model (Claude, Anthropic) and checked by AI reviewers;\n' +
 	'no native speaker or teacher has reviewed them yet.';
+
+const DE_EN_SOURCE =
+	'German grammar explained in English, for English speakers: the lessons of de-grammar-hr under the same ids.\n' +
+	'The CEFR (Common European Framework of Reference) describes what a learner can do, not which grammar to\n' +
+	'teach: the selection and order of grammar points per level are qinqin\u2019s own, and the levels are\n' +
+	'estimates. Explanations, examples, translations and exercises were written by an AI model (Claude,\n' +
+	'Anthropic) and reviewed by agents acting as teachers of German; no person has reviewed them yet.';
 
 const RU_SOURCE_TAIL =
 	'The CEFR (Common European Framework of Reference) describes what a learner can do, not which grammar to\n' +
@@ -283,6 +299,19 @@ export const PACKS = {
 		maxLessons: 200,
 		readings: false,
 		latin: true
+	},
+	'de-en': {
+		dir: 'de-grammar-en',
+		levels: DE_EN_LEVELS,
+		scheme: null,
+		heading: '# German grammar explained in English — coverage',
+		source: DE_EN_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 100,
+		maxLessons: 200,
+		readings: false,
+		latin: true,
+		twin: 'de-grammar-hr'
 	},
 	ru: {
 		dir: 'ru-grammar',
@@ -981,7 +1010,7 @@ async function main(argv) {
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
 		fail(
-			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));

@@ -63,6 +63,13 @@
    { "id": "ms-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native Malay speaker who heads the Malay department of a Kuala Lumpur language centre and designs its A1-B1 curriculum; decides where the two teachers disagree." }
   ]
  },
+ "ko": {
+  "license": "CC-BY-SA-2.0-KR",
+  "attribution": "Topic labels for Korean words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 2.0 KR: topics taken from each word's semantic category and topic in the Basic Korean Dictionary through the project's tables, or suggested by an agent where the tables give none; suggested labels, checked in samples by agents acting as Korean teachers, not yet by a person. Adapted from: the Basic Korean Dictionary (한국어기초사전, National Institute of Korean Language (국립국어원), https://krdict.korean.go.kr, CC BY-SA 2.0 KR), whose entries key the labels, whose learner levels chose the words, whose semantic categories and topics give most of the topics and whose English meanings (krdict-en) the agent read. Licence: https://creativecommons.org/licenses/by-sa/2.0/kr/",
+  "reviewers": [
+   { "id": "ko-labeller", "kind": "agent", "stage": "suggest", "role": "A lexicographer and teacher of Korean as a foreign language who wrote the tables from the Basic Korean Dictionary's semantic categories and topics to the topic list, and labels the words the tables leave without a topic (and the ones where they are wrong), using their krdict-en meanings." }
+  ]
+ },
  "lt": {
   "attribution": "Topic labels for Lithuanian words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 4.0: topics suggested by an agent and reviewed by agents acting as native-speaker teachers of Lithuanian, not yet by a person. Adapted from: English Wiktionary (Wiktionary contributors, https://en.wiktionary.org, CC BY-SA 4.0), whose Lithuanian entries key the labels (the lt-words pack, via kaikki.org) and whose meanings the agents read (enwiktionary-lt-en), with the AI-written meanings of lt-en-ai; FrequencyWords (Hermit Dave, https://github.com/hermitdave/FrequencyWords, from OpenSubtitles 2018, CC BY-SA 4.0), whose Lithuanian list and the lt-levels placements chose the words. Licence: https://creativecommons.org/licenses/by-sa/4.0/",
   "reviewers": [
