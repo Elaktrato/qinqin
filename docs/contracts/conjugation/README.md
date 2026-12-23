@@ -139,7 +139,8 @@ own table). Left out entirely: the Portuguese simple pluperfect
 and personal infinitive, the Spanish future subjunctive (literary or archaic).
 
 A question asks one person, the next in table order with each answer of the item. It is **recognised** (the form shown,
-the persons to choose from; every person whose cell holds the form is right) first and after a wrong answer, and
+the persons to choose from: the person asked and persons whose cells do not hold the form, so the asked person is the
+one right choice; a wrong answer names every person whose cell holds it) first and after a wrong answer, and
 **produced** (typed) otherwise; a tense where every person has the same form is only produced. A typed answer is
 compared after folding both sides (`tables.json` `check`): lower case, white space collapsed, no final `.` or `!`, and
 the in-word marks the language's profile folds removed (Russian stress, ё as е; Lithuanian accents). The cell's first

@@ -171,8 +171,8 @@ export function tableProduceChoices(word: TableWord, tense: Tense, person: Perso
 
 /**
  * tableRecogniseChoices: the persons to choose from when a form is shown: the person asked and up to three persons
- * whose forms do not hold it; every person whose forms hold it is right (German wir and sie gehen), the person asked
- * first.
+ * whose forms do not hold it, so the asked person is the one right choice; `right` lists every person whose forms
+ * hold it (German wir and sie gehen), the person asked first, for the answer's message.
  */
 export function tableRecogniseChoices(
 	word: TableWord,
