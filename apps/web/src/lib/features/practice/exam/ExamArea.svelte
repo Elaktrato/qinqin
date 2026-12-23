@@ -207,7 +207,6 @@
 		if (left === null || (left.startedAt === exam.startedAt && left.pack === exam.pack))
 			clearRunning(storage, wsId);
 		if (mine !== seq) return true;
-		running = null;
 		const before = history;
 		try {
 			const loaded = examHistory([...((await loadStudyHistory(session.study, wsId)).examEvents ?? []), kept]);
@@ -219,13 +218,18 @@
 			const exam = examHistory([kept]).exams;
 			history = { exams: [...exam, ...(before?.exams ?? [])], notes: before?.notes ?? new Map() };
 		}
+		// Cleared last, so the exam screen does not flash its "no exam" state before the report opens.
+		running = null;
 		if (open) void goto(practiceHref({ view: 'examReport', id: kept.id }));
 		return true;
 	}
 
 	async function saveNote(note: Omit<ExamNote, 'ts'>): Promise<boolean> {
+		// Only into the exam's own workspace: after a switch during the AI call its exam is no longer in the history.
+		if (!history?.exams.some((e) => e.id === note.exam)) return false;
+		const mine = seq;
 		const kept = await session.outbox.recordEvent(examNoteEvent(workspace.id, note));
-		if (kept === null || history === null) return false;
+		if (kept === null || history === null || mine !== seq) return kept !== null;
 		const notes = new Map(history.notes);
 		notes.set(note.exam, { ...note, ts: kept.ts });
 		history = { exams: history.exams, notes };
@@ -251,15 +255,17 @@
 			text={t('practice.exam.run.none')}
 		/>
 	{:else}
-		<ExamRun
-			exam={running}
-			lang={workspace.language}
-			busy={handingIn}
-			error={handInError}
-			onchange={change}
-			onhandin={(exam) => void handIn(exam)}
-			onleave={() => void goto(practiceHref({ view: 'exam' }))}
-		/>
+		{#key `${workspace.id}:${running.pack}:${running.startedAt}`}
+			<ExamRun
+				exam={running}
+				lang={workspace.language}
+				busy={handingIn}
+				error={handInError}
+				onchange={change}
+				onhandin={(exam) => void handIn(exam)}
+				onleave={() => void goto(practiceHref({ view: 'exam' }))}
+			/>
+		{/key}
 	{/if}
 {:else if record !== null && route.view === 'examPrint'}
 	<ExamPrint {record} lang={workspace.language} />
