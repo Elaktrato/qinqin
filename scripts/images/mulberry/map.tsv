@@ -1,4 +1,52 @@
 language	target	sense	concept	score	basis	note
+es	abuela|noun	0	grandmother	100	manual	#207 Starter: grandmother
+es	abuelo|noun	0	grandfather	100	manual	#207 Starter: grandfather
+es	amarillo|adjective	0	yellow	100	manual	#207 Starter: yellow
+es	azul|adjective	0	blue_dark	100	manual	#207 Starter: blue
+es	beber|verb	0	drink_to	100	manual	#207 Starter: to drink
+es	blanco|adjective	0	white	100	manual	#207 Starter: white
+es	cabeza|noun	0	head	100	manual	#207 Starter: head
+es	café|noun	0	coffee	100	manual	#207 Starter: coffee
+es	camisa|noun	0	shirt	100	manual	#207 Starter: shirt
+es	cero|numeral	0	Zero	100	manual	#207 Starter: zero
+es	cinco|numeral	0	five	100	manual	#207 Starter: five
+es	cocinar|verb	0	cook_to	100	manual	#207 Starter: to cook
+es	correr|verb	0	run_to	100	manual	#207 Starter: to run
+es	cuatro|numeral	0	four	100	manual	#207 Starter: four
+es	desayuno|noun	0	breakfast_1	100	manual	#207 Starter: breakfast
+es	diez|numeral	0	ten	100	manual	#207 Starter: ten
+es	dinero|noun	0	money	100	manual	#207 Starter: money
+es	dos|numeral	0	two	100	manual	#207 Starter: two
+es	hermana|noun	0	sister	100	manual	#207 Starter: sister
+es	hermano|noun	0	brother	100	manual	#207 Starter: brother
+es	hija|noun	0	daughter	100	manual	#207 Starter: daughter
+es	hijo|noun	0	son	100	manual	#207 Starter: son
+es	invierno|noun	0	winter	100	manual	#207 Starter: winter
+es	leche|noun	0	milk_bottle	100	manual	#207 Starter: milk
+es	madre|noun	0	mum_parent	100	manual	#207 Starter: mother
+es	marrón|adjective	0	brown	100	manual	#207 Starter: brown
+es	médico|noun	0	doctor_1a	100	manual	#207 Starter: doctor
+es	mesa|noun	0	table	100	manual	#207 Starter: table
+es	nadar|verb	0	swim_to	100	manual	#207 Starter: to swim
+es	naranja|noun	0	orange	100	manual	#207 Starter: orange
+es	negro|adjective	0	black	100	manual	#207 Starter: black
+es	nevera|noun	0	fridge	100	manual	#207 Starter: fridge
+es	nueve|numeral	0	nine	100	manual	#207 Starter: nine
+es	ocho|numeral	0	eight	100	manual	#207 Starter: eight
+es	oír|verb	0	hear_to	100	manual	#207 Starter: to hear
+es	padre|noun	0	dad_parent	100	manual	#207 Starter: father
+es	pantalón|noun	0	trousers	100	manual	#207 Starter: trousers
+es	rojo|adjective	0	red	100	manual	#207 Starter: red
+es	rosa|adjective	0	pink	100	manual	#207 Starter: pink
+es	seis|numeral	0	six	100	manual	#207 Starter: six
+es	siete|numeral	0	seven	100	manual	#207 Starter: seven
+es	sopa|noun	0	soup	100	manual	#207 Starter: soup
+es	té|noun	0	teapot	100	manual	#207 Starter: tea
+es	tres|numeral	0	three	100	manual	#207 Starter: three
+es	uno|numeral	0	one	100	manual	#207 Starter: one
+es	vaso|noun	0	glass_drinking	100	manual	#207 Starter: glass
+es	verano|noun	0	summer	100	manual	#207 Starter: summer
+es	verde|adjective	0	green	100	manual	#207 Starter: green
 ja	j:1001820	1	money	75	gloss	お金
 ja	j:1002030	1	bow	75	gloss	お辞儀
 ja	j:1002170	1	daughter	75	gloss	お嬢さん
@@ -1800,6 +1848,101 @@ ja	j:2858813	1	back	75	gloss	裏面
 ja	j:2859936	1	why	75	gloss	何故
 ja	j:2860960	1	cereal	75	gloss	シリアル
 ja	j:2869620	3	smooth	75	gloss	気持ちがいい
+ms	abang	0	brother	100	manual	#210 Starter: brother
+ms	anak lelaki	0	son	100	manual	#210 Starter: son
+ms	anak perempuan	0	daughter	100	manual	#210 Starter: daughter
+ms	baju	0	shirt	100	manual	#210 Starter: shirt
+ms	bapa	0	dad_parent	100	manual	#210 Starter: father
+ms	berenang	0	swim_to	100	manual	#210 Starter: to swim
+ms	biru	0	blue_dark	100	manual	#210 Starter: blue
+ms	datuk	0	grandfather	100	manual	#210 Starter: grandfather
+ms	dengar	0	hear_to	100	manual	#210 Starter: to hear
+ms	doktor	0	doctor_1a	100	manual	#210 Starter: doctor
+ms	dua	0	two	100	manual	#210 Starter: two
+ms	empat	0	four	100	manual	#210 Starter: four
+ms	enam	0	six	100	manual	#210 Starter: six
+ms	garpu	0	fork	100	manual	#210 Starter: fork
+ms	gelas	0	glass_drinking	100	manual	#210 Starter: glass
+ms	hijau	0	green	100	manual	#210 Starter: green
+ms	hitam	0	black	100	manual	#210 Starter: black
+ms	ibu	0	mum_parent	100	manual	#210 Starter: mother
+ms	kakak	0	sister	100	manual	#210 Starter: sister
+ms	kedai	0	shop	100	manual	#210 Starter: shop
+ms	kepala	0	head	100	manual	#210 Starter: head
+ms	kopi	0	coffee	100	manual	#210 Starter: coffee
+ms	kuning	0	yellow	100	manual	#210 Starter: yellow
+ms	lapan	0	eight	100	manual	#210 Starter: eight
+ms	lari	0	run_to	100	manual	#210 Starter: to run
+ms	lima	0	five	100	manual	#210 Starter: five
+ms	masak	0	cook_to	100	manual	#210 Starter: to cook
+ms	meja	0	table	100	manual	#210 Starter: table
+ms	merah	0	red	100	manual	#210 Starter: red
+ms	merah jambu	0	pink	100	manual	#210 Starter: pink
+ms	minum	0	drink_to	100	manual	#210 Starter: to drink
+ms	nenek	0	grandmother	100	manual	#210 Starter: grandmother
+ms	peti sejuk	0	fridge	100	manual	#210 Starter: fridge
+ms	putih	0	white	100	manual	#210 Starter: white
+ms	sarapan	0	breakfast_1	100	manual	#210 Starter: breakfast
+ms	satu	0	one	100	manual	#210 Starter: one
+ms	seluar	0	trousers	100	manual	#210 Starter: trousers
+ms	sembilan	0	nine	100	manual	#210 Starter: nine
+ms	sepuluh	0	ten	100	manual	#210 Starter: ten
+ms	sifar	0	Zero	100	manual	#210 Starter: zero
+ms	skirt	0	skirt	100	manual	#210 Starter: skirt
+ms	sup	0	soup	100	manual	#210 Starter: soup
+ms	susu	0	milk_bottle	100	manual	#210 Starter: milk
+ms	teh	0	teapot	100	manual	#210 Starter: tea
+ms	tiga	0	three	100	manual	#210 Starter: three
+ms	tujuh	0	seven	100	manual	#210 Starter: seven
+ms	wang	0	money	100	manual	#210 Starter: money
+ko	krdict:17204	0	money	100	manual	#209 Starter: money
+ko	krdict:17234	0	yellow	100	manual	#209 Starter: yellow
+ko	krdict:17284	0	eight	100	manual	#209 Starter: eight
+ko	krdict:17287	0	shop	100	manual	#209 Starter: shop
+ko	krdict:20219	0	spring	100	manual	#209 Starter: spring
+ko	krdict:20240	0	son	100	manual	#209 Starter: son
+ko	krdict:20256	0	doctor_1a	100	manual	#209 Starter: doctor
+ko	krdict:20279	0	one	100	manual	#209 Starter: one
+ko	krdict:21130	0	pink	100	manual	#209 Starter: pink
+ko	krdict:25389	0	green	100	manual	#209 Starter: green
+ko	krdict:26148	0	dad_parent	100	manual	#209 Starter: dad
+ko	krdict:26849	0	red	100	manual	#209 Starter: red
+ko	krdict:27368	0	morning	100	manual	#209 Starter: morning
+ko	krdict:27372	0	coffee	100	manual	#209 Starter: coffee
+ko	krdict:27375	0	grandmother	100	manual	#209 Starter: grandmother
+ko	krdict:29602	0	three	100	manual	#209 Starter: three
+ko	krdict:29609	0	nine	100	manual	#209 Starter: nine
+ko	krdict:29614	0	six	100	manual	#209 Starter: six
+ko	krdict:30196	0	wife	100	manual	#209 Starter: wife
+ko	krdict:30210	0	daughter	100	manual	#209 Starter: daughter
+ko	krdict:31502	0	wallet	100	manual	#209 Starter: wallet
+ko	krdict:31505	0	piano	100	manual	#209 Starter: piano
+ko	krdict:31524	0	fridge	100	manual	#209 Starter: fridge
+ko	krdict:31663	0	black	100	manual	#209 Starter: black
+ko	krdict:31919	0	husband	100	manual	#209 Starter: husband
+ko	krdict:32204	0	autumn	100	manual	#209 Starter: autumn
+ko	krdict:34869	0	two	100	manual	#209 Starter: two
+ko	krdict:34873	0	four	100	manual	#209 Starter: four
+ko	krdict:57331	0	skirt	100	manual	#209 Starter: skirt
+ko	krdict:58111	0	five	100	manual	#209 Starter: five
+ko	krdict:62883	0	white	100	manual	#209 Starter: white
+ko	krdict:64367	0	winter	100	manual	#209 Starter: winter
+ko	krdict:64682	0	drink_to	100	manual	#209 Starter: to drink
+ko	krdict:66234	0	head	100	manual	#209 Starter: head
+ko	krdict:66249	0	trousers	100	manual	#209 Starter: trousers
+ko	krdict:66321	0	run_to	100	manual	#209 Starter: to run
+ko	krdict:67098	0	mum_parent	100	manual	#209 Starter: mum
+ko	krdict:67701	0	summer	100	manual	#209 Starter: summer
+ko	krdict:67805	0	ten	100	manual	#209 Starter: ten
+ko	krdict:70778	0	seven	100	manual	#209 Starter: seven
+ko	krdict:70874	0	plate	100	manual	#209 Starter: plate
+ko	krdict:71305	0	blue	100	manual	#209 Starter: blue
+ko	krdict:72039	0	desk	100	manual	#209 Starter: desk
+ko	krdict:74104	0	hear_to	100	manual	#209 Starter: to listen
+ko	krdict:74121	0	grandfather	100	manual	#209 Starter: grandfather
+ko	krdict:74178	0	night	100	manual	#209 Starter: night
+ko	krdict:84716	0	fork	100	manual	#209 Starter: fork
+ko	krdict:9471	0	cook_to	100	manual	#209 Starter: to cook
 pt	amarelo|adjective	0	yellow	100	manual	#748 Starter: yellow
 pt	avó|noun	0	grandmother	100	manual	#748 Starter: grandmother
 pt	avô|noun	0	grandfather	100	manual	#748 Starter: grandfather

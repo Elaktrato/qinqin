@@ -12,5 +12,8 @@ that the export lists under their head word's id (갈수록 태산, 갈 길이 �
 내리사랑). One English lemma (배 pear) holds a stray U+0008, as the real export has a few, so the control-character
 stripper is tested.
 
+`overrides.tsv` is the excerpt's meaning-overrides file, empty: the tests build with it (`--overrides`) because the
+real `../overrides.tsv` names entries the excerpt lacks, and a build fails on an override that matches nothing.
+
 `pin.json` pins the excerpt as `pin.json` beside the tool pins the real export. `golden/` is the build of the excerpt
 (`go test ./tools/koreanpacks -run TestGolden -update` rewrites it after a deliberate change).

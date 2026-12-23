@@ -23,3 +23,13 @@ export function relatedWords(entry: Entry): string[] {
 export function wordsStartingWith<T extends { written: string }>(hits: readonly T[], char: string, max: number): T[] {
 	return hits.filter((h) => h.written !== char && h.written.startsWith(char)).slice(0, max);
 }
+
+/**
+ * A Hanja's words in a language that keeps them in the word's origin (Korean, #209 K9: 學 → 학교, 학생): the search hits
+ * the server found by their origin, never an affix (-학, 학-), at most `max`.
+ */
+export function wordsWithHanja<T extends { written: string; source: string }>(hits: readonly T[], max: number): T[] {
+	return hits
+		.filter((h) => h.source === 'origin' && !h.written.startsWith('-') && !h.written.endsWith('-'))
+		.slice(0, max);
+}

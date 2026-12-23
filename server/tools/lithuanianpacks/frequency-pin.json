@@ -1,0 +1,10 @@
+{
+  "note": "FrequencyWords' Lithuanian list the lt-frequency pack is built from (#206). The lithuanian-packs workflow downloads it from raw.githubusercontent.com at this commit; go run ./tools/lithuanianpacks frequency checks its size and SHA-256 before it builds. Read on 2026-12-23 from github.com (docs/sources.md, Lithuanian): README.md says \"MIT License for code. CC-by-sa-4.0 for content.\"; the list is content (OpenSubtitles 2018).",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/lt/lt_full.txt",
+  "bytes": 4005471,
+  "sha256": "7a210877f07bc5e25b192a33c845fbeca389b1c13bb8a3861d4f9aeec772ba8f",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-23"
+}

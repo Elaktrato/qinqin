@@ -113,7 +113,7 @@ describe('ReadNextSection', () => {
 	});
 
 	it('is not shown for a language without word counts', () => {
-		render(ReadNextSection, { context: ctx.context, props: { workspace: ws({}, 'es') } });
+		render(ReadNextSection, { context: ctx.context, props: { workspace: ws({}, 'fr') } });
 		expect(screen.queryByTestId('read-next')).toBeNull();
 		expect(loadReadNext).not.toHaveBeenCalled();
 	});

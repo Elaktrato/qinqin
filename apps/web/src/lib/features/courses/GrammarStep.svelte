@@ -7,9 +7,10 @@
 	import { tick } from 'svelte';
 	import { useSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { exampleReadingLang, exampleReadingText } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
-	import { Button, SectionHeading } from '#lib/ui/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import ClozeChoice from '#lib/features/grammar/ClozeChoice.svelte';
 	import { buildExercises, clozeParts } from '#lib/features/grammar/exercises.ts';
 	import { loadDisplayLesson, type DisplayLesson } from '#lib/features/grammar/lessonData.ts';
@@ -109,7 +110,9 @@
 	<Button variant="primary" onclick={() => ondone(0, 0)}>{t('courses.player.continue')}</Button>
 {:else if phase === 'explain'}
 	<section class="grammar" aria-labelledby="grammar-title">
-		<SectionHeading id="grammar-title" text={data.lesson.title} />
+		<!-- The lesson's own title, as written: a section heading's capitals would change its IPA (/ɐ/ is no Ɐ) and
+		     German nouns. The same size as a note page's title. -->
+		<h2 id="grammar-title" class="title">{data.lesson.title}</h2>
 		{#each data.lesson.pattern as line, i (i)}<p class="pattern" lang={data.textLang}>{line}</p>{/each}
 		{#if data.lesson.summary}<p class="summary">{data.lesson.summary}</p>{/if}
 		{#each data.lesson.body as para, i (i)}<p>{para}</p>{/each}
@@ -122,7 +125,12 @@
 								at + ex.focus.length
 							)}{:else}{ex.text}{/if}
 					</p>
-					{#if roman.text(ex.reading, data.view.pack.language)}<p class="reading">{ex.reading}</p>{/if}
+					{#if roman.text(ex.reading, data.view.pack.language)}<p
+							class="reading"
+							lang={exampleReadingLang(ex.reading, data.view.pack.language)}
+						>
+							{exampleReadingText(ex.reading, data.view.pack.language)}
+						</p>{/if}
 					<p class="translation">{ex.translation}</p>
 					<GrammarDiagram text={ex.text} parts={ex.diagram} lang={data.textLang} />
 				</li>
@@ -161,6 +169,11 @@
 {/if}
 
 <style>
+	.title {
+		margin: 0 0 var(--space-3);
+		font-size: var(--font-size-l);
+	}
+
 	.grammar p,
 	.examples p {
 		margin-block: 0 var(--space-2);

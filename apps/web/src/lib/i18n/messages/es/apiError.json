@@ -127,6 +127,7 @@
 	"apiError.noSpeech": "Este proveedor no tiene voces de IA. Elige OpenAI o Google Gemini.",
 	"apiError.noSubscription": "Todavía no hay ningún dispositivo suscrito a las notificaciones push web.",
 	"apiError.noVision": "Este modelo no puede leer fotos. Léela con el OCR local.",
+	"apiError.notEmpty": "Este espacio de trabajo ya contiene algo, así que se ha conservado.",
 	"apiError.notEnabled": "La verificación en dos pasos con una app de autenticación no está activada.",
 	"apiError.notFound": "No se encontró. Puede que se haya eliminado.",
 	"apiError.notImplemented": "Esto no está disponible aquí.",

@@ -1,6 +1,7 @@
 <script lang="ts">
-	// The write mode of the trainer (#62): one kana drawn stroke by stroke on the writing pad the flashcards use. The
-	// stroke data comes from the server's Japanese stroke pack (KanjiVG), asked for in the language of the system.
+	// The write mode of the trainer (#62): one kana or jamo drawn stroke by stroke on the writing pad the flashcards use.
+	// The stroke data comes from the server's Japanese stroke pack (KanjiVG), asked for in the language of the system,
+	// or from the trainer's own data (`bundled`: Hangul, Korean plan K10).
 	// The pad judges the strokes; this component only loads the data, offers the stroke hint and the reveal, and
 	// reports the outcome once the glyph is finished.
 	import { untrack } from 'svelte';
@@ -17,6 +18,7 @@
 		glyph,
 		sound,
 		language,
+		bundled = null,
 		done,
 		onfinish,
 		onskip
@@ -25,6 +27,8 @@
 		/** What the learner is asked to write (the romanisation), for the pad's label. */
 		sound: string;
 		language: string;
+		/** The system's own stroke data (./strokeSource.ts), or null to ask the server. */
+		bundled?: ((glyph: string) => unknown) | null;
 		/** The question is answered: the pad shows the finished glyph and nothing is offered. */
 		done: boolean;
 		onfinish: (outcome: CharOutcome, hints: number) => void;
@@ -56,6 +60,16 @@
 			phase = 'loading';
 			strokes = null;
 		});
+		const own = bundled;
+		if (own !== null) {
+			const raw = own(ch);
+			const parsed = raw === null ? null : parseStrokeData(ch, raw);
+			untrack(() => {
+				strokes = parsed;
+				phase = parsed === null ? 'missing' : 'ready';
+			});
+			return;
+		}
 		void fetchStrokeData(session.caches.strokes, ch, undefined, lang).then((result) => {
 			if (cancelled) return;
 			if (result.kind === 'missing') {

@@ -423,11 +423,12 @@
 		background: var(--panel);
 		color: var(--text);
 		font-weight: var(--weight-strong);
-		box-shadow: var(--shadow-float);
 		transform: translateY(-200%);
 	}
 
+	/* The shadow only while shown: hidden above the page, its blur still reached into the top-left corner. */
 	.skip-link:focus {
+		box-shadow: var(--shadow-float);
 		transform: none;
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);

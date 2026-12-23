@@ -71,9 +71,10 @@ collection). Keys in use:
 | `starter` | object `{enabled: boolean, scope: "base" \| "all"}` | `enabled` false and `scope` `base`, member by member (anything but a boolean, or a scope that is neither, is the default) | `starter/starter.ts` | Settings > Study > Starter mode; Home's Starter offer |
 | `visualAids` | object: aid (`pictures`, `toneColors`, `toneContour`, `anatomy`, `grammarDiagrams`, `wordMaps`, `pitchAccent`) → boolean | each switch alone: `true` (absent, not a boolean, unknown members ignored; `toneContour` is `false` when only `toneColors: false` is stored); see `aids/visual-aids.json` | `aids/visualAids.ts` | Settings > Study > Visual aids (a switch at a time, by merge patch) |
 | `romanisation` | object: romanisation type (`pinyin`, `bopomofo`, `romaji`) → `always` \| `never` | each type alone: `always` (absent, unknown or invalid members ignored); see `romanisation.json` | `languages/romanisation.ts` | Settings > Study > Romanisation (a type at a time, by merge patch) |
-| `ipaCards` | `back` \| `never` | `back` (absent or unknown values too); see `ipa-cards.json` | `languages/ipaCards.ts` | Settings > Reading aids > IPA on cards (a language whose profile has `ipa`: Portuguese) |
+| `ipaCards` | `back` \| `never` | `back` (absent or unknown values too); see `ipa-cards.json` | `languages/ipaCards.ts` | Settings > Reading aids > IPA on cards (a language whose profile has `ipa`: Portuguese, Spanish) |
 | `grammarLanguage` | string: a language code (its lower-case primary subtag is read) | absent (or not a code): the workspace's meaning language, else the interface language, each only when a grammar pack offers it; see `grammar/explanation.json` | `features/grammar/explanation.ts` | Grammar page > Explanations in (when the language's lessons come in more than one explanation language, #766) |
 | `script` | string `"simplified"` or `"traditional"` | `"simplified"` (anything but `"traditional"`); Chinese workspaces only, other languages ignore it | `languages/hanScript.ts` | Settings > Reading aids > Chinese characters; the Chinese course's `choice: "script"` note |
+| `setupStart` | boolean | `false` (anything but `true`) | `starter/startOffer.ts` | Setup step 2 (where you start) sets it when the answer was acted on ("new", or "some" with a level declared); Home's start offer then leaves out "Find my level first" and "I know some already" |
 | `interfaceLanguage` | string: a language tag (`i18n/language-tags.json`, not empty) | absent: the account's interface language (`""`, `null`, a malformed tag or any other value reads the same); see `interface-language.json` | `i18n/workspaceLanguage.ts` | Settings > Workspaces > Interface language (`null` clears it) |
 | `masteryMap` | object `{grading, includeOutside, levels}` | each member alone: the language's default grading, `includeOutside` false, every level; see `mastery-map.json` | `stats/mapGrading.ts` | Stats → Characters (a member at a time, by merge patch) |
 | `tones` | object `{showSandhi: boolean, gradeSpoken: boolean}` | `showSandhi` true, `gradeSpoken` false, member by member (anything but a boolean is the default); see `tones.json` | `exercises/toneSettings.ts` | Settings > Study > Tones (a switch at a time, by merge patch; Chinese workspaces) |
@@ -108,7 +109,7 @@ Compare stored settings as JSON values, never as text.
 
 ## Show IPA on cards (`ipaCards`, #745)
 
-A language whose profile has `ipa` (`languages/profiles.json`: Portuguese) shows its words' IPA readings on a card
+A language whose profile has `ipa` (`languages/profiles.json`: Portuguese, and Spanish since #207) shows its words' IPA readings on a card
 with the answer only (`back`, the default) or not at all (`never`). On a card's front an IPA reading is never shown and
 never a hint, whatever the mode (`cards/hints.json`); the word page and the lookup popup always show it. German's IPA
 stays a plain reading (its profile has no `ipa`). One rule, `cardReadings` (`languages/ipaCards.ts`), for every card.

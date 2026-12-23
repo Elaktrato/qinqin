@@ -8,8 +8,8 @@ for your language says so.
 
 ## The bundled courses
 
-qinqin ships five courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`):
+qinqin ships seven courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`, `es-course`, `ms-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -45,9 +45,26 @@ qinqin ships five courses, installed with the other bundled packs (`zh-course`, 
   course leaves out about 100 words (word forms, names, Brazilian-only and genre words of a frequency band).
   Titles, explanations and translations are in English and in German, and a German interface opens the German grammar
   lessons (`pt-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set in Portugal.
+- **Spanish (Spain, ≈ A1–B1):** the Spanish of Spain (*vosotros*, Spain's words, Madrid's /θ/ and jota); Latin
+  American forms are mentioned, not taught. A start section "Sounds and spelling": the five vowels, stress and the
+  written accent, b, v, d and the two r sounds, c, z, s and the jota, ll, y, ch, ñ, h and x, diphthongs, linking and
+  intonation (the pronunciation lessons of the Spanish grammar, each sound written in IPA), then first phrases
+  (greetings, *tú*, *vosotros* and *usted*, please and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (16)
+  and ≈ B1 (15). The words come from `es-levels` (estimated levels, not the official Instituto Cervantes levels) once
+  your server has it; the course leaves out about 130 words (forms of *un* and the vulgar and genre words of a
+  frequency band). Titles, explanations and translations are in English and in German, and a German interface opens
+  the German grammar lessons (`es-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set
+  in Spain. It was reviewed by agents acting as native-speaker teachers of the Spanish of Spain, not yet by a person.
+- **Malay (≈ A1–B1):** the Malay of Malaysia (Bahasa Melayu, Rumi spelling), not Indonesian. A start section
+  "Sounds and spelling": what Malay is and where it is spoken, the letters, the two e sounds and stress, ng and ny,
+  the final k and spelling (the sounds lessons of the Malay grammar, in IPA), then greetings, please and thank you,
+  saying "you", and numbers to 20; then ≈ A1 (12 units), ≈ A2 (13) and ≈ B1 (12). The words come from `ms-levels`
+  (estimated levels, not an official list) once your server has it; the course leaves out 98 words (film words,
+  alcohol, gambling and pork, insults, spelling variants and Indonesian forms). Titles, explanations and translations
+  are in English. Every unit of ≈ A1–B1 has a reading text, set in Malaysia.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
-≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese) each end with a short reading text written for the course, with a translation; it uses the words you have met
+≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese, Spanish and Malay) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
@@ -76,7 +93,7 @@ time.
 - **New words:** each word with its reading (unless you hide that romanisation, Settings → Reading aids), its meaning and
   the device voice (a single character also shows its [origin and historical forms](Searching-and-entries#entries) where the server has them), then a short check: what each word means, and which word means what. A wrong answer is asked once
   more at the end.
-- **Script:** the unit's hanzi or kanji, and a link to the [Scripts trainer](Scripts-trainer) for kana.
+- **Script:** the unit's hanzi or kanji; for a writing system (kana, Cyrillic, zhuyin) one round of the [Scripts trainer](Scripts-trainer) inside the lesson (ten questions, its answers count in the trainer too) before **Continue**, with a link to the trainer for more.
 - **Grammar:** a [grammar lesson](Grammar-lessons) and its fill-the-gap exercises; it counts as a grammar run too.
 - **Practice:** a mixed round over the unit's words (meaning, word, and listening when your device has a voice).
 - **Listening** and **speaking:** hear a word and pick it; hear it and say it. A listening lesson needs a voice for
@@ -155,7 +172,9 @@ the beginning of the course, nothing skipped. Everything you pass is skipped as 
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
   card, a known word or a finished lesson, or when you choose **Not now** (on this device; in the home page's edit
-  mode its × does the same, and the list of hidden widgets brings it back).
+  mode its × does the same, and the list of hidden widgets brings it back). A workspace where
+  [Setup](Getting-started) already acted on where you start (new to the language, or a level marked as known) is
+  offered only the first two.
 - **Course work counts**: a finished lesson (except a grammar lesson, which counts as a grammar lesson), a unit test
   and a section exam are each a point on the [heatmap](Stats-and-heatmap) (once a day each), 20 XP, and a day for your
   streak; "Course lessons" is a [daily goal](Daily-goals) and a row of the [weekly summary](Weekly-summary).

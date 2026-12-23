@@ -1,0 +1,100 @@
+{
+	"entries": [
+		{
+			"written": "hola",
+			"kind": "word",
+			"pos": [
+				"interjection"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/ˈola/"
+				}
+			],
+			"glosses": [
+				"hello"
+			]
+		},
+		{
+			"written": "gracias",
+			"kind": "word",
+			"pos": [
+				"interjection"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/ˈɡɾaθjas/"
+				}
+			],
+			"glosses": [
+				"thank you"
+			]
+		},
+		{
+			"written": "sí",
+			"kind": "word",
+			"pos": [
+				"adverb"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/ˈsi/"
+				}
+			],
+			"glosses": [
+				"yes"
+			]
+		},
+		{
+			"written": "no",
+			"kind": "word",
+			"pos": [
+				"adverb"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/ˈno/"
+				}
+			],
+			"glosses": [
+				"no"
+			]
+		},
+		{
+			"written": "adiós",
+			"kind": "word",
+			"pos": [
+				"interjection"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/aˈðjos/"
+				}
+			],
+			"glosses": [
+				"goodbye"
+			]
+		},
+		{
+			"written": "perdón",
+			"kind": "word",
+			"pos": [
+				"interjection"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/peɾˈðon/"
+				}
+			],
+			"glosses": [
+				"sorry"
+			]
+		}
+	]
+}

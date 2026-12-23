@@ -89,7 +89,7 @@ Malay as interface languages too, and a timed practice exam for Japanese (#659).
 Technical debt and docs from the survey of 2026-12-04, worked through between the owner's own fixes while daily
 driving, before v1.0:
 
-- The owner's drawings: level badges (#107; the lotus stages and the vacation moon are in).
+- The owner's drawings: level badges (#919).
 
 ### v1.0 — ready to show others
 

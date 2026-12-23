@@ -3,7 +3,7 @@
 // whose time is up is handed in the next time the practice exams open (ExamArea); one never opened again is dropped
 // RUNNING_TTL_MS after its time ended.
 
-import { parseItem, isSection, type ExamItem, type Section } from './pack';
+import { isAnswer, parseItem, isSection, type ExamAnswer, type ExamItem, type Scoring, type Section } from './pack';
 import type { StudyEventBody } from '#lib/api/types.ts';
 import type { ExamMode } from './exam';
 
@@ -11,13 +11,14 @@ export interface RunningExam {
 	pack: string;
 	version: string;
 	level: string;
+	scoring: Scoring;
 	mode: ExamMode;
 	part?: Section;
 	minutes: number;
 	/** When it started, ms. */
 	startedAt: number;
 	items: ExamItem[];
-	answers: Record<string, number>;
+	answers: Record<string, ExamAnswer>;
 	flagged: string[];
 	/** Show the instructions in the interface language where the pack has them. */
 	translated: boolean;
@@ -75,15 +76,20 @@ export function parseRunning(raw: string | null, now: number): RunningExam | nul
 	const minutes = typeof v.minutes === 'number' && v.minutes > 0 ? v.minutes : 0;
 	if (!Number.isFinite(startedAt) || items.length === 0 || minutes === 0) return null;
 	if (now - (startedAt + minutes * 60_000) > RUNNING_TTL_MS) return null;
-	const answers: Record<string, number> = {};
+	const byId = new Map(items.flatMap((it) => it.questions.map((q) => [q.id, q] as const)));
+	const answers: Record<string, ExamAnswer> = {};
 	if (isRecord(v.answers)) {
-		for (const [id, a] of Object.entries(v.answers)) if (typeof a === 'number' && a >= 0 && a <= 3) answers[id] = a;
+		for (const [id, a] of Object.entries(v.answers)) {
+			const q = byId.get(id);
+			if (q !== undefined && isAnswer(q, a)) answers[id] = a;
+		}
 	}
 	const mode: ExamMode = v.mode === 'short' || v.mode === 'part' ? v.mode : 'full';
 	const out: RunningExam = {
 		pack: v.pack,
 		version: typeof v.version === 'string' ? v.version : '',
 		level: typeof v.level === 'string' ? v.level : '',
+		scoring: v.scoring === 'hsk' ? 'hsk' : 'jlpt',
 		mode,
 		minutes,
 		startedAt,

@@ -36,6 +36,7 @@
 	"common.keyboard.backspace": "Backspace",
 	"common.keyboard.name": "{language}キーボード",
 	"common.keyboard.phonetic": "フォネティック",
+	"common.keyboard.shift": "Shift",
 	"common.keyboard.show": "画面キーボード",
 	"common.keyboard.space": "Space",
 	"common.loading": "読み込み中…",

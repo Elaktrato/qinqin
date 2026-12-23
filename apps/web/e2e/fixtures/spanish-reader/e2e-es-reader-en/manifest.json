@@ -1,0 +1,11 @@
+{
+	"id": "e2e-es-reader-en",
+	"name": "Spanish end-to-end test meanings of levantar (English)",
+	"version": "1",
+	"type": "dictionary",
+	"language": "es",
+	"glossLanguage": "en",
+	"license": "CC0-1.0",
+	"attribution": "Qinqin project — hand-written test data",
+	"format": "glosses-json"
+}

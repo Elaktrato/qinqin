@@ -2,6 +2,7 @@
 	// One exercise of a grammar review (#181): fill the gap with the lesson's authored distractors, or put the
 	// sentence's words in order; then the sentence (its reading through the romanisation switches) and Next.
 	import { t } from '#lib/i18n/index.ts';
+	import { exampleReadingLang, exampleReadingText } from '#lib/i18n/lang.ts';
 	import { tick } from 'svelte';
 	import { segmentBatch } from '#lib/api/segment.ts';
 	import { loadTokens } from '#lib/exercises/wordSalad.ts';
@@ -93,7 +94,12 @@
 {#if result !== null}
 	<section class="reveal" aria-label={t('grammar.practice.sentence')}>
 		<p class="sentence" lang={textLang}>{exercise.example.text}</p>
-		{#if roman.text(exercise.example.reading, language)}<p class="reading">{exercise.example.reading}</p>{/if}
+		{#if roman.text(exercise.example.reading, language)}<p
+				class="reading"
+				lang={exampleReadingLang(exercise.example.reading, language)}
+			>
+				{exampleReadingText(exercise.example.reading, language)}
+			</p>{/if}
 	</section>
 	<Button variant="primary" wide bind:element={nextButton} onclick={() => onNext(result === true)}>
 		{last ? t('grammar.practice.finish') : t('grammar.practice.next')}

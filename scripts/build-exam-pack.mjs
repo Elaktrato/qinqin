@@ -13,11 +13,14 @@
 // per question type, how many items and questions there are and how many one full exam draws.
 //
 // The rules (the same as Go's exampacks.CheckItem; docs/contracts/exam-packs/items.json holds cases both run):
-// every item's id is <level>-<type>-NNNN, unique; four different choices; answer 0–3; an English explanation; at
-// most one of tests.word {form, reading?} and tests.grammar "<pack>:<lesson>" (the lesson must exist in
-// plugins/data/<pack>/lessons.json). Per question type, the stem underlines one part (__…__), holds one gap
-// （　）, or four blanks ＿＿＿ with one ＿★＿ and the parts' order; text items have a passage and their questions,
-// numbered <item id>-1, -2, …; text-grammar texts mark their blanks [1], [2], … in the questions' order.
+// every item's id is <level>-<type>-NNNN, unique; as many different choices as the paper's `choices` (4, or 3;
+// sentence-order always 4) and the right one's index; an English explanation; at most one of tests.word {form,
+// reading?} and tests.grammar "<pack>:<lesson>" (the lesson must exist in plugins/data/<pack>/lessons.json). Per
+// question type, the stem underlines one part (__…__), holds one gap （　）, a pinyin gap （yě）, or four blanks ＿＿＿
+// with one ＿★＿ and the parts' order; text items have a passage and their questions, numbered <item id>-1, -2, …;
+// text-grammar texts mark their blanks [1], [2], … in the questions' order; bank items have 3 to 7 options and
+// questions answering with a different option each; write-character questions have `accept` instead of choices.
+// No member may be null. The full rules: docs/contracts/exam-packs/README.md.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -38,8 +41,12 @@ export const TYPES = [
 	{ id: 'long-text', section: 'reading', shape: 'text', minTexts: 1 },
 	{ id: 'compare-texts', section: 'reading', shape: 'text', minTexts: 2 },
 	{ id: 'opinion-text', section: 'reading', shape: 'text', minTexts: 1 },
-	{ id: 'info-search', section: 'reading', shape: 'text', minTexts: 1 }
+	{ id: 'info-search', section: 'reading', shape: 'text', minTexts: 1 },
+	{ id: 'match-reply', section: 'reading', shape: 'bank' },
+	{ id: 'word-bank', section: 'reading', shape: 'bank-gap' },
+	{ id: 'write-character', section: 'writing', shape: 'pinyin' }
 ];
+const isBank = (type) => type.shape === 'bank' || type.shape === 'bank-gap';
 
 const LIMITS = {
 	stem: 2000,
@@ -49,7 +56,9 @@ const LIMITS = {
 	label: 200,
 	field: 200,
 	questions: 10,
-	texts: 4
+	texts: 4,
+	bank: [3, 7],
+	accept: 4
 };
 const bytes = (s) => Buffer.byteLength(s, 'utf8');
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -63,12 +72,15 @@ const ITEM_KEYS = [
 	'choices',
 	'answer',
 	'order',
+	'accept',
 	'explanation',
 	'tests',
 	'passage',
+	'bank',
 	'questions'
 ];
-const QUESTION_KEYS = ['id', 'stem', 'choices', 'answer', 'order', 'explanation', 'tests'];
+const QUESTION_KEYS = ['id', 'stem', 'choices', 'answer', 'order', 'accept', 'explanation', 'tests'];
+const PINYIN_GAP = /（[A-Za-zÜüĀāÁáǍǎÀàĒēÉéĚěÈèĪīÍíǏǐÌìŌōÓóǑǒÒòŪūÚúǓǔÙùǕǖǗǘǙǚǛǜ ]+）/g;
 
 function fail(message) {
 	throw new PackError(message);
@@ -89,8 +101,21 @@ function checkTexts(m, max, where) {
 
 const count = (re, s) => (s.match(re) ?? []).length;
 
-/** checkQuestion checks one question (a single item's fields, or one question of a text item) of a question type. */
-function checkQuestion(q, type, where, grammarLessons) {
+function checkOptions(options, what, where) {
+	const seen = new Set();
+	options.forEach((c, i) => {
+		if (typeof c !== 'string' || c.trim() === '' || bytes(c.trim()) > LIMITS.choice)
+			fail(`${where}: ${what} ${i + 1} is empty or longer than ${LIMITS.choice} bytes`);
+		if (seen.has(c.trim())) fail(`${where}: ${what} "${c}" twice`);
+		seen.add(c.trim());
+	});
+}
+
+/**
+ * checkQuestion checks one question (a single item's fields, or one question of a text or bank item) of a question
+ * type; bank is the bank item's options, choices how many choices the paper's questions offer.
+ */
+function checkQuestion(q, type, where, grammarLessons, choices, bank) {
 	if (q.stem !== undefined && typeof q.stem !== 'string') fail(`${where}: stem must be text`);
 	const stem = (q.stem ?? '').trim();
 	if (bytes(q.stem ?? '') > LIMITS.stem) fail(`${where}: stem longer than ${LIMITS.stem} bytes`);
@@ -99,7 +124,7 @@ function checkQuestion(q, type, where, grammarLessons) {
 		const n = count(/__([^_]+?)__/g, stem);
 		if (n !== 1) fail(`${where}: the stem underlines ${n} parts with __…__, want 1`);
 	}
-	if (type.shape === 'gap') {
+	if (type.shape === 'gap' || type.shape === 'bank-gap') {
 		const n = count(/（[ 　]*）/g, stem);
 		if (n !== 1) fail(`${where}: the stem holds ${n} gaps （　）, want 1`);
 	}
@@ -121,16 +146,33 @@ function checkQuestion(q, type, where, grammarLessons) {
 		if (Number.isInteger(q.answer) && q.answer !== o[star])
 			fail(`${where}: answer ${q.answer}, but order puts choice ${o[star]} in the ★ blank`);
 	} else if (q.order !== undefined) fail(`${where}: order belongs to sentence-order questions only`);
-	if (!Array.isArray(q.choices) || q.choices.length !== 4)
-		fail(`${where}: ${q.choices?.length ?? 0} choices, want 4`);
-	const seen = new Set();
-	q.choices.forEach((c, i) => {
-		if (typeof c !== 'string' || c.trim() === '' || bytes(c.trim()) > LIMITS.choice)
-			fail(`${where}: choice ${i + 1} is empty or longer than ${LIMITS.choice} bytes`);
-		if (seen.has(c.trim())) fail(`${where}: choice "${c}" twice`);
-		seen.add(c.trim());
-	});
-	if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) fail(`${where}: answer is not 0 to 3`);
+	if (type.shape !== 'pinyin' && q.accept !== undefined)
+		fail(`${where}: accept belongs to write-character questions only`);
+	if (type.shape === 'pinyin') {
+		const n = count(PINYIN_GAP, stem);
+		if (n !== 1) fail(`${where}: the stem holds ${n} gaps with pinyin （…）, want 1`);
+		if (q.choices !== undefined || q.answer !== undefined)
+			fail(`${where}: a write-character question has no choices or answer, but accept`);
+		if (!Array.isArray(q.accept) || q.accept.length === 0 || q.accept.length > LIMITS.accept)
+			fail(`${where}: ${q.accept?.length ?? 0} accepted answers, want 1 to ${LIMITS.accept}`);
+		q.accept.forEach((a, i) => {
+			if (typeof a !== 'string' || a === '' || a.trim() !== a || bytes(a) > LIMITS.field)
+				fail(
+					`${where}: accepted answer ${i + 1} is empty, has spaces around it or is longer than ${LIMITS.field} bytes`
+				);
+		});
+	} else if (isBank(type)) {
+		if (q.choices !== undefined) fail(`${where}: a bank question has no choices: it chooses from the bank`);
+		if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= bank.length)
+			fail(`${where}: answer is not a bank option, 0 to ${bank.length - 1}`);
+	} else {
+		const want = type.shape === 'order' ? 4 : choices;
+		if (!Array.isArray(q.choices) || q.choices.length !== want)
+			fail(`${where}: ${q.choices?.length ?? 0} choices, want ${want}`);
+		checkOptions(q.choices, 'choice', where);
+		if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length)
+			fail(`${where}: answer is not a choice, 0 to ${q.choices.length - 1}`);
+	}
 	if (!isObject(q.explanation) || typeof q.explanation.en !== 'string' || q.explanation.en === '')
 		fail(`${where}: no explanation in en`);
 	checkTexts(q.explanation, LIMITS.explanation, `${where}: explanation`);
@@ -164,9 +206,10 @@ function checkQuestion(q, type, where, grammarLessons) {
 
 /**
  * checkItem checks one item of a pack of the level by the rules of its question type; grammarLessons(pack), when
- * given, returns the lesson ids of a grammar pack (null: no such pack), so tests.grammar is checked against it.
+ * given, returns the lesson ids of a grammar pack (null: no such pack), so tests.grammar is checked against it;
+ * choices is how many choices the paper's questions offer (3 or 4).
  */
-export function checkItem(item, level, grammarLessons = null) {
+export function checkItem(item, level, grammarLessons = null, choices = 4) {
 	if (!isObject(item)) fail('an item must be an object');
 	const where = `item ${item.id ?? '(no id)'}`;
 	onlyKeys(item, ITEM_KEYS, where);
@@ -177,15 +220,20 @@ export function checkItem(item, level, grammarLessons = null) {
 	const idRe = new RegExp(`^${level}-${type.id}-[0-9]{4,6}$`);
 	if (typeof item.id !== 'string' || !idRe.test(item.id)) fail(`${where}: id, want ${level}-${type.id}-0001 and on`);
 	const isText = type.shape === 'blanks' || type.shape === 'text';
-	if (!isText) {
-		if (item.passage !== undefined || item.questions !== undefined)
-			fail(`${where}: a ${type.id} item is one question: no passage or questions`);
-		checkQuestion(item, type, where, grammarLessons);
+	if (!isText && !isBank(type)) {
+		if (item.passage !== undefined || item.bank !== undefined || item.questions !== undefined)
+			fail(`${where}: a ${type.id} item is one question: no passage, bank or questions`);
+		checkQuestion(item, type, where, grammarLessons, choices);
 		return;
 	}
-	for (const k of ['stem', 'choices', 'answer', 'order', 'explanation', 'tests'])
+	for (const k of ['stem', 'choices', 'answer', 'order', 'accept', 'explanation', 'tests'])
 		if (item[k] !== undefined)
-			fail(`${where}: a ${type.id} item is a text with questions: its question fields go in questions`);
+			fail(`${where}: a ${type.id} item holds questions: its question fields go in questions`);
+	if (isBank(type)) {
+		checkBankItem(item, type, where, grammarLessons, choices);
+		return;
+	}
+	if (item.bank !== undefined) fail(`${where}: a ${type.id} item has no bank`);
 	const p = item.passage;
 	if (!isObject(p)) fail(`${where}: no passage`);
 	onlyKeys(p, ['texts'], `${where}: passage`);
@@ -221,14 +269,43 @@ export function checkItem(item, level, grammarLessons = null) {
 		onlyKeys(q, QUESTION_KEYS, `${where}: question ${i + 1}`);
 		if (q.id !== `${item.id}-${i + 1}`)
 			fail(`${where}: question ${i + 1}: id ${JSON.stringify(q.id)}, want ${item.id}-${i + 1}`);
-		checkQuestion(q, type, `question ${q.id}`, grammarLessons);
+		checkQuestion(q, type, `question ${q.id}`, grammarLessons, choices);
+	});
+}
+
+/** checkBankItem checks a bank item: 3 to 7 different options and 1 to 10 questions, each with its own option. */
+function checkBankItem(item, type, where, grammarLessons, choices) {
+	if (item.passage !== undefined) fail(`${where}: a ${type.id} item has no passage`);
+	const bank = item.bank;
+	const [min, max] = LIMITS.bank;
+	if (!Array.isArray(bank) || bank.length < min || bank.length > max)
+		fail(`${where}: ${bank?.length ?? 0} bank options, want ${min} to ${max}`);
+	checkOptions(bank, 'bank option', where);
+	const qs = item.questions;
+	if (!Array.isArray(qs) || qs.length === 0 || qs.length > LIMITS.questions || qs.length > bank.length)
+		fail(
+			`${where}: ${qs?.length ?? 0} questions, want 1 to ${LIMITS.questions} and no more than the bank's options`
+		);
+	const used = new Set();
+	qs.forEach((q, i) => {
+		if (!isObject(q)) fail(`${where}: question ${i + 1} must be an object`);
+		onlyKeys(q, QUESTION_KEYS, `${where}: question ${i + 1}`);
+		if (q.id !== `${item.id}-${i + 1}`)
+			fail(`${where}: question ${i + 1}: id ${JSON.stringify(q.id)}, want ${item.id}-${i + 1}`);
+		checkQuestion(q, type, `question ${q.id}`, grammarLessons, choices, bank);
+		if (used.has(q.answer)) fail(`question ${q.id}: bank option ${q.answer + 1} is the answer of two questions`);
+		used.add(q.answer);
 	});
 }
 
 /** checkPaper checks paper.json: the level, the minutes and the question types in exam order. */
 export function checkPaper(paper, language) {
 	if (!isObject(paper)) fail('paper.json: want an object');
-	onlyKeys(paper, ['level', 'minutes', 'shortMinutes', 'types'], 'paper.json');
+	onlyKeys(paper, ['level', 'scoring', 'choices', 'minutes', 'shortMinutes', 'types'], 'paper.json');
+	if (paper.scoring !== undefined && paper.scoring !== 'jlpt' && paper.scoring !== 'hsk')
+		fail('paper.json: scoring is jlpt or hsk');
+	if (paper.choices !== undefined && paper.choices !== 3 && paper.choices !== 4)
+		fail('paper.json: choices is 3 or 4');
 	if (typeof paper.level !== 'string' || !/^[a-z0-9]{1,8}$/.test(paper.level))
 		fail('paper.json: level is not 1 to 8 of a-z and 0-9');
 	const { minutes, shortMinutes } = paper;
@@ -242,13 +319,23 @@ export function checkPaper(paper, language) {
 	)
 		fail('paper.json: minutes 1 to 300, shortMinutes no more');
 	if (!Array.isArray(paper.types) || paper.types.length === 0) fail('paper.json: no question types');
-	let last = -1;
+	const seen = new Set();
+	const order = ['vocab', 'grammar', 'reading', 'writing'];
+	const scoring = paper.scoring ?? 'jlpt';
+	let last = 0;
 	for (const pt of paper.types) {
 		onlyKeys(pt, ['type', 'items', 'short', 'instruction'], `paper.json: ${pt.type}`);
-		const at = TYPES.findIndex((t) => t.id === pt.type);
-		if (at < 0) fail(`paper.json: unknown question type ${JSON.stringify(pt.type)}`);
-		if (at <= last) fail(`paper.json: ${pt.type}: twice or out of exam order`);
-		last = at;
+		const t = TYPES.find((x) => x.id === pt.type);
+		if (t === undefined) fail(`paper.json: unknown question type ${JSON.stringify(pt.type)}`);
+		// The HSK scores reading and writing, the JLPT language knowledge and reading: no other section is scored.
+		const hskSection = t.section === 'reading' || t.section === 'writing';
+		if ((scoring === 'hsk' && !hskSection) || (scoring === 'jlpt' && t.section === 'writing'))
+			fail(`paper.json: ${pt.type}: a ${scoring} paper has no ${t.section} section`);
+		if (order.indexOf(t.section) < last)
+			fail(`paper.json: ${pt.type}: the ${t.section} section comes before the ones above it`);
+		last = order.indexOf(t.section);
+		if (seen.has(pt.type)) fail(`paper.json: ${pt.type}: twice`);
+		seen.add(pt.type);
 		if (
 			!Number.isInteger(pt.items) ||
 			pt.items < 1 ||
@@ -311,7 +398,7 @@ export function buildExam(dir, grammarLessons = null) {
 		if (!Array.isArray(list)) fail(`authored/${name}: want a list of items`);
 		for (const item of list) {
 			try {
-				checkItem(item, paper.level, grammarLessons);
+				checkItem(item, paper.level, grammarLessons, paper.choices ?? 4);
 				if (item.type !== type) fail(`item ${item.id}: a ${item.type} item in ${name}`);
 			} catch (e) {
 				if (e instanceof PackError) fail(`authored/${name}: ${e.message}`);
@@ -330,8 +417,13 @@ export function buildExam(dir, grammarLessons = null) {
 			byType.get(type).push(item);
 		}
 	}
-	const items = TYPES.flatMap((t) => byType.get(t.id));
-	const report = TYPES.map((t) => {
+	// The paper's types in its order, then any other type with authored items.
+	const order = [
+		...paper.types.map((pt) => TYPES.find((t) => t.id === pt.type)),
+		...TYPES.filter((t) => !paper.types.some((pt) => pt.type === t.id) && byType.get(t.id).length > 0)
+	];
+	const items = order.flatMap((t) => byType.get(t.id));
+	const report = order.map((t) => {
 		const list = byType.get(t.id);
 		const pt = paper.types.find((p) => p.type === t.id);
 		const questions = list.reduce((n, it) => n + (it.questions?.length ?? 1), 0);
@@ -342,7 +434,13 @@ export function buildExam(dir, grammarLessons = null) {
 		version: 1,
 		language: manifest.language,
 		level: paper.level,
-		paper: { minutes: paper.minutes, shortMinutes: paper.shortMinutes, types: paper.types },
+		paper: {
+			...(paper.scoring !== undefined ? { scoring: paper.scoring } : {}),
+			...(paper.choices !== undefined ? { choices: paper.choices } : {}),
+			minutes: paper.minutes,
+			shortMinutes: paper.shortMinutes,
+			types: paper.types
+		},
 		items
 	};
 	return { text: `${JSON.stringify(exam, null, '\t')}\n`, report, warnings };

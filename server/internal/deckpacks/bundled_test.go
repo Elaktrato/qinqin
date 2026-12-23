@@ -110,3 +110,39 @@ func TestBundledMalayDecksImport(t *testing.T) {
 		}
 	}
 }
+
+// The committed es-decks pack (#207) imports: its eight theme decks for the
+// Spanish of Spain, the Spain and Latin America deck in pairs, every deck
+// titled and explained in English and German.
+func TestBundledSpanishDecksImport(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/es-decks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	r, err := deckpacks.Import(ctx, sqlDB, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Decks != 8 {
+		t.Fatalf("%d decks, want 8", r.Decks)
+	}
+	got, err := deckpacks.Get(ctx, sqlDB, "es-decks")
+	if err != nil || got.File == nil || got.License != "CC-BY-4.0" || got.Language != "es" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	for _, d := range got.File.Decks {
+		if d.Title["en"] == "" || d.Title["de"] == "" || d.Note["en"] == "" || d.Note["de"] == "" {
+			t.Errorf("deck %s: titles %v, notes %d", d.ID, d.Title, len(d.Note))
+		}
+		for _, e := range d.Entries {
+			if e.Key == "" || e.Form == "" || e.Reading != "" {
+				t.Errorf("deck %s: %+v: want a key and a form, no reading", d.ID, e)
+			}
+		}
+		if d.ID == "es-latam" && len(d.Entries)%2 != 0 {
+			t.Errorf("es-latam deck: %d words, want pairs", len(d.Entries))
+		}
+	}
+}
