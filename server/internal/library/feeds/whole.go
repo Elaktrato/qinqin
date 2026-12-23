@@ -65,8 +65,6 @@ var readMore = []string{
 	"weiterlesen", "mehr lesen", "zum artikel", "ganzen artikel",
 	"читать далее", "читать полностью", "читать дальше",
 	"ler mais", "leia mais", "continuar a ler", "continue a ler",
-	"baca lagi", "baca selanjutnya", "baca seterusnya", "baca lanjut",
-	"skaityti daugiau", "skaitykite daugiau", "skaityti toliau", "skaitykite toliau",
 	"阅读全文", "閱讀全文", "查看全文", "全文を読む", "続きを読む", "もっと読む",
 }
 
