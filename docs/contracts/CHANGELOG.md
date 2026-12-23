@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Malay grammar drills (contract 277)
+## Malay grammar drills (contract 285)
 
 - **Drills** (`drills/README.md`, "Grammar drills"): two new drill ids, `affixes` (a Malay verb's prefixed form in a
   sentence) and `classifiers` (a Malay noun's counting word), in `registry` (`drills.json`), Go `drills.IDs` and the
