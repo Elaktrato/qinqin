@@ -117,7 +117,11 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 			const out: SetupWrite[] = input.starts
 				.filter((s) => s.choice === 'some' && s.upTo > 0)
 				.map((s) => ({ kind: 'known', workspace: s.workspace, upTo: s.upTo }));
-			for (const s of input.starts) out.push({ kind: 'startAsked', workspace: s.workspace });
+			// Noted where the answer was acted on, so Home does not ask again: "new", or "some" with a level declared.
+			// "Find my level first" (only the first one's check opens at the end) and an empty "some" stay offered.
+			for (const s of input.starts)
+				if (s.choice === 'new' || (s.choice === 'some' && s.upTo > 0))
+					out.push({ kind: 'startAsked', workspace: s.workspace });
 			for (const m of input.meanings ?? [])
 				if (m.order.length > 0 || m.reset === true)
 					out.push({ kind: 'dictionaryOrder', workspace: m.workspace, order: [...m.order] });

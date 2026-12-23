@@ -69,7 +69,7 @@ describe('what each step writes', () => {
 		).toEqual([{ kind: 'workspace', language: 'zh' }]);
 	});
 
-	it('step 2: "I know some" declares the levels up to the chosen one; every answer is noted so Home does not ask again', () => {
+	it('step 2: "I know some" declares the levels up to the chosen one; an answer acted on is noted so Home does not ask again', () => {
 		expect(
 			stepWrites({
 				step: 2,
@@ -83,9 +83,7 @@ describe('what each step writes', () => {
 		).toEqual([
 			{ kind: 'known', workspace: 12, upTo: 2 },
 			{ kind: 'startAsked', workspace: 12 },
-			{ kind: 'startAsked', workspace: 13 },
-			{ kind: 'startAsked', workspace: 14 },
-			{ kind: 'startAsked', workspace: 15 }
+			{ kind: 'startAsked', workspace: 13 }
 		]);
 	});
 

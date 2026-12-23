@@ -96,7 +96,7 @@
   },
   {
    "key": "setupStart",
-   "shape": "boolean: Setup asked where the learner starts in this workspace (Home then offers only the course start and the starter set); anything but true is false",
+   "shape": "boolean: Setup asked where the learner starts in this workspace and acted on the answer (new, or some with a level declared) (Home then offers only the course start and the starter set); anything but true is false",
    "default": false,
    "owner": "apps/web/src/lib/starter/startOffer.ts"
   },

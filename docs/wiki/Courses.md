@@ -155,8 +155,9 @@ the beginning of the course, nothing skipped. Everything you pass is skipped as 
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
   card, a known word or a finished lesson, or when you choose **Not now** (on this device; in the home page's edit
-  mode its × does the same, and the list of hidden widgets brings it back). A workspace that went through
-  [Setup](Getting-started), which already asked where you start, is offered only the first two.
+  mode its × does the same, and the list of hidden widgets brings it back). A workspace where
+  [Setup](Getting-started) already acted on where you start (new to the language, or a level marked as known) is
+  offered only the first two.
 - **Course work counts**: a finished lesson (except a grammar lesson, which counts as a grammar lesson), a unit test
   and a section exam are each a point on the [heatmap](Stats-and-heatmap) (once a day each), 20 XP, and a day for your
   streak; "Course lessons" is a [daily goal](Daily-goals) and a row of the [weekly summary](Weekly-summary).
