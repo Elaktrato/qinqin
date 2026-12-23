@@ -11,6 +11,20 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   browse and import serve Lithuanian works to a Lithuanian workspace.
 - The suggested feeds may be Lithuanian (15min, Bernardinai.lt); the AI prompts name `lt` Lithuanian.
 
+## Learner-test choices (contract 275)
+
+- **Goal amounts** (`goals/README.md`, `goal-amounts.json`): `flashcards:studyTime` adds the time of each finished
+  course lesson: from the latest `lesson-started` of the same lesson (course, unit, lesson) after its previous finish
+  to the `lesson-finished`, at most 30 minutes, on the learner day of the finish; a finish without a start counts
+  nothing. New fixture case. Friends' goal amounts, shared week minutes, the shared goal's days (`friends/`), the
+  group board's minutes (`group-board/`), the weekly summary's study time (`weekly/`) and Stats' "studied this month"
+  (`stats/`) follow it.
+- **`DELETE /api/workspaces/{id}?ifEmpty=1`**: deletes only a workspace with no name, no settings and no row in any
+  table of its delete rules but the derived ones (search index, reminder snapshot); otherwise 409 with the new error
+  `not_empty` (`auth/errors.json`), and nothing is deleted.
+- **Workspace settings** (`settings/`): new key `setupStart` (boolean): Setup acted on where the learner starts; Home's
+  start offer then leaves out "Find my level first" and "I know some already".
+
 ## HSK practice exams (contract 274)
 
 - **Exam packs** (`exam-packs/README.md`): a paper may set `scoring` (`jlpt`, the default, or `hsk`) and `choices`

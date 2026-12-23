@@ -686,6 +686,7 @@
 	"study.types.hidden.noWriting": "{types}: tiada aksara dengan susunan strok dalam perkataan ini.",
 	"study.types.hidden.notInLevels": "{types}: tidak dipelajari dalam sesi tahap.",
 	"study.types.hidden.nothingNow": "{types}: tiada apa untuk dipelajari buat masa ini.",
+	"study.types.hidden.onlyCharacters": "{types}: ini datang bersama perkataan, dan kad di sini ialah aksara tunggal.",
 	"study.types.hidden.seed": "Ayat contoh dipasang pada pelayan dengan qinqin seed.",
 	"study.types.intro": "Pilih sekurang-kurangnya satu. Songsang, Tempat kosong, Mendengar, Imlak dan Bertutur terpakai pada semua dek; \"Tetapan lanjutan\" boleh melaraskan sesuatu dek. Kad ayat, tulisan dan nada dibuat daripada perkataan dalam dek anda kali pertama anda mempelajarinya.",
 	"study.types.saveFailed": "Tidak dapat menyimpan jenis kad. Cuba lagi.",

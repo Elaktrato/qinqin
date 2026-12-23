@@ -91,6 +91,15 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 			foreign.push(`${route.request().method()} ${route.request().url()}`);
 			return route.abort('blockedbyclient');
 		});
+		// Fresh test accounts land on Home: Home would open Setup for an account not made on the sign-up page
+		// (lib/starter/setupNext.ts); the register spec still goes through Setup by the sign-up page's mark.
+		await context.addInitScript(() => {
+			try {
+				localStorage.setItem('qinqin.setupOffered.*', '1');
+			} catch {
+				// An opaque origin (about:blank) has no storage.
+			}
+		});
 		await context.exposeBinding('__qqCspViolation', (_source, line: string) => void cspViolations.push(line));
 		await context.addInitScript(() => {
 			const report = (window as unknown as { __qqCspViolation: (line: string) => Promise<void> })

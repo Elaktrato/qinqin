@@ -54,7 +54,7 @@ export function progressText(day: GoalDay, sources: readonly ActivitySource[]): 
 	return t('goals.progress.today', { progress: activityText(sourceOf(day.metric, sources), day.target, amount) });
 }
 
-/** goalName: a goal in words, "50 flashcard reviews", "20 minutes of flashcard study" (#162). */
+/** goalName: a goal in words, "50 flashcard reviews", "20 minutes of study" (#162). */
 export function goalName(goal: { metric: GoalMetric; target: number }, sources: readonly ActivitySource[]): string {
 	if (goal.metric === 'flashcards:new') return t('goals.name.newCards', { count: goal.target });
 	if (goal.metric === 'flashcards:studyTime') return t('goals.name.studyTime', { count: goal.target });

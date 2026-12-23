@@ -222,6 +222,22 @@ describe('planSetup, the card types with something to study (#289)', () => {
 		expect(noTone.hidden).toContainEqual({ kind: 'tone', reason: 'noPinyin' });
 	});
 
+	it('single characters (a course’s script lessons) say the sentence and tone cards come with words', () => {
+		const char = (n: number, written: string) =>
+			build.card({
+				id: `c-vocab-${n}`,
+				kind: 'vocab',
+				entryId: n,
+				written,
+				entryKind: 'character',
+				deckIds: ['general']
+			});
+		const plan = planSetup(input({ cards: [char(1, '是'), char(2, '我')], language: 'zh' }), NOW);
+		expect(plan.hidden).toContainEqual({ kind: 'sentence', reason: 'onlyCharacters' });
+		expect(plan.hidden).toContainEqual({ kind: 'tone', reason: 'onlyCharacters' });
+		expect(plan.hidden.find((h) => h.kind === 'writing')?.reason).not.toBe('onlyCharacters');
+	});
+
 	it('offers Read the sentence (#184) only when the selected decks hold such a card, and never warns without one', () => {
 		const cards = [han(1, '学校')];
 		const without = planSetup(input({ cards, kinds: ['vocab', 'read'], skip: new Set(['writing:1']) }), NOW);

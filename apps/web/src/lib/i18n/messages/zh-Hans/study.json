@@ -686,6 +686,7 @@
 	"study.types.hidden.noWriting": "{types}：这些词语中没有带笔顺的字。",
 	"study.types.hidden.notInLevels": "{types}：按级别学习时不包括。",
 	"study.types.hidden.nothingNow": "{types}：目前没有可学习的内容。",
+	"study.types.hidden.onlyCharacters": "{types}：这些卡片随词语生成，而这里的卡片都是单个汉字。",
 	"study.types.hidden.seed": "例句需通过 qinqin seed 安装到服务器上。",
 	"study.types.intro": "至少选择一项。反向、填空、听力、听写和口语卡片适用于所有牌组；可在“高级设置”中对单个牌组微调。连词成句、手写和声调卡片会在你首次学习时，由牌组中的词语生成。",
 	"study.types.saveFailed": "无法保存卡片类型。请重试。",

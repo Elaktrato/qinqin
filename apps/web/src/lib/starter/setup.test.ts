@@ -17,6 +17,7 @@ import {
 	pickedFirst,
 	setupHref,
 	stepWrites,
+	unpickedDefaults,
 	type SetupState
 } from './setup';
 
@@ -68,7 +69,7 @@ describe('what each step writes', () => {
 		).toEqual([{ kind: 'workspace', language: 'zh' }]);
 	});
 
-	it('step 2: "I know some" declares the levels up to the chosen one; brand new writes nothing; a check is remembered', () => {
+	it('step 2: "I know some" declares the levels up to the chosen one; an answer acted on is noted so Home does not ask again', () => {
 		expect(
 			stepWrites({
 				step: 2,
@@ -79,7 +80,11 @@ describe('what each step writes', () => {
 					{ workspace: 15, choice: 'some', upTo: 0 }
 				]
 			})
-		).toEqual([{ kind: 'known', workspace: 12, upTo: 2 }]);
+		).toEqual([
+			{ kind: 'known', workspace: 12, upTo: 2 },
+			{ kind: 'startAsked', workspace: 12 },
+			{ kind: 'startAsked', workspace: 13 }
+		]);
 	});
 
 	it('step 3: the daily goal in minutes for every workspace Setup made, and the reminder when it is on', () => {
@@ -179,7 +184,10 @@ describe('the meaning language (step 2)', () => {
 					{ workspace: 13, order: [] }
 				]
 			})
-		).toEqual([{ kind: 'dictionaryOrder', workspace: 12, order: [3, 1, 2] }]);
+		).toEqual([
+			{ kind: 'startAsked', workspace: 12 },
+			{ kind: 'dictionaryOrder', workspace: 12, order: [3, 1, 2] }
+		]);
 	});
 
 	it('asks only a workspace without a dictionary order of its own, whose dictionaries offer more than one language', () => {
@@ -291,5 +299,24 @@ describe('pickedFirst', () => {
 	it('changes nothing when the order already starts with them', () => {
 		expect(pickedFirst([2, 1, 3], [2])).toBeNull();
 		expect(pickedFirst([1, 2], [])).toBeNull();
+	});
+});
+
+describe('the languages not picked (step 1)', () => {
+	const list = [
+		{ id: 1, language: 'zh', name: '', settings: {} },
+		{ id: 2, language: 'ja', name: '', settings: {} },
+		{ id: 3, language: 'de', name: 'Travel', settings: {} },
+		{ id: 4, language: 'ru', name: '', settings: { dictionaryOrder: [1] } },
+		{ id: 5, language: 'pt', name: '' },
+		{ id: 6, language: 'ZH', name: '', settings: {} }
+	];
+
+	it('offers the unnamed default workspaces of other languages, without settings of their own', () => {
+		expect(unpickedDefaults(list, [1]).map((w) => w.id)).toEqual([2, 5]);
+	});
+
+	it('takes nothing away while nothing is picked', () => {
+		expect(unpickedDefaults(list, [])).toEqual([]);
 	});
 });

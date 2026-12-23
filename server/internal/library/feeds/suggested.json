@@ -57,6 +57,15 @@
    "levelHint": "N1"
   },
   {
+   "id": "nachrichtenleicht",
+   "name": "nachrichtenleicht",
+   "url": "https://www.nachrichtenleicht.de/nachrichten-leicht-startseite-100.rss",
+   "siteUrl": "https://www.nachrichtenleicht.de/",
+   "language": "de",
+   "level": "beginner",
+   "levelHint": "A2 (Einfache Sprache)"
+  },
+  {
    "id": "dw-top-thema",
    "name": "DW Top-Thema mit Vokabeln",
    "url": "https://rss.dw.com/xml/DKpodcast_topthemamitvokabeln_de",

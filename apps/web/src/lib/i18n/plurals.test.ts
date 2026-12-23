@@ -116,12 +116,7 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 		'2 rows were not written because the server holds newer data for them. Try again.'
 	],
 	['goals.progress.newCards', { amount: 0 }, '0 of 1 new card today', '0 of 2 new cards today'],
-	[
-		'goals.progress.studyTime',
-		{ amount: 0 },
-		'0 of 1 minute of flashcard study today',
-		'0 of 2 minutes of flashcard study today'
-	],
+	['goals.progress.studyTime', { amount: 0 }, '0 of 1 minute of study today', '0 of 2 minutes of study today'],
 	['goals.streak.days', {}, 'Goal streak: 1 day', 'Goal streak: 2 days'],
 	['lookups.add.created', { deck: '汉' }, 'Added 1 new card to 汉', 'Added 2 new cards to 汉'],
 	['lookups.add.joined', {}, '1 word joined the deck', '2 words joined the deck'],
