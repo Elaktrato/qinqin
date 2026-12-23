@@ -111,7 +111,7 @@
 		"id": "hsk2-short-text-0013",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "{我|wǒ}{找|zhǎo}{了|le}{很|hěn}{长|cháng}{时间|shíjiān}，{手机|shǒujī}{在|zài}{书包|shūbāo}{里面|lǐmiàn}。"}]},
+		"passage": {"texts": [{"text": "{我|wǒ}{的|de}{手机|shǒujī}{不|bú}{在|zài}{桌子|zhuōzi}{上|shàng}，{在|zài}{书包|shūbāo}{里面|lǐmiàn}。"}]},
 		"questions": [
 			{"id": "hsk2-short-text-0013-1", "stem": "{手机|shǒujī}{在|zài}{哪儿|nǎr}？", "choices": ["{书包|shūbāo}{里面|lǐmiàn}", "{床|chuáng}{旁边|pángbiān}", "{桌子|zhuōzi}{上面|shàngmiàn}"], "answer": 0, "explanation": {"en": "手机在书包里面."}}
 		]

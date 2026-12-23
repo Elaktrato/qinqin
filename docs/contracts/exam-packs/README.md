@@ -148,13 +148,14 @@ On a paper with `pinyin: true`, every word of a stem, a choice, a bank option, a
 spaces, at most 96 bytes), as the paper prints it over the word (`{不|bú}` with its tone change). No Han character
 stands outside a group, and no `{` or `}` outside one; punctuation, gaps, numbered blanks and a write-character
 question's pinyin gap `（chá）` stay outside. Explanations, `accept` and `tests` are written plain. A client draws
-each group as the word with its reading over it (also in a label, a table cell or an underlined part), converts the
+each group as the word with its reading over it (also in a label, a table cell or an underlined part; a choice may
+show its words' pinyin on a line under it instead), converts the
 plain words for a learner who reads traditional (一只 → 一隻 across groups), and reads `{不|bú}{去|qù}` as 不去 wherever
 it needs the plain words (the tutor's note). A paper without `pinyin` holds no `{…|…}` group.
 
 ```json
 {"id": "hsk1-short-text-0001", "section": "reading", "type": "short-text",
- "passage": {"texts": [{"text": "{我|wǒ}{今天|jīntiān}{不|bù}{去|qù}{学校|xuéxiào}。"}]},
+ "passage": {"texts": [{"text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"}]},
  "questions": [{"id": "hsk1-short-text-0001-1", "stem": "{他|tā}{今天|jīntiān}：",
                 "choices": ["{去|qù}{学校|xuéxiào}", "{不|bú}{去|qù}{学校|xuéxiào}", "{在|zài}{学校|xuéxiào}"],
                 "answer": 1, "explanation": {"en": "…"}}]}

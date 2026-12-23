@@ -29,7 +29,8 @@ node scripts/build-exam-pack.mjs --pack plugins/data/zh-exam-hsk1   # also write
   syllabus); names and numbers aside.
 - **Pinyin over every word.** The paper sets `pinyin`, so every word of a stem, choice, bank option and text is written
   `{word|reading}` (`docs/contracts/exam-packs/README.md`, "Pinyin"), with the reading from `hsk-words` and the tone
-  changes the paper prints (`{不|bú}{去|qù}`, `{一|yí}{个|gè}`); 过 after a verb is `guo`. Punctuation, gaps and a
+  changes the paper prints (`{不|bú}{去|qù}`, `{一|yí}{个|gè}`; before a gap the plain `bù` and `yī`, which give nothing
+  away); 过 after a verb is `guo`. Punctuation, gaps and a
   write-character question's pinyin gap stay outside the groups.
 - **Exactly one right answer.** In a bank, every question must fit one option only: read each option into each
   stem. A bank has one option more than its questions, so the last answer is not free.

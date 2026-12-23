@@ -62,7 +62,11 @@ function convertItem(item: ExamItem, to: (text: string) => string, all: boolean)
 	if (!all) return { ...item, questions: item.questions.map(question) };
 	return {
 		...item,
-		texts: item.texts.map((x) => ({ ...x, text: to(x.text) })),
+		texts: item.texts.map((x) => ({
+			...x,
+			text: to(x.text),
+			...(x.label !== undefined ? { label: to(x.label) } : {})
+		})),
 		...(item.bank !== undefined ? { bank: item.bank.map(to) } : {}),
 		questions: item.questions.map(question)
 	};

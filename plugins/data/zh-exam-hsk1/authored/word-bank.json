@@ -8,7 +8,7 @@
 			{"id": "hsk1-word-bank-0001-1", "stem": "{今天|jīntiān}{很|hěn}（　　），{多|duō}{穿|chuān}{衣服|yīfu}。", "answer": 2, "explanation": {"en": "今天很冷，多穿衣服。"}, "tests": {"word": {"form": "冷", "reading": "lěng"}}},
 			{"id": "hsk1-word-bank-0001-2", "stem": "{中午|zhōngwǔ}{你|nǐ}{想|xiǎng}（　　）{什么|shénme}？", "answer": 3, "explanation": {"en": "中午你想吃什么？"}, "tests": {"word": {"form": "吃", "reading": "chī"}}},
 			{"id": "hsk1-word-bank-0001-3", "stem": "{我们|wǒmen}（　　）{出租车|chūzūchē}{去|qù}{吧|ba}。", "answer": 0, "explanation": {"en": "我们坐出租车去吧。"}, "tests": {"word": {"form": "坐", "reading": "zuò"}}},
-			{"id": "hsk1-word-bank-0001-4", "stem": "{我|wǒ}{想|xiǎng}{买|mǎi}{一|yì}（　　）{书|shū}。", "answer": 5, "explanation": {"en": "我想买一本书。"}, "tests": {"word": {"form": "本", "reading": "běn"}}},
+			{"id": "hsk1-word-bank-0001-4", "stem": "{我|wǒ}{想|xiǎng}{买|mǎi}{一|yī}（　　）{书|shū}。", "answer": 5, "explanation": {"en": "我想买一本书。"}, "tests": {"word": {"form": "本", "reading": "běn"}}},
 			{"id": "hsk1-word-bank-0001-5", "stem": "{我|wǒ}（　　）{妈妈|māma}{都|dōu}{喜欢|xǐhuan}{喝|hē}{茶|chá}。", "answer": 1, "explanation": {"en": "我和妈妈都喜欢喝茶。"}, "tests": {"word": {"form": "和", "reading": "hé"}}}
 		]
 	},
