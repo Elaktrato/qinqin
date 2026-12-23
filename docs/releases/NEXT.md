@@ -131,7 +131,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   its pronouns written joined to it opens the verb, then each pronoun: *dámelo* is dar, me and lo, *levantarse* is
   levantar and se (its reflexive meaning first), *diciéndole* is decir and le. Words that only look like it stay
   themselves (*pelo*, *hola*). No Spanish news feeds are suggested yet.
-- **A Lithuanian course.** A Lithuanian workspace gets a course from the first sounds to ≈ B1: a start section on the
+- **A Lithuanian course (#206).** A Lithuanian workspace gets a course from the first sounds to ≈ B1: a start section on the
   letters, stress and the accent marks, greetings and numbers, then 37 units, each with its theme, grammar lessons and
   a short reading text set in Lithuania with an English translation. The units fill with words from the estimated
   Lithuanian levels once the Lithuanian data packs are installed. Reviewed by agents acting as Lithuanian teachers.
