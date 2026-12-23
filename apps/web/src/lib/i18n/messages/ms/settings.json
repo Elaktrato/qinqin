@@ -330,6 +330,7 @@
 	"settings.audio.natural.unavailableNow": "Suara semula jadi tidak tersedia sekarang, jadi suara peranti anda bertutur sehingga ia kembali.",
 	"settings.audio.title": "Audio",
 	"settings.audio.voiceBrazilianOnly": "Tiada suara Portugis Eropah pada peranti ini, jadi suara Portugis Brazil digunakan.",
+	"settings.audio.voiceLatinAmericanOnly": "Tiada suara dari Sepanyol pada peranti ini, jadi suara Sepanyol Amerika Latin digunakan.",
 	"settings.audio.voiceMissing": "Tiada suara {language} dipasang pada telefon ini, jadi suara peranti senyap untuknya. Pasang pek suara dalam tetapan teks ke pertuturan Android (enjin anda, kemudian Pasang data suara).",
 	"settings.audio.voiceSettings": "Buka tetapan suara",
 	"settings.conjugation.intro": "Bentuk kata kerja dan kata sifat yang anda pelajari yang ditanya dalam latih tubi konjugasi di Latihan. Setiap bentuk yang anda hidupkan dilatih perkataan demi perkataan, mengikut jadualnya sendiri.",
