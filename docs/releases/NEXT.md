@@ -37,6 +37,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Pointing at a case form or a conjugated verb opens its word (vaikai: vaikas, skaitė: skaityti) through the form index
   (lt-forms), each word is drawn with its accent (vaikaĩ, knygàs), and the Words tab counts words by their dictionary
   form. Two Lithuanian news feeds are suggested: 15min and Bernardinai.lt. The browser add-on looks Lithuanian words up too.
+  The lookups need the Lithuanian packs, which are pinned in a later step.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for

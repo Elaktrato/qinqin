@@ -29,7 +29,7 @@ const test = base.extend<object, { server: RunningServer }>({
 });
 
 const first = 'Vaikai skaitė knygas namuose.';
-const second = 'Mama eina namo.';
+const second = 'Žmonės eina namo.';
 
 test('each word of a Lithuanian paragraph in the Reader opens its dictionary form', async ({ page, learner }) => {
 	const bookId = await addBook(learner, 'lt', 'Knyga', [first, second]);
@@ -44,7 +44,8 @@ test('each word of a Lithuanian paragraph in the Reader opens its dictionary for
 		['skaitė', one, 'skaityti', 'to read', 'past 3rd person'],
 		['knygas', one, 'knyga', 'book', 'accusative plural'],
 		['namuose', one, 'namas', 'house', 'locative plural'],
-		['Mama', two, 'mama', 'mum', ''],
+		// A capital Ž at the start of a sentence still finds the word.
+		['Žmonės', two, 'žmogus', 'person', 'nominative plural'],
 		['eina', two, 'eiti', 'to go, to walk', 'present 3rd person'],
 		['namo', two, 'namo', 'home (to)', '']
 	];

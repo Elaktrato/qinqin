@@ -29,11 +29,11 @@
 			"glosses": ["house"]
 		},
 		{
-			"written": "mama",
+			"written": "žmogus",
 			"kind": "word",
 			"pos": ["noun"],
-			"readings": [{ "type": "stress", "value": "mamà" }],
-			"glosses": ["mum"]
+			"readings": [{ "type": "stress", "value": "žmogùs" }],
+			"glosses": ["person"]
 		},
 		{
 			"written": "eiti",
