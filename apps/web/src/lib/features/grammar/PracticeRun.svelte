@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
-	import { exampleReadingLang } from '#lib/i18n/lang.ts';
+	import { exampleReadingLang, exampleReadingText } from '#lib/i18n/lang.ts';
 	import { tick } from 'svelte';
 	import { segmentBatch } from '#lib/api/segment.ts';
 	import { loadTokens } from '#lib/exercises/wordSalad.ts';
@@ -263,7 +263,7 @@
 						class="reading"
 						lang={exampleReadingLang(current.example.reading, language)}
 					>
-						{current.example.reading}
+						{exampleReadingText(current.example.reading, language)}
 					</p>{/if}
 			</section>
 			<div class="dock">

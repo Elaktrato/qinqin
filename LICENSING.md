@@ -77,7 +77,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-That covers the German course (`de-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`, `es-grammar`, `es-grammar-de`, `ms-grammar`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the German course (`de-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`, `es-grammar`, `es-grammar-de`, `ko-grammar`, `ko-grammar-de`, `ms-grammar`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.
@@ -95,13 +95,13 @@ and say if you changed it. The same credit line is used on the Sources page.
 
 The data of the writing-system trainer (kana, Hangul and Cyrillic charts, their example words and keyboard key hints:
 `apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`,
-`starter-ja.json`, `starter-ru.json` and `starter-pt.json`, #214, #724, #748) are written by the project and are under CC BY 4.0 like the rest of its written content.
+`starter-ja.json`, `starter-ru.json`, `starter-pt.json` and `starter-ms.json`, #214, #724, #748, #210) are written by the project and are under CC BY 4.0 like the rest of its written content.
 Issue #204 asked for CC0 for the charts and an earlier version of this file made them an exception; the owner decided on
 2026-11-26 that there is **no exception**: credit "qinqin contributors, CC BY 4.0". The files carry
 `"license": "CC-BY-4.0"`; a `NOTICE` next to each (the copies in the web build and in the server binary) names the
 licence and points at the legal code in `plugins/data/ja-lemma/LICENSE`, as the lemma table does.
 The Starter lists copy no third-party text; the dictionary entries and pictures they point at keep their own
-licences. They were reviewed by agents acting as native-speaker teachers (#275, #724, #748, `server/internal/starter/sets/REVIEW.md`),
+licences. They were reviewed by agents acting as native-speaker teachers (#275, #724, #748, #210, `server/internal/starter/sets/REVIEW.md`),
 not yet by a person. `scripts/check-sources.mjs` (rule i) checks the licence field, the credit and the notices.
 
 ### The counters table and the measure-word corrections: CC BY 4.0
@@ -368,7 +368,7 @@ read on 2026-12-22, to be read again at every pin:
 | `ko-de-ai` | CC BY-SA 2.0 KR | German meanings an AI model writes for qinqin from krdict's text, so under its licence |
 | `ko-words-wiktionary`, `enwiktionary-ko-en` | CC BY-SA 4.0 | English Wiktionary, via kaikki.org |
 | `ko-frequency` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018) |
-| `ko-hanja` | Unicode License v3 | Unihan (the pinned `unihan` pack) |
+| `ko-hanja`, `ko-hanja-chars` | Unicode License v3 | Unihan (the pinned `unihan` pack) |
 | `ko-sentences-tatoeba-en`, `ko-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
 | `ko-lemma`, `ko-grammar`, `ko-grammar-de`, `ko-course`, `ko-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers) |
 | `commons-audio-ko` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |

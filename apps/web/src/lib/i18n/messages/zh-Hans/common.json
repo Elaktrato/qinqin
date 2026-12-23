@@ -36,6 +36,7 @@
 	"common.keyboard.backspace": "Backspace",
 	"common.keyboard.name": "{language}键盘",
 	"common.keyboard.phonetic": "按读音排列",
+	"common.keyboard.shift": "Shift",
 	"common.keyboard.show": "屏幕键盘",
 	"common.keyboard.space": "空格",
 	"common.loading": "加载中…",

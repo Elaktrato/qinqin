@@ -14,6 +14,7 @@
 	import LetterSheet from './LetterSheet.svelte';
 	import RuleSheet from './RuleSheet.svelte';
 	import { pick } from './localised';
+	import { bundledStrokes } from './strokeSource';
 	import { canWrite, systemModes, type ScriptItem, type ScriptRule, type ScriptSystem } from './types';
 	import { hidesRomaji, practiceModes } from './romaji';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
@@ -45,6 +46,10 @@
 		const probe = system.items[0];
 		const lang = system.language;
 		if (!canWrite(system.id) || probe === undefined) return;
+		if (bundledStrokes(system.id) !== null) {
+			strokesReady = true;
+			return;
+		}
 		let cancelled = false;
 		strokesReady = null;
 		void fetchStrokeData(session.caches.strokes, probe.glyph, undefined, lang).then((r) => {

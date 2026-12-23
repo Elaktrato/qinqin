@@ -64,13 +64,48 @@
 			if (mine === seq) error = errorText(err, t('practice.exam.loadFailed'));
 		};
 		listExamPacks(ws.language).then((list) => {
-			if (mine === seq) packs = list;
+			if (mine !== seq) return;
+			packs = list;
+			// Every level fetched while online, so the service worker keeps it and an exam starts offline (README,
+			// Routes); the pack a screen wants comes through `wanted`, with its errors, and both share one fetch.
+			void keepPacks(list, mine);
 		}, failed);
 		loadStudyHistory(session.study, ws.id).then((h) => {
 			// Merged with what a hand-in meanwhile added: the snapshot may be older than its event.
 			if (mine === seq) history = mergeHistory(examHistory(h.examEvents ?? []), history);
 		}, failed);
 	});
+
+	// Pack fetches in flight by id, shared by keepPacks and the `wanted` effect so a pack is fetched once at a time.
+	const fetching = new Map<string, Promise<ExamPack | null>>();
+	function fetchPack(id: string): Promise<ExamPack | null> {
+		const inFlight = fetching.get(id);
+		if (inFlight !== undefined) return inFlight;
+		const p = getExamPack(id).then((pack) => {
+			if (pack !== null) {
+				full = new Map([...full, [id, pack]]);
+				// An earlier failure of this pack no longer stands (keepPacks may load it after the screen's fetch failed).
+				if (packErrors.has(id)) setPackError(id, '');
+			}
+			return pack;
+		});
+		const done = () => fetching.delete(id);
+		p.then(done, done);
+		fetching.set(id, p);
+		return p;
+	}
+
+	async function keepPacks(list: readonly ExamPackInfo[], mine: number) {
+		for (const info of list) {
+			if (mine !== seq) return;
+			if (full.has(info.packId)) continue;
+			try {
+				await fetchPack(info.packId);
+			} catch {
+				// Fetched again when its level is opened; that fetch shows the error.
+			}
+		}
+	}
 
 	function mergeHistory(loaded: ExamHistory, current: ExamHistory | null): ExamHistory {
 		if (current === null) return loaded;
@@ -98,12 +133,12 @@
 	};
 	$effect(() => {
 		const id = wanted;
-		if (id === null || full.has(id)) return;
+		// Untracked: keepPacks adds other levels, which must not refetch (and re-announce) a pack that failed.
+		if (id === null || untrack(() => full.has(id))) return;
 		untrack(() => setPackError(id, ''));
-		getExamPack(id).then(
+		fetchPack(id).then(
 			(p) => {
-				if (p !== null) full = new Map([...full, [id, p]]);
-				else setPackError(id, t('practice.exam.packUnreadable'));
+				if (p === null) setPackError(id, t('practice.exam.packUnreadable'));
 			},
 			(err) => setPackError(id, errorText(err, t('practice.exam.loadFailed')))
 		);

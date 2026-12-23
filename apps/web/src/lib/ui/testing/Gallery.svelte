@@ -73,6 +73,7 @@
 	import StudyAllButton from '../StudyAllButton.svelte';
 	import StageTotals from '../StageTotals.svelte';
 	import LotusMark from '../LotusMark.svelte';
+	import { LOTUS_SHAPES, type LotusStage } from '../lotus';
 	import RippleMark from '../RippleMark.svelte';
 	import ServerRings from '../ServerRings.svelte';
 	import PageHead from '../PageHead.svelte';
@@ -111,6 +112,7 @@
 	];
 	// The water (#357): the Main board's last 28 days (1 = a full day, 0 = none, -1 = vacation, the last one today) and
 	// each day's random start within 3.2 s (seeded, so the gallery is the same every time).
+	const LOTUS_STAGES = Object.keys(LOTUS_SHAPES) as LotusStage[];
 	const waterDays = [
 		1, 0.8, 0, 0.6, 1, 1, 0.3, 0, 0.9, 1, 0.5, 1, 0.7, 0, 1, 1, 0.4, 0.9, 1, 0, 0.6, 1, 1, 0.8, -1, 1, 0.9, 0.66
 	];
@@ -1343,6 +1345,13 @@
 							label={v < 0 ? 'On vacation' : `${Math.round(Math.max(0, v) * 100)} percent of the goal`}
 						/>{/if}
 				{/each}
+			</div>
+			<p class="caption">The lotus by the day's progress, and a vacation day (#107)</p>
+			<div class="days">
+				{#each LOTUS_STAGES as stage (stage)}<LotusMark {stage} size={44} />{/each}
+			</div>
+			<div class="days">
+				{#each LOTUS_STAGES as stage (stage)}<LotusMark {stage} plain />{/each}
 			</div>
 		</div>
 	</section>

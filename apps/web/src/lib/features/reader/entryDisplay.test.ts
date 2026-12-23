@@ -92,6 +92,14 @@ describe('readingLine', () => {
 		expect(readingLine(r, 'zh')).toBe('xíng · háng');
 	});
 
+	it("shows a Korean word's pronunciation in brackets only where it differs from the spelling (K7)", () => {
+		const pron = (value: string) => ({ type: 'pron', value, plain: '', flags: [] });
+		expect(readingLine(result({ term: '학교', readings: [pron('학꾜')] }), 'ko')).toBe('[학꾜]');
+		expect(readingLine(result({ term: '값', readings: [pron('갑')] }), 'ko')).toBe('[갑]');
+		expect(readingLine(result({ term: '나무', readings: [pron('나무')] }), 'ko')).toBe('');
+		expect(readingLine(result({ term: '공부하다', readings: [pron('공부하다')] }), 'ko')).toBe('');
+	});
+
 	it('falls back to the single reading of a Chinese entry without typed readings', () => {
 		expect(readingLine(result({ term: '学', reading: 'xué' }), 'zh')).toBe('xué');
 	});

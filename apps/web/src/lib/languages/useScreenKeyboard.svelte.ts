@@ -30,6 +30,12 @@ export interface ScreenKeyboardView {
 	readonly order: KeyOrder;
 	/** The letter keys in the chosen order (empty when not offered). */
 	readonly rows: readonly (readonly string[])[];
+	/** The layout has a phonetic order to choose (Cyrillic). */
+	readonly hasPhonetic: boolean;
+	/** The keys with Shift held, when the layout has a Shift key (Hangul); null otherwise. */
+	readonly shifted: readonly (readonly string[])[] | null;
+	/** How the keys join (Hangul: jamo into syllable blocks), or null. */
+	readonly compose: 'hangul' | null;
 	/** The field's inputmode: 'none' while the keyboard shows, so a phone's own keyboard stays down. */
 	readonly inputMode: 'none' | undefined;
 	/** Shows or hides the keyboard and keeps the choice; shown, the focus goes to `field` (its caret is where keys type). */
@@ -75,7 +81,17 @@ export function useScreenKeyboard(language: () => string | null | undefined): Sc
 		},
 		get rows() {
 			const l = layout();
-			return l === null ? [] : l[prefs().order];
+			if (l === null) return [];
+			return prefs().order === 'phonetic' && l.phonetic !== undefined ? l.phonetic : l.standard;
+		},
+		get hasPhonetic() {
+			return layout()?.phonetic !== undefined;
+		},
+		get shifted() {
+			return layout()?.shifted ?? null;
+		},
+		get compose() {
+			return layout()?.compose ?? null;
 		},
 		get inputMode() {
 			return on() ? 'none' : undefined;

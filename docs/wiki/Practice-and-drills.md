@@ -277,6 +277,9 @@ a **short exam** (the same parts, fewer questions, 30 minutes) or **one part onl
   lessons. With an AI key, **Ask the tutor** writes a short note on what to work on next. **Print or save as PDF**
   opens a printable report. Earlier reports and a score trend are under **All reports**.
 
+Once you have opened Practice exams online, the app keeps every level on the device, so you can start an exam without
+a connection, and a handed-in exam is sent when you are back online.
+
 For Chinese, the exams follow the new HSK (in force from July 2026, the levels of the app's HSK word lists): a
 **full exam** has reading (matching replies, words for the gaps, short and mid-length texts, three choices each) and
 writing (the character for the pinyin in brackets, typed), 40 minutes at HSK 3. In the matching parts the options

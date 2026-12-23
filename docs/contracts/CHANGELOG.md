@@ -5,17 +5,39 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## HSK practice exams (contract 269)
+## HSK practice exams (contract 271)
 
 - **Exam packs** (`exam-packs/README.md`): a paper may set `scoring` (`jlpt`, the default, or `hsk`) and `choices`
-  (3 or 4, the default; `sentence-order` keeps 4) and lists its types in its own order (each section's types together, sections in their usual order; an `hsk` paper
-  holds only reading and writing, a `jlpt` paper no writing). New section `writing` and
+  (3 or 4, the default; `sentence-order` keeps 4) and lists its types in its own order (each section's types
+  together, sections in their usual order; an `hsk` paper holds only reading and writing, a `jlpt` paper no writing).
+  exam.json is read to its exact shape: no null member, member names spelled exactly. New section `writing` and
   question types `match-reply` and `word-bank` (bank items: a `bank` of 3 to 7 options, questions answering with a
   bank index, each option at most once) and `write-character` (a pinyin gap `（yě）` and `accept`, no choices or
   answer). `items.json` gains their valid and refused cases. `GET /api/exam-packs` adds `scoring`.
 - **`exam` event** (`events/README.md`): `scoring` after `level` when `hsk`; a bank item's copy keeps `bank` and its
   questions drop `choices`; a typed question keeps `accept`, drops `choices` and `answer`, and its answer is a string.
 - **HSK scores** (`exam-packs/README.md`, Scores): each section taken out of 100, passing at 60% of their total.
+
+## Malay Starter words (contract 270)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `ms` (Malay, #210) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  written word. Two new histories cover it. The server's Starter sets gain `starter-ms` (158 words, each naming its
+  `enwiktionary-ms-en` or `ms-en-ai` entry by key).
+
+## Korean Hanja, the Hangul keyboard: the profile's `hanja`, search by a word's Hanja, clusters in initial queries (contract 269)
+
+- **`languages/profiles.json`**: every profile gains `hanja` (true for `ko` only, #209, Korean plan K9): the language
+  keeps the Han characters of its words of Chinese origin in the word entry's `origin` attr.
+- **`GET /api/search`**: in a language whose profile has `hanja`, a query of Han characters only also finds the words
+  whose `origin` holds it, with the new source `origin` (學 finds 학교 and 학생, 學校 finds 학교 and 대학교), after the
+  written forms: the origins that begin with the query first, then by rank, then the shortest. The answer's shape is
+  unchanged. The device's offline search does not search origins.
+- A Korean character page (a Hanja of the bundled `ko-hanja-chars`) lists the words found that way instead of the
+  words that start with the character.
+- **`languages/hangul.json` `initialQuery`**: a final cluster in an initial-consonant query stands for its two
+  consonants (ㅄ finds 버스, as a desktop input method joins two lone consonants), at most 32 initials once split. New
+  **`languages/hangul-input.json`**: the on-screen 2-set keyboard (web only).
 
 ## Practice exams (contract 268)
 

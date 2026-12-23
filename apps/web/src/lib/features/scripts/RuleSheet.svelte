@@ -26,6 +26,8 @@
 	} = $props();
 
 	const title = $derived(pick(rule.title, noteLanguage));
+	// A word the system's list says is said otherwise (Hangul sound changes) shows how, in brackets.
+	const pronOf = (word: string): string | undefined => system.words.find((w) => w.shown === word)?.pron;
 </script>
 
 <Sheet bind:open label={title} {title}>
@@ -35,7 +37,9 @@
 		<ul class="examples">
 			{#each rule.examples as word (word)}
 				<li>
-					<span class="word" lang={system.language}>{word}</span>
+					<span class="word" lang={system.language}>
+						{word}{#if pronOf(word)}<span class="pron"> [{pronOf(word)}]</span>{/if}
+					</span>
 					<PlayButton
 						clips={[]}
 						speakText={stripStress(word)}
@@ -70,5 +74,8 @@
 	}
 	.word {
 		font-size: var(--font-size-xl);
+	}
+	.pron {
+		color: var(--readable-muted);
 	}
 </style>
