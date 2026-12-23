@@ -1,0 +1,2220 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Place words: di, ke, dari and di atas, di bawah",
+			"lesson": {
+				"id": "a1-place",
+				"level": "a1",
+				"title": "Place words: di, ke, dari, daripada and di atas, di bawah",
+				"summary": "Three small words mark place: di (at, in), ke (to) and dari (from). Daripada means from a person, and than. Position words such as atas (top) and bawah (underneath) follow them: di atas meja, on the table.",
+				"pattern": [
+					"di + place: di rumah (at home) · ke + place: ke sekolah (to school)",
+					"dari + place: dari pejabat (from the office) · daripada + person: daripada ibu",
+					"di + atas/bawah/dalam/luar/depan/belakang/sebelah/antara + noun: di atas meja"
+				],
+				"body": [
+					"Malay uses three short words for place, and they come before the place, as in English. Di (at, in, on) says where something is: Saya tinggal di Shah Alam (I live in Shah Alam), Dia ada di rumah (She is at home). Ke (to) goes with movement towards a place: pergi ke pasar (go to the market), datang ke rumah saya (come to my house). Dari (from) gives the starting point: Dia balik dari pejabat (He is coming back from the office), Saya dari Kedah (I am from Kedah). Write these as separate words: di rumah, not dirumah. In relaxed speech Malaysians often say kat instead of di: kat rumah (at home).",
+					"Dari is for places and times. When the source is a person or a thing, standard Malaysian Malay uses daripada (from): Saya dapat hadiah daripada ibu (I got a present from my mother), surat daripada bank (a letter from the bank). Daripada also means than, as in lebih besar daripada (bigger than), which the lesson on comparing covers. In Indonesian dari is the normal word for a person as source (surat dari ibu), and casual Malaysian speech often uses dari for all of these, but in writing and in school Malaysian teachers expect daripada for people, things given or sent, and comparisons.",
+					"To be more exact about where something is, put a position word after di, ke or dari: atas (top), bawah (underneath), dalam (inside), luar (outside), depan or the more formal hadapan (front), belakang (back), sebelah (side) and antara (between). Di atas meja means on the table, di bawah katil (under the bed), di dalam beg (in the bag), di luar rumah (outside the house), di depan bank (in front of the bank), di belakang sekolah (behind the school), di sebelah kedai itu (next to that shop) and di antara bank dan masjid (between the bank and the mosque). The same words work with movement: masuk ke dalam bilik (go into the room), naik ke atas (go up, go upstairs). Sebelah also gives the sides: di sebelah kanan (on the right), di sebelah kiri (on the left)."
+				],
+				"examples": [
+					{
+						"id": "a1-place-1",
+						"text": "Saya tinggal di Shah Alam.",
+						"translation": "I live in Shah Alam.",
+						"focus": "di",
+						"distractors": [
+							"ke",
+							"dari"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-2",
+						"text": "Esok kami pergi ke Pulau Pinang.",
+						"translation": "Tomorrow we are going to Penang.",
+						"focus": "ke",
+						"distractors": [
+							"di",
+							"daripada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-3",
+						"text": "Dia baru balik dari pejabat.",
+						"translation": "He has just come back from the office.",
+						"focus": "dari",
+						"distractors": [
+							"daripada",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-4",
+						"text": "Saya dapat surat ini daripada kakak saya.",
+						"translation": "I got this letter from my older sister.",
+						"focus": "daripada",
+						"distractors": [
+							"di",
+							"ke"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-5",
+						"text": "Kunci kereta ada di atas meja.",
+						"translation": "The car keys are on the table.",
+						"focus": "di atas",
+						"distractors": [
+							"ke atas",
+							"dari atas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-6",
+						"text": "Kereta saya di belakang bangunan itu.",
+						"translation": "My car is behind that building.",
+						"focus": "di belakang",
+						"distractors": [
+							"ke belakang",
+							"belakang di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-7",
+						"text": "Kedai itu di antara bank dan masjid.",
+						"translation": "The shop is between the bank and the mosque.",
+						"focus": "di antara",
+						"distractors": [
+							"ke antara",
+							"daripada antara"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-8",
+						"text": "Kawan saya datang dari Johor.",
+						"translation": "My friend comes from Johor.",
+						"focus": "dari",
+						"distractors": [
+							"daripada",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"di",
+					"ke",
+					"dari",
+					"daripada",
+					"atas",
+					"bawah",
+					"dalam",
+					"luar",
+					"depan",
+					"belakang",
+					"sebelah",
+					"antara"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "There is, have: ada",
+			"lesson": {
+				"id": "a1-ada",
+				"level": "a1",
+				"title": "There is, have: ada",
+				"summary": "Ada means both there is/there are and to have: Ada kedai di situ (There is a shop there), Saya ada kereta (I have a car). The negative is tidak ada or tiada; in speech tak ada, often said takde.",
+				"pattern": [
+					"Ada + noun (+ place): Ada kucing di luar. (There is a cat outside.)",
+					"Subject + ada + noun: Saya ada dua orang adik. (I have two younger siblings.)",
+					"tidak ada / tiada · Ada air? — Ada. / Tak ada."
+				],
+				"body": [
+					"One small word, ada, does the work of three English phrases. At the start of a sentence it means there is or there are: Ada kucing di luar (There is a cat outside), Ada banyak kereta hari ini (There are a lot of cars today). After a person it means have: Saya ada kereta (I have a car), Dia ada dua orang anak (She has two children). After a person or thing and before a place it means to be there or to be in: Ayah ada di rumah (Dad is at home), Ali ada? (Is Ali in?). Like every Malay verb it never changes. Formal writing also uses mempunyai (to own, possess) for have, but in speech and most writing ada is the normal word.",
+					"Because ada is a verb, it is made negative with tidak (not), not with bukan, which negates nouns: Saya tidak ada masa (I do not have time). Tiada (there is no, have no) is the two words fused into one; it is common in writing and on signs, such as Tiada orang di rumah (There is nobody at home). In conversation Malaysians say tak ada, which usually sounds like takde: Tak ada duit (No money).",
+					"Ada also makes the easiest questions. Ada air? means Is there any water? or Do you have water?, depending on the situation, and is the natural way to ask in a shop: Ada nasi lemak? (Do you have nasi lemak?). The short answer repeats the word: Ada (Yes, there is) or Tak ada (No, there isn't). To ask whether someone is in, put the person first: Encik Rahman ada? (Is Mr Rahman in?).",
+					"In everyday Malaysian speech you will also hear ada before another verb: Dia ada datang semalam (He did come yesterday), Saya ada call dia (I did call her). It stresses that the action really happened. This is heard all the time in Malaysia but is not standard Malay, so understand it and do not write it; in writing say Dia datang semalam or Dia sudah datang."
+				],
+				"examples": [
+					{
+						"id": "a1-ada-1",
+						"text": "Ada sebuah kedai runcit di hujung jalan ini.",
+						"translation": "There is a grocery shop at the end of this road.",
+						"focus": "Ada",
+						"distractors": [
+							"Adalah",
+							"Ialah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-2",
+						"text": "Saya ada dua orang adik.",
+						"translation": "I have two younger siblings.",
+						"focus": "ada",
+						"distractors": [
+							"ialah",
+							"adalah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-3",
+						"text": "Kami tidak ada masa hari ini.",
+						"translation": "We don't have time today.",
+						"focus": "tidak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-4",
+						"text": "Tiada orang di rumah sekarang.",
+						"translation": "There is nobody at home now.",
+						"focus": "Tiada",
+						"distractors": [
+							"Bukan",
+							"Tidak"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-5",
+						"text": "Ada air sejuk?",
+						"translation": "Is there any cold water? / Do you have cold water?",
+						"focus": "Ada",
+						"distractors": [
+							"Ialah",
+							"Adalah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-6",
+						"text": "Encik Rahman ada di pejabat?",
+						"translation": "Is Mr Rahman in the office?",
+						"focus": "ada",
+						"distractors": [
+							"ialah",
+							"punya"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-7",
+						"text": "Maaf, kami tak ada saiz besar.",
+						"translation": "Sorry, we don't have a large size. (spoken)",
+						"focus": "tak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-8",
+						"text": "Kami ada tiga ekor kucing di rumah.",
+						"translation": "We have three cats at home.",
+						"focus": "ada",
+						"distractors": [
+							"ialah",
+							"adalah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ada",
+					"tiada",
+					"tidak",
+					"tak"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Time without tenses: sudah, sedang, akan, belum",
+			"lesson": {
+				"id": "a1-aspect",
+				"level": "a1",
+				"title": "Time without tenses: sudah, sedang, akan, belum, masih",
+				"summary": "Malay verbs never change for past, present or future. Time comes from time words (semalam, esok, tadi) and small markers before the verb: sudah (already), sedang (in the middle of), akan (will), belum (not yet), masih (still).",
+				"pattern": [
+					"Saya makan. / Saya makan semalam. / Saya makan esok. (makan never changes)",
+					"sudah/telah + verb · sedang/tengah + verb · akan + verb",
+					"belum + verb (not yet) · masih + verb (still) · speech: dah, tengah"
+				],
+				"body": [
+					"A Malay verb has one form only. Makan (eat) means eat, ate, is eating or will eat, and the sentence around it shows which. Often a time word is enough: semalam (yesterday), tadi (earlier today, just now), sekarang (now), nanti (later) and esok (tomorrow). They usually stand at the start or the end of the sentence, and both are correct: Semalam saya pergi ke pasar or Saya pergi ke pasar semalam (I went to the market yesterday). Once the time is clear, nothing else needs to mark it.",
+					"When there is no time word, or you want to stress how the action stands, put a marker before the verb. Sudah (already) says the action is done: Saya sudah makan (I have eaten). Telah means the same and belongs to formal writing and the news; in speech sudah shrinks to dah: Saya dah makan. Sudah makan? (Have you eaten?) is also a friendly everyday greeting. Sedang (in the middle of) is like English -ing: Dia sedang mandi (She is having a bath); in speech people say tengah: Dia tengah mandi. Akan (will) marks the future, mostly in careful speech, plans and writing: Kami akan bertolak esok (We will set off tomorrow); in conversation a time word or nak (going to, want to) often does the job instead.",
+					"Belum (not yet) is the negative of sudah. It answers a sudah question: Sudah makan? Belum (Not yet). Compare it with tidak (not): Saya tidak makan daging means I don't eat meat, a fact about me, but Saya belum makan means I haven't eaten yet, and I probably will. Masih (still) says something is going on longer than expected: Ayah masih tidur (Dad is still asleep). The two combine: Dia masih belum sampai (She still hasn't arrived)."
+				],
+				"examples": [
+					{
+						"id": "a1-aspect-1",
+						"text": "Saya sudah makan tadi.",
+						"translation": "I already ate earlier.",
+						"focus": "sudah",
+						"distractors": [
+							"akan",
+							"sedang"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-2",
+						"text": "Esok kami akan bertolak ke Melaka.",
+						"translation": "Tomorrow we will set off for Melaka.",
+						"focus": "akan",
+						"distractors": [
+							"sedang",
+							"telah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-3",
+						"text": "Adik sedang mandi sekarang.",
+						"translation": "My little brother is having a bath now.",
+						"focus": "sedang",
+						"distractors": [
+							"telah",
+							"semalam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-4",
+						"text": "Kerja rumah saya belum siap lagi.",
+						"translation": "My homework isn't finished yet.",
+						"focus": "belum",
+						"distractors": [
+							"bukan",
+							"sudah"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-5",
+						"text": "Ayah masih tidur walaupun sudah pukul sepuluh.",
+						"translation": "Dad is still asleep although it is already ten o'clock.",
+						"focus": "masih",
+						"distractors": [
+							"sudah",
+							"akan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-6",
+						"text": "Saya dah sampai.",
+						"translation": "I've arrived. (spoken)",
+						"focus": "dah",
+						"distractors": [
+							"tengah",
+							"masih"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-7",
+						"text": "Mereka tengah tengok televisyen.",
+						"translation": "They are watching TV. (spoken)",
+						"focus": "tengah",
+						"distractors": [
+							"dah",
+							"belum"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-8",
+						"text": "Saya tidak minum kopi.",
+						"translation": "I don't drink coffee.",
+						"focus": "tidak",
+						"distractors": [
+							"belum",
+							"bukan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sudah",
+					"telah",
+					"sedang",
+					"tengah",
+					"akan",
+					"belum",
+					"masih",
+					"dah",
+					"semalam",
+					"esok",
+					"tadi"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Telling the time, days and dates",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "Telling the time, days and dates",
+				"summary": "Pukul (o'clock) comes before the number: pukul tiga (three o'clock). Pagi, petang and malam replace a.m. and p.m. Jam counts hours: dua jam (two hours). Days take hari (hari Isnin), and a date puts the number first: 1 Januari.",
+				"pattern": [
+					"pukul + number (+ minit): pukul tiga, pukul tiga suku, pukul tiga setengah",
+					"pukul lapan pagi · pukul satu tengah hari · pukul empat petang · pukul sembilan malam",
+					"hari Isnin · 5 Mei = lima hari bulan Mei · dua jam (two hours)"
+				],
+				"body": [
+					"To ask the time, say Pukul berapa sekarang? (What time is it now?). The answer puts pukul (o'clock, literally strike) before the number: Sekarang pukul tiga (It is three o'clock now). Minutes follow with minit (minutes): pukul tiga sepuluh minit (3.10), pukul tiga empat puluh lima minit (3.45). Two fractions are common: suku (quarter) and setengah (half): pukul tiga suku (quarter past three), pukul tiga setengah (half past three). You will also hear kurang (less) for minutes to the hour: pukul empat kurang suku (quarter to four).",
+					"Malaysians do not use a.m. and p.m. in speech; they add the part of the day: pagi (morning, until just before noon), tengah hari (midday, roughly twelve to two), petang (afternoon and early evening, from about two until dusk) and malam (night, after dark). So pukul tujuh pagi is 7 a.m. and pukul tujuh malam is 7 p.m. Note that petang starts right after lunch, earlier than the English evening; Indonesian uses sore for this part of the day.",
+					"The days of the week follow hari (day): hari Isnin (Monday), Selasa (Tuesday), Rabu (Wednesday), Khamis (Thursday), Jumaat (Friday), Sabtu (Saturday) and Ahad (Sunday); Indonesian says Minggu for Sunday. On Monday is pada hari Isnin. The months are close to English: Januari, Februari, Mac, April, Mei, Jun, Julai, Ogos, September, Oktober, November, Disember. A date puts the number first: 1 Januari, read satu Januari or, especially on forms and in careful speech, satu hari bulan Januari (the first of January, where hari bulan means day of the month).",
+					"In Malaysia pukul tells the time on the clock, and jam (hour, also clock or watch) measures how long something lasts: Saya tunggu dua jam (I waited two hours), Perjalanan itu mengambil masa tiga jam (The journey takes three hours). In relaxed Malaysian speech, and as the normal form in Indonesian, jam is also used for clock time (jam tiga), but pukul is the form to learn for telling the time."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Kelas bermula pukul lapan pagi.",
+						"translation": "Class starts at eight in the morning.",
+						"focus": "pukul",
+						"distractors": [
+							"kali",
+							"minit"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "Sekarang pukul tiga setengah.",
+						"translation": "It's half past three now.",
+						"focus": "setengah",
+						"distractors": [
+							"suku",
+							"minit"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "Bas itu sampai pukul sepuluh suku.",
+						"translation": "The bus arrives at a quarter past ten.",
+						"focus": "suku",
+						"distractors": [
+							"setengah",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Kedai itu tutup pada hari Jumaat.",
+						"translation": "The shop is closed on Fridays.",
+						"focus": "hari",
+						"distractors": [
+							"pukul",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "Kami jumpa pukul empat petang.",
+						"translation": "We're meeting at four in the afternoon.",
+						"focus": "petang",
+						"distractors": [
+							"pagi",
+							"malam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "Hari jadi saya sepuluh hari bulan Mac.",
+						"translation": "My birthday is on the tenth of March.",
+						"focus": "hari bulan",
+						"distractors": [
+							"bulan hari",
+							"hari"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "Perjalanan ke Ipoh mengambil masa tiga jam.",
+						"translation": "The journey to Ipoh takes three hours.",
+						"focus": "jam",
+						"distractors": [
+							"pukul",
+							"kali"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pukul",
+					"jam",
+					"setengah",
+					"suku",
+					"minit",
+					"pagi",
+					"petang",
+					"malam",
+					"hari"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Verbs without a prefix",
+			"lesson": {
+				"id": "a1-base-verbs",
+				"level": "a1",
+				"title": "Verbs without a prefix: makan, pergi, tidur",
+				"summary": "Many everyday Malay verbs are plain roots with no prefix: makan (eat), pergi (go), tidur (sleep), suka (like). They never change for person or time. In casual speech, even verbs that take meN- in writing are often used bare: Saya baca buku.",
+				"pattern": [
+					"subject + root verb (+ object or place): Saya makan nasi. Dia pergi ke pasar.",
+					"makan, minum, pergi, datang, tidur, mandi, duduk, balik, masuk, keluar, tahu, suka",
+					"Speech: Saya baca buku. · Writing: Saya membaca buku."
+				],
+				"body": [
+					"A Malay verb does not change for the person: saya makan (I eat), dia makan (she eats), mereka makan (they eat). Many of the most common verbs are simple roots that are complete as they are, even in the most formal writing: makan (eat), minum (drink), pergi (go), datang (come), tidur (sleep), mandi (bathe, have a shower), duduk (sit; also live somewhere, in speech), balik (go back, go home), masuk (go in, enter), keluar (go out), tahu (know) and suka (like). Learn these first: with them and a few nouns you can already say a great deal.",
+					"The movement verbs pergi, datang, balik, masuk and keluar usually take ke (to) or dari (from) before a place: Dia pergi ke pejabat (He goes to the office), Kami keluar dari rumah (We leave the house). In speech the ke is often dropped, Saya pergi kedai, and masuk can take a place directly: masuk bilik (go into the room). Balik kampung (go back to one's home town) is a phrase every Malaysian knows. Suka (like) takes a noun or a verb: Saya suka durian (I like durian), Saya suka berenang (I like swimming). In speech tidak (not) shrinks to tak, and Saya tak tahu (I don't know) is a phrase you will need often.",
+					"Many other verbs, such as baca (read), tulis (write), beli (buy) and masak (cook), take the prefix meN- in standard written Malay: membaca, menulis, membeli, memasak. The lesson on meN- verbs explains these forms. In everyday conversation, though, Malaysians usually drop the prefix and say Saya baca buku (I read a book), Dia beli roti (She bought bread). Both are understood; use the bare form when chatting, and the prefixed form in writing and formal speech."
+				],
+				"examples": [
+					{
+						"id": "a1-base-verbs-1",
+						"text": "Saya minum teh tarik setiap pagi.",
+						"translation": "I drink teh tarik every morning.",
+						"focus": "minum",
+						"distractors": [
+							"minuman",
+							"peminum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-2",
+						"text": "Mereka datang ke rumah kami semalam.",
+						"translation": "They came to our house yesterday.",
+						"focus": "datang",
+						"distractors": [
+							"mendatang",
+							"kedatangan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-3",
+						"text": "Anak saya sudah tidur.",
+						"translation": "My child is already asleep.",
+						"focus": "tidur",
+						"distractors": [
+							"bertidur",
+							"menidur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-4",
+						"text": "Kami duduk di belakang.",
+						"translation": "We sat at the back.",
+						"focus": "duduk",
+						"distractors": [
+							"berduduk",
+							"menduduk"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-5",
+						"text": "Pukul berapa awak balik?",
+						"translation": "What time are you going home?",
+						"focus": "balik",
+						"distractors": [
+							"membalik",
+							"pembalikan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-6",
+						"text": "Saya tak tahu jawapannya.",
+						"translation": "I don't know the answer.",
+						"focus": "tahu",
+						"distractors": [
+							"ketahuan",
+							"bertahu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-7",
+						"text": "Dia suka makan durian.",
+						"translation": "He likes eating durian.",
+						"focus": "suka",
+						"distractors": [
+							"bersuka",
+							"kesukaan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-8",
+						"text": "Saya baca buku ni setiap malam.",
+						"translation": "I read this book every night. (spoken)",
+						"focus": "baca",
+						"distractors": [
+							"bacaan",
+							"pembaca"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"makan",
+					"minum",
+					"pergi",
+					"datang",
+					"tidur",
+					"mandi",
+					"duduk",
+					"balik",
+					"masuk",
+					"keluar",
+					"tahu",
+					"suka"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "ber- verbs: doing, having, wearing",
+			"lesson": {
+				"id": "a1-ber",
+				"level": "a1",
+				"title": "ber- verbs: doing, having, wearing",
+				"summary": "The prefix ber- makes verbs that take no object: bekerja (work), berjalan (walk), bercakap (speak). On a noun it means having or wearing it: berbaju merah (wearing a red top). It becomes be- before r and in bekerja, and bel- in belajar.",
+				"pattern": [
+					"ber- + root: jalan → berjalan, main → bermain, cakap → bercakap",
+					"ber- + noun = having or wearing: berbaju merah, beranak dua, berkasut",
+					"be- before r and in bekerja: berenang, berehat, bekerja · bel- in belajar"
+				],
+				"body": [
+					"The prefix ber- is one of the most common in Malay. It mostly makes verbs that describe an activity or a state and take no direct object: bekerja (work, from kerja, work), berjalan (walk, from jalan, road), bercakap (speak, from cakap, talk), bermain (play, from main), berenang (swim, from renang), berehat (rest, from rehat) and berhenti (stop, from henti). Ber- verbs stand alone or with a place or a partner: Dia bekerja di bank (She works in a bank), Saya bercakap dengan Ali (I am speaking with Ali). A few, like bermain bola (play football), take a plain noun after them. Ber- is kept in writing and careful speech; in casual talk it is often dropped too, so you will hear Saya kerja di bank.",
+					"On a noun, ber- means having or wearing it, and it is a neat way to describe people: berbaju merah (wearing a red top, from baju, top or shirt), berkasut (wearing shoes, from kasut), bercermin mata (wearing glasses), beranak dua (having two children, from anak, child), berumur dua puluh tahun (twenty years old, from umur, age). Such phrases often follow yang (who): lelaki yang berbaju biru itu (the man in the blue shirt).",
+					"The prefix changes shape in a few places. Before a root starting with r it drops its own r, so you do not get two: renang becomes berenang, rehat becomes berehat. It is also be- in bekerja, where the first syllable of the root, ker-, ends in r; a few rarer words such as beternak (rear livestock, from ternak) do the same, but not all: bercermin keeps ber-. Belajar (study, learn), from ajar (teach), is the one everyday word with bel- (the only other, belunjur, stretch out one's legs, is rare). These spellings are fixed, so learn bekerja, berenang and belajar as whole words."
+				],
+				"examples": [
+					{
+						"id": "a1-ber-1",
+						"text": "Ayah saya bekerja di hospital.",
+						"translation": "My father works at a hospital.",
+						"focus": "bekerja",
+						"distractors": [
+							"berkerja",
+							"belkerja"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-2",
+						"text": "Kami berjalan ke stesen LRT.",
+						"translation": "We walk to the LRT station.",
+						"focus": "berjalan",
+						"distractors": [
+							"bejalan",
+							"menjalan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-3",
+						"text": "Dia bercakap dengan pelanggan.",
+						"translation": "She is speaking with a customer.",
+						"focus": "bercakap",
+						"distractors": [
+							"becakap",
+							"mencakap"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-4",
+						"text": "Budak-budak itu bermain di padang.",
+						"translation": "The children are playing on the field.",
+						"focus": "bermain",
+						"distractors": [
+							"bemain",
+							"memain"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-5",
+						"text": "Saya belajar bahasa Melayu.",
+						"translation": "I'm learning Malay.",
+						"focus": "belajar",
+						"distractors": [
+							"berajar",
+							"berlajar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-6",
+						"text": "Adik suka berenang di kolam.",
+						"translation": "My little brother likes swimming in the pool.",
+						"focus": "berenang",
+						"distractors": [
+							"berrenang",
+							"merenang"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-7",
+						"text": "Perempuan yang berbaju merah itu kakak saya.",
+						"translation": "The woman in the red top is my older sister.",
+						"focus": "berbaju",
+						"distractors": [
+							"membaju",
+							"kebajuan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-8",
+						"text": "Mak cik itu beranak dua.",
+						"translation": "That lady has two children.",
+						"focus": "beranak",
+						"distractors": [
+							"menganak",
+							"peranak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kerja",
+					"jalan",
+					"cakap",
+					"main",
+					"renang",
+					"rehat",
+					"baju",
+					"anak",
+					"ajar",
+					"belajar"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "meN- verbs and their sound changes",
+			"lesson": {
+				"id": "a1-men",
+				"level": "a1",
+				"title": "meN- verbs and their sound changes",
+				"summary": "In standard Malay the prefix meN- marks an active verb that takes an object: membaca buku (read a book). Its last sound changes with the first letter of the root, and roots starting with p, t, k or s lose that letter: tulis → menulis.",
+				"pattern": [
+					"mem- (b, p, f) · men- (d, t, c, j) · meng- (g, k, h, vowels) · meny- (s) · me- (l, m, n, r, w, y, ny)",
+					"p, t, k, s drop: pukul → memukul, tulis → menulis, kira → mengira, sapu → menyapu",
+					"one-syllable roots: menge- (cat → mengecat, bom → mengebom)"
+				],
+				"body": [
+					"In standard Malay, the verb of an active sentence with an object usually carries the prefix meN-: Ali membaca surat khabar (Ali reads the newspaper), Dia menulis surat (She writes a letter). The doer comes first, then the verb, then the object. It is the form expected in writing, the news, school and formal speech. In everyday conversation the prefix is often dropped (Ali baca surat khabar), as the lesson on verbs without a prefix explains, so you need to recognise both. A few meN- verbs take no object, but at this stage think of meN- as active verb plus object.",
+					"The N in meN- stands for a nasal sound that adapts to the first letter of the root, so that the word is easy to say. Before b, p and f it is mem-: membaca (read, from baca), membeli (buy, from beli), memakai (wear, use, from pakai). Before d, t, c and j it is men-: mendengar (listen, from dengar), menulis (write, from tulis), mencari (look for, from cari), menjual (sell, from jual). Before g, k, h and vowels it is meng-: menggoreng (fry, from goreng), mengira (count, from kira), menghantar (send, from hantar), mengambil (take, from ambil). Before s it is meny-: menyapu (sweep, from sapu). Before l, m, n, r, w, y and ny it is just me-: melihat (see, from lihat), memasak (cook, from masak), memakan (eat, consume, from makan, a formal word: Kerja ini memakan masa, This work takes time).",
+					"Look again at pakai, tulis, kira and sapu: when a root starts with p, t, k or s, that letter disappears and the nasal takes its place. So pukul (hit) gives memukul, tulis gives menulis, kira gives mengira and sapu gives menyapu. The letters b, d, g, c and j stay: membeli, mendengar, menggoreng, mencari, menjual. This matters when you meet a new word: to find menulis in the dictionary, put the lost letter back and look up tulis. A few loan words keep their letter, such as mengkritik (criticise).",
+					"Roots of only one syllable take menge-: cat (paint) gives mengecat, bom (bomb) gives mengebom, lap (wipe) gives mengelap. You will hear, and even read, shortcuts such as mencat, but menge- is the form taught in school (Tatabahasa Dewan)."
+				],
+				"examples": [
+					{
+						"id": "a1-men-1",
+						"text": "Ali membaca surat khabar setiap pagi.",
+						"translation": "Ali reads the newspaper every morning.",
+						"focus": "membaca",
+						"distractors": [
+							"menbaca",
+							"mengbaca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-2",
+						"text": "Saya menulis e-mel kepada bos saya.",
+						"translation": "I'm writing an email to my boss.",
+						"focus": "menulis",
+						"distractors": [
+							"mentulis",
+							"menyulis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-3",
+						"text": "Mak sedang menyapu lantai.",
+						"translation": "Mum is sweeping the floor.",
+						"focus": "menyapu",
+						"distractors": [
+							"mensapu",
+							"mesapu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-4",
+						"text": "Dia mengambil kunci itu.",
+						"translation": "He took the key.",
+						"focus": "mengambil",
+						"distractors": [
+							"menambil",
+							"memambil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-5",
+						"text": "Cikgu itu mengira buku murid.",
+						"translation": "The teacher is counting the pupils' books.",
+						"focus": "mengira",
+						"distractors": [
+							"mengkira",
+							"menkira"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-6",
+						"text": "Dia memukul gendang.",
+						"translation": "He beats the drum.",
+						"focus": "memukul",
+						"distractors": [
+							"mempukul",
+							"menukul"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-7",
+						"text": "Ayah mengecat pagar rumah kami.",
+						"translation": "Dad is painting the fence of our house.",
+						"focus": "mengecat",
+						"distractors": [
+							"mengcat",
+							"memcat"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-8",
+						"text": "Kakak memasak nasi goreng.",
+						"translation": "My older sister is cooking fried rice.",
+						"focus": "memasak",
+						"distractors": [
+							"menmasak",
+							"memmasak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"baca",
+					"tulis",
+					"ambil",
+					"sapu",
+					"pukul",
+					"kira",
+					"makan",
+					"cat",
+					"masak"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Asking and telling: sila, tolong, jangan, -lah",
+			"lesson": {
+				"id": "a1-requests",
+				"level": "a1",
+				"title": "Asking and telling: sila, tolong, jangan, -lah",
+				"summary": "A bare verb gives an order: Tunggu! (Wait!). Malay softens it with -lah (Duduklah), sila (please, inviting), tolong (please, asking a favour) or a polite question with boleh. Jangan means don't; cuba means try and mari means come, let's.",
+				"pattern": [
+					"verb(-lah): Masuk. / Masuklah. · sila + verb: Sila duduk.",
+					"tolong + verb: Tolong tutup pintu. · jangan + verb: Jangan lupa.",
+					"Boleh ...?: Boleh encik tolong saya? · cuba + verb · mari + verb"
+				],
+				"body": [
+					"The simplest order is the bare verb, with no prefix: Tunggu! (Wait!), Masuk! (Come in!), Diam! (Be quiet!). It sounds direct, fine between friends or when something is urgent. Adding -lah, written joined to the verb, makes it softer and friendlier, more of an encouragement: Duduklah (Do sit down), Makanlah (Go on, eat), Masuklah (Come on in). Note that meN- is normally left off in an order: Tunggu, not Menunggu; only a few meN- verbs that take no object keep it, such as Menyanyilah (Sing). Some ber- verbs keep their prefix: Berhenti! (Stop!), Berdiri! (Stand up!).",
+					"English please covers two different Malay words. Sila (please) invites someone to do something for their own benefit, or allows it: Sila masuk (Please come in), Sila duduk (Please take a seat). It is also the word on notices and forms: Sila beratur (Please queue). Tolong (help) asks a favour for your benefit: Tolong tutup tingkap (Please close the window), Tolong ambilkan garam (Please pass the salt); on its own, Tolong! means Help!",
+					"Jangan (don't) forbids: Jangan lupa (Don't forget), Jangan bising (Don't make noise); -lah softens it too: Janganlah marah (Please don't be angry). Never use tidak (not) for this; tidak only states facts. Cuba (try) turns an order into a gentle suggestion: Cuba rasa (Have a taste), Cuba tengok (Take a look). Mari (come) invites someone to join in, like let's: Mari makan (Come and eat), Mari kita pergi (Let's go). In speech Malaysians say jom for let's: Jom minum! (Let's go for a drink!).",
+					"With strangers, older people or in shops, a question with boleh (can) is often the politest way to ask, with a polite title instead of awak (you), which is for friends and equals: Boleh encik tolong saya? (Could you help me, sir?), Boleh saya duduk di sini? (May I sit here?). In speech you will hear Boleh tak ...? with the same meaning."
+				],
+				"examples": [
+					{
+						"id": "a1-requests-1",
+						"text": "Sila masuk, pintu tidak berkunci.",
+						"translation": "Please come in, the door isn't locked.",
+						"focus": "Sila",
+						"distractors": [
+							"Tidak",
+							"Bukan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-2",
+						"text": "Tolong tutup tingkap itu.",
+						"translation": "Please close that window.",
+						"focus": "Tolong",
+						"distractors": [
+							"Bukan",
+							"Tidak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-3",
+						"text": "Jangan lupa bawa payung.",
+						"translation": "Don't forget to bring an umbrella.",
+						"focus": "Jangan",
+						"distractors": [
+							"Tidak",
+							"Bukan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-4",
+						"text": "Duduklah dulu, saya buatkan air.",
+						"translation": "Have a seat first, I'll make you a drink.",
+						"focus": "Duduklah",
+						"distractors": [
+							"Duduknya",
+							"Berduduklah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-5",
+						"text": "Boleh encik tolong saya?",
+						"translation": "Could you help me, sir?",
+						"focus": "Boleh",
+						"distractors": [
+							"Sila",
+							"Jangan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-6",
+						"text": "Cuba rasa kuih ini.",
+						"translation": "Have a taste of this kuih.",
+						"focus": "Cuba",
+						"distractors": [
+							"Cubaan",
+							"Tidak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-7",
+						"text": "Mari kita makan.",
+						"translation": "Let's eat.",
+						"focus": "Mari",
+						"distractors": [
+							"Sila",
+							"Tolong"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-8",
+						"text": "Tunggu sekejap!",
+						"translation": "Wait a moment!",
+						"focus": "Tunggu",
+						"distractors": [
+							"Menunggu",
+							"Penunggu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sila",
+					"tolong",
+					"jangan",
+					"cuba",
+					"mari",
+					"boleh",
+					"jom"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Want, can, must: mahu, boleh, perlu, mesti",
+			"lesson": {
+				"id": "a1-modals",
+				"level": "a1",
+				"title": "Want, can, must: mahu, boleh, perlu, mesti",
+				"summary": "Modal words go before the verb and never change: Saya mahu pergi (I want to go), Saya boleh berenang (I can swim). Mahu, hendak and spoken nak mean want; boleh means can or may; perlu means need; mesti and patut mean must and should.",
+				"pattern": [
+					"subject + modal + verb: Saya mahu minum. Dia boleh datang.",
+					"mahu/hendak/nak, ingin · boleh, dapat, pandai/tahu · perlu, mesti, harus, patut",
+					"tidak/tak + modal: tak boleh, tak perlu, tak mahu"
+				],
+				"body": [
+					"Words for wanting, being able and having to go straight before the verb, with nothing in between: Saya mahu pergi (I want to go). For want there are three common words. Mahu (want) is neutral: Saya mahu minum (I want a drink); it can also take a noun, Saya mahu kopi (I want coffee). Hendak (want, intend) is a little more formal and polite. Nak, its short form, is what you hear everywhere in speech: Awak nak makan apa? (What do you want to eat?). Ingin (wish, long to) is gentler and more literary: Saya ingin melawat Jepun (I would love to visit Japan). Mau is the Indonesian spelling of mahu.",
+					"Boleh (can, may) covers both ability and permission: Saya boleh memandu (I can drive), Boleh saya duduk di sini? (May I sit here?). Dapat (be able to, manage to) is used when circumstances allow or prevent something: Saya tidak dapat datang esok (I can't make it tomorrow). For a skill, Malaysians also say pandai (clever, good at) or tahu (know): Dia pandai memasak (She is good at cooking), Saya tahu berenang (I know how to swim).",
+					"Perlu (need to) says something is necessary: Awak perlu berehat (You need to rest). Mesti (must) is strong and firm: Kita mesti sampai sebelum pukul lapan (We must arrive before eight). Patut (should, ought to) gives advice: Awak patut jumpa doktor (You should see a doctor). Harus (must, should) is more formal and bookish in Malaysia, while in Indonesian it is the everyday word for must. In Malaysian speech, the everyday word for have to is kena: Saya kena balik sekarang (I have to go home now).",
+					"To make a modal negative, put tidak, or tak in speech, before it: tak boleh (can't, not allowed), tak perlu (don't need to), tak mahu (don't want), tak patut (shouldn't). Be careful with tidak mesti: it means not necessarily, not must not. To forbid, say tidak boleh or jangan (don't): Awak tidak boleh merokok di sini (You must not smoke here)."
+				],
+				"examples": [
+					{
+						"id": "a1-modals-1",
+						"text": "Saya mahu minum air kelapa.",
+						"translation": "I want to drink coconut water.",
+						"focus": "mahu",
+						"distractors": [
+							"pandai",
+							"dapat"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-2",
+						"text": "Boleh saya duduk di sini?",
+						"translation": "May I sit here?",
+						"focus": "Boleh",
+						"distractors": [
+							"Mahu",
+							"Pandai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-3",
+						"text": "Dia pandai memasak rendang.",
+						"translation": "She is good at cooking rendang.",
+						"focus": "pandai",
+						"distractors": [
+							"perlu",
+							"mesti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-4",
+						"text": "Saya tidak dapat datang esok.",
+						"translation": "I can't make it tomorrow.",
+						"focus": "dapat",
+						"distractors": [
+							"pandai",
+							"patut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-5",
+						"text": "Awak tak perlu bawa apa-apa.",
+						"translation": "You don't need to bring anything.",
+						"focus": "perlu",
+						"distractors": [
+							"pandai",
+							"ingin"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-6",
+						"text": "Kita mesti sampai sebelum pukul lapan.",
+						"translation": "We must arrive before eight.",
+						"focus": "mesti",
+						"distractors": [
+							"pandai",
+							"tahu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-7",
+						"text": "Awak nak makan apa?",
+						"translation": "What do you want to eat? (spoken)",
+						"focus": "nak",
+						"distractors": [
+							"pandai",
+							"tahu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-8",
+						"text": "Awak tidak boleh merokok di sini.",
+						"translation": "You must not smoke here.",
+						"focus": "boleh",
+						"distractors": [
+							"mesti",
+							"perlu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mahu",
+					"hendak",
+					"nak",
+					"ingin",
+					"boleh",
+					"dapat",
+					"pandai",
+					"tahu",
+					"perlu",
+					"mesti",
+					"harus",
+					"patut"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "And, or, but, because: dan, atau, tetapi, kerana",
+			"lesson": {
+				"id": "a1-conjunctions",
+				"level": "a1",
+				"title": "And, or, but, because: dan, atau, tetapi, kerana",
+				"summary": "Malay joins words and sentences much as English does: dan (and), atau (or), tetapi (but, spoken tapi), kerana or sebab (because) and jadi (so). Serta is a formal and, and juga (also) follows the word it adds to.",
+				"pattern": [
+					"A dan B · A atau B · A, tetapi B (speech: tapi)",
+					"... kerana/sebab ... (because) · ..., jadi ... (so)",
+					"serta (and, together with; formal) · juga (also, after the word it adds)"
+				],
+				"body": [
+					"Dan (and) joins words and whole sentences: Saya suka nasi lemak dan roti canai (I like nasi lemak and roti canai). Atau (or) offers a choice, very often in questions: Teh atau kopi? (Tea or coffee?). Tetapi (but) introduces a contrast: Rumah itu cantik, tetapi mahal (The house is pretty but expensive); in speech it is shortened to tapi. In casual talk you may hear dengan (with) joining two people, Ali dengan Ahmad (Ali and Ahmad), but in writing use dan.",
+					"Kerana (because) gives a reason: Dia tidak datang kerana dia sakit (He didn't come because he was ill). The reason can also come first: Kerana dia sakit, dia tidak datang. Sebab (because, literally reason) means the same and is the usual word in speech, especially in answers to Kenapa? (Why?): Sebab jalan sesak (Because the roads were jammed). Karena is the Indonesian spelling. Jadi (so) goes the other way and gives a result: Hujan lebat, jadi kami tunggu (It rained heavily, so we waited). Lalu (then, and then) moves a story forward; you will use it more when you tell stories.",
+					"Serta (and, together with) is a formal and, common in invitations and announcements: Pelajar serta ibu bapa dijemput hadir (Students and parents are invited to attend). Juga (also, too) does not join anything itself: it comes right after the word it adds to, Saya juga suka (I like it too), Dia suka kopi juga (He likes coffee too). In speech, pun often does the same job: Saya pun suka."
+				],
+				"examples": [
+					{
+						"id": "a1-conjunctions-1",
+						"text": "Saya suka nasi lemak dan roti canai.",
+						"translation": "I like nasi lemak and roti canai.",
+						"focus": "dan",
+						"distractors": [
+							"tetapi",
+							"kerana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-2",
+						"text": "Awak mahu teh atau kopi?",
+						"translation": "Do you want tea or coffee?",
+						"focus": "atau",
+						"distractors": [
+							"tetapi",
+							"jadi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-3",
+						"text": "Rumah itu cantik, tetapi mahal.",
+						"translation": "The house is pretty, but expensive.",
+						"focus": "tetapi",
+						"distractors": [
+							"kerana",
+							"atau"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-4",
+						"text": "Dia tidak datang kerana dia sakit.",
+						"translation": "He didn't come because he was ill.",
+						"focus": "kerana",
+						"distractors": [
+							"tetapi",
+							"jadi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-5",
+						"text": "Hujan lebat, jadi kami tunggu di dalam kereta.",
+						"translation": "It rained heavily, so we waited in the car.",
+						"focus": "jadi",
+						"distractors": [
+							"kerana",
+							"atau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-6",
+						"text": "Kenapa awak lambat? Sebab jalan sesak.",
+						"translation": "Why are you late? Because the roads were jammed.",
+						"focus": "Sebab",
+						"distractors": [
+							"Jadi",
+							"Tapi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-7",
+						"text": "Adik saya juga belajar di universiti itu.",
+						"translation": "My younger sister also studies at that university.",
+						"focus": "juga",
+						"distractors": [
+							"serta",
+							"dan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-8",
+						"text": "Pelajar serta ibu bapa dijemput ke majlis itu.",
+						"translation": "Students and parents are invited to the event.",
+						"focus": "serta",
+						"distractors": [
+							"juga",
+							"tetapi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dan",
+					"atau",
+					"tetapi",
+					"tapi",
+					"kerana",
+					"sebab",
+					"jadi",
+					"lalu",
+					"serta",
+					"juga"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Very, too, quite: sangat, sekali, terlalu, agak",
+			"lesson": {
+				"id": "a1-very-too",
+				"level": "a1",
+				"title": "Very, too, quite: sangat, sekali, terlalu, agak",
+				"summary": "Sangat (very) goes before the adjective, sekali after it: sangat sedap, sedap sekali. Amat is a formal very, terlalu means too, agak means rather and kurang means not very. In speech, betul and sungguh mean really.",
+				"pattern": [
+					"sangat + adjective: sangat sedap · adjective + sekali: sedap sekali",
+					"amat + adj (formal) · terlalu + adj (too) · agak + adj (rather) · kurang + adj (not very)",
+					"Speech: sedap betul, cantik sungguh, sedap sangat"
+				],
+				"body": [
+					"Malay has two everyday words for very, and they sit on different sides of the adjective. Sangat (very) comes before it: sangat sedap (very tasty), sangat penat (very tired). Sekali (very, extremely) comes after it: sedap sekali, cantik sekali (very beautiful). Do not use both together in writing; one is enough. Amat (very) also goes before the adjective and is more formal, typical of writing and speeches: amat penting (very important). In speech Malaysians also put sangat after the adjective, sedap sangat, but in writing keep it in front.",
+					"Terlalu (too) means more than is good, and usually signals a problem: Kopi ini terlalu panas (This coffee is too hot), terlalu mahal (too expensive). Agak (rather, quite) softens: agak jauh (rather far), agak sejuk (quite cold). Kurang (less) before an adjective means not very or less: kurang sihat (not very well), and every Malaysian knows the order teh kurang manis (tea with less sugar).",
+					"In conversation, betul (true, really) and sungguh (truly) after the adjective make a lively really: Sedap betul! (Really tasty!), Cantik sungguh! (Really beautiful!). Sungguh can also come before the adjective in more careful speech: sungguh cantik. Note that sekali also means once, as you will see in the lesson on ordinals and kali."
+				],
+				"examples": [
+					{
+						"id": "a1-very-too-1",
+						"text": "Nasi lemak ini sangat sedap.",
+						"translation": "This nasi lemak is very tasty.",
+						"focus": "sangat",
+						"distractors": [
+							"sekali",
+							"lebih"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-2",
+						"text": "Pemandangan di sini cantik sekali.",
+						"translation": "The view here is very beautiful.",
+						"focus": "sekali",
+						"distractors": [
+							"amat",
+							"terlalu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-3",
+						"text": "Kopi ini terlalu panas untuk diminum.",
+						"translation": "This coffee is too hot to drink.",
+						"focus": "terlalu",
+						"distractors": [
+							"kurang",
+							"sekali"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-4",
+						"text": "Rumah dia agak jauh dari sini.",
+						"translation": "His house is rather far from here.",
+						"focus": "agak",
+						"distractors": [
+							"sekali",
+							"kurang"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-5",
+						"text": "Saya mahu teh tarik kurang manis.",
+						"translation": "I'd like a teh tarik with less sugar.",
+						"focus": "kurang",
+						"distractors": [
+							"sekali",
+							"terlalu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-6",
+						"text": "Filem itu amat menarik.",
+						"translation": "The film is very interesting.",
+						"focus": "amat",
+						"distractors": [
+							"sekali",
+							"betul"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-7",
+						"text": "Sedap betul mi goreng ni!",
+						"translation": "These fried noodles are really tasty! (spoken)",
+						"focus": "betul",
+						"distractors": [
+							"amat",
+							"terlalu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sangat",
+					"sekali",
+					"amat",
+					"terlalu",
+					"agak",
+					"kurang",
+					"betul",
+					"sungguh"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Comparing: lebih, kurang, paling, sama",
+			"lesson": {
+				"id": "a1-comparison",
+				"level": "a1",
+				"title": "Comparing: lebih, kurang, paling, sama",
+				"summary": "Lebih (more) goes before the adjective and daripada means than: lebih besar daripada (bigger than). Paling or the prefix ter- make the superlative: paling murah, termurah. For as ... as, use sama ... dengan or se-: sama tinggi dengan, setinggi.",
+				"pattern": [
+					"lebih + adj + daripada: Ali lebih tinggi daripada Ahmad.",
+					"kurang + adj + daripada · paling + adj / ter- + adj: paling murah, termurah",
+					"sama + adj + dengan · se- + adj: sama tinggi dengan saya, setinggi saya"
+				],
+				"body": [
+					"Malay adjectives never change their ending for comparing; a small word does the work. Lebih (more) goes before the adjective, and daripada (than) before the thing compared: Kuala Lumpur lebih besar daripada Ipoh (Kuala Lumpur is bigger than Ipoh), Kereta api lebih cepat daripada bas (The train is faster than the bus). Standard Malaysian Malay uses daripada here, not dari, which is for places and times; dari in comparisons is common in casual speech, and in Indonesian, but it is marked wrong in Malaysian schools. Kurang (less) works the same way: Bas ini kurang selesa daripada kereta api (This bus is less comfortable than the train), though Malaysians often prefer to turn the sentence round with lebih.",
+					"For the most, put paling (most) before the adjective: paling murah (cheapest), and with a noun usually yang paling: kedai yang paling murah (the cheapest shop). The prefix ter- says the same in a more formal, written style: termurah, terbesar (biggest), tertinggi (highest): Gunung Kinabalu ialah gunung yang tertinggi di Malaysia (Mount Kinabalu is the highest mountain in Malaysia).",
+					"For as ... as, say sama (same) + adjective + dengan (with): Adik sama tinggi dengan saya (My younger brother is as tall as me). The prefix se- is a shorter way to say it, and it takes no dengan: Adik setinggi saya, Rumah Ali sebesar rumah kami (Ali's house is as big as ours). So remember the partners: lebih and kurang go with daripada, sama goes with dengan, and se- needs nothing."
+				],
+				"examples": [
+					{
+						"id": "a1-comparison-1",
+						"text": "Kuala Lumpur lebih besar daripada Ipoh.",
+						"translation": "Kuala Lumpur is bigger than Ipoh.",
+						"focus": "lebih",
+						"distractors": [
+							"paling",
+							"sama"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-2",
+						"text": "Kereta api lebih cepat daripada bas.",
+						"translation": "The train is faster than the bus.",
+						"focus": "daripada",
+						"distractors": [
+							"dari",
+							"dengan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-3",
+						"text": "Ini kedai yang paling murah di sini.",
+						"translation": "This is the cheapest shop here.",
+						"focus": "paling",
+						"distractors": [
+							"sama",
+							"daripada"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-4",
+						"text": "Gunung Kinabalu ialah gunung yang tertinggi di Malaysia.",
+						"translation": "Mount Kinabalu is the highest mountain in Malaysia.",
+						"focus": "tertinggi",
+						"distractors": [
+							"setinggi",
+							"meninggi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-5",
+						"text": "Adik sudah sama tinggi dengan saya.",
+						"translation": "My younger brother is already as tall as me.",
+						"focus": "dengan",
+						"distractors": [
+							"daripada",
+							"sebagai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-6",
+						"text": "Rumah Ali sebesar rumah kami.",
+						"translation": "Ali's house is as big as ours.",
+						"focus": "sebesar",
+						"distractors": [
+							"terbesar",
+							"berbesar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-7",
+						"text": "Bas ini kurang selesa daripada kereta api.",
+						"translation": "This bus is less comfortable than the train.",
+						"focus": "kurang",
+						"distractors": [
+							"paling",
+							"sama"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lebih",
+					"kurang",
+					"paling",
+					"sama",
+					"daripada",
+					"dengan"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "First, second: pertama and ke-",
+			"lesson": {
+				"id": "a1-ordinals",
+				"level": "a1",
+				"title": "First, second: pertama and ke-",
+				"summary": "Ordinals are ke- + number after the noun: anak kedua (second child), tingkat ketiga (third floor); first is pertama. Kali counts times: dua kali (twice). Before a noun, a doubled ke- form means both or all: kedua-dua anak saya (both my children).",
+				"pattern": [
+					"noun + ke- + number: anak kedua, tingkat ketiga · noun + pertama: hari pertama",
+					"kali: sekali (once), dua kali (twice), kali pertama (the first time)",
+					"kedua-dua / ketiga-tiga + noun = both / all three: kedua-dua anak saya"
+				],
+				"body": [
+					"To say second, third and so on, put ke- before the number and the whole word after the noun: anak kedua (second child), tingkat ketiga (third floor), rumah kelima (fifth house). Yang can come before it for emphasis: rumah yang kelima (the fifth house). First is a separate word, pertama: hari pertama (the first day), anak pertama (the first child). In writing with figures, the ordinal is ke- plus a hyphen: tingkat ke-3.",
+					"Kali (time, occurrence) counts how often: sekali (once), dua kali (twice), tiga kali seminggu (three times a week). The first time is kali pertama or pertama kali, the last time kali terakhir: Ini kali pertama saya ke Sabah (This is my first time going to Sabah). Do not confuse kali with jam (hour) or pukul (o'clock), which you met in the lesson on telling the time.",
+					"When ke- + number comes before a noun and is doubled, it means both or all of a group: kedua-dua anak saya (both my children), ketiga-tiga budak itu (all three of those children). So the position changes the meaning: anak kedua is the second child, but kedua-dua anak is both children. In formal writing kedua alone can come before a noun for both, as in kedua ibu bapa (both parents)."
+				],
+				"examples": [
+					{
+						"id": "a1-ordinals-1",
+						"text": "Ini anak kedua saya.",
+						"translation": "This is my second child.",
+						"focus": "kedua",
+						"distractors": [
+							"dua",
+							"kedua-dua"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-2",
+						"text": "Pejabat kami di tingkat kelima.",
+						"translation": "Our office is on the fifth floor.",
+						"focus": "kelima",
+						"distractors": [
+							"selima",
+							"lima kali"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-3",
+						"text": "Ini hari pertama saya di pejabat baharu.",
+						"translation": "This is my first day at the new office.",
+						"focus": "pertama",
+						"distractors": [
+							"satu",
+							"sekali"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-4",
+						"text": "Saya minum kopi dua kali sehari.",
+						"translation": "I drink coffee twice a day.",
+						"focus": "kali",
+						"distractors": [
+							"kedua",
+							"orang"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-5",
+						"text": "Ini kali pertama saya ke Sabah.",
+						"translation": "This is my first time going to Sabah.",
+						"focus": "kali",
+						"distractors": [
+							"pukul",
+							"orang"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-6",
+						"text": "Kedua-dua beg ini terlalu berat.",
+						"translation": "Both of these bags are too heavy.",
+						"focus": "Kedua-dua",
+						"distractors": [
+							"Dua kali",
+							"Yang kedua"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-7",
+						"text": "Ketiga-tiga anak mereka belajar di luar negara.",
+						"translation": "All three of their children study abroad.",
+						"focus": "Ketiga-tiga",
+						"distractors": [
+							"Tiga kali",
+							"Yang ketiga"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-8",
+						"text": "Dia anak ketiga dalam keluarga itu.",
+						"translation": "He is the third child in that family.",
+						"focus": "ketiga",
+						"distractors": [
+							"ketiga-tiga",
+							"tiga kali"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pertama",
+					"kali",
+					"sekali",
+					"kedua",
+					"dua",
+					"tiga"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Greetings and set phrases",
+			"lesson": {
+				"id": "a1-greetings",
+				"level": "a1",
+				"title": "Greetings and set phrases",
+				"summary": "Selamat (safe, well) starts most greetings: selamat pagi (good morning), selamat datang (welcome). Apa khabar? is How are you?, terima kasih is thank you, and Assalamualaikum is an everyday greeting among Muslim Malaysians.",
+				"pattern": [
+					"Selamat pagi / petang / malam · Selamat datang / jalan / tinggal",
+					"Apa khabar? — Khabar baik. · Terima kasih. — Sama-sama.",
+					"Minta maaf. · Tumpang lalu. · Jemput masuk. · Assalamualaikum. — Waalaikumussalam."
+				],
+				"body": [
+					"Most greetings begin with selamat (safe, well), so they are really good wishes. For the time of day: selamat pagi (good morning), selamat tengah hari (good day, around midday), selamat petang (good afternoon, from after lunch until dusk) and selamat malam (good evening, good night). Indonesian says selamat siang and selamat sore instead. For coming and going: selamat datang (welcome, to someone arriving), selamat jalan (goodbye, said to the person who leaves, literally safe road) and selamat tinggal (goodbye, said by the person leaving to those who stay, literally safe staying). The same word gives wishes for festivals: Selamat Hari Raya.",
+					"Apa khabar? (How are you?, literally what news?) is answered Khabar baik (I'm fine) or simply Baik, terima kasih. Malaysia spells it khabar; kabar is the Indonesian spelling. Terima kasih (thank you) is answered sama-sama (you're welcome). Minta maaf (I'm sorry, excuse me) apologises; maaf alone is shorter and lighter. Tumpang lalu (excuse me, may I pass) is what you say when you walk in front of someone or squeeze past, often with a small bow and the right hand held low in front. Jemput (please, do; literally invite) welcomes guests to do something: Jemput masuk (Please come in), Jemput makan (Please help yourself).",
+					"Assalamualaikum (peace be upon you), from Arabic, is the everyday greeting among Muslim Malaysians: at the door, on the phone, at the start of a speech. The reply is Waalaikumussalam (and upon you be peace). Non-Muslims are often greeted with selamat pagi and the like, or a simple Hai (hi). When unsure, a time-of-day greeting with selamat is always polite."
+				],
+				"examples": [
+					{
+						"id": "a1-greetings-1",
+						"text": "Selamat pagi, cikgu!",
+						"translation": "Good morning, teacher!",
+						"focus": "pagi",
+						"distractors": [
+							"malam",
+							"petang"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-2",
+						"text": "Selamat datang ke Malaysia!",
+						"translation": "Welcome to Malaysia!",
+						"focus": "datang",
+						"distractors": [
+							"jalan",
+							"tinggal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-3",
+						"text": "Apa khabar, Puan Siti?",
+						"translation": "How are you, Mrs Siti?",
+						"focus": "khabar",
+						"distractors": [
+							"kabar",
+							"nama"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-4",
+						"text": "Terima kasih banyak-banyak!",
+						"translation": "Thank you very much!",
+						"focus": "kasih",
+						"distractors": [
+							"kasihan",
+							"sayang"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-5",
+						"text": "Minta maaf, saya terlambat.",
+						"translation": "Sorry, I'm late.",
+						"focus": "maaf",
+						"distractors": [
+							"tolong",
+							"izin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-6",
+						"text": "Tumpang lalu, ya.",
+						"translation": "Excuse me, may I get past?",
+						"focus": "lalu",
+						"distractors": [
+							"datang",
+							"pergi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-7",
+						"text": "Selamat jalan, jaga diri baik-baik.",
+						"translation": "Goodbye (to someone leaving), take good care.",
+						"focus": "jalan",
+						"distractors": [
+							"tinggal",
+							"datang"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-8",
+						"text": "Assalamualaikum, Pak Cik Hassan!",
+						"translation": "Peace be upon you, Uncle Hassan! (greeting on arrival)",
+						"focus": "Assalamualaikum",
+						"distractors": [
+							"Waalaikumussalam",
+							"Sama-sama"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"selamat",
+					"pagi",
+					"petang",
+					"malam",
+					"datang",
+					"jalan",
+					"tinggal",
+					"khabar",
+					"terima",
+					"kasih",
+					"maaf",
+					"tumpang"
+				]
+			}
+		}
+	]
+}

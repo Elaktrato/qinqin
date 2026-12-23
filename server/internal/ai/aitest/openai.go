@@ -133,6 +133,9 @@ func CannedText(system, user string) string {
 	case strings.Contains(system, "writing a learner's plan for their next week"):
 		b, _ := json.Marshal(map[string]any{"text": "A weekly note (fake)."})
 		return string(b)
+	case strings.Contains(system, "has just handed in a practice exam"):
+		b, _ := json.Marshal(map[string]any{"text": "An exam note (fake)."})
+		return string(b)
 	case strings.Contains(system, "conversation partner for a language learner"):
 		// The reply is Chinese; the learner's new message (if any) gets one correction.
 		anns := []any{}

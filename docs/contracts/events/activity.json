@@ -55,6 +55,12 @@
    }
   },
   {
+   "type": "exam",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
    "type": "drill.tone-pairs",
    "rule": {
     "feature": "practice"
