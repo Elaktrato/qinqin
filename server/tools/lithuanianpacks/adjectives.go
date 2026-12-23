@@ -16,13 +16,13 @@ type adjBlock struct {
 }
 
 // adjTemplates are the templates' blocks by name (lt-decl-adj and lt-decl-adj-po: positive, comparative,
-// superlative, then the same three definite; lt-decl-adj-2: the positive; lt-decl-adj-nocomp: positive and definite).
+// superlative, then the same three definite; lt-decl-adj-2: the positive; lt-decl-adj-nocomp: positive, the neuter, then definite).
 var adjTemplates = map[string][]adjBlock{
 	"lt-decl-adj": {{1, 7, "", false}, {29, 6, "COMP", false}, {53, 6, "Supr", false},
 		{77, 7, "", true}, {105, 6, "COMP", true}, {129, 6, "Supr", true}},
 	"lt-decl-adj-po":     {{1, 7, "", false}, {29, 6, "COMP", false}, {53, 6, "Supr", false}, {77, 7, "", true}, {105, 6, "COMP", true}, {129, 6, "Supr", true}},
 	"lt-decl-adj-2":      {{1, 7, "", false}},
-	"lt-decl-adj-nocomp": {{1, 7, "", false}, {29, 7, "", true}},
+	"lt-decl-adj-nocomp": {{1, 7, "", false}, {30, 7, "", true}}, // 29: the neuter
 }
 
 // adjColumns are a block's four columns in argument order, with their grammemes.

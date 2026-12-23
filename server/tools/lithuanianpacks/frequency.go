@@ -96,6 +96,9 @@ type freqIndex struct {
 	byKey map[string]int   // word|pos -> index (the first homograph's)
 	forms map[string][]int // form key -> words
 	verb  map[int]bool     // the words that are verbs
+	// finite is forms without participles: a negated form is ne + a verb's finite form (nekaltas is no form of
+	// kalti, whose participle kaltas is also a word of its own).
+	finite map[string][]int
 	// function is the words with a part of speech other than noun, adjective or verb (kas, tai, jo): their
 	// headword's count stays theirs.
 	function map[int]bool
@@ -182,6 +185,9 @@ func (ix *freqIndex) readForms(path string) error {
 	_, err = lemmaforms.Scan("lt", zr, func(r lemmaforms.Row) error {
 		if i, ok := ix.byKey[r.Lemma+"|"+r.POS]; ok {
 			ix.addForm(r.Form, i)
+			if k := formKey(r.Form); !slices.Contains(r.Tags, "PRTF") && !slices.Contains(ix.finite[k], i) {
+				ix.finite[k] = append(ix.finite[k], i)
+			}
 		}
 		return nil
 	})
@@ -195,6 +201,9 @@ type freqStats struct {
 	unmatchedRows                                   []string // form TAB count, list order, the first maxUnmatchedRows
 }
 
+// maxPrior is the evidence each word of a shared form starts from.
+const maxPrior = 50
+
 // maxUnmatchedRows is how many forms with no word unmatched.tsv lists: the next AI round's input.
 const maxUnmatchedRows = 5000
 
@@ -204,7 +213,7 @@ const maxUnmatchedRows = 5000
 func (ix *freqIndex) negated(k string) []int {
 	var out []int
 	for _, rest := range negatedRests(k) {
-		for _, i := range ix.forms[rest] {
+		for _, i := range ix.finite[rest] {
 			if ix.verb[i] && !slices.Contains(out, i) {
 				out = append(out, i)
 			}
@@ -230,7 +239,7 @@ func negatedRests(k string) []string {
 // adjective or verb (kas counts for the pronoun kas, not for kasti, whose future it also is; tai for tai, not for
 // tas), else every word it is a form of, the headwords among them (kelis: kẽlis "knee" and keli "several"), else the
 // verbs of its form without ne-. A form of one word gives it the whole count, and that count is the word's evidence;
-// a form of several words is shared in proportion to their evidence (yra counts for būti, whose other forms are
+// a form of several words is shared in proportion to their evidence, each starting from a little (maxPrior) (yra counts for būti, whose other forms are
 // common, not for irti, whose present it also is), evenly when none has any. Keys keep their letter case: the list is
 // in lower case, so Gana (Ghana) and Jūs (the polite you) take nothing of gana and jūs.
 func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
@@ -292,11 +301,12 @@ func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 		for _, i := range r.ws {
 			total += evidence[i]
 		}
+		// Each word starts from a little evidence (at most maxPrior), so a word with a few counts of evidence cannot
+		// take all of a common form (dovana "gift" and dovanas "free" share every form but dovanu), while a word
+		// with much (būti) still takes nearly all of yra from irti.
+		prior := min(float64(r.n)/float64(len(r.ws)), maxPrior)
 		for _, i := range r.ws {
-			share := 1 / float64(len(r.ws))
-			if total > 0 {
-				share = evidence[i] / total
-			}
+			share := (evidence[i] + prior) / (total + prior*float64(len(r.ws)))
 			ix.words[i].count += float64(r.n) * share
 		}
 	}
@@ -343,7 +353,7 @@ func frequency(c freqConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	ix := &freqIndex{byRow: map[string]int{}, byKey: map[string]int{}, forms: map[string][]int{}, verb: map[int]bool{}, function: map[int]bool{}, heads: map[string][]int{}, accented: map[string]string{}}
+	ix := &freqIndex{byRow: map[string]int{}, byKey: map[string]int{}, forms: map[string][]int{}, verb: map[int]bool{}, finite: map[string][]int{}, function: map[int]bool{}, heads: map[string][]int{}, accented: map[string]string{}}
 	if err := ix.readWords(filepath.Join(c.packs, idWords, "dictionary.json")); err != nil {
 		return err
 	}

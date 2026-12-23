@@ -331,7 +331,7 @@ func TestGermanCaseFormGlosses(t *testing.T) {
 	if _, _, ok := gloss(kSense{Glosses: []string{"mit Genitiv:"}}, "de"); ok {
 		t.Error(`"mit Genitiv:" kept as a German sense`)
 	}
-	if got := dePerson("2. Person Singular Imperativ Präsens Aktiv des Verbs eiti"); !slices.Equal(got, []string{"second-person"}) {
+	if got := dePerson("2. Person Singular Imperativ Präsens Aktiv des Verbs eiti"); !slices.Equal(got, []string{"second-person", "present", "singular"}) {
 		t.Errorf("dePerson = %v", got)
 	}
 }
@@ -352,5 +352,26 @@ func TestConjugationForms(t *testing.T) {
 	e.Forms = e.Forms[:35]
 	if conjugationForms(e) != nil {
 		t.Error("a table of 35 cells placed")
+	}
+}
+
+func TestAdjectiveNocompDefinite(t *testing.T) {
+	args := map[string]any{}
+	for i := 1; i <= 57; i++ {
+		args[strconv.Itoa(i)] = "a" + strconv.Itoa(i)
+	}
+	args["29"] = "neuter"
+	e := kEntry{InflectionTemplates: []kTemplate{{Name: "lt-decl-adj-nocomp", Args: args}}}
+	_, cells, ok := adjectiveDeclension(e)
+	if !ok {
+		t.Fatal("nocomp template not read")
+	}
+	for _, c := range cells {
+		if c.form == "neuter" {
+			t.Errorf("the neuter indexed as %v", c.tags)
+		}
+		if c.form == "a30" && strings.Join(c.tags, ",") != "nomn,masc,sing" {
+			t.Errorf("the first definite form tagged %v", c.tags)
+		}
 	}
 }

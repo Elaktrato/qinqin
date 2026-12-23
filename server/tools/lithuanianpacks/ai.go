@@ -66,6 +66,17 @@ type deLine struct {
 type aiWord struct {
 	word, pos, key, gender string
 	en, de                 [][]string
+	fromForm               bool // its meanings came from a line for another form of it
+}
+
+// byWord is the first AI word of that spelling, nil if none.
+func (ap *aiPacks) byWord(word string) *aiWord {
+	for _, w := range ap.words {
+		if w.word == word {
+			return w
+		}
+	}
+	return nil
 }
 
 type aiStats struct {
@@ -118,7 +129,23 @@ func readAI(lx *lexicon, gapsPath, dePath string) (*aiPacks, error) {
 			ap.st.badLemma++
 			return nil
 		}
+		// A lemma Wiktionary or an earlier line already has under another part of speech is that word (the rounds
+		// called keli a numeral, a pronoun and a determiner).
+		if lx.find(lemma, pos) == nil {
+			if ls := lx.byWord[lemma]; len(ls) > 0 {
+				pos = ls[0].pos
+			} else if w := ap.byWord(lemma); w != nil {
+				pos = w.pos
+			}
+		}
 		target := lemma + "|" + pos
+		if w := ap.byKey[target]; w != nil && form == lemma && w.fromForm {
+			// The line for the dictionary form itself gives the word's meanings, not a line for another form of it
+			// (milijonas: not "million (abbreviation)", from mln.).
+			if en, de := aiSenses(g.EN), aiSenses(g.DE); len(en) > 0 || len(de) > 0 {
+				w.en, w.de, w.fromForm = en, de, false
+			}
+		}
 		if l := lx.find(lemma, pos); l != nil {
 			ap.st.wiktLemma++
 			// The line names a word and part of speech; of several homographs (smagus "heavy", smagus "pleasant")
@@ -141,7 +168,7 @@ func readAI(lx *lexicon, gapsPath, dePath string) (*aiPacks, error) {
 				ap.st.badLemma++
 				return nil
 			}
-			w := &aiWord{word: lemma, pos: pos, key: target, en: en, de: de}
+			w := &aiWord{word: lemma, pos: pos, key: target, en: en, de: de, fromForm: form != lemma}
 			if pos == "noun" && (g.Gender == "m" || g.Gender == "f") {
 				w.gender = g.Gender
 			}

@@ -268,16 +268,35 @@ var deLabels = map[string]string{"vulgar": "vulgär", "obscene": "obszön", "der
 // no word of its own. A nominative names the pronoun itself (jos: "… Plural Femininum Nominativ: sie") and is kept.
 var deCaseForm = regexp.MustCompile(`^(\[\d+\]\s*)?(Personalpronomen\b.*\b(Genitiv|Dativ|Akkusativ|Instrumental|Lokativ|Vokativ)\b|.*\b(Genitiv|Dativ|Akkusativ|Instrumental|Lokativ|Vokativ)\b.*\bdes (Personal)?[Pp]ronomens\b)`)
 
-// dePerson is the person a German Wiktionary form page names only in its gloss ("2. Person Singular Imperativ …"), as
-// English Wiktionary's tag.
+// dePerson is what a German Wiktionary form page names only in its gloss ("negierter Indikativ Präsens 1. Person
+// Singular", "2. Person Singular Imperativ …"): person, number, tense, negation, as English Wiktionary's tags.
 func dePerson(g string) []string {
+	var out []string
 	if m := dePersonRe.FindStringSubmatch(g); m != nil {
-		return []string{map[string]string{"1": "first-person", "2": "second-person", "3": "third-person"}[m[1]]}
+		out = append(out, map[string]string{"1": "first-person", "2": "second-person", "3": "third-person"}[m[1]])
 	}
-	return nil
+	for _, w := range deGlossWords {
+		if w.re.MatchString(g) {
+			out = append(out, w.tag)
+		}
+	}
+	return out
 }
 
 var dePersonRe = regexp.MustCompile(`\b([123])\. Person\b`)
+
+var deGlossWords = []struct {
+	re  *regexp.Regexp
+	tag string
+}{
+	{regexp.MustCompile(`(?i)\bnegiert`), "negative"},
+	{regexp.MustCompile(`\bPräsens\b`), "present"},
+	{regexp.MustCompile(`\b(Imperfekt|Präteritum)\b`), "past"},
+	{regexp.MustCompile(`\bFutur\b`), "future"},
+	{regexp.MustCompile(`\b(Konditional|Konjunktiv)\b`), "conditional"},
+	{regexp.MustCompile(`\bSingular\b`), "singular"},
+	{regexp.MustCompile(`\bPlural\b`), "plural"},
+}
 
 // maxGlossRunes is the longest gloss kept; longer ones are left out (not cut).
 const maxGlossRunes = 300

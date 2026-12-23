@@ -59,7 +59,7 @@ func formWordOK(s string) bool {
 var pageTags = map[string]string{
 	"nominative": "nomn", "genitive": "gent", "dative": "datv", "accusative": "accs", "instrumental": "ablt",
 	"locative": "loc2", "vocative": "voct", "singular": "sing", "plural": "plur", "masculine": "masc", "feminine": "femn",
-	"neuter": "neut", "present": "pres", "past": "past", "future": "futr", "conditional": "cond", "subjunctive": "cond",
+	"neuter": "neut", "present": "pres", "past": "past", "imperfect": "past", "future": "futr", "conditional": "cond", "subjunctive": "cond",
 	"imperative": "impr", "negative": "neg",
 	"frequentative": "freq", "first-person": "1per", "second-person": "2per", "third-person": "3per",
 	"comparative": "COMP", "superlative": "Supr", "participle": "PRTF", "infinitive": "INFN",
