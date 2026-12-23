@@ -487,8 +487,9 @@
 				{t('stats.activity.pointsInWindow', { count: windowTotal, weeks })}
 			{/if}
 		</span>
-		<!-- The week's water marks need no scale: the rings say how much, the day list says it in words (#357). -->
-		{#if layout !== 'week'}
+		<!-- The week's water marks need no scale: the rings say how much, the day list says it in words (#357).
+		     A month whose days all show a lotus has no tint to explain (#107). -->
+		{#if layout === 'garden' || (layout === 'month' && cells.some((cell) => cell.stage === null))}
 			<span class="scale heatmap" aria-hidden="true">
 				{t('stats.activity.less')}
 				{#each [0, 1, 2, 3, 4] as level (level)}
@@ -594,8 +595,8 @@
 		opacity: 0.6;
 	}
 
-	/* The tiles of every layout (design §6 heatmap tint; tint only until the
-	   flower drawings exist, #107). Never colour alone: level, stage and today
+	/* The tiles of every layout (design §6 heatmap tint; a goal day in
+	   the month calendar shows its lotus instead, #107). Never colour alone: level, stage and today
 	   are in the tooltip and the list. Level 0 is an empty box: the page's
 	   --panel inside a --line ring (on --raised it matched level 1 in several
 	   themes and fell below 3:1 against level 4 in Solarized Dark, then built in; #100

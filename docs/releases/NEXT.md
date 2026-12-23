@@ -83,6 +83,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words too. The 1,800 education Hanja (교육용 기초 한자) come as a ready-made deck, fewest strokes first. The data is
   the Unicode Unihan database, bundled as `ko-hanja-chars` and `ko-hanja`. The Korean meaning (훈) and the middle
   school / high school split are not shown yet: Unihan has neither.
+- **The lotus opens with your day** (#107): the owner's drawings replace the stand-in lotus. Today's lotus on the home
+  page and in This week goes from a lone pad through a small closed flower, a bud and an opening flower to full bloom as
+  you reach your daily goal (without a goal, as you study), and rests as a moon on a vacation day. The month calendar
+  shows the lotus on every day that had a goal. Petals follow your accent colour, everything else the theme.
 - **Japanese practice exams (#659).** Practice → Practice exams draws a timed N1 exam in the style of the JLPT (full,
   short or one part; no listening) from a new question pack, `ja-exam-n1`. A reading text keeps all its questions on
   one screen. The report estimates the scaled scores and a pass, breaks the results down by question type, explains

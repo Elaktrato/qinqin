@@ -1,7 +1,7 @@
 // The flower stage of each heatmap day (design §9 "Home"): the daily goal's
 // day status (goals/progress.ts) turned into a stage (goals/stage.ts). Pure.
-// Stages exist only for one workspace with a goal row; until the drawings
-// exist (#107) the heatmap shows them as text.
+// Stages exist only for one workspace with a goal row; the month calendar and
+// today in the week draw them (#107), every layout names them in words.
 
 import type { ActivityCell } from '../api/stats';
 import { activityAmounts, amountsOf, flashcardAmounts, type DayAmounts } from '../goals/amounts';
