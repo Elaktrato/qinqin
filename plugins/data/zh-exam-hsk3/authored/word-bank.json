@@ -24,5 +24,109 @@
 			{"id": "hsk3-word-bank-0002-4", "stem": "A：医生，我的病没什么问题吧？\nB：别担心，再（　　）一下就知道了。", "answer": 0, "explanation": {"en": "检查 \"to examine\": the doctor needs to check once more."}, "tests": {"word": {"form": "检查", "reading": "jiǎnchá"}}},
 			{"id": "hsk3-word-bank-0002-5", "stem": "A：他怎么还没到？\nB：（　　）是路上车太多了，我们再等等吧。", "answer": 3, "explanation": {"en": "可能 \"maybe\": B guesses the reason for the delay."}, "tests": {"word": {"form": "可能", "reading": "kěnéng"}}}
 		]
+	},
+	{
+		"id": "hsk3-word-bank-0003",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["一定", "参加", "简单", "打扫", "附近", "检查"],
+		"questions": [
+			{"id": "hsk3-word-bank-0003-1", "stem": "这道题很（　　），我一分钟就做完了。", "answer": 2, "explanation": {"en": "简单 \"simple\": done in a minute."}, "tests": {"word": {"form": "简单", "reading": "jiǎndān"}}},
+			{"id": "hsk3-word-bank-0003-2", "stem": "明天的比赛你（　　）要来看啊！", "answer": 0, "explanation": {"en": "一定 \"be sure to\": 一定要来."}, "tests": {"word": {"form": "一定", "reading": "yídìng"}}},
+			{"id": "hsk3-word-bank-0003-3", "stem": "我家（　　）有一个很大的超市。", "answer": 4, "explanation": {"en": "附近 \"nearby\": 我家附近."}, "tests": {"word": {"form": "附近", "reading": "fùjìn"}}},
+			{"id": "hsk3-word-bank-0003-4", "stem": "考试结束以前，最好再（　　）一下。", "answer": 5, "explanation": {"en": "检查 \"to check\": check the answers before handing in."}, "tests": {"word": {"form": "检查", "reading": "jiǎnchá"}}},
+			{"id": "hsk3-word-bank-0003-5", "stem": "下个月公司有一个会，经理让我也去（　　）。", "answer": 1, "explanation": {"en": "参加 \"to take part in\" a meeting."}, "tests": {"word": {"form": "参加", "reading": "cānjiā"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0004",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["清楚", "认真", "担心", "关系", "特别", "聪明"],
+		"questions": [
+			{"id": "hsk3-word-bank-0004-1", "stem": "黑板上的字太小了，我看不（　　）。", "answer": 0, "explanation": {"en": "看不清楚 \"can't see clearly\"."}, "tests": {"word": {"form": "清楚", "reading": "qīngchu"}}},
+			{"id": "hsk3-word-bank-0004-2", "stem": "孩子这么晚还没回家，妈妈很（　　）。", "answer": 2, "explanation": {"en": "担心 \"worried\": a child not home late."}, "tests": {"word": {"form": "担心", "reading": "dānxīn"}}},
+			{"id": "hsk3-word-bank-0004-3", "stem": "她上课很（　　），老师说的每句话都记下来。", "answer": 1, "explanation": {"en": "认真 \"conscientious\": she notes every sentence."}, "tests": {"word": {"form": "认真", "reading": "rènzhēn"}}},
+			{"id": "hsk3-word-bank-0004-4", "stem": "这个饭馆每个菜都（　　）多，我们两个人吃不了。", "answer": 4, "explanation": {"en": "特别 \"especially\": 特别多, too much for two."}, "tests": {"word": {"form": "特别", "reading": "tèbié"}}},
+			{"id": "hsk3-word-bank-0004-5", "stem": "我和他是好朋友，我们的（　　）一直很好。", "answer": 3, "explanation": {"en": "关系 \"relationship\": 我们的关系很好."}, "tests": {"word": {"form": "关系", "reading": "guānxi"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0005",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["终于", "提高", "决定", "容易", "环境", "准备"],
+		"questions": [
+			{"id": "hsk3-word-bank-0005-1", "stem": "等了一个多小时，公交车（　　）来了。", "answer": 0, "explanation": {"en": "终于 \"at last\", after a long wait."}, "tests": {"word": {"form": "终于", "reading": "zhōngyú"}}},
+			{"id": "hsk3-word-bank-0005-2", "stem": "这里的（　　）很好，有山有水，还有很多花。", "answer": 4, "explanation": {"en": "环境 \"surroundings\": mountains, water and flowers."}, "tests": {"word": {"form": "环境", "reading": "huánjìng"}}},
+			{"id": "hsk3-word-bank-0005-3", "stem": "想（　　）汉语水平，就要多听多说。", "answer": 1, "explanation": {"en": "提高 \"to raise\": 提高水平."}, "tests": {"word": {"form": "提高", "reading": "tígāo"}}},
+			{"id": "hsk3-word-bank-0005-4", "stem": "考试前你要好好儿（　　）。", "answer": 5, "explanation": {"en": "准备 \"to prepare\" for an exam."}, "tests": {"word": {"form": "准备", "reading": "zhǔnbèi"}}},
+			{"id": "hsk3-word-bank-0005-5", "stem": "去不去中国留学，你自己（　　）吧。", "answer": 2, "explanation": {"en": "决定 \"to decide\": it is your own decision."}, "tests": {"word": {"form": "决定", "reading": "juédìng"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0006",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["必须", "当然", "其实", "发现", "一共", "马上"],
+		"questions": [
+			{"id": "hsk3-word-bank-0006-1", "stem": "我们班（　　）有二十个学生。", "answer": 4, "explanation": {"en": "一共 \"altogether\": the total number of students."}, "tests": {"word": {"form": "一共", "reading": "yígòng"}}},
+			{"id": "hsk3-word-bank-0006-2", "stem": "电影（　　）就要开始了，快进去吧。", "answer": 5, "explanation": {"en": "马上 \"right away\": the film is about to start."}, "tests": {"word": {"form": "马上", "reading": "mǎshàng"}}},
+			{"id": "hsk3-word-bank-0006-3", "stem": "大家都以为他是老师，（　　）他也是学生。", "answer": 2, "explanation": {"en": "其实 \"actually\": contrary to what everyone thought."}, "tests": {"word": {"form": "其实", "reading": "qíshí"}}},
+			{"id": "hsk3-word-bank-0006-4", "stem": "回到家我才（　　）手机不见了。", "answer": 3, "explanation": {"en": "发现 \"to discover\": only at home did I notice."}, "tests": {"word": {"form": "发现", "reading": "fāxiàn"}}},
+			{"id": "hsk3-word-bank-0006-5", "stem": "上飞机以前，（　　）把护照给他们看。", "answer": 0, "explanation": {"en": "必须 \"must\": you have to show your passport."}, "tests": {"word": {"form": "必须", "reading": "bìxū"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0007",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["满意", "方便", "着急", "热情", "干净", "奇怪"],
+		"questions": [
+			{"id": "hsk3-word-bank-0007-1", "stem": "别（　　），我们还有半个小时呢。", "answer": 2, "explanation": {"en": "着急 \"anxious, in a hurry\": there is still half an hour."}, "tests": {"word": {"form": "着急", "reading": "zháojí"}}},
+			{"id": "hsk3-word-bank-0007-2", "stem": "这儿离地铁站很近，去哪儿都很（　　）。", "answer": 1, "explanation": {"en": "方便 \"convenient\": close to the underground."}, "tests": {"word": {"form": "方便", "reading": "fāngbiàn"}}},
+			{"id": "hsk3-word-bank-0007-3", "stem": "服务员对我们很（　　），还送了我们一盘水果。", "answer": 3, "explanation": {"en": "热情 \"warm, friendly\"."}, "tests": {"word": {"form": "热情", "reading": "rèqíng"}}},
+			{"id": "hsk3-word-bank-0007-4", "stem": "房间打扫得很（　　）。", "answer": 4, "explanation": {"en": "干净 \"clean\": a room that was cleaned."}, "tests": {"word": {"form": "干净", "reading": "gānjìng"}}},
+			{"id": "hsk3-word-bank-0007-5", "stem": "他平时都很早来，今天到现在还没来，真（　　）啊。", "answer": 5, "explanation": {"en": "奇怪 \"strange\": unusual that he is late."}, "tests": {"word": {"form": "奇怪", "reading": "qíguài"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0008",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["比较", "同意", "几乎", "影响", "解决", "刚才"],
+		"questions": [
+			{"id": "hsk3-word-bank-0008-1", "stem": "这个问题不难，我们一起想办法（　　）。", "answer": 4, "explanation": {"en": "解决 \"to solve\" a problem."}, "tests": {"word": {"form": "解决", "reading": "jiějué"}}},
+			{"id": "hsk3-word-bank-0008-2", "stem": "晚上别喝咖啡，会（　　）睡觉。", "answer": 3, "explanation": {"en": "影响 \"to affect\": coffee affects sleep."}, "tests": {"word": {"form": "影响", "reading": "yǐngxiǎng"}}},
+			{"id": "hsk3-word-bank-0008-3", "stem": "（　　）是谁给我打电话？", "answer": 5, "explanation": {"en": "刚才 \"just now\": who called a moment ago."}, "tests": {"word": {"form": "刚才", "reading": "gāngcái"}}},
+			{"id": "hsk3-word-bank-0008-4", "stem": "我说我们周末去爬山，大家都（　　）了。", "answer": 1, "explanation": {"en": "同意 \"to agree\" to a plan."}, "tests": {"word": {"form": "同意", "reading": "tóngyì"}}},
+			{"id": "hsk3-word-bank-0008-5", "stem": "他常常去图书馆，（　　）每天都去。", "answer": 2, "explanation": {"en": "几乎 \"almost\": 几乎每天 \"nearly every day\"."}, "tests": {"word": {"form": "几乎", "reading": "jīhū"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0009",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["越来越", "经常", "突然", "以为", "记得", "相信"],
+		"questions": [
+			{"id": "hsk3-word-bank-0009-1", "stem": "我（　　）今天是星期六，后来才知道是星期五。", "answer": 3, "explanation": {"en": "以为 \"to think wrongly\": 后来才知道 shows the belief was mistaken."}, "tests": {"word": {"form": "以为", "reading": "yǐwéi"}}},
+			{"id": "hsk3-word-bank-0009-2", "stem": "这几年，学汉语的人（　　）多了。", "answer": 0, "explanation": {"en": "越来越 \"more and more\": over these years, ever more people learn Chinese."}, "tests": {"word": {"form": "越来越", "reading": "yuèláiyuè"}}},
+			{"id": "hsk3-word-bank-0009-3", "stem": "你还（　　）我们第一次见面的地方吗？", "answer": 4, "explanation": {"en": "记得 \"to remember\"."}, "tests": {"word": {"form": "记得", "reading": "jìde"}}},
+			{"id": "hsk3-word-bank-0009-4", "stem": "别担心，我（　　）你一定能考好。", "answer": 5, "explanation": {"en": "相信 \"to believe\": I'm sure you'll do well."}, "tests": {"word": {"form": "相信", "reading": "xiāngxìn"}}},
+			{"id": "hsk3-word-bank-0009-5", "stem": "他（　　）去那家饭馆吃饭，服务员都认识他了。", "answer": 1, "explanation": {"en": "经常 \"often\": the waiters know him."}, "tests": {"word": {"form": "经常", "reading": "jīngcháng"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0010",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["需要", "一般", "健康", "主要", "而且", "以前"],
+		"questions": [
+			{"id": "hsk3-word-bank-0010-1", "stem": "我（　　）晚上十一点睡觉。", "answer": 1, "explanation": {"en": "一般 \"usually\": a regular bedtime."}, "tests": {"word": {"form": "一般", "reading": "yìbān"}}},
+			{"id": "hsk3-word-bank-0010-2", "stem": "这件衣服不但便宜，（　　）很好看。", "answer": 4, "explanation": {"en": "不但……而且…… \"not only … but also\"."}, "tests": {"word": {"form": "而且", "reading": "érqiě"}}},
+			{"id": "hsk3-word-bank-0010-3", "stem": "你（　　）帮忙的话，就给我打电话。", "answer": 0, "explanation": {"en": "需要 \"to need\": call if you need help."}, "tests": {"word": {"form": "需要", "reading": "xūyào"}}},
+			{"id": "hsk3-word-bank-0010-4", "stem": "我（　　）不喜欢吃鱼，现在很喜欢。", "answer": 5, "explanation": {"en": "以前 \"before\": once disliked, now liked."}, "tests": {"word": {"form": "以前", "reading": "yǐqián"}}},
+			{"id": "hsk3-word-bank-0010-5", "stem": "他来这儿（　　）是为了工作。", "answer": 3, "explanation": {"en": "主要 \"mainly\": he came mainly for work."}, "tests": {"word": {"form": "主要", "reading": "zhǔyào"}}}
+		]
 	}
 ]
