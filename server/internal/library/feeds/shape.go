@@ -24,18 +24,14 @@ const (
 )
 
 // checkShape refuses (ErrNotFeed) a document over the shape caps, before anything of it is kept: first a scan of the
-// raw markup counts each tag's attributes without decoding them, then a decoder with Parse's settings reads the
-// tokens and counts depth and children, stopping at the first one over its cap.
-func checkShape(data []byte, ctype string) error {
-	// The scan reads the raw bytes, so it only counts as the decoder does in an encoding that writes markup in
-	// ASCII; a feed in another one (UTF-16, ISO-2022-JP) is not read.
-	if !asciiMarkup(data, ctype) || !attrsWithin(data, maxAttrs) {
+// markup counts each tag's attributes without decoding them, then a decoder with Parse's settings reads the tokens
+// and counts depth and children, stopping at the first one over its cap. data is the feed in UTF-8 (toUTF8) and enc
+// the encoding it was read in.
+func checkShape(data []byte, enc string) error {
+	if !attrsWithin(data, maxAttrs) {
 		return ErrNotFeed
 	}
-	d, err := newDecoder(data, ctype)
-	if err != nil {
-		return ErrNotFeed
-	}
+	d := newDecoder(data, enc)
 	// children[i] counts the child elements of the open element at depth i when it is an item or entry, else -1.
 	var children []int
 	for {
@@ -75,10 +71,11 @@ func checkShape(data []byte, ctype string) error {
 // declaredEncoding matches the encoding an XML declaration names.
 var declaredEncoding = regexp.MustCompile(`^\s*<\?xml[^>]*\bencoding\s*=\s*["']([^"']*)["']`)
 
-// asciiMarkup reports whether the encoding the decoder will read data in (newDecoder: the header's charset unless
-// the XML declaration names one, else the declared one, else UTF-8) writes <, >, quotes and spaces as their ASCII
-// bytes. Every WHATWG encoding does but UTF-16 and ISO-2022-JP (and replacement).
-func asciiMarkup(data []byte, ctype string) bool {
+// toUTF8 returns data in UTF-8 and the WHATWG name of the encoding it was written in: the one its XML declaration
+// names, else the charset of ctype, else UTF-8. The shape scan and the decoder then read the same characters (in
+// Shift_JIS or Big5 a second byte can be a ] or another byte of markup, which a scan of the raw bytes would misread).
+// ErrNotFeed: an unknown encoding, or one that does not write markup as ASCII (UTF-16, ISO-2022-JP).
+func toUTF8(data []byte, ctype string) ([]byte, string, error) {
 	head := data[:min(len(data), 256)]
 	label := ""
 	if m := declaredEncoding.FindSubmatch(head); m != nil {
@@ -87,10 +84,21 @@ func asciiMarkup(data []byte, ctype string) bool {
 		label = params["charset"]
 	}
 	if label == "" {
-		return true
+		return data, "utf-8", nil
 	}
-	_, name := charset.Lookup(label)
-	return asciiEncoding(name)
+	e, name := charset.Lookup(label)
+	if e == nil || !asciiEncoding(name) {
+		return nil, "", ErrNotFeed
+	}
+	if name == "utf-8" {
+		return data, name, nil
+	}
+	// A byte becomes at most three in UTF-8.
+	out, err := io.ReadAll(io.LimitReader(e.NewDecoder().Reader(bytes.NewReader(data)), 3*int64(len(data))+4))
+	if err != nil {
+		return nil, "", ErrNotFeed
+	}
+	return out, name, nil
 }
 
 // asciiEncoding reports whether the WHATWG encoding name writes <, >, quotes and spaces as their ASCII bytes.

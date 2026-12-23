@@ -278,7 +278,7 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 		`<p>前置き</p><svg><style><path/></svg><p>様式の後の本文。</p>`:                                                                                                 {"前置き", "様式の後の本文。"},
 		`<p>前置き</p><svg><font color=red>赤い本文。</font></svg>`:                                                                                                  {"前置き", "赤い本文。"},
 		`<h2>見出し<a aria-hidden="true">¶</a></h2><p>本文です<i class="icon" aria-hidden="true">chevron_right</i>続き<b hidden>隠し</b><a role=navigation>次へ</a>。</p>`: {"本文です続き。"},
-		`<article><p>本文第一段。</p><p>图标<a class="anchor" aria-hidden="true" href="#x">¶</p><p>第二段文字。<a href="/y">链接</a></p><p>第三段文字。</p></article>`:             {"本文第一段。", "第二段文字。", "第三段文字。"},
+		`<article><p>本文第一段。</p><p>图标<a class="anchor" aria-hidden="true" href="#x">¶</p><p>第二段文字。<a href="/y">链接</a></p><p>第三段文字。</p></article>`:             {"本文第一段。", "链接", "第三段文字。"},
 		`<article><table><tr><td><a hidden href="#">图</td><td>表格里的正文内容。</td></tr></table><p>表格后的正文。</p></article>`:                                           {"表格里的正文内容。", "表格后的正文。"},
 	} {
 		got := text(page)
@@ -292,11 +292,16 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 		}
 	}
 	for page, want := range map[string]string{
-		`<p>開始<b aria-hidden="true">秘密<b>太字</b>まだ秘密</b>終わり。</p>`:    "開始終わり。|",
-		`<p>開始<a hidden>飛ばす<a href="/x">リンク</a>見える言葉。</p>`:          "開始リンク見える言葉。|",
-		`<p>前</p><object data="x.swf" /><p>中身</p></object><p>後</p>`: "前|後|",
-		`<p>前</p><template id=t /><p>中身</p></template><p>後</p>`:     "前|後|",
-		`<p>前</p><math><annotation-xml><p>本文の続き。</p>`:               "前|本文の続き。|",
+		`<p>開始<b aria-hidden="true">秘密<b>太字</b>まだ秘密</b>終わり。</p>`:                                           "開始終わり。|",
+		`<p>開始<a hidden>飛ばす<a href="/x">リンク</a>見える言葉。</p>`:                                                 "開始リンク見える言葉。|",
+		`<p>前</p><object data="x.swf" /><p>中身</p></object><p>後</p>`:                                        "前|後|",
+		`<p>前</p><template id=t /><p>中身</p></template><p>後</p>`:                                            "前|後|",
+		`<div><a aria-hidden="true"><p>图标</a>正文一</p><p>正文二</p></div><p>之后</p>`:                             "正文一|正文二|之后|",
+		`<b hidden><div>x</b>余下</div><p>之后</p>`:                                                            "余下|之后|",
+		`<p><a hidden>跳过</p><div><b hidden>菜单 <a href=x>首页</a> 东西</b> 可见</div>`:                            "可见|",
+		`<p>文</p><svg><foreignObject><div><svg><title/><path/></svg></div></foreignObject></svg><p>更多</p>`: "文|更多|",
+		`<p>文</p><frameset><p>更多</p>`:                                                                      "文|更多|",
+		`<p>前</p><math><annotation-xml><p>本文の続き。</p>`:                                                      "前|本文の続き。|",
 	} {
 		if got := text(page); got != want {
 			t.Errorf("%.60q: %q, want %q", page, got, want)

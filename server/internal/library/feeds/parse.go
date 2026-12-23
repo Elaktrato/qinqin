@@ -10,7 +10,6 @@ import (
 	"encoding/xml"
 	"errors"
 	"io"
-	"mime"
 	"net/url"
 	"regexp"
 	"slices"
@@ -167,13 +166,14 @@ func markup(e rawEl) string {
 // a document that does not decode, or one over the shape caps (checkShape).
 func Parse(data []byte, base, ctype string) (Feed, error) {
 	baseURL, _ := url.Parse(base)
-	if err := checkShape(data, ctype); err != nil {
+	data, enc, err := toUTF8(data, ctype)
+	if err != nil {
 		return Feed{}, err
 	}
-	d, err := newDecoder(data, ctype)
-	if err != nil {
-		return Feed{}, ErrNotFeed
+	if err := checkShape(data, enc); err != nil {
+		return Feed{}, err
 	}
+	d := newDecoder(data, enc)
 	var (
 		f      Feed
 		format string
@@ -226,39 +226,26 @@ func Parse(data []byte, base, ctype string) (Feed, error) {
 	return f, nil
 }
 
-// newDecoder is the lenient decoder a feed is read with. The XML declaration's encoding wins; without one, the charset
-// of ctype is used, else UTF-8.
-func newDecoder(data []byte, ctype string) (*xml.Decoder, error) {
-	var src io.Reader = bytes.NewReader(data)
-	if _, params, err := mime.ParseMediaType(ctype); err == nil && params["charset"] != "" &&
-		!prologEncoding.Match(data[:min(len(data), 256)]) {
-		r, err := asciiCharsetReader(params["charset"], src)
-		if err != nil {
-			return nil, err
-		}
-		src = r
-	}
-	d := xml.NewDecoder(src)
+// newDecoder is the lenient decoder a feed is read with: data is the feed in UTF-8 (toUTF8), written in enc.
+func newDecoder(data []byte, enc string) *xml.Decoder {
+	d := xml.NewDecoder(bytes.NewReader(data))
 	d.Strict = false
 	// HTML written unescaped in a description: its void elements close themselves (not link, a feed field).
 	d.AutoClose = voidElements
 	d.Entity = xml.HTMLEntity
-	d.CharsetReader = asciiCharsetReader
-	return d, nil
-}
-
-// errMarkupEncoding refuses an encoding that does not write markup as ASCII bytes.
-var errMarkupEncoding = errors.New("feeds: the feed's encoding is not read")
-
-// asciiCharsetReader is charset.NewReaderLabel for the encodings asciiMarkup accepts. The decoder calls it for an
-// XML declaration wherever it stands (after a comment or a byte order mark too), so the shape check, which reads the
-// markup as bytes, holds for what the decoder reads.
-func asciiCharsetReader(label string, input io.Reader) (io.Reader, error) {
-	if _, name := charset.Lookup(label); !asciiEncoding(name) {
+	d.CharsetReader = func(label string, input io.Reader) (io.Reader, error) {
+		// The decoder asks for every XML declaration naming an encoding, wherever it stands: data is already in
+		// UTF-8, so one naming the encoding it was read in passes, and one naming another is refused.
+		if _, name := charset.Lookup(label); name == enc {
+			return input, nil
+		}
 		return nil, errMarkupEncoding
 	}
-	return charset.NewReaderLabel(label, input)
+	return d
 }
+
+// errMarkupEncoding refuses an XML declaration that names another encoding than the feed was read in.
+var errMarkupEncoding = errors.New("feeds: the feed names two encodings")
 
 // element reads the start element t if it is part of the feed (an item, an entry, the feed's title or link) and
 // reports whether it consumed it.

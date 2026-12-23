@@ -34,7 +34,7 @@ const (
 var skipped = map[string]bool{
 	"script": true, "style": true, "noscript": true, "template": true, "svg": true, "math": true,
 	"iframe": true, "object": true, "embed": true, "textarea": true, "select": true, "noembed": true,
-	"noframes": true, "xmp": true, "plaintext": true, "frameset": true,
+	"noframes": true, "xmp": true, "plaintext": true,
 }
 
 // breakout are the start tags that end foreign content (svg, math) in the
@@ -56,10 +56,12 @@ var integrationPoints = map[string]map[string]bool{
 	"math": {"mi": true, "mo": true, "mn": true, "ms": true, "mtext": true, "annotation-xml": true},
 }
 
-// hiddenTag stands for a hidden inline formatting element in the cleaned
-// page: an element of no special meaning to the parser, which closes it with
-// the block it is in, that a page does not use.
-const hiddenTag = "qq-hidden"
+// scopeMarkers are the elements whose end tag makes the parser forget the
+// inline formatting elements opened inside them.
+var scopeMarkers = map[string]bool{
+	"td": true, "th": true, "caption": true, "table": true, "template": true, "object": true,
+	"applet": true, "marquee": true,
+}
 
 // unwrapped are the inline formatting elements: cleanPage keeps their text
 // but not the tags, which the parser would otherwise copy into every
@@ -95,10 +97,16 @@ func cleanPage(r io.Reader) ([]byte, error) {
 	var out bytes.Buffer
 	out.WriteString("<!DOCTYPE html>")
 	read, tags, kept := 0, 0, 0
-	var integration []string // integration points open in a skipped svg or math
 	// open holds, per inline formatting name, whether each one open is
-	// hidden (written as a hiddenTag element).
-	open := map[string][]bool{}
+	// hidden; while hidden ones are open their text is left out.
+	open, hiddenOpen := map[string][]bool{}, 0
+	// frames are the integration points (HTML content) and the svg or math
+	// in them (foreign content again) open in a skipped svg or math.
+	type frame struct {
+		name string
+		html bool
+	}
+	var frames []frame
 	skip, skipDepth := "", 0
 	for {
 		tt := z.Next()
@@ -119,7 +127,7 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			}
 			return out.Bytes(), nil
 		case html.TextToken:
-			if skip == "" {
+			if skip == "" && hiddenOpen == 0 {
 				// As in the page (its character references intact); a < is
 				// escaped so it cannot join the next tag written.
 				out.Write(bytes.ReplaceAll(z.Raw(), []byte("<"), []byte("&lt;")))
@@ -160,28 +168,45 @@ func cleanPage(r io.Reader) ([]byte, error) {
 					fontBreakout = true
 				}
 			}
-			// In foreign content outside an integration point the parser
-			// reads no raw text (a <style> or <title> there holds tags) and
-			// leaves at a breakout tag; inside one it reads HTML.
-			foreign := (skip == "svg" || skip == "math") && len(integration) == 0
-			if foreign {
-				z.NextIsNotRawText()
-			}
 			if skip == "svg" || skip == "math" {
-				if integrationPoints[skip][name] && tt == html.StartTagToken && (name != "annotation-xml" || htmlAnnotation) {
-					integration = append(integration, name)
+				// In foreign content the parser reads no raw text (a <style>
+				// or <title> there holds tags) and leaves at a breakout tag;
+				// in an integration point it reads HTML.
+				top, ns := len(frames)-1, skip
+				foreign := top < 0 || !frames[top].html
+				if top >= 0 && foreign {
+					ns = frames[top].name
 				}
-			}
-			if skip != "" {
+				if foreign {
+					z.NextIsNotRawText()
+				}
+				start := tt == html.StartTagToken
 				switch {
 				case foreign && (breakout[name] || fontBreakout):
-					skip, skipDepth, integration = "", 0, nil // the parser leaves foreign content here
-				case name == skip && tt == html.StartTagToken:
+					for len(frames) > 0 && !frames[len(frames)-1].html {
+						frames = frames[:len(frames)-1]
+					}
+					if len(frames) > 0 {
+						continue
+					}
+					skip, skipDepth = "", 0 // the parser leaves foreign content here
+				case start && foreign && integrationPoints[ns][name] && (name != "annotation-xml" || htmlAnnotation):
+					frames = append(frames, frame{name, true})
+					continue
+				case start && !foreign && (name == "svg" || name == "math"):
+					frames = append(frames, frame{name, false})
+					continue
+				case start && name == skip && top < 0:
 					skipDepth++
 					continue
 				default:
 					continue
 				}
+			} else if skip != "" {
+				if name == skip && tt == html.StartTagToken {
+					skipDepth++
+				}
+				continue
 			}
 			switch {
 			case skipped[name]:
@@ -196,17 +221,18 @@ func cleanPage(r io.Reader) ([]byte, error) {
 					// The parser closes an open one here.
 					for _, h := range open[name] {
 						if h {
-							out.WriteString("</" + hiddenTag + ">")
+							hiddenOpen--
 						}
 					}
 					open[name] = open[name][:0]
 				}
-				// prune drops a hidden one with its text: it is written as a
-				// hidden element of its own name, which the parser ends with
-				// its block. The slash of a self-closing one is ignored.
+				// prune drops a hidden one with its text, also where the
+				// parser copies it into the following blocks: its text is left
+				// out up to its end tag. The slash of a self-closing one is
+				// ignored.
 				open[name] = append(open[name], hidden)
 				if hidden {
-					out.WriteString("<" + hiddenTag + " hidden>")
+					hiddenOpen++
 				}
 			default:
 				// The parser ignores the slash of a self-closing tag that is
@@ -216,27 +242,38 @@ func cleanPage(r io.Reader) ([]byte, error) {
 		case html.EndTagToken:
 			raw, _ := z.TagName()
 			name := string(raw)
-			if skip != "" {
-				if n := len(integration); n > 0 && integration[n-1] == name {
-					integration = integration[:n-1]
+			if skip == "svg" || skip == "math" {
+				switch n := len(frames); {
+				case n > 0 && frames[n-1].name == name:
+					frames = frames[:n-1]
+				case n == 0 && name == skip:
+					if skipDepth--; skipDepth == 0 {
+						skip = ""
+					}
 				}
+				continue
+			}
+			if skip != "" {
 				if name == skip {
 					if skipDepth--; skipDepth == 0 {
-						skip, integration = "", nil
+						skip = ""
 					}
 				}
 				continue
 			}
 			if unwrapped[name] {
-				st := open[name]
-				if len(st) == 0 {
-					continue
+				if st := open[name]; len(st) > 0 {
+					if st[len(st)-1] {
+						hiddenOpen--
+					}
+					open[name] = st[:len(st)-1]
 				}
-				open[name] = st[:len(st)-1]
-				if !st[len(st)-1] {
-					continue
-				}
-				name = hiddenTag
+				continue
+			}
+			if scopeMarkers[name] {
+				// The parser forgets the formatting elements opened inside.
+				clear(open)
+				hiddenOpen = 0
 			}
 			if tags++; tags > PageMaxElements {
 				return nil, ErrTooLarge

@@ -130,7 +130,7 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   content other than those of inline formatting) or more than 200,000 kept attributes, or whose cleaned copy would
   grow past twice the page, is 413 `too_large` before it is parsed. The parser reads a cleaned copy: every other start
   and end tag as it came, with only the attributes the reader looks at (values cut at 2 KiB), inline formatting tags
-  left out (their text kept, unless the tag is hidden: then its text up to its end tag or the end of its block is left out),
+  left out (their text kept, unless the tag is hidden: then its text up to its end tag is left out),
   comments, scripts, styles, `svg`, `math` and embedded content left out whole. The article: chrome (`nav`, `header`, `footer`, `aside`,
   forms, scripts, hidden elements and their roles) removed, the longest `<article>`, else `<main>`, else `<body>`;
   the title `og:title`, `<title>`, the first heading, the host.
@@ -196,7 +196,8 @@ and the device's reflow of a page's lines).
   At most `maxItems` items, in feed order; an item whose key came before is dropped. A feed's encoding is its XML
   declaration's, else the charset of the answer's `Content-Type`, else UTF-8. A feed with an element of more than 64
   attributes, an item of more than 256 child elements or elements nested more than 128 deep, or a feed whose encoding
-  does not write markup in ASCII (UTF-16, ISO-2022-JP) is `feed_unreadable`; a
+  does not write markup in ASCII (UTF-16, ISO-2022-JP), or that declares a second encoding further on, is
+  `feed_unreadable`; a
   page that goes over the web page caps (above) before its feed link announces no feed. The feed is kept in memory per user and address for `cacheMinutes`;
   `refresh` fetches again once it is `refreshAfterSeconds` old. Errors: 422 `url_blocked`, `feed_unreadable`;
   502 `fetch_failed`; 413 `too_large`; 429 `import_busy`.

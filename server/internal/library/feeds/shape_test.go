@@ -140,9 +140,9 @@ func TestParseFeedShapesMemoryIsBounded(t *testing.T) {
 	}
 }
 
-// A feed in an encoding that does not write its markup in ASCII is not read: the attribute scan could not count it
-// as the decoder reads it. Every other encoding is.
-func TestCheckShapeEncodings(t *testing.T) {
+// A feed is read in UTF-8 after the encoding its declaration (else its header) names. One that does not write its
+// markup in ASCII is not read; every other one is.
+func TestFeedEncodings(t *testing.T) {
 	feed := `<rss><channel><item><title>x</title></item></channel></rss>`
 	for _, c := range []struct {
 		name, prolog, ctype string
@@ -153,33 +153,46 @@ func TestCheckShapeEncodings(t *testing.T) {
 		{"GB18030 in the header", ``, "application/rss+xml; charset=gb18030", true},
 		{"ISO-2022-JP declared", `<?xml version="1.0" encoding="ISO-2022-JP"?>`, "application/rss+xml", false},
 		{"UTF-16 in the header", ``, "application/rss+xml; charset=utf-16le", false},
+		{"an unknown encoding", `<?xml version="1.0" encoding="x-none"?>`, "application/rss+xml", false},
 		{"the declaration wins over the header", `<?xml version="1.0" encoding="UTF-8"?>`, "text/xml; charset=utf-16le", true},
+		{"the header's encoding declared again", ``, "text/xml; charset=big5", true},
 	} {
-		if got := asciiMarkup([]byte(c.prolog+feed), c.ctype); got != c.want {
-			t.Errorf("%s: %v, want %v", c.name, got, c.want)
+		doc := c.prolog + feed
+		if c.name == "the header's encoding declared again" {
+			doc = `<!-- x --><?xml version="1.0" encoding="Big5"?>` + feed
+		}
+		if _, err := Parse([]byte(doc), "https://x.example/", c.ctype); (err == nil) != c.want {
+			t.Errorf("%s: %v, want read %v", c.name, err, c.want)
 		}
 	}
 }
 
 // The decoder honours an XML declaration wherever it stands, after a comment or a byte order mark too: one that
-// names an encoding the shape scan cannot read is refused there, not only at the start of the document.
-func TestCheckShapeRefusesALateEncodingSwitch(t *testing.T) {
+// names another encoding than the feed is read in is refused there.
+func TestParseRefusesALateEncodingSwitch(t *testing.T) {
 	feed := `<rss><channel><item><title>x</title></item></channel></rss>`
-	for name, prefix := range map[string]string{
-		"after a comment":          `<!-- x -->`,
-		"after a byte order mark":  "\uFEFF",
-		"ISO-2022-JP after a note": `<!-- y -->`,
-	} {
-		enc := "utf-16le"
-		if strings.HasPrefix(name, "ISO") {
-			enc = "iso-2022-jp"
-		}
-		data := []byte(prefix + `<?xml version="1.0" encoding="` + enc + `"?>` + feed)
-		if err := checkShape(data, "application/rss+xml"); !errors.Is(err, ErrNotFeed) {
-			t.Errorf("%s: checkShape %v, want ErrNotFeed", name, err)
+	for _, enc := range []string{"utf-16le", "iso-2022-jp", "Shift_JIS"} {
+		for _, prefix := range []string{`<!-- x -->`, "\uFEFF"} {
+			data := []byte(prefix + `<?xml version="1.0" encoding="` + enc + `"?>` + feed)
+			if _, err := Parse(data, "https://x.example/", "application/rss+xml"); !errors.Is(err, ErrNotFeed) {
+				t.Errorf("%s after %q: %v, want ErrNotFeed", enc, prefix, err)
+			}
 		}
 	}
-	if err := checkShape([]byte(`<!-- x --><?xml version="1.0" encoding="Shift_JIS"?>`+feed), "application/rss+xml"); err != nil {
-		t.Errorf("a late Shift_JIS declaration: %v", err)
+}
+
+// In Shift_JIS, GBK or Big5 a character's second byte can be a ]: the shape scan reads the feed in UTF-8, as the
+// decoder does, so such a byte cannot end a CDATA section for the scan and hide a tag from it.
+func TestShapeScanReadsTheDecodedFeed(t *testing.T) {
+	var attrs strings.Builder
+	for i := range maxAttrs + 1 {
+		attrs.WriteString(" a" + strconv.Itoa(i))
+	}
+	for _, enc := range []string{"Shift_JIS", "GBK", "Big5"} {
+		doc := `<?xml version="1.0" encoding="` + enc + `"?><rss><channel><item><description><![CDATA[x` + "\x81]]><!--]]><title" +
+			attrs.String() + `>x</title> --></description></item></channel></rss>`
+		if _, err := Parse([]byte(doc), "https://x.example/", "application/rss+xml"); !errors.Is(err, ErrNotFeed) {
+			t.Errorf("%s: %v, want ErrNotFeed", enc, err)
+		}
 	}
 }
