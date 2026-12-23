@@ -107,20 +107,23 @@
 		);
 	});
 
-	// An open exam whose time is up is handed in as it stands (README, Exams) whenever the exams open or the screen
+	// An exam whose hand-in was cut off (README, Exams) is due as it was handed in; one whose time is up, as it stands.
+	const due = (exam: RunningExam) => exam.handIn !== undefined || secondsLeft(exam, Date.now()) === 0;
+
+	// A due exam is handed in whenever the exams open or the screen
 	// changes, before a start screen could offer to replace it; its report opens when it was on the exam screen. A
 	// microtask, so the hand-in's state is not read by this effect.
 	$effect(() => {
 		const view = route.view;
 		const exam = running;
-		if (exam !== null && secondsLeft(exam, Date.now()) === 0) {
+		if (exam !== null && due(exam)) {
 			queueMicrotask(() => void handIn(exam, view === 'examRun'));
 		}
 	});
 
 	async function start(pack: ExamPack, plan: ExamPlan, translated: boolean) {
 		// An open exam whose time is up, or that is being handed in, is handed in, not replaced.
-		if (running !== null && (secondsLeft(running, Date.now()) === 0 || saving(running))) {
+		if (running !== null && (due(running) || saving(running))) {
 			// False and still running: it could not be kept (the error shows); gone: another tab handed it in.
 			if (!(await handIn(running, false)) && running !== null) return;
 		}
@@ -168,7 +171,7 @@
 
 	async function discard() {
 		// An exam whose time is up, or that is being handed in, is handed in as it stands, never dropped.
-		if (running !== null && (secondsLeft(running, Date.now()) === 0 || saving(running))) {
+		if (running !== null && (due(running) || saving(running))) {
 			if (!(await handIn(running, false)) && running !== null) return;
 		} else {
 			running = null;
@@ -251,8 +254,7 @@
 		} catch {
 			if (!here()) return true;
 			// The event is kept; the report still opens from it.
-			const exam = examHistory([kept]).exams;
-			history = { exams: [...exam, ...(before?.exams ?? [])], notes: before?.notes ?? new Map() };
+			history = mergeHistory(examHistory([kept]), before);
 		}
 		// Cleared last, so the exam screen does not flash its "no exam" state before the report opens; only while it is
 		// still this exam (a new one may not be started meanwhile, but never lose one).

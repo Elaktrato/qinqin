@@ -176,4 +176,20 @@ describe('the practice exam area', () => {
 		await waitFor(() => expect(recorded).toHaveLength(2));
 		expect(recorded[1]).toEqual(recorded[0]);
 	});
+
+	it('finishes a cut-off hand-in with time left as it was handed in, once the exams open', async () => {
+		const handIn = {
+			id: '01KQEXAMEVENT0000000000000',
+			workspaceId: 1,
+			device: 'web',
+			ts: new Date(NOW - 30_000).toISOString(),
+			type: 'exam',
+			payload: { pack: 'ja-exam-n1' }
+		};
+		localStorage.setItem(KEY, JSON.stringify({ ...exam(NOW - 60_000), handIn }));
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		expect(recorded[0]).toEqual(handIn);
+		await waitFor(() => expect(localStorage.getItem(KEY)).toBeNull());
+	});
 });
