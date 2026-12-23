@@ -19,6 +19,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
   images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
   `krdict-en`), which arrive as remote packs with this release's data.
+- **The interface in Lithuanian.** qinqin now speaks lietuvių kalba: the web app, the server's mails, the Android
+  widget and shortcuts, and the Android first-run screen. A browser or phone set to Lithuanian gets it by default;
+  anyone can choose it in Settings → Account (Interface language) or per workspace. Lithuanian is also an explanation
+  language for the journal's AI. Translated and reviewed by AI agents acting as Lithuanian localisers and teachers; no
+  person has reviewed it yet (`docs/i18n/lt/`).
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
