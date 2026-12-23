@@ -109,7 +109,37 @@ The Korean content written for K10 is **not yet reviewed by a person or a teache
 `pron`, the standard pronunciation in Hangul, `misread`, the wrong readings offered beside it, and `rule`), the five
 `rules` (`final`, `liaison`, `nasal`, `tense`, `h`) in English and German, and the stroke order of the 51 jamo in
 `hangul-strokes.json`. The pronunciations follow 표준 발음법 (the final-sound rule, 연음, 비음화, 경음화, ㅎ 축약); the
-romanizations follow the 2000 Revised Romanization of the spelling, not of the sound (학교 hakgyo), as the trainer's
-other words do. The stroke orders follow the school order (top to bottom, left to right; ㅇ and ㅎ's circle
+romanizations follow the official 2000 Revised Romanization, which writes the sound changes of 연음, 비음화 and ㅎ
+aspiration in verbs (한국어 hangugeo, 한국말 hangungmal, 좋다 jota) but not tensing (학교 hakgyo) and keeps h after ㄱ, ㄷ,
+ㅂ in nouns (축하 chukha), as the trainer's other words do. The stroke orders follow the school order (top to bottom, left to right; ㅇ and ㅎ's circle
 counterclockwise from the top; ㄹ as ㄱ, ㅡ, ㄴ; ㅂ as two verticals, then the middle and bottom bars). A list of every
 item for a teacher's check went with the change; the owner reviews them in use (Korean plan §6).
+
+## Teacher review round 1 (2026-12-23)
+
+Agent review, not a person: one agent acted in turn as `ko-teacher-1` (a native Korean speaker from Seoul, fifteen
+years teaching Korean to adults at a university language institute, TOPIK I–II, strict about 표준 발음법, spelling and
+the Revised Romanization), `ko-teacher-2` (a native Korean speaker who grew up partly in Germany and teaches Korean to
+German- and English-speaking adults; checked the English and German too) and `ko-adjudicator` (head of a
+Korean-as-a-foreign-language department), who decided every point. Log: `korean/k10-review-round1.md` in the project files.
+
+- **Checked.** The 11 double finals (labels, examples, notes en/de); all 64 words (spelling, RR, glosses en/de) and the
+  25 rule words' pronunciations and wrong readings; the five rule texts en/de and their examples; the final-sound map
+  of the syllable builder; the stroke order, count and direction of all 51 jamo; the new interface strings.
+- **Found correct.** Every pronunciation (incl. 앉다 [안따], 넓다 [널따], 밟다 [밥따], 읽고 [일꼬], 거짓말 [거진말]); every
+  RR (official rules, consistent across the list); every wrong reading is wrong and plausible; the builder's map; every
+  stroke order (ㅇ one stroke counterclockwise from the top, ㅎ tick–bar–circle, ㄷ ㄹ ㅁ ㅂ ㅌ ㅍ ㅈ ㅊ and the vowels
+  in school order, compounds as their parts); the interface strings.
+- **Blocking point fixed (1).** ㄶ and ㅀ said "before a vowel both are heard": the ㅎ is silent there (않아 [아나],
+  잃어 [이러]); the notes and the final-sound rule now say so.
+- **Also applied (12 changes in all, `hangul.json`; plus the RR sentence above).** ㄶ/ㅀ: ㅎ aspirates a following ㄱ,
+  ㄷ or ㅈ (않고 [안코], 잃고 [일코]), not only ㄷ; ㄺ: "verb or adjective" (맑고 [말꼬]); 외곬 "a single path"; the
+  unreleased finals: "the tongue or the lips close" (not the mouth, for ㄱ ㄷ); the German title of `tense`
+  "Gespannte Laute" (Anspannung reads as stress); glosses: 강아지 "puppy, doggy / Welpe, Hündchen", 토끼 "Hase,
+  Kaninchen", 입학 "admission to a school / Aufnahme an einer Schule" (any school, not only starting), 한국말 marked as
+  the everyday word (its gloss was the same as 한국어), 감사합니다 "(polite) / (höflich)". The review list's line "RR of
+  the spelling" was wrong: the data follows the official RR of the pronunciation without tensing; this file now says so.
+- **Not applied, and why.** Liaison before a real word (옷 안 [오단], 닭 앞 [다갑]) and other exceptions (넓죽하다
+  [넙쭉하다], ㅎ+ㅅ → ㅆ): beyond the beginner scope, the rule sheet stays short. The tick of ㅊ and ㅎ drawn slanted as
+  in brush-style school models: the vertical tick matches the print fonts the learner reads. The adjudicator left no
+  blocking point.

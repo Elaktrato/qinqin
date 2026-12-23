@@ -316,8 +316,8 @@
 					"sound": "않다",
 					"key": "S, G",
 					"note": {
-						"en": "A double final consonant: at the end of a syllable only ㄴ is said (않다 [안타], not to do); before a vowel both are heard. The ㅎ makes a following ㄷ aspirated.",
-						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄴ gesprochen (않다 [안타], nicht tun); vor einem Vokal hört man beide. Das ㅎ behaucht ein folgendes ㄷ."
+						"en": "A double final consonant: at the end of a syllable only ㄴ is said (않다 [안타], not to do). Before a vowel the ㅎ is silent: 않아 [아나]. The ㅎ makes a following ㄱ, ㄷ or ㅈ aspirated: 않고 [안코].",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄴ gesprochen (않다 [안타], nicht tun). Vor einem Vokal ist das ㅎ stumm: 않아 [아나]. Das ㅎ behaucht ein folgendes ㄱ, ㄷ oder ㅈ: 않고 [안코]."
 					}
 				},
 				{
@@ -327,8 +327,8 @@
 					"sound": "닭",
 					"key": "F, R",
 					"note": {
-						"en": "A double final consonant: at the end of a syllable only ㄱ is said (닭 [닥], chicken); before a vowel both are heard. Before ㄱ in a verb it is said ㄹ: 읽고 [일꼬].",
-						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄱ gesprochen (닭 [닥], Huhn); vor einem Vokal hört man beide. Vor ㄱ in einem Verb wird es als ㄹ gesprochen: 읽고 [일꼬]."
+						"en": "A double final consonant: at the end of a syllable only ㄱ is said (닭 [닥], chicken); before a vowel both are heard. Before ㄱ in a verb or adjective it is said ㄹ: 읽고 [일꼬].",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄱ gesprochen (닭 [닥], Huhn); vor einem Vokal hört man beide. Vor ㄱ in einem Verb oder Adjektiv wird es als ㄹ gesprochen: 읽고 [일꼬]."
 					}
 				},
 				{
@@ -360,7 +360,7 @@
 					"sound": "외곬",
 					"key": "F, T",
 					"note": {
-						"en": "A double final consonant: at the end of a syllable only ㄹ is said (외곬 [외골], one single way); before a vowel both are heard.",
+						"en": "A double final consonant: at the end of a syllable only ㄹ is said (외곬 [외골], a single path); before a vowel both are heard.",
 						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄹ gesprochen (외곬 [외골], einziger Weg); vor einem Vokal hört man beide."
 					}
 				},
@@ -393,8 +393,8 @@
 					"sound": "잃다",
 					"key": "F, G",
 					"note": {
-						"en": "A double final consonant: at the end of a syllable only ㄹ is said (잃다 [일타], to lose); before a vowel both are heard. The ㅎ makes a following ㄷ aspirated.",
-						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄹ gesprochen (잃다 [일타], verlieren); vor einem Vokal hört man beide. Das ㅎ behaucht ein folgendes ㄷ."
+						"en": "A double final consonant: at the end of a syllable only ㄹ is said (잃다 [일타], to lose). Before a vowel the ㅎ is silent: 잃어 [이러]. The ㅎ makes a following ㄱ, ㄷ or ㅈ aspirated: 잃고 [일코].",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄹ gesprochen (잃다 [일타], verlieren). Vor einem Vokal ist das ㅎ stumm: 잃어 [이러]. Das ㅎ behaucht ein folgendes ㄱ, ㄷ oder ㅈ: 잃고 [일코]."
 					}
 				},
 				{
@@ -566,8 +566,8 @@
 					"text": "강아지",
 					"roman": "gangaji",
 					"gloss": {
-						"en": "puppy",
-						"de": "Welpe"
+						"en": "puppy, doggy",
+						"de": "Welpe, Hündchen"
 					}
 				},
 				{
@@ -655,7 +655,7 @@
 					"roman": "tokki",
 					"gloss": {
 						"en": "rabbit",
-						"de": "Hase"
+						"de": "Hase, Kaninchen"
 					}
 				},
 				{
@@ -836,8 +836,8 @@
 					"text": "한국말",
 					"roman": "hangungmal",
 					"gloss": {
-						"en": "Korean (language)",
-						"de": "koreanische Sprache"
+						"en": "Korean (language), everyday word",
+						"de": "Koreanisch (Sprache), Alltagswort"
 					},
 					"pron": "한궁말",
 					"rule": "nasal",
@@ -847,8 +847,8 @@
 					"text": "감사합니다",
 					"roman": "gamsahamnida",
 					"gloss": {
-						"en": "thank you",
-						"de": "danke"
+						"en": "thank you (polite)",
+						"de": "danke (höflich)"
 					},
 					"pron": "감사함니다",
 					"rule": "nasal",
@@ -968,8 +968,8 @@
 					"text": "입학",
 					"roman": "iphak",
 					"gloss": {
-						"en": "starting school",
-						"de": "Schuleintritt"
+						"en": "admission to a school",
+						"de": "Aufnahme an einer Schule"
 					},
 					"pron": "이팍",
 					"rule": "h",
@@ -1006,8 +1006,8 @@
 						"de": "Schlusskonsonanten (Batchim)"
 					},
 					"text": {
-						"en": "At the end of a word or before a consonant, every final consonant is said as one of seven sounds: ㄱ [k] (also ㅋ ㄲ), ㄴ [n], ㄷ [t] (also ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ), ㄹ [l], ㅁ [m], ㅂ [p] (also ㅍ) and ㅇ [ng]. The sound is not released: the mouth closes on it and stops. Of a double final only one consonant is said: ㄳ ㄺ as ㄱ, ㄵ ㄶ as ㄴ, ㄼ ㄽ ㄾ ㅀ as ㄹ, ㄻ as ㅁ, ㄿ ㅄ as ㅂ. Before a vowel the final moves on to the next syllable, and both consonants of a double final are heard (닭이 [달기]).",
-						"de": "Am Wortende oder vor einem Konsonanten wird jeder Schlusskonsonant als einer von sieben Lauten gesprochen: ㄱ [k] (auch ㅋ ㄲ), ㄴ [n], ㄷ [t] (auch ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ), ㄹ [l], ㅁ [m], ㅂ [p] (auch ㅍ) und ㅇ [ng]. Der Laut wird nicht gelöst: Der Mund schließt sich darauf und hält an. Von einem doppelten Schlusskonsonanten wird nur einer gesprochen: ㄳ ㄺ als ㄱ, ㄵ ㄶ als ㄴ, ㄼ ㄽ ㄾ ㅀ als ㄹ, ㄻ als ㅁ, ㄿ ㅄ als ㅂ. Vor einem Vokal rückt der Schlusskonsonant in die nächste Silbe, und man hört beide Konsonanten eines doppelten (닭이 [달기])."
+						"en": "At the end of a word or before a consonant, every final consonant is said as one of seven sounds: ㄱ [k] (also ㅋ ㄲ), ㄴ [n], ㄷ [t] (also ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ), ㄹ [l], ㅁ [m], ㅂ [p] (also ㅍ) and ㅇ [ng]. The sound is not released: the tongue or the lips close and stay closed. Of a double final only one consonant is said: ㄳ ㄺ as ㄱ, ㄵ ㄶ as ㄴ, ㄼ ㄽ ㄾ ㅀ as ㄹ, ㄻ as ㅁ, ㄿ ㅄ as ㅂ. Before a vowel the final moves on to the next syllable, and both consonants of a double final are heard (닭이 [달기]); only the ㅎ of ㄶ and ㅀ is silent (않아 [아나]).",
+						"de": "Am Wortende oder vor einem Konsonanten wird jeder Schlusskonsonant als einer von sieben Lauten gesprochen: ㄱ [k] (auch ㅋ ㄲ), ㄴ [n], ㄷ [t] (auch ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ), ㄹ [l], ㅁ [m], ㅂ [p] (auch ㅍ) und ㅇ [ng]. Der Laut wird nicht gelöst: Zunge oder Lippen schließen und bleiben geschlossen. Von einem doppelten Schlusskonsonanten wird nur einer gesprochen: ㄳ ㄺ als ㄱ, ㄵ ㄶ als ㄴ, ㄼ ㄽ ㄾ ㅀ als ㄹ, ㄻ als ㅁ, ㄿ ㅄ als ㅂ. Vor einem Vokal rückt der Schlusskonsonant in die nächste Silbe, und man hört beide Konsonanten eines doppelten (닭이 [달기]); nur das ㅎ von ㄶ und ㅀ bleibt stumm (않아 [아나])."
 					},
 					"examples": ["꽃", "옷", "밖", "값", "닭"]
 				},
@@ -1039,7 +1039,7 @@
 					"id": "tense",
 					"title": {
 						"en": "Tensing (경음화)",
-						"de": "Anspannung (경음화)"
+						"de": "Gespannte Laute (경음화)"
 					},
 					"text": {
 						"en": "After a final said ㄱ, ㄷ or ㅂ, a following ㄱ ㄷ ㅂ ㅅ ㅈ is said tense, like ㄲ ㄸ ㅃ ㅆ ㅉ: 학교 [학꾜], 식당 [식땅], 맥주 [맥쭈]. Neither the spelling nor the romanisation shows it.",
