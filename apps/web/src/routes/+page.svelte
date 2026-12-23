@@ -16,7 +16,15 @@
 	import { parseHomeEdit, type HomeEditPart } from '#lib/widgets/edit/editRequest.svelte.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { goto } from '$app/navigation';
-	import { tabStorage, takeSetupNext } from '#lib/starter/setupNext.ts';
+	import {
+		deviceStorage,
+		looksNew,
+		markSetupOffered,
+		setupOffered,
+		tabStorage,
+		takeSetupNext
+	} from '#lib/starter/setupNext.ts';
+	import { loadStudyHistory } from '#lib/studycore/data.ts';
 
 	const app = useApp();
 	const session = useSession();
@@ -59,12 +67,35 @@
 		void goto(`${url.pathname}${url.search}${url.hash}`, { replace: true, shallow: true });
 	}
 
+	/** Whether Home should open Setup for an account that never saw it (setupNext.ts); quiet on any failure. */
+	async function opensSetup(): Promise<boolean> {
+		const user = session.user;
+		const ws = session.workspaces.current;
+		if (user === null || ws === null) return false;
+		if (setupOffered(deviceStorage(), user) || !looksNew(session.workspaces.list)) return false;
+		try {
+			const history = await loadStudyHistory(session.study, ws.id);
+			const fresh =
+				history.cards.length === 0 && (history.known?.length ?? 0) === 0 && history.courseEvents.length === 0;
+			if (!fresh) return false;
+		} catch {
+			return false;
+		}
+		markSetupOffered(deviceStorage(), user);
+		return true;
+	}
+
 	onMount(async () => {
 		// Whatever opened Home: the address or a request left by a link (taken now, so it cannot open edit mode later).
 		const asked = parseHomeEdit(location.search) ?? app.homeEdit.take();
 		app.homeEdit.take();
 		// A new account goes on to Setup once (#368).
 		if (takeSetupNext(tabStorage())) {
+			void goto('/setup', { replace: true });
+			return;
+		}
+		// An account made by an administrator, an invite or single sign-on: Setup once per device while it looks new.
+		if (await opensSetup()) {
 			void goto('/setup', { replace: true });
 			return;
 		}
