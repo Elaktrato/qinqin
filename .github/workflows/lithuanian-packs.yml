@@ -128,7 +128,7 @@ jobs:
           go run ./tools/lithuanianpacks frequency --packs "$RUNNER_TEMP/packs" --list "$up/lt_full.txt" --version "$version" --out "$RUNNER_TEMP/packs"
           mv "$RUNNER_TEMP/packs/REPORT-frequency.md" "$RUNNER_TEMP/packs/unmatched.tsv" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT-frequency.md" >> "$GITHUB_STEP_SUMMARY"
-      # The committed theme decks (plugins/data/lt-decks) name lt-words words with their accents: a build that drops one
+      # The committed theme decks (plugins/data/lt-decks) name lt-words and lt-words-ai words with their accents: a build that drops one
       # or changes its accents fails here.
       - name: Check lt-decks against the dictionary packs
         working-directory: server

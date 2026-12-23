@@ -42,7 +42,7 @@
 //	go run ./tools/lithuanianpacks decks --packs <dir> [--out ../plugins/data/lt-decks/decks.json] [--check]
 //
 // decks (decks.go) writes the committed theme decks (plugins/data/lt-decks) from theme-decks.json, each word's written
-// form and accents from lt-words, and with --check fails when the committed file no longer matches the packs.
+// form and accents from lt-words or lt-words-ai, and with --check fails when the committed file no longer matches the packs.
 //
 // The upstream servers are not reachable from every sandbox: the lithuanian-packs workflow downloads the extracts,
 // records their size, SHA-256 and Wiktionary's licence text, and runs build (docs/wiki/Data-and-licences.md).
