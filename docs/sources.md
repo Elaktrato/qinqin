@@ -252,6 +252,13 @@ unverified facts marked unverified) must stay the same in both places.
   a course or a syllabus. The packs contain **no level-list words**: each server fills the units from its installed
   `hsk-words` or `jlpt-words` list, which keep their own licences (above). The content was **reviewed by agents
   acting as native-speaker teachers, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Keigo and business Japanese** (`ja-keigo`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  `ja-course`: explanation notes, quick checks, the words chosen for each unit, sentences to build and short
+  dialogues, emails and texts with English translations, **written for qinqin by the project and released under CC BY
+  4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ja-keigo` with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are written forms the course chose itself, looked up in the
+  installed JMdict; no level list is copied. The content was **reviewed by agents acting as native-speaker teachers,
+  not yet by a person** (`REVIEW.md`).
 - **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
   reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
   themes, the placement of the `ru-grammar` lessons, checkpoints), the start section's notes and checks and the

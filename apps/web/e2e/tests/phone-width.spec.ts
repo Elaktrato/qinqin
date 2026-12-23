@@ -402,7 +402,7 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 			}
 		]
 	});
-	await check(page, '/courses');
+	await check(page, '/courses/e2e-zh-course');
 	await expect(page.getByTestId('course-graduation')).toBeVisible();
 	await check(page, '/');
 	await expect(page.getByTestId('course-widget').getByText(msg('widgets.course.done'))).toBeVisible();

@@ -108,6 +108,9 @@ test('a new learner goes from a new Russian workspace through the trainer, the c
 	await picker.click();
 	await page.getByRole('menuitemradio', { name: 'Russian' }).click();
 	await expect(page.getByRole('button', { name: 'Workspace: Russian' })).toBeVisible();
+	// The overview lists the workspace language's courses, the base course first: open its roadmap.
+	await page.getByTestId('course-card').first().click();
+	await expect(page).toHaveURL(new RegExp(`/courses/${COURSE}$`));
 
 	// 2. The course starts before the words, with a note on the alphabet and its checks.
 	await page.getByRole('link', { name: 'Continue: The Cyrillic alphabet' }).click();
@@ -144,7 +147,7 @@ test('a new learner goes from a new Russian workspace through the trainer, the c
 			}
 		]
 	});
-	await page.goto('/courses');
+	await page.goto(`/courses/${COURSE}`);
 	await page.getByRole('link', { name: 'Continue: New words 1' }).click();
 	await expect(page).toHaveURL(new RegExp(`/courses/play/${COURSE}/a1-hello/words-1$`));
 	await playLesson(page);

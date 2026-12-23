@@ -29,7 +29,10 @@ const info = {
 	license: 'CC-BY-4.0',
 	attribution: 'tests',
 	notice: '',
-	title: { en: 'Test course' }
+	title: { en: 'Test course' },
+	kind: 'base' as const,
+	about: {},
+	mark: ''
 };
 const ev = (id: string, payload: Record<string, unknown>): StudyEvent => ({
 	id,
@@ -61,7 +64,7 @@ describe('Continue course on Home (#225)', () => {
 		expect(screen.getByRole('link', { name: 'Start: Script' }).getAttribute('href')).toBe(
 			'/courses/play/zh-test/hello/script'
 		);
-		expect(screen.getByRole('link', { name: 'Roadmap' }).getAttribute('href')).toBe('/courses');
+		expect(screen.getByRole('link', { name: 'Roadmap' }).getAttribute('href')).toBe('/courses/zh-test');
 		expect(screen.getByText('0 of 3 units done · 0 of 5 words met')).toBeTruthy();
 	});
 
@@ -106,7 +109,7 @@ describe('Continue course on Home (#225)', () => {
 		);
 		render(CourseWidget, { context: ctx.context });
 		await screen.findByText('You have finished the course.');
-		expect(screen.getByRole('link', { name: 'See what comes next' }).getAttribute('href')).toBe('/courses');
+		expect(screen.getByRole('link', { name: 'See what comes next' }).getAttribute('href')).toBe('/courses/zh-test');
 	});
 
 	it('shows nothing at all when the language has no course, or the course cannot be read', async () => {
