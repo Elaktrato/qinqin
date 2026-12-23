@@ -29,7 +29,10 @@ export function tutorFacts(
 	if (s.reading.total > 0) parts.push(`reading ${s.reading.right} of ${s.reading.total} right`);
 	facts.push(`Scores: ${parts.join('; ')}; ${questionsOf(r.items).length} questions in all.`);
 	for (const m of missedQuestions(r).slice(0, MAX_TUTOR_MISSED)) {
-		const what = m.q.stem.trim() !== '' ? cut(oneLine(m.q.stem), 160) : `blank ${m.n} of a text`;
+		const what =
+			m.q.stem.trim() !== ''
+				? cut(oneLine(m.q.stem), 160)
+				: `blank ${m.item.questions.indexOf(m.q) + 1} of a text`;
 		const chose = m.chosen === null ? 'no answer' : `chose "${cut(oneLine(m.q.choices[m.chosen]), 60)}"`;
 		const tests = m.q.tests?.word
 			? `; tests the word ${m.q.tests.word.form}${m.q.tests.word.reading ? ` (${m.q.tests.word.reading})` : ''}`

@@ -2,6 +2,7 @@
 	// The practice exams (#659) under Practice: loads the language's exam packs, the learner's handed-in exams (their
 	// `exam` events) and the exam being taken, and shows the screen the address names (route.ts). Exams are drawn,
 	// timed and graded here; handing one in writes its `exam` event through the outbox.
+	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
@@ -49,13 +50,7 @@
 		packs = null;
 		history = null;
 		error = '';
-		const kept = loadRunning(storage, ws.id);
-		running = kept;
-		// An exam whose time ran out while away is handed in as it stands (README, Exams), without waiting for the
-		// network (the outbox keeps it offline); a microtask, so the hand-in's state is not read by this effect.
-		if (kept !== null && secondsLeft(kept, Date.now()) === 0) {
-			queueMicrotask(() => void handIn(kept, route.view === 'examRun'));
-		}
+		running = loadRunning(storage, ws.id);
 		// Loaded apart: a report needs only the history, so a failed pack list (offline) still shows it.
 		const failed = (err: unknown) => {
 			if (mine === seq) error = errorText(err, t('practice.exam.loadFailed'));
@@ -84,18 +79,37 @@
 	const wanted = $derived(
 		route.view === 'examStart' ? route.pack : route.view === 'exam' ? (homePack?.packId ?? null) : null
 	);
-	let packError = $state('');
+	// A failed fetch's error belongs to its pack only, and is retried when that pack is wanted again.
+	let packErrors = $state.raw<ReadonlyMap<string, string>>(new Map());
+	const packError = $derived(wanted === null ? '' : (packErrors.get(wanted) ?? ''));
+	const setPackError = (id: string, text: string) => {
+		const next = new Map(packErrors);
+		if (text === '') next.delete(id);
+		else next.set(id, text);
+		packErrors = next;
+	};
 	$effect(() => {
 		const id = wanted;
 		if (id === null || full.has(id)) return;
-		packError = '';
+		untrack(() => setPackError(id, ''));
 		getExamPack(id).then(
 			(p) => {
 				if (p !== null) full = new Map([...full, [id, p]]);
-				else packError = t('practice.exam.packUnreadable');
+				else setPackError(id, t('practice.exam.packUnreadable'));
 			},
-			(err) => (packError = errorText(err, t('practice.exam.loadFailed')))
+			(err) => setPackError(id, errorText(err, t('practice.exam.loadFailed')))
 		);
+	});
+
+	// An open exam whose time is up is handed in as it stands (README, Exams) whenever the exams open or the screen
+	// changes, before a start screen could offer to replace it; its report opens when it was on the exam screen. A
+	// microtask, so the hand-in's state is not read by this effect.
+	$effect(() => {
+		const view = route.view;
+		const exam = running;
+		if (exam !== null && secondsLeft(exam, Date.now()) === 0) {
+			queueMicrotask(() => void handIn(exam, view === 'examRun'));
+		}
 	});
 
 	async function start(pack: ExamPack, plan: ExamPlan, translated: boolean) {
@@ -139,6 +153,9 @@
 		if (handingIn) return false;
 		handingIn = true;
 		handInError = '';
+		// The exam's own workspace: a switch while it saves must not touch the next workspace's exam or history.
+		const wsId = workspace.id;
+		const mine = seq;
 		const now = Date.now();
 		const seconds = Math.min(exam.minutes * 60, Math.max(0, Math.round((now - exam.startedAt) / 1000)));
 		const {
@@ -148,19 +165,23 @@
 			instructions: _instructions,
 			...rest
 		} = exam;
-		const event = examEvent(workspace.id, { ...rest, seconds }, now, ['en', getLanguage()]);
+		const event = examEvent(wsId, { ...rest, seconds }, now, ['en', getLanguage()]);
 		const kept = await session.outbox.recordEvent(event);
 		handingIn = false;
 		if (kept === null) {
-			handInError = t('practice.exam.run.handInFailed');
+			if (mine === seq) handInError = t('practice.exam.run.handInFailed');
 			return false;
 		}
+		clearRunning(storage, wsId);
+		if (mine !== seq) return true;
 		running = null;
-		clearRunning(storage, workspace.id);
 		const before = history;
 		try {
-			history = examHistory([...((await loadStudyHistory(session.study, workspace.id)).examEvents ?? []), kept]);
+			const loaded = examHistory([...((await loadStudyHistory(session.study, wsId)).examEvents ?? []), kept]);
+			if (mine !== seq) return true;
+			history = loaded;
 		} catch {
+			if (mine !== seq) return true;
 			// The event is kept; the report still opens from it.
 			const exam = examHistory([kept]).exams;
 			history = { exams: [...exam, ...(before?.exams ?? [])], notes: before?.notes ?? new Map() };

@@ -68,7 +68,7 @@ describe('tutorFacts', () => {
 		expect(tutorFacts(r, (ref) => `title of ${ref}`)).toEqual([
 			'Scores: language knowledge (vocabulary and grammar) 0 of 2 right; reading 1 of 1 right; 3 questions in all.',
 			'Missed (kanjiReading): __把握__する — chose "はく", right "はあく"; tests the word 把握 (はあく).',
-			'Missed (textGrammar): blank 2 of a text — no answer, right "b"; tests the grammar point title of ja-grammar:n1-ni-kakawarazu.'
+			'Missed (textGrammar): blank 1 of a text — no answer, right "b"; tests the grammar point title of ja-grammar:n1-ni-kakawarazu.'
 		]);
 	});
 
