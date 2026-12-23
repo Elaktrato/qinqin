@@ -19,6 +19,7 @@ import {
 	pictureTopics,
 	ptPrune,
 	ptRekey,
+	msTargets,
 	ptTargets,
 	ptWordInfo,
 	readAnswers,
@@ -492,4 +493,20 @@ test('ptPrune: the words a new build no longer lists leave the batch with their 
 		round2: []
 	});
 	assert.deepEqual(ptPrune(batch, new Set(['pão', 'jack'])).dropped, []);
+});
+
+test('msTargets: A1-B1 placements in level then file order, each word once, keyed by its form, four meanings at most', () => {
+	const placements = '# comment\nmakan\tA2\nsaya\tA1\nrumah\tA1\nmasyarakat\tB2\nsaya\tA2\nbaca\tB1\n';
+	const senses = new Map([['makan', ['to eat', 'to consume', 'to take', 'to corrode', 'to bite']]]);
+	const t = msTargets(placements, senses, ['A1', 'A2', 'B1']);
+	assert.deepEqual(
+		t.map((w) => w.form),
+		['saya', 'rumah', 'makan', 'baca']
+	);
+	assert.ok(t.every((w) => w.key === w.form && w.picture.length === 0));
+	assert.deepEqual(
+		t[2].senses.map((s) => s.n),
+		[1, 2, 3, 4]
+	);
+	assert.deepEqual(t[0].senses, []);
 });

@@ -407,7 +407,7 @@ stays `false`. Credited on the Sources page under Practice.
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json` and `pt.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json` and `ms.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
 are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict, OpenRussian, German Wiktionary and
@@ -457,6 +457,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   (`scripts/topics/reviewers.json`; `scripts/topics/pt/REVIEW.md`). `pt-words`, `enwiktionary-pt-en` and `pt-levels`
   are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a local `portuguesepacks` build (`--pt <dir>`), and
   `topic-agents.mjs rekey pt` moves the batches to the keys of a later build.
+- **Malay** (#210, read 2026-12-23): the 3,454 words of A1–B1 of the `ms-levels` placements
+  (`server/tools/malaypacks/levels-placements.tsv`, from FrequencyWords' `ms_full.txt`, CC BY-SA 4.0; used only to
+  choose the words), each keyed by its written form, the key of the Malay dictionaries (`enwiktionary-ms-en`, English
+  Wiktionary via kaikki.org, CC BY-SA 4.0; `ms-en-ai`), and labelled as whole words (the two packs number their senses
+  differently). The agents read the packs' English meanings; the batches keep only the words and the answers. No
+  picture hints. Reviewers: `ms-labeller`, two Malaysian teacher agents and an adjudicator
+  (`scripts/topics/reviewers.json`; `scripts/topics/ms/REVIEW.md`).
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under
@@ -784,6 +791,7 @@ Licences read on 2026-12-23 from each source's own pages and files.
 | **AI Malay–English meanings** (`ms-en-ai`) | English meanings for frequent Malay words Wiktionary has no entry for (mostly affixed words with a meaning of their own), written by an AI model (Claude, Anthropic) and reviewed by agents acting as Malay teachers, not yet by a person | CC BY-SA 4.0 (made with Wiktionary's text as a hint, so under its licence) | the AI's answers, committed as `server/tools/malaypacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
 | **Malay levels, estimated** (`ms-levels`, bundled with the pins) | Estimated A1–B2 word levels for Malay, labelled "not an official list" (no official Malay CEFR word list exists): about 5,800 dictionary words placed by agents acting as teachers of Malay in four levels, each level in `ms-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `ms-frequency`; the placements qinqin's own) | the placements `server/tools/malaypacks/levels-placements.tsv` (`server/tools/malaypacks/REVIEW-levels.md`), `ms-frequency` |
 | **Malay theme decks** (`ms-decks`, committed in `plugins/data/ms-decks`) | Seven ready-made decks of dictionary words by key (the word itself): survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words; titles and notes in English and Malay; pronunciation and meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai`. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `go run ./tools/malaypacks decks` checks every word against the dictionary packs |
+| **Malay grammar** (`ms-grammar`, committed in `plugins/data/ms-grammar`) | 82 grammar lessons explained in English: six sounds-and-spelling lessons with IPA, then ≈ A1–B1 (levels are estimates, qinqin's own selection; no Dewan Bahasa dan Pustaka text reproduced). Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
 
 - **Wordnet Bahasa** (https://wn-msa.sourceforge.net/, MIT licence, via the Open Multilingual Wordnet's
   `wns/msa/wn-data-zsm.tab`) and **Princeton WordNet 3.0** (WordNet licence, via NLTK's data) are read only to give the
