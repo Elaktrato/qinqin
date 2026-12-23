@@ -320,7 +320,7 @@
 	"flashcards.list.readyAction": "Lihat dek sedia ada",
 	"flashcards.list.readySub": "Dek mengikut tahap dan perkataan paling lazim",
 	"flashcards.list.search": "Cari semua kad",
-	"flashcards.list.searchAll": "{count, plural, other {Cari semua {n} kad}}",
+	"flashcards.list.searchAll": "{count, plural, other {Cari {n} kad}}",
 	"flashcards.list.shared": "Cari dek yang dikongsi",
 	"flashcards.list.sharedSub": "Daripada kumpulan anda dan pelayan ini",
 	"flashcards.list.title": "Dek",
