@@ -90,7 +90,7 @@ func TestLevels(t *testing.T) {
 		t.Fatal(err)
 	}
 	if m.Type != "levels" || m.Language != "lt" || m.License != "CC BY-SA 4.0" || !strings.Contains(m.Notice, "not official levels") ||
-		!strings.Contains(m.Notice, "holds 4 words") {
+		!strings.Contains(m.Notice, "holds 4 entries of 4 words") {
 		t.Errorf("manifest: %+v", m)
 	}
 }

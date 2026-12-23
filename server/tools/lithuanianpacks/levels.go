@@ -268,7 +268,7 @@ func levelsJSON(ps []placement, fr *freqRanks) ([]byte, [4]int, error) {
 	return b.Bytes(), counts, nil
 }
 
-func levelsManifest(version string, freq packkit.Manifest, words int) packkit.Manifest {
+func levelsManifest(version string, freq packkit.Manifest, entries, words int) packkit.Manifest {
 	return packkit.Manifest{
 		ID: idLevels, Name: levelsName, Version: version, Type: "levels",
 		Language: "lt", License: "CC BY-SA 4.0", Format: "json",
@@ -278,7 +278,8 @@ func levelsManifest(version string, freq packkit.Manifest, words int) packkit.Ma
 			"examination's word list. Every word was placed by hand, from a list of the words of the Lithuanian dictionary ranked " +
 			"by how often they occur in film and TV subtitles ([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" +
 			packkit.BySA4URI + "), the lt-frequency pack), and each level lists its words in that order. The pack holds " +
-			strconv.Itoa(words) + " words. A word can be a level off, and a basic word the Lithuanian dictionary has no entry for " +
+			strconv.Itoa(entries) + " entries of " + strconv.Itoa(words) + " words (a word spelt alike under two parts of speech " +
+			"with different meanings, such as ir, conjunction and particle, is listed under each). A word can be a level off, and a basic word the Lithuanian dictionary has no entry for " +
 			"has no level. The placements were made and reviewed by agents acting as native-speaker teachers of Lithuanian, not " +
 			"yet by a person.",
 	}
@@ -329,10 +330,14 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	summary := fmt.Sprintf("%d words in four levels (≈ A1 %d, ≈ A2 %d, ≈ B1 %d, ≈ B2 %d); %d not in lt-frequency (listed last)",
-		len(ps), counts[0], counts[1], counts[2], counts[3], fr.unranked)
+	words := map[string]bool{}
+	for _, p := range ps {
+		words[p.word+"\t"+p.accented] = true
+	}
+	summary := fmt.Sprintf("%d entries of %d words in four levels (≈ A1 %d, ≈ A2 %d, ≈ B1 %d, ≈ B2 %d); %d not in lt-frequency (listed last)",
+		len(ps), len(words), counts[0], counts[1], counts[2], counts[3], fr.unranked)
 	fmt.Fprintf(out, "%s %s: %s; lt-frequency %s\n", idLevels, c.version, summary, fr.m.Version)
-	m := levelsManifest(c.version, fr.m, len(ps))
+	m := levelsManifest(c.version, fr.m, len(ps), len(words))
 	return packkit.WritePack(filepath.Join(c.out, idLevels), m, map[string][]byte{
 		"levels.json": data,
 		"LICENSE": []byte(packkit.BySALicence("the word levels in this directory (levels.json): qinqin's placements (server/tools/lithuanianpacks/" +

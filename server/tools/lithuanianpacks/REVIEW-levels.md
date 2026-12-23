@@ -1,7 +1,7 @@
 # lt-levels: how the levels were placed
 
-`levels-placements.tsv` gives 4,764 Lithuanian words (4,730 placements, 34 of them placed under two or three entries) an estimated level, A1 to B2. It is qinqin's own estimate, not
-official levels: no openly licensed Lithuanian CEFR word list exists (`docs/sources.md`, "Lithuanian (#206)"), and the
+`levels-placements.tsv` gives 4,729 Lithuanian words an estimated level, A1 to B2, in 4,739 entries (10 words are
+placed under two entries). It is qinqin's own estimate, not official levels: no openly licensed Lithuanian CEFR word list exists (`docs/sources.md`, "Lithuanian (#206)"), and the
 VDU learner corpus, its CEFR database and the course books' word lists were not consulted or reproduced. The placements
 were made and reviewed by agents acting as native-speaker teachers of Lithuanian as a foreign language (2026-12-23),
 not yet by a person.
@@ -42,15 +42,18 @@ After round 3: A1 653, A2 860, B1 1,398, B2 1,819 placements.
 
 ## Round 4: choosing the entry
 
-The rounds placed a word with its accented spelling. 63 of those spellings are shared by two or three entries of
+The rounds placed a word with its accented spelling. 63 of those spellings are shared by two to four entries of
 `lt-words` (a conjunction and a particle *ir̃*, the verb and the adverb *matýti*, the boat and the oat panicle
 *váltis*), and the build at first took one of them blindly. Each was chosen by its meanings instead: the meaning
 placed keeps the level (*matyti* the verb, *valtis* the boat, *plonas* the adjective, *takas* the path, *gaidys* the
-rooster, *kasa* the cash register), and where the entries are one word under several parts of speech, all of them take
-the level (*ir*, *tai*, *kada*, *iki*, *vienas*, *labas* the greeting and the adjective). *liū́tas* "rainy", placed
-by mistake beside the lion *liū̃tas*, was dropped.
+rooster, *kasa* the cash register, *abeji* the adverb, the entry with an English meaning). Where the entries are one
+word under several parts of speech with the same meaning (*kur* adverb and pronoun, "where"), one entry takes the level,
+since each entry is a card of its own; ten words whose entries mean different things are placed under both (*ir* "and"
+and "even", *tai* "that" and "then", *ar*, *nors*, *už* "for" and "behind", *iki* "until" and "bye", *vienas*,
+*žiedas* "blossom" and "ring", *artimas*, *gesti*). *liū́tas* "rainy", placed by mistake beside the lion *liū̃tas*,
+was dropped.
 
-Final: A1 671, A2 864, B1 1,406, B2 1,823 entries.
+Final: A1 659, A2 861, B1 1,399, B2 1,820 entries.
 
 ## Known gaps
 
