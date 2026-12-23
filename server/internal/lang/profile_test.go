@@ -103,3 +103,19 @@ func TestPortugueseWordPageProfile(t *testing.T) {
 		t.Errorf("ipa: pt %v, de %v", pt.IPA, de.IPA)
 	}
 }
+
+// The Malay profile (#210): Latin script read word by word, translation
+// exercises, no compounds (a glued word is an affix form, not two words), and
+// Indonesian stays a separate language with the fallback profile.
+func TestMalayProfile(t *testing.T) {
+	ms := ProfileOf("ms-MY")
+	if ms.Code != "ms" || ms.Script != ScriptLatin || !ms.WordCounts || !ms.Translation || ms.Compounds || ms.GenderAid != "" || ms.IPA {
+		t.Errorf("ms %+v", ms)
+	}
+	if ProfileOf("id").Code != "*" {
+		t.Errorf("Indonesian resolves to %s, want the fallback", ProfileOf("id").Code)
+	}
+	if !LatinLanguage("ms") || !FitsScript("ms", "Saya suka makan nasi lemak.") {
+		t.Error("Malay is a Latin-script language")
+	}
+}
