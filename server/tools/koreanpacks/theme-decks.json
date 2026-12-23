@@ -73,8 +73,8 @@
     "de": "Zahlen und Zählwörter"
    },
    "note": {
-    "en": "Korean has two sets of numbers. The native ones (하나, 둘, 셋) count things, people, hours and years of age, go only up to 99 and shorten before a counter: 한 개, 두 명, 세 시, 스무 살. The Sino-Korean ones (일, 이, 삼) give minutes, dates, money, floors and phone numbers (zero is 공 there): 삼십 분, 오천 원. So 3:30 is 세 시 삼십 분. The counter follows the number: 커피 두 잔.",
-    "de": "Das Koreanische hat zwei Zahlenreihen. Die rein koreanischen (하나, 둘, 셋) zählen Dinge, Personen, Stunden und Lebensjahre, reichen nur bis 99 und werden vor einem Zählwort verkürzt: 한 개, 두 명, 세 시, 스무 살. Die sinokoreanischen (일, 이, 삼) stehen für Minuten, Datumsangaben, Geldbeträge, Stockwerke und Telefonnummern (die Null heißt dort 공): 삼십 분, 오천 원. 3:30 Uhr heißt also 세 시 삼십 분. Das Zählwort folgt der Zahl: 커피 두 잔."
+    "en": "Korean has two sets of numbers. The native ones (하나, 둘, 셋) count things, people, hours and years of age, go only up to 99, and only 1–4 and 20 shorten before a counter: 한 개, 두 명, 세 시, 스무 살. The Sino-Korean ones (일, 이, 삼) give minutes, dates, money, floors and phone numbers (zero is 공 there): 삼십 분, 오천 원. So 3:30 is 세 시 삼십 분. The counter follows the number: 커피 두 잔.",
+    "de": "Das Koreanische hat zwei Zahlenreihen. Die rein koreanischen (하나, 둘, 셋) zählen Dinge, Personen, Stunden und Lebensjahre, reichen nur bis 99; 1–4 und 20 werden vor einem Zählwort verkürzt: 한 개, 두 명, 세 시, 스무 살. Die sinokoreanischen (일, 이, 삼) stehen für Minuten, Datumsangaben, Geldbeträge, Stockwerke und Telefonnummern (die Null heißt dort 공): 삼십 분, 오천 원. 3:30 Uhr heißt also 세 시 삼십 분. Das Zählwort folgt der Zahl: 커피 두 잔."
    },
    "words": [
     "하나|krdict:20279",
@@ -294,8 +294,8 @@
     "de": "Unregelmäßige Verben"
    },
    "note": {
-    "en": "These verbs change their stem before an ending that starts with a vowel (-아요/-어요, -으니): ㅂ becomes 우 (덥다, 더워요; 오 in 돕다, 도와요), ㄷ becomes ㄹ (듣다, 들어요), ㅅ drops (낫다, 나아요), 르 becomes ㄹㄹ (모르다, 몰라요), ㅎ drops (그렇다, 그래요), 러 is added (이르다, 이르러요), 하다 gives 해요. Dropping ㅡ (쓰다, 써요) and ㄹ before ㄴ, ㅂ, ㅅ (살다, 삽니다) is strictly regular but learnt here. Regular look-alikes: 입다 (입어요), 받다, 웃다, 좋다.",
-    "de": "Sie ändern den Stamm vor einer Endung, die mit einem Vokal beginnt (-아요/-어요, -으니): ㅂ wird 우 (덥다, 더워요; 오 bei 돕다, 도와요), ㄷ wird ㄹ (듣다, 들어요), ㅅ fällt weg (낫다, 나아요), 르 wird ㄹㄹ (모르다, 몰라요), ㅎ fällt weg (그렇다, 그래요), 러 tritt hinzu (이르다, 이르러요), 하다 wird 해요. Der Wegfall von ㅡ (쓰다, 써요) und von ㄹ vor ㄴ, ㅂ, ㅅ (살다, 삽니다) ist eigentlich regelmäßig. Ähnlich aussehend, aber regelmäßig: 입다 (입어요), 받다, 웃다, 좋다."
+    "en": "These verbs change their stem, mostly before an ending that starts with a vowel (-아요/-어요, -으니), ㅎ verbs also before ㄴ and ㅁ: ㅂ becomes 우 (덥다, 더워요; 오 in 돕다, 도와요), ㄷ becomes ㄹ (듣다, 들어요), ㅅ drops (낫다, 나아요), 르 becomes ㄹㄹ (모르다, 몰라요), ㅎ drops (그렇다, 그래요, 그런), 러 is added (이르다, 이르러요), 하다 gives 해요. Dropping ㅡ (쓰다, 써요) and ㄹ before ㄴ, ㅂ, ㅅ (살다, 삽니다) is strictly regular but learnt here. Regular look-alikes: 입다 (입어요), 받다, 웃다, 좋다.",
+    "de": "Diese Verben ändern den Stamm, meist vor einer Endung mit Vokal (-아요, -으니), ㅎ-Verben auch vor ㄴ, ㅁ: ㅂ wird 우 (덥다, 더워요; 오 bei 돕다, 도와요), ㄷ wird ㄹ (듣다, 들어요), ㅅ entfällt (낫다, 나아요), 르 wird ㄹㄹ (모르다, 몰라요), ㅎ entfällt (그렇다, 그래요, 그런), 러 tritt hinzu (이르다, 이르러요), 하다 wird 해요. Der Wegfall von ㅡ (쓰다, 써요) und ㄹ (살다, 삽니다) ist eigentlich regelmäßig, wird aber hier mitgelernt. Ähnlich aussehend, aber regelmäßig: 입다 (입어요), 받다, 웃다, 좋다."
    },
    "words": [
     "덥다|krdict:44484",

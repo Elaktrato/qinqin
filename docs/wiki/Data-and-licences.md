@@ -557,8 +557,12 @@ export as mirrored at `github.com/spellcheck-ko/korean-dict-nikl` (the commit an
   forms with their pronunciation) and `related` (derivatives, synonyms, antonyms, honorific and short forms). Grammar
   expressions such as -게 되다 are entries of part of speech `grammar`.
 - `krdict-en` and `krdict-es`: each sense's English or Spanish equivalent, split into short meanings at its commas and
-  semicolons, one pack per language pair (`glosses-json` with `senses`), keyed to the `ko-words` entries. Corrections
-  go into `server/tools/koreanpacks/overrides.tsv`.
+  semicolons (outside brackets and double quotes, after the HTML entities the export keeps, such as `&apos;`, are
+  decoded), one pack per language pair (`glosses-json` with `senses`), keyed to the `ko-words` entries. Corrections
+  go into `server/tools/koreanpacks/overrides.tsv`, numbered by krdict's senses; after them the build leaves out a
+  sense that gives only the headword's romanization ("eun", "beon"; never a loanword's English or a capitalised name)
+  or only "(no equivalent expression)", when the word keeps another sense, and a sense equal to an earlier one of the
+  same word. `REPORT.md` counts all three.
 
 ```sh
 git clone https://github.com/spellcheck-ko/korean-dict-nikl && git -C korean-dict-nikl checkout 42c0d01889f3
@@ -592,7 +596,8 @@ titled and explained in English and German. Each word names its `ko-words` entry
 `krdict:66371`, not the apology `krdict:15830`). `go run ./tools/koreanpacks decks --out ../plugins/data/ko-decks/decks.json
 --words /tmp/ko-packs/ko-words` writes `decks.json` from `server/tools/koreanpacks/theme-decks.json` and stops on a key
 `ko-words` lacks or writes otherwise; the workflow runs it on every build. The deck words whose English equivalent in
-krdict is only a romanization (the particles, some counters) or misled get a meaning in `overrides.tsv`. Drafted by an
+krdict is only a romanization (the particles, some counters) or misled get a meaning in `overrides.tsv`; the
+romanizations left beside such a meaning are dropped by the build. Drafted by an
 AI model, then **reviewed by agents acting as native-speaker teachers, not yet by a person** (`REVIEW.md`).
 
 `server/tools/tatoeba` (`go run ./tools/tatoeba korean`) adds the example sentences:

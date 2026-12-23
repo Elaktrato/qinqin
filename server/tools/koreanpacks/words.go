@@ -1,6 +1,7 @@
 package main
 
 import (
+	"html"
 	"slices"
 	"strconv"
 	"strings"
@@ -376,6 +377,9 @@ type glossLine struct {
 	Reading string     `json:"reading,omitempty"`
 	Key     string     `json:"key"`
 	Senses  [][]string `json:"senses"`
+	// loan marks a loanword (its English may be its romanization: 라디오
+	// radio), whose senses are never romanizations (pruneSenses).
+	loan bool
 }
 
 // Limits of a meaning line, as the glosses-json importer's.
@@ -389,6 +393,8 @@ const (
 // meaningStats counts one meaning pack.
 type meaningStats struct {
 	words, senses, glosses, none, fromDefinition, longLemma, dropped, cut, longWord int
+	// romanized, noEquivalent and repeated are the senses pruneSenses left out.
+	romanized, noEquivalent, repeated int
 }
 
 // meanings makes a meaning pack's lines: per sense, the equivalent in
@@ -398,9 +404,12 @@ type meaningStats struct {
 // first clause of the translated definition instead. A lemma of more than
 // six words is kept (krdict often translates a word with no one-word
 // equivalent by a phrase) and counted as long in REPORT.md, so the teacher
-// review can find candidates for overrides.tsv. The translated definitions
-// themselves are not shipped: glosses-json has no field for a long
-// definition yet.
+// review can find candidates for overrides.tsv. The export writes some
+// characters as HTML entities inside its XML ("one&apos;s"); they are
+// decoded before a lemma or definition is split, so "&apos;" never splits
+// a meaning at its semicolon. The translated definitions themselves are not
+// shipped: glosses-json has no field for a long definition yet. The build
+// then applies overrides.tsv and pruneSenses, and tally counts what is left.
 func meanings(lines []built, language string, st *meaningStats) []glossLine {
 	var out []glossLine
 	for _, b := range lines {
@@ -417,9 +426,9 @@ func meanings(lines []built, language string, st *meaningStats) []glossLine {
 			if eq == nil {
 				continue
 			}
-			lemma := eq.get("lemma")
+			lemma := html.UnescapeString(eq.get("lemma"))
 			if lemma == "" {
-				def := eq.get("definition")
+				def := html.UnescapeString(eq.get("definition"))
 				if def == "" {
 					continue
 				}
@@ -445,18 +454,24 @@ func meanings(lines []built, language string, st *meaningStats) []glossLine {
 			st.longWord++
 			continue
 		}
-		g := glossLine{Word: l.Written, Key: l.Key, Senses: senses}
+		g := glossLine{Word: l.Written, Key: l.Key, Senses: senses, loan: l.Attrs["originKind"] == "loan"}
 		if len(l.Readings) > 0 && utf8.RuneCountInString(l.Readings[0].Value) <= maxWordRunes {
 			g.Reading = l.Readings[0].Value
-		}
-		st.words++
-		st.senses += len(senses)
-		for _, s := range senses {
-			st.glosses += len(s)
 		}
 		out = append(out, g)
 	}
 	return out
+}
+
+// tally counts a meaning pack's words, senses and meanings as written.
+func tally(lines []glossLine, st *meaningStats) {
+	for _, l := range lines {
+		st.words++
+		st.senses += len(l.Senses)
+		for _, s := range l.Senses {
+			st.glosses += len(s)
+		}
+	}
 }
 
 // firstClause is a definition up to its first full stop or semicolon.
@@ -470,13 +485,15 @@ func firstClause(def string) string {
 	return strings.TrimSuffix(strings.TrimSpace(def), ".")
 }
 
-// splitGlosses splits a lemma on "," and ";" outside brackets; glosses
+// splitGlosses splits a lemma on "," and ";" outside brackets and double
+// quotes ("pil, pil" is one meaning); glosses
 // trimmed, empty and repeated ones dropped, at most 20, none over 300
 // characters or with a control character.
 func splitGlosses(s string, st *meaningStats) []string {
 	var out []string
 	seen := map[string]bool{}
 	depth := 0
+	quoted := false
 	start := 0
 	add := func(g string) {
 		g = strings.Join(strings.Fields(g), " ")
@@ -502,8 +519,10 @@ func splitGlosses(s string, st *meaningStats) []string {
 			if depth > 0 {
 				depth--
 			}
+		case '"':
+			quoted = !quoted
 		case ',', ';':
-			if depth == 0 {
+			if depth == 0 && !quoted {
 				add(s[start:i])
 				start = i + 1
 			}

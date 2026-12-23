@@ -2,8 +2,8 @@
 
 **Reviewed by agents acting as native-speaker teachers, not yet by a person.** The eight decks, their order, titles
 and notes (English and German), and the English meanings added for the deck words in
-`server/tools/koreanpacks/overrides.tsv` were drafted by an AI model (Claude, Anthropic), then reviewed in one round by
-two independent agents (below). No person has reviewed them yet; the owner reviews in use.
+`server/tools/koreanpacks/overrides.tsv` were drafted by an AI model (Claude, Anthropic), then reviewed in two rounds
+by independent agents (below). No person has reviewed them yet; the owner reviews in use.
 
 ## What the draft did
 
@@ -19,7 +19,8 @@ two independent agents (below). No person has reviewed them yet; the owner revie
   father-in-law, 부인 the wife.
 - Particles: the cards show one particle each; the note and the per-word notes (the review files) give them in
   sentences. Their English meanings in krdict-en were only romanizations, so their first sense gets a meaning in
-  `overrides.tsv` (also some counters, 누구, 그것, 님, 외삼촌's broken text, 빌라 and 비닐).
+  `overrides.tsv` (also some counters, 누구, 그것, 님, 빌라 and 비닐; 외삼촌's text broken at an HTML entity had a line
+  too, until round 2 fixed the build).
 - Irregular verbs grouped by kind (ㅂ, ㄷ, ㅅ, 르, ㅎ, ㅡ, ㄹ, 러, 여).
 
 ## Review round 1 (2026-12-23)
@@ -101,5 +102,60 @@ Whether 감사하다 should be the adjective or the verb entry; whether 있다 s
 possession) or the verb entry; whether a deck pack should carry a gloss per word (a format change, ContractVersion and
 contract fixtures) so that 핸들, 어르신 and 층 can show their everyday meaning first.
 
-The review files of the current data (one TSV per deck: word, key, the first sense a card shows with
-`overrides.tsv` applied, the note, and the next senses) are written for the next round.
+## Review round 2 (2026-12-23)
+
+One independent agent, **acting as a Korean teacher from Seoul who reads German**, reviewed the review files of round 1's
+result (every deck, the titles and notes in both languages). Verdict: shippable as "reviewed by agents acting as
+native-speaker teachers, not yet by a person" once the broken 어머니 sense is fixed. Everything was applied except what
+"Not taken" lists.
+
+### What changed
+
+- **The meaning build** (`server/tools/koreanpacks`, so every word of `krdict-en` and `krdict-es`, not only the deck
+  words):
+  - *Blocking, fixed:* the export keeps HTML entities inside its XML (`&amp;apos;` reads as `&apos;`), and the build
+    split an equivalent at the entity's semicolon: 어머니 showed "ma&apos, am", 외삼촌 "one&apos, s maternal uncle".
+    Entities are now decoded before a lemma or definition is split (45 English and 13 Spanish senses in the current
+    export), and a double-quoted span is no longer split at its comma (Spanish `"pil, pil"`). 외삼촌's override, which
+    only worked around the broken text, is gone: the card reads "one's maternal uncle".
+  - A sense whose meanings are only the headword's romanization ("i", "eun", "reul", "beon") or only "(no equivalent
+    expression)" is left out when the word keeps another sense (a word of such senses only stays as it was), and a sense
+    equal to an earlier sense of the same word is left out ("again / again / again", "yes sir, yes ma'am" twice,
+    "hurting, aching" twice, 어머니's "mother" six times). The romanization is Revised Romanization of the headword and
+    of its pronunciation with the sound changes krdict writes (`senses.go`); a loanword's English (라디오 radio) and a
+    capitalised name (Busan) never count as one. REPORT.md counts all three. On the current export (estimated from the
+    built `krdict-en`/`krdict-es` with the new rules and the overrides): English 215 romanization-only, 452 "no
+    equivalent" and 3,595 repeated senses left out (3,332 of 54,870 words change); Spanish 49, 923 and 5,357.
+  - `overrides.tsv` addresses senses as krdict's equivalents give them, before the drops (its header says so): the
+    particles' and counters' first-sense meanings replace a romanization, and the romanizations left beside them then
+    go, so 가, 의, 번 and the other particles now show one sense, their meaning. No existing override shifted or went
+    stale.
+- **Meanings** (`overrides.tsv`): 사람 sense 3 "talent, responsible member" (the export's typo "reponsible"); 떡 sense
+  2 "a sticky clump, matted hair" (was "mat"); 갈비 sense 1 "galbi, beef or pork ribs (as food)": the export gives only
+  "galbi", which the new rule would drop, so the food deck's card would have read "rib" (the bone, sense 2).
+- **Notes**: numbers (en, de): only 1–4 and 20 shorten before a counter ("1–4 und 20 werden vor einem Zählwort
+  verkürzt"); irregular (en, de): the stem changes "mostly" before a vowel ending, ㅎ verbs also before ㄴ and ㅁ, "ㅎ
+  drops (그렇다, 그래요, 그런)"; German "Diese Verben ändern den Stamm …", "… ist eigentlich regelmäßig, wird aber hier
+  mitgelernt" (to stay within a note's 600 bytes the German note gives -아요 alone and the ㄹ drop without "vor ㄴ, ㅂ,
+  ㅅ"; the English note keeps both).
+- **Per-word notes** (the review files): 이것 and 저것 are insulting or rude said of a person; 저기 is the pronoun, the
+  interjection 저기/저기요 "um, excuse me" calls someone; 안녕하세요 is 안녕하다's polite question form, literally "are you
+  at peace?"; 삼촌 is the father's brother (used to address an unmarried one), loosely any uncle, also the mother's
+  brother; 에게 and 에게서 are "neutral or formal (written and careful speech)"; 의 is "usually" said [에]; 호프 loses "an
+  advanced word in krdict but common"; 볼펜 was made in Japan from English parts ("ball pen", ボールペン), via Japanese.
+
+### Not taken, and why
+
+- **삼촌** gets the asked-for wording as its note, not as a meaning: krdict's sense is "uncle, paternal uncle", which
+  the note now qualifies; a meaning that adds "used to address an unmarried one" would go beyond krdict's definition.
+- **떡 sense 2** is overridden on the strength of the export's "mat" (the Korean definition was not at hand to
+  re-read); a person should confirm it is the clump sense.
+
+### Open points for a next round
+
+The romanization rule also hides culture words' first senses outside the decks whose English is only a romanization
+(씨름, 씨름하다, 마루, 보름, 딱지, 바가지, 비지, 먹물, 인정, 띠, 소리's "sori"): they need meanings in `overrides.tsv` (the
+next sample review of the short meanings). The points of round 1 (감사하다, 있다, a per-word gloss in a deck pack) stand.
+
+The review files of the current data (one TSV per deck: word, key, the first sense a card shows with `overrides.tsv`
+and the build's sense rules applied, the note, and the next three senses) are written for the next round.

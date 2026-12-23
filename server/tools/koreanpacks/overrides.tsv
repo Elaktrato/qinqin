@@ -1,7 +1,11 @@
 # Meaning overrides for the krdict meaning packs (K2). The export's text is never edited; the teacher review's
 # corrections go here and build applies them. Columns, tab-separated:
 #   pack	key	sense	glosses
-# pack: krdict-en or krdict-es; key: the ko-words key (krdict:<id>); sense: the 1-based sense of that pack's line;
+# pack: krdict-en or krdict-es; key: the ko-words key (krdict:<id>); sense: the 1-based sense of that pack's line as
+# krdict's equivalents give it, BEFORE the build drops placeholder and repeated senses (words.go meanings, then this file,
+# then senses.go pruneSenses): a sense that is only the romanization ("ga") or "(no equivalent expression)" still counts,
+# so a line's numbering is krdict's order of senses that have an equivalent in that language. An override that replaces
+# a placeholder makes it a meaning, and the placeholders left beside it are then dropped.
 # glosses: the replacement short meanings joined by " | ", or "-" to drop the sense.
 # The 300-word sample review of the English short meanings of beginner and intermediate words is still to come.
 # From the Korean Starter review (#209, server/internal/starter/sets/REVIEW.md): 개's insult sense labelled, so it is
@@ -11,8 +15,8 @@
 krdict-en	krdict:64115	2	(derogatory) son of a bitch
 krdict-en	krdict:27372	1	coffee | coffee beans | ground coffee
 # From the ko-decks draft (#209, K17; plugins/data/ko-decks/REVIEW.md): the first sense of the deck words whose English
-# equivalent in the export is only a romanization ("ga"), "(no equivalent expression)" or broken text, so a card shows
-# a meaning. Written by the drafting agent; seen by the agents of review round 1 (the meaning column of the review files)
+# equivalent in the export is only a romanization ("ga") or "(no equivalent expression)", so a card shows a meaning.
+# (외삼촌's line, for text broken at an HTML entity, went in review round 2: the build now decodes the entities.) Written by the drafting agent; seen by the agents of review round 1 (the meaning column of the review files)
 # with no finding on them, not yet by a person.
 krdict-en	krdict:86289	1	subject marker (after a consonant)
 krdict-en	krdict:66341	1	subject marker (after a vowel)
@@ -57,7 +61,6 @@ krdict-en	krdict:27780	1	person (honorific)
 krdict-en	krdict:41688	1	honorific title after a name or title
 krdict-en	krdict:62078	1	who
 krdict-en	krdict:31953	1	that | it
-krdict-en	krdict:67855	1	maternal uncle
 krdict-en	krdict:600590	1	low-rise apartment building
 krdict-en	krdict:60411	1	plastic film | plastic bag | vinyl
 # From the ko-decks review round 1 (#209, K17; plugins/data/ko-decks/REVIEW.md): two agents acting as teachers (a Korean
@@ -87,3 +90,11 @@ krdict-en	krdict:86232	1	be (the copula): is, am, are
 krdict-en	krdict:59074	1	-th (ordinal) | time (in a series)
 krdict-en	krdict:87810	1	raw fish, sashimi | sliced raw meat
 krdict-en	krdict:88691	1	about, around | approximately
+# From the ko-decks review round 2 (#209, K17; plugins/data/ko-decks/REVIEW.md): an independent agent acting as a Seoul
+# teacher who reads German. 사람's dictionary typo; 떡's second sense, which the export gives as "mat" (a matted
+# tangle: the clump sense; the Korean definition was not at hand to re-read, so a person should confirm it); 갈비's first
+# sense, the dish, which the export gives only as "galbi": the build now drops a romanization-only sense, and the food
+# deck's card would read "rib" (the bone, krdict's sense 2). Not yet reviewed by a person.
+krdict-en	krdict:58161	3	talent | responsible member
+krdict-en	krdict:20199	2	a sticky clump | matted hair
+krdict-en	krdict:57275	1	galbi | beef or pork ribs (as food)
