@@ -51,7 +51,7 @@ func TestLevels(t *testing.T) {
 	packs := levelsFixture(t)
 	out := t.TempDir()
 	pl := writePlacements(t, "# word\taccented\tlevel\nlabai\tlabaĩ\tA1\neiti\teĩti\tA1\nir\tir̃\tA1\nvaikas\tvaĩkas\tB1\n")
-	if err := run([]string{"levels", "--packs", packs, "--placements", pl, "--version", "test", "--out", out}, io.Discard); err != nil {
+	if err := run([]string{"levels", "--packs", packs, "--placements", pl, "--version", "2026-12-23", "--out", out}, io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	b, err := os.ReadFile(filepath.Join(out, idLevels, "levels.json"))
@@ -106,8 +106,17 @@ func TestLevelsRefusesBadPlacements(t *testing.T) {
 		"columns":  "ir\tA1\n",
 	} {
 		pl := writePlacements(t, text)
-		if err := run([]string{"levels", "--packs", packs, "--placements", pl, "--version", "test", "--out", t.TempDir()}, io.Discard); err == nil {
+		if err := run([]string{"levels", "--packs", packs, "--placements", pl, "--version", "2026-12-23", "--out", t.TempDir()}, io.Discard); err == nil {
 			t.Errorf("%s: placements %q were accepted", name, text)
 		}
+	}
+}
+
+// TestLevelsNeedsDateVersion: the committed pack's version is a date.
+func TestLevelsNeedsDateVersion(t *testing.T) {
+	pl := writePlacements(t, "ir\tir̃\tA1\n")
+	if err := run([]string{"levels", "--packs", t.TempDir(), "--placements", pl, "--version", "test", "--out", t.TempDir()}, io.Discard); err == nil ||
+		!strings.Contains(err.Error(), "YYYY-MM-DD") {
+		t.Errorf("--version test: %v", err)
 	}
 }

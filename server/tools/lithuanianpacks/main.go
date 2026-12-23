@@ -33,7 +33,7 @@
 // to the verbs of the form without it, shared among several by their other evidence; REPORT-frequency.md; and unmatched.tsv, the most frequent forms with no word
 // (the input of the AI's next round, ai.go).
 //
-//	go run ./tools/lithuanianpacks levels --packs <dir> --version <version> --out <dir>
+//	go run ./tools/lithuanianpacks levels --packs <dir> --version YYYY-MM-DD --out <dir>
 //	    [--placements tools/lithuanianpacks/levels-placements.tsv]
 //
 // levels (levels.go) writes lt-levels, the estimated A1–B2 word levels the teachers placed (levels-placements.tsv,
@@ -61,7 +61,7 @@ func main() {
 const usage = `usage (from server/):
   go run ./tools/lithuanianpacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--ai-gaps <jsonl>] [--ai-de <jsonl>]
   go run ./tools/lithuanianpacks frequency --packs <dir> --list lt_full.txt --version <version> --out <dir> [--list-pin <json>]
-  go run ./tools/lithuanianpacks levels --packs <dir> --version <version> --out <dir> [--placements <tsv>]`
+  go run ./tools/lithuanianpacks levels --packs <dir> --version YYYY-MM-DD --out <dir> [--placements <tsv>]`
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {

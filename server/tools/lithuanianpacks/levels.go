@@ -22,6 +22,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -51,8 +52,11 @@ type levelsConfig struct {
 	packs, placements, version, out string
 }
 
+// levelsVersionRe is the committed pack's version: a date.
+var levelsVersionRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+
 const levelsUsage = `usage (from server/):
-  go run ./tools/lithuanianpacks levels --packs <dir> --version <version> --out <dir> [--placements tools/lithuanianpacks/levels-placements.tsv]`
+  go run ./tools/lithuanianpacks levels --packs <dir> --version YYYY-MM-DD --out <dir> [--placements tools/lithuanianpacks/levels-placements.tsv]`
 
 func runLevels(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("levels", flag.ContinueOnError)
@@ -60,7 +64,7 @@ func runLevels(args []string, out io.Writer) error {
 	var c levelsConfig
 	fs.StringVar(&c.packs, "packs", "", "the directory build and frequency wrote (lt-words, lt-words-ai, lt-frequency)")
 	fs.StringVar(&c.placements, "placements", "tools/lithuanianpacks/levels-placements.tsv", "the teachers' level placements (REVIEW-levels.md)")
-	fs.StringVar(&c.version, "version", "", "the pack's version")
+	fs.StringVar(&c.version, "version", "", "the pack's version (YYYY-MM-DD)")
 	fs.StringVar(&c.out, "out", "", "the directory to write lt-levels into")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -68,8 +72,8 @@ func runLevels(args []string, out io.Writer) error {
 	if fs.NArg() > 0 {
 		return fmt.Errorf("levels takes no arguments, only flags\n%s", levelsUsage)
 	}
-	if c.packs == "" || c.placements == "" || c.version == "" || c.out == "" {
-		return fmt.Errorf("levels needs --packs, --placements, --version and --out\n%s", levelsUsage)
+	if c.packs == "" || c.placements == "" || c.out == "" || !levelsVersionRe.MatchString(c.version) {
+		return fmt.Errorf("levels needs --packs, --placements, --out and --version YYYY-MM-DD\n%s", levelsUsage)
 	}
 	return buildLevels(c, out)
 }
