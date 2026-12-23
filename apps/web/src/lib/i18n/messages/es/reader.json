@@ -293,6 +293,7 @@
 	"reader.graded.kind.info": "Información",
 	"reader.graded.kind.story": "Cuento",
 	"reader.graded.length": "{count, plural, one {# carácter} many {# de caracteres} other {# caracteres}}",
+	"reader.graded.lengthWords": "{count, plural, one {# palabra} many {# de palabras} other {# palabras}}",
 	"reader.graded.level": "Nivel",
 	"reader.graded.loading": "Cargando las lecturas graduadas…",
 	"reader.graded.newWords": "{count, plural, one {# palabra por encima del nivel} many {# de palabras por encima del nivel} other {# palabras por encima del nivel}}",

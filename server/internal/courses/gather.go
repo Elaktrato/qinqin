@@ -24,9 +24,9 @@ import (
 	"qinqin/internal/topics"
 )
 
-// fillFormat changes whenever the filled course gains or changes a member (contract 247: stressed texts, a grammar
-// lesson's languages; 178: Taiwan readings, a word's bopomofo).
-const fillFormat = "fill:247"
+// fillFormat changes whenever the filled course gains or changes a member (contract 278: a grammar lesson's own
+// explanation language; 247: stressed texts, a grammar lesson's languages; 178: Taiwan readings, a word's bopomofo).
+const fillFormat = "fill:278"
 
 // maxEstimateWords caps the frequency rows a level estimate resolves (the last cut-off, at most this many).
 const maxEstimateWords = 20000
@@ -237,6 +237,12 @@ func gather(ctx context.Context, sqlDB *sql.DB, p Pack, c *Course) (gathered, er
 	}
 	g.in.Grammar = map[string]bool{}
 	for _, gp := range gps {
+		if gl := gp.GlossLanguage; gl != "" && gl != "en" {
+			if g.in.Explained == nil {
+				g.in.Explained = map[string]string{}
+			}
+			g.in.Explained[gp.PackID] = gl
+		}
 		for _, l := range gp.Lessons {
 			g.in.Grammar[gp.PackID+":"+l.ID] = true
 		}

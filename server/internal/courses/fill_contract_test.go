@@ -21,7 +21,8 @@ type fillCase struct {
 			Sense  int      `json:"sense"`
 			Topics []string `json:"topics"`
 		} `json:"labels"`
-		Grammar []string `json:"grammar"`
+		Grammar   []string          `json:"grammar"`
+		Explained map[string]string `json:"explained"`
 	} `json:"input"`
 	Expect json.RawMessage `json:"expect"`
 }
@@ -47,7 +48,7 @@ func readFillCases(t *testing.T) []fillCase {
 
 // fillInput turns a case's input into the Input of Fill: the labels become a labels file read by key.
 func fillInput(c fillCase) courses.Input {
-	in := courses.Input{Levels: c.Input.Levels, Frequency: c.Input.Frequency, Grammar: map[string]bool{}}
+	in := courses.Input{Levels: c.Input.Levels, Frequency: c.Input.Frequency, Grammar: map[string]bool{}, Explained: c.Input.Explained}
 	for _, g := range c.Input.Grammar {
 		in.Grammar[g] = true
 	}

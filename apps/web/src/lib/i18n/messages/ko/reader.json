@@ -303,6 +303,7 @@
 	"reader.graded.kind.info": "정보",
 	"reader.graded.kind.story": "이야기",
 	"reader.graded.length": "{count, plural, other {#자}}",
+	"reader.graded.lengthWords": "{count, plural, other {#단어}}",
 	"reader.graded.level": "급",
 	"reader.graded.loading": "수준별 읽기 자료를 불러오는 중…",
 	"reader.graded.newWords": "{count, plural, other {급을 넘는 단어 #개}}",

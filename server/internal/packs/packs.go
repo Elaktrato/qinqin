@@ -42,8 +42,10 @@ var ErrNotFound = pack.ErrNotFound
 
 // DemoPacks are the example packs of plugins/data: `qinqin seed` imports
 // them, the first-start auto-seed does not, and qinqin doctor does not miss
-// them.
-var DemoPacks = map[string]bool{"es-demo": true}
+// them. None ships now: the Spanish demo dictionary es-demo was retired once
+// the real Spanish packs were pinned (#207); the seed tests name a sample
+// pack instead.
+var DemoPacks = map[string]bool{}
 
 // AutoSeedMarker is the server_meta key of the first-start auto-seed:
 // "running" while it has not finished, "done" once it has (cmd/qinqin).

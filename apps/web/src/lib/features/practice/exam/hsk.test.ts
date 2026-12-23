@@ -44,6 +44,18 @@ const threeChoices = parseItem({
 	]
 })!;
 
+const sentencesItem = parseItem({
+	id: 'hsk4-passage-sentences-0001',
+	section: 'reading',
+	type: 'passage-sentences',
+	passage: { texts: [{ text: '山不高，[1]。空气新鲜，[2]。' }] },
+	bank: ['一个小时就能到山顶', '能看到整个城市', '在山下吃饭'],
+	questions: [
+		{ id: 'hsk4-passage-sentences-0001-1', answer: 0, explanation: { en: 'An hour.' } },
+		{ id: 'hsk4-passage-sentences-0001-2', stem: '', answer: 1, explanation: { en: 'The view.' } }
+	]
+})!;
+
 function rec(items: ExamItem[], answers: ExamRecord['answers'], mode: ExamRecord['mode'] = 'full'): ExamRecord {
 	return {
 		id: 'R',
@@ -64,6 +76,21 @@ describe('reading HSK items', () => {
 	it('gives a bank item’s questions the bank as their choices', () => {
 		expect(bankItem.bank).toEqual(['健康', '突然', '习惯']);
 		expect(bankItem.questions.map((q) => q.choices)).toEqual([bankItem.bank, bankItem.bank]);
+	});
+
+	it('keeps a passage-sentences item’s text and bank, its questions without stems', () => {
+		expect(sentencesItem.texts.map((t) => t.text)).toEqual(['山不高，[1]。空气新鲜，[2]。']);
+		expect(sentencesItem.questions.map((q) => [q.stem, q.choices.length, q.answer])).toEqual([
+			['', 3, 0],
+			['', 3, 1]
+		]);
+		const p = examPayload({
+			...rec([sentencesItem], { 'hsk4-passage-sentences-0001-2': 1 }),
+			id: undefined,
+			ts: undefined
+		} as never);
+		const back = parseExamEvent({ id: 'R', ts: '2026-12-23T09:00:00Z', type: 'exam', payload: p })!;
+		expect(back.items[0]).toEqual(sentencesItem);
 	});
 
 	it('reads a typed question with its accepted answers and no choices', () => {

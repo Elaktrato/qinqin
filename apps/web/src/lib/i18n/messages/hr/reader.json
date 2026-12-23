@@ -287,6 +287,7 @@
 	"reader.graded.kind.info": "Informacije",
 	"reader.graded.kind.story": "Priča",
 	"reader.graded.length": "{count, plural, one {# znak} few {# znaka} other {# znakova}}",
+	"reader.graded.lengthWords": "{count, plural, one {# riječ} few {# riječi} other {# riječi}}",
 	"reader.graded.level": "Razina",
 	"reader.graded.loading": "Učitavanje stupnjevanih štiva…",
 	"reader.graded.newWords": "{count, plural, one {# riječ iznad razine} few {# riječi iznad razine} other {# riječi iznad razine}}",

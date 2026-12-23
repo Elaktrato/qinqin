@@ -79,7 +79,7 @@
         },
         {
          "body": {
-          "en": "Croatian writes one letter for one sound. German often writes one sound with a group of letters. German has no letters č, ć, š, ž or đ: the sound š is written sch and č is written tsch; ć and đ do not exist. The sound ž appears only in words from French, written j or g: der Journalist, die Garage. Croatian c is German z, and Croatian v is German w.\n\nTwo more rules you see at once: every noun starts with a capital letter, wherever it stands in the sentence (das Haus, die Stadt), and so does Sie when it means the polite you.",
+          "en": "German spelling is far more regular than English, but like English it often writes one sound with a group of letters: the sound sh is written sch, and the ch of English church is written tsch. Some letters you know stand for other sounds: z is ts as in cats, w sounds like English v, and v usually like f. The s of English measure appears mainly in words from French, written j or g: der Journalist, die Garage.\n\nTwo more rules you see at once: every noun starts with a capital letter, wherever it stands in the sentence (das Haus, die Stadt), and so does Sie when it means the polite you.",
           "hr": "Hrvatski za jedan glas piše jedno slovo. Njemački jedan glas često piše skupinom slova. Njemački nema slova č, ć, š, ž ni đ: glas š piše se sch, a č tsch; glasova ć i đ nema. Glas ž javlja se samo u riječima iz francuskog i piše se j ili g: der Journalist, die Garage. Hrvatskom c u njemačkom odgovara z, a hrvatskom v slovo w.\n\nJoš dva pravila vidiš odmah: svaka imenica piše se velikim početnim slovom, gdje god stajala u rečenici (das Haus, die Stadt), a tako i Sie kad je oblik obraćanja iz poštovanja (Vi)."
          },
          "examples": [
@@ -209,7 +209,7 @@
         },
         {
          "prompt": {
-          "en": "How does German write the sound of Croatian š?",
+          "en": "How does German write the sound sh, as in English ship?",
           "hr": "Kako se u njemačkom piše glas koji u hrvatskom pišemo slovom š?"
          },
          "answer": {
@@ -222,7 +222,7 @@
            "hr": "sh"
           },
           {
-           "en": "š",
+           "en": "tsch",
            "hr": "š"
           }
          ]
@@ -238,7 +238,7 @@
        "pages": [
         {
          "body": {
-          "en": "At a hotel desk or on the phone you will be asked: Wie schreibt man das? (How do you spell that?). Most letter names are easy; these differ from Croatian:\n\nH is ha, J is jot, Q is ku, V is fau, W is we (said like Croatian ve), Y is Ypsilon (said üpsilon), Z is zett (said cet), ß is eszett (said es-cet). E is said as a long, closed e (close to i), I as a long i. In Austria J is called je and Q kwe.\n\nÄ, Ö, Ü are spelled a-Umlaut, o-Umlaut, u-Umlaut, and for a capital letter you say groß (großes A). Germans rarely know the Croatian letters, so say what they look like: Ivić is I, V, I, C mit Akzent; Šimić is S mit Häkchen. In the same way Č is C mit Häkchen and Đ is D mit Strich.",
+          "en": "At a hotel desk or on the phone you will be asked: Wie schreibt man das? (How do you spell that?). Many letter names differ from English; learn these first:\n\nThe vowels: A is ah, E is ay, I is ee, O is oh, U is oo (say ay and oh as pure vowels, without the glide of English day and go). H is ha (said hah), J is jot (said yot), Q is ku (said koo), R is er (with a German r), V is fau (said fow), W is we (said vay), Y is Ypsilon (said üpsilon), Z is zett (said tset), ß is eszett (said ess-tset). B, C, D, G, P and T end in ay: bay, tsay, day, gay, pay, tay. In Austria J is called je (said yay) and Q kwe (said kvay).\n\nÄ, Ö, Ü are spelled a-Umlaut, o-Umlaut, u-Umlaut, and for a capital letter you say groß (großes A). For other marks, say what you see: é is e mit Akzent, a hyphen is Bindestrich, an apostrophe is Apostroph. So O'Neill is O, Apostroph, N, E, I, L, L, and Smith-Jones has a Bindestrich after the H.",
           "hr": "Na recepciji hotela ili telefonom pitat će te: Wie schreibt man das? (Kako se to piše?). Većina je naziva slova jednostavna, a ovi se razlikuju od hrvatskih:\n\nH je ha, J je jot, Q je ku, V je fau, W je we (čita se ve), Y je Ypsilon (čita se üpsilon), Z je zett (čita se cet), ß je eszett (čita se es-cet). E se izgovara kao dugo, zatvoreno e (blizu i), a I kao dugo i. U Austriji se J zove je, a Q kwe.\n\nÄ, Ö, Ü sričeš kao a-Umlaut, o-Umlaut, u-Umlaut, a za veliko slovo kažeš groß (großes A). Nijemci rijetko poznaju hrvatska slova, pa reci kako izgledaju: Ivić se sriče I, V, I, C mit Akzent (s kosom crticom), a Šimić S mit Häkchen (s kvačicom). Isto tako Č je C mit Häkchen, a Đ je D mit Strich (s crticom)."
          },
          "examples": [
@@ -272,7 +272,7 @@
        "checks": [
         {
          "prompt": {
-          "en": "How is the letter V named in German?",
+          "en": "What is the letter V called in German?",
           "hr": "Kako se u njemačkom zove slovo V?"
          },
          "answer": {
@@ -281,27 +281,27 @@
          },
          "wrong": [
           {
-           "en": "ve",
+           "en": "vee",
            "hr": "ve"
           },
           {
-           "en": "vi",
+           "en": "we",
            "hr": "vi"
           }
          ]
         },
         {
          "prompt": {
-          "en": "How is the letter W named in German?",
+          "en": "What is the letter W called in German?",
           "hr": "Kako se u njemačkom zove slovo W?"
          },
          "answer": {
-          "en": "we (said like Croatian ve)",
+          "en": "we (said vay)",
           "hr": "we (čita se ve)"
          },
          "wrong": [
           {
-           "en": "dabl-ve",
+           "en": "double-u",
            "hr": "dabl-ve"
           },
           {
@@ -321,7 +321,7 @@
        "pages": [
         {
          "body": {
-          "en": "Some everyday things have another name in Austria, Switzerland or northern Germany. In this course you learn the word used in most of Germany; these are the other words you will hear most often. Some will sound familiar: Croatian took žemlja and paradajz from Austrian German.",
+          "en": "Some everyday things have another name in Austria, Switzerland or northern Germany. In this course you learn the word used in most of Germany; these are the other words you will hear most often. Some are easy to remember: der Erdapfel is an earth apple, and der Sonnabend is the eve of Sunday.",
           "hr": "Neke svakodnevne stvari u Austriji, Švicarskoj ili sjevernoj Njemačkoj imaju drugo ime. U ovom tečaju učiš riječ koja se upotrebljava u većem dijelu Njemačke; ovo su druge riječi koje ćeš najčešće čuti. Neke će ti zvučati poznato: hrvatski je žemlju i paradajz preuzeo iz austrijskog njemačkog."
          },
          "examples": [
@@ -454,7 +454,7 @@
        "pages": [
         {
          "body": {
-          "en": "Every German vowel is either long or short, and the difference changes the meaning: der Staat (the state) and die Stadt (the city), die Miete (the rent) and die Mitte (the middle). A long vowel is held longer and is more tense; a short vowel is quick, and a short i, ü, u, o, ö and e are also more open (the short i in die Mitte lies between Croatian i and e). Long e and long o are closer than Croatian e and o: for long e (der Tee, sehr) the tongue is almost where it is for i; for long o (der Sohn, das Brot) the lips are rounder, almost as for u.\n\nThe spelling tells you which: a vowel is long when it is doubled (das Meer, der Tee), followed by h (die Bahn, sehr, der Sohn), or, for i, written ie (die Liebe). A vowel is usually short before a double consonant or ck (der Mann, das Bett, kommen, der Zucker), and often before two different consonants (die Hand, der Kopf).\n\nAfter a long vowel or a diphthong a sharp s is written ß, after a short vowel ss: die Straße, der Fuß, heißen – das Wasser, der Fluss, dass.",
+          "en": "Every German vowel is either long or short, and the difference changes the meaning: der Staat (the state) and die Stadt (the city), die Miete (the rent) and die Mitte (the middle). A long vowel is held longer and is more tense; a short vowel is quick, and a short i, ü, u, o, ö and e are also more open (the short i in die Mitte is like the i in English bit). Long e and long o are pure vowels, not glides as in English day and go: for long e (der Tee, sehr) the tongue is almost where it is for ee; for long o (der Sohn, das Brot) the lips are rounder, almost as for oo.\n\nThe spelling tells you which: a vowel is long when it is doubled (das Meer, der Tee), followed by h (die Bahn, sehr, der Sohn), or, for i, written ie (die Liebe). A vowel is usually short before a double consonant or ck (der Mann, das Bett, kommen, der Zucker), and often before two different consonants (die Hand, der Kopf).\n\nAfter a long vowel or a diphthong a sharp s is written ß, after a short vowel ss: die Straße, der Fuß, heißen – das Wasser, der Fluss, dass.",
           "hr": "Svaki je njemački samoglasnik ili dug ili kratak, a razlika mijenja značenje: der Staat (država) i die Stadt (grad), die Miete (stanarina) i die Mitte (sredina). Dugi samoglasnik traje dulje i napetiji je, a kratki je brz; kratki i, ü, u, o, ö i e pritom su otvoreniji (kratko i u die Mitte zvuči između hrvatskog i i e). Dugo e i dugo o zatvoreniji su od hrvatskih e i o: za dugo e (der Tee, sehr) jezik je gotovo kao za i, a za dugo o (der Sohn, das Brot) usne su zaobljenije, gotovo kao za u.\n\nPravopis ti kaže koji je koji: samoglasnik je dug kad je udvostručen (das Meer, der Tee), kad iza njega stoji h (die Bahn, sehr, der Sohn) ili, za i, kad se piše ie (die Liebe). Samoglasnik je obično kratak ispred udvostručenog suglasnika ili ck (der Mann, das Bett, kommen, der Zucker), a često i ispred dvaju različitih suglasnika (die Hand, der Kopf).\n\nIza dugog samoglasnika ili dvoglasa bezvučno s piše se ß, a iza kratkog ss: die Straße, der Fuß, heißen – das Wasser, der Fluss, dass."
          },
          "examples": [
@@ -593,7 +593,7 @@
          },
          "wrong": [
           {
-           "en": "It is said like Croatian h.",
+           "en": "It is said like the h in English hat.",
            "hr": "Izgovara se kao hrvatsko h."
           },
           {
@@ -650,7 +650,7 @@
        "pages": [
         {
          "body": {
-          "en": "In unstressed endings (-e, -en, -el, -em) the e is weak and short, like the a in English about: die Tasche, haben, der Apfel. Do not give it a full Croatian e, but do not drop it either: die Tasche, not Tasch. In -en it often almost disappears: haben sounds like hab'n.\n\nThe ending -er at the end of a word is not said with an r: it sounds like a short, dark a: der Lehrer sounds as if it were written Lehra, and so do the endings of der Vater, aber and die Butter.",
+          "en": "In unstressed endings (-e, -en, -el, -em) the e is weak and short, like the a in English about: die Tasche, haben, der Apfel. Do not give it the full e of English bed, but do not drop it either: die Tasche, not Tasch. In -en it often almost disappears: haben sounds like hab'n.\n\nThe ending -er at the end of a word is not said with an r: it sounds like a short, dark a, a bit like the uh at the end of British butter, only more open. Der Lehrer sounds as if written Lehra, and so do the endings of der Vater, aber and die Butter.",
           "hr": "U nenaglašenim nastavcima (-e, -en, -el, -em) e je slabo i kratko, kao a u engleskoj riječi about: die Tasche, haben, der Apfel. Ne izgovaraj ga kao puno hrvatsko e, ali ga ni ne ispuštaj: die Tasche, a ne Tasch. U nastavku -en često gotovo nestaje: haben zvuči kao hab'n.\n\nNastavak -er na kraju riječi ne izgovara se s r, nego kao kratko, tamno a: der Lehrer zvuči kao da se piše Lehra, a tako i der Vater, aber i die Butter."
          },
          "examples": [
@@ -693,7 +693,7 @@
          },
          "wrong": [
           {
-           "en": "like Croatian er",
+           "en": "like the er of American English her",
            "hr": "kao hrvatsko er"
           },
           {
@@ -744,7 +744,7 @@
        "pages": [
         {
          "body": {
-          "en": "The letter ä is an e: short ä is a short open e (die Äpfel, kälter), long ä is a long open e (der Käse, spät). Many Germans, above all in the north, say long ä like long e.\n\nThe sounds ö and ü are new for a Croatian speaker. For ö, say e and round your lips as for o: schön, hören, können. For ü, say i and round your lips as for u: über, die Tür, müde. Keep the tongue where it was for e or i; only the lips move. The letter y in words from Greek is said like ü: typisch, die Physik.",
+          "en": "The letter ä is an e: short ä is like the e of English bed (die Äpfel, kälter), long ä is the same sound held longer (der Käse, spät). Many Germans, above all in the north, say long ä like long e.\n\nEnglish has no ö or ü. For ö, say the long e of German Tee (for a short ö, the e of bed) and round your lips as for oh: schön, hören, können. For ü, say ee and round your lips as for oo: über, die Tür, müde. Keep the tongue where it was for eh or ee; only the lips move. The letter y in words from Greek is said like ü: typisch, die Physik.",
           "hr": "Slovo ä izgovara se kao e: kratko ä kao kratko otvoreno e (die Äpfel, kälter), a dugo ä kao dugo otvoreno e (der Käse, spät). Mnogi Nijemci, osobito na sjeveru, dugo ä izgovaraju kao dugo e.\n\nGlasovi ö i ü novi su za govornike hrvatskoga. Za ö izgovori e i zaokruži usne kao za o: schön, hören, können. Za ü izgovori i i zaokruži usne kao za u: über, die Tür, müde. Jezik ostaje gdje je bio za e ili i; pomiču se samo usne. Slovo y u riječima grčkoga podrijetla izgovara se kao ü: typisch, die Physik."
          },
          "examples": [
@@ -814,16 +814,16 @@
           "hr": "Kako izgovaraš ü?"
          },
          "answer": {
-          "en": "Say i and round your lips as for u.",
+          "en": "Say ee and round your lips as for oo.",
           "hr": "Izgovori i i zaokruži usne kao za u."
          },
          "wrong": [
           {
-           "en": "Say u, then i.",
+           "en": "Say oo, then ee.",
            "hr": "Izgovori u pa i."
           },
           {
-           "en": "Say i with spread lips.",
+           "en": "Say ee with spread lips.",
            "hr": "Izgovori i s razvučenim usnama."
           }
          ]
@@ -903,7 +903,7 @@
        "pages": [
         {
          "body": {
-          "en": "Two vowels together often make one sound:\n\nThe group ei (also ai) is said like Croatian aj: mein, drei, der Wein, der Mai. The group ie is a long i: die, vier, das Bier, lieben. In ei you hear an i at the end; ie is only a long i. In some words from Latin, unstressed ie at the end is a short i and a weak e, almost like Croatian je: die Familie, Italien, die Ferien.\n\nThe groups eu and äu are said like Croatian oj: neu, heute, die Häuser. The group au is said like the au in Croatian auto, in one syllable: das Haus, die Frau, auch.",
+          "en": "Two vowels together often make one sound:\n\nThe group ei (also ai) is said like English eye: mein, drei, der Wein, der Mai. The group ie is a long ee, as in see: die, vier, das Bier, lieben. Do not mix them up: ei is eye, ie is ee. In some words from Latin, unstressed ie at the end is a quick y and a weak e: die Familie sounds like fa-MEEL-yuh; also Italien, die Ferien.\n\nThe groups eu and äu are said like the oy of English boy: neu, heute, die Häuser. The group au is said like the ow of English how: das Haus, die Frau, auch.",
           "hr": "Dva samoglasnika zajedno često daju jedan glas:\n\nSkupine ei i ai izgovaraju se kao hrvatsko aj: mein, drei, der Wein, der Mai. Skupina ie dugo je i: die, vier, das Bier, lieben. U ei na kraju čuješ i, a ie je samo dugo i. U nekim riječima latinskoga podrijetla nenaglašeno ie na kraju čita se kao kratko i i slabo e, gotovo kao hrvatsko je: die Familie, Italien, die Ferien.\n\nSkupine eu i äu izgovaraju se kao hrvatsko oj: neu, heute, die Häuser. Skupina au izgovara se kao au u hrvatskoj riječi auto, u jednom slogu: das Haus, die Frau, auch."
          },
          "examples": [
@@ -953,7 +953,7 @@
        "checks": [
         {
          "prompt": {
-          "en": "Which word has the sound of Croatian aj?",
+          "en": "Which word has the sound of English eye?",
           "hr": "Koja riječ ima glas kao hrvatsko aj?"
          },
          "answer": {
@@ -973,7 +973,7 @@
         },
         {
          "prompt": {
-          "en": "Which word has the sound of Croatian oj?",
+          "en": "Which word has the oy sound of English boy?",
           "hr": "Koja riječ ima glas kao hrvatsko oj?"
          },
          "answer": {
@@ -997,16 +997,16 @@
           "hr": "Kako izgovaraš ie u riječi vier?"
          },
          "answer": {
-          "en": "as a long i",
+          "en": "like the ee in see",
           "hr": "kao dugo i"
          },
          "wrong": [
           {
-           "en": "as i, then e",
+           "en": "as ee, then eh",
            "hr": "kao i pa e"
           },
           {
-           "en": "as Croatian aj",
+           "en": "like English eye",
            "hr": "kao hrvatsko aj"
           }
          ]
@@ -1049,7 +1049,7 @@
        "pages": [
         {
          "body": {
-          "en": "Most consonants sound as in Croatian. These do not:\n\nThe letters z and tz are Croatian c: die Zeit, zehn, die Katze. The letter w is Croatian v: das Wasser, wie. The letter v is usually f: der Vater, viel (but v in many foreign words: die Vase, das Klavier). The letter j is Croatian j: ja. The letter s before a vowel is Croatian z: die Sonne, sie, die Hose. In southern Germany, Austria and Switzerland this s is usually voiceless, like Croatian s; both are right. The letters ss and ß are always a sharp s: das Wasser, die Straße.",
+          "en": "Most consonants sound as in English. These do not:\n\nThe letters z and tz are ts, as in cats: die Zeit, zehn, die Katze. The letter w is English v: das Wasser, wie. The letter v is usually f: der Vater, viel (but v in many foreign words: die Vase, das Klavier). The letter j is the y of yes: ja. The letter s before a vowel is English z: die Sonne, sie, die Hose. In southern Germany, Austria and Switzerland this s is usually voiceless, like English s; both are right. The letters ss and ß are always a sharp s, as in miss: das Wasser, die Straße.",
           "hr": "Većina suglasnika izgovara se kao u hrvatskom. Ovi ne:\n\nSlova z i tz čitaju se kao hrvatsko c: die Zeit, zehn, die Katze. Slovo w čita se kao hrvatsko v: das Wasser, wie. Slovo v obično se čita kao f: der Vater, viel (ali se u mnogim stranim riječima čita kao v: die Vase, das Klavier). Slovo j čita se kao hrvatsko j: ja. Slovo s ispred samoglasnika čita se kao hrvatsko z: die Sonne, sie, die Hose. U južnoj Njemačkoj, Austriji i Švicarskoj to se s obično izgovara bezvučno, kao hrvatsko s; oba su izgovora pravilna. Slova ss i ß uvijek se čitaju kao bezvučno s: das Wasser, die Straße."
          },
          "examples": [
@@ -1089,7 +1089,7 @@
         },
         {
          "body": {
-          "en": "The group sch is š: die Schule, der Tisch. The group tsch is č: Deutsch, tschüss. At the start of a word or a word part, sp and st are said šp and št: der Sport, die Straße, verstehen. Elsewhere they are sp and st: die Wespe, das Fenster, ist.\n\nThe group pf is p and f together: der Apfel, das Pferd. The group qu is kv: die Qualität. The group ck is k: der Zucker. The letter h at the start of a word or word part is a soft breath, softer than Croatian h: das Haus, hier.",
+          "en": "The group sch is sh: die Schule, der Tisch. The group tsch is the ch of church: Deutsch, tschüss. At the start of a word or a word part, sp and st are said shp and sht: der Sport, die Straße, verstehen. Elsewhere they are sp and st: die Wespe, das Fenster, ist.\n\nThe group pf is p and f together: der Apfel, das Pferd. The group qu is kv: die Qualität. The group ck is k: der Zucker. The letter h at the start of a word or word part is a breath, as in English: das Haus, hier.",
           "hr": "Skupina sch čita se kao š: die Schule, der Tisch. Skupina tsch čita se kao č: Deutsch, tschüss. Na početku riječi ili dijela riječi sp i st izgovaraju se kao šp i št: der Sport, die Straße, verstehen. Drugdje se čitaju sp i st: die Wespe, das Fenster, ist.\n\nSkupina pf čita se kao p i f zajedno: der Apfel, das Pferd. Skupina qu čita se kao kv: die Qualität. Skupina ck čita se kao k: der Zucker. Slovo h na početku riječi ili dijela riječi lagan je izdah, mekši od hrvatskog h: das Haus, hier."
          },
          "examples": [
@@ -1137,7 +1137,7 @@
         },
         {
          "body": {
-          "en": "Some spellings come from other languages: ph is f (das Foto), th is t (das Theater), dt is t (die Stadt), x is ks (das Taxi), and -tion is said cjon, in one syllable (die Station).\n\nThe group ch at the start of a word: der Chef with š, der Chor with k. The letter c without h is k before a, o and u: das Café, der Computer. The letter j in English words is dž: der Job.",
+          "en": "Some spellings come from other languages: ph is f (das Foto), th is t (das Theater), dt is t (die Stadt), x is ks (das Taxi), and -tion is said tsyohn, in one syllable (die Station).\n\nThe group ch at the start of a word: der Chef with sh, der Chor with k. The letter c without h is k before a, o and u: das Café, der Computer. The letter j in English words keeps its English sound: der Job.",
           "hr": "Neka slova i skupine slova potječu iz drugih jezika: ph se čita kao f (das Foto), th kao t (das Theater), dt kao t (die Stadt), x kao ks (das Taxi), a -tion kao cjon, u jednom slogu (die Station).\n\nSkupina ch na početku riječi: der Chef čita se sa š, a der Chor s k. Slovo c bez h ispred a, o i u čita se kao k: das Café, der Computer. Slovo j u engleskim riječima čita se kao dž: der Job."
          },
          "examples": [
@@ -1179,7 +1179,7 @@
        "checks": [
         {
          "prompt": {
-          "en": "Which word starts with the sound š?",
+          "en": "Which word starts with the sound sh?",
           "hr": "Koja riječ počinje glasom š?"
          },
          "answer": {
@@ -1203,12 +1203,12 @@
           "hr": "Kako izgovaraš w u riječi das Wasser?"
          },
          "answer": {
-          "en": "like Croatian v",
+          "en": "like English v",
           "hr": "kao hrvatsko v"
          },
          "wrong": [
           {
-           "en": "like Croatian u",
+           "en": "like English w",
            "hr": "kao hrvatsko u"
           },
           {
@@ -1223,12 +1223,12 @@
           "hr": "Kako izgovaraš z u riječi zehn?"
          },
          "answer": {
-          "en": "like Croatian c",
+          "en": "like ts in cats",
           "hr": "kao hrvatsko c"
          },
          "wrong": [
           {
-           "en": "like Croatian z",
+           "en": "like English z",
            "hr": "kao hrvatsko z"
           },
           {
@@ -1248,11 +1248,11 @@
          },
          "wrong": [
           {
-           "en": "like Croatian v",
+           "en": "like English v",
            "hr": "kao hrvatsko v"
           },
           {
-           "en": "like w",
+           "en": "like English w",
            "hr": "kao w"
           }
          ]
@@ -1263,16 +1263,16 @@
           "hr": "Kako izgovaraš -tion u riječi die Station?"
          },
          "answer": {
-          "en": "cjon",
+          "en": "tsyohn",
           "hr": "cjon"
          },
          "wrong": [
           {
-           "en": "tion",
+           "en": "tee-on",
            "hr": "tion"
           },
           {
-           "en": "šon",
+           "en": "shun, as in English",
            "hr": "šon"
           }
          ]
@@ -1288,7 +1288,7 @@
        "pages": [
         {
          "body": {
-          "en": "After a, o, u and au, ch is a hard sound at the back of the mouth, like Croatian h in kruh, only stronger: das Buch, acht, auch, noch.\n\nEverywhere else (after e, i, ä, ö, ü, ei, eu, after a consonant, and in -chen) ch is soft: put your tongue as for j and breathe out hard, as if you whispered a j. It is not š: ich, nicht, die Milch, das Mädchen. Practise ich: if it sounds like iš, push the tongue towards j; if it sounds like Croatian ih, with the hard sound of kruh, move the tongue forward to where you say j.",
+          "en": "After a, o, u and au, ch is a rough sound at the back of the mouth, like the ch of Scottish loch: das Buch, acht, auch, noch.\n\nEverywhere else (after e, i, ä, ö, ü, ei, eu, after a consonant, and in -chen) ch is soft: put your tongue as for the y of yes and breathe out hard, as if you whispered a y. It is close to the h of huge said strongly, and it is not sh: ich, nicht, die Milch, das Mädchen. Practise ich: if it sounds like ish, push the tongue towards y; if it sounds like loch, move the tongue forward to where you say y.",
           "hr": "Iza a, o, u i au skupina ch tvrd je glas straga u ustima, kao hrvatsko h u riječi kruh, samo jači: das Buch, acht, auch, noch.\n\nSvugdje drugdje (iza e, i, ä, ö, ü, ei, eu, iza suglasnika i u nastavku -chen) ch je mek glas: postavi jezik kao za j i snažno izdahni, kao da šapćeš j. To nije š: ich, nicht, die Milch, das Mädchen. Vježbaj ich: ako zvuči kao iš, pomakni jezik prema j; ako zvuči kao hrvatsko ih, s tvrdim glasom iz riječi kruh, pomakni jezik naprijed, na mjesto gdje izgovaraš j."
          },
          "examples": [
@@ -1354,7 +1354,7 @@
        "checks": [
         {
          "prompt": {
-          "en": "In which word is ch the hard sound, like a strong Croatian h?",
+          "en": "In which word is ch the rough sound, as in Scottish loch?",
           "hr": "U kojoj je riječi ch tvrd glas, kao jako hrvatsko h?"
          },
          "answer": {
@@ -1383,7 +1383,7 @@
          },
          "wrong": [
           {
-           "en": "š",
+           "en": "sh",
            "hr": "š"
           },
           {
@@ -1420,7 +1420,7 @@
        "pages": [
         {
          "body": {
-          "en": "German r is usually made at the back of the mouth, close to where you say the hard ch, but softer and voiced: rot, die Reise. A rolled r like the Croatian one is also heard in the south, in Austria and above all in Switzerland, and it is understood everywhere. After a long vowel, and in -er, the r turns into a short a: der, hier, die Uhr, der Lehrer.\n\nThe group ng is one sound, as in English sing, with no g after it: singen, lang, die Zeitung. Say sing-en, not sin-gen.",
+          "en": "German r is usually made at the back of the mouth, close to where you say the hard ch, but softer and voiced: rot, die Reise. A rolled r, as in Scottish English or Spanish, is also heard in the south, in Austria and above all in Switzerland, and it is understood everywhere. After a long vowel, and in -er, the r turns into a short a: der, hier, die Uhr, der Lehrer.\n\nThe group ng is one sound, as in English sing, with no g after it: singen, lang, die Zeitung. Say sing-en, not sin-gen.",
           "hr": "Njemačko r obično se tvori straga u ustima, blizu mjesta gdje izgovaraš tvrdo ch, ali mekše i zvučno: rot, die Reise. Treptajno r, kao u hrvatskom, čuje se i na jugu Njemačke, u Austriji, a osobito u Švicarskoj, i razumiju ga posvuda. Iza dugog samoglasnika i u nastavku -er r se izgovara kao kratko a: der, hier, die Uhr, der Lehrer.\n\nSkupina ng jedan je glas: onaj n koji izgovaraš u hrvatskoj riječi banka, ali iza njega ne slijedi ni k ni g: singen, lang, die Zeitung. Izgovori sing-en, a ne sin-gen."
          },
          "examples": [
@@ -1452,7 +1452,7 @@
         },
         {
          "body": {
-          "en": "At the end of a word or of a word part, b, d, g and s are said voiceless, as p, t, k and s: der Hund (hunt), gelb (gelp), der Tag (tak), das Haus. When an ending follows, the voiced sound comes back: die Hunde (hunde), die Tage.\n\nStandard Croatian keeps the d in grad (even if many speakers from Zagreb say grat); German always says t: das Rad and der Rat (the wheel and the advice) sound the same.",
+          "en": "At the end of a word or of a word part, b, d, g and s are said voiceless, as p, t, k and s: der Hund (hunt), gelb (gelp), der Tag (tak), das Haus. When an ending follows, the voiced sound comes back: die Hunde (hunde), die Tage.\n\nEnglish keeps the voiced sound at the end: bad and bat, dog and dock are different words. German says p, t and k there: das Rad and der Rat (the wheel and the advice) sound the same.",
           "hr": "Na kraju riječi ili dijela riječi b, d, g i s izgovaraju se bezvučno, kao p, t, k i s: der Hund (hunt), gelb (gelp), der Tag (tak), das Haus. Kad slijedi nastavak, vraća se zvučni glas: die Hunde (hunde), die Tage.\n\nStandardni hrvatski u riječi grad zadržava d (iako mnogi Zagrepčani kažu grat); njemački uvijek kaže t: das Rad i der Rat (kotač i savjet) zvuče isto."
          },
          "examples": [
@@ -1565,7 +1565,7 @@
        "pages": [
         {
          "body": {
-          "en": "German has stress, not rising and falling tones: one syllable is louder, longer and clearer, and the others are weaker. Most German words are stressed on the first syllable: der Vater, die Sprache, arbeiten, Deutschland.\n\nThese prefixes are never stressed – be-, ge-, er-, ver-, zer-, ent-, emp-: bezahlen, verstehen, das Geschenk. Prefixes that can split from the verb are stressed: anrufen, aufstehen, einkaufen. In a compound noun the first part is stressed: die Haustür, der Kühlschrank.",
+          "en": "German stress works much as in English: one syllable is louder, longer and clearer, and the others are weaker. Most German words are stressed on the first syllable: der Vater, die Sprache, arbeiten, Deutschland.\n\nThese prefixes are never stressed – be-, ge-, er-, ver-, zer-, ent-, emp-: bezahlen, verstehen, das Geschenk. Prefixes that can split from the verb are stressed: anrufen, aufstehen, einkaufen. In a compound noun the first part is stressed: die Haustür, der Kühlschrank.",
           "hr": "Njemački nema uzlaznih i silaznih naglasaka kao hrvatski standardni jezik: naglašen je slog glasniji, dulji i jasniji, a ostali su slabiji. Većina njemačkih riječi naglašena je na prvom slogu: der Vater, die Sprache, arbeiten, Deutschland.\n\nOvi prefiksi nikad nisu naglašeni – be-, ge-, er-, ver-, zer-, ent-, emp-: bezahlen, verstehen, das Geschenk. Prefiksi koji se mogu odvojiti od glagola naglašeni su: anrufen, aufstehen, einkaufen. U složenoj imenici naglašen je prvi dio: die Haustür, der Kühlschrank."
          },
          "examples": [
@@ -1605,7 +1605,7 @@
         },
         {
          "body": {
-          "en": "Many words from other languages keep the stress at the end: der Student, die Musik, die Universität, das Restaurant, and verbs in -ieren: studieren, telefonieren. Words in -ei are stressed on -ei: die Bäckerei.\n\nA word that begins with a vowel starts with a short catch in the throat; it is not joined to the word before: ein | Apfel, am | Abend. This keeps German words clearly apart.",
+          "en": "Many words from other languages keep the stress at the end: der Student, die Musik, die Universität, das Restaurant, and verbs in -ieren: studieren, telefonieren. Words in -ei are stressed on -ei: die Bäckerei.\n\nA word that begins with a vowel starts with a short catch in the throat, like the break in uh-oh; it is not joined to the word before: ein | Apfel, am | Abend. This keeps German words clearly apart.",
           "hr": "Mnoge riječi iz drugih jezika zadržavaju naglasak na kraju: der Student, die Musik, die Universität, das Restaurant te glagoli na -ieren: studieren, telefonieren. Riječi na -ei naglašene su na -ei: die Bäckerei.\n\nRiječ koja počinje samoglasnikom izgovara se s kratkim prekidom u grlu na početku i ne spaja se s prethodnom riječju: ein | Apfel, am | Abend. Tako se njemačke riječi jasno odvajaju."
          },
          "examples": [
@@ -1714,7 +1714,7 @@
        "pages": [
         {
          "body": {
-          "en": "German has two words for you, as Croatian has ti and Vi. The word du is for family, friends, children and, often, colleagues and young people; Sie (always with a capital S) is for adults you don't know, shop staff, officials and teachers. Sie takes the verb of they: Sind Sie Frau Horvat? The word ihr is you for several people you call du.\n\nWith Sie, use the family name: Guten Tag, Frau Weber! Guten Tag, Herr Novak! With du, the first name.",
+          "en": "German has two words for you, where English has only one. The word du is for family, friends, children and, often, colleagues and young people; Sie (always with a capital S) is for adults you don't know, shop staff, officials and teachers. Sie takes the verb of they: Sind Sie Frau Horvat? The word ihr is you for several people you call du.\n\nWith Sie, use Frau or Herr (Ms or Mr) and the family name: Guten Tag, Frau Weber! Guten Tag, Herr Novak! With du, the first name.",
           "hr": "Njemački, kao i hrvatski, ima dva oblika obraćanja: du (ti) i Sie (Vi). Riječ du upotrebljavaš za obitelj, prijatelje, djecu i često za kolege i mlade ljude; Sie (uvijek s velikim S) za odrasle koje ne poznaješ, prodavače, službenike i nastavnike. Uz Sie glagol stoji u 3. licu množine (kao uz sie, oni): Sind Sie Frau Horvat? Zamjenica ihr znači vi kad se obraćaš većem broju ljudi s kojima si na ti.\n\nUz Sie osobi se obraćaš prezimenom: Guten Tag, Frau Weber! Guten Tag, Herr Novak! Uz du obraćaš se imenom."
          },
          "examples": [
@@ -2231,7 +2231,7 @@
         },
         {
          "body": {
-          "en": "German writes a decimal comma and a thousands point, the same as Croatian: 1,5 is eins Komma fünf, 1.000 is tausend. Prices: 2,50 € is zwei Euro fünfzig. Phone numbers are read digit by digit or in pairs: 34 56 is drei vier fünf sechs or vierunddreißig sechsundfünfzig.",
+          "en": "German writes a decimal comma and a thousands point, the other way round from English: 1,5 (1.5) is eins Komma fünf, 1.000 (1,000) is tausend. Prices: 2,50 € is zwei Euro fünfzig. Phone numbers are read digit by digit or in pairs: 34 56 is drei vier fünf sechs or vierunddreißig sechsundfünfzig.",
           "hr": "U njemačkom se, kao i u hrvatskom, piše decimalni zarez, a tisuće se odvajaju točkom: 1,5 je eins Komma fünf, 1.000 je tausend. Cijene: 2,50 € je zwei Euro fünfzig. Telefonski brojevi čitaju se znamenku po znamenku ili u parovima: 34 56 je drei vier fünf sechs ili vierunddreißig sechsundfünfzig."
          },
          "examples": [
@@ -2327,7 +2327,7 @@
        "pages": [
         {
          "body": {
-          "en": "Asking the time: Wie spät ist es? Es ist acht Uhr. The phrase halb acht is 7:30, as Croatian pola osam. Viertel nach acht is 8:15, Viertel vor acht is 7:45. In Austria and in parts of southern and eastern Germany you also hear viertel neun for 8:15 and dreiviertel neun for 8:45: like halb, they count towards the next hour. Wie viel Uhr ist es? means the same as Wie spät ist es?\n\nTimetables and the radio use the 24-hour clock: 19:30 is neunzehn Uhr dreißig. At what time? With um: um acht Uhr.",
+          "en": "Asking the time: Wie spät ist es? Es ist acht Uhr. The phrase halb acht is 7:30: half way to eight. A trap for British speakers: half eight means 8:30, but halb acht is 7:30. Viertel nach acht is 8:15, Viertel vor acht is 7:45. In Austria and in parts of southern and eastern Germany you also hear viertel neun for 8:15 and dreiviertel neun for 8:45: like halb, they count towards the next hour. Wie viel Uhr ist es? means the same as Wie spät ist es?\n\nTimetables and the radio use the 24-hour clock: 19:30 is neunzehn Uhr dreißig. At what time? With um: um acht Uhr.",
           "hr": "Kad pitaš koliko je sati: Wie spät ist es? Es ist acht Uhr. Izraz halb acht znači 7:30, kao hrvatsko pola osam. Viertel nach acht je 8:15, a Viertel vor acht 7:45. U Austriji i dijelovima južne i istočne Njemačke čut ćeš i viertel neun za 8:15 i dreiviertel neun za 8:45: kao i halb, broje prema sljedećem satu. Wie viel Uhr ist es? znači isto što i Wie spät ist es?\n\nU voznim redovima i na radiju vrijeme se izriče u 24-satnom obliku: 19:30 je neunzehn Uhr dreißig. U koliko sati? S prijedlogom um: um acht Uhr."
          },
          "examples": [
@@ -3513,5 +3513,10 @@
     }
    ]
   }
- ]
+ ],
+ "grammarLanguages": {
+  "de-grammar-hr": {
+   "en": "de-grammar-en"
+  }
+ }
 }

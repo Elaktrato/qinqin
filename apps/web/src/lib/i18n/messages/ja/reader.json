@@ -303,6 +303,7 @@
 	"reader.graded.kind.info": "説明文",
 	"reader.graded.kind.story": "物語",
 	"reader.graded.length": "{count, plural, other {#字}}",
+	"reader.graded.lengthWords": "{count, plural, other {#語}}",
 	"reader.graded.level": "級",
 	"reader.graded.loading": "レベル別読み物を読み込み中…",
 	"reader.graded.newWords": "{count, plural, other {級を超える語#語}}",

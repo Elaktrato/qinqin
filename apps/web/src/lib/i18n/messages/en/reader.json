@@ -303,6 +303,7 @@
 	"reader.graded.kind.info": "Information",
 	"reader.graded.kind.story": "Story",
 	"reader.graded.length": "{count, plural, one {# character} other {# characters}}",
+	"reader.graded.lengthWords": "{count, plural, one {# word} other {# words}}",
 	"reader.graded.level": "Level",
 	"reader.graded.loading": "Loading the graded readers…",
 	"reader.graded.newWords": "{count, plural, one {# word above the level} other {# words above the level}}",
