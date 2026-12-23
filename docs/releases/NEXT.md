@@ -38,8 +38,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Korean grammar, explained in English and in German** (#209): two new grammar packs, `ko-grammar` (English) and
   `ko-grammar-de` (German), teach the same 100 points of standard Korean in four levels, from the polite 해요체 and the
   first particles through the honorific, the irregular verbs and connectives to reported speech, each with 4–8 examples
-  that show the pronunciation in Hangul where it differs from the spelling. Written by an AI model; a teacher review is
-  pending.
+  that show the pronunciation in Hangul where it differs from the spelling. Written by an AI model and reviewed in two rounds by AI
+  agents acting as Korean teachers; no person has reviewed it.
 - **Korean levels, frequency and more words** (#209): the Korean data builds now include the Basic Korean Dictionary's
   own learner levels as level decks (Beginner, Intermediate, and Advanced split into its 2,000 most frequent words and
   the rest; not TOPIK levels), a word frequency list from film and TV subtitles that gives Korean workspaces their Top
