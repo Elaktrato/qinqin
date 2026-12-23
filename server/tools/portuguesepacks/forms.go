@@ -232,7 +232,7 @@ type formOf struct {
 }
 
 func newFormPage(e kEntry) formPage {
-	p := formPage{word: packkit.CleanText(e.Word), pos: posName(e.Pos)}
+	p := formPage{word: packkit.CleanText(e.Word), pos: packkit.PosName(e.Pos)}
 	for _, s := range e.Senses {
 		if len(s.FormOf) > 0 {
 			p.of = append(p.of, formOf{word: packkit.CleanText(s.FormOf[0].Word), tags: s.Tags})
