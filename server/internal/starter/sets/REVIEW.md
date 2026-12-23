@@ -1,7 +1,7 @@
-# Starter words: review notes (#275, #724, #748)
+# Starter words: review notes (#275, #724, #748, #207)
 
-The Russian set (#724) and the European Portuguese set (#748) have their own sections, "Russian (#724)" and
-"European Portuguese (#748)", at the end.
+The Russian set (#724), the European Portuguese set (#748) and the Spanish set (#207) have their own sections,
+"Russian (#724)", "European Portuguese (#748)" and "Spanish (#207)", at the end.
 
 `starter-zh.json` (146 words) and `starter-ja.json` (145 words) were chosen for qinqin and **reviewed by agents
 acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`; the `attribution` says so). The owner
@@ -383,3 +383,47 @@ guarda-chuva.
 
 ler (a plain reading picture), paragem (a bus-pictogram stop sign), comer (a person eating), noite and manhã (pictures
 that do not read as sunset), prato (a flat plate).
+
+## Spanish (#207)
+
+`starter-es.json` (151 words) was chosen for qinqin by an agent acting as a native-speaker teacher of the Spanish of
+Spain and **awaits the independent teacher review** (two teachers, German reviewers and an adjudicator, as for
+Portuguese; run by the orchestrator). `humanReviewed: false`; the `attribution` says the set is still to be reviewed.
+Licence: CC BY 4.0 (`NOTICE`).
+
+### How it was made
+
+1. **Pool.** Common, picturable words of Spain from `es-words` (the release packs of 2026-12-23): Spain's vocabulary
+   only (coche, zumo, móvil, ordenador, patata, gafas, autobús, bolígrafo, nevera, tarta), never a word `es-words`
+   labels Latin American (`variety` LatAm) or old. Each word names its `es-words` entry by key, so a homograph whose
+   first entry is another word takes the right one: `café|noun` (not the Latin American adjective "brown"),
+   `helado|noun`, `chico|noun`, `vestido|noun`, `cerdo|noun`, `móvil|noun`, `naranja|noun`; the colours name the
+   adjective (`negro|adjective`, `rosa|adjective`).
+2. **Draft (the builder, 2026-12-23).** The Portuguese set's structure and order, word for word where Spain has the
+   same everyday word, with the same pictures (hand-made map rows keyed by the `es-words` key in
+   `scripts/images/<pack>/manual.tsv` and `map.tsv`, 103 OpenMoji and 48 Mulberry; no new picture). Every word has an
+   English and a German review gloss and a meaning in both `enwiktionary-es-en` and `dewiktionary-es-de`.
+3. **Changes against the Portuguese list.** Out for want of a German meaning in `dewiktionary-es-de`: plátano (banana),
+   metro (`metro|noun|2`), falda, tenedor, váter, frigorífico (nevera instead), pantalones (pantalón instead). Out
+   because the card's first meaning is another word: tienda (tent), billete (banknote); entrada (entrance) not taken
+   for the ticket picture. Out: conejo (a common vulgar slang meaning in Spain). In their places: tomate, oso,
+   elefante, limón, camión, sandía, galleta, león.
+4. **Checked by the tests**: every word resolves to its key in a cut of the release packs (`../testdata/es`), the
+   variety is not Latin American or old, every noun has a gender (for el/la on a future Starter front), the word has a
+   meaning in both meaning packs, it gets the picture the set names, and no English gloss, German gloss or picture is
+   used twice (`dictionaries_test.go`, `esfixture_test.go`, `starter_test.go`).
+
+### Open questions for the reviewers
+
+- **Meaning packs (the card shows them):** German avión opens with "Mehlschwalbe" (house martin), ratón with
+  "Computermaus", uva with "Wein", pelota and huevo list "Testikel", leche, perro and pez carry slang or insults
+  second; English carne opens with "flesh", profesor with "professor", coche with a regional label, zapatilla's first
+  meaning is Catalan. Which are release-blocking (as Portuguese listed them)?
+- **Words:** madre/padre or mamá/papá for a first list; escuela or colegio for the school picture; nevera or
+  frigorífico; tarta for the birthday-cake picture; pelota or balón for the football; camión's gloss "lorry".
+- **Order and look-alikes:** the Portuguese order was kept; check tomate/manzana/fresa, limón/naranja,
+  camión/autobús/coche, oso/elefante/león and the Mulberry family diagrams.
+- **No Starter mode for Spanish yet** (`starterProfile`, `docs/contracts/starter/stages.json`): the set ships but no
+  workspace offers it until a Spanish profile with its stages and its article rule (el, la, los, las; *el agua*) is
+  added. The Sources page text (`sources.core.starterWords`, `sources.core.topicLabels` in eight languages) should
+  name Spanish once the review has run.

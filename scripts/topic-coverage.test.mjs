@@ -19,6 +19,9 @@ test('a Portuguese picture row adds no label: Portuguese labels come only from t
 	const map = readFileSync(join(root, 'scripts/images/openmoji/map.tsv'), 'utf8');
 	assert.match(map, /\npt\t/, 'the picture map has Portuguese rows');
 	assert.equal(inputs().picture('pt').size, 0);
+	// Spanish too (#207): the Starter set's picture rows label no word
+	assert.match(map, /\nes\t/, 'the picture map has Spanish rows');
+	assert.equal(inputs().picture('es').size, 0);
 	const file = JSON.parse(readFileSync(join(root, 'server/internal/topics/labels/pt.json'), 'utf8'));
 	assert.deepEqual(
 		file.labels.filter((l) => l.basis === 'picture').map((l) => l.key),
@@ -92,5 +95,33 @@ test('Portuguese: every word of the batches has a label keyed to a pt-words entr
 		placed.filter((w) => !forms.has(w)),
 		noEntry,
 		'every ≈ A1 and ≈ A2 word pt-words has needs a label'
+	);
+});
+
+test('Spanish: every word of the batches has a label keyed to an es-words entry of its form, and every ≈ A1 and ≈ A2 placement has one (#207)', () => {
+	const file = JSON.parse(readFileSync(join(root, 'server/internal/topics/labels/es.json'), 'utf8'));
+	const keys = new Set(file.labels.map((l) => l.key));
+	const items = batchFiles('es').flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).items);
+	assert.ok(items.length > 2500, `${items.length} words`);
+	const missing = items.filter((it) => !keys.has(it.key)).map((it) => it.form);
+	assert.deepEqual(missing, [], 'run the agent stages again for these words (scripts/topic-agents.mjs run es …)');
+	for (const l of file.labels) {
+		assert.ok(l.key.startsWith(`${l.form}|`), `${l.form}: an es-words key is <headword>|<part of speech>`);
+		assert.equal(l.reading, undefined, `${l.form}: es-levels names no reading`);
+		assert.equal(l.sense, undefined, `${l.form}: Spanish labels are whole words`);
+	}
+	// the teachers' placements are in git (es-levels itself is not): ≈ A1 and ≈ A2 are exactly these words
+	const placed = readFileSync(join(root, 'server/tools/ptfrequency/es/levels-placements.tsv'), 'utf8')
+		.split('\n')
+		.filter((l) => !l.startsWith('#'))
+		.map((l) => l.split('\t'))
+		.filter((r) => r[1] === 'A1' || r[1] === 'A2')
+		.map((r) => r[0]);
+	assert.ok(placed.length > 1300, `${placed.length} placements`);
+	const forms = new Set(file.labels.map((l) => l.form));
+	assert.deepEqual(
+		placed.filter((w) => !forms.has(w)),
+		[],
+		'every ≈ A1 and ≈ A2 word needs a label'
 	);
 });
