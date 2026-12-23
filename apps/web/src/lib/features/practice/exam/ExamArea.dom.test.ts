@@ -149,13 +149,16 @@ describe('the practice exam area', () => {
 					release = () => done({ ...event, seq: 1 } as never);
 				})
 		);
-		const view = render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		const view = render(ExamArea, { props: { workspace, route: { view: 'examRun' } }, context: ctx.context });
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		// The same workspace as a new object (a reload of the list): the exam is still stored while it saves.
-		await view.rerender({ workspace: { ...(workspace as object) } as never, route: { view: 'exam' } });
+		await view.rerender({ workspace: { ...(workspace as object) } as never, route: { view: 'examRun' } });
 		await waitFor(() => expect(vi.mocked(loadStudyHistory)).toHaveBeenCalledTimes(2));
+		expect(await screen.findByRole('radio', { name: /課題/ })).toBeTruthy();
 		release();
 		await waitFor(() => expect(localStorage.getItem(KEY)).toBeNull());
+		// And it is closed on screen too: the reloaded area had read it back from storage.
+		await waitFor(() => expect(screen.queryByRole('radio', { name: /課題/ })).toBeNull());
 		await Promise.resolve();
 		expect(recorded).toHaveLength(1);
 	});

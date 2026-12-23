@@ -205,7 +205,6 @@
 		handInError = '';
 		// The exam's own workspace: a switch while it saves must not touch the next workspace's exam or history.
 		const wsId = workspace.id;
-		const mine = seq;
 		const now = Date.now();
 		const seconds = Math.min(exam.minutes * 60, Math.max(0, Math.round((now - exam.startedAt) / 1000)));
 		const {
@@ -217,33 +216,30 @@
 		} = exam;
 		const event = examEvent(wsId, { ...rest, seconds }, now, ['en', getLanguage()]);
 		// In flight until the exam is cleared, so neither the button nor the clock hands it in twice meanwhile.
-		return keep(event, exam, wsId, mine, open);
+		return keep(event, exam, wsId, open);
 	}
 
-	async function keep(
-		event: StudyEventBody,
-		exam: RunningExam,
-		wsId: number,
-		mine: number,
-		open: boolean
-	): Promise<boolean> {
+	async function keep(event: StudyEventBody, exam: RunningExam, wsId: number, open: boolean): Promise<boolean> {
+		// By workspace, not load: the same workspace loaded again meanwhile (a reload, a switch back) still has this
+		// exam open from storage, and it must close.
+		const here = () => wsId === workspace.id;
 		const kept = await session.outbox.recordEvent(event);
 		if (kept === null) {
-			if (mine === seq) handInError = t('practice.exam.run.handInFailed');
+			if (here()) handInError = t('practice.exam.run.handInFailed');
 			return false;
 		}
 		// Cleared only while storage holds this exam or none: never another tab's newer exam.
 		const left = loadRunning(storage, wsId);
 		if (left === null || (left.startedAt === exam.startedAt && left.pack === exam.pack))
 			clearRunning(storage, wsId);
-		if (mine !== seq) return true;
+		if (!here()) return true;
 		const before = history;
 		try {
 			const loaded = examHistory([...((await loadStudyHistory(session.study, wsId)).examEvents ?? []), kept]);
-			if (mine !== seq) return true;
+			if (!here()) return true;
 			history = loaded;
 		} catch {
-			if (mine !== seq) return true;
+			if (!here()) return true;
 			// The event is kept; the report still opens from it.
 			const exam = examHistory([kept]).exams;
 			history = { exams: [...exam, ...(before?.exams ?? [])], notes: before?.notes ?? new Map() };
