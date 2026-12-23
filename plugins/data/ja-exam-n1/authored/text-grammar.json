@@ -516,5 +516,79 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\n二年前の冬、手袋の右手をなくした。電車を降りてから気づき、駅の窓口にも問い合わせたが、とうとう出てこなかった。残った左手をどうするか。片方だけでは使い道がない。[1]、捨てるのもためらわれて、引き出しの奥にしまい込んだ。\n\n翌年、新しい手袋を買った。すると今度は、ひと月もたたないうちに左手のほうをなくしてしまった。我ながらあきれたが、そのときふと、引き出しの中の左手を思い出した。はめてみると、右は茶色、左は紺で、毛糸の太さも違う。人に見られるのが恥ずかしかったのは初めの数日だけで、[2]。\n\n一組で売られているものは、そろっていなければ意味がない。私はそう決めてかかっていた。しかし、[3]、二つが同じ色でなければならないのは、店の棚に並んでいる間だけのことだ。寒い朝に必要なのは、右手と左手がどちらも温かいことであって、色がそろっているかどうかは、手には関係がない。\n\n今では、片方をなくしても、以前ほど慌てなくなった。残ったほうを引き出しに入れながら、次に組む相手はどんな色だろうと、楽しみにさえしている。引き出しの中の片方は、もう[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0011-1",
+				"stem": "[1]",
+				"choices": [
+					"かといって",
+					"それゆえに",
+					"言い換えれば",
+					"そればかりか"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The single glove is of no use, which would suggest throwing it away, but the writer hesitates to do that too: かといって (but even so) introduces the other option that is not acceptable either. それゆえに (therefore) would lead to throwing it away, 言い換えれば says the same thing in other words, and そればかりか (not only that) adds something that goes further.",
+					"ja": "片方では使い道がないが、だからといって捨てる気にもなれない、という流れなので「かといって」が入る。前の内容から考えられるもう一方の選択も受け入れられないことを示す。「それゆえに」では「だから捨てる」という結論が来るはずである。「言い換えれば」は同じ内容を別の言葉で述べるとき、「そればかりか」はさらに程度の進んだ事柄を加えるときに使う。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0011-2",
+				"stem": "[2]",
+				"choices": [
+					"そのうち気に留めてもらえなくなった",
+					"そのうち気にも留めなくなった",
+					"今でも気に留めずにはいられない",
+					"かえって気に留めるようになった"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "初めの数日だけで says that the embarrassment did not last, so the writer stopped minding. 気に留めてもらえなくなった would mean that the writer wanted others to notice and they no longer did. かえって気に留めるようになった and 今でも気に留めずにはいられない both say that the writer minds more, or still does, which contradicts だけで.",
+					"ja": "「恥ずかしかったのは初めの数日だけで」とあるので、その後は自分が気にしなくなったという内容が続く。「そのうち気に留めてもらえなくなった」では、人に注目してほしかったのにしてもらえなくなったという意味になり、視点が合わない。「かえって気に留めるようになった」「今でも気に留めずにはいられない」は、恥ずかしさが強まった、または続いているという意味になり、「だけで」と矛盾する。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0011-3",
+				"stem": "[3]",
+				"choices": [
+					"欲を言えば",
+					"どちらかといえば",
+					"考えてみれば",
+					"ともすれば"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After しかし the writer corrects an assumption on thinking it over: 考えてみれば. ともすれば is being apt to do something (usually bad), どちらかといえば is if I had to say which, for a mild preference, and 欲を言えば is if I may ask for more; none introduces a realisation.",
+					"ja": "「決めてかかっていた。しかし、」の後なので、改めて考えて気づいたことを述べる「考えてみれば」が入る。「ともすれば」は、とかくそうなりやすいという意味で、「〜がちだ」などと一緒に使うことが多い。「どちらかといえば」は、二つのうち一方を控えめに選ぶとき、「欲を言えば」は、満足したうえでさらに望むことを述べるときに使い、気づきを導く働きはない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0011-4",
+				"stem": "[4]",
+				"choices": [
+					"捨ててしまっても惜しくはないのである",
+					"元の相手を待っているだけなのである",
+					"新しい手袋の代わりにはならないのである",
+					"半端な残り物などではないのである"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer looks forward to the next partner, so the single glove is no longer an odd leftover, unlike at the start, when it had no use. One did serve in place of a lost glove, so saying that it cannot is wrong. It waits for a new partner of unknown colour, not for its old one, and a glove kept with pleasure is not one the writer would gladly throw away.",
+					"ja": "次の相手を楽しみにしているのだから、使い道がないと思っていた初めとは違い、もう半端な残り物ではないとまとめるのが合う。実際に、しまっておいた片方が新しい手袋と組んで役立ったので、「新しい手袋の代わりにはならない」は合わない。待っているのは「次に組む相手」で、元の相手ではない。楽しみにしながらしまっているのだから、「捨ててしまっても惜しくはない」という気持ちでもない。"
+				}
+			}
+		]
 	}
 ]

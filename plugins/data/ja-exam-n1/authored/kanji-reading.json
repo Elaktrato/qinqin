@@ -964,5 +964,143 @@
 				"reading": "えつらん"
 			}
 		}
+	},
+	{
+		"id": "n1-kanji-reading-0058",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "海で命を落とした仲間を__弔う__ため、漁師たちは毎年この日に沖へ舟を出す。",
+		"choices": [
+			"つぐなう",
+			"ねぎらう",
+			"とむらう",
+			"うやまう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "弔う is read とむらう: to mourn the dead and pray for them. うやまう is 敬う (to respect), ねぎらう is 労う (to thank someone for their efforts) and つぐなう is 償う (to make up for a wrong). They too are things one does out of feeling for another person, but they are different words with different characters.",
+			"ja": "「弔う」は「とむらう」と読み、人の死を悼み、死者の冥福を祈ることを表す。「うやまう」は「敬う」で尊敬すること、「ねぎらう」は「労う」で苦労に感謝していたわること、「つぐなう」は「償う」で罪や損害の埋め合わせをすることを表す。いずれも相手を思ってする行為だが、「弔」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "弔う",
+				"reading": "とむらう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0059",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "夜明け前の森の奥から、笛と太鼓の音が__厳か__に響いてきた。",
+		"choices": [
+			"しめやか",
+			"ひそか",
+			"おろそか",
+			"おごそか"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "厳か is read おごそか: solemn and dignified. おろそか looks similar in kana but is 疎か (neglectful). ひそか is 密か (secret). しめやか is close in mood, but it is a different word, used of quiet, sorrowful occasions such as funerals.",
+			"ja": "「厳か」は「おごそか」と読み、重々しく、気持ちが引き締まる様子を表す。「おろそか」は音が似ているが「疎か」で、いいかげんにすること。「ひそか」は「密か」で、人に知られないようにすること。「しめやか」は雰囲気が近いが、葬儀などがしんみりと行われる様子を表す別の語で、「厳」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "厳か",
+				"reading": "おごそか"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0060",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この会社では、午後の仕事の能率を上げるため、短い昼寝を__奨励__している。",
+		"choices": [
+			"しょうれい",
+			"そうれい",
+			"しょうらい",
+			"げきれい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "奨励 is read しょうれい: to encourage a practice as a good thing. げきれい is 激励 (to cheer someone on), which shares 励 and is close in meaning but is a different word. そうれい is, for example, 壮麗 (grand and beautiful), and しょうらい is 将来 (the future); 励 is れい here, as in 激励.",
+			"ja": "「奨励」は「しょうれい」と読み、よいこととして人に勧めることを表す。「げきれい」は「激励」で、励まして元気づけること。「励」の字が共通し、意味も近いが、別の語である。「そうれい」は「壮麗」などの読み方、「しょうらい」は「将来」などの読み方である。「奨」は「奨学金」と同じく「しょう」、「励」は「激励」と同じく「れい」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "奨励",
+				"reading": "しょうれい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0061",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "教習所の指導員が、狭い場所に車を入れるときの__模範__を見せてくれた。",
+		"choices": [
+			"きはん",
+			"もはん",
+			"もほう",
+			"ぼはん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "模範 is read もはん: a model to be copied. きはん is 規範 (a norm), which shares 範, and もほう is 模倣 (imitation), which shares 模. ぼはん uses the reading ぼ that 模 has in 規模 (きぼ), but in this word 模 is read も.",
+			"ja": "「模範」は「もはん」と読み、見習うべき手本のこと。「きはん」は「規範」で、判断や行動の基準。「もほう」は「模倣」で、まねること。どちらも同じ字を一つ含む別の語である。「模」は「規模（きぼ）」では「ぼ」と読むが、「模範」では「も」と読むので、「ぼはん」は誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "模範",
+				"reading": "もはん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0062",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "地上との通信が途絶えた後も、無人探査機は予定された観測を黙々と__遂行__していた。",
+		"choices": [
+			"すいしん",
+			"ちくこう",
+			"すいこう",
+			"ついこう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "遂行 is read すいこう: to carry a task through. すいしん is 推進 (to push something forward), a different word that is close in meaning. ついこう probably comes from 遂に (ついに), the kun reading of the same character, or from 追 (つい), which looks similar, and ちくこう from 逐 (ちく), which differs from 遂 by only a few strokes.",
+			"ja": "「遂行」は「すいこう」と読み、任務などを最後までやり通すことを表す。「すいしん」は「推進」で、物事を前へ進めること。意味は近いが別の語である。「ついこう」は、「遂に（ついに）」の訓や、形の似た「追（つい）」の読みと混同したもの、「ちくこう」は「逐（ちく）」の読みと混同したものと考えられる。「遂」は「未遂（みすい）」と同じく「すい」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "遂行",
+				"reading": "すいこう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0063",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この狭い作業場のどこに新しい窯を__据える__か、父は朝から頭を悩ませている。",
+		"choices": [
+			"そえる",
+			"すえる",
+			"そなえる",
+			"かまえる"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "据える is read すえる: to set something heavy firmly in place. そえる is 添える (to attach, to add), かまえる is 構える (to set up a house or shop, to take a stance), and そなえる is 備える (to equip, to prepare) or 供える (to offer). かまえる and そなえる are also about setting things up, but they are not readings of 据.",
+			"ja": "「据える」は「すえる」と読み、重い物などを動かないように置くことを表す。「そえる」は「添える」で、主なものに付け加えること。「かまえる」は「構える」で、店や家を持つことや、ある姿勢をとること。「そなえる」は「備える」「供える」と書く。「構える」「備える」は設けるという点で意味が近いが、「据」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "据える",
+				"reading": "すえる"
+			}
+		}
 	}
 ]

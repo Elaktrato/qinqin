@@ -411,5 +411,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-opinion-text-0011",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "伝統を変えてはならないと言う人に対して、歴史に詳しい人はしばしばこう言い返す。今のような初詣が広まったのは、鉄道が発達した明治以降のことだ。昔ながらの姿だと信じられているものの多くは、案外新しい。伝統は変わり続けてきたのだから、今また変えて何が悪いのか、と。\n\n前半は、そのとおりだと思う。だが、最後の一言には、__すぐにはうなずけない__。変わってきたという事実は、変えてもよいという許可にはならないからだ。町並みも時代とともに変わってきたが、だからといって、どう変えても構わないと言う人はいないだろう。「変わってきた」とは過去についての説明であって、これからどうすべきかは、そこからは出てこないのである。\n\n知人に、布を染める工房の三代目がいる。跡を継いだとき、彼はまず三年間、先代のやり方を一つも変えずに働いた。そのうえで、布を蒸すのに使っていた、まきをたく大きな釜をやめ、ボイラーを入れた。釜の役目は蒸気の温度を保つことだから、そのほうが確実だと考えたのである。一方、染めた布を手ですすぐ作業は、機械に替えられると知りながら残した。すすぐときの手触りで、余分なのりが落ちたかどうかを確かめていたからだ。見学に来た人は、工房の顔だった釜を捨てて、なぜこんな地味な手作業を残すのかと__首をかしげる__という。だが彼は、手順の一つ一つについて、それが何のためにあるのかを答えることができた。\n\n変えるか守るかを争う前に問うべきなのは、このことではないか。何のための手順かを知らずに変えれば、大切な働きを、そうと気づかずに捨ててしまう。知らずに守れば、働きを失った形だけを、ありがたがって運び続けることになる。「昔からこうだから」と「今の時代に合わないから」は、正反対の主張のようでいて、考える手間を省いている点ではよく似ている。\n\nもっとも、すべての理由がわかるわけではない。彼の工房にも、先代に尋ねても理由のわからなかった手順が一つあるそうだ。彼はそれを、わからないという理由で捨てることも、わかったふりをして説明を付けることもしなかった。手順はそのまま続け、帳面に「理由はわからない」と書いた。釜をやめた理由も、同じ帳面に記してある。\n\n次に継ぐ人は、それを読んで、すすぎを機械に任せるかもしれないし、まきの釜を復活させるかもしれない。それで構わない、と彼は言う。伝統とは、変わらない形のことでも、変わり続ける流れのことでもなく、何を変え、何を残すのかを、そのつど引き受けて考えてきた人々の営みのことなのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0011-1",
+				"stem": "筆者が__すぐにはうなずけない__と述べているのはなぜか。",
+				"choices": [
+					"過去に変わってきたことは、今変えてもよいという根拠にはならないから",
+					"歴史に詳しくない人には、どう変えるべきかを判断することができないから",
+					"変わってきたと言われるものの中にも、古くから変わらない伝統が多いから",
+					"町並みと同じように、伝統も一度変えてしまえば元には戻せないから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "変わってきた explains the past and gives no permission for change now. The writer accepts the first half, that much of what looks old is fairly new, so many unchanged traditions are not the point. The townscape is an example of something that changes but may not be changed in just any way; that it cannot be brought back is not said. Who is able to judge is not discussed there either.",
+					"ja": "変わってきたという事実は過去の説明であり、「変えてもよいという許可にはならない」と述べている。昔ながらだと信じられているものの多くが案外新しいという前半は認めているので、変わらない伝統が多いという理由ではない。町並みは、変わってきたからといってどう変えてもよいわけではないという例で、元に戻せないとは述べていない。歴史に詳しくない人の判断力も問題にしていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0011-2",
+				"stem": "見学に来た人が__首をかしげる__のはなぜだと考えられるか。",
+				"choices": [
+					"余分なのりが落ちたかどうかは、手で触れてもわからないように思えるから",
+					"先代のやり方を守ると言いながら、大切な釜をボイラーに替えてしまったから",
+					"機械を使えば楽になる作業を、そうとは知らずに昔のまま続けているから",
+					"いかにも伝統らしく見える物をやめ、目立たない作業のほうを残しているから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Visitors see that the big wood-fired steaming cauldron, the face of the workshop, is gone while plain rinsing by hand is kept, and find this the wrong way round. He knows that a machine could do the rinsing and has a reason for not using one. He is never said to have promised to keep the old ways. The visitors ask why the work is kept; they are not said to doubt that the hand can feel the paste.",
+					"ja": "「工房の顔だった釜を捨てて、なぜこんな地味な手作業を残すのか」という疑問で、残すものと捨てるものが逆だと感じている。彼は機械に替えられることを知ったうえで手作業を残しているので、知らずに続けているのではない。先代のやり方を守ると言っていたという記述はない。手触りで確かめられるかどうかを見学者が疑っているとも述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0011-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"伝統を次の世代に伝えるには、すべての手順の理由を明らかにして記録する必要がある。",
+					"伝統を受け継ぐには、手順の意味を問い、変えるか残すかを自分で考えることが必要だ。",
+					"伝統は変わり続けるものなので、時代に合わなくなった手順は思い切って改めるべきだ。",
+					"手順の意味がわからないうちは、昔からのやり方を変えずに守り続けるのが最も安全だ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Tradition is the work of people who have thought, each time, about what to change and what to keep, and for that one asks what each step is for. 今の時代に合わないから is named as a way of not thinking. Keeping things without knowing why is criticised too, as carrying an empty form. Not every reason can be found, as the step noted as 理由はわからない shows.",
+					"ja": "何のための手順かを問い、「何を変え、何を残すのかを、そのつど引き受けて考えてきた人々の営み」が伝統だと述べている。「今の時代に合わないから」と改めるのは、考える手間を省いた態度だとしている。意味を知らずに守ることも、形だけを運び続けることになると批判している。また、「すべての理由がわかるわけではない」と認めているので、すべてを明らかにする必要があるという主張でもない。"
+				}
+			}
+		]
 	}
 ]

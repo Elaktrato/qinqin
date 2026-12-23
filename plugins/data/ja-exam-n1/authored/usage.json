@@ -964,5 +964,143 @@
 				"reading": "がっち"
 			}
 		}
+	},
+	{
+		"id": "n1-usage-0057",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ねだる",
+		"choices": [
+			"孫にねだられて、祖父は木彫りの恐竜を三つも作ってやった。",
+			"遺族は墓の前で手を合わせ、故人の冥福をねだった。",
+			"部長は、会議の席で部下の小さな失敗をねだり、泣かせてしまった。",
+			"事故を起こした会社に対し、国は今月中に報告書を出すようねだった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ねだる: to beg someone who indulges you for something, the way a child asks a grandparent. A government that wants a report from a company 求める or 要求する. Blaming someone for a mistake is なじる or とがめる, and praying for the dead is 冥福を祈る.",
+			"ja": "「ねだる」は、甘えて物などを欲しがること。国が会社に報告書を出させようとする場合は「求める・要求する」、失敗を責める場合は「なじる・とがめる」と言う。故人の冥福は「祈る」もので、甘えて欲しがるものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ねだる",
+				"reading": "ねだる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0058",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "統合",
+		"choices": [
+			"旅行の日程は、いちばん忙しい姉の都合に統合して決めた。",
+			"三つの研究所が持つ観測データを統合した結果、地震の起こる仕組みが見えてきた。",
+			"ボウルの卵に牛乳を少しずつ統合し、泡が立たないように静かにかき混ぜる。",
+			"二本の川は町の南の外れで統合し、海へと流れていく。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "統合: to bring several separate things, such as organisations, systems or sets of data, together into one organised whole. Two rivers joining is 合流する, putting milk into eggs is 加える or 混ぜる, and fitting a schedule to someone's convenience is 合わせる.",
+			"ja": "「統合」は、別々の組織や制度、データなどを、まとまりのある一つのものにすること。二本の川が一つになって流れるのは「合流する」、卵に牛乳を入れるのは「加える・混ぜる」、日程を人の都合に沿うようにするのは「合わせる」と言う。いずれも一緒にする、合わせるという点で似ているが、「統合」を使う場面ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "統合",
+				"reading": "とうごう"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0059",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "工面",
+		"choices": [
+			"本棚を窓のほうへ少し工面したら、部屋が前よりも広く感じられるようになった。",
+			"試合の日に力を出し切れるよう、選手たちは早くから体調を工面している。",
+			"初めて一人暮らしをする息子のために、母は役立つ料理の作り方を工面した。",
+			"町の人々は、古紙を集めて売り、祭りの太鼓の修理代を工面した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "工面する: to manage to raise something one lacks, above all money. Shifting a bookcase is ずらす or 動かす, getting one's condition right is 調整する or 整える, and teaching a son how to cook is 教える or 伝授する.",
+			"ja": "「工面」は、必要な金などを、あれこれ手を尽くしてそろえること。本棚の位置を少し変えるのは「ずらす・動かす」、体調は「整える・調整する」、料理の作り方は「教える・伝授する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "工面",
+				"reading": "くめん"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0060",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "かなう",
+		"choices": [
+			"漢字の知識なら兄にも負けないが、暗算の速さではとてもかなわない。",
+			"約束の時間にかなうように、いつもより三十分早く家を出た。",
+			"昨夜飲んだ薬がかなって、今朝はすっかり熱が下がっていた。",
+			"店で試したときはよかったのに、この靴は長く歩くと足にかなわない。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "かなわない here is no match for: the speaker cannot beat the brother at mental arithmetic. かなう also means that a wish comes true. Medicine 効く, one is in time with 間に合う, and shoes 合う the foot. かなう can mean to meet a standard or purpose (理にかなう), but it is not used for the fit of shoes.",
+			"ja": "「かなわない」は、相手に勝てない、及ばないという意味。「かなう」には願いが実現するという意味もある。薬は「効く」、約束の時間には「間に合う」と言う。「理にかなう」のように基準や目的に当てはまるという意味もあるが、靴が足にぴったりする場合は「合う」を使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "かなう",
+				"reading": "かなう"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0061",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "潔い",
+		"choices": [
+			"祖父は九十歳を過ぎた今も足腰が潔く、毎朝一時間の散歩を欠かさない。",
+			"新しい包丁は刃が潔く、硬いかぼちゃも楽に切ることができた。",
+			"社長は、自分が始めた事業でも、見込みがないとわかると潔く手を引いた。",
+			"この坂は見かけよりも潔いので、自転車で下るときは注意が必要だ。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "潔い: ready to accept or give something up without clinging to it or making excuses, today mostly said of a person's attitude or actions. Legs that are still strong are 丈夫 or しっかりしている, a blade that cuts well is 鋭い, and a slope steeper than it looks is 険しい or 急.",
+			"ja": "「潔い」は、未練がましくなく、思い切りがよい様子を表し、今では主に人の態度や行動について言う。足腰が衰えていないことは「丈夫だ・しっかりしている」と言う。刃物がよく切れることは「鋭い」、坂の傾きが大きいことは「急だ・険しい」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "潔い",
+				"reading": "いさぎよい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0062",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "退く",
+		"choices": [
+			"子どもが誤って飲まないように、薬は高い棚の上に退いておいてください。",
+			"川の水が堤防を越えそうになり、見回りをしていた消防団員も高台まで退いた。",
+			"会員証の期限が退いていて、プールに入ることができなかった。",
+			"急な用事ができたので、予約していた旅館を前日に退いた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "退く is read しりぞく here: to move back or withdraw, here to higher ground, and also to step down from a post. A booking is cancelled with 取り消す or キャンセルする, the validity of a card 切れる, and medicine is kept out of reach with しまう or 遠ざける; 退く does not take the thing being moved as its object.",
+			"ja": "「退く（しりぞく）」は、後ろへ下がること、また、地位や活動の場から離れること。ここでは、危険を避けて高台まで下がったことを表す。宿の予約は「取り消す」、会員証の期限は「切れる」と言う。薬を手の届かない場所に置くのは「しまう・遠ざける」である。「退く」は自分が下がることを表す自動詞で、物を移すという意味では使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "退く",
+				"reading": "しりぞく"
+			}
+		}
 	}
 ]

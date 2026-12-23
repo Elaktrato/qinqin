@@ -341,5 +341,54 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-compare-texts-0011",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "投票に行かない人に少額の罰金を科す国がある。日本でも、投票を義務にしてはどうかと思う。今の選挙では、投票する人の多い年代や団体に向けた公約ばかりが目立つ。票にならない人の声は、後回しにされやすいからだ。誰もが投票するとなれば、政治家は、これまで関心を示さなかった人々にも語りかけざるを得なくなる。それがこの制度の最大の利点だろう。無理に行かせてもいいかげんな票が増えるだけだ、という批判はわかる。投票率が上がっただけで満足してしまえば、確かに意味はない。選びたい人がいなければ白紙で出せることを知らせ、候補者の考えを学ぶ機会も併せて設けるべきである。"
+				},
+				{
+					"label": "B",
+					"text": "投票率の低さが問題になるたびに、投票を義務づけるべきだという意見が出る。しかし、行かないことにも理由がある。誰に入れても変わらないという諦めや、選びたい候補者がいないという不満だ。罰を恐れて全員が投票所に足を運べば、数字の上では立派な選挙になる。だが、その数字の陰で、諦めや不満はかえって見えにくくなるだろう。投票率は、いわば政治の体温のようなもので、体温計の目盛りだけを動かしても病気は治らない。政治家が票を入れてくれそうな人にばかり目を向けていることは、私も問題だと思う。だが、それを改めるには、仕事帰りにも寄れる投票所を増やすなど、行きやすい条件を整え、行かない人の声を聞くことから始めるべきだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0011-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"投票を義務にすれば、いいかげんに投票する人が増えてしまう。",
+					"選びたい候補者がいない人は、無理に投票に行かなくてもよい。",
+					"投票に行かない人が多いのは、投票所へ行く手間が大きいからだ。",
+					"投票率の数字が上がるだけでは、政治がよくなったとは言えない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A says that being satisfied with a higher turnout alone would be meaningless, and B says that moving the marks on the thermometer does not cure the illness. Only B touches on making voting easier, and B names resignation and dissatisfaction as the reasons for staying away. Careless votes are a criticism that A quotes. A would have those without a candidate hand in a blank paper, that is, still go and vote.",
+					"ja": "Aは「投票率が上がっただけで満足してしまえば、確かに意味はない」と述べ、Bは体温計の目盛りだけを動かしても病気は治らないと述べている。投票に行きやすくすることに触れているのはBだけで、Bも行かない理由としては諦めや不満を挙げている。いいかげんな票が増えるというのは、Aが紹介している批判である。Aは、選びたい人がいない場合も白紙で投票することを求めているので、行かなくてよいとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0011-2",
+				"stem": "投票の義務化について、AとBはどのように述べているか。",
+				"choices": [
+					"Aは罰金を科さないことを条件に賛成し、Bは投票所の数を増やすことを条件に賛成している。",
+					"AもBも、票を入れてくれる人ばかりを重視する政治家の姿勢を変えることはできないと述べている。",
+					"Aは政治家がより多くの人に目を向けるようになると述べ、Bは人々の不満が見えにくくなると述べている。",
+					"Aは政治に関心のない人が学ぶきっかけになると述べ、Bは罰を恐れる人が増えて投票率が下がると述べている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For A the greatest advantage is that politicians would have to speak to people they have ignored; for B the resignation and discontent would be hidden behind a good figure. A wants chances to learn to be provided alongside, not as a result of the duty, and B expects the turnout to rise. A does not reject fines, and B does not support the duty at all. A thinks that the politicians' attitude would change because of it.",
+					"ja": "Aは、関心を示さなかった人々にも政治家が語りかけざるを得なくなることを最大の利点とし、Bは、諦めや不満が数字の陰で見えにくくなると述べている。Aは学ぶ機会を「併せて設けるべき」だとしているのであって、義務化の効果としてはいない。Bは義務化で投票率が上がることは認めている。Aは罰金を否定しておらず、Bは義務化に賛成していない。Aは、義務化によって政治家の姿勢が変わると考えている。"
+				}
+			}
+		]
 	}
 ]

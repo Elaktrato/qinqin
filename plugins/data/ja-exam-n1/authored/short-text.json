@@ -810,5 +810,121 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "生徒の作文に「よく書けています」と書いて返すと、一人が「どこがですか」と聞きに来た。私は答えに詰まった。よく書けていたのは本当で、うそをついたつもりはない。だが、同じ言葉を、その日だけで十人以上に書いていた。誰に渡しても通用する褒め言葉は、本当に読んでもらえたのかどうかさえ、相手に教えてくれない。それ以来、褒めるときは必ず、作文の中の一文を引くことにしている。褒め方が多少ぎこちなくなっても構わない。私が何に心を動かされたのかは、そのほうがずっとはっきり伝わるはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0039-1",
+				"stem": "筆者が褒め方を変えたのはなぜか。",
+				"choices": [
+					"十人以上の生徒に、事実とは違う褒め言葉を書いていたことを反省したから",
+					"生徒に直すべきところを尋ねられて、すぐに答えることができなかったから",
+					"どの生徒にも同じように、自然でわかりやすい言葉で褒めたいと思ったから",
+					"決まり文句では、作文をどう読んだのかが伝わらないと気づいたから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A phrase that suits anyone does not even tell the student whether the text was really read, so the writer now quotes a sentence. The praise was true (うそをついたつもりはない), so it was not a matter of untrue words. The writer accepts praise that is a little awkward and no longer treats everyone alike. The student asked where the good points were, not what to correct.",
+					"ja": "誰にでも通用する褒め言葉では、読んだのかどうかさえ伝わらないと気づき、作文の一文を引くようにした。「うそをついたつもりはない」とあるので、事実と違うことを書いたのではない。「ぎこちなくなっても構わない」と述べ、一人一人に合わせて褒めているので、同じように自然な言葉でというのも合わない。生徒が尋ねたのは直すべきところではなく、よく書けているところである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "勤め先の診療所の自動ドアは、閉まるのが遅い。冬は冷たい風が入り、「寒い」という苦情が絶えない。早められないかと業者に相談すると、できますが、と昔の点検記録を見せてくれた。以前、つえをついた患者さんが挟まれかけ、わざわざ遅くしたのだという。今、その遅さに助けられている人は、助けられているとは知らないから、何も言ってこない。届いた声だけを頼りに改善を重ねていけば、黙っている人に必要なものを、よかれと思って取り除いてしまいかねないのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0040-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"苦情に応えるだけでは、声を上げない人の役に立っているものを失うおそれがある。",
+					"事故を防ぐためには、多少の不便があっても設備の設定を変えるべきではない。",
+					"苦情が多いのは、設備がそうなっている理由を利用者に説明していないからだ。",
+					"不便を感じている人は、遠慮せずに自分の困っていることを伝えるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Those who are helped by the slow door do not know it and say nothing, so acting only on the complaints that arrive may take away what they need. The silent people are not told to speak up; they are not even aware of being helped. The writer warns about how to decide and gives no general rule against changing settings. Explaining the reason to users is not mentioned.",
+					"ja": "遅いドアに助けられている人は、それを知らないので何も言わない。届いた声だけに応えていると、その人たちに必要なものを取り除きかねないと述べている。黙っている人は助けられていることを知らないだけなので、困っていることを伝えるべきだという話ではない。設定を変えるなという一般的な決まりを述べているのでもない。利用者への説明が足りないとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "橋のたもとの柱に、橋の名が平仮名で「さくらはし」と刻まれていた。地元の人は「さくらばし」と呼んでいる。不思議に思って調べると、川の水が濁らないようにと、濁点を避ける習わしがあるらしい。もちろん、濁点を省けば水が澄むなどと、刻んだ人も本気で信じていたわけではあるまい。渡る人の多くは、気づきもしないだろう。それでも省いた。効き目を当てにせず、誰かに伝わることも当てにしない。だからこそ、濁点のないこの名前は、どんな標語よりも素直に、川を思う気持ちを表しているように見えた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0041-1",
+				"stem": "濁点のない橋の名前について、筆者はどのように感じているか。",
+				"choices": [
+					"川の水を汚さないように人々に呼びかけるうえで、標語よりもはるかに効果が大きい。",
+					"効果も人に気づかれることも期待しないところに、川への思いが素直に表れている。",
+					"濁点を省けば川が澄むと信じていた昔の人の、素朴な考え方がそのまま残されている。",
+					"地元の人が呼ぶ名前と違っているので、由来を知らない人に誤解されてしまいやすい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because the people who carved it counted neither on an effect nor on being noticed, the writer sees a sincere feeling for the river there. The comparison with slogans is about how openly the feeling shows, not about how well it works. The writer doubts that they really believed the water would clear. The local name does differ, but the writer does not speak of misunderstandings.",
+					"ja": "「効き目を当てにせず、誰かに伝わることも当てにしない。だからこそ」川を思う気持ちが素直に表れていると感じている。標語と比べているのは気持ちの表れ方で、呼びかけの効果ではない。水が澄むと「本気で信じていたわけではあるまい」とあるので、信じていた人の考え方だというのも合わない。呼び名との違いは調べるきっかけになっただけで、誤解されやすいとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "市民の皆様\n\n市内バス路線についてのアンケートのお願い\n\n市では、路線の見直しに向けてアンケートを行います。この封筒は、無作為に選んだ2,000世帯にお送りしています。\nご回答は、同居されている18歳以上の方のうち、次の誕生日が最も早く来る方お一人にお願いします。宛名の方でなくても構いません。バスを利用されない方のご意見も参考にいたしますので、普段のご利用にかかわらずお答えください。\n同封の用紙にご記入のうえ、11月20日（金）までにご返送ください。切手は不要です。\n\nみなみ市交通政策課"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0042-1",
+				"stem": "このアンケートに答えるよう求められているのは誰か。",
+				"choices": [
+					"封筒が届いた家の18歳以上の人の中で、市内のバスを最もよく利用している人",
+					"封筒が届いた家に住み、11月20日までに18歳の誕生日を迎える人",
+					"封筒が届いた家の18歳以上の人の中で、これから最初に誕生日を迎える人",
+					"封筒が届いた家の人の中で、宛名に名前が書かれている18歳以上の人"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "One person per household answers: among those aged 18 or over, the one whose birthday comes next. How much one uses the bus does not matter (普段のご利用にかかわらず). The person named on the envelope need not be the one to answer. 20 November is the date by which the form is to be sent back and has nothing to do with the birthday.",
+					"ja": "回答するのは、同居する18歳以上の人のうち、次の誕生日が最も早く来る一人である。「普段のご利用にかかわらず」とあるので、バスをよく利用する人とは限らない。「宛名の方でなくても構いません」とあり、宛名の人に決まっているのでもない。11月20日は用紙を返送する期限で、誕生日とは関係がない。"
+				}
+			}
+		]
 	}
 ]

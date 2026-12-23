@@ -1148,5 +1148,166 @@
 				"reading": "なんこう"
 			}
 		}
+	},
+	{
+		"id": "n1-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "人見知りの娘を心配していたが、転校先のクラスに（　　）溶け込み、三日目には友達を家に連れてきた。",
+		"choices": [
+			"すんなり",
+			"やんわり",
+			"げんなり",
+			"しんなり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "すんなり溶け込む: to fit in smoothly, with no trouble, against the parent's worries. げんなり is being fed up or worn out, やんわり is saying something in a mild way (やんわり断る), and しんなり is going soft and limp, as salted vegetables do.",
+			"ja": "「すんなり」は、物事が抵抗なく順調に進む様子を表し、心配をよそにクラスになじんだことと合う。「げんなり」は、うんざりして元気がなくなる様子。「やんわり」は「やんわり断る」のように、言い方などが穏やかな様子。「しんなり」は、野菜などが張りを失って柔らかくなる様子で、いずれも「溶け込む」様子としては合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "すんなり",
+				"reading": "すんなり"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "人気の料理教室だが、調理台が三つしかないのが（　　）で、これ以上生徒を増やすことができない。",
+		"choices": [
+			"ブランク",
+			"ノルマ",
+			"ギャップ",
+			"ネック"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ネック: a bottleneck, the one thing that holds everything else back, here having just three cooking stations. ギャップ is a gap between two things such as views or generations, ブランク is a period away from work or practice, and ノルマ is a quota one has to meet. None of them names an obstacle.",
+			"ja": "「ネック」は、物事の進行や発展を妨げている点のこと。ここでは、調理台が三つしかないことが、生徒を増やすうえでの妨げになっている。「ギャップ」は考え方などの隔たり、「ブランク」は仕事や練習から離れていた期間、「ノルマ」は割り当てられた仕事の量を表し、いずれも妨げになるものを指す語ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ネック",
+				"reading": "ねっく"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "見知らぬ男にいきなり名前を聞かれた娘は、（　　）同級生の名前を口にしてしまったという。",
+		"choices": [
+			"ことさら",
+			"かねがね",
+			"つとめて",
+			"とっさに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "とっさに: in an instant, without time to think. The girl was taken by surprise and gave someone else's name before she knew it (口にしてしまった). ことさら is on purpose or especially, and つとめて is making a conscious effort (つとめて明るく振る舞う); both clash with something that slipped out. かねがね is for some time now, as in お名前はかねがね伺っております.",
+			"ja": "「とっさに」は、考える間もなく、その瞬間に行動する様子を表す。不意に名前を聞かれ、思わず別の名前が出たという内容に合う。「ことさら」は、わざと、または特別に、という意味、「つとめて」は「つとめて明るく振る舞う」のように、意識して努力する様子で、どちらも思わず「口にしてしまった」ことと合わない。「かねがね」は「おうわさはかねがね伺っています」のように、以前からずっと、という意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "とっさに",
+				"reading": "とっさに"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "町内の運動会は、毎年、元大工の松井さんが、準備の割り振りから片付けの指示まで一人で（　　）いる。",
+		"choices": [
+			"仕切って",
+			"取り次いで",
+			"立て替えて",
+			"切り詰めて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "仕切る here means to run an event, being the one who gives all the instructions. 取り次いで is from 取り次ぐ, to pass on a message or a call, 切り詰めて from 切り詰める, to cut down on spending, and 立て替えて from 立て替える, to pay on someone's behalf for the time being. None of them means being in charge of the whole.",
+			"ja": "「仕切って」の「仕切る」は、部屋などを区切るという意味のほかに、行事などの全体を取りまとめ、指図するという意味がある。「取り次いで」は、人の話や電話などを別の人に伝えること、「切り詰めて」は、費用などを減らして節約すること、「立て替えて」は、人の代わりに一時的に金を払うことを表し、いずれも行事全体を取りまとめることは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "仕切る",
+				"reading": "しきる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "勤めていた出版社を（　　）に退職した彼女は、今も元の上司から翻訳の仕事を任されている。",
+		"choices": [
+			"親密",
+			"良好",
+			"円満",
+			"温厚"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "円満に退職する: to leave a job on good terms, with no quarrel, which is why the former boss still gives her work. 温厚 is a gentle, mild character, 良好 is said of a good state or result (良好な関係, 経過は良好だ), and 親密 is being on close, intimate terms. They have to do with good relations too, but they do not describe how someone leaves a company.",
+			"ja": "「円満に退職する」は、もめ事がなく、双方が納得したうえで会社を辞めること。今も仕事を任されていることと合う。「温厚」は人柄が穏やかで優しいこと、「良好」は「良好な関係」「経過は良好だ」のように状態がよいこと、「親密」は互いに親しく付き合っていることを表す。良い関係に関わる語ではあるが、退職の仕方を表す言い方にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "円満",
+				"reading": "えんまん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "停電が続いたあの夜、思いがけず（　　）を発揮したのは、物置で眠っていた石油ランプだった。",
+		"choices": [
+			"勢力",
+			"威力",
+			"迫力",
+			"威勢"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "威力を発揮する: to show its power, to prove really effective, here the old lamp during the power cut. 威勢 is high spirits (威勢のいい声), 勢力 is influence or force that a group or a typhoon has (勢力を伸ばす), and 迫力 is a gripping intensity that people feel (迫力がある); these are not used with 発揮する to say that a tool turned out to be useful.",
+			"ja": "「威力を発揮する」は、優れた働きや効果を示すことで、停電の夜にランプが大いに役立ったことを表す。「威勢」は「威勢のいい声」のように勢いがあって元気なこと、「勢力」は「勢力を伸ばす」のように他を支配する力や台風などの強さ、「迫力」は「迫力がある」のように見る人の心に迫る力を表す。どれも、道具が役に立ったと言うときに「発揮する」と組み合わせる語ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "威力",
+				"reading": "いりょく"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "全員が同じ手順で作ったはずなのに、オーブンから出したパンの膨らみ方は（　　）だった。",
+		"choices": [
+			"すれすれ",
+			"まちまち",
+			"うやむや",
+			"ちりぢり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "まちまち: different from one to the next, not uniform. ちりぢり is people or things that were together being scattered in all directions, うやむや is a matter left vague and unsettled, and すれすれ is almost touching or barely within a limit.",
+			"ja": "「まちまち」は、それぞれが異なっていてそろわない様子を表す。同じ手順なのに膨らみ方が違ったという内容に合う。「ちりぢり」は、まとまっていた人や物が別々の方向に散らばる様子で、違いがあることは表さない。「うやむや」は、物事がはっきりしないまま終わる様子。「すれすれ」は、触れそうなほど近い様子や、限度ぎりぎりの様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "まちまち",
+				"reading": "まちまち"
+			}
+		}
 	}
 ]

@@ -1230,5 +1230,181 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-medium-text-0038",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "貯金のために家計簿をつけ始めた。家賃、食費、交通費、光熱費と項目を立て、どこに無駄があるのかを突き止めてやろうと意気込んでいた。ところが三か月後に集計してみると、家賃と食費に次いで金額が大きかったのは、交通費でも光熱費でもなく「その他」だった。\n\nこれでは何に使ったのかわからない。そこで私は、「その他」の中身を一つずつ書き出してみた。友人が開いた店への祝いの花。下の部屋に水を漏らしてしまい、おわびに持っていった菓子。旅先で急な雨に降られて買った、派手な柄の傘。初めは、こうした出費を減らせば貯金ができると考えていた。だが、眺めているうちに、__妙なことに気がついた__。食費や交通費の欄を見ても、その月に何があったのか何一つ思い出せないのに、「その他」の一行一行からは、その日の天気まで浮かんでくるのである。\n\n考えてみれば、項目というものは、あらかじめ予想のつく暮らしに合わせて立てるものだ。そこに収まらない出費とは、つまり、予想のつかなかった出来事の跡なのだろう。腹の立つ出費もあれば、あってよかったと思う出費もあるが、どちらも私の計画の外からやって来たものだった。\n\nそれからも家計簿は続けている。無駄を見つけるためには、もちろん役に立つ。ただ、「その他」を細かい項目に分けて、なくしてしまおうとは思わなくなった。今月はこの欄に何が入るのか、月の初めの私にはまだわからない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0038-1",
+				"stem": "__妙なことに気がついた__とあるが、どのようなことに気がついたのか。",
+				"choices": [
+					"減らそうとしていた出費の中に、本当は食費に入れるべきものがあること",
+					"分類できなかった出費のほうが、一か月の食費よりもずっと金額が大きいこと",
+					"食費や交通費の欄にも、減らすことのできる出費が多く含まれていること",
+					"分類できなかった出費のほうが、そのときの出来事をよく思い出させること"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The food and transport columns recall nothing, while each line under その他 brings back even the weather of the day. By amount その他 came after rent and food, not above food, and that had been known since the totals were added up. The text says nothing about savings to be found in food and transport, or about lines entered in the wrong column.",
+					"ja": "直後に、食費や交通費の欄からは何も思い出せないのに、「その他」の一行一行からはその日の天気まで浮かぶとある。金額については「食費に次いで」大きかったとあり、食費より大きいのではない。しかも、それは集計したときにわかっていたことである。食費や交通費に減らせる出費があることや、項目の入れ間違いがあることは述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0038-2",
+				"stem": "家計簿の「その他」について、筆者は今どのように考えているか。",
+				"choices": [
+					"予想できなかった出来事の跡なので、そのまま残しておけばよい。",
+					"中身がわかるように、より細かい項目に分けて記録するべきだ。",
+					"無駄な出費が集まる欄なので、できるだけ金額を減らすべきだ。",
+					"思い出を書き残すためのものなので、金額にこだわらなくてよい。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer sees the column as the trace of things that could not be foreseen and no longer wants to get rid of it by splitting it up. Cutting these costs was the first idea, before the discovery. Dividing it into finer items is what the writer has given up. The household book is still said to be useful for finding waste, so the amounts do matter.",
+					"ja": "「その他」は「予想のつかなかった出来事の跡」であり、細かく分けてなくそうとは思わなくなったと述べている。金額を減らすというのは、中身を眺める前の考えである。細かい項目に分けることは、今はしようと思っていない。家計簿は無駄を見つけるのに役立つとも述べているので、金額にこだわらなくてよいという考えでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0039",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "米や麦をますで量って売り買いしていた時代、争いの種になったのは、ますの大きさだけではなかった。同じますを使っても、縁より高く山のように盛るのと、棒で平らにならすのとでは、中身の量が違ってくる。高い所から勢いよく注げば、粒が詰まって、いっそう多く入る。ますをそろえただけでは、__量をそろえたことにはならない__のである。\n\nだから、取引の決まりには、どんなますを使うかだけでなく、どう盛るかまで書かれることがあった。細かすぎるように見えるが、受け取る側と渡す側の利害が正面からぶつかる場では、そこまで決めておかなければ、「一杯」という言葉は意味を持たなかったのだろう。\n\n長さも重さも世界共通の単位で表せるようになった今、こうした争いは昔話に思える。けれども、数字がどのように量られたのかという問題まで消えたわけではない。例えば、日本の住宅広告にある「駅から徒歩五分」は、道のりを分速八十メートルで割って出した数字である。信号で待つ時間も、坂の上り下りも、そこには入っていない。広告がうそをついているのではない。決められたとおりに計算すれば、そうなるのだ。\n\n単位が統一されると、私たちは数字を見ただけで、同じものを比べている気になる。だが、数字が答えてくれるのは、量り方についての取り決めを知っている人に対してだけである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0039-1",
+				"stem": "__量をそろえたことにはならない__とあるが、なぜか。",
+				"choices": [
+					"地域によって使われるますの大きさが大きく異なっていたから",
+					"米と麦とでは、粒の大きさや詰まり方に違いがあったから",
+					"ますへの入れ方によって、実際に入る量が変わってしまうから",
+					"取引の決まりを守らずに、多く盛ろうとする人がいたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The same measure holds more when it is heaped or filled from a height and less when it is levelled off. Differences in the size of the measure are ruled out here, as the sentence is about what happens even when the measures are the same. The text does not compare rice with wheat, and nobody is said to break the rules; rules on how to fill were made because of this problem.",
+					"ja": "同じますでも、山盛りにするか平らにならすか、高い所から注ぐかによって、中身の量が違ってくると述べている。ここで問題にしているのは、ますをそろえてもなお残る違いなので、ますの大きさの違いは理由にならない。米と麦の違いは比べていない。盛り方の決まりは、この問題があったために作られたもので、決まりを破る人がいたとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0039-2",
+				"stem": "筆者が「駅から徒歩五分」の例を挙げて言いたいことは何か。",
+				"choices": [
+					"同じ単位を使っていても、計算の決まりが国ごとに違うので、比べることはできない。",
+					"正しい数字でも、どう量られたのかを知らなければ、意味を取り違えることがある。",
+					"実際にかかる時間がわかるように、信号や坂も含めて計算する決まりに改めるべきだ。",
+					"広告に使われる数字は、売る側に都合よく作られているので、信用してはならない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The figure is correct by its rule, but one who does not know that lights and slopes are left out will misread it: numbers answer only those who know how they were measured. The text says plainly that the advertisement does not lie. Rules that differ from country to country are not mentioned, and the writer does not ask for the rule to be changed.",
+					"ja": "広告の数字は決まりどおりの正しいものだが、信号や坂が入っていないことを知らなければ、誤って受け取ることになる。最後の文の「量り方についての取り決めを知っている人に対してだけ」がその主張である。「広告がうそをついているのではない」とあるので、信用してはならないという主張ではない。国ごとの決まりの違いには触れていない。計算の決まりを改めるべきだとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0040",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "十六年一緒に暮らした犬が、食べ物を受け付けなくなった。獣医師は、入院して点滴を続ければ何週間かは生きられるかもしれないし、家に連れて帰るという道もある、と言った。どちらがよいとは言わなかった。\n\n三日迷って、私は家に連れて帰った。五日後の朝、犬はいつもの毛布の上で息を引き取った。知らせを聞いた友人たちは、「家で過ごせて幸せだったと思うよ」と口々に言ってくれた。ありがたかったが、うなずきながら、私は__どこか後ろめたかった__。幸せだったかどうか、犬に聞いたわけではない。もっと生きたかったのかもしれないし、痛みを取ってほしかったのかもしれない。それを「幸せだった」と言い切ってしまえば、決めたのは私だという事実が、犬の望みだったかのように塗り替えられてしまう。\n\nしばらくして、薬の残りを返しに行くと、獣医師は言った。「正しかったかどうかは、私にもわかりません。ただ、わからないのに決めなければならないのが、飼い主というものです」。慰めの言葉ではなかった。それなのに、私はその日、初めて少し楽になった。\n\nあれでよかったのだ、とは今も思えずにいる。だが、思えないままでいることを、もう苦しいとは感じない。言葉を持たない相手と暮らすとは、最後まで、答え合わせのできない問いを引き受けることだったのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0040-1",
+				"stem": "__どこか後ろめたかった__とあるが、なぜか。",
+				"choices": [
+					"自分の下した決断を、犬自身の望みだったことにしてしまうように感じたから",
+					"犬をもっと長く生きさせる方法があったことを、友人たちに隠していたから",
+					"友人たちの言葉が、本心からのものではないとわかっていたから",
+					"犬がもっと生きたいと思っていたことに、後になって気がついたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Agreeing that the dog was happy would repaint the writer's own decision as the dog's wish. Nothing says that the writer hid the hospital option from the friends, and the writer was grateful for their words without doubting that they meant them. That the dog wanted to live longer is only a possibility (かもしれない), not something the writer found out.",
+					"ja": "「幸せだった」と言い切れば、自分が決めたという事実が「犬の望みだったかのように塗り替えられてしまう」と述べている。入院という方法を友人に隠していたという記述はない。友人の言葉は「ありがたかった」とあり、本心を疑ってはいない。犬がもっと生きたかったというのは「かもしれない」という可能性で、気がついた事実ではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0040-2",
+				"stem": "獣医師の言葉を聞いた後の筆者の気持ちに合うものはどれか。",
+				"choices": [
+					"獣医師が初めから勧めてくれていれば、三日も迷わずに済んだ。",
+					"決断が正しかったかどうかは、わからないままで構わない。",
+					"一緒に暮らすうちに、犬の気持ちをもっと理解しておくべきだった。",
+					"家に連れて帰ったのは、犬のためにはやはり正しい判断だった。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer still cannot think that it was right, but no longer suffers from that, and accepts a question that has no way of being checked. あれでよかったのだ、とは今も思えずにいる rules out being convinced of the decision. The writer does not blame the vet for not recommending a course; the words brought relief. The last sentence says that the answer cannot be checked with a being without words, not that one should have understood it better.",
+					"ja": "よかったとは今も思えないが、「思えないままでいることを、もう苦しいとは感じない」と述べ、答え合わせのできない問いを引き受けている。したがって、正しい判断だったと確信しているのではない。どちらがよいか言わなかった獣医師への不満は述べておらず、その言葉で楽になっている。言葉を持たない相手の答えは確かめようがないとしているので、もっと理解しておくべきだったという後悔でもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0041",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "学生の頃、靴屋でアルバイトをしていた。客が入ってくると、私はすぐに近寄って「何かお探しですか」と声をかけた。親切のつもりだったが、客はたいてい「見ているだけなので」と言い、しばらくすると店を出ていってしまう。\n\n同じ店に、よく売る先輩がいた。口のうまい人ではない。見ていると、棚の靴を並べ直しながら、「その型は今朝入ったばかりなんですよ」とか、「今日は風が強いですね」とか、独り言のようなことを言っている。客は返事をしたりしなかったりだが、不思議と帰らず、そのうち自分から「二十四センチはありますか」と尋ねるのだった。\n\nこつを聞くと、先輩は「__質問をしないこと__かな」と言った。何を探しているのかと聞かれると、客は答えを用意しなければならない。まだ決めていない人は、決めていないことを責められたような気になる。だから、返事をしてもしなくてもいいことだけを言って、「聞きたいことがあれば、ここに人がいますよ」と知らせておけばいいのだ、と。\n\nあれから二十年がたち、今の私には、学校から帰っても口をきかない中学生の娘がいる。「何かあったの」と聞けば、「別に」で終わる。この頃は台所で野菜を切りながら、隣の猫がまた太ったよ、などと言うことにしている。返事はまだ、めったにない。それでも娘は、前より長く居間にいる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0041-1",
+				"stem": "先輩が__質問をしないこと__を心がけていたのはなぜか。",
+				"choices": [
+					"客の探している物は、様子を見ればだいたいわかるから",
+					"店員が話しかけないほうが、客は自由に靴を選べるから",
+					"答えを求められると、客が負担に感じてしまうから",
+					"口がうまくないので、客に聞き返されると困ってしまうから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A question obliges customers to have an answer ready, and those who have not decided feel blamed for it. The senior does not claim to be able to tell what people want. Not being a smooth talker is the writer's remark, not the reason given. The senior does speak to customers, only without asking for a reply.",
+					"ja": "質問されると客は答えを用意しなければならず、決めていない人は責められたような気になるからだと先輩は説明している。客の探し物が様子からわかるとは言っていない。口がうまくないというのは筆者から見た先輩の印象で、質問をしない理由ではない。先輩は返事の要らないことを自分から口にしているので、話しかけないほうがよいという考えでもない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0041-2",
+				"stem": "娘に対する筆者の接し方について、文章の内容に合うものはどれか。",
+				"choices": [
+					"学校での出来事を知るために、さりげない質問を少しずつ重ねるようにしている。",
+					"話題を工夫して、娘が思わず返事をしたくなるように仕向けようとしている。",
+					"話しかけるのを控えて、娘が自分から近づいてくるのをじっと待つようにしている。",
+					"返事を求めずに声をかけ、話したくなれば聞く人がいると伝えようとしている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer does with the daughter what the senior did in the shop: says things that need no reply and so lets her know that someone is there. The aim is not to draw a reply out of her; replies are rare, and the writer notes instead that she stays longer. The writer does keep talking to her, and asking 何かあったの is the way that has been given up.",
+					"ja": "先輩のやり方と同じように、返事をしてもしなくてもいいことを言って、聞く人がここにいると知らせている。返事は「めったにない」が、「それでも」娘が居間にいる時間が延びたことに目を向けており、返事を引き出すことがねらいではない。声はかけ続けているので、話しかけるのを控えているのでもない。質問をすることは、「別に」で終わるので、やめた方法である。"
+				}
+			}
+		]
 	}
 ]

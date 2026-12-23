@@ -848,5 +848,126 @@
 			"en": "優勝こそ 逃したが 部員が十人に満たない チームとしては 胸を張っていい 成績だ: they missed the title, but for a team with fewer than ten members it is a result to be proud of. 〜こそ…が makes a concession, 部員が十人に満たない describes チーム, and 胸を張っていい describes 成績. The third part is チームとしては.",
 			"ja": "「逃したが 部員が十人に満たない チームとしては 胸を張っていい」の順になる。「優勝こそ逃したが」は、優勝できなかったことを認めたうえで、後の評価につなげる言い方である。「部員が十人に満たない」は「チーム」を、「胸を張っていい」は「成績」を修飾する。三番目は「チームとしては」。"
 		}
+	},
+	{
+		"id": "n1-sentence-order-0048",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖父が戦後の暮らしについて語り始めると、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 気がしてくる。",
+		"choices": [
+			"つい先週の",
+			"出来事を聞いているような",
+			"遠い昔の話",
+			"というより"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "遠い昔の話 というより つい先週の 出来事を聞いているような 気がしてくる: it feels less like a story of long ago than like hearing about something that happened only last week. というより follows the description being set aside, 遠い昔の話, and つい先週の describes 出来事. つい先週の cannot describe 遠い昔の話, as the two contradict each other. The third part is つい先週の.",
+			"ja": "「遠い昔の話 というより つい先週の 出来事を聞いているような」の順になる。「というより」は、退けられるほうの表現である「遠い昔の話」に付く。「つい先週の」は「出来事」を修飾し、「遠い昔の話」とは意味が矛盾するので結び付かない。「聞いているような」は「気がしてくる」につながるので最後に来る。三番目は「つい先週の」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-to-iu-yori"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0049",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "もう亡くなった作家だが、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ みたい。",
+		"choices": [
+			"ものなら",
+			"あの謎めいた結末の",
+			"会って話せる",
+			"本当の意味を尋ねて"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "会って話せる ものなら あの謎めいた結末の 本当の意味を尋ねて みたい: the writer is dead, but if only it were possible to meet and talk, I would like to ask what that puzzling ending really means. ものなら follows a verb of possibility and expresses a wish that can hardly come true. あの謎めいた結末の describes 本当の意味, and 尋ねて leads to みたい. The third part is あの謎めいた結末の.",
+			"ja": "「会って話せる ものなら あの謎めいた結末の 本当の意味を尋ねて」の順になる。「ものなら」は「話せる」のような可能を表す動詞に付き、実現の難しい願いを仮定する。「あの謎めいた結末の」は「本当の意味」を修飾し、「尋ねて」が「みたい」につながる。三番目は「あの謎めいた結末の」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-mono-nara"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0050",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "私が案を説明し終えても、部長は ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ だけだった。",
+		"choices": [
+			"浮かべている",
+			"曖昧な笑みを",
+			"賛成とも",
+			"反対ともつかない"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "賛成とも 反対ともつかない 曖昧な笑みを 浮かべている だけだった: even when I had finished, the manager only wore a vague smile that could have meant either yes or no. AともBともつかない is one unit, impossible to tell A from B, and it describes 曖昧な笑み. 笑みを浮かべる goes together and is followed by だけだった. The second part is 反対ともつかない.",
+			"ja": "「賛成とも 反対ともつかない 曖昧な笑みを 浮かべている」の順になる。「AともBともつかない」で、AなのかBなのかはっきりしないという意味になり、「曖昧な笑み」を修飾する。「笑みを浮かべる」がまとまり、「浮かべている」が「だけだった」につながる。二番目は「反対ともつかない」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0051",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "ラジオに古い電池を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 限らない。",
+		"choices": [
+			"壊れないとも",
+			"何年も放っておくと",
+			"液が漏れて",
+			"入れたまま"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "入れたまま 何年も放っておくと 液が漏れて 壊れないとも 限らない: if you leave old batteries in a radio for years, they may leak and break it. ラジオに電池を needs 入れたまま, which describes how the radio is left (放っておく). 液が漏れて is the cause of 壊れる, and ないとも限らない means it might well happen. The third part is 液が漏れて.",
+			"ja": "「入れたまま 何年も放っておくと 液が漏れて 壊れないとも」の順になる。「ラジオに古い電池を」は「入れたまま」につながり、その状態で「放っておく」。「液が漏れて」は「壊れる」原因で、「ないとも限らない」は、そうなる可能性があるという意味になる。三番目は「液が漏れて」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0052",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "雪国で育った私にとって、この程度の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ はない。",
+		"choices": [
+			"思えば",
+			"故郷の冬を",
+			"どうということ",
+			"寒さなど"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "この程度の 寒さなど 故郷の冬を 思えば どうということ はない: for me, raised in snow country, cold like this is nothing when I think of the winters at home. この程度の describes 寒さ; it cannot describe 故郷の冬, which is the harsh winter used for comparison. 故郷の冬を is the object of 思えば, and どうということはない is a set phrase, it is nothing special. The third part is 思えば.",
+			"ja": "「寒さなど 故郷の冬を 思えば どうということ」の順になる。「この程度の」は「寒さ」を修飾する。「故郷の冬」に付けると、比べる基準である厳しい冬を大したことがないと言うことになり、文意が通らない。「故郷の冬を」は「思えば」の目的語になる。「どうということはない」は、大したことではないという意味の決まった言い方なので、「どうということ」が最後に来る。三番目は「思えば」。"
+		}
 	}
 ]

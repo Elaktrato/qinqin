@@ -411,5 +411,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、錠の修理や解錠（注）を仕事とする人が書いた文章である。\n\n「どんな鍵でも開けられるんですか」と聞かれると、時間さえもらえれば、と答えることにしている。自慢ではない。錠とは、もともとそういうものなのだ。どれほど頑丈でも、開けるのに手間がかかるというだけで、絶対に開かないわけではない。駆け出しの頃の私は、その手間をどこまで縮められるかということばかり考えていた。\n\nある日の昼間、高校生の息子の部屋を開けてほしいという依頼があった。この頃はろくに口もきかず、部屋に鍵までかけて学校へ行くのだと、両親は疲れた顔で言う。簡単な作りの錠で、一分もあれば開く。私は工具を取り出し、そこで__手が止まった__。こんなドアは、父親が肩で強く押しただけで開いてしまう。それくらい、息子も承知しているはずだ。だとすれば、この鍵は人を入れないためのものではない。「入る前に、僕に聞いてくれ」と言っているのではないか。息子さんが帰ってからにしませんか、と私は言った。父親は、何のために呼んだと思っているんだ、と声を荒らげた。結局、代金は受け取らずに帰った。その後のことは知らない。\n\nそれ以来、錠というものが違って見えるようになった。旅行かばんの小さな錠も、庭の木戸の掛け金も、その気になれば誰にでも壊せる。それでも役に立っているのは、見た人のほとんどが、断られていると察して引き返すからだ。錠とは、いわば__金属でできた言葉__なのだと思う。\n\n去年の秋には、夫を亡くしたばかりの女性に呼ばれた。机の引き出しに鍵がかかっているが、肝心の鍵がどこにもないという。断る人はもういないのだから、今度はためらわなかった。ほどなく錠が外れ、「開きましたよ」と告げると、女性は取っ手に指をかけたまま、しばらく動かなかった。それから、引き出しを引かずに言った。「もう一度、閉めていただけますか」。いつでも開けられるとわかれば、今はそれでいいのだという。私は錠を掛け直し、新しく作った鍵を渡した。\n\n開けて、また閉める。はた目には、何もしなかったのと変わらない。だが、鍵がないうちは、どうすれば開くかということしか頭に浮かばない。開けられるようになって初めて、人は、開けるのか、開けないでおくのかを考え始める。早く開けることだけを誇りにしていた頃の私なら、あの日の仕事を無駄骨だと思っただろう。今は、鍵を手にした人が迷えるようにするところまでが、自分の仕事だと思っている。\n\n（注）解錠：かかっている錠を開けること"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0011-1",
+				"stem": "筆者の__手が止まった__のはなぜか。",
+				"choices": [
+					"本人の留守に部屋を開けてはならないという、仕事上の決まりを思い出したから",
+					"父親が力を入れて押せば開くドアなので、自分が開けるまでもないと思ったから",
+					"鍵をかけたことに、黙って入らないでほしいという息子の気持ちを感じたから",
+					"両親が疲れた顔をしていたので、先に詳しい事情を聞くべきだと思ったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The son must know that the door would give way to a push, so the lock is there to say 入る前に、僕に聞いてくれ. That the father could open it is the clue to this reading, not a reason for calling the work unnecessary. The parents' tired faces are only described. The writer suggests waiting for the son because of what the lock says, and no rule of the trade is mentioned.",
+					"ja": "父親が押せば開くことは息子も承知しているはずなので、鍵は「入る前に、僕に聞いてくれ」という気持ちを伝えるものだと考えたのである。押せば開くというのは、そう考える手がかりであって、自分が開けるまでもないという理由ではない。両親の疲れた顔は様子を述べただけで、事情を詳しく聞こうとしたとは書かれていない。本人の帰りを待とうと言ったのは鍵の意味を考えたからで、仕事上の決まりには触れていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0011-2",
+				"stem": "錠が__金属でできた言葉__だとは、どういうことか。",
+				"choices": [
+					"簡単に壊されてしまうので、口で注意するのと同じくらい効果が薄いということ",
+					"壊れにくさではなく、入るなと伝えることで役に立っているということ",
+					"頑丈であるほど、中の物を大切に思う持ち主の気持ちが強く伝わるということ",
+					"作りをよく見れば、それを取り付けた人の性格や暮らしぶりが読み取れるということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Small locks can be broken by anyone who wants to, and still work because people see that they are being refused and turn back. Strength is what the writer says does not matter here, so a sturdier lock does not say it more loudly. The writer stresses that such locks are useful, not that they have little effect. Reading the owner's character from the lock is not mentioned.",
+					"ja": "誰にでも壊せる錠が役に立つのは、見た人が「断られていると察して引き返すから」だと述べている。小さな錠でも役に立つという話なので、頑丈であるほど気持ちが強く伝わるというのは合わない。「それでも役に立っている」とあるので、効果が薄いと言いたいのでもない。錠の作りから取り付けた人の性格や暮らしぶりがわかるとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0011-3",
+				"stem": "筆者は今、自分の仕事をどのように考えているか。",
+				"choices": [
+					"開けられるようにして、開けるかどうかを本人が決められるようにする仕事",
+					"開けた後で依頼した人が悔やむことのないように、開けるべきかどうかを助言する仕事",
+					"持ち主が亡くなった後も、その人が隠しておきたかった物を人の目から守る仕事",
+					"依頼した人を待たせないように、どのような錠でもできるだけ短い時間で開ける仕事"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Only when it can be opened do people begin to think about whether to open it, and the writer's work goes as far as making that possible. The widow decided by herself; the writer gave her no advice. Opening things as fast as possible was the writer's pride as a beginner. The writer did open the drawer without hesitation and handed over a key, so it is not about guarding what the dead wished to hide.",
+					"ja": "開けられるようになって初めて人は開けるかどうかを考え始めると述べ、「鍵を手にした人が迷えるようにするところまで」が仕事だとしている。引き出しを開けないと決めたのは女性自身で、筆者は助言をしていない。できるだけ早く開けることは、駆け出しの頃に誇りにしていたことである。引き出しはためらわずに開け、鍵も渡しているので、亡くなった人の隠したい物を守ろうとしているのでもない。"
+				}
+			}
+		]
 	}
 ]

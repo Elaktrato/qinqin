@@ -1302,5 +1302,190 @@
 			"en": "〜てはいられない plus なる: could no longer afford to say such a thing. With a child to support, a low salary does matter. 言わずにはいられなくなった (could not help saying) and 言わざるを得なくなった (was forced to say) would mean that the parent came to say it, the opposite; 言うまでもなくなった would mean it no longer needed saying.",
 			"ja": "「〜てはいられない」は、状況のために、そうし続けることは許されないという意味。子どもを育てるようになり、給料は安くてもいいなどとのんきなことは言えなくなった、という内容になる。「言わずにはいられなくなった」は、言いたい気持ちを抑えられなくなったこと、「言わざるを得なくなった」は、仕方なく言うようになったことで、どちらも言うという逆の結果になる。「言うまでもなくなった」は、言う必要がなくなったという意味である。"
 		}
+	},
+	{
+		"id": "n1-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "合格点に（　　）、この検定では、すべての答案を二人の採点者が読むことになっている。",
+		"choices": [
+			"届きこそすれ",
+			"届こうにも届かず",
+			"届こうが届くまいが",
+			"届くか届かないかのうちに"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vようが Vまいが: whether or not. All answers are read by two people, so it makes no difference whether the pass mark is reached. 届こうにも届かず is trying to reach it but being unable to, 届くか届かないかのうちに is at almost the very moment of reaching it, and 届きこそすれ is it may reach it, but certainly not the opposite. None of them means regardless.",
+			"ja": "「〜ようが〜まいが」は、そうであってもなくても関係なく、という意味。「すべての答案」を読むのだから、合格点に達しているかどうかは問題にならない。「届こうにも届かず」は、届きたくても届かないこと、「届くか届かないかのうちに」は、届くのとほぼ同時にということ、「届きこそすれ」は、届くことはあっても反対のことはないということを表し、「どちらでも関係なく」という意味にはならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-ouga-maiga"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "うちの給湯器（　　）、冷え込みの厳しい朝に限って動かなくなるのだから、まったく腹が立つ。",
+		"choices": [
+			"ならでは",
+			"とあれば",
+			"にしては",
+			"ときたら"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nときたら: brings up a familiar person or thing in order to complain about it, which goes with 腹が立つ. とあれば is if it is for or a matter of N, にしては is considering that it is N (it is surprisingly …), and ならでは is something that only N can offer, normally praise.",
+			"ja": "「Nときたら」は、身近な人や物を話題に出し、不満やあきれた気持ちを述べる言い方で、「腹が立つ」と合う。「とあれば」は、Nという事情ならという条件を表す。「にしては」は、Nから予想されることと違うという意味で、「うちの給湯器」には予想の基準になる内容がない。「ならでは」は、Nだけが持つ良さを表し、普通は高い評価を述べるのに使う。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-tokitara"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟は節約すると宣言した翌日に高い釣りざおを買い、とうとう私に昼食代まで借りに来る（　　）。",
+		"choices": [
+			"始末だ",
+			"までのことだ",
+			"に限る",
+			"に越したことはない"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "V始末だ: things have got so bad that they end up like this, said with annoyance after a string of bad things. とうとう and まで fit that. までのことだ is one will simply do that (nothing more is needed), に限る is that it is the best thing to do, and に越したことはない is that it would be best; the last two would recommend borrowing the money.",
+			"ja": "「V始末だ」は、よくないことが重なった末に、とうとうこんな困った結果になったという、あきれた気持ちを表す。「とうとう」「昼食代まで」と合う。「までのことだ」は、ほかに方法がなければそうするだけだという意味や、それだけの理由だという意味を表す。「に限る」はそれが一番よい、「に越したことはない」はそのほうがよいという意味で、金を借りに来るのを勧めることになってしまう。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-shimatsuda"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0097",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "雨の日でも満席になる一階の食堂（　　）、同じ建物の二階にある喫茶室は、昼どきでも数えるほどしか客がいない。",
+		"choices": [
+			"にもまして",
+			"とあいまって",
+			"もさることながら",
+			"にひきかえ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nにひきかえ: in contrast to N, setting two opposite cases side by side: a full restaurant and an almost empty tea room. にもまして is even more than N, とあいまって is combined with N, and もさることながら is N of course, but this even more. All three line up things that point the same way, not opposites.",
+			"ja": "「Nにひきかえ」は、Nとは反対に、という意味で、満席の食堂と客の少ない喫茶室とを対比している。「にもまして」はN以上に、「とあいまって」はNと影響し合って、「もさることながら」はNはもちろんだがそれ以上に、という意味である。この三つは同じ方向の事柄を並べるときに使うので、正反対の二つの店の様子を比べるこの文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-nihikikae"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0098",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "壁を明るい色に塗り替えた（　　）、待合室が前よりもいくらか広く感じられる。",
+		"choices": [
+			"ものの",
+			"せいか",
+			"ばかりに",
+			"からには"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "せいか: perhaps because of, a cause one is not sure of; it can be used for good results too. ばかりに is just because of that, with a bad and regretted result. からには is now that one has, followed by a resolve or duty, and ものの is although, which would need a result that goes against expectations.",
+			"ja": "「せいか」は、はっきりとは言い切れないが、それが原因かもしれないという意味で、悪い結果に限らず使える。「ばかりに」は、それだけが原因で悪い結果になったという残念な気持ちを表す。「からには」は、そうした以上は当然、という意味で、後に決意や義務などが来る。「ものの」は、「〜けれども」という意味で、後に予想や期待に反する内容が来る。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-seika"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0099",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "真冬（　　）、五月の昼間にそんな厚いコートを着ていたら、汗だくになってしまうよ。",
+		"choices": [
+			"ではあるまいし",
+			"であればこそ",
+			"ともなると",
+			"をよそに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nではあるまいし: it is not as if it were N, so what someone is doing is out of place; here a thick coat in May. であればこそ is precisely because it is N, をよそに is ignoring N, and ともなると is once it comes to N. であればこそ and ともなると would take it to be midwinter, which contradicts 五月の昼間.",
+			"ja": "「Nではあるまいし」は、Nではないのだから、という意味で、相手の行動などがその場に合わないことを注意したり批判したりするときに使う。五月に厚いコートを着ているのはおかしいと言っている。「であればこそ」は、Nだからこそ、「ともなると」は、Nほどの時期や段階になれば当然、という意味で、どちらも真冬であることになり、「五月の昼間」と矛盾する。「をよそに」は、Nを気にかけないで、という意味で、五月の服装の話につながらない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0100",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "主催者（　　）、駅の外まで行列が延びるとは思ってもいなかったに違いない。",
+		"choices": [
+			"を問わず",
+			"にしては",
+			"にしたところで",
+			"をおいて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nにしたところで: even N, even from N's position, followed by something negative: the organisers themselves cannot have expected it either. にしては is considering that it is N, を問わず is regardless of N, and をおいて, used as をおいてほかにない, is apart from N. None of them says that N is no exception.",
+			"ja": "「Nにしたところで」は、Nの立場でも、Nであってもやはり、という意味で、後に否定的な内容が来ることが多い。主催者でさえ予想していなかったと推測している。「にしては」は、Nから予想されることと違って、という意味。「を問わず」は「経験を問わず」のように、Nに関係なくという意味。「をおいて」は「〜をおいてほかにない」の形で、N以外にはないという意味を表し、いずれも「主催者も例外ではない」という意味にはならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0101",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "謝って（　　）。壊れたのは、亡くなった作者がこの世に一つだけ残した作品なのだ。",
+		"choices": [
+			"済むに決まっている",
+			"済まないものでもない",
+			"済んだも同然だ",
+			"済む話ではない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vて済む話ではない: it is not something that can be settled just by doing that. A work that can never be replaced has been broken, so an apology is not enough. 済まないものでもない is it is not impossible to settle it that way, 済んだも同然だ is it is as good as settled, and 済むに決まっている is it will surely be settled; all three make light of the damage, against the second sentence.",
+			"ja": "「Vて済む話ではない」は、そうするだけで解決するような軽い問題ではないという意味で、二度と手に入らない作品が壊れたことと合う。「済まないものでもない」は、済む可能性もあるという意味、「済んだも同然だ」は、もう解決したのとほとんど同じだという意味、「済むに決まっている」は、必ず解決するという確信を表す。いずれも事態を軽く見ることになり、後の文の内容と合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0102",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（電話で）\n「先週お送りした図面の件でお電話いたしました。もう（　　）でしょうか。」",
+		"choices": [
+			"お目にかかれました",
+			"拝見していただけました",
+			"ご覧いただけました",
+			"お見せいただけました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The caller asks whether the other person has seen the drawings: ご覧いただく raises the person who looks. 拝見する is a humble word for one's own looking, so 拝見していただく wrongly lowers the other person. お目にかかる is to meet someone, and お見せいただく would have the other person show the drawings to the caller.",
+			"ja": "図面を見るのは相手なので、尊敬語の「ご覧」を使った「ご覧いただけました」が適切である。「拝見する」は自分が見ることをへりくだって言う語なので、「拝見していただけました」と相手の動作に使うのは誤り。「お目にかかる」は人に会うことの謙譲語である。「お見せいただけました」では、相手がこちらに図面を見せることになってしまい、図面を送った側の質問に合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0103",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "通りかかった客が値札の前で足を止めた（　　）、店主はすかさず試食の皿を差し出した。",
+		"choices": [
+			"とばかりに",
+			"と見るや",
+			"というより",
+			"とはいえ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vたと見るや: as soon as one sees that, one acts at once; it goes with すかさず (without missing a beat). とばかりに is as if to say, というより is rather than, and とはいえ is although. None of them presents the customer's stopping as the signal that the owner reacts to.",
+			"ja": "「Vたと見るや」は、そうなったと見て取ると、すぐに次の行動に移る様子を表し、「すかさず」と合う。「とばかりに」は、いかにもそう言いたそうな様子で、という意味で、足を止めたのは客なので合わない。「というより」は、前の言い方よりも後の言い方のほうが適切だという意味。「とはいえ」は、「〜けれども」という意味で、足を止めたことと、すぐに皿を差し出したこととが逆の関係になってしまう。"
+		}
 	}
 ]

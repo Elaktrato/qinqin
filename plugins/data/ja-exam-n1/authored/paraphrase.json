@@ -964,5 +964,143 @@
 				"reading": "かくいつてき"
 			}
 		}
+	},
+	{
+		"id": "n1-paraphrase-0057",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この腕時計が五十年も作り続けられてきたのは、その__シンプルな__構造のおかげだ。",
+		"choices": [
+			"ほかに類を見ない",
+			"細部まで手の込んだ",
+			"めったなことでは狂わない",
+			"込み入ったところのない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "シンプルな: simple, not complicated, so 込み入ったところのない (with nothing intricate about it). めったなことでは狂わない is hardly ever going wrong, 細部まで手の込んだ is elaborate down to the details, close to the opposite, and ほかに類を見ない is unlike anything else. Each could explain why a watch has been made for so long, but none means uncomplicated.",
+			"ja": "「シンプルな」は、複雑でなく、余計なものがない様子を表すので、「込み入ったところのない」が最も近い。「めったなことでは狂わない」は、正確さが簡単には失われないこと、「細部まで手の込んだ」は、細かいところまで手間をかけて作ってあることで、むしろ反対に近い。「ほかに類を見ない」は、似たものがないほど独特なこと。どれも長く作られてきた理由にはなりうるが、複雑でないという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "シンプル",
+				"reading": "しんぷる"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0058",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "祖母の残した古い旅行記に__触発されて__、彼女は半年かけて日本の海岸を歩いた。",
+		"choices": [
+			"意欲をかき立てられて",
+			"戸惑いを感じて",
+			"危機感を抱いて",
+			"反感を覚えて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "触発される: to be stirred by something into wanting to do or create something oneself, so 意欲をかき立てられて. 反感を覚えて is feeling antipathy, 危機感を抱いて is feeling that one is in danger (of being left behind), and 戸惑いを感じて is being puzzled. Each could be her reaction to the travel journal, but none means being inspired.",
+			"ja": "「触発される」は、他のものから刺激を受け、自分もやってみようという気持ちや新しい考えが起こることで、「意欲をかき立てられて」が最も近い。「反感を覚えて」は反発する気持ちを持つこと、「危機感を抱いて」はこのままでは危ないと感じること、「戸惑いを感じて」はどうしてよいか迷うことを表す。どれも旅行記を読んだときの反応としてはありうるが、意欲を呼び起こされたという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "触発",
+				"reading": "しょくはつ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0059",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "観葉植物に付くこの小さな虫は、園芸家にとって実に__厄介な__存在だ。",
+		"choices": [
+			"見つけにくい",
+			"珍しい",
+			"扱いに困る",
+			"気味の悪い"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "厄介な: troublesome, hard to deal with, so 扱いに困る. 見つけにくい (hard to find), 珍しい (rare) and 気味の悪い (creepy) may all be true of a small insect, but they do not mean that it is troublesome to deal with.",
+			"ja": "「厄介な」は、手間がかかって面倒な様子、始末に困る様子を表すので、「扱いに困る」が最も近い。「見つけにくい」「珍しい」「気味の悪い」も小さな虫の説明としては成り立つが、見つけにくさは厄介だと感じる理由の一つになりうるだけで、対応に手を焼くという意味そのものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "厄介",
+				"reading": "やっかい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0060",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "画面の端で絶えず動いている広告を__うっとうしい__と感じる人は多い。",
+		"choices": [
+			"怪しくて不安だ",
+			"単調でつまらない",
+			"邪魔で不快だ",
+			"派手で品がない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うっとうしい: annoying because it is in the way or keeps bothering one, so 邪魔で不快だ. The others, 怪しくて不安だ, 派手で品がない and 単調でつまらない, mean suspicious and worrying, gaudy and in poor taste, and monotonous and boring. People may think all of this of advertisements, but none expresses the feeling of being bothered.",
+			"ja": "「うっとうしい」は、まとわりつくように邪魔で、不快に感じられる様子を表す。「怪しくて不安だ」は信用できずに心配すること、「派手で品がない」は見た目の趣味の悪さ、「単調でつまらない」は変化がなくて面白くないことを言う。どれも広告への感想としてはありうるが、邪魔に思うという意味は含まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "うっとうしい",
+				"reading": "うっとうしい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0061",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "膝を痛めて以来、祖母は階段を__極力__使わないようにしている。",
+		"choices": [
+			"当分の間",
+			"可能なかぎり",
+			"無意識に",
+			"いっさい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "極力: as far as one possibly can, so 可能なかぎり. いっさい (not at all) allows no exception, while 極力 admits that it cannot always be avoided. 当分の間 (for the time being) is about how long, and 無意識に (without being aware of it) is about whether she means to do it.",
+			"ja": "「極力」は、できる限り努めて、という意味で、「可能なかぎり」が最も近い。「いっさい」は「まったく（〜ない）」という意味で例外を認めないが、「極力」は、やむを得ず使う場合もあることを含んでいる。「当分の間」は期間を、「無意識に」は自分で気づかずにすることを表し、努力の程度を表すものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "極力",
+				"reading": "きょくりょく"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0062",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "月に一度、駅前の喫茶店で古い友人に手紙を書くのが、母の__ささやかな__楽しみだ。",
+		"choices": [
+			"何よりの",
+			"唯一の",
+			"ひそかな",
+			"ちょっとした"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ささやかな: small and modest, so ちょっとした. ひそかな is secret, 唯一の is the only one, and 何よりの is better than anything else. All of them go naturally with 楽しみ, but none says that it is a small, modest one.",
+			"ja": "「ささやかな」は、規模が小さく控えめな様子を表すので、「ちょっとした」が最も近い。「ひそかな」は人に知られないようにしていること、「唯一の」はほかにないこと、「何よりの」はほかのどれよりもよいことを表す。どれも「楽しみ」と自然に結び付くが、小さく控えめだという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ささやか",
+				"reading": "ささやか"
+			}
+		}
 	}
 ]
