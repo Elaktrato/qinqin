@@ -9,6 +9,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
+  shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
+  it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
+  native teachers; no person has reviewed it yet (`docs/i18n/ko/`).
 - **Korean search** (#209): in a Korean workspace, the Revised Romanization finds a word (`saram` finds 사람) and so do
   its initial consonants (`ㅅㄹ` finds 사랑), as in a Korean dictionary; typed answers on cards do not judge spaces
   (공부 하다 is right for 공부하다), and Hangul pasted as separate letters is read as the syllables it spells. The Korean

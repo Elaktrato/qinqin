@@ -33,7 +33,8 @@ const languages = {
 	ja: strings('values-ja'),
 	'zh-Hans': strings('values-b+zh+Hans'),
 	es: strings('values-es'),
-	hr: strings('values-hr')
+	hr: strings('values-hr'),
+	ko: strings('values-ko')
 };
 /** The format arguments of an Android string, in order of appearance. */
 const args = (s: string) => [...s.matchAll(/%(\d+\$)?[sd]/g)].map((m) => m[0]).sort();
@@ -145,15 +146,23 @@ describe('the widget’s strings', () => {
 			expect(args(l.strings.get(k) ?? ''), k).toEqual(args(en.strings.get(k) ?? ''));
 		}
 	});
-	it('German has one and other, Spanish one, many and other, Croatian one, few and other, Japanese and Chinese other only, each with the count', () => {
+	it('German has one and other, Spanish one, many and other, Croatian one, few and other, Japanese, Korean and Chinese other only, each with the count', () => {
 		for (const k of widgetPlurals) {
 			expect([...(languages.de.plurals.get(k)?.keys() ?? [])], k).toEqual(['one', 'other']);
 			expect([...(languages.es.plurals.get(k)?.keys() ?? [])], k).toEqual(['one', 'many', 'other']);
 			expect([...(languages.hr.plurals.get(k)?.keys() ?? [])], k).toEqual(['one', 'few', 'other']);
 			expect([...(languages.ja.plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
+			expect([...(languages.ko.plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
 			expect([...(languages['zh-Hans'].plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
 			const counted = [...(en.plurals.get(k)?.values() ?? [])].some((v) => v.includes('%d'));
-			for (const l of [languages.de, languages.es, languages.hr, languages.ja, languages['zh-Hans']])
+			for (const l of [
+				languages.de,
+				languages.es,
+				languages.hr,
+				languages.ja,
+				languages.ko,
+				languages['zh-Hans']
+			])
 				for (const v of l.plurals.get(k)?.values() ?? []) expect(v.includes('%d'), `${k}: ${v}`).toBe(counted);
 		}
 	});

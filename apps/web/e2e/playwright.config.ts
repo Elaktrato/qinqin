@@ -46,6 +46,7 @@ export default defineConfig({
 		{ name: 'chromium-ja', use: { locale: 'ja-JP' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
 		{ name: 'chromium-es', use: { locale: 'es-ES' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
 		{ name: 'chromium-hr', use: { locale: 'hr-HR' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
+		{ name: 'chromium-ko', use: { locale: 'ko-KR' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
 		{ name: 'chromium-zh', use: { locale: 'zh-CN' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
 		// Screenshot baselines per theme (#402): e2e/screenshots/, compared with e2e/screenshots/baselines/<theme>/
 		// <screen>.<width>.png (no platform suffix: the suite runs on Linux only). Updated on purpose with

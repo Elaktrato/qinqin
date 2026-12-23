@@ -456,7 +456,7 @@
   {
    "from": "이야",
    "to": "",
-   "reason": "only, vocative",
+   "reason": "emphasis, only then",
    "in": [
     "n"
    ],
@@ -468,7 +468,7 @@
   {
    "from": "야",
    "to": "",
-   "reason": "only, vocative",
+   "reason": "emphasis, only then",
    "in": [
     "n"
    ],
@@ -792,7 +792,7 @@
   {
    "from": "끼리",
    "to": "",
-   "reason": "among",
+   "reason": "among (own group)",
    "in": [
     "n"
    ],
@@ -1266,7 +1266,7 @@
   {
    "from": "인데",
    "to": "",
-   "reason": "is, and",
+   "reason": "is, and/but (-인데)",
    "in": [
     "n"
    ],
@@ -1275,7 +1275,7 @@
   {
    "from": "인데요",
    "to": "",
-   "reason": "is (polite)",
+   "reason": "is, and/but (polite, -인데요)",
    "in": [
     "n"
    ],
@@ -1293,7 +1293,7 @@
   {
    "from": "일",
    "to": "",
-   "reason": "who will be",
+   "reason": "who will be, being",
    "in": [
     "n"
    ],
@@ -1926,7 +1926,7 @@
   {
    "from": "기",
    "to": "다",
-   "reason": "noun (-기)",
+   "reason": "noun form (-기)",
    "out": "v"
   },
   {
@@ -1989,7 +1989,7 @@
   {
    "from": "다가",
    "to": "다",
-   "reason": "while (-다가)",
+   "reason": "while, and then (-다가)",
    "out": "v"
   },
   {
@@ -2185,9 +2185,24 @@
    "out": "v"
   },
   {
+   "from": "니",
+   "to": "ᆯ다",
+   "reason": "question (-니)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "니",
+   "to": "다",
+   "reason": "since (-(으)니)",
+   "out": "v"
+  },
+  {
    "from": "으니",
    "to": "다",
-   "reason": "question (-니)",
+   "reason": "since (-(으)니)",
    "out": "v",
    "stem": {
     "lastIn": "jamo-final",
@@ -2199,19 +2214,19 @@
   {
    "from": "ᆯ으니",
    "to": "ᆮ다",
-   "reason": "question (-니)",
+   "reason": "since (-(으)니)",
    "out": "v"
   },
   {
    "from": "우니",
    "to": "ᆸ다",
-   "reason": "question (-니)",
+   "reason": "since (-(으)니)",
    "out": "v"
   },
   {
    "from": "으니",
    "to": "ᆺ다",
-   "reason": "question (-니)",
+   "reason": "since (-(으)니)",
    "out": "v",
    "stem": {
     "lastIn": "jamo-vowel"
@@ -2220,31 +2235,31 @@
   {
    "from": "ᅥ니",
    "to": "ᅥᇂ다",
-   "reason": "question (-니)",
+   "reason": "since (-(으)니)",
    "out": "v"
   },
   {
    "from": "ᅡ니",
    "to": "ᅡᇂ다",
-   "reason": "question (-니)",
+   "reason": "since (-(으)니)",
    "out": "v"
   },
   {
    "from": "ᅣ니",
    "to": "ᅣᇂ다",
-   "reason": "question (-니)",
+   "reason": "since (-(으)니)",
    "out": "v"
   },
   {
    "from": "ᅧ니",
    "to": "ᅧᇂ다",
-   "reason": "question (-니)",
+   "reason": "since (-(으)니)",
    "out": "v"
   },
   {
    "from": "니",
    "to": "ᆯ다",
-   "reason": "question (-니)",
+   "reason": "since (-(으)니)",
    "out": "v",
    "stem": {
     "lastIn": "jamo-vowel"
@@ -3387,7 +3402,7 @@
   {
    "from": "ᆷ",
    "to": "다",
-   "reason": "noun (-(으)ㅁ)",
+   "reason": "noun form (-(으)ㅁ)",
    "out": "v",
    "stem": {
     "lastIn": "jamo-vowel"
@@ -3396,7 +3411,7 @@
   {
    "from": "음",
    "to": "다",
-   "reason": "noun (-(으)ㅁ)",
+   "reason": "noun form (-(으)ㅁ)",
    "out": "v",
    "stem": {
     "lastIn": "jamo-final",
@@ -3408,19 +3423,19 @@
   {
    "from": "ᆯ음",
    "to": "ᆮ다",
-   "reason": "noun (-(으)ㅁ)",
+   "reason": "noun form (-(으)ㅁ)",
    "out": "v"
   },
   {
    "from": "움",
    "to": "ᆸ다",
-   "reason": "noun (-(으)ㅁ)",
+   "reason": "noun form (-(으)ㅁ)",
    "out": "v"
   },
   {
    "from": "음",
    "to": "ᆺ다",
-   "reason": "noun (-(으)ㅁ)",
+   "reason": "noun form (-(으)ㅁ)",
    "out": "v",
    "stem": {
     "lastIn": "jamo-vowel"
@@ -3429,25 +3444,25 @@
   {
    "from": "ᅥᆷ",
    "to": "ᅥᇂ다",
-   "reason": "noun (-(으)ㅁ)",
+   "reason": "noun form (-(으)ㅁ)",
    "out": "v"
   },
   {
    "from": "ᅡᆷ",
    "to": "ᅡᇂ다",
-   "reason": "noun (-(으)ㅁ)",
+   "reason": "noun form (-(으)ㅁ)",
    "out": "v"
   },
   {
    "from": "ᅣᆷ",
    "to": "ᅣᇂ다",
-   "reason": "noun (-(으)ㅁ)",
+   "reason": "noun form (-(으)ㅁ)",
    "out": "v"
   },
   {
    "from": "ᅧᆷ",
    "to": "ᅧᇂ다",
-   "reason": "noun (-(으)ㅁ)",
+   "reason": "noun form (-(으)ㅁ)",
    "out": "v"
   },
   {

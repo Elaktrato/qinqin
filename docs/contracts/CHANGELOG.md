@@ -16,6 +16,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (particles, the polite, past and formal endings, honorific 시, the -아/-어 form of irregular verbs), with the work and
   candidates of the table on hard words. The table is the bundled `ko-lemma` pack (`plugins/data/ko-lemma/rules.json`,
   #209, Korean plan K3); Go and the web engine run it unit for unit.
+- **Korean interface** (`journal/entries.json` `interfaceLanguages`, `i18n/README.md`): `ko` is an interface
+  language (web catalogue, mails, Android widget and first-run screen).
 
 ## Korean: Hangul search keys, the pronunciation reading, Hanja as Korean (contract 262)
 
