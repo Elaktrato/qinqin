@@ -15,10 +15,12 @@ import (
 // fold to one plain reading (the adjective lãbai, the adverb labaĩ).
 const labaiDictionary = `{"entries":[
 {"written":"labai","key":"labai|adjective","kind":"word","pos":["adjective"],"readings":[{"type":"stress","value":"lãbai"}]},
-{"written":"labai","key":"labai|adverb","kind":"word","pos":["adverb"],"readings":[{"type":"stress","value":"labaĩ"}]}]}`
+{"written":"labai","key":"labai|adverb","kind":"word","pos":["adverb"],"readings":[{"type":"stress","value":"labaĩ"}]},
+{"written":"vaikas","key":"vaikas|noun","kind":"word","pos":["noun"],"readings":[{"type":"stress","value":"vaĩkas"}]}]}`
 
 // TestEntryWithKey: an entry's key picks its word, which the form and the
-// folded reading cannot; an unknown key falls back to the form and reading.
+// folded reading cannot (the adverb is the later entry: by form it loses);
+// an unknown key falls back to the form and reading (vaikas).
 func TestEntryWithKey(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
@@ -34,7 +36,7 @@ func TestEntryWithKey(t *testing.T) {
 		}
 		return id
 	}
-	adjective, adverb := id("labai|adjective"), id("labai|adverb")
+	adjective, adverb, vaikas := id("labai|adjective"), id("labai|adverb"), id("vaikas|noun")
 
 	dir := t.TempDir()
 	files := map[string]string{
@@ -42,7 +44,7 @@ func TestEntryWithKey(t *testing.T) {
 			`"license":"CC0-1.0","attribution":"test","format":"json"}`,
 		"levels.json": `{"unit":"word","levels":[
 			{"name":"A1","entries":[{"form":"labai","reading":"labaĩ","key":"labai|adverb"}]},
-			{"name":"A2","entries":[{"form":"labai","reading":"lãbai","key":"labai|nothing"}]}]}`,
+			{"name":"A2","entries":[{"form":"vaikas","reading":"vaĩkas","key":"vaikas|nothing"}]}]}`,
 	}
 	for name, body := range files {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
@@ -60,10 +62,13 @@ func TestEntryWithKey(t *testing.T) {
 		name  string
 		id    int64
 		level string
-	}{{"labai|adverb", adverb, "A1"}, {"labai|adjective", adjective, "A2"}} {
+	}{{"labai|adverb", adverb, "A1"}, {"vaikas|noun", vaikas, "A2"}} {
 		got, err := levels.ForEntry(ctx, sqlDB, c.id)
 		if err != nil || len(got) != 1 || got[0].LevelName != c.level {
 			t.Errorf("badges of %s = %+v (err %v), want only %s", c.name, got, err, c.level)
 		}
+	}
+	if got, err := levels.ForEntry(ctx, sqlDB, adjective); err != nil || len(got) != 0 {
+		t.Errorf("badges of labai|adjective = %+v (err %v), want none", got, err)
 	}
 }

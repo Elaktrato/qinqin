@@ -122,3 +122,48 @@ func TestLevelsNeedsDateVersion(t *testing.T) {
 		t.Errorf("--version test: %v", err)
 	}
 }
+
+// TestCommittedLevelsPlacements: the committed placements file reads cleanly, and the bundled pack holds exactly its
+// entries (key, written form, accented spelling) at their levels.
+func TestCommittedLevelsPlacements(t *testing.T) {
+	f, err := os.Open("levels-placements.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	ps, err := readPlacements(f, "levels-placements.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{}
+	for _, p := range ps {
+		want[p.key] = p.word + " " + p.accented + " " + levelDeckNames[p.level]
+	}
+	b, err := os.ReadFile("../../../plugins/data/lt-levels/levels.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var lf struct {
+		Levels []struct {
+			Name    string
+			Entries []levelsEntry
+		}
+	}
+	if err := json.Unmarshal(b, &lf); err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, lv := range lf.Levels {
+		for _, e := range lv.Entries {
+			got[e.Key] = e.Form + " " + e.Reading + " " + lv.Name
+		}
+	}
+	if len(got) != len(want) {
+		t.Errorf("lt-levels holds %d entries, levels-placements.tsv %d: rebuild the pack (go run ./tools/lithuanianpacks levels)", len(got), len(want))
+	}
+	for k, w := range want {
+		if got[k] != w {
+			t.Errorf("%s: lt-levels has %q, levels-placements.tsv %q: rebuild the pack", k, got[k], w)
+		}
+	}
+}

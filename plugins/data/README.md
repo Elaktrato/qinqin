@@ -188,6 +188,10 @@ reading makes a word-unit import prefer the word that has both the form and
 the reading (風 かぜ rather than the usually-kana 振り ふり, also written 風)
 and falls back to the form alone when no word has both. Plain-string packs
 are unchanged. The `jlpt-words` pack gives a reading with every kanji word.
+An entry may also carry a `key`, the dictionary's entry key, tried first as a
+deck pack's is (`{"form": "matyti", "reading": "matýti", "key": "matyti|verb"}`:
+Lithuanian words spelt alike fold to one plain reading); without a live word
+of that key the form and reading resolve as above. `lt-levels` gives keys.
 
 `node scripts/prepare-jlpt-words.mjs --openjlpt <dir>` rebuilds `jlpt-words`
 from a clone of OpenJLPT at the pinned commit (kept outside the repository;
