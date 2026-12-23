@@ -13,8 +13,9 @@ const approximate = (): BadgeQualifier => ({
 
 /**
  * badgeSchemeParts is a scheme name as the muted qualifier of a level badge
- * ("N5 · JLPT vocabulary"): a trailing parenthesised qualifier, which the
- * map's Group by list needs ("JLPT (vocabulary)"), reads plainly here. An
+ * ("N5 · JLPT vocabulary"): a trailing parenthesised one-word qualifier, which
+ * the map's Group by list needs ("JLPT (vocabulary)"), reads plainly here; a
+ * longer one keeps its parentheses. An
  * "(approximate)" qualifier stays a qualifier, so the badge still says the
  * level is an estimate: shown shortened ("(approx.)"), spoken in full.
  */
@@ -23,6 +24,9 @@ export function badgeSchemeParts(name: string): { base: string; qualifier: Badge
 	const match = /^(.*\S)\s*\(([^()]+)\)$/.exec(trimmed);
 	if (!match) return { base: trimmed, qualifier: null };
 	if (match[2].trim().toLowerCase() === 'approximate') return { base: match[1], qualifier: approximate() };
+	// Only a one-word qualifier reads plainly without its parentheses; a longer note ("not official ТРКИ levels")
+	// would run into the name.
+	if (/\s/.test(match[2].trim())) return { base: trimmed, qualifier: null };
 	return { base: `${match[1]} ${match[2]}`, qualifier: null };
 }
 

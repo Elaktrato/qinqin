@@ -121,6 +121,7 @@
 	"courses.roadmap.takeExam": "Hacer el examen de sección",
 	"courses.roadmap.takeTest": "Hacer el test de la unidad",
 	"courses.roadmap.uncarded": "{count, plural, one {# palabra que has visto aún no tiene tarjeta.} many {# de palabras que has visto aún no tienen tarjeta.} other {# palabras que has visto aún no tienen tarjeta.}}",
+	"courses.roadmap.unitLesson": "{unit} · {lesson}",
 	"courses.roadmap.wordCount": "{count, plural, one {# palabra} many {# de palabras} other {# palabras}}",
 	"courses.roadmap.words": "{met} de {total} palabras vistas",
 	"courses.start.begin": "Empezar lección",

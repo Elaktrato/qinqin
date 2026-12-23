@@ -93,6 +93,21 @@ export function lessonLabel(lesson: Pick<CourseLesson, 'id' | 'kind'> | CourseLe
 	return t(KIND_LABEL[lesson.kind]);
 }
 
+/**
+ * nextLabel: the label of the lesson a Continue button leads to. A lesson named only by its kind ("Script",
+ * "Grammar") says its unit too, as the start section has one of each in unit after unit: "Continue: Script" twice in
+ * a row says nothing about where it goes.
+ */
+export function nextLabel(
+	lesson: Pick<CourseLesson, 'id' | 'kind'> | CourseLesson,
+	unitTitle: CourseTitle,
+	language: string
+): string {
+	const label = lessonLabel(lesson);
+	if (lesson.kind === 'note' || lesson.kind === 'words') return label;
+	return t('courses.roadmap.unitLesson', { unit: titleText(unitTitle, language), lesson: label });
+}
+
 /** The roadmap's rows for a course and its path state: sections, units, lessons with links, actions and milestones. */
 export function roadmap(course: Course, state: CourseState, language = 'en'): Roadmap {
 	const href = (unit: string, lesson: string) => courseHref({ view: 'lesson', course: course.id, unit, lesson });
@@ -189,7 +204,11 @@ export function roadmap(course: Course, state: CourseState, language = 'en'): Ro
 					}
 				: {
 						href: href(unit, lesson),
-						label: lessonLabel(u.lessons.find((l) => l.id === lesson) ?? { id: lesson, kind: 'practice' }),
+						label: nextLabel(
+							u.lessons.find((l) => l.id === lesson) ?? { id: lesson, kind: 'practice' },
+							u.title,
+							language
+						),
 						unit
 					};
 	} else {
