@@ -7,7 +7,7 @@ import type { SegmentMatch } from '#lib/api/types.ts';
 import { isKnownEntry, type KnownIndex } from '#lib/studycore/known.ts';
 import type { ReaderDisplay } from './displaySettings';
 import { alignFurigana, fold } from './furigana';
-import { stressedVowels } from '#lib/languages/stress.ts';
+import { accentKind, stressMarks } from '#lib/languages/stress.ts';
 import type { Run } from './paragraphText';
 
 /** One reading over paragraph code points [start, end). */
@@ -22,6 +22,8 @@ export interface Piece {
 	 * #719: the match's `stress` reading, drawn in the word; no `rt`).
 	 */
 	source: 'book' | 'dict' | 'stress';
+	/** A Lithuanian accent drawn instead of the stress acute (#206): grave (rankà) or tilde (vaĩkas). */
+	accent?: 'grave' | 'tilde';
 }
 
 const HAN = /[\p{Script=Han}々〆]/u;
@@ -96,8 +98,16 @@ export function annotateParagraph(
 			if (m.reading?.type === 'stress') {
 				// Russian stress (#719; segment/stress.json): a mark over each stressed vowel of the match as written.
 				const concealed = knownMatch.get(m) === true;
-				for (const v of stressedVowels(m.surface, m.reading.value) ?? [])
-					pieces.push({ start: m.start + v, end: m.start + v + 1, concealed, source: 'stress' });
+				for (const { index: v, mark } of stressMarks(m.surface, m.reading.value) ?? []) {
+					const accent = accentKind(mark);
+					pieces.push({
+						start: m.start + v,
+						end: m.start + v + 1,
+						concealed,
+						source: 'stress',
+						...(accent ? { accent } : {})
+					});
+				}
 				continue;
 			}
 			if (!m.reading || !HAN.test(m.surface)) continue;

@@ -7,7 +7,7 @@
 	import { getEntry } from '#lib/api/entries.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import { isInWordReading } from '#lib/languages/profiles.ts';
-	import { stressedVowels } from '#lib/languages/stress.ts';
+	import { stressMarks } from '#lib/languages/stress.ts';
 	import { segmentWithReadings } from '#lib/api/segment.ts';
 	import type { CourseText } from '#lib/api/courses.ts';
 	import { studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
@@ -66,7 +66,7 @@
 
 	const unreached = $derived(parts ? unreachedEntries(parts) : []);
 	// The stress marks of the text (code points of the body), each part's own (#725); none without a stressed reading.
-	const marks = $derived(text.reading ? (stressedVowels(text.body, text.reading) ?? []) : []);
+	const marks = $derived(text.reading ? (stressMarks(text.body, text.reading) ?? []) : []);
 	const marksOf = $derived(parts ? partMarks(parts, marks) : []);
 	const wordMarks = $derived(
 		new Map(

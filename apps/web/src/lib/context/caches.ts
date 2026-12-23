@@ -29,6 +29,7 @@ import type { WidgetOptions } from '../widgets/options';
 import type { PairWords } from '../features/practice/tonePairs/words';
 import type { PitchWords } from '../features/practice/hearPitch/words';
 import type { EntryWithPitch } from '../api/pitch';
+import type { StressMark } from '#lib/languages/stress.ts';
 
 /** AudioCache: a per-session cache (record 0009). */
 export class AudioCache {
@@ -300,7 +301,7 @@ export class SessionCaches {
 	/** The installed and filled courses (features/courses/courseData.ts, #222). */
 	readonly courses = new CourseCache();
 	/** The stress marks of Russian sentences (languages/sentenceStress.ts, #719). */
-	readonly sentenceStress = new Map<string, Promise<number[]>>();
+	readonly sentenceStress = new Map<string, Promise<StressMark[]>>();
 
 	/** clear empties every cache (the session end; the clips' object URLs are revoked). */
 	clear(): void {

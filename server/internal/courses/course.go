@@ -614,10 +614,10 @@ func (u Unit) checkStress(language string) error {
 		if !stress {
 			return fmt.Errorf("a stressed text is for a language that writes its stress in the word, not %s", language)
 		}
-		if u.Text.Reading != "" && (len(u.Text.Reading) > 2*maxTextBytes || lang.StripStress(u.Text.Reading) != u.Text.Body) {
+		if u.Text.Reading != "" && (len(u.Text.Reading) > 2*maxTextBytes || lang.StripReading(language, u.Text.Reading) != u.Text.Body) {
 			return errors.New("the text's reading is not the body with stress marks")
 		}
-		if u.Text.TitleReading != "" && (len(u.Text.TitleReading) > 2*maxTitleBytes || lang.StripStress(u.Text.TitleReading) != u.Text.Title) {
+		if u.Text.TitleReading != "" && (len(u.Text.TitleReading) > 2*maxTitleBytes || lang.StripReading(language, u.Text.TitleReading) != u.Text.Title) {
 			return errors.New("the text's title reading is not the title with stress marks")
 		}
 	}
@@ -627,14 +627,14 @@ func (u Unit) checkStress(language string) error {
 	for _, n := range u.Notes {
 		for i, p := range n.Pages {
 			for j, e := range p.Examples {
-				if e.Reading != "" && lang.StripStress(e.Reading) != e.Text {
+				if e.Reading != "" && lang.StripReading(language, e.Reading) != e.Text {
 					return fmt.Errorf("note %s, page %d, example %d: the reading %q is not the example with stress marks", n.ID, i+1, j+1, e.Reading)
 				}
 			}
 		}
 	}
 	for i, b := range u.Build {
-		if b.Reading != "" && lang.StripStress(b.Reading) != strings.Join(b.Tiles, " ") {
+		if b.Reading != "" && lang.StripReading(language, b.Reading) != strings.Join(b.Tiles, " ") {
 			return fmt.Errorf("sentence %d to build: the reading %q is not the tiles with stress marks", i+1, b.Reading)
 		}
 	}
@@ -649,7 +649,7 @@ func (c *Course) checkSkip() error {
 	}
 	seen := map[string]bool{}
 	for _, w := range c.Skip {
-		if w == "" || len(w) > maxIDBytes || !utf8.ValidString(w) || strings.TrimSpace(w) != w || lang.StripStress(w) != w {
+		if w == "" || len(w) > maxIDBytes || !utf8.ValidString(w) || strings.TrimSpace(w) != w || lang.StripStress(w) != w || lang.StripReading(c.Language, w) != w {
 			return fmt.Errorf("skip: the word %q is empty, long, padded or has stress marks", w)
 		}
 		if seen[w] {

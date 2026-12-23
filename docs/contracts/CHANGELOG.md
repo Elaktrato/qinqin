@@ -14,6 +14,16 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   the answers (`exam-packs/README.md`, Exams), which counts one point under `practice` in activity
   (`events/activity.json`); and `exam.note`, the tutor's note on one exam, which counts nothing.
 
+## Lithuanian: profile and accent marks (contract 267)
+
+- **`languages/profiles.json`** gains the `lt` profile (#206): Latin script, `readings: ["stress"]` (the accented
+  spelling written in the word), `folding: ["accents", "diacritics"]`, gender from the `grammar` attr, word counts.
+- **New fixture `languages/accents.json`**: the Lithuanian acute, grave and tilde (and the dot an accented i keeps)
+  are stripped for search and typed answers (`accents` folding); an accented spelling's marks are written into the
+  word as `stress.json`'s apply does, now with the mark the spelling writes (acute, grave or tilde), not only U+0301.
+- **`languages/diacritics.json`**: `strip` also removes the ogonek, caron, dot above and macron (ą č ė ū), so a
+  Lithuanian form's search key folds them (zmogus finds žmogus); Portuguese keys are unchanged.
+
 ## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 266)
 
 - **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
@@ -64,7 +74,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   unless the typed form is another word (`cards/typed-answers.json`: *nino* for *niño* is right, *ano* for *año*
   wrong). The answers' shapes are unchanged.
 
-## A Malay language profile (contract 262)
+## A Malay language profile (contract 264)
 
 - **`languages/profiles.json` gains `ms`** (#210): Standard Malay of Malaysia in Latin script, read word by word
   (`wordCounts`), with translation exercises and no compounds. `ms`, `ms-MY` and `ms_BN` resolve to it; Indonesian
