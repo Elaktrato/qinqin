@@ -40,7 +40,7 @@ var (
 // heading reports whether a trimmed line is a chapter heading and gives
 // its title: at most headingMaxChars code points, no sentence-ending
 // punctuation, and a numbered heading (第一章), a lone one (序章),
-// "Chapter n" (in the languages latinHeading lists) or a Markdown heading
+// "Chapter n" (latinHeading) or its form in a study language (localHeading) or a Markdown heading
 // up to ###.
 func heading(line string) (string, bool) {
 	if utf8.RuneCountInString(line) > headingMaxChars || strings.ContainsAny(line, "。！？!?") {

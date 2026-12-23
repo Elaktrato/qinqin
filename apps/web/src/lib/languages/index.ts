@@ -14,7 +14,7 @@ export interface LanguageInfo {
 /**
  * A hand-drawn flag, a letter badge (`ya`: Russian, plan ruling 8.8) or the globe of every other language. Portuguese
  * gets Portugal's flag (`pt`, #735, Portuguese plan ruling 8.8): the variety taught is the country's. Lithuanian gets
- * Lithuania's (`lt`, #206).
+ * Lithuania's (`lt`, #206), Malay Malaysia's (`my`, #210).
  */
 export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'lt' | 'my' | 'globe';
 

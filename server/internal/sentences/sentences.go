@@ -376,8 +376,8 @@ func Get(ctx context.Context, sqlDB *sql.DB, id, viewerID int64) (model.Sentence
 
 // AddUser stores s as user userID's sentence on entry entryID and
 // returns its id. s.Source, when set, is stored with it (#280; the caller
-// checked it with CheckSource; a book gone since is left out, see ownBook). The entry may be of any kind: only pack sentences are
-// bound to word entries, while a user also saves sentences on characters
+// checked it with CheckSource; a book gone since is left out, see ownBook). The entry may be of any kind: pack sentences are bound
+// to word entries (and, in a "character" group, to character entries), while a user also saves sentences on characters
 // and phrases (the reader saves book sentences on whatever was looked up). The row carries its owner and no source pack, so
 // pack imports and uninstalls never touch it.
 func AddUser(ctx context.Context, sqlDB *sql.DB, userID, entryID int64, s model.Sentence) (int64, error) {
