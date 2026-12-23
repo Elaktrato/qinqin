@@ -735,8 +735,9 @@ func TestBundledMalayGrammar(t *testing.T) {
 	}
 }
 
-// The committed lt-grammar pack (#206): Lithuanian explained in English, three
-// levels without a badge, plain spelling (no accent marks) in every example,
+// The committed lt-grammar pack (#206): Lithuanian explained in English, a
+// sounds level (letters and stress, opened by the course's start section) and
+// three levels, all without a badge, plain spelling (no accent marks) in every example,
 // distractor, pattern line and key word,
 // and it imports.
 func TestBundledLithuanianGrammar(t *testing.T) {
@@ -752,7 +753,7 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(data.Levels) != 3 || data.Levels[0].ID != "a1" || len(data.Lessons) < 80 {
+	if len(data.Levels) != 4 || data.Levels[0].ID != "sounds" || len(data.Lessons) < 80 {
 		t.Fatalf("%d levels (first %q), %d lessons", len(data.Levels), data.Levels[0].ID, len(data.Lessons))
 	}
 	for _, lv := range data.Levels {

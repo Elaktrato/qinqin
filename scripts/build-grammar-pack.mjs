@@ -169,9 +169,11 @@ export const MS_LEVELS = [
 	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 22 }
 ];
 
-// The Lithuanian pack's levels (#206): estimates, without a badge (lt-levels names A1–B2 words, not grammar).
+// The Lithuanian pack's levels (#206): estimates, without a badge (lt-levels names A1–B2 words, not grammar). The
+// first, sounds, holds the letters and stress lessons that open the course.
 export const LT_LEVELS = [
-	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 31 },
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 2 },
+	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 29 },
 	{ id: 'a2', name: 'Level A2 · Everyday Lithuanian', schemeLevel: 'A2', rows: 30 },
 	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 27 }
 ];
@@ -430,7 +432,8 @@ export const PACKS = {
 		readings: false,
 		latin: true,
 		accents: true,
-		statedOrder: true
+		statedOrder: true,
+		soundsLevel: 'sounds'
 	}
 };
 
