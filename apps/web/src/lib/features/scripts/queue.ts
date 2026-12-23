@@ -9,6 +9,7 @@ import {
 	type Mode,
 	type Question,
 	type ScriptItem,
+	type ScriptRule,
 	type ScriptSyllable,
 	type ScriptSystem,
 	type ScriptWord
@@ -195,10 +196,36 @@ export function wordId(system: ScriptSystem, word: ScriptWord): string {
 	return `${system.id}:word:${word.text}`;
 }
 
+/** The pronunciation of a word as the trainer shows it: in brackets, in the script (`[으막]`). */
+export const bracketed = (pron: string): string => `[${pron}]`;
+
+/**
+ * pronQuestion (Korean plan K10): read a word whose sound differs from its spelling (음악), choose how it is said among
+ * its pronunciation and the data's misreadings (the spelling read letter by letter, a near miss), all in brackets.
+ * `rule` is the rule's text to show once, the first time a word of that rule comes up.
+ */
+export function pronQuestion(system: ScriptSystem, word: ScriptWord, rng: Rng, rule?: ScriptRule): Question {
+	const answer = bracketed(word.pron ?? word.text);
+	const options = [...new Set([answer, ...(word.misread ?? []).map(bracketed)])].slice(0, OPTIONS);
+	return {
+		mode: 'read',
+		system: system.id,
+		itemId: wordId(system, word),
+		prompt: word.shown,
+		speak: word.sound,
+		options: shuffle(options, rng),
+		answer,
+		accepts: [answer],
+		gloss: word.gloss,
+		scriptChoices: true,
+		...(rule !== undefined ? { note: rule.text } : word.note === undefined ? {} : { note: word.note })
+	};
+}
+
 /** wordQuestion: read a short word, choose its sound among other words' sounds. */
 export function wordQuestion(system: ScriptSystem, word: ScriptWord, rng: Rng): Question {
 	const others = shuffle(
-		system.words.filter((w) => w.roman !== word.roman),
+		system.words.filter((w) => w.roman !== word.roman && w.rule === undefined),
 		rng
 	);
 	// Prefer the same length (the same number of letters in the reading), so the options look alike.
@@ -385,13 +412,17 @@ export function buildRound(
 		)
 	);
 	const wordIds = pickIds(readIds(system), map, now, size - blocks - pairQuestions.length, NEW_PER_ROUND, rng);
-	const words = wordIds.map((id) =>
-		wordQuestion(
-			system,
-			system.words.find((w) => wordId(system, w) === id)!,
-			rng
-		)
+	// A word of a reading rule (a sound change) asks how it is said; the rule's text comes with the first word of it.
+	const met = new Set(
+		system.words.filter((w) => w.rule !== undefined && map.has(wordId(system, w))).map((w) => w.rule)
 	);
+	const words = wordIds.map((id) => {
+		const word = system.words.find((w) => wordId(system, w) === id)!;
+		if (word.rule === undefined || word.pron === undefined) return wordQuestion(system, word, rng);
+		const first = !met.has(word.rule);
+		met.add(word.rule);
+		return pronQuestion(system, word, rng, first ? system.rules.find((r) => r.id === word.rule) : undefined);
+	});
 	const seen = new Set([...map.keys()].filter((k) => !k.includes(':word:') && !k.includes(':syllable:')));
 	const syllables = Array.from({ length: blocks }, () => syllableQuestion(system, seen, rng));
 	return shuffle([...words, ...syllables, ...pairQuestions], rng);

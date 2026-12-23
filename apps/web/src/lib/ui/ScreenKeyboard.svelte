@@ -6,7 +6,7 @@
 	// the keys are one tab stop, arrow keys move between them and Enter or Space presses one. Open style: soft keys on
 	// --raised, no frame; at least 44px high, as wide as the row allows (12 keys fit a 360px phone).
 	//
-	// API: <ScreenKeyboard label rows target lang? disabled? alternate? enter? />
+	// API: <ScreenKeyboard label rows target lang? disabled? alternate? enter? compose? onchar? />
 	//   label      the keyboard's accessible name (t(…)), e.g. "Russian keyboard"
 	//   rows       the letter keys, row by row (lib/languages/screenKeyboard.ts has the layouts)
 	//   target     the <input> or <textarea> it types into (a Field's bound `element`)
@@ -14,11 +14,17 @@
 	//   disabled   every key off (the field is done)
 	//   alternate  a toggle key at the start of the last row: { label, pressed, onchange } (the phonetic order)
 	//   enter      an Enter key at its end: { label, run } (Search)
+	//   compose    how letter keys join (Hangul jamo into blocks): { add(last, key), back(last) }. `add` gives the text
+	//              that replaces the block being written (null: the key does not join and is typed as it is), whose last
+	//              character is then the block being written; `back` gives that block less its last letter ('' ends it).
+	//              A block is being written while the keys follow each other at the caret.
+	//   onchar     called after a letter key was typed (a one-press Shift lets go)
 	import { t } from '#lib/i18n/index.ts';
 	import Icon from './Icon.svelte';
 
 	type Toggle = { label: string; pressed: boolean; onchange: (pressed: boolean) => void };
 	type Action = { label: string; run: () => void };
+	type Composer = { add: (last: string | null, key: string) => string | null; back: (last: string) => string };
 	type Key =
 		| { kind: 'char'; text: string; name: string; label: string; wide?: boolean }
 		| { kind: 'backspace' }
@@ -32,7 +38,9 @@
 		lang,
 		disabled = false,
 		alternate,
-		enter
+		enter,
+		compose,
+		onchar
 	}: {
 		label: string;
 		rows: readonly (readonly string[])[];
@@ -41,7 +49,12 @@
 		disabled?: boolean;
 		alternate?: Toggle;
 		enter?: Action;
+		compose?: Composer;
+		onchar?: () => void;
 	} = $props();
+
+	// The block being written (compose): the field and the caret right after it. Any other caret ends it.
+	let writing: { field: HTMLInputElement | HTMLTextAreaElement; end: number } | null = null;
 
 	const grid = $derived<Key[][]>([
 		...rows.map((row) => row.map((text): Key => ({ kind: 'char', text, name: text, label: text }))),
@@ -62,9 +75,40 @@
 	});
 	let element = $state<HTMLDivElement>();
 
+	/** The block being written in `field` at its caret, or null. */
+	function writtenBlock(field: HTMLInputElement | HTMLTextAreaElement, start: number, end: number): string | null {
+		if (writing === null || writing.field !== field || start !== end || start !== writing.end || start === 0)
+			return null;
+		return [...field.value.slice(0, start)].at(-1) ?? null;
+	}
+
+	/** composeEdit types or deletes through the composer; false when the composer does not take the key. */
+	function composeEdit(field: HTMLInputElement | HTMLTextAreaElement, insert: string | null): boolean {
+		if (compose === undefined) return false;
+		const start = field.selectionStart ?? field.value.length;
+		const end = field.selectionEnd ?? start;
+		const last = writtenBlock(field, start, end);
+		if (insert === null) {
+			if (last === null) return false;
+			const left = compose.back(last);
+			field.setRangeText(left, start - last.length, start, 'end');
+			writing = left === '' ? null : { field, end: start - last.length + left.length };
+		} else {
+			const out = compose.add(last, insert);
+			if (out === null) return false;
+			const from = last === null ? start : start - last.length;
+			field.setRangeText(out, from, last === null ? end : start, 'end');
+			writing = { field, end: from + out.length };
+		}
+		field.dispatchEvent(new Event('input', { bubbles: true }));
+		return true;
+	}
+
 	function edit(insert: string | null): void {
 		const field = target;
 		if (!field || field.disabled || field.readOnly) return;
+		if (composeEdit(field, insert)) return;
+		writing = null;
 		const start = field.selectionStart ?? field.value.length;
 		const end = field.selectionEnd ?? start;
 		if (insert !== null) field.setRangeText(insert, start, end, 'end');
@@ -79,8 +123,10 @@
 	}
 
 	function press(key: Key): void {
-		if (key.kind === 'char') edit(key.text);
-		else if (key.kind === 'backspace') edit(null);
+		if (key.kind === 'char') {
+			edit(key.text);
+			onchar?.();
+		} else if (key.kind === 'backspace') edit(null);
 		else if (key.kind === 'alternate') key.toggle.onchange(!key.toggle.pressed);
 		else key.action.run();
 	}

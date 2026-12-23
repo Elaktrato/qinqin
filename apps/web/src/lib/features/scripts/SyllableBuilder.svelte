@@ -5,7 +5,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import { KeyGrid, SectionHeading } from '#lib/ui/index.ts';
-	import { composeSyllable, FINALS, INITIALS, MEDIALS, romanSyllable } from './hangul';
+	import { blockSound, composeSyllable, FINALS, INITIALS, MEDIALS, romanSyllable } from './hangul';
 	import type { ScriptSystem } from './types';
 
 	let { system, deviceVoice }: { system: ScriptSystem; deviceVoice: boolean } = $props();
@@ -18,6 +18,8 @@
 	const finals = $derived([{ value: '', label: '∅', name: t('scripts.build.finalNone') }, ...jamo(FINALS)]);
 	const block = $derived(composeSyllable(initial, medial, final === '' ? null : final));
 	const roman = $derived(romanSyllable(block) ?? '');
+	// A final said as another consonant (값 → [갑], 꽃 → [꼳]): the block's sound in brackets, in Hangul.
+	const said = $derived(blockSound(block));
 </script>
 
 <p class="intro">{t('scripts.build.intro')}</p>
@@ -35,6 +37,9 @@
 	<span class="equals" aria-hidden="true">=</span>
 	<span class="block" lang={system.language}>{block}</span>
 </div>
+{#if said !== null}
+	<p class="said">{t('scripts.build.said', { sound: `[${said}]` })}</p>
+{/if}
 <p class="roman">
 	<span>{t('scripts.build.result', { roman })}</span>
 	<PlayButton clips={[]} speakText={block} lang={system.voice} {deviceVoice} label={block} />
@@ -48,6 +53,12 @@
 <KeyGrid label={t('scripts.build.final')} bind:value={final} options={finals} lang={system.language} />
 
 <style>
+	.said {
+		margin: var(--space-2) 0 0;
+		text-align: center;
+		color: var(--readable-muted);
+		font-size: var(--font-size-l);
+	}
 	.intro {
 		margin: 0;
 		color: var(--readable-muted);

@@ -1,5 +1,5 @@
 // The on-screen keyboard for typed answers (#712, Russian plan R11): the keys of a writing system that has a layout
-// (Cyrillic: ЙЦУКЕН, with ё and ъ, or the phonetic order ЯВЕРТЫ), and whether a workspace shows it. The layout follows
+// (Cyrillic: ЙЦУКЕН, with ё and ъ, or the phonetic order ЯВЕРТЫ; Hangul: the 2-set layout with Shift), and whether a workspace shows it. The layout follows
 // the language profile's writing systems (profiles.ts), not a language code. The setting is kept per workspace on this
 // device (localStorage, `qinqin.screenKeyboard.<id>`): whether a person needs it depends on the device's own
 // keyboard, so it does not sync. Off and in the standard order until the person turns it on (plan ruling R11.1).
@@ -13,7 +13,12 @@ export const KEY_ORDERS: readonly KeyOrder[] = ['standard', 'phonetic'];
 /** A layout's letter keys, as rows of key texts, in each order. */
 export interface KeyboardLayout {
 	readonly standard: readonly (readonly string[])[];
-	readonly phonetic: readonly (readonly string[])[];
+	/** The phonetic order, where the language has one (Cyrillic). */
+	readonly phonetic?: readonly (readonly string[])[];
+	/** The keys with Shift held (Hangul's tense consonants and ㅒ ㅖ), where the layout has a Shift key. */
+	readonly shifted?: readonly (readonly string[])[];
+	/** The keys are jamo the keyboard joins into syllable blocks (Hangul 2-set, lib/languages/hangulInput.ts). */
+	readonly compose?: 'hangul';
 }
 
 const rows = (...lines: string[]): string[][] => lines.map((line) => [...line]);
@@ -26,6 +31,14 @@ const LAYOUTS: Readonly<Record<string, KeyboardLayout>> = {
 	cyrillic: {
 		standard: rows('йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'),
 		phonetic: rows('явертыуиопшщ', 'асдфгчйкльэ', 'зхцжбнмюёъ')
+	},
+	// The Korean 2-set (두벌식) layout as on every Korean keyboard: consonants on the left hand, vowels on the right;
+	// Shift gives the tense consonants ㅃ ㅉ ㄸ ㄲ ㅆ and the vowels ㅒ ㅖ (Korean plan K11). The keys are jamo that the
+	// keyboard joins into syllable blocks.
+	hangul: {
+		standard: rows('ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', 'ㅋㅌㅊㅍㅠㅜㅡ'),
+		shifted: rows('ㅃㅉㄸㄲㅆㅛㅕㅑㅒㅖ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', 'ㅋㅌㅊㅍㅠㅜㅡ'),
+		compose: 'hangul'
 	}
 };
 
