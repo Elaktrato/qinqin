@@ -125,7 +125,13 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   checked after DNS, each redirect (at most 5) before it is followed, no proxy; 20 s and `maxBytes`. Private
   addresses only with `QINQIN_IMPORT_ALLOW_PRIVATE`; link-local, metadata, unspecified and multicast never. A refused
   address 422 `url_blocked`; no answer, a timeout, too many redirects or a non-2xx status 502 `fetch_failed`. A fetch
-  holds the user's one import slot (429 `import_busy`). The article: chrome (`nav`, `header`, `footer`, `aside`,
+  holds the user's one import slot (429 `import_busy`), as every import kind does (a paste, a file, a PDF too). A page with a tag or text run over 4 MiB (an inline script
+  counts), an element with more than 64 attributes, more than 200,000 tags (start tags, and end tags outside skipped
+  content other than those of inline formatting) or more than 200,000 kept attributes, or whose cleaned copy would
+  grow past twice the page, is 413 `too_large` before it is parsed. The parser reads a cleaned copy: every other start
+  and end tag as it came, with only the attributes the reader looks at (values cut at 2 KiB), inline formatting tags
+  left out (their text kept, unless the tag is hidden: then its text up to its end tag is left out),
+  comments, scripts, styles, `svg`, `math` and embedded content left out whole. The article: chrome (`nav`, `header`, `footer`, `aside`,
   forms, scripts, hidden elements and their roles) removed, the longest `<article>`, else `<main>`, else `<body>`;
   the title `og:title`, `<title>`, the first heading, the host.
 - **Language** (`language`): no Han and no kana → 422 `import_empty`, unless the workspace's language is another than
@@ -187,8 +193,12 @@ and the device's reflow of a page's lines).
   its link, else its title, a newline and its date as written), so one guid in two feeds names two items;
   `link` an absolute http(s) address or `''`; `published` RFC 3339 UTC or `''`; `summary` plain text of at most
   `maxSummary` code points; `full` when the item's own text holds at least `fullTextMin` Han and kana characters.
-  At most `maxItems` items, in feed order; an item whose key came before is dropped. A feed's encoding is its XML
-  declaration's, else the charset of the answer's `Content-Type`, else UTF-8. The feed is kept in memory per user and address for `cacheMinutes`;
+  At most `maxItems` items, in feed order; an item whose key came before is dropped. A feed's encoding is UTF-8 after a UTF-8 byte order mark, else its XML
+  declaration's, else the charset of the answer's `Content-Type`, else UTF-8. A feed with an element of more than 64
+  attributes, an item of more than 256 child elements or elements nested more than 128 deep, or a feed whose encoding
+  does not write markup in ASCII (UTF-16, ISO-2022-JP), or that declares a second encoding further on, is
+  `feed_unreadable`; a
+  page that goes over the web page caps (above) before its feed link announces no feed. The feed is kept in memory per user and address for `cacheMinutes`;
   `refresh` fetches again once it is `refreshAfterSeconds` old. Errors: 422 `url_blocked`, `feed_unreadable`;
   502 `fetch_failed`; 413 `too_large`; 429 `import_busy`.
 - **Reading an item** (`POST /api/library/feeds/import` `{workspaceId, url, key}`): the item (from the kept feed, or

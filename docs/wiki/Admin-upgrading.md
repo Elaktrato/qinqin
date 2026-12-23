@@ -6,7 +6,7 @@
 2. Change the tag in `QINQIN_IMAGE` (or pull `latest`) and redeploy; in Portainer enable *Pull latest image*. With a deployment provider set up, Server admin → Updates does this step for you ([Applying an update](Admin-updates#applying-an-update)).
 3. Read the container log of the first start. It tells you when a `qinqin seed` is due; Server admin → Updates lists those packs and has **Run seed**.
 
-Database migrations are embedded in the binary and run automatically at start (`server/internal/db`). They are one-way. **Downgrading is not supported**: that includes running an older image on an upgraded database. Going back needs the backup you took before the upgrade.
+Database migrations are embedded in the binary and run automatically at start (`server/internal/db`). They are one-way. **Downgrading is not supported**: that includes running an older image on an upgraded database. Going back needs the backup you took before the upgrade. From v0.14.0 on, a server refuses to start (and `qinqin seed` to run) on a database a newer version migrated, with the log line `the database was migrated by a newer qinqin: it has N migration(s) this binary does not know (up to <version>)`: restore the pre-upgrade backup, or run the newer image again. v0.13.0 and older do not check this and would start on it, so after going back to one of them, restore the backup before you start it.
 
 ## Log lines after an upgrade
 

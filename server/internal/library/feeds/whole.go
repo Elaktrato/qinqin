@@ -1,12 +1,15 @@
 package feeds
 
 import (
+	"io"
 	"strings"
 	"unicode"
 	"unicode/utf8"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
+
+	"qinqin/internal/library/textimport"
 )
 
 // Whether an item's own text is the whole article: what is counted, what marks a cut-off text, and the related
@@ -100,7 +103,7 @@ func excerpt(text string) bool {
 // также»): a top-level ul or ol whose every item is one link, when a heading comes just before it (dropped with it)
 // or nothing but blank text after it. HTML without such a list comes back as it was.
 func dropRelatedLinks(s string) string {
-	if !strings.Contains(s, "</a>") {
+	if !strings.Contains(s, "</a>") || !fragmentCheap(s) {
 		return s
 	}
 	body := &html.Node{Type: html.ElementNode, Data: "body", DataAtom: atom.Body}
@@ -191,4 +194,77 @@ func linkList(n *html.Node) bool {
 		items++
 	}
 	return items > 0
+}
+
+// Caps of an item's HTML that dropRelatedLinks parses into nodes: the parser copies the inline formatting elements
+// still open (with their attributes) into every block that follows, so many of them over many blocks would cost far
+// more than the text. An item over them is kept as it came.
+const (
+	// fragmentMaxTags caps the tags, counted as the item's "<" bytes: that count does not depend on how a tokenizer
+	// reads raw text or foreign content.
+	fragmentMaxTags = 2000
+	// fragmentMaxCopies caps the formatting elements and their attributes times the tags: a bound on the nodes and
+	// attributes the parser can copy, whatever closes them.
+	fragmentMaxCopies = 400_000
+)
+
+// fragmentFormatting are the elements the parser copies (its active formatting elements).
+var fragmentFormatting = map[string]bool{
+	"a": true, "b": true, "big": true, "code": true, "em": true, "font": true, "i": true, "nobr": true,
+	"s": true, "small": true, "strike": true, "strong": true, "tt": true, "u": true,
+}
+
+// fragmentCheap reports whether s has at most fragmentMaxTags tags, formatting elements (each start or self-closing
+// tag with its attributes, never lowered by an end tag) whose weight times the tags stays within fragmentMaxCopies, no
+// element of more than textimport.PageMaxAttrs attributes and no token over textimport.PageMaxToken. An item that
+// names svg or math is never cheap: in foreign content the parser reads raw-text elements and CDATA otherwise than
+// a tokenizer does, so the tags counted would not be the ones it builds.
+func fragmentCheap(s string) bool {
+	tags := strings.Count(s, "<")
+	if tags > fragmentMaxTags {
+		return false
+	}
+	for rest := s; ; {
+		i := strings.IndexByte(rest, '<')
+		if i < 0 {
+			break
+		}
+		rest = rest[i+1:]
+		n := 0
+		for n < len(rest) && isNameByte(rest[n]) {
+			n++
+		}
+		if name := strings.ToLower(rest[:n]); name == "svg" || name == "math" {
+			return false
+		}
+	}
+	z := html.NewTokenizer(strings.NewReader(s))
+	z.SetMaxBuf(textimport.PageMaxToken)
+	weight := 0
+	for {
+		tt := z.Next()
+		switch tt {
+		case html.ErrorToken:
+			return z.Err() == io.EOF
+		case html.StartTagToken, html.SelfClosingTagToken:
+			name, more := z.TagName()
+			n := 0
+			for ; more; n++ {
+				if n == textimport.PageMaxAttrs {
+					return false
+				}
+				_, _, more = z.TagAttr()
+			}
+			if fragmentFormatting[string(name)] {
+				if weight += 1 + n; weight*tags > fragmentMaxCopies {
+					return false
+				}
+			}
+		}
+	}
+}
+
+// isNameByte reports whether c continues a tag name as fragmentCheap reads one.
+func isNameByte(c byte) bool {
+	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9'
 }

@@ -23,6 +23,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
   `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
   the Updates page refreshes installed packs only.
+- **From v0.13.0, tested end to end.** The first start of v0.14.0 on a v0.13.0 server applies migrations 127 to 145
+  and was up in about 5 seconds on a test server with three users, five workspaces, about 1,070 cards and 7,900
+  reviews; every account, card, review, deck, book, journal entry, group, token, authenticator, AI key, mail setting
+  and off-site backup setting was still there, and the data packages are rebuilt on their own. Three steps are yours
+  afterwards, and Server admin → Health lists what is left:
+  - **Run seed** on the Updates page (about a minute) brings the Chinese and Japanese grammar packs to version 1.1
+    (their key words, below).
+  - **New packs are not installed on their own.** Server admin → Packs → **Languages on this server** adds a whole
+    language or its meanings in another language (Kanji Kentei levels come with **Install** on Japanese). Packs of no
+    one language, such as the ancient character forms (`glyph-forms`), only come with `qinqin seed`
+    (`docker compose exec qinqin qinqin seed`, about 5 minutes), which on a server upgraded from v0.13.0 installs
+    every bundled pack: Russian, Portuguese and German too, and a font you uninstalled. Health names each missing
+    pack; ignore the ones you do not want.
+  - **A v0.13.0 server backup restored on a second machine keeps its off-site schedule** (only backups made by
+    v0.14.0 turn it off, #579): turn it off there yourself, or both servers write to and prune the same target.
 - **Russian needs its data packs (#705).** The Russian course, grammar lessons, theme decks, Starter words, Cyrillic
   trainer and fonts come with the server, but the words they use (`ru-words` and its meaning packs), the form index
   the Reader looks words up through (`ru-forms`), the frequency list and levels behind the ready-made decks and the
@@ -160,6 +175,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Goethe levels)": no openly licensed German word list by level exists, so agents acting as native-speaker teachers
   placed the 8,000 most frequent German words and reviewed each level, not yet a person. The German course fills its
   units from them.
+- **German with English meanings.** A new remote pack, `enwiktionary-de-en` (English Wiktionary, CC BY-SA 4.0), gives
+  about 91,000 German words their English meanings, with the article and plural of nouns, so German no longer needs
+  Croatian, and a new server offers German in Setup and under Packs → Languages (both list only languages with an
+  English dictionary; the Croatian ones come as extra meanings). Inflected forms (ging, wurde, mir) say what they are
+  a form of and what that word means. The order of meanings was reviewed by agents acting as native-speaker teachers,
+  not yet by a person.
+- **Topics for ≈ B2 German words.** The 2,030 ≈ B2 words of the German levels now have topics too (5,017 German words
+  in all), so the German course can fill its ≈ B2 units by theme. Labelled and reviewed by agents acting as teachers
+  of German, not yet by a person.
 - **A German course for Croatian speakers.** A German workspace gets a course, `de-course`, from the first sounds to
   about B2, explained in Croatian (English in an English interface). It starts with "Before the words" (Prije riječi):
   spelling, long and short vowels, ä ö ü, ei and ie, the two kinds of ch, stress, words that differ in Austria and
@@ -696,6 +720,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.
+- **An older version no longer starts on a newer database.** Starting a qinqin on a database a newer version has
+  migrated (an older image put back after an update, before its backup was restored) used to serve it as if nothing
+  were wrong, writing rows the newer schema reads differently. The server and `qinqin seed` now refuse to start and
+  log which migration they do not know; restore the backup made before the upgrade, or run the newer image again.
+  v0.13.0 and older do not have this check.
 - **A restored server no longer takes over the old server's off-site backups (#579).** A server backup now turns
   scheduled off-site backups off in its copy of the database, so a restore on a second machine does not write to the
   same storage and delete the old server's backups. Server admin → Backups says so; turn the schedule on again there
@@ -806,6 +835,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   comes close), and a row keeps its first 256 glosses. The host update agent now refuses a shared directory that is a
   link or sits inside a directory the container owns: keep it outside the data volume, as the install steps show
   (`/srv/qinqin/updates`).
+
+- **Import limits.** Every library import (a file, a paste, a web page, an epub upload) now takes your one import slot: while
+  another import of yours runs, a new one is refused with "another import is running". One tag or text run of an epub
+  chapter is at most 4 MiB. A web page is not imported (nor read for its feed) when one
+  element has more than 64 attributes, the page more than 200,000 tags or one tag or text run over 4 MiB; a feed
+  is not read when an element has more than 64 attributes, an item more than 256 child elements or elements nest
+  more than 128 deep, nor a feed in UTF-16 or ISO-2022-JP or one that declares a second encoding. A text or PDF over 500,000 paragraphs or 2,000 chapters, or a subtitle file over 2,000,000 cues, is refused as
+  soon as it passes them. Real books, pages and feeds stay far below these.
+- **Problem-report reader keys.** Making a reader key asks for your password (or passkey) like other administrator
+  actions. **Sign everyone else out now** (with required two-step sign-in) also revokes every reader key, and a key
+  is deleted once the administrator who made it is no longer an administrator (demoted, disabled or deleted).
+- **Older spellings in the Reader** are looked up only in the dictionaries you can see.
 
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session

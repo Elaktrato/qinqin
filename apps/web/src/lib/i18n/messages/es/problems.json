@@ -55,6 +55,7 @@
 	"problems.keys.copyExample": "Copiar el ejemplo",
 	"problems.keys.copyKey": "Copiar la clave",
 	"problems.keys.create": "Crear una clave",
+	"problems.keys.createConfirm": "¿Crear la clave de lectura «{name}»?",
 	"problems.keys.createError": "No se pudo crear la clave.",
 	"problems.keys.example": "Ejemplo de petición",
 	"problems.keys.full": "Hay {max} claves, el máximo que guarda un servidor. Revoca una para crear otra.",

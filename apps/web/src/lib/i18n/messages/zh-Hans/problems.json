@@ -55,6 +55,7 @@
 	"problems.keys.copyExample": "复制示例",
 	"problems.keys.copyKey": "复制密钥",
 	"problems.keys.create": "创建密钥",
+	"problems.keys.createConfirm": "要创建读取密钥“{name}”吗？",
 	"problems.keys.createError": "无法创建密钥。",
 	"problems.keys.example": "请求示例",
 	"problems.keys.full": "已有 {max} 个密钥，这是服务器的上限。撤销一个后才能再创建。",
