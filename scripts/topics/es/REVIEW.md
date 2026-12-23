@@ -8,12 +8,10 @@ topic. Built by `node scripts/build-topic-labels.mjs` from the batches in this f
 coverage report `node scripts/topic-coverage.mjs --es <dir>`. CC BY-SA 4.0 (keyed to English Wiktionary's Spanish
 entries, the words chosen with FrequencyWords' list and the `es-levels` placements; `scripts/topics/NOTICE.md`).
 
-**Status: suggested, awaiting the independent teacher review.** Only the `suggest` stage has run. Every label is
-therefore `disputed` (confidence 0.50) with `by: ["es-labeller"]` (`buildLabels` names only the teachers who
-answered; with none, the labeller), and the files' `attribution` says the labels are still to be reviewed. The review
-(`es-teacher-1`, `es-teacher-2`, then `es-adjudicator` where they differ; `run es a`, `run es b`, `run es c`, by hand
-with `--answers <dir>` where `claude -p` cannot run) is run by the orchestrator; then rebuild, fill in the sections
-below and change the attribution in `scripts/topics/reviewers.json` from "to be reviewed by" to "reviewed by".
+**Status: reviewed by two teachers and an adjudicator (round 1 below).** `es-teacher-1` and `es-teacher-2` read every
+word independently (`run es a`, `run es b`), `es-adjudicator` decided the 136 words where they differed (`run es c`);
+all were run by hand with `--answers <dir>` (`claude -p` cannot run here). Stage `d` has nothing to check: Spanish
+labels have no sense rows. Not yet read by a person (`humanReviewed: false`).
 
 ## The words
 
@@ -80,4 +78,16 @@ entry and that every ≈ A1 and ≈ A2 placement has one.
 
 ## Round 1 (teachers)
 
-Not run yet.
+- `es-teacher-1` changed 93 of the 2,662 suggestions, `es-teacher-2` 176; they agreed on 2,526 words (2,474 confirmed
+  as suggested, 52 changed the same way), and the adjudicator decided the other 136.
+- The open points above, as decided: homographs follow **the word learners meet in that form** (*de*, *te*, *les*,
+  *os*, *cuál*: `function`; *guapo*: `character`; *vale*: `greetings`); the letter-name entries are not taught as
+  letters at these levels, so the Portuguese ruling P13.7 is not followed. *café|adjective* became `drink`, `city`
+  (the café as a place), not a colour. *media*, *metro*, *billete* keep both themes; *tienda* is `shopping` only.
+- `law` lost verbs that only sound legal (*asegurar*, *armar*, *garantizar*, *conceder*, *enfrentar*: now actions,
+  thinking or communication); it has 193 words, still mostly the subtitle corpus's crime vocabulary, which ≈ B1
+  learners meet in films and series.
+- With an adjective key, only the adjective's meanings count (*cuarto*, *pendiente*, *uniforme*, *desierto* lost their
+  noun themes). Spain's senses decided where they differ (*servicios*, *puente*, *cumplir años*, *Reyes Magos*,
+  *ingresar dinero*).
+- Prompts and answers: kept outside the repository (as for Portuguese); the batch files hold every answer.

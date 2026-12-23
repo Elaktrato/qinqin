@@ -452,9 +452,8 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   4.0; used only to choose the words), each keyed to the `es-words` entry its form resolves to (`<headword>|<part of
   speech>`, `|<n>` for a numbered homograph; English Wiktionary via kaikki.org, CC BY-SA 4.0) and labelled as a whole
   word for the Spanish of Spain (no sense rows, no reading, no picture hint). Suggested by `es-labeller`, an agent acting
-  as a native-speaker teacher of the Spanish of Spain; **the teacher review has not run yet** (two teacher agents and an
-  adjudicator, `scripts/topics/reviewers.json`; `scripts/topics/es/REVIEW.md`), so every label is `disputed` (0.50)
-  with `by` naming only the labeller. `es-words`, `enwiktionary-es-en` and `es-levels` are not in git;
+  as a native-speaker teacher of the Spanish of Spain, then reviewed by two teacher agents and an adjudicator
+  (`scripts/topics/reviewers.json`; `scripts/topics/es/REVIEW.md`), not yet by a person. `es-words`, `enwiktionary-es-en` and `es-levels` are not in git;
   `topic-agents.mjs` and `topic-coverage.mjs` read a local build or the release packs (`--es <dir>`).
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
