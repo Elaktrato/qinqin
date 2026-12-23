@@ -6,7 +6,7 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|es|es-de|ms] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|es|es-de|ms|lt] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
@@ -16,7 +16,7 @@
 // lessons as ru-grammar, built first; pt: plugins/data/pt-grammar, European
 // Portuguese explained in English; pt-de: plugins/data/pt-grammar-de, the same
 // lessons explained in German, built after pt-grammar; ms: plugins/data/ms-grammar,
-// Malay explained in English). Defaults: --authored <pack dir>/authored and
+// Malay explained in English; lt: plugins/data/lt-grammar, Lithuanian explained in English). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -152,6 +152,20 @@ export const MS_LEVELS = [
 	{ id: 'a2', name: 'Level A2 · Everyday Malay', schemeLevel: 'A2', rows: 26 },
 	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 22 }
 ];
+
+// The Lithuanian pack's levels (#206): estimates, without a badge (lt-levels names A1–B2 words, not grammar).
+export const LT_LEVELS = [
+	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 31 },
+	{ id: 'a2', name: 'Level A2 · Everyday Lithuanian', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 27 }
+];
+
+const LT_SOURCE =
+	'Lithuanian grammar explained in English. The language taught is Standard Lithuanian (bendrinė kalba). The CEFR\n' +
+	'describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level\n' +
+	'are qinqin\u2019s own, and the levels are estimates. Explanations, examples, translations and exercises were\n' +
+	'written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\n' +
+	'person (REVIEW.md). The accent marks of the readings come from the Lithuanian dictionaries (lt-words, lt-forms).';
 
 const MS_SOURCE =
 	'Malay grammar explained in English. The variety taught is Standard Malay of Malaysia (bahasa Melayu) in Rumi\n' +
@@ -346,6 +360,20 @@ export const PACKS = {
 		latin: true,
 		statedOrder: true,
 		soundsLevel: 'sounds'
+	},
+	lt: {
+		dir: 'lt-grammar',
+		levels: LT_LEVELS,
+		scheme: null,
+		heading: '# Lithuanian grammar — coverage',
+		source: LT_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		latin: true,
+		accents: true,
+		statedOrder: true
 	}
 };
 
@@ -432,6 +460,38 @@ export function checkMsIpa(reading) {
 	}
 	return '';
 }
+
+// The accent marks of the Lithuanian pack (#206): acute, grave and tilde, written after the letter they mark (NFD).
+const LT_ACCENTS = /[\u0300\u0301\u0303]/u;
+const LT_ACCENTS_ALL = /[\u0300\u0301\u0303]/gu;
+// The letters a Lithuanian accent mark may stand on: the vowels and, in a mixed diphthong, l, m, n and r (vil̃kas).
+const LT_MARKABLE = new Set([...'aeiouylmnr']);
+
+// checkLtAccents returns '' when reading is text with Lithuanian accent marks (an optional reading: the words whose
+// accent the dictionaries agree on), else the first problem: without its marks the reading is the text, a mark stands
+// on a vowel or on l, m, n or r, and a word has at most one mark.
+export function checkLtAccents(text, reading) {
+	const plain = reading.normalize('NFD').replace(LT_ACCENTS_ALL, '');
+	if (plain.normalize('NFC') !== text.normalize('NFC')) return 'without its accent marks it is not the text';
+	for (const word of reading.normalize('NFD').split(/[^\p{L}\p{M}]+/u)) {
+		const chars = Array.from(word);
+		let marks = 0;
+		for (let i = 0; i < chars.length; i++) {
+			if (!LT_ACCENTS.test(chars[i])) continue;
+			marks++;
+			let j = i - 1;
+			while (j >= 0 && /\p{M}/u.test(chars[j])) j--;
+			if (j < 0 || !LT_MARKABLE.has(chars[j].toLowerCase())) {
+				return `${JSON.stringify(word.normalize('NFC'))} has an accent mark that is not on a vowel or on l, m, n or r`;
+			}
+		}
+		if (marks > 1) return `${JSON.stringify(word.normalize('NFC'))} has ${marks} accent marks, want at most 1`;
+	}
+	return '';
+}
+
+// hasLtAccent reports whether s carries a Lithuanian accent mark (a gap is filled with plain text).
+const hasLtAccent = (s) => LT_ACCENTS.test(s.normalize('NFD'));
 
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // A topic tag (docs/contracts/grammar: the server's tagPattern and limits).
@@ -528,7 +588,12 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 			checkText(`${ep}.reading`, ex.reading, true, 500);
 			const problem = pack.ipaCheck ? pack.ipaCheck(ex.reading) : checkIpa(ex.reading, pack.ipa === 'es' ? 'es' : 'pt');
 			if (problem) fail(`${ep}.reading: ${problem}`);
+		} else if (pack.accents && ex.reading !== undefined) {
+			checkText(`${ep}.reading`, ex.reading, true, 500);
+			const problem = typeof ex.text === 'string' && typeof ex.reading === 'string' ? checkLtAccents(ex.text, ex.reading) : '';
+			if (problem) fail(`${ep}.reading: ${problem}`);
 		} else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
+		if (pack.accents && typeof ex.text === 'string' && hasLtAccent(ex.text)) fail(`${ep}.text: no accent marks (they go in the reading)`);
 		if (pack.stress && typeof ex.text === 'string') {
 			const problem = checkStress(ex.text, ex.reading);
 			if (problem) fail(`${ep}.reading: ${problem}`);
@@ -553,6 +618,7 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 			if (d === ex.focus) fail(`${dp}: ${JSON.stringify(d)} equals focus`);
 			if (seen.has(d)) fail(`${dp}: ${JSON.stringify(d)} is listed twice`);
 			if (pack.stress && d.includes(STRESS)) fail(`${dp}: no stress marks (the gap is filled with plain text)`);
+			if (pack.accents && typeof d === 'string' && hasLtAccent(d)) fail(`${dp}: no accent marks (the gap is filled with plain text)`);
 			seen.add(d);
 		});
 		if (typeof ex.contrast !== 'boolean') fail(`${ep}.contrast: must be a boolean`);
@@ -858,7 +924,7 @@ async function main(argv) {
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
 		fail(
-			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|ms] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|ms|lt] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));
