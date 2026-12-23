@@ -99,8 +99,8 @@
 		else check();
 	}
 
-	const answerText = $derived(measureAnswer(right, roman));
-	const also = $derived(otherAnswers(noun));
+	const answerText = $derived(han.text(measureAnswer(right, roman)));
+	const also = $derived(otherAnswers(noun).map(han.text));
 </script>
 
 <div class="noun" {lang}>
@@ -162,13 +162,13 @@
 		{#if verdict === 'wrong'}
 			{t('practice.counters.wrong', { answer: answerText })}
 		{:else if verdict === 'fallback' && noun.fallback}
-			{t('practice.measureWords.fallback', { fallback: noun.fallback.written, answer: answerText })}
+			{t('practice.measureWords.fallback', { fallback: han.text(noun.fallback.written), answer: answerText })}
 		{:else if verdict === 'accepted'}
 			{t('practice.counters.accepted', { answer: answerText })}
 		{:else}
 			{t('practice.counters.right', { answer: answerText })}
 		{/if}
-		{#if chinese}<span {lang}>{phraseOf(noun)}</span>{/if}
+		{#if chinese}<span {lang}>{han.text(phraseOf(noun))}</span>{/if}
 		{#if !chinese && right.counts}<span>{t('practice.counters.counts', { counts: right.counts })}</span>{/if}
 		{#if also.length > 0}<span>
 				{t('practice.counters.alsoRight', { list: also.join(t('practice.counters.listSeparator')) })}
