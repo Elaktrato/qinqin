@@ -39,6 +39,11 @@
 // levels (levels.go) writes lt-levels, the estimated A1–B2 word levels the teachers placed (levels-placements.tsv,
 // REVIEW-levels.md), each level in lt-frequency's order.
 //
+//	go run ./tools/lithuanianpacks decks --packs <dir> [--out ../plugins/data/lt-decks/decks.json] [--check]
+//
+// decks (decks.go) writes the committed theme decks (plugins/data/lt-decks) from theme-decks.json, each word's written
+// form and accents from lt-words, and with --check fails when the committed file no longer matches the packs.
+//
 // The upstream servers are not reachable from every sandbox: the lithuanian-packs workflow downloads the extracts,
 // records their size, SHA-256 and Wiktionary's licence text, and runs build (docs/wiki/Data-and-licences.md).
 package main
@@ -61,7 +66,8 @@ func main() {
 const usage = `usage (from server/):
   go run ./tools/lithuanianpacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--ai-gaps <jsonl>] [--ai-de <jsonl>]
   go run ./tools/lithuanianpacks frequency --packs <dir> --list lt_full.txt --version <version> --out <dir> [--list-pin <json>]
-  go run ./tools/lithuanianpacks levels --packs <dir> --version YYYY-MM-DD --out <dir> [--placements <tsv>]`
+  go run ./tools/lithuanianpacks levels --packs <dir> --version YYYY-MM-DD --out <dir> [--placements <tsv>]
+  go run ./tools/lithuanianpacks decks --packs <dir> [--out <decks.json>] [--check]`
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
@@ -74,6 +80,8 @@ func run(args []string, out io.Writer) error {
 		return runFrequency(rest, out)
 	case "levels":
 		return runLevels(rest, out)
+	case "decks":
+		return runDecks(rest, out)
 	default:
 		return fmt.Errorf("unknown command %q\n%s", cmd, usage)
 	}

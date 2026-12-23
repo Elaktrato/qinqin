@@ -41,6 +41,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Lithuanian grammar** (#206): 88 grammar lessons for Standard Lithuanian explained in English, ≈ A1 to ≈ B1, from
   the cases and tenses to participles, the padalyvis and reported speech, with fill-the-gap and word-order exercises.
   Written by an AI model and reviewed by agents acting as native-speaker teachers, not yet by a person.
+- **Lithuanian theme decks** (#206): seven ready-made decks under Flashcards → Ready-made decks: survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs, 401 words
+  with titles and notes in English and German. They need the Lithuanian dictionary packs.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for
