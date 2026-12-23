@@ -343,6 +343,55 @@
 		]
 	},
 	{
+		"id": "n1-compare-texts-0009",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私は離島で民宿を営んでいる。島では二年前、一日に受け入れる観光客の数に上限を設けた。当初は私も反対した。客が減れば、宿も店も立ち行かなくなると思ったからだ。確かに、訪れる人は二割ほど減った。しかし、港の混雑が解消されると、慌ただしく日帰りする人に代わって、何日もかけて島を歩く人が目立つようになり、宿の売り上げは以前とほとんど変わらない。踏み荒らされていた湿原にも、草が戻り始めた。人は来れば来るほどよいという思い込みを、島はようやく捨てられたのだと思う。もちろん、上限の数は一度決めたら終わりというものではない。自然の様子を調べながら、毎年見直していく必要があるだろう。"
+				},
+				{
+					"label": "B",
+					"text": "人気の観光地で、立ち入る人数を制限する動きが出ている。訪れた人の数を競い、増えさえすれば成功だと喜んできたことへの反省は、もっともだ。騒音やごみに悩む住民の声も、軽んじてはならない。だが、数を抑えれば解決すると考えるのも、数字にとらわれている点では同じである。困り事の多くは、人が特定の時間と場所に集中することから起きている。早朝の散策を勧めたり、あまり知られていない道を案内したりすれば、かなりの部分は防げるはずだ。それに、入域料（注）などを課せば、経済的に余裕のある人しか訪れることができなくなるおそれもある。制限は、ほかの手を尽くした後に検討すべきものだろう。\n\n（注）入域料：ある地域に入る人が払う料金"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0009-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"観光客は多ければ多いほどよいという考えは、改めるべきだ。",
+					"観光客の数が減っても、地域の収入が減るとは限らない。",
+					"観光客が一か所に集まらないようにすれば、問題の多くは防げる。",
+					"観光客の受け入れでは、自然を守ることを最も優先すべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A is glad that the island has given up the belief that more visitors are always better, and B calls it right to reconsider treating growth as success. Steady income despite fewer guests appears only in A, spreading visitors out only in B. A speaks of checking nature and B of noise and litter, but neither puts nature above everything else.",
+					"ja": "Aは「人は来れば来るほどよいという思い込み」を捨てられたことを評価し、Bも、増えさえすれば成功だと喜んできたことへの反省を「もっともだ」としている。客が減っても売り上げが変わらないと述べているのはAだけ、人の集中を避ける工夫を挙げているのはBだけである。自然を何よりも優先すべきだとは、どちらも述べていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0009-2",
+				"stem": "観光客の数を制限することについて、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、地域に合った上限の数を決めて、すぐにでも取り入れるべきだと述べている。",
+					"Aは上限の数を変えずに守るべきだと述べ、Bは入域料のほうが効果があると述べている。",
+					"Aは収入が減るので上限を緩めるべきだと述べ、Bは住民の生活のために必要だと述べている。",
+					"Aは見直しながら続ける考えを示し、Bはほかの対策を先に行うべきだと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A reports recovering plants and steady sales and wants the limit reviewed every year. B holds that limits should be considered only after everything else has been tried. Falling income was A's fear before the limit, not the result. A wants the number reviewed, not fixed, and B mentions the fee as something that could shut people out. B does not want limits introduced at once.",
+					"ja": "Aは、湿原の草が戻り、売り上げも変わらなかったことを挙げ、上限を毎年見直していく必要があると述べている。Bは、制限はほかの手を尽くした後に検討すべきだとしている。収入が減るというのは、Aが制限の前に抱いていた心配である。Aは上限の数を見直すべきだとしており、Bは入域料を、訪れる人を限ってしまうおそれのあるものとして挙げている。Bは、すぐに制限を取り入れることには賛成していない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-compare-texts-0011",
 		"section": "reading",
 		"type": "compare-texts",

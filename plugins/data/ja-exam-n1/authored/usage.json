@@ -966,6 +966,144 @@
 		}
 	},
 	{
+		"id": "n1-usage-0045",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ほどける",
+		"choices": [
+			"何度も洗濯するうちに、シャツの色がほどけて、すっかり白っぽくなった。",
+			"猫が毛糸にじゃれついたせいで、編みかけのマフラーが半分もほどけてしまった。",
+			"壁に貼ったポスターの角がほどけて、だらりと垂れ下がっている。",
+			"落とした貯金箱が割れて、硬貨が床一面にほどけた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ほどける: (of something tied, knotted or knitted) to come undone. A poster coming away from a wall is はがれる, a colour fading is あせる, and coins going all over the floor is 散らばる.",
+			"ja": "「ほどける」は、結んだり編んだりしてあったものが離れることを表す。貼ってあるものが取れるのは「はがれる」、色が薄くなるのは「あせる」、硬貨があちこちに広がるのは「散らばる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ほどける",
+				"reading": "ほどける"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0046",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "人一倍",
+		"choices": [
+			"私の料理の腕は人一倍で、特に上手でも下手でもない。",
+			"二人で分担したので、一人のときより人一倍早く作業が終わった。",
+			"六月に入ってから、雨の日が人一倍増えたような気がする。",
+			"姉は人一倍寒がりで、五月になっても厚手の靴下を履いている。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "人一倍: more than other people, said of a person's nature, feelings or effort. Being no better and no worse than others is 人並み, work done at double the speed is 倍の速さで, and rainy days becoming more frequent is 一段と増えた or ぐっと増えた.",
+			"ja": "「人一倍」は、性質や気持ち、努力などの程度が普通の人以上であることを表す。上手でも下手でもない普通の程度なら「人並み」、二人で作業して早く終わったなら「倍の速さで」、雨の日の増え方なら「一段と」などと言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "人一倍",
+				"reading": "ひといちばい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0047",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "とりわけ",
+		"choices": [
+			"この庭はいつ訪れても美しいが、とりわけ雪の積もった朝は見事だ。",
+			"優勝は無理だとしても、とりわけ一回戦だけは突破したい。",
+			"駅まで歩いて十分もかからないのに、友人はとりわけ車で迎えに来てくれた。",
+			"詳しい日程は後で決めることにして、とりわけ会場だけ押さえておこう。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "とりわけ: above all, picking out one case that stands out among others. Doing one thing for now and leaving the rest for later is とりあえず, going to special trouble is わざわざ, and naming the least one hopes for is せめて.",
+			"ja": "「とりわけ」は、同じようなものの中でも特に、という意味で、程度の目立つものを取り上げるときに使う。後のことはさておき、まず会場を予約するなら「とりあえず」、必要もないのに手間をかけて迎えに来るなら「わざわざ」、最低限の望みを言うなら「せめて」が適切である。"
+		},
+		"tests": {
+			"word": {
+				"form": "とりわけ",
+				"reading": "とりわけ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0048",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "一目置く",
+		"choices": [
+			"子どもたちが川に近づかないよう、父は少し離れた所から一目置いていた。",
+			"いくつも部屋を見て回った末に、彼女は窓の大きなこの部屋に一目置いて、すぐに契約した。",
+			"彼は口数こそ少ないが、音を聞いただけで故障の場所を言い当てるので、先輩からも一目置かれている。",
+			"丘の上に立つ白い塔は、町のどこから見ても一目置いている。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "一目置く: to recognise that someone is better or more able than oneself and treat them with respect. A tower standing out is 目立っている, watching over children is 目を配る, and taking a liking to a room is 気に入る.",
+			"ja": "「一目置く」は、相手の力が自分より優れていると認めて、敬意を払うこと。塔がよく見えるのは「目立っている」、子どもに注意を向けるのは「目を配る」、部屋が好みに合うのは「気に入る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "一目置く",
+				"reading": "いちもくおく"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0049",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "打ち明ける",
+		"choices": [
+			"初めて会う相手には、まず自分の名前と勤め先を打ち明けるのが礼儀だ。",
+			"結婚して十年目に、実は納豆が嫌いなのだと打ち明けると、夫は目を丸くした。",
+			"候補者たちは駅前に立ち、それぞれの公約を大きな声で打ち明けていた。",
+			"窓口の係員は、書類の書き方を一つ一つ丁寧に打ち明けてくれた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "打ち明ける: to confide something one has kept to oneself, such as a secret or a worry. Giving one's name to a new acquaintance is 名乗る or 伝える, telling someone how to fill in a form is 説明する, and calling out one's campaign promises is 訴える.",
+			"ja": "「打ち明ける」は、人に言わずにいた秘密や悩みなどを思い切って話すこと。初対面の相手に名前や勤め先を言うのは「伝える・名乗る」、書類の書き方を教えるのは「説明する」、公約を人々に向かって述べるのは「訴える」が適切である。"
+		},
+		"tests": {
+			"word": {
+				"form": "打ち明ける",
+				"reading": "うちあける"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0050",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "台無し",
+		"choices": [
+			"丹精して育てたバラの花壇が、一晩の大雨で台無しになった。",
+			"昨日給料が入ったばかりなのに、買い物をしすぎて財布が台無しになった。",
+			"雨のため今日の試合は台無しとなり、来週の土曜日に改めて行われる。",
+			"この割引券は先月で期限が切れていて、もう台無しだ。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "台無し: completely spoiled, said of something good or carefully prepared that has been ruined. A match put off to another day is 中止 or 延期, a voucher past its date is 無効, and a wallet with no money left is 空っぽ.",
+			"ja": "「台無し」は、良い状態だったものや苦労して作り上げたものが、すっかりだめになること。別の日に改めて行われる試合は「中止・延期」、期限の切れた券は「無効」、金を使い切った財布は「空っぽ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "台無し",
+				"reading": "だいなし"
+			}
+		}
+	},
+	{
 		"id": "n1-usage-0057",
 		"section": "vocab",
 		"type": "usage",

@@ -1150,6 +1150,167 @@
 		}
 	},
 	{
+		"id": "n1-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "荷物は全部運び出したと思っていたが、押し入れの隅の小さな箱を（　　）いた。",
+		"choices": [
+			"見送って",
+			"見計らって",
+			"見落として",
+			"見限って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "見落とす: to fail to notice something that is there to be seen, here a small box left in the corner. 見送る is to see someone off or to let a chance pass on purpose, 見限る to give up on someone or something as hopeless, and 見計らう to judge the right moment for something; none means that the box escaped notice.",
+			"ja": "「見落とす」は、そこにあるのに気づかずに過ごしてしまうこと。「見送る」は人の出発を見届けることや、機会をあえて逃すこと、「見限る」は見込みがないとあきらめること、「見計らう」はちょうどよい時などを見て判断することを表し、いずれも、箱があることに気づかなかったという意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見落とす",
+				"reading": "みおとす"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この国の輸出では、今でも木材が大きな（　　）を占めている。",
+		"choices": [
+			"ウエート",
+			"テンポ",
+			"メリット",
+			"リスク"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "大きなウエートを占める: to carry a lot of weight, to make up an important part of the whole, here timber among the exports. メリット is an advantage, テンポ pace and リスク a risk; these are not shares of a whole, so none of them goes with 占める here.",
+			"ja": "「大きなウエートを占める」は、全体の中で重要な割合になっているという意味で、輸出の中で木材が重きをなしていることを表す。「メリット」は利点、「テンポ」は物事の進む速さ、「リスク」は危険や損をするおそれのことで、全体に対する割合や重みを表さないため、「占める」とは結び付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ウエート",
+				"reading": "うえーと"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この研究室は、記録の付け方には厳しいのに、薬品庫の鍵の管理には（　　）で、扉が開いたままのことも珍しくない。",
+		"choices": [
+			"シビア",
+			"ナイーブ",
+			"ルーズ",
+			"スムーズ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ルーズ: careless and slack about what one should keep to; here a storeroom that ought to be locked is often left open. シビア is strict, which would match the record-keeping, not the contrast after のに. スムーズ is without a hitch, which does not go with a door left open, and ナイーブ is sensitive or easily hurt, said of a person's feelings, not of how keys are looked after.",
+			"ja": "「ルーズ」は、守るべきことについて、いいかげんでだらしがない様子。記録の付け方の厳しさと対比されている。「シビア」は厳しい様子で、「のに」の後に来る内容として合わない。「スムーズ」は物事が滞りなく進む様子で、扉が開いたままになっていることと合わない。「ナイーブ」は傷つきやすく繊細な様子で、人の性質や感受性について言う語なので、鍵の管理の仕方には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ルーズ",
+				"reading": "るーず"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "騒音対策の（　　）として、町は線路沿いに背の高い生け垣を植えた。",
+		"choices": [
+			"一因",
+			"一員",
+			"一帯",
+			"一環"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜の一環として: as one part of a larger set of activities, here planting a hedge as part of the measures against noise. 一因 is one of several causes, 一員 one member of a group, and 一帯 the whole of an area; planting a hedge is none of these.",
+			"ja": "「〜の一環として」は、全体の計画や活動の中の一つとしてという意味で、生け垣を植えることが騒音対策の一部であることを表す。「一因」はいくつかある原因の一つ、「一員」は団体を構成する一人、「一帯」はある地域の全体を表し、活動の一部を指す言い方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "一環",
+				"reading": "いっかん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "喫茶店の主人は、閉校した小学校から古い机を（　　）、客用のテーブルに作り直した。",
+		"choices": [
+			"引き寄せて",
+			"引き取って",
+			"引き延ばして",
+			"引き締めて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "引き取る: to take over something its owner no longer needs or can no longer keep. 引き寄せる is to pull something closer to oneself, 引き締める to tighten or to brace, and 引き延ばす to prolong or stretch; none says that the desks passed into the owner's hands.",
+			"ja": "「引き取る」は、持ち主の手を離れる物などを自分のところに受け取ること。「引き寄せる」は引っ張って近くに寄せること、「引き締める」は緩みをなくすこと、「引き延ばす」は時間を長引かせることや引っ張って長くすることを表し、不要になった机を譲り受けるという意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "引き取る",
+				"reading": "ひきとる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "一度値引きを始めると（　　）がかからなくなり、店の利益はみるみる減っていった。",
+		"choices": [
+			"歯止め",
+			"拍車",
+			"手間",
+			"磨き"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "歯止めがかからない: nothing stops something from going further; the discounts went on and on and ate up the profit. All four words are used with かかる. 拍車がかかる is to speed up, so 拍車がかからない would mean that the discounts did not gain pace. 手間がかかる is to take trouble, and 磨きがかかる to become more refined; losing either would not explain the falling profit.",
+			"ja": "「歯止めがかからない」は、行き過ぎを止めるものがないという意味で、値引きが際限なく続いたことを表す。四つとも「かかる」と結び付く語だが、「拍車がかかる」は勢いが増すことなので、「かからない」では値引きに勢いがつかないことになる。「手間がかかる」は時間や労力が要ること、「磨きがかかる」は一段と洗練されることで、それがなくなっても利益が減る理由にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "歯止め",
+				"reading": "はどめ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "暮らしに困ったときでさえ、父は先代から受け継いだ釣り船だけは（　　）としなかった。",
+		"choices": [
+			"見放そう",
+			"切り離そう",
+			"突き放そう",
+			"手放そう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "手放す: to part with something one owns, for example by selling it; he kept the boat even when money was short. 見放す is to give up on someone and stop helping, 突き放す to push someone away or treat them coldly, and 切り離す to detach one thing from another; none is used of selling or giving away a boat one owns.",
+			"ja": "「手放す」は、持っている物を売ったり譲ったりして、自分のものでなくすること。生活が苦しくても船を売らなかったと述べている。「見放す」は見込みがないとして世話をやめること、「突き放す」は冷たく扱うことや押しのけること、「切り離す」はつながっているものを別々にすることを表し、持っている船を売ったり譲ったりすることを言う語ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手放す",
+				"reading": "てばなす"
+			}
+		}
+	},
+	{
 		"id": "n1-context-0067",
 		"section": "vocab",
 		"type": "context",

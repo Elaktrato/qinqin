@@ -850,6 +850,127 @@
 		}
 	},
 	{
+		"id": "n1-sentence-order-0038",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "古いオルゴールの修理を頼んだところ、職人は傷だらけの箱を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 添えてくれた。",
+		"choices": [
+			"直してくれたばかりか",
+			"見違えるほど美しく",
+			"手紙まで",
+			"扱い方を記した"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "傷だらけの箱を 見違えるほど美しく 直してくれたばかりか 扱い方を記した 手紙まで 添えてくれた: the craftsman not only made the battered box look like new but even enclosed a letter on how to handle it. 美しく describes 直す, ばかりか leads up to まで, and 扱い方を記した describes 手紙. The third part is 扱い方を記した.",
+			"ja": "「見違えるほど美しく 直してくれたばかりか 扱い方を記した 手紙まで」の順になる。「美しく」は「直す」にかかり、「傷だらけの箱を」も「直す」が受ける。「〜ばかりか…まで」で、それだけでなくさらに、という意味になる。「扱い方を記した」は「手紙」を修飾する。三番目は「扱い方を記した」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-bakarika"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0039",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "椀の表面に残るかすかな筋は、木地師（注）が一つ一つ ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ほかならない。\n（注）木地師：木を削って椀や盆などの形を作る職人",
+		"choices": [
+			"証しに",
+			"刃物を当てて",
+			"品であることの",
+			"削り出した"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "一つ一つ 刃物を当てて 削り出した 品であることの 証しに ほかならない: the faint lines are nothing other than proof that each bowl was carved by hand. 削り出した describes 品, 品であることの describes 証し, and 証しに joins ほかならない. The second part is 削り出した.",
+			"ja": "「刃物を当てて 削り出した 品であることの 証しに」の順になる。「刃物を当てて」は「削り出した」に、「削り出した」は「品」に、「品であることの」は「証し」にかかり、「証しに」が「ほかならない」につながる。二番目は「削り出した」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-hoka-naranai"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0040",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "弟は、祖母が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ いる。",
+		"choices": [
+			"のをいいことに",
+			"居眠りしている",
+			"戸棚の菓子を",
+			"勝手に食べて"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "祖母が 居眠りしている のをいいことに 戸棚の菓子を 勝手に食べて いる: my brother takes advantage of our grandmother's nodding off and is helping himself to the sweets in the cupboard. のをいいことに follows 居眠りしている, and 戸棚の菓子を is the object of 食べる. The third part is 戸棚の菓子を.",
+			"ja": "「居眠りしている のをいいことに 戸棚の菓子を 勝手に食べて」の順になる。「〜のをいいことに」は、その状況を都合よく利用して、という意味で、「居眠りしている」に付く。「戸棚の菓子を」は「食べて」の目的語で、「食べて」は「いる」につながる。三番目は「戸棚の菓子を」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0041",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "駅前の書店の閉店は、本好きの人が ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 影を落とした。",
+		"choices": [
+			"商店街全体の活気にも",
+			"というだけに",
+			"とどまらず",
+			"残念がる"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "本好きの人が 残念がる というだけに とどまらず 商店街全体の活気にも 影を落とした: the closure did not merely sadden book lovers but cast a shadow over the life of the whole shopping street. だけにとどまらず is not limited to just that, and 〜にも goes with 影を落とす. The second part is というだけに.",
+			"ja": "「残念がる というだけに とどまらず 商店街全体の活気にも」の順になる。「〜というだけにとどまらず」で、それだけでは終わらず、という意味になり、「商店街全体の活気にも」は「影を落とした」につながる。二番目は「というだけに」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0042",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "海外の市場 ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ とは思わなかった。",
+		"choices": [
+			"値引きを迫る",
+			"人がいる",
+			"ならいざ知らず",
+			"日本のデパートで店員に"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "海外の市場 ならいざ知らず 日本のデパートで店員に 値引きを迫る 人がいる とは思わなかった: at a market abroad it might be different, but I never thought anyone would press for a discount in a Japanese department store. ならいざ知らず follows the noun 市場, 店員に goes with 迫る, and 値引きを迫る describes 人. The third part is 値引きを迫る.",
+			"ja": "「ならいざ知らず 日本のデパートで店員に 値引きを迫る 人がいる」の順になる。「Nならいざ知らず」は、Nの場合はともかくとして、という意味で、「市場」に付く。「店員に」は「迫る」に、「値引きを迫る」は「人」にかかる。三番目は「値引きを迫る」。"
+		}
+	},
+	{
 		"id": "n1-sentence-order-0048",
 		"section": "grammar",
 		"type": "sentence-order",

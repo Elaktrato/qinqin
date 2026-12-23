@@ -413,6 +413,65 @@
 		]
 	},
 	{
+		"id": "n1-opinion-text-0009",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "知り合いの食堂では、客の数を予測するソフトを使っている。過去の売り上げや天気をもとに、翌日何人来るかを教えてくれるのだ。ある日の予測は「四十人」だった。店主は四十人分を仕込み、昼過ぎにはきれいに売り切れた。「ぴったり当たった」と彼は感心していたが、私は首をかしげた。その後にやって来て、売り切れの札を見て帰った人は、何人いたのだろう。四十人しか来なかったのではなく、__四十人しか入れなかった__だけかもしれないのである。\n\n天気の予報なら、こういうことは起こらない。私たちが傘を用意してもしなくても、雨は降るときには降る。ところが、人間についての予測は、それを聞いた人の行動を変え、その行動が結果まで変えてしまう。\n\n食堂の話なら、笑って済ませることもできよう。だが、人の評価で同じことが起きたらどうか。ある社員について、「近いうちに辞める可能性が高い」という予測が出たとする。上司は、長く勤めそうにない人に大事な仕事は任せにくいと考える。任されない社員は、期待されていないと感じ、やがて本当に辞めていく。記録には、的中した例がまた一つ加わるだろう。予測が未来を見抜いたのか、それとも作り出したのかを、わざわざ問う人はいない。当たったという事実が、疑う理由を消してしまうからだ。\n\n逆の場合もある。このままでは感染症が急速に広がるという予測を聞いて、人々が外出を控え、大きな流行にならずに済んだとしよう。すると、「大げさな予測だった」と責める声が必ず上がる。しかし、この場合、予測が外れたのは、それが役に立ったからなのだ。\n\n予測に頼るなと言いたいのではない。先を見通そうとする努力がなければ、備えることもできない。ただ、当たれば優れた予測、外れれば劣った予測という見方は、人間の社会については単純すぎる。社員の例では当たった予測が害をなし、感染症の例では外れた予測が人を救ったのだから。問うべきは、当たったかどうかよりも、それを聞いて私たちが何をし、何をしなかったかということだ。\n\n辞めそうだという予測は、その社員を見限る根拠にもなれば、仕事の与え方を見直すきっかけにもなる。どちらにするかは、数字には書かれていない。予測が示すのは、このまま進めば行き着くかもしれない場所である。そこへ行くかどうかまで、予測に決めさせてはならない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0009-1",
+				"stem": "__四十人しか入れなかった__とは、どういうことか。",
+				"choices": [
+					"予測が外れたために、用意した料理が余ってしまったということ",
+					"予測に合わせて料理の量を決めたことが、客の数を限ってしまったということ",
+					"天気が悪かったために、予測よりも少ない数の客しか来なかったということ",
+					"店が狭いために、四十人を超える客を一度に迎えることができなかったということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The owner prepared for forty because of the forecast; once the food was gone, later customers had to go home, so acting on the forecast may itself have set the number. The weather is only something the software uses, and the number matched. The size of the restaurant is not mentioned. The food sold out, so nothing was left over.",
+					"ja": "店主が予測どおり四十人分しか仕込まなかったので、売り切れた後に来た客は帰るしかなかった。予測に従ったことが、客の数を決めてしまったかもしれないのである。天気は予測に使う材料として出てくるだけで、客が予測より少なかったのでもない。店の広さには触れていない。料理は売り切れたので、余ってもいない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0009-2",
+				"stem": "感染症の例を通して、筆者が言おうとしていることは何か。",
+				"choices": [
+					"人間の行動は複雑なので、社会についての予測は当たりにくい。",
+					"予測が外れたときには、その原因を詳しく調べる必要がある。",
+					"外れた予測でも、人々の行動を変えて役に立っていることがある。",
+					"人々に行動を起こさせるためには、予測は多少大げさなほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "People stayed at home because of the forecast, so the outbreak did not come: it missed because it had worked. 大げさ is the critics' word, and the writer does not recommend exaggeration. That predictions about people are hard to get right is not the point, as the staff example shows one coming true. Looking into the causes of a miss is not proposed.",
+					"ja": "人々が予測を聞いて外出を控えたから流行にならなかったのであり、外れたのは役に立ったからだと述べている。「大げさな予測だった」は責める人の言葉で、筆者が大げさな予測を勧めているのではない。社員の例では予測が当たっており、当たりにくいことを問題にしているのでもない。外れた原因を調べるべきだとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0009-3",
+				"stem": "予測について、筆者が最も言いたいことは何か。",
+				"choices": [
+					"予測を結論とせず、それを受けてどう行動するかを考えるべきだ。",
+					"人の評価は数字に頼らず、直接話を聞いたうえで行うべきだ。",
+					"当たった予測と外れた予測を比べて、より正確なものにしていくべきだ。",
+					"予測は人の行動に影響を与えるので、社会については行わないほうがよい。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer asks what we do on hearing a forecast and says that whether to go to the place it shows must not be left to it. Doing without forecasts is rejected, as one could not prepare. Judging them by hit or miss is called too simple. The staff member is an example of how a forecast can be used; interviews in place of figures are not proposed.",
+					"ja": "問うべきなのは予測を聞いて何をするかであり、行き先まで予測に決めさせてはならないと述べている。「予測に頼るなと言いたいのではない」とあり、予測をやめるべきだとは考えていない。当たったか外れたかで見るのは単純すぎるとしている。社員の話は予測の使い方の例で、話を聞いて評価すべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-opinion-text-0011",
 		"section": "reading",
 		"type": "opinion-text",

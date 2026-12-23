@@ -413,6 +413,65 @@
 		]
 	},
 	{
+		"id": "n1-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、舞台照明を仕事とする人が書いた文章である。\n\n開演の時刻になり、客席の明かりが消えると、劇場は闇に包まれる。その数秒間が、私は一番好きだ。照明係のくせに暗いのが好きなのかと笑われるが、闇がなければ、光にも意味はない。真昼の野原で懐中電灯をつけても、誰も振り向きはしないだろう。\n\n駆け出しのころの私は、そのことがわかっていなかった。客に見えないものがあってはならないと考え、舞台の隅々にまで光を当てた。ある日の稽古の後、主演の老俳優に呼び止められた。「君の明かりは親切だね。__親切すぎて、客が迷子になる__」。褒められたのではないと気づくのに、少し時間がかかった。\n\n客席の一番後ろに座って見直し、ようやく合点がいった。主人公が、遠くに住む息子からの手紙を読んで黙り込む場面である。俳優の横顔も、壁の時計も、奥の本棚も、同じ強さで目に飛び込んでくる。私は本棚の光を消し、時計の光を消し、最後に、俳優の顔に当てていた光まで落としてみた。残ったのは、手紙を持つ指先だけである。すると不思議なことに、見えなくなったはずの表情が、見えていたときよりもはっきりと感じられた。\n\n公演が始まって数日後、客の感想の中に、「手紙を読んで涙を流す場面に胸を打たれました」という一文を見つけた。俳優は泣いてなどいない。第一、顔は闇の中にあったのだ。だが、__間違いだと笑う気にはなれなかった__。その涙は、俳優が流したものでも、私が照らし出したものでもない。暗がりの中に、客が自分で見つけたものだった。\n\n今では、数百もの光の変化を機械に記憶させ、寸分の狂いもなく再現できる。隅々まで明るく見せることも、昔よりずっと簡単だ。鮮明な映像を見慣れたせいか、暗くて見えにくいという苦情も増えた。若い同僚から、もう少し明るくしてはどうかと言われることもある。客を思ってのことだとわかるだけに、返事に困る。かつての私が、まさにそうだったからだ。\n\nしかし、すべてを見せられた客は、受け取るだけの人になってしまう。見えないところがあるからこそ、人は身を乗り出し、自分の中にあるもので、そこを埋めようとする。光を当てることは、ここを見てほしいと指し示すことだ。影を残すことは、ここから先は任せると、客に告げることなのだと思う。どこまで照らし、どこから任せるか。その境目を探して、私は今日も、誰もいない客席に座っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0009-1",
+				"stem": "__親切すぎて、客が迷子になる__とは、どういうことか。",
+				"choices": [
+					"場面の説明が丁寧すぎるために、客が自分で考える楽しみを失うということ",
+					"すべてがよく見えるために、注目すべきところがわからないということ",
+					"舞台が明るすぎるために、客が俳優の表情を見ることができないということ",
+					"明るさの変化が多いために、話の筋を追うことが難しくなるということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The lighting showed face, clock and shelf with the same strength, so the audience was not led to what mattered. The problem was even light everywhere, not frequent changes. The remark is about light, not about explanations. The profile of the actor was as visible as everything else, so the light did not hide the face.",
+					"ja": "俳優の横顔も時計も本棚も同じ強さで見えていたために、客は見るべきところがわからなくなっていたのである。問題は隅々まで一様に明るいことで、明かりの変化の多さではない。「親切」と言っているのは光の当て方で、説明の丁寧さのことではない。俳優の横顔もほかのものと同じように見えていたので、表情が見えなかったのでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0009-2",
+				"stem": "__間違いだと笑う気にはなれなかった__とあるが、なぜか。",
+				"choices": [
+					"客に誤解を与えるような明かりのほうが、評判がよくなるとわかったから",
+					"照明が暗すぎて、客に俳優の顔がよく見えなかったことを反省したから",
+					"俳優が実際には泣いていたのに、自分が気づかなかったのだと思ったから",
+					"見えない部分を客が想像で補い、場面を深く受け止めたのだと感じたから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The tear was something the member of the audience found in the dark, and the scene moved them. The writer had put out the light on the face on purpose and does not regret it. The actor did not cry (泣いてなどいない). The writer values what the viewer added, not good reviews gained by misleading people.",
+					"ja": "その涙は「客が自分で見つけたもの」で、見えない顔を想像で補ったからこそ胸を打たれたのだと筆者は受け止めている。顔の光はわざと落としたのであり、反省しているのではない。俳優は「泣いてなどいない」と明言している。客の想像の働きに心を動かされたのであり、誤解させれば評判がよくなると考えたのでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0009-3",
+				"stem": "舞台の照明について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"機械に頼らず、毎回の舞台に合わせて人の手で明るさを変えるべきだ。",
+					"客の苦情に耳を傾け、見えにくいところはできるだけなくすべきだ。",
+					"見せるところと見せないところを分け、客が想像する余地を残すべきだ。",
+					"照明は目立ってはならず、俳優の演技の邪魔をしないようにすべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last paragraph describes light as pointing and shadow as leaving the rest to the audience, and the work as finding the line between them. Making everything visible is what the writer used to do and what the younger colleague suggests. Machines are mentioned for what they can do now, not rejected. Whether lighting should go unnoticed is not discussed.",
+					"ja": "最後の段落で、光は見てほしいところを示し、影はそこから先を客に任せるものだとし、その境目を探すのが仕事だと述べている。見えにくいところをなくすのは、かつての筆者や若い同僚の考えである。機械については、できるようになったことを述べているだけで、使うことを否定していない。照明が目立ってはならないとは述べていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-long-text-0011",
 		"section": "reading",
 		"type": "long-text",

@@ -966,6 +966,144 @@
 		}
 	},
 	{
+		"id": "n1-paraphrase-0045",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この町の花火大会は、__スケール__では隣の市のものに及ばないが、川面に映る美しさで知られている。",
+		"choices": [
+			"演出",
+			"大きさ",
+			"技術",
+			"知名度"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "スケール here is how large something is, so 大きさ. 技術 (technique), 演出 (staging) and 知名度 (how well known it is) are other points on which two festivals could be compared, but none of them is about size.",
+			"ja": "「スケール」は、物事の規模、つまり「大きさ」のこと。「技術」は花火を作ったり上げたりする腕前、「演出」は見せ方の工夫、「知名度」は世間に知られている程度で、二つの大会を比べる点にはなるが、規模を表す語ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "スケール",
+				"reading": "すけーる"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0046",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "新しい橋ができるまで、住民は__当面__、渡し船で川を渡ることになる。",
+		"choices": [
+			"さしあたり",
+			"これまでどおり",
+			"決まった時間に",
+			"ほとんどの場合"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "当面: for the time being, so さしあたり. これまでどおり (as before), ほとんどの場合 (in most cases) and 決まった時間に (at fixed times) all make sense in the sentence, but they say how or how often people cross, not that it is so only for now.",
+			"ja": "「当面」は、先のことはともかく今のところは、という意味で、「さしあたり」が最も近い。「これまでどおり」「ほとんどの場合」「決まった時間に」も文には入るが、以前と同じであることや頻度、時刻を述べるもので、今しばらくの間のことだという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "当面",
+				"reading": "とうめん"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0047",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "彼の話し方の__難点__は、前置きがやたらに長いことだ。",
+		"choices": [
+			"特徴",
+			"癖",
+			"欠点",
+			"魅力"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "難点: a weak point, something to be criticised, so 欠点. 特徴 is any characteristic, good or bad, 魅力 is what makes something attractive, and 癖 is a habit. Each could be said of a way of speaking, but none of them says that it is a fault.",
+			"ja": "「難点」は、非難されるような良くないところ、つまり「欠点」のこと。「特徴」は、良いか悪いかに関係なくほかと違って目立つ点、「魅力」は人の心を引き付ける点、「癖」は無意識に繰り返してしまう習慣のこと。どれも話し方について言えるが、良くない点だという評価は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "難点",
+				"reading": "なんてん"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0048",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "少年は、服がぬれている訳を__かたくなに__話そうとしなかった。",
+		"choices": [
+			"意地を張って",
+			"恥ずかしがって",
+			"気を使って",
+			"怖がって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "かたくなに: stubbornly, refusing to give way whatever others say, so 意地を張って. Being embarrassed (恥ずかしがって), afraid (怖がって) or considerate (気を使って) could each be the reason for his silence, but かたくなに itself says only that he would not give in.",
+			"ja": "「かたくなに」は、人に何と言われても自分の態度を変えない様子で、「意地を張って」が最も近い。「恥ずかしがって」「怖がって」「気を使って」は、話さない理由としては考えられるが、「かたくなに」自体に、恥、恐れ、遠慮の意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "かたくな",
+				"reading": "かたくな"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0049",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "春先の寒さが長引いたため、今年の桜の満開は__四月の半ばにずれ込む__見込みだ。",
+		"choices": [
+			"四月の半ばまで続く",
+			"四月の半ばに早まる",
+			"四月の半ばには終わる",
+			"四月の半ばまで遅れる"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ずれ込む: to run over into a later period than planned or usual, so 四月の半ばまで遅れる. 続く says how long full bloom lasts, 早まる is the opposite change, and 終わる is about the end of the bloom; none says that the start is pushed back.",
+			"ja": "「ずれ込む」は、予定や例年の時期より遅くなって次の時期に入ることで、「四月の半ばまで遅れる」が最も近い。「続く」は満開の期間の長さ、「早まる」は反対に時期が前になること、「終わる」は満開が過ぎることを表し、時期が後ろへ延びるという意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ずれ込む",
+				"reading": "ずれこむ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0050",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この洋館には、外の光が__ふんだんに__入るように、天井に届くほどの高い窓が設けられている。",
+		"choices": [
+			"まっすぐ",
+			"まんべんなく",
+			"たっぷり",
+			"柔らかく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ふんだんに: in great plenty, so たっぷり. まんべんなく is evenly, reaching every part, まっすぐ straight, and 柔らかく softly. Light can come in in each of these ways, but only たっぷり is about there being a lot of it.",
+			"ja": "「ふんだんに」は、惜しみなくたくさんあるという意味で、「たっぷり」が最も近い。「まんべんなく」は隅々まで偏りなく、「まっすぐ」は曲がらずに、「柔らかく」は穏やかにという意味で、光の入り方としてはどれも考えられるが、量の多さは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ふんだん",
+				"reading": "ふんだん"
+			}
+		}
+	},
+	{
 		"id": "n1-paraphrase-0057",
 		"section": "vocab",
 		"type": "paraphrase",

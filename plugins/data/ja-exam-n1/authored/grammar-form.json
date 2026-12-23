@@ -1304,6 +1304,191 @@
 		}
 	},
 	{
+		"id": "n1-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "住民に何の説明もせず、樹齢三百年の大木を切り倒すとは、乱暴（　　）やり方だ。",
+		"choices": [
+			"なりの",
+			"極まりない",
+			"にすぎない",
+			"ならではの"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "乱暴極まりない: as high-handed as can be. にすぎない means nothing more than and plays something down; the similar-looking 乱暴に過ぎる (far too rough) would be possible, but にすぎない would make the act sound trivial. ならではの is a quality found just in that thing, usually praised, and なりの is in one's own way, within one's limits.",
+			"ja": "「〜極まりない」は、「乱暴」「失礼」などに付いて、この上なく〜だという意味を表し、強い非難になる。「にすぎない」は、ただそれだけのことだと軽く見る言い方である。形の似た「乱暴に過ぎる」なら度が過ぎるという意味になるが、「にすぎない」では合わない。「ならではの」はそのものだけが持つ良さを、「なりの」はその立場や力に応じた程度を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-kiwamaru"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "三十年動き続けた工場が今日で閉まる（　　）、無口な主任も、昼休みには珍しく昔話を始めた。",
+		"choices": [
+			"にしては",
+			"ものの",
+			"にもまして",
+			"とあって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "とあって: because of a special circumstance; it is the factory's last day, so even the silent foreman starts to reminisce. ものの (although) sets up a contrast, but his talking is just what the occasion explains. にしては is for, considering that, and says that something is not as one would expect from it. にもまして is even more than, and compares two things.",
+			"ja": "「とあって」は、特別な事情があるのでそうなったという意味で、工場の最後の日だから、無口な主任まで昔話をしたことを表す。「ものの」は逆接だが、昔話を始めたことは工場が閉まることと対立しない。「にしては」は、そのことから予想される程度とは違うという意味、「にもまして」は、それ以上に、と二つの物事を比べる意味で、昔話を始めた理由にはならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-toatte"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "部下の遅刻にはうるさい課長が、自分の寝坊をバスのせいにするのを聞いて、苦笑（　　）。",
+		"choices": [
+			"をものともしなかった",
+			"を惜しまなかった",
+			"を禁じ得なかった",
+			"をいとわなかった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nを禁じ得ない: cannot hold back a feeling or its expression; the speaker could not help a wry smile. を惜しまない is to give freely (effort, praise), をいとわない not to mind something troublesome, and をものともしない to be undaunted by a difficulty. A smile that comes of itself fits none of these.",
+			"ja": "「Nを禁じ得ない」は、ある感情やその表れを抑えられないという意味で、思わず苦笑してしまったことを表す。「を惜しまない」は努力や称賛などを出し惜しみしないこと、「をいとわない」は面倒なことを嫌がらずにすること、「をものともしない」は困難を恐れないことで、自然に出てしまう苦笑には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-wokinjienai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "子犬は、初めて雪の上に下ろされる（　　）、きゃんと鳴いて私の足元に逃げ戻ってきた。",
+		"choices": [
+			"までもなく",
+			"くらいなら",
+			"なり",
+			"につけ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vるなり: the moment something happens, the same subject does something unexpected. Vるにつけ is whenever one does so, usually with a feeling that comes up each time. くらいなら is rather than have that happen, and leads to what one would prefer, and までもなく is without there being any need to; the puppy was in fact set down on the snow.",
+			"ja": "「Vるなり」は、そうするとすぐに、という意味で、続けて思いがけない行動が起こることを表す。「につけ」は、そのたびに、という意味で、後には自然に起こる気持ちなどが来る。「くらいなら」は、そうなるよりは別のことのほうがよいという意味で、後には望ましいほうが来る。「までもなく」は、そうする必要もなく、という意味で、実際に雪の上に下ろされたことと合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-nari"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A「このワインの染み、落ちますか。」\nB「落ちない（　　）が、生地が少し傷むかもしれません。」",
+		"choices": [
+			"わけにはいきません",
+			"までのことです",
+			"に決まっています",
+			"ことはありません"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ないことはない: it is not impossible, a guarded yes, which leads on to the drawback after が. ないわけにはいかない is one cannot very well not do it, which is about what a person must do. に決まっている would say that the stain certainly stays, and then there would be no reason to mention damage from treating it. までのことだ means one will simply do that, or that it was no more than that.",
+			"ja": "「ないことはない」は、可能性がないわけではないという控えめな肯定で、「が」の後の心配な点に自然につながる。「ないわけにはいかない」は、人がそうしなければならないことを表す。「に決まっている」では絶対に落ちないことになり、染みを取るときの生地の傷みを心配する後の内容と合わない。「までのことだ」は、そうするだけだという覚悟や、それだけのことだという説明を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-nai-koto-wa-nai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "毎朝のコーヒーを店で（　　）、その代金を瓶に入れていったら、年末には小旅行ができるほどの額になった。",
+		"choices": [
+			"飲んだつもりで",
+			"飲んだばかりに",
+			"飲んだ以上は",
+			"飲んだところで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vたつもりで: acting as if one had done it. The coffee was not bought, and its price went into the jar instead. Vたところで means even if one does, it is no use, た以上は now that one has done it (one must), and たばかりに just because one did, leading to a bad result; with these the coffee has really been drunk or the result does not fit.",
+			"ja": "「Vたつもりで」は、実際にはしていないが、したと考えて、という意味で、コーヒーを買わずにその分をためたことを表す。「たところで」は、しても無駄だという意味。「た以上は」は、したからには当然そうすべきだという意味で、後には義務や決意が来る。「たばかりに」は、それだけが原因で悪い結果になったことを表し、お金がたまったという内容に合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（取引先の会長に）\n「会長のお名前は、以前から父に聞いて（　　）。本日はお目にかかれて光栄です。」",
+		"choices": [
+			"ご存じでいらっしゃいます",
+			"存じ上げております",
+			"承知なさっています",
+			"お知らせしております"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The speaker knows the chairman's name, so a humble form is needed: 存じ上げる, used of knowing a person or their name. ご存じでいらっしゃる and 承知なさる are respectful forms and would raise the speaker's own act of knowing. お知らせする is humble, but means to inform someone, not to know.",
+			"ja": "会長の名前を知っているのは話し手なので、「知っている」の謙譲語「存じ上げております」を使う。「ご存じでいらっしゃる」「承知なさる」は尊敬語で、自分が知っていることを高めてしまう。「お知らせする」は謙譲語だが、人に伝えるという意味で、知っていることは表さない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "市立図書館は、来月から開館時間を延ばすそうだ。（　　）、延びるのは金曜日の二時間だけで、ほかの曜日はこれまでと変わらない。",
+		"choices": [
+			"ひいては",
+			"かくして",
+			"もっとも",
+			"それどころか"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "もっとも: having said that; it adds a limit to what was just stated. ひいては (and by extension) leads on to a wider effect, かくして (and thus) gives the outcome of a series of events, and それどころか (far from it; what is more) brings in something that goes well beyond or overturns the first statement, but here the longer hours are true, only limited to one day.",
+			"ja": "「もっとも」は、前に述べたことを認めたうえで、例外や条件を付け加えるときに使う。「ひいては」は影響がさらに広い範囲に及ぶこと、「かくして」はこのようないきさつで、という結果を述べるときに使う。「それどころか」は、前の内容を否定したり、はるかに超えたりする事柄を導く。ここでは時間が延びること自体は事実で、範囲を限定しているだけである。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "引き渡しの日、新居の床の小さな傷を指さす私に、大工は笑って言った。「そこまで（　　）。住んでいれば、傷は付くものですよ。」",
+		"choices": [
+			"気にするだけのことはあります",
+			"気にしていてはきりがありません",
+			"気にするといったところです",
+			"気にしないではいられません"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜ていてはきりがない: if one goes that far, there is no end to it. The carpenter tells the owner not to worry, as a house in use will get scratches anyway. だけのことはある says that something is worth the effort or lives up to it, ないではいられない that one cannot help doing it, and といったところだ gives a rough degree, at about that level; none of them plays the scratch down.",
+			"ja": "「〜ていてはきりがない」は、そこまですれば終わりがなくなるという意味で、細かい傷まで気にする必要はないと伝えている。住んでいれば傷は付くものだという後の言葉とも合う。「だけのことはある」は、そうする価値に見合っているという評価、「ないではいられない」は、どうしてもそうしてしまうこと、「といったところだ」は、だいたいその程度だということを表し、傷を気にしなくてもよいという内容にならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "納戸に積み上げられた空き箱の山も、母（　　）、いつか必ず役に立つ宝の山なのだそうだ。",
+		"choices": [
+			"に言わせれば",
+			"に限って",
+			"にしては",
+			"を前にして"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nに言わせれば: in N's opinion, if you ask N. It gives the mother's view, which differs from what others think, and そうだ reports it. にしては is for, considering that it is N, に限って is of all people or times, and を前にして is faced with, in front of; none introduces someone's opinion.",
+			"ja": "「Nに言わせれば」は、Nの意見では、という意味で、ほかの人とは違う母の見方を紹介している。「にしては」は、Nであることから予想される程度と違うことを、「に限って」は、Nだけは特別だということを、「を前にして」は、Nに向き合った状態を表し、人の意見を導く言い方ではない。"
+		}
+	},
+	{
 		"id": "n1-grammar-form-0094",
 		"section": "grammar",
 		"type": "grammar-form",

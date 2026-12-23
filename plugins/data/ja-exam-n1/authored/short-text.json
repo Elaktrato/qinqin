@@ -812,6 +812,122 @@
 		]
 	},
 	{
+		"id": "n1-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "母に煮物の作り方を尋ねると、しょうゆの量は「適当」だと言う。それでは困るので、母が注ぐ前と後の瓶の重さを量ってみた。三日続けて量ったが、三日とも違う。やはりいい加減なのかと思いかけて、気がついた。一日目の大根は太くて水気が多く、二日目のは小ぶりで、三日目には芋も入っていた。変わっていたのは、母の手元ではなく鍋の中身だったのだ。量を決めて毎回そのとおりに入れるほうが、よほど鍋の中を見ていないことになる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0031-1",
+				"stem": "母の作り方について、筆者はどのように考えているか。",
+				"choices": [
+					"量をあまり気にせず、その日の気分で味付けをしている。",
+					"量を決めてそのとおりに入れれば、もっとおいしくなる。",
+					"長年の経験から、量らなくても毎回同じ量を入れている。",
+					"材料をよく見て、それに合わせて量を加減している。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The amount changed because the daikon and the other ingredients changed, so the mother was looking at what was in the pot. The weights differed on all three days, so it is not the same amount each time. That she was careless is what the writer nearly concluded before noticing the ingredients. Using a fixed amount is described as not looking into the pot.",
+					"ja": "量が違っていたのは、大根などの材料が日によって違っていたからで、母は鍋の中身を見て加減していたのである。三日とも量は違ったので、毎回同じ量ではない。気分しだいのいい加減な味付けだというのは、筆者が思いかけて、すぐに改めた考えである。量を決めて入れることについては、鍋の中を見ていないことになると述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "近所の公園から、大勢でつかまって回る遊具が姿を消した。けがをした子がいたのだから、やむを得ない判断だと思う。ただ、跡に植えられた芝生を見るたびに、思い出すことがある。あの遊具には、いつも外側で押す役の子がいた。小さい子が乗ってくると、誰に言われたわけでもないのに、その子は押す力を弱めるのだった。勢いがつきすぎるとどうなるか、身をもって知っていたからだろう。__消えたのは、遊具だけではない__ような気がする。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0032-1",
+				"stem": "__消えたのは、遊具だけではない__とあるが、筆者はほかに何が消えたと考えているか。",
+				"choices": [
+					"危険を知り、相手に合わせて力を加減する機会",
+					"年の違う子どもたちが、一緒に集まれる広い場所",
+					"けがをした子を、周りの子が助けようとする気持ち",
+					"子どもが危ない遊びをしないように見守る大人の目"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The child who pushed had felt the danger and so eased off for the little ones; without the ride there is no such chance to learn that. The text mentions a child who was hurt, but not children helping. The park is still there, now with grass, so the space has not gone. The child eased off without being told by anyone, and adults watching over them do not appear.",
+					"ja": "押す役の子は、危なさを身をもって知っていたから、小さい子のために力を弱めた。遊具とともに、そうした加減を覚える機会もなくなったと感じている。けがをした子がいたとはあるが、助け合う気持ちの話はしていない。跡は芝生になっており、場所そのものがなくなったのではない。力を弱めたのは「誰に言われたわけでもない」ことで、見守る大人には触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "贈り物を注文すると、きれいに包まれて相手の家へ直接届く時代である。便利だが、どこか物足りない。店で買っていたころは、店員が紙を折る数分の間、することもなく待たされた。無駄な時間だと思っていたが、私はその手元を眺めながら、相手が箱を開けるときの顔を思い浮かべたり、添える言葉を考え直したりしていたのだ。今年の母の誕生日には、品物を自宅に届けてもらい、自分で包んでみた。角がそろわず、何度もやり直した。__久しぶりに贈り物をした気がした__。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0033-1",
+				"stem": "__久しぶりに贈り物をした気がした__とあるが、なぜか。",
+				"choices": [
+					"苦労して包んだことを、母がとても喜んでくれたから",
+					"ここ数年、母の誕生日に何も贈っていなかったから",
+					"包みながら、受け取る母のことを思う時間が持てたから",
+					"店に足を運び、時間をかけて品物を選ぶことができたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "While the shop assistant wrapped, the writer used to think about the person who would open the box. Wrapping the present at home brought that time back. The item was ordered and delivered, not chosen in a shop. The mother's reaction is not described, and nothing says that there had been no presents in recent years; what had been missing was the time spent thinking of the other person.",
+					"ja": "店で包装を待つ間、筆者は相手のことを考えていた。自分で包むことで、その時間を取り戻したのである。品物は届けてもらったもので、店で選んだのではない。母が喜んだかどうかは書かれていない。何も贈っていなかったとも述べておらず、欠けていたのは相手を思いながら過ごす時間である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "保護者の皆様\n\n園内で感染性胃腸炎と診断されるお子さんが増えています。\nおう吐や下痢の症状があったお子さんは、症状が治まり、普段どおりの食事がとれるようになってから登園してください。その際は、保護者の方がご記入になった「登園届」をお出しください。医師の証明書は必要ありません。\nおう吐などで汚れた衣類は、感染が広がるのを防ぐため、園では洗わず、袋に密閉してお返しします。ご家庭で消毒してから洗濯してください。\n\nあおむぎ坂保育園"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0034-1",
+				"stem": "症状のあった子どもを再び登園させるとき、保護者がしなければならないことは何か。",
+				"choices": [
+					"症状が治まったその日のうちに園に知らせ、登園の許可をもらうこと",
+					"いつもと同じように食事ができるのを確かめ、自分で書いた届を出すこと",
+					"診察を受けて、治ったことを示す証明書を医師に書いてもらうこと",
+					"園から返された衣類を消毒して洗い、登園の際に持って行くこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The child may come back once the symptoms have stopped and normal meals are possible, with a 登園届 filled in by the parent. A doctor's certificate is expressly not needed. The notice asks for no report on the day the symptoms stop and no permission; the form is handed in when the child returns. Soiled clothes are to be disinfected and washed at home, but nothing says that they must be brought back.",
+					"ja": "症状が治まって普段どおりの食事がとれるようになってから登園し、保護者が記入した登園届を出すことになっている。医師の証明書は必要ないと書かれている。治まった日に知らせて許可をもらうようにとは求めておらず、届は登園の際に出すものである。汚れた衣類は家庭で消毒して洗うようにとあるだけで、園に持って行く必要があるとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-short-text-0039",
 		"section": "reading",
 		"type": "short-text",

@@ -966,6 +966,144 @@
 		}
 	},
 	{
+		"id": "n1-kanji-reading-0046",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "隣に住む年老いた画家を__慕って__、少女は毎日のようにアトリエに通った。",
+		"choices": [
+			"いつくしんで",
+			"さそって",
+			"したって",
+			"ねぎらって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "慕う is read したう: to feel warm affection for someone and want to be near them. いつくしむ is written 慈しむ (to love and cherish someone small or weak), ねぎらう 労う (to thank someone for their trouble) and さそう 誘う (to invite). The first two are also kind feelings towards a person, but they are different words.",
+			"ja": "「慕う」は「したう」と読み、親しみや尊敬を感じて心を寄せることを表す。「いつくしむ」は「慈しむ」と書き、弱いものや幼いものをかわいがって大切にすること、「ねぎらう」は「労う」で、苦労に感謝して優しい言葉などをかけること、「さそう」は「誘う」で、一緒にするように勧めることを表す。前の二つは人を思う気持ちという点では近いが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "慕う",
+				"reading": "したう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0047",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "客席の笑い声に__紛れて__、電話の鳴る音は誰の耳にも届かなかった。",
+		"choices": [
+			"みだれて",
+			"まぎれて",
+			"かくれて",
+			"うもれて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "紛れる is read まぎれる: to be mixed in with something so that it cannot be told apart, here a ring lost in the laughter. うもれる is written 埋もれる (to be buried), かくれる 隠れる (to hide) and みだれる 乱れる (to be disordered). The first two are also about not being noticed, but they are different words.",
+			"ja": "「紛れる」は「まぎれる」と読み、ほかのものに入り交じって区別がつかなくなることを表す。「うもれる」は「埋もれる」、「かくれる」は「隠れる」、「みだれる」は「乱れる」と書く。「埋もれる」「隠れる」も見えにくくなる点では近いが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "紛れる",
+				"reading": "まぎれる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0048",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "若い住職は、長年のしきたりに__背いて__、寺の庭を誰にでも開放した。",
+		"choices": [
+			"そむいて",
+			"あざむいて",
+			"しりぞいて",
+			"うつむいて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "背く is read そむく: to go against a custom, an order or an expectation. あざむく is written 欺く (to deceive), しりぞく 退く (to step back, to retire) and うつむく 俯く (to look down).",
+			"ja": "「背く」は「そむく」と読み、しきたりや命令、期待などに反する行動を取ることを表す。「あざむく」は「欺く」でだますこと、「しりぞく」は「退く」で後ろへ下がることや地位を離れること、「うつむく」は「俯く」で下を向くことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "背く",
+				"reading": "そむく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0049",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "採点に偏りがあると指摘され、大会の事務局はただちに__是正__に乗り出した。",
+		"choices": [
+			"ていしょう",
+			"ぜしょう",
+			"ていせい",
+			"ぜせい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "是正 is read ぜせい: to put right something unfair or wrong. ていせい is 訂正 (correcting a mistake in words or figures), close in meaning but a different word. ぜしょう gives 正 its other reading, しょう, as in 正直 (しょうじき), which is not used in this word. ていしょう is 提唱 (to advocate).",
+			"ja": "「是正」は「ぜせい」と読み、不公平や誤った状態を正しく改めることを表す。「ていせい」は「訂正」で、言葉や数字の誤りを直すことを表し、意味は近いが別の語である。「正」には「正直（しょうじき）」のように「しょう」という読み方もあるが、この語では「せい」と読む。「ていしょう」は「提唱」で、意見などを唱えることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "是正",
+				"reading": "ぜせい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0050",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "早朝の__境内__には、落ち葉を掃くほうきの音だけが響いていた。",
+		"choices": [
+			"けいない",
+			"けいがい",
+			"きょうだい",
+			"けいだい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "境内 is read けいだい: the grounds of a shrine or temple. 内 is usually ない, as in 国内 (こくない), but だい in this word, so けいない is wrong. 境 is often きょう, as in 境界 (きょうかい), but in this word it is けい, so きょうだい is wrong too. けいがい would be 境外, the area outside the grounds, with 外 in place of 内.",
+			"ja": "「境内」は「けいだい」と読み、神社や寺の敷地の中を表す。「内」は「国内（こくない）」のように「ない」と読むことが多いが、この語では「だい」と読むので、「けいない」は誤り。「境」は「境界（きょうかい）」のように「きょう」と読むことが多いが、この語では「けい」と読むので、「きょうだい」も誤り。「けいがい」は「境外」で、「内」ではなく「外」の付く、敷地の外を表す語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "境内",
+				"reading": "けいだい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0051",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "遊歩道の照明を増やす案は、自治会の総会に__諮って__決めることになった。",
+		"choices": [
+			"かたって",
+			"はかって",
+			"さぐって",
+			"うかがって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "諮る is read はかる: to put a matter before a group and ask for its opinion. うかがう is written 伺う (humble: to ask, to visit), かたる 語る (to tell) and さぐる 探る (to probe). 伺う is also about asking, but it is a different word.",
+			"ja": "「諮る」は「はかる」と読み、案などを会議に出して意見を求めることを表す。「うかがう」は「伺う」で、尋ねることや訪問することをへりくだって言う語であり、意味に近いところはあるが別の語である。「かたる」は「語る」、「さぐる」は「探る」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "諮る",
+				"reading": "はかる"
+			}
+		}
+	},
+	{
 		"id": "n1-kanji-reading-0058",
 		"section": "vocab",
 		"type": "kanji-reading",

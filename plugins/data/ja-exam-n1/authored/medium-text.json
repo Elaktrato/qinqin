@@ -1232,6 +1232,182 @@
 		]
 	},
 	{
+		"id": "n1-medium-text-0030",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "高校二年の秋、陸上部を辞めた。記録が伸びず、練習に行くのが苦痛になったのだ。退部届を出すと、顧問は引き止めもせず、「来月の駅伝は、沿道で見ておけ」とだけ言った。辞めた者に、走り続ける仲間の姿を見せつけようというのか。__意地の悪い人だ__と思った。\n\nそれでも当日、私は沿道に立った。目に入ったのは、予想とは違う光景だった。補欠の同級生が、走者の脱いだ上着を抱え、自転車で次の中継所へ急いでいる。別の一人は、道端で時計を握り、通り過ぎる走者に向かって声をからして秒数を叫んでいる。一年半も同じ部にいながら、彼らが何をしていたのか、私はほとんど知らなかった。練習の間、自分の記録ばかり見ていたからだ。\n\n辞めたことを後悔したわけではない。走らなくても部にいる道はあったのだとわかり、同時に、それは自分の望む道ではないということも、初めてはっきりしたのである。苦しさから逃げただけだと思っていた退部は、__その日、自分で選んだものになった__。\n\n続けることの大切さを説く人は多い。途中でやめれば、逃げ癖がつくとも言われる。だが、やめたものから目を背けずに、それが何だったのかを見届けることも、続けることに劣らず人を育てる。顧問がそこまで考えていたのかどうか、今となっては確かめようもないけれども。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0030-1",
+				"stem": "__意地の悪い人だ__と思ったのは、筆者が顧問の言葉をどう受け取ったからか。",
+				"choices": [
+					"人手が足りないので、部を辞めても大会の手伝いには来るように命じられたと受け取ったから",
+					"まだ走れるはずだから考え直せと、遠回しに部に戻るよう求められたと受け取ったから",
+					"記録の伸びない選手には関心がないと、冷たくあしらわれたと受け取ったから",
+					"頑張る部員たちの姿を見せて、辞めた自分に引け目を感じさせるつもりだと受け取ったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer took the words as an attempt to parade the runners before someone who had quit (見せつけようというのか), that is, to make a quitter feel small. The teacher said to watch from the roadside, not to help. There was no attempt to keep the writer (引き止めもせず), so it was not heard as a call to come back. The complaint is about being made to watch, not about being treated with indifference.",
+					"ja": "「見せつけようというのか」とあるように、辞めた自分に引け目を感じさせるための意地悪だと受け取ったのである。「沿道で見ておけ」と言われただけで、手伝いを命じられたのではない。顧問は「引き止めもせず」とあるので、戻るよう求められたと受け取ったのでもない。筆者が腹を立てたのは、仲間の姿をわざわざ見せようとすることに対してであり、関心を持たれず冷たくあしらわれたと感じたからではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0030-2",
+				"stem": "__その日、自分で選んだものになった__とは、どういうことか。",
+				"choices": [
+					"部に残る道も知ったうえで、自分の意志で辞めたのだと思えたということ",
+					"走るのをやめても、応援することで部の一員でいようと決めたということ",
+					"記録が伸びなかったのは、努力が足りなかったからだと認めたということ",
+					"仲間の働きを知って、苦しくても続けるべきだったと考え直したということ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer saw that one can belong to the club without running and, for the first time, that this was not the wanted path. Quitting was no longer just running away. Regret is denied outright. The writer decided against staying in another role, so supporting the club as a member is the opposite. Lack of effort is not discussed.",
+					"ja": "走らずに部に残る道もあると知り、それは自分の望む道ではないとはっきりしたので、退部を逃げではなく自分の選択として受け入れられたのである。「後悔したわけではない」とあるので、続けるべきだったと考え直したのではない。別の形で部に残ることは望んでいない。努力が足りなかったという話もしていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0031",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "駅の待合室で石油ストーブのにおいをかいだとたん、祖父の家の居間に引き戻された。すり切れた座布団、柱時計の音、みかんの皮。三十年も思い出さなかったものが次々に浮かび、私は列車を一本逃してしまった。\n\nにおいには、記憶を呼び覚ます強い力があると言われる。目や耳からの情報が脳の中継点を経て伝わるのに対し、においの情報は、感情や記憶に関わる部分へ比較的直接に届くのだそうだ。__あの鮮やかさはそのためか__。そう納得しかけたのだが、後日いとこに話すと、首をかしげられた。「あの家にあったのは火鉢（注）だよ。ストーブは、うちの居間」。\n\n言われてみれば、そんな気もする。すると、あの座布団や柱時計も、どちらの家のものだったのか怪しくなってくる。調べてみると、においがきっかけでよみがえる記憶は、強い感情を伴いやすい反面、ほかの記憶より正確だとは限らないらしい。\n\nにおいに裏切られたとは思わない。あのとき胸に広がった懐かしさは、確かに本物だった。ただ、本物の懐かしさが、本物の過去を保証してくれるわけではない。強く心を動かされたときほど、私たちは「間違いない」と言いたくなる。その「間違いない」こそ、一度は疑ってみたほうがよいのである。\n\n（注）火鉢：灰の上で炭を燃やし、手などを温める道具"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0031-1",
+				"stem": "__あの鮮やかさはそのためか__とあるが、「そのため」は何を指しているか。",
+				"choices": [
+					"においの情報が、目や耳からの情報よりも詳しく処理されること",
+					"においの情報が、感情や記憶に関わる部分に伝わりやすいこと",
+					"においにまつわる体験を、三十年も思い出さなかったこと",
+					"ストーブのにおいが、祖父の家のにおいと同じだったこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "そのため points back to the sentence before it: smell reaches the parts of the brain for feeling and memory fairly directly. The text speaks of the route, not of more detailed processing. The smell of the stove and the thirty years belong to the experience the writer is trying to explain, not to the explanation.",
+					"ja": "「そのため」は直前の、においの情報が感情や記憶に関わる部分へ比較的直接に届くという説明を指す。述べているのは伝わる道筋の違いで、詳しく処理されるとは言っていない。ストーブのにおいや、三十年思い出さなかったことは、説明の対象となる体験のほうで、鮮やかさの理由として挙げたものではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0031-2",
+				"stem": "この文章で筆者が最も言いたいことは何か。",
+				"choices": [
+					"においで思い出したことは、言葉で人に伝えるのが難しい。",
+					"においで思い出したことは、懐かしさまで含めて偽物だ。",
+					"心を強く動かされた記憶でも、事実どおりとは限らない。",
+					"人から聞いた話より、自分の感覚のほうが信用できる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last paragraph separates genuine nostalgia from a genuine past and advises doubting one's 間違いない. The cousin's words made the writer doubt the memory, so trusting one's own senses more is the reverse. The nostalgia itself is called genuine (確かに本物だった). Whether such memories are hard to put into words is not discussed.",
+					"ja": "最後の段落で、懐かしさが本物でも過去の事実を保証するわけではなく、「間違いない」という思いを疑ってみるべきだと述べている。いとこの話を聞いて自分の記憶を疑ったのだから、自分の感覚のほうが信用できるというのは逆である。懐かしさは「確かに本物だった」としている。言葉で伝えるのが難しいかどうかは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0032",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "塗料を作る会社で、新しい色に名前を付ける仕事をしている。先日、壁用の灰色を二つ並べて社内で見せたところ、ほとんどの人が「同じ色ですよね」と言った。一方がわずかに青く、もう一方がわずかに赤い。その程度の差だから、無理もない。\n\nところが、「明け方の駅」「素焼きの皿」という名前を添えたとたん、__反応が変わった__。「駅のほうは冷たい感じがする」「皿のほうは居間に合いそうだ」。色には何の手も加えていない。名前を手がかりに、人々は違いを探し始めたのである。\n\n江戸時代には、派手な着物がたびたび禁じられたため、町人たちは茶色や鼠色の微妙な違いを楽しみ、数多くの名を付けたという。違いのわかる目があったから、名前が増えた。以前の私はそう考えていた。しかし、逆の面もあったに違いない。名前が増えたからこそ、人々の目も細やかになっていったのだ。\n\nもっとも、名前は親切なばかりではない。「明け方の駅」と聞いてしまった人は、もうその色から、冷たさを追い払うことができない。名前がなければ、別の何かを感じたかもしれないのに、である。だから私は、名前を決めた後で必ず一度、札を外して色だけを眺める。自分の付けた言葉に、自分の目まで縛られてしまわないように。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0032-1",
+				"stem": "__反応が変わった__とあるが、なぜか。",
+				"choices": [
+					"名前に合わせて、二つの色の差が前よりも大きくされていたから",
+					"名前に導かれて、見過ごしていた色の違いに目を向けたから",
+					"名前を見て、二つの色の使い道が別々に決められていると知ったから",
+					"名前が美しく、どちらの色にも前より親しみを感じたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With the names as a clue, people began to look for the difference they had not noticed. The colours were not altered (何の手も加えていない). People spoke of coldness and of a room it might suit, not of the names being beautiful. 居間に合いそうだ is one person's impression, not a use fixed in advance.",
+					"ja": "名前を手がかりにして、気づかなかった違いを探し始めたからである。「色には何の手も加えていない」とあるので、色の差は大きくされていない。人々は色の印象の違いを語っているのであり、名前の美しさに親しみを感じたとは述べていない。「居間に合いそうだ」は見た人の感想で、使い道が前もって決められていたのではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0032-2",
+				"stem": "色の名前について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"色の印象を正しく伝えるためには、美しい名前がなくてはならない。",
+					"先入観を与えてしまうので、色には名前を付けないほうがよい。",
+					"違いのわかる目を持った人だけが、ふさわしい名前を付けられる。",
+					"違いに気づかせてくれる反面、見る人の感じ方を狭めることもある。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Names made people see a difference, yet someone who has heard 明け方の駅 can no longer shake off the coldness. That a good eye comes first and names follow is the writer's earlier view, now balanced by the reverse. Without a name one might have felt something else, so the name does not carry one correct impression. The writer goes on naming colours and only checks them without the label.",
+					"ja": "名前は違いを探す手がかりになるが、その名前から離れて色を見ることを難しくもすると述べている。目があるから名前が付くというのは以前の考えで、今はその逆の面もあると見ている。名前がなければ別の何かを感じたかもしれないとあり、名前が正しい印象を伝えるとは考えていない。札を外して見直すだけで、名前を付けること自体をやめるべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0033",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "夏の間、仲間と山に入り、登山道を直している。初めの年に私が手がけたのは、雨でえぐられた急な坂だった。仲間に手伝ってもらって丸太を担ぎ上げ、頑丈な段を二十ほどこしらえて、これで十年はもつと胸を張った。\n\n翌年の初夏、同じ場所に立って言葉を失った。段はどれも無傷である。ところが、その両脇の草が踏みつぶされ、細い道が二本できていたのだ。段の高さが歩幅に合わず、登山者は皆、脇を歩いたらしい。むき出しになった土は、雨のたびに流されていた。守るはずの斜面を、__私の段が傷つけていた__ことになる。\n\nそれからは、道具を下ろす前に、まず座って人の歩く様子を見る。どこで足が止まり、どこで脇へそれるのか。「道を外れないでください」と札を立てるより、つい足を乗せたくなる石を一つ置くほうが、よほど効き目がある。水も同じである。せき止めれば、脇からあふれて土を削る。流れの向きを少し変え、草の茂ったほうへ逃がしてやればよい。\n\n近ごろは、直した場所を通っても、手を入れたことに気づかない人が多い。張り合いがないだろうと言われるが、そんなことはない。気づかれずに歩いてもらえれば、それで十分だ。人にも水にも、言うことを聞かせようとするのをやめてから、道は長くもつようになった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0033-1",
+				"stem": "__私の段が傷つけていた__とは、どういうことか。",
+				"choices": [
+					"段を避けて歩く人が増え、脇の地面が荒れてしまったということ",
+					"段の重みに耐えられず、斜面の土が崩れてしまったということ",
+					"段を作るために草を刈り、土がむき出しになってしまったということ",
+					"段が雨水をせき止め、あふれた水が坂をえぐってしまったということ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The steps did not match people's stride, so they walked beside them, trampled the grass and left bare soil that the rain washed away. The weight of the steps is not mentioned. The grass was trodden down by hikers, not cut for the building work. Water dammed up is a later remark on how to treat water in general, not what the steps did here.",
+					"ja": "段の高さが歩幅に合わなかったため、登山者が脇を歩き、踏みつぶされた草の下の土が雨で流されたのである。段の重みについては述べていない。草は登山者に踏まれたのであり、作業のために刈ったのではない。水をせき止めるとあふれるという話は、後の段落で水の扱い方一般について述べたもので、この段がそうしたのではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0033-2",
+				"stem": "登山道の整備について、筆者はどのように考えているか。",
+				"choices": [
+					"年月がたっても壊れないように、できるだけ丈夫に作るのがよい。",
+					"登山者に大切さが伝わるように、直した場所を目立たせるのがよい。",
+					"人や水の自然な動きを生かすように、手を加えるのがよい。",
+					"登山者が決められた道だけを歩くように、注意を促すのがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer watches how people walk, sets a stone where a foot wants to go and lets water run off to one side; the road lasts since the writer stopped trying to make them obey. A sign is said to work less well than a stone. The first steps were sturdy and unbroken, and still did harm. The writer does not mind that repairs go unnoticed.",
+					"ja": "人の歩き方をよく見て足を置きたくなる石を据え、水も少し向きを変えて逃がすというように、言うことを聞かせようとしない直し方を勧めている。札を立てて注意するより、石を置くほうが効き目があるとしている。初めの段は丈夫で無傷だったのに、斜面を傷つけた。直したことに気づかれなくても、不満はないと述べている。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-medium-text-0038",
 		"section": "reading",
 		"type": "medium-text",

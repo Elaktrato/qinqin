@@ -518,6 +518,80 @@
 		]
 	},
 	{
+		"id": "n1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、新聞の投稿欄に載った文章である。\n\n豆を煮ていた鍋を焦がした。電話に出るため、ほんの少し台所を離れただけのつもりだった。だが、戻ってみると、部屋には煙が立ち込め、底の豆は炭のようになっている。[1]、時計を見れば、話し始めてから四十分もたっていたのである。\n\n電話は妹からだった。庭の柿が今年はたくさん実をつけたとか、膝が痛むとか、とりとめのない話が続いた。「そうそう、お父さんの家、売ることにしたから」。妹がそう言ったのは、そろそろ切ろうかと言い合った後である。昔から、大事なことほど[2]話す人なのだ。相談ではなく、報告だった。私は「そう」とだけ答えた。\n\n焦げた鍋は、水につけても、重曹（注）を入れて煮ても、元には戻らなかった。夫は、買い替えればいいと言う。確かに安物で、惜しむ[3]。けれども、底に残った黒い輪を見ると、あの日の妹の声がよみがえってくる。平気そうに話しながら、一度だけ、言葉が途切れたことも。あのとき私は、どうして何も聞かなかったのだろう。\n\n鍋は今も使っている。豆を煮る間、もう台所を離れることはない。その代わり、火のそばに椅子を置き、電話を手に取る。そして、豆が柔らかくなるまで、[4]。\n\n（注）重曹：料理や掃除に使う白い粉"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0009-1",
+				"stem": "[1]",
+				"choices": [
+					"それもそのはず",
+					"それはさておき",
+					"それとは裏腹に",
+					"それにもかかわらず"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The forty minutes explain why the beans were burnt black, so それもそのはず (and no wonder) fits. それはさておき (leaving that aside) changes the subject, while それにもかかわらず (in spite of that) and それとは裏腹に (contrary to that) set up a contrast, but a long absence and a burnt pot go together.",
+					"ja": "四十分もたっていたことは、豆が炭のようになっていた理由に当たるので、当然だと納得する「それもそのはず」が入る。「それはさておき」は話題を変えるとき、「それにもかかわらず」「それとは裏腹に」は前の内容と対立することを述べるときに使うが、長く離れていたことと鍋が焦げたことは対立しない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0009-2",
+				"stem": "[2]",
+				"choices": [
+					"もったいをつけて",
+					"何度も念を押して",
+					"ついでのように",
+					"真っ先に"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sister brought up the house with a light そうそう, just when the call was about to end, so she tells important things ついでのように, as if in passing. 真っ先に (first of all) contradicts the order of the call, もったいをつけて is making a show of how important something is, and she said it once, not 何度も念を押して (making sure again and again).",
+					"ja": "妹は、電話を切ろうかというときになって、「そうそう」と軽い調子で家のことを言い出した。大事なことを「ついでのように」話すのである。「真っ先に」は、最後に話したことと合わない。「もったいをつけて」は、わざと重大そうに見せる様子で、軽い調子と反対である。一度言っただけなので、「何度も念を押して」も合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0009-3",
+				"stem": "[3]",
+				"choices": [
+					"よりほかはない",
+					"ほどのものではない",
+					"のも無理はない",
+					"だけのことはある"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "確かに admits the husband's point: the pot was cheap and not worth regretting (惜しむほどのものではない), and けれども then turns against it. 惜しむだけのことはある (well worth regretting), 惜しむよりほかはない (nothing to do but regret it) and 惜しむのも無理はない (small wonder one regrets it) all speak for being sorry about the pot, which does not follow from 安物 and leaves nothing for けれども to turn against.",
+					"ja": "「確かに」で、買い替えればいいという夫の言葉を認めているので、安物だから惜しむほどの価値はない、という意味になる。それを「けれども」で受けて、捨てられない理由を述べている。「だけのことはある」「よりほかはない」「のも無理はない」では、惜しむのが当然だという内容になり、「安物で」とも「けれども」とも合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0009-4",
+				"stem": "[4]",
+				"choices": [
+					"二度と焦がすまいと、火だけを見つめるのである",
+					"妹から電話が来ないことを、そっと願うのである",
+					"夫に教わりながら、豆の煮方を覚えるのである",
+					"今度は私のほうから尋ねて、妹の話を聞くのである"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer regrets not having asked anything that day. Now the phone is picked up beside the stove, so it is the writer who calls and listens to the sister. Hoping that she does not ring goes against that regret, learning how to cook beans from the husband has no basis in the text, and someone who has picked up the phone is not just staring at the flame.",
+					"ja": "筆者は、あの日妹に何も聞かなかったことを悔やんでいる。火のそばで電話を手に取るのだから、自分からかけて妹の話を聞く、という結びになる。電話が来ないことを願うのは、悔やむ気持ちと合わない。夫に煮方を教わるという話はどこにもない。電話を手にしている以上、火だけを見つめているのでもない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-text-grammar-0011",
 		"section": "grammar",
 		"type": "text-grammar",

@@ -308,6 +308,50 @@
 		]
 	},
 	{
+		"id": "n1-info-search-0009",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "くるみ坂ワークスペース　会員種別のご案内\n\n仕事や勉強にお使いいただける、会員制の共同スペースです。\n\n【会員種別と月会費】\n| 会員種別 | 利用できる日と時間 | 月会費 |\n| 全日会員 | すべての営業日・営業時間 | 9,000円 |\n| 平日昼会員 | 平日 10:00〜17:00 | 6,000円 |\n| 平日夜会員 | 平日 18:00〜23:00 | 6,500円 |\n| 週末会員 | 土・日・祝日 10:00〜20:00 | 5,500円 |\n・学生の方は、月会費が1割引きになります（週末会員は対象外）。\n・入会時に、登録料3,000円が必要です。\n\n【営業時間・休館日】\n・平日 10:00〜23:00、土・日・祝日 10:00〜20:00\n・休館日：水曜日（祝日の場合は営業し、翌日の木曜日を休館とします）\n\n【月会費以外の料金】\n・ご自分の会員種別で利用できない日や時間に利用する場合：1回800円\n・会議室の利用：1回500円（全日会員は月4回まで無料）\n・大型画面の貸し出し：1回200円\n・会議室の予約は、利用日の1週間前から受付とホームページで受け付けます。\n\n【種別の変更・休会・退会】\n・いずれも、前の月の15日までに手続きをしてください。翌月1日から適用されます。15日が休館日に当たる場合は、その前の営業日が締め切りです。\n・種別の変更は、ホームページまたは受付で手続きができます。\n・休会と退会は、受付でのみ手続きができます（電話不可）。会員証をお持ちください。\n・休会中は、月会費の代わりに月1,000円をいただきます。休会は、続けて3か月までです。\n\nくるみ坂ワークスペース（受付：営業日の10:00〜19:00）"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-info-search-0009-1",
+				"stem": "大学生の山本さんは、毎月、平日の午前に8回、土曜日の午前に2回利用し、平日の午前の利用のうち3回は会議室も使うつもりである。1か月の費用が最も安くなる会員種別を選ぶと、山本さんが毎月払う金額はいくらになるか。登録料は含めず、大型画面は借りないものとする。",
+				"choices": [
+					"6,900円",
+					"8,100円",
+					"8,500円",
+					"9,000円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "As a student with an all-day membership (全日会員), 山本さん pays 9,000 yen less 10%, 8,100 yen, with Saturdays covered and the meeting room free three times. A weekday daytime membership (平日昼会員) would cost 5,400 yen plus 2 × 800 for the Saturdays plus 3 × 500 for the meeting room, 8,500 yen in all; one picks this by missing that the meeting room is free for all-day members up to four times a month. 9,000 yen forgets the student discount. 6,900 yen (5,400 + 1,500) is the daytime membership without the extra charge for Saturdays. The weekend and evening memberships cost far more because of the eight weekday mornings.",
+					"ja": "全日会員なら、月会費は9,000円の1割引きで8,100円になり、土曜日の利用も会議室3回も追加料金がかからない。平日昼会員では、5,400円に土曜日の2回分1,600円と会議室の3回分1,500円が加わり、8,500円になる。全日会員は会議室が月4回まで無料になることを見落とすと、こちらのほうが安いと考えてしまう。9,000円は学生の割引を忘れた金額である。6,900円は、平日昼会員が土曜日に利用するときの追加料金を忘れた金額である。週末会員と平日夜会員は、平日の午前の8回分に追加料金がかかり、ずっと高くなる。"
+				}
+			},
+			{
+				"id": "n1-info-search-0009-2",
+				"stem": "会員の小川さんは、仕事で1か月間海外に行くので、8月だけ休会したいと考えている。今日は7月10日（金）である。小川さんはどうすればよいか。",
+				"choices": [
+					"7月31日（金）までに、会員証を持って受付で手続きをする。",
+					"7月14日（火）までに、会員証を用意してホームページで手続きをする。",
+					"7月15日（水）までに、会員証を持って受付で手続きをする。",
+					"7月14日（火）までに、会員証を持って受付で手続きをする。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A break has to be arranged by the 15th of the month before. 15 July is a Wednesday, when the place is closed, so the deadline is the business day before, Tuesday 14 July. It can be done at the reception desk only, with the membership card. Going by the 15th overlooks the closing day, a change of membership type can be made on the website but a break cannot, and the end of July is after the deadline for August.",
+					"ja": "8月から休会するには、前の月の15日までに手続きをしなければならない。7月15日は水曜日で休館日なので、その前の営業日である14日（火）が締め切りになる。休会の手続きは受付でのみ行い、会員証が必要である。15日までとするのは、休館日であることを見落としたもの。種別の変更はホームページでもできるが、休会の手続きはできない。7月31日では、8月からの休会の締め切りを過ぎている。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-info-search-0011",
 		"section": "reading",
 		"type": "info-search",
