@@ -8,8 +8,8 @@ for your language says so.
 
 ## The bundled courses
 
-qinqin ships five courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`):
+qinqin ships six courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`, `ms-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -45,9 +45,16 @@ qinqin ships five courses, installed with the other bundled packs (`zh-course`, 
   course leaves out about 100 words (word forms, names, Brazilian-only and genre words of a frequency band).
   Titles, explanations and translations are in English and in German, and a German interface opens the German grammar
   lessons (`pt-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set in Portugal.
+- **Malay (≈ A1–B1):** the Malay of Malaysia (Bahasa Melayu, Rumi spelling), not Indonesian. A start section
+  "Sounds and spelling": what Malay is and where it is spoken, the letters, the two e sounds and stress, ng and ny,
+  the final k and spelling (the sounds lessons of the Malay grammar, in IPA), then greetings, please and thank you,
+  saying "you", and numbers to 20; then ≈ A1 (12 units), ≈ A2 (13) and ≈ B1 (12). The words come from `ms-levels`
+  (estimated levels, not an official list) once your server has it; the course leaves out 98 words (film words,
+  alcohol, gambling and pork, insults, spelling variants and Indonesian forms). Titles, explanations and translations
+  are in English. Every unit of ≈ A1–B1 has a reading text, set in Malaysia.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
-≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese) each end with a short reading text written for the course, with a translation; it uses the words you have met
+≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese and Malay) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
