@@ -66,7 +66,10 @@ describe('the ways to start (#358, StartOffer board)', () => {
 
 	it('after Setup asked where the workspace starts, only how to start is left (no second "where" question)', () => {
 		const asked = { ...base, askedInSetup: true };
-		expect(startWays({ ...asked, course: { start: '/c', placement: '/c/placement' } })).toEqual(['course', 'starter']);
+		expect(startWays({ ...asked, course: { start: '/c', placement: '/c/placement' } })).toEqual([
+			'course',
+			'starter'
+		]);
 		expect(startWays(asked)).toEqual(['starter']);
 		expect(startWays({ ...asked, starterSet: false })).toEqual([]);
 	});

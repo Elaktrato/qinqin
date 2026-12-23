@@ -81,7 +81,7 @@
 	{#if !free}<p>{t('courses.player.scriptsPractice')}</p>{/if}
 	{#if !free && system !== undefined && mode !== null}
 		{#if progress === null}
-			<Skeleton lines={3} />
+			<Skeleton count={3} />
 		{:else}
 			<ScriptsPracticeRun
 				{system}

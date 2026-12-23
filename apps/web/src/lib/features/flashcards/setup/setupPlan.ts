@@ -83,13 +83,7 @@ export interface SetupPlanInput {
 }
 
 /** Why a card type is not offered (#289). */
-export type HiddenReason =
-	| 'onlyCharacters'
-	| 'noSentences'
-	| 'noWriting'
-	| 'noPinyin'
-	| 'notInLevels'
-	| 'nothingNow';
+export type HiddenReason = 'onlyCharacters' | 'noSentences' | 'noWriting' | 'noPinyin' | 'notInLevels' | 'nothingNow';
 
 export interface HiddenType {
 	kind: StudyCardKind;

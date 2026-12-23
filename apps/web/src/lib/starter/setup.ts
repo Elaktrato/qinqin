@@ -166,9 +166,7 @@ export interface SetupWorkspace {
 export function unpickedDefaults<W extends SetupWorkspace>(list: readonly W[], picked: readonly number[]): W[] {
 	const keep = new Set(picked);
 	if (keep.size === 0) return [];
-	return list.filter(
-		(w) => !keep.has(w.id) && w.name === '' && Object.keys(w.settings ?? {}).length === 0
-	);
+	return list.filter((w) => !keep.has(w.id) && w.name === '' && Object.keys(w.settings ?? {}).length === 0);
 }
 
 /** endTarget: where "Start studying" leads: the placement test of the first workspace to check, else Home. */

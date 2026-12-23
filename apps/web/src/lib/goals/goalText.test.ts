@@ -53,9 +53,7 @@ describe('progressText', () => {
 	it('has built-in texts for the flashcards metrics', () => {
 		expect(progressText(day('flashcards:new', 10, 3), SOURCES)).toBe('3 of 10 new cards today');
 		expect(progressText(day('flashcards:new', 1, 0), SOURCES)).toBe('0 of 1 new card today');
-		expect(progressText(day('flashcards:studyTime', 20, 5), SOURCES)).toBe(
-			'5 of 20 minutes of study today'
-		);
+		expect(progressText(day('flashcards:studyTime', 20, 5), SOURCES)).toBe('5 of 20 minutes of study today');
 		expect(progressText(day('flashcards:studyTime', 1, 0), SOURCES)).toBe('0 of 1 minute of study today');
 	});
 

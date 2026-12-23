@@ -87,7 +87,8 @@
 					: readingChoicePatch(next as ReadingChoice);
 			await session.workspaces.setSettings(workspaceId, patch);
 			// The Reader on this device follows the script choice too (it keeps its own switch afterwards).
-			if (!romaji && choice === 'script') saveVariant(browserStorage(), next === 'traditional' ? 'traditional' : 'simplified');
+			if (!romaji && choice === 'script')
+				saveVariant(browserStorage(), next === 'traditional' ? 'traditional' : 'simplified');
 			saved = true;
 			onpick(next);
 		} catch {

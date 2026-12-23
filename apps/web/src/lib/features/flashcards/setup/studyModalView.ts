@@ -151,7 +151,12 @@ const HIDDEN_KEYS: Record<HiddenReason, MessageKey> = {
 };
 const HIDDEN_ORDER: readonly HiddenReason[] = [
 	'onlyCharacters',
-	'noSentences', 'noWriting', 'noPinyin', 'notInLevels', 'nothingNow'];
+	'noSentences',
+	'noWriting',
+	'noPinyin',
+	'notInLevels',
+	'nothingNow'
+];
 
 /**
  * hiddenTypesText: one line per reason naming the card types left out (#289);
