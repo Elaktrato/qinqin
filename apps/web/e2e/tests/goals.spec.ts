@@ -45,7 +45,7 @@ test('a learner adds a second daily goal, sees it on Home, makes it the main goa
 	await added.getByRole('button', { name: 'Less: How many a day' }).click();
 	await added.getByRole('button', { name: 'Save' }).click();
 	await expect(added).toHaveCount(0);
-	await expect(page.getByRole('button', { name: /15 minutes of flashcard study/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: /15 minutes of study/ })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'Progress → Goals with two goals');
 	await expect
 		.poll(async () => (await stored()).others?.[0]?.history.at(-1))
@@ -53,7 +53,7 @@ test('a learner adds a second daily goal, sees it on Home, makes it the main goa
 
 	await page.goto('/');
 	const list = page.getByRole('list', { name: 'More goals' });
-	await expect(list.getByText('0 of 15 minutes of flashcard study today')).toBeVisible();
+	await expect(list.getByText('0 of 15 minutes of study today')).toBeVisible();
 	await expect(
 		page.getByRole('region', { name: 'Daily goals' }).getByRole('progressbar', { name: 'Daily goal' })
 	).toHaveAttribute('aria-valuetext', '0 of 5 new cards today');
@@ -63,9 +63,9 @@ test('a learner adds a second daily goal, sees it on Home, makes it the main goa
 	await expectNoSidewaysScroll(page, 'Home with two goals');
 
 	await page.goto('/stats/goals');
-	await page.getByRole('button', { name: /15 minutes of flashcard study/ }).click();
+	await page.getByRole('button', { name: /15 minutes of study/ }).click();
 	await page.getByRole('dialog', { name: 'Goal' }).getByRole('button', { name: 'Make main goal' }).click();
-	await expect(page.getByText('15 minutes of flashcard study a day')).toBeVisible();
+	await expect(page.getByText('15 minutes of study a day')).toBeVisible();
 	await page.getByRole('button', { name: /5 new cards/ }).click();
 	await page.getByRole('dialog', { name: 'Goal' }).getByRole('button', { name: 'Remove goal' }).click();
 	await expect(page.getByRole('button', { name: /5 new cards/ })).toHaveCount(0);
@@ -78,6 +78,6 @@ test('a learner adds a second daily goal, sees it on Home, makes it the main goa
 	await page.goto('/');
 	await expect(
 		page.getByRole('region', { name: 'Daily goals' }).getByRole('progressbar', { name: 'Daily goal' })
-	).toHaveAttribute('aria-valuetext', '0 of 15 minutes of flashcard study today');
+	).toHaveAttribute('aria-valuetext', '0 of 15 minutes of study today');
 	await expect(page.getByRole('list', { name: 'More goals' })).toHaveCount(0);
 });

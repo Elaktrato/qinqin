@@ -14,7 +14,7 @@
 	"widgets.activity.title": "アクティビティ",
 	"widgets.activity.today": "今日",
 	"widgets.activity.week.link": "今週：統計の「週」を開く",
-	"widgets.activity.week.minutesToGo": "{count, plural, other {今日の単語カードの学習はあと#分}}",
+	"widgets.activity.week.minutesToGo": "{count, plural, other {今日の学習はあと#分}}",
 	"widgets.activity.week.newCardsToGo": "{count, plural, other {今日の新規カードはあと#枚}}",
 	"widgets.activity.week.points": "{count, plural, other {今週#ポイント}}",
 	"widgets.activity.week.toGo": "今日はあと{amount}",

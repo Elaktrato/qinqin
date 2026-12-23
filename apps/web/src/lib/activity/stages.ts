@@ -25,9 +25,10 @@ export function stageAmounts(
 	cells: readonly ActivityCell[],
 	workspaceId: number,
 	reviews: readonly ReviewEvent[],
-	dayOf: (ms: number) => string
+	dayOf: (ms: number) => string,
+	courseEvents: Parameters<typeof flashcardAmounts>[2] = []
 ): (day: string) => DayAmounts {
-	return amountsOf(flashcardAmounts(reviews, dayOf), activityAmounts(cells, workspaceId));
+	return amountsOf(flashcardAmounts(reviews, dayOf, courseEvents), activityAmounts(cells, workspaceId));
 }
 
 /**

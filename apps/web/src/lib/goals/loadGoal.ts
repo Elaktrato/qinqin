@@ -96,7 +96,7 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 	}
 	const sources = activity.sources ?? [];
 	const unitOf: UnitOf = (type) => sources.find((s) => s.type === type)?.unit ?? null;
-	const of = amountsOf(flashcardAmounts(data.reviews, day.dayOf), activityAmounts(activity.cells ?? [], workspaceId));
+	const of = amountsOf(flashcardAmounts(data.reviews, day.dayOf, data.courseEvents), activityAmounts(activity.cells ?? [], workspaceId));
 	return {
 		row: parsed,
 		newer: false,

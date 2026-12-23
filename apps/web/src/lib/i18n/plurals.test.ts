@@ -119,8 +119,8 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	[
 		'goals.progress.studyTime',
 		{ amount: 0 },
-		'0 of 1 minute of flashcard study today',
-		'0 of 2 minutes of flashcard study today'
+		'0 of 1 minute of study today',
+		'0 of 2 minutes of study today'
 	],
 	['goals.streak.days', {}, 'Goal streak: 1 day', 'Goal streak: 2 days'],
 	['lookups.add.created', { deck: '汉' }, 'Added 1 new card to 汉', 'Added 2 new cards to 汉'],

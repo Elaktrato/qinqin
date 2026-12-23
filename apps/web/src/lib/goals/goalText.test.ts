@@ -26,7 +26,7 @@ describe('metricOptions', () => {
 		expect(metricOptions(SOURCES)).toEqual([
 			{ metric: 'activity:review', label: 'Flashcard reviews', unit: 'count' },
 			{ metric: 'flashcards:new', label: 'New cards', unit: 'count' },
-			{ metric: 'flashcards:studyTime', label: 'Flashcard study time', unit: 'minutes' },
+			{ metric: 'flashcards:studyTime', label: 'Study time (cards and course lessons)', unit: 'minutes' },
 			{ metric: 'activity:journal', label: 'Journal entries', unit: 'count' },
 			{ metric: 'activity:read', label: 'Reading', unit: 'minutes' }
 		]);
@@ -54,9 +54,9 @@ describe('progressText', () => {
 		expect(progressText(day('flashcards:new', 10, 3), SOURCES)).toBe('3 of 10 new cards today');
 		expect(progressText(day('flashcards:new', 1, 0), SOURCES)).toBe('0 of 1 new card today');
 		expect(progressText(day('flashcards:studyTime', 20, 5), SOURCES)).toBe(
-			'5 of 20 minutes of flashcard study today'
+			'5 of 20 minutes of study today'
 		);
-		expect(progressText(day('flashcards:studyTime', 1, 0), SOURCES)).toBe('0 of 1 minute of flashcard study today');
+		expect(progressText(day('flashcards:studyTime', 1, 0), SOURCES)).toBe('0 of 1 minute of study today');
 	});
 
 	it('falls back to the type name for a source missing from the list', () => {

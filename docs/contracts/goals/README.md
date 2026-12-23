@@ -44,7 +44,7 @@ Metrics and targets (integers, in display units):
 | --- | --- | --- |
 | `activity:<type>` (type 1..64 characters) | the activity cell's `raw` of that workspace, type and day (`GET /api/stats/activity?workspace=`): a count, or clamped seconds for `unit: "seconds"` sources | 1..9999 when parsing; Settings offers 1..9999 for count sources and 1..1440 minutes for seconds sources |
 | `flashcards:new` | cards whose first valid review (after the canonical merge) is on the day | 1..9999 |
-| `flashcards:studyTime` | sum over the day's valid reviews of `min(meta.durationMs, 60000)` ms; absent or invalid (`< 0`, not a finite number) adds 0 | 1..1440 minutes |
+| `flashcards:studyTime` | sum over the day's valid reviews of `min(meta.durationMs, 60000)` ms; absent or invalid (`< 0`, not a finite number) adds 0; plus, per `course` event `lesson-finished` on the day, the time since the latest `lesson-started` of the same course, unit and lesson after that lesson's previous finish, at most 1 800 000 ms (a finish without such a start adds 0; unit tests, section exams and placements add 0) | 1..1440 minutes |
 
 A valid review has a parseable `ts`, a non-empty `cardId` and `grade` 1..4 (as in `scheduler/`). New cards
 count card ids in the review log, not current deck members.
