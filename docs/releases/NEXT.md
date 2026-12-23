@@ -66,6 +66,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Spanish levels place there and a short reading text set in Spain (a bar in Madrid, the Rastro, Toledo, the Picos de
   Europa, a letter home for Reyes) with English and German translations. Written by an AI model acting as a native
   teacher of the Spanish of Spain and reviewed by AI teacher agents; no person has reviewed it yet.
+- **Spanish in the Reader and the browser add-on (#207).** A Spanish workspace reads books, pages and Project
+  Gutenberg's Spanish works with word counts, word states and the Words tab: pointing at an inflected word opens its
+  dictionary form (hablamos is hablar, fui is ser and ir) once the `es-forms` data pack is installed, and a verb with
+  its pronouns written joined to it opens the verb, then each pronoun: *dámelo* is dar, me and lo, *levantarse* is
+  levantar and se (its reflexive meaning first), *diciéndole* is decir and le. Words that only look like it stay
+  themselves (*pelo*, *hola*). No Spanish news feeds are suggested yet.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

@@ -176,6 +176,21 @@ const DE_PARTICLES: readonly string[] = [
 	'über'
 ];
 
+/** The Spanish object pronouns joined to an infinitive, a gerund or an affirmative imperative without a hyphen (#207: dámelo, levantarse). */
+const ES_CLITICS: Readonly<Record<string, string>> = {
+	me: 'pronoun',
+	te: 'pronoun',
+	se: 'pronoun',
+	nos: 'pronoun',
+	os: 'pronoun',
+	lo: 'pronoun',
+	la: 'pronoun',
+	los: 'pronoun',
+	las: 'pronoun',
+	le: 'pronoun',
+	les: 'pronoun'
+};
+
 /** The European Portuguese object pronouns a clitic rule names (#741; o for -lo and -no too), and two joined (mo, lho). */
 const PT_CLITICS: Readonly<Record<string, string>> = {
 	me: 'pronoun',
@@ -289,11 +304,11 @@ export const PROFILES: readonly LanguageProfile[] = [
 		writingSystems: [],
 		folding: ['diacritics'],
 		genderAid: 'grammar',
-		wordCounts: false,
+		wordCounts: true,
 		translation: true,
 		compounds: false,
 		grammarDrills: ['genders', 'plurals', 'verb-forms'],
-		clitics: {},
+		clitics: ES_CLITICS,
 		ipa: true,
 		separableParticles: []
 	},

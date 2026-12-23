@@ -5,14 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks and the course (contract 269)
+## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 269)
+
+- **The Reader and the add-on read Spanish** (#207, Spanish plan S8): `languages/profiles.json`, `es`: `wordCounts`
+  true (word counts, word states, the Words tab and the Reader's upload language, through `es-forms`) and `clitics`
+  the object pronouns Spanish joins to a verb (me, te, se, nos, os, lo, la, los, las, le, les: `pronoun`). A lookup of
+  a verb with pronouns joined (dámelo, levantarse, diciéndole) gives the verb with the chain `pronoun me`, `pronoun
+  lo` before the form's reason, then each pronoun as a part with the reason `attached pronoun`
+  (`lemma/README.md`, "Spanish enclitic pronouns"). The lookup answer's shape is unchanged.
 
 - **A bundled `es-course`** (#207, Spanish plan S7): the course list (`GET /api/courses`) can now hold a Spanish course,
   with a start section whose units open `es-grammar`'s sounds lessons and level sections filled from `es-levels`. The
   course format and the answers are unchanged; a client shows it as any other course.
 - **`languages/profiles.json`, `es`**: `genderAid` `grammar` (a noun's gender from es-words' `grammar` attr), `ipa`
   true (its IPA readings follow Show IPA on cards, `settings/ipa-cards.json` gains Spanish cases) and `grammarDrills`
-  `["genders", "plurals", "verb-forms"]`; `wordCounts` stays false (#207, Spanish plan S6).
+  `["genders", "plurals", "verb-forms"]` (#207, Spanish plan S6).
 - **`drills/README.md`, "Grammar drills"**: Spanish's drill data (`grammarData/es.json`: el, los; la, las; the
   present, preterite and imperfect with a frame for each of the six persons, vosotros included) read by the parser it
   shares with Portuguese; `genders` asks el or la and never a feminine noun whose IPA begins with a stressed a (el
