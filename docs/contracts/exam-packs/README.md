@@ -110,6 +110,14 @@ A text item (`label` only when the passage holds several texts, each with its ow
   than the bank's options, and nothing else of a text item (no `passage`). Its questions have no `choices`: `answer` is
   the index of a bank option, and no two questions of the item share one, as on the paper (each option used once at
   most, the rest are distractors).
+
+  ```json
+  {"id": "hsk3-word-bank-0001", "section": "reading", "type": "word-bank",
+   "bank": ["健康", "突然", "习惯", "满意", "安静", "经过"],
+   "questions": [{"id": "hsk3-word-bank-0001-1", "stem": "图书馆里很（　　），大家都在看书。", "answer": 4,
+                  "explanation": {"en": "…"}, "tests": {"word": {"form": "安静", "reading": "ānjìng"}}}]}
+  ```
+
 - A `passage-sentences` item is a bank item with a `passage` as well: its texts number their blanks `[1]` … `[n]`
   from 1 in order, one question per blank in that order (as `text-grammar`), and a question's `stem` may be empty or
   left out. Each blank takes a different bank option; a bank as long as the blanks has no distractor.
@@ -120,13 +128,6 @@ A text item (`label` only when the passage holds several texts, each with its ow
    "bank": ["一个小时就能到山顶", "站在山顶能看到整个城市", "我们会在山下的小饭馆吃饭"],
    "questions": [{"id": "hsk4-passage-sentences-0001-1", "answer": 0, "explanation": {"en": "…"}},
                  {"id": "hsk4-passage-sentences-0001-2", "answer": 1, "explanation": {"en": "…"}}]}
-  ```
-
-  ```json
-  {"id": "hsk3-word-bank-0001", "section": "reading", "type": "word-bank",
-   "bank": ["健康", "突然", "习惯", "满意", "安静", "经过"],
-   "questions": [{"id": "hsk3-word-bank-0001-1", "stem": "图书馆里很（　　），大家都在看书。", "answer": 4,
-                  "explanation": {"en": "…"}, "tests": {"word": {"form": "安静", "reading": "ānjìng"}}}]}
   ```
 
 - A `write-character` question has no `choices` or `answer` but `accept`: 1 to 4 accepted answers (the character,
