@@ -448,6 +448,25 @@
       "neverMarkers": ["facto", "factos", "contacto", "contactos", "contactar", "pacto", "pactos", "impacto", "impactos", "secção", "secções", "ficção", "convicção", "convicções", "opção", "opções", "corrupção", "dicção", "intersecção", "sector", "sectores", "sectorial", "expectativa", "expectativas", "característica", "características", "característico", "característicos", "caracterizar", "subtil", "subtis", "húmido", "húmida", "humidade", "amnistia", "indemnizar", "indemnização", "connosco", "estômago", "estômagos", "fêmea", "fêmeas", "sêmola", "sêmolas", "sêmea", "sêmeas", "êmulo", "êmulos", "cômoro", "cômoros", "dêmos", "Jérôme", "trem de aterragem", "trens de aterragem", "trem de cozinha", "trens de cozinha", "abacaxi", "abacaxis", "caipirinha", "caipirinhas", "cachaça", "samba", "sambas", "favela", "favelas", "capoeira", "feijoada", "forró", "açaí", "guaraná", "maracujá", "caju", "mandioca", "tapioca", "piranha", "capivara", "carioca", "paulista", "gaúcho", "candomblé", "Rio de Janeiro", "Primeiro de Abril", "carácter", "bastantes", "periferia", "periferias", "ilha", "ilhas", "mina", "minas", "xixi", "jacaré", "jacarés", "mp", "hein", "experimento", "experimentos", "conectar", "curry", "suco gástrico", "sucos gástricos", "cachorro-quente", "cachorros-quentes"]
     }
   },
+  "malay": {
+    "notes": [
+      "The Malay pack (#210), built by `go run ./tools/tatoeba malay` in the malay-packs workflow from Tatoeba's per-language files: Standard Malay (zsm) only, never Indonesian (ind). Lemmatised through ms-forms (server/tools/malaypacks: Wiktionary's forms and qinqin's affix rules) and filed under the enwiktionary-ms-en (and ms-en-ai) entries by their keys.",
+      "One pack, English translations; the shared rules above (tags, reviews, orphans, maxPerWord) apply. A word the form index leads to several roots is not filed.",
+      "skip-ms.tsv beside this file holds the sentences the teacher review leaves out."
+    ],
+    "tatoeba": "zsm",
+    "minRunes": 4,
+    "maxRunes": 200,
+    "minCoverage": 1,
+    "nameShare": 0.5,
+    "nameMinCount": 3,
+    "denyWords": [],
+    "skipWords": [],
+    "reviewWords": 1500,
+    "packs": [
+      {"packId": "ms-sentences-tatoeba-en", "name": "Tatoeba Malay sentences with English translations", "translation": "eng"}
+    ]
+  },
   "languages": {
     "ja": {
       "tatoeba": "jpn",

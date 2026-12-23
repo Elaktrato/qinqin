@@ -1,0 +1,222 @@
+name: malay-packs
+
+# Builds the Malay packs (#210) with `go run ./tools/malaypacks build`: enwiktionary-ms-en (English Wiktionary's Malay
+# words with their English meanings, from kaikki.org's extract), ms-forms (the form index that leads an affixed or
+# doubled word to its root: Wiktionary's forms and qinqin's affix rules) and ms-frequency (FrequencyWords' pinned
+# ms_full.txt), plus gaps.tsv, the frequent words no dictionary has, with Wordnet Bahasa's English words as a hint for
+# the AI; then ms-en-ai, the AI's English meanings for them (from the committed server/tools/malaypacks/ai-glosses.jsonl.gz,
+# when it exists), and ms-sentences-tatoeba-en (`go run ./tools/tatoeba malay`: Tatoeba's Standard Malay sentences, zsm
+# only, never Indonesian, with English translations, downloaded with the downloads page as read on the day, which must
+# state CC BY 2.0 FR; filed through ms-forms; the teacher review's sample is in the log). It records each input's URL,
+# size and SHA-256 and the Wiktionary licence page (the run stops when it names no CC BY-SA licence), uploads the pack
+# folders, the report and the release zips as workflow artifacts, with the report and the pin lines in the job summary.
+# Nothing is published or committed: a maintainer uploads the zips to the data release and commits the pins
+# (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `malay-packs`.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'malay-packs'
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a build.
+    concurrency:
+      group: malay-packs-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The tool's last commit names the build (the version).
+          fetch-depth: 0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      # The licence is read from English Wiktionary's own licence page (kaikki.org's pages link the extracts but do not
+      # state it, #830): the run stops before the download unless it names CC BY-SA.
+      - name: Download the inputs and read the Wiktionary licence
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          mkdir -p "$up" "$RUNNER_TEMP/report"
+          printf '## Inputs\n\n' >> "$GITHUB_STEP_SUMMARY"
+          fetch() {
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1" || { echo "::error::download failed ($?): $1"; return 1; }
+            printf -- '- %s (%s bytes, sha256 %s), read %s\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" "$(date -u +%F)" >> "$GITHUB_STEP_SUMMARY"
+          }
+          text() {
+            sed -e 's/<[^>]*>/ /g' "$1" | tr -s ' \t' ' ' | sed -e '/^ *$/d'
+          }
+          fetch https://en.wiktionary.org/wiki/Wiktionary:Copyrights "$up/licence.html"
+          text "$up/licence.html" > "$RUNNER_TEMP/report/licence-wiktionary.txt"
+          if ! grep -qiE 'CC[ -]BY-SA|Creative Commons Attribution-ShareAlike' "$RUNNER_TEMP/report/licence-wiktionary.txt"; then
+            echo "English Wiktionary's licence page does not name CC BY-SA: read it and docs/sources.md, 'Malay', before building."
+            exit 1
+          fi
+          {
+            printf -- '- the licence page, the lines that name the licence:\n\n```\n'
+            grep -iE 'CC[ -]BY-SA|Creative Commons|GFDL' "$RUNNER_TEMP/report/licence-wiktionary.txt" | head -c 1500 || true
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          base=https://kaikki.org/dictionary/Malay/
+          fetch "$base" "$up/kaikki.html"
+          file="$(grep -oE 'href="[^"]*kaikki\.org-dictionary-Malay\.jsonl(\.gz)?"' "$up/kaikki.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
+          if [ -z "$file" ]; then
+            echo "No link to the Malay JSONL on $base; its links:"
+            grep -oE 'href="[^"]*"' "$up/kaikki.html" | head -n 80
+            exit 1
+          fi
+          case "$file" in
+            http://* | https://*) url="$file" ;;
+            /*) url="https://kaikki.org$file" ;;
+            *) url="$base$file" ;;
+          esac
+          fetch "$url" "$up/extract.download"
+          # FrequencyWords' list at the commit tools/malaypacks/pin.json names; a file whose size or SHA-256 differs stops the run.
+          pin=server/tools/malaypacks/pin.json
+          fetch "https://raw.githubusercontent.com/hermitdave/FrequencyWords/$(jq -r .commit "$pin")/$(jq -r .path "$pin")" "$up/ms_full.txt"
+          echo "$(jq -r .sha256 "$pin")  $up/ms_full.txt" | sha256sum -c -
+          test "$(stat -c %s "$up/ms_full.txt")" = "$(jq -r .bytes "$pin")"
+          # Wordnet Bahasa's Malay lemmas (MIT) and Princeton WordNet 3.0: only the AI's hint in gaps.tsv, never in a pack.
+          fetch https://raw.githubusercontent.com/omwn/omw-data/main/wns/msa/wn-data-zsm.tab "$up/wn-data-zsm.tab"
+          fetch https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip "$up/wordnet.zip"
+          unzip -q "$up/wordnet.zip" -d "$up"
+      # Tatoeba publishes its exports at fixed addresses and refreshes them weekly: what this run read is recorded by URL,
+      # size and SHA-256 in the summary, and the downloads page (its licence statement) goes into the report and the
+      # pack's ATTRIBUTION.md. Standard Malay is zsm; Indonesian (ind) is never read.
+      - name: Download Tatoeba's Malay and English sentences and read the licence
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/tatoeba"
+          mkdir -p "$up"
+          tat=https://downloads.tatoeba.org/exports
+          printf '\n## Tatoeba\n\n' >> "$GITHUB_STEP_SUMMARY"
+          fetch() {
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1" || { echo "::error::download failed ($?): $1"; return 1; }
+            printf -- '- %s (%s bytes, sha256 %s), read %s\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" "$(date -u +%F)" >> "$GITHUB_STEP_SUMMARY"
+          }
+          fetch https://tatoeba.org/en/downloads "$up/downloads.html"
+          sed -e 's/<[^>]*>/ /g' "$up/downloads.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' > "$RUNNER_TEMP/report/licence-tatoeba-downloads.txt"
+          if ! grep -qiE 'CC[ -]?BY[ -]2\.0[ -]FR' "$RUNNER_TEMP/report/licence-tatoeba-downloads.txt"; then
+            echo "https://tatoeba.org/en/downloads does not state CC BY 2.0 FR: read the licence again before building"
+            exit 1
+          fi
+          for l in zsm eng; do
+            fetch "$tat/per_language/$l/${l}_sentences_detailed.tsv.bz2" "$up/${l}_sentences_detailed.tsv.bz2"
+          done
+          cc0=yes
+          for l in zsm eng; do
+            if ! curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/${l}_sentences_CC0.tsv.bz2" "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2"; then cc0=no; fi
+          done
+          if [ "$cc0" = no ]; then
+            rm -f "${up:?}"/*_sentences_CC0.tsv.bz2
+            fetch "$tat/sentences_CC0.tar.bz2" "$up/sentences_CC0.tar.bz2"
+            tar -xjf "$up/sentences_CC0.tar.bz2" -C "$up"
+          fi
+          if ! curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/zsm-eng_links.tsv.bz2" "$tat/per_language/zsm/zsm-eng_links.tsv.bz2"; then
+            rm -f "${up:?}/zsm-eng_links.tsv.bz2"
+            fetch "$tat/links.tar.bz2" "$up/links.tar.bz2"
+            tar -xjf "$up/links.tar.bz2" -C "$up"
+          fi
+          fetch "$tat/tags.tar.bz2" "$up/tags.tar.bz2"
+          fetch "$tat/user_languages.tar.bz2" "$up/user_languages.tar.bz2"
+          fetch "$tat/users_sentences.csv" "$up/users_sentences.csv"
+          tar -xjf "$up/tags.tar.bz2" -C "$up"
+          tar -xjf "$up/user_languages.tar.bz2" -C "$up"
+          bunzip2 -kf "$up/zsm_sentences_detailed.tsv.bz2"
+          wc -l "$up/zsm_sentences_detailed.tsv"
+      - name: Build the packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          tat="$RUNNER_TEMP/tatoeba"
+          version="kaikki-$(date -u +%F)+qinqin@$(git log -1 --format=%h -- tools/malaypacks)"
+          answered=()
+          if [ -f tools/malaypacks/ai-glosses.jsonl.gz ]; then answered=(--answered tools/malaypacks/ai-glosses.jsonl.gz); fi
+          go run ./tools/malaypacks build --extract "$up/extract.download" --freq "$up/ms_full.txt" --version "$version" \
+            --wordnet "$up/wn-data-zsm.tab" --wordnet-en "$up/wordnet" --tokens "$tat/zsm_sentences_detailed.tsv" \
+            "${answered[@]}" --out "$RUNNER_TEMP/packs"
+          cat "$RUNNER_TEMP/packs/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          words=(--words "$RUNNER_TEMP/packs/enwiktionary-ms-en")
+          if [ -f tools/malaypacks/ai-glosses.jsonl.gz ]; then
+            go run ./tools/malaypacks aipack --gaps "$RUNNER_TEMP/packs/gaps.tsv" --glosses tools/malaypacks/ai-glosses.jsonl.gz \
+              --version "$version" --out "$RUNNER_TEMP/packs/ms-en-ai" | tee -a "$GITHUB_STEP_SUMMARY"
+            words+=(--words "$RUNNER_TEMP/packs/ms-en-ai")
+          fi
+          mkdir -p "$RUNNER_TEMP/report"
+          mv "$RUNNER_TEMP/packs/gaps.tsv" "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/report/"
+          day="$(date -u +%F)"
+          tversion="tatoeba@$day+qinqin@$(git log -1 --format=%h -- tools/tatoeba tools/malaypacks)"
+          args=()
+          for l in zsm eng; do args+=(--sentences "$tat/${l}_sentences_detailed.tsv.bz2"); done
+          for f in "$tat"/*_sentences_CC0.tsv.bz2 "$tat"/sentences_CC0.csv; do
+            if [ -f "$f" ]; then args+=(--cc0 "$f"); fi
+          done
+          for f in "$tat"/zsm-eng_links.tsv.bz2 "$tat"/links.csv; do
+            if [ -f "$f" ]; then args+=(--links "$f"); fi
+          done
+          go run ./tools/tatoeba malay "${args[@]}" --forms "$RUNNER_TEMP/packs/ms-forms" "${words[@]}" \
+            --tags "$tat/tags.csv" --user-languages "$tat/user_languages.csv" --reviews "$tat/users_sentences.csv" \
+            --licence-page "$tat/downloads.html" --export-date "$day" --version "$tversion" \
+            --out "$RUNNER_TEMP/packs" --reports "$RUNNER_TEMP/report"
+          {
+            printf '\n## Tatoeba sentence pack\n\n```\n'
+            cat "$RUNNER_TEMP/report/report-ms.txt"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # gaps.tsv and the teacher review's sample in the log too (gzip, base64, between markers): some sandboxes can
+          # read job logs but not artifacts.
+          for f in gaps.tsv review-ms.tsv; do
+            echo "--- $f.gz.b64 begin ---"
+            gzip -9n < "$RUNNER_TEMP/report/$f" | base64
+            echo "--- $f.gz.b64 end ---"
+          done
+      # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
+      - name: Build the release zips and their pins
+        working-directory: server
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          ids=""
+          for id in enwiktionary-ms-en ms-forms ms-frequency ms-en-ai ms-sentences-tatoeba-en; do
+            if [ -d "$RUNNER_TEMP/packs/$id" ]; then ids="$ids $id"; fi
+            # This build replaces any pin of the same pack.
+            sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
+          done
+          # shellcheck disable=SC2086 # one argument per id
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" $ids
+          printf '\n## Pins\n\nUpload the zips of the `malay-packs-release` artifact to the pre-release `%s`, and pin them with these lines in plugins/data/remote-packs.tsv:\n\n```\n' "$release" >> "$GITHUB_STEP_SUMMARY"
+          for id in $ids; do
+            pin="$(grep -P "^$id\t" ../plugins/data/remote-packs.tsv)"
+            printf 'pin: %s\n' "$pin"
+            printf '%s\n' "$pin" >> "$GITHUB_STEP_SUMMARY"
+          done
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the packs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: malay-packs
+          path: ${{ runner.temp }}/packs
+          retention-days: 30
+      - name: Upload the report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: malay-packs-report
+          path: ${{ runner.temp }}/report
+          retention-days: 30
+      - name: Upload the release zips
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: malay-packs-release
+          path: ${{ runner.temp }}/release/*.zip
+          retention-days: 30
