@@ -35,9 +35,9 @@ import (
 // those forms are named: все names весь's plural, not всё. A lemma whose forms
 // are all parts (lemmaforms.PartTag: de and o of the contraction do) is a
 // part probe: it ranks after the word's own entries.
-func formProbes(probes []probe, window []rune, lemmas []lemmaforms.Lemma, budget *Budget) []probe {
+func formProbes(language string, probes []probe, window []rune, lemmas []lemmaforms.Lemma, budget *Budget) []probe {
 	written := string(window)
-	plain := lang.StripStress(norm.NFC.String(written))
+	plain := lang.StripReading(language, norm.NFC.String(written))
 	variants := caseVariants(written)
 	// The parts in the order the pack's file names them for this form (lho: lhe, then o), after the other lemmas.
 	lemmas = slices.Clone(lemmas)
@@ -150,7 +150,7 @@ func indexKeys(code string, window []rune, probes []probe) []string {
 // window's lemmas (formProbes), then each hop's (hopProbes).
 func indexProbes(l Lang, window []rune, probes []probe, byKey map[string][]lemmaforms.Lemma, budget *Budget) []probe {
 	own := hops(window, probes)
-	probes = formProbes(probes, window, byKey[lemmaforms.Key(l.Code, string(window))], budget)
+	probes = formProbes(l.Code, probes, window, byKey[lemmaforms.Key(l.Code, string(window))], budget)
 	for _, h := range own {
 		probes = hopProbes(probes, l.Rules, h, byKey[lemmaforms.Key(l.Code, h.form)], len(window), budget)
 	}

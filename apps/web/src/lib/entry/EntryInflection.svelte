@@ -15,7 +15,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { hasInWordReadings } from '#lib/languages/profiles.ts';
-	import { stripStress } from '#lib/languages/stress.ts';
+	import { stripReading } from '#lib/languages/stress.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Msg from '#lib/ui/Msg.svelte';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
@@ -122,7 +122,7 @@
 </script>
 
 {#snippet form(text: string)}{#if stressed}<StressedText
-			text={stripStress(text)}
+			text={stripReading(language, text)}
 			stressed={text}
 		/>{:else}{text}{/if}{/snippet}
 
@@ -200,7 +200,10 @@
 												<tr>
 													<th scope="row" {lang}>
 														{#if stressed}<StressedText
-																text={stripStress(pronouns[row.person] ?? '')}
+																text={stripReading(
+																	language,
+																	pronouns[row.person] ?? ''
+																)}
 																stressed={pronouns[row.person] ?? ''}
 															/>{:else}{pronouns[row.person] ?? ''}{/if}
 													</th>
