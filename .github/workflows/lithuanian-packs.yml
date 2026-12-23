@@ -1,0 +1,164 @@
+name: lithuanian-packs
+
+# Builds the Lithuanian packs (#206) with `go run ./tools/lithuanianpacks build`: lt-words (the language-only words:
+# headword, accent marks as the stress reading, part of speech, gender, declension and conjugation tables; no
+# meanings), enwiktionary-lt-en and dewiktionary-lt-de (one meaning pack per language pair) and lt-forms (the form
+# index of lt-words' tables and of English and German Wiktionary's pages of inflected forms), from kaikki.org's
+# extracts of English and German Wiktionary; then lt-frequency (`go run ./tools/lithuanianpacks frequency`: the
+# frequency ranks of the lt-words words, from FrequencyWords' pinned lt_full.txt and lt-forms' forms).
+# It records each extract's URL, size and SHA-256, the Wiktionary edition's licence page (read at pin time; the run
+# stops when it names no CC BY-SA licence) and kaikki.org's own text about the data, uploads the pack folders, the
+# report and the release zips as workflow artifacts, with the report and the pin lines in the job summary. Nothing is
+# published or committed: a maintainer uploads the zips to the data release and commits the pins
+# (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `lithuanian-packs`.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'lithuanian-packs'
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a build.
+    concurrency:
+      group: lithuanian-packs-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The tool's last commit names the build (the version).
+          fetch-depth: 0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      # extract BASE NAME OUT LICENCE: the JSONL that kaikki.org's page BASE links for the language NAME (its file name
+      # has changed over time: .jsonl or .jsonl.gz), downloaded to OUT with a generic User-Agent; the URL into OUT.url.
+      # The licence is read at pin time from the Wiktionary edition's own licence page LICENCE (kaikki.org's pages link
+      # the extracts but do not state the licence; #830, as russian-packs does): the run stops before the download
+      # unless it names CC BY-SA. The URL, the size, the SHA-256, the licence page's lines that name the licence and
+      # kaikki.org's page text go into the summary, and both pages' text into the report.
+      - name: Download the Wiktionary extracts and read their licences
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          mkdir -p "$up" "$RUNNER_TEMP/report"
+          printf '## Inputs\n\n' >> "$GITHUB_STEP_SUMMARY"
+          text() {
+            sed -e 's/<[^>]*>/ /g' "$1" | tr -s ' \t' ' ' | sed -e '/^ *$/d'
+          }
+          extract() {
+            base="$1" name="$2" out="$3" licence="$4"
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$out.licence.html" "$licence"
+            text "$out.licence.html" > "$RUNNER_TEMP/report/licence-$name-wiktionary.txt"
+            if ! grep -qiE 'CC[ -]BY-SA|Creative Commons (Attribution-ShareAlike|Namensnennung)' "$RUNNER_TEMP/report/licence-$name-wiktionary.txt"; then
+              echo "$licence does not name CC BY-SA: read it and docs/sources.md, 'Lithuanian', before building."
+              exit 1
+            fi
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$out.html" "$base"
+            text "$out.html" > "$RUNNER_TEMP/report/licence-$name-kaikki.txt"
+            # The JSONL of all the language's entries, not one of its by-part-of-speech files, when the page names it.
+            file="$(grep -oE "href=\"[^\"]*kaikki\\.org-dictionary-$name\\.jsonl(\\.gz)?\"" "$out.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
+            if [ -z "$file" ]; then
+              file="$(grep -oE "href=\"[^\"]*kaikki\\.org-dictionary-$name[^\"]*\\.jsonl(\\.gz)?\"" "$out.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
+            fi
+            if [ -z "$file" ]; then
+              echo "No link to the $name JSONL on $base; its links:"
+              grep -oE 'href="[^"]*"' "$out.html" | head -n 80
+              exit 1
+            fi
+            case "$file" in
+              http://* | https://*) url="$file" ;;
+              /*) url="https://kaikki.org$file" ;;
+              *) url="$base$file" ;;
+            esac
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$out" "$url"
+            printf '%s' "$url" > "$out.url"
+            {
+              printf -- '- %s: %s (%s bytes, sha256 %s), read %s\n' "$name" "$url" "$(stat -c %s "$out")" "$(sha256sum "$out" | cut -d' ' -f1)" "$(date -u +%F)"
+              printf -- '- its licence page %s, the lines that name the licence:\n\n```\n' "$licence"
+              grep -iE 'CC[ -]BY-SA|Creative Commons|GFDL|GNU Free' "$RUNNER_TEMP/report/licence-$name-wiktionary.txt" | head -c 1500 || true
+              printf '\n```\n- kaikki.org page text about the data (%s):\n\n```\n' "$base"
+              head -c 3000 "$RUNNER_TEMP/report/licence-$name-kaikki.txt"
+              printf '\n```\n'
+            } >> "$GITHUB_STEP_SUMMARY"
+          }
+          en=https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+          de=https://de.wiktionary.org/wiki/Wiktionary:Lizenzbestimmungen
+          extract https://kaikki.org/dictionary/Lithuanian/ Lithuanian "$up/enwikt.download" "$en"
+          extract https://kaikki.org/dewiktionary/Litauisch/ Litauisch "$up/dewikt.download" "$de"
+      - name: Build the packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          # The version names the extracts' download date and the tool's last commit.
+          version="kaikki-$(date -u +%F)+qinqin@$(git log -1 --format=%h -- tools/lithuanianpacks)"
+          go run ./tools/lithuanianpacks build --enwikt "$up/enwikt.download" --dewikt "$up/dewikt.download" \
+            --enwikt-url "$(cat "$up/enwikt.download.url")" --dewikt-url "$(cat "$up/dewikt.download.url")" \
+            --version "$version" --out "$RUNNER_TEMP/packs"
+          mkdir -p "$RUNNER_TEMP/report"
+          mv "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      # lt-frequency, from the lt-words and lt-forms just built and FrequencyWords' list at the commit
+      # server/tools/lithuanianpacks/frequency-pin.json names (the build refuses a file whose size or SHA-256 differs).
+      - name: Build lt-frequency
+        working-directory: server
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          commit="$(jq -r .commit tools/lithuanianpacks/frequency-pin.json)"
+          path="$(jq -r .path tools/lithuanianpacks/frequency-pin.json)"
+          url="https://raw.githubusercontent.com/hermitdave/FrequencyWords/$commit/$path"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/lt_full.txt" "$url"
+          printf -- '- FrequencyWords: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/lt_full.txt")" "$(sha256sum "$up/lt_full.txt" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+          version="frequencywords@${commit:0:7}+$(jq -r .version "$RUNNER_TEMP/packs/lt-words/manifest.json")"
+          go run ./tools/lithuanianpacks frequency --packs "$RUNNER_TEMP/packs" --list "$up/lt_full.txt" --version "$version" --out "$RUNNER_TEMP/packs"
+          mv "$RUNNER_TEMP/packs/REPORT-frequency.md" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT-frequency.md" >> "$GITHUB_STEP_SUMMARY"
+      # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
+      - name: Build the release zips and their pins
+        working-directory: server
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          ids="lt-words enwiktionary-lt-en dewiktionary-lt-de lt-forms lt-frequency"
+          for id in $ids; do
+            # This build replaces any pin of the same pack.
+            sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
+          done
+          # shellcheck disable=SC2086 # one argument per id
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" $ids
+          printf '\n## Pins\n\nUpload the zips of the `lithuanian-packs-release` artifact to the pre-release `%s`, and pin them with these lines in plugins/data/remote-packs.tsv:\n\n```\n' "$release" >> "$GITHUB_STEP_SUMMARY"
+          for id in $ids; do
+            pin="$(grep -P "^$id\t" ../plugins/data/remote-packs.tsv)"
+            printf 'pin: %s\n' "$pin"
+            printf '%s\n' "$pin" >> "$GITHUB_STEP_SUMMARY"
+          done
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the packs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lithuanian-packs
+          path: ${{ runner.temp }}/packs
+          retention-days: 30
+      - name: Upload the report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lithuanian-packs-report
+          path: ${{ runner.temp }}/report
+          retention-days: 30
+      - name: Upload the release zips
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lithuanian-packs-release
+          path: ${{ runner.temp }}/release/*.zip
+          retention-days: 30

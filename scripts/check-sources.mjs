@@ -58,6 +58,8 @@
 //      keeps the source's licence, and a local-only pack is never pinned.
 //   m. the Portuguese packs (#732, PORTUGUESE_PACKS): rule l for "language": "pt" (docs/sources.md, "Portuguese
 //      (European)").
+//   n. the Lithuanian packs (#206, LITHUANIAN_PACKS): rule l for "language": "lt" (docs/sources.md, "Lithuanian
+//      (#206)").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -458,7 +460,19 @@ export const PORTUGUESE_PACKS = {
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l and m). */
+/**
+ * The Lithuanian packs server/tools/lithuanianpacks builds (#206; docs/sources.md, "Lithuanian (#206)"), with the
+ * kinds, meaning languages and licences of rule l.
+ */
+export const LITHUANIAN_PACKS = {
+	'lt-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-lt-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-lt-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m and n). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -467,7 +481,8 @@ const ONE_PAIR_LANGUAGES = [
 		table: PORTUGUESE_PACKS,
 		tableName: 'PORTUGUESE_PACKS',
 		section: 'Portuguese (European)'
-	}
+	},
+	{ lang: 'lt', name: 'Lithuanian', table: LITHUANIAN_PACKS, tableName: 'LITHUANIAN_PACKS', section: 'Lithuanian (#206)' }
 ];
 
 /**
@@ -812,7 +827,8 @@ export function checkSources(root) {
 		...FETCHED_PACKS,
 		...GENERATED_PACKS,
 		...Object.keys(RUSSIAN_PACKS),
-		...Object.keys(PORTUGUESE_PACKS)
+		...Object.keys(PORTUGUESE_PACKS),
+		...Object.keys(LITHUANIAN_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 

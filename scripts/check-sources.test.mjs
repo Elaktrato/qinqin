@@ -12,6 +12,7 @@ import {
 	GENERATED_PACKS,
 	LOCAL_ONLY_PACKS,
 	PORTUGUESE_PACKS,
+	LITHUANIAN_PACKS,
 	RUSSIAN_PACKS,
 	checkSources,
 	docPackIds,
@@ -933,4 +934,19 @@ test('rule m: remote-packs.tsv pins Portuguese packs with language pt and gloss 
 	const out = checkSources(root).join('\n');
 	assert.match(out, /remote-packs\.tsv: pt-frequency: gloss must be "-", got "de"/);
 	assert.match(out, /remote-packs\.tsv: pt-oops: a Portuguese pack .* not in PORTUGUESE_PACKS/);
+});
+
+test('rule n: the real docs/sources.md names every Lithuanian pack in its Lithuanian section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Lithuanian \(#206\)/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Lithuanian (#206)" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(LITHUANIAN_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Lithuanian section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
 });

@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Lithuanian tables and forms (contract 265)
+
+- **`inflection/tables.json`** (version 4, #206): declension rows `locative` and `vocative` (after `prepositional`,
+  before `short`), columns `masculine-plural` and `feminine-plural` (a Lithuanian adjective, after `plural`) and the
+  tense `past-frequentative` (after `past`); three Lithuanian cases. The two cases that showed an unknown case with
+  `vocative` now use `ablative`.
+- **`lemma/forms.json`** labels: `freq` is "past frequentative"; `loc2` "locative" as before (a Lithuanian locative).
+
 ## Lithuanian: profile and accent marks (contract 264)
 
 - **`languages/profiles.json`** gains the `lt` profile (#206): Latin script, `readings: ["stress"]` (the accented

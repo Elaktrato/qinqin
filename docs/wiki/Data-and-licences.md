@@ -509,6 +509,40 @@ fetch none of them, and an administrator who wants Portuguese builds them with t
 installs them (an upload in Server admin → Packs, or `qinqin seed --packs <folder>`). The course fills its units' words
 from `pt-levels`: before it is installed, its units have their grammar lessons and reading texts but no word lessons.
 
+## Lithuanian
+
+Lithuanian is a study language with English or German meanings (#206), with the same rules as Russian: one language
+pair per dictionary pack, the shared data in a language-only pack. `server/tools/lithuanianpacks` builds, from
+kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0):
+
+- `lt-words` (language-only, no meanings): every word with its accent marks as its reading (type `stress`: *vaĩkas*,
+  the acute, grave or tilde over the stressed syllable, shown over the word like Russian stress), its part of speech,
+  gender, the declension (seven cases, an adjective's genders in both numbers) and the conjugation (present, past,
+  past frequentative, future, conditional, imperative;
+  [inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)).
+- `enwiktionary-lt-en` and `dewiktionary-lt-de`: the English and German meanings, keyed to the `lt-words` entries.
+  Install `lt-words` first.
+- `lt-forms` (type `lemma-forms`): the form index that leads a case form or a conjugated verb to its word (*vaiko*:
+  *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms.
+- `lt-frequency`: FrequencyWords' Lithuanian subtitle list (CC BY-SA 4.0), each form's count given to its word (a
+  headword's own count first; a negated verb form, *nežinau*, counts for *žinoti*).
+
+**Building them** (maintainers): label a pull request `lithuanian-packs` (or run the `lithuanian-packs` workflow by
+hand). It downloads the two extracts, reads each Wiktionary's licence page (it stops unless it names CC BY-SA), builds
+the packs and `lt-frequency`, writes `REPORT.md` and `REPORT-frequency.md` and the pin lines into its summary, and
+uploads the pack folders (`lithuanian-packs`), the reports (`lithuanian-packs-report`) and the zips
+(`lithuanian-packs-release`). Locally, from `server/`:
+
+```sh
+go run ./tools/lithuanianpacks build --enwikt kaikki.org-dictionary-Lithuanian.jsonl \
+  --dewikt kaikki.org-dictionary-Litauisch.jsonl --version <version> --out <dir>
+go run ./tools/lithuanianpacks frequency --packs <dir> --list lt_full.txt --version <version> --out <dir>
+```
+
+**Publishing.** None is pinned yet: they reach a server once their zips are uploaded to a `data-*` pre-release and their
+lines are committed to `plugins/data/remote-packs.tsv`; until then an administrator installs a build by hand (an upload
+in Server admin → Packs, or `qinqin seed --packs <folder>`).
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".

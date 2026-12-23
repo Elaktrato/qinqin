@@ -1179,6 +1179,27 @@ owner's local session, which record what they read)
 | **Camões I.P. / QuaREPE / Português Fundamental** level lists | **Rejected**: copyrighted reference works, nothing reproduced; level labels never claim to be official | — | — | — |
 | **Priberam, Infopédia, Michaelis, Aulete, Houaiss, VOP/MorDebe, dict.cc, PONS, Linguee, machine translation** | **Rejected**: proprietary or no data licence | — | — | — |
 
+## Lithuanian (#206)
+
+Lithuanian as a study language with English and German meanings: the plan is
+`docs/superpowers/plans/2026-12-23-lithuanian-plan.md` (its survey: which sources are open, which are not). The two
+rules of the Russian packs apply: **one language pair per dictionary pack** and **shared data in language-only packs**
+(`lt-*`: headword, accent marks, part of speech, gender, tables, forms, frequency), which no meaning pack repeats; the
+meaning packs attach by the `lt-words` entry key (`<word>|<part of speech>`, `|2` for a second homograph). Every
+licence is read again from the source's own page when it is pinned (the `lithuanian-packs` workflow stops when
+Wiktionary's licence page names no CC BY-SA licence). Not used, their licences being unclear or closed: the VDU corpus
+and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accentuator, Apertium's Lithuanian data (GPL).
+
+| Pack | Kind (pin gloss) | Provides | License | Upstream |
+|---|---|---|---|---|
+| **Lithuanian words** (`lt-words`) | language-only (`-`) | One entry per word: headword, its accent marks as the reading of type `stress` (`docs/contracts/languages/accents.json`), part of speech, gender, the seven-case declension and the conjugation tables | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English Wiktionary (`kaikki.org/dictionary/Lithuanian/`) and German Wiktionary (`kaikki.org/dewiktionary/Litauisch/`) |
+| **Wiktionary, English meanings** (`enwiktionary-lt-en`) | lt→en (`-`) | The English meanings of the `lt-words` words, rude senses last and labelled | CC BY-SA 4.0 (English Wiktionary contributors) | kaikki.org, English Wiktionary |
+| **Wiktionary, German meanings** (`dewiktionary-lt-de`) | lt→de (`de`) | The German meanings German Wiktionary gives (about 1,200 words) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary |
+| **Lithuanian word forms** (`lt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes, accented form) of the `lt-words` tables and the pages of inflected forms | CC BY-SA 4.0 (Wiktionary contributors) | same |
+| **Lithuanian word frequency (subtitles)** (`lt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/lt/lt_full.txt` at the commit `server/tools/lithuanianpacks/frequency-pin.json` names (README: "CC-by-sa-4.0 for content", read 2026-12-23) |
+
+All five are built by `server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and are not pinned yet.
+
 ## Spanish (#207)
 
 Spanish as a study language with English and German meanings: the plan is

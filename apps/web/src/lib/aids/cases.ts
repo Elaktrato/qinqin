@@ -9,8 +9,20 @@ import type { ThemeColors } from '#lib/theme/types.ts';
 import type { Case } from '#lib/entry/inflection.ts';
 import { readableOn } from './tones';
 
-/** The cases with a colour: the six (German has the first four); a Russian adjective's short-form row has none. */
-export type ColouredCase = Exclude<Case, 'short'>;
+/**
+ * The cases with a colour: the six (German has the first four); a Russian adjective's short-form row has none. A
+ * Lithuanian locative (#206) takes the prepositional's colour (colourOfCase); its vocative, a form of address, has none.
+ */
+export type ColouredCase = Exclude<Case, 'short' | 'locative' | 'vocative'>;
+
+/** colourOfCase: the colour a case's row is drawn in, if it has one. */
+export function colourOfCase(
+	colors: Readonly<Partial<Record<Case, string>>> | null | undefined,
+	c: Case
+): string | undefined {
+	if (c === 'short' || c === 'vocative') return undefined;
+	return colors?.[c === 'locative' ? 'prepositional' : c];
+}
 
 /**
  * The starting hues: nominative sky blue, genitive reddish purple, dative orange, accusative yellow, instrumental

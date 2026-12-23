@@ -1,0 +1,351 @@
+package main
+
+import (
+	"bufio"
+	"bytes"
+	"cmp"
+	"compress/gzip"
+	"encoding/csv"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+
+	"golang.org/x/text/unicode/norm"
+
+	"qinqin/internal/lemmaforms"
+	"qinqin/tools/internal/packkit"
+)
+
+// lt-frequency: how often Lithuanian words occur in film and TV subtitles, FrequencyWords' list grouped by lt-words'
+// words through their forms (lt-forms).
+const (
+	idFrequency = "lt-frequency"
+	freqURL     = "https://github.com/hermitdave/FrequencyWords"
+)
+
+type freqConfig struct {
+	packs, list, listPin, version, out string
+}
+
+// listPin is frequency-pin.json: where the list comes from and what it must be.
+type listPin struct {
+	Repository string `json:"repository"`
+	Commit     string `json:"commit"`
+	Path       string `json:"path"`
+	Bytes      int64  `json:"bytes"`
+	SHA256     string `json:"sha256"`
+	Licence    string `json:"licence"`
+}
+
+func checkListPin(path, list string) (listPin, error) {
+	var p listPin
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return p, err
+	}
+	if err := json.Unmarshal(b, &p); err != nil {
+		return p, fmt.Errorf("%s: %w", path, err)
+	}
+	if p.Commit == "" || p.Path == "" || p.Bytes <= 0 || p.SHA256 == "" || p.Licence != "CC BY-SA 4.0" {
+		return p, fmt.Errorf("%s: needs the commit, the path, the size, the SHA-256 and the licence CC BY-SA 4.0", path)
+	}
+	size, sum, err := packkit.FileSHA256(list)
+	if err != nil {
+		return p, err
+	}
+	if size != p.Bytes || sum != p.SHA256 {
+		return p, fmt.Errorf("%s: %d bytes, sha256 %s; the pin says %d bytes, sha256 %s: download %s at %s", list, size, sum, p.Bytes, p.SHA256, p.Path, p.Commit)
+	}
+	return p, nil
+}
+
+func runFrequency(args []string, out io.Writer) error {
+	fs := flag.NewFlagSet("frequency", flag.ContinueOnError)
+	fs.SetOutput(out)
+	var c freqConfig
+	fs.StringVar(&c.packs, "packs", "", "the directory build wrote (lt-words, lt-forms)")
+	fs.StringVar(&c.list, "list", "", "FrequencyWords' lt_full.txt")
+	fs.StringVar(&c.listPin, "list-pin", "tools/lithuanianpacks/frequency-pin.json", "the list's pin (size and SHA-256)")
+	fs.StringVar(&c.version, "version", "", "the pack's version")
+	fs.StringVar(&c.out, "out", "", "the directory to write lt-frequency and REPORT-frequency.md into")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if c.packs == "" || c.list == "" || c.version == "" || c.out == "" || fs.NArg() > 0 {
+		return fmt.Errorf("frequency needs --packs, --list, --version and --out\n%s", usage)
+	}
+	return frequency(c, out)
+}
+
+// freqWord is one row of the list: a written form with its stressed spelling.
+type freqWord struct {
+	written, stress string
+	count           int64
+}
+
+// freqIndex maps a form key (lower case, without accent marks) to the words (indexes into words) it is a form of.
+type freqIndex struct {
+	words []freqWord
+	byRow map[string]int   // written + "\t" + stress -> index
+	byKey map[string]int   // word|pos -> index (the first homograph's)
+	forms map[string][]int // form key -> words
+	verb  map[int]bool     // the words that are verbs
+	heads map[string][]int // headword key -> words
+}
+
+func formKey(s string) string { return strings.ToLower(norm.NFC.String(s)) }
+
+func (ix *freqIndex) addForm(form string, i int) {
+	k := formKey(form)
+	if !slices.Contains(ix.forms[k], i) {
+		ix.forms[k] = append(ix.forms[k], i)
+	}
+}
+
+// readWords reads lt-words' dictionary.json: one row per written and stressed form; the headword is a form of it.
+func (ix *freqIndex) readWords(path string) error {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	var f struct {
+		Entries []dictLine `json:"entries"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	// A word without accent marks shares the row of an accented homograph of its spelling (taip and taĩp: English
+	// Wiktionary's adverb and conjunction, one written word), so one word is not ranked twice.
+	accentedOf := map[string]string{}
+	for _, e := range f.Entries {
+		if _, ok := accentedOf[e.Written]; !ok && len(e.Readings) > 0 {
+			accentedOf[e.Written] = e.Readings[0].Value
+		}
+	}
+	for _, e := range f.Entries {
+		stress := e.Written
+		if len(e.Readings) > 0 {
+			stress = e.Readings[0].Value
+		} else if a, ok := accentedOf[e.Written]; ok {
+			stress = a
+		}
+		row := e.Written + "\t" + stress
+		i, ok := ix.byRow[row]
+		if !ok {
+			i = len(ix.words)
+			ix.words = append(ix.words, freqWord{written: e.Written, stress: stress})
+			ix.byRow[row] = i
+		}
+		if len(e.POS) > 0 && e.POS[0] == "verb" {
+			ix.verb[i] = true
+		}
+		if len(e.POS) > 0 {
+			if _, ok := ix.byKey[e.Written+"|"+e.POS[0]]; !ok {
+				ix.byKey[e.Written+"|"+e.POS[0]] = i
+			}
+		}
+		ix.addForm(e.Written, i)
+		if k := formKey(e.Written); !slices.Contains(ix.heads[k], i) {
+			ix.heads[k] = append(ix.heads[k], i)
+		}
+	}
+	return nil
+}
+
+// readForms reads lt-forms: each form counts for its lemma's first homograph.
+func (ix *freqIndex) readForms(path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = f.Close() }()
+	zr, err := gzip.NewReader(f)
+	if err != nil {
+		return err
+	}
+	_, err = lemmaforms.Scan("lt", zr, func(r lemmaforms.Row) error {
+		if i, ok := ix.byKey[r.Lemma+"|"+r.POS]; ok {
+			ix.addForm(r.Form, i)
+		}
+		return nil
+	})
+	return err
+}
+
+type freqStats struct {
+	lines, bad, matched, unmatched, negated int
+	all, matchedCount                       int64
+	topUnmatched                            []string
+}
+
+// negated is the verbs a negated form is a form of: Lithuanian writes ne together with a verb (nežinau: ne + žinau,
+// of žinoti; nebuvo: ne + buvo, of būti), so a form in ne- that is no word's counts for the verbs of the form without
+// it. Only verbs: nelabai is not ne + labai's word.
+func (ix *freqIndex) negated(k string) []int {
+	var out []int
+	for _, rest := range negatedRests(k) {
+		for _, i := range ix.forms[rest] {
+			if ix.verb[i] && !slices.Contains(out, i) {
+				out = append(out, i)
+			}
+		}
+	}
+	return out
+}
+
+// negatedRests is what a form in ne- may negate: the rest after ne (nežinau: žinau), and before ė the rest after n
+// (nėjo: ėjo, ne and ėjo written as one). Rests under three letters are none.
+func negatedRests(k string) []string {
+	var out []string
+	if rest, ok := strings.CutPrefix(k, "ne"); ok && len([]rune(rest)) >= 3 {
+		out = append(out, rest)
+	}
+	if strings.HasPrefix(k, "nė") && len([]rune(k)) >= 4 {
+		out = append(out, k[1:])
+	}
+	return out
+}
+
+// count adds each listed form's count to the words whose headword it is, else to every word it is a form of (kas
+// counts for the pronoun kas, not for kasti, whose future it also is; tai for tai, not for tas), else to the verbs of
+// its form without ne-.
+func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
+	sc := bufio.NewScanner(r)
+	for sc.Scan() {
+		st.lines++
+		f := strings.Fields(sc.Text())
+		if len(f) != 2 {
+			st.bad++
+			continue
+		}
+		n, err := strconv.ParseInt(f[1], 10, 64)
+		if err != nil || n <= 0 {
+			st.bad++
+			continue
+		}
+		st.all += n
+		ws := ix.heads[formKey(f[0])]
+		if len(ws) == 0 {
+			ws = ix.forms[formKey(f[0])]
+		}
+		if len(ws) == 0 {
+			ws = ix.negated(formKey(f[0]))
+			if len(ws) > 0 {
+				st.negated++
+			}
+		}
+		if len(ws) == 0 {
+			st.unmatched++
+			if len(st.topUnmatched) < 100 {
+				st.topUnmatched = append(st.topUnmatched, fmt.Sprintf("%s %d", f[0], n))
+			}
+			continue
+		}
+		st.matched++
+		st.matchedCount += n
+		for _, i := range ws {
+			ix.words[i].count += n
+		}
+	}
+	return sc.Err()
+}
+
+// rowsCSV is the pack's freq.csv: term (the written form), reading (the accented form, so homographs rank apart),
+// rank; most frequent first.
+func rowsCSV(words []freqWord) ([]byte, error) {
+	var buf bytes.Buffer
+	w := csv.NewWriter(&buf)
+	if err := w.Write([]string{"term", "reading", "rank"}); err != nil {
+		return nil, err
+	}
+	for i, r := range words {
+		if err := w.Write([]string{r.written, r.stress, strconv.Itoa(i + 1)}); err != nil {
+			return nil, err
+		}
+	}
+	w.Flush()
+	return buf.Bytes(), w.Error()
+}
+
+func frequencyManifest(version string, pin listPin) packkit.Manifest {
+	return packkit.Manifest{
+		ID: idFrequency, Name: "Lithuanian word frequency (subtitles)", Version: version, Type: "frequency",
+		Language: "lt", License: "CC BY-SA 4.0", Format: "freq-csv",
+		Attribution: "FrequencyWords by Hermit Dave (" + freqURL + ", commit " + pin.Commit[:7] + "), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); " +
+			"word forms grouped by the words and forms of lt-words and lt-forms (" + enCredit + ")",
+		Notice: "How often Lithuanian words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](" + freqURL + ") list for " +
+			"Lithuanian (OpenSubtitles 2018, [CC BY-SA 4.0](" + packkit.BySA4URI + ")). qinqin added the counts of every form of a word to " +
+			"its dictionary form, using the words and forms of the lt-words and lt-forms packs (Wiktionary, CC BY-SA 4.0); a form of " +
+			"several words counts for each of them. This was done automatically and may contain errors.",
+	}
+}
+
+func frequency(c freqConfig, out io.Writer) error {
+	pin, err := checkListPin(c.listPin, c.list)
+	if err != nil {
+		return err
+	}
+	ix := &freqIndex{byRow: map[string]int{}, byKey: map[string]int{}, forms: map[string][]int{}, verb: map[int]bool{}, heads: map[string][]int{}}
+	if err := ix.readWords(filepath.Join(c.packs, idWords, "dictionary.json")); err != nil {
+		return err
+	}
+	if err := ix.readForms(filepath.Join(c.packs, idForms, lemmaforms.FileGz)); err != nil {
+		return err
+	}
+	f, err := os.Open(c.list)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = f.Close() }()
+	var st freqStats
+	if err := ix.count(f, &st); err != nil {
+		return fmt.Errorf("%s: %w", c.list, err)
+	}
+	var ranked []freqWord
+	for _, w := range ix.words {
+		if w.count > 0 {
+			ranked = append(ranked, w)
+		}
+	}
+	if len(ranked) == 0 {
+		return fmt.Errorf("%s: no form matched a word", c.list)
+	}
+	slices.SortStableFunc(ranked, func(a, b freqWord) int {
+		return cmp.Or(cmp.Compare(b.count, a.count), cmp.Compare(a.written, b.written), cmp.Compare(a.stress, b.stress))
+	})
+	data, err := rowsCSV(ranked)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(c.out, 0o755); err != nil {
+		return err
+	}
+	m := frequencyManifest(c.version, pin)
+	inputs := fmt.Sprintf("Input: %s at commit %s, %s (%d bytes, SHA-256 %s; server/tools/lithuanianpacks/frequency-pin.json), lt-words and lt-forms",
+		pin.Repository, pin.Commit, pin.Path, pin.Bytes, pin.SHA256)
+	if err := packkit.WritePack(filepath.Join(c.out, idFrequency), m, map[string][]byte{
+		"freq.csv": data,
+		"LICENSE": []byte(packkit.BySALicence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL +
+			"), grouped by the words and forms of lt-words and lt-forms (Wiktionary via kaikki.org).")),
+		"ATTRIBUTION.md": []byte(attribution(m, inputs, fmt.Sprintf("%d words ranked", len(ranked)))),
+	}); err != nil {
+		return err
+	}
+	pct := func(n int64) string { return strconv.FormatFloat(100*float64(n)/float64(max(st.all, 1)), 'f', 1, 64) }
+	var top []string
+	for _, w := range ranked[:min(30, len(ranked))] {
+		top = append(top, w.stress)
+	}
+	report := fmt.Sprintf("# %s %s\n\n- list lines: %d (malformed %d); forms of a word: %d (%s%% of the running words; negated verb forms %d); no word: %d\n"+
+		"- words ranked: %d\n- the first %d: %s\n- the most frequent forms with no word: %s\n",
+		idFrequency, c.version, st.lines, st.bad, st.matched, pct(st.matchedCount), st.negated, st.unmatched, len(ranked), len(top),
+		strings.Join(top, ", "), strings.Join(st.topUnmatched, ", "))
+	fmt.Fprint(out, report)
+	return os.WriteFile(filepath.Join(c.out, "REPORT-frequency.md"), []byte(report), 0o644)
+}
