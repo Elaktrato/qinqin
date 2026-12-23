@@ -567,10 +567,10 @@
 				},
 				{
 					"id": "hsk4-word-bank-0006-5",
-					"stem": "A：你怎么现在才到？\nB：别提了，路上（　　）得厉害，一个多小时才到。",
+					"stem": "A：你怎么现在才到？\nB：别提了，路上（　　）了，一个多小时才到。",
 					"answer": 4,
 					"explanation": {
-						"en": "堵车得厉害: traffic was terrible."
+						"en": "路上堵车了: there was a traffic jam."
 					},
 					"tests": {
 						"word": {

@@ -74,7 +74,7 @@
 			{"id": "hsk4-word-bank-0006-2", "stem": "A：我把你的书弄脏了，真对不起。\nB：没事，我（　　）你了，下次小心点儿。", "answer": 0, "explanation": {"en": "原谅: forgive."}, "tests": {"word": {"form": "原谅", "reading": "yuánliàng"}}},
 			{"id": "hsk4-word-bank-0006-3", "stem": "A：听说你考上大学了，（　　）你！\nB：谢谢，我自己也没想到。", "answer": 1, "explanation": {"en": "祝贺你: congratulations."}, "tests": {"word": {"form": "祝贺", "reading": "zhùhè"}}},
 			{"id": "hsk4-word-bank-0006-4", "stem": "A：毕业以后，你们还有（　　）吗？\nB：有，我们经常打电话。", "answer": 5, "explanation": {"en": "有联系: still in touch."}, "tests": {"word": {"form": "联系", "reading": "liánxì"}}},
-			{"id": "hsk4-word-bank-0006-5", "stem": "A：你怎么现在才到？\nB：别提了，路上（　　）得厉害，一个多小时才到。", "answer": 4, "explanation": {"en": "堵车得厉害: traffic was terrible."}, "tests": {"word": {"form": "堵车", "reading": "dǔchē"}}}
+			{"id": "hsk4-word-bank-0006-5", "stem": "A：你怎么现在才到？\nB：别提了，路上（　　）了，一个多小时才到。", "answer": 4, "explanation": {"en": "路上堵车了: there was a traffic jam."}, "tests": {"word": {"form": "堵车", "reading": "dǔchē"}}}
 		]
 	},
 	{
