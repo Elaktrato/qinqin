@@ -52,8 +52,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Pointing at a case form or a conjugated verb opens its word (vaikai: vaikas, skaitė: skaityti) through the form index
   (lt-forms), each word is drawn with its accent (vaikaĩ, knygàs), and the Words tab counts words by their dictionary
   form. Two Lithuanian news feeds are suggested: 15min and Bernardinai.lt. The browser add-on looks Lithuanian words up too.
-- **Lithuanian grammar** (#206): 88 grammar lessons for Standard Lithuanian explained in English, ≈ A1 to ≈ B1, from
-  the cases and tenses to participles, the padalyvis and reported speech, with fill-the-gap and word-order exercises.
+- **Lithuanian grammar** (#206): 88 grammar lessons for Standard Lithuanian explained in English, a sounds-and-spelling
+  level (letters, stress), then ≈ A1 to ≈ B1, from the cases and tenses to participles, the padalyvis and reported speech, with fill-the-gap and word-order exercises.
   Written by an AI model and reviewed by agents acting as native-speaker teachers, not yet by a person.
 - **Lithuanian theme decks** (#206): seven ready-made decks under Flashcards → Ready-made decks: survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs, 399 words
   with titles and notes in English and German. They need the Lithuanian dictionary packs, including the AI-written words (13 of the words).
@@ -135,7 +135,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   letters, stress and the accent marks, greetings and numbers, then 37 units, each with its theme, grammar lessons and
   a short reading text set in Lithuania with an English translation. The units fill with words from the estimated
   Lithuanian levels once the Lithuanian data packs are installed. Reviewed by agents acting as Lithuanian teachers.
-  The Lithuanian grammar's letters and stress lessons now form their own "Sounds and spelling" level.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

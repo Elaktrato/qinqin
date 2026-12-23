@@ -8,9 +8,9 @@ Lithuanian, not yet by a person**; the manifest's attribution and notice say so.
 
 1. **Skeleton.** The sections follow the `lt-grammar` levels; every one of its 88 lessons is placed once (the start
    section opens the letters and accents lessons). The units were filled on a database seeded with the Lithuanian
-   packs: all 2,918 ≈ A1–B1 words of `lt-levels` find a unit (A1 54–55 words a unit, A2 66–67, B1 116–117).
-2. **Notes and texts.** One agent wrote the start notes (welcome, stress and the accent marks, greetings and please
-   and thank you, numbers); three wrote the texts, one per section, each checked with the real fill test (at most
+   packs: all 2,918 ≈ A1–B1 words of `lt-levels` but the 8 skip words (2,910) find a unit (A1 54–55 words a unit, A2 66–67, B1 116–117).
+2. **Notes and texts.** One agent wrote the start notes (welcome, greetings and please and thank you, numbers; the
+   stress unit opens the grammar lesson); three wrote the texts, one per section, each checked with the real fill test (at most
    four new words a text; most have 0–3).
 3. **Review rounds** by fresh teacher agents (from Vilnius, Kaunas, Klaipėda and Šiauliai), the fixes applied by
    other agents and logged line by line:

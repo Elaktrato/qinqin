@@ -5,7 +5,7 @@ about B1 (#206; format: `docs/contracts/courses/README.md`).
 
 ## Authorship and licence
 
-- Author: written for qinqin by the project. The sections, the units and their order, the unit themes, the placement
+- Author: written for qinqin by the project, by an AI model (Claude, Anthropic). The sections, the units and their order, the unit themes, the placement
   of the grammar lessons, the words the fill leaves out, the checkpoints, the start section's notes and checks, the
   reading texts and their English translations are original; nothing was copied or paraphrased from a textbook, a
   course, a website or a published word list.
