@@ -236,6 +236,65 @@
 		]
 	},
 	{
+		"id": "n1-opinion-text-0006",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "「専門ばか」という言葉がある。自分の分野には詳しいのに、ほかのことは何も知らない人をからかって言う。学問も仕事もこれほど細かく分かれた時代だからこそ、幅広い教養が必要だ、と説く人は多い。もっともな話に聞こえるが、私は二つの点で素直にうなずけない。\n\n一つは、細かく分かれること自体が悪いとは思えないからだ。手術を受けるなら、浅く広く学んだ医師より、その病気ばかりを診てきた医師に任せたい。もう一つは、教養が、専門の外側に付け足す知識の量として語られているからである。技術者が哲学の入門書を十冊読むのは結構なことだが、それによって何が補われるのかは、実のところはっきりしない。\n\n以前、川の堤防の改修をめぐる住民集会を傍聴したことがある。土木の専門家は、堤防を高くすれば安全だと言い、生態学の専門家は、それでは川の環境が損なわれると言った。どちらの説明も丁寧で、間違ってはいなかったと思う。それなのに、議論は少しもかみ合わない。流れが変わったのは、ある住民がこう尋ねたときである。「先生のおっしゃる『安全』には、何が入っていて、何が入っていないんですか」。土木の専門家はしばらく考えてから答えた。「想定した雨量なら水があふれない、ということです。川が見えなくなって、住民の方が水の異変に気づきにくくなることは、私の計算には入っていません」。そこからようやく、話が通じ始めた。\n\nこのとき専門家が示したのは、生態学の知識でも、読書の成果でもない。自分の物差しで測れるものと、測れないものとの境目である。教養とは、これではないかと私は思った。よその分野にまで詳しくなることではなく、自分の物差しがどこまで通用するのかを知っていることだ。\n\n面白いのは、その境目が、少しかじっただけの人には見えないことである。覚えたての物差しは、何にでも当ててみたくなる。それが役に立たなくなる所まで実際に行ってみた人だけが、ここから先は別の物差しが要る、と言うことができる。そう考えれば、専門と教養は、一方を増やせば他方が減るという間柄ではない。__教養は、専門を掘り下げた底で見つかるもの__でもあるのだ。\n\nもちろん、深く掘れば誰もが底に行き着くわけではない。掘ることに夢中になり、穴の中が世界のすべてだと思い込む人もいる。境目に気づくには、あの住民のように、外から素朴な問いを投げてくれる人が要る。専門家に必要なのは、本棚の幅を広げることにもまして、その問いに腰を据えて答える時間なのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0006-1",
+				"stem": "住民集会で、話が通じ始めたのはなぜか。",
+				"choices": [
+					"住民の求めに応じて、専門家が難しい用語をわかりやすく言い換えたから",
+					"専門家が、自分の言う「安全」では扱っていないことを明らかにしたから",
+					"専門家が、住民の不安を取り除くように計画を改めると約束したから",
+					"住民の質問によって、二人の専門家の説明の誤りが明らかになったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Asked what 安全 covers, the engineer said what it means and what is not in the calculation; from then on they understood each other. No change of plan is promised. Neither explanation is said to be wrong (間違ってはいなかった). The resident did not ask for easier words but for what the word includes and leaves out.",
+					"ja": "「安全」に何が入っていて何が入っていないかを尋ねられ、専門家が「私の計算には入っていません」と、扱っていないことを示したからである。計画を改めるとは約束していない。どちらの説明も「間違ってはいなかった」とある。住民が尋ねたのは言葉の含む範囲であって、用語の易しい言い換えを求めたのではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0006-2",
+				"stem": "__教養は、専門を掘り下げた底で見つかるもの__とあるが、どういうことか。",
+				"choices": [
+					"専門を究めていくと、どの分野にも通じる一つの物差しが得られるということ",
+					"専門を究めた人は、おのずとほかの分野にも関心を持つようになるということ",
+					"専門を究めてからでなければ、幅広い知識を学んでも身に付かないということ",
+					"専門を究めることによって、その専門の限界がわかるようになるということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "For the writer, 教養 is knowing how far one's own measure works, and only those who have gone as far as the point where their measure fails can see that. An interest in other fields or wide knowledge belongs to the common idea of 教養 which the writer does not share. Wanting one measure for everything is the mistake of beginners; the expert says that a different one is needed.",
+					"ja": "筆者の言う教養は、自分の物差しがどこまで通用するのかを知っていることで、それは物差しが役に立たなくなる所まで行った人にしか言えない。ほかの分野への関心や幅広い知識は、筆者がうなずけないとしている教養の見方につながる。何にでも同じ物差しを当てたがるのは少しかじっただけの人で、究めた人は、別の物差しが要ると言うのである。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0006-3",
+				"stem": "この文章で筆者が最も言いたいことは何か。",
+				"choices": [
+					"専門家は、外からの問いに向き合い、自分の専門の及ぶ範囲を自覚することが大切だ。",
+					"専門家どうしの対立を避けるために、互いの分野の知識を学び合うことが必要だ。",
+					"専門が細かく分かれた時代だからこそ、専門家は読書によって視野を広げるべきだ。",
+					"専門家は自分の分野を究めることに専念し、それ以外の判断は住民に任せるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer redefines 教養 as knowing the edge of one's own field and ends by asking for time to answer simple questions from outside. Broadening one's view by reading is the usual advice, to which the writer cannot agree without reservation. Digging alone may end in taking the hole for the whole world. What got the meeting moving was not knowledge of ecology, so learning each other's field is not the point. Nor does the writer say that decisions should be left to residents; their part is to ask the question that shows the expert the edge.",
+					"ja": "筆者は、教養を自分の専門の境目を知ることだと捉え、外からの素朴な問いに答える時間が必要だと結んでいる。読書で視野を広げるべきだというのは、筆者が素直にうなずけないとしている意見である。掘ることに夢中になるだけでは、穴の中が世界のすべてだと思い込むおそれがあるとしている。判断を住民に任せるべきだとも述べていない。住民の役割は、境目に気づかせる問いを投げることである。集会で話が通じ始めたのは「生態学の知識」によるのではないので、互いの分野を学び合うことが主張なのでもない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-opinion-text-0007",
 		"section": "reading",
 		"type": "opinion-text",

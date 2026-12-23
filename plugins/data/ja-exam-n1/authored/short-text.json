@@ -464,6 +464,122 @@
 		]
 	},
 	{
+		"id": "n1-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "仕事に追われ、三味線の稽古をひと月まるまる休んでしまった。それでも月謝を持って行くと、師匠は当然のように受け取り、袋に判を押して返してくれた。一度も教わっていないのにと、釈然としない気持ちがなかったと言えばうそになる。ところが、稽古場に上がると、私の座布団がいつもの場所に敷いてあった。聞けば、休んでいる間も、火曜の七時には誰も入れずにいたのだという。私が払っていたのは、教わった分の代金というより、いつでも戻れる場所の代金だったらしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0019-1",
+				"stem": "月謝について、筆者が気づいたことは何か。",
+				"choices": [
+					"休んでいる間も自分の席を空けておいてもらう費用でもあった。",
+					"休んだ分の稽古を、後の月にまとめて受けるための費用でもあった。",
+					"稽古を休まないように、自分を励ますための費用でもあった。",
+					"師匠が新しい弟子を迎える準備をするための費用でもあった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The master had kept Tuesday at seven free for the writer all month, so the fee pays for いつでも戻れる場所. Making up missed lessons is not mentioned. Motivation to attend is a common view of such fees, but the text does not say it. The master let nobody else in, so the money was not for taking on new pupils.",
+					"ja": "師匠は火曜の七時を誰にも使わせずに空けており、筆者は、月謝を「いつでも戻れる場所の代金」だったと考えている。休んだ分を後で教えてもらうという話はない。休まないように励ますためというのは、よくある見方だが、本文では述べていない。師匠はほかの人を入れずにいたのだから、新しい弟子を迎えるためでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "友人の大森は、待ち合わせというと必ず本屋を選ぶ。それも「三階の、地図の棚の前」というように細かい。よほど本が好きなのだと思っていたが、ある日、電車が止まり、私は四十分も遅れてしまった。息を切らして駆け込むと、大森は登山地図から顔を上げ、「もう来たの」と少し残念そうに言った。おかげで、用意していたおわびの言葉は宙に浮いてしまった。考えてみれば、待つのが苦にならない場所とは、待たせる側にとってもありがたい場所である。大森が選んでいたのは、案外、そちらのほうだったのかもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0020-1",
+				"stem": "大森が本屋を選ぶ理由を、筆者はどのように考えるようになったか。",
+				"choices": [
+					"相手が遅れたことを、それとなく気づかせるため",
+					"細かく場所を決めて、互いに迷わず会えるようにするため",
+					"相手が来るまでの間、好きな本を思う存分読むため",
+					"遅れてくる人が、負い目を感じずに済むようにするため"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "そちら refers to a place that is also welcome for the one who keeps others waiting: thanks to it, the writer did not even need the apology. Reading to one's heart's content is what the writer believed at first (よほど本が好き). The exact spot is mentioned as a habit, not as the reason, and 大森 plays the lateness down instead of hinting at it.",
+					"ja": "「そちら」は、「待たせる側にとってもありがたい場所」を指す。筆者も、おわびを言わずに済んだ。好きな本を読むためというのは、初めに思っていた理由である。場所を細かく言うのは大森の習慣として挙げられているだけで、迷わないためだとは述べていない。大森の言葉は遅れを気にさせないもので、遅れたことを気づかせようとはしていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "手帳の来週の日曜に、「予定なし」と書き込んである。何もないなら空欄にしておけばよさそうなものだが、空欄は、見る人が見れば空席である。「その日、空いてる？」と聞かれて正直にうなずいているうちに、頼まれ事や付き合いで埋まってしまう。何も決めずに過ごす一日は、待っていれば巡ってくるものではなく、ほかの用事と同じように、先に押さえておかなければ手に入らない。だから私は、尋ねられたらこう答えることにしている。「あいにく、その日はふさがっていまして」。うそをついたつもりは少しもない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0021-1",
+				"stem": "筆者が「うそをついたつもりは少しもない」と言うのはなぜか。",
+				"choices": [
+					"断りにくい相手には、理由を言わないほうが親切だから",
+					"何もしない日を過ごすことも、一つの予定だと考えているから",
+					"日曜までには、頼まれ事や付き合いで実際に埋まってしまうから",
+					"疲れを取るために休むことは、仕事と同じくらい大切だから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer books the free day in advance like any other engagement, so saying that the day is taken is true for them. Being filled up by other people's requests is what the writer wants to prevent. Kindness in refusing is not discussed, and the text speaks of a day with nothing decided, not of rest from tiredness.",
+					"ja": "筆者は、何も決めずに過ごす日を「ほかの用事と同じように」前もって押さえているので、「ふさがっている」という答えは本当のことになる。頼まれ事で埋まるのは、筆者が避けようとしていることである。断り方の親切さについては述べていない。また、何も決めない一日の話であって、疲れを取るための休みの大切さを述べているのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "社員各位\n\n会議室の予約方法の変更について\n\n予約されたまま使われていない会議室が目立つため、11月2日（月）より、次のように改めます。\n1　開始時刻を15分過ぎても、入り口の端末で入室の登録がない場合、予約は自動的に取り消されます。\n2　毎週・毎月の会議のための「繰り返し予約」は廃止します。すでに入っている11月2日以降の繰り返し予約は、10月23日（金）にすべて削除されます。引き続き必要な分は、26日（月）以降、1回ずつ予約し直してください。\nなお、1回ごとの予約は、変更後もそのまま有効です。\n\n総務部"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0022-1",
+				"stem": "今、毎週の会議のために繰り返し予約をしていて、11月以降も会議を続ける社員は、どうすればよいか。",
+				"choices": [
+					"今の予約は有効なので、毎回15分以内に入室の登録だけをする。",
+					"11月2日以降に、繰り返し予約の登録を入り口の端末でし直す。",
+					"10月26日以降に、必要な日の分を一つずつ改めて予約する。",
+					"10月23日までに、不要になった日の予約を自分で削除する。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Repeat bookings from 2 November on will be deleted, and what is still needed must be booked again one by one from 26 October. The deletion on 23 October is automatic, so nobody has to delete anything. Repeat bookings are abolished, and the terminal at the door is for checking in. Only single bookings stay valid.",
+					"ja": "11月2日以降の繰り返し予約は削除されるので、必要な分は10月26日以降に1回ずつ予約し直す。10月23日の削除は一斉に行われるもので、自分で削除する必要はない。繰り返し予約は廃止されるうえ、入り口の端末は入室の登録に使うものである。変更後もそのまま有効なのは、1回ごとの予約だけである。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-short-text-0023",
 		"section": "reading",
 		"type": "short-text",

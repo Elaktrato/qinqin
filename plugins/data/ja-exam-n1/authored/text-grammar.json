@@ -13,6 +13,7 @@
 		"questions": [
 			{
 				"id": "n1-text-grammar-0002-1",
+				"stem": "[1]",
 				"choices": [
 					"したがって",
 					"ところが",
@@ -27,6 +28,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0002-2",
+				"stem": "[2]",
 				"choices": [
 					"教えてくれるのだ",
 					"教えてもらうのだ",
@@ -41,6 +43,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0002-3",
+				"stem": "[3]",
 				"choices": [
 					"やるほかはない",
 					"しまわないとも限らない",
@@ -55,6 +58,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0002-4",
+				"stem": "[4]",
 				"choices": [
 					"妻と過ごしてきた年月だったのかもしれない",
 					"便利な道具に頼りすぎる生活だったのかもしれない",
@@ -83,6 +87,7 @@
 		"questions": [
 			{
 				"id": "n1-text-grammar-0003-1",
+				"stem": "[1]",
 				"choices": [
 					"そのうえ",
 					"それでも",
@@ -97,6 +102,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0003-2",
+				"stem": "[2]",
 				"choices": [
 					"助けられたのだった",
 					"助けさせたのだった",
@@ -111,6 +117,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0003-3",
+				"stem": "[3]",
 				"choices": [
 					"客に嫌われていたからにほかならない",
 					"客の顔を覚えられなかったからだろう",
@@ -125,6 +132,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0003-4",
+				"stem": "[4]",
 				"choices": [
 					"知らせるに越したことはない",
 					"知らせないとも限らない",
@@ -153,6 +161,7 @@
 		"questions": [
 			{
 				"id": "n1-text-grammar-0004-1",
+				"stem": "[1]",
 				"choices": [
 					"もらうものだ",
 					"くれるものだ",
@@ -167,6 +176,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0004-2",
+				"stem": "[2]",
 				"choices": [
 					"とはいえ",
 					"だからこそ",
@@ -181,6 +191,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0004-3",
+				"stem": "[3]",
 				"choices": [
 					"店主に礼を言わずには帰れなかったに違いない",
 					"何度でも借りに行っていたに違いない",
@@ -195,6 +206,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0004-4",
+				"stem": "[4]",
 				"choices": [
 					"傘をなくされたくないという気持ちの表れだったのだろう",
 					"借りた側の負担を軽くするための配慮だったのだろう",
@@ -223,6 +235,7 @@
 		"questions": [
 			{
 				"id": "n1-text-grammar-0005-1",
+				"stem": "[1]",
 				"choices": [
 					"すなわち",
 					"それでも",
@@ -237,6 +250,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0005-2",
+				"stem": "[2]",
 				"choices": [
 					"回るまでもなかった",
 					"回らずに済んだ",
@@ -251,6 +265,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0005-3",
+				"stem": "[3]",
 				"choices": [
 					"きた",
 					"みた",
@@ -265,6 +280,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0005-4",
+				"stem": "[4]",
 				"choices": [
 					"旅の思い出を写真だけに頼ることだったのかもしれない",
 					"予定になかったものと出会うことだったのかもしれない",
@@ -275,6 +291,80 @@
 				"explanation": {
 					"en": "The only vivid memory is of the river, found when the plan had collapsed, while the days that went to plan are a blur. So what the plan kept away was the unplanned encounter. Troubling strangers is never raised, missing the sights is just the kind of failure the plan was meant to prevent, so it cannot stand in contrast to 失敗, and relying on photographs is what happened on the days that followed the plan.",
 					"ja": "鮮やかに残っているのは予定が崩れたときに出会った川の記憶で、予定どおりの日のことははっきりしない。つまり、予定表が遠ざけていたのは、予定外の出会いだったと言える。人に迷惑をかけることは話題になっていない。名所を見逃すことは、予定表で防ごうとした失敗そのものなので、「失敗というより」の後には来ない。写真を見返してもはっきりしないのは予定どおりに過ごした日のことで、予定表が防いだものではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある編集者が書いた文章である。\n\n暮れが近づくたびに、もう年賀状はやめようかと考える。宛名も文面も印刷で済ませるようになって久しい。空いた隅に一言だけ手で書き添えるのだが、その一言がなかなか出てこないのだ。[1]、学生時代の友人の松井に書く言葉だけは、二十年前から決まっている。「今年こそ会いましょう」。松井からも、判で押したように同じ一言が届く。\n\nそれでいて、私たちはこの二十年、一度も会っていない。どちらも本気で日取りを決める気などないことは、お互いに[2]。守るつもりのない約束を年に一度交わすのは、考えてみれば不誠実な話である。去年の暮れ、私はその一言を書かずに出した。\n\n正月休みの最後の日に、電話が鳴った。松井だった。「何かあったのか」と言う。いつもの言葉がないので、病気でもしたのではないかと[3]。二十年ぶりに聞く声は少しかすれていたが、話し始めると、すぐに昔の調子に戻り、気づけば一時間がたっていた。\n\nあの一言は、会うための約束などではなかったのだ。変わりなくやっている、という知らせを、私たちは約束の形を借りて送り合っていたのである。空いた隅を前に悩む時間は、今年もやって来るだろう。だが、松井に出す一枚には、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0006-1",
+				"stem": "[1]",
+				"choices": [
+					"したがって",
+					"しかも",
+					"もっとも",
+					"要するに"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer can seldom think of a handwritten line; the one for 松井 is an exception. もっとも adds a reservation to what was just said. したがって (therefore) gives a result, しかも (moreover) adds something in the same direction, and 要するに (in short) sums up; none introduces an exception.",
+					"ja": "手書きの一言はなかなか出てこないが、松井に書く言葉だけは決まっているという例外を付け加えているので、「もっとも」が入る。「したがって」は当然の結果を、「しかも」は同じ方向の内容を加えることを、「要するに」はまとめを表し、いずれも例外を示すことにならない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0006-2",
+				"stem": "[2]",
+				"choices": [
+					"わかっていたのだと思う",
+					"わからずじまいだったのだと思う",
+					"わかってもらいたかったのだと思う",
+					"わかりようがなかったのだと思う"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Neither tried to meet in twenty years, and the next sentence calls it 守るつもりのない約束, so both knew it was not meant seriously. わかってもらいたかった would be a wish to be understood, わからずじまい never having found out, and わかりようがなかった having had no way to know; in the last two cases the writer could hardly call the exchange insincere.",
+					"ja": "二十年間一度も会おうとせず、次の文で「守るつもりのない約束」と言っているので、二人とも本気でないことを知っていたことになる。「わかってもらいたかった」では、相手に理解を求めていたことになる。「わからずじまい」は最後まで知らなかったこと、「わかりようがなかった」は知る方法がなかったことを表し、不誠実な話だという反省につながらない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0006-3",
+				"stem": "[3]",
+				"choices": [
+					"心配してやったらしい",
+					"心配させてくれたらしい",
+					"心配してもらったらしい",
+					"心配してくれたらしい"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "松井 is the one who worried, and it was the writer he worried about, so くれる fits. やる would be a favour done by the writer's side for someone else, the sentence is still about what 松井 did, so もらう would make 松井 the one who was worried about, and 心配させてくれた would mean that he let the writer worry.",
+					"ja": "心配したのは松井で、心配されたのは筆者なので、筆者に向けられた行為を表す「くれる」が合う。「やる」は、筆者の側からほかの人へ向けられた行為を表す。この文は前の文に続いて松井のことを述べているので、「もらう」では、松井のほうが心配されたことになる。「心配させてくれた」では、筆者が心配することを松井が許したという意味になってしまう。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0006-4",
+				"stem": "[4]",
+				"choices": [
+					"言葉を選び直し、別の挨拶を書くつもりだ",
+					"迷わず、いつもの言葉を書くつもりだ",
+					"約束どおり、会う日取りを書くつもりだ",
+					"思い切って、何も書かずに出すつもりだ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer now sees the yearly line as a sign that all is well, so it will be written again; だが contrasts this with the trouble over the other cards. Fixing a date takes the line as a real promise, which the writer has just denied. Writing nothing is what made 松井 worry, and searching for other words ignores what the familiar line does.",
+					"ja": "いつもの一言は、変わりなくやっているという知らせだったと気づいたのだから、また同じ言葉を書くという結びになる。「だが」は、ほかの年賀状では言葉に悩むこととの対比である。日取りを書くのでは、会うための約束ではなかったという気づきに反する。何も書かなければ、また心配をかける。別の挨拶に変えることは、いつもの言葉が果たしていた役目を無視することになる。"
 				}
 			}
 		]
@@ -293,6 +383,7 @@
 		"questions": [
 			{
 				"id": "n1-text-grammar-0007-1",
+				"stem": "[1]",
 				"choices": [
 					"できなくなったのだろう",
 					"できなくてもかまわない",
@@ -307,6 +398,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0007-2",
+				"stem": "[2]",
 				"choices": [
 					"感心させられる",
 					"感心してもらう",
@@ -321,6 +413,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0007-3",
+				"stem": "[3]",
 				"choices": [
 					"それならそれでよい",
 					"それはさておくとしよう",
@@ -335,6 +428,7 @@
 			},
 			{
 				"id": "n1-text-grammar-0007-4",
+				"stem": "[4]",
 				"choices": [
 					"私の失敗を見越して作られたものだったのである",
 					"まっすぐなうねに飽きて試したものだったのである",

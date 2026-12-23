@@ -552,6 +552,144 @@
 		}
 	},
 	{
+		"id": "n1-usage-0027",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "行き届く",
+		"choices": [
+			"この保育園は先生の目が行き届いていて、安心して子どもを預けられる。",
+			"市長が辞めるといううわさは、その日のうちに町じゅうに行き届いた。",
+			"実家に送った荷物が、予定より一日早く行き届いたそうだ。",
+			"本棚のいちばん上の段には、背伸びをしても指が行き届かない。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "行き届く: (of care, attention or supervision) to extend to every detail, as in 目が行き届く (everyone is well looked after). A parcel arriving is 届く or 着く, fingers reaching a shelf is also simply 届く, and a rumour spreading is 広まる.",
+			"ja": "「行き届く」は、手入れや注意、心配りなどが細かい所まで十分にされていることを表す。荷物は「届く・着く」、指が棚に触れるかどうかも単に「届く」と言う。うわさについては「広まる」と言うのが適切である。"
+		},
+		"tests": {
+			"word": {
+				"form": "行き届く",
+				"reading": "ゆきとどく"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0028",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "怠慢",
+		"choices": [
+			"連休中はどこへも出かけず、家で怠慢に過ごして日頃の疲れを取った。",
+			"この薬を飲むとしばらく動作が怠慢になるので、車の運転は控えてください。",
+			"相手は格下だと思って怠慢したばかりに、最後の最後で逆転されてしまった。",
+			"手すりが壊れているという連絡を受けながら放置したのは、管理する側の怠慢だ。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "怠慢: negligence, failing to do what one is responsible for. Spending holidays at ease is のんびり過ごす, movements becoming slow is 緩慢になる, and letting one's guard down against a weaker opponent is 油断する.",
+			"ja": "「怠慢」は、しなければならないことをせず、怠けていることを表す。休みにくつろぐことは「のんびり過ごす」と言い、責められることではない。動作が遅くなることは「緩慢になる」、相手を甘く見て気を緩めることは「油断する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "怠慢",
+				"reading": "たいまん"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0029",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "もはや",
+		"choices": [
+			"もはや雨が降った場合に備えて、体育館も押さえておいたほうがいい。",
+			"これだけ証拠がそろった以上、もはや言い逃れはできないだろう。",
+			"会場に着いたら、もはや受付を済ませて、番号札を受け取ってください。",
+			"もはや少しで終わりますから、そちらに座ってお待ちください。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "もはや: by now, no longer; the point has been reached where nothing can be changed. What one should do first on arrival is まず受付を済ませる, preparing in case it rains is 万一雨が降った場合, and being nearly finished is もう少しで終わる.",
+			"ja": "「もはや」は、今となってはもうという意味で、後戻りできない段階に来たことを表す。最初にすることを言う場合は「まず受付を済ませて」、起こるかもしれないことに備える場合は「万一雨が降った場合」、終わりが近いことを言う場合は「もう少しで終わります」とする。"
+		},
+		"tests": {
+			"word": {
+				"form": "もはや",
+				"reading": "もはや"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0030",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "持ち切り",
+		"choices": [
+			"この店のパンは人気が高く、昼前にはどれも持ち切りになってしまう。",
+			"新作の発売日とあって、店内は朝から大勢の客で持ち切りだった。",
+			"朝の教室は、昨夜の停電の話で持ち切りだった。",
+			"ここの機械は、一人の技術者が持ち切りで管理している。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "持ち切り: a single topic being all that people talk about, used as 〜の話（うわさ）で持ち切りだ. A shop full of customers is いっぱい or ごった返す, bread that is all gone is 売り切れ, and one person having charge of all the machines is 一人で受け持つ.",
+			"ja": "「持ち切り」は、「〜の話で持ち切りだ」のように、その間ずっと同じ話題ばかりが話されることを表す。店が客で混み合うことは「いっぱいだ・ごった返す」、品物がなくなることは「売り切れ」、一人ですべての機械を担当することは「一人で受け持つ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "持ち切り",
+				"reading": "もちきり"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0031",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "たるむ",
+		"choices": [
+			"洗濯物の重みで、ひもの真ん中がたるんでいる。",
+			"三年も履いた靴は、底がたるんで穴が開きそうだ。",
+			"袋の口を開けたままにしておいたら、せんべいがたるんでしまった。",
+			"長雨で山の地盤がたるんでいるので、崖の近くには行かないほうがいい。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "たるむ: (of something stretched, such as a rope or skin) to sag, to go slack; also of a person's attitude. Shoe soles wearing thin is すり減る, ground becoming loose after rain is 緩む, and a rice cracker going soft in damp air is しける.",
+			"ja": "「たるむ」は、ぴんと張っていたものが緩んで垂れ下がることを表し、気持ちの緩みにも使う。靴の底が薄くなることは「すり減る」、雨で地盤が弱くなることは「緩む」、せんべいが湿気を吸って柔らかくなることは「しける」と言う。「緩む」は意味が近いが、地盤は張ったものが垂れるのではないので、「たるむ」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "たるむ",
+				"reading": "たるむ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0032",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "察する",
+		"choices": [
+			"五年住んでみて、ようやくこの町の暮らしやすさを察した。",
+			"毎日の売り上げを正確に察して、帳簿に付けるのが私の仕事だ。",
+			"母は玄関の物音だけで、私が試合に負けて帰ってきたことを察したらしい。",
+			"この照明は、人が部屋に入ると体の熱を察して自動的につく。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "察する: to sense someone's feelings or circumstances without being told. A device picking up body heat is 感知する, coming to feel for oneself how good a town is to live in is 実感する, and working out the day's sales exactly is 計算する.",
+			"ja": "「察する」は、相手の様子などから、言葉にされない気持ちや事情を推し量って理解することを表す。機械が熱をとらえることは「感知する」、住んでみて良さが身にしみてわかることは「実感する」、金額を正確に出すことは「計算する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "察する",
+				"reading": "さっする"
+			}
+		}
+	},
+	{
 		"id": "n1-usage-0033",
 		"section": "vocab",
 		"type": "usage",

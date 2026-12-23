@@ -667,6 +667,167 @@
 		}
 	},
 	{
+		"id": "n1-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎晩欠かさなかった酒を、父は孫が生まれた日を境に（　　）やめた。",
+		"choices": [
+			"めっきり",
+			"てっきり",
+			"くっきり",
+			"きっぱり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "きっぱりやめる: to give something up once and for all, with a clear decision. くっきり describes a clear outline that one can see, てっきり goes with a mistaken belief (てっきり〜と思った), and めっきり with a noticeable change (めっきり寒くなった), not with a decision to stop.",
+			"ja": "「きっぱり」は、迷いのない明確な態度で言ったりしたりする様子で、「きっぱりやめる」は、思い切って完全にやめることを表す。「くっきり」は輪郭などがはっきり見える様子を表す。「てっきり」は「てっきり〜と思った」のように、間違って思い込んでいた場合に使う。「めっきり」は「めっきり寒くなった」のように、変化が目立つ様子を表し、自分で決めてやめることには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "きっぱり",
+				"reading": "きっぱり"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "魔法瓶は、内側と外側の壁の間を真空にすることで、熱の移動を（　　）している。",
+		"choices": [
+			"切断",
+			"遮断",
+			"断絶",
+			"封鎖"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "遮断する: to shut out light, sound or heat, or to cut off a flow, here the movement of heat. 封鎖 is closing off a place or road, 切断 is cutting something such as a cable, and 断絶 is the breaking off of relations or a line of descent; none of these is normally said of heat.",
+			"ja": "「遮断」は、光や音、熱などの流れを遮って通さないことを表す。「封鎖」は道路や場所を閉ざして出入りできなくすること、「切断」はケーブルなどを断ち切ること、「断絶」は国や人の関係、家系などが絶えることで、どれも熱の移動については普通使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "遮断",
+				"reading": "しゃだん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "半年かけて準備した交渉は、相手がこちらの条件をすべて受け入れ、わずか十分で終わった。（　　）幕切れに、かえって不安になった。",
+		"choices": [
+			"あっけない",
+			"あどけない",
+			"せわしない",
+			"さりげない"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "あっけない: over so quickly and easily that one feels let down, like a negotiation settled in ten minutes. あどけない is innocent and childlike, せわしない is restless and hurried in manner, and さりげない is done casually, as if nothing special were going on.",
+			"ja": "「あっけない」は、予想よりも簡単に、または短く終わって物足りない様子を表し、準備に半年かけた交渉が十分で終わったことと合う。「あどけない」は幼くて無邪気な様子、「せわしない」は動作や気持ちが落ち着かず慌ただしい様子、「さりげない」は何でもないように振る舞う様子を表し、物事の終わり方の物足りなさは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "あっけない",
+				"reading": "あっけない"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "傘を持って駅へ迎えに行った父は、別の道を通って帰ってきた妹と（　　）になってしまった。",
+		"choices": [
+			"勘違い",
+			"行き違い",
+			"筋違い",
+			"食い違い"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "行き違いになる: to miss each other because each took a different way. 食い違い is a discrepancy between statements or opinions, 勘違い is a misunderstanding, and 筋違い is being unreasonable or addressed to the wrong person; none describes two people failing to meet.",
+			"ja": "「行き違いになる」は、互いに別の道を通るなどして会えないことを表す。「食い違い」は意見や話の内容が一致しないこと、「勘違い」は間違って思い込むこと、「筋違い」は道理に合わないことや見当が違うことで、いずれも人と人が途中で会えずに終わることは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "行き違い",
+				"reading": "ゆきちがい"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "雪の中に落とした指輪は、雪が解けても見つかる（　　）が薄いと言われたが、彼女は諦めなかった。",
+		"choices": [
+			"見当",
+			"見極め",
+			"見積もり",
+			"見込み"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "見込みが薄い: there is little prospect of something. 見積もり is an estimate of costs or time, 見極め is judging something thoroughly (見極めをつける), and 見当 is a rough guess (見当がつく); none of them is called 薄い to say that something is unlikely.",
+			"ja": "「見込み」は、将来そうなる可能性のことで、「見込みが薄い」は可能性が低いという意味になる。「見積もり」は費用や時間を前もって計算すること、「見極め」は物事を最後まで見て判断することで、「見極めをつける」のように使う。「見当」は大体の予想で、「見当がつく」のように使う。いずれも、可能性が低いという意味で「薄い」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見込み",
+				"reading": "みこみ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "隣の国は漁の制限をめぐって（　　）な態度に出て、一隻の操業も認めないと通告してきた。",
+		"choices": [
+			"強大",
+			"強烈",
+			"強硬",
+			"屈強"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "強硬な態度に出る: to take a hard line, matching the refusal to let even one boat fish. 強烈 is intense (of a smell, an impression), 強大 is mighty (of power or a nation), and 屈強 is physically strong and sturdy; none of them describes refusing to compromise.",
+			"ja": "「強硬」は、自分の主張を強く押し通そうとして譲らない様子で、一隻も認めないという通告と合う。「強烈」は「強烈な印象」のように刺激や作用が非常に強い様子、「強大」は「強大な権力」のように勢力が大きい様子、「屈強」は「屈強な若者」のように体が丈夫で力が強い様子を表し、いずれも譲らない態度のことではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "強硬",
+				"reading": "きょうこう"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "炎天下を長く歩かされた犬は、日陰に入るなり（　　）と横たわり、水を差し出しても顔を上げなかった。",
+		"choices": [
+			"すっきり",
+			"ぐったり",
+			"うっとり",
+			"ぐっすり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ぐったり: limp and drained of strength, as from heat or exhaustion. うっとり is being enchanted by something beautiful, ぐっすり describes sound sleep and goes with 眠る or 寝る, and すっきり is feeling refreshed or looking neat.",
+			"ja": "「ぐったり」は、疲れや暑さなどで力が抜けて動けない様子を表す。「うっとり」は美しいものなどに心を奪われる様子、「すっきり」は気分がさわやかな様子や余計なものがない様子を表す。「ぐっすり」は深く眠る様子で、普通は「眠る」「寝る」などと一緒に使い、横たわる動作の様子は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぐったり",
+				"reading": "ぐったり"
+			}
+		}
+	},
+	{
 		"id": "n1-context-0039",
 		"section": "vocab",
 		"type": "context",

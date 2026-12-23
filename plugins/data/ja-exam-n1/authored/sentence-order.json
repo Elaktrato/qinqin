@@ -487,6 +487,127 @@
 		}
 	},
 	{
+		"id": "n1-sentence-order-0023",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "時代が変わっても、この町の豆腐屋は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ を守り抜いている。",
+		"choices": [
+			"昔ながらの製法",
+			"流行に",
+			"左右されることなく",
+			"先代から受け継いだ"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "流行に 左右されることなく 先代から受け継いだ 昔ながらの製法 を守り抜いている: without being swayed by fashion, the tofu maker keeps to the traditional method handed down from the previous owner. 左右される takes 流行に, and 先代から受け継いだ describes 昔ながらの製法, which has to stand before を. Put first, 先代から受け継いだ would describe 流行, which makes no sense. The third part is 先代から受け継いだ.",
+			"ja": "「流行に 左右されることなく 先代から受け継いだ 昔ながらの製法」の順になる。「左右される」は「流行に」を受け、「ことなく」は、そうしないでという意味を表す。「先代から受け継いだ」は「昔ながらの製法」を修飾し、それが「を守り抜いている」につながる。「先代から受け継いだ」を初めに置くと、「流行」を修飾することになり、意味が通らない。三番目は「先代から受け継いだ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kotonaku"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0024",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "同窓会に参加する ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ きた。",
+		"choices": [
+			"つれて気が重くなって",
+			"ものの",
+			"当日が近づくに",
+			"と返事はした"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "参加する と返事はした ものの 当日が近づくに つれて気が重くなって きた: I did reply that I would come to the reunion, but I feel less and less like it as the day draws near. と quotes 参加する, ものの (although) follows した, and につれて is split between 近づくに and つれて. The third part is 当日が近づくに.",
+			"ja": "「と返事はした ものの 当日が近づくに つれて気が重くなって」の順になる。「と」は「参加する」を受け、「ものの」は「した」に付いて、返事はしたけれどもという意味になる。「近づくに」と「つれて」がつながって「につれて」となり、「なって」が「きた」に続く。三番目は「当日が近づくに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-monono"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0025",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "子どもの頃は何とも ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ことがある。",
+		"choices": [
+			"身にしみる",
+			"祖父の小言が",
+			"思わなかった",
+			"今になって"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			1,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "何とも 思わなかった 祖父の小言が 今になって 身にしみる ことがある: my grandfather's scolding, which meant nothing to me as a child, sometimes comes home to me now. 何とも goes with 思わなかった, which describes 祖父の小言, and 今になって contrasts with 子どもの頃 and leads to 身にしみる. The third part is 今になって.",
+			"ja": "「思わなかった 祖父の小言が 今になって 身にしみる」の順になる。「何とも」は「思わなかった」と結び付き、全体で「祖父の小言」を修飾する。「今になって」は「子どもの頃は」と対比され、「身にしみる」にかかる。「思わなかった」のすぐ後に「今になって」を置くと、文がつながらない。三番目は「今になって」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0026",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いくら正しい忠告でも、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ しまう。",
+		"choices": [
+			"結果に終わって",
+			"だけの",
+			"相手を傷つける",
+			"言い方を誤れば"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "言い方を誤れば 相手を傷つける だけの 結果に終わって しまう: however right the advice, if it is put the wrong way it ends in nothing but hurting the other person. だけの follows 相手を傷つける and describes 結果, and 結果に終わる leads to しまう. The third part is だけの.",
+			"ja": "「言い方を誤れば 相手を傷つける だけの 結果に終わって」の順になる。「だけの」は「相手を傷つける」に付いて「結果」を修飾し、「結果に終わって」が「しまう」に続く。「言い方を誤れば」は条件を表し、全体の前に来る。三番目は「だけの」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0027",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "その記者は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ という信念を貫いた。",
+		"choices": [
+			"自分の足で確かめた",
+			"こと以外は書かない",
+			"命令であろうと",
+			"たとえ編集長の"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "たとえ編集長の 命令であろうと 自分の足で確かめた こと以外は書かない という信念: the belief that one writes nothing but what one has gone and checked in person, even if the chief editor orders otherwise. たとえ goes with であろうと, 編集長の describes 命令, and 自分の足で確かめた describes こと. The third part is 自分の足で確かめた.",
+			"ja": "「たとえ編集長の 命令であろうと 自分の足で確かめた こと以外は書かない」の順になる。「たとえ」は「であろうと」と呼応し、「編集長の」は「命令」を修飾する。「自分の足で確かめた」は「こと」を修飾し、「書かない」が「という信念」につながる。三番目は「自分の足で確かめた」。"
+		}
+	},
+	{
 		"id": "n1-sentence-order-0028",
 		"section": "grammar",
 		"type": "sentence-order",

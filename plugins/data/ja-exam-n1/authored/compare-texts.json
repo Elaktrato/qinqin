@@ -196,6 +196,55 @@
 		]
 	},
 	{
+		"id": "n1-compare-texts-0006",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "小さな居酒屋を営んでいる。先日、八人分の予約を入れた団体が、連絡もなく来なかった。用意した刺身は無駄になり、満席だと断ったほかの客の顔が浮かんで悔しかった。以来、無断キャンセルについては料金をいただくことにし、予約の際に必ず説明している。「客を疑っているようで感じが悪い」と言われたこともある。だが、損失を店が黙って抱え込めば、いずれは料理の値段に上乗せするしかない。それでは、約束を守って来てくれた客に、来なかった客の分まで払わせることになってしまう。早めに電話を一本もらえれば、席をほかの方に回せるのだから、無理なことを求めているとは思わない。"
+				},
+				{
+					"label": "B",
+					"text": "予約したまま姿を見せない客に、飲食店が料金を請求する動きが広がっている。準備した料理も席も無駄になるのだから、請求したくなるのはもっともだ。ただ、料金を決めれば来ない客が減るかというと、疑問が残る。払えば文句はないだろうと、かえって気軽に約束を破る人も出てくるのではないか。一方で、うっかり忘れていた人や、店に電話がつながらずに諦めた人もいるはずだ。知人の店では、前日に確認の連絡を送り、その画面から取り消せるようにしたところ、無断キャンセルが目に見えて減ったという。早くわかりさえすれば、店も次の客を入れられる。罰を設けるより先に、知らせやすい仕組みを整えるほうが、互いに気持ちよく付き合えると思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0006-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"店が受けた損失は、最終的にはほかの客が負担することになる。",
+					"来られないことが早くわかれば、店は空いた席をほかの客に使ってもらえる。",
+					"料金を請求すると決めておけば、無断で来ない客は減っていく。",
+					"予約した客が忘れないように、店のほうから前日までに連絡しておく必要がある。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A says that with an early phone call the table can go to others, and B says that the shop can take the next customers if it only knows early. A does not claim that charging reduces no-shows, and B doubts it. That other customers end up paying appears only in A, and contacting customers beforehand only in B.",
+					"ja": "Aは早めに電話があれば「席をほかの方に回せる」と述べ、Bも早くわかれば「次の客を入れられる」と述べている。料金を決めれば無断で来ない客が減るとは、Aは述べておらず、Bは疑っている。損失がほかの客の負担になるという指摘はAだけに、店から確認の連絡をするという話はBだけにある。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0006-2",
+				"stem": "無断キャンセルの料金を取ることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは客を疑うことになるので心苦しいと述べ、Bは店の損失を考えれば当然だと述べている。",
+					"AもBも、予約の際に説明しておきさえすれば、取っても問題はないと述べている。",
+					"Aは約束を守る客のためにも必要だと述べ、Bはその前に連絡しやすくする工夫をすべきだと述べている。",
+					"Aは来ない客を減らす効果があると述べ、Bは効果はあっても客との関係を損なうおそれがあると述べている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A charges so that those who keep their word do not pay for those who do not come. B understands the wish to charge but puts an easy way to cancel first. 客を疑っているようだ is what others said to A, not A's own feeling. A does not speak of fewer no-shows, and B doubts that there is any effect. Explaining the fee when the booking is made is mentioned only by A.",
+					"ja": "Aは、来なかった客の分まで約束を守った客に払わせないために料金を取っている。Bは、請求したくなる気持ちは認めながら、知らせやすい仕組みを整えるほうが先だと述べている。「客を疑っているようだ」はAが人から言われた言葉で、A自身の気持ちではない。来ない客を減らす効果については、Aは述べておらず、Bは疑問だとしている。予約の際の説明に触れているのはAだけである。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-compare-texts-0007",
 		"section": "reading",
 		"type": "compare-texts",

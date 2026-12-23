@@ -704,6 +704,182 @@
 		]
 	},
 	{
+		"id": "n1-medium-text-0018",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "結婚祝いにもらった漆塗りの汁わんを、十年もの間、箱に入れたままにしていた。傷を付けるのが怖かったのだ。正月に思い切って出してみると、縁に細いひびが入っていた。使ってもいないのにと、割り切れない思いで産地の工房へ持ち込んだ。\n\n塗師（注）は一目見るなり、「ずっと箱の中でしたね」と言った。乾いた部屋に長く置かれると、漆も木も傷みやすい。毎日使って洗っていれば、そのたびに適度な水気が補われるのだという。大事にしまっておいたことが、裏目に出たわけである。\n\n「でも、毎日使えば傷だらけになるでしょう」。そう食い下がると、塗師は棚から、表面のあちこちが薄くなったわんを取り出した。そば屋が十五年使ったもので、これから塗り直すところだという。「漆はすり減っても、下の木は無事です。塗りは、傷つかないためにあるんじゃない。__木の代わりに傷つく__ためにあるんですよ」。\n\n傷のない状態を保つことが、物を大切にすることだ。私はそう信じて疑わなかった。だが、このわんは、傷むことも直されることも、初めから勘定に入れて作られている。箱に閉じ込めておくのは、守っているようで、役目を取り上げているのと変わらない。直してもらったわんで、今朝もみそ汁を飲んだ。内側には、早くも息子のスプーンの跡が付いている。\n\n（注）塗師：漆を塗る職人"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0018-1",
+				"stem": "__木の代わりに傷つく__とあるが、どういうことか。",
+				"choices": [
+					"表面の漆を塗り直せば、傷んだ木も元に戻せるということ",
+					"表面の漆が硬いおかげで、わんには傷が付きにくいということ",
+					"表面の漆がすり減り、中の木を傷みから守っているということ",
+					"表面の漆に傷が付くと、やがて中の木も傷んでしまうということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In the soba shop's bowl the lacquer has worn thin while the wood is sound: the coating takes the damage. That scratches spread to the wood is the opposite of what the bowl shows. The craftsman says that the coating is not there to stay unscratched, so hardness is not the point. Recoating renews the lacquer; the wood was never damaged.",
+					"ja": "そば屋のわんでは、漆がすり減っても下の木は無事だった。漆が傷を引き受けて木を守っているのである。漆の傷が木にも及ぶというのは、このわんの例と反対の内容である。「傷つかないためにあるんじゃない」とあるので、硬くて傷が付きにくいという話でもない。塗り直すのは漆の部分で、木は初めから傷んでいない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0018-2",
+				"stem": "漆器について、筆者はどのように考えるようになったか。",
+				"choices": [
+					"丁寧に使えば、塗り直さなくても長く持たせることができる。",
+					"使わない間も、ときどき水気を与えて保管する必要がある。",
+					"使った人の跡が残るので、傷は直さないほうが味わい深い。",
+					"傷めば直すことを前提に、日々使ってこそ生かされる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The bowl is made with wear and repair in mind, and keeping it in a box takes its role away, so it should be used every day. Being recoated is part of the design, not something to avoid. Moisture is mentioned as a benefit of daily use, not as advice for storage, and the writer had the bowl repaired, so leaving damage alone is not the view here.",
+					"ja": "わんは傷むことも直されることも「初めから勘定に入れて」作られており、箱に入れておくのは役目を取り上げることだと述べている。塗り直しは前提とされているもので、避けるべきことではない。水気の話は毎日使うことの利点として出てくるのであって、保管の方法ではない。筆者はわんを直してもらっているので、傷を直さないほうがよいという考えでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0019",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "学生時代に夢中で読んだ小説を、三十年ぶりに読み返した。お目当ては、主人公が、別れた恋人からの手紙を封も切らずに川へ流す場面である。その潔さに憧れ、失恋するたびに思い出しては自分を奮い立たせてきた。\n\nところが、最後のページまで読んでも、__その場面はどこにもなかった__。手紙は確かに出てくる。だが、主人公はそれを引き出しにしまい込み、捨てる決心がつかないまま年を取っていくのだ。版によって違うのかと調べてもみたが、そんな事実はない。川に流したのは主人公ではなく、どうやら私だったらしい。\n\n再読の楽しみは、昔は気づかなかったことに気づく点にある、とよく言われる。年を重ねた分だけ深く読めるようになるというわけだ。それも確かだろう。だが、このとき私が見つけたのは、作品の奥深さでも、自分の成長でもなかった。二十歳の私が、煮え切らない主人公にいら立ち、こうあってほしいと願うあまり、いつの間にか書き足していた一場面である。\n\n一度読んだきりにしておけば、記憶の中の物語は、読んだ人の都合に合わせて形を変え続ける。それも一つの味わい方ではある。ただ、元の文章と突き合わせてみて初めて、どこからが自分の創作だったのかが見えてくる。あのころの私が何にすがりたかったのか、当時の日記を開くよりもよくわかった気がした。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0019-1",
+				"stem": "__その場面はどこにもなかった__とあるが、筆者はその理由をどのように考えているか。",
+				"choices": [
+					"主人公への願いから、自分が頭の中で作り上げた場面だったから",
+					"失恋したときに読んでいた、別の小説の一場面と混同していたから",
+					"三十年の間に作品が書き直され、その場面が削られたから",
+					"若くて読みが浅く、主人公の気持ちを読み違えていたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer wanted the hero to be decisive and had added the scene without noticing (書き足していた一場面). Different editions were checked and ruled out. Another novel is not mentioned; it was this scene that the writer recalled whenever love ended. The deeper reading that comes with age is a common view the writer sets aside for this case.",
+					"ja": "煮え切らない主人公に「こうあってほしい」と願うあまり、自分で書き足していた場面だと述べている。版による違いは、調べて否定している。別の小説の話は出てこない。失恋のたびに思い出していたのは、この場面である。年を重ねれば深く読めるという見方は認めているが、このとき見つけたものはそれではないとしている。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0019-2",
+				"stem": "本を読み返すことについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"年を重ねて理解が深まったことを確かめられる点に、最も価値がある。",
+					"読んだ当時の自分が何を求めていたのかを知る手がかりになる。",
+					"記憶の中の物語が壊れるので、好きな作品ほど避けたほうがよい。",
+					"元の文章を正確に覚え直すことで、作者の意図に近づける。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Comparing memory with the text showed what the writer had been longing to hold on to at twenty, better than a diary. Deeper understanding is acknowledged but is not what was found. Leaving the memory alone is called one way to enjoy a book, but re-reading is not said to be harmful. The author's intention is not mentioned.",
+					"ja": "記憶と元の文章を比べることで、「あのころの私が何にすがりたかったのか」が日記よりもよくわかったと述べている。理解の深まりは認めているが、筆者が見いだした価値はそこではない。記憶のままにしておくことも一つの味わい方だとはしているが、読み返さないほうがよいとは述べていない。作者の意図については触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0020",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ハナアブという昆虫の多くは、腹に黄色と黒のしま模様を持つ。針も毒もないのに、ハチに似た姿で鳥の目を欺き、身を守っているのだ。ところが、仲間を並べて比べてみると、その出来栄えには大きな差がある。ハチと見まがうほどのものもいれば、しま模様がある、という程度のものもいる。似ているほど有利なはずなのに、なぜ__中途半端な擬態__（注）が残っているのだろうか。\n\nもっとよく似た姿へと変わっていく途中なのだ、という見方もできる。しかし、別の考え方もある。ある研究では、体の大きい種ほどハチによく似ており、小さい種ほどその度合いが低いという傾向が見られた。鳥の側に立てば、これはうなずける。大きな獲物なら、本物のハチかどうかをじっくり見極めるだけの値打ちがある。だが、腹の足しにもならない小さな虫のために、刺される危険を冒すのは割に合わない。つまり、小さなハナアブは、「ハチかもしれない」と一瞬ためらわせるだけで十分だということになる。\n\n中途半端だと感じるのは、私たちが図鑑の写真を前に、好きなだけ時間をかけて見比べているからだ。野外で獲物を探す鳥には鳥の事情があり、そこでは大まかに似ているだけの姿も立派に役目を果たしている。出来の良し悪しは、見本にどれだけ近いかだけでは決まらない。誰が、何を懸けてそれを見るのか。それを抜きにして不出来だと決めつけるのは、いささか気の毒である。\n\n（注）擬態：ほかの生き物や物に姿を似せること"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0020-1",
+				"stem": "「別の考え方」によると、__中途半端な擬態__が残っているのはなぜか。",
+				"choices": [
+					"小さな虫は、ハチによく似た姿へ変わるのに長い時間がかかるから",
+					"小さな虫は、鳥にとって危険を冒してまで捕らえる価値がないから",
+					"小さな虫は動きが速く、鳥に見つかることがほとんどないから",
+					"小さな虫の模様は、鳥の目では細かく見分けることができないから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For a tiny meal it does not pay the bird to risk a sting, so a moment's hesitation is enough. Escaping notice is not mentioned; the bird does see the insect and hesitates. The bird could look closely, but it is not worth its while, so poor eyesight is not the reason. Being still on the way to a better likeness is the first view, which this one is set against.",
+					"ja": "小さな虫のために刺される危険を冒すのは割に合わないので、鳥を一瞬ためらわせるだけで足りるという考え方である。鳥は虫を見てためらうのだから、見つからないという話ではない。鳥は見分けられないのではなく、じっくり見極めるだけの値打ちがないのである。よく似た姿に変わっていく途中だというのは、初めに挙げられた別の見方である。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0020-2",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"擬態は、見本となる生き物に近い姿であるほど優れていると言える。",
+					"擬態の出来は、写真で時間をかけて見比べなければわからない。",
+					"擬態は、完全に似せるよりも粗く似せるほうが身を守りやすい。",
+					"擬態の出来は、それを見る相手の事情も考えに入れて判断すべきだ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The last paragraph says that the quality of mimicry cannot be judged without asking who is looking and what is at stake for them. Nearness to the model as the only measure is what the writer rejects. Comparing photographs at leisure is given as the reason why we misjudge. A rough likeness is said to be enough for small insects, not to protect better than a close one.",
+					"ja": "最後の段落で、「誰が、何を懸けてそれを見るのか」を抜きにして出来を決めつけるべきではないと述べている。見本に近いほど優れているという見方は、筆者が退けているものである。写真を時間をかけて見比べることは、中途半端だと感じてしまう原因として挙げられている。小さな虫なら大まかに似ているだけで十分だと言っているのであって、よく似ているより有利だとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0021",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "宇宙飛行士の訓練というと、水中での船外活動の練習や、機器の故障を想定した操作訓練が思い浮かぶ。だが、訓練に詳しい知人の話で興味を引かれたのは、荷物を背負って何日も山野を歩くというものだった。数人で隊を組み、リーダーの役が途中で交替することもあるという。厳しい環境で人を率いる力を養うためだろうと思ったら、それだけではないらしい。「__本当に試されるのは、リーダーでないときのほう__なんです」。\n\n候補者には、それぞれの分野で人を率いてきた者が多い。自分ならこうするという考えが、すぐに浮かぶ。道の選び方がまずいと思えばつい口を挟み、気づけばそのときのリーダーを差し置いて隊を動かしている。反対に、口出しはするまいと黙っていて、後になってから「実は危ないと思っていた」と漏らす者もいる。どちらも、よい隊員とは言えない。\n\n求められるのは、気づいたことは遠慮なく伝え、そのうえで、リーダーが決めたことには、たとえ自分の案と違っていても全力で取り組むことだそうだ。言うことと、従うこと。片方だけなら、さほど難しくはない。難しいのは、言った後で、初めから賛成していたかのように動くことである。\n\n職場でも、リーダーを育てる研修は盛んだが、従う側の訓練という話はあまり聞かない。従うことくらい、誰にでもできると思われているからだろう。しかし、会議では誰も異を唱えず、決まった後になって不満がくすぶる職場に足りないのは、必ずしも優れた上司だとは限らない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0021-1",
+				"stem": "__本当に試されるのは、リーダーでないときのほう__とあるが、なぜか。",
+				"choices": [
+					"意見を述べたうえで、ほかの人の決定に力を尽くさなければならないから",
+					"リーダーの判断が正しかったかどうかを、後で評価しなければならないから",
+					"そのときのリーダーに代わって、いつでも隊を動かせなければならないから",
+					"自分の考えを抑え、リーダーの指示に黙って従わなければならないから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Paragraph 3 asks for both: say what one has noticed, then give everything to the leader's decision even if it differs from one's own plan. Keeping quiet is one of the two failings described, and taking over from the leader is the other. Saying afterwards that something was dangerous is criticised; no evaluation is required.",
+					"ja": "第三段落に、気づいたことを伝えたうえで、自分の案と違う決定にも全力で取り組むことが求められるとある。黙って従うことと、リーダーを差し置いて隊を動かすことは、どちらもよくない隊員の例として挙げられている。後から「危ないと思っていた」と言うのも批判されており、判断を評価するよう求められているのではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0021-2",
+				"stem": "職場について、筆者が言いたいことは何か。",
+				"choices": [
+					"誰もが交替でリーダーを務め、人を率いる経験を積むべきだ。",
+					"従う側の不満をなくすには、まず優れた上司を育てることが必要だ。",
+					"従う側にも訓練で身に付けるべき力があることが、見落とされている。",
+					"決定に加わらなかった人は、不満があっても口に出すべきではない。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer notes that following is thought to be something anyone can do, although it needs training, and hints that what is missing in such workplaces lies on that side. Better bosses are what the last sentence says may not be the answer. The change of leader is part of the training described, not a proposal for the workplace. The writer regrets that nobody objects at meetings, so silence is not the advice.",
+					"ja": "従うことは誰にでもできると思われているため、従う側の訓練があまり行われていないと指摘している。足りないのは「必ずしも優れた上司だとは限らない」とあるので、上司の育成が先だという考えではない。リーダーの交替は宇宙飛行士の訓練の話で、職場への提案ではない。会議で誰も異を唱えないことを問題にしているので、不満を口に出すなという主張とは逆である。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-medium-text-0022",
 		"section": "reading",
 		"type": "medium-text",

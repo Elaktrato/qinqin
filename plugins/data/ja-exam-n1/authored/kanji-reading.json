@@ -552,6 +552,144 @@
 		}
 	},
 	{
+		"id": "n1-kanji-reading-0028",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "家賃の支払いが三か月遅れ、とうとう管理会社から__督促__を受けた。",
+		"choices": [
+			"とくそく",
+			"しゅくそく",
+			"とくそう",
+			"さいそく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "督促 is read とくそく: a demand to pay or to do something that is overdue. 督 is とく, as in 監督 (かんとく), and 促 is そく. さいそく is 催促, a near synonym written with a different first character. とくそう gives 促 a wrong reading, and しゅくそく comes from the part 叔 (しゅく) inside 督.",
+			"ja": "「督促」は「とくそく」と読み、支払いなどを早くするように促すことを表す。「督」は「監督（かんとく）」と同じく「とく」、「促」は「そく」と読む。「さいそく」は「催促」で、意味は近いが別の語である。「とくそう」は「促」の読み方が違う。「しゅくそく」は、「督」の中にある「叔（しゅく）」につられた誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "督促",
+				"reading": "とくそく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0029",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "保護者たちが集めた三千人の署名が、小学校を閉じるという町の決定を__覆した__。",
+		"choices": [
+			"ひるがえした",
+			"くりかえした",
+			"うらがえした",
+			"くつがえした"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "覆す is read くつがえす: to overturn (a decision, a result, a theory). ひるがえす is 翻す (to change one's stated position, to flutter), くりかえす is 繰り返す (to repeat) and うらがえす is 裏返す (to turn inside out or over).",
+			"ja": "「覆す」は「くつがえす」と読み、それまでの状況や決定、説などを根本からひっくり返すことを表す。「ひるがえす」は「翻す」で、言ったことや態度を急に変えること、「くりかえす」は「繰り返す」で、同じことを何度もすること、「うらがえす」は「裏返す」で、表と裏を逆にすることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "覆す",
+				"reading": "くつがえす"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0030",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "拾った指輪に付いていた石は、__鑑定__の結果、ただのガラスだとわかった。",
+		"choices": [
+			"かんべつ",
+			"しんてい",
+			"かんてい",
+			"けんてい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "鑑定 is read かんてい: an expert's judgement of whether something is genuine and what it is worth. けんてい is 検定 (an official test), and かんべつ is 鑑別 (telling kinds apart), whose second character is different. しんてい is 進呈 (presenting something as a gift). 鑑 is かん, as in 図鑑 (ずかん).",
+			"ja": "「鑑定」は「かんてい」と読み、専門家が本物かどうかや価値を見極めることを表す。「けんてい」は「検定」で、基準に合うかどうかを調べる試験など、「かんべつ」は「鑑別」で、種類や真偽を見分けることを表し、どちらも別の語である。「しんてい」は「進呈」で、物を差し上げること。「鑑」は「図鑑（ずかん）」と同じく「かん」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "鑑定",
+				"reading": "かんてい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0031",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "霧が晴れると、__麓__の集落が驚くほど近くに見えた。",
+		"choices": [
+			"すその",
+			"ふもと",
+			"ほとり",
+			"とうげ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "麓 is read ふもと: the foot of a mountain. すその is 裾野, the wide gentle slope at the foot of a mountain, close in meaning but written differently. ほとり is 畔, the edge of a lake or river, and とうげ is 峠, a mountain pass.",
+			"ja": "「麓」は「ふもと」と読み、山の下のほうの部分を表す。「すその」は「裾野」で、山の下に緩やかに広がる土地を表し、意味は近いが別の語である。「ほとり」は「畔」で池や川のそば、「とうげ」は「峠」で山道を登り切った所を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "麓",
+				"reading": "ふもと"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0032",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "連勝に浮かれる選手たちを、監督は厳しい口調で__戒めた__。",
+		"choices": [
+			"いましめた",
+			"こらしめた",
+			"とがめた",
+			"たしなめた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "戒める is read いましめる: to warn someone sternly not to do wrong or be careless. The others are all near in meaning but are different words: とがめる is 咎める (to blame), たしなめる is 窘める (to scold mildly) and こらしめる is 懲らしめる (to punish so that someone learns a lesson).",
+			"ja": "「戒める」は「いましめる」と読み、過ちや油断のないように厳しく注意することを表す。「とがめる」は「咎める」で過ちを責めること、「たしなめる」は「窘める」で穏やかに注意すること、「こらしめる」は「懲らしめる」で罰などを与えて懲りさせることを表す。どれも意味は近いが、「戒める」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "戒める",
+				"reading": "いましめる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0033",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ただの染みだと思っていたものは、目を__凝らす__と、小さな文字の列だった。",
+		"choices": [
+			"てらす",
+			"そらす",
+			"こらす",
+			"さらす"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "凝らす is read こらす; 目を凝らす is to strain one's eyes, to look hard. 目をそらす (逸らす) is to look away, the opposite. さらす is 晒す (to expose), and てらす is 照らす (to light up).",
+			"ja": "「凝らす」は「こらす」と読み、「目を凝らす」は、よく見ようとしてじっと見つめることを表す。「目をそらす（逸らす）」は視線を外すことで、反対の動作になる。「さらす」は「晒す」で日光や危険などに当たる状態に置くこと、「てらす」は「照らす」で光を当てることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "凝らす",
+				"reading": "こらす"
+			}
+		}
+	},
+	{
 		"id": "n1-kanji-reading-0034",
 		"section": "vocab",
 		"type": "kanji-reading",

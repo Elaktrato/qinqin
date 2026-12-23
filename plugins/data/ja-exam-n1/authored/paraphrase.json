@@ -552,6 +552,144 @@
 		}
 	},
 	{
+		"id": "n1-paraphrase-0027",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__あやふやな__知識のまま人に教えると、後で自分が困ることになる。",
+		"choices": [
+			"偏った",
+			"うわべだけの",
+			"時代遅れの",
+			"不確かな"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "あやふやな: vague, not certain, so 不確かな. 偏った is one-sided, 時代遅れの is out of date, and うわべだけの is superficial. All three would also be poor knowledge to teach from, but one can be quite sure of such knowledge.",
+			"ja": "「あやふやな」は、はっきりせず確かでない様子なので、「不確かな」が最も近い。「偏った」は一方に寄っていること、「時代遅れの」は古くて今に合わないこと、「うわべだけの」は表面的で深みがないことを表す。どれも人に教えるには困る知識だが、確かかどうかがはっきりしないという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "あやふや",
+				"reading": "あやふや"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0028",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この講師は毎回、__きっかり__九十分で話を終える。",
+		"choices": [
+			"わずか",
+			"およそ",
+			"ちょうど",
+			"ようやく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "きっかり: exactly, not a minute more or less, so ちょうど. およそ is roughly, the opposite of exact. わずか says that ninety minutes is short, and ようやく that the talk takes a long time to end.",
+			"ja": "「きっかり」は、時刻や数量に端数や狂いがない様子で、「ちょうど」と同じ意味である。「およそ」は大体という意味で、正確さの点で反対になる。「わずか」は九十分を短いと見る言い方、「ようやく」は終わるまでに長くかかったと見る言い方で、どちらもぴったり九十分だという意味は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "きっかり",
+				"reading": "きっかり"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0029",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "久しぶりに電話をかけたのに、娘の返事は__そっけなかった__。",
+		"choices": [
+			"愛想がなかった",
+			"落ち着きがなかった",
+			"元気がなかった",
+			"はっきりしなかった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "そっけない: curt, showing no warmth or interest, so 愛想がなかった. はっきりしなかった is unclear, 元気がなかった is lacking in energy, and 落ち着きがなかった is restless; a curt answer can be clear, lively and calm.",
+			"ja": "「そっけない」は、相手への関心や温かみが感じられない様子なので、「愛想がなかった」が最も近い。「はっきりしなかった」は内容が曖昧なこと、「元気がなかった」は活気がないこと、「落ち着きがなかった」はそわそわしていることを表す。そっけない返事でも、内容ははっきりしていて、声に元気があり、落ち着いていることはある。"
+		},
+		"tests": {
+			"word": {
+				"form": "そっけない",
+				"reading": "そっけない"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0030",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "記念日を忘れていた私を、妻は__なじった__。",
+		"choices": [
+			"からかった",
+			"疑った",
+			"責めた",
+			"見放した"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "なじる: to reproach someone to their face, so 責めた. からかった is teased, 疑った is suspected, and 見放した is gave up on; each is a possible reaction to a forgotten anniversary, but none is reproaching.",
+			"ja": "「なじる」は、相手の悪い点を挙げて問い詰め、責めることを表す。「からかう」は冗談を言って面白がること、「疑う」は本当ではないと思うこと、「見放す」は見込みがないと思って関わるのをやめることである。いずれも忘れられた妻の反応としてはありうるが、責めるという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "なじる",
+				"reading": "なじる"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0031",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "引っ越しの荷物運びで、昼過ぎには全員が__ばてて__いた。",
+		"choices": [
+			"いらいらして",
+			"黙り込んで",
+			"退屈して",
+			"へとへとになって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ばてる: to be worn out by heat or effort, so へとへとになって. いらいらして is being irritated, 退屈して is being bored, and 黙り込んで is falling silent; tired people may well be irritable or silent, but the word itself speaks of exhaustion.",
+			"ja": "「ばてる」は、暑さや体を使う作業などですっかり疲れて動けなくなることで、「へとへとになる」が最も近い。「いらいらする」は思うようにならず気持ちが落ち着かないこと、「退屈する」はすることがなくて飽きること、「黙り込む」は口をきかなくなることを表す。疲れていらいらしたり黙り込んだりすることはあるが、「ばてる」自体は疲れ切ることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "ばてる",
+				"reading": "ばてる"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0032",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "重い石の扉を、男は片手で__たやすく__開けてみせた。",
+		"choices": [
+			"静かに",
+			"簡単に",
+			"一気に",
+			"乱暴に"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "たやすく: easily, without trouble, so 簡単に. 静かに is quietly, 一気に is in one go, and 乱暴に is roughly; each is a possible way to open a door, but none says that it took little effort.",
+			"ja": "「たやすく」は、苦労せず楽にできる様子で、「簡単に」と同じ意味である。「静かに」は音を立てないこと、「一気に」は途中で休まず一度にすること、「乱暴に」は荒っぽくすることを表す。どれも扉の開け方としてはありうるが、楽にできたかどうかを述べる言葉ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "たやすい",
+				"reading": "たやすい"
+			}
+		}
+	},
+	{
 		"id": "n1-paraphrase-0033",
 		"section": "vocab",
 		"type": "paraphrase",

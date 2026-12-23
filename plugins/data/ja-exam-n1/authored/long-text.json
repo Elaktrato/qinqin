@@ -236,6 +236,65 @@
 		]
 	},
 	{
+		"id": "n1-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、植物園で働く人が書いた文章である。\n\n「今は何も咲いていないんですね」。温室の裏にある栽培場をのぞいた人は、たいていそう言って引き返していく。並んでいるのは、雑草にしか見えない小さな草の鉢ばかりだ。かつて近くの川岸に生えていた草だが、護岸工事（注）で居場所を失い、今ではこの植物園にしか残っていない。その世話を、私は二十年余り続けてきた。\n\n担当になった当初、この草は気難しかった。種をまいても、芽の出ない鉢のほうが多く、出たとしても時期がまちまちで、水やりの加減もつかめない。そこで私は、早くそろって芽を出し、勢いよく育った株を選んで、翌年はその種だけをまくことにした。それを繰り返すうちに、八割、九割と芽が出るようになり、鉢は棚に収まりきらないほどに増えた。__ようやくこの草がわかってきた__。そう思った。\n\nやがて川岸の一部が元の姿に戻され、草を帰す日が来た。三百粒をまくと、春先、見事に芽が出そろった。ところが四月の半ば、遅い霜が降り、一晩で残らず枯れてしまったのである。\n\n運が悪かったと慰めてくれる人もいた。だが、その川岸で四月に霜が降りるのは、珍しいことではない。昔の草は、それをどうやって乗り越えていたのか。前任者の栽培記録を開くと、川岸から採ってきたばかりの種は、春に二割、秋に一割、残りは翌年からその次の年にかけて、ばらばらに芽を出していた。足並みがそろわないのは、気難しいからではなかった。霜や大水で一度に全滅しないための、草なりの備えだったのだ。私はその備えを、出来の悪い鉢として、毎年せっせと捨てていたことになる。育てやすくなったのは、私の腕が上がったからというより、草のほうが鉢の暮らしに合うように変わったからだった。\n\n幸い、冷蔵庫の奥に、前任者の集めた種が一袋残っていた。今はそれをまき、芽が出なくても三年は待つ。土だけの鉢に水をやっていると、見学の子どもに「何を育てているの」と不思議がられる。まだわからない、と私は答える。\n\n手をかければ、生き物は手をかける側の都合に寄ってくる。だから、思いどおりに育ったときほど、疑ってみる必要がある。ここは草にとって、仮の住まいにすぎない。私が心がけているのは、この草を、私がいなくても困らない草のままにしておくことである。\n\n（注）護岸工事：川の岸をコンクリートなどで固める工事"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0006-1",
+				"stem": "__ようやくこの草がわかってきた__とあるが、筆者はなぜそう思ったのか。",
+				"choices": [
+					"川岸に戻しても、枯れずに育つという見通しが立ったから",
+					"前任者の記録を読み、正しい育て方を知ることができたから",
+					"芽の出る時期がそろわない理由を、突き止めることができたから",
+					"芽が安定して出るようになり、鉢の数も増えていったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "By sowing seed from the quickest plants the writer got 80 or 90 percent to come up and more pots than the shelves could hold. Why the seeds come up at different times became clear only after the frost, and the old records were read at that point too. A return to the river bank came later and is not mentioned here.",
+					"ja": "よく育つ株の種だけをまくうちに、八割、九割と芽が出て、鉢が棚に収まりきらないほど増えたからである。芽の出る時期がそろわない理由がわかったのも、前任者の記録を開いたのも、霜で草が枯れた後のことである。川岸に戻す話はこの時点ではまだ出ておらず、その見通しについても述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0006-2",
+				"stem": "筆者によると、川岸にまいた草が全滅したのはなぜか。",
+				"choices": [
+					"めったに霜の降りない川岸に、その年に限って運悪く遅い霜が降りたから",
+					"芽を出す力の弱い種を除かずに、すべて川岸にまいてしまったから",
+					"選んだ株の種ばかりをまき続けた結果、芽が一斉に出る草になっていたから",
+					"工事の影響が残り、川岸が草の育つ環境に戻っていなかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "By keeping only plants that came up early and together, the writer had thrown away the spread in timing that protected the plant, so one frost killed them all. Frost in April is said to be nothing unusual there. The writer had removed the slow seeds, not left them in, and the bank had been restored; the text does not blame it.",
+					"ja": "早くそろって芽を出す株だけを残してきたため、芽の時期がばらばらであるという備えが失われ、一度の霜で枯れてしまった。その川岸で四月に霜が降りるのは「珍しいことではない」とある。筆者は芽の出にくいものを捨てていたのだから、弱い種を除かなかったというのは逆である。川岸は元の姿に戻されており、環境のせいだとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0006-3",
+				"stem": "植物の世話について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"育てる側の都合で、植物を変えてしまわないようにすべきだ。",
+					"人が手をかけることをやめ、植物が育つままに任せるべきだ。",
+					"自然に帰しても枯れないように、霜に強い株を選んで増やすべきだ。",
+					"人の手で絶やさずに育てられるように、栽培の技術を高めるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer warns that living things drift towards what suits the one who tends them, and wants the plant to stay one that can do without the writer. Selecting for frost resistance would be the same kind of selection that went wrong. The writer still sows and waters, so care is not given up. The garden is only 仮の住まい, so growing the plant well there is not the goal.",
+					"ja": "手をかけると、生き物は「手をかける側の都合に寄ってくる」と述べ、筆者がいなくても困らない草のままにしておこうとしている。霜に強い株を選ぶことは、失敗の原因となった選び方と変わらない。筆者は今も種をまき、水をやっているので、手をかけるのをやめるのではない。植物園は「仮の住まい」であり、そこで上手に育て続けることが目標なのではない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-long-text-0007",
 		"section": "reading",
 		"type": "long-text",

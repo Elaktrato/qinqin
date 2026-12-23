@@ -749,6 +749,191 @@
 		}
 	},
 	{
+		"id": "n1-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "祖母の墓参り（　　）、久しぶりに故郷の町を歩いて、同級生の営む食堂をのぞいてきた。",
+		"choices": [
+			"をよそに",
+			"にかまけて",
+			"とあいまって",
+			"がてら"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nがてら: while doing N, also using the occasion for something else; the visit to the grave is also a chance to walk round the old town. とあいまって is combined with N, two things strengthening each other to give a result. にかまけて is being so taken up with N that one neglects something, and をよそに is ignoring N.",
+			"ja": "「Nがてら」は、Nをする機会を利用して別のこともするという意味で、墓参りに来た機会に、町を歩いて同級生の店にも寄っている。「とあいまって」は、Nとほかの要素が影響し合って、ある効果や結果が生まれることを表す。「にかまけて」は、それに気を取られてほかのことをおろそかにすること、「をよそに」は、それを気にかけないことを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-katagata-gatera"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（卒業文集で）\n皆さんなら、この先どんな困難も乗り越えていけると、心から（　　）。",
+		"choices": [
+			"信じるに堪えません",
+			"信じてやみません",
+			"信じないでもありません",
+			"信じるまでもありません"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vてやまない: to go on feeling something strongly and without end; 信じてやみません is a formal way to say that one firmly believes. に堪えない with a verb means not bearable or not worth doing, までもない is there is no need to, and 信じないでもありません is a half-hearted 'I do not exactly disbelieve it', which clashes with 心から.",
+			"ja": "「Vてやまない」は、その気持ちをずっと強く持ち続けていることを表し、「信じてやみません」は、固く信じていることを述べる改まった言い方になる。「に堪えない」は、動詞に付くと「見るに堪えない」のように、そうしていられない、またはそうする価値がないことを表す。「までもない」はその必要がないこと、「ないでもない」は、少しはそうだという消極的な気持ちを表し、「心から」と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-teyamanai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "向こうから返事が来なければ、直接訪ねていく（　　）。やきもきしながら待っていることはない。",
+		"choices": [
+			"までだ",
+			"一方だ",
+			"始末だ",
+			"ほどだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vるまでだ: if it comes to that, one will simply do V; the speaker is ready to go in person. ほどだ gives a degree, 一方だ says that a tendency keeps going further, and 始末だ is a bad outcome after a series of troubles. None states a resolve for the case that no reply comes.",
+			"ja": "「Vるまでだ」は、ほかに方法がなければそうするだけだという決意や覚悟を表し、返事が来ない場合の対応を述べている。「ほどだ」は程度を、「一方だ」はその傾向がますます進むことを、「始末だ」は悪いことが重なった末の結果を表すので、いずれも、返事が来ない場合にどうするかという決意にはならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-mademonai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "試験の結果が気になって、せっかくのごちそうを味わう（　　）。",
+		"choices": [
+			"一方だった",
+			"までもなかった",
+			"どころではなかった",
+			"に越したことはなかった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vるどころではない: the situation leaves no room for V. With the exam results on their mind, the speaker could not enjoy the meal at all. までもない is there is no need to, 一方だ is it keeps on going further that way, and に越したことはない is it is best to; none of them says that enjoying the food was impossible.",
+			"ja": "「Vるどころではない」は、事情があって、とてもVができる状況ではないという意味で、結果が気になって落ち着いて味わえなかったことを表す。「までもない」はその必要がないこと、「一方だ」はその傾向がますます進むこと、「に越したことはない」はそのほうがよいことを表し、いずれも味わう余裕がなかったという意味にはならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-dokoro-dewanai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "週に三日は自宅で働ける（　　）、会議のたびに出社を求められるので、遠くの町へは引っ越せない。",
+		"choices": [
+			"とはいえ",
+			"とあって",
+			"だけに",
+			"からには"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "とはいえ: although that is true, it does not mean what one might expect. Working from home three days a week suggests one could live far away, but one cannot. とあって gives a special situation as the reason, からには (now that) leads to a duty or resolve, and だけに (precisely because) gives a reason; all three would make working from home the cause of not being able to move.",
+			"ja": "「とはいえ」は、前の内容を認めながら、そこから予想されることとは違う内容を続ける言い方である。自宅で働けるなら遠くに住めそうだが、実際には引っ越せない。「とあって」は特別な事情を理由として示し、「からには」は後に義務や決意が続き、「だけに」は前の内容に見合う理由を示す。いずれも、自宅で働けることが引っ越せない理由になってしまう。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-towaie"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "取引先の名前を何度も（　　）、まだ一人で営業に行かせるわけにはいかない。",
+		"choices": [
+			"間違えるどころか",
+			"間違えるだけあって",
+			"間違えるまでもなく",
+			"間違えるようでは"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vるようでは: if things are in such a (bad) state as V, a negative judgement follows. どころか (far from V) sets V aside for something quite different or more extreme, だけあって praises a result as worthy of its cause, and までもなく is without needing to V.",
+			"ja": "「Vるようでは」は、Vのような好ましくない状態なら困るという意味で、後に否定的な判断が続く。「どころか」は、前の内容を打ち消して、それとは程度や方向の大きく違う事実を続ける言い方である。「だけあって」は、それにふさわしい結果だと感心する言い方、「までもなく」は、そうする必要もなくという意味で、いずれもこの判断の前提にはならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（電話で）\n申し訳ございませんが、私では詳しいことがわかりかねます。後ほど、担当の者から（　　）。",
+		"choices": [
+			"ご連絡なさいます",
+			"ご連絡差し上げます",
+			"ご連絡くださいます",
+			"ご連絡いただきます"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The person in charge belongs to the speaker's own side, so what they do for the caller is put humbly: ご連絡差し上げます. くださいます and なさいます raise the colleague instead, and いただきます would present the colleague's call as a favour that the speaker's side receives.",
+			"ja": "「担当の者」は話し手の側の人なので、相手に対する行為は謙譲語で「ご連絡差し上げます」と言う。「くださいます」「なさいます」は尊敬語で、身内を高めることになる。「いただきます」では、担当者からの連絡によって話し手の側が恩恵を受けることになり、電話の相手に連絡するという内容に合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "叔母が描いてくれた絵は、正直に言うと、居間に飾るには派手すぎる。（　　）、押し入れにしまっておくのも気が引ける。",
+		"choices": [
+			"それゆえ",
+			"とりわけ",
+			"かといって",
+			"ひいては"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "かといって: and yet, that does not mean the other option is all right either. Hanging the picture is awkward, but so is hiding it. それゆえ (therefore) would make the next statement a result of its being too bright, ひいては is by extension, and とりわけ is above all; none turns to the opposite option.",
+			"ja": "「かといって」は、前の内容を認めたうえで、だからといって反対のほうもよくないと続ける言い方で、飾るのも、しまうのも困るという内容に合う。「それゆえ」は前の内容を理由にすること、「ひいては」は影響がさらに広い範囲に及ぶこと、「とりわけ」は中でも特にという意味で、反対の選択肢に話を移す働きはない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "契約書に判を（　　）遅い。気になる点があるなら、今のうちに確かめておくべきだ。",
+		"choices": [
+			"押してからでは",
+			"押したからには",
+			"押したからといって",
+			"押すまでには"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vてからでは遅い: it will be too late once V is done, so check now, before stamping the contract. までには sets a deadline (by the time one does it), からには is now that one has done it, leading to a duty or resolve, and からといって normally needs a negative ending (just because ... does not mean).",
+			"ja": "「Vてからでは遅い」は、Vした後では間に合わないという意味で、「今のうちに」につながる。「までには」は期限を表すので、「遅い」とは結び付かない。「からには」は、そうした以上はという意味で、後に義務や決意が続く。「からといって」は、「〜とは限らない」のような否定的な内容が後に来るのが普通である。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（家で）\n休みのたびに、こんなに長い買い物に（　　）よ。たまには家で寝転がっていたい。",
+		"choices": [
+			"付き合わせてはかなわない",
+			"付き合わされてはかなわない",
+			"付き合わされてもかまわない",
+			"付き合わせてもかまわない"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "付き合わされる is being made to go along, and 〜てはかなわない means one cannot stand it: the speaker is dragged along every time and wants to stay home. 付き合わせる would make the speaker the one who drags others along, and てもかまわない (I do not mind) contradicts the wish to lie around at home.",
+			"ja": "「付き合わされる」は無理に一緒に行かされること、「〜てはかなわない」は我慢できず困るという意味で、家にいたいという気持ちと合う。「付き合わせてはかなわない」では、話し手が人を連れ回す側になってしまう。「てもかまわない」は構わないという意味なので、「付き合わされても」でも「付き合わせても」でも、次の文の不満と合わない。"
+		}
+	},
+	{
 		"id": "n1-grammar-form-0054",
 		"section": "grammar",
 		"type": "grammar-form",

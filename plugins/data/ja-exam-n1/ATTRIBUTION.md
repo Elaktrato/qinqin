@@ -22,5 +22,6 @@ an exam from them in the layout of `paper.json` and shows a report afterwards (#
 
 ## State
 
-Version 0.1 holds a few sample questions per type, written to try the feature. The full N1 collection is being
-written separately. Not reviewed by a native speaker.
+The questions, texts and explanations (in English and Japanese) were written by an AI model. AI agents checked every
+question: two solved it without the answers, one read it as a strict native-speaker teacher, and changed questions
+were solved and read again. Not reviewed by a native speaker.
