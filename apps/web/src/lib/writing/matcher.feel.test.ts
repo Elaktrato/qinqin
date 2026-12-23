@@ -1,4 +1,5 @@
 import haoRaw from '../../../node_modules/hanzi-writer-data/好.json?raw';
+import xingRaw from '../../../node_modules/hanzi-writer-data/兴.json?raw';
 import zheRaw from '../../../node_modules/hanzi-writer-data/着.json?raw';
 import { describe, expect, it } from 'vitest';
 import * as model from '../../../scripts/writing-ink-model.mjs';
@@ -42,7 +43,8 @@ describe('好 feel (owner-approved, must not get stricter)', () => {
 });
 
 // The owner, on a phone (2026-12-23): 着's short second stroke was hard to get accepted. A finger draws a short
-// stroke with as much wobble as a long one, so a short stroke's shape is judged against at least MATCH.shapeFloor.
+// stroke with as much wobble as a long one, so a short stroke's farthest excursion (maxDev) is judged against at least
+// MATCH.shapeFloor; ink with a leg added (two strokes in one motion) keeps the stricter MATCH.addedLegFloor.
 const zhe = parseStrokeData('着', JSON.parse(zheRaw))!.medians;
 
 describe('着 stroke 2 drawn with a finger', () => {
@@ -67,5 +69,23 @@ describe('着 stroke 2 drawn with a finger', () => {
 	it('still misses drawn backwards, or as the dot before it', () => {
 		expect(matchStroke([...zhe[1]].reverse(), zhe, 1).kind).toBe('miss');
 		expect(matchStroke(zhe[0], zhe, 1)).toMatchObject({ kind: 'miss', reason: 'order' });
+	});
+});
+
+describe('兴: two of its top dots drawn in one motion', () => {
+	const xing = parseStrokeData('兴', JSON.parse(xingRaw))!.medians;
+	it('are almost never credited as one dot (at most 2 %)', () => {
+		const rnd = model.mulberry32(29);
+		let one = 0;
+		let total = 0;
+		for (let i = 0; i < 2; i++) {
+			for (let k = 0; k < 300; k++) {
+				const ink = model.hand([...xing[i], ...xing[i + 1]], rnd, { amp: 0.04, rotDeg: 15 });
+				const r = matchStroke(ink, xing, i);
+				total++;
+				if (r.kind === 'match' && r.strokes.length === 1) one++;
+			}
+		}
+		expect(one / total).toBeLessThanOrEqual(0.02);
 	});
 });
