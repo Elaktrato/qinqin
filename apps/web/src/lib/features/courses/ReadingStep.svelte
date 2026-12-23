@@ -16,7 +16,7 @@
 	import { Button, SectionHeading, Skeleton } from '#lib/ui/index.ts';
 	import { existingApp } from '#lib/context/context.ts';
 	import { shortGloss } from './flow';
-	import { partMarks, readingParts, unreachedEntries, type ReadingPart } from './readingText';
+	import { partMarks, readingParts, unreachedEntries, type Reached, type ReadingPart } from './readingText';
 	import { titleText } from './roadmap';
 
 	let {
@@ -24,7 +24,7 @@
 		language,
 		reached,
 		variant
-	}: { text: CourseText; language: string; reached: ReadonlySet<number>; variant?: ScriptVariant } = $props();
+	}: { text: CourseText; language: string; reached: Reached; variant?: ScriptVariant } = $props();
 
 	const roman = useRomanisation();
 	// The glosses come from the first dictionary of the person's order (none without a session: the server's order);

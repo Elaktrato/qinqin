@@ -99,10 +99,16 @@ só há livros*, *Um galão e uma tosta de queijo*); the adjudicator accepted bo
 - The form index's false lemmas (*aquelar*, *quartar*, *humanar* and others) come from `pt-forms`; fixing them at the
   source would clean `pt-levels` ≈ B1 for every user, not only the course.
 - ≈ B1 reading texts (drafts in the round 1 reviews).
-- The fill and its new-word count (round 3, not done here as they change every course): count a multiword entry
-  (*bom dia*, *faz favor*, *por favor*) as met in a text, then use *Bom dia* in the greeting and café texts, *por
-  favor* in the café order and *tosta mista*; keep a unit's grammar headword and closed sets (numbers to *cem*,
+- The fill (round 3, not done here as it changes every course): keep a unit's grammar headword and closed sets (numbers to *cem*,
   months, weekdays) in the unit that teaches them; put *gripe*, *tosse*, *constipação* into the health unit; count a
   feminine or plural adjective (*muita*) as its listed form; *menina* and *doutor* belong in ≈ A2 (level list).
+
+## Set phrases (after round 3)
+
+A set phrase the course teaches as one word (*bom dia*, *faz favor*, *por favor*, *casa de banho*) now counts as met
+where it stands whole in a reading text, every word of it, in the reading lesson and in the new-word count (round 3's
+F1). With it, round 3's F6, F15, F16 and F17 are applied: *Bom dia!* opens the greeting and the café texts, the café
+order ends *por favor*, and the toastie is a *tosta mista* again. New words: a1-hello Rita, como, Paulo, Costa;
+a1-cafe pastel, nata, mista.
 
 The review inputs and outputs are kept beside the builder's worktree, not in git.

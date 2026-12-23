@@ -1,0 +1,194 @@
+package feeds
+
+import (
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"golang.org/x/net/html"
+	"golang.org/x/net/html/atom"
+)
+
+// Whether an item's own text is the whole article: what is counted, what marks a cut-off text, and the related
+// links a feed appends that are no part of the article.
+
+// hanKana reports whether r is Han or kana.
+func hanKana(r rune) bool {
+	return unicode.Is(unicode.Han, r) || unicode.Is(unicode.Hiragana, r) || unicode.Is(unicode.Katakana, r)
+}
+
+// scriptChars counts Han and kana.
+func scriptChars(s string) int {
+	n := 0
+	for _, r := range s {
+		if hanKana(r) {
+			n++
+		}
+	}
+	return n
+}
+
+// letterWords counts the runs of letters other than Han and kana; a combining mark (a stress mark) stays inside its
+// word, and an apostrophe or hyphen between letters joins its two halves into one word.
+func letterWords(s string) int {
+	n := 0
+	in := false
+	var prev rune
+	for _, r := range s {
+		switch {
+		case unicode.IsLetter(r) && !hanKana(r):
+			if !in && !joins(prev) {
+				n++
+			}
+			in = true
+		case in && unicode.Is(unicode.M, r):
+		case in && joins(r):
+			in = false
+		default:
+			in = false
+			r = 0
+		}
+		prev = r
+	}
+	return n
+}
+
+// joins reports whether r joins two halves of a word (d'água, Rhein-Main, Kaiser’s).
+func joins(r rune) bool { return r == '\'' || r == '’' || r == '-' || r == '‐' }
+
+// readMore are the link texts of a cut-off text, lower case, in the reader's languages and English.
+var readMore = []string{
+	"read more", "continue reading", "read the full", "keep reading",
+	"weiterlesen", "mehr lesen", "zum artikel", "ganzen artikel",
+	"читать далее", "читать полностью", "читать дальше",
+	"ler mais", "leia mais", "continuar a ler", "continue a ler",
+	"阅读全文", "閱讀全文", "查看全文", "全文を読む", "続きを読む", "もっと読む",
+}
+
+// excerptTail caps the last sentence of an item's text that is searched for a readMore text, in code points.
+const excerptTail = 40
+
+// sentenceEnd reports whether r ends a sentence.
+func sentenceEnd(r rune) bool { return strings.ContainsRune(".!?。！？…", r) }
+
+// excerpt reports whether text ends as a cut-off text does: in an ellipsis ("…", "...", "[…]", "(...)"), or in a
+// short last sentence (at most excerptTail code points) that holds a readMore text.
+func excerpt(text string) bool {
+	t := strings.TrimRight(text, " )]»›>→")
+	if strings.HasSuffix(t, "…") || strings.HasSuffix(t, "...") {
+		return true
+	}
+	t = strings.TrimRightFunc(t, sentenceEnd)
+	last := t
+	if i := strings.LastIndexFunc(t, sentenceEnd); i >= 0 {
+		_, size := utf8.DecodeRuneInString(t[i:])
+		last = t[i+size:]
+	}
+	if utf8.RuneCountInString(last) > excerptTail {
+		return false
+	}
+	last = strings.ToLower(last)
+	for _, m := range readMore {
+		if strings.Contains(last, m) {
+			return true
+		}
+	}
+	return false
+}
+
+// dropRelatedLinks drops the lists of links to other articles a feed puts in an item's HTML (Meduza's «Читайте
+// также»): a top-level ul or ol whose every item is one link, when a heading comes just before it (dropped with it)
+// or nothing but blank text after it. HTML without such a list comes back as it was.
+func dropRelatedLinks(s string) string {
+	if !strings.Contains(s, "</a>") {
+		return s
+	}
+	body := &html.Node{Type: html.ElementNode, Data: "body", DataAtom: atom.Body}
+	nodes, err := html.ParseFragment(strings.NewReader(s), body)
+	if err != nil {
+		return s
+	}
+	// prev and next are the nearest non-blank nodes before and after i, or -1 and len(nodes).
+	prev := func(i int) int {
+		i--
+		for i >= 0 && blank(nodes[i]) {
+			i--
+		}
+		return i
+	}
+	next := func(i int) int {
+		i++
+		for i < len(nodes) && blank(nodes[i]) {
+			i++
+		}
+		return i
+	}
+	drop := make([]bool, len(nodes))
+	dropped := false
+	for i, n := range nodes {
+		if !linkList(n) {
+			continue
+		}
+		if p := prev(i); p >= 0 && heading(nodes[p]) {
+			drop[i], drop[p], dropped = true, true, true
+		} else if next(i) == len(nodes) {
+			drop[i], dropped = true, true
+		}
+	}
+	if !dropped {
+		return s
+	}
+	var b strings.Builder
+	for i, n := range nodes {
+		if drop[i] {
+			continue
+		}
+		if err := html.Render(&b, n); err != nil {
+			return s
+		}
+	}
+	return strings.TrimSpace(b.String())
+}
+
+func blank(n *html.Node) bool {
+	return n.Type == html.CommentNode || n.Type == html.TextNode && strings.TrimSpace(n.Data) == ""
+}
+
+func heading(n *html.Node) bool {
+	switch n.DataAtom {
+	case atom.H1, atom.H2, atom.H3, atom.H4, atom.H5, atom.H6:
+		return true
+	}
+	return false
+}
+
+// linkList: a ul or ol with at least one li, each holding one link and nothing else but blank text.
+func linkList(n *html.Node) bool {
+	if n.Type != html.ElementNode || n.DataAtom != atom.Ul && n.DataAtom != atom.Ol {
+		return false
+	}
+	items := 0
+	for li := n.FirstChild; li != nil; li = li.NextSibling {
+		if blank(li) {
+			continue
+		}
+		if li.DataAtom != atom.Li {
+			return false
+		}
+		links := 0
+		for c := li.FirstChild; c != nil; c = c.NextSibling {
+			switch {
+			case blank(c):
+			case c.DataAtom == atom.A:
+				links++
+			default:
+				return false
+			}
+		}
+		if links != 1 {
+			return false
+		}
+		items++
+	}
+	return items > 0
+}

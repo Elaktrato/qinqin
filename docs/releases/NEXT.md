@@ -236,6 +236,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI agents acting as
   native European Portuguese teachers (and native German editors for the German), not yet by a person. Its units fill
   once `pt-levels` is installed.
+- **Set phrases count as met in a course's reading texts.** Once you have met a set phrase the course teaches as one
+  word, such as *bom dia* or *faz favor*, its words no longer show a reading and a meaning where the phrase stands in a
+  unit's text. The Portuguese texts now greet with *Bom dia!* and order *por favor*.
 
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
   lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated
@@ -290,7 +293,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   feature of a Portuguese workspace is asked for European Portuguese.
 - **Older Russian books in the Reader.** A word printed in the spelling from before 1918 (ѣ, і, ѳ, ѵ, a final ъ,
   endings such as -аго and -ыя), as in most of Project Gutenberg's Russian books, is looked up and counted as today's
-  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way.
+  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way, and
+  dictionary search finds today's word when the old spelling finds nothing (`хлѣбъ` finds хлеб), on the device too.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
@@ -318,6 +322,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with vocabulary, ≈ B1, and its slowly spoken news, ≈ B2, then DW Deutsch and tagesschau) and Russian ones (BBC News
   Русская служба, DW на русском, Медуза), with CEFR levels beside the HSK and JLPT ones. Neither language has a
   beginner feed yet.
+- **Whole articles straight from the feed in German, Russian and Portuguese.** A feed that carries its articles in full
+  (Meduza, tagesschau) is now read from the feed for these languages too, marked **Full text**, instead of fetching
+  each article's page: an article's own text counts as whole from 80 words, as it did from 400 Chinese or Japanese
+  characters. A feed that carries a sentence or two, or a longer text cut off with "…" or a "Read more" link, still
+  reads the page, and a list of links to other articles inside a feed's text (Meduza's «Читайте также») is left out.
 - **A new server asks which languages to install.** The first administrator's Setup opens with **Languages on this
   server**: pick the study languages (Chinese and Japanese start picked) and any meaning languages besides English,
   and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and
