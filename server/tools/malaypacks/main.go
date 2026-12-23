@@ -19,8 +19,8 @@
 //   - ms-forms: a form index pack (forms-tsv) that leads an affixed or
 //     doubled word (mengatakan, dimakan, buku-buku) to its root word, from
 //     Wiktionary's forms and form-of pages and from the affix rules
-//     (affix.go), which run over the frequency list's words, the AI words
-//     and the Tatoeba sentences' words;
+//     (affix.go), which run over the frequency list's words and the Tatoeba
+//     sentences' words;
 //   - ms-frequency: a frequency pack, each listed word's count added to the
 //     word it is (a headword) or else the root the form index gives it;
 //   - gaps.tsv: the frequent words no dictionary has, with what may help an
@@ -36,7 +36,8 @@
 // Bahasa is read only for its Malay (zsm) lemmas.
 //
 // levels (levels.go) turns levels-placements.tsv into ms-levels, the
-// estimated A1–B2 word levels, bundled in plugins/data/ms-levels: it checks
+// estimated A1–B2 word levels (bundled in plugins/data/ms-levels once the
+// dictionary packs are pinned): it checks
 // every placed word against the dictionary packs and orders each level by
 // ms-frequency's ranks (REVIEW-levels.md).
 package main

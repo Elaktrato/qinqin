@@ -87,8 +87,11 @@ jobs:
           echo "$(jq -r .sha256 "$pin")  $up/ms_full.txt" | sha256sum -c -
           test "$(stat -c %s "$up/ms_full.txt")" = "$(jq -r .bytes "$pin")"
           # Wordnet Bahasa's Malay lemmas (MIT) and Princeton WordNet 3.0: only the AI's hint in gaps.tsv, never in a pack.
-          fetch https://raw.githubusercontent.com/omwn/omw-data/main/wns/msa/wn-data-zsm.tab "$up/wn-data-zsm.tab"
-          fetch https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip "$up/wordnet.zip"
+          # Pinned to a commit each and checked, so that gaps.tsv is the same on every run.
+          fetch https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/msa/wn-data-zsm.tab "$up/wn-data-zsm.tab"
+          fetch https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/wordnet.zip "$up/wordnet.zip"
+          printf '%s  %s\n' 6d672be825026e45d175f1927edad4d9a28f9037fe4a933ca2eba2b5a0ff1888 "$up/wn-data-zsm.tab" \
+            cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59 "$up/wordnet.zip" | sha256sum -c -
           unzip -q "$up/wordnet.zip" -d "$up"
       # Tatoeba publishes its exports at fixed addresses and refreshes them weekly: what this run read is recorded by URL,
       # size and SHA-256 in the summary, and the downloads page (its licence statement) goes into the report and the

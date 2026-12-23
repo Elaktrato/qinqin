@@ -32,7 +32,7 @@ func TestAnalyse(t *testing.T) {
 		"buku-buku":       "buku plur",
 		"buku-bukunya":    "buku plur",
 		"rumahnya":        "rumah ",
-		"berlari-lari":    "lari plur",
+		"berlari-lari":    "lari ",
 		"mengambil":       "ambil actv",
 		"memukul":         "pukul actv",
 		"membaca":         "baca actv",
@@ -45,6 +45,8 @@ func TestAnalyse(t *testing.T) {
 		"terasa":          "rasa ",
 		"makanan":         "makan ",
 		"kumakan":         "makan ",
+		"pekerjaan":       "kerja ",
+		"pelajar":         "ajar ",
 	} {
 		as := analyse(form, func(k string) bool { return known[k] })
 		var got []string
@@ -53,6 +55,12 @@ func TestAnalyse(t *testing.T) {
 		}
 		if !slices.Contains(got, want) {
 			t.Errorf("analyse(%q) = %q, want %q among them", form, got, want)
+		}
+	}
+	// berlari-lari is a repeated action, not a plural.
+	for _, a := range analyse("berlari-lari", func(k string) bool { return known[k] }) {
+		if a.tag == "plur" {
+			t.Errorf("berlari-lari is tagged a plural of %s", a.root)
 		}
 	}
 	if as := analyse("zzqx", func(k string) bool { return known[k] }); len(as) != 0 {

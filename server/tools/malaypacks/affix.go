@@ -97,18 +97,18 @@ func nasal(rest, tag string) []step {
 func steps(s string) []step {
 	var out []step
 	n := utf8.RuneCountInString(s)
-	// Doubling: buku-buku is buku; berlari-lari is berlari (and through
-	// it, lari).
+	// Doubling: buku-buku is buku (a plural); berlari-lari is berlari
+	// (and through it, lari), a repeated action, not a plural.
 	if a, b, ok := strings.Cut(s, "-"); ok && a != "" && b != "" && !strings.Contains(b, "-") {
 		switch {
 		case a == b:
 			out = append(out, step{a, "plur"})
 		case strings.HasSuffix(a, b) || strings.HasSuffix(b, a):
-			// berlari-lari, lari-berlari: the affixed half.
+			// berlari-lari, lari-berlari: the affixed half, untagged.
 			if len(a) > len(b) {
-				out = append(out, step{a, "plur"})
+				out = append(out, step{a, ""})
 			} else {
-				out = append(out, step{b, "plur"})
+				out = append(out, step{b, ""})
 			}
 		}
 	}
@@ -160,11 +160,18 @@ func steps(s string) []step {
 		}
 	}
 	// be- before r (berehat) and a first syllable with er (bekerja), bel-
-	// in belajar; te- before r (terasa); pe- before r (perasa).
+	// in belajar; te- before r (terasa).
 	if strings.HasPrefix(s, "be") && (strings.HasPrefix(s[2:], "r") || strings.Contains(firstSyllable(s[2:]), "er")) {
 		prefix("", s[2:])
 	}
 	if s == "belajar" || strings.HasPrefix(s, "belajar") {
+		prefix("", s[3:])
+	}
+	// pe- the same way (perasa, pekerja), pel- in pelajar.
+	if strings.HasPrefix(s, "pe") && (strings.HasPrefix(s[2:], "r") || strings.Contains(firstSyllable(s[2:]), "er")) {
+		prefix("", s[2:])
+	}
+	if strings.HasPrefix(s, "pelajar") {
 		prefix("", s[3:])
 	}
 	if strings.HasPrefix(s, "te") && strings.HasPrefix(s[2:], "r") {

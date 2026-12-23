@@ -91,7 +91,7 @@ type word struct {
 	pos    []string
 	senses []sense
 	ipa    string
-	forms  [][2]string // form, grammeme
+	forms  [][3]string // form, grammeme, the part of speech of the entry that lists it
 }
 
 // own reports whether the word has a meaning of its own (not only a
@@ -250,7 +250,7 @@ func (lx *lexicon) add(e kEntry) {
 		if g == "" || form == "" || form == e.Word || !rumi(form) || hasAny(f.Tags, []string{"Jawi", "canonical"}) {
 			continue
 		}
-		fg := [2]string{form, g}
+		fg := [3]string{form, g, pos}
 		if !slices.Contains(w.forms, fg) {
 			w.forms = append(w.forms, fg)
 		}

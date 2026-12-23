@@ -6,8 +6,9 @@ package main
 // was placed by agents acting as teachers of Malay to foreign learners,
 // from the 7,000 most frequent words of ms-frequency, then evened out in a
 // second round (REVIEW-levels.md). ms-frequency only orders each level,
-// most frequent first. The pack is bundled (plugins/data/ms-levels): a
-// Malay workspace then has level decks under Ready-made decks.
+// most frequent first. The pack is bundled (plugins/data/ms-levels, once the
+// dictionary packs its words resolve against are pinned): a Malay workspace
+// then has level decks under Ready-made decks.
 
 import (
 	"bufio"

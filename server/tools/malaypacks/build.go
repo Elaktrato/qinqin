@@ -104,7 +104,7 @@ func build(c buildConfig, out io.Writer) error {
 	if err := packkit.WritePack(filepath.Join(c.out, idDictionary), m, map[string][]byte{
 		"dictionary.json": data,
 		"LICENSE":         bySALicence("the dictionary in this directory (dictionary.json), from English Wiktionary (" + enWiktURL + ") via kaikki.org."),
-		"ATTRIBUTION.md":  attribution(m, "Extract: "+c.extract),
+		"ATTRIBUTION.md":  attribution(m, "Extract: "+kaikkiURL+" ("+filepath.Base(c.extract)+")"),
 	}); err != nil {
 		return err
 	}
@@ -116,17 +116,20 @@ func build(c buildConfig, out io.Writer) error {
 		a, ok := ai[k]
 		return ok && !a.Skip
 	}
-	posOf := func(k string) string {
+	posesOf := func(k string) []string {
 		if w := lx.words[k]; w != nil && len(w.pos) > 0 {
-			return w.pos[0]
+			return w.pos
 		}
-		return posName(ai[k].Pos)
+		if a, ok := ai[k]; ok {
+			return []string{posName(a.Pos)}
+		}
+		return nil
 	}
 	candidates := slices.Clone(tokens)
 	for _, l := range listed {
 		candidates = append(candidates, l.word)
 	}
-	rows, fst := forms(lx, known, posOf, candidates)
+	rows, fst := forms(lx, known, posesOf, candidates)
 	rep.line("- %s: %d rows (%d from Wiktionary, %d from the affix rules; %d words the rules led nowhere)", idForms, len(rows), fst.wikt, fst.rules, fst.none)
 	m = formsManifest(c.version)
 	if err := packkit.WritePack(filepath.Join(c.out, idForms), m, map[string][]byte{
@@ -298,7 +301,7 @@ type formStats struct{ wikt, rules, none int }
 // forms makes ms-forms' rows: Wiktionary's forms (a word's passive,
 // active and doubled forms) and form-of and spelling pages, then the affix
 // rules over the candidate words that are no headword (affix.go).
-func forms(lx *lexicon, known func(string) bool, posOf func(string) string, candidates []string) ([]formRow, formStats) {
+func forms(lx *lexicon, known func(string) bool, posesOf func(string) []string, candidates []string) ([]formRow, formStats) {
 	var st formStats
 	var rows []formRow
 	seen := map[formRow]bool{}
@@ -315,13 +318,22 @@ func forms(lx *lexicon, known func(string) bool, posOf func(string) string, cand
 		w := lx.words[k]
 		if w.own() {
 			for _, f := range w.forms {
-				if add(formRow{f[0], k, w.pos[0], f[1]}) {
+				if add(formRow{f[0], k, f[2], f[1]}) {
 					st.wikt++
 				}
 			}
 		}
 		for _, s := range w.senses {
-			if s.formOf != "" && lx.headword(s.formOf) && add(formRow{k, s.formOf, lx.words[s.formOf].pos[0], s.formTag}) {
+			if s.formOf == "" || !lx.headword(s.formOf) {
+				continue
+			}
+			// The lemma's entry of the form's part of speech, else its first.
+			lemmaPos := lx.words[s.formOf].pos
+			pos := lemmaPos[0]
+			if slices.Contains(lemmaPos, s.pos) {
+				pos = s.pos
+			}
+			if add(formRow{k, s.formOf, pos, s.formTag}) {
 				st.wikt++
 			}
 		}
@@ -343,10 +355,19 @@ func forms(lx *lexicon, known func(string) bool, posOf func(string) string, cand
 			// written together (disini, dirumah), not a passive.
 			// A doubled word is a plural only of a noun (jalan-jalan is
 			// "to stroll").
-			if a.tag == "pssv" && posOf(a.root) != "verb" || a.tag == "plur" && posOf(a.root) != "noun" {
+			poses := posesOf(a.root)
+			if len(poses) == 0 {
+				continue
+			}
+			pos := poses[0]
+			switch {
+			case (a.tag == "pssv" || a.tag == "actv") && slices.Contains(poses, "verb"):
+				pos = "verb"
+			case a.tag == "plur" && pos == "noun":
+			default:
 				a.tag = ""
 			}
-			if add(formRow{c, a.root, posOf(a.root), a.tag}) {
+			if add(formRow{c, a.root, pos, a.tag}) {
 				st.rules++
 			}
 		}
