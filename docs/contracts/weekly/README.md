@@ -50,7 +50,7 @@ min(d₇, today)`. A week after the current one is an error.
 | --- | --- | --- |
 | `reviews` | activity `review` | the cells' `raw` of `w` (the heatmap's count) |
 | `newCards` | local review log | cards whose first valid review is on the date (`goals/`, `flashcardAmounts`) |
-| `studyTime` | local review log | `min(durationMs, 60 s)` per valid review, in seconds (`goals/`) |
+| `studyTime` | local review and course logs | `min(durationMs, 60 s)` per valid review plus each finished course lesson's time (at most 30 min), in seconds (`goals/`) |
 | `reading` | activity `read` | `raw` seconds |
 | `journal` | activity `journal` | `raw` |
 | `activity:<type>` | activity | every other source of the response whose week **or** comparison window is non-zero, ordered by `label` |

@@ -270,12 +270,16 @@ export class Workspaces {
 	 * it was the current one) and forgets what this browser kept for it. A
 	 * workspace already gone (404, deleted from another device) counts as
 	 * deleted and the list is reloaded; any other refusal, such as the 409 for
-	 * the last workspace, is thrown and changes nothing.
+	 * the last workspace, is thrown and changes nothing. With `ifEmpty` the
+	 * server deletes it only when it holds nothing and answers 409 otherwise.
 	 */
-	async delete(id: number): Promise<void> {
+	async delete(id: number, opts: { ifEmpty?: boolean } = {}): Promise<void> {
 		let gone = false;
 		try {
-			await this.#deps.api<void, 'DELETE /api/workspaces/{id}'>(`/api/workspaces/${id}`, { method: 'DELETE' });
+			await this.#deps.api<void, 'DELETE /api/workspaces/{id}'>(
+				`/api/workspaces/${id}${opts.ifEmpty ? '?ifEmpty=1' : ''}`,
+				{ method: 'DELETE' }
+			);
 		} catch (err) {
 			if (!(err instanceof ApiError && err.status === 404)) throw err;
 			gone = true;

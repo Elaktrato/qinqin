@@ -93,7 +93,7 @@ time.
 - **New words:** each word with its reading (unless you hide that romanisation, Settings → Reading aids), its meaning and
   the device voice (a single character also shows its [origin and historical forms](Searching-and-entries#entries) where the server has them), then a short check: what each word means, and which word means what. A wrong answer is asked once
   more at the end.
-- **Script:** the unit's hanzi or kanji, and a link to the [Scripts trainer](Scripts-trainer) for kana.
+- **Script:** the unit's hanzi or kanji; for a writing system (kana, Cyrillic, zhuyin) one round of the [Scripts trainer](Scripts-trainer) inside the lesson (ten questions, its answers count in the trainer too) before **Continue**, with a link to the trainer for more.
 - **Grammar:** a [grammar lesson](Grammar-lessons) and its fill-the-gap exercises; it counts as a grammar run too.
 - **Practice:** a mixed round over the unit's words (meaning, word, and listening when your device has a voice).
 - **Listening** and **speaking:** hear a word and pick it; hear it and say it. A listening lesson needs a voice for
@@ -172,7 +172,9 @@ the beginning of the course, nothing skipped. Everything you pass is skipped as 
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
   card, a known word or a finished lesson, or when you choose **Not now** (on this device; in the home page's edit
-  mode its × does the same, and the list of hidden widgets brings it back).
+  mode its × does the same, and the list of hidden widgets brings it back). A workspace where
+  [Setup](Getting-started) already acted on where you start (new to the language, or a level marked as known) is
+  offered only the first two.
 - **Course work counts**: a finished lesson (except a grammar lesson, which counts as a grammar lesson), a unit test
   and a section exam are each a point on the [heatmap](Stats-and-heatmap) (once a day each), 20 XP, and a day for your
   streak; "Course lessons" is a [daily goal](Daily-goals) and a row of the [weekly summary](Weekly-summary).
