@@ -135,7 +135,7 @@ func TestVarietyPhrases(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	f := newVarietyFilter(r.Portuguese.Variety, &wordLinker{forms: &formIndex{byKey: map[string][]formRow{}},
+	f := newVarietyFilter(r.Portuguese.Variety, portugueseVariety, &wordLinker{forms: &formIndex{byKey: map[string][]formRow{}},
 		words: &wordIndex{byLemma: map[string][]entryWord{}, headwords: map[string][]formRow{}}, names: newNameCounts(), rules: r.Portuguese})
 	for text, want := range map[string]bool{
 		"Todo mundo sabe.":             true,
@@ -190,7 +190,7 @@ func TestVarietyTag(t *testing.T) {
 		"ptbr": true, "pt_PT": true, "PT-BR": true, "Português europeu": true, "@needs native check": true, "check": true,
 		"angolano": true, "moçambicano": true, "Brasil": true, "music": false, "pt": false, "opt-out": false,
 	} {
-		if got := varietyTag(tag); got != want {
+		if got := portugueseVariety.varietyTag(tag); got != want {
 			t.Errorf("varietyTag(%q) = %v, want %v", tag, got, want)
 		}
 	}
@@ -341,7 +341,7 @@ func TestVarietyMarkers(t *testing.T) {
 	words.headwords["janeiro"] = []formRow{{form: "Janeiro", lemma: "Janeiro", pos: "noun"}}
 	names := newNameCounts()
 	l := &wordLinker{forms: forms, words: words, names: names, rules: r.Portuguese, headwords: true}
-	f := newVarietyFilter(r.Portuguese.Variety, l)
+	f := newVarietyFilter(r.Portuguese.Variety, portugueseVariety, l)
 	for text, want := range map[string]string{
 		"Está a trabalhar ouvindo música.":   "", // a + infinitive stops the search
 		"Está vindo.":                        markProgressive,

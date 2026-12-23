@@ -1,0 +1,10 @@
+{
+  "note": "FrequencyWords' Spanish list the es-frequency pack is built from (Spanish plan S3, #207). OpenSubtitles 2018 subtitles from Spain and Latin America together: Latin American words keep their rank, and es-words' variety LatAm keeps them out of the Top decks and the levels. Downloaded from raw.githubusercontent.com at this commit (the one the Portuguese list is pinned at); go run ./tools/ptfrequency --language es checks its size and SHA-256 before it builds. Read on 2026-12-23 from github.com: README.md says \"MIT License for code. CC-by-sa-4.0 for content.\"; the list is content (OpenSubtitles 2018).",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/es/es_full.txt",
+  "bytes": 14547688,
+  "sha256": "b4794c425f3500c21a0ff9367175e36795a978c928a36670e9ad6ae206fb7728",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-23"
+}

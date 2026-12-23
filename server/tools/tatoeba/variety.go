@@ -52,13 +52,32 @@ const (
 	markPhrase        = "a phrase on the teachers' list"
 )
 
+// varietyNames are what the filter calls the variety it drops and the
+// spellings no longer used, per language: the entry variety values of the
+// words pack (pt-words BR and pre1990, es-words LatAm and old), the markers'
+// names in report order, the taught variety's tag name for the report, and
+// the tags the report lists for checking.
+type varietyNames struct {
+	other, old         string // the words pack's attr variety values
+	tag, word, oldMark string // the markers' names
+	marks              []string
+	keptTagged         string // "European Portuguese", "Spanish of Spain"
+	tagRe              *regexp.Regexp
+}
+
+// portugueseVariety are the Portuguese names (#744).
+var portugueseVariety = &varietyNames{
+	other: "BR", old: "pre1990", tag: markBrazilTag, word: markBrazilianWord, oldMark: markPre1990,
+	marks: varietyMarks, keptTagged: "European Portuguese", tagRe: varietyTagRe,
+}
+
 // varietyTagRe finds, in a tag compared as the tag lists are (normTag), the
 // Tatoeba tags that may name a variety or a check: the report lists them so
 // that keepTags and brazilTags can be checked against the real export.
 var varietyTagRe = regexp.MustCompile(`portug|brazil|brasil|europe|lusitan|angol|mocambi|mozambi|check|native|^@|\bpt ?(pt|br)\b`)
 
 // varietyTag: the tag may name a variety or a check.
-func varietyTag(t string) bool { return varietyTagRe.MatchString(normTag(t)) }
+func (n *varietyNames) varietyTag(t string) bool { return n.tagRe.MatchString(normTag(t)) }
 
 // varietyMarks are the markers in report order.
 var varietyMarks = []string{markBrazilTag, markBrazilianWord, markPre1990, markAccent, markProgressive, markProclisis, markPhrase}
@@ -99,6 +118,7 @@ func normSet(list []string) map[string]bool {
 
 // varietyFilter is the compiled filter.
 type varietyFilter struct {
+	names                              *varietyNames
 	rules                              *VarietyRules
 	keepTags, brazilTags               map[string]bool
 	proclisis, objects, brazilianWords map[string]bool
@@ -113,10 +133,10 @@ type varietyFilter struct {
 	linker                             *wordLinker
 }
 
-func newVarietyFilter(v *VarietyRules, l *wordLinker) *varietyFilter {
+func newVarietyFilter(v *VarietyRules, n *varietyNames, l *wordLinker) *varietyFilter {
 	p := v.Progressive
 	f := &varietyFilter{
-		rules: v, keepTags: normSet(v.KeepTags), brazilTags: normSet(v.BrazilTags), proclisis: lowerSet(v.Proclisis),
+		names: n, rules: v, keepTags: normSet(v.KeepTags), brazilTags: normSet(v.BrazilTags), proclisis: lowerSet(v.Proclisis),
 		objects: lowerSet(v.SubjectProclisis.Objects), brazilianWords: lowerSet(v.BrazilianWords), never: map[string]bool{},
 		stopWords: lowerSet(p.StopWords), stopLemmas: lowerSet(p.StopLemmas), notForms: lowerSet(p.NotForms),
 		gerundNotAfter: lowerSet(p.GerundNotAfter), exempt: lowerSet(p.Exempt), linker: l,
@@ -177,7 +197,7 @@ func (f *varietyFilter) check(tags []string, text string, toks []wordToken) vari
 		keep, brazil = "", "" // both kinds: the markers decide
 	}
 	if brazil != "" {
-		return varietyResult{mark: markBrazilTag, detail: brazil}
+		return varietyResult{mark: f.names.tag, detail: brazil}
 	}
 	var res varietyResult
 	rows := make([][]formRow, len(toks))
@@ -207,14 +227,14 @@ func (f *varietyFilter) check(tags []string, text string, toks []wordToken) vari
 				note(markAccent, t.text)
 				res.words = append(res.words, w+" ("+markAccent+")")
 			case varietyBR:
-				note(markBrazilianWord, t.text)
-				res.words = append(res.words, w+" ("+markBrazilianWord+")")
+				note(f.names.word, t.text)
+				res.words = append(res.words, w+" ("+f.names.word+")")
 			case varietyPre1990:
 				if t.start && monthNames[w] {
 					break // Janeiro é o primeiro mês: a capital for the start (rules round 3)
 				}
-				note(markPre1990, t.text)
-				res.words = append(res.words, w+" ("+markPre1990+")")
+				note(f.names.oldMark, t.text)
+				res.words = append(res.words, w+" ("+f.names.oldMark+")")
 			}
 		}
 		if d := f.progressive(toks, rows, i); d != "" {
@@ -247,7 +267,7 @@ func (f *varietyFilter) check(tags []string, text string, toks []wordToken) vari
 	slices.Sort(res.lower)
 	if keep != "" {
 		// A spelling error is one whatever the tag says.
-		for _, m := range []string{markPre1990, markAccent} {
+		for _, m := range []string{f.names.oldMark, markAccent} {
 			if d, ok := found[m]; ok {
 				res.mark, res.detail = m, d
 				return res
@@ -256,7 +276,7 @@ func (f *varietyFilter) check(tags []string, text string, toks []wordToken) vari
 		res.keptByTag = true
 		return res
 	}
-	for _, m := range varietyMarks {
+	for _, m := range f.names.marks {
 		if d, ok := found[m]; ok {
 			res.mark, res.detail = m, d
 			break
@@ -411,9 +431,9 @@ func (f *varietyFilter) wordVariety(w string, rows []formRow, capital, name bool
 		for _, e := range entries {
 			n++
 			switch e.variety {
-			case varietyBR:
+			case f.names.other:
 				br++
-			case varietyPre1990:
+			case f.names.old:
 				old++
 				if missingAccent(e.written, e.spelling) {
 					accent++

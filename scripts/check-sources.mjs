@@ -60,6 +60,7 @@
 //      (European)").
 //   n. the Malay packs (#210, MALAY_PACKS): rule l for "language": "ms" (docs/sources.md, "Malay (#210)").
 //   o. the Korean packs (#209, KOREAN_PACKS): rule l for "language": "ko" (docs/sources.md, "Korean").
+//   p. the Spanish packs (#207, SPANISH_PACKS): rule l for "language": "es" (docs/sources.md, "Spanish (#207)").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -462,6 +463,23 @@ export const PORTUGUESE_PACKS = {
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
+/**
+ * The Spanish packs the plan names (docs/superpowers/plans/2026-12-23-spanish-plan.md), with the kinds, meaning
+ * languages and licences of rule l (see docs/sources.md, "Spanish (#207)"). `es-demo` is the hand-written demo
+ * dictionary the real packs retire.
+ */
+export const SPANISH_PACKS = {
+	'es-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-es-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-es-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'es-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'es-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'es-demo': { kind: 'project', gloss: 'en', licence: 'CC0 1.0' }
+};
+
 /** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
 export const MALAY_PACKS = {
 	'enwiktionary-ms-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -501,7 +519,7 @@ export const KOREAN_PACKS = {
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n and o). */
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o and p). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -512,11 +530,12 @@ const ONE_PAIR_LANGUAGES = [
 		section: 'Portuguese (European)'
 	},
 	{ lang: 'ms', name: 'Malay', table: MALAY_PACKS, tableName: 'MALAY_PACKS', section: 'Malay (#210)' },
-	{ lang: 'ko', name: 'Korean', table: KOREAN_PACKS, tableName: 'KOREAN_PACKS', section: 'Korean' }
+	{ lang: 'ko', name: 'Korean', table: KOREAN_PACKS, tableName: 'KOREAN_PACKS', section: 'Korean' },
+	{ lang: 'es', name: 'Spanish', table: SPANISH_PACKS, tableName: 'SPANISH_PACKS', section: 'Spanish (#207)' }
 ];
 
 /**
- * russianProblems checks rule l, and the same rule for Portuguese (rule m) Malay (rule n) and Korean (rule o). manifests maps the id of each pack under
+ * russianProblems checks rule l, and the same rule for Portuguese (rule m), Malay (rule n), Korean (rule o) and Spanish (rule p). manifests maps the id of each pack under
  * plugins/data to [dir, manifest].
  */
 function russianProblems(root, manifests) {
@@ -859,7 +878,8 @@ export function checkSources(root) {
 		...Object.keys(RUSSIAN_PACKS),
 		...Object.keys(PORTUGUESE_PACKS),
 		...Object.keys(MALAY_PACKS),
-		...Object.keys(KOREAN_PACKS)
+		...Object.keys(KOREAN_PACKS),
+		...Object.keys(SPANISH_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 

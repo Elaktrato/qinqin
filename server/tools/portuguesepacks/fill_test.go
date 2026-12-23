@@ -7,6 +7,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"qinqin/tools/internal/wiktfill"
 )
 
 // glossesOf reads a meaning pack's first glosses by key.
@@ -68,7 +70,7 @@ func TestFillFromTranslations(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, line := range []string{
-		filledHeader,
+		wiktfill.FilledHeader,
 		"filled\tenwiktionary-pt-en\tsaudade|noun\tsaudade\tlonging (strong desire) | nostalgia\tSehnsucht | Wehmut",
 		"held: only Brazilian meanings\tdewiktionary-pt-de\tsetor|noun\tsetor\tSektor\tsector",
 		"dropped: rude word on a word that is not\tdewiktionary-pt-de\tchover|verb\tchover\tpissen (stark regnen)\t(impersonal) to rain",
@@ -115,27 +117,6 @@ func TestFillCheckWordHeld(t *testing.T) {
 	b, _ := os.ReadFile(filepath.Join(out, "filled.tsv"))
 	if !strings.Contains(string(b), "held: check word\tdewiktionary-pt-de\tbom|adjective\tbom\tgut\tgood\n") {
 		t.Errorf("filled.tsv:\n%s", b)
-	}
-}
-
-// TestFillCap (D23): at most five meanings, and a rude one keeps the last place rather than vanish.
-func TestFillCap(t *testing.T) {
-	lx := newLexicon()
-	l := &lemma{word: "x", pos: "noun", key: "x|noun"}
-	lx.push(l)
-	f := newFiller(lx, "de", nil)
-	for i, g := range []string{"A", "B", "C", "D", "E", "F"} {
-		f.cands[l] = append(f.cands[l], fillCand{gloss: g, base: g, lineReg: -1, headReg: -1, weight: 10 - i})
-	}
-	f.cands[l] = append(f.cands[l], fillCand{gloss: "R", base: "R", lineReg: -1, headReg: 1, weight: 1})
-	f.order = []*lemma{l}
-	f.apply()
-	var got []string
-	for _, s := range l.de {
-		got = append(got, s.gloss)
-	}
-	if want := []string{"A", "B", "C", "D", "(vulgär) R"}; !slices.Equal(got, want) {
-		t.Errorf("%q, want %q", got, want)
 	}
 }
 

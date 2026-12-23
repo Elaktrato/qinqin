@@ -1296,11 +1296,26 @@ is pinned. The hand-written `es-demo` pack (CC0 1.0) is retired once the packs b
 
 | Source | Use | Licence (as read; read again at pin time) | Notes |
 |---|---|---|---|
-| English Wiktionary via kaikki.org (`kaikki.org/dictionary/Spanish/`) | `es-words`, `enwiktionary-es-en`, `es-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 814,137 lines, 124,625 entries that are no form-of page; senses labelled `Spain` and `Latin-America` (and countries); verb tables with the combined clitic forms (*háblame*); IPA lines tagged Spain or Latin America where they differ |
+| English Wiktionary via kaikki.org (`kaikki.org/dictionary/Spanish/`) | `es-words`, `enwiktionary-es-en`, `es-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 814,137 lines, 124,625 entries that are no form-of page; senses labelled `Spain` and `Latin-America` (and countries); verb tables with the combined clitic forms (*háblame*); IPA lines carry no accent name in the extract, but `{{es-IPA}}` lists Spain's (distinción, yeísmo) first |
 | German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Spanisch/`) | `dewiktionary-es-de` | CC BY-SA 4.0 / GFDL | 6,961 entries: German meanings are filled from the translation tables of German Wiktionary's German entries, as for Portuguese |
 | FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/es/es_full.txt`) | `es-frequency`, `es-levels` | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018, Spain and Latin American subtitles mixed |
 | Tatoeba (`spa`, `eng`, `deu`, links) | sentence packs | CC BY 2.0 FR (some CC0 1.0) | both varieties: filtered for Spain's |
 | Instituto Cervantes, *Plan curricular* / *Niveles de referencia* | not used | copyrighted, no open licence | levels are estimates, labelled "≈ A1" and so on, never official |
+
+**Packs** (`SPANISH_PACKS` in `scripts/check-sources.mjs`, rule p: one meaning language per pack, the source's licence
+kept)
+
+| Pack | Kind | Licence | Built by |
+|---|---|---|---|
+| `es-words` | words, IPA of Spain, grammar, conjugation tables, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` (the `spanish-packs` workflow) |
+| `es-forms` | form index: conjugated forms, forms with pronouns joined, plurals and feminines, contraction parts | CC BY-SA 4.0 | `server/tools/spanishpacks` |
+| `enwiktionary-es-en` | English meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` |
+| `dewiktionary-es-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/spanishpacks` |
+| `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
+| `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
+| `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
+| `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
+| `es-demo` | the hand-written demo dictionary, retired once the packs above are pinned | CC0 1.0 | hand-written |
 
 ## Pitch accent (#182)
 
