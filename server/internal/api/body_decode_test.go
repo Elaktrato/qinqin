@@ -252,6 +252,8 @@ var bodyCases = []bodyCase{
 	{pattern: "POST /api/reader/comprehension", body: `{"language":"","level":"","text":""}`},
 	{pattern: "POST /api/reader/comprehension/judge", body: `{"language":"","text":"","question":"","expected":"","quote":"","answer":""}`},
 	{pattern: "POST /api/weekly/coach", body: `{"language":"","facts":[]}`},
+	{pattern: "POST /api/exams/tutor", body: `{"language":"","facts":[]}`},
+	{pattern: "POST /api/exam-packs/words", body: `{"language":"","words":[]}`},
 	{pattern: "POST /api/reader/story", body: `{"workspaceId":0,"level":"","words":[]}`},
 	{pattern: "POST /api/ai/speech", body: `{"text":"","lang":"zh","provider":"none"}`},
 	{pattern: "PUT /api/ai/active", body: `{"provider":"none"}`},

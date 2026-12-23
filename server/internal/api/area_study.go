@@ -152,6 +152,7 @@ func (s *studyAPI) routes() []route {
 		// docs/contracts/comprehension/): nothing stored.
 		{"POST /api/reader/comprehension", s.handleComprehension, accUser, nil, noTok, ownSelf},
 		{"POST /api/weekly/coach", s.handleWeeklyCoach, accUser, nil, noTok, ownSelf},
+		{"POST /api/exams/tutor", s.handleExamTutor, accUser, nil, noTok, ownSelf},
 		// A story from the due words (docs/contracts/story/): kept as a book of the workspace.
 		{"POST /api/reader/story", s.handleStory, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/reader/comprehension/judge", s.handleComprehensionJudge, accUser, nil, noTok, ownSelf},

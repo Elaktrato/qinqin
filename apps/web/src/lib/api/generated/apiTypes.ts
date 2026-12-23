@@ -875,6 +875,12 @@ export interface ApiAnswers {
 	'DELETE /api/events/lookups': {
 		deleted: number;
 	};
+	'GET /api/exam-packs': {
+		packs: ExamPackBody[];
+	};
+	'POST /api/exam-packs/words': ExamWordsBody;
+	'GET /api/exam-packs/{id}': ExamPackItemsBody;
+	'POST /api/exams/tutor': ExamTutorAnswer;
 	'POST /api/export/cards': {
 		url: string;
 		expiresInSeconds: number;
@@ -1886,6 +1892,19 @@ export interface ApiBodies {
 	};
 	'POST /api/entries/{id}/shared-notes': SharedNoteBody;
 	'POST /api/events/batch': EventBatch;
+	'POST /api/exam-packs/words': {
+		language: string;
+		words: {
+			form: string;
+			reading?: string;
+		}[];
+	};
+	'POST /api/exams/tutor': {
+		language: string;
+		level: string;
+		facts: string[];
+		explanationLanguage?: string;
+	};
 	'PUT /api/features/{id}': {
 		enabled: boolean | null;
 	};
@@ -3089,7 +3108,17 @@ export interface CompoundWord {
 export interface ComprehensionAnswer {
 	provider: string;
 	model: string;
-	questions: Question[];
+	questions: ComprehensionQuestion[];
+}
+
+export interface ComprehensionQuestion {
+	kind: string;
+	question: string;
+	translation: string;
+	options: string[];
+	correct: number | null;
+	answer: string;
+	quote: string;
 }
 
 export interface ConjugationReading {
@@ -3631,6 +3660,90 @@ export interface EventsPage {
 	events: unknown[];
 	more: boolean;
 	next: string | null;
+}
+
+export interface ExamPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	level: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	minutes: number;
+	shortMinutes: number;
+	types: ExamPaperTypeBody[];
+}
+
+export interface ExamPackItemsBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	level: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	minutes: number;
+	shortMinutes: number;
+	types: ExamPaperTypeBody[];
+	items: ExampacksItem[];
+}
+
+export interface ExamPaperTypeBody {
+	type: string;
+	section: string;
+	items: number;
+	short: number;
+	instruction: Record<string, string>;
+	available: number;
+}
+
+export interface ExamTutorAnswer {
+	provider: string;
+	model: string;
+	text: string;
+}
+
+export interface ExamWordsBody {
+	entries: (DeckEntryBody | null)[];
+}
+
+export interface ExampacksItem {
+	id: string;
+	section: string;
+	type: string;
+	stem?: string;
+	choices?: string[];
+	answer?: number;
+	order?: number[];
+	explanation?: Record<string, string>;
+	tests?: Tests;
+	passage?: Passage;
+	questions?: ExampacksQuestion[];
+}
+
+export interface ExampacksQuestion {
+	id: string;
+	stem: string;
+	choices: string[];
+	answer: number | null;
+	order?: number[];
+	explanation: Record<string, string>;
+	tests?: Tests;
+}
+
+export interface ExampacksText {
+	label?: string;
+	text: string;
+}
+
+export interface ExampacksWord {
+	form: string;
+	reading?: string;
 }
 
 export interface ExamplesView {
@@ -5018,6 +5131,10 @@ export interface PageSet {
 	version: number;
 }
 
+export interface Passage {
+	texts: ExampacksText[];
+}
+
 export interface Passkey {
 	id: number;
 	name: string;
@@ -5362,16 +5479,6 @@ export interface PushResult {
 	dataSkipped: number;
 	dataRefused: number;
 	skipped: SkippedRow[];
-}
-
-export interface Question {
-	kind: string;
-	question: string;
-	translation: string;
-	options: string[];
-	correct: number | null;
-	answer: string;
-	quote: string;
 }
 
 export interface Queues {
@@ -6446,6 +6553,11 @@ export interface Table {
 export interface TargetView {
 	version: string;
 	tag: string;
+}
+
+export interface Tests {
+	word?: ExampacksWord;
+	grammar?: string;
 }
 
 export interface ThemeBody {

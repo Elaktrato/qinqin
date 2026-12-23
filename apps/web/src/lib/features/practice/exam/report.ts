@@ -1,0 +1,130 @@
+// What a report shows of a handed-in exam (#659, docs/contracts/exam-packs/README.md, "Scores"): the two scored
+// parts as on the JLPT (language knowledge = vocabulary and grammar, and reading), each scaled to 0–60, an estimate
+// of passing, the results by question type, the missed questions and what they tested.
+
+import { questionsOf, type ExamRecord } from './exam';
+import type { ExamItem, ExamQuestion, ExamTests, Section } from './pack';
+
+export interface Tally {
+	right: number;
+	total: number;
+}
+
+export interface ExamScore {
+	knowledge: Tally & { scaled: number };
+	reading: Tally & { scaled: number };
+	sections: Record<Section, Tally>;
+	/** The scaled score and its maximum (120 with both parts, 60 with one). */
+	total: number;
+	max: number;
+	/** The pass mark on that scale, and whether the exam reaches it (both parts: each needs PART_MINIMUM too). */
+	passMark: number;
+	passed: boolean;
+	/** Only one of the two scored parts was in the exam. */
+	partOnly: boolean;
+	right: number;
+	questions: number;
+}
+
+/** JLPT N1: 100 of 180 to pass, at least 19 of 60 in each part; without listening, 100/180 of 120 rounds up to 67. */
+export const PASS_BOTH = 67;
+export const PASS_ONE = 34;
+export const PART_MINIMUM = 19;
+export const PART_MAX = 60;
+
+const isRight = (r: ExamRecord, q: ExamQuestion) => r.answers[q.id] === q.answer;
+
+function tally(r: ExamRecord, keep: (item: ExamItem) => boolean): Tally {
+	const qs = questionsOf(r.items).filter(({ item }) => keep(item));
+	return { right: qs.filter(({ q }) => isRight(r, q)).length, total: qs.length };
+}
+
+/** scaled: right out of total on the 0–60 scale, rounded. */
+export function scaled(t: Tally): number {
+	return t.total === 0 ? 0 : Math.round((t.right / t.total) * PART_MAX);
+}
+
+/** scoreExam scores a handed-in exam. */
+export function scoreExam(r: ExamRecord): ExamScore {
+	const sections = {
+		vocab: tally(r, (it) => it.section === 'vocab'),
+		grammar: tally(r, (it) => it.section === 'grammar'),
+		reading: tally(r, (it) => it.section === 'reading')
+	};
+	const k: Tally = {
+		right: sections.vocab.right + sections.grammar.right,
+		total: sections.vocab.total + sections.grammar.total
+	};
+	const knowledge = { ...k, scaled: scaled(k) };
+	const reading = { ...sections.reading, scaled: scaled(sections.reading) };
+	const both = knowledge.total > 0 && reading.total > 0;
+	const total = knowledge.scaled + reading.scaled;
+	return {
+		knowledge,
+		reading,
+		sections,
+		total,
+		max: both ? 2 * PART_MAX : PART_MAX,
+		passMark: both ? PASS_BOTH : PASS_ONE,
+		passed: both
+			? total >= PASS_BOTH && knowledge.scaled >= PART_MINIMUM && reading.scaled >= PART_MINIMUM
+			: total >= PASS_ONE,
+		partOnly: !both,
+		right: knowledge.right + reading.right,
+		questions: knowledge.total + reading.total
+	};
+}
+
+/** The results per question type, in the order the exam had them. */
+export function byType(r: ExamRecord): { type: string; section: Section; right: number; total: number }[] {
+	const out: { type: string; section: Section; right: number; total: number }[] = [];
+	for (const { item, q } of questionsOf(r.items)) {
+		let row = out.find((x) => x.type === item.type);
+		if (row === undefined) {
+			row = { type: item.type, section: item.section, right: 0, total: 0 };
+			out.push(row);
+		}
+		row.total++;
+		if (isRight(r, q)) row.right++;
+	}
+	return out;
+}
+
+export interface Missed {
+	item: ExamItem;
+	q: ExamQuestion;
+	/** The number of the question in the exam, from 1. */
+	n: number;
+	/** The chosen choice, or null for no answer. */
+	chosen: number | null;
+}
+
+/** The questions answered wrong or not at all, in exam order. */
+export function missedQuestions(r: ExamRecord): Missed[] {
+	return questionsOf(r.items).flatMap(({ item, q }, i) =>
+		isRight(r, q) ? [] : [{ item, q, n: i + 1, chosen: Object.hasOwn(r.answers, q.id) ? r.answers[q.id] : null }]
+	);
+}
+
+/** The words the missed questions tested, once each (by form and reading), in exam order. */
+export function missedWords(r: ExamRecord): NonNullable<ExamTests['word']>[] {
+	const out: NonNullable<ExamTests['word']>[] = [];
+	for (const { q } of missedQuestions(r)) {
+		const w = q.tests?.word;
+		if (w !== undefined && !out.some((x) => x.form === w.form && x.reading === w.reading)) out.push(w);
+	}
+	return out;
+}
+
+/** The grammar lessons the missed questions tested, with how many questions each missed, most first. */
+export function missedGrammar(r: ExamRecord): { lesson: string; missed: number }[] {
+	const out: { lesson: string; missed: number }[] = [];
+	for (const { q } of missedQuestions(r)) {
+		const g = q.tests?.grammar;
+		if (g === undefined) continue;
+		const row = out.find((x) => x.lesson === g);
+		if (row === undefined) out.push({ lesson: g, missed: 1 });
+		else row.missed++;
+	}
+	return out.sort((a, b) => b.missed - a.missed);
+}
