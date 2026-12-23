@@ -243,7 +243,7 @@
 					: t('practice.exam.report.partRight', { right: p.right, total: p.total })}
 			/>
 		{/each}
-		{#if s.combined}
+		{#if s.combined && s.questions > 0}
 			<BarRow
 				label={s.knowledge.total === 0
 					? t('practice.exam.report.reading')

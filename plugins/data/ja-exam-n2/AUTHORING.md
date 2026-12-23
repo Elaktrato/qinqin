@@ -8,7 +8,7 @@ page is the practical side.
 
 - One file per question type in `authored/`, named `<type>.json`, each a JSON list of items:
   `kanji-reading`, `orthography`, `word-formation`, `context`, `paraphrase`, `usage` (vocabulary); `grammar-form`, `sentence-order`, `text-grammar`
-  (grammar); `short-text`, `medium-text`, `long-text`, `compare-texts`, `opinion-text`, `info-search` (reading).
+  (grammar); `short-text`, `medium-text`, `compare-texts`, `opinion-text`, `info-search` (reading).
 - Only `authored/` is edited by hand. `manifest.json`, `paper.json` (how many items an exam draws per type, the time,
   the instructions), `exam.json` (built) and the build script belong to the app.
 - Ids: `n2-<type>-0001` and up, in each file. Take the next free number; never reuse the id of a removed question,
