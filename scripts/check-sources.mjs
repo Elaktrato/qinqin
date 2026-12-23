@@ -475,7 +475,8 @@ export const LITHUANIAN_PACKS = {
 	'lt-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-de-ai': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'lt-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
-	'lt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' }
+	'lt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'lt-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m and n). */

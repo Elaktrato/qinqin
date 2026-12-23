@@ -1204,6 +1204,7 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 | **AI Lithuanian–German meanings** (`lt-de-ai`) | lt→de (`de`) | The German meanings of the `lt-words-ai` words and of the `lt-words` words German Wiktionary gives none, the latter written from English Wiktionary's meanings (hence CC BY-SA) | CC BY-SA 4.0 (same; English Wiktionary contributors) | `ai-gaps.jsonl.gz` and `ai-de.jsonl.gz` beside the tool |
 | **Tatoeba sentences, English** (`lt-sentences-tatoeba-en`) | sentences, en (`-`) | Lithuanian sentences with an English translation, filed under the `lt-words` (and `lt-words-ai`) entries | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`lit`, `eng`, `lit-eng_links`), the export's tags, user languages and reviews |
 | **Tatoeba sentences, German** (`lt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`lit`, `deu`, `lit-deu_links`) |
+| **Lithuanian levels, estimated** (`lt-levels`, bundled) | levels (bundled, not pinned) | Estimated A1–B2 word levels, labelled "not official": 4,730 dictionary words placed by hand with their accent marks in four levels, each level in `lt-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `lt-frequency`; the placements qinqin's own, compatible) | the placements `server/tools/lithuanianpacks/levels-placements.tsv`, `lt-frequency` |
 
 The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
 and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by
@@ -1217,6 +1218,15 @@ or a lemma with several entries of its part of speech (*antis*), is not filed. `
 sentences a teacher review leaves out (empty until the first review of a run's `review-lt.tsv`). A server that leaves
 the AI packs out still imports the sentence packs; the groups filed under AI-written words are usually skipped. Neither sentence pack
 is pinned yet.
+
+**Levels (`lt-levels`, #203).** No openly licensed Lithuanian CEFR word list was found (the VDU learner corpus and its
+CEFR database name no licence that allows reuse). So, as `de-levels` does for German, the levels are qinqin's own
+estimate: agents acting as native-speaker teachers of Lithuanian placed the about 7,200 dictionary words `lt-frequency`
+ranks (A1, A2, B1, B2, above B2, or not a card), then two review rounds evened out each level and added set phrases the
+subtitle list ranks low. `server/tools/lithuanianpacks/REVIEW-levels.md` records the rounds. `go run
+./tools/lithuanianpacks levels` checks every placed word and accented spelling against `lt-words` and `lt-words-ai`
+and orders each level by `lt-frequency`. The pack is bundled (about 220 KB): its words are the placements, its order a
+ranking of a CC BY-SA list, hence CC BY-SA 4.0. Its words reach a server only with `lt-words` installed.
 
 ## Spanish (#207)
 

@@ -23,7 +23,8 @@ const bundledPacks = "../../../plugins/data"
 // scripts/prepare-kanken-levels.mjs (kanken-kanji),
 // scripts/prepare-jlpt-words.mjs (jlpt-words) and
 // scripts/prepare-hsk-syllabus.mjs (hsk-words, hsk-chars) and
-// server/tools/germanpacks levels (de-levels) load as valid levels packs
+// server/tools/germanpacks levels (de-levels) and server/tools/lithuanianpacks
+// levels (lt-levels) load as valid levels packs
 // with their scheme names, units and levels in easy-to-hard order, carry
 // a licence statement and attribution (with the licence file, or for the
 // HSK syllabus, which grants no reuse licence, the CTI Legal Notice terms
@@ -68,6 +69,11 @@ func TestBundledLevelPacks(t *testing.T) {
 		{"de-levels", "German levels, estimated (not official Goethe levels)", "de", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 5017,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE"},
 			[]string{"not the official Goethe-Institut levels", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
+		// qinqin's own estimate (server/tools/lithuanianpacks levels): every
+		// word placed by hand with its accent marks, ordered by lt-frequency.
+		{"lt-levels", "Lithuanian levels, estimated (not official)", "lt", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 4730,
+			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE"},
+			[]string{"not official levels", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
 		// 11,000 syllabus rows less 41 homographs with the reading of an
 		// easier one (本1, 本2 běn).
 		{"hsk-words", "HSK 3.0 (words)", "zh", "word", hsk, 10959,
