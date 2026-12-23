@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamRecord } from './exam';
 import type { ExamItem, ExamQuestion, ExamTests, Section } from './pack';
-import { byType, missedGrammar, missedQuestions, missedWords, PASS_BOTH, scaled, scoreExam } from './report';
+import {
+	byType,
+	explanationOf,
+	missedGrammar,
+	missedQuestions,
+	missedWords,
+	PASS_BOTH,
+	scaled,
+	scoreExam
+} from './report';
 
 const q = (id: string, tests?: ExamTests): ExamQuestion => ({
 	id,
@@ -124,5 +133,25 @@ describe('the missed questions', () => {
 			{ type: 'grammarForm', section: 'grammar', right: 0, total: 1 },
 			{ type: 'textGrammar', section: 'grammar', right: 0, total: 2 }
 		]);
+	});
+});
+
+describe("a question's explanation", () => {
+	const kept = (explanation: Record<string, string>): ExamQuestion => ({ ...q('a'), explanation });
+
+	it("is the event's in the interface language, else the pack's, else the English one", () => {
+		const pack = kept({ en: 'pack en', ja: 'pack ja' });
+		expect(explanationOf(kept({ en: 'en', ja: 'ja' }), pack, 'ja')).toBe('ja');
+		expect(explanationOf(kept({ en: 'en' }), pack, 'ja')).toBe('pack ja');
+		expect(explanationOf(kept({ en: 'en' }), pack, 'de')).toBe('en');
+		expect(explanationOf(kept({}), pack, 'de')).toBe('pack en');
+		expect(explanationOf(kept({}), undefined, 'de')).toBe('');
+	});
+
+	it('is never one of a question the pack has changed since', () => {
+		const pack = kept({ en: 'pack en' });
+		expect(explanationOf(kept({}), { ...pack, stem: 'other' }, 'en')).toBe('');
+		expect(explanationOf(kept({}), { ...pack, answer: 2 }, 'en')).toBe('');
+		expect(explanationOf(kept({}), { ...pack, choices: ['a', 'b', 'd', 'c'] }, 'en')).toBe('');
 	});
 });

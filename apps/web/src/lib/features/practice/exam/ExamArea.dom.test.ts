@@ -23,7 +23,7 @@ vi.mock('./api', async (importOriginal) => ({
 import type { StudyEventBody } from '#lib/api/types.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { goto } from '$app/navigation';
-import { listExamPacks } from './api';
+import { getExamPack, listExamPacks } from './api';
 import ExamArea from './ExamArea.svelte';
 import { examStorage, type RunningExam } from './running';
 
@@ -72,6 +72,7 @@ beforeEach(() => {
 	recorded = [];
 	vi.mocked(loadStudyHistory).mockResolvedValue({ examEvents: [] } as never);
 	vi.mocked(listExamPacks).mockResolvedValue([]);
+	vi.mocked(getExamPack).mockReset().mockResolvedValue(null);
 	vi.mocked(examStorage).mockReturnValue(localStorage);
 	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
 		recorded.push(event);
@@ -191,5 +192,52 @@ describe('the practice exam area', () => {
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(recorded[0]).toEqual(handIn);
 		await waitFor(() => expect(localStorage.getItem(KEY)).toBeNull());
+	});
+
+	// A full exam's event is over the size cap with its explanations, so it is kept without them.
+	describe('a report', () => {
+		const saved = (explanation: Record<string, string>) => {
+			const { startedAt: _s, flagged: _f, translated: _t, instructions: _i, ...rest } = exam(NOW);
+			const items = rest.items.map((it) => ({
+				...it,
+				questions: it.questions.map((q) => ({ ...q, explanation }))
+			}));
+			vi.mocked(loadStudyHistory).mockResolvedValue({
+				examEvents: [
+					{
+						id: 'R1',
+						ts: new Date(NOW).toISOString(),
+						type: 'exam',
+						payload: { ...rest, seconds: 60, items, answers: { 'n1-context-0001': 2 } }
+					}
+				]
+			} as never);
+		};
+		const open = async () => {
+			render(ExamArea, { props: { workspace, route: { view: 'examReport', id: 'R1' } }, context: ctx.context });
+			await fireEvent.click(await screen.findByRole('button', { name: /Question 1/ }));
+		};
+
+		it('takes the explanations its event had no room for from the installed pack', async () => {
+			saved({});
+			vi.mocked(getExamPack).mockResolvedValue({ packId: 'ja-exam-n1', items: exam(NOW).items } as never);
+			await open();
+			expect(await screen.findByText('A task.')).toBeTruthy();
+			expect(vi.mocked(getExamPack)).toHaveBeenCalledExactlyOnceWith('ja-exam-n1');
+		});
+
+		it('does not load the pack when the event has its explanations', async () => {
+			saved({ en: 'Kept.' });
+			await open();
+			expect(await screen.findByText('Kept.')).toBeTruthy();
+			expect(vi.mocked(getExamPack)).not.toHaveBeenCalled();
+		});
+
+		it('still opens when the pack cannot be loaded', async () => {
+			saved({});
+			vi.mocked(getExamPack).mockRejectedValue(new Error('offline'));
+			await open();
+			expect(await screen.findByText('課題')).toBeTruthy();
+		});
 	});
 });
