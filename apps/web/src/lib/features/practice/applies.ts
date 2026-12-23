@@ -11,7 +11,7 @@ const japanese = (language: string) => language === 'ja';
 // A language with a profile of its own (not the fallback): the segmenter and the voices know it.
 const profiled = (language: string) => profileOf(language).code !== '*';
 const chineseOrJapanese = (language: string) => primary(language) === 'zh' || primary(language) === 'ja';
-// Translation exercises: the languages the AI review is written for (the profile's `translation`: zh, ja, de, ru, pt).
+// Translation exercises: the languages the AI review is written for (the profile's `translation`).
 const translated = (language: string) => profileOf(language).translation;
 
 /** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
@@ -34,12 +34,13 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	// The gender of a noun from its article line (the profile's gender aid: German's dictionary gives the article).
 	articles: (language: string) => profileOf(language).genderAid === 'article',
 	// The gender of a noun from its entry's grammar attr, where the profile lists the drill (Russian's ru-words, #722;
-	// Portuguese's pt-words by its article o or a, #746).
+	// Portuguese's pt-words by its article o or a, #746; Spanish's es-words by el or la, #207).
 	genders: (language: string) => profileOf(language).grammarDrills.includes('genders'),
 	// The grammar drills with data of their own, as the profile names them (Russian, #722).
 	'aspect-pairs': (language: string) => profileOf(language).grammarDrills.includes('aspect-pairs'),
 	'case-endings': (language: string) => profileOf(language).grammarDrills.includes('case-endings'),
-	// European Portuguese's plurals of -ão, -l and -m and its verb forms (#746).
+	// European Portuguese's plurals of -ão, -l and -m and its verb forms (#746); Spanish's plurals that change a letter
+	// or an accent and its verb forms with vosotros (#207).
 	plurals: (language: string) => profileOf(language).grammarDrills.includes('plurals'),
 	'verb-forms': (language: string) => profileOf(language).grammarDrills.includes('verb-forms'),
 	[SAMPLE_DRILL]: () => true

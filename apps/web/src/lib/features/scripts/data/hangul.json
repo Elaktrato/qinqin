@@ -5,12 +5,7 @@
 		{
 			"id": "hangul",
 			"language": "ko",
-			"groups": [
-				"consonant",
-				"tense",
-				"vowel",
-				"compound"
-			],
+			"groups": ["consonant", "tense", "vowel", "compound", "cluster"],
 			"items": [
 				{
 					"glyph": "ㄱ",
@@ -291,118 +286,778 @@
 					"group": "compound",
 					"sound": "의",
 					"key": "M, L"
+				},
+				{
+					"glyph": "ㄳ",
+					"roman": "gs/k",
+					"group": "cluster",
+					"sound": "넋",
+					"key": "R, T",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㄱ is said (넋 [넉], soul); before a vowel both are heard.",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄱ gesprochen (넋 [넉], Seele); vor einem Vokal hört man beide."
+					}
+				},
+				{
+					"glyph": "ㄵ",
+					"roman": "nj/n",
+					"group": "cluster",
+					"sound": "앉다",
+					"key": "S, W",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㄴ is said (앉다 [안따], to sit); before a vowel both are heard.",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄴ gesprochen (앉다 [안따], sitzen); vor einem Vokal hört man beide."
+					}
+				},
+				{
+					"glyph": "ㄶ",
+					"roman": "nh/n",
+					"group": "cluster",
+					"sound": "않다",
+					"key": "S, G",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㄴ is said (않다 [안타], not to do). Before a vowel the ㅎ is silent: 않아 [아나]. The ㅎ makes a following ㄱ, ㄷ or ㅈ aspirated: 않고 [안코].",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄴ gesprochen (않다 [안타], nicht tun). Vor einem Vokal ist das ㅎ stumm: 않아 [아나]. Das ㅎ behaucht ein folgendes ㄱ, ㄷ oder ㅈ: 않고 [안코]."
+					}
+				},
+				{
+					"glyph": "ㄺ",
+					"roman": "lg/k",
+					"group": "cluster",
+					"sound": "닭",
+					"key": "F, R",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㄱ is said (닭 [닥], chicken); before a vowel both are heard. Before ㄱ in a verb or adjective it is said ㄹ: 읽고 [일꼬].",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄱ gesprochen (닭 [닥], Huhn); vor einem Vokal hört man beide. Vor ㄱ in einem Verb oder Adjektiv wird es als ㄹ gesprochen: 읽고 [일꼬]."
+					}
+				},
+				{
+					"glyph": "ㄻ",
+					"roman": "lm/m",
+					"group": "cluster",
+					"sound": "삶",
+					"key": "F, A",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㅁ is said (삶 [삼], life); before a vowel both are heard.",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㅁ gesprochen (삶 [삼], Leben); vor einem Vokal hört man beide."
+					}
+				},
+				{
+					"glyph": "ㄼ",
+					"roman": "lb/l",
+					"group": "cluster",
+					"sound": "넓다",
+					"key": "F, Q",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㄹ is said (넓다 [널따], to be wide); before a vowel both are heard. 밟다 [밥따] (to step on) is said with ㅂ.",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄹ gesprochen (넓다 [널따], breit sein); vor einem Vokal hört man beide. 밟다 [밥따] (treten) wird mit ㅂ gesprochen."
+					}
+				},
+				{
+					"glyph": "ㄽ",
+					"roman": "ls/l",
+					"group": "cluster",
+					"sound": "외곬",
+					"key": "F, T",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㄹ is said (외곬 [외골], a single path); before a vowel both are heard.",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄹ gesprochen (외곬 [외골], einziger Weg); vor einem Vokal hört man beide."
+					}
+				},
+				{
+					"glyph": "ㄾ",
+					"roman": "lt/l",
+					"group": "cluster",
+					"sound": "핥다",
+					"key": "F, X",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㄹ is said (핥다 [할따], to lick); before a vowel both are heard.",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄹ gesprochen (핥다 [할따], lecken); vor einem Vokal hört man beide."
+					}
+				},
+				{
+					"glyph": "ㄿ",
+					"roman": "lp/p",
+					"group": "cluster",
+					"sound": "읊다",
+					"key": "F, V",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㅂ is said (읊다 [읍따], to recite); before a vowel both are heard.",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㅂ gesprochen (읊다 [읍따], rezitieren); vor einem Vokal hört man beide."
+					}
+				},
+				{
+					"glyph": "ㅀ",
+					"roman": "lh/l",
+					"group": "cluster",
+					"sound": "잃다",
+					"key": "F, G",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㄹ is said (잃다 [일타], to lose). Before a vowel the ㅎ is silent: 잃어 [이러]. The ㅎ makes a following ㄱ, ㄷ or ㅈ aspirated: 잃고 [일코].",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㄹ gesprochen (잃다 [일타], verlieren). Vor einem Vokal ist das ㅎ stumm: 잃어 [이러]. Das ㅎ behaucht ein folgendes ㄱ, ㄷ oder ㅈ: 잃고 [일코]."
+					}
+				},
+				{
+					"glyph": "ㅄ",
+					"roman": "bs/p",
+					"group": "cluster",
+					"sound": "값",
+					"key": "Q, T",
+					"note": {
+						"en": "A double final consonant: at the end of a syllable only ㅂ is said (값 [갑], price); before a vowel both are heard.",
+						"de": "Ein doppelter Schlusskonsonant: am Silbenende wird nur ㅂ gesprochen (값 [갑], Preis); vor einem Vokal hört man beide."
+					}
 				}
 			],
 			"words": [
 				{
 					"text": "나무",
 					"roman": "namu",
-					"gloss": "tree"
+					"gloss": {
+						"en": "tree",
+						"de": "Baum"
+					}
 				},
 				{
 					"text": "고기",
 					"roman": "gogi",
-					"gloss": "meat"
+					"gloss": {
+						"en": "meat",
+						"de": "Fleisch"
+					}
 				},
 				{
 					"text": "사과",
 					"roman": "sagwa",
-					"gloss": "apple"
+					"gloss": {
+						"en": "apple",
+						"de": "Apfel"
+					}
 				},
 				{
 					"text": "바다",
 					"roman": "bada",
-					"gloss": "sea"
+					"gloss": {
+						"en": "sea",
+						"de": "Meer"
+					}
 				},
 				{
 					"text": "하늘",
 					"roman": "haneul",
-					"gloss": "sky"
+					"gloss": {
+						"en": "sky",
+						"de": "Himmel"
+					}
 				},
 				{
 					"text": "사람",
 					"roman": "saram",
-					"gloss": "person"
-				},
-				{
-					"text": "학교",
-					"roman": "hakgyo",
-					"gloss": "school"
+					"gloss": {
+						"en": "person",
+						"de": "Mensch"
+					}
 				},
 				{
 					"text": "물",
 					"roman": "mul",
-					"gloss": "water"
+					"gloss": {
+						"en": "water",
+						"de": "Wasser"
+					}
 				},
 				{
 					"text": "책",
 					"roman": "chaek",
-					"gloss": "book"
+					"gloss": {
+						"en": "book",
+						"de": "Buch"
+					}
 				},
 				{
 					"text": "집",
 					"roman": "jip",
-					"gloss": "house"
+					"gloss": {
+						"en": "house",
+						"de": "Haus"
+					}
 				},
 				{
 					"text": "밥",
 					"roman": "bap",
-					"gloss": "rice"
+					"gloss": {
+						"en": "rice (cooked)",
+						"de": "Reis (gekocht)"
+					}
 				},
 				{
 					"text": "친구",
 					"roman": "chingu",
-					"gloss": "friend"
+					"gloss": {
+						"en": "friend",
+						"de": "Freund"
+					}
 				},
 				{
 					"text": "가방",
 					"roman": "gabang",
-					"gloss": "bag"
+					"gloss": {
+						"en": "bag",
+						"de": "Tasche"
+					}
 				},
 				{
 					"text": "우유",
 					"roman": "uyu",
-					"gloss": "milk"
+					"gloss": {
+						"en": "milk",
+						"de": "Milch"
+					}
 				},
 				{
 					"text": "아이",
 					"roman": "ai",
-					"gloss": "child"
+					"gloss": {
+						"en": "child",
+						"de": "Kind"
+					}
 				},
 				{
 					"text": "어머니",
 					"roman": "eomeoni",
-					"gloss": "mother"
+					"gloss": {
+						"en": "mother",
+						"de": "Mutter"
+					}
 				},
 				{
 					"text": "아버지",
 					"roman": "abeoji",
-					"gloss": "father"
+					"gloss": {
+						"en": "father",
+						"de": "Vater"
+					}
 				},
 				{
 					"text": "나라",
 					"roman": "nara",
-					"gloss": "country"
+					"gloss": {
+						"en": "country",
+						"de": "Land"
+					}
 				},
 				{
 					"text": "오리",
 					"roman": "ori",
-					"gloss": "duck"
+					"gloss": {
+						"en": "duck",
+						"de": "Ente"
+					}
 				},
 				{
 					"text": "고양이",
 					"roman": "goyangi",
-					"gloss": "cat"
+					"gloss": {
+						"en": "cat",
+						"de": "Katze"
+					}
 				},
 				{
 					"text": "강아지",
 					"roman": "gangaji",
-					"gloss": "puppy"
+					"gloss": {
+						"en": "puppy, doggy",
+						"de": "Welpe, Hündchen"
+					}
 				},
 				{
 					"text": "의자",
 					"roman": "uija",
-					"gloss": "chair"
+					"gloss": {
+						"en": "chair",
+						"de": "Stuhl"
+					}
+				},
+				{
+					"text": "김치",
+					"roman": "gimchi",
+					"gloss": {
+						"en": "kimchi",
+						"de": "Kimchi"
+					}
+				},
+				{
+					"text": "한국",
+					"roman": "hanguk",
+					"gloss": {
+						"en": "Korea",
+						"de": "Korea"
+					}
+				},
+				{
+					"text": "사랑",
+					"roman": "sarang",
+					"gloss": {
+						"en": "love",
+						"de": "Liebe"
+					}
+				},
+				{
+					"text": "노래",
+					"roman": "norae",
+					"gloss": {
+						"en": "song",
+						"de": "Lied"
+					}
+				},
+				{
+					"text": "커피",
+					"roman": "keopi",
+					"gloss": {
+						"en": "coffee",
+						"de": "Kaffee"
+					}
+				},
+				{
+					"text": "버스",
+					"roman": "beoseu",
+					"gloss": {
+						"en": "bus",
+						"de": "Bus"
+					}
+				},
+				{
+					"text": "시계",
+					"roman": "sigye",
+					"gloss": {
+						"en": "clock, watch",
+						"de": "Uhr"
+					}
+				},
+				{
+					"text": "모자",
+					"roman": "moja",
+					"gloss": {
+						"en": "hat, cap",
+						"de": "Mütze, Hut"
+					}
+				},
+				{
+					"text": "바나나",
+					"roman": "banana",
+					"gloss": {
+						"en": "banana",
+						"de": "Banane"
+					}
+				},
+				{
+					"text": "토끼",
+					"roman": "tokki",
+					"gloss": {
+						"en": "rabbit",
+						"de": "Hase, Kaninchen"
+					}
+				},
+				{
+					"text": "딸기",
+					"roman": "ttalgi",
+					"gloss": {
+						"en": "strawberry",
+						"de": "Erdbeere"
+					}
+				},
+				{
+					"text": "빵",
+					"roman": "ppang",
+					"gloss": {
+						"en": "bread",
+						"de": "Brot"
+					}
+				},
+				{
+					"text": "우산",
+					"roman": "usan",
+					"gloss": {
+						"en": "umbrella",
+						"de": "Regenschirm"
+					}
+				},
+				{
+					"text": "눈",
+					"roman": "nun",
+					"gloss": {
+						"en": "eye; snow",
+						"de": "Auge; Schnee"
+					}
+				},
+				{
+					"text": "손",
+					"roman": "son",
+					"gloss": {
+						"en": "hand",
+						"de": "Hand"
+					}
+				},
+				{
+					"text": "발",
+					"roman": "bal",
+					"gloss": {
+						"en": "foot",
+						"de": "Fuß"
+					}
+				},
+				{
+					"text": "돈",
+					"roman": "don",
+					"gloss": {
+						"en": "money",
+						"de": "Geld"
+					}
+				},
+				{
+					"text": "산",
+					"roman": "san",
+					"gloss": {
+						"en": "mountain",
+						"de": "Berg"
+					}
+				},
+				{
+					"text": "꽃",
+					"roman": "kkot",
+					"gloss": {
+						"en": "flower",
+						"de": "Blume"
+					},
+					"pron": "꼳",
+					"rule": "final",
+					"misread": ["꽃", "꼬"]
+				},
+				{
+					"text": "옷",
+					"roman": "ot",
+					"gloss": {
+						"en": "clothes",
+						"de": "Kleidung"
+					},
+					"pron": "옫",
+					"rule": "final",
+					"misread": ["옷", "오"]
+				},
+				{
+					"text": "밖",
+					"roman": "bak",
+					"gloss": {
+						"en": "outside",
+						"de": "draußen"
+					},
+					"pron": "박",
+					"rule": "final",
+					"misread": ["밖", "바"]
+				},
+				{
+					"text": "값",
+					"roman": "gap",
+					"gloss": {
+						"en": "price",
+						"de": "Preis"
+					},
+					"pron": "갑",
+					"rule": "final",
+					"misread": ["값", "갓"]
+				},
+				{
+					"text": "닭",
+					"roman": "dak",
+					"gloss": {
+						"en": "chicken",
+						"de": "Huhn"
+					},
+					"pron": "닥",
+					"rule": "final",
+					"misread": ["닭", "달"]
+				},
+				{
+					"text": "음악",
+					"roman": "eumak",
+					"gloss": {
+						"en": "music",
+						"de": "Musik"
+					},
+					"pron": "으막",
+					"rule": "liaison",
+					"misread": ["음악", "으낙"]
+				},
+				{
+					"text": "한국어",
+					"roman": "hangugeo",
+					"gloss": {
+						"en": "Korean (language)",
+						"de": "Koreanisch"
+					},
+					"pron": "한구거",
+					"rule": "liaison",
+					"misread": ["한국어", "한구어"]
+				},
+				{
+					"text": "웃음",
+					"roman": "useum",
+					"gloss": {
+						"en": "laughter",
+						"de": "Lachen"
+					},
+					"pron": "우슴",
+					"rule": "liaison",
+					"misread": ["웃음", "우즘"]
+				},
+				{
+					"text": "발음",
+					"roman": "bareum",
+					"gloss": {
+						"en": "pronunciation",
+						"de": "Aussprache"
+					},
+					"pron": "바름",
+					"rule": "liaison",
+					"misread": ["발음", "바음"]
+				},
+				{
+					"text": "직업",
+					"roman": "jigeop",
+					"gloss": {
+						"en": "job",
+						"de": "Beruf"
+					},
+					"pron": "지겁",
+					"rule": "liaison",
+					"misread": ["직업", "지업"]
+				},
+				{
+					"text": "한국말",
+					"roman": "hangungmal",
+					"gloss": {
+						"en": "Korean (language), everyday word",
+						"de": "Koreanisch (Sprache), Alltagswort"
+					},
+					"pron": "한궁말",
+					"rule": "nasal",
+					"misread": ["한국말", "한구말"]
+				},
+				{
+					"text": "감사합니다",
+					"roman": "gamsahamnida",
+					"gloss": {
+						"en": "thank you (polite)",
+						"de": "danke (höflich)"
+					},
+					"pron": "감사함니다",
+					"rule": "nasal",
+					"misread": ["감사합니다", "감사하니다"]
+				},
+				{
+					"text": "국물",
+					"roman": "gungmul",
+					"gloss": {
+						"en": "broth, soup",
+						"de": "Brühe"
+					},
+					"pron": "궁물",
+					"rule": "nasal",
+					"misread": ["국물", "구물"]
+				},
+				{
+					"text": "십만",
+					"roman": "simman",
+					"gloss": {
+						"en": "a hundred thousand",
+						"de": "hunderttausend"
+					},
+					"pron": "심만",
+					"rule": "nasal",
+					"misread": ["십만", "시만"]
+				},
+				{
+					"text": "거짓말",
+					"roman": "geojinmal",
+					"gloss": {
+						"en": "lie",
+						"de": "Lüge"
+					},
+					"pron": "거진말",
+					"rule": "nasal",
+					"misread": ["거짓말", "거지말"]
+				},
+				{
+					"text": "학교",
+					"roman": "hakgyo",
+					"gloss": {
+						"en": "school",
+						"de": "Schule"
+					},
+					"pron": "학꾜",
+					"rule": "tense",
+					"misread": ["학교", "하꾜"]
+				},
+				{
+					"text": "식당",
+					"roman": "sikdang",
+					"gloss": {
+						"en": "restaurant",
+						"de": "Restaurant"
+					},
+					"pron": "식땅",
+					"rule": "tense",
+					"misread": ["식당", "시땅"]
+				},
+				{
+					"text": "책상",
+					"roman": "chaeksang",
+					"gloss": {
+						"en": "desk",
+						"de": "Schreibtisch"
+					},
+					"pron": "책쌍",
+					"rule": "tense",
+					"misread": ["책상", "채쌍"]
+				},
+				{
+					"text": "맥주",
+					"roman": "maekju",
+					"gloss": {
+						"en": "beer",
+						"de": "Bier"
+					},
+					"pron": "맥쭈",
+					"rule": "tense",
+					"misread": ["맥주", "매쭈"]
+				},
+				{
+					"text": "숙제",
+					"roman": "sukje",
+					"gloss": {
+						"en": "homework",
+						"de": "Hausaufgabe"
+					},
+					"pron": "숙쩨",
+					"rule": "tense",
+					"misread": ["숙제", "수쩨"]
+				},
+				{
+					"text": "좋다",
+					"roman": "jota",
+					"gloss": {
+						"en": "to be good",
+						"de": "gut sein"
+					},
+					"pron": "조타",
+					"rule": "h",
+					"misread": ["좋다", "조다"]
+				},
+				{
+					"text": "축하",
+					"roman": "chukha",
+					"gloss": {
+						"en": "congratulations",
+						"de": "Glückwunsch"
+					},
+					"pron": "추카",
+					"rule": "h",
+					"misread": ["축하", "추가"]
+				},
+				{
+					"text": "입학",
+					"roman": "iphak",
+					"gloss": {
+						"en": "admission to a school",
+						"de": "Aufnahme an einer Schule"
+					},
+					"pron": "이팍",
+					"rule": "h",
+					"misread": ["입학", "이박"]
+				},
+				{
+					"text": "좋아요",
+					"roman": "joayo",
+					"gloss": {
+						"en": "it is good; I like it",
+						"de": "gut; ich mag es"
+					},
+					"pron": "조아요",
+					"rule": "h",
+					"misread": ["좋아요", "조하요"]
+				},
+				{
+					"text": "많이",
+					"roman": "mani",
+					"gloss": {
+						"en": "a lot",
+						"de": "viel"
+					},
+					"pron": "마니",
+					"rule": "h",
+					"misread": ["많이", "만히"]
+				}
+			],
+			"rules": [
+				{
+					"id": "final",
+					"title": {
+						"en": "Final consonants (batchim)",
+						"de": "Schlusskonsonanten (Batchim)"
+					},
+					"text": {
+						"en": "At the end of a word or before a consonant, every final consonant is said as one of seven sounds: ㄱ [k] (also ㅋ ㄲ), ㄴ [n], ㄷ [t] (also ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ), ㄹ [l], ㅁ [m], ㅂ [p] (also ㅍ) and ㅇ [ng]. The sound is not released: the tongue or the lips close and stay closed. Of a double final only one consonant is said: ㄳ ㄺ as ㄱ, ㄵ ㄶ as ㄴ, ㄼ ㄽ ㄾ ㅀ as ㄹ, ㄻ as ㅁ, ㄿ ㅄ as ㅂ. Before a vowel the final moves on to the next syllable, and both consonants of a double final are heard (닭이 [달기]); only the ㅎ of ㄶ and ㅀ is silent (않아 [아나]).",
+						"de": "Am Wortende oder vor einem Konsonanten wird jeder Schlusskonsonant als einer von sieben Lauten gesprochen: ㄱ [k] (auch ㅋ ㄲ), ㄴ [n], ㄷ [t] (auch ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ), ㄹ [l], ㅁ [m], ㅂ [p] (auch ㅍ) und ㅇ [ng]. Der Laut wird nicht gelöst: Zunge oder Lippen schließen und bleiben geschlossen. Von einem doppelten Schlusskonsonanten wird nur einer gesprochen: ㄳ ㄺ als ㄱ, ㄵ ㄶ als ㄴ, ㄼ ㄽ ㄾ ㅀ als ㄹ, ㄻ als ㅁ, ㄿ ㅄ als ㅂ. Vor einem Vokal rückt der Schlusskonsonant in die nächste Silbe, und man hört beide Konsonanten eines doppelten (닭이 [달기]); nur das ㅎ von ㄶ und ㅀ bleibt stumm (않아 [아나])."
+					},
+					"examples": ["꽃", "옷", "밖", "값", "닭"]
+				},
+				{
+					"id": "liaison",
+					"title": {
+						"en": "Linking (연음)",
+						"de": "Bindung (연음)"
+					},
+					"text": {
+						"en": "When a syllable ends in a consonant and the next one starts with the silent ㅇ, the consonant moves over and starts the next syllable: 음악 [으막], 한국어 [한구거]. A final ㅇ (ng) does not move, and a final ㅎ is dropped instead (좋아요 [조아요]).",
+						"de": "Endet eine Silbe auf einen Konsonanten und beginnt die nächste mit dem stummen ㅇ, rückt der Konsonant hinüber und beginnt die nächste Silbe: 음악 [으막], 한국어 [한구거]. Ein ㅇ (ng) am Silbenende rückt nicht, und ein ㅎ am Silbenende fällt stattdessen weg (좋아요 [조아요])."
+					},
+					"examples": ["음악", "한국어", "웃음", "발음", "직업"]
+				},
+				{
+					"id": "nasal",
+					"title": {
+						"en": "Nasalisation (비음화)",
+						"de": "Nasalierung (비음화)"
+					},
+					"text": {
+						"en": "Before ㄴ or ㅁ, a final said ㄱ, ㄷ or ㅂ becomes ㅇ, ㄴ or ㅁ: 한국말 [한궁말], 거짓말 [거진말], 감사합니다 [감사함니다].",
+						"de": "Vor ㄴ oder ㅁ wird ein Schlusskonsonant, der als ㄱ, ㄷ oder ㅂ gesprochen wird, zu ㅇ, ㄴ oder ㅁ: 한국말 [한궁말], 거짓말 [거진말], 감사합니다 [감사함니다]."
+					},
+					"examples": ["한국말", "감사합니다", "국물", "십만", "거짓말"]
+				},
+				{
+					"id": "tense",
+					"title": {
+						"en": "Tensing (경음화)",
+						"de": "Gespannte Laute (경음화)"
+					},
+					"text": {
+						"en": "After a final said ㄱ, ㄷ or ㅂ, a following ㄱ ㄷ ㅂ ㅅ ㅈ is said tense, like ㄲ ㄸ ㅃ ㅆ ㅉ: 학교 [학꾜], 식당 [식땅], 맥주 [맥쭈]. Neither the spelling nor the romanisation shows it.",
+						"de": "Nach einem Schlusskonsonanten, der als ㄱ, ㄷ oder ㅂ gesprochen wird, wird ein folgendes ㄱ ㄷ ㅂ ㅅ ㅈ gespannt gesprochen, wie ㄲ ㄸ ㅃ ㅆ ㅉ: 학교 [학꾜], 식당 [식땅], 맥주 [맥쭈]. Weder die Schreibung noch die Umschrift zeigt es."
+					},
+					"examples": ["학교", "식당", "책상", "맥주", "숙제"]
+				},
+				{
+					"id": "h",
+					"title": {
+						"en": "ㅎ: aspiration and the silent ㅎ",
+						"de": "ㅎ: Behauchung und stummes ㅎ"
+					},
+					"text": {
+						"en": "ㅎ next to ㄱ, ㄷ, ㅂ or ㅈ makes it aspirated, ㅋ ㅌ ㅍ ㅊ: 좋다 [조타], 축하 [추카], 입학 [이팍]. Before a vowel a final ㅎ is not said: 좋아요 [조아요], 많이 [마니].",
+						"de": "ㅎ neben ㄱ, ㄷ, ㅂ oder ㅈ macht daraus behauchtes ㅋ ㅌ ㅍ ㅊ: 좋다 [조타], 축하 [추카], 입학 [이팍]. Vor einem Vokal wird ein ㅎ am Silbenende nicht gesprochen: 좋아요 [조아요], 많이 [마니]."
+					},
+					"examples": ["좋다", "축하", "입학", "좋아요", "많이"]
 				}
 			]
 		}

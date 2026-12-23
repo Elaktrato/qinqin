@@ -106,7 +106,10 @@ async function shoot(
 	if (screen === 'roadmap') {
 		await page.goto('/courses');
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-		const cont = text['courses.roadmap.continue'].replace('{lesson}', text['courses.lesson.reading'] ?? '');
+		// "Continue: <unit> · Reading": a lesson known by its kind names its unit (courses.roadmap.unitLesson).
+		const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		const [before, after] = text['courses.roadmap.continue'].split('{lesson}');
+		const cont = new RegExp(`^${esc(before)}.+${esc(text['courses.lesson.reading'] ?? '')}${esc(after ?? '')}$`);
 		await expect(page.getByRole('link', { name: cont }).first()).toBeVisible();
 	} else if (screen === 'sounds') {
 		// Where the stress falls: the rules, then each example with its IPA (café /u kɐˈfɛ/) in the IPA face.

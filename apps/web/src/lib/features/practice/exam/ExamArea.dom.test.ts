@@ -23,8 +23,9 @@ vi.mock('./api', async (importOriginal) => ({
 import type { StudyEventBody } from '#lib/api/types.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { goto } from '$app/navigation';
-import { listExamPacks } from './api';
+import { getExamPack, listExamPacks } from './api';
 import ExamArea from './ExamArea.svelte';
+import type { ExamPackInfo } from './pack';
 import { examStorage, type RunningExam } from './running';
 
 const NOW = Date.parse('2026-12-23T09:00:00Z');
@@ -35,6 +36,7 @@ const exam = (startedAt: number): RunningExam => ({
 	pack: 'ja-exam-n1',
 	version: '1',
 	level: 'n1',
+	scoring: 'jlpt',
 	mode: 'part',
 	part: 'vocab',
 	minutes: 10,
@@ -72,6 +74,7 @@ beforeEach(() => {
 	recorded = [];
 	vi.mocked(loadStudyHistory).mockResolvedValue({ examEvents: [] } as never);
 	vi.mocked(listExamPacks).mockResolvedValue([]);
+	vi.mocked(getExamPack).mockResolvedValue(null);
 	vi.mocked(examStorage).mockReturnValue(localStorage);
 	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
 		recorded.push(event);
@@ -191,5 +194,68 @@ describe('the practice exam area', () => {
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(recorded[0]).toEqual(handIn);
 		await waitFor(() => expect(localStorage.getItem(KEY)).toBeNull());
+	});
+
+	it('fetches every listed level once, so the device keeps it for starting offline', async () => {
+		const info = (packId: string, level: string): ExamPackInfo => ({
+			packId,
+			name: packId,
+			scoring: 'jlpt',
+			version: '1',
+			language: 'ja',
+			level,
+			license: 'CC-BY-4.0',
+			attribution: '',
+			notice: '',
+			minutes: 110,
+			shortMinutes: 30,
+			types: []
+		});
+		vi.mocked(listExamPacks).mockResolvedValue([info('ja-exam-n1', 'n1'), info('ja-exam-n2', 'n2')]);
+		const answer = new Map<string, () => void>();
+		vi.mocked(getExamPack).mockImplementation(
+			(id) =>
+				new Promise((done) =>
+					// A pack as the server answers it, minus what this test does not read.
+					answer.set(id, () => done({ ...info(id, 'n1'), hash: '', items: [] } as never))
+				)
+		);
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		// The home's pack: the screen and the keeping share one fetch.
+		await waitFor(() => expect(answer.has('ja-exam-n1')).toBe(true));
+		await Promise.resolve();
+		expect(vi.mocked(getExamPack)).toHaveBeenCalledTimes(1);
+		answer.get('ja-exam-n1')?.();
+		await waitFor(() => expect(answer.has('ja-exam-n2')).toBe(true));
+		answer.get('ja-exam-n2')?.();
+		await Promise.resolve();
+		await Promise.resolve();
+		expect(vi.mocked(getExamPack).mock.calls.map(([id]) => id)).toEqual(['ja-exam-n1', 'ja-exam-n2']);
+	});
+
+	it('keeps the other levels without fetching an unreadable home pack again', async () => {
+		const info = (packId: string): ExamPackInfo => ({
+			packId,
+			name: packId,
+			scoring: 'jlpt',
+			version: '1',
+			language: 'ja',
+			level: packId.slice(-2),
+			license: 'CC-BY-4.0',
+			attribution: '',
+			notice: '',
+			minutes: 110,
+			shortMinutes: 30,
+			types: []
+		});
+		vi.mocked(listExamPacks).mockResolvedValue([info('ja-exam-n1'), info('ja-exam-n2'), info('ja-exam-n3')]);
+		vi.mocked(getExamPack).mockImplementation(async (id) =>
+			id === 'ja-exam-n1' ? null : ({ ...info(id), hash: '', items: [] } as never)
+		);
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(vi.mocked(getExamPack)).toHaveBeenCalledWith('ja-exam-n3'));
+		expect(await screen.findByText(/could not be read/)).toBeTruthy();
+		await Promise.resolve();
+		expect(vi.mocked(getExamPack).mock.calls.filter(([id]) => id === 'ja-exam-n1')).toHaveLength(1);
 	});
 });

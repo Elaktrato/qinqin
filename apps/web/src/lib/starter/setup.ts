@@ -255,3 +255,14 @@ export function meaningStep(
 	if (wanted === null || wanted.join() === ws.storedOrder.join()) return null;
 	return wanted;
 }
+
+/**
+ * pickedFirst: the workspace order with the languages picked in step 1 first (in the order picked), then the rest as
+ * they were; null when it already starts with them. A server makes a workspace for every installed language, and a
+ * device without a remembered workspace opens the first of the order: without this, a learner who picked Chinese
+ * opens Japanese on their phone.
+ */
+export function pickedFirst(listIds: readonly number[], picked: readonly number[]): number[] | null {
+	if (picked.every((id, i) => listIds[i] === id)) return null;
+	return [...picked, ...listIds.filter((id) => !picked.includes(id))];
+}

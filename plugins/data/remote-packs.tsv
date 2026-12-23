@@ -7,7 +7,8 @@
 cedict	2026-11-11	3991846	d966dd56e159365476b3ce14d55c5dc8b3edf50e9d9e7eb6d99040e24872c8a2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/cedict.zip	zh	-
 de-frequency	2026-12-22	822790	30e0fb492e343b18561a795a2ac6731dbbc6b863743e9fa69070b85ea2771583	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/de-frequency.zip	de	-
 de-hr-ai	2026-12-22	1883529	45e0217834f5c894b9f00f0628a66584f40fc5aeee3aa97792ecf2bba6111e1a	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/de-hr-ai.zip	de	hr
-de-sentences-tatoeba-hr	2026-12-18	120544	72d7d35405f0f9fb2724474fa68378ccc2b65da590e65773e1f3d9f56dd1f46c	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-18/de-sentences-tatoeba-hr.zip	de	-
+de-sentences-tatoeba-en	2026-12-23	5900337	dc2973b8dc9d4261bbf1b930a0c1e57585a0046729c0d43060c2401782206b12	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/de-sentences-tatoeba-en.zip	de	-
+de-sentences-tatoeba-hr	2026-12-23	120550	4ecb0dbcc9f6e43a81b93c93043048c1b24e9c9105a2f64ce7e52e9c80662b16	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/de-sentences-tatoeba-hr.zip	de	hr
 dewiktionary-hr	2026-12-22	605379	51f90260b5c40fa8d6ccd98012358562939a129d445d80bf717bcc6025191341	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/dewiktionary-hr.zip	de	hr
 dewiktionary-pt-de	kaikki-2026-12-22+qinqin@194b924d5	417183	b5559bdce3c2ef508acf3ae572ef035306603a8f2d4f5b8e01804f213c6f94ba	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/dewiktionary-pt-de.zip	pt	de
 dewiktionary-ru-de	openrussian@50e210c+kaikki@2026-12-23+qinqin@b25ee3730	11474	a4d6a4f0a7a92a34ed45e13ed4ec564c111c9d3d5b1c2d8c98430e2d42e8ab54	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/dewiktionary-ru-de.zip	ru	de

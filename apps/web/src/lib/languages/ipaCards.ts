@@ -1,5 +1,5 @@
 // Show IPA on cards (#745, Portuguese plan P8; docs/contracts/settings/ipa-cards.json): a language whose profile has
-// `ipa` (Portuguese) shows its words' IPA readings on a card with the answer only, by default, or never, per workspace
+// `ipa` (Portuguese, Spanish #207) shows its words' IPA readings on a card with the answer only, by default, or never, per workspace
 // (the workspace-settings key `ipaCards`). On a card's front an IPA reading is never shown and never a hint, whatever the
 // mode; the word page and the lookup popup always show it. A language without `ipa` (German) keeps its IPA as a plain
 // reading, on both sides.

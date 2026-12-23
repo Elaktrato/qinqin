@@ -2,6 +2,7 @@
 	// The question list: one numbered square per question, filled when answered, a warm ring when flagged, the open
 	// screen's outlined; each square says its state in its name, never colour alone.
 	import { t } from '#lib/i18n/index.ts';
+	import type { ExamAnswer } from './pack';
 
 	let {
 		questions,
@@ -12,7 +13,7 @@
 	}: {
 		/** The questions to show, with their number in the exam (from 0). */
 		questions: readonly { id: string; n: number }[];
-		answers: Readonly<Record<string, number>>;
+		answers: Readonly<Record<string, ExamAnswer>>;
 		flagged: readonly string[];
 		current?: readonly number[];
 		onpick: (n: number) => void;

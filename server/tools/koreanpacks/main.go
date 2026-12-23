@@ -33,6 +33,38 @@
 //
 // lemma-rules writes the rule table of the ko-lemma pack (lemma.go): the rules that lead
 // 학교에서는, 갔어요 and 추워서 back to 학교, 가다 and 춥다.
+//
+//	go run ./tools/koreanpacks wiktionary --words <dir>/ko-words --extract <kaikki Korean JSONL> --version <v> --out <dir>
+//
+// wiktionary (Korean plan K4) writes ko-words-wiktionary (a language-only
+// word pack, keys enwikt:<word>|<pos>) and enwiktionary-ko-en (their English
+// meanings, coarse senses labelled and last) from kaikki.org's extract of
+// English Wiktionary's Korean entries: the Hangul words of two syllables or
+// more that ko-words lacks, with their pronunciation and Hanja when given
+// (wiktionary.go).
+//
+//	go run ./tools/koreanpacks frequency --words <dir>/ko-words --words <dir>/ko-words-wiktionary
+//	    --list ko_full.txt [--meanings <dir>/krdict-en ...] --version <v> --out <dir>
+//
+// frequency (K5a) checks FrequencyWords' ko_full.txt against
+// frequency-pin.json and writes ko-frequency: each listed form's count added
+// to the words the ko-lemma rules lead it to and to their particles (the
+// rule for a form read several ways is in frequency.go and REPORT-frequency.md),
+// less frequency-stoplist.tsv, with frequency-contractions.tsv for contracted
+// spoken forms; with --meanings also gaps.tsv, the frequent words a pair has
+// no meaning for.
+//
+//	go run ./tools/koreanpacks levels --words <dir>/ko-words --frequency <dir>/ko-frequency --version <v> --out <dir>
+//
+// levels (K5b) writes ko-levels: krdict's own learner levels (not TOPIK),
+// each most frequent first, the advanced level split into its 2,000 most
+// frequent words and the rest (levels.go).
+//
+//	go run ./tools/koreanpacks hanja --unihan ../plugins/data/unihan/Unihan.zip --version <Unihan version> --out ../plugins/data
+//
+// hanja (K9) writes ko-hanja-chars (a Korean character entry for every Hanja
+// Unihan gives a Hangul reading) and ko-hanja (the 1,800 education Hanja as
+// a levels pack) from the Unicode Unihan database (hanja.go).
 package main
 
 import (
@@ -60,8 +92,20 @@ func run(args []string, stdout, stderr io.Writer) error {
 		}
 		return writeLemmaRules(*path)
 	}
+	if len(args) > 0 {
+		switch args[0] {
+		case "frequency":
+			return runFrequency(args[1:], stdout)
+		case "levels":
+			return runLevels(args[1:], stdout)
+		case "wiktionary":
+			return runWiktionary(args[1:], stdout)
+		case "hanja":
+			return runHanja(args[1:], stdout)
+		}
+	}
 	if len(args) == 0 || args[0] != "build" {
-		return errors.New("usage: koreanpacks build --krdict <dir> --version <version> --out <dir> [--pin <pin.json>]\n       koreanpacks lemma-rules [--out <rules.json>]")
+		return errors.New("usage: koreanpacks build --krdict <dir> --version <version> --out <dir> [--pin <pin.json>] [--overrides <file>]\n       koreanpacks lemma-rules [--out <rules.json>]")
 	}
 	fs := flag.NewFlagSet("build", flag.ContinueOnError)
 	fs.SetOutput(stderr)
@@ -70,6 +114,7 @@ func run(args []string, stdout, stderr io.Writer) error {
 	fs.StringVar(&c.version, "version", "", "the packs' version")
 	fs.StringVar(&c.out, "out", "", "the output folder")
 	fs.StringVar(&c.pin, "pin", "tools/koreanpacks/pin.json", "the pin of the export")
+	fs.StringVar(&c.overrides, "overrides", "", "a meaning-overrides file instead of the embedded overrides.tsv (tests)")
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
 	}

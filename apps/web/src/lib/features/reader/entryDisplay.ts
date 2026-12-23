@@ -5,7 +5,7 @@ import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '#l
 import { formatNumber } from '#lib/i18n/format.ts';
 import type { LookupResult } from '#lib/api/types.ts';
 import { formatReading } from '#lib/languages/format.ts';
-import { hasInWordReadings, profileOf } from '#lib/languages/profiles.ts';
+import { hasInWordReadings, isBracketReading, profileOf, soundsAsWritten } from '#lib/languages/profiles.ts';
 import { stressedSpellings, stressedVowels } from '#lib/languages/stress.ts';
 import { MARK_TAGS, scopeLabelKey, unitsOf } from '#lib/entry/entrySenses.ts';
 import { TAG_ANTONYM, TAG_READING, TAG_LABELLED, TAG_SHORT, type SenseMark } from '#lib/entry/senseDisplay.ts';
@@ -26,7 +26,9 @@ export function rubyReading(r: LookupResult, lang: string): string {
  * readingLine is the plain-text reading shown beside the term: every
  * pinyin reading of a Chinese entry joined with " · " (Chinese keeps one
  * entry per written form), or the on/kun readings of a Japanese character
- * grouped by type. Empty for a Japanese word, whose reading is ruby.
+ * grouped by type. Empty for a Japanese word, whose reading is ruby. A
+ * Korean word shows its standard pronunciation in brackets only where the
+ * sound differs from the spelling (학교 [학꾜], nothing for 나무; plan K7).
  * `shows` is the hidden-romanisation rule (#284, useRomanisation().shows):
  * a hidden type is left out, and so is the untyped fallback of a Chinese
  * entry (its pinyin); with pinyin hidden a Chinese entry shows its bopomofo.
@@ -39,6 +41,12 @@ export function readingLine(r: LookupResult, lang: string, shows: (type: string)
 		const values = [...new Set(r.readings.filter((x) => x.type === type).map((x) => x.value))];
 		return values.length > 0 ? values.join(' · ') : type === 'pinyin' ? r.reading : '';
 	}
+	const pron = [
+		...new Set(
+			r.readings.filter((x) => isBracketReading(x.type) && !soundsAsWritten(x, r.term)).map((x) => `[${x.value}]`)
+		)
+	];
+	if (pron.length > 0) return pron.join(' ');
 	if (r.kind !== 'character') return '';
 	const byType = new Map<string, string[]>();
 	for (const reading of r.readings) {

@@ -5358,6 +5358,9 @@
 					"shortMinutes": {
 						"type": "number"
 					},
+					"scoring": {
+						"type": "string"
+					},
 					"types": {
 						"items": {
 							"$ref": "#/components/schemas/ExamPaperTypeBody"
@@ -5377,6 +5380,7 @@
 					"hash",
 					"minutes",
 					"shortMinutes",
+					"scoring",
 					"types"
 				],
 				"type": "object"
@@ -5416,6 +5420,9 @@
 					"shortMinutes": {
 						"type": "number"
 					},
+					"scoring": {
+						"type": "string"
+					},
 					"types": {
 						"items": {
 							"$ref": "#/components/schemas/ExamPaperTypeBody"
@@ -5441,6 +5448,7 @@
 					"hash",
 					"minutes",
 					"shortMinutes",
+					"scoring",
 					"types",
 					"items"
 				],
@@ -5549,6 +5557,12 @@
 						},
 						"type": "array"
 					},
+					"accept": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
 					"explanation": {
 						"additionalProperties": {
 							"type": "string"
@@ -5560,6 +5574,12 @@
 					},
 					"passage": {
 						"$ref": "#/components/schemas/Passage"
+					},
+					"bank": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
 					},
 					"questions": {
 						"items": {
@@ -5590,14 +5610,17 @@
 						"type": "array"
 					},
 					"answer": {
-						"type": [
-							"number",
-							"null"
-						]
+						"type": "number"
 					},
 					"order": {
 						"items": {
 							"type": "number"
+						},
+						"type": "array"
+					},
+					"accept": {
+						"items": {
+							"type": "string"
 						},
 						"type": "array"
 					},
@@ -5614,8 +5637,6 @@
 				"required": [
 					"id",
 					"stem",
-					"choices",
-					"answer",
 					"explanation"
 				],
 				"type": "object"

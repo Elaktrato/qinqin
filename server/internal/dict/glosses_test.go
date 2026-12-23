@@ -4,8 +4,10 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 
 	"qinqin/internal/dbtest"
@@ -142,5 +144,29 @@ func TestGlossesRefuseMalformedPacks(t *testing.T) {
 		if _, err := dict.ImportLexicon(context.Background(), sqlDB, glossesPack(t, body)); err == nil {
 			t.Errorf("%s: accepted", name)
 		}
+	}
+}
+
+// TestParseGlossesLargePack: a meaning pack with more lines than the old
+// 100,000 limit (enwiktionary-es-en has 128,087, #207) parses; one over the
+// limit does not.
+func TestParseGlossesLargePack(t *testing.T) {
+	pack := func(n int) []byte {
+		var b strings.Builder
+		b.WriteString(`{"entries":[`)
+		for i := range n {
+			if i > 0 {
+				b.WriteByte(',')
+			}
+			fmt.Fprintf(&b, `{"word":"w%d","glosses":["g"]}`, i)
+		}
+		b.WriteString(`]}`)
+		return []byte(b.String())
+	}
+	if n, err := dict.ParseGlosses(pack(130000)); err != nil || n != 130000 {
+		t.Fatalf("130,000 lines: %d, %v", n, err)
+	}
+	if _, err := dict.ParseGlosses(pack(250001)); err == nil {
+		t.Fatal("250,001 lines parsed, want the line limit")
 	}
 }

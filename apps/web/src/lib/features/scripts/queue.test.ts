@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { clusterKeys, typeJamo } from '#lib/languages/hangulInput.ts';
+import { isCorrect } from './run';
 import { allSystems, systemById } from './packs';
 import { DAY, MINUTE, type ItemState } from './progress';
 import {
@@ -9,10 +11,13 @@ import {
 	itemQuestion,
 	pairQuestion,
 	pickIds,
+	pronQuestion,
+	readIds,
 	seeded,
 	shows,
 	shuffle,
 	syllableQuestion,
+	wordId,
 	wordQuestion
 } from './queue';
 
@@ -299,5 +304,83 @@ describe('Cyrillic italic forms, stress and hard and soft syllables (#711)', () 
 		expect(itemQuestion(cyr, 'type', letter('ч'), seeded(1)).phonetic).toBe('H');
 		expect(itemQuestion(cyr, 'type', letter('ё'), seeded(1)).phonetic).toBeNull();
 		expect(itemQuestion(hangul, 'type', hangul.items[0], seeded(1))).not.toHaveProperty('phonetic');
+	});
+
+	it('a lone final cluster can be typed with the hinted keys on the on-screen 2-set keyboard (ㄱ ㅅ for ㄳ)', () => {
+		for (const item of hangul.items.filter((i) => i.group === 'cluster')) {
+			const q = itemQuestion(hangul, 'type', item, seeded(1));
+			const parts = [...clusterKeys(item.glyph)!];
+			expect(isCorrect(q, typeJamo(parts)), item.glyph).toBe(true);
+			expect(isCorrect(q, item.glyph), item.glyph).toBe(true);
+		}
+	});
+});
+
+describe('sound-change reading (Korean plan K10)', () => {
+	const ruleWords = hangul.words.filter((w) => w.rule !== undefined);
+
+	it('has the five rules, each with words that say how they are pronounced', () => {
+		expect(hangul.rules.map((r) => r.id)).toEqual(['final', 'liaison', 'nasal', 'tense', 'h']);
+		for (const r of hangul.rules) expect(ruleWords.filter((w) => w.rule === r.id).length).toBeGreaterThanOrEqual(5);
+		for (const w of ruleWords) {
+			expect(w.pron).toBeTruthy();
+			expect(w.pron).not.toBe(w.text);
+			expect(w.misread?.length).toBeGreaterThan(0);
+		}
+	});
+
+	it('asks how 음악 is said among bracketed Hangul readings', () => {
+		const w = hangul.words.find((x) => x.text === '음악')!;
+		const q = pronQuestion(hangul, w, seeded(1));
+		expect(q.answer).toBe('[으막]');
+		expect(q.accepts).toEqual(['[으막]']);
+		expect(q.options).toContain('[으막]');
+		expect(q.options).toContain('[음악]');
+		expect(q.options.every((o) => o.startsWith('[') && o.endsWith(']'))).toBe(true);
+		expect(q.scriptChoices).toBe(true);
+		expect(q.gloss?.en).toBe('music');
+	});
+
+	it('shows the rule once: with the first word of a rule met, not with a later one', () => {
+		// Every plain word is known and not due, so the round asks the rule words.
+		const map = new Map(
+			hangul.words.filter((w) => w.rule === undefined).map((w) => [wordId(hangul, w), st(3, T0 + 30 * DAY)])
+		);
+		const round = buildRound(hangul, 'read', map, T0, seeded(2));
+		const asked = round.filter((q) => q.itemId.includes(':word:'));
+		expect(asked.length).toBeGreaterThan(0);
+		const byRule = new Map<string, number>();
+		for (const q of asked) {
+			const w = hangul.words.find((x) => wordId(hangul, x) === q.itemId)!;
+			expect(q.scriptChoices).toBe(true);
+			const rule = hangul.rules.find((r) => r.id === w.rule)!;
+			if (q.note !== undefined && q.note.en === rule.text.en) byRule.set(rule.id, (byRule.get(rule.id) ?? 0) + 1);
+		}
+		for (const n of byRule.values()) expect(n).toBe(1);
+		expect(byRule.size).toBeGreaterThan(0);
+
+		// Once a word of the rule has been answered, the rule text is not shown again.
+		const metAll = new Map([
+			...map,
+			...ruleWords.slice(0, 1).map((w) => [wordId(hangul, w), st(1, T0 + DAY)] as const)
+		]);
+		const later = buildRound(hangul, 'read', metAll, T0, seeded(2));
+		const first = ruleWords[0];
+		for (const q of later) {
+			const w = hangul.words.find((x) => wordId(hangul, x) === q.itemId);
+			if (w?.rule !== first.rule) continue;
+			expect(q.note?.en).not.toBe(hangul.rules.find((r) => r.id === first.rule)!.text.en);
+		}
+	});
+
+	it('keeps rule words out of the options of the plain reading questions', () => {
+		const ruleRomans = new Set(ruleWords.map((w) => w.roman));
+		const plain = hangul.words.filter((w) => w.rule === undefined);
+		for (const w of plain) {
+			const q = wordQuestion(hangul, w, seeded(4));
+			for (const o of q.options)
+				if (o !== w.roman) expect(ruleRomans.has(o) && !plain.some((p) => p.roman === o)).toBe(false);
+		}
+		expect(readIds(hangul)).toHaveLength(hangul.words.length);
 	});
 });

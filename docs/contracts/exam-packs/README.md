@@ -1,13 +1,14 @@
 # Exam packs
 
-Practice exams for one level of one language (#659): `ja-exam-n1` holds questions at about JLPT N1. An exam pack
+Practice exams for one level of one language (#659): `ja-exam-n1` holds questions at about JLPT N1, `zh-exam-hsk3`
+questions at about HSK 3 (the new HSK, in force from July 2026). An exam pack
 is a collection of questions, each tagged with its section, its question type and, optionally, the dictionary word
 or grammar lesson it tests, and the paper the level's exam follows. A practice exam draws its questions from the
 collection at random, type by type, as many as the paper asks; a reading text and its questions are one item, so
 they are always drawn together and shown on one screen. There is no listening part.
 
-Nothing in a pack is taken from a JLPT paper, a preparation book or other published material
-(`plugins/data/ja-exam-n1/AUTHORING.md`).
+Nothing in a pack is taken from a JLPT or HSK paper, a preparation book or other published material
+(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/zh-exam-hsk3/AUTHORING.md`).
 
 ## Authored files and the build
 
@@ -24,7 +25,7 @@ names (`plugins/data/<pack>/lessons.json`) and warns about two questions with th
 
 ## Question types
 
-In exam order. A type's `section` is fixed.
+A type's `section` is fixed; the paper sets the order. The JLPT types:
 
 | Type | Section | Item | Stem |
 |---|---|---|---|
@@ -42,8 +43,19 @@ In exam order. A type's `section` is fixed.
 | `opinion-text` | `reading` | a text with questions | |
 | `info-search` | `reading` | a text with questions | tables as lines `\| a \| b \|` |
 
+The HSK types (sections `reading` and `writing`):
+
+| Type | Section | Item | Stem |
+|---|---|---|---|
+| `match-reply` | `reading` | a bank with questions | each question's stem is a sentence; the bank holds the replies |
+| `word-bank` | `reading` | a bank with questions | each stem holds one gap `（　　）`; the bank holds the words |
+| `short-text` | `reading` | a text with questions | as above |
+| `medium-text` | `reading` | a text with questions | as above |
+| `write-character` | `writing` | one question | the sentence with one gap holding the pinyin of the character to write, `（yě）` |
+
 A gap is `（` and `）` with only spaces (ASCII or U+3000) between them. An underline is two underscores on each side
-of text holding no underscore. A blank is exactly `＿＿＿` (three U+FF3F) or `＿★＿`.
+of text holding no underscore. A blank is exactly `＿＿＿` (three U+FF3F) or `＿★＿`. A pinyin gap is `（` and `）`
+around pinyin only: Latin letters, tone-marked vowels, `ü` and spaces.
 
 ## Items
 
@@ -79,7 +91,8 @@ A text item (`label` only when the passage holds several texts, each with its ow
 
 - `id`: `<level>-<type>-` and four to six digits (`n1-context-0001`), unique in the pack and never reused for
   another question, also after one is removed. A text item's questions are its id plus `-1`, `-2`, … in order.
-- `choices`: exactly four, distinct and non-empty after trimming. `answer`: the index of the right one, 0 to 3.
+- `choices`: exactly as many as the paper's `choices` (4 unless it says 3; `sentence-order` always 4), distinct and
+  non-empty after trimming. `answer`: the index of the right one.
 - `explanation`: per language, `en` required (other keys are language codes such as `de` or `zh-Hans`); shown in the
   report under a missed question.
 - `tests` (optional): `{"word": {"form", "reading"}}` (the dictionary word: written form and, optionally, kana
@@ -92,6 +105,27 @@ A text item (`label` only when the passage holds several texts, each with its ow
 - A single question has no `passage` or `questions`; a text item has none of the single-question fields (`stem`,
   `choices`, `answer`, `order`, `explanation`, `tests`) at its top. Its questions have the single-question fields
   without `section` and `type`. A text item has 1 to 10 questions and 1 to 4 texts (`compare-texts` at least 2).
+- A bank item (`match-reply`, `word-bank`) has a `bank` of 3 to 7 distinct options and 1 to 10 questions, no more
+  than the bank's options, and nothing else of a text item (no `passage`). Its questions have no `choices`: `answer` is
+  the index of a bank option, and no two questions of the item share one, as on the paper (each option used once at
+  most, the rest are distractors).
+
+  ```json
+  {"id": "hsk3-word-bank-0001", "section": "reading", "type": "word-bank",
+   "bank": ["健康", "突然", "习惯", "满意", "安静", "经过"],
+   "questions": [{"id": "hsk3-word-bank-0001-1", "stem": "图书馆里很（　　），大家都在看书。", "answer": 4,
+                  "explanation": {"en": "…"}, "tests": {"word": {"form": "安静", "reading": "ānjìng"}}}]}
+  ```
+
+- A `write-character` question has no `choices` or `answer` but `accept`: 1 to 4 accepted answers (the character,
+  without spaces around it). A typed answer is right when, trimmed, it is one of them.
+
+  ```json
+  {"id": "hsk3-write-character-0001", "section": "writing", "type": "write-character",
+   "stem": "她们已经出发了，咱们（yě）走吧。", "accept": ["也"], "explanation": {"en": "…"}}
+  ```
+
+- A word's `reading` is kana for Japanese and pinyin for Chinese.
 - Unknown members are refused.
 
 ## paper.json
@@ -101,6 +135,8 @@ The exam a level follows:
 ```json
 {
   "level": "n1",
+  "scoring": "jlpt",
+  "choices": 4,
   "minutes": 110,
   "shortMinutes": 30,
   "types": [
@@ -109,9 +145,15 @@ The exam a level follows:
 }
 ```
 
-- `level`: 1 to 8 of `a-z` and `0-9`, the prefix of every id.
+- `level`: 1 to 8 of `a-z` and `0-9`, the prefix of every id (`n1`, `hsk3`).
+- `scoring` (optional): `jlpt` (the default) or `hsk`, how a report scores the exam ("Scores"). Only an absent
+  `scoring` or `choices` means the default; an empty, zero or null one is refused, and so is a member in another letter
+  case.
+- `choices` (optional): 3 or 4 (the default), the choices of every choice question but `sentence-order`.
 - `minutes` (1 to 300) is the full exam's time, `shortMinutes` the short exam's, no longer.
-- `types`: known types, each once, in exam order; `items` (1 to 100) is how many items a full exam draws of the type,
+- `types`: known types, each once, in exam order (the paper's own order, but each section's types together and the
+  sections in the order vocab, grammar, reading, writing); an `hsk` paper has only reading and writing types, a `jlpt`
+  paper no writing types; `items` (1 to 100) is how many items a full exam draws of the type,
   `short` (0 to `items`) how many a short exam draws; `instruction` is the line printed above the type, in the
   pack's language (required) and optionally others.
 
@@ -124,17 +166,26 @@ What the build writes and the server imports (type `exam`, format `exam-json`, o
  "items": […]}
 ```
 
-`paper` is `paper.json` without `level`; `items` are the authored items, type by type in exam order and in file order
+An HSK pack's paper also writes `scoring` and `choices`:
+
+```json
+{"version": 1, "language": "zh", "level": "hsk3",
+ "paper": {"scoring": "hsk", "choices": 3, "minutes": 40, "shortMinutes": 15, "types": […]}, "items": […]}
+```
+
+`paper` is `paper.json` without `level`; `items` are the authored items, type by type in the paper's order and in file order
 within a type. The server stores the file as imported (registry table `exam_packs`) and refuses it unless every rule
-above holds, unknown members included, and nothing follows the object.
+above holds, unknown members included (also a null member or one spelled in another letter case), and nothing follows the object.
 
 ## Routes
 
 - `GET /api/exam-packs?language=` (public): the installed exam packs of a language, by pack id, each with its credits,
-  `hash`, `level`, `minutes`, `shortMinutes` and `types` (the paper's types in exam order: `type`, `section`, `items`,
+  `hash`, `level`, `minutes`, `shortMinutes`, `scoring` (`jlpt` or `hsk`) and `types` (the paper's types in exam order: `type`, `section`, `items`,
   `short`, `instruction`, and `available`, the items the pack holds of the type).
 - `GET /api/exam-packs/{id}` (signed in): the same pack and its `items` as exam.json writes them, answers and
   explanations included. 404 for an unknown pack.
+- Offline: the service worker keeps both GETs per signed-in session (`apps/web/src/lib/pwa/sw/classify.ts`), and the
+  exams screen fetches every listed pack once while online, so an exam can be started without a connection.
 - `POST /api/exam-packs/words` `{language, words: [{form, reading?}]}` (signed in, at most 200 words): per word, in
   order, the dictionary entry it resolves to as a deck pack's word does (`decks`, "Resolving"), as a deck entry with one
   gloss, or `null`.
@@ -161,27 +212,40 @@ A handed-in exam is one `exam` study event (`events/README.md`), through the out
  "answers": {"n1-context-0001": 2}}
 ```
 
-`mode` is `full`, `short` or `part`; a part names its `part` (a section) after `mode`. `items` copies each drawn item
+An HSK exam writes `"scoring": "hsk"` after `level` (absent means `jlpt`). `mode` is `full`, `short` or `part`; a
+part names its `part` (a section) after `mode`. `items` copies each drawn item
 (a single question as one question with no `texts`), so a report reads the same after the pack changes. The copied
 questions keep their explanation in English and the interface language only. The payload stays at or under 60 KiB
 of JSON (a backup restore refuses an event over 64 KiB): while it is over, the copy keeps English explanations only,
 then none, then drops the texts, then cuts stems and choices to 100 characters, and last leaves stems and choices
-empty; the ids and answers always stay, so the exam still scores. `answers`
-maps a question id to the chosen choice (0–3); an unanswered question is absent. A reader drops an item or question
+empty; the ids and answers always stay, so the exam still scores. A bank item's copy
+keeps its `bank` (before `questions`) and its questions have no `choices`; a `write-character` question keeps its
+`accept` and has no `choices` or `answer`. The size steps cut bank options like choices. `answers` maps a question id
+to the chosen choice or bank option (its index), or for a `write-character` question to the text typed (a string); an
+unanswered question is absent.
+
+A Chinese pack is written in simplified characters. A learner whose workspace reads traditional gets the drawn
+questions, their explanations and the paper's instructions converted when the exam starts (the course's converter), so the event keeps what they saw; a typed answer
+counts in either script (the copied `accept` holds both forms). A reader drops an item or question
 it cannot read, and answers of questions not in `items`.
 
 ## Scores
 
-As on the JLPT, vocabulary and grammar together are *language knowledge*, and reading is the second scored part. Each
+`jlpt` scoring: as on the JLPT, vocabulary and grammar together are *language knowledge*, and reading is the second scored part. Each
 part is right ÷ questions × 60, rounded. With both parts the score is out of 120 and passes at 67 (the real 100 of 180
 scaled to the two parts taken) with at least 19 in each part; one part alone is out of 60 and is "on track" at 34. A
 report says these are estimates.
+
+`hsk` scoring: as on the new HSK, each section taken (reading, writing) is right ÷ questions × 100, rounded, and the
+exam passes at 60% of the sections' total (the real HSK 1–4 pass at 60% of the whole paper, listening included). A
+part alone is out of 100 and on track at 60. Listening and the free writing tasks are not part of practice exams, so
+the score is an estimate.
 
 ## The tutor's note
 
 With an AI key the report can ask for a note on what to work on next. The client sends English facts, at most 60 of
 at most 400 characters: first the scores, then one line per missed question (at most 50) with its type, its stem (or
-"blank n of a text"), the choice made, the right one, and the word or grammar lesson it tests. The server answers
+"blank n of a text"), the choice made (or the text written), the right one, and the word or grammar lesson it tests. The server answers
 422 `empty` without facts and 413 `too_long` past either cap. The note, at most 2,000 characters in the explanation
 language, is kept by the client as an `exam.note` event: `{exam: "<exam event id>", text, words, grammar, provider,
 model}` (`words` and `grammar` as the missed questions name them). A report shows the latest note of its exam.

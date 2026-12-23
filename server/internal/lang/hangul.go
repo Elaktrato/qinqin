@@ -423,8 +423,11 @@ type InitialRange struct{ From, To rune }
 
 // HangulInitialQuery reads a query of initial consonants (ㅅㄹ finds 사랑 and
 // 사람), also mixed with syllable blocks as an IME leaves a word being typed
-// (사ㄹ): one range per rune. Nil unless every rune is a syllable block or
-// one of the 19 initial consonants and at least one is a consonant.
+// (사ㄹ): one range per initial. A final cluster stands for its two
+// consonants (ㅄ is ㅂㅅ and finds 버스: a desktop IME joins two lone
+// consonants into one). Nil unless every rune is a syllable block, one of
+// the 19 initial consonants or a cluster, at least one is a consonant, and
+// there are at most MaxInitialQueryRunes ranges.
 func HangulInitialQuery(query string) []InitialRange {
 	query = NormalizeHangul(strings.TrimSpace(query))
 	if utf8.RuneCountInString(query) > MaxInitialQueryRunes {
@@ -433,27 +436,41 @@ func HangulInitialQuery(query string) []InitialRange {
 	var out []InitialRange
 	consonant := false
 	for _, r := range query {
-		switch {
-		case IsHangulSyllable(r):
+		if IsHangulSyllable(r) {
 			out = append(out, InitialRange{r, r})
-		default:
-			l := indexOf(hangulInitials, r)
+			continue
+		}
+		parts := []rune{r}
+		if pair, ok := clusterInitials[r]; ok {
+			parts = pair[:]
+		}
+		for _, p := range parts {
+			l := indexOf(hangulInitials, p)
 			if l < 0 {
 				return nil
 			}
-			consonant = true
 			from := rune(hangulBase + l*syllablesPerInitial)
 			out = append(out, InitialRange{from, from + syllablesPerInitial - 1})
 		}
+		consonant = true
 	}
-	if !consonant {
+	if !consonant || len(out) > MaxInitialQueryRunes {
 		return nil
 	}
 	return out
 }
 
+// clusterInitials are the final clusters and the two consonants each is
+// written with.
+var clusterInitials = map[rune][2]rune{
+	'ㄳ': {'ㄱ', 'ㅅ'}, 'ㄵ': {'ㄴ', 'ㅈ'}, 'ㄶ': {'ㄴ', 'ㅎ'}, 'ㄺ': {'ㄹ', 'ㄱ'},
+	'ㄻ': {'ㄹ', 'ㅁ'}, 'ㄼ': {'ㄹ', 'ㅂ'}, 'ㄽ': {'ㄹ', 'ㅅ'}, 'ㄾ': {'ㄹ', 'ㅌ'},
+	'ㄿ': {'ㄹ', 'ㅍ'}, 'ㅀ': {'ㄹ', 'ㅎ'}, 'ㅄ': {'ㅂ', 'ㅅ'},
+}
+
 // MaxInitialQueryRunes bounds an initial-consonant query (one SQL condition
-// per character on the server): a longer query is no initial query.
+// per character, a cluster two, on the server): a longer query is no
+// initial query.
 const MaxInitialQueryRunes = 32
 
 // MatchesInitialQuery reports whether form begins with the syllables q

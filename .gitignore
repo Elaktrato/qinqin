@@ -63,6 +63,7 @@ test-results/
 /plugins/data/cedict/
 /plugins/data/de-frequency/
 /plugins/data/de-hr-ai/
+/plugins/data/de-sentences-tatoeba-en/
 /plugins/data/de-sentences-tatoeba-hr/
 /plugins/data/dewiktionary-hr/
 /plugins/data/dewiktionary-pt-de/

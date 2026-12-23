@@ -171,8 +171,8 @@ func TestShippedSets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(sets) < 4 {
-		t.Fatalf("%d sets, want one each for ja, pt, ru and zh", len(sets))
+	if len(sets) < 5 {
+		t.Fatalf("%d sets, want one each for es, ja, ko, pt, ru and zh", len(sets))
 	}
 	languages := map[string]bool{}
 	for _, s := range sets {
@@ -188,7 +188,7 @@ func TestShippedSets(t *testing.T) {
 			t.Errorf("%s: the attribution does not say the set was reviewed by agents: %q", s.ID, s.Attribution)
 		}
 	}
-	for _, want := range []string{"ja", "pt", "ru", "zh"} {
+	for _, want := range []string{"es", "ja", "ko", "pt", "ru", "zh"} {
 		if !languages[want] {
 			t.Errorf("no set for %s", want)
 		}

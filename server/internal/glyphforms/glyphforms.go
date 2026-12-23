@@ -60,6 +60,31 @@ var (
 
 const maxAuthorBytes = 300
 
+// Anonymous is the credit of a public-domain or CC0 drawing whose page names
+// no author: the project that made the drawings.
+const Anonymous = "Ancient Chinese characters project contributors"
+
+// boilerplate is Wikimedia Commons' placeholder in the Artist field of the
+// project's files ("Digital file creation, see the contributor names shown in
+// the “ User ” column of the “ File history ” section below."): it points at a
+// file page section, names nobody, and reads as nonsense beside a drawing.
+var boilerplate = regexp.MustCompile(`(?i)^digital file creation\b.*\bfile history\b`)
+
+// IsBoilerplate reports whether a credit is Commons' "see the file history"
+// placeholder rather than a name.
+func IsBoilerplate(credit string) bool { return boilerplate.MatchString(strings.TrimSpace(credit)) }
+
+// CleanAuthor is the credit to show for a drawing: Anonymous in place of
+// Commons' placeholder of a public-domain or CC0 file (packs built before the
+// builder skipped it carry it), otherwise the credit as written.
+func CleanAuthor(credit, licence string) string {
+	l := strings.ToLower(strings.TrimSpace(licence))
+	if IsBoilerplate(credit) && (l == "public domain" || strings.HasPrefix(l, "cc0")) {
+		return Anonymous
+	}
+	return credit
+}
+
 // CommonsFilePage is the prefix of every file page a pack may link.
 const CommonsFilePage = "https://commons.wikimedia.org/wiki/File:"
 
@@ -178,7 +203,7 @@ func ParseIndex(raw []byte) ([]Row, error) {
 		if len(f) != 8 {
 			return nil, fmt.Errorf("%s: %d fields, want 8", at, len(f))
 		}
-		r := Row{Char: f[0], Script: f[1], File: f[2], Of: f[3], Author: f[4], License: f[5], Page: f[6], Revised: f[7]}
+		r := Row{Char: f[0], Script: f[1], File: f[2], Of: f[3], Author: CleanAuthor(f[4], f[5]), License: f[5], Page: f[6], Revised: f[7]}
 		if err := r.Validate(); err != nil {
 			return nil, fmt.Errorf("%s: %v", at, err)
 		}

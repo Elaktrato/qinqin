@@ -4,6 +4,9 @@ import ru from '../grammarData/ru.json';
 import { ruBase } from '../grammarData/testing/ruBase';
 import { loadPtDrillData, PT_GENDERS, ptSkipped } from '../grammarData/portuguese';
 import { ptBase } from '../grammarData/testing/ptBase';
+import es from '../grammarData/es.json';
+import { ES_SPEC, parseRomanceDrillData, ROMANCE_GENDERS, romanceSkipped } from '../grammarData/romance';
+import { esBase } from '../grammarData/testing/esBase';
 import { genderItems, isRight, russianGenders, type GenderOptions } from './items';
 
 const data = russianGenders(parseDrillData(ru)!);
@@ -96,5 +99,28 @@ describe('genderItems for Portuguese (#746)', async () => {
 	it('leaves out the words of its skip lists', () => {
 		const skipping: GenderOptions = { ...opts, skipped: (w) => w === 'mão' };
 		expect(genderItems([1, 2], bases, skipping).map((i) => i.key)).toEqual(['1']);
+	});
+});
+
+describe('genderItems for Spanish: the meaning shown (teachers’ round 1)', () => {
+	const spanish = parseRomanceDrillData(es, ES_SPEC)!;
+	const opts: GenderOptions = {
+		language: 'es',
+		genders: ROMANCE_GENDERS,
+		articles: { m: 'el', f: 'la' },
+		skipped: (w, g) => romanceSkipped(spanish, 'genders', w, g)
+	};
+
+	it('shows the first meaning not labelled obsolete or of Latin America', () => {
+		const bases = new Map([
+			[1, esBase(1, 'ruta', { pos: 'noun', gender: 'f' }, { glosses: ['(Argentina) highway', 'route'] })],
+			[2, esBase(2, 'casa', { pos: 'noun', gender: 'f' }, { glosses: ['house'] })],
+			[3, esBase(3, 'pijama', { pos: 'noun', gender: 'f' }, { glosses: ['pyjamas'] })]
+		]);
+		const items = genderItems([1, 2, 3], bases, opts);
+		expect(items.map((i) => [i.data!.written, i.data!.gloss])).toEqual([
+			['ruta', 'route'],
+			['casa', 'house']
+		]);
 	});
 });

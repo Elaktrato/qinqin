@@ -17,7 +17,7 @@ test('items contract', () => {
 	for (const c of cases) {
 		let err = null;
 		try {
-			checkItem(structuredClone(c.item), c.level);
+			checkItem(structuredClone(c.item), c.level, null, c.choices ?? 4);
 		} catch (e) {
 			if (!(e instanceof PackError)) throw e;
 			err = e;
@@ -38,11 +38,13 @@ test('the type list matches the Go one', () => {
 	);
 });
 
-test('the committed exam.json is what the build writes', () => {
-	const { text, warnings } = buildExam(pack, grammarIndex(root));
-	assert.equal(readFileSync(join(pack, 'exam.json'), 'utf8'), text);
-	assert.deepEqual(warnings, []);
-});
+for (const dir of [pack, join(root, 'plugins/data/zh-exam-hsk3')]) {
+	test(`the committed exam.json of ${dir.split('/').at(-1)} is what the build writes`, () => {
+		const { text, warnings } = buildExam(dir, grammarIndex(root));
+		assert.equal(readFileSync(join(dir, 'exam.json'), 'utf8'), text);
+		assert.deepEqual(warnings, []);
+	});
+}
 
 test('a grammar lesson that does not exist is refused', () => {
 	const lessons = grammarIndex(root);

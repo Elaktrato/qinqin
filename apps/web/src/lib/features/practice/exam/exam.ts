@@ -7,7 +7,17 @@ import type { StudyEventBody } from '#lib/api/types.ts';
 import type { StudyEvent } from '#lib/events/index.ts';
 import { newUlid } from '#lib/events/ulid.ts';
 import { EXAM_EVENT, EXAM_NOTE_EVENT } from '#lib/studycore/examEvents.ts';
-import { isSection, parseItem, type ExamItem, type ExamPack, type Section } from './pack';
+import {
+	isAnswer,
+	isSection,
+	isTyped,
+	parseItem,
+	type ExamAnswer,
+	type ExamItem,
+	type ExamPack,
+	type Scoring,
+	type Section
+} from './pack';
 
 export type ExamMode = 'full' | 'short' | 'part';
 
@@ -25,14 +35,16 @@ export interface ExamRecord {
 	pack: string;
 	version: string;
 	level: string;
+	/** How the report scores it: the pack's paper's scoring when it was taken. */
+	scoring: Scoring;
 	mode: ExamMode;
 	part?: Section;
 	/** The time the exam allowed, and the seconds taken. */
 	minutes: number;
 	seconds: number;
 	items: ExamItem[];
-	/** The chosen choice per question id; an unanswered question is absent. */
-	answers: Record<string, number>;
+	/** The chosen choice (or the typed answer) per question id; an unanswered question is absent. */
+	answers: Record<string, ExamAnswer>;
 }
 
 /** The AI tutor's note on one exam (an `exam.note` event). */
@@ -128,6 +140,16 @@ export function questionsOf(items: readonly ExamItem[]) {
  */
 export const MAX_EXAM_PAYLOAD = 60 * 1024;
 
+/** cutItems: the items with their texts left out and their stems, choices and bank options cut by `cut`. */
+function cutItems(items: readonly ExamItem[], cut: (t: string) => string): ExamItem[] {
+	return items.map((it) => ({
+		...it,
+		texts: [],
+		...(it.bank !== undefined ? { bank: it.bank.map(cut) } : {}),
+		questions: it.questions.map((q) => ({ ...q, stem: cut(q.stem), choices: q.choices.map(cut) }))
+	}));
+}
+
 function withExplanations(items: readonly ExamItem[], keep: (lang: string) => boolean): ExamItem[] {
 	return items.map((it) => ({
 		...it,
@@ -144,7 +166,8 @@ const jsonBytes = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).le
  * examPayload is an `exam` event's payload, members in this order (docs/contracts/exam-packs/README.md, Exams), at or
  * under MAX_EXAM_PAYLOAD. The copied questions keep their explanation in `languages` (English and the interface
  * language); while the payload is over the cap, it keeps English only, then no explanations, then no texts, then
- * stems and choices cut to 100 characters, and last no stems or choices (the ids and answers still score the exam).
+ * stems, choices and bank options cut to 100 characters, and last none of them (the ids and answers still score the
+ * exam; a bank keeps its number of options).
  */
 export function examPayload(
 	r: Omit<ExamRecord, 'id' | 'ts'>,
@@ -157,17 +180,15 @@ export function examPayload(
 		(items) => withExplanations(items, () => false),
 		(items) => withExplanations(items, () => false).map((it) => ({ ...it, texts: [] })),
 		(items) =>
-			withExplanations(items, () => false).map((it) => ({
-				...it,
-				texts: [],
-				questions: it.questions.map((q) => ({ ...q, stem: cutText(q.stem), choices: q.choices.map(cutText) }))
-			})),
+			cutItems(
+				withExplanations(items, () => false),
+				cutText
+			),
 		(items) =>
-			withExplanations(items, () => false).map((it) => ({
-				...it,
-				texts: [],
-				questions: it.questions.map((q) => ({ ...q, stem: '', choices: q.choices.map(() => '') }))
-			}))
+			cutItems(
+				withExplanations(items, () => false),
+				() => ''
+			)
 	];
 	let payload: Record<string, unknown> = {};
 	for (const stage of stages) {
@@ -177,13 +198,21 @@ export function examPayload(
 	return payload;
 }
 
+/** A copied question as the event keeps it: a bank item's without its choices (the bank), a typed one's with accept. */
+function questionPayload(q: ExamItem['questions'][number], inBank: boolean): Record<string, unknown> {
+	const { choices, answer, accept, ...rest } = q;
+	if (isTyped(q)) return { ...rest, accept };
+	return inBank ? { ...rest, answer } : { ...rest, choices, answer };
+}
+
 function payloadOf(r: Omit<ExamRecord, 'id' | 'ts'>): Record<string, unknown> {
-	const answers: Record<string, number> = {};
+	const answers: Record<string, ExamAnswer> = {};
 	for (const { q } of questionsOf(r.items)) if (Object.hasOwn(r.answers, q.id)) answers[q.id] = r.answers[q.id];
 	return {
 		pack: r.pack,
 		version: r.version,
 		level: r.level,
+		...(r.scoring === 'hsk' ? { scoring: r.scoring } : {}),
 		mode: r.mode,
 		...(r.mode === 'part' && r.part !== undefined ? { part: r.part } : {}),
 		minutes: r.minutes,
@@ -193,7 +222,8 @@ function payloadOf(r: Omit<ExamRecord, 'id' | 'ts'>): Record<string, unknown> {
 			section: it.section,
 			type: it.type,
 			...(it.texts.length > 0 ? { texts: it.texts } : {}),
-			questions: it.questions
+			...(it.bank !== undefined ? { bank: it.bank } : {}),
+			questions: it.questions.map((q) => questionPayload(q, it.bank !== undefined))
 		})),
 		answers
 	};
@@ -252,11 +282,12 @@ export function parseExamEvent(event: Pick<StudyEvent, 'id' | 'ts' | 'type' | 'p
 	const items = p.items.map(parseItem).filter((it): it is ExamItem => it !== null);
 	if (items.length === 0) return null;
 	const mode: ExamMode = p.mode === 'short' || p.mode === 'part' ? p.mode : 'full';
-	const ids = new Set(questionsOf(items).map(({ q }) => q.id));
-	const answers: Record<string, number> = {};
+	const byId = new Map(questionsOf(items).map(({ q }) => [q.id, q]));
+	const answers: Record<string, ExamAnswer> = {};
 	if (isRecord(p.answers)) {
 		for (const [id, a] of Object.entries(p.answers)) {
-			if (ids.has(id) && typeof a === 'number' && Number.isInteger(a) && a >= 0 && a <= 3) answers[id] = a;
+			const q = byId.get(id);
+			if (q !== undefined && isAnswer(q, a)) answers[id] = a;
 		}
 	}
 	const record: ExamRecord = {
@@ -265,6 +296,7 @@ export function parseExamEvent(event: Pick<StudyEvent, 'id' | 'ts' | 'type' | 'p
 		pack: str(p.pack),
 		version: str(p.version),
 		level: str(p.level),
+		scoring: p.scoring === 'hsk' ? 'hsk' : 'jlpt',
 		mode,
 		minutes: count(p.minutes),
 		seconds: count(p.seconds),

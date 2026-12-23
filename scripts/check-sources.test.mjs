@@ -14,6 +14,7 @@ import {
 	PORTUGUESE_PACKS,
 	MALAY_PACKS,
 	KOREAN_PACKS,
+	LITHUANIAN_PACKS,
 	RUSSIAN_PACKS,
 	SPANISH_PACKS,
 	checkSources,
@@ -1053,4 +1054,18 @@ test('rule p: Spanish packs follow their kind under plugins/data and in remote-p
 	assert.match(out, /remote-packs\.tsv: dewiktionary-es-de: gloss must be "de", got "-"/);
 	assert.doesNotMatch(out, /remote-packs\.tsv: es-words/);
 	assert.doesNotMatch(out, /manifest\.json: dewiktionary-es-de/);
+});
+test('rule q: the real docs/sources.md names every Lithuanian pack in its Lithuanian section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Lithuanian \(#206\)/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Lithuanian (#206)" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(LITHUANIAN_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Lithuanian section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
 });
