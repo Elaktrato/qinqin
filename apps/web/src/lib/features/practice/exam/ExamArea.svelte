@@ -211,6 +211,8 @@
 	<ExamPrint {record} lang={workspace.language} />
 {:else if record !== null}
 	<ExamReport {record} note={history?.notes.get(record.id) ?? null} lang={workspace.language} onnote={saveNote} />
+{:else if route.view === 'examReports' && history !== null}
+	<ExamReports {history} />
 {:else if error}
 	<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'list' })} />
 	<StateNote kind="error" text={error} />
@@ -230,8 +232,6 @@
 		<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'exam' })} />
 		{#if packError}<StateNote kind="error" text={packError} />{:else}<Skeleton count={4} />{/if}
 	{/if}
-{:else if route.view === 'examReports'}
-	<ExamReports {history} />
 {:else if route.view === 'examReport' || route.view === 'examPrint'}
 	<PageHead title={t('practice.exam.report.title')} back={practiceHref({ view: 'exam' })} />
 	<StateNote
