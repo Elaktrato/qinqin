@@ -149,7 +149,8 @@ type, in paper order, it takes the items the learner never drew first, in random
 ago (by the learner's `exam` events of the same pack). A full exam allows `minutes`, a short one `shortMinutes`, a
 part its share of `minutes` by questions, at least 5. When the time ends the exam is handed in as it stands. The running exam is kept on the device; one whose time ran out while the learner was away is handed in, as it
 stands, the next time the practice exams open (or before a new exam replaces it). A running exam not opened again
-within 30 days after its time ended is dropped without an event.
+within 30 days after its time ended is dropped without an event. A hand-in keeps its event with the running exam before it sends it, so one cut off (the app
+closed, the page reloaded) is sent again with the same event id and stored once.
 
 A handed-in exam is one `exam` study event (`events/README.md`), through the outbox, members in this order:
 

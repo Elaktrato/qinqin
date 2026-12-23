@@ -212,9 +212,19 @@
 			startedAt: _startedAt,
 			translated: _translated,
 			instructions: _instructions,
+			handIn: _handIn,
 			...rest
 		} = exam;
-		const event = examEvent(wsId, { ...rest, seconds }, now, ['en', getLanguage()]);
+		// A hand-in begun before (cut off by a reload or a closed app) is sent again as it was, with the same id.
+		const event =
+			exam.handIn?.workspaceId === wsId
+				? exam.handIn
+				: examEvent(wsId, { ...rest, seconds }, now, ['en', getLanguage()]);
+		// Kept with the exam before it is sent: a hand-in cut off from here on repeats this event, never a second one.
+		if (exam.handIn !== event) {
+			const marked = { ...exam, handIn: event };
+			if (saveRunning(storage, wsId, marked) && running === exam) running = marked;
+		}
 		// In flight until the exam is cleared, so neither the button nor the clock hands it in twice meanwhile.
 		return keep(event, exam, wsId, open);
 	}

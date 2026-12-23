@@ -4,6 +4,7 @@
 // RUNNING_TTL_MS after its time ended.
 
 import { parseItem, isSection, type ExamItem, type Section } from './pack';
+import type { StudyEventBody } from '#lib/api/types.ts';
 import type { ExamMode } from './exam';
 
 export interface RunningExam {
@@ -22,6 +23,11 @@ export interface RunningExam {
 	translated: boolean;
 	/** The paper's instruction per question type, per language. */
 	instructions: Record<string, Record<string, string>>;
+	/**
+	 * The exam's event once a hand-in began: kept before it is sent, so a hand-in cut off (the app closed, the page
+	 * reloaded) is sent again with the same id, which the outbox and the server keep once.
+	 */
+	handIn?: StudyEventBody;
 }
 
 /** A running exam is dropped this long after its time ended, unless handed in before. */
@@ -88,6 +94,17 @@ export function parseRunning(raw: string | null, now: number): RunningExam | nul
 		instructions: instructionsOf(v.instructions)
 	};
 	if (mode === 'part' && isSection(v.part)) out.part = v.part;
+	const h = v.handIn;
+	if (
+		isRecord(h) &&
+		typeof h.id === 'string' &&
+		typeof h.workspaceId === 'number' &&
+		typeof h.ts === 'string' &&
+		typeof h.type === 'string' &&
+		typeof h.device === 'string' &&
+		isRecord(h.payload)
+	)
+		out.handIn = h as unknown as StudyEventBody;
 	return out;
 }
 

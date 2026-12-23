@@ -162,4 +162,18 @@ describe('the practice exam area', () => {
 		await Promise.resolve();
 		expect(recorded).toHaveLength(1);
 	});
+
+	it('sends a hand-in cut off by closing the app again with the same id', async () => {
+		localStorage.setItem(KEY, JSON.stringify(exam(NOW - 11 * 60_000)));
+		vi.mocked(ctx.session.outbox.recordEvent).mockImplementation((event) => {
+			recorded.push(event);
+			return new Promise(() => {});
+		});
+		const first = render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		first.unmount();
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(recorded).toHaveLength(2));
+		expect(recorded[1]).toEqual(recorded[0]);
+	});
 });
