@@ -77,7 +77,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-That covers the German course (`de-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the German course (`de-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`, `ms-grammar`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Malay theme decks (`ms-decks`: the same; the words are named by the written word, and their pronunciation and meanings are shown from the CC BY-SA Malay dictionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.
@@ -333,6 +333,23 @@ from Tatoeba's files of the day, only when Tatoeba's downloads page, read then, 
 owner, Tatoeba id and licence (`credits.tsv`), the CC BY 2.0 FR URI and the CC0 1.0 legal code in `LICENSE`, and the
 filing under words credited to `pt-forms` (CC BY-SA 4.0). A variety filter keeps European and neutral Portuguese only;
 it chooses sentences and never edits them.
+
+### Malay data (#210): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
+
+The Malay packs teach the Malay of Malaysia and are recorded, with every source, in `docs/sources.md`, "Malay". The
+dictionary, form, frequency and level packs are built by `server/tools/malaypacks` in the `malay-packs` workflow and
+ship as remote packs; what qinqin writes is committed. Licences as read on 2026-12-23, to be read again at every pin:
+
+| Packs | Licence | From |
+|---|---|---|
+| `enwiktionary-ms-en`, `ms-forms` | CC BY-SA 4.0 | English Wiktionary, via kaikki.org (the forms with qinqin's affix analysis) |
+| `ms-en-ai` | CC BY-SA 4.0 | English meanings an AI model writes for qinqin, with Wiktionary's text as a hint, so under its licence |
+| `ms-frequency`, `ms-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018); the levels are a project estimate from the frequency list |
+| `ms-sentences-tatoeba-en` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+| `ms-grammar`, `ms-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person) |
+
+Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
+APK.
 
 ### Korean data (planned, #209): CC BY-SA 2.0 KR, accepted; CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
 

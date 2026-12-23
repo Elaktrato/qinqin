@@ -42,8 +42,8 @@ export function inputs() {
 	const map = parseTsv(readFileSync(join(root, 'scripts/images/openmoji/map.tsv'), 'utf8'), MAP_HEADER);
 	const reviewers = JSON.parse(readFileSync(join(root, 'scripts/topics/reviewers.json'), 'utf8'));
 	const topicOf = groupTopics(table, ids);
-	// Portuguese labels come only from the reviewed batches (ruling P13.3); 852's picture rows are for cards. Malay's too
-	// (#210): its Starter pictures are for cards.
+	// Portuguese labels come only from the reviewed batches (ruling P13.3); 852's picture rows are for cards. Malay's labels
+	// come only from the reviewed batches too (#210).
 	const picture = (lang) => (lang === 'pt' || lang === 'ms' ? new Map() : pictureTopics(map, lang, groups, topicOf));
 	return { ids, picture, reviewers };
 }
