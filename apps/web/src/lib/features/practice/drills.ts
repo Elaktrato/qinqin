@@ -35,11 +35,11 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	hearTonesDrill, // contract 211
 	hearPitchDrill, // contract 211
 	articlesDrill, // der, die or das (German)
-	gendersDrill, // the gender of a Russian noun (#722), a Portuguese noun's article (#746)
+	gendersDrill, // the gender of a Russian noun (#722), a Portuguese or Spanish noun's article (#746, #207)
 	aspectPairsDrill, // a Russian verb's aspect partner (#722)
 	caseEndingsDrill, // a Russian noun's case in a short sentence (#722)
-	pluralsDrill, // a Portuguese noun's plural (#746)
-	verbFormsDrill // a Portuguese verb's form for a person and tense (#746)
+	pluralsDrill, // a Portuguese or Spanish noun's plural (#746, #207)
+	verbFormsDrill // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

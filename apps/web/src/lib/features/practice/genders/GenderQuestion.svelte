@@ -1,7 +1,7 @@
 <script lang="ts">
 	// One question of the gender drill (#722): the Russian noun with its stress and meaning, and masculine, feminine and
-	// neuter to choose from; a Portuguese noun (#746) with its meaning and its articles o and a, the article shown before
-	// the noun once answered. The noun takes its gender colour only after the answer, so the colour never gives the
+	// neuter to choose from; a Portuguese noun (#746) with its meaning and its articles o and a (a Spanish one, #207: el
+	// and la), the article shown before the noun once answered. The noun takes its gender colour only after the answer, so the colour never gives the
 	// gender away. The component stays mounted across items; a pick counts only for its own item.
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import type { Article } from '#lib/aids/genders.ts';

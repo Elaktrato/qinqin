@@ -2,12 +2,12 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
 	"os"
 	"strings"
 	"testing"
 
 	"qinqin/internal/deckpacks"
+	"qinqin/tools/internal/packkit"
 )
 
 // The committed pt-decks pack is what the decks command writes from the reviewed theme-decks.json (P17, #750): run
@@ -95,8 +95,7 @@ func TestThemeDecksFile(t *testing.T) {
 			t.Fatalf("decks.json = %s, want %s", data, want)
 		}
 	}
-	var td themeDecks
-	if err := json.Unmarshal(themeDecksJSON, &td); err != nil {
+	if _, err := packkit.ParseThemeDecks(themeDecksJSON); err != nil {
 		t.Fatal(err)
 	}
 }

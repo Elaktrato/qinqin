@@ -402,7 +402,7 @@
 	"reader.library.retry": "Reintentar",
 	"reader.library.switch": "Cambiar a este espacio de trabajo",
 	"reader.library.unknownAuthor": "Autoría desconocida",
-	"reader.library.unsupported": "El Lector admite libros en chino, japonés, alemán, ruso, portugués, malayo y lituano. Cambia a un espacio de trabajo en uno de estos idiomas para añadir libros.",
+	"reader.library.unsupported": "El Lector admite libros en chino, japonés, alemán, ruso, portugués, español, malayo y lituano. Cambia a un espacio de trabajo en uno de estos idiomas para añadir libros.",
 	"reader.library.videoSub": "Archivo de video · {name}",
 	"reader.lookup.offlineMatch": "Resultado sin conexión",
 	"reader.lookup.offlineMatchText": "Encontrado en este dispositivo: la palabra más larga que empieza aquí. Puede ser distinta de la que elegiría el servidor.",
@@ -693,7 +693,7 @@
 	"reader.words.undo": "Deshacer",
 	"reader.words.undone": "Deshecho: las palabras ya no están marcadas como conocidas",
 	"reader.words.unmatched": "{count, plural, one {# fragmento no está en el diccionario} many {# de fragmentos no están en el diccionario} other {# fragmentos no están en el diccionario}}",
-	"reader.words.unsupported": "El recuento de palabras está disponible para libros en chino, japonés, alemán, ruso, portugués, malayo y lituano",
+	"reader.words.unsupported": "El recuento de palabras está disponible para libros en chino, japonés, alemán, ruso, portugués, español, malayo y lituano",
 	"reader.words.wholeBook": "Todo el libro",
 	"reader.words.wordsOf": "Palabras de"
 }

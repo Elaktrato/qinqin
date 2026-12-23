@@ -412,7 +412,7 @@
 	"reader.library.retry": "Noch einmal versuchen",
 	"reader.library.switch": "Zu diesem Arbeitsbereich wechseln",
 	"reader.library.unknownAuthor": "Unbekannter Autor",
-	"reader.library.unsupported": "Der Reader unterstützt chinesische, japanische, deutsche, russische, portugiesische, malaiische und litauische Bücher. Wechsle in einen Arbeitsbereich in einer dieser Sprachen, um Bücher hinzuzufügen.",
+	"reader.library.unsupported": "Der Reader unterstützt chinesische, japanische, deutsche, russische, portugiesische, spanische, malaiische und litauische Bücher. Wechsle in einen Arbeitsbereich in einer dieser Sprachen, um Bücher hinzuzufügen.",
 	"reader.library.videoSub": "Video · {name}",
 	"reader.lookup.offlineMatch": "Offline-Treffer",
 	"reader.lookup.offlineMatchText": "Auf diesem Gerät gefunden: das längste Wort, das hier beginnt. Es kann vom Treffer des Servers abweichen.",
@@ -705,7 +705,7 @@
 	"reader.words.undo": "Rückgängig",
 	"reader.words.undone": "Rückgängig gemacht: Die Wörter sind nicht mehr als bekannt markiert",
 	"reader.words.unmatched": "{count, plural, one {# Stelle steht nicht im Wörterbuch} other {# Stellen stehen nicht im Wörterbuch}}",
-	"reader.words.unsupported": "Wortzählungen gibt es für chinesische, japanische, deutsche, russische, portugiesische, malaiische und litauische Bücher",
+	"reader.words.unsupported": "Wortzählungen gibt es für chinesische, japanische, deutsche, russische, portugiesische, spanische, malaiische und litauische Bücher",
 	"reader.words.wholeBook": "Ganzes Buch",
 	"reader.words.wordsOf": "Wörter aus"
 }

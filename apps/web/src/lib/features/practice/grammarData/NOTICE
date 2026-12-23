@@ -13,3 +13,11 @@ the project and released under the same licence (CC BY 4.0): credit "qinqin cont
 https://github.com/Elaktrato/qinqin". The file holds no word's meaning, gender, plural or table: the drills read those
 at run time from the installed dictionary (pt-words, Wiktionary via kaikki.org, CC BY-SA 4.0), which keeps its own
 licence. It was reviewed by agents acting as native European Portuguese teachers, not yet by a person (REVIEW-pt.md).
+
+es.json (the data of the Spanish grammar drills, #207: the articles of the gender and plural drills, the tenses and
+person cues of the verb-form drill and the words the drills leave out) is chosen and written for qinqin by the project
+and released under the same licence (CC BY 4.0): credit "qinqin contributors, CC BY 4.0 —
+https://github.com/Elaktrato/qinqin". The file holds no word's meaning, gender, plural or table: the drills read those
+at run time from the installed dictionary (es-words, Wiktionary via kaikki.org, CC BY-SA 4.0), which keeps its own
+licence. It awaits review by agents acting as native teachers of the Spanish of Spain and is not yet reviewed by a
+person (REVIEW-es.md).
