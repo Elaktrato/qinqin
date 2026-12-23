@@ -56,8 +56,8 @@ func cleanExamTutorText(text string) string {
 
 // handleExamTutor serves POST /api/exams/tutor {language, level, facts, explanationLanguage?}: a practice exam's
 // facts (its scores, then each missed question) written up by the AI as a short note on what to work on next, in the
-// explanation language (English without one), with the provider and model that wrote it. 422 empty without facts,
-// too_long past ai.MaxExamTutorFacts facts or one over ai.MaxExamTutorFactRunes.
+// explanation language (English without one), with the provider and model that wrote it. 422 empty without facts;
+// 413 too_long past ai.MaxExamTutorFacts facts or one over ai.MaxExamTutorFactRunes.
 func (s *studyAPI) handleExamTutor(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var in struct {

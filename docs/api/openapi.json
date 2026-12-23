@@ -33754,7 +33754,7 @@
 		},
 		"/api/exams/tutor": {
 			"post": {
-				"description": "Serves POST /api/exams/tutor {language, level, facts, explanationLanguage?}: a practice exam's facts (its scores, then each missed question) written up by the AI as a short note on what to work on next, in the explanation language (English without one), with the provider and model that wrote it. 422 empty without facts, too_long past ai.MaxExamTutorFacts facts or one over ai.MaxExamTutorFactRunes.",
+				"description": "Serves POST /api/exams/tutor {language, level, facts, explanationLanguage?}: a practice exam's facts (its scores, then each missed question) written up by the AI as a short note on what to work on next, in the explanation language (English without one), with the provider and model that wrote it. 422 empty without facts; 413 too_long past ai.MaxExamTutorFacts facts or one over ai.MaxExamTutorFactRunes.",
 				"operationId": "post_api_exams_tutor",
 				"requestBody": {
 					"content": {

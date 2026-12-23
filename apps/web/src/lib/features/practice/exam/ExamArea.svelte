@@ -52,8 +52,10 @@
 		packs = null;
 		history = null;
 		error = '';
-		running = loadRunning(storage, ws.id);
-		persisted = running !== null;
+		// A local, so the effect depends on the workspace only (reading `running` back would loop).
+		const kept = loadRunning(storage, ws.id);
+		running = kept;
+		persisted = kept !== null;
 		// Loaded apart: a report needs only the history, so a failed pack list (offline) still shows it.
 		const failed = (err: unknown) => {
 			if (mine === seq) error = errorText(err, t('practice.exam.loadFailed'));

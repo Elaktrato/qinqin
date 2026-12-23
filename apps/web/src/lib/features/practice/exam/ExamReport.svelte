@@ -363,6 +363,7 @@
 								: t('practice.exam.report.youChose', { chosen: m.chosen + 1, answer: m.q.answer + 1 })}
 							onclick={paper ? undefined : () => (openQ[m.q.id] = !openQ[m.q.id])}
 							chevron={!paper}
+							expanded={paper ? undefined : !!openQ[m.q.id]}
 						/>
 						{#if openQ[m.q.id] || paper}
 							<div class="detail">
