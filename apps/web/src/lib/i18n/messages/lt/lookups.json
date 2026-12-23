@@ -1,11 +1,11 @@
 {
 	"lookups.actionFailed": "Nepavyko. Bandykite dar kartą.",
-	"lookups.add.alreadyIn": "Nėra ką pridėti: šie žodžiai jau yra kaladėje „{deck}“.",
+	"lookups.add.alreadyIn": "Nėra ko pridėti: šie žodžiai jau yra kaladėje „{deck}“.",
 	"lookups.add.created": "{count, plural, one {Į kaladę „{deck}“ pridėta # nauja kortelė} few {Į kaladę „{deck}“ pridėtos # naujos kortelės} many {Į kaladę „{deck}“ pridėta # naujos kortelės} other {Į kaladę „{deck}“ pridėta # naujų kortelių}}",
 	"lookups.add.done": "{parts}.",
 	"lookups.add.joined": "{count, plural, one {# žodis įtrauktas į kaladę} few {# žodžiai įtraukti į kaladę} many {# žodžio įtraukta į kaladę} other {# žodžių įtraukta į kaladę}}",
 	"lookups.add.missing": "{count, plural, one {# žodžio nebėra žodyne.} few {# žodžių nebėra žodyne.} many {# žodžio nebėra žodyne.} other {# žodžių nebėra žodyne.}}",
-	"lookups.add.nothing": "Nėra ką pridėti.",
+	"lookups.add.nothing": "Nėra ko pridėti.",
 	"lookups.add.withMissing": "{result} {missing}",
 	"lookups.addTo": "{count, plural, one {Pridėti # į kaladę} few {Pridėti # į kaladę} many {Pridėti # į kaladę} other {Pridėti # į kaladę}}",
 	"lookups.allCarded": "Kiekvienam čia esančiam žodžiui jau yra kortelė arba jis pažymėtas kaip išmoktas.",

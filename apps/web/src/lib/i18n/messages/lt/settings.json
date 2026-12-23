@@ -577,7 +577,7 @@
 	"settings.levelCheck.coverageNote": "Iš {total} sąrašuose. Šie skaičiai gaunami iš jūsų kortelių ir žymių, ne iš klausimų.",
 	"settings.levelCheck.coverageTitle": "Ką qinqin apie jus žino",
 	"settings.levelCheck.estimate": "Tikriausiai mokate apie {share} žodyno iki lygio {level}.",
-	"settings.levelCheck.exact": "{count, plural, one {Tikslu: atsakėte apie vienintelį dar nežinotą įrašą.} few {Tikslu: atsakėte apie visus # dar nežinotus įrašus.} many {Tikslu: atsakėte apie visus # dar nežinoto įrašo.} other {Tikslu: atsakėte apie visus # dar nežinotų įrašų.}}",
+	"settings.levelCheck.exact": "{count, plural, one {Tikslu: atsakėte apie # dar nežinotą įrašą.} few {Tikslu: atsakėte apie visus # dar nežinotus įrašus.} many {Tikslu: atsakėte apie visus # dar nežinoto įrašo.} other {Tikslu: atsakėte apie visus # dar nežinotų įrašų.}}",
 	"settings.levelCheck.experimental": "Eksperimentinis",
 	"settings.levelCheck.failed": "Nepavyko pradėti lygio patikrinimo. Patikrinkite ryšį ir bandykite dar kartą.",
 	"settings.levelCheck.how": "qinqin suskaičiuoja to lygio ir žemesnių lygių įrašus, kuriuos jau mokate arba mokotės. Tada klausia apie {count} iš likusių, o jūs atsakote „Žinau“ arba „Abejoju“. Niekas nepažymima ir nekeičiama.",

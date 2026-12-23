@@ -33,7 +33,7 @@ Example: `{count, plural, one {# kortelė} few {# kortelės} many {# kortelės} 
 The adjective and verb agree inside each branch: `one {# nauja kortelė} few {# naujos kortelės} many {# naujos
 kortelės} other {# naujų kortelių}`; `one {Ištrinta # kortelė} few {Ištrintos # kortelės} many {Ištrinta # kortelės}
 other {Ištrinta # kortelių}`. If the English `one` branch has no number ("a card"), write the Lithuanian branch with `#`
-anyway or with "1" left out naturally ("Ištrinta kortelė"), as long as the meaning holds. A `=0` branch the English has
+anyway: `one` also covers 21, 31, 101 …, so a `one` branch without `#` ("Ištrinta kortelė") is wrong for those counts. A `=0` branch the English has
 stays (translated) in addition to the four.
 
 ## Arguments and cases
