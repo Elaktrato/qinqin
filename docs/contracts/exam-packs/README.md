@@ -146,10 +146,14 @@ The exam a level follows:
 ```
 
 - `level`: 1 to 8 of `a-z` and `0-9`, the prefix of every id (`n1`, `hsk3`).
-- `scoring` (optional): `jlpt` (the default) or `hsk`, how a report scores the exam ("Scores").
+- `scoring` (optional): `jlpt` (the default) or `hsk`, how a report scores the exam ("Scores"). Only an absent
+  `scoring` or `choices` means the default; an empty, zero or null one is refused, and so is a member in another letter
+  case.
 - `choices` (optional): 3 or 4 (the default), the choices of every choice question but `sentence-order`.
 - `minutes` (1 to 300) is the full exam's time, `shortMinutes` the short exam's, no longer.
-- `types`: known types, each once, in exam order (the paper's own order: any order of known types); `items` (1 to 100) is how many items a full exam draws of the type,
+- `types`: known types, each once, in exam order (the paper's own order, but each section's types together and the
+  sections in the order vocab, grammar, reading, writing); an `hsk` paper has only reading and writing types, a `jlpt`
+  paper no writing types; `items` (1 to 100) is how many items a full exam draws of the type,
   `short` (0 to `items`) how many a short exam draws; `instruction` is the line printed above the type, in the
   pack's language (required) and optionally others.
 

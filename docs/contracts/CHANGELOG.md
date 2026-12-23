@@ -8,7 +8,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 ## HSK practice exams (contract 269)
 
 - **Exam packs** (`exam-packs/README.md`): a paper may set `scoring` (`jlpt`, the default, or `hsk`) and `choices`
-  (3 or 4, the default; `sentence-order` keeps 4) and lists its types in its own order. New section `writing` and
+  (3 or 4, the default; `sentence-order` keeps 4) and lists its types in its own order (each section's types together, sections in their usual order; an `hsk` paper
+  holds only reading and writing, a `jlpt` paper no writing). New section `writing` and
   question types `match-reply` and `word-bank` (bank items: a `bank` of 3 to 7 options, questions answering with a
   bank index, each option at most once) and `write-character` (a pinyin gap `（yě）` and `accept`, no choices or
   answer). `items.json` gains their valid and refused cases. `GET /api/exam-packs` adds `scoring`.

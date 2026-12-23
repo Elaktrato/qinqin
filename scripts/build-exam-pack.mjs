@@ -317,9 +317,20 @@ export function checkPaper(paper, language) {
 		fail('paper.json: minutes 1 to 300, shortMinutes no more');
 	if (!Array.isArray(paper.types) || paper.types.length === 0) fail('paper.json: no question types');
 	const seen = new Set();
+	const order = ['vocab', 'grammar', 'reading', 'writing'];
+	const scoring = paper.scoring ?? 'jlpt';
+	let last = 0;
 	for (const pt of paper.types) {
 		onlyKeys(pt, ['type', 'items', 'short', 'instruction'], `paper.json: ${pt.type}`);
-		if (!TYPES.some((t) => t.id === pt.type)) fail(`paper.json: unknown question type ${JSON.stringify(pt.type)}`);
+		const t = TYPES.find((x) => x.id === pt.type);
+		if (t === undefined) fail(`paper.json: unknown question type ${JSON.stringify(pt.type)}`);
+		// The HSK scores reading and writing, the JLPT language knowledge and reading: no other section is scored.
+		const hskSection = t.section === 'reading' || t.section === 'writing';
+		if ((scoring === 'hsk' && !hskSection) || (scoring === 'jlpt' && t.section === 'writing'))
+			fail(`paper.json: ${pt.type}: a ${scoring} paper has no ${t.section} section`);
+		if (order.indexOf(t.section) < last)
+			fail(`paper.json: ${pt.type}: the ${t.section} section comes before the ones above it`);
+		last = order.indexOf(t.section);
 		if (seen.has(pt.type)) fail(`paper.json: ${pt.type}: twice`);
 		seen.add(pt.type);
 		if (

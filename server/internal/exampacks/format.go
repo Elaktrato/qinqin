@@ -300,6 +300,12 @@ func questionIDs(it Item) []string {
 	return ids
 }
 
+// paperMembers are the members a paper may have, spelled exactly so (the decoder alone would match any letter case).
+var paperMembers = map[string]bool{"scoring": true, "choices": true, "minutes": true, "shortMinutes": true, "types": true}
+
+// sectionOrder is the order of the sections on a paper; a paper keeps each section's types together in this order.
+var sectionOrder = map[string]int{SectionVocab: 0, SectionGrammar: 1, SectionReading: 2, SectionWriting: 3}
+
 // UnmarshalJSON reads a paper as the decoder would, unknown members refused, and refuses an explicit null scoring or
 // choices: only an absent one means the default.
 func (p *Paper) UnmarshalJSON(b []byte) error {
@@ -307,8 +313,11 @@ func (p *Paper) UnmarshalJSON(b []byte) error {
 	if err := json.Unmarshal(b, &members); err != nil {
 		return err
 	}
-	for _, k := range []string{"scoring", "choices"} {
-		if v, ok := members[k]; ok && string(bytes.TrimSpace(v)) == "null" {
+	for k, v := range members {
+		if !paperMembers[k] {
+			return fmt.Errorf("paper: unknown member %q", k)
+		}
+		if (k == "scoring" || k == "choices") && string(bytes.TrimSpace(v)) == "null" {
 			return fmt.Errorf("paper %s is null; leave it out for the default", k)
 		}
 	}
@@ -348,10 +357,21 @@ func (p Paper) check(language string) error {
 		return errors.New("no question types")
 	}
 	seen := map[string]bool{}
+	last := 0
 	for _, pt := range p.Types {
-		if _, ok := TypeOf(pt.Type); !ok {
+		t, ok := TypeOf(pt.Type)
+		if !ok {
 			return fmt.Errorf("unknown question type %q", pt.Type)
 		}
+		// The HSK scores reading and writing, the JLPT language knowledge and reading: no other section is scored.
+		hskSection := t.Section == SectionReading || t.Section == SectionWriting
+		if p.ScoringOf() == ScoringHSK && !hskSection || p.ScoringOf() == ScoringJLPT && t.Section == SectionWriting {
+			return fmt.Errorf("%s: a %s paper has no %s section", pt.Type, p.ScoringOf(), t.Section)
+		}
+		if sectionOrder[t.Section] < last {
+			return fmt.Errorf("%s: the %s section comes before the ones above it", pt.Type, t.Section)
+		}
+		last = sectionOrder[t.Section]
 		if seen[pt.Type] {
 			return fmt.Errorf("%s: twice", pt.Type)
 		}
