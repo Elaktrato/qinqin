@@ -16,7 +16,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (학교 [학꾜]), then the word with the picture as a hint, then the normal card; never romanisation. Homographs are
   told apart (사과 is the apple, 차 the tea). The words, English and German glosses and pictures were reviewed by
   agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
-  images packs, which now also map these Korean words.
+  images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
+  `krdict-en`), which arrive as remote packs with this release's data.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
@@ -52,7 +53,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Shift gives the tense consonants and ㅒ ㅖ, and Backspace takes back one jamo.
 - **Korean in the Reader** (#209): a Korean workspace now takes books, texts, pages and epubs, counts their words by
   dictionary form in the Words tab (학교에서는 counts for 학교, 먹었어요 for 먹다), and has the translation exercises;
-  the browser add-on looks Korean words up the same way. No Korean news feeds yet.
+  the browser add-on looks Korean words up the same way. The lookups need the Korean dictionary packs. No Korean news
+  feeds yet.
 - **Korean grammar, explained in English and in German** (#209): two new grammar packs, `ko-grammar` (English) and
   `ko-grammar-de` (German), teach the same 100 points of standard Korean in four levels, from the polite 해요체 and the
   first particles through the honorific, the irregular verbs and connectives to reported speech, each with 4–8 examples
