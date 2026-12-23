@@ -12,7 +12,7 @@ body:
     attributes:
       label: Version
       description: Settings › Admin › Updates, or `GET /api/version` on your server.
-      placeholder: "0.13.0"
+      placeholder: "0.14.0"
     validations:
       required: true
   - type: dropdown

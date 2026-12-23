@@ -7,6 +7,10 @@ group issues by release, labels by area (`backend`, `web`, `mobile`, `flashcards
 
 ## Shipped
 
+- **v0.14.0** — Russian, European Portuguese and German as study languages (courses, grammar, dictionaries with
+  stress or IPA, inflected-word lookups, decks and drills), the interface in Croatian, Spanish and Simplified Chinese,
+  the server as a non-root user, branding and legal pages, admin-provided AI, more sign-in providers, the APK's
+  built-in web app, data packs out of the repository and the third security review ([notes](releases/v0.14.0.md)).
 - **v0.13.0** — photo lookup, PDFs and videos with subtitles in the Reader, the Android widget and Android 17,
   new starts for the Chinese and Japanese courses, the group dashboard, maintenance around updates, comprehension
   questions and the fixes of the second security review (#424) ([notes](releases/v0.13.0.md)).
@@ -72,35 +76,13 @@ detail.
 
 ## The road ahead
 
-The GitHub milestones are the plan; this section names their themes (checked 2026-12-22). Order inside a milestone
+The GitHub milestones are the plan; this section names their themes (checked 2026-12-23). Order inside a milestone
 is not a commitment.
 
-### v0.14.0
+### v0.15.0
 
-Everything planned for v0.14.0 is on develop except the last of Russian and European Portuguese, which are being
-finished (2026-12-22); its issues close when develop reaches `main`. [`releases/NEXT.md`](releases/NEXT.md) has the full list.
-
-- **Hardening and speed:** the server as a non-root user with text recognition and the speech engine as helper users
-  (#574, #622), the host agent's signature check (#582), Android data kept out of device transfer (#581), the audit
-  log gaps (#583), all-or-nothing sync (#587), `QINQIN_PUBLIC_URL` everywhere and restored backups that leave the old
-  off-site schedule alone (#578, #579), the refactors of the 2026-12-14 audit (#585, #586, #588–#596), post-quantum
-  passkeys (#423, #637) and the third security review.
-- **Running a server:** provider sign-ups through the approval queue and OIDC group mapping (#379), sign-in with
-  GitHub, Discord and X (#343), branding and legal pages (#339), AI provided by the administrator with monthly budgets
-  (#342), problem reports from the app, API types and reference pages generated from the route table (#458), the web
-  app inside the APK (#456) and the bundled data as release assets instead of in the repository (#421).
-- **Languages:** the interface in Spanish, Croatian and Simplified Chinese (#146), German and Japanese checked again,
-  translation review through pull requests, and dictionaries with German or Spanish meanings (JMdict, HanDeDict).
-  New study languages: German for Croatian speakers (dictionary with inflection tables and separable verbs, estimated levels,
-  grammar in Croatian, a course, der/die/das, whole-word lookup in the reader and the add-on, news feeds), Russian (#705: stress everywhere, the Cyrillic
-  trainer, grammar, a course, theme decks, gender, aspect and case drills, the form index in the reader) and European
-  Portuguese (#732: the IPA of Portugal, accent-tolerant answers, grammar, a course, theme decks, drills, the reader), with gender
-  and case colours (#429), a grammar explanation language per workspace (#766) and rude meanings shown last (#789).
-- **Studying:** ancient script forms of characters (#312), "Was it understood?" (#430), Kanji Kentei levels,
-  tone-ranked pinyin search, typed writing cards, leech rescue, setup by study goal, listening drills (hear the tones,
-  hear the pitch), sentence dictation, talking out loud with the AI partner, news feeds in the reader, audio with
-  automatic subtitles, stories from your due words, recall by card type, words known over time, the weekly coach, a
-  full achievement list, community achievements and a weekly group board.
+Korean (#209), Spanish (#207), Lithuanian (#206) and Malay (#210) as study languages, with Korean, Lithuanian and
+Malay as interface languages too, and a timed practice exam for Japanese (#659).
 
 ### Maintenance
 
@@ -121,10 +103,9 @@ interface in German and Japanese. Then v1.0.0 is cut.
 
 Planned, not scheduled; each issue holds the detail.
 
-- More study languages (#201: Lithuanian, Spanish, Korean, Malay), frequency lists and CEFR estimates (#203).
+- More study languages beyond v0.15.0 (#201), frequency lists and CEFR estimates (#203).
 - Interface languages: Chinese beyond Simplified Chinese (#143).
 - Security: post-quantum signatures beyond passkeys, a watch list (#423).
-- Store presence: Play Store and F-Droid (#149).
 
 Design documents: `docs/superpowers/specs/`; plans: `docs/superpowers/plans/`.
 Branching and releases: `docs/git-flow.md`; contributing: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
