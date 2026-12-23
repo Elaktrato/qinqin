@@ -111,7 +111,7 @@
             "focus": "žaidžia",
             "distractors": [
               "žaidzia",
-              "žaidžią"
+              "žaidčia"
             ],
             "contrast": false,
             "noOrder": true,
@@ -198,7 +198,7 @@
             "translation": "My hand hurts.",
             "focus": "ranką",
             "distractors": [
-              "ranka",
+              "rankai",
               "rankos"
             ],
             "contrast": false,
@@ -323,7 +323,7 @@
         "body": [
           "Lithuanian nouns have two genders, masculine and feminine. Gender is a matter of grammar more than meaning: a table, stalas, is masculine, and a book, knyga, is feminine. It matters because adjectives, pronouns and many other words change to match the noun, so with every new noun you need to know its gender. Unlike German or Russian, Lithuanian has no neuter nouns; you will later meet neuter forms of adjectives, but no noun is neuter.",
           "The good news is that the ending of the dictionary form, the nominative singular, almost always shows the gender. Masculine nouns end in -as (namas, house; draugas, friend), -is (brolis, brother; peilis, knife), -ys (arklys, horse; obuolys, apple) or -us (sūnus, son; turgus, market). Feminine nouns end in -a (knyga, book; mama, mum) or -ė (upė, river; gatvė, street). The pronouns follow the noun: a masculine noun is jis (he, it) and a feminine one is ji (she, it), whether it names a person or a thing. English it has no separate Lithuanian word.",
-          "A few nouns break the pattern, and they are worth learning as you meet them. Some nouns in -is are feminine: naktis (night), pilis (castle), širdis (heart), akis (eye). A few nouns in -ė that name men are masculine, because they refer to a man: dėdė (uncle) is the one you will need first. There is also a small group in -uo: šuo (dog) and vanduo (water) are masculine, but sesuo (sister) is feminine. When an ending could be either, as with -is, the dictionary tells you the gender. In the examples, watch jis and ji follow the noun's gender even when the noun is a thing."
+          "A few nouns break the pattern, and they are worth learning as you meet them. Some nouns in -is are feminine: naktis (night), pilis (castle), širdis (heart), akis (eye). A few nouns in -ė that name men are masculine, because they refer to a man: dėdė (uncle) is the one you will need first. There is also a small group in -uo: šuo (dog) and vanduo (water) are masculine, but sesuo (sister) is feminine. When an ending could be either, as with -is, the dictionary tells you the gender. In the examples, watch how jis and ji follow the noun's gender even when the noun is a thing."
         ],
         "examples": [
           {
@@ -774,7 +774,7 @@
             "focus": "Ar",
             "distractors": [
               "Kas",
-              "Kur"
+              "Koks"
             ],
             "contrast": false,
             "noOrder": true,
@@ -1034,7 +1034,7 @@
             "focus": "ne mano",
             "distractors": [
               "nemano",
-              "nėra mano"
+              "nesu mano"
             ],
             "contrast": true,
             "noOrder": false,
@@ -1082,7 +1082,7 @@
         "body": [
           "The nominative plural is the form a plural subject takes. Each singular ending has its own plural ending, so learn them in pairs. Masculine nouns in -as take -ai: vaikas (child), vaikai; namas (house), namai. Nouns in -is and -ys take -iai, where the i only softens the consonant before it: brolis (brother), broliai; arklys (horse), arkliai. Nouns in -us take a long -ūs: sūnus (son), sūnūs; turgus (market), turgūs.",
           "Feminine nouns in -a take -os: knyga (book), knygos; mama (mum), mamos. Nouns in -ė take -ės: upė (river), upės; gatvė (street), gatvės. The feminine nouns in -is that you met in the lesson on gender take -ys: naktis (night), naktys; akis (eye), akys.",
-          "Two spelling changes come with the -iai ending: t becomes č and d becomes dž, because Lithuanian does not write ti or di before a vowel such as a. So medis (tree) has the plural medžiai, and paukštis (bird) has paukščiai. A few common nouns are irregular. Žmogus (person) has the plural žmonės (people), and the nouns in -uo grow a longer stem: šuo (dog), šunys; sesuo (sister), seserys.",
+          "Two spelling changes come with the -iai ending: t becomes č and d becomes dž, because in endings like this Lithuanian does not write ti or di before a, o or u. So medis (tree) has the plural medžiai, and paukštis (bird) has paukščiai. A few common nouns are irregular. Žmogus (person) has the plural žmonės (people), and the nouns in -uo grow a longer stem: šuo (dog), šunys; sesuo (sister), seserys.",
           "Remember that the third person of a verb is the same for one and for many, so in Vaikai žaidžia (the children are playing) only the noun shows that there are several. Adjectives and pronouns, on the other hand, have plural forms that must match: Mano vaikai jau dideli (my children are already big). Lithuanian also has words that exist only in the plural, such as durys (door) and marškiniai (shirt); learn them as you meet them."
         ],
         "examples": [
@@ -2259,7 +2259,7 @@
           {
             "id": "a1-three-forms-6",
             "text": "Vakar Rūta rašė laišką mamai.",
-            "translation": "Yesterday Rūta wrote a letter to her mum.",
+            "translation": "Yesterday Rūta was writing a letter to her mum.",
             "focus": "rašė",
             "distractors": [
               "rašo",
@@ -2304,7 +2304,7 @@
         "id": "a1-accusative",
         "level": "a1",
         "title": "The direct object: accusative",
-        "summary": "The direct object of a verb goes into the accusative: Skaitau knygą. The singular endings are short: -ą for -as and -a nouns, -į for -is and -ys, -ų for -us and -ę for -ė.",
+        "summary": "The direct object of a verb goes into the accusative: Skaitau knygą. The singular endings are simple: -ą for -as and -a nouns, -į for -is and -ys, -ų for -us and -ę for -ė.",
         "pattern": [
           "-as and -a: -ą (vaikas, vaiką; knyga, knygą)",
           "-is and -ys: -į (brolis, brolį; obuolys, obuolį)",
@@ -2312,7 +2312,7 @@
         ],
         "body": [
           "Lithuanian nouns change their endings to show their role in the sentence. These forms are called cases, and the seven cases have a lesson of their own. The first one to learn after the nominative is the accusative, the case of the direct object: the person or thing the action is done to. In Skaitau knygą (I am reading a book), knyga (book) is the object and takes the accusative ending -ą. Because the ending marks the object, the order is free: Knygą skaitau also means I am reading a book, with a little more weight on the book.",
-          "The singular endings are short and regular. Nouns in -as and -a both end in -ą: vaikas (child) becomes vaiką, knyga becomes knygą. Nouns in -is and -ys end in -į: brolis (brother) becomes brolį, obuolys (apple) becomes obuolį, and so do the feminine nouns in -is: naktis (night) becomes naktį. Nouns in -us end in -ų: sūnus (son) becomes sūnų. Nouns in -ė end in -ę: upė (river) becomes upę. The hooked letters are long vowels, as the lesson on reading showed, so knygą sounds like knyga with a longer final vowel.",
+          "The singular endings are simple and regular. Nouns in -as and -a both end in -ą: vaikas (child) becomes vaiką, knyga becomes knygą. Nouns in -is and -ys end in -į: brolis (brother) becomes brolį, obuolys (apple) becomes obuolį, and so do the feminine nouns in -is: naktis (night) becomes naktį. Nouns in -us end in -ų: sūnus (son) becomes sūnų. Nouns in -ė end in -ę: upė (river) becomes upę. The hooked letters are long vowels, as the lesson on reading showed, so knygą sounds like knyga with a longer final vowel.",
           "Adjectives and the words šis and tas take the same kind of ending: Perku naują knygą (I am buying a new book), Matau tą namą (I can see that house). Two points come later. After a negative verb the object goes into another case, the genitive: Skaitau knygą, but Neskaitau knygos (I am not reading the book); that rule has a lesson of its own. And the plural has its own accusative forms, which you will learn with the other plural cases."
         ],
         "examples": [

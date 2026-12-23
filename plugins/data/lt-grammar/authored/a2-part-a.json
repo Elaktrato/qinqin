@@ -17,7 +17,7 @@
 					"kur? drauge, knygoje / vocative: drauge!, knyga!"
 				],
 				"body": [
-					"English shows who does what mostly by word order: the dog bites the man is not the man bites the dog. Lithuanian shows it with endings, so the order can move while the meaning stays. You have already met three of the seven cases: the nominative for the subject (Draugas dirba, my friend works), the accusative for the direct object (Matau draugą, I see my friend) and the locative for where (Gyvenu mieste, I live in town). The other cases are the genitive, the dative, the instrumental and the vocative. Each case has a Lithuanian name and a question word, and Lithuanian teachers and grammar tables always use those questions, so it pays to learn them together with the endings.",
+					"English shows who does what mostly by word order: the dog bites the man is not the man bites the dog. Lithuanian shows it with endings, so the order can move while the meaning stays. You have already used the nominative for the subject (Draugas dirba, my friend works), the accusative for the direct object (Matau draugą, I see my friend) and the locative for where (Gyvenu mieste, I live in town), and you have met the genitive after a negative verb (Neturiu laiko, I have no time) and the dative in Man patinka (I like it). This lesson puts all seven side by side, adding the instrumental and the vocative. Each case has a Lithuanian name and a question word, and Lithuanian teachers and grammar tables always use those questions, so it pays to learn them together with the endings.",
 					"The nominative, vardininkas, answers kas? (who, what): draugas (friend), knyga (book). The genitive, kilmininkas, answers ko? (of whom, of what): draugo, knygos; it means of and whose, and it follows many prepositions, amounts and negative verbs. The dative, naudininkas, answers kam? (to whom, for whom): draugui, knygai; it is the person you give or say something to. The accusative, galininkas, answers ką? (whom, what): draugą, knygą. The instrumental, įnagininkas, answers kuo? (with what, by what): draugu, knyga; it is the tool, the means of transport and, after su, the company. The locative, vietininkas, answers kur? or kame? (where, in what): drauge, knygoje. The vocative, šauksmininkas, is the form for calling someone: Drauge! (Friend!).",
 					"For a masculine noun in -as the singular endings are -as, -o, -ui, -ą, -u, -e, -e: draugas, draugo, draugui, draugą, draugu, drauge, drauge. For a feminine noun in -a they are -a, -os, -ai, -ą, -a, -oje, -a: knyga, knygos, knygai, knygą, knyga, knygoje, knyga. Two pairs look alike in writing. The locative and the vocative of an -as noun are both drauge, and the nominative, instrumental and vocative of an -a noun are all knyga; in speech the stress sometimes tells them apart, but usually the rest of the sentence does. Nouns in -is, -ys, -us and -ė have endings of their own, and each case has its own lesson where you will meet them; for now, learn the questions and the two model nouns.",
 					"A good habit is to ask the case question for every noun you are unsure of. In Parašiau laišką draugui (I wrote a letter to my friend), ask kam parašiau? and the answer is draugui, the dative. In Važiuoju su draugu (I am going with a friend), ask su kuo? and you get the instrumental. Dictionaries list a noun in the nominative and the genitive singular (draugas, draugo; knyga, knygos), because those two forms show which pattern of endings the noun follows."
@@ -223,7 +223,7 @@
 						"focus": "Kieno",
 						"distractors": [
 							"Kas",
-							"Kam",
+							"Kuo",
 							"Ką"
 						],
 						"noOrder": true,
@@ -553,7 +553,7 @@
 						"translation": "How many books have you read?",
 						"focus": "knygų",
 						"distractors": [
-							"knygos",
+							"knygoms",
 							"knygas",
 							"knygą"
 						],
@@ -851,7 +851,7 @@
 						"focus": "draugui",
 						"distractors": [
 							"draugą",
-							"draugo",
+							"draugu",
 							"draugas"
 						],
 						"noOrder": true,
@@ -919,7 +919,7 @@
 						"focus": "sūnui",
 						"distractors": [
 							"sūnų",
-							"sūnaus",
+							"sūnumi",
 							"sūnus"
 						],
 						"noOrder": true,
@@ -936,7 +936,7 @@
 						"focus": "mokiniui",
 						"distractors": [
 							"mokinį",
-							"mokinio",
+							"mokiniu",
 							"mokinys"
 						],
 						"noOrder": true,
@@ -1282,7 +1282,7 @@
 						"distractors": [
 							"Ką",
 							"Kas",
-							"Kam"
+							"Kieno"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1411,7 +1411,7 @@
 							"Ką",
 							"Kam"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1588,7 +1588,7 @@
 						"focus": "drauge",
 						"distractors": [
 							"draugas",
-							"draugai",
+							"draugui",
 							"draugą"
 						],
 						"noOrder": false,
@@ -1644,7 +1644,7 @@
 						"translation": "Are you waiting for me?",
 						"focus": "manęs",
 						"distractors": [
-							"mane",
+							"manimi",
 							"mano",
 							"man"
 						],
@@ -1952,7 +1952,7 @@
 				"body": [
 					"The plural cases answer the same questions as the singular ones and are used in exactly the same places; only the endings change. For masculine nouns in -as, such as vaikas (child), the plural runs: vaikai (nominative), vaikų (genitive), vaikams (dative), vaikus (accusative), vaikais (instrumental), vaikuose (locative). Nouns in -is and -ys keep an i: broliai, brolių, broliams, brolius, broliais, broliuose. So Vaikams patinka ledai (Children like ice cream) has the dative, Mačiau tavo brolius (I saw your brothers) has the accusative, and Kalbėjome su kaimynais (We talked with the neighbours) has the instrumental after su.",
 					"Feminine nouns in -a, such as knyga (book), have knygos, knygų, knygoms, knygas, knygomis, knygose, and nouns in -ė, such as upė (river), have upės, upių, upėms, upes, upėmis, upėse. Notice the accusative: -as for the -a nouns, -es for the -ė nouns. Knygas looks like a masculine nominative singular, but the sentence makes it clear: Skaitau knygas (I read books).",
-					"The locative plural answers kur? for many places at once: miestuose (in towns), knygose (in books), upėse (in rivers). A word you already know, namuose (at home), is the locative plural of namai (house, home), which Lithuanian treats as a plural. The genitive plural always ends in -ų, as you saw in the lesson on amounts, and the plural dative is very common with patikti and reikėti: Vaikams reikia miego (Children need sleep).",
+					"The locative plural answers kur? for many places at once: miestuose (in towns), knygose (in books), upėse (in rivers). A word you already know, namuose (at home), is the locative plural of namai (home), a word that is plural only in this meaning. The genitive plural always ends in -ų, as you saw in the lesson on amounts, and the plural dative is very common with patikti and reikėti: Vaikams reikia miego (Children need sleep).",
 					"As in the singular, the dictionary form gives you the pattern. Masculine endings in the plural are -ai, -ų, -ams, -us, -ais, -uose; feminine -a endings are -os, -ų, -oms, -as, -omis, -ose; feminine -ė endings are -ės, -ių, -ėms, -es, -ėmis, -ėse. Learn the three rows side by side, and the matching adjective endings will be easy later."
 				],
 				"examples": [
@@ -2110,7 +2110,7 @@
 				],
 				"body": [
 					"Savo means one's own, and it replaces the possessive whenever the owner is the subject of the same clause. Jis myli savo žmoną means He loves his wife, his own. If you said Jis myli jo žmoną, jo would refer to some other man: He loves his wife, that man's wife. English uses his for both, so the difference is easy to miss, but in Lithuanian it changes the meaning completely.",
-					"Savo is used for every person, not only the third: Aš dažnai skambinu savo mamai (I often phone my mum), Ar padarei savo namų darbus? (Have you done your homework?), Mes važiuojame pas savo senelius (We are going to our grandparents'), Vaikai tvarko savo kambarį (The children are tidying their room). In Standard Lithuanian, mano, tavo, mūsų or jūsų in these sentences is considered an error, although you may hear it in casual speech, so make savo your habit whenever the subject is the owner.",
+					"Savo is used for every person, not only the third: Aš dažnai skambinu savo mamai (I often phone my mum), Ar padarei savo namų darbus? (Have you done your homework?), Mes važiuojame pas savo senelius (We are going to our grandparents'), Vaikai tvarko savo kambarį (The children are tidying their room). With aš, tu, mes and jūs you will also hear mano, tavo, mūsų or jūsų in such sentences, in casual speech or for emphasis, but savo is the standard and most natural choice, so make savo your habit whenever the subject is the owner. With a third-person subject the difference matters most, because jo, jos or jų then point to someone else.",
 					"Like mano and tavo, savo never changes for gender, number or case: savo brolis, savo sesers, savo vaikams. And it cannot be part of the subject itself, because the subject cannot own itself. So it is Mano brolis gyvena Kaune (My brother lives in Kaunas), never savo brolis, and Ten stovi Jonas ir jo žmona (There stand Jonas and his wife), because jo žmona is part of the subject.",
 					"To decide, ask who owns the thing and who does the action. If they are the same person, use savo: Petras parodė mums savo naują namą (Petras showed us his new house). If they are different, use the ordinary possessive: Petras parodė mums jo namą would mean someone else's house. Savo also appears with infinitives and general statements: Reikia mylėti savo tėvus (One should love one's parents)."
 				],
@@ -2138,7 +2138,7 @@
 						"translation": "I often phone my mum.",
 						"focus": "savo",
 						"distractors": [
-							"mano",
+							"manęs",
 							"save",
 							"savęs"
 						],
@@ -2155,7 +2155,7 @@
 						"translation": "Have you done your homework yet?",
 						"focus": "savo",
 						"distractors": [
-							"tavo",
+							"tavęs",
 							"save",
 							"sau"
 						],
@@ -2189,7 +2189,7 @@
 						"translation": "We're going to our grandparents'.",
 						"focus": "savo",
 						"distractors": [
-							"mūsų",
+							"mus",
 							"save",
 							"sau"
 						],
@@ -2300,7 +2300,7 @@
 						"translation": "Go home, it's late.",
 						"focus": "Eik",
 						"distractors": [
-							"Eini",
+							"Ėjai",
 							"Eina",
 							"Ėjo"
 						],

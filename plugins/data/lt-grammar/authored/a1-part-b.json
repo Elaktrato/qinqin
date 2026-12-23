@@ -18,7 +18,7 @@
         ],
         "body": [
           "Turėti (to have) is the everyday verb for owning and having, and it works much like English have: the owner is the subject and the thing owned is the object. Its three main forms are turėti, turi, turėjo, so it belongs to the verbs with -i in the present, like tikėti (to believe): aš turiu (I have), tu turi (you have), jis or ji turi (he or she has), mes turime (we have), jūs turite (you have), jie or jos turi (they have). As with every Lithuanian verb, the third person turi serves for he, she, it and they alike, and the pronoun is often left out because the ending already says who: Turiu automobilį (I have a car).",
-          "The thing you have is a direct object, so it takes the accusative, which you met in the lesson on the direct object: Turiu brolį (I have a brother), Jie turi namą (they have a house), Ji turi katę (she has a cat), Turiu klausimą (I have a question). Two family words are irregular and worth learning as they are: sesuo (sister) has the accusative seserį, and šuo (dog) has šunį: Turiu seserį (I have a sister), Ar turite šunį? (do you have a dog?).",
+          "The thing you have is a direct object, so it takes the accusative, which you met in the lesson on the direct object: Turiu brolį (I have a brother), Jie turi namą (they have a house), Ji turi katę (she has a cat), Turiu klausimą (I have a question). Two common words are irregular and worth learning as they are: sesuo (sister) has the accusative seserį, and šuo (dog) has šunį: Turiu seserį (I have a sister), Ar turite šunį? (do you have a dog?).",
           "When you have some of something rather than one whole thing, Lithuanians usually put it in the genitive instead. The genitive here means some, an amount of: Ar turi laiko? (do you have time?), Turiu pinigų (I have some money), Ar turite duonos? (do you have any bread?), Ar turite vaikų? (do you have children?). The genitive has its own lessons later; for now learn laiko (time), pinigų (money), duonos (bread) and vaikų (children) as they stand in these phrases.",
           "In the negative the object always goes into the genitive: Neturiu laiko (I have no time), Neturiu brolio (I have no brother). The next lesson explains this rule. One warning for English speakers: turėti followed by an infinitive means have to, as in Turiu eiti (I have to go). That use belongs to a later lesson, so for now use turėti with a noun."
         ],
@@ -158,7 +158,7 @@
         ],
         "body": [
           "Lithuanian has a rule that English lacks: when you negate a verb, its direct object changes case. In a positive sentence the object is in the accusative, as in Matau knygą (I see the book) or Geriu kavą (I drink coffee). Put ne in front of the verb and the object goes into the genitive: Nematau knygos (I do not see the book), Negeriu kavos (I do not drink coffee). This is not a matter of style: Nematau knygą is simply wrong in Standard Lithuanian.",
-          "You need the genitive singular endings for this, and they are regular. Masculine nouns in -as take -o: laikas (time) gives laiko, pienas (milk) gives pieno. Nouns in -is and -ys take -io: brolis (brother) gives brolio, kambarys (room) gives kambario. Nouns in -us take -aus: sūnus (son) gives sūnaus. Feminine nouns in -a take -os: knyga (book) gives knygos, kava (coffee) gives kavos. Nouns in -ė take -ės: katė (cat) gives katės. Plural nouns take -ų: Neturiu pinigų (I have no money), Nematau vaikų (I do not see any children).",
+          "You need the genitive singular endings for this, and they are regular. Masculine nouns in -as take -o: laikas (time) gives laiko, pienas (milk) gives pieno. Most nouns in -is, and nouns in -ys, take -io: brolis (brother) gives brolio, kambarys (room) gives kambario. Nouns in -us take -aus: sūnus (son) gives sūnaus. Feminine nouns in -a take -os: knyga (book) gives knygos, kava (coffee) gives kavos. Nouns in -ė take -ės: katė (cat) gives katės. Plural nouns take -ų: Neturiu pinigų (I have no money), Nematau vaikų (I do not see any children).",
           "Nėra (there is not, is not here), which is ne joined to yra, works the same way. Čia yra kava means there is coffee here, but the negative is Čia nėra kavos (there is no coffee here). Even a person who is simply absent goes into the genitive after nėra: Mamos nėra namie (Mum is not at home), Jono šiandien nėra (Jonas is not here today). The same happens in the past and the future: Nebuvo laiko (there was no time), Nebus pamokos (there will be no lesson).",
           "Some things keep their case. The subject stays in the nominative after a negative verb: Brolis nedirba (my brother does not work). When nesu or nėra links a person to a description, the description stays in the nominative too: Aš nesu studentas (I am not a student), Jis nėra gydytojas (he is not a doctor). Prepositions keep their own cases as well: Neinu į mokyklą (I am not going to school) still has į with the accusative. Only a direct object, and the thing that is missing after nėra, goes into the genitive."
         ],
@@ -583,7 +583,7 @@
             "distractors": [
               "į draugą",
               "draugą",
-              "drauge"
+              "pas draugo"
             ],
             "noOrder": true,
             "contrast": true,
@@ -726,7 +726,7 @@
             "translation": "Every day I leave home early.",
             "focus": "namų",
             "distractors": [
-              "namo",
+              "namai",
               "namus",
               "namuose"
             ],
@@ -1219,7 +1219,7 @@
         ],
         "body": [
           "The Lithuanian future is the easiest tense to form, because it comes straight from the infinitive. Take away -ti and add s plus the endings: dirbti (to work) gives dirbsiu (I will work), dirbsi (you will work), dirbs (he, she, it, they will work), dirbsime (we will work), dirbsite (you will work). The third person has no ending after the s at all, and as always it serves for singular and plural: jis dirbs, jie dirbs.",
-          "It works the same for every verb, whatever its present or past: skaityti (to read) gives skaitysiu, skaitysi, skaitys; tikėti (to believe) gives tikėsiu, tikės; kalbėti (to speak) gives kalbėsiu, kalbės; važiuoti (to go by vehicle) gives važiuosiu, važiuos; eiti (to go) gives eisiu, eis. If the stem itself ends in s, š, z or ž, the extra s merges with it: nešti (to carry) gives nešiu, neš, and vežti (to take by vehicle) gives vešiu, veš.",
+          "It works the same for almost every verb, whatever its present or past: skaityti (to read) gives skaitysiu, skaitysi, skaitys; tikėti (to believe) gives tikėsiu, tikės; kalbėti (to speak) gives kalbėsiu, kalbės; važiuoti (to go by vehicle) gives važiuosiu, važiuos; eiti (to go) gives eisiu, eis. If the stem itself ends in s, š, z or ž, the extra s merges with it: nešti (to carry) gives nešiu, neš, and vežti (to take by vehicle) gives vešiu, veš.",
           "Būti (to be) has a short u in the singular and the third person but keeps its long ū in the plural: busiu (I will be), busi, bus, būsime, būsite. Bus is very common: Rytoj bus šalta (it will be cold tomorrow), Ten bus daug žmonių (there will be a lot of people there). Its negative nebus takes the genitive, like nėra: Rytoj nebus pamokos (there will be no lesson tomorrow).",
           "Use the future for plans, promises and predictions: Vasarą važiuosime į Palangą (in the summer we will go to Palanga), Aš tau paskambinsiu (I will call you). As in English, the present can also stand for a fixed plan in the near future, especially with a verb of motion: Rytoj važiuoju į Kauną (I am going to Kaunas tomorrow). Negation works as in the other tenses: Rytoj nedirbsiu (I will not work tomorrow)."
         ],
@@ -1702,7 +1702,7 @@
           "Many Lithuanian verbs have a reflexive form that ends in -tis instead of -ti. The reflexive ending often means oneself: prausti (to wash someone) and praustis (to wash oneself), rengti (to dress someone) and rengtis (to get dressed). Many everyday verbs exist only or mainly in this form, and English has no oneself in them: mokytis (to learn, to study), keltis (to get up), juoktis (to laugh), jaustis (to feel), vadintis (to be called).",
           "In the present the reflexive ending is added after the normal ending. Take praustis, present prausia: aš prausiuosi (I wash), tu prausiesi (you wash), jis prausiasi (he washes), mes prausiamės (we wash), jūs prausiatės (you wash), jie prausiasi (they wash). The rule is: -iu becomes -iuosi, -i becomes -iesi, the third person adds -si, and -me and -te become -mės and -tės. After -au and -ai only -si is added, so mokytis, present mokosi, gives mokausi, mokaisi, mokosi, mokomės, mokotės, mokosi, and keltis gives keliuosi, keliesi, keliasi.",
           "The reflexive particle moves when something comes before the verb. With ne, si goes between ne and the verb, and the end of the verb loses it: mokosi (studies) but nesimoko (does not study), keliuosi (I get up) but nesikeliu (I do not get up). The same happens with a prefix: rengiasi (gets dressed) but apsirengia (gets dressed, gets ready), from apsirengti. So si stands either after the prefix or at the very end, never in both places.",
-          "Some reflexive verbs take something other than an accusative object. Mokytis takes the genitive for what you learn: Mokausi lietuvių kalbos (I am learning Lithuanian). Vadintis takes the name in the nominative: Kaip vadinasi ši gatvė? (what is this street called?). A reflexive verb cannot take a direct object, so when you wash someone else you use the plain verb: Mama prausia vaiką (Mum is washing the child). Learn reflexive verbs with their present form, as dictionaries list them: mokytis, mokosi, mokėsi."
+          "Some reflexive verbs take something other than an accusative object. Mokytis takes the genitive for what you learn: Mokausi lietuvių kalbos (I am learning Lithuanian). Vadintis takes the name in the nominative: Kaip vadinasi ši gatvė? (what is this street called?). Praustis already contains the oneself, so when you wash someone else you use the plain verb with an accusative object: Mama prausia vaiką (Mum is washing the child). Learn reflexive verbs with their three main forms, as dictionaries list them: mokytis, mokosi, mokėsi."
         ],
         "examples": [
           {
@@ -1908,7 +1908,7 @@
             "distractors": [
               "Vilnių",
               "Vilniaus",
-              "Vilniuje"
+              "Vilniui"
             ],
             "noOrder": true,
             "contrast": false,
@@ -2173,8 +2173,9 @@
             "translation": "I work, while you study.",
             "focus": "o tu",
             "distractors": [
-              "nes tu",
-              "todėl tu"
+              "kodėl tu",
+              "nei tu",
+              "o tau"
             ],
             "noOrder": false,
             "contrast": false,
@@ -2189,7 +2190,7 @@
             "translation": "I want to go, but I have no time.",
             "focus": "bet",
             "distractors": [
-              "nes",
+              "kodėl",
               "todėl"
             ],
             "noOrder": false,
@@ -2206,7 +2207,7 @@
             "focus": "nes",
             "distractors": [
               "todėl",
-              "o"
+              "kodėl"
             ],
             "noOrder": true,
             "contrast": false,

@@ -152,7 +152,7 @@
 						"focus": "pailsėk",
 						"distractors": ["pailsėti", "pailsėjo", "pailsėjau"],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
 					},
 					{
@@ -234,7 +234,7 @@
 						"text": "Jeigu tu mokėtum vairuoti, galėtum mane pavežti.",
 						"translation": "If you could drive, you could give me a lift.",
 						"focus": "mokėtum",
-						"distractors": ["moki", "mokėtų", "mokėtumėte"],
+						"distractors": ["mokėčiau", "mokėtų", "mokėtumėte"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -274,7 +274,7 @@
 						"text": "Būtų gerai, jei visi ateitų laiku.",
 						"translation": "It would be good if everyone came on time.",
 						"focus": "ateitų",
-						"distractors": ["ateis", "ateina", "ateitum"],
+						"distractors": ["atėjo", "ateina", "ateitum"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -308,7 +308,7 @@
 				],
 				"body": [
 					"English says 'I want you to come', with an object and an infinitive. Lithuanian cannot do that. It needs a clause with kad (that), and the verb in that clause goes into the conditional: Noriu, kad tu ateitum į mano gimtadienį (I want you to come to my birthday party). Ateitum is the conditional of ateiti (to come), 'you would come'. The same pattern follows every verb of wishing, asking and needing: prašyti (to ask): Mama prašo, kad vaikai grįžtų namo iki devynių (Mum asks the children to be home by nine); reikia (it is necessary) and svarbu (it is important): Svarbu, kad visi suprastų (It is important that everyone understands). A comma always comes before kad.",
-					"The conditional after kad also passes on a request or an order. Pasakyk jam, kad man paskambintų (Tell him to call me) reports the command Paskambink man! (Call me!). Compare Pasakyk jam, kad aš paskambinau (Tell him that I called), a plain statement with the past tense. A wish on its own can start with kad tik (if only): Kad tik rytoj nelytų! (If only it doesn't rain tomorrow!)",
+					"The conditional after kad also passes on a request or an order. Pasakyk jam, kad man paskambintų (Tell him to call me) reports the command Paskambink man! (Call me!). Compare Pasakyk jam, kad aš paskambinau (Tell him that I called), a plain statement with the past tense. A wish on its own can start with kad tik (if only, let's hope): Kad tik rytoj nelytų! (I do hope it doesn't rain tomorrow!)",
 					"Kad with the conditional also expresses purpose, 'so that, in order to': Kalbėk lėčiau, kad visi suprastų (Speak more slowly so that everyone understands). Even when the subject is the same, kad plus the conditional is correct: Atėjau, kad padėčiau tau (I came to help you). After verbs of motion, Lithuanian also uses a plain infinitive for purpose, which is shorter and very common: Atėjau tau padėti. Einu pirkti duonos (I'm going to buy bread).",
 					"When the person who wants and the person who acts are the same, there is no kad at all, just the infinitive, as in English: Jis nori išmokti vairuoti (He wants to learn to drive). Only a second person needs the kad clause: Jis nori, kad sūnus išmoktų vairuoti (He wants his son to learn to drive). And after verbs of saying and knowing, kad means a plain 'that' and takes the normal tenses: Žinau, kad tu ateisi (I know that you will come). Reported speech has a lesson of its own."
 				],
@@ -366,9 +366,9 @@
 					{
 						"id": "b1-kad-6",
 						"text": "Kad tik rytoj nelytų!",
-						"translation": "If only it doesn't rain tomorrow!",
+						"translation": "I do hope it doesn't rain tomorrow!",
 						"focus": "nelytų",
-						"distractors": ["nelis", "nelyja", "nelijo"],
+						"distractors": ["nelyti", "nelyja", "nelijo"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -600,7 +600,7 @@
 						"text": "Laimingų Naujųjų metų!",
 						"translation": "Happy New Year!",
 						"focus": "Naujųjų",
-						"distractors": ["Naujų", "Naujieji", "Naujuosius"],
+						"distractors": ["Naujajam", "Naujieji", "Naujuosius"],
 						"contrast": false,
 						"noOrder": false,
 						"kinds": ["similar", "clearly-wrong"]
@@ -1189,7 +1189,7 @@
 				"body": [
 					"Lithuanian has a special way to say 'reportedly, it is said', called the reported or indirect mood (netiesioginė nuosaka). Instead of a normal verb, the sentence uses an active participle in the nominative, agreeing with the subject, and no auxiliary. Compare Jis yra turtingas (He is rich), a fact the speaker states, with Pasak kaimynų, jis esąs labai turtingas (According to the neighbours, he is supposedly very rich). Esąs is a short present participle of būti (to be); pasak (according to) takes the genitive. You will meet these forms in news reports, legal texts, folk tales and older literature, rarely in conversation, so the aim here is to recognise them.",
 					"The present forms are the short present participles: masculine singular dirbąs, esąs; feminine singular dirbanti, esanti; masculine plural dirbą; feminine plural dirbančios. So Pasak direktoriaus, darbininkai dirbą be poilsio means 'According to the director, the workers are (reportedly) working without a break'. The past forms are the past active participles you already know: važiavęs, važiavusi, važiavę. The news uses them all the time: Pasak liudininkų, vairuotojas važiavęs per greitai (According to witnesses, the driver was driving too fast). The future adds -siąs: Pasak sinoptikų, rytoj būsią šilta (According to the forecasters, it will be warm tomorrow), with the neuter būsią because there is no subject.",
-					"Folk tales are traditionally told in this mood, because the storyteller passes on what was heard: Gyvenę kartą senelis ir senelė (Once upon a time there lived an old man and an old woman). The plural gyvenę agrees with the two subjects together. Related to all this is the little word esą (supposedly, allegedly), the neuter form used as a particle: Jis, esą, sirgo (He was supposedly ill).",
+					"Folk tales are often told in this mood, because the storyteller passes on what was heard: Gyvenę kartą senelis ir senelė (Once upon a time there lived an old man and an old woman). The ordinary past, Gyveno kartą, is just as common at the start of a tale. The plural gyvenę agrees with the two subjects together. Related to all this is the little word esą (supposedly, allegedly), the neuter form used as a particle: Jis, esą, sirgo (He was supposedly ill).",
 					"When you speak about something you know or vouch for, use the ordinary indicative: Aš žinau, kad jis yra turtingas (I know he is rich). The reported mood there would contradict the 'I know'. In your own speech, Sako, kad... (They say that...) or Girdėjau, kad... (I heard that...) with a normal verb is always correct and more natural."
 				],
 				"examples": [
@@ -1238,7 +1238,7 @@
 						"text": "Gyvenę kartą senelis ir senelė.",
 						"translation": "Once upon a time there lived an old man and an old woman.",
 						"focus": "Gyvenę",
-						"distractors": ["Gyvenęs", "Gyvenusi", "Gyvenusios"],
+						"distractors": ["Gyvenusius", "Gyvenusi", "Gyvenusios"],
 						"contrast": false,
 						"noOrder": false,
 						"kinds": ["similar", "clearly-wrong"]

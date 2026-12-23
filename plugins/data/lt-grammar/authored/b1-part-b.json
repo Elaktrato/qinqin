@@ -98,7 +98,7 @@
 						"focus": "Kažkur",
 						"distractors": [
 							"Kur nors",
-							"Bet kur",
+							"Kažką",
 							"Niekur"
 						],
 						"noOrder": true,
@@ -131,7 +131,7 @@
 						"translation": "Call me any time.",
 						"focus": "bet kada",
 						"distractors": [
-							"kažkada",
+							"bet kam",
 							"niekada"
 						],
 						"noOrder": true,
@@ -245,7 +245,7 @@
 						"focus": "Niekam",
 						"distractors": [
 							"Niekas",
-							"Nieko",
+							"Nieką",
 							"Niekuo"
 						],
 						"noOrder": true,
@@ -346,8 +346,8 @@
 					"Many actions on oneself use a -si verb instead: Jis prausiasi."
 				],
 				"body": [
-					"save (oneself) refers back to the subject, whoever that is: Aš žiūriu į save veidrodyje (I look at myself in the mirror), Tu žiūri į save (you look at yourself), Jie žiūri į save (they look at themselves). English changes myself, yourself, themselves; Lithuanian has one word for all persons and both numbers. It is the partner of savo (one's own), which has a lesson of its own: just as savo replaces mano, tavo, jo when the owner is the subject, save replaces mane, tave, jį when the object is the subject. Jis žiūri į save means he looks at himself; Jis žiūri į jį means he looks at another man.",
-					"save has no nominative, since it can never be the subject. Its forms are genitive savęs, dative sau, accusative save, instrumental savimi and locative savyje, and you choose the case the verb or preposition asks for. Nusipirkau sau batus (I bought myself shoes) uses the dative for the person you do something for; Ji nepasitiki savimi (she has no confidence in herself) uses the instrumental after pasitikėti (to trust); Jis kalba tik apie save (he talks only about himself) uses the accusative after apie (about); Pasiimk skėtį su savimi (take an umbrella with you) uses the instrumental after su (with). After a negative verb the genitive comes as usual: Jis savęs negaili (he does not spare himself).",
+					"save (oneself) refers back to the subject, whoever that is: Aš žiūriu į save veidrodyje (I look at myself in the mirror), Tu žiūri į save (you look at yourself), Jie žiūri į save (they look at themselves). English changes myself, yourself, themselves; Lithuanian has one word for all persons and both numbers. It is the partner of savo (one's own), which has a lesson of its own: just as savo replaces mano, tavo, jo when the owner is the subject, save replaces mane, tave, jį when the object is the same person as the subject. Jis žiūri į save means he looks at himself; Jis žiūri į jį means he looks at another man.",
+					"save has no nominative, since it can never be the subject. Its forms are genitive savęs, dative sau, accusative save, instrumental savimi and locative savyje, and you choose the case the verb or preposition asks for. Nusipirkau sau batus (I bought myself shoes) uses the dative for the person you do something for; Ji nepasitiki savimi (she has no confidence in herself) uses the instrumental after pasitikėti (to trust); Jis kalba tik apie save (he talks only about himself) uses the accusative after apie (about); Pasiimk skėtį su savimi (take an umbrella with you) uses the instrumental after su (with). The genitive savęs comes after verbs that take the genitive and, as usual, after a negative verb: Jis savęs negaili (he does not spare himself, gailėti takes the genitive), Ji savęs nemyli (she does not love herself).",
 					"In the first and second person standard Lithuanian also prefers save to the personal pronoun: Nusipirkau sau batus, not Nusipirkau man batus; Pažiūrėk į save (look at yourself), not į tave. With jis, ji, jie the difference changes the meaning, as above, so it matters even more. In set phrases sau is common: Gyvena sau ramiai (he lives quietly, minding his own business), Pasilik sau (keep it for yourself).",
 					"Many everyday actions done to oneself are said with a reflexive verb ending in -si, not with save: Jis prausiasi (he washes, from praustis), Ji rengiasi (she gets dressed), Aš šukuojuosi (I comb my hair). Jis prausia save is not how a Lithuanian says it. save is used when the self is stressed or contrasted, after a preposition, or with verbs that have no -si form: Pažink save (know yourself), Jis myli tik save (he loves only himself)."
 				],
@@ -647,7 +647,7 @@
 				"id": "b1-collective",
 				"level": "b1",
 				"title": "Collective numbers: dveji metai, dvejos durys",
-				"summary": "Nouns used only in the plural, such as durys, metai and marškiniai, are counted with collective numbers: dveji, treji, ketveri ... devyneri (feminine dvejos, trejos ...). From ten up the ordinary number and the genitive plural are used. dvejetas, penketas name a group of two, five.",
+				"summary": "Nouns used only in the plural, such as durys, metai and marškiniai, are counted with collective numbers: dveji, treji ... devyneri (feminine dvejos, trejos ...). Ten to nineteen and round tens take the genitive plural, but dvidešimt penkeri metai. dvejetas is a group of two.",
 				"pattern": [
 					"dveji, treji, ketveri, penkeri (m) / dvejos, trejos, ketverios (f) + plural-only noun",
 					"dveji marškiniai, trejos durys, penkeri metai",
@@ -655,7 +655,7 @@
 				],
 				"body": [
 					"Some nouns exist only in the plural: durys (door), metai (year), marškiniai (shirt), akiniai (glasses), kelnės (trousers), žirklės (scissors). They are not counted with du, dvi, trys, keturi, but with collective numbers: masculine dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri; feminine dvejos, trejos, ketverios, penkerios and so on. The noun's gender decides: metai and marškiniai are masculine, so dveji metai (two years), treji marškiniai (three shirts); durys and kelnės are feminine, so dvejos durys (two doors), trejos kelnės (three pairs of trousers). For one you use the plural of vienas, vieni metai, vienos durys, or the collective vieneri, vienerios.",
-					"Collective numbers decline like plural adjectives and agree with the noun in case: Gyvenau Kaune trejus metus (I lived in Kaunas for three years, accusative of time), Po penkerių metų jis grįžo (after five years he came back, genitive after po), Mūsų name yra dvejos durys (our house has two doors). They stop at nine. From ten upward the ordinary number with the genitive plural is used for every noun: dešimt metų (ten years), vienuolika durų (eleven doors), dvidešimt metų.",
+					"Collective numbers decline like plural adjectives and agree with the noun in case: Gyvenau Kaune trejus metus (I lived in Kaunas for three years, accusative of time), Po penkerių metų jis grįžo (after five years he came back, genitive after po), Mūsų name yra dvejos durys (our house has two doors). They stop at nine. With dešimt (ten), the numbers eleven to nineteen and the round tens, the ordinary number with the genitive plural is used for every noun: dešimt metų (ten years), vienuolika durų (eleven doors), dvidešimt metų (twenty years). In a compound number that ends in one to nine, the last word is again collective: dvidešimt penkeri metai (twenty-five years).",
 					"Age is counted in metai, so ages from two to nine take the collective form: Mano dukrai jau ketveri metai (my daughter is four now), Sūnui treji (my son is three). In everyday speech you will also hear du metai, trys metai, but the collective forms are the standard ones and always correct, so learn dveji metai. With a noun that has a singular, a collective number counts pairs or sets: dvejos pirštinės (two pairs of gloves), next to dvi pirštinės (two gloves).",
 					"The nouns dvejetas, trejetas, ketvertas, penketas (a group of two, three, four, five) behave like other nouns of quantity and take the genitive plural: Prie stalo sėdėjo penketas vaikų (five children were sitting at the table), Atėjo trejetas draugų (three friends came, a group of three). dvejetas also means a pair, and at school a two, a poor mark."
 				],
@@ -807,7 +807,7 @@
 					"kai (when) joins a time clause to the main clause, with a comma between them: Kai buvau mažas, gyvenau kaime (when I was little, I lived in the country). When the action is still to come, Lithuanian puts the future in both clauses, where English uses the present after when: Kai grįšiu namo, tau paskambinsiu (when I get home, I will call you), Kai baigsi darbą, pasakyk (tell me when you finish work). Kai grįžtu, paskambinu with the present means something else: whenever I come home, I call, as a habit. The question word is kada (when?), but the joining word in a statement is kai: Kada grįši? Kai baigsiu darbą.",
 					"kol has two meanings. For something going on at the same time it means while, as long as: Kol tu ilsiesi, aš paruošiu vakarienę (while you rest, I will make dinner), Kol esu jaunas, noriu keliauti (while I am young, I want to travel). With an end point it means until: Palauk, kol ateisiu (wait until I come), Sėdėsime čia, kol baigsis lietus (we will sit here until the rain stops). In the until meaning you will also hear ne- on the verb, especially after a negative main clause: Neišeisiu, kol nebaigsiu (I won't leave until I have finished). This ne- does not turn the meaning round; both Palauk, kol ateisiu and Palauk, kol neateisiu are Lithuanian, and the form without ne- is the simpler one to use.",
 					"kai tik (as soon as) says that the second action follows at once: Kai tik sužinosiu, tau parašysiu (as soon as I find out, I will write to you). po to, kai (after) and prieš tai, kai (before) put the two events in order: Po to, kai baigė universitetą, jis išvažiavo į Londoną (after he finished university, he moved to London), Prieš tai, kai atvažiavau į Lietuvą, nemokėjau lietuviškai (before I came to Lithuania, I did not speak Lithuanian). The comma may also stand before the whole group, po to kai, prieš tai kai, when the two words are not stressed; both ways are correct.",
-					"For past events the time clause takes the past: Kai atėjau, jis jau miegojo (when I arrived, he was already asleep). The time clause may stand first or second, with the comma either way: Paskambinsiu, kai grįšiu. Remember the future after kai, kai tik and kol whenever the event is still ahead; this is the most common mistake English speakers make here."
+					"For past events the time clause takes the past: Kai atėjau, jis jau miegojo (when I arrived, he was already asleep). The time clause may stand first or second, with the comma either way: Paskambinsiu, kai grįšiu. Remember the future after kai and kai tik, and after kol in its until meaning, whenever the event is still ahead; kol in its while meaning often keeps the present, as in Kol tu ilsiesi; this is the most common mistake English speakers make here."
 				],
 				"examples": [
 					{
@@ -1132,7 +1132,7 @@
 					"kuo + comparative = as ... as possible: kuo greičiau"
 				],
 				"body": [
-					"To say the more ..., the more ..., Lithuanian puts kuo before the first comparative and tuo before the second, with a comma between the two halves: Kuo daugiau skaitai, tuo daugiau žinai (the more you read, the more you know), Kuo anksčiau atsikelsi, tuo daugiau padarysi (the earlier you get up, the more you will get done). kuo and tuo are old instrumental forms of kas and tas, literally by what more, by that more, and they never change. The comparatives you need most are daugiau (more), mažiau (less), geriau (better), greičiau (faster) and anksčiau (earlier).",
+					"To say the more ..., the more ..., Lithuanian puts kuo before the first comparative and tuo before the second, with a comma between the two halves: Kuo daugiau skaitai, tuo daugiau žinai (the more you read, the more you know), Kuo anksčiau atsikelsi, tuo daugiau padarysi (the earlier you get up, the more you will get done). kuo and tuo are the instrumental forms of kas and tas, literally by what more, by that more, and they never change. The comparatives you need most are daugiau (more), mažiau (less), geriau (better), greičiau (faster) and anksčiau (earlier).",
 					"The comparative can be an adverb, as above, or an adjective that agrees with its noun: Kuo vyresnis, tuo protingesnis (the older, the wiser), Kuo didesnis miestas, tuo brangesni butai (the bigger the city, the dearer the flats). Short sayings drop the verb altogether: Kuo daugiau, tuo geriau (the more the better), Kuo toliau, tuo blogiau (it gets worse and worse). Only the comparative is used here: Kuo daugiau, tuo gerai is wrong.",
 					"vis with a comparative means more and more, ...-er and ...-er: Darosi vis šalčiau (it is getting colder and colder), Tu kalbi lietuviškai vis geriau (you speak Lithuanian better and better), Darbo vis daugiau (there is more and more work). darytis (to become) often goes with it: Darosi vis tamsiau (it is getting darker and darker).",
 					"kuo with a comparative but without tuo means as ... as possible: Ateik kuo greičiau (come as soon as possible), Parašyk kuo trumpiau (write as briefly as you can), Rinkis kuo pigesnį bilietą (choose the cheapest ticket you can). Keep it apart from the pair kuo ... tuo: one kuo alone is as ... as possible, kuo followed by tuo is the more ..., the more."
@@ -1231,7 +1231,7 @@
 						"distractors": [
 							"tas",
 							"kas",
-							"tai"
+							"tą"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1247,7 +1247,7 @@
 						"distractors": [
 							"tuo",
 							"kas",
-							"kaip"
+							"tas"
 						],
 						"noOrder": true,
 						"contrast": true,
@@ -1274,7 +1274,7 @@
 				],
 				"body": [
 					"Lithuanian weather verbs stand alone, with no word for it: Lyja (it is raining), Sninga (it is snowing), Šąla (it is freezing), Temsta (it is getting dark), Aušta (day is breaking), Griaudžia (it is thundering). They change for tense like any verb in the third person: Vakar lijo (it rained yesterday), Rytoj snigs (it will snow tomorrow), Jau sutemo (it has already got dark), and they take ne- as usual: Nelyja (it is not raining). Adding jis or tai in front is wrong; just say Lyja. The dictionary forms are lyti (lyja, lijo), snigti (sninga, snigo), temti (temsta, temo) and šalti (šąla, šalo).",
-					"Pain is said with skaudėti (to hurt, ache): the person who feels it in the dative, the verb skauda in the third person, and the part of the body in the accusative: Man skauda galvą (I have a headache), Jam skauda gerklę (his throat hurts), Vaikui skauda pilvą (the child has a stomach ache). The body part is not the subject, so it is galvą, not galva. Past: Vakar man skaudėjo dantį (I had toothache yesterday). A doctor asks Kur skauda? (where does it hurt?).",
+					"Pain is said with skaudėti (to hurt, ache): the person who feels it in the dative, the verb skauda in the third person, and the part of the body in the accusative: Man skauda galvą (I have a headache), Jam skauda gerklę (his throat hurts), Vaikui skauda pilvą (the child has a stomach ache). Learn the body part in the accusative, galvą; in everyday speech you will also hear the nominative, Man galva skauda, but the accusative is the safe choice. Past: Vakar man skaudėjo dantį (I had toothache yesterday). A doctor asks Kur skauda? (where does it hurt?).",
 					"sektis (to go well, to succeed) works the same way, with the person in the dative: Kaip tau sekasi? (how are you getting on?), Man sekasi gerai (I am doing well), Jam nesiseka (things are not going well for him). With ne- the -si moves in front of the root: nesiseka, not nesekasi. What goes well can be an infinitive: Jai gerai sekasi mokytis (she is doing well at school). The noun sėkmė (luck, success) is from the same root: Sėkmės! (good luck!).",
 					"A few more common patterns without a subject: Atrodo, kad lis (it looks as if it will rain), Man norisi miegoti (I feel like sleeping), Užteks! (that is enough!). Man reikia, man patinka and Man šalta work in a similar way and have lessons of their own. In contrast, many nature words do have a subject: Šviečia saulė (the sun is shining), Pučia vėjas (the wind is blowing), with saulė and vėjas in the nominative."
 				],
@@ -1336,7 +1336,7 @@
 						"translation": "I have a bad headache.",
 						"focus": "galvą",
 						"distractors": [
-							"galva",
+							"galvų",
 							"galvos",
 							"galvai"
 						],
@@ -1442,7 +1442,7 @@
 					"juk (after all, you know, but) reminds the listener of something they know or should know, and usually comes first: Juk sakiau! (I told you so!), Juk šiandien sekmadienis (but it is Sunday today, you know), Juk tu žinai, kad aš negaliu (you know I can't). gi adds insistence or impatience and follows the word it stresses: Ateik gi! (do come!), Kur gi tu buvai? (where on earth were you?). A few words with gi are written as one word: argi, negi, nejaugi (really? surely not?): Argi tu nežinojai? (didn't you really know?).",
 					"net (even) and tik (only) stand right before the word they focus on, so moving them changes the meaning: Net vaikai tai žino (even children know that), Jis net nepaskambino (he did not even call), Tik Jonas atėjo laiku (only Jonas came on time), Liko tik dvi minutės (there are only two minutes left). For just in the sense of a moment ago, say ką tik: Jonas ką tik atėjo (Jonas has just come).",
 					"dar means still, yet and more: Jis dar miega (he is still asleep), Dar kavos? (more coffee?), dar kartą (once more). With ne- it means not yet: Dar nebaigiau (I have not finished yet). jau means already: Jau baigiau (I have already finished). For no longer, not any more, Lithuanian uses the prefix nebe- on the verb, usually with jau: Aš ten jau nebedirbu (I no longer work there). So dar ne- and jau nebe- are opposites, which English speakers easily mix up.",
-					"Particles are never set off with commas: Juk sakiau, with no comma after Juk. They are short and mostly unstressed, so they are easy to miss when listening, yet they carry the speaker's attitude. Others you will hear often are gal (maybe), vos (hardly, barely), lyg (as if) and na (well)."
+					"Particles such as juk, gi, net, tik, dar and jau are not set off with commas: Juk sakiau, with no comma after Juk. The exception is na (well), which usually takes a comma: Na, gerai (well, all right). They are short and mostly unstressed, so they are easy to miss when listening, yet they carry the speaker's attitude. Others you will hear often are gal (maybe), vos (hardly, barely), lyg (as if) and na (well)."
 				],
 				"examples": [
 					{
@@ -1451,11 +1451,11 @@
 						"translation": "I told you it would rain!",
 						"focus": "Juk",
 						"distractors": [
-							"Net",
+							"Bei",
 							"Gi",
 							"Nei"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"clearly-wrong"
@@ -1487,7 +1487,7 @@
 							"Dar",
 							"Nei"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"clearly-wrong"
@@ -1499,7 +1499,7 @@
 						"translation": "There are only two minutes left.",
 						"focus": "tik",
 						"distractors": [
-							"gi",
+							"nė",
 							"nei",
 							"bei"
 						],
@@ -1568,7 +1568,7 @@
 						"distractors": [
 							"Ar gi",
 							"Gi",
-							"Net"
+							"Bei"
 						],
 						"noOrder": true,
 						"contrast": true,
@@ -1667,7 +1667,7 @@
 						"distractors": [
 							"praeisiu",
 							"apeisiu",
-							"pereisiu"
+							"užeiti"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1762,14 +1762,14 @@
 				"id": "b1-ka-kas",
 				"level": "b1",
 				"title": "Relative words: tas, kas; tai, ką; kur",
-				"summary": "After tas, tai and viskas the relative word is kas, in the case its own clause needs: Tas, kas dirba, valgo; Tai, ką sakei, tiesa; viskas, ko reikia. After a place kur works like kuriame. After an ordinary noun use kuris.",
+				"summary": "After tai and viskas the relative word is kas, in the case its own clause needs, and after tas it is usually kas too: Tas, kas dirba, valgo; Tai, ką sakei, tiesa; viskas, ko reikia. After a place kur works like kuriame. After an ordinary noun use kuris.",
 				"pattern": [
 					"Tas, kas ...: Tas, kas daug skaito, daug žino.",
 					"Tai, ką / ko / kas ...: Tai, ką sakei, tiesa.",
 					"Place + kur: Miestas, kur gyvenu = Miestas, kuriame gyvenu."
 				],
 				"body": [
-					"A relative clause after tas (the one, he), tai (that, it), viskas (everything) or niekas (nothing) begins with kas (who, what), not with kuris: Tas, kas dirba, valgo (he who works, eats), Tai, ką sakei, tiesa (what you said is true), Viskas, ko reikia, yra čia (everything that is needed is here). The pair works like English the one who, the thing that, or what. In proverbs kas comes first and tas second: Kas nedirba, tas nevalgo (he who does not work does not eat).",
+					"A relative clause after tai (that, it), viskas (everything) or niekas (nothing) begins with kas (who, what), not with kuris, and after tas (the one, he) kas is the usual word when you mean anyone at all, although tas, kuris is also correct: Tas, kas dirba, valgo (he who works, eats), Tai, ką sakei, tiesa (what you said is true), Viskas, ko reikia, yra čia (everything that is needed is here). The pair works like English the one who, the thing that, or what. In proverbs kas comes first and tas second: Kas nedirba, tas nevalgo (he who does not work does not eat).",
 					"kas takes the case its own clause needs, not the case of tas or tai: Tai, ką sakei (sakyti, to say, takes the accusative ką), Tai, ko nežinau (genitive ko after a negative verb), Tai, kas atsitiko (kas is the subject of atsitiko, happened), Tas, kam reikia pagalbos (the one who needs help, dative after reikia), Tai, apie ką kalbame (what we are talking about). tas and tai, in turn, take the case of the main clause: Padėk tam, kas prašo pagalbos (help whoever asks for help), Galvoju apie tai, ką vakar sakei (I am thinking about what you said yesterday). Commas go round the relative clause: one before kas, and one after the clause if the sentence goes on.",
 					"After an ordinary noun, the relative word is kuris, kuri, as an earlier lesson showed: Tai žmogus, kuris man padėjo (that is the person who helped me). kas after a noun for a person, as in žmogus, kas..., is not standard Lithuanian. After a noun of place, kur (where) can replace kuriame or kurioje: Tai miestas, kur gimiau (this is the town where I was born), the same as Tai miestas, kuriame gimiau. After a noun of time, kai (when) does the same: Prisimenu dieną, kai susipažinome (I remember the day we met).",
 					"When the meaning is clear, tas or tai is often left out: Daryk, ką nori (do what you like), Imk, ką nori (take whatever you like). Set phrases you will hear: Kas bus, tas bus (what will be, will be), viskas, ką turiu (everything I have). Remember that tas, kas speaks of anyone at all, in general; for a particular person already named, a noun and kuris is the usual choice."
@@ -1815,7 +1815,7 @@
 						"translation": "Here is everything you need for the trip.",
 						"focus": "ko",
 						"distractors": [
-							"kas",
+							"kurio",
 							"kam",
 							"kuo"
 						],
