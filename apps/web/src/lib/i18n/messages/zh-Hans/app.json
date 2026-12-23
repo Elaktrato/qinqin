@@ -70,7 +70,7 @@
 	"app.home.level.toNext": "距等级 {level} 还差 {xp} XP",
 	"app.home.levelCheckAction": "打开水平自测",
 	"app.home.levelCheckLater": "以后再说",
-	"app.home.levelCheckText": "想知道自己离 HSK 或 JLPT 某一级还有多远？一份简短的自评样本会根据你正在学的词语进行估算。结果仅供粗略参考，不是考试成绩。",
+	"app.home.levelCheckText": "想知道自己已经达到哪个级别吗？一份简短的自评样本会根据你正在学的词语进行估算。结果仅供粗略参考，不是考试成绩。",
 	"app.home.levelCheckTitle": "测测你的水平",
 	"app.home.loadFailed": "无法加载你的学习历史。",
 	"app.home.loading": "正在加载你的学习历史",

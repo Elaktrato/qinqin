@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"io"
 	"os"
@@ -15,6 +16,7 @@ import (
 
 type buildConfig struct {
 	wiktionary, freq, tatoebaDE, tatoebaHR, tatoebaLinks, tatoebaVersion string
+	tatoebaEN, tatoebaLinksEN                                            string // optional: the English pair
 	rules, out, version                                                  string
 	answered                                                             string // ai-glosses.jsonl(.gz): words kept as gaps past gapLimit
 	gapLimit, perWord                                                    int
@@ -110,19 +112,32 @@ func build(c buildConfig, out io.Writer) error {
 	}
 
 	if c.tatoebaDE != "" {
-		groups, ss, err := lx.tatoeba(c, idx, rules)
+		// One pack per translation language: Croatian, and English when --tatoeba-en names its sentences.
+		pairs := []tatoebaPair{{gloss: "hr", lang3: "hrv", name: "Croatian", sentences: c.tatoebaHR, links: c.tatoebaLinks}}
+		if c.tatoebaEN != "" {
+			pairs = append(pairs, tatoebaPair{gloss: "en", lang3: "eng", name: "English", sentences: c.tatoebaEN, links: cmp.Or(c.tatoebaLinksEN, c.tatoebaLinks)})
+		}
+		de, err := readTatoeba(c.tatoebaDE, "deu")
 		if err != nil {
 			return err
 		}
-		fmt.Fprintf(&rep, "\n## %s\n\n- %d German and %d Croatian sentences, %d German sentences with a translation, filed %d times under %d words\n",
-			idSentences, ss.german, ss.translations, ss.pairs, ss.filed, ss.words)
-		if len(groups) > 0 {
+		for _, p := range pairs {
+			groups, ss, err := lx.tatoeba(c, p, de, idx, rules)
+			if err != nil {
+				return err
+			}
+			id := sentencesID(p.gloss)
+			fmt.Fprintf(&rep, "\n## %s\n\n- %d German and %d %s sentences, %d German sentences with a translation, filed %d times under %d words\n",
+				id, ss.german, ss.translations, p.name, ss.pairs, ss.filed, ss.words)
+			if len(groups) == 0 {
+				continue
+			}
 			data, err := entriesFile(groups)
 			if err != nil {
 				return err
 			}
-			sm := sentencesManifest(c.tatoebaVersion)
-			if err := writePack(filepath.Join(c.out, idSentences), sm, map[string][]byte{
+			sm := sentencesManifest(c.tatoebaVersion, p.gloss, p.name)
+			if err := writePack(filepath.Join(c.out, id), sm, map[string][]byte{
 				"sentences.json": data,
 				"LICENSE":        []byte(sentencesLicence()),
 				"ATTRIBUTION.md": []byte(attribution(sm)),
@@ -146,31 +161,35 @@ func build(c buildConfig, out io.Writer) error {
 	return os.WriteFile(filepath.Join(c.out, "REPORT.md"), []byte(rep.String()), 0o644)
 }
 
-func (lx *lexicon) tatoeba(c buildConfig, idx map[string][]string, rules *lemma.Table) ([]outGroup, sentenceStats, error) {
-	read := func(path, lang string) (map[int64]tSentence, error) {
-		r, err := openMaybeGzip(path)
-		if err != nil {
-			return nil, err
-		}
-		defer r.Close()
-		m, _ := readSentences(r, lang)
-		return m, nil
+// tatoebaPair is one translation language of the German sentences: its code (the pack's glossLanguage), Tatoeba's
+// three-letter code, its English name, its sentences export and the links file that pairs them with German.
+type tatoebaPair struct {
+	gloss, lang3, name, sentences, links string
+}
+
+// readTatoeba reads one per-language sentences export (plain or gzip).
+func readTatoeba(path, lang string) (map[int64]tSentence, error) {
+	r, err := openMaybeGzip(path)
+	if err != nil {
+		return nil, err
 	}
-	de, err := read(c.tatoebaDE, "deu")
+	defer r.Close()
+	m, _ := readSentences(r, lang)
+	return m, nil
+}
+
+func (lx *lexicon) tatoeba(c buildConfig, p tatoebaPair, de map[int64]tSentence, idx map[string][]string, rules *lemma.Table) ([]outGroup, sentenceStats, error) {
+	tr, err := readTatoeba(p.sentences, p.lang3)
 	if err != nil {
 		return nil, sentenceStats{}, err
 	}
-	hr, err := read(c.tatoebaHR, "hrv")
+	lr, err := openMaybeGzip(p.links)
 	if err != nil {
 		return nil, sentenceStats{}, err
 	}
-	lr, err := openMaybeGzip(c.tatoebaLinks)
-	if err != nil {
-		return nil, sentenceStats{}, err
-	}
-	links := readLinks(lr, de, hr)
+	links := readLinks(lr, de, tr)
 	_ = lr.Close()
-	groups, st := lx.fileSentences(de, hr, links, c.perWord, idx, rules)
+	groups, st := lx.fileSentences(de, tr, links, c.perWord, idx, rules)
 	return groups, st, nil
 }
 

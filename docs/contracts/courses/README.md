@@ -163,7 +163,9 @@ and hyphens dropped, else `""`), `script` (if the unit has characters or scripts
 lessons `words-1` … (`ceil(n/7)` lessons, sizes differing by at most one, the larger first: 5–7 words from 10 words
 on, one lesson of 1–7, two of 4–5 for 8 or 9), each grammar lesson `grammar-<lessonId>` (`{point, available}`, and `in` when `grammarLanguages` names the point's
 pack: `{language: {point, available}}`, the same lesson id in that language's pack and whether it is installed; a
-client shows the one of its interface language when it is installed, else the point as named) after
+client shows the one of its interface language when it is installed, else the point as named; and `explained`, the
+language the named lesson is explained in, when the named lesson is installed and its pack is not explained in English, so a client
+does not take the named lesson for the English one: de-course names de-grammar-hr, `explained: "hr"`) after
 word lesson `ceil(j·W/G)` (`j` its 1-based place, `W` word lessons, `G` grammar lessons; right after the script when
 the unit has no words), `build` (if the unit has sentences to build: `{items: [{tiles, reading, taiwan,
 bopomofo, translation}]}`, the readings as an example's), `practice` (if the unit has words), `listening`/`speaking` (its focus, if the unit has words),

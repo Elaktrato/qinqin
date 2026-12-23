@@ -4915,7 +4915,8 @@
             "Würde",
             "Würden",
             "Wurdest"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "a2-wuerde-polite-4",
@@ -7648,7 +7649,7 @@
       ],
       "body": [
         "Većina imenica muškog roda u jednini u akuzativu i dativu mijenja samo član, a u genitivu dobiva -s ili -es: der Mann, den Mann, dem Mann, des Mannes. Postoji ipak skupina imenica muškog roda koje u akuzativu, dativu i genitivu jednine dobivaju nastavak -n ili -en. To je n-deklinacija (n-Deklination). Hrvatskom govorniku promjena imenice nije strana, ali zamka je u tome što se tako mijenja samo ta mala skupina, a nastavak je isti u sva tri padeža.",
-        "Koje imenice pripadaju n-deklinaciji? Prvo, imenice muškog roda na -e koje označuju osobe i životinje: der Junge, der Kunde, der Kollege, der Neffe, der Löwe, te nazivi naroda: der Kroate, der Franzose. Drugo, imenice stranog podrijetla na -ent, -ant, -ist, -at i -oge: der Student, der Präsident, der Polizist, der Soldat, der Biologe. Treće, nekoliko kratkih imenica: der Mensch, der Herr, der Nachbar, der Bauer. Herr dobiva u jednini samo -n (den Herrn, dem Herrn), a u množini die Herren. Množina svih tih imenica završava na -n ili -en: die Jungen, die Kunden, die Studenten.",
+        "Koje imenice pripadaju n-deklinaciji? Prvo, imenice muškog roda na -e koje označuju osobe i životinje: der Junge, der Kunde, der Kollege, der Neffe, der Löwe, te nazivi naroda: der Kroate, der Franzose. Drugo, imenice muškog roda stranog podrijetla koje označuju osobe (i poneku životinju) na -ent, -ant, -ist, -at i -oge: der Student, der Präsident, der Polizist, der Soldat, der Biologe. Treće, nekoliko kratkih imenica: der Mensch, der Herr, der Nachbar, der Bauer. Herr dobiva u jednini samo -n (den Herrn, dem Herrn), a u množini die Herren. Množina svih tih imenica završava na -n ili -en: die Jungen, die Kunden, die Studenten.",
         "Nekoliko imenica u genitivu dobiva još i -s: der Name, den Namen, dem Namen, des Namens; tako idu i der Gedanke i der Glaube. U obraćanju pazi na Herrn: Sehr geehrter Herr Müller, ali Ich habe mit Herrn Müller gesprochen. Tipične pogreške su Ich kenne den neuen Kollege ili mit dem Student; Nijemci će te razumjeti, ali to zvuči pogrešno.",
         "U kontrastnom primjeru imenica stoji u nominativu jednine, i tu nema nastavka: Der Junge spielt im Garten. Nastavak -n dolazi tek kad imenica prijeđe u drugi padež: Ich sehe den Jungen, Ich gebe dem Jungen den Ball. Zato najprije odredi padež, pa tek onda nastavak."
       ],
@@ -8092,7 +8093,8 @@
             "sondern",
             "als",
             "wie"
-          ]
+          ],
+          "noOrder": true
         }
       ],
       "words": [
@@ -8232,7 +8234,8 @@
             "uns",
             "euch",
             "ihnen"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-reciprocal-3",
@@ -8667,8 +8670,7 @@
             "sei",
             "ist",
             "bist"
-          ],
-          "noOrder": true
+          ]
         }
       ],
       "words": [
@@ -8714,8 +8716,7 @@
             "gekochte",
             "gekochten",
             "kochen"
-          ],
-          "noOrder": true
+          ]
         },
         {
           "id": "b2-participle-adjectives-3",
@@ -9127,8 +9128,7 @@
             "müsst",
             "müssen",
             "musst"
-          ],
-          "noOrder": true
+          ]
         }
       ],
       "words": [
@@ -9276,8 +9276,7 @@
             "eine Woche",
             "einem Woche",
             "einen Woche"
-          ],
-          "noOrder": true
+          ]
         },
         {
           "id": "b2-genitive-prepositions-3",
@@ -9332,7 +9331,7 @@
           "distractors": [
             "meines Bruders",
             "meinen Bruder",
-            "mein Bruder"
+            "meines Bruder"
           ]
         }
       ],
@@ -10194,7 +10193,8 @@
             "sind",
             "werden",
             "müssen"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b2-haben-zu-5",
@@ -10309,7 +10309,8 @@
             "und",
             "aber",
             "noch"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b2-je-nachdem-6",

@@ -30,6 +30,8 @@ export class PackError extends Error {}
 // The question types in exam order: section and shape (internal/exampacks/format.go holds the same list).
 export const TYPES = [
 	{ id: 'kanji-reading', section: 'vocab', shape: 'underline' },
+	{ id: 'orthography', section: 'vocab', shape: 'underline' },
+	{ id: 'word-formation', section: 'vocab', shape: 'gap' },
 	{ id: 'context', section: 'vocab', shape: 'gap' },
 	{ id: 'paraphrase', section: 'vocab', shape: 'underline' },
 	{ id: 'usage', section: 'vocab', shape: 'word' },
@@ -44,9 +46,10 @@ export const TYPES = [
 	{ id: 'info-search', section: 'reading', shape: 'text', minTexts: 1 },
 	{ id: 'match-reply', section: 'reading', shape: 'bank' },
 	{ id: 'word-bank', section: 'reading', shape: 'bank-gap' },
+	{ id: 'passage-sentences', section: 'reading', shape: 'bank-blanks', minTexts: 1 },
 	{ id: 'write-character', section: 'writing', shape: 'pinyin' }
 ];
-const isBank = (type) => type.shape === 'bank' || type.shape === 'bank-gap';
+const isBank = (type) => type.shape === 'bank' || type.shape === 'bank-gap' || type.shape === 'bank-blanks';
 
 const LIMITS = {
 	stem: 2000,
@@ -119,7 +122,7 @@ function checkQuestion(q, type, where, grammarLessons, choices, bank) {
 	if (q.stem !== undefined && typeof q.stem !== 'string') fail(`${where}: stem must be text`);
 	const stem = (q.stem ?? '').trim();
 	if (bytes(q.stem ?? '') > LIMITS.stem) fail(`${where}: stem longer than ${LIMITS.stem} bytes`);
-	if (stem === '' && type.shape !== 'blanks') fail(`${where}: no stem`);
+	if (stem === '' && type.shape !== 'blanks' && type.shape !== 'bank-blanks') fail(`${where}: no stem`);
 	if (type.shape === 'underline') {
 		const n = count(/__([^_]+?)__/g, stem);
 		if (n !== 1) fail(`${where}: the stem underlines ${n} parts with __…__, want 1`);
@@ -234,6 +237,22 @@ export function checkItem(item, level, grammarLessons = null, choices = 4) {
 		return;
 	}
 	if (item.bank !== undefined) fail(`${where}: a ${type.id} item has no bank`);
+	const texts = checkPassage(item, type, where);
+	const qs = item.questions;
+	if (!Array.isArray(qs) || qs.length === 0 || qs.length > LIMITS.questions)
+		fail(`${where}: ${qs?.length ?? 0} questions, want 1 to ${LIMITS.questions}`);
+	if (type.shape === 'blanks') checkBlanks(texts, qs, where);
+	qs.forEach((q, i) => {
+		if (!isObject(q)) fail(`${where}: question ${i + 1} must be an object`);
+		onlyKeys(q, QUESTION_KEYS, `${where}: question ${i + 1}`);
+		if (q.id !== `${item.id}-${i + 1}`)
+			fail(`${where}: question ${i + 1}: id ${JSON.stringify(q.id)}, want ${item.id}-${i + 1}`);
+		checkQuestion(q, type, `question ${q.id}`, grammarLessons, choices);
+	});
+}
+
+/** checkPassage checks an item's passage (its texts, labelled when there are several) and returns the texts. */
+function checkPassage(item, type, where) {
 	const p = item.passage;
 	if (!isObject(p)) fail(`${where}: no passage`);
 	onlyKeys(p, ['texts'], `${where}: passage`);
@@ -254,28 +273,25 @@ export function checkItem(item, level, grammarLessons = null, choices = 4) {
 			labels.add(t.label);
 		}
 	});
-	const qs = item.questions;
-	if (!Array.isArray(qs) || qs.length === 0 || qs.length > LIMITS.questions)
-		fail(`${where}: ${qs?.length ?? 0} questions, want 1 to ${LIMITS.questions}`);
-	if (type.shape === 'blanks') {
-		const nums = texts.flatMap((t) => [...t.text.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])));
-		if (nums.length !== qs.length)
-			fail(`${where}: ${nums.length} blanks [n] in the text, ${qs.length} questions: one question per blank`);
-		if (nums.some((n, i) => n !== i + 1))
-			fail(`${where}: the blanks are numbered ${JSON.stringify(nums)}, want [1], [2], … in order`);
-	}
-	qs.forEach((q, i) => {
-		if (!isObject(q)) fail(`${where}: question ${i + 1} must be an object`);
-		onlyKeys(q, QUESTION_KEYS, `${where}: question ${i + 1}`);
-		if (q.id !== `${item.id}-${i + 1}`)
-			fail(`${where}: question ${i + 1}: id ${JSON.stringify(q.id)}, want ${item.id}-${i + 1}`);
-		checkQuestion(q, type, `question ${q.id}`, grammarLessons, choices);
-	});
+	return texts;
 }
 
-/** checkBankItem checks a bank item: 3 to 7 different options and 1 to 10 questions, each with its own option. */
+/** checkBlanks: the texts number their blanks [1], [2], … in order, one per question. */
+function checkBlanks(texts, qs, where) {
+	const nums = texts.flatMap((t) => [...t.text.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])));
+	if (nums.length !== qs.length)
+		fail(`${where}: ${nums.length} blanks [n] in the text, ${qs.length} questions: one question per blank`);
+	if (nums.some((n, i) => n !== i + 1))
+		fail(`${where}: the blanks are numbered ${JSON.stringify(nums)}, want [1], [2], … in order`);
+}
+
+/**
+ * checkBankItem checks a bank item: 3 to 7 different options and 1 to 10 questions, each with its own option; a
+ * passage-sentences item also has a text whose blanks [1], [2], … the questions fill in order.
+ */
 function checkBankItem(item, type, where, grammarLessons, choices) {
-	if (item.passage !== undefined) fail(`${where}: a ${type.id} item has no passage`);
+	const texts = type.shape === 'bank-blanks' ? checkPassage(item, type, where) : null;
+	if (texts === null && item.passage !== undefined) fail(`${where}: a ${type.id} item has no passage`);
 	const bank = item.bank;
 	const [min, max] = LIMITS.bank;
 	if (!Array.isArray(bank) || bank.length < min || bank.length > max)
@@ -286,6 +302,7 @@ function checkBankItem(item, type, where, grammarLessons, choices) {
 		fail(
 			`${where}: ${qs?.length ?? 0} questions, want 1 to ${LIMITS.questions} and no more than the bank's options`
 		);
+	if (texts !== null) checkBlanks(texts, qs, where);
 	const used = new Set();
 	qs.forEach((q, i) => {
 		if (!isObject(q)) fail(`${where}: question ${i + 1} must be an object`);

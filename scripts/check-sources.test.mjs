@@ -19,7 +19,8 @@ import {
 	SPANISH_PACKS,
 	checkSources,
 	docPackIds,
-	noticeProblems
+	noticeProblems,
+	derivedProblems
 } from './check-sources.mjs';
 
 const script = fileURLToPath(new URL('./check-sources.mjs', import.meta.url));
@@ -105,6 +106,7 @@ test('generated sentence packs may be named while absent, and are checked once p
 	assert.deepEqual([...GENERATED_PACKS].sort(), [
 		'de-frequency',
 		'de-hr-ai',
+		'de-sentences-tatoeba-en',
 		'de-sentences-tatoeba-hr',
 		'dewiktionary-hr',
 		'enwiktionary-de-en',
@@ -1067,4 +1069,18 @@ test('rule q: the real docs/sources.md names every Lithuanian pack in its Lithua
 		assert.ok(row, `the Lithuanian section has a table row for ${id}`);
 		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
 	}
+});
+
+test('a derived pack carries the version of its source pack', () => {
+	const ok = new Map([
+		['zh-sentences-tatoeba', '2026-11-21'],
+		['zh-sentences-tatoeba-chars', '2026-11-21']
+	]);
+	assert.deepEqual(derivedProblems(ok), []);
+	const stale = new Map([
+		['zh-sentences-tatoeba', '2027-01-02'],
+		['zh-sentences-tatoeba-chars', '2026-11-21']
+	]);
+	assert.match(derivedProblems(stale).join('\n'), /zh-sentences-tatoeba-chars: version 2026-11-21 is not its source/);
+	assert.deepEqual(derivedProblems(new Map([['zh-sentences-tatoeba-chars', 'x']])), []);
 });

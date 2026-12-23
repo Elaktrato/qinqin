@@ -99,6 +99,8 @@ export type CourseLesson =
 			available: boolean;
 			/** The same lesson in other explanation languages (the course's grammarLanguages), by language code. */
 			in?: Record<string, { point: string; available: boolean }>;
+			/** The language the named lesson is explained in, when it is installed and its pack is not explained in English. */
+			explained?: string;
 	  }
 	| { id: string; kind: 'practice' | 'listening' | 'speaking' | 'reading' };
 
@@ -216,7 +218,12 @@ function decodeLesson(v: unknown): CourseLesson | null {
 			need(isStrs(v.characters) && isStrs(v.scripts));
 			return { id: v.id, kind: 'script', characters: [...v.characters], scripts: [...v.scripts] };
 		case 'grammar': {
-			need(isStr(v.point) && typeof v.available === 'boolean' && (v.in === undefined || isObj(v.in)));
+			need(
+				isStr(v.point) &&
+					typeof v.available === 'boolean' &&
+					(v.in === undefined || isObj(v.in)) &&
+					(v.explained === undefined || isStr(v.explained))
+			);
 			const lesson: Extract<CourseLesson, { kind: 'grammar' }> = {
 				id: v.id,
 				kind: 'grammar',
@@ -231,6 +238,7 @@ function decodeLesson(v: unknown): CourseLesson | null {
 				}
 				lesson.in = by;
 			}
+			if (v.explained !== undefined) lesson.explained = v.explained;
 			return lesson;
 		}
 		case 'note': {

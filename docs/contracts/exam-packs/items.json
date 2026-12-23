@@ -73,6 +73,96 @@
    }
   },
   {
+   "name": "orthography with the word underlined in kana",
+   "valid": true,
+   "level": "n2",
+   "item": {
+    "id": "n2-orthography-0001",
+    "section": "vocab",
+    "type": "orthography",
+    "stem": "会議の__じかん__が変わった。",
+    "choices": [
+     "時間",
+     "持間",
+     "時聞",
+     "次間"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "時間",
+      "reading": "じかん"
+     }
+    }
+   }
+  },
+  {
+   "name": "orthography stem without an underline",
+   "valid": false,
+   "level": "n2",
+   "item": {
+    "id": "n2-orthography-0001",
+    "section": "vocab",
+    "type": "orthography",
+    "stem": "会議のじかんが変わった。",
+    "choices": [
+     "時間",
+     "持間",
+     "時聞",
+     "次間"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "word-formation with a gap",
+   "valid": true,
+   "level": "n2",
+   "item": {
+    "id": "n2-word-formation-0001",
+    "section": "vocab",
+    "type": "word-formation",
+    "stem": "（　　）責任な発言だ。",
+    "choices": [
+     "無",
+     "不",
+     "非",
+     "未"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "word-formation stem without a gap",
+   "valid": false,
+   "level": "n2",
+   "item": {
+    "id": "n2-word-formation-0001",
+    "section": "vocab",
+    "type": "word-formation",
+    "stem": "無責任な発言だ。",
+    "choices": [
+     "無",
+     "不",
+     "非",
+     "未"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
    "name": "usage",
    "valid": true,
    "level": "n1",
@@ -2407,6 +2497,456 @@
      },
      "grammar": ""
     }
+   }
+  },
+  {
+   "name": "a passage-sentences item: a text with blanks [1] [2] [3] and a bank of sentences",
+   "valid": true,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a word-bank item with a passage",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-word-bank-0001",
+    "section": "reading",
+    "type": "word-bank",
+    "bank": [
+     "健康",
+     "突然",
+     "习惯"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-word-bank-0001-1",
+      "stem": "身体很（　　）。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      },
+      "tests": {
+       "word": {
+        "form": "健康",
+        "reading": "jiànkāng"
+       }
+      }
+     }
+    ],
+    "passage": {
+     "texts": [
+      {
+       "text": "一段话。"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a match-reply item with a passage",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "没关系。",
+     "不是。",
+     "好的。",
+     "太好了！"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-2",
+      "stem": "是你的吗？",
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ],
+    "passage": {
+     "texts": [
+      {
+       "text": "一段话。"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a passage-sentences item without a bank",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item with a bank of two sentences (fewer than the 3 a bank holds and than its blanks)",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item without a passage",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item with fewer blanks than questions",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "山不高，路也不难走，[1]。山上空气新鲜，[2]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item whose blanks are out of order",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "[2]。[1]。[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences item with one sentence for two blanks",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 0,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a passage-sentences question with choices",
+   "valid": false,
+   "level": "hsk4",
+   "choices": 4,
+   "item": {
+    "id": "hsk4-passage-sentences-0001",
+    "section": "reading",
+    "type": "passage-sentences",
+    "passage": {
+     "texts": [
+      {
+       "text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。下山以后，[3]。"
+      }
+     ]
+    },
+    "bank": [
+     "一个小时就能到山顶",
+     "站在山顶能看到整个城市",
+     "我们会在山下的小饭馆吃饭"
+    ],
+    "questions": [
+     {
+      "id": "hsk4-passage-sentences-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The hill is low, so the top is an hour away."
+      },
+      "choices": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "Fresh air on the hill, and the view from the top."
+      }
+     },
+     {
+      "id": "hsk4-passage-sentences-0001-3",
+      "stem": "",
+      "answer": 2,
+      "explanation": {
+       "en": "After coming down they eat."
+      }
+     }
+    ]
    }
   }
  ]

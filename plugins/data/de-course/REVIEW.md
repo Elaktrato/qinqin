@@ -59,3 +59,13 @@ B2 words without a fitting unit still fill by frequency order.
   belong to the dictionary packs, not the course.
 - The text check does not tie jeden to jeder; it counts it as new (every text stays within the limit).
 - ≈ B2 has no topic labels yet: its words fill the units in frequency order.
+
+## The English side for English speakers (2026-12-23)
+
+The course was first written for Croatian speakers, and its English side explained German through Croatian. The
+English of the start section (notes, checks, example translations) was written again for English speakers: German
+sounds described with English reference points where they exist and honestly where they don't, letter names, the
+decimal comma, halb acht (and British "half eight"), du and Sie; every check keeps one right answer. A script checked
+that no Croatian text, German text, id or structure changed. A fresh agent acting as an English-speaking teacher of
+German (UK, trained in phonetics) reviewed it: no blocking point, six small wording fixes. `grammarLanguages` now
+names `de-grammar-en`, so the grammar steps show the English-explained lessons for an English explanation language.

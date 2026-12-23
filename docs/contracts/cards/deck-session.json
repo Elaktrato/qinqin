@@ -1344,7 +1344,7 @@
   },
   {
    "name": "a character card unlocks writing the learner day after its first review",
-   "note": "character cards get no sentence or tone companion; writing only after the learner day of the first review (Tokyo days here)",
+   "note": "character cards (a Chinese word written with one character) get the sentence and tone companions like a word; writing only after the learner day of the first review (Tokyo days here)",
    "history": [
     {
      "zone": "Asia/Tokyo",
@@ -1403,7 +1403,11 @@
    ],
    "expect": {
     "queue": [
-     "companion:writing:1"
+     "companion:sentence:1",
+     "companion:writing:1",
+     "companion:tone:1",
+     "companion:sentence:2",
+     "companion:tone:2"
     ],
     "reserve": [],
     "backfillLeft": 40

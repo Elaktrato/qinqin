@@ -70,7 +70,7 @@
 	"app.home.level.toNext": "{xp} XP to level {level}",
 	"app.home.levelCheckAction": "Open the level check",
 	"app.home.levelCheckLater": "Not now",
-	"app.home.levelCheckText": "Curious how close you are to an HSK or JLPT level? A short self-assessed sample estimates it from the words you already study. It is a rough guide, not an exam result.",
+	"app.home.levelCheckText": "Curious which level you have reached? A short self-assessed sample estimates it from the words you already study. It is a rough guide, not an exam result.",
 	"app.home.levelCheckTitle": "Check your level",
 	"app.home.loadFailed": "Could not load your study history.",
 	"app.home.loading": "Loading your study history",

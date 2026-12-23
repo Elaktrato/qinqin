@@ -11,6 +11,8 @@ import (
 	"qinqin/internal/dbtest"
 	"qinqin/internal/grammar"
 	"qinqin/internal/pack"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 // TestBundledGrammarPack checks the committed zh-grammar pack: it passes the
@@ -111,17 +113,24 @@ func TestBundledGrammarPack(t *testing.T) {
 	}
 }
 
-// TestBundledGermanGrammarPack checks the committed de-grammar-hr pack (German
-// explained in Croatian): the manifest, the four CEFR levels without a badge,
-// 100–200 lessons with every level populated, examples with no reading and a
-// whole-word cloze, and the import.
+// TestBundledGermanGrammarPack checks the committed German packs, de-grammar-hr
+// (explained in Croatian) and de-grammar-en (the same lessons explained in
+// English): the manifest, the four CEFR levels without a badge, 100–200 lessons
+// with every level populated, examples with no reading and a whole-word cloze,
+// and the import.
 func TestBundledGermanGrammarPack(t *testing.T) {
-	dir := filepath.Join("..", "..", "..", "plugins", "data", "de-grammar-hr")
+	for _, id := range []string{"de-grammar-hr", "de-grammar-en"} {
+		t.Run(id, func(t *testing.T) { checkBundledGermanGrammarPack(t, id) })
+	}
+}
+
+func checkBundledGermanGrammarPack(t *testing.T, id string) {
+	dir := filepath.Join("..", "..", "..", "plugins", "data", id)
 	pk, err := pack.LoadPack(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pk.Manifest.ID != "de-grammar-hr" || pk.Manifest.Language != "de" || pk.Manifest.License != "CC-BY-4.0" {
+	if pk.Manifest.ID != id || pk.Manifest.Language != "de" || pk.Manifest.License != "CC-BY-4.0" {
 		t.Fatalf("manifest: %+v", pk.Manifest)
 	}
 	data, err := grammar.ReadData(dir)
@@ -177,6 +186,39 @@ func TestBundledGermanGrammarPack(t *testing.T) {
 	packs, err := grammar.ListPacks(ctx, sqlDB, "de")
 	if err != nil || len(packs) != 1 || len(packs[0].Lessons) != len(data.Lessons) {
 		t.Fatalf("ListPacks = %+v, %v", packs, err)
+	}
+}
+
+// TestBundledGermanGrammarTwins (#766): de-grammar-en translates de-grammar-hr: the same levels and lessons in the
+// same order, neither naming the other as sameAs, and every example's German (text, gap, wrong choices, word order)
+// the same, so a fix to one pack's German goes into the other.
+func TestBundledGermanGrammarTwins(t *testing.T) {
+	read := func(id string) grammar.Data {
+		data, err := grammar.ReadData(filepath.Join("..", "..", "..", "plugins", "data", id))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return data
+	}
+	hr, en := read("de-grammar-hr"), read("de-grammar-en")
+	if len(hr.Levels) != len(en.Levels) || len(hr.Lessons) != len(en.Lessons) {
+		t.Fatalf("levels %d/%d, lessons %d/%d", len(hr.Levels), len(en.Levels), len(hr.Lessons), len(en.Lessons))
+	}
+	for i, l := range en.Lessons {
+		h := hr.Lessons[i]
+		if l.ID != h.ID || l.Level != h.Level || len(l.Examples) != len(h.Examples) {
+			t.Errorf("lesson %d: de-grammar-en %s (%s), de-grammar-hr %s (%s)", i, l.ID, l.Level, h.ID, h.Level)
+			continue
+		}
+		if len(l.SameAs) != 0 || len(h.SameAs) != 0 {
+			t.Errorf("%s: sameAs %v / %v, want none", l.ID, l.SameAs, h.SameAs)
+		}
+		for j, e := range l.Examples {
+			g := h.Examples[j]
+			if e.ID != g.ID || e.Text != g.Text || e.Focus != g.Focus || !slices.Equal(e.Distractors, g.Distractors) || e.NoOrder != g.NoOrder {
+				t.Errorf("%s: the German differs between the packs", e.ID)
+			}
+		}
 	}
 }
 
@@ -728,6 +770,53 @@ func TestBundledMalayGrammar(t *testing.T) {
 		t.Fatal(err)
 	}
 	packs, err := grammar.ListPacks(t.Context(), sqlDB, "ms")
+	if err != nil || len(packs) != 1 || len(packs[0].Lessons) != len(data.Lessons) {
+		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
+	}
+}
+
+// The committed lt-grammar pack (#206): Lithuanian explained in English, three
+// levels without a badge, plain spelling (no accent marks) in every example,
+// distractor, pattern line and key word,
+// and it imports.
+func TestBundledLithuanianGrammar(t *testing.T) {
+	dir := filepath.Join("..", "..", "..", "plugins", "data", "lt-grammar")
+	pk, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pk.Manifest.ID != "lt-grammar" || pk.Manifest.Language != "lt" || pk.Manifest.License != "CC-BY-4.0" || pk.Manifest.Gloss() != "en" {
+		t.Fatalf("manifest: %+v", pk.Manifest)
+	}
+	data, err := grammar.ReadData(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(data.Levels) != 3 || data.Levels[0].ID != "a1" || len(data.Lessons) < 80 {
+		t.Fatalf("%d levels (first %q), %d lessons", len(data.Levels), data.Levels[0].ID, len(data.Lessons))
+	}
+	for _, lv := range data.Levels {
+		if len(lv.SchemeLevels) != 0 {
+			t.Errorf("level %s has a badge: %+v", lv.ID, lv.SchemeLevels)
+		}
+	}
+	accented := func(s string) bool { return strings.ContainsAny(norm.NFD.String(s), "\u0300\u0301\u0303") }
+	for _, l := range data.Lessons {
+		plain := append(append([]string{}, l.Pattern...), l.Words...)
+		for _, ex := range l.Examples {
+			plain = append(append(plain, ex.Text), ex.Distractors...)
+		}
+		for _, s := range plain {
+			if accented(s) {
+				t.Errorf("%s: an accent mark in %q", l.ID, s)
+			}
+		}
+	}
+	sqlDB := dbtest.Open(t)
+	if _, err := grammar.Import(t.Context(), sqlDB, pk); err != nil {
+		t.Fatal(err)
+	}
+	packs, err := grammar.ListPacks(t.Context(), sqlDB, "lt")
 	if err != nil || len(packs) != 1 || len(packs[0].Lessons) != len(data.Lessons) {
 		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
 	}
