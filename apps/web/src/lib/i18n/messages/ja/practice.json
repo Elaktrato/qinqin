@@ -261,7 +261,7 @@
 	"practice.translation.yourAnswer": "自分の翻訳",
 	"practice.verbForms.choicesLabel": "活用形を選ぶ",
 	"practice.verbForms.description": "学習中のポルトガル語の動詞について、現在・完全過去・不完全過去の、eu・tu・ele・nós・elesに合う活用形を選びます。",
-	"practice.verbForms.descriptionEs": "学習中のスペイン語の動詞について、現在・点過去・線過去の、yo・tú・él・nosotros・vosotros・ellosに合う活用形を選びます。",
+	"practice.verbForms.descriptionEs": "学習中のスペイン語の動詞について、現在・点過去・線過去の、yo・tú・él・nosotros・vosotros・ellosに合う活用形を選びます。élの形はellaとustedにも、ellosの形はellasとustedesにも使います。",
 	"practice.verbForms.gap": "空欄",
 	"practice.verbForms.tense.imperfect": "不完全過去（pretérito imperfeito）",
 	"practice.verbForms.tense.present": "現在（presente）",

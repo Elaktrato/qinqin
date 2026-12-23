@@ -114,4 +114,22 @@ describe('Spanish verb forms (#207)', () => {
 	it('leaves out the verbs said of no person and the verbs like gustar', () => {
 		expect(verbFormItems([2, 3], bases, spanish)).toEqual([]);
 	});
+
+	it('shows the first meaning not labelled as Latin America’s (tomar), and leaves out graduar', () => {
+		const tomar = new Map([
+			[
+				1,
+				esBase(
+					1,
+					'tomar',
+					{ pos: 'verb' },
+					{ conjugation: HABLAR, glosses: ['(chiefly Latin America) to take', 'to have (a drink)'] }
+				)
+			],
+			[2, esBase(2, 'graduar', { pos: 'verb' }, { conjugation: HABLAR, glosses: ['(reflexive) to graduate'] })]
+		]);
+		const items = verbFormItems([1, 2], tomar, spanish);
+		expect(new Set(items.map((i) => i.data!.written))).toEqual(new Set(['tomar']));
+		expect(items[0].data!.gloss).toBe('to have (a drink)');
+	});
 });

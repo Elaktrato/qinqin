@@ -3,7 +3,7 @@
 // workspace's studied cards whose entry's grammar attr gives one gender (genders/items.ts), read with the entry bases;
 // the drill data's skip list leaves out numerals and other words tagged as nouns. A Portuguese noun (#746) is asked by
 // its article, o or a (grammarData/pt.json), a Spanish one (#207) by el or la (grammarData/es.json; a feminine noun
-// that takes el, el agua, is never asked).
+// that takes el, el agua, is never asked, nor a person noun whose feminine is the word itself, el or la cliente).
 
 import { loadEntryBases } from '#lib/api/entryBases.ts';
 import { t } from '#lib/i18n/index.ts';
@@ -15,6 +15,7 @@ import {
 	loadRomanceDrillData,
 	ROMANCE_GENDERS,
 	romanceSkipped,
+	takesBothArticles,
 	takesMasculineArticle
 } from '../grammarData/romance';
 import type { DrillDef, DrillItem } from '../types';
@@ -30,7 +31,9 @@ async function optionsOf(language: string): Promise<GenderOptions | null> {
 			genders: ROMANCE_GENDERS,
 			articles: { m: romance.articles.m.singular, f: romance.articles.f.singular },
 			skipped: (w, gender, base) =>
-				romanceSkipped(romance, GENDERS_DRILL, w, gender) || takesMasculineArticle(romance, gender, base)
+				romanceSkipped(romance, GENDERS_DRILL, w, gender) ||
+				takesMasculineArticle(romance, gender, base) ||
+				takesBothArticles(romance, gender, base)
 		};
 	}
 	if (isRomanceDrillLanguage(language)) return null;

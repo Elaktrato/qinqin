@@ -12,6 +12,7 @@ import type { EntryBaseRow } from '#lib/api/types.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import type { DrillItem } from '../types';
 import { skipped, type DrillData } from '../grammarData/drillData';
+import { drillGloss } from '../grammarData/romance';
 
 export const GENDERS_DRILL = 'genders';
 
@@ -24,7 +25,7 @@ export interface GenderItemData {
 	/** The stressed spelling (the `stress` reading), or '' without one. */
 	stressed: string;
 	gender: Gender;
-	/** Its first meaning, or ''. */
+	/** Its first meaning (for Spanish the first not archaic or of Latin America: drillGloss), or ''. */
 	gloss: string;
 	/** The study language's primary subtag (ru, pt, es): the question's lang and the gender names. */
 	language: string;
@@ -75,7 +76,7 @@ export function genderItems(
 				written: base.written,
 				stressed,
 				gender,
-				gloss: base.glosses?.[0] ?? '',
+				gloss: drillGloss(opts.language, base.glosses),
 				language: opts.language,
 				genders: [...opts.genders],
 				articles: { ...opts.articles }

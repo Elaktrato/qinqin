@@ -9,6 +9,7 @@
 
 import type { EntryBaseRow } from '#lib/api/types.ts';
 import type { Tense } from '#lib/entry/inflection.ts';
+import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { GAP } from './drillData';
 
 /** The drills a skip list names. */
@@ -37,19 +38,26 @@ export interface RomanceSpec {
 	 * hacha): such a noun is not asked by its article or plural, since the gender drill's la would be wrong.
 	 */
 	stressedAArticle: boolean;
+	/**
+	 * Whether a masculine noun whose feminine forms name the word itself (el cliente, feminine cliente or clienta) takes
+	 * both articles for a person, so the gender drill does not ask it (Spanish teachers' round 1, REVIEW-es.md).
+	 */
+	sameFormFeminine: boolean;
 }
 
 /** Portuguese: eu, tu, ele, nós, eles (vós is not taught, #745). */
 export const PT_SPEC: RomanceSpec = {
 	language: 'pt',
 	persons: ['1s', '2s', '3s', '1p', '3p'],
-	stressedAArticle: false
+	stressedAArticle: false,
+	sameFormFeminine: false
 };
 /** The Spanish of Spain: yo, tú, él, nosotros, vosotros, ellos (#207: vosotros is taught). */
 export const ES_SPEC: RomanceSpec = {
 	language: 'es',
 	persons: ['1s', '2s', '3s', '1p', '2p', '3p'],
-	stressedAArticle: true
+	stressedAArticle: true,
+	sameFormFeminine: true
 };
 
 export interface RomanceDrillData {
@@ -58,6 +66,8 @@ export interface RomanceDrillData {
 	persons: readonly RomancePerson[];
 	/** Whether a feminine noun with a stressed initial a is left out (the spec's). */
 	stressedAArticle: boolean;
+	/** Whether a masculine noun whose feminine is the word itself is left out (the spec's). */
+	sameFormFeminine: boolean;
 	/**
 	 * The words left out, by their letters (lowercased, accents kept): `all`, or per drill. In the gender and plural drills
 	 * an entry `word:detail` leaves out only the entries of the word with that gender (`cor:m`) or that plural (`cão:cãos`):
@@ -153,6 +163,7 @@ export function parseRomanceDrillData(raw: unknown, spec: RomanceSpec): RomanceD
 		language: raw.language,
 		persons: spec.persons,
 		stressedAArticle: spec.stressedAArticle,
+		sameFormFeminine: spec.sameFormFeminine,
 		skip,
 		articles,
 		...verbs
@@ -200,6 +211,65 @@ export function takesMasculineArticle(
 }
 
 const primary = (language: string): string => language.trim().toLowerCase().split(/[-_]/)[0];
+
+/**
+ * takesBothArticles: a masculine noun of a language whose spec says so whose feminine forms name the word itself (el or
+ * la cliente, líder, asistente, teniente): the gender drill leaves it out, never marking la wrong.
+ */
+export function takesBothArticles(
+	data: Pick<RomanceDrillData, 'sameFormFeminine'>,
+	gender: string,
+	base: Pick<EntryBaseRow, 'written' | 'attrs'>
+): boolean {
+	if (!data.sameFormFeminine || gender !== 'm') return false;
+	const key = romanceKey(base.written);
+	return (wordGrammarOf(base.attrs)?.feminine ?? []).some((f) => romanceKey(f) === key);
+}
+
+/**
+ * A meaning's leading labels that make it the wrong first meaning for a learner of the Spanish of Spain: archaic,
+ * obsolete or dated, or a region outside Spain (Latin America and its countries) unless the label names Spain too
+ * ("both Latin America and Spain"). Spanish teachers' round 1 (REVIEW-es.md).
+ */
+const OLD = /\b(?:archaic|obsolete|dated)\b/iu;
+// Latin America and its countries, by the English names Wiktionary labels them with.
+const OUTSIDE_SPAIN =
+	/(?<!\p{L})(?:(?:Latin|Spanish|Hispanic|Central|South) America|Caribbean|Mexico|México|Guatemala|Honduras|El Salvador|Nicaragua|Costa Rica|Panam[aá]|Cuba|Dominican Republic|Puerto Rico|Venezuela|Colombia|Ecuador|Per[uú]|Bolivia|Chile|Argentina|Uruguay|Paraguay|Rioplatense|River Plate|Andes)(?!\p{L})/u;
+const SPAIN = /(?<!\p{L})Spain(?!\p{L})/u;
+
+/**
+ * leadingLabels: the words of a meaning's leading labels, `(…)` groups before its text, without what is nested in them:
+ * "(reflexive, or (Latin America) transitive)" labels the sense reflexive or transitive, not as Latin America's.
+ */
+function leadingLabels(gloss: string): string {
+	let out = '';
+	let depth = 0;
+	for (const c of gloss.trimStart()) {
+		if (c === '(') depth++;
+		else if (c === ')' && depth > 0) {
+			depth--;
+			if (depth === 0) out += ' ';
+		} else if (depth === 1) out += c;
+		else if (depth === 0 && c.trim() !== '') break;
+	}
+	return out;
+}
+
+/** notForSpain: whether a meaning's leading labels make it an archaic or non-Spain sense. */
+export function notForSpain(gloss: string): boolean {
+	const labels = leadingLabels(gloss);
+	return OLD.test(labels) || (OUTSIDE_SPAIN.test(labels) && !SPAIN.test(labels));
+}
+
+/**
+ * drillGloss: the meaning a drill shows under a word: its first one; for Spanish the first one not labelled archaic,
+ * obsolete, dated or of a region outside Spain (tomar, curar), or the first one when all are; '' without any.
+ */
+export function drillGloss(language: string, glosses: readonly string[] | undefined): string {
+	const all = glosses ?? [];
+	const pick = primary(language) === 'es' ? all.find((g) => !notForSpain(g)) : undefined;
+	return pick ?? all[0] ?? '';
+}
 
 /** isRomanceDrillLanguage: whether a workspace language has a file of these drills (Portuguese, Spanish). */
 export function isRomanceDrillLanguage(language: string): boolean {

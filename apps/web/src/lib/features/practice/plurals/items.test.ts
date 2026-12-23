@@ -104,12 +104,12 @@ describe('Spanish plurals (#207)', () => {
 	const esNoun = (id: number, written: string, gender: string, plural: string[], ipa?: string) =>
 		esBase(id, written, { pos: 'noun', gender, plural }, { glosses: [`${written} (gloss)`], ipa });
 
-	it('makes the plurals of a word ending in a consonant: -es and -s, with and without its accents, -z as -ces', () => {
-		expect(esPluralCandidates('luz')).toEqual(['luces', 'luces', 'luzes', 'luzs']);
-		expect(esPluralCandidates('lápiz')).toEqual(['lápices', 'lapices', 'lápizes', 'lápizs']);
-		expect(esPluralCandidates('canción')).toEqual(['canciónes', 'canciones', 'cancións']);
-		expect(esPluralCandidates('árbol')).toEqual(['árboles', 'arboles', 'árbols']);
-		expect(esPluralCandidates('examen')).toEqual(['examenes', 'examenes', 'examens']);
+	it('makes the plurals of a word ending in a consonant: -es with and without its accents, -z as -ces; -s a filler', () => {
+		expect(esPluralCandidates('luz')).toEqual({ errors: ['luces', 'luces', 'luzes'], fillers: ['luzs'] });
+		expect(esPluralCandidates('lápiz')).toEqual({ errors: ['lápices', 'lapices', 'lápizes'], fillers: ['lápizs'] });
+		expect(esPluralCandidates('canción')).toEqual({ errors: ['canciónes', 'canciones'], fillers: ['cancións'] });
+		expect(esPluralCandidates('árbol')).toEqual({ errors: ['árboles', 'arboles'], fillers: ['árbols'] });
+		expect(esPluralCandidates('examen')).toEqual({ errors: ['examenes', 'examenes'], fillers: ['examens'] });
 	});
 
 	it('has none for a word ending in a vowel, -s or -x', () => {
@@ -139,6 +139,33 @@ describe('Spanish plurals (#207)', () => {
 		expect(items[2].data).toMatchObject({ article: 'el', pluralArticle: 'los', answer: 'exámenes' });
 		expect([...items[2].data!.choices].sort()).toEqual(['examenes', 'examens', 'exámenes']);
 		expect([...items[3].data!.choices].sort()).toEqual(['arboles', 'árboles', 'árbols']);
+	});
+
+	it('offers the plain -s form only when fewer than three choices are left without it (teachers’ round 1)', () => {
+		const lapiz = new Map([[1, esNoun(1, 'lápiz', 'm', ['lápices'])]]);
+		const [item] = pluralItems([1], lapiz, spanish);
+		expect([...item.data!.choices].sort()).toEqual(['lapices', 'lápices', 'lápizes']);
+		const regimen = new Map([[1, esNoun(1, 'régimen', 'm', ['regímenes'])]]);
+		expect([...pluralItems([1], regimen, spanish)[0].data!.choices].sort()).toEqual([
+			'regimenes',
+			'regímenes',
+			'régimenes'
+		]);
+	});
+
+	it('shows the first meaning not labelled archaic or of Latin America', () => {
+		const cancion = new Map([
+			[
+				1,
+				esBase(
+					1,
+					'canción',
+					{ pos: 'noun', gender: 'f', plural: ['canciones'] },
+					{ glosses: ['(archaic) poem', 'song'] }
+				)
+			]
+		]);
+		expect(pluralItems([1], cancion, spanish)[0].data!.gloss).toBe('song');
 	});
 
 	it('leaves out a feminine noun that takes el (its IPA begins with a stressed a): never la haz', () => {

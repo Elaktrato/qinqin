@@ -77,7 +77,7 @@
 	"practice.translation.translations": "Heading over one to three translations the AI gives (and, in the drill, the original sentence).",
 	"practice.verbForms.choicesLabel": "Accessible name of the group of the verb form buttons.",
 	"practice.verbForms.description": "Practice list, drill description of the verb-form drill (European Portuguese). eu, tu, ele, nós, eles are the Portuguese subject pronouns: keep them as written.",
-	"practice.verbForms.descriptionEs": "Practice list, drill description of the verb-form drill in a Spanish workspace (the Spanish of Spain, so vosotros is taught). yo, tú, él, nosotros, vosotros, ellos are the Spanish subject pronouns: keep them as written.",
+	"practice.verbForms.descriptionEs": "Practice list, drill description of the verb-form drill in a Spanish workspace (the Spanish of Spain, so vosotros is taught). yo, tú, él, nosotros, vosotros, ellos are the Spanish subject pronouns: keep them as written. The last sentence says that the él and ellos forms also serve ella, usted, ellas and ustedes (Spanish teachers' review, round 1).",
 	"practice.verbForms.gap": "Screen-reader name of the blank (___) after the pronoun where the chosen verb form goes.",
 	"practice.verbForms.tense.imperfect": "Tense name above the question of the verb-form drill, with the Portuguese name in brackets (keep the Portuguese as written): the Portuguese imperfect (falava).",
 	"practice.verbForms.tense.present": "Tense name above the question of the verb-form drill, with the Portuguese name in brackets (keep the Portuguese as written): the Portuguese present (falo).",

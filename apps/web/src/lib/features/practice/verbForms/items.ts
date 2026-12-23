@@ -18,6 +18,7 @@ import { parseConjugation } from '#lib/entry/inflection.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { GAP, stableOrder } from '../grammarData/drillData';
 import {
+	drillGloss,
 	romanceKey,
 	romanceSkipped,
 	type RomanceDrillData,
@@ -83,7 +84,7 @@ function verbItems(id: number, base: EntryBaseRow, data: RomanceDrillData): Map<
 				data: {
 					written: base.written,
 					language: data.language,
-					gloss: base.glosses?.[0] ?? '',
+					gloss: drillGloss(data.language, base.glosses),
 					tense,
 					person,
 					answer,

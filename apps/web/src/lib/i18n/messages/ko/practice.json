@@ -261,7 +261,7 @@
 	"practice.translation.yourAnswer": "내 번역",
 	"practice.verbForms.choicesLabel": "형태 선택",
 	"practice.verbForms.description": "학습 중인 포르투갈어 동사의 현재, 완료 과거, 반과거: eu, tu, ele, nós, eles에 맞는 형태를 골라요.",
-	"practice.verbForms.descriptionEs": "학습 중인 스페인어 동사의 현재, 단순 과거, 불완료 과거: yo, tú, él, nosotros, vosotros, ellos에 맞는 형태를 골라요.",
+	"practice.verbForms.descriptionEs": "학습 중인 스페인어 동사의 현재, 단순 과거, 불완료 과거: yo, tú, él, nosotros, vosotros, ellos에 맞는 형태를 골라요. él의 형태는 ella와 usted에도, ellos의 형태는 ellas와 ustedes에도 써요.",
 	"practice.verbForms.gap": "빈칸",
 	"practice.verbForms.tense.imperfect": "반과거(pretérito imperfeito)",
 	"practice.verbForms.tense.present": "현재(presente)",

@@ -141,13 +141,16 @@ the spec's, or whose frames do not name exactly the spec's persons, is not used.
 
 - **`genders`** (Spanish): as Portuguese, with the choices el and la; a feminine noun whose IPA reading begins with a
   stressed a (`ˈa`, the h being silent; without IPA, a written á or há) is never asked, since it takes el (el agua,
-  el hacha), and the skip list names the common ones too.
+  el hacha), and the skip list names the common ones too; nor is a masculine noun whose `feminine` forms name the
+  word itself (cliente: cliente, clienta), which takes both articles for a person. The meaning shown in the three
+  Spanish drills is the first gloss whose leading labels say neither archaic, obsolete or dated nor a region of Latin
+  America (unless they name Spain too), or the first gloss when every one does.
 - **`plurals`** (Spanish): a noun with gender `m` or `f`, exactly one plural, no space or hyphen, ending in a
   consonant other than -s and -x, not a feminine noun that takes el. The choices are the plural and the forms made by
-  adding -es and -s to the word as written and with its acute accents dropped (-z also as -ces: luz: luces, luzes,
-  luzs; canción: canciones, canciónes, cancións; examen: exámenes, examenes, examens; árbol: árboles, arboles, árbols),
-  never one of the entry's own forms, at most four and at least three, so a noun whose plural is just -es (ciudad,
-  tren) is not asked.
+  adding -es to the word as written and with its acute accents dropped (-z also as -ces), then, only while there are
+  fewer than three, the word plus -s (luz: luces, luzes, luzs; canción: canciones, canciónes, cancións; lápiz: lápices,
+  lapices, lápizes), never one of the entry's own forms, at most four and at least three, so a noun whose plural is
+  just -es (ciudad, tren) is not asked.
 - **`verb-forms`** (Spanish): as Portuguese, with the six persons; the choices are up to six forms.
 
 ## Schedule (`schedule.json`)

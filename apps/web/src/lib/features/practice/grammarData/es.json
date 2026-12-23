@@ -1,7 +1,7 @@
 {
 	"version": 1,
 	"license": "CC-BY-4.0",
-	"attribution": "Spanish grammar drills (the Spanish of Spain): the articles of the gender and plural drills, the person cues of the verb drill and the words the drills leave out, chosen and written for qinqin and awaiting review by agents acting as native teachers of the Spanish of Spain, not yet by a person (REVIEW-es.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+	"attribution": "Spanish grammar drills (the Spanish of Spain): the articles of the gender and plural drills, the person cues of the verb drill and the words the drills leave out, chosen and written for qinqin and reviewed by agents acting as native teachers of the Spanish of Spain (round 1), not yet by a person (REVIEW-es.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
 	"humanReviewed": false,
 	"language": "es",
 	"skip": {
@@ -79,7 +79,6 @@
 			"especial",
 			"real",
 			"pesar",
-			"cuarto",
 			"cantar",
 			"basta",
 			"diez",
@@ -272,7 +271,39 @@
 			"pipa:m",
 			"chisme:f",
 			"delta:f",
-			"mañana:m"
+			"mañana:m",
+			"enero",
+			"febrero",
+			"marzo",
+			"abril",
+			"mayo",
+			"junio",
+			"julio",
+			"agosto",
+			"septiembre",
+			"octubre",
+			"noviembre",
+			"diciembre",
+			"cliente",
+			"líder",
+			"asistente",
+			"teniente",
+			"guardia",
+			"policía",
+			"presidente",
+			"miembro",
+			"vale",
+			"embargo",
+			"bordo",
+			"franco",
+			"don",
+			"novia",
+			"teta",
+			"nena",
+			"prostituta",
+			"pijama:f",
+			"disco:f",
+			"media:f"
 		],
 		"plurals": [
 			"diez",
@@ -303,7 +334,12 @@
 			"tarzán",
 			"satán",
 			"esmoquin",
-			"fez"
+			"fez",
+			"ajedrez",
+			"suéter",
+			"compasión",
+			"desesperación",
+			"perfección"
 		],
 		"verb-forms": [
 			"llover",
@@ -383,28 +419,29 @@
 			"follar",
 			"cagar",
 			"joder",
-			"parir",
 			"embarazar",
 			"excitar",
 			"hartar",
-			"aliar"
+			"aliar",
+			"graduar",
+			"referir",
+			"callar",
+			"confiar",
+			"fastidiar",
+			"picar",
+			"latir",
+			"arder",
+			"surgir",
+			"pudrir",
+			"reportar",
+			"violar"
 		]
 	},
 	"articles": {
-		"m": [
-			"el",
-			"los"
-		],
-		"f": [
-			"la",
-			"las"
-		]
+		"m": ["el", "los"],
+		"f": ["la", "las"]
 	},
-	"verbTenses": [
-		"present",
-		"preterite",
-		"imperfect"
-	],
+	"verbTenses": ["present", "preterite", "imperfect"],
 	"verbFrames": {
 		"present": {
 			"1s": "yo ___",
