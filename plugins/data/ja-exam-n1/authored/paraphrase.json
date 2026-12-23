@@ -1930,5 +1930,143 @@
 				"reading": "かくう"
 			}
 		}
+	},
+	{
+		"id": "n1-paraphrase-0087",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "長年の隠し事をすべて打ち明けた兄は、実に__すがすがしい__顔をしていた。",
+		"choices": [
+			"しんみりとして寂しそうな",
+			"さっぱりとして気持ちのよさそうな",
+			"ぼんやりとして力の抜けたような",
+			"堂々として自信のありそうな"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "すがすがしい: fresh and pleasant, with a clean, clear feeling, so さっぱりとして気持ちのよさそうな. 堂々として自信のありそうな is dignified and confident, ぼんやりとして力の抜けたような is blank and drained, and しんみりとして寂しそうな is quiet and sad; someone who has just confessed might look like that too, but none expresses the refreshed feeling.",
+			"ja": "「すがすがしい」は、さっぱりとしてさわやかで、気持ちがよい様子。朝の空気だけでなく、人の表情や態度にも使う。「堂々として自信のありそうな」は落ち着いた力強さ、「ぼんやりとして力の抜けたような」は気の抜けた様子、「しんみりとして寂しそうな」は沈んだ気分を表す。打ち明けた後の顔としてはありうるが、心が晴れてさわやかだという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "すがすがしい",
+				"reading": "すがすがしい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0088",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あくびが人から人へうつる__メカニズム__は、まだ完全にはわかっていない。",
+		"choices": [
+			"範囲や速さ",
+			"目的や効用",
+			"条件や時期",
+			"原理や仕組み"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "メカニズム: the mechanism by which something works or comes about, so 原理や仕組み (the principle and workings). 条件や時期 is when and under what conditions it happens, 範囲や速さ how far and how fast it spreads, and 目的や効用 what it is for; each could be unknown, but none means how it works.",
+			"ja": "「メカニズム」は、物事が起こったり働いたりする仕組みのことで、「原理や仕組み」が最も近い。「条件や時期」はどのような場合やいつ起こるか、「範囲や速さ」はどこまで、どのくらいの速さで広がるか、「目的や効用」は何のために役立つかということである。いずれも「わかっていない」とは言えるが、どのようにして起こるのかという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "メカニズム",
+				"reading": "めかにずむ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0089",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "外国で過ごした幼い頃のことは__おぼろげな__記憶しかないが、市場のにおいだけは忘れられない。",
+		"choices": [
+			"人から聞いた",
+			"ほろ苦い",
+			"はっきりしない",
+			"ありふれた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "おぼろげな: dim and vague, so はっきりしない. ありふれた is commonplace, ほろ苦い is bittersweet, and 人から聞いた is heard from others; memories can be like that too, but none of these says that they are unclear.",
+			"ja": "「おぼろげな」は、ぼんやりとしていて確かでないこと、つまり「はっきりしない」こと。「ありふれた」はどこにでもあって珍しくないこと、「ほろ苦い」は少しつらさの混じった感じ、「人から聞いた」は自分で直接覚えたのではないことを表す。記憶を説明する言葉にはなるが、ぼんやりしているという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "おぼろげ",
+				"reading": "おぼろげ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0090",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "夜通しともる強い照明は、ホタルの繁殖を__妨げる__と言われている。",
+		"choices": [
+			"邪魔する",
+			"途絶えさせる",
+			"左右する",
+			"促す"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "妨げる: to get in the way of something so that it does not go well, so 邪魔する. 促す (to encourage) is nearly the opposite. 左右する is to influence something decisively, for better or worse. 途絶えさせる is to bring it to an end altogether, which goes further than hindering it.",
+			"ja": "「妨げる」は、物事がうまく進まないように邪魔すること。「促す」は早く進むように働きかけることで、反対に近い。「左右する」は、よい方向にも悪い方向にも大きな影響を与えること。「途絶えさせる」は、続いていたものをすっかり絶えさせることで、邪魔をするという程度を超えている。"
+		},
+		"tests": {
+			"word": {
+				"form": "妨げる",
+				"reading": "さまたげる"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0091",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "三日続けて徹夜した兄は、__どんよりした__目で画面を見つめていた。",
+		"choices": [
+			"落ち着きのない",
+			"疑い深い",
+			"血走った",
+			"生気のない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "どんよりした, said of eyes: dull and lifeless, so 生気のない. Of the sky it means heavily overcast. 血走った is bloodshot, 疑い深い is suspicious, and 落ち着きのない is restless. Bloodshot eyes can also come from lack of sleep, but that is about their redness, not about their having lost their light.",
+			"ja": "「どんよりした」は、目について言うときは、濁って輝きがなく、生き生きしていないこと。空なら、重く曇っている様子を表す。「血走った」は充血して赤いこと、「疑い深い」は人を信用しないこと、「落ち着きのない」はきょろきょろと定まらないことを表す。寝不足で目が血走ることもあるが、それは赤さのことであり、生気が失われているという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "どんより",
+				"reading": "どんより"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0092",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "峠の道が雪で閉ざされると、村の人々には、春まで町へ出る__すべ__がなかった。",
+		"choices": [
+			"予定",
+			"手段",
+			"用事",
+			"余裕"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "すべ (術): a way or means of doing something, so 手段. With 用事 the sentence would say that they had no business in town, with 予定 that they had no plan to go, and with 余裕 that they had no time or money to spare for it; each fits the grammar, but the point is that with the road closed there was no way to get there.",
+			"ja": "「すべ」は、何かをするための方法や手段のこと。「用事」なら町に用がなかった、「予定」なら出かける計画がなかった、「余裕」なら時間や金のゆとりがなかったという意味になる。どれも文の形には合うが、道が閉ざされていて行く方法がなかったという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "すべ",
+				"reading": "すべ"
+			}
+		}
 	}
 ]

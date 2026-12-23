@@ -1683,5 +1683,123 @@
 			"en": "周りの人に 弱みを 見せまいと するあまり 差し伸べられた 手まで払いのけてしまう: my grandfather is so anxious not to show weakness to those around him that he pushes away even the hands held out to help. 見せまいとする is to try not to show, Vるあまり is as a result of doing so too much, and 差し伸べられた describes 手. The third part is するあまり.",
 			"ja": "「弱みを 見せまいと するあまり 差し伸べられた」の順になる。「見せまいとする」は見せないようにするという意味で、「あまり」が付いて、その気持ちが強すぎるために、という意味になる。「差し伸べられた」は「手」を修飾するので最後に来る。三番目は「するあまり」。"
 		}
+	},
+	{
+		"id": "n1-sentence-order-0073",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "町外れのその食堂は、三十年前に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ という。",
+		"choices": [
+			"一度も値段を",
+			"開業して",
+			"以来",
+			"上げていない"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "三十年前に 開業して 以来 一度も値段を 上げていない という: they say the diner on the edge of town has not once raised its prices since it opened thirty years ago. 開業して以来 (ever since opening) follows 三十年前に, and 一度も値段を goes with the negative 上げていない, which comes before という. The third part is 一度も値段を.",
+			"ja": "「開業して 以来 一度も値段を 上げていない」の順になる。「て以来」は、その時からずっとという意味で、「三十年前に開業して以来」とまとまる。「一度も値段を」は打ち消しの「上げていない」につながり、それが「という」の前に来る。三番目は「一度も値段を」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-teirai"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0074",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ とは、皮肉な話だ。",
+		"choices": [
+			"体操で",
+			"健康のためにと",
+			"腰を痛める",
+			"毎朝欠かさず続けてきた"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "健康のためにと 毎朝欠かさず続けてきた 体操で 腰を痛める とは: how ironic to hurt one's back doing the exercises one has kept up every morning for the sake of one's health. 健康のためにと gives the intention behind 続けてきた, which describes 体操, and 体操で is the cause of 腰を痛める. The second part is 毎朝欠かさず続けてきた.",
+			"ja": "「健康のためにと 毎朝欠かさず続けてきた 体操で 腰を痛める」の順になる。「健康のためにと」は「続けてきた」の目的を表し、「続けてきた」は「体操」を修飾する。「体操で」は「腰を痛める」の原因で、「とは」は驚きやあきれた気持ちを表す。二番目は「毎朝欠かさず続けてきた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0075",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "机の上が散らかっていることくらい、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 、母に言われると、ついむきになって言い返してしまう。",
+		"choices": [
+			"つもりだが",
+			"よくわかっている",
+			"人に",
+			"指摘されるまでもなく"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "人に 指摘されるまでもなく よくわかっている つもりだが: I think I know perfectly well, without having it pointed out, that my desk is a mess, but when my mother says so I snap back. 人に goes with the passive 指摘される, までもなく (without needing to) leads to わかっている, and つもりだが makes the turn to the second half. The third part is よくわかっている.",
+			"ja": "「人に 指摘されるまでもなく よくわかっている つもりだが」の順になる。「人に」は受身の「指摘される」につながる。「までもなく」は、その必要がないほど、という意味で「よくわかっている」を修飾し、それを「つもりだが」が受けて、言い返してしまうという後半へ続く。三番目は「よくわかっている」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0076",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "負けを知らないあの若い力士に ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ だろう。",
+		"choices": [
+			"あるとすれば",
+			"足りないものが",
+			"それは自分の弱さと",
+			"向き合う機会"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "足りないものが あるとすれば それは自分の弱さと 向き合う機会 だろう: if there is anything the young wrestler lacks, it is probably a chance to face his own weakness. あるとすれば takes 足りないものが and is picked up by それは; 向き合う takes と, and the noun 機会 comes before だろう. The second part is あるとすれば.",
+			"ja": "「足りないものが あるとすれば それは自分の弱さと 向き合う機会」の順になる。「あるとすれば」は「足りないものが」を受け、「それは」がその内容を示す。「向き合う」は「弱さと」を受け、「機会」が「だろう」の前に来る。二番目は「あるとすれば」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0077",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "峠の茶屋の裏には、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ひっそりと立っている。",
+		"choices": [
+			"小さな石の仏が",
+			"いつ誰が",
+			"知れない",
+			"彫ったとも"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "いつ誰が 彫ったとも 知れない 小さな石の仏が ひっそりと立っている: behind the teahouse on the pass stands a little stone Buddha that nobody can say when or by whom it was carved. 〜とも知れない after a question word means it is not known, and the whole describes 石の仏. The third part is 知れない.",
+			"ja": "「いつ誰が 彫ったとも 知れない 小さな石の仏が」の順になる。「疑問詞＋とも知れない」は、はっきりわからないという意味で、全体が「小さな石の仏」を修飾する。三番目は「知れない」。"
+		}
 	}
 ]

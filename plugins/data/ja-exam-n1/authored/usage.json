@@ -1930,5 +1930,143 @@
 				"reading": "むしょうに"
 			}
 		}
+	},
+	{
+		"id": "n1-usage-0087",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "思い詰める",
+		"choices": [
+			"今日は休館日だとすっかり思い詰めて、図書館の前まで来たのに、入らずに帰ってしまった。",
+			"部員全員で一週間かけて思い詰めた作戦が当たり、強豪チームに初めて勝つことができた。",
+			"たった一皿の失敗をそこまで思い詰めることはないと、料理長は見習いの肩をたたいた。",
+			"引き出しから出てきた絵はがきを眺めながら、祖母は昔住んだ港町を懐かしく思い詰めていた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "思い詰める: to brood over one thing until one feels cornered. Wrongly believing that the library is closed is 思い込む, calling a town to mind with affection is 思い浮かべる or 思い出す, and working out a plan thoroughly is 練り上げる or 考え抜く.",
+			"ja": "「思い詰める」は、一つのことだけを深く考え込んで、心の逃げ場をなくすこと。休館日だと誤って信じるのは「思い込む」、昔の町を懐かしく心に描くのは「思い浮かべる・思い出す」、作戦をよく考えて作るのは「練り上げる・考え抜く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "思い詰める",
+				"reading": "おもいつめる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0088",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "辞任",
+		"choices": [
+			"理事長が任期の途中で辞任したため、後任が決まるまで副理事長が代理を務めている。",
+			"あいにく先約があったので、せっかくの夕食の招待を丁重に辞任した。",
+			"好みの音楽が合わなくなり、彼は結成したばかりのバンドを辞任した。",
+			"父はこの春、四十年勤めた印刷会社を定年で辞任し、今は庭いじりを楽しんでいる。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "辞任: to resign from a post such as chairman or minister. Politely turning down an invitation is 辞退する or 断る, leaving a company on reaching retirement age is 退職する, and leaving a group is 脱退する or 抜ける.",
+			"ja": "「辞任」は、理事長や大臣など、就いていた役職を自分から辞めること。招待を遠慮して断ることは「辞退する・断る」、定年で会社を辞めることは「退職する」、グループから抜けることは「脱退する・抜ける」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "辞任",
+				"reading": "じにん"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0089",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "きめ細かい",
+		"choices": [
+			"兄は鉄道の歴史にきめ細かく、どんな質問をしてもすらすらと答えてくれる。",
+			"祖父はお金にきめ細かく、一円でも計算が合わないと機嫌が悪くなる。",
+			"電話の向こうから、今にも消え入りそうなきめ細かい声が聞こえてきた。",
+			"避難所では、持病や食事の制限にも配慮したきめ細かい支援が行われた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "きめ細かい: attentive to every detail and to each person's needs; also fine-textured, of skin and the like. A voice so weak that it seems about to vanish is か細い, being strict about small sums is お金に細かい, and knowing a subject thoroughly is 詳しい.",
+			"ja": "「きめ細かい」は、細かい点にまで注意や配慮が行き届いていること。肌などの表面が滑らかだという意味もある。消え入りそうな声は「か細い」、わずかな金額にもうるさいことは「お金に細かい」、ある分野をよく知っていることは「詳しい」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "きめ細かい",
+				"reading": "きめこまかい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0090",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "没頭",
+		"choices": [
+			"数量限定の菓子を目当てに、開店前から大勢の客が売り場に没頭した。",
+			"授業中にこっそり読んでいた漫画を、先生に没頭されてしまった。",
+			"父は庭の池作りに没頭していて、旅行に誘っても上の空の返事しか返ってこない。",
+			"谷あいの小さな集落は、一夜にして大量の土砂の下に没頭してしまった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "没頭する: to be so absorbed in one thing that one forgets everything else. Crowds rushing to a place is 殺到する, being buried under earth is 埋没する or 埋まる, and having something taken away by a teacher is 没収される or 取り上げられる.",
+			"ja": "「没頭」は、ほかのことを忘れるほど一つのことに熱中すること。大勢の客が一度に押し寄せることは「殺到する」、土砂の下に埋まることは「埋没する・埋まる」、漫画を取り上げられることは「没収される」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "没頭",
+				"reading": "ぼっとう"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0091",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "交錯",
+		"choices": [
+			"看護師は八時間ごとに交錯して、昼も夜も患者の様子を見守っている。",
+			"証人の記憶の中では、自分で見たことと後から聞いた話とが複雑に交錯していた。",
+			"二人は互いの連絡先を交錯し、再会を約束して駅で別れた。",
+			"家賃をもう少し下げてもらえないか、大家と交錯しているところだ。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "交錯: several different things cross and become entangled, here what the witness saw and what they heard later. Taking turns at work is 交代する, giving each other contact details is 交換する, and trying to reach an agreement on the rent is 交渉する.",
+			"ja": "「交錯」は、いくつかの異なるものが入り交じること。ここでは、見たことと聞いた話とが混じり合っている。順番に入れ替わって働くことは「交代する」、連絡先を互いに渡すことは「交換する」、条件について話し合うことは「交渉する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "交錯",
+				"reading": "こうさく"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0092",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "見合わせる",
+		"choices": [
+			"倉庫を建て替える費用は、少なくとも三百万円はかかると見合わせられている。",
+			"祭りの人込みの中で、前を歩いていた友人をうっかり見合わせてしまった。",
+			"金庫を開けると中身は空で、立ち会った人々は思わず顔を見合わせた。",
+			"数字の間違いを見合わせたまま、報告書を提出してしまった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "見合わせる: with 顔を, to look at each other, often in surprise; it also means to put off a plan after considering the situation. Failing to notice a mistake is 見落とす, losing sight of a friend is 見失う, and estimating a cost is 見積もる.",
+			"ja": "「顔を見合わせる」は、驚いたときなどに互いの顔を見ること。「見合わせる」には、事情を考えて実行を控えるという意味もある。間違いに気づかないことは「見落とす」、友人の姿がわからなくなることは「見失う」、費用を前もって計算することは「見積もる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "見合わせる",
+				"reading": "みあわせる"
+			}
+		}
 	}
 ]

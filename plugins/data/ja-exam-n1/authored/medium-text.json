@@ -2462,5 +2462,181 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-medium-text-0058",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "五歳の息子に「歯は磨いたの」と聞くと、すぐさま「磨いた」と答える。怪しいと思って洗面所へ行き、歯ブラシに触ってみると、からからに乾いていた。うそをつくんじゃないと、私はその場できつく叱った。\n\n翌日の晩、同じ質問に、息子はまた「磨いた」と答えた。歯ブラシはちゃんとぬれている。感心しかけたが、念のため口を開けさせると、奥歯に夕飯ののりが張り付いていた。息子は、磨く代わりに歯ブラシを水でぬらしておいたのである。\n\n腹が立つより先に、私は__妙に納得してしまった__。前の晩に息子が学んだのは、うそをついてはいけないということではない。父親は歯ブラシのぬれ具合を見る、ということだったのだ。相手が何を手がかりにするかを見抜き、足りない証拠を補っておく。五歳にしては見事な仕事ぶりである。そして、それを教えたのは、ほかならぬ私だった。\n\n考えてみれば、「磨いたの」と聞くとき、私は磨いたかどうかを知りたいのではなかった。磨いていないと白状させたかったのだ。そういう問いを向けられた子どもには、謝るか、うまく隠すかのどちらかしか残されていない。次の日から、私は尋ねるのをやめ、「磨きに行こう」と誘って、自分の歯ブラシも手に取ることにした。息子はうそをつかなくなった。正直になったというより、うそをつく必要がなくなっただけなのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0058-1",
+				"stem": "__妙に納得してしまった__とあるが、筆者は何に納得したのか。",
+				"choices": [
+					"叱られた息子が、言われたとおり歯を磨こうと努力していたこと",
+					"きつく叱っても、五歳の子にはうその悪さが理解できないこと",
+					"きつく叱っても、息子が同じうそを平気で繰り返すこと",
+					"叱られた息子が、父親の確かめ方に合わせた隠し方を身につけたこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The scolding taught the son that his father checks whether the toothbrush is wet, so he wetted it; the writer sees how one led to the other. The son had not brushed at all, so he was not trying to. The writer does not explain it by a five-year-old's lack of understanding; on the contrary, he admires how clever it was. It was not the same lie simply repeated either: this time the evidence had been prepared.",
+					"ja": "叱られたことで、息子は、父親が歯ブラシのぬれ具合を手がかりにすると学び、それに合わせて証拠を用意した。その成り行きに筆者は納得したのである。息子は歯を磨いていないので、努力していたわけではない。五歳だから理解できないと考えたのではなく、むしろ「見事な仕事ぶり」だと感心している。また、前と同じうそを平気で繰り返したのではなく、今度は歯ブラシをぬらすという工夫を加えている。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0058-2",
+				"stem": "子どものうそについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"白状させるための問いが、かえって子どもにうそをつかせることがある。",
+					"子どものうそは知恵がついた印なので、叱らずに見逃してやるほうがよい。",
+					"その場ですぐに叱っておかないと、子どもはうそを重ねるようになる。",
+					"証拠を示して問いただせば、うそをついても無駄だと子どもも悟るようになる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last paragraph says that a question meant to extract a confession leaves the child only an apology or concealment, and that the lies stopped once the question was gone. Scolding on the spot led to a better lie the next day, and checking for evidence taught the son to prepare some. The writer does call the trick clever, but instead of letting lies pass he changed his own way so that no lie was needed.",
+					"ja": "最後の段落で、白状させるための問いを向けられた子どもには、謝るか隠すかしか残されていないと述べ、尋ねるのをやめたらうそがなくなったとしている。その場で叱った結果は、翌日のより巧みなうそだった。証拠を確かめたことは、息子に証拠の作り方を教えただけである。息子の知恵に感心してはいるが、見逃すことを勧めているのではなく、うそをつく必要のない接し方に改めている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0059",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "河口に広がる干潟（注）に、春と秋だけ姿を見せる鳥がいる。シギやチドリの仲間である。北の繁殖地と南の越冬地とを行き来する旅の途中、ここに降りて貝やカニを食べ、また飛び立っていく。一羽がとどまるのは、せいぜい数週間にすぎない。\n\nかつてこの干潟を埋め立てる話が持ち上がったとき、計画を進める側は、鳥の調査の結果を示してこう説明した。一年の大半、ここにシギやチドリはほとんどいない。すみついているわけではない以上、影響は小さい、と。数字に偽りはなかった。当時、市の職員だった私も、なるほどとうなずいた一人である。\n\nだが、__この説明には大事なことが抜けていた__。何千キロも飛ぶ鳥にとって、中継地は、立ち寄れれば便利だという程度の場所ではない。飛ぶ間に使った脂肪をここで蓄え直さなければ、次の目的地まで体がもたないのだ。繁殖地と越冬地がどれほど手厚く守られていても、途中の一か所が失われれば、旅そのものが成り立たなくなるおそれがある。\n\n私たちは、そこに長くいる者を数えて、場所の値打ちを測ろうとする。短い間しか使われないなら、さほど大事ではないのだろうと考える。しかし、旅の途中にある者にとっては、その短い間にこそ、ほかでは代えられない用があるのだ。そのことは、その鳥たちのいない季節の干潟をいくら調べても、見えてはこない。\n\n（注）干潟：海の水が引いたときに現れる、砂や泥の土地"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0059-1",
+				"stem": "__この説明には大事なことが抜けていた__とあるが、何が抜けていたのか。",
+				"choices": [
+					"干潟がなくなれば、鳥は近くの別の干潟に移るしかないこと",
+					"短い滞在の間に栄養を補えなければ、鳥は旅を続けられないこと",
+					"繁殖地や越冬地でも、同じような埋め立てが進んでいること",
+					"調査が行われなかった季節には、多くの鳥が干潟にすみついていること"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The birds have to build up fat again at the stopover or they will not reach the next place; the explanation looked only at the fact that they do not live there. The survey figures were true (数字に偽りはなかった), so no resident birds were overlooked. The breeding and wintering grounds are mentioned as well protected, for the sake of argument, not as being filled in. The text says that the journey itself may become impossible, not that the birds move to another mudflat.",
+					"ja": "鳥は中継地で脂肪を蓄え直さなければ、次の目的地まで体がもたない。説明は、鳥がすみついていないことだけを見て、このことに触れていなかった。「数字に偽りはなかった」とあるので、すみついている鳥が見落とされていたのではない。繁殖地と越冬地については、たとえ守られていてもという仮定で述べているだけで、埋め立てが進んでいるとは書かれていない。別の干潟に移るという話もなく、旅そのものが成り立たなくなるおそれがあると述べている。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0059-2",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"繁殖地や越冬地よりも、その途中にある中継地を手厚く守るべきだ。",
+					"短い間しか使わない者よりも、長くとどまる者のことを優先するべきだ。",
+					"短い間しか使われないからといって、その場所の価値が低いとは限らない。",
+					"場所の価値を正しく測るには、一年を通して鳥の数を調べ続ける必要がある。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer criticises the habit of measuring a place by those who stay there long: for a traveller, what is needed in that short time cannot be had elsewhere. Putting long stayers first is the habit being criticised. The survey already covered the year, and more counting out of season would not show the point. The writer says that all the places on the route are needed, not that stopovers matter more than the two ends.",
+					"ja": "長くいる者を数えて場所の値打ちを測ることに疑問を示し、短い間にこそ代えられない用があると述べている。長くとどまる者を優先するのは、筆者が問題にしている考え方である。シギやチドリは一年の大半いないという調査はすでにあり、いない季節の干潟をいくら調べても見えてこないと述べているので、調べ続けることを求めているのではない。途中の一か所が欠けても旅が成り立たないと言っているのであって、中継地を両端の土地より優先せよとは言っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0060",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "中学生の将棋教室を手伝っている。ここでは、勝負がつくとすぐ、負けた子と勝った子が向かい合ったまま、今の一局を初めから並べ直す。感想戦と呼ばれる習慣で、どの手が悪かったのか、ほかにどんな手があったのかを二人で調べるのである。\n\n将棋を知らない保護者には、これがずいぶん酷なことに見えるらしい。目を赤くしている子に、すぐさま失敗を振り返らせるのだから無理もない。私も初めは、せめて少し時間を置いてやりたいと思っていた。\n\nところが、見ていると__様子が違う__。駒を並べ始めて五分もすると、負けた子の声に張りが戻ってくる。「ここで銀を上がっていたら」「それなら、こっちが困ってた」。二人とも相手の顔は見ず、盤ばかり見ている。「君は攻めを焦りすぎる」などと言う子はいない。話に出てくるのは駒の動きだけで、どちらが指した手なのかさえ、途中からどうでもよくなっていくようだ。\n\n人の失敗について話し合うのが難しいのは、話しているうちに、したことへの批判が、その人自身への批判にすり替わってしまうからだろう。間に盤があると、それが起こりにくい。以来、私は勤め先で部下の仕事に注文をつけるとき、向かい合って座るのをやめた。図面を机に広げ、隣に並んで、同じ側からそれを眺める。厳しいことを言わなくなったわけではない。言っても、相手がうつむかなくなったのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0060-1",
+				"stem": "__様子が違う__とあるが、どのように違っていたのか。",
+				"choices": [
+					"勝った子が相手を気遣って、悪かった手には触れないようにしていた。",
+					"負けた子がすぐに気持ちを切り替えて、次の対局を始めようとした。",
+					"勝った子のほうが、自分の手の悪さを厳しく責められていた。",
+					"負けた子が、つらがるどころか、熱心に話し合うようになった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "It had looked cruel, but within five minutes the loser's voice regains its strength and the two search for better moves together. They go over the game just played, not on to the next one. Bad moves are exactly what they discuss. Nobody blames anyone; talk is of the pieces alone, and it hardly matters whose move it was.",
+					"ja": "酷なことに見えていたが、実際には五分もすると負けた子の声に張りが戻り、二人で別の手を探し始める。調べているのは終わった一局で、次の対局を始めようとしているのではない。悪かった手に触れないのではなく、それこそを話し合っている。また、話に出るのは駒の動きだけで、どちらの子も責められてはいない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0060-2",
+				"stem": "失敗に関する話し合いについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"本人の気持ちが落ち着くまで、時間を置いてから話し合うとよい。",
+					"厳しい指摘は控えて、本人が自分で気づくように話すとよい。",
+					"本人ではなく、したことに目が向く形で話し合うとよい。",
+					"相手の顔をよく見て、受け止め方を確かめながら話すとよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Because criticism of what was done easily turns into criticism of the person, the writer puts something between the two, a board or a drawing, and looks at it from the same side. Waiting a while is what the writer first thought and then gave up. The writer says he has not stopped saying hard things. The children do not look at each other's faces, and he too has stopped sitting face to face.",
+					"ja": "したことへの批判が本人への批判にすり替わるのを防ぐため、盤や図面を間に置き、同じ側から眺めるのがよいと述べている。時間を置くというのは、筆者が初めに考え、後で改めた見方である。「厳しいことを言わなくなったわけではない」とあるので、厳しい指摘を控えるのでもない。子どもたちは相手の顔を見ず、筆者も向かい合って座るのをやめているので、相手の顔を見て話すというのは反対である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0061",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "裏の畑を支える石垣が古くなり、石と石の隙間から土がこぼれるようになった。雨が降れば、水も染み出してくる。このままでは危ないと思った私は、休日をつぶして、隙間という隙間をセメントで埋めた。これで一安心だと思っていた。\n\nところが二年後の梅雨、その石垣が大きく膨らんできた。慌てて石工の宮田さんを呼ぶと、一目見るなり、「水の逃げ道をふさぎましたね」と言う。雨が降れば、石垣の裏の土は水を含む。隙間があれば水はそこから抜けるが、ふさがれると行き場を失い、裏にたまって石を押し始める。雨のたびに染み出していたあの水は、石垣が弱っている印ではなく、__きちんと働いている印__だったのだ。\n\n宮田さんは石を一つずつ外し、裏に握りこぶしほどの石を厚く詰め直してから、元の石を積んでいった。水の通りをよくするためだという。「石垣は土を止めるもの。水まで止めようとしちゃいけない」。手を休めずに、宮田さんはそう言った。\n\n丈夫なものを作ろうとすると、私たちはつい、何一つ通さない壁を思い描く。しかし、すべてを受け止めようとする壁は、受け止めきれなくなったとき、丸ごと倒れてしまう。何を止め、何を通すのか。何百年も持ちこたえてきた各地の石垣の強さは、石の硬さよりも、その見極めから来ているのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0061-1",
+				"stem": "__きちんと働いている印__とあるが、どういうことか。",
+				"choices": [
+					"水が染み出しても傷まないほど、石が硬い証拠だということ",
+					"水が染み出すのは、石垣が裏の水を外へ逃がしている証拠だということ",
+					"水が染み出しても、石垣が土の重みに耐えている証拠だということ",
+					"水が染み出すのは、裏の土が石垣をしっかり支えている証拠だということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Through the gaps the water in the soil gets out instead of collecting behind the wall and pushing on it, so the seeping showed that the wall was doing its work. Bearing the weight in spite of the water misses the point: it is the seeping itself that is good. The soil is what the wall holds back, not what holds the wall up. The hardness of the stone is said to matter less.",
+					"ja": "隙間から水が抜けていれば、裏に水がたまって石を押すことはない。つまり、染み出す水は、石垣が水を外へ逃がすという役目を果たしている証拠である。水が出ているのに土の重みに耐えている、という話ではなく、水が出ていること自体がよいのである。土は石垣が止めているものであって、石垣を支えているものではない。石の硬さは、最後の段落で、見極めほど重要ではないとされている。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0061-2",
+				"stem": "丈夫なものを作ることについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"受け止めるものと通すものとを見分けて作ることが大切だ。",
+					"弱った所を早めに見つけて、こまめに補うことが大切だ。",
+					"どんな力も受け止められるように、隙間なく作ることが大切だ。",
+					"作り方の工夫よりも、材料の硬さを重んじることが大切だ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last paragraph finds the strength of old stone walls in judging what to stop and what to let through. A wall without gaps that takes everything is the picture the writer warns against; it falls all at once. The hardness of the stone is said to count for less than this judgement. Filling in what looked like a weak spot at once is just what made the writer's wall bulge.",
+					"ja": "最後の段落で、何を止め、何を通すかの見極めが石垣の強さを生むと述べている。隙間なく作り、すべてを受け止めようとする壁は、丸ごと倒れてしまうとしている。石の硬さは、その見極めほど重要ではないと述べている。弱って見えた所を早めに埋めたことは、筆者の石垣が膨らんだ原因であり、勧められていることではない。"
+				}
+			}
+		]
 	}
 ]

@@ -1034,5 +1034,79 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\nうちの庭を通り道にしている灰色の猫がいる。飼い主はいないらしく、声をかけても振り向きもしない。ある朝、その猫が塀の上で、珍しくこちらに横顔を向けた。見れば、右の耳の先が、桜の花びらのようなV字形に欠けている。けんかで食いちぎられたにしては、切り口が[1]。誰かがはさみを入れたとしか思えない。ひどいことをする人がいるものだと、私は腹を立てた。\n\n数日後、ごみを出しに行った折に、向かいの家の奥さんにその話をした。一緒に怒ってくれるものと[2]、奥さんは少し困ったように笑い、「あれは印なんですよ」と言った。野良猫がこれ以上増えないように、町内の何人かがお金を出し合い、動物病院で手術を受けさせている。手術の済んだ猫をまた捕まえてしまわないよう、麻酔が効いているうちに、耳の先を小さく切っておくのだという。\n\nその日から、猫の見え方が変わった。もちろん、[3]。朝は日なたで丸くなり、声をかければ、やはり知らん顔で行ってしまう。ただ、誰のものでもないと思っていたその後ろ姿に、名前も知らない何人もの人の手が重なって見えるようになったのだ。\n\n私は耳の傷を見て、そこに悪意を読み取った。けれども、あの傷が語っていたのは、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0016-1",
+				"stem": "[1]",
+				"choices": [
+					"きれいとは言いがたい",
+					"目立たないとも言える",
+					"痛々しすぎる",
+					"きれいすぎる"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer concludes that someone must have used scissors, so the cut has to look too neat for a bite: きれいすぎる. 痛々しすぎる (too painful to look at) would suit a wound from a fight just as well, and きれいとは言いがたい (hardly neat) would support the fight. 目立たないとも言える (could be called inconspicuous) gives no reason to think of scissors.",
+					"ja": "次の文で「はさみを入れたとしか思えない」と述べているので、けんかの傷にしては切り口が整いすぎている、という内容になる。「痛々しすぎる」は、けんかの傷でもそう見えるはずなので、はさみだと考える根拠にならない。「きれいとは言いがたい」では、かえってけんかの傷だという見方に合ってしまう。「目立たないとも言える」も、はさみを入れたと考える理由にならない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0016-2",
+				"stem": "[2]",
+				"choices": [
+					"思えばこそ",
+					"ばかり思っていたのに",
+					"ばかりは思えないので",
+					"思ったとおり"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer expected the neighbour to be angry too, but she smiled: ものとばかり思っていたのに (I had felt sure that, and yet). ばかりは思えないので would mean the writer did not expect it. 思ったとおり (just as I thought) contradicts the smile, and 思えばこそ (precisely because I think) gives a reason, not a contrast.",
+					"ja": "一緒に怒ってくれると予想していたのに、奥さんは笑ったという、予想と違う展開なので、「ものとばかり思っていたのに」となる。「ばかりは思えないので」では、怒ってくれると予想していなかったことになる。「思ったとおり」は予想が当たったこと、「思えばこそ」はそう思うからこそという理由を表し、笑ったという結果と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0016-3",
+				"stem": "[3]",
+				"choices": [
+					"猫のほうは何も変わっていない",
+					"猫が変わってしまうおそれはある",
+					"猫のほうも変わらざるを得ない",
+					"猫が変わったからにほかならない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "What follows describes the cat behaving as always, ignoring the writer, so only the writer's view has changed: 猫のほうは何も変わっていない. The others have the cat change: it cannot but change, the reason is that it changed, or it may change. やはり知らん顔で contradicts them.",
+					"ja": "後に続くのは、相変わらず知らん顔で行ってしまうという、いつもどおりの猫の様子である。変わったのは筆者の見方だけなので、「猫のほうは何も変わっていない」が入る。「変わらざるを得ない」「変わったからにほかならない」「変わってしまうおそれはある」は、いずれも猫が変わったり、変わりそうだったりする内容で、「やはり知らん顔で」と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0016-4",
+				"stem": "[4]",
+				"choices": [
+					"猫が、けんかを重ねながら一匹で生き抜いてきたということだった",
+					"猫が、かつては誰かの家で大切に飼われていたということだった",
+					"この町に、猫のことを気にかけている人たちがいるということだった",
+					"この町に、猫をいじめて喜ぶ人たちがいるということだった"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "けれども sets the truth against the malice the writer first read into the wound: the cut is the mark of neighbours who care about the cats enough to share the cost of the operation. That someone is cruel to cats is the first mistake itself, a fight is ruled out by the cut, and nothing in the text says that the cat once had an owner.",
+					"ja": "「けれども」は、最初に悪意を読み取ったことと対比して、傷の本当の意味を述べている。傷は、町内の人たちが金を出し合って猫に手術を受けさせた印なのだから、気にかけている人たちがいることを示している。いじめる人がいるというのは初めの誤解そのものである。けんかの傷ではないことは切り口からわかり、かつて飼われていたという話は出てこない。"
+				}
+			}
+		]
 	}
 ]

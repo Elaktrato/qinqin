@@ -1930,5 +1930,143 @@
 				"reading": "たいのう"
 			}
 		}
+	},
+	{
+		"id": "n1-kanji-reading-0088",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "父は会長という肩書に少しも__執着__せず、あっさりと後進に道を譲った。",
+		"choices": [
+			"しゅうちゃく",
+			"せっちゃく",
+			"ていちゃく",
+			"しゅうしん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "執着 is read しゅうちゃく: clinging to something and being unable to let it go. 執 is しゅう here, not しつ as in 執筆 (しっぴつ, from しつ). しゅうしん is written 執心, a word close in meaning but not a reading of 執着. ていちゃく is 定着 (taking root, becoming established) and せっちゃく is 接着 (gluing things together).",
+			"ja": "「執着」は「しゅうちゃく」と読み、物事に強く心がとらわれて離れられないことを表す。「執」は「執筆（しっぴつ）」では「しつ」の系統の読み方だが、この語では「しゅう」と読む。「しゅうしん」は「執心」と書き、意味は近いが別の語である。「ていちゃく」は「定着」で、しっかりと根づくこと、「せっちゃく」は「接着」で、物と物をくっつけることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "執着",
+				"reading": "しゅうちゃく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0089",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "隣の工房とは、足りない材料を__融通__し合う間柄だ。",
+		"choices": [
+			"りゅうつう",
+			"ゆうずう",
+			"ゆうつう",
+			"りゅうずう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "融通 is read ゆうずう: letting someone have money or goods they need. It also means flexibility, as in 融通が利く. 融 is ゆう, as in 金融 (きんゆう), and 通 is ずう in this word, not the usual つう. りゅうつう is 流通 (circulation of goods), and りゅうずう mixes the two words up.",
+			"ja": "「融通」は「ゆうずう」と読み、ここでは必要な物や金を互いに都合することを表す。「融通が利く」のように、その場に応じて対処できるという意味もある。「融」は「金融（きんゆう）」と同じく「ゆう」で、「通」はこの語では「つう」ではなく「ずう」と読む。「りゅうつう」は「流通」で、商品などが広く行き渡ることを表す別の語である。「りゅうずう」は、その二語の読み方を混同したものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "融通",
+				"reading": "ゆうずう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0090",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "古い宿帳を順に見ていくと、この町を訪れる人の数の__推移__が手に取るようにわかる。",
+		"choices": [
+			"ついい",
+			"へんい",
+			"すいい",
+			"てんい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "推移 is read すいい: change over the course of time. 推 is すい, as in 推測 (すいそく); ついい gives it the reading of 追, which has a different left part. てんい is 転移 (spreading to another place) and へんい is 変異 or 変移 (variation, change); these share 移 or an idea of change with 推移 but are different words.",
+			"ja": "「推移」は「すいい」と読み、時間とともに状態が移り変わることを表す。「推」は「推測（すいそく）」と同じく「すい」で、「ついい」は形の似た「追」などの読み方と取り違えたものである。「てんい」は「転移」で、場所が他へ移ること、「へんい」は「変異」「変移」で、変わることを表すが、いずれも「推移」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "推移",
+				"reading": "すいい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0091",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "港まで見送りに来た妹の顔を見て、島を出る決心が__鈍り__そうになった。",
+		"choices": [
+			"おとり",
+			"くもり",
+			"しぶり",
+			"にぶり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "鈍る is read にぶる here: to grow weaker or less sharp; 決心が鈍る is to waver in one's resolve. くもる is 曇る (to cloud over), しぶる is 渋る (to be reluctant to do something) and おとる is 劣る (to be inferior). しぶる is near in mood, but it is written with a different character.",
+			"ja": "「鈍る」はここでは「にぶる」と読み、勢いや鋭さが弱まることを表す。「決心が鈍る」は、決めたことに迷いが出ること。「くもる」は「曇る」で光や表情が明るさを失うこと、「しぶる」は「渋る」で気が進まずぐずぐずすること、「おとる」は「劣る」で他より下であることを表す。「しぶる」は気持ちの面で似ているが、使う漢字が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "鈍る",
+				"reading": "にぶる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0092",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "橋の設計に__携わった__人々の名が、欄干の裏側に小さく刻まれている。",
+		"choices": [
+			"そなわった",
+			"まじわった",
+			"かかわった",
+			"たずさわった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "携わる is read たずさわる: to take part in some work. かかわる, written 関わる, is close in meaning, but it is not a reading of 携. まじわる is 交わる (to cross, to associate with) and そなわる is 備わる (to be provided with, to possess by nature).",
+			"ja": "「携わる」は「たずさわる」と読み、ある仕事や事業に関係して働くことを表す。「かかわる」は「関わる」と書き、意味は近いが「携」の読み方ではない。「まじわる」は「交わる」で、交差することや付き合うこと、「そなわる」は「備わる」で、設備や才能などが身についていることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "携わる",
+				"reading": "たずさわる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0093",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "発掘の進み具合は、現場の入り口の掲示板で__随時__お知らせしています。",
+		"choices": [
+			"てきじ",
+			"じょうじ",
+			"ずいじ",
+			"ちくじ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "随時 is read ずいじ: at any time, whenever there is a need. 随 is ずい, as in 随筆 (ずいひつ). ちくじ is 逐次 (one after another, in order), てきじ is 適時 (at the right moment) and じょうじ is 常時 (at all times); all are about time, but they are different words.",
+			"ja": "「随時」は「ずいじ」と読み、必要に応じていつでも、という意味を表す。「随」は「随筆（ずいひつ）」と同じく「ずい」と読む。「ちくじ」は「逐次」で順を追って次々に、「てきじ」は「適時」でちょうどよい時に、「じょうじ」は「常時」でいつも絶えず、という意味の別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "随時",
+				"reading": "ずいじ"
+			}
+		}
 	}
 ]

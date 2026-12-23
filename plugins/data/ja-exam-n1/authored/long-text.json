@@ -824,5 +824,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、鉄道会社で列車の時刻を決める仕事をしている人が書いた文章である。\n\n駅に着いた電車が、客の乗り降りが済んでもなかなか発車しない。早く出ればいいのに、と思ったことのある人は多いだろう。だが、あの一分には、たいてい理由がある。どこに何秒の余裕を置くか。それを決めるのが私の仕事だ。\n\n列車には、決められた速さで走れば何分何秒で次の駅に着くという、計算上の時間がある。しかし、そのとおりに時刻表を組むことはない。ドアに荷物が挟まれば十秒遅れ、雨が降れば乗り降りに手間取る。だから、計算した時間に少しずつ余裕を足しておくのである。\n\nこの部署に来たばかりの頃、私は__その余裕が気に入らなかった__。ある路線の時刻を調べてみると、あちこちの駅に三十秒、四十秒と足されていて、全部合わせると四分を超えていた。三分でも早く着くなら、客は喜び、会社の宣伝にもなる。私は余裕を一分だけ残してあとは削り、得意になって案を出した。案は通り、新しい時刻での運転が始まった。\n\n結果はひどいものだった。朝、どこかの駅で三十秒遅れると、それを取り戻す所がない。遅れた列車を待つ別の列車が遅れ、ホームに人があふれて、さらに遅れる。昼になっても、時刻どおりに走る列車はほとんどなかった。縮めたはずの時間を、客は毎朝、ホームで待たされて払っていたのである。\n\n私は元の時刻表を引っ張り出し、初めて腰を据えて読んだ。余裕は、適当にばらまかれていたのではなかった。ほかの路線と合流する駅の手前や、単線（注）で列車がすれ違う駅に、厚く置かれている。前任者が見ていたのは、遅れが起きる場所ではなく、遅れがほかの列車にうつる場所だったのだ。遅れをなくすことはできない。だが、一本の遅れを、その一本だけで終わらせることはできる。時刻表は、そういう考えで組まれていた。\n\n今の私は、余裕を足す前に、この列車が遅れたら次に困るのはどの列車か、と考える。遅れの多い駅は、記録を見ればすぐにわかる。だが、ほかの列車と関わりのない駅なら、そこに余裕を置いても、助かるのはその一本だけだ。反対に、めったに遅れない駅でも、合流の手前なら、三十秒が何本もの列車を救うことがある。\n\n今朝も、電車は何事もなく発車の時刻を待っていた。一分が何の役にも立たずに過ぎていく。それを見届けると、私は少しほっとする。\n\n（注）単線：上りと下りの列車が同じ一本の線路を使うこと"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0016-1",
+				"stem": "__その余裕が気に入らなかった__とあるが、なぜか。",
+				"choices": [
+					"余裕を減らせば、目的地に早く着けるはずだと思ったから",
+					"余裕の置かれた駅に、大きな偏りがあるとわかったから",
+					"雨や混雑で遅れる日には、とても足りない長さだと思ったから",
+					"余裕があるのに、列車の遅れが一向に減らなかったから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Adding up the odd seconds, the writer found more than four minutes and thought that customers would be pleased to arrive even three minutes sooner. The delays came after the writer had cut the margin, not before. Rain is mentioned as a reason for adding margin at all; the writer thought there was too much of it, not too little. That the margin was thick in certain places was found out only when the writer read the old timetable properly later on.",
+					"ja": "余裕を全部合わせると四分を超えるとわかり、それを削って三分でも早く着くなら客が喜ぶと考えたからである。遅れがひどくなったのは、筆者が余裕を削った後のことである。雨の日の話は、余裕を足しておく理由として出てくるだけで、筆者は余裕が足りないのではなく、多すぎると考えていた。特定の駅に厚く置かれていると気づいたのは、後になって元の時刻表をよく読んだときである。"
+				}
+			},
+			{
+				"id": "n1-long-text-0016-2",
+				"stem": "新しい時刻での運転がうまくいかなかったのは、なぜか。",
+				"choices": [
+					"早く着くようになって客が増え、乗り降りに時間がかかったから",
+					"わずかな遅れを取り戻す所がなく、遅れが次々に膨らんでいったから",
+					"計算上の時間に誤りがあり、そのとおりに走れない列車が出たから",
+					"余裕を削った駅で、ドアに荷物が挟まれることが多くなったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With the margin cut, a delay of thirty seconds could not be made up, and one delay led to the next. The platforms filled with people because the trains were late, not because faster trains had drawn more customers. The calculated running time is not said to be wrong; the trouble was that hardly anything had been added to it. Bags caught in doors are an example of the small delays that happen anyway, not something that became more frequent.",
+					"ja": "余裕を削ったために、三十秒の遅れさえ取り戻せず、一つの遅れが次の遅れを呼んでいった。ホームに人があふれたのは列車が遅れたからで、早く着くようになって客が増えたからではない。計算上の時間が誤っていたとは書かれておらず、それに足す余裕がほとんどなくなったことが問題だった。ドアに荷物が挟まれるというのは、ふだんから起こる小さな遅れの例で、それが多くなったという話ではない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0016-3",
+				"stem": "余裕の置き方について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"どこで遅れても同じように取り戻せるよう、どの駅にも均等に置くべきだ。",
+					"客をホームで待たせることのないよう、できるだけ少なくして置くべきだ。",
+					"遅れの多さよりも、遅れがほかの列車に与える影響を考えて置くべきだ。",
+					"記録を調べて、遅れの最も多い駅を選び、そこに集めて置くべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer asks which train will be in trouble next: thirty seconds before a junction can save several trains even at a station that is seldom late. Where delays are frequent can be seen from the records, but margin there may help only one train. The margin in the old timetable was thick in certain places, not even. Cutting it down was the writer's early mistake, and it was then that customers were kept waiting on the platforms.",
+					"ja": "筆者は、この列車が遅れたら次に困るのはどの列車かを考え、めったに遅れない駅でも、合流の手前なら余裕が何本もの列車を救うと述べている。遅れの多い駅は記録でわかるが、そこに置いても助かるのは一本だけのことがあるとしている。元の時刻表の余裕は特定の駅に厚く置かれており、均等ではない。余裕を減らすのは、この部署に来たばかりの頃の筆者の失敗で、客がホームで待たされたのは、むしろそのときである。"
+				}
+			}
+		]
 	}
 ]

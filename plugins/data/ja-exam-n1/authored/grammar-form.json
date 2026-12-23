@@ -2597,5 +2597,190 @@
 			"en": "知る由もない: to have no way of knowing. 由 means a means or way. 知るよりほかなかった is had no choice but to know, 知らずには済まなかった is could not go without knowing; both say in the end that one knew. 余りある follows verbs such as 察する or 補う and means more than enough.",
 			"ja": "「知る由もない」の「由」は手段や方法のことで、知る方法がまったくないという意味になる。眠っていたという内容と合う。「知るよりほかなかった」は、知る以外に道がなかったこと、「知らずには済まなかった」は、知らないままではいられなかったことを表し、どちらも知ったことになってしまう。「余りある」は「察するに余りある」「補って余りある」のように使い、「知って余りある」とは普通言わない。"
 		}
+	},
+	{
+		"id": "n1-grammar-form-0144",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "祖母は、贈り物の包み紙一枚（　　）粗末にせず、しわを伸ばして引き出しにしまっていた。",
+		"choices": [
+			"はもとより",
+			"たりとも",
+			"なりに",
+			"といわず"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "一+counter+たりとも with a negative: not even one. The grandmother did not waste even a single sheet. 一枚といわず would mean not just one sheet but more, as in 一枚といわず何枚でも, and does not give the sense of not even one. はもとより (to say nothing of N) needs something further to be added, and なりに is in a way that suits N's own level or nature.",
+			"ja": "「一＋助数詞＋たりとも」は、後に打ち消しを伴って、たとえ一つでも〜ないという意味を表す。「一枚といわず」は「一枚といわず何枚でも」のように、それだけに限らずもっと、という意味になり、一枚さえも〜ないという打ち消しにはならない。「はもとより」は、それは言うまでもなく別の事柄もと続くはずである。「なりに」は、その程度や性質に応じて、という意味を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-taritomo"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0145",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　）人より少し字がうまいばかりに、町内の賞状を書く仕事は、毎年私に回ってくる。",
+		"choices": [
+			"いっそ",
+			"さも",
+			"いかに",
+			"なまじ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "なまじ…ばかりに: because one has some half-useful quality, one ends up worse off than without it. いかに (however, how much) is followed by forms such as 〜ても or a question, さも goes with 〜そうに or 〜かのように (as if), and いっそ introduces a bold choice, such as 〜たほうがいい.",
+			"ja": "「なまじ〜ばかりに」は、中途半端にその能力や性質があるせいで、かえって困った結果になるという意味。「いかに」は「いかにうまくても」のように「〜ても」や疑問の形と、「さも」は「さもうれしそうに」のように様子を述べる形と一緒に使う。「いっそ」は「いっそやめてしまおう」のように、思い切った選択を述べるときに使う。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0146",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あの漫才の面白さは、とぼけた返事をする相方（　　）ものであって、一人で演じたら、客は静まり返ってしまうだろう。",
+		"choices": [
+			"あっての",
+			"抜きの",
+			"まがいの",
+			"なりの"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "NあってのN: something that exists thanks to N and would be impossible without it. The second half (alone, the audience would fall silent) confirms this. 抜きの (without) says the opposite. なりの means in a way that suits N's own level or style, and まがいの means an imitation of N, close to it but not genuine.",
+			"ja": "「NあってのN」は、Nがあるからこそ成り立つという意味で、一人で演じたら客は笑わないという後半の内容と合う。「抜きの」は、相方なしでということになり、逆の意味になる。「なりの」は、その人の力や立場に見合ったという意味で、相方がいなければ成り立たないという関係は表さない。「まがいの」は、本物によく似せたという意味である。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-atteno"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0147",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（受付で、訪ねてきた取引先の佐野に）\n「社長の田島は、あいにく外出しております。戻りましたら、佐野様が（　　）ことを申し伝えます。」",
+		"choices": [
+			"お伺いした",
+			"お目にかかった",
+			"ご覧になった",
+			"お見えになった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "The visitor's coming has to be raised with respectful language: お見えになる is to come. お伺いする (to visit) and お目にかかる (to meet) are humble and would lower the visitor. ご覧になる is respectful, but it means to look at something, which is not what 佐野 did.",
+			"ja": "訪ねてきた取引先の行為なので、「来る」の尊敬語「お見えになる」を使う。「お伺いする」は訪ねること、「お目にかかる」は会うことを言う謙譲語で、相手の行為に使うと、相手を低めることになる。「ご覧になる」は尊敬語だが、「見る」の意味なので、訪ねてきたことを伝える文には合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0148",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "橋が流されてしまい、対岸の集落の子どもたちは、山を一つ越える遠回りの通学（　　）。",
+		"choices": [
+			"にとどまらなかった",
+			"を皮切りにした",
+			"を余儀なくされた",
+			"を余儀なくさせた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nを余儀なくされる: to be forced into N by circumstances. The children are the ones forced, so the passive is needed; を余儀なくさせた would make the children force it on someone else. にとどまらない is that something goes beyond N and is not limited to it, and を皮切りに marks the first of a series.",
+			"ja": "「Nを余儀なくされる」は、事情があって、望まないNをせざるを得なくなること。主語は子どもたちで、させられる側なので、受身の形になる。「を余儀なくさせた」では、子どもたちがほかの人に強いたことになる。「にとどまらない」は、Nだけでなく、さらに広い範囲に及ぶこと、「を皮切りに」は、一連の行動の始まりを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-woyoginakusareru"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0149",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "雨に打たれて鳴いている子犬をその場に置き去りにする（　　）、上着にくるんで連れて帰った。",
+		"choices": [
+			"にすぎず",
+			"に忍びなく",
+			"にほかならず",
+			"にかたくなく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vるに忍びない: one cannot bear to do it. The writer felt too sorry for the puppy to leave it in the rain. にかたくない means it is not hard to do and goes with verbs such as 想像する and 察する. にほかならない (is nothing other than) and にすぎない (is no more than) only define or play down what is going on, and do not explain why the writer took the puppy home.",
+			"ja": "「Vるに忍びない」は、かわいそうだったり惜しかったりして、そうすることに耐えられないという意味。鳴いている子犬がかわいそうで、置いていけなかったのである。「にかたくない」は「想像するにかたくない」のように、容易に〜できるという意味で、置いていけない気持ちとは合わない。「にほかならない」はまさにそれだと断定する言い方、「にすぎない」はただそれだけだと程度を低く述べる言い方で、子犬を連れて帰った理由にならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0150",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ところどころ怪しい発音（　　）、あの歌手が歌詞の意味を深くつかんで歌っていることは、聞く者に確かに伝わってくる。",
+		"choices": [
+			"はともかく",
+			"はおろか",
+			"をかねて",
+			"いかんで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nはともかく: setting N aside, as it is not the main point. The pronunciation is left out of account, and what matters is that the singer has grasped the words. はおろか (let alone) would need a more extreme case after it, をかねて means also serving as, and いかんで means depending on.",
+			"ja": "「Nはともかく」は、Nは今は問題にしないで、もっと大事なことを述べる言い方。発音の怪しさは脇に置き、歌詞を理解して歌っていることを評価している。「はおろか」は、Nは当然として、さらに程度の甚だしい事柄もと続くはずである。「をかねて」は同時に別の目的も果たすこと、「いかんで」はそれがどうであるかによって結果が変わることを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-wa-tomokaku"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0151",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A「昨日の講演会、どうだった？」\nB「（　　）んだけど、着いたら席がなくてさ。廊下で聞いてたから、話は半分もわからなかったよ。」",
+		"choices": [
+			"行くまでもなかった",
+			"行くには行った",
+			"行くに行けなかった",
+			"行こうとはした"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "VるにはVた: one did do it, but not in a satisfying way. B did go, but had to listen from the corridor. 行こうとはした (I did try to go) and 行くに行けなかった (I could not go although I wanted to) both mean that B was not there, and 行くまでもなかった says that there was no need to go; none leads on to hearing half of the talk from the corridor.",
+			"ja": "「行くには行った」は、行ったことは行ったが、十分な結果ではなかったという意味で、廊下でしか聞けなかったという話につながる。「行こうとはした」「行くに行けなかった」は、結局行っていないことになり、廊下で聞いていたことと矛盾する。「行くまでもなかった」は、行く必要がなかったという意味で、「けど」の後の、席がなかったという話につながらない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0152",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "山奥のその無人小屋は、使った人が次の人のためにまきを割っておくという暗黙の了解（　　）、半世紀も守られてきた。",
+		"choices": [
+			"をめぐって",
+			"のあまり",
+			"のもとで",
+			"とは裏腹に"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nのもとで: under N, with N as the condition or basis. The hut has been kept up under an unspoken agreement. をめぐって is over N, as the subject of a dispute, のあまり is from an excess of a feeling (喜びのあまり), and とは裏腹に is contrary to N, which would mean that people did not keep the agreement.",
+			"ja": "「Nのもとで」は、Nという条件や決まりに支えられて、という意味。小屋は、暗黙の了解があったからこそ守られてきた。「をめぐって」は、議論や争いの中心になることを表す。「のあまり」は「喜びのあまり」のように、感情などの程度がひどいことを表す。「とは裏腹に」は、それとは反対にという意味で、了解が守られていないことになってしまう。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-no-moto-de"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0153",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "亡くなった祖父の長靴は、私には大きすぎて履けない。それでも、見るたびに祖父の背中が目に浮かび、（　　）。",
+		"choices": [
+			"捨てないではおかない",
+			"捨てるよりほかない",
+			"捨てずにはいられない",
+			"捨てるに捨てられずにいる"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "VるにVられない: one cannot do it although there is a reason to. The boots are of no use, but the memories keep the writer from throwing them away. 捨てずにはいられない (cannot help throwing them away), 捨てるよりほかない (has no choice but to) and 捨てないではおかない (will certainly do so) all end in throwing them away, which does not follow from それでも and the memories.",
+			"ja": "「捨てるに捨てられない」は、捨てたほうがよい事情はあるが、気持ちなどが妨げになって捨てられないこと。履けない長靴でも、祖父を思い出すので手放せないのである。「捨てずにはいられない」はどうしても捨ててしまう、「捨てるよりほかない」は捨てる以外に方法がない、「捨てないではおかない」は必ず捨てるという意味で、いずれも捨てることになり、「それでも」以下の内容に合わない。"
+		}
 	}
 ]

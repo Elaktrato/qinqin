@@ -1622,5 +1622,121 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-short-text-0059",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "五時に起きて一仕事済ませてから出社するという同僚は、その話をするとき、少し誇らしげである。夜中の二時まで起きて同じだけの仕事をしている私は、なぜか小声になる。朝の二時間も夜の二時間も、長さに変わりはないはずだ。もし会議がどれも夜の十時に始まる世の中だったら、あくびをかみ殺し、やる気がないと叱られるのは同僚のほうだろう。早起きが褒められるのは、それ自体が立派だからというより、世の中の時刻表にたまたま合っているからなのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0059-1",
+				"stem": "早起きについて、筆者はどのように考えているか。",
+				"choices": [
+					"会議の多い会社に勤めるなら、身につけておくべきだ。",
+					"夜よりも仕事がはかどるので、続ける価値がある。",
+					"社会の決めた時間に合っているので、高く評価されている。",
+					"誰にでもできることではないので、誇りにしてよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Early rising is praised because it happens to match the world's timetable, not because it is admirable in itself; if meetings began at ten at night, the early riser would be the one to be scolded. The writer says two hours in the morning and two at night are the same, so mornings are not said to be more productive. The colleague's pride is what the writer questions, and the meetings are only an imagined example, not advice.",
+					"ja": "早起きが褒められるのは、立派だからというより、世の中の時刻表にたまたま合っているからだと述べている。朝の二時間も夜の二時間も同じだとしているので、朝のほうがはかどるとは言っていない。誇らしげなのは同僚であり、筆者はその誇りの根拠を疑っている。会議の話は、夜型に合わせた世の中を想像するための例で、早起きを勧めるものではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0060",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "三年二組の皆様\n\n卒業二十年の同窓会を開きます。\n日時：8月15日（土）　17時〜19時30分\n会場：母校の食堂　　会費：5,000円（当日集めます）\n\n出席、欠席にかかわらず、同封のはがきを7月10日（金）までにお送りください。裏面には、恩師の原田先生へのひと言をお願いします。アルバムにまとめ、当日お贈りします。アルバムに載せたい写真をお持ちの方は、7月31日（金）までに、幹事の堀までメールでお送りください。\nはがきを出した後に出欠が変わった場合は、8月5日（水）までに、堀へお電話をお願いします。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0060-1",
+				"stem": "同窓会に出席できない人が、7月10日までにするよう求められていることは何か。",
+				"choices": [
+					"出席できないことを、電話で幹事に知らせること",
+					"先生へのひと言を書いて、同封のはがきを送ること",
+					"先生との思い出の写真を、電子メールで幹事に送ること",
+					"先生に贈るアルバムの費用を、幹事に払うこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The postcard, with a word to the teacher on the back, is due by 10 July whether or not one attends. Photos are only for those who have some, and by 31 July. The telephone is for changes made after the postcard has been sent. The fee is collected from those present on the day, and no separate cost for the album is mentioned.",
+					"ja": "はがきは、出席、欠席にかかわらず7月10日までに送り、裏に先生へのひと言を書くよう頼まれている。写真は、持っている人が7月31日までに送ればよい。電話は、はがきを出した後に出欠が変わった場合の連絡方法である。会費は当日集めるもので、アルバムの費用を別に払うとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0061",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "古本屋で料理の本を選ぶとき、私はいつも、汚れのないものを探していた。ある日、棚の前で見比べていると、店主が言った。「きれいな料理の本は、前の持ち主が一度も作らなかった本かもしれませんよ」。確かに、台所で使われた本には、油やしょうゆの跡が残る。勧められて、しみだらけの一冊を買い、いちばん汚れたページの煮物を作ってみると、驚くほどおいしい。私は良い本を見つける目を養ってきたつもりで、__使われなかった本を見つける目__を養っていたのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0061-1",
+				"stem": "__使われなかった本を見つける目__とは、どういうことか。",
+				"choices": [
+					"値段の安いものを選ぼうとして、誰も買おうとしなかったものを選んでしまうこと",
+					"珍しい料理の載ったものを選ぼうとして、難しくて誰も作れなかったものを選んでしまうこと",
+					"店主の意見に頼ろうとして、本の良し悪しが自分ではわからなくなってしまうこと",
+					"汚れのないものを選ぼうとして、誰も料理に使わなかったものを選んでしまうこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A cookery book that is really used in the kitchen gets stained, so the clean ones the writer looked for may be those from which nobody ever cooked. An eye for clean books therefore finds the ones that nobody cooked from. Price is not mentioned. Nor does the text say that the writer was after unusual or difficult dishes. Up to then the writer had been judging alone, not relying on the owner.",
+					"ja": "台所で使われた料理の本には汚れがつくので、筆者が探してきたきれいな本は、誰も料理に使わなかった本かもしれない。汚れのなさを基準にしていたために、そういう本ばかりを見つけていたのである。値段の話は出てこない。珍しい料理や難しい料理を求めていたとも書かれていない。これまで筆者は自分の目で選んできたのであり、店主に頼っていたのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0062",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "旅先で名産の干し柿を買い、「豊かな土地ですね」と言ったら、農家の人に苦笑された。この辺りは斜面ばかりで田が作れず、育つのは、そのままでは渋くて食べられない柿だけだった。それでも、冬を越すための金は要る。皮をむき、山から吹き下ろす冷たい風にさらしてみたのが始まりだという。名産品と聞くと、土地の恵みがあふれ出たもののように思いがちだ。だが、中には、乏しいものを何とか生かそうとした人々の、知恵の跡と呼ぶべきものもあるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0062-1",
+				"stem": "名産品について、筆者が言いたいことは何か。",
+				"choices": [
+					"恵まれない条件の中で、工夫を重ねて生み出されたものもある。",
+					"味の良さよりも、それが生まれた歴史によって評価されるべきだ。",
+					"その土地の豊かな自然を生かしたものほど、広く知られるようになる。",
+					"余った作物を無駄にしないために、作り始められたものが多い。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The dried persimmons came from a place with no rice fields and only astringent fruit, so some specialities are the mark of people making the most of very little. A rich natural setting is the assumption the farmer smiled at. The persimmons were not a surplus but all there was. The writer explains how the product began and does not say how specialities ought to be judged.",
+					"ja": "干し柿は、田が作れず渋柿しか育たない土地で、乏しいものを生かそうとして生まれた。豊かな自然の産物だというのは、農家の人に苦笑された筆者の思い込みである。柿は余っていたのではなく、それしか育たなかったのである。筆者は名産品の生まれ方について述べているだけで、何を基準に評価すべきかは論じていない。"
+				}
+			}
+		]
 	}
 ]

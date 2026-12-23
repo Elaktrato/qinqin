@@ -2275,5 +2275,166 @@
 				"reading": "でりけーと"
 			}
 		}
+	},
+	{
+		"id": "n1-context-0102",
+		"section": "vocab",
+		"type": "context",
+		"stem": "何十年も閉ざされていた蔵の扉は、大人が三人がかりで押しても（　　）。",
+		"choices": [
+			"目もくれなかった",
+			"びくともしなかった",
+			"引けを取らなかった",
+			"にこりともしなかった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "びくともしない: not to budge at all, however hard one pushes. にこりともしない is not to smile even a little, 引けを取らない is to be in no way inferior, and 目もくれない is to take no notice of something; none of them says that a heavy door did not move.",
+			"ja": "「びくともしない」は、力を加えても少しも動かないこと。「にこりともしない」は少しも笑わないこと、「引けを取らない」は他と比べて劣らないこと、「目もくれない」は見向きもしないことを表し、いずれも、重い扉が押しても動かないという意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "びくともしない",
+				"reading": "びくともしない"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0103",
+		"section": "vocab",
+		"type": "context",
+		"stem": "今日の祖母は妙に勘が（　　）いて、孫たちが隠した札の在りかを次々に言い当てた。",
+		"choices": [
+			"冴えて",
+			"弾んで",
+			"澄んで",
+			"晴れて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "勘が冴える: one's intuition is working sharply. 冴える is also used of the mind, of skill, of colours and sounds. 澄む (to be clear) goes with water, air or a voice, 晴れる with the sky, a mood or a suspicion, and 弾む with a ball, a conversation or one's heart; none of them is said of 勘.",
+			"ja": "「勘が冴える」は、勘が鋭く働くこと。「冴える」は、頭や腕前、色や音などにも使う。「澄む」は水や空気、声など、「晴れる」は空や気分、疑いなど、「弾む」はボールや会話、心などについて言う語で、勘が鋭く働くことを表すのには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "冴える",
+				"reading": "さえる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0104",
+		"section": "vocab",
+		"type": "context",
+		"stem": "調査団は、島の人々の協力で得た成果を、わかりやすい冊子にまとめて島に（　　）した。",
+		"choices": [
+			"還元",
+			"復元",
+			"補償",
+			"交付"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "還元する: to give back, in some form, what one has gained to the people it came from. The islanders helped with the research, and its results return to them as a booklet. 復元 is restoring something to its original form, 補償 is making up for a loss or damage, and 交付 is the issuing of documents or money by an office, not the return of results to those who helped.",
+			"ja": "「還元」は、得た利益や成果などを、そのもとになった人々に何らかの形で戻すこと。ここでは、島の人々の協力で得た成果を、冊子にして島に戻している。「復元」は壊れたり失われたりした物を元の形に戻すこと、「補償」は与えた損害を償うこと、「交付」は役所などが書類や金を渡すことで、協力してくれた人々に成果を戻すという意味は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "還元",
+				"reading": "かんげん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0105",
+		"section": "vocab",
+		"type": "context",
+		"stem": "屋台の主人は、片言の英語に身ぶり手ぶりまで（　　）して、変わった果物の食べ方を説明してくれた。",
+		"choices": [
+			"酷使",
+			"操作",
+			"駆使",
+			"行使"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "駆使する: to make full and skilful use of something, here simple English and gestures. 行使 is exercising a right or power, 酷使 is overworking one's body or a machine, and 操作 is operating a machine or device.",
+			"ja": "「駆使」は、手段や能力などを思いのままに使いこなすこと。「行使」は権利や権力などを実際に用いること、「酷使」は体や道具を休ませずひどく使うこと、「操作」は機械などを動かすことで、手持ちの手段を総動員して伝えようとする様子には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "駆使",
+				"reading": "くし"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0106",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この展示室は仕切りの壁が多くて（　　）が悪く、小さな子ども連れの客がはぐれやすい。",
+		"choices": [
+			"見当",
+			"見通し",
+			"見込み",
+			"見かけ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "見通しが悪い: one cannot see far, here because of the partition walls. 見通し also means the outlook for the future. 見かけ is outward appearance, 見込み is a prospect or expectation, and 見当 is a rough guess (見当がつく); none of them is about how far one can see across a room.",
+			"ja": "「見通し」は、ここでは、遮られずに先のほうまで見えること。将来の予測という意味もある。「見かけ」は外から見た様子で、見かけが悪くても客がはぐれる理由にはならない。「見込み」は将来の可能性や予想、「見当」は「見当がつく」のように大体の推測を表し、部屋の中がどこまで見えるかを言う語ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見通し",
+				"reading": "みとおし"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0107",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ドラマの撮影に使う五十年前の電話機は、小道具係が骨董市を回って（　　）してきたものだ。",
+		"choices": [
+			"採取",
+			"調合",
+			"徴収",
+			"調達"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "調達する: to get hold of the goods or money that are needed for some purpose. 徴収 is collecting fees or taxes from people, 採取 is taking samples, plants, minerals and the like from nature or from the scene, and 調合 is mixing medicines or spices.",
+			"ja": "「調達」は、必要な物や資金を探して手に入れ、そろえること。「徴収」は会費や税金などを人々から集めること、「採取」は植物や鉱物、指紋などを調査や利用のために採ること、「調合」は薬や香辛料などを混ぜ合わせることで、市で古い電話機を手に入れることには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "調達",
+				"reading": "ちょうたつ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0108",
+		"section": "vocab",
+		"type": "context",
+		"stem": "写真を一枚も使わず、題名だけを大きく刷った表紙は（　　）が強く、書店の前を通る人が次々に足を止める。",
+		"choices": [
+			"インパクト",
+			"モチベーション",
+			"プレッシャー",
+			"ニュアンス"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "インパクトが強い: it makes a strong impression, so passers-by stop to look. ニュアンス is a subtle shade of meaning, モチベーション is a person's motivation, and プレッシャー is mental pressure on someone; none of them describes a cover that catches everyone's eye.",
+			"ja": "「インパクトが強い」は、見る人に与える印象や衝撃が強いこと。通る人が次々に足を止めることと合う。「ニュアンス」は言葉などの微妙な意味合い、「モチベーション」は人の意欲や動機、「プレッシャー」は人にかかる精神的な圧力を表し、人目を引く表紙の印象の強さを言う語ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "インパクト",
+				"reading": "いんぱくと"
+			}
+		}
 	}
 ]

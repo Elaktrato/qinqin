@@ -684,5 +684,54 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-compare-texts-0016",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私の住む町では、夕方五時になると、屋外の拡声器から一斉に音楽が流れる。子どもに帰宅を促すためだそうだが、夜の勤務に備えて仮眠を取っている私にとっては、まだ起きなくてよい時刻に鳴る目覚まし時計である。赤ん坊をやっと寝かしつけた隣の人も、同じことをこぼしていた。時刻を知らせるだけなら、今は時計にも携帯電話にも頼れる。人々の暮らし方がこれほどさまざまになったのに、町中に同じ音を響かせ続けるのは無理があると思う。もちろん、災害のときに危険を知らせてくれる拡声器そのものまで、なくしてほしいわけではない。毎日鳴らすのはやめて、いざというときのために取っておけばよいのだ。"
+				},
+				{
+					"label": "B",
+					"text": "夕方の音楽がうるさいという苦情を受けて、放送をやめる町があると聞く。眠りを妨げられる人がいるのなら、音量を下げるなどの配慮は当然だろう。だが、廃止には賛成できない。あの音楽には、拡声器が正しく動くかどうかを確かめるという役目もあるからだ。避難を呼びかけようとしたときになって故障がわかるのでは、間に合わない。それに、毎日聞こえるはずの音が聞こえなければ、住民のほうがおかしいと気づいてくれる。以前、私の地区で機械の故障を真っ先に知らせてくれたのは、役所の職員ではなく、畑に出ていたお年寄りだった。日頃から鳴っていてこそ、いざというときに頼りになるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0016-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"夕方の音楽は、音量を下げれば続けても差し支えない。",
+					"拡声器は、日頃から使っていないと故障に気づきにくい。",
+					"子どもに帰る時刻を知らせる手段は、ほかにもある。",
+					"災害に備えて、拡声器は町に残しておく必要がある。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A does not want the loudspeakers themselves removed, as they warn of danger, and B wants them to work when evacuation is called for. Lower volume with continued use is B's position only; A wants the daily broadcast stopped. That faults would go unnoticed is B's argument, and that clocks and mobile phones can tell the time is mentioned only in A.",
+					"ja": "Aは、災害のときに危険を知らせる拡声器までなくしてほしいわけではないと述べ、Bは、避難を呼びかけるときに確実に動くことを重視している。音量を下げて続けることを認めているのはBだけで、Aは毎日の放送をやめるよう求めている。使っていないと故障に気づきにくいというのはBだけの指摘であり、時計や携帯電話で時刻がわかるという話はAにしか出てこない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0016-2",
+				"stem": "音楽を毎日流すことについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは災害のときに役に立たないと述べ、Bは住民どうしのつながりを強めると述べている。",
+					"Aは時刻を知らせる役目を終えたと述べ、Bはお年寄りには今も欠かせないと述べている。",
+					"Aは住民の眠りの妨げになると述べ、Bは眠りを妨げるほどの音ではないと述べている。",
+					"Aは暮らし方の多様化に合わないと述べ、Bは非常時の備えとして役立つと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A finds one sound for the whole town unreasonable now that people live so differently; B values the daily music as a test of the equipment, so that it can be relied on in an emergency. B accepts that some people are disturbed and calls for consideration. The old person in B noticed a fault; B does not say that the elderly need the music to tell the time. A does not say the loudspeakers are useless in a disaster, and B says nothing about ties between residents.",
+					"ja": "Aは、暮らし方がさまざまになったのに同じ音を響かせるのは無理があると述べ、Bは、拡声器の故障に気づけるので、いざというときに頼りになると述べている。Bも眠りを妨げられる人への配慮は当然だとしており、妨げるほどの音ではないとは言っていない。Bのお年寄りは故障に気づいた例で、時刻を知るのに音楽が欠かせないという話ではない。Aは災害時の拡声器の必要性を認めている。また、Bは住民どうしのつながりには触れていない。"
+				}
+			}
+		]
 	}
 ]

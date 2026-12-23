@@ -824,5 +824,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-opinion-text-0016",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "木工教室を開いて十五年になる。教え始めた頃、私は口数の多い先生だった。のこぎりが少しでも傾けば、すぐに「もっと立てて」と声をかける。おかげで、生徒の作る椅子は、どれも初めからそれなりの形になった。ところが、教室を離れた人に会うと、家では何も作っていないと言う。先生がそばにいないと不安で、と笑うのである。\n\nそこで、口を出すのをやめ、待つことにした。教えすぎるな、自分で気づくまで待て、とは世間でもよく言われる。私はその言葉に従い、生徒が困っていても、腕を組んで黙っていた。すると今度は、教室に来なくなる人が増えた。やめていく一人が、帰り際にこう言った。「聞けば教えてくださるのは、わかっていました。でも、何を聞けばいいのかがわからなかったんです」。\n\n__この言葉はこたえた__。私は待っているつもりで、放っておいただけだったのだ。待つという言葉には、どこか懐の深い響きがある。だからこそ用心しなければならない。手を出さないだけなら、何も考えなくてもできる。相手は今どこでつまずいているのか。あと一歩で気づくのか、それとも、まるで違うほうを向いているのか。それを見ていない人は、待っているのではない。ただ、そこに居合わせているだけである。\n\n今の私は、のこぎりの音を聞き、削りくずの形を見ながら、教室の中を歩いている。木目に逆らって板を削っている人がいても、そうとは言わない。かといって、黙って通り過ぎもしない。__「さっき削った面と、手触りを比べてみてください」__とだけ言う。どこに目を向ければよいかは教え、そこに何があるかは言わないのである。それで気づけば、その発見は本人のものになる。気づかなければ、まだ早かったのだから、今度はためらわずに手本を見せる。\n\n教えることと待つことは、とかく反対のもののように語られる。教えるのは待てないからで、待つのは教えないことだ、というように。しかし、口を出しすぎて失敗し、黙りすぎて失敗した私には、二つの失敗は同じものだったように思える。どちらのときも、私は自分がどう振る舞うかばかりを考えて、目の前の人の手元を見ていなかった。見ていなければ、教える言葉は早すぎるか遅すぎるかになるし、待つ時間は、ただの空白になる。教えるべきか、待つべきか。その答えは、教える側の信念の中にではなく、相手の手元にあるのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0016-1",
+				"stem": "__この言葉はこたえた__とあるが、なぜか。",
+				"choices": [
+					"生徒の質問に、きちんと答えてこなかったことを責められたから",
+					"生徒がどこで困っているのかを、見ていなかったことを思い知らされたから",
+					"自分で気づくまで待つという考えが、生徒には理解されないと知ったから",
+					"口を出しすぎたせいで、生徒が質問しにくくなっていたと気づいたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The student did not even know what to ask, and the writer, arms folded, had not noticed: he had thought he was waiting but had only left them alone. The student says that he would have answered if asked, so his answers are not at issue. The writer does not blame the student for not understanding the idea of waiting; he sees that he himself was not really waiting. At that time he had stopped speaking up, so talking too much was not the trouble.",
+					"ja": "生徒は何を聞けばよいのかさえわからずにいたのに、筆者はそれに気づかず、待っているつもりで放っておいただけだった。生徒は「聞けば教えてくださるのは、わかっていました」と言っているので、質問への答え方を責めているのではない。筆者が悟ったのは、待つ考えが理解されないことではなく、自分が本当には待っていなかったことである。この頃の筆者は黙っていたので、口を出しすぎたことが原因でもない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0016-2",
+				"stem": "筆者が__「さっき削った面と、手触りを比べてみてください」__と言うのは、何のためか。",
+				"choices": [
+					"ほかの面に移る前に、削り残した所がないか確かめてもらうため",
+					"失敗したことを責めずに、もう一度やり直してもらうため",
+					"目を向ける所だけを示して、本人に問題を見つけてもらうため",
+					"言葉で説明するよりも先に、正しい手本を見てもらうため"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The next sentence explains it: the writer tells the student where to look but not what is there, so that the discovery is the student's own. The remark is about planing against the grain, not about spots left unplaned. A model is shown only if the student does not notice. The aim is for the student to notice, not simply to do the work over again.",
+					"ja": "直後に、どこに目を向ければよいかは教え、そこに何があるかは言わないとあり、気づけばその発見は本人のものになると述べている。木目に逆らって削っていることに気づかせるための言葉で、削り残しを確かめさせるためではない。手本を見せるのは、それでも気づかなかった場合である。ただやり直させることが目的なのでもない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0016-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"教えるか待つかは、相手の様子をよく見て決めるべきだ。",
+					"教えることと待つことは、相反するので両立しない。",
+					"教えることを控え、相手が自分で気づくまで待つべきだ。",
+					"生徒が質問しなくても済むように、教える側から先に説明するべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The answer to whether to teach or wait lies not in the teacher's convictions but in the learner's hands, that is, in what one sees there. Keeping quiet and waiting is what the writer tried, and people left. Explaining before anyone asks is close to the writer's first way of teaching, which left people unable to work alone; the student's remark showed that he had not been watching, not that he should have explained first. That teaching and waiting are opposites is the common view the writer questions; both rest on watching the other person.",
+					"ja": "教えるべきか待つべきかの答えは、教える側の信念ではなく相手の手元にある、つまり、相手をよく見て決めるべきだと述べている。黙って待つことは、筆者が試して失敗したやり方である。先に説明するのは、口を出しすぎて失敗した初めの頃のやり方に近い。やめていく生徒の言葉から筆者が学んだのも、先に説明すべきだったということではなく、相手を見ていなかったということである。教えることと待つことが反対のものだというのは、筆者が疑問を示している世間の見方である。"
+				}
+			}
+		]
 	}
 ]
