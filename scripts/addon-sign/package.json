@@ -4,7 +4,7 @@
 	"description": "The Firefox add-on's signing tool (#754): Mozilla's web-ext, run only by .github/workflows/addon-sign.yml.",
 	"license": "MIT",
 	"devDependencies": {
-		"web-ext": "10.9.0"
+		"web-ext": "10.10.0"
 	},
 	"overrides": {
 		"winreg": "1.2.5",
