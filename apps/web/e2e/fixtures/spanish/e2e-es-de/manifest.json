@@ -1,0 +1,11 @@
+{
+	"id": "e2e-es-de",
+	"name": "Spanish end-to-end test dictionary (German meanings)",
+	"version": "1",
+	"type": "dictionary",
+	"language": "es",
+	"glossLanguage": "de",
+	"license": "CC0-1.0",
+	"attribution": "Qinqin project — hand-written test data",
+	"format": "json"
+}
