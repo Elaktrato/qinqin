@@ -23,12 +23,15 @@ func TestLetterWords(t *testing.T) {
 
 func TestExcerpt(t *testing.T) {
 	for text, want := range map[string]bool{
-		"Die Kinder spielen draußen.":                     false,
-		"Die Kinder spielen draußen …":                    true,
-		"Die Kinder spielen draußen [...]":                true,
-		"Die Kinder spielen draußen (…)":                  true,
-		"Дети играют на улице. Читать далее →":            true,
-		"As crianças brincam lá fora. Leia mais »":        true,
+		"Die Kinder spielen draußen.":              false,
+		"Die Kinder spielen draußen …":             true,
+		"Die Kinder spielen draußen [...]":         true,
+		"Die Kinder spielen draußen (…)":           true,
+		"Дети играют на улице. Читать далее →":     true,
+		"As crianças brincam lá fora. Leia mais »": true,
+		// Malay and Lithuanian have no read-more texts: theirs also end plain sentences.
+		"Mokytojas liepė vaikams skaityti toliau.":        false,
+		"Dia mahu baca lagi.":                             false,
 		"今天北京下雪了。阅读全文":                                    true,
 		"He said: \"read more books\", and then he left.": false,
 		"Read more: the full report is out. It is long.":  false,
