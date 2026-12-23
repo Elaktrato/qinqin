@@ -371,7 +371,7 @@ de	lo|article	+	das (vor substantiviertem Adjektiv: lo bueno, das Gute)	levels A
 de	las|article	+	die (Plural, weiblich)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	su|determiner	+	sein, ihr; (höflich) Ihr	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	tu|determiner	+	dein	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
-de	del|contraction	+	des, vom, von der (de + el)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	del|contraction	+	vom, des (de + el)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
 de	al|contraction	+	zum, an den (a + el)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	al|contraction	+last	(mit Infinitiv) als, beim	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	o|conjunction	+	oder	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
@@ -388,7 +388,7 @@ de	conmigo|adverb	+	mit mir	levels A1-A2: no German meaning (REVIEW.md "Follow-u
 de	contigo|adverb	+	mit dir	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	palabra|noun	+	Wort	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	primer|adjective	+	erster (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
-de	tuyo|determiner	+	dein	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tuyo|determiner	+	dein (nachgestellt: un amigo tuyo, ein Freund von dir)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
 de	tuyo|pronoun	+	deiner, deine, deines	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	tampoco|adverb	+	auch nicht	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	vuestro|determiner	+	euer	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
@@ -425,13 +425,13 @@ de	peor|adverb	+	schlechter, schlimmer	levels A1-A2: no German meaning (REVIEW.m
 de	anoche|adverb	+	gestern Abend, letzte Nacht	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	cliente|noun	+	Kunde, Kundin	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	enamorar|verb	+	verliebt machen, bezaubern; (enamorarse) sich verlieben	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
-de	mudar|verb	+	wechseln, verändern; (mudarse) umziehen	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	mudar|verb	+	(mudarse) umziehen; wechseln, ändern	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
 de	enfadar|verb	+	ärgern; (enfadarse) sich ärgern, böse werden	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	chino|adjective	+	chinesisch	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	chino|noun	+	Chinese	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	chino|noun|2	+	Chinesisch (Sprache)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	favorito|adjective	+	Lieblings-, bevorzugt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
-de	ganas|noun	+	Lust (tener ganas de: Lust haben auf)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ganas|noun	+	Lust (tener ganas de: Lust haben auf, Lust haben zu)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
 de	despacio|adverb	+	langsam	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	varios|determiner	+	mehrere, einige	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	asustado|adjective	+	erschrocken, verängstigt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
@@ -459,8 +459,8 @@ de	tos|noun	+	Husten	levels A1-A2: no German meaning (REVIEW.md "Follow-ups roun
 de	esquiar|verb	+	Ski fahren	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	microondas|noun	+	Mikrowelle	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	pimiento|noun	+	Paprika (Gemüse)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
-de	merendar|verb	+	vespern, (nachmittags) eine Zwischenmahlzeit essen	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
-de	frutería|noun	+	Obstgeschäft	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	merendar|verb	+	nachmittags eine Kleinigkeit essen, vespern (südd.)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	frutería|noun	+	Obstladen, Obst- und Gemüseladen	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
 de	maestra|noun	+	Lehrerin (Grundschule)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	felicidades|interjection	+	herzlichen Glückwunsch!, alles Gute!	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
 de	hacer falta|verb	+	nötig sein, gebraucht werden	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
