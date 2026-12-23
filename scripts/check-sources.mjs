@@ -78,7 +78,10 @@ export const PROJECT_PACKS = [
 	'ru-decks',
 	'pt-grammar',
 	'pt-grammar-de',
+	'ms-grammar',
 	'pt-decks',
+	'ko-grammar',
+	'ko-grammar-de',
 	'ms-decks',
 	'es-grammar',
 	'es-grammar-de',
@@ -491,6 +494,7 @@ export const MALAY_PACKS = {
 	'ms-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ms-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
 };
@@ -509,6 +513,7 @@ export const KOREAN_PACKS = {
 	'ko-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 2.0 KR' },
 	'ko-hanja': { kind: 'language', gloss: 'en', licence: 'Unicode' },
+	'ko-hanja-chars': { kind: 'language', gloss: 'en', licence: 'Unicode' },
 	'krdict-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 2.0 KR' },
 	'krdict-es': { kind: 'meanings', gloss: 'es', licence: 'CC BY-SA 2.0 KR' },
 	'ko-de-ai': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 2.0 KR' },

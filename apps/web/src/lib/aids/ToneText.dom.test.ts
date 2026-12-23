@@ -33,6 +33,12 @@ describe('ToneText (#212)', () => {
 		expect(container.querySelector('.tones')?.getAttribute('style')).toMatch(/--tone-1: #[0-9a-f]{6}; --tone-2:/);
 	});
 
+	it('writes a Korean standard pronunciation in brackets (plan K7)', () => {
+		const { container } = open({ value: '학꾜', type: 'pron' });
+		expect(container.textContent).toBe('[학꾜]');
+		expect(container.querySelector('.syl')).toBeNull();
+	});
+
 	it('reads as the plain text to a screen reader (the contours add no text)', () => {
 		const { container } = open({ value: 'nǐ hǎo' });
 		expect(container.textContent).toBe('nǐ hǎo');

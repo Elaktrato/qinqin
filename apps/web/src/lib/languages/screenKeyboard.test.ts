@@ -23,10 +23,28 @@ describe('keyboardLayoutOf', () => {
 
 	it('puts the same letters in the phonetic order (ЯВЕРТЫ), on the Latin key that sounds alike', () => {
 		const layout = keyboardLayoutOf('ru')!;
-		expect(layout.phonetic[0].join('')).toBe('явертыуиопшщ');
-		expect(layout.phonetic[1].slice(0, 9).join('')).toBe('асдфгчйкл');
-		expect(layout.phonetic[2].slice(0, 7).join('')).toBe('зхцжбнм');
-		expect(letters(layout.phonetic)).toBe([...RUSSIAN].sort().join(''));
+		expect(layout.shifted).toBeUndefined();
+		expect(layout.compose).toBeUndefined();
+		expect(layout.phonetic![0].join('')).toBe('явертыуиопшщ');
+		expect(layout.phonetic![1].slice(0, 9).join('')).toBe('асдфгчйкл');
+		expect(layout.phonetic![2].slice(0, 7).join('')).toBe('зхцжбнм');
+		expect(letters(layout.phonetic!)).toBe([...RUSSIAN].sort().join(''));
+	});
+
+	it('gives Korean the 2-set (두벌식) rows that compose, with Shift for the tense consonants and ㅒ ㅖ', () => {
+		const layout = keyboardLayoutOf('ko')!;
+		expect(layout.compose).toBe('hangul');
+		expect(layout.phonetic).toBeUndefined();
+		expect(layout.standard.map((row) => row.join(''))).toEqual([
+			'ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ',
+			'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ',
+			'ㅋㅌㅊㅍㅠㅜㅡ'
+		]);
+		expect(layout.shifted!.map((row) => row.join(''))).toEqual([
+			'ㅃㅉㄸㄲㅆㅛㅕㅑㅒㅖ',
+			'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ',
+			'ㅋㅌㅊㅍㅠㅜㅡ'
+		]);
 	});
 
 	it('follows the profile, not the code: a region subtag counts, a language without a layout has none', () => {

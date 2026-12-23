@@ -36,6 +36,7 @@
 	"common.keyboard.backspace": "백스페이스",
 	"common.keyboard.name": "{language} 키보드",
 	"common.keyboard.phonetic": "음성 배열",
+	"common.keyboard.shift": "Shift",
 	"common.keyboard.show": "화상 키보드",
 	"common.keyboard.space": "스페이스",
 	"common.loading": "불러오는 중…",

@@ -6,7 +6,7 @@
 	// its stress marks from the course's stressed reading (#725), and a reading written in the word is never ruby.
 	import { getEntry } from '#lib/api/entries.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
-	import { isInWordReading } from '#lib/languages/profiles.ts';
+	import { isBracketReading, isInWordReading } from '#lib/languages/profiles.ts';
 	import { stressMarks } from '#lib/languages/stress.ts';
 	import { segmentWithReadings } from '#lib/api/segment.ts';
 	import type { CourseText } from '#lib/api/courses.ts';
@@ -65,6 +65,9 @@
 	});
 
 	const unreached = $derived(parts ? unreachedEntries(parts) : []);
+	// A reading shown with the text: not hidden, not written in the word (stress), and not a Korean pronunciation,
+	// which is the dictionary form's sound and not the sound of the form in the text (plan K7).
+	const overText = (type: string): boolean => roman.shows(type) && !isInWordReading(type) && !isBracketReading(type);
 	// The stress marks of the text (code points of the body), each part's own (#725); none without a stressed reading.
 	const marks = $derived(text.reading ? (stressMarks(text.body, text.reading) ?? []) : []);
 	const marksOf = $derived(parts ? partMarks(parts, marks) : []);
@@ -86,7 +89,7 @@
 	{:else}
 		<p class="body" {lang}>
 			{#each parts as part, i (i)}{#if part.reading}<span class="new">
-						{#if roman.shows(part.reading.type) && !isInWordReading(part.reading.type)}<ruby>
+						{#if overText(part.reading.type)}<ruby>
 								{part.text}<rt>{part.reading.value}</rt>
 							</ruby>{:else}<StressedText text={part.text} marks={marksOf[i]} />{/if}
 					</span>{:else}<StressedText text={part.text} marks={marksOf[i]} />{/if}{/each}
@@ -108,7 +111,7 @@
 				{#each unreached as w (w.entryId)}
 					<li>
 						<b {lang}><StressedText text={w.text} marks={wordMarks.get(w.entryId)} /></b>
-						{#if roman.shows(w.reading.type) && !isInWordReading(w.reading.type)}<span class="muted">
+						{#if overText(w.reading.type)}<span class="muted">
 								{w.reading.value}
 							</span>{/if}
 						{#if glosses[w.entryId]}<span>{glosses[w.entryId]}</span>{/if}

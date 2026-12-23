@@ -60,7 +60,7 @@ On the home page the heatmap has three layouts; choose one on the Activity widge
 
 ### Flower stages
 
-With a [daily goal](Daily-goals) in this workspace, each day has a flower stage: **Nothing yet** (nothing done), **Sprout** (under a third of the goal), **Bud** (a third or more), **Opening** (two thirds or more), **In bloom** (goal reached) or **Resting** (a vacation day). For now the stage is named in the tile's tooltip and in the screen-reader text ("21 of 50 — Bud"); the flower drawings come later, so the tiles show only the activity tint. Under **All workspaces** there are no stages (goals belong to one workspace).
+With a [daily goal](Daily-goals) in this workspace, each day has a flower stage: **Nothing yet** (nothing done), **Sprout** (under a third of the goal), **Bud** (a third or more), **Opening** (two thirds or more), **In bloom** (goal reached) or **Resting** (a vacation day). The month calendar draws each of these days as a lotus instead of the tint: the pad alone, a small closed flower, a bud, an opening flower, a flower in bloom, or a moon for a vacation day. The petals have your accent colour. Today's lotus on the home page (at the top, and in **This week**) opens the same way; without a goal it follows how much you studied today. The garden's tiles are too small for a drawing and keep the tint. Everywhere the stage is also named in the tile's tooltip and in the screen-reader text ("21 of 50 — Bud"). Under **All workspaces** there are no stages (goals belong to one workspace).
 
 ## The character map
 

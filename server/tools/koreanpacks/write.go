@@ -21,6 +21,12 @@ import (
 //go:embed templates/CC-BY-SA-2.0-KR.txt
 var ccBySA2KR string
 
+// ccBySA4 is the CC BY-SA 4.0 legal code (the LICENSE of the packs from
+// FrequencyWords and Wiktionary), verbatim as tools/russianpacks has it.
+//
+//go:embed templates/CC-BY-SA-4.0.txt
+var ccBySA4 string
+
 // manifest is a pack manifest in a fixed field order.
 type manifest struct {
 	ID            string `json:"id"`
@@ -29,6 +35,7 @@ type manifest struct {
 	Type          string `json:"type"`
 	Language      string `json:"language"`
 	GlossLanguage string `json:"glossLanguage,omitempty"`
+	RudeLabels    bool   `json:"rudeLabels,omitempty"`
 	License       string `json:"license"`
 	Attribution   string `json:"attribution"`
 	Notice        string `json:"notice,omitempty"`

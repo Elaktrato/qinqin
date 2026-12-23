@@ -1,0 +1,42 @@
+{
+	"unit": "word",
+	"levels": [
+		{
+			"name": "Beginner",
+			"entries": [
+				{"form":"가다","reading":"가다"},
+				{"form":"학생","reading":"학쌩"},
+				{"form":"학교","reading":"학꾜"},
+				{"form":"배","reading":"배"},
+				{"form":"값","reading":"갑"},
+				{"form":"춥다","reading":"춥따"},
+				{"form":"듣다","reading":"듣따"},
+				{"form":"공부하다","reading":"공부하다"},
+				{"form":"그렇다","reading":"그러타"},
+				{"form":"맛있다","reading":"마딛따"},
+				{"form":"모르다","reading":"모르다"},
+				{"form":"사랑","reading":"사랑"},
+				{"form":"짓다","reading":"짇따"},
+				{"form":"텔레비전","reading":""}
+			]
+		},
+		{
+			"name": "Intermediate",
+			"entries": [
+			]
+		},
+		{
+			"name": "Advanced: the most frequent 2,000",
+			"entries": [
+				{"form":"먹다","reading":"먹따"}
+			]
+		},
+		{
+			"name": "Advanced: the rest",
+			"entries": [
+				{"form":"가감하다","reading":"가감하다"},
+				{"form":"이다","reading":"이다"}
+			]
+		}
+	]
+}

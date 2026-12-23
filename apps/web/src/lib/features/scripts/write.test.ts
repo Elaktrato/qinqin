@@ -11,12 +11,12 @@ const hangul = systemById('hangul')!;
 const T0 = Date.parse('2026-11-26T10:00:00Z');
 
 describe('the write mode', () => {
-	it('is the fifth mode and only the kana have it', () => {
+	it('is the fifth mode and only the kana and Hangul have it', () => {
 		expect(MODES).toContain('write');
-		expect(WRITABLE_SYSTEMS).toEqual(['hiragana', 'katakana']);
+		expect(WRITABLE_SYSTEMS).toEqual(['hiragana', 'katakana', 'hangul']);
 		expect(canWrite('hiragana')).toBe(true);
 		expect(canWrite('katakana')).toBe(true);
-		expect(canWrite('hangul')).toBe(false);
+		expect(canWrite('hangul')).toBe(true);
 		expect(canWrite('cyrillic')).toBe(false);
 	});
 
@@ -37,8 +37,18 @@ describe('the write mode', () => {
 		}
 	});
 
+	it('asks Hangul jamo by their sound, from the stroke data that ships with the app', () => {
+		const round = buildRound(hangul, 'write', new Map(), T0, seeded(3));
+		expect(round).toHaveLength(10);
+		for (const q of round) {
+			expect(q.mode).toBe('write');
+			expect([...q.answer]).toHaveLength(1);
+			expect(q.itemId).toBe(`hangul:${q.answer}`);
+		}
+	});
+
 	it('has nothing to ask for a system without stroke data', () => {
-		expect(buildRound(hangul, 'write', new Map(), T0, seeded(1))).toEqual([]);
+		expect(buildRound(systemById('cyrillic')!, 'write', new Map(), T0, seeded(1))).toEqual([]);
 	});
 
 	it('is checked like a choice: the glyph is right, anything else wrong', () => {

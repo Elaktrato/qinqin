@@ -1,0 +1,11 @@
+{
+  "id": "ko-words-wiktionary",
+  "name": "Korean words (Wiktionary)",
+  "version": "kaikki@2026-12-23",
+  "type": "dictionary",
+  "language": "ko",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), extracted by kaikki.org (https://kaikki.org/dictionary/Korean/, wiktextract)",
+  "notice": "Korean words that the Basic Korean Dictionary (ko-words) lacks, with their part of speech, their pronunciation in Hangul and their Hanja where given, from [English Wiktionary](https://en.wiktionary.org) (via [kaikki.org](https://kaikki.org/dictionary/Korean/)), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This pack holds no meanings: enwiktionary-ko-en adds the English ones. Proper nouns, affixes and entries that only point at another spelling are left out. Converted automatically; the conversion may contain errors.",
+  "format": "json"
+}

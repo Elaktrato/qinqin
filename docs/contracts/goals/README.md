@@ -172,8 +172,10 @@ above:
 
 The fraction is the raw amount over the target (`fraction` of the day status: seconds over `target * 60` for
 seconds and study time, so 30 seconds of a 10-minute goal is a `sprout` although its whole minutes are 0).
-The stage is **derived, never stored**. Until the owner's drawings exist (#107) clients show it as **text
-only** (the tile's tooltip and its accessible name, e.g. "21 of 50 — Bud"); the tile keeps the activity tint.
+The stage is **derived, never stored**. Clients draw it as the owner's lotus (#107; the web's `ui/LotusMark`: the pad
+alone, a small closed flower, a bud, opening, in bloom, and the moon for `resting`) and always name it in **text**
+(the tile's tooltip and its accessible name, e.g. "21 of 50 — Bud"). A tile too small for a drawing keeps the
+activity tint.
 The fixture's `day` is a goal-days output (with its `fraction`), `expect` the stage.
 
 ## Android and other clients

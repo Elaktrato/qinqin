@@ -6,16 +6,20 @@ export const SYSTEM_IDS: readonly SystemId[] = ['hiragana', 'katakana', 'hangul'
 
 /**
  * recognise: glyph to sound. recall: sound to glyph. read: a syllable or word to its sound. type: sound to typed glyph.
- * write: sound to a glyph drawn stroke by stroke on the writing pad (kana only: KanjiVG stroke data, #62).
+ * write: sound to a glyph drawn stroke by stroke on the writing pad (kana: KanjiVG stroke data, #62; Hangul: the
+ * trainer's own stroke data, Korean plan K10).
  * forms: a letter in its italic form to the upright letter (Cyrillic, #711: italic т looks like m).
  */
 export type Mode = 'recognise' | 'recall' | 'read' | 'type' | 'write' | 'forms';
 export const MODES: readonly Mode[] = ['recognise', 'recall', 'read', 'type', 'write', 'forms'];
 
-/** The systems with stroke data to write by: the kana. Hangul and Cyrillic have none (KanjiVG has neither). */
-export const WRITABLE_SYSTEMS: readonly SystemId[] = ['hiragana', 'katakana'];
+/**
+ * The systems with stroke data to write by: the kana (the server's Japanese stroke pack) and Hangul (bundled,
+ * ./hangulStrokes.ts). Cyrillic and bopomofo have none.
+ */
+export const WRITABLE_SYSTEMS: readonly SystemId[] = ['hiragana', 'katakana', 'hangul'];
 
-/** canWrite says whether a system has a write mode; the server must also have the Japanese stroke pack. */
+/** canWrite says whether a system has a write mode; for the kana the server must also have the Japanese stroke pack. */
 export function canWrite(system: SystemId): boolean {
 	return WRITABLE_SYSTEMS.includes(system);
 }
@@ -80,6 +84,12 @@ export interface ScriptWord {
 	note?: Localised;
 	/** What the voice says: the word itself, or the characters a notation spells (bopomofo). */
 	sound: string;
+	/** How the word is said, in the script, where a sound change makes it differ from the spelling (Hangul: 음악 → 으막). */
+	pron?: string;
+	/** The reading rule the word shows (a ScriptRule id): its read question asks for `pron`. */
+	rule?: string;
+	/** Wrong readings of the word offered beside `pron` (the spelling read letter by letter, a near miss). */
+	misread?: string[];
 }
 
 /** A syllable to read (Cyrillic hard and soft pairs: ма and мя). */
@@ -137,4 +147,6 @@ export interface Question {
 	phonetic?: string | null;
 	/** How the prompt is drawn (the forms mode): in the Cyrillic serif italic or the handwriting face (#713). */
 	face?: 'italic' | 'hand';
+	/** The choices are written in the script (a word's pronunciation in brackets), not a romanisation. */
+	scriptChoices?: boolean;
 }
