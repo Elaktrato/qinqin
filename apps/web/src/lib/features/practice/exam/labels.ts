@@ -38,7 +38,7 @@ export const typeLabel = (type: string): string => (Object.hasOwn(TYPE_KEYS, typ
 /** The level as the paper names it: "n1" is N1, "hsk3" is HSK 3. */
 export const levelLabel = (level: string): string => level.toUpperCase().replace(/^HSK(\d)/, 'HSK $1');
 
-/** The choice marks of a paper: 1–4 as on the JLPT, A–F as on the HSK. */
+/** The choice marks of a paper: 1–4 as on the JLPT, A–G as on the HSK (a bank has up to 7 options). */
 export const choiceMark = (i: number, letters: boolean): string =>
 	letters ? String.fromCharCode(65 + i) : String(i + 1);
 

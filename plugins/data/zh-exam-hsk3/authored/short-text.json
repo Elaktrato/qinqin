@@ -39,7 +39,7 @@
 		"id": "hsk3-short-text-0005",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "这件衬衫的颜色我很喜欢，可是我穿上以后觉得有点儿小。服务员说，大一点儿的已经卖完了，下个星期才会有。"}]},
+		"passage": {"texts": [{"text": "这件衬衫的颜色我很喜欢，可是我试了一下，觉得有点儿小。服务员说，大一点儿的已经卖完了，下个星期才会有。"}]},
 		"questions": [
 			{"id": "hsk3-short-text-0005-1", "stem": "说话人为什么没买那件衬衫？", "choices": ["不喜欢那个颜色", "太贵了", "现在没有大一点儿的"], "answer": 2, "explanation": {"en": "The shirt was a bit small and the bigger size is sold out (大一点儿的已经卖完了)."}}
 		]

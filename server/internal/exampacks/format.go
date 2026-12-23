@@ -300,6 +300,24 @@ func questionIDs(it Item) []string {
 	return ids
 }
 
+// UnmarshalJSON reads a paper as the decoder would, unknown members refused, and refuses an explicit null scoring or
+// choices: only an absent one means the default.
+func (p *Paper) UnmarshalJSON(b []byte) error {
+	var members map[string]json.RawMessage
+	if err := json.Unmarshal(b, &members); err != nil {
+		return err
+	}
+	for _, k := range []string{"scoring", "choices"} {
+		if v, ok := members[k]; ok && string(bytes.TrimSpace(v)) == "null" {
+			return fmt.Errorf("paper %s is null; leave it out for the default", k)
+		}
+	}
+	type plain Paper
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.DisallowUnknownFields()
+	return dec.Decode((*plain)(p))
+}
+
 // ScoringOf is how the paper is scored: ScoringJLPT unless it says otherwise.
 func (p Paper) ScoringOf() string {
 	if p.Scoring == nil {

@@ -219,7 +219,7 @@ to the chosen choice or bank option (its index), or for a `write-character` ques
 unanswered question is absent.
 
 A Chinese pack is written in simplified characters. A learner whose workspace reads traditional gets the drawn
-questions converted when the exam starts (the course's converter), so the event keeps what they saw; a typed answer
+questions, their explanations and the paper's instructions converted when the exam starts (the course's converter), so the event keeps what they saw; a typed answer
 counts in either script (the copied `accept` holds both forms). A reader drops an item or question
 it cannot read, and answers of questions not in `items`.
 

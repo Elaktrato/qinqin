@@ -25,7 +25,7 @@
 		type ExamPlan
 	} from './exam';
 	import type { ExamPack, ExamPackInfo } from './pack';
-	import { scriptedItems } from './examScript';
+	import { scriptedExam } from './examScript';
 	import { clearRunning, examStorage, loadRunning, saveRunning, secondsLeft, type RunningExam } from './running';
 	import ExamHome from './ExamHome.svelte';
 	import ExamStart from './ExamStart.svelte';
@@ -129,8 +129,11 @@
 			// False and still running: it could not be kept (the error shows); gone: another tab handed it in.
 			if (!(await handIn(running, false)) && running !== null) return;
 		}
-		const items = await scriptedItems(
-			drawExam(pack, plan, seenItems(history?.exams ?? [], pack.packId)),
+		const { items, instructions } = await scriptedExam(
+			{
+				items: drawExam(pack, plan, seenItems(history?.exams ?? [], pack.packId)),
+				instructions: Object.fromEntries(pack.types.map((x) => [x.type, x.instruction]))
+			},
 			pack.language,
 			readHanScript(workspace.settings)
 		);
@@ -147,7 +150,7 @@
 			answers: {},
 			flagged: [],
 			translated,
-			instructions: Object.fromEntries(pack.types.map((x) => [x.type, x.instruction]))
+			instructions
 		};
 		running = exam;
 		handInError = '';

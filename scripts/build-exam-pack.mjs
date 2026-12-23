@@ -224,7 +224,8 @@ export function checkItem(item, level, grammarLessons = null, choices = 4) {
 		return;
 	}
 	for (const k of ['stem', 'choices', 'answer', 'order', 'accept', 'explanation', 'tests'])
-		if (item[k] !== undefined) fail(`${where}: a ${type.id} item holds questions: its question fields go in questions`);
+		if (item[k] !== undefined)
+			fail(`${where}: a ${type.id} item holds questions: its question fields go in questions`);
 	if (isBank(type)) {
 		checkBankItem(item, type, where, grammarLessons, choices);
 		return;

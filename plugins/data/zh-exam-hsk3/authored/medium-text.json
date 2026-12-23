@@ -3,9 +3,9 @@
 		"id": "hsk3-medium-text-0001",
 		"section": "reading",
 		"type": "medium-text",
-		"passage": {"texts": [{"text": "我家旁边新开了一家小饭馆。饭馆不大，只有六张桌子，但是每天中午都坐满了人。这里的菜不但好吃，而且很便宜，一碗面才十二块钱。开饭馆的是个年轻人，他说，他想让附近上班的人花不多的钱就能吃得饱、吃得好。"}]},
+		"passage": {"texts": [{"text": "我家旁边新开了一家小饭馆。饭馆不大，只有六张桌子，但是每天中午来吃饭的人都很多。这里的菜不但好吃，而且很便宜，一碗面才十二块钱。开饭馆的是个年轻人，他说，他想让附近上班的人花不多的钱就能吃得饱、吃得好。"}]},
 		"questions": [
-			{"id": "hsk3-medium-text-0001-1", "stem": "关于这家饭馆，可以知道：", "choices": ["中午吃饭的人很多", "饭馆很大", "一碗面要二十块"], "answer": 0, "explanation": {"en": "每天中午都坐满了人: it is full every lunchtime. It has only six tables and the food is cheap."}},
+			{"id": "hsk3-medium-text-0001-1", "stem": "关于这家饭馆，可以知道：", "choices": ["中午吃饭的人很多", "饭馆很大", "一碗面要二十块"], "answer": 0, "explanation": {"en": "每天中午来吃饭的人都很多: many people come to eat there every lunchtime. It has only six tables and the food is cheap."}},
 			{"id": "hsk3-medium-text-0001-2", "stem": "那个年轻人开饭馆是为了让上班的人：", "choices": ["多点几个菜", "少吃一点儿", "花钱少也能吃好"], "answer": 2, "explanation": {"en": "花不多的钱就能吃得饱、吃得好: eat well without spending much."}}
 		]
 	},

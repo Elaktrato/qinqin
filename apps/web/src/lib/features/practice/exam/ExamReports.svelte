@@ -15,7 +15,11 @@
 	// The trend counts exams of every scored part (a JLPT exam out of 120, an HSK one out of 100 per section), oldest
 	// first, per level, against the pass mark of the level's latest such exam.
 	const levels = $derived([...new Set(history.exams.map((r) => r.level))]);
-	const wholeOf = (level: string) => scored.filter(({ r, s }) => r.level === level && wholeExam(r, s));
+	// Only totals out of the same maximum compare: the newest whole exam's (a short HSK exam without writing has less).
+	const wholeOf = (level: string) => {
+		const whole = scored.filter(({ r, s }) => r.level === level && wholeExam(r, s));
+		return whole.filter(({ s }) => s.max === whole[0]?.s.max);
+	};
 	const trendOf = (level: string) =>
 		wholeOf(level)
 			.slice()

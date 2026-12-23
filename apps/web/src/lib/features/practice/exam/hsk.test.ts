@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { examPayload, parseExamEvent, type ExamRecord } from './exam';
-import { scriptedItems } from './examScript';
+import { scriptedExam, scriptedItems } from './examScript';
 import { choiceMark, levelLabel } from './labels';
 import { isRightAnswer, parseItem, parsePackInfo, type ExamItem } from './pack';
 import { scoreExam, wholeExam } from './report';
@@ -190,6 +190,26 @@ describe('the learner’s script', () => {
 		const [bank, typed] = await scriptedItems([bankItem, typedItem], 'zh', 'simplified');
 		expect(bank).toEqual(bankItem);
 		expect(typed.questions[0].accept).toEqual(['关', '關']);
+	});
+
+	it('converts the explanations and the paper’s instructions for a traditional learner', async () => {
+		const typed = {
+			...typedItem,
+			questions: [{ ...typedItem.questions[0], explanation: { en: '关 "to close"' } }]
+		};
+		const out = await scriptedExam(
+			{ items: [typed], instructions: { 'write-character': { zh: '根据拼音写汉字。', en: 'Write it.' } } },
+			'zh',
+			'traditional'
+		);
+		expect(out.items[0].questions[0].explanation.en).toBe('關 "to close"');
+		expect(out.instructions['write-character']).toEqual({ zh: '根據拼音寫漢字。', en: 'Write it.' });
+		const simplified = await scriptedExam(
+			{ items: [typed], instructions: { 'write-character': { zh: '根据拼音写汉字。' } } },
+			'zh',
+			'simplified'
+		);
+		expect(simplified.instructions['write-character'].zh).toBe('根据拼音写汉字。');
 	});
 
 	it('leaves other languages alone', async () => {
