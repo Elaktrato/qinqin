@@ -269,9 +269,10 @@ func negatedRests(k string) []string {
 // in lower case, so Gana (Ghana) and Jūs (the polite you) take nothing of gana and jūs.
 func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 	type listed struct {
-		k  string
-		ws []int
-		n  int64
+		k   string
+		ws  []int
+		n   int64
+		own float64
 	}
 	var rows []listed
 	evidence := make([]float64, len(ix.words))
@@ -332,28 +333,42 @@ func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 			st.shared++
 			// The words whose headword this is count it as their evidence (dovana "gift" against dovanas "free",
 			// whose feminine forms are all of dovana's: dovana's own spelling is evidence for dovana).
-			if hs := ix.heads[k]; len(hs) > 0 {
+			// Homographs that all have it as their headword (laĩkas, láikas) learn nothing from it.
+			if hs := ix.heads[k]; len(hs) > 0 && len(hs) < len(ws) {
 				for _, i := range hs {
 					add(k, i, float64(n)/float64(len(hs)))
 				}
 			}
 		}
-		rows = append(rows, listed{k, ws, n})
+		own := 0.0 // what this row added to each of its headwords' evidence
+		if hs := ix.heads[k]; len(ws) > 1 && len(hs) > 0 && len(hs) < len(ws) {
+			own = float64(n) / float64(len(hs))
+		}
+		rows = append(rows, listed{k, ws, n, own})
 	}
 	if err := sc.Err(); err != nil {
 		return err
 	}
 	for _, r := range rows {
+		// A headword's evidence for its own spelling leaves out that spelling's count: kartùs "bitter" does not win
+		// kartus (kar̃tas' "times") by the count of kartus itself.
+		ev := func(i int) float64 {
+			e := evidenceFor(r.k, i)
+			if r.own > 0 && slices.Contains(ix.heads[r.k], i) {
+				e = max(e-r.own, 0)
+			}
+			return e
+		}
 		total := 0.0
 		for _, i := range r.ws {
-			total += evidenceFor(r.k, i)
+			total += ev(i)
 		}
 		// Each word starts from a little evidence (at most maxPrior), so a word with a few counts of evidence cannot
 		// take all of a common form (dovana "gift" and dovanas "free" share every form but dovanu), while a word
 		// with much (būti) still takes nearly all of yra from irti.
 		prior := min(float64(r.n)/float64(len(r.ws)), maxPrior)
 		for _, i := range r.ws {
-			share := (evidenceFor(r.k, i) + prior) / (total + prior*float64(len(r.ws)))
+			share := (ev(i) + prior) / (total + prior*float64(len(r.ws)))
 			ix.words[i].count += float64(r.n) * share
 		}
 	}

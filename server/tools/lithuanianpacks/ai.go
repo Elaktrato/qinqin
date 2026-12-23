@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"path/filepath"
-	"slices"
 	"strings"
 
 	"qinqin/internal/lemmaforms"
@@ -70,8 +69,17 @@ type aiWord struct {
 	fromForm               bool // its meanings came from a line for another form of it
 }
 
-// quantifierPOS are the parts of speech the AI and Wiktionary give the same word in turn (keli).
-var quantifierPOS = []string{"numeral", "pronoun", "determiner"}
+// posClass is the kind of a part of speech: the AI and Wiktionary give one word parts of speech of the same kind in
+// turn (keli: numeral, pronoun, determiner; kitoks: adjective, pronoun), never of two kinds.
+func posClass(pos string) string {
+	switch pos {
+	case "noun", "adjective", "numeral", "pronoun", "determiner":
+		return "nominal"
+	case "verb", "interjection":
+		return pos
+	}
+	return "particle" // adverbs, conjunctions, particles, prepositions
+}
 
 // byWord is the first AI word of that spelling, nil if none.
 func (ap *aiPacks) byWord(word string) *aiWord {
@@ -133,13 +141,13 @@ func readAI(lx *lexicon, gapsPath, dePath string) (*aiPacks, error) {
 			ap.st.badLemma++
 			return nil
 		}
-		// A numeral, pronoun or determiner Wiktionary or an earlier line already has as another of the three is that
-		// word (the rounds called keli each); other parts of speech are other words (stotis "stand up" is no
-		// stotis "station").
-		if lx.find(lemma, pos) == nil && slices.Contains(quantifierPOS, pos) {
-			if ls := lx.byWord[lemma]; len(ls) > 0 && slices.Contains(quantifierPOS, ls[0].pos) {
+		// A lemma Wiktionary or an earlier line already has under another part of speech of the same kind is that
+		// word (keli: numeral, pronoun, determiner; milijonas: noun, numeral); a verb or an interjection is another
+		// word than a noun or a conjunction (stotis "stand up" is no stotis "station"; oo no o "and").
+		if lx.find(lemma, pos) == nil {
+			if ls := lx.byWord[lemma]; len(ls) > 0 && posClass(ls[0].pos) == posClass(pos) {
 				pos = ls[0].pos
-			} else if w := ap.byWord(lemma); w != nil && slices.Contains(quantifierPOS, w.pos) {
+			} else if w := ap.byWord(lemma); w != nil && posClass(w.pos) == posClass(pos) {
 				pos = w.pos
 			}
 		}
