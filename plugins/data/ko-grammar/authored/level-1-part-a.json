@@ -18,7 +18,7 @@
     ],
     "body": [
      "Korean verbs and adjectives are listed in the dictionary with -다: 가다 (to go), 먹다 (to eat), 좋다 (to be good). Drop -다 and you have the stem. In the polite style that people use with strangers, colleagues and anyone older, the stem takes -아요 or -어요. Look at the last vowel of the stem: if it is ㅏ or ㅗ, add -아요 (좋다 → 좋아요, 앉다 → 앉아요); with any other vowel add -어요 (먹다 → 먹어요, 읽다 → 읽어요). Every verb ending in 하다 becomes 해요: 공부하다 → 공부해요, 일하다 → 일해요.",
-     "When the stem ends in a vowel, the two vowels usually merge: 가 + 아요 → 가요, 보 + 아요 → 봐요, 마시 + 어요 → 마셔요, 배우 + 어요 → 배워요, 되 + 어요 → 돼요. The same form is a statement, a question and a suggestion; only the intonation changes: 가요. (I go.) 가요? (Are you going?). Korean has no separate present progressive in this style, so 먹어요 is both \"I eat\" and \"I am eating\", and the subject is often left out when it is clear."
+     "When the stem ends in a vowel, the two vowels usually merge: 가 + 아요 → 가요, 보 + 아요 → 봐요, 마시 + 어요 → 마셔요, 배우 + 어요 → 배워요, 되 + 어요 → 돼요. The same form is a statement, a question and a suggestion; only the intonation changes: 가요. (I go.) 가요? (Are you going?). The plain present also covers what is going on right now, so 먹어요 is both \"I eat\" and \"I am eating\", and the subject is often left out when it is clear."
     ],
     "examples": [
      {
@@ -138,8 +138,8 @@
      "question: 학생이에요? 뭐예요?"
     ],
     "body": [
-     "이다 (to be) links a noun to what it is, and it is written joined to the noun, like an ending. In the polite style it is 이에요 after a noun ending in a consonant (선생님이에요, 한국 사람이에요) and 예요 after a noun ending in a vowel (친구예요, 회사원이에요 has a consonant, 가수예요 a vowel). With a question mark and rising intonation the same form asks: 이거 뭐예요? (What is this?).",
-     "Two common mistakes: 이에요 is not used for adjectives, which carry their own endings (예뻐요, not 예쁘이에요), and it is not \"there is\", which is 있어요. Also notice that 이에요 after a consonant is pronounced with the consonant carried over: 학생이에요 (said 학쌩이에요), 책이에요 (said 채기에요). In writing, 아니에요 is the negative (next lesson)."
+     "이다 (to be) links a noun to what it is, and it is written joined to the noun, like an ending. In the polite style it is 이에요 after a noun ending in a consonant (선생님이에요, 한국 사람이에요) and 예요 after a noun ending in a vowel (친구예요, 가수예요). With a question mark and rising intonation the same form asks: 이거 뭐예요? (What is this?).",
+     "Two common mistakes: 이에요 is not used for adjectives, which carry their own endings (예뻐요, not 예쁘이에요), and it is not \"there is\", which is 있어요. Also notice that a final consonant is carried over into 이: 책이에요 (said 채기에요), 집이에요 (said 지비에요). Write 이에요 and 예요, never 이예요 (학생이에요, not 학생이예요). The negative is 아니에요 (next lesson)."
     ],
     "examples": [
      {
@@ -313,6 +313,7 @@
      {
       "id": "l1-anieyo-5",
       "text": "아니요, 한국 사람이 아니에요.",
+      "reading": "아니요, 한국 싸라미 아니에요.",
       "translation": "No, I am not Korean.",
       "focus": "아니요",
       "distractors": [
@@ -339,7 +340,7 @@
     "id": "l1-topic",
     "level": "level-1",
     "title": "The topic: 은 and 는",
-    "summary": "은 or 는 after a noun marks what the sentence is about: \"as for X\". 은 follows a consonant, 는 a vowel: 저는, 오늘은. It also sets one thing against another: 커피는 좋아요 (coffee, I like).",
+    "summary": "은 or 는 after a noun marks what the sentence is about: \"as for X\". 은 follows a consonant, 는 a vowel: 저는, 오늘은. It also sets one thing against another: 고기는 안 먹어요 (meat, I do not eat).",
     "pattern": [
      "noun (consonant) + 은: 이름은, 오늘은",
      "noun (vowel) + 는: 저는, 친구는",
@@ -386,6 +387,7 @@
      {
       "id": "l1-topic-3",
       "text": "서울은 정말 커요.",
+      "reading": "서우른 정말 커요.",
       "translation": "Seoul is really big.",
       "focus": "서울은",
       "distractors": [
@@ -847,7 +849,7 @@
       "translation": "My younger sibling goes to university.",
       "focus": "대학교에",
       "distractors": [
-       "대학교를",
+       "대학교가",
        "대학교에서"
       ],
       "noOrder": true,
@@ -1224,7 +1226,7 @@
     ],
     "body": [
      "만 limits a statement to one thing: 저는 물만 마셔요 (I drink only water), 동생만 왔어요 (only my younger sibling came). It replaces 이/가 and 을/를, so 물만 is \"only water\" as an object and 동생만 \"only the sibling\" as a subject. Particles of place and person stay and 만 follows them: 주말에만 쉬어요 (I rest only at weekends), 엄마에게만 말했어요 (I told only Mum).",
-     "만 is not used for \"only\" with numbers and a negative idea of \"no more than\"; that is 밖에 with a negative verb (a later lesson): 천 원밖에 없어요 (I have only 1,000 won). Compare: 천 원만 주세요 (Just give me 1,000 won)."
+     "For \"only\" in the sense of \"no more than, less than hoped\", Korean uses 밖에 with a negative verb instead (a later lesson): 천 원밖에 없어요 (I have only 1,000 won). Compare: 천 원만 주세요 (Just give me 1,000 won)."
     ],
     "examples": [
      {

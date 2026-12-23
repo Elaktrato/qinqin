@@ -17,8 +17,8 @@
      "often dropped: 우리 집, 친구 차"
     ],
     "body": [
-     "의 marks the owner or the whole a thing belongs to: 민수의 차 (Minsu's car), 한국의 수도 (the capital of Korea). The owner comes first, as in English \"Minsu's car\". In everyday speech 의 is very often dropped when the meaning is clear: 친구 집 (a friend's house), 회사 이름 (the company name). When it is said, 의 is usually pronounced (said 에).",
-     "With pronouns the short forms are normal: 제 (my, humble, from 저의), 내 (my, from 나의) and 네 (your, from 너의, often said 니 to keep it apart from 내). For \"our\" Korean uses 우리 without 의 even where English says \"my\": 우리 엄마 (my mum), 우리 나라 (my country)."
+     "의 marks the owner or the whole a thing belongs to: 민수의 차 (Minsu's car), 한국의 수도 (the capital of Korea). The owner comes first, as in English \"Minsu's car\". In everyday speech 의 is very often dropped when the meaning is clear: 친구 집 (a friend's house), 회사 이름 (the company name). When it is said, the particle 의 is usually pronounced 에; 의 is also correct.",
+     "With pronouns the short forms are normal: 제 (my, humble, from 저의), 내 (my, from 나의) and 네 (your, from 너의, often said 니 to keep it apart from 내). For \"our\" Korean uses 우리 without 의 even where English says \"my\": 우리 엄마 (my mum), 우리 집 (my home)."
     ],
     "examples": [
      {
@@ -79,7 +79,7 @@
       "translation": "My mum is a teacher.",
       "focus": "우리",
       "distractors": [
-       "저의",
+       "저는",
        "제가"
       ],
       "noOrder": true,
@@ -350,7 +350,7 @@
     ],
     "body": [
      "못 is the negative of ability or possibility: 오늘은 바빠서 못 가요 (I am busy today, so I cannot go), 매운 음식을 못 먹어요 (I cannot eat spicy food). Compare 안 먹어요, which only says that you do not eat it, perhaps by choice. 못 is used with verbs, not with adjectives.",
-     "As with 안, a verb made from a noun plus 하다 takes 못 in the middle: 수영 못 해요 (I cannot swim), 운전 못 해요 (I cannot drive). 못 changes the sound of what follows: 못 가요 is said (said 몯 까요), 못 해요 (said 모태요), and 못 먹어요 (said 몬 머거요). The longer form -지 못하다 means the same and comes later."
+     "As with 안, a verb made from a noun plus 하다 takes 못 in the middle: 수영 못 해요 (I cannot swim), 운전 못 해요 (I cannot drive). 못 changes the sound of what follows: 못 가요 (said 몯 까요), 못 해요 (said 모태요), and 못 먹어요 (said 몬 머거요). The longer form -지 못하다 means the same and comes later."
     ],
     "examples": [
      {
@@ -448,15 +448,15 @@
     "id": "l1-go-sipda",
     "level": "level-1",
     "title": "Wanting to do something: -고 싶어요",
-    "summary": "Stem + -고 싶어요 says what you want to do: 가고 싶어요 (I want to go). For someone else's wish, use -고 싶어해요. To want a thing, use 갖고 싶어요 or the noun with 원해요.",
+    "summary": "Stem + -고 싶어요 says what you want to do: 가고 싶어요 (I want to go). For someone else's wish, use -고 싶어 해요. To want a thing, say 갖고 싶어요 (I want to have it); 원해요 is formal.",
     "pattern": [
      "stem + 고 싶어요: 먹고 싶어요, 쉬고 싶어요",
      "past: 보고 싶었어요; question: 뭐 하고 싶어요?",
-     "someone else: 동생이 가고 싶어해요"
+     "someone else: 동생이 가고 싶어 해요"
     ],
     "body": [
      "-고 싶다 attaches to any verb stem, with no change for consonants or vowels: 한국에 가고 싶어요 (I want to go to Korea), 오늘은 집에서 쉬고 싶어요 (Today I want to rest at home). It conjugates like an adjective: 가고 싶었어요 (I wanted to go), 안 가고 싶어요 or 가고 싶지 않아요 (I do not want to go). 보고 싶어요 also means \"I miss you\".",
-     "Korean speaks carefully about other people's feelings, so for a third person use -고 싶어하다, \"shows that they want to\": 동생이 강아지를 키우고 싶어해요 (My younger sibling wants to keep a puppy). In questions to the listener -고 싶어요? is fine: 뭐 먹고 싶어요?"
+     "Korean speaks carefully about other people's feelings, so for a third person use -고 싶어 하다, \"shows that they want to\": 동생이 강아지를 키우고 싶어 해요 (My younger sibling wants to keep a puppy). In questions to the listener -고 싶어요? is fine: 뭐 먹고 싶어요?"
     ],
     "examples": [
      {
@@ -466,7 +466,7 @@
       "translation": "I want to go to Korea.",
       "focus": "가고 싶어요",
       "distractors": [
-       "가고 싶어해요",
+       "가고 싶어 해요",
        "가요 싶어요"
       ],
       "noOrder": true,
@@ -512,10 +512,10 @@
      },
      {
       "id": "l1-go-sipda-4",
-      "text": "동생이 강아지를 키우고 싶어해요.",
-      "reading": "동생이 강아지를 키우고 시퍼해요.",
+      "text": "동생이 강아지를 키우고 싶어 해요.",
+      "reading": "동생이 강아지를 키우고 시퍼 해요.",
       "translation": "My younger sibling wants to keep a puppy.",
-      "focus": "싶어해요",
+      "focus": "싶어 해요",
       "distractors": [
        "싶어요",
        "싶다요"
@@ -534,7 +534,7 @@
       "translation": "I really missed you.",
       "focus": "싶었어요",
       "distractors": [
-       "싶어했어요",
+       "싶어 했어요",
        "싶었다요"
       ],
       "noOrder": true,
@@ -564,7 +564,7 @@
      "question: 어디 가세요? (Where are you going?)"
     ],
     "body": [
-     "To ask or tell someone politely to do something, add -세요 to a stem ending in a vowel (보세요, 기다리세요) and -으세요 to a stem ending in a consonant (앉으세요, 잡으세요). Stems ending in ㄹ drop it: 만들다 → 만드세요, 살다 → 사세요. Some verbs use a special honorific form: 드세요 (please eat, from 드시다) and 주무세요 (sleep well).",
+     "To ask or tell someone politely to do something, add -세요 to a stem ending in a vowel (보세요, 기다리세요) and -으세요 to a stem ending in a consonant (앉으세요, 잡으세요). Stems ending in ㄹ drop it: 만들다 → 만드세요, 살다 → 사세요. Some verbs use a special honorific form: 드세요 (please eat, from 드시다) and 주무세요 (please sleep, as in 안녕히 주무세요, sleep well).",
      "The same form is also the honorific present of a statement or question about the listener or an older person (the honorific -(으)시- comes later): 선생님은 어디 가세요? (Where are you going, teacher?). That is why 안녕히 가세요 (go in peace, said to someone leaving) and 안녕히 계세요 (stay in peace, said to someone staying) end in -세요. To say \"please do not\", use -지 마세요: 가지 마세요."
     ],
     "examples": [
@@ -698,7 +698,7 @@
       "focus": "하나",
       "distractors": [
        "한",
-       "하나를"
+       "하나가"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1035,7 +1035,7 @@
     ],
     "body": [
      "The Sino-Korean numbers are built like Chinese: 십일 (11), 이십 (20), 이십삼 (23), 백 (100), 천 (1,000). Korean groups large numbers by ten thousand, 만: 만 원 (10,000 won), 십만 원 (100,000 won), 백만 (1,000,000). Before 십, 백, 천 and 만, the number one is not said: 백 원, not 일백 원.",
-     "Use them for years, months and days (이천이십오 년 삼 월 십오 일), prices (삼천오백 원), minutes (사십 분), phone numbers (공일공, 010, with 공 for zero), floors (오 층) and numbered things (삼 번 버스, bus number 3). Two months change: 6월 is 유월 and 10월 is 시월. Hours use the native numbers, so 2:30 is 두 시 삼십 분."
+     "Use them for years, months and days (이천이십오 년 삼월 십오 일), prices (삼천오백 원), minutes (사십 분), phone numbers (공일공, 010, with 공 for zero), floors (오 층) and numbered things (삼 번 버스, bus number 3). Two months change: 6월 is 유월 and 10월 is 시월. Hours use the native numbers, so 2:30 is 두 시 삼십 분."
     ],
     "examples": [
      {
@@ -1169,7 +1169,7 @@
       "focus": "저",
       "distractors": [
        "저거",
-       "저기"
+       "저것"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1214,7 +1214,7 @@
      {
       "id": "l1-this-that-5",
       "text": "여기가 어디예요?",
-      "translation": "Where is this place?",
+      "translation": "Where are we?",
       "focus": "여기가",
       "distractors": [
        "이가",
@@ -1245,7 +1245,7 @@
     ],
     "body": [
      "-고 attaches to any stem, consonant or vowel, and links two clauses. It lists things (이 식당은 싸고 맛있어요, this restaurant is cheap and good) or puts actions in order (샤워하고 아침을 먹어요, I shower and then eat breakfast). Usually only the last verb carries the tense and the polite ending: 어제 숙제하고 잤어요 (yesterday I did my homework and went to bed).",
-     "Two subjects can be joined too: 형은 회사원이고 누나는 학생이에요 (my older brother is an office worker and my older sister is a student); with 이다 it is 이고 after a consonant and 고 after a vowel. Do not confuse -고 with the noun particle 하고 (bread and milk), which joins nouns, not verbs."
+     "Two subjects can be joined too: 형은 회사원이고 누나는 학생이에요 (my older brother is an office worker and my older sister is a student); with 이다 it is 이고 after a consonant and 고 after a vowel. Do not confuse -고 with the noun particle 하고 (빵하고 우유, bread and milk), which joins nouns, not verbs."
     ],
     "examples": [
      {

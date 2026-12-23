@@ -478,7 +478,7 @@
      {
       "id": "l4-geot-gatda-1",
       "text": "밖에 비가 오는 것 같아요.",
-      "reading": "바께 비가 오는 걷 가타요.",
+      "reading": "바께 비가 오는 걷 까타요.",
       "translation": "It seems to be raining outside.",
       "focus": "오는",
       "distractors": [
@@ -495,7 +495,7 @@
      {
       "id": "l4-geot-gatda-2",
       "text": "이 옷이 좀 작은 것 같아요.",
-      "reading": "이 오시 좀 자근 걷 가타요.",
+      "reading": "이 오시 좀 자근 걷 까타요.",
       "translation": "These clothes seem a bit small.",
       "focus": "작은",
       "distractors": [
@@ -512,7 +512,7 @@
      {
       "id": "l4-geot-gatda-3",
       "text": "어젯밤에 비가 온 것 같아요.",
-      "reading": "어젣빠메 비가 온 걷 가타요.",
+      "reading": "어젣빠메 비가 온 걷 까타요.",
       "translation": "It seems it rained last night.",
       "focus": "온",
       "distractors": [
@@ -529,7 +529,7 @@
      {
       "id": "l4-geot-gatda-4",
       "text": "하늘을 보니까 비가 올 것 같아요.",
-      "reading": "하느를 보니까 비가 올 껃 가타요.",
+      "reading": "하느를 보니까 비가 올 껃 까타요.",
       "translation": "Looking at the sky, it will probably rain.",
       "focus": "올",
       "distractors": [
@@ -546,7 +546,7 @@
      {
       "id": "l4-geot-gatda-5",
       "text": "그 사람은 학생인 것 같아요.",
-      "reading": "그 사라믄 학쌩인 걷 가타요.",
+      "reading": "그 사라믄 학쌩인 걷 까타요.",
       "translation": "He seems to be a student.",
       "focus": "학생인",
       "distractors": [
@@ -563,7 +563,7 @@
      {
       "id": "l4-geot-gatda-6",
       "text": "그 사람은 집에 없는 것 같아요.",
-      "reading": "그 사라믄 지베 엄는 걷 가타요.",
+      "reading": "그 사라믄 지베 엄는 걷 까타요.",
       "translation": "He does not seem to be home.",
       "focus": "없는",
       "distractors": [
@@ -608,7 +608,7 @@
       "translation": "It must be raining outside.",
       "focus": "오나",
       "distractors": [
-       "오는가",
+       "온가",
        "와나"
       ],
       "noOrder": true,
@@ -671,7 +671,7 @@
      {
       "id": "l4-na-boda-5",
       "text": "저는 좀 피곤한 것 같아요.",
-      "reading": "저는 좀 피곤한 걷 가타요.",
+      "reading": "저는 좀 피곤한 걷 까타요.",
       "translation": "I think I am a bit tired.",
       "focus": "피곤한",
       "distractors": [
@@ -702,7 +702,7 @@
      "also 결정하다, 약속하다: 하기로 약속했어요"
     ],
     "body": [
-     "-기로 하다 is almost always in the past, because the decision has been made: 오늘부터 담배를 끊기로 했어요 (I have decided to quit smoking from today), 우리 주말에 등산하기로 했어요 (We agreed to go hiking at the weekend). It can be about yourself or about an agreement with others.",
+     "-기로 하다 is almost always in the past, because the decision has been made: 오늘부터 담배를 끊기로 했어요 (I have decided to quit smoking from today), 우리 주말에 등산하기로 했어요 (We agreed to go hiking at the weekend). It can be about yourself or about an agreement with others. In the present, -기로 해요 proposes an agreement: 우리 내일 다시 만나기로 해요 (Let's agree to meet again tomorrow).",
      "For a negative decision, put the negative in front of -기로: 다시는 늦지 않기로 했어요 (I have decided never to be late again). 하다 can be replaced by verbs like 결정하다 (decide), 약속하다 (promise) and 결심하다 (resolve)."
     ],
     "examples": [
@@ -1022,7 +1022,7 @@
      "completed action: -았/었더라고요"
     ],
     "body": [
-     "-더라고요 passes on first-hand impressions: 한국 사람들은 정말 빨리 걷더라고요 (Koreans walk really fast, I noticed), 어제 가 보니까 문을 닫았더라고요 (When I went yesterday, I found it closed). It is not used for your own actions or feelings as a doer, except for feelings looked back on: 저도 모르게 눈물이 나더라고요.",
+     "-더라고요 passes on first-hand impressions: 한국 사람들은 정말 빨리 걷더라고요 (Koreans walk really fast, I noticed), 어제 가 보니까 문을 닫았더라고요 (When I went yesterday, I found it closed). It is not used for your own deliberate actions, but it can describe your own feelings and reactions as you noticed them: 저도 모르게 눈물이 나더라고요 (I found myself in tears).",
      "It is warmer and more vivid than a plain past tense, like \"you know, I found that…\". A related form is -던데요, which also invites a reaction. In casual speech it becomes -더라."
     ],
     "examples": [
@@ -1248,7 +1248,7 @@
       "focus": "버렸어요",
       "distractors": [
        "버리었요",
-       "봤어요"
+       "버렸요"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1332,8 +1332,8 @@
       "translation": "I threw the rubbish away.",
       "focus": "버렸어요",
       "distractors": [
-       "버려 버렸어요요",
-       "버리었어요요"
+       "버려요",
+       "버린어요"
       ],
       "noOrder": true,
       "contrast": true,
@@ -1370,8 +1370,8 @@
       "translation": "I bought the tickets in advance.",
       "focus": "두었어요",
       "distractors": [
-       "주었어요",
-       "봤어요"
+       "두었요",
+       "둬었어요"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1438,7 +1438,7 @@
       "translation": "I have booked in advance.",
       "focus": "놨어요",
       "distractors": [
-       "놓었어요요",
+       "놓었어요",
        "놔요었"
       ],
       "noOrder": true,

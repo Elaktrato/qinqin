@@ -340,7 +340,7 @@
     ],
     "body": [
      "Almost every stem in 르 behaves this way before -아/어 endings: 저는 그 사람을 몰라요 (I do not know that person), 노래를 불렀어요 (I sang a song), 지하철이 빨라요 (The subway is fast), 한국과 일본은 문화가 달라요. The vowel follows the usual rule: 몰라 (ㅗ before) but 불러 (ㅜ before).",
-     "Before endings that do not start with -아/어 nothing changes: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. Two verbs, 따르다 (follow, pour) and 치르다 (pay, hold), are 으-drop verbs instead: 따라요, 치러요."
+     "Before endings that do not start with -아/어 nothing changes: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. Three verbs, 따르다 (follow, pour), 치르다 (pay, hold) and 들르다 (drop by), are 으-drop verbs instead: 따라요, 치러요, 들러요."
     ],
     "examples": [
      {
@@ -380,6 +380,7 @@
      {
       "id": "l3-reu-irregular-3",
       "text": "지하철이 버스보다 빨라요.",
+      "reading": "지하처리 버스보다 빨라요.",
       "translation": "The subway is faster than the bus.",
       "focus": "빨라요",
       "distractors": [
@@ -617,7 +618,7 @@
       "focus": "써요",
       "distractors": [
        "쓰어요",
-       "싸요"
+       "쓰요"
       ],
       "noOrder": true,
       "contrast": false,
@@ -832,7 +833,7 @@
       "id": "l3-eun-4",
       "text": "엄마가 만든 음식이 제일 맛있어요.",
       "reading": "엄마가 만든 음시기 제일 마시써요.",
-      "translation": "The food Mum makes is the most delicious.",
+      "translation": "Food made by Mum is the most delicious.",
       "focus": "만든",
       "distractors": [
        "만들은",
@@ -883,7 +884,7 @@
     ],
     "body": [
      "The prospective form is used for actions not yet done: 내일 할 일이 많아요 (I have a lot to do tomorrow), 뭐 마실 것 좀 주세요 (Please give me something to drink), 같이 여행 갈 사람? (Anyone who will travel with me?). After a vowel or ㄹ it is -ㄹ, after a consonant -을.",
-     "Many grammar patterns are built on it, such as -(으)ㄹ 거예요, -(으)ㄹ 수 있다 and -(으)ㄹ 때. The consonant after -(으)ㄹ is said tense: 할 일 (said 할릴), 먹을 것 (said 머글 껃). Compare 먹은 음식 (food eaten), 먹는 음식 (food being eaten) and 먹을 음식 (food to be eaten)."
+     "Many grammar patterns are built on it, such as -(으)ㄹ 거예요, -(으)ㄹ 수 있다 and -(으)ㄹ 때. A plain consonant after -(으)ㄹ is said tense: 먹을 것 (said 머글 껃), 갈 사람 (said 갈 싸람); before 이 an ㄴ is inserted and said as ㄹ: 할 일 (said 할릴). Compare 먹은 음식 (food eaten), 먹는 음식 (food being eaten) and 먹을 음식 (food to be eaten)."
     ],
     "examples": [
      {
@@ -893,7 +894,7 @@
       "translation": "I have a lot to do tomorrow.",
       "focus": "할",
       "distractors": [
-       "하는",
+       "하기",
        "한"
       ],
       "noOrder": true,
@@ -927,7 +928,7 @@
       "translation": "I bought food to eat.",
       "focus": "먹을",
       "distractors": [
-       "먹는",
+       "먹기",
        "먹ㄹ"
       ],
       "noOrder": true,
@@ -944,7 +945,7 @@
       "translation": "I am looking for someone to travel with.",
       "focus": "갈",
       "distractors": [
-       "가는",
+       "가기",
        "간"
       ],
       "noOrder": true,
@@ -991,7 +992,7 @@
      "noun + 때: 휴가 때, 학생 때"
     ],
     "body": [
-     "-(으)ㄹ 때 sets the time of the main clause: 시간이 있을 때 책을 읽어요 (When I have time, I read), 어릴 때 부산에 살았어요 (When I was little, I lived in Busan), 밥 먹을 때 TV를 봐요. The ending is the prospective -(으)ㄹ plus the noun 때 (time), said tense (said 갈 때).",
+     "-(으)ㄹ 때 sets the time of the main clause: 시간이 있을 때 책을 읽어요 (When I have time, I read), 어릴 때 부산에 살았어요 (When I was little, I lived in Busan), 밥 먹을 때 TV를 봐요. The ending is the prospective -(으)ㄹ plus the noun 때 (time).",
      "For a finished action before the main one, use the past -았/었을 때: 집에 도착했을 때 비가 왔어요 (When I got home, it was raining). With nouns just add 때: 방학 때 (during the holidays), 고등학생 때 (when I was a high school student). Some time nouns take 에 instead: 아침에, not 아침 때."
     ],
     "examples": [
@@ -1032,7 +1033,7 @@
      {
       "id": "l3-l-ttae-3",
       "text": "밥 먹을 때 TV를 봐요.",
-      "reading": "밥 머글 때 티비를 봐요.",
+      "reading": "밤 머글 때 티비를 봐요.",
       "translation": "I watch TV when I eat.",
       "focus": "먹을",
       "distractors": [
@@ -1154,7 +1155,7 @@
      {
       "id": "l3-geot-gi-3",
       "text": "이 책은 읽기 쉬워요.",
-      "reading": "이 채근 익끼 쉬워요.",
+      "reading": "이 채근 일끼 쉬워요.",
       "translation": "This book is easy to read.",
       "focus": "읽기",
       "distractors": [
@@ -1192,7 +1193,7 @@
       "translation": "I do not feel like going out today.",
       "focus": "나가기",
       "distractors": [
-       "나가는 거",
+       "나가게",
        "나가고"
       ],
       "noOrder": true,
@@ -1345,11 +1346,11 @@
     "pattern": [
      "해요 minus 요: 가, 먹어, 좋아, 했어, 갈 거야",
      "N이에요 → N이야; N예요 → N야",
-     "yes/no: 응 / 아니; I: 나, 내가; you: 너, 네가 (said 니가)"
+     "yes/no: 응 / 아니; I: 나, 내가; you: 너, 네가 (often said 니가)"
     ],
     "body": [
      "반말 (literally \"half speech\") is the 해요 style without 요: 뭐 해? (What are you doing?), 밥 먹었어? (Did you eat?), 나 지금 바빠 (I am busy now). The same form serves for statements, questions and suggestions; the tone tells them apart. 이다 becomes 이야 after a consonant and 야 after a vowel: 내 친구야 (This is my friend).",
-     "With 반말 also come casual words: 나 (I) instead of 저, 너 (you), 응 (yeah) and 아니 (no). Use it only with people who have agreed to it or who are clearly younger; speaking 반말 to a stranger or an older person is rude. When unsure, stay with 해요."
+     "With 반말 also come casual words: 나 (I) instead of 저, 너 (you), 응 (yeah) and 아니 (no). Use it only with close friends, children and people who have agreed to it; speaking 반말 to a stranger, even a younger adult, or to an older person is rude. When unsure, stay with 해요."
     ],
     "examples": [
      {
@@ -1371,7 +1372,7 @@
      {
       "id": "l3-banmal-2",
       "text": "밥 먹었어?",
-      "reading": "밥 머거써?",
+      "reading": "밤 머거써?",
       "translation": "Did you eat?",
       "focus": "먹었어",
       "distractors": [

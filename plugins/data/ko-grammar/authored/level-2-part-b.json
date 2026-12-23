@@ -14,7 +14,7 @@
     "pattern": [
      "stem (vowel/ㄹ) + 면: 가면, 살면, 바쁘면",
      "stem (consonant) + 으면: 먹으면, 있으면",
-     "N이면 / N(vowel)면: 학생이면, 내일이면"
+     "N(consonant)이면 / N(vowel)면: 학생이면, 친구면"
     ],
     "body": [
      "-(으)면 sets a condition: 시간이 있으면 같이 가요 (If you have time, let's go together), 이 버튼을 누르면 문이 열려요 (If you press this button, the door opens). It also covers \"whenever\" for habits: 피곤하면 커피를 마셔요 (When I am tired, I drink coffee). Stems in ㄹ just add -면 (만들면, 알면).",
@@ -288,6 +288,7 @@
      {
       "id": "l2-aya-hada-4",
       "text": "오늘은 안 와도 돼요.",
+      "reading": "오느른 안 와도 돼요.",
       "translation": "You do not have to come today.",
       "focus": "와도",
       "distractors": [
@@ -605,7 +606,7 @@
      {
       "id": "l2-honorific-si-4",
       "text": "선생님은 지금 수업 중이십니다.",
-      "reading": "선생니믄 지금 수업 중이심니다.",
+      "reading": "선생니믄 지금 수업 쭝이심니다.",
       "translation": "The teacher is in class now.",
       "focus": "중이십니다",
       "distractors": [
@@ -778,7 +779,7 @@
      "-(으)려고 해요: I am planning to; 했어요: I was going to"
     ],
     "body": [
-     "-(으)려고 joins a purpose to an action: 살을 빼려고 매일 운동해요 (I exercise every day to lose weight), 친구에게 주려고 케이크를 샀어요 (I bought a cake to give to a friend). Both clauses have the same subject. After a vowel or ㄹ use -려고, after a consonant -으려고.",
+     "-(으)려고 joins a purpose to an action: 살을 빼려고 매일 운동해요 (I exercise every day to lose weight), 친구에게 주려고 케이크를 샀어요 (I bought a cake to give to a friend). Both clauses have the same subject. After a vowel or ㄹ use -려고, after a consonant -으려고. A common mistake is an extra ㄹ: write 가려고, not 갈려고.",
      "-(으)려고 해요 states an intention: 이번 여름에 한국에 가려고 해요 (I am planning to go to Korea this summer). In the past it often means you intended to but did not: 전화하려고 했어요 (I was going to call you). It does not go before commands or suggestions; use -(으)러 with 가다/오다 for \"go to do\" (next lesson)."
     ],
     "examples": [
@@ -897,7 +898,7 @@
       "translation": "I am going to see a film.",
       "focus": "보러",
       "distractors": [
-       "보려고",
+       "보으러",
        "봐러"
       ],
       "noOrder": true,
@@ -996,7 +997,7 @@
     ],
     "body": [
      "With \"we\" or no subject, -(으)ㄹ까요? is a soft suggestion or a request for the listener's opinion: 뭐 먹을까요? (What shall we eat?), 커피 한잔할까요? (Shall we have a coffee?). With \"I\", it offers help: 창문을 열까요? (Shall I open the window?). The usual answers are -아요/어요 (네, 그래요) or -(으)ㅂ시다.",
-     "With a third person or a situation it means \"I wonder\", and asks the listener to guess: 그 사람이 올까요? (Do you think he will come?), 이게 맞을까요? (Could this be right?). The pronunciation has a tense ㄲ: 갈까요 (said 갈까요). Written in formal style it is -(으)ㄹ까요 too; -(으)ㄹ까? is the casual form."
+     "With a third person or a situation it means \"I wonder\", and asks the listener to guess: 그 사람이 올까요? (Do you think he will come?), 이게 맞을까요? (Could this be right?). The casual form is -(으)ㄹ까?."
     ],
     "examples": [
      {

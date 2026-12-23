@@ -18,7 +18,7 @@
     ],
     "body": [
      "Die Passivendung ist für jedes Verb fest und muss mitgelernt werden: 문이 닫혔어요 (die Tür ist zugegangen), 창문이 열려 있어요 (das Fenster ist offen), 멀리 산이 보여요 (in der Ferne sieht man die Berge), 이 책이 많이 팔렸어요 (dieses Buch hat sich gut verkauft), 음악 소리가 들려요 (ich höre Musik).",
-     "Das Koreanische benutzt das Passiv vor allem für Dinge, die von selbst geschehen oder deren Täter egal ist, viel seltener als das Deutsche. Für einen Ergebniszustand kommt -아/어 있다 dazu: 문이 열려 있어요. Bei Verben ohne Endung dient -아/어지다 oder 되다: 만들어지다, 사용되다 (benutzt werden). 길이 막혀요 (die Straßen sind verstopft) ist ein Alltagsbeispiel."
+     "Das Koreanische benutzt das Passiv vor allem für Dinge, die von selbst geschehen oder deren Täter egal ist, viel seltener als das Deutsche. Für einen Ergebniszustand kommt -아/어 있다 dazu: 문이 열려 있어요. Bei Verben ohne Endung dient -아/어지다 oder 되다: 만들어지다, 사용되다 (benutzt werden). 길이 막혀요 (die Straßen sind verstopft) ist ein Alltagsbeispiel. Ein Mensch oder Tier als Täter steht mit 에게 oder 한테: 모기한테 물렸어요 (ich bin von einer Mücke gestochen worden)."
     ],
     "examples": [
      {
@@ -92,7 +92,7 @@
      {
       "id": "l4-passive-5",
       "text": "출근 시간에는 길이 막혀요.",
-      "reading": "출근 시가네는 기리 마커요.",
+      "reading": "출근 시가네는 기리 마켜요.",
       "translation": "Im Berufsverkehr sind die Straßen verstopft.",
       "focus": "막혀요",
       "distractors": [
@@ -393,14 +393,14 @@
      "meist mit negativem Ergebnis: 못, 늦다, 바쁘다, 힘들다"
     ],
     "body": [
-     "-느라고 erklärt, dass man von einer Tätigkeit in Anspruch genommen war und darum etwas verpasst oder darunter gelitten hat: 게임하느라고 전화를 못 받았어요 (ich habe deinen Anruf verpasst, weil ich gespielt habe), 아침에 준비하느라 바빴어요 (morgens war ich mit dem Fertigmachen beschäftigt). Beide Teile haben dasselbe Subjekt, und es stehen nur Handlungsverben.",
+     "-느라고 erklärt, dass man von einer Tätigkeit in Anspruch genommen war und darum etwas verpasst oder darunter gelitten hat: 게임하느라고 전화를 못 받았어요 (ich habe deinen Anruf verpasst, weil ich gespielt habe), 아침에 준비하느라 바빴어요 (morgens war ich mit dem Fertigmachen beschäftigt). Beide Teile haben dasselbe Subjekt, es stehen nur Handlungsverben, und der zweite Teil kann keine Aufforderung und kein Vorschlag sein.",
      "Das Verb vor -느라고 steht nicht in der Vergangenheit; das Hauptverb trägt sie. Es ist eine übliche Art, sich zu entschuldigen: 길을 찾느라고 늦었어요 (ich bin zu spät, weil ich den Weg gesucht habe). Für einen einfachen Grund nimmt man -아서/어서 oder -기 때문에."
     ],
     "examples": [
      {
       "id": "l4-neurago-1",
       "text": "숙제하느라고 못 잤어요.",
-      "reading": "숙쩨하느라고 몯 자써요.",
+      "reading": "숙쩨하느라고 몯 짜써요.",
       "translation": "Ich konnte nicht schlafen, weil ich Hausaufgaben machte.",
       "focus": "숙제하느라고",
       "distractors": [
@@ -417,7 +417,7 @@
      {
       "id": "l4-neurago-2",
       "text": "게임하느라고 전화를 못 받았어요.",
-      "reading": "게임하느라고 전화를 몯 바다써요.",
+      "reading": "게임하느라고 전화를 몯 빠다써요.",
       "translation": "Ich habe deinen Anruf verpasst, weil ich gespielt habe.",
       "focus": "게임하느라고",
       "distractors": [
@@ -452,7 +452,7 @@
       "id": "l4-neurago-4",
       "text": "친구랑 노느라고 시간 가는 줄 몰랐어요.",
       "reading": "친구랑 노느라고 시간 가는 줄 몰라써요.",
-      "translation": "Ich habe mit Freunden gespielt und dabei die Zeit vergessen.",
+      "translation": "Ich hatte mit Freunden so viel Spaß, dass ich die Zeit vergessen habe.",
       "focus": "노느라고",
       "distractors": [
        "놀느라고",
@@ -540,6 +540,7 @@
      {
       "id": "l4-ppunman-2",
       "text": "그 사람은 노래를 잘할 뿐만 아니라 춤도 잘 춰요.",
+      "reading": "그 사라믄 노래를 잘할 뿐만 아니라 춤도 잘 춰요.",
       "translation": "Sie singt nicht nur gut, sondern tanzt auch gut.",
       "focus": "뿐만",
       "distractors": [
@@ -628,6 +629,7 @@
      {
       "id": "l4-ljido-1",
       "text": "내일 비가 올지도 몰라요.",
+      "reading": "내일 비가 올찌도 몰라요.",
       "translation": "Morgen könnte es regnen.",
       "focus": "올지도",
       "distractors": [
@@ -666,7 +668,7 @@
       "focus": "갔을지도",
       "distractors": [
        "가을지도",
-       "갔는지도"
+       "갔ㄹ지도"
       ],
       "noOrder": true,
       "contrast": false,
@@ -723,7 +725,7 @@
     "pattern": [
      "Verben + 는 편이다: 자주 가는 편이에요",
      "Adjektive + (으)ㄴ 편이다: 큰 편이에요, 작은 편이에요",
-     "Vergangenheit: Verben -(으)ㄴ 편이다 (im Ganzen getan)"
+     "ein vergangenes Ereignis: Verben -(으)ㄴ 편이다; frühere Neigung: -는 편이었다"
     ],
     "body": [
      "편 heißt „Seite“, also stellt -는 편이다 etwas auf eine Seite einer Skala, ohne absolut zu sein: 저는 일찍 일어나는 편이에요 (ich bin eher ein Frühaufsteher), 그 사람은 키가 큰 편이에요 (er ist eher groß), 한국어 발음은 쉬운 편이에요 (die koreanische Aussprache ist relativ leicht).",
@@ -942,11 +944,11 @@
      {
       "id": "l4-geodeunyo-1",
       "text": "오늘은 못 가요. 약속이 있거든요.",
-      "reading": "오느른 몯 가요. 약쏘기 읻꺼드뇨.",
+      "reading": "오느른 몯 까요. 약쏘기 읻꺼드뇨.",
       "translation": "Heute kann ich nicht. Ich habe nämlich schon etwas vor.",
       "focus": "있거든요",
       "distractors": [
-       "있어서요",
+       "있는거든요",
        "있는데요거든"
       ],
       "noOrder": true,
@@ -976,7 +978,7 @@
      {
       "id": "l4-geodeunyo-3",
       "text": "어제 못 왔어요. 아팠거든요.",
-      "reading": "어제 몯 와써요. 아팓꺼드뇨.",
+      "reading": "어제 모돠써요. 아팓꺼드뇨.",
       "translation": "Gestern konnte ich nicht kommen. Ich war nämlich krank.",
       "focus": "아팠거든요",
       "distractors": [
@@ -1010,8 +1012,8 @@
      {
       "id": "l4-geodeunyo-5",
       "text": "비가 와서 못 갔어요.",
-      "reading": "비가 와서 몯 가써요.",
-      "translation": "Es hat geregnet, darum konnte ich nicht gehen.",
+      "reading": "비가 와서 몯 까써요.",
+      "translation": "Es hat geregnet, darum konnte ich nicht hingehen.",
       "focus": "와서",
       "distractors": [
        "오거든요",
@@ -1042,7 +1044,7 @@
     ],
     "body": [
      "Im Sinn von „sobald“ ist der zweite Teil ein Versprechen oder eine Bitte: 일이 끝나는 대로 갈게요 (ich komme, sobald die Arbeit vorbei ist), 결과가 나오는 대로 알려 주세요 (sag mir Bescheid, sobald das Ergebnis da ist).",
-     "Im Sinn von „genau wie, so wie“ beschreibt es die Art und Weise: 배운 대로 해 보세요 (versuchen Sie es so, wie Sie es gelernt haben), 생각한 대로 잘 됐어요 (es lief so gut, wie ich dachte). Nach Nomen heißt 대로 „gemäß“: 계획대로 (nach Plan), 마음대로 하세요 (machen Sie, was Sie wollen)."
+     "Im Sinn von „genau wie, so wie“ beschreibt es die Art und Weise: 배운 대로 해 보세요 (versuchen Sie es so, wie Sie es gelernt haben), 생각한 대로 잘 됐어요 (es hat gut geklappt, so wie ich es mir gedacht hatte). Nach Nomen heißt 대로 „gemäß“: 계획대로 (nach Plan), 마음대로 하세요 (machen Sie, was Sie wollen)."
     ],
     "examples": [
      {
@@ -1085,8 +1087,8 @@
       "translation": "Machen Sie es so, wie ich sage.",
       "focus": "말하는",
       "distractors": [
-       "말한",
-       "말할"
+       "말할",
+       "말해"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1186,7 +1188,7 @@
      {
       "id": "l4-bakke-2",
       "text": "어제 3시간밖에 못 잤어요.",
-      "reading": "어제 세시간바께 몯 자써요.",
+      "reading": "어제 세시간바께 몯 짜써요.",
       "translation": "Letzte Nacht habe ich nur drei Stunden geschlafen.",
       "focus": "못",
       "distractors": [
@@ -1363,11 +1365,11 @@
       "id": "l4-llaeyo-5",
       "text": "뭐 드시겠어요?",
       "reading": "뭐 드시게써요?",
-      "translation": "Was möchten Sie gern?",
+      "translation": "Was möchten Sie haben?",
       "focus": "드시겠어요",
       "distractors": [
        "드실래요요",
-       "먹을래요"
+       "드시겠요"
       ],
       "noOrder": true,
       "contrast": true,

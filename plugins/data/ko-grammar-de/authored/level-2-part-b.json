@@ -14,7 +14,7 @@
     "pattern": [
      "Stamm (Vokal/ㄹ) + 면: 가면, 살면, 바쁘면",
      "Stamm (Konsonant) + 으면: 먹으면, 있으면",
-     "N이면 / N(Vokal)면: 학생이면, 내일이면"
+     "N(Konsonant)이면 / N(Vokal)면: 학생이면, 친구면"
     ],
     "body": [
      "-(으)면 stellt eine Bedingung: 시간이 있으면 같이 가요 (wenn du Zeit hast, gehen wir zusammen), 이 버튼을 누르면 문이 열려요 (wenn man diesen Knopf drückt, geht die Tür auf). Es steht auch für Gewohnheiten, „immer wenn“: 피곤하면 커피를 마셔요 (wenn ich müde bin, trinke ich Kaffee). Stämme auf ㄹ nehmen einfach -면 (만들면, 알면).",
@@ -288,6 +288,7 @@
      {
       "id": "l2-aya-hada-4",
       "text": "오늘은 안 와도 돼요.",
+      "reading": "오느른 안 와도 돼요.",
       "translation": "Heute musst du nicht kommen.",
       "focus": "와도",
       "distractors": [
@@ -605,7 +606,7 @@
      {
       "id": "l2-honorific-si-4",
       "text": "선생님은 지금 수업 중이십니다.",
-      "reading": "선생니믄 지금 수업 중이심니다.",
+      "reading": "선생니믄 지금 수업 쭝이심니다.",
       "translation": "Der Lehrer ist gerade im Unterricht.",
       "focus": "중이십니다",
       "distractors": [
@@ -778,7 +779,7 @@
      "-(으)려고 해요: ich habe vor; 했어요: ich wollte"
     ],
     "body": [
-     "-(으)려고 verbindet einen Zweck mit einer Handlung: 살을 빼려고 매일 운동해요 (ich mache jeden Tag Sport, um abzunehmen), 친구에게 주려고 케이크를 샀어요 (ich habe einen Kuchen gekauft, um ihn einem Freund zu schenken). Beide Teile haben dasselbe Subjekt. Nach Vokal oder ㄹ steht -려고, nach Konsonant -으려고.",
+     "-(으)려고 verbindet einen Zweck mit einer Handlung: 살을 빼려고 매일 운동해요 (ich mache jeden Tag Sport, um abzunehmen), 친구에게 주려고 케이크를 샀어요 (ich habe einen Kuchen gekauft, um ihn einem Freund zu schenken). Beide Teile haben dasselbe Subjekt. Nach Vokal oder ㄹ steht -려고, nach Konsonant -으려고. Ein häufiger Fehler ist ein zusätzliches ㄹ: richtig ist 가려고, nicht 갈려고.",
      "-(으)려고 해요 nennt eine Absicht: 이번 여름에 한국에 가려고 해요 (diesen Sommer habe ich vor, nach Korea zu fahren). In der Vergangenheit heißt es oft, dass man es vorhatte, aber nicht tat: 전화하려고 했어요 (ich wollte dich anrufen). Vor Aufforderungen oder Vorschlägen steht es nicht; für „hingehen, um zu“ nimmt man -(으)러 mit 가다/오다 (nächste Lektion)."
     ],
     "examples": [
@@ -897,7 +898,7 @@
       "translation": "Ich gehe einen Film sehen.",
       "focus": "보러",
       "distractors": [
-       "보려고",
+       "보으러",
        "봐러"
       ],
       "noOrder": true,
@@ -1178,7 +1179,7 @@
       "id": "l2-eupsida-5",
       "text": "내일은 늦지 맙시다.",
       "reading": "내이른 늗찌 맙씨다.",
-      "translation": "Morgen kommen wir nicht zu spät.",
+      "translation": "Lasst uns morgen nicht zu spät kommen.",
       "focus": "맙시다",
       "distractors": [
        "않읍시다",

@@ -478,7 +478,7 @@
      {
       "id": "l4-geot-gatda-1",
       "text": "밖에 비가 오는 것 같아요.",
-      "reading": "바께 비가 오는 걷 가타요.",
+      "reading": "바께 비가 오는 걷 까타요.",
       "translation": "Draußen scheint es zu regnen.",
       "focus": "오는",
       "distractors": [
@@ -495,7 +495,7 @@
      {
       "id": "l4-geot-gatda-2",
       "text": "이 옷이 좀 작은 것 같아요.",
-      "reading": "이 오시 좀 자근 걷 가타요.",
+      "reading": "이 오시 좀 자근 걷 까타요.",
       "translation": "Diese Kleidung scheint etwas klein zu sein.",
       "focus": "작은",
       "distractors": [
@@ -512,7 +512,7 @@
      {
       "id": "l4-geot-gatda-3",
       "text": "어젯밤에 비가 온 것 같아요.",
-      "reading": "어젣빠메 비가 온 걷 가타요.",
+      "reading": "어젣빠메 비가 온 걷 까타요.",
       "translation": "Letzte Nacht scheint es geregnet zu haben.",
       "focus": "온",
       "distractors": [
@@ -529,7 +529,7 @@
      {
       "id": "l4-geot-gatda-4",
       "text": "하늘을 보니까 비가 올 것 같아요.",
-      "reading": "하느를 보니까 비가 올 껃 가타요.",
+      "reading": "하느를 보니까 비가 올 껃 까타요.",
       "translation": "Wenn ich den Himmel ansehe, wird es wohl regnen.",
       "focus": "올",
       "distractors": [
@@ -546,7 +546,7 @@
      {
       "id": "l4-geot-gatda-5",
       "text": "그 사람은 학생인 것 같아요.",
-      "reading": "그 사라믄 학쌩인 걷 가타요.",
+      "reading": "그 사라믄 학쌩인 걷 까타요.",
       "translation": "Er scheint Student zu sein.",
       "focus": "학생인",
       "distractors": [
@@ -563,7 +563,7 @@
      {
       "id": "l4-geot-gatda-6",
       "text": "그 사람은 집에 없는 것 같아요.",
-      "reading": "그 사라믄 지베 엄는 걷 가타요.",
+      "reading": "그 사라믄 지베 엄는 걷 까타요.",
       "translation": "Er scheint nicht zu Hause zu sein.",
       "focus": "없는",
       "distractors": [
@@ -608,7 +608,7 @@
       "translation": "Draußen regnet es wohl.",
       "focus": "오나",
       "distractors": [
-       "오는가",
+       "온가",
        "와나"
       ],
       "noOrder": true,
@@ -671,7 +671,7 @@
      {
       "id": "l4-na-boda-5",
       "text": "저는 좀 피곤한 것 같아요.",
-      "reading": "저는 좀 피곤한 걷 가타요.",
+      "reading": "저는 좀 피곤한 걷 까타요.",
       "translation": "Ich glaube, ich bin etwas müde.",
       "focus": "피곤한",
       "distractors": [
@@ -702,7 +702,7 @@
      "auch 결정하다, 약속하다: 하기로 약속했어요"
     ],
     "body": [
-     "-기로 하다 steht fast immer in der Vergangenheit, weil die Entscheidung gefallen ist: 오늘부터 담배를 끊기로 했어요 (ich habe beschlossen, ab heute nicht mehr zu rauchen), 우리 주말에 등산하기로 했어요 (wir haben vereinbart, am Wochenende wandern zu gehen). Es kann um einen selbst oder um eine Abmachung mit anderen gehen.",
+     "-기로 하다 steht fast immer in der Vergangenheit, weil die Entscheidung gefallen ist: 오늘부터 담배를 끊기로 했어요 (ich habe beschlossen, ab heute nicht mehr zu rauchen), 우리 주말에 등산하기로 했어요 (wir haben vereinbart, am Wochenende wandern zu gehen). Es kann um einen selbst oder um eine Abmachung mit anderen gehen. Im Präsens schlägt -기로 해요 eine Abmachung vor: 우리 내일 다시 만나기로 해요 (lass uns ausmachen, dass wir uns morgen wieder treffen).",
      "Bei einer verneinten Entscheidung steht die Verneinung vor -기로: 다시는 늦지 않기로 했어요 (ich habe beschlossen, nie wieder zu spät zu kommen). 하다 kann durch Verben wie 결정하다 (entscheiden), 약속하다 (versprechen) und 결심하다 (sich vornehmen) ersetzt werden."
     ],
     "examples": [
@@ -1022,7 +1022,7 @@
      "abgeschlossene Handlung: -았/었더라고요"
     ],
     "body": [
-     "-더라고요 gibt Eindrücke aus erster Hand weiter: 한국 사람들은 정말 빨리 걷더라고요 (Koreaner gehen wirklich schnell, ist mir aufgefallen), 어제 가 보니까 문을 닫았더라고요 (als ich gestern hinging, war es geschlossen). Für eigene Handlungen benutzt man es nicht, nur für rückblickend erlebte Gefühle: 저도 모르게 눈물이 나더라고요.",
+     "-더라고요 gibt Eindrücke aus erster Hand weiter: 한국 사람들은 정말 빨리 걷더라고요 (Koreaner gehen wirklich schnell, ist mir aufgefallen), 어제 가 보니까 문을 닫았더라고요 (als ich gestern hinging, war es geschlossen). Für eigene, bewusste Handlungen benutzt man es nicht, wohl aber für eigene Gefühle und Reaktionen, die man an sich bemerkt hat: 저도 모르게 눈물이 나더라고요 (mir kamen unwillkürlich die Tränen).",
      "Es ist wärmer und anschaulicher als eine einfache Vergangenheit, etwa „weißt du, ich habe gemerkt, dass …“. Eine verwandte Form ist -던데요, die ebenfalls zu einer Reaktion einlädt. Locker wird es zu -더라."
     ],
     "examples": [
@@ -1248,7 +1248,7 @@
       "focus": "버렸어요",
       "distractors": [
        "버리었요",
-       "봤어요"
+       "버렸요"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1332,8 +1332,8 @@
       "translation": "Ich habe den Müll weggeworfen.",
       "focus": "버렸어요",
       "distractors": [
-       "버려 버렸어요요",
-       "버리었어요요"
+       "버려요",
+       "버린어요"
       ],
       "noOrder": true,
       "contrast": true,
@@ -1370,8 +1370,8 @@
       "translation": "Ich habe die Karten im Voraus gekauft.",
       "focus": "두었어요",
       "distractors": [
-       "주었어요",
-       "봤어요"
+       "두었요",
+       "둬었어요"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1438,7 +1438,7 @@
       "translation": "Ich habe im Voraus reserviert.",
       "focus": "놨어요",
       "distractors": [
-       "놓었어요요",
+       "놓었어요",
        "놔요었"
       ],
       "noOrder": true,

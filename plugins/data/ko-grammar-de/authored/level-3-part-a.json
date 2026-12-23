@@ -10,7 +10,7 @@
     "id": "l3-d-irregular",
     "level": "level-3",
     "title": "Unregelmäßige Verben: ㄷ wird zu ㄹ",
-    "summary": "Bei einigen Verben wird ein ㄷ am Stammende vor Vokal zu ㄹ: 듣다 → 들어요 (hören), 걷다 → 걸어요 (gehen), 묻다 → 물어요 (fragen). Vor Konsonant bleibt es: 듣고, 듣지만.",
+    "summary": "Bei einigen Verben wird ein ㄷ am Stammende vor Vokal zu ㄹ: 듣다 → 들어요 (hören), 걷다 → 걸어요 (zu Fuß gehen), 묻다 → 물어요 (fragen). Vor Konsonant bleibt es: 듣고, 듣지만.",
     "pattern": [
      "듣다 → 들어요, 들었어요, 들으면",
      "걷다 → 걸어요; 묻다 (fragen) → 물어요; 깨닫다 → 깨달아요",
@@ -59,7 +59,7 @@
       "id": "l3-d-irregular-3",
       "text": "모르면 선생님께 물어보세요.",
       "reading": "모르면 선생님께 무러보세요.",
-      "translation": "Wenn du es nicht weißt, frag den Lehrer.",
+      "translation": "Wenn Sie es nicht wissen, fragen Sie den Lehrer.",
       "focus": "물어보세요",
       "distractors": [
        "묻어보세요",
@@ -93,7 +93,7 @@
       "id": "l3-d-irregular-5",
       "text": "창문을 닫아 주세요.",
       "reading": "창무늘 다다 주세요.",
-      "translation": "Mach bitte das Fenster zu.",
+      "translation": "Schließen Sie bitte das Fenster.",
       "focus": "닫아",
       "distractors": [
        "달아",
@@ -195,7 +195,7 @@
       "id": "l3-b-irregular-5",
       "text": "추우면 코트를 입으세요.",
       "reading": "추우면 코트를 이브세요.",
-      "translation": "Wenn dir kalt ist, zieh einen Mantel an.",
+      "translation": "Wenn Ihnen kalt ist, ziehen Sie einen Mantel an.",
       "focus": "입으세요",
       "distractors": [
        "이우세요",
@@ -289,7 +289,7 @@
       "id": "l3-s-irregular-4",
       "text": "컵에 물을 부어 주세요.",
       "reading": "커베 무를 부어 주세요.",
-      "translation": "Gieß bitte Wasser in die Tasse.",
+      "translation": "Gießen Sie bitte Wasser in die Tasse.",
       "focus": "부어",
       "distractors": [
        "붓어",
@@ -340,7 +340,7 @@
     ],
     "body": [
      "Fast jeder Stamm auf 르 verhält sich so vor Endungen mit -아/어: 저는 그 사람을 몰라요 (ich kenne diese Person nicht), 노래를 불렀어요 (ich habe ein Lied gesungen), 지하철이 빨라요 (die U-Bahn ist schnell), 한국과 일본은 문화가 달라요. Der Vokal folgt der üblichen Regel: 몰라 (davor ㅗ), aber 불러 (davor ㅜ).",
-     "Vor Endungen, die nicht mit -아/어 beginnen, ändert sich nichts: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. Zwei Verben, 따르다 (folgen, eingießen) und 치르다 (bezahlen, abhalten), gehören dagegen zur 으-Gruppe: 따라요, 치러요."
+     "Vor Endungen, die nicht mit -아/어 beginnen, ändert sich nichts: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. Drei Verben, 따르다 (folgen, eingießen), 치르다 (bezahlen, abhalten) und 들르다 (vorbeischauen), gehören dagegen zur 으-Gruppe: 따라요, 치러요, 들러요."
     ],
     "examples": [
      {
@@ -380,6 +380,7 @@
      {
       "id": "l3-reu-irregular-3",
       "text": "지하철이 버스보다 빨라요.",
+      "reading": "지하처리 버스보다 빨라요.",
       "translation": "Die U-Bahn ist schneller als der Bus.",
       "focus": "빨라요",
       "distractors": [
@@ -413,7 +414,7 @@
       "id": "l3-reu-irregular-5",
       "text": "모르면 물어보세요.",
       "reading": "모르면 무러보세요.",
-      "translation": "Wenn du es nicht weißt, frag.",
+      "translation": "Wenn Sie es nicht wissen, fragen Sie.",
       "focus": "모르면",
       "distractors": [
        "몰르면",
@@ -617,7 +618,7 @@
       "focus": "써요",
       "distractors": [
        "쓰어요",
-       "싸요"
+       "쓰요"
       ],
       "noOrder": true,
       "contrast": false,
@@ -664,7 +665,7 @@
      "있다/없다: 재미있는 영화, 맛없는 음식"
     ],
     "body": [
-     "Das Koreanische stellt die Beschreibung vor das Nomen, wo das Deutsche einen Relativsatz mit „der, die, das“ bildet: 저기 커피를 마시는 사람이 제 친구예요 (die Person, die dort Kaffee trinkt, ist mein Freund), 제가 다니는 회사 (die Firma, in der ich arbeite). Es gibt kein Relativpronomen, und das Subjekt im Satz bekommt 이/가 statt 은/는.",
+     "Das Koreanische stellt die Beschreibung vor das Nomen, wo das Deutsche einen Relativsatz mit „der, die, das“ bildet: 저기 커피를 마시는 사람이 제 친구예요 (die Person, die dort Kaffee trinkt, ist mein Freund), 제가 다니는 회사 (die Firma, in der ich arbeite). Es gibt kein Relativpronomen, und das Subjekt des Relativsatzes bekommt 이/가 statt 은/는.",
      "-는 steht bei Handlungsverben und bei Zusammensetzungen mit 있다/없다: 재미있는 책 (ein spannendes Buch), 맛있는 음식. Adjektive nehmen stattdessen -(으)ㄴ (nächste Lektion): 큰 집, nicht 크는 집. Vergangenheit und Zukunft bilden Verben mit -(으)ㄴ und -(으)ㄹ."
     ],
     "examples": [
@@ -774,7 +775,7 @@
     ],
     "body": [
      "Koreanische Adjektive sind Verben, darum braucht die Beschreibung eines Nomens eine Partizipendung: 예쁜 꽃 (eine schöne Blume), 좋은 사람 (ein guter Mensch), 따뜻한 커피 (warmer Kaffee). Nach Vokal kommt -ㄴ, nach Konsonant -은; ㅂ- und ㅎ-Unregelmäßige ändern sich wie üblich (추운 날, 빨간 차).",
-     "Bei Handlungsverben heißt -(으)ㄴ, dass die Handlung abgeschlossen ist: 어제 본 영화가 재미있었어요 (der Film, den ich gestern gesehen habe, war lustig), 엄마가 만든 음식 (Essen, das Mama gekocht hat). Vergleiche 읽는 책 (das Buch, das ich lese) und 읽은 책 (das Buch, das ich gelesen habe). 이다 ergibt -인: 의사인 언니 (meine Schwester, die Ärztin ist)."
+     "Bei Handlungsverben heißt -(으)ㄴ, dass die Handlung abgeschlossen ist: 어제 본 영화가 재미있었어요 (der Film, den ich gestern gesehen habe, war gut), 엄마가 만든 음식 (Essen, das Mama gekocht hat). Vergleiche 읽는 책 (das Buch, das ich lese) und 읽은 책 (das Buch, das ich gelesen habe). 이다 ergibt -인: 의사인 언니 (meine Schwester, die Ärztin ist)."
     ],
     "examples": [
      {
@@ -815,7 +816,7 @@
       "id": "l3-eun-3",
       "text": "어제 본 영화가 재미있었어요.",
       "reading": "어제 본 영화가 재미이써써요.",
-      "translation": "Der Film, den ich gestern gesehen habe, war lustig.",
+      "translation": "Der Film, den ich gestern gesehen habe, war gut.",
       "focus": "본",
       "distractors": [
        "보는",
@@ -832,7 +833,7 @@
       "id": "l3-eun-4",
       "text": "엄마가 만든 음식이 제일 맛있어요.",
       "reading": "엄마가 만든 음시기 제일 마시써요.",
-      "translation": "Das Essen, das Mama kocht, schmeckt am besten.",
+      "translation": "Essen, das Mama gekocht hat, schmeckt am besten.",
       "focus": "만든",
       "distractors": [
        "만들은",
@@ -883,7 +884,7 @@
     ],
     "body": [
      "Die Zukunftsform steht bei Handlungen, die noch nicht geschehen sind: 내일 할 일이 많아요 (morgen habe ich viel zu tun), 뭐 마실 것 좀 주세요 (geben Sie mir bitte etwas zu trinken), 같이 여행 갈 사람? (Wer kommt mit auf Reisen?). Nach Vokal oder ㄹ steht -ㄹ, nach Konsonant -을.",
-     "Viele Grammatikmuster bauen darauf auf, etwa -(으)ㄹ 거예요, -(으)ㄹ 수 있다 und -(으)ㄹ 때. Der Konsonant nach -(으)ㄹ wird gespannt gesprochen: 할 일 (gesprochen 할릴), 먹을 것 (gesprochen 머글 껃). Vergleiche 먹은 음식 (gegessenes Essen), 먹는 음식 (Essen, das man gerade isst) und 먹을 음식 (Essen, das man essen wird)."
+     "Viele Grammatikmuster bauen darauf auf, etwa -(으)ㄹ 거예요, -(으)ㄹ 수 있다 und -(으)ㄹ 때. Ein einfacher Konsonant nach -(으)ㄹ wird gespannt gesprochen: 먹을 것 (gesprochen 머글 껃), 갈 사람 (gesprochen 갈 싸람); vor 이 wird ein ㄴ eingeschoben und als ㄹ gesprochen: 할 일 (gesprochen 할릴). Vergleiche 먹은 음식 (gegessenes Essen), 먹는 음식 (Essen, das man gerade isst) und 먹을 음식 (Essen, das man essen wird)."
     ],
     "examples": [
      {
@@ -893,7 +894,7 @@
       "translation": "Morgen habe ich viel zu tun.",
       "focus": "할",
       "distractors": [
-       "하는",
+       "하기",
        "한"
       ],
       "noOrder": true,
@@ -927,7 +928,7 @@
       "translation": "Ich habe Essen gekauft, das wir essen werden.",
       "focus": "먹을",
       "distractors": [
-       "먹는",
+       "먹기",
        "먹ㄹ"
       ],
       "noOrder": true,
@@ -944,7 +945,7 @@
       "translation": "Ich suche jemanden, der mit auf Reisen kommt.",
       "focus": "갈",
       "distractors": [
-       "가는",
+       "가기",
        "간"
       ],
       "noOrder": true,
@@ -991,7 +992,7 @@
      "Nomen + 때: 휴가 때, 학생 때"
     ],
     "body": [
-     "-(으)ㄹ 때 legt die Zeit des Hauptsatzes fest: 시간이 있을 때 책을 읽어요 (wenn ich Zeit habe, lese ich), 어릴 때 부산에 살았어요 (als ich klein war, habe ich in Busan gewohnt), 밥 먹을 때 TV를 봐요. Die Endung ist das zukünftige -(으)ㄹ plus das Nomen 때 (Zeit), gespannt gesprochen (gesprochen 갈 때).",
+     "-(으)ㄹ 때 legt die Zeit des Hauptsatzes fest: 시간이 있을 때 책을 읽어요 (wenn ich Zeit habe, lese ich), 어릴 때 부산에 살았어요 (als ich klein war, habe ich in Busan gewohnt), 밥 먹을 때 TV를 봐요. Die Endung ist das zukünftige -(으)ㄹ plus das Nomen 때 (Zeit).",
      "Für eine abgeschlossene Handlung vor der Haupthandlung steht -았/었을 때: 집에 도착했을 때 비가 왔어요 (als ich nach Hause kam, regnete es). Mit Nomen kommt einfach 때 dazu: 방학 때 (in den Ferien), 고등학생 때 (als ich Oberschüler war). Manche Zeitnomen nehmen stattdessen 에: 아침에, nicht 아침 때."
     ],
     "examples": [
@@ -1032,7 +1033,7 @@
      {
       "id": "l3-l-ttae-3",
       "text": "밥 먹을 때 TV를 봐요.",
-      "reading": "밥 머글 때 티비를 봐요.",
+      "reading": "밤 머글 때 티비를 봐요.",
       "translation": "Beim Essen sehe ich fern.",
       "focus": "먹을",
       "distractors": [
@@ -1114,7 +1115,7 @@
     ],
     "body": [
      "-는 것 ist der allgemeine Weg, über eine Handlung als Sache zu sprechen: 저는 영화 보는 것을 좋아해요 (ich sehe gern Filme), 제 취미는 사진 찍는 거예요 (mein Hobby ist Fotografieren). Gesprochen wird 것을 zu 걸, 것이 zu 게 und 것 zu 거.",
-     "-기 steht in festen Mustern und bei Adjektiven wie „leicht“ oder „ungern“: 이 책은 읽기 쉬워요 (dieses Buch ist leicht zu lesen), 비가 오기 시작했어요 (es hat angefangen zu regnen), 오늘은 나가기 싫어요 (heute habe ich keine Lust rauszugehen). Es benennt auch Fertigkeiten: 듣기, 말하기, 읽기, 쓰기 (Hören, Sprechen, Lesen, Schreiben)."
+     "-기 steht in festen Mustern und bei Adjektiven wie 쉽다 (leicht) und 싫다 (keine Lust haben): 이 책은 읽기 쉬워요 (dieses Buch ist leicht zu lesen), 비가 오기 시작했어요 (es hat angefangen zu regnen), 오늘은 나가기 싫어요 (heute habe ich keine Lust rauszugehen). Es benennt auch Fertigkeiten: 듣기, 말하기, 읽기, 쓰기 (Hören, Sprechen, Lesen, Schreiben)."
     ],
     "examples": [
      {
@@ -1154,7 +1155,7 @@
      {
       "id": "l3-geot-gi-3",
       "text": "이 책은 읽기 쉬워요.",
-      "reading": "이 채근 익끼 쉬워요.",
+      "reading": "이 채근 일끼 쉬워요.",
       "translation": "Dieses Buch ist leicht zu lesen.",
       "focus": "읽기",
       "distractors": [
@@ -1192,7 +1193,7 @@
       "translation": "Heute habe ich keine Lust rauszugehen.",
       "focus": "나가기",
       "distractors": [
-       "나가는 거",
+       "나가게",
        "나가고"
       ],
       "noOrder": true,
@@ -1345,11 +1346,11 @@
     "pattern": [
      "해요 ohne 요: 가, 먹어, 좋아, 했어, 갈 거야",
      "N이에요 → N이야; N예요 → N야",
-     "ja/nein: 응 / 아니; ich: 나, 내가; du: 너, 네가 (gesprochen 니가)"
+     "ja/nein: 응 / 아니; ich: 나, 내가; du: 너, 네가 (oft gesprochen 니가)"
     ],
     "body": [
      "반말 (wörtlich „halbe Sprache“) ist die 해요-Form ohne 요: 뭐 해? (Was machst du?), 밥 먹었어? (Hast du gegessen?), 나 지금 바빠 (ich bin gerade beschäftigt). Dieselbe Form dient für Aussage, Frage und Vorschlag; der Tonfall unterscheidet sie. 이다 wird nach Konsonant zu 이야 und nach Vokal zu 야: 내 친구야 (das ist mein Freund).",
-     "Zum 반말 gehören auch lockere Wörter: 나 (ich) statt 저, 너 (du), 응 (ja) und 아니 (nein). Man benutzt es nur mit Leuten, die zugestimmt haben oder deutlich jünger sind; 반말 gegenüber Fremden oder Älteren ist unhöflich. Im Zweifel bleibt man bei 해요."
+     "Zum 반말 gehören auch lockere Wörter: 나 (ich) statt 저, 너 (du), 응 (ja) und 아니 (nein). Man benutzt es nur mit engen Freunden, Kindern und Leuten, die zugestimmt haben; 반말 gegenüber Fremden, auch jüngeren Erwachsenen, oder gegenüber Älteren ist unhöflich. Im Zweifel bleibt man bei 해요."
     ],
     "examples": [
      {
@@ -1371,7 +1372,7 @@
      {
       "id": "l3-banmal-2",
       "text": "밥 먹었어?",
-      "reading": "밥 머거써?",
+      "reading": "밤 머거써?",
       "translation": "Hast du gegessen?",
       "focus": "먹었어",
       "distractors": [

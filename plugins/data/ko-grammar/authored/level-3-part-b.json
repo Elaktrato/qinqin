@@ -57,6 +57,7 @@
      {
       "id": "l3-ja-ara-3",
       "text": "숙제해라.",
+      "reading": "숙쩨해라.",
       "translation": "Do your homework.",
       "focus": "숙제해라",
       "distractors": [
@@ -73,7 +74,7 @@
      {
       "id": "l3-ja-ara-4",
       "text": "밥 먹었니?",
-      "reading": "밥 머건니?",
+      "reading": "밤 머건니?",
       "translation": "Have you eaten?",
       "focus": "먹었니",
       "distractors": [
@@ -144,7 +145,7 @@
      {
       "id": "l3-jiyo-1",
       "text": "날씨가 정말 좋죠?",
-      "reading": "날씨가 정말 조치요?",
+      "reading": "날씨가 정말 조쵸?",
       "translation": "The weather is really nice, isn't it?",
       "focus": "좋죠",
       "distractors": [
@@ -300,6 +301,7 @@
      {
       "id": "l3-neyo-gunyo-3",
       "text": "집이 학교에서 머네요.",
+      "reading": "지비 학꾜에서 머네요.",
       "translation": "Your home is far from school.",
       "focus": "머네요",
       "distractors": [
@@ -480,7 +482,7 @@
     "id": "l3-ge-doeda",
     "level": "level-3",
     "title": "Coming to do, ending up: -게 되다",
-    "summary": "Verb stem + -게 되다 says that something came about through circumstances, not by your own decision: 한국에서 일하게 됐어요 (I have ended up working in Korea, it turned out I will work in Korea).",
+    "summary": "Verb stem + -게 되다 says that something came about through circumstances, not by your own decision: 한국에서 일하게 됐어요 (I am going to work in Korea, as things turned out).",
     "pattern": [
      "stem + 게 되다: 가게 되다, 알게 되다",
      "past: -게 됐어요 (it turned out, I came to)",
@@ -515,7 +517,7 @@
       "translation": "Because of work, I am moving to Busan.",
       "focus": "됐어요",
       "distractors": [
-       "했어요",
+       "됬어요",
        "졌어요"
       ],
       "noOrder": true,
@@ -594,7 +596,7 @@
     ],
     "body": [
      "Take the -아/어 form of an adjective and add 지다: 요즘 날씨가 추워졌어요 (The weather has got cold lately), 한국어 실력이 많이 좋아졌어요 (Your Korean has got much better), 사람이 많아졌어요 (There are more people now). It turns a state into a change and conjugates as a verb.",
-     "-아/어지다 can also follow a few verbs to make a passive-like meaning: 만들어지다 (be made), 쓰여지다. With adjectives, compare: 좋아요 (it is good), 좋아져요 (it is getting better), 좋게 됐어요 (it turned out well)."
+     "-아/어지다 can also follow a few verbs to make a passive-like meaning: 만들어지다 (be made), 지워지다 (be erased). With adjectives, compare: 좋아요 (it is good), 좋아져요 (it is getting better), 좋게 됐어요 (it turned out well)."
     ],
     "examples": [
      {
@@ -709,7 +711,7 @@
     "id": "l3-gi-ttaemune",
     "level": "level-3",
     "title": "Because: -기 때문에 and N 때문에",
-    "summary": "Stem + -기 때문에 gives a clear reason, often in writing or formal speech: 비가 오기 때문에 경기가 취소됐어요 (The game was cancelled because of the rain). N 때문에 means \"because of N\".",
+    "summary": "Stem + -기 때문에 gives a clear reason, often in writing or formal speech: 비가 왔기 때문에 경기가 취소됐어요 (The game was cancelled because of the rain). N 때문에 means \"because of N\".",
     "pattern": [
      "stem + 기 때문에: 바쁘기 때문에, 비싸기 때문에",
      "past: -았/었기 때문에",
@@ -761,7 +763,7 @@
       "translation": "I am busy because of work.",
       "focus": "때문에",
       "distractors": [
-       "덕분에",
+       "때문이",
        "때에"
       ],
       "noOrder": true,
@@ -836,7 +838,7 @@
       "focus": "요리하는",
       "distractors": [
        "요리한",
-       "요리할"
+       "요리해"
       ],
       "noOrder": true,
       "contrast": false,
@@ -853,7 +855,7 @@
       "focus": "없는",
       "distractors": [
        "없은",
-       "없을"
+       "없어"
       ],
       "noOrder": true,
       "contrast": false,
@@ -865,7 +867,7 @@
      {
       "id": "l3-neun-dongan-3",
       "text": "2시간 동안 공부했어요.",
-      "reading": "두시간 동안 공부해써요.",
+      "reading": "두 시간 동안 공부해써요.",
       "translation": "I studied for two hours.",
       "focus": "동안",
       "distractors": [
@@ -903,7 +905,7 @@
       "translation": "I exercise while listening to music.",
       "focus": "들으면서",
       "distractors": [
-       "듣는 동안",
+       "듣으면서",
        "들어서"
       ],
       "noOrder": true,
@@ -988,6 +990,7 @@
      {
       "id": "l3-myeonseo-4",
       "text": "그 사람은 가수면서 배우예요.",
+      "reading": "그 사라믄 가수면서 배우예요.",
       "translation": "She is both a singer and an actress.",
       "focus": "가수면서",
       "distractors": [
@@ -1050,7 +1053,7 @@
       "focus": "가다가",
       "distractors": [
        "가서",
-       "가면서"
+       "가는다가"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1118,7 +1121,7 @@
       "focus": "들으면서",
       "distractors": [
        "듣다가",
-       "들었다가"
+       "듣으면서"
       ],
       "noOrder": true,
       "contrast": true,
@@ -1226,7 +1229,7 @@
       "focus": "와도",
       "distractors": [
        "와야",
-       "오면"
+       "와서"
       ],
       "noOrder": true,
       "contrast": true,

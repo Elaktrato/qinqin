@@ -17,8 +17,8 @@
      "oft weggelassen: 우리 집, 친구 차"
     ],
     "body": [
-     "의 markiert den Besitzer oder das Ganze, zu dem etwas gehört: 민수의 차 (Minsus Auto), 한국의 수도 (die Hauptstadt Koreas). Der Besitzer steht vorn, wie in „Minsus Auto“. In der Alltagssprache fällt 의 sehr oft weg, wenn die Bedeutung klar ist: 친구 집 (das Haus eines Freundes), 회사 이름 (der Firmenname). Wenn es gesagt wird, klingt 의 meist wie (gesprochen 에).",
-     "Bei Pronomen sind die Kurzformen normal: 제 (mein, bescheiden, aus 저의), 내 (mein, aus 나의) und 네 (dein, aus 너의, oft 니 gesprochen, um es von 내 zu unterscheiden). Für „unser“ benutzt man 우리 ohne 의, auch wo man im Deutschen „mein“ sagt: 우리 엄마 (meine Mutter), 우리 나라 (mein Land)."
+     "의 markiert den Besitzer oder das Ganze, zu dem etwas gehört: 민수의 차 (Minsus Auto), 한국의 수도 (die Hauptstadt Koreas). Der Besitzer steht vorn, wie in „Minsus Auto“. In der Alltagssprache fällt 의 sehr oft weg, wenn die Bedeutung klar ist: 친구 집 (das Haus eines Freundes), 회사 이름 (der Firmenname). Wenn es gesagt wird, spricht man die Partikel 의 meist wie 에 aus; 의 ist ebenfalls richtig.",
+     "Bei Pronomen sind die Kurzformen normal: 제 (mein, bescheiden, aus 저의), 내 (mein, aus 나의) und 네 (dein, aus 너의, oft 니 gesprochen, um es von 내 zu unterscheiden). Für „unser“ benutzt man 우리 ohne 의, auch wo man im Deutschen „mein“ sagt: 우리 엄마 (meine Mutter), 우리 집 (mein Zuhause)."
     ],
     "examples": [
      {
@@ -79,7 +79,7 @@
       "translation": "Meine Mutter ist Lehrerin.",
       "focus": "우리",
       "distractors": [
-       "저의",
+       "저는",
        "제가"
       ],
       "noOrder": true,
@@ -350,7 +350,7 @@
     ],
     "body": [
      "못 verneint Fähigkeit oder Möglichkeit: 오늘은 바빠서 못 가요 (heute habe ich zu tun, darum kann ich nicht kommen), 매운 음식을 못 먹어요 (ich kann kein scharfes Essen essen). Dagegen sagt 안 먹어요 nur, dass man es nicht isst, vielleicht aus eigener Wahl. 못 steht bei Verben, nicht bei Adjektiven.",
-     "Wie bei 안 steht 못 bei Verben aus Nomen + 하다 in der Mitte: 수영 못 해요 (ich kann nicht schwimmen), 운전 못 해요 (ich kann nicht Auto fahren). 못 verändert den Klang des Folgenden: 못 가요 klingt (gesprochen 몯 까요), 못 해요 (gesprochen 모태요), 못 먹어요 (gesprochen 몬 머거요). Die längere Form -지 못하다 bedeutet dasselbe und kommt später."
+     "Wie bei 안 steht 못 bei Verben aus Nomen + 하다 in der Mitte: 수영 못 해요 (ich kann nicht schwimmen), 운전 못 해요 (ich kann nicht Auto fahren). 못 verändert den Klang des Folgenden: 못 가요 (gesprochen 몯 까요), 못 해요 (gesprochen 모태요), 못 먹어요 (gesprochen 몬 머거요). Die längere Form -지 못하다 bedeutet dasselbe und kommt später."
     ],
     "examples": [
      {
@@ -448,15 +448,15 @@
     "id": "l1-go-sipda",
     "level": "level-1",
     "title": "Etwas tun wollen: -고 싶어요",
-    "summary": "Stamm + -고 싶어요 sagt, was man tun möchte: 가고 싶어요 (ich möchte gehen). Für den Wunsch einer anderen Person steht -고 싶어해요.",
+    "summary": "Stamm + -고 싶어요 sagt, was man tun möchte: 가고 싶어요 (ich möchte gehen). Für den Wunsch einer anderen Person steht -고 싶어 해요.",
     "pattern": [
      "Stamm + 고 싶어요: 먹고 싶어요, 쉬고 싶어요",
      "Vergangenheit: 보고 싶었어요; Frage: 뭐 하고 싶어요?",
-     "andere Person: 동생이 가고 싶어해요"
+     "andere Person: 동생이 가고 싶어 해요"
     ],
     "body": [
      "-고 싶다 hängt an jeden Verbstamm, ohne Unterschied nach Konsonant oder Vokal: 한국에 가고 싶어요 (ich möchte nach Korea), 오늘은 집에서 쉬고 싶어요 (heute möchte ich mich zu Hause ausruhen). Es wird wie ein Adjektiv konjugiert: 가고 싶었어요 (ich wollte gehen), 안 가고 싶어요 oder 가고 싶지 않아요 (ich möchte nicht gehen). 보고 싶어요 heißt auch „ich vermisse dich“.",
-     "Über die Gefühle anderer spricht man vorsichtig, darum steht für eine dritte Person -고 싶어하다, „zeigt, dass er/sie möchte“: 동생이 강아지를 키우고 싶어해요 (mein jüngeres Geschwister möchte einen Hund haben). In Fragen an das Gegenüber ist -고 싶어요? in Ordnung: 뭐 먹고 싶어요?"
+     "Über die Gefühle anderer spricht man vorsichtig, darum steht für eine dritte Person -고 싶어 하다, „zeigt, dass er/sie möchte“: 동생이 강아지를 키우고 싶어 해요 (mein jüngeres Geschwister möchte einen Hund haben). In Fragen an das Gegenüber ist -고 싶어요? in Ordnung: 뭐 먹고 싶어요?"
     ],
     "examples": [
      {
@@ -466,7 +466,7 @@
       "translation": "Ich möchte nach Korea.",
       "focus": "가고 싶어요",
       "distractors": [
-       "가고 싶어해요",
+       "가고 싶어 해요",
        "가요 싶어요"
       ],
       "noOrder": true,
@@ -512,10 +512,10 @@
      },
      {
       "id": "l1-go-sipda-4",
-      "text": "동생이 강아지를 키우고 싶어해요.",
-      "reading": "동생이 강아지를 키우고 시퍼해요.",
+      "text": "동생이 강아지를 키우고 싶어 해요.",
+      "reading": "동생이 강아지를 키우고 시퍼 해요.",
       "translation": "Mein jüngeres Geschwister möchte einen Hund haben.",
-      "focus": "싶어해요",
+      "focus": "싶어 해요",
       "distractors": [
        "싶어요",
        "싶다요"
@@ -534,7 +534,7 @@
       "translation": "Ich habe dich wirklich vermisst.",
       "focus": "싶었어요",
       "distractors": [
-       "싶어했어요",
+       "싶어 했어요",
        "싶었다요"
       ],
       "noOrder": true,
@@ -564,7 +564,7 @@
      "Frage: 어디 가세요? (Wohin gehen Sie?)"
     ],
     "body": [
-     "Um jemanden höflich um etwas zu bitten, kommt -세요 an einen Stamm auf Vokal (보세요, 기다리세요) und -으세요 an einen Stamm auf Konsonant (앉으세요, 잡으세요). Stämme auf ㄹ verlieren es: 만들다 → 만드세요, 살다 → 사세요. Einige Verben haben eine eigene ehrende Form: 드세요 (bitte essen Sie, von 드시다) und 주무세요 (schlafen Sie gut).",
+     "Um jemanden höflich um etwas zu bitten, kommt -세요 an einen Stamm auf Vokal (보세요, 기다리세요) und -으세요 an einen Stamm auf Konsonant (앉으세요, 잡으세요). Stämme auf ㄹ verlieren es: 만들다 → 만드세요, 살다 → 사세요. Einige Verben haben eine eigene ehrende Form: 드세요 (bitte essen Sie, von 드시다) und 주무세요 (bitte schlafen Sie, wie in 안녕히 주무세요, schlafen Sie gut).",
      "Dieselbe Form ist auch das ehrende Präsens einer Aussage oder Frage über das Gegenüber oder eine ältere Person (das ehrende -(으)시- kommt später): 선생님은 어디 가세요? (Wohin gehen Sie, Herr Lehrer?). Darum enden 안녕히 가세요 (gehen Sie wohl, zu jemandem, der geht) und 안녕히 계세요 (bleiben Sie wohl, zu jemandem, der bleibt) auf -세요. „Bitte nicht“ ist -지 마세요: 가지 마세요."
     ],
     "examples": [
@@ -698,7 +698,7 @@
       "focus": "하나",
       "distractors": [
        "한",
-       "하나를"
+       "하나가"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1035,7 +1035,7 @@
     ],
     "body": [
      "Die sinokoreanischen Zahlen sind wie im Chinesischen aufgebaut: 십일 (11), 이십 (20), 이십삼 (23), 백 (100), 천 (1.000). Große Zahlen werden in Zehntausendern gruppiert, 만: 만 원 (10.000 Won), 십만 원 (100.000 Won), 백만 (1.000.000). Vor 십, 백, 천 und 만 sagt man die Eins nicht: 백 원, nicht 일백 원.",
-     "Man benutzt sie für Jahre, Monate und Tage (이천이십오 년 삼 월 십오 일), Preise (삼천오백 원), Minuten (사십 분), Telefonnummern (공일공, 010, mit 공 für Null), Stockwerke (오 층) und Nummern (삼 번 버스, Bus Nummer 3). Zwei Monate ändern sich: 6월 heißt 유월 und 10월 시월. Die Stunden nehmen die koreanischen Zahlen, also ist 2:30 Uhr 두 시 삼십 분."
+     "Man benutzt sie für Jahre, Monate und Tage (이천이십오 년 삼월 십오 일), Preise (삼천오백 원), Minuten (사십 분), Telefonnummern (공일공, 010, mit 공 für Null), Stockwerke (오 층) und Nummern (삼 번 버스, Bus Nummer 3). Zwei Monate ändern sich: 6월 heißt 유월 und 10월 시월. Die Stunden nehmen die koreanischen Zahlen, also ist 2:30 Uhr 두 시 삼십 분."
     ],
     "examples": [
      {
@@ -1169,7 +1169,7 @@
       "focus": "저",
       "distractors": [
        "저거",
-       "저기"
+       "저것"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1245,7 +1245,7 @@
     ],
     "body": [
      "-고 hängt an jeden Stamm, ob auf Konsonant oder Vokal, und verbindet zwei Satzteile. Es zählt auf (이 식당은 싸고 맛있어요, dieses Restaurant ist billig und gut) oder ordnet Handlungen (샤워하고 아침을 먹어요, ich dusche und frühstücke dann). Meist trägt nur das letzte Verb Zeit und höfliche Endung: 어제 숙제하고 잤어요 (gestern habe ich Hausaufgaben gemacht und bin schlafen gegangen).",
-     "Auch zwei Subjekte lassen sich verbinden: 형은 회사원이고 누나는 학생이에요 (mein älterer Bruder ist Büroangestellter, und meine ältere Schwester ist Studentin); bei 이다 heißt es 이고 nach Konsonant und 고 nach Vokal. Verwechsle -고 nicht mit der Nomenpartikel 하고 (Brot und Milch), die Nomen verbindet, nicht Verben."
+     "Auch zwei Subjekte lassen sich verbinden: 형은 회사원이고 누나는 학생이에요 (mein älterer Bruder ist Büroangestellter, und meine ältere Schwester ist Studentin); bei 이다 heißt es 이고 nach Konsonant und 고 nach Vokal. Verwechsle -고 nicht mit der Nomenpartikel 하고 (빵하고 우유, Brot und Milch), die Nomen verbindet, nicht Verben."
     ],
     "examples": [
      {

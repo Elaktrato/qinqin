@@ -57,6 +57,7 @@
      {
       "id": "l3-ja-ara-3",
       "text": "숙제해라.",
+      "reading": "숙쩨해라.",
       "translation": "Mach deine Hausaufgaben.",
       "focus": "숙제해라",
       "distractors": [
@@ -73,7 +74,7 @@
      {
       "id": "l3-ja-ara-4",
       "text": "밥 먹었니?",
-      "reading": "밥 머건니?",
+      "reading": "밤 머건니?",
       "translation": "Hast du gegessen?",
       "focus": "먹었니",
       "distractors": [
@@ -144,7 +145,7 @@
      {
       "id": "l3-jiyo-1",
       "text": "날씨가 정말 좋죠?",
-      "reading": "날씨가 정말 조치요?",
+      "reading": "날씨가 정말 조쵸?",
       "translation": "Das Wetter ist wirklich schön, nicht wahr?",
       "focus": "좋죠",
       "distractors": [
@@ -300,6 +301,7 @@
      {
       "id": "l3-neyo-gunyo-3",
       "text": "집이 학교에서 머네요.",
+      "reading": "지비 학꾜에서 머네요.",
       "translation": "Dein Zuhause ist ja weit von der Schule.",
       "focus": "머네요",
       "distractors": [
@@ -515,7 +517,7 @@
       "translation": "Wegen der Arbeit ziehe ich nach Busan.",
       "focus": "됐어요",
       "distractors": [
-       "했어요",
+       "됬어요",
        "졌어요"
       ],
       "noOrder": true,
@@ -594,7 +596,7 @@
     ],
     "body": [
      "Man nimmt die -아/어-Form eines Adjektivs und hängt 지다 an: 요즘 날씨가 추워졌어요 (in letzter Zeit ist es kalt geworden), 한국어 실력이 많이 좋아졌어요 (dein Koreanisch ist viel besser geworden), 사람이 많아졌어요 (es sind mehr Leute geworden). Es macht aus einem Zustand eine Veränderung und wird wie ein Verb konjugiert.",
-     "-아/어지다 kann auch hinter einigen Verben stehen und eine passivähnliche Bedeutung geben: 만들어지다 (gemacht werden), 쓰여지다. Vergleiche bei Adjektiven: 좋아요 (es ist gut), 좋아져요 (es wird besser), 좋게 됐어요 (es ist gut ausgegangen)."
+     "-아/어지다 kann auch hinter einigen Verben stehen und eine passivähnliche Bedeutung geben: 만들어지다 (gemacht werden), 지워지다 (gelöscht werden). Vergleiche bei Adjektiven: 좋아요 (es ist gut), 좋아져요 (es wird besser), 좋게 됐어요 (es ist gut ausgegangen)."
     ],
     "examples": [
      {
@@ -709,7 +711,7 @@
     "id": "l3-gi-ttaemune",
     "level": "level-3",
     "title": "Weil: -기 때문에 und N 때문에",
-    "summary": "Stamm + -기 때문에 nennt einen klaren Grund, oft schriftlich oder förmlich: 비가 오기 때문에 경기가 취소됐어요 (das Spiel wurde wegen des Regens abgesagt). N 때문에 heißt „wegen N“.",
+    "summary": "Stamm + -기 때문에 nennt einen klaren Grund, oft schriftlich oder förmlich: 비가 왔기 때문에 경기가 취소됐어요 (das Spiel wurde wegen des Regens abgesagt). N 때문에 heißt „wegen N“.",
     "pattern": [
      "Stamm + 기 때문에: 바쁘기 때문에, 비싸기 때문에",
      "Vergangenheit: -았/었기 때문에",
@@ -761,7 +763,7 @@
       "translation": "Ich bin wegen der Arbeit beschäftigt.",
       "focus": "때문에",
       "distractors": [
-       "덕분에",
+       "때문이",
        "때에"
       ],
       "noOrder": true,
@@ -792,7 +794,7 @@
       "id": "l3-gi-ttaemune-5",
       "text": "비가 오니까 우산을 가져가세요.",
       "reading": "비가 오니까 우사늘 가저가세요.",
-      "translation": "Es regnet, nimm also einen Schirm mit.",
+      "translation": "Es regnet, nehmen Sie also einen Schirm mit.",
       "focus": "오니까",
       "distractors": [
        "오기 때문에",
@@ -818,7 +820,7 @@
     "id": "l3-neun-dongan",
     "level": "level-3",
     "title": "Während: -는 동안, N 동안",
-    "summary": "Verbstamm + -는 동안 heißt „während“: 제가 요리하는 동안 기다리세요 (warte, während ich koche). Mit einem Zeitnomen: 3년 동안 (drei Jahre lang), 방학 동안.",
+    "summary": "Verbstamm + -는 동안 heißt „während“: 제가 요리하는 동안 기다리세요 (warten Sie, während ich koche). Mit einem Zeitnomen: 3년 동안 (drei Jahre lang), 방학 동안.",
     "pattern": [
      "Stamm + 는 동안: 자는 동안, 없는 동안",
      "N + 동안: 일주일 동안, 휴가 동안",
@@ -832,11 +834,11 @@
      {
       "id": "l3-neun-dongan-1",
       "text": "제가 요리하는 동안 기다리세요.",
-      "translation": "Warte, während ich koche.",
+      "translation": "Warten Sie, während ich koche.",
       "focus": "요리하는",
       "distractors": [
        "요리한",
-       "요리할"
+       "요리해"
       ],
       "noOrder": true,
       "contrast": false,
@@ -853,7 +855,7 @@
       "focus": "없는",
       "distractors": [
        "없은",
-       "없을"
+       "없어"
       ],
       "noOrder": true,
       "contrast": false,
@@ -865,7 +867,7 @@
      {
       "id": "l3-neun-dongan-3",
       "text": "2시간 동안 공부했어요.",
-      "reading": "두시간 동안 공부해써요.",
+      "reading": "두 시간 동안 공부해써요.",
       "translation": "Ich habe zwei Stunden lang gelernt.",
       "focus": "동안",
       "distractors": [
@@ -903,7 +905,7 @@
       "translation": "Ich mache Sport und höre dabei Musik.",
       "focus": "들으면서",
       "distractors": [
-       "듣는 동안",
+       "듣으면서",
        "들어서"
       ],
       "noOrder": true,
@@ -930,7 +932,7 @@
      "N(이)면서: 학생이면서 회사원이에요"
     ],
     "body": [
-     "-(으)면서 sagt, dass zwei Dinge gleichzeitig geschehen, mit einem Subjekt: 밥을 먹으면서 TV를 봐요 (ich sehe beim Essen fern), 걸으면서 전화하지 마세요 (telefoniere nicht beim Gehen). Die Zeitform steht nur am letzten Verb. Mit 이다 heißt es „sowohl … als auch“: 그 사람은 가수면서 배우예요 (sie ist Sängerin und zugleich Schauspielerin).",
+     "-(으)면서 sagt, dass zwei Dinge gleichzeitig geschehen, mit einem Subjekt: 밥을 먹으면서 TV를 봐요 (ich sehe beim Essen fern), 걸으면서 전화하지 마세요 (telefonieren Sie nicht beim Gehen). Die Zeitform steht nur am letzten Verb. Mit 이다 heißt es „sowohl … als auch“: 그 사람은 가수면서 배우예요 (sie ist Sängerin und zugleich Schauspielerin).",
      "Manchmal zeigt es einen Gegensatz zwischen den beiden Handlungen: 다 알면서 왜 물어봐요? (Warum fragst du, obwohl du alles weißt?). Man darf es nicht mit -는 동안 verwechseln, das zwei verschiedene Subjekte erlaubt."
     ],
     "examples": [
@@ -972,7 +974,7 @@
       "id": "l3-myeonseo-3",
       "text": "걸으면서 전화하지 마세요.",
       "reading": "거르면서 전화하지 마세요.",
-      "translation": "Telefoniere nicht beim Gehen.",
+      "translation": "Telefonieren Sie nicht beim Gehen.",
       "focus": "걸으면서",
       "distractors": [
        "걷으면서",
@@ -988,6 +990,7 @@
      {
       "id": "l3-myeonseo-4",
       "text": "그 사람은 가수면서 배우예요.",
+      "reading": "그 사라믄 가수면서 배우예요.",
       "translation": "Sie ist Sängerin und zugleich Schauspielerin.",
       "focus": "가수면서",
       "distractors": [
@@ -1050,7 +1053,7 @@
       "focus": "가다가",
       "distractors": [
        "가서",
-       "가면서"
+       "가는다가"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1118,7 +1121,7 @@
       "focus": "들으면서",
       "distractors": [
        "듣다가",
-       "들었다가"
+       "듣으면서"
       ],
       "noOrder": true,
       "contrast": true,
@@ -1226,7 +1229,7 @@
       "focus": "와도",
       "distractors": [
        "와야",
-       "오면"
+       "와서"
       ],
       "noOrder": true,
       "contrast": true,

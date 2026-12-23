@@ -18,7 +18,7 @@
     ],
     "body": [
      "Koreanische Verben und Adjektive stehen im Wörterbuch mit -다: 가다 (gehen), 먹다 (essen), 좋다 (gut sein). Ohne -다 bleibt der Stamm. In der höflichen Form, die man mit Fremden, Kollegen und Älteren benutzt, bekommt der Stamm -아요 oder -어요. Entscheidend ist der letzte Vokal des Stamms: Bei ㅏ oder ㅗ kommt -아요 (좋다 → 좋아요, 앉다 → 앉아요), bei jedem anderen Vokal -어요 (먹다 → 먹어요, 읽다 → 읽어요). Jedes Verb auf 하다 wird zu 해요: 공부하다 → 공부해요, 일하다 → 일해요.",
-     "Endet der Stamm auf einen Vokal, verschmelzen die beiden Vokale meist: 가 + 아요 → 가요, 보 + 아요 → 봐요, 마시 + 어요 → 마셔요, 배우 + 어요 → 배워요, 되 + 어요 → 돼요. Dieselbe Form ist Aussage, Frage und Vorschlag; nur die Satzmelodie ändert sich: 가요. (Ich gehe.) 가요? (Gehst du?). Ein eigenes Verlaufspräsens gibt es hier nicht: 먹어요 heißt „ich esse“ und „ich esse gerade“, und das Subjekt fällt oft weg, wenn es klar ist."
+     "Endet der Stamm auf einen Vokal, verschmelzen die beiden Vokale meist: 가 + 아요 → 가요, 보 + 아요 → 봐요, 마시 + 어요 → 마셔요, 배우 + 어요 → 배워요, 되 + 어요 → 돼요. Dieselbe Form ist Aussage, Frage und Vorschlag; nur die Satzmelodie ändert sich: 가요. (Ich gehe.) 가요? (Gehst du?). Das einfache Präsens steht auch für gerade Ablaufendes: 먹어요 heißt „ich esse“ und „ich esse gerade“, und das Subjekt fällt oft weg, wenn es klar ist."
     ],
     "examples": [
      {
@@ -139,7 +139,7 @@
     ],
     "body": [
      "이다 (sein) verbindet ein Nomen mit dem, was es ist, und wird wie eine Endung an das Nomen geschrieben. In der höflichen Form heißt es nach einem Konsonanten 이에요 (선생님이에요, 한국 사람이에요) und nach einem Vokal 예요 (친구예요, 가수예요). Mit Fragezeichen und steigender Stimme fragt dieselbe Form: 이거 뭐예요? (Was ist das?).",
-     "Zwei typische Fehler: 이에요 steht nicht nach Adjektiven, die ihre eigenen Endungen haben (예뻐요, nicht 예쁘이에요), und es bedeutet nicht „es gibt“, das ist 있어요. Beachte auch die Aussprache: Nach einem Konsonanten wird dieser hinübergezogen, 학생이에요 (gesprochen 학쌩이에요), 책이에요 (gesprochen 채기에요). Die Verneinung ist 아니에요 (nächste Lektion)."
+     "Zwei typische Fehler: 이에요 steht nicht nach Adjektiven, die ihre eigenen Endungen haben (예뻐요, nicht 예쁘이에요), und es bedeutet nicht „es gibt“, das ist 있어요. Beachte auch die Aussprache: Ein Konsonant am Ende wird in 이 hinübergezogen, 책이에요 (gesprochen 채기에요), 집이에요 (gesprochen 지비에요). Man schreibt 이에요 und 예요, nie 이예요 (학생이에요, nicht 학생이예요). Die Verneinung ist 아니에요 (nächste Lektion)."
     ],
     "examples": [
      {
@@ -313,6 +313,7 @@
      {
       "id": "l1-anieyo-5",
       "text": "아니요, 한국 사람이 아니에요.",
+      "reading": "아니요, 한국 싸라미 아니에요.",
       "translation": "Nein, ich bin kein Koreaner.",
       "focus": "아니요",
       "distractors": [
@@ -339,7 +340,7 @@
     "id": "l1-topic",
     "level": "level-1",
     "title": "Das Thema: 은 und 는",
-    "summary": "은 oder 는 nach einem Nomen markiert, worum es im Satz geht: „was X betrifft“. 은 steht nach Konsonant, 는 nach Vokal: 저는, 오늘은. Es stellt auch eines einem anderen gegenüber: 커피는 좋아요 (Kaffee mag ich).",
+    "summary": "은 oder 는 nach einem Nomen markiert, worum es im Satz geht: „was X betrifft“. 은 steht nach Konsonant, 는 nach Vokal: 저는, 오늘은. Es stellt auch eines einem anderen gegenüber: 고기는 안 먹어요 (Fleisch esse ich nicht).",
     "pattern": [
      "Nomen (Konsonant) + 은: 이름은, 오늘은",
      "Nomen (Vokal) + 는: 저는, 친구는",
@@ -386,6 +387,7 @@
      {
       "id": "l1-topic-3",
       "text": "서울은 정말 커요.",
+      "reading": "서우른 정말 커요.",
       "translation": "Seoul ist wirklich groß.",
       "focus": "서울은",
       "distractors": [
@@ -847,7 +849,7 @@
       "translation": "Mein jüngeres Geschwister studiert an der Uni.",
       "focus": "대학교에",
       "distractors": [
-       "대학교를",
+       "대학교가",
        "대학교에서"
       ],
       "noOrder": true,

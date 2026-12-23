@@ -58,7 +58,7 @@
      {
       "id": "l2-hamnida-3",
       "text": "회의가 끝났습니다.",
-      "reading": "회의가 끈나씀니다.",
+      "reading": "회의가 끈낟씀니다.",
       "translation": "The meeting has ended.",
       "focus": "끝났습니다",
       "distractors": [
@@ -75,7 +75,7 @@
      {
       "id": "l2-hamnida-4",
       "text": "질문이 있습니까?",
-      "reading": "질무니 이씀니까?",
+      "reading": "질무니 읻씀니까?",
       "translation": "Are there any questions?",
       "focus": "있습니까",
       "distractors": [
@@ -141,7 +141,7 @@
     ],
     "body": [
      "-(으)ㄹ 거예요 is the everyday future. With your own actions it states a plan: 이번 주말에 영화를 볼 거예요 (I am going to watch a film this weekend), 내년에 한국에 갈 거예요 (I will go to Korea next year). With other people, adjectives or the weather it is a prediction: 내일은 비가 올 거예요 (It will probably rain tomorrow), 아마 바쁠 거예요 (He is probably busy).",
-     "After a vowel add -ㄹ 거예요, after a consonant -을 거예요; a stem ending in ㄹ just adds 거예요 (만들 거예요). In speech 거예요 sounds like (said 꺼예요) and is often written that way by mistake; the correct spelling is 거예요. The formal form is -(으)ㄹ 것입니다 or -(으)ㄹ 겁니다. For a quick promise to the listener, Korean prefers -(으)ㄹ게요 (a later lesson)."
+     "After a vowel add -ㄹ 거예요, after a consonant -을 거예요; a stem ending in ㄹ just adds 거예요 (만들 거예요). After -(으)ㄹ the 거 is tensed (said 꺼예요), so it is often written that way by mistake; the correct spelling is 거예요. The formal form is -(으)ㄹ 것입니다 or -(으)ㄹ 겁니다. For a quick promise to the listener, Korean prefers -(으)ㄹ게요 (a later lesson)."
     ],
     "examples": [
      {
@@ -273,7 +273,7 @@
      {
       "id": "l2-gesseoyo-2",
       "text": "와, 정말 맛있겠어요!",
-      "reading": "와, 정말 마시껟써요!",
+      "reading": "와, 정말 마싣께써요!",
       "translation": "Wow, that looks really tasty!",
       "focus": "맛있겠어요",
       "distractors": [
@@ -307,7 +307,7 @@
      {
       "id": "l2-gesseoyo-4",
       "text": "잘 모르겠어요.",
-      "reading": "잘 모르겓써요.",
+      "reading": "잘 모르게써요.",
       "translation": "I am not sure.",
       "focus": "모르겠어요",
       "distractors": [
@@ -341,7 +341,7 @@
      {
       "id": "l2-gesseoyo-6",
       "text": "어제 늦게 잤어요? 많이 피곤하겠어요.",
-      "reading": "어제 늗께 자써요? 마니 피곤하겓써요.",
+      "reading": "어제 늗께 자써요? 마니 피곤하게써요.",
       "translation": "Did you go to bed late? You must be very tired.",
       "focus": "피곤하겠어요",
       "distractors": [
@@ -482,7 +482,7 @@
     ],
     "body": [
      "-지 못하다 is the long partner of 못: 어제는 바빠서 운동하지 못했어요 (I was busy yesterday, so I could not exercise), 죄송하지만 참석하지 못합니다 (I am sorry, but I cannot attend). Like 못, it is used with verbs, and the reason often comes first with -아서/-어서 or -(으)니까.",
-     "Write 못하다 joined here (it is one word after -지), but write 못 apart in the short form: 못 가요. The pronunciation of 못해요 is (said 모태요). Do not mix it up with 못하다 as a verb on its own, \"to be bad at\": 노래를 못해요 (I am bad at singing)."
+     "Write 못하다 joined here (it is one word after -지), but write 못 apart in the short form: 못 가요. 못해요 is pronounced with an aspirated ㅌ (said 모태요). Do not mix it up with 못하다 as a verb on its own, \"to be bad at\": 노래를 못해요 (I am bad at singing)."
     ],
     "examples": [
      {
@@ -597,6 +597,7 @@
      {
       "id": "l2-buteo-kkaji-1",
       "text": "수업은 아홉 시부터 열두 시까지예요.",
+      "reading": "수어븐 아홉 씨부터 열두 시까지예요.",
       "translation": "Class is from nine to twelve.",
       "focus": "시부터",
       "distractors": [
@@ -634,7 +635,7 @@
       "translation": "It takes an hour from home to work.",
       "focus": "집에서",
       "distractors": [
-       "집부터",
+       "집에",
        "집까지"
       ],
       "noOrder": true,
@@ -934,7 +935,7 @@
     ],
     "body": [
      "Korean does not change the adjective for comparison. Mark the standard of comparison with 보다 and add 더 (more) if you like: 오늘이 어제보다 (더) 추워요 (Today is colder than yesterday), 저는 커피보다 차를 더 좋아해요 (I like tea more than coffee). Because 보다 marks the standard, the order is free: 어제보다 오늘이 추워요 means the same.",
-     "For the superlative use 가장 (written) or 제일 (spoken) before the adjective or verb: 한국에서 제일 높은 산 (the highest mountain in Korea), 가장 좋아하는 음식 (my favourite food). 덜 means \"less\": 이게 덜 매워요 (This is less spicy). Note that 보다 here is a particle; 보다 is also the verb \"to see\"."
+     "For the superlative use 가장 (a little more formal) or 제일 (very common in speech) before the adjective or verb: 한국에서 제일 높은 산 (the highest mountain in Korea), 가장 좋아하는 음식 (my favourite food). 덜 means \"less\": 이게 덜 매워요 (This is less spicy). Note that 보다 here is a particle; 보다 is also the verb \"to see\"."
     ],
     "examples": [
      {
@@ -1038,7 +1039,7 @@
      "같이 alone (adverb, said 가치) = together"
     ],
     "body": [
-     "처럼 and 같이 both attach to a noun and compare how something is or is done: 그 사람은 한국 사람처럼 한국말을 해요 (He speaks Korean like a Korean), 얼음같이 차가워요 (It is cold as ice). 처럼 is a little more common in writing; 같이 is pronounced (said 가치).",
+     "처럼 and 같이 both attach to a noun and compare how something is or is done: 그 사람은 한국 사람처럼 한국말을 해요 (He speaks Korean like a Korean), 얼음같이 차가워요 (It is cold as ice). 처럼 is a little more common in writing; 같이 is pronounced with ㅊ (said 가치).",
      "Before a noun use 같은, from the adjective 같다 (to be the same, to be like): 영화 같은 이야기 (a story like a film), 엄마 같은 선생님 (a teacher who is like a mother). On its own, as a separate word, 같이 means \"together\": 같이 가요 (Let's go together)."
     ],
     "examples": [
@@ -1191,7 +1192,7 @@
       "translation": "I go to school and study there.",
       "focus": "가서",
       "distractors": [
-       "가고서",
+       "갔어서",
        "가아서"
       ],
       "noOrder": true,
@@ -1209,7 +1210,7 @@
       "focus": "씻어서",
       "distractors": [
        "씻아서",
-       "씻고서"
+       "씻었어서"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1381,7 +1382,7 @@
      "이다: 학생이지만, 친구지만; set phrase: 죄송하지만"
     ],
     "body": [
-     "-지만 attaches to any stem and contrasts two clauses: 한국어는 어렵지만 재미있어요 (Korean is hard but fun), 그 식당은 비싸지만 맛있어요 (That restaurant is expensive but good). The first clause may carry the past: 열심히 공부했지만 시험을 못 봤어요 (I studied hard, but I did badly in the exam). It is pronounced with a tense ㅉ after a consonant: 작지만 (said 작찌만).",
+     "-지만 attaches to any stem and contrasts two clauses: 한국어는 어렵지만 재미있어요 (Korean is hard but fun), 그 식당은 비싸지만 맛있어요 (That restaurant is expensive but good). The first clause may carry the past: 열심히 공부했지만 시험을 못 봤어요 (I studied hard, but I did badly in the exam). After a stem ending in a consonant other than ㄹ it is pronounced with a tense ㅉ: 작지만 (said 작찌만).",
      "죄송하지만 and 실례지만 are polite openers, \"I am sorry, but\" and \"excuse me, but\": 실례지만 성함이 어떻게 되세요? (Excuse me, but what is your name?). At the start of a sentence, 하지만 or 그렇지만 mean \"but\": 맛있어요. 하지만 너무 비싸요."
     ],
     "examples": [

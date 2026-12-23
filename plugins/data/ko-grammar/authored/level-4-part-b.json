@@ -18,7 +18,7 @@
     ],
     "body": [
      "The passive suffix is fixed for each verb and must be learnt with it: 문이 닫혔어요 (The door has closed), 창문이 열려 있어요 (The window is open), 멀리 산이 보여요 (You can see the mountains in the distance), 이 책이 많이 팔렸어요 (This book has sold well), 음악 소리가 들려요 (I can hear music).",
-     "Korean uses the passive mainly for things that happen by themselves or whose doer does not matter, much less than English. For a resulting state add -아/어 있다: 문이 열려 있어요. For verbs without a suffix, -아/어지다 or 되다 serves: 만들어지다, 사용되다 (be used). 길이 막혀요 (The roads are jammed) is an everyday example."
+     "Korean uses the passive mainly for things that happen by themselves or whose doer does not matter, much less than English. For a resulting state add -아/어 있다: 문이 열려 있어요. For verbs without a suffix, -아/어지다 or 되다 serves: 만들어지다, 사용되다 (be used). 길이 막혀요 (The roads are jammed) is an everyday example. A person or animal as the doer takes 에게 or 한테: 모기한테 물렸어요 (I was bitten by a mosquito)."
     ],
     "examples": [
      {
@@ -92,7 +92,7 @@
      {
       "id": "l4-passive-5",
       "text": "출근 시간에는 길이 막혀요.",
-      "reading": "출근 시가네는 기리 마커요.",
+      "reading": "출근 시가네는 기리 마켜요.",
       "translation": "The roads are jammed at rush hour.",
       "focus": "막혀요",
       "distractors": [
@@ -393,14 +393,14 @@
      "usually followed by a negative result: 못, 늦다, 바쁘다, 힘들다"
     ],
     "body": [
-     "-느라고 explains that you were taken up by one activity, so you missed or suffered something: 게임하느라고 전화를 못 받았어요 (I missed your call because I was playing a game), 아침에 준비하느라 바빴어요 (I was busy getting ready in the morning). Both clauses have the same subject, and only verbs of action are used.",
+     "-느라고 explains that you were taken up by one activity, so you missed or suffered something: 게임하느라고 전화를 못 받았어요 (I missed your call because I was playing a game), 아침에 준비하느라 바빴어요 (I was busy getting ready in the morning). Both clauses have the same subject, only verbs of action are used, and the second clause cannot be a command or a suggestion.",
      "The verb before -느라고 does not take the past tense; the main verb carries it. It is a common way to apologise: 길을 찾느라고 늦었어요 (I am late because I was looking for the way). For a plain reason use -아서/어서 or -기 때문에."
     ],
     "examples": [
      {
       "id": "l4-neurago-1",
       "text": "숙제하느라고 못 잤어요.",
-      "reading": "숙쩨하느라고 몯 자써요.",
+      "reading": "숙쩨하느라고 몯 짜써요.",
       "translation": "I could not sleep because I was doing homework.",
       "focus": "숙제하느라고",
       "distractors": [
@@ -417,7 +417,7 @@
      {
       "id": "l4-neurago-2",
       "text": "게임하느라고 전화를 못 받았어요.",
-      "reading": "게임하느라고 전화를 몯 바다써요.",
+      "reading": "게임하느라고 전화를 몯 빠다써요.",
       "translation": "I missed your call because I was playing a game.",
       "focus": "게임하느라고",
       "distractors": [
@@ -540,6 +540,7 @@
      {
       "id": "l4-ppunman-2",
       "text": "그 사람은 노래를 잘할 뿐만 아니라 춤도 잘 춰요.",
+      "reading": "그 사라믄 노래를 잘할 뿐만 아니라 춤도 잘 춰요.",
       "translation": "She not only sings well but also dances well.",
       "focus": "뿐만",
       "distractors": [
@@ -628,6 +629,7 @@
      {
       "id": "l4-ljido-1",
       "text": "내일 비가 올지도 몰라요.",
+      "reading": "내일 비가 올찌도 몰라요.",
       "translation": "It might rain tomorrow.",
       "focus": "올지도",
       "distractors": [
@@ -666,7 +668,7 @@
       "focus": "갔을지도",
       "distractors": [
        "가을지도",
-       "갔는지도"
+       "갔ㄹ지도"
       ],
       "noOrder": true,
       "contrast": false,
@@ -719,11 +721,11 @@
     "id": "l4-pyeonida",
     "level": "level-4",
     "title": "Rather, tend to: -는 편이다",
-    "summary": "An adnominal form + 편이다 says something is \"rather, on the whole\" so: 저는 매운 음식을 잘 먹는 편이에요 (I tend to eat spicy food well), 이 동네는 조용한 편이에요 (This area is fairly quiet).",
+    "summary": "An adnominal form + 편이다 says something is \"rather, on the whole\" so: 저는 매운 음식을 잘 먹는 편이에요 (I tend to cope well with spicy food), 이 동네는 조용한 편이에요 (This area is fairly quiet).",
     "pattern": [
      "verbs + 는 편이다: 자주 가는 편이에요",
      "adjectives + (으)ㄴ 편이다: 큰 편이에요, 작은 편이에요",
-     "past habits: verbs -(으)ㄴ 편이다 (on the whole, did)"
+     "one past event: verbs -(으)ㄴ 편이다; a past tendency: -는 편이었다"
     ],
     "body": [
      "편 means \"side\", so -는 편이다 places something on one side of a scale without being absolute: 저는 일찍 일어나는 편이에요 (I am more of an early riser), 그 사람은 키가 큰 편이에요 (He is on the tall side), 한국어 발음은 쉬운 편이에요 (Korean pronunciation is relatively easy).",
@@ -833,7 +835,7 @@
     ],
     "body": [
      "With the first person, -(으)ㄹ 테니까 announces what the speaker will do so that the listener can act on it: 제가 표를 살 테니까 커피를 사세요 (I will buy the tickets, so you buy the coffee), 금방 갈 테니까 조금만 기다려 (I will be there soon, so wait a bit).",
-     "With a third person or a situation it expresses a confident guess: 길이 막힐 테니까 지하철을 타세요 (The roads will be jammed, so take the subway), 많이 피곤할 테니까 일찍 자요 (You must be tired, so go to bed early). Pronounce 할 테니까 with a tense ㅌ, said 할 테니까."
+     "With a third person or a situation it expresses a confident guess: 길이 막힐 테니까 지하철을 타세요 (The roads will be jammed, so take the subway), 많이 피곤할 테니까 일찍 자요 (You must be tired, so go to bed early)."
     ],
     "examples": [
      {
@@ -942,11 +944,11 @@
      {
       "id": "l4-geodeunyo-1",
       "text": "오늘은 못 가요. 약속이 있거든요.",
-      "reading": "오느른 몯 가요. 약쏘기 읻꺼드뇨.",
+      "reading": "오느른 몯 까요. 약쏘기 읻꺼드뇨.",
       "translation": "I cannot go today. I have plans, you see.",
       "focus": "있거든요",
       "distractors": [
-       "있어서요",
+       "있는거든요",
        "있는데요거든"
       ],
       "noOrder": true,
@@ -976,7 +978,7 @@
      {
       "id": "l4-geodeunyo-3",
       "text": "어제 못 왔어요. 아팠거든요.",
-      "reading": "어제 몯 와써요. 아팓꺼드뇨.",
+      "reading": "어제 모돠써요. 아팓꺼드뇨.",
       "translation": "I could not come yesterday. I was ill, you see.",
       "focus": "아팠거든요",
       "distractors": [
@@ -1010,7 +1012,7 @@
      {
       "id": "l4-geodeunyo-5",
       "text": "비가 와서 못 갔어요.",
-      "reading": "비가 와서 몯 가써요.",
+      "reading": "비가 와서 몯 까써요.",
       "translation": "It rained, so I could not go.",
       "focus": "와서",
       "distractors": [
@@ -1042,7 +1044,7 @@
     ],
     "body": [
      "In the \"as soon as\" sense the second clause is a promise or request: 일이 끝나는 대로 갈게요 (I will come as soon as work is finished), 결과가 나오는 대로 알려 주세요 (Let me know as soon as the results come out).",
-     "In the \"just as, in the way that\" sense it describes manner: 배운 대로 해 보세요 (Try doing it the way you learned), 생각한 대로 잘 됐어요 (It went as well as I thought). After nouns 대로 means \"according to\": 계획대로 (according to plan), 마음대로 하세요 (Do as you like)."
+     "In the \"just as, in the way that\" sense it describes manner: 배운 대로 해 보세요 (Try doing it the way you learned), 생각한 대로 잘 됐어요 (It went well, just as I had thought). After nouns 대로 means \"according to\": 계획대로 (according to plan), 마음대로 하세요 (Do as you like)."
     ],
     "examples": [
      {
@@ -1085,8 +1087,8 @@
       "translation": "Do as I say.",
       "focus": "말하는",
       "distractors": [
-       "말한",
-       "말할"
+       "말할",
+       "말해"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1186,7 +1188,7 @@
      {
       "id": "l4-bakke-2",
       "text": "어제 3시간밖에 못 잤어요.",
-      "reading": "어제 세시간바께 몯 자써요.",
+      "reading": "어제 세시간바께 몯 짜써요.",
       "translation": "I only slept three hours last night.",
       "focus": "못",
       "distractors": [
@@ -1367,7 +1369,7 @@
       "focus": "드시겠어요",
       "distractors": [
        "드실래요요",
-       "먹을래요"
+       "드시겠요"
       ],
       "noOrder": true,
       "contrast": true,
