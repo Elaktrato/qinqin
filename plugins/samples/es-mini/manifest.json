@@ -1,6 +1,6 @@
 {
-  "id": "es-demo",
-  "name": "Spanish–English demo dictionary",
+  "id": "es-mini",
+  "name": "Spanish mini dictionary (sample)",
   "version": "1.0",
   "type": "dictionary",
   "language": "es",

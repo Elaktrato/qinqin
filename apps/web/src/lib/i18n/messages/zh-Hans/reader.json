@@ -293,6 +293,7 @@
 	"reader.graded.kind.info": "说明文",
 	"reader.graded.kind.story": "故事",
 	"reader.graded.length": "{count, plural, other {# 字}}",
+	"reader.graded.lengthWords": "{count, plural, other {# 个词}}",
 	"reader.graded.level": "级别",
 	"reader.graded.loading": "正在加载分级读物…",
 	"reader.graded.newWords": "{count, plural, other {# 个超纲词}}",

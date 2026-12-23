@@ -1,14 +1,14 @@
 # Exam packs
 
-Practice exams for one level of one language (#659): `ja-exam-n1` holds questions at about JLPT N1, `zh-exam-hsk3`
-questions at about HSK 3 (the new HSK, in force from July 2026). An exam pack
+Practice exams for one level of one language (#659): `ja-exam-n1` holds questions at about JLPT N1, `zh-exam-hsk3` and
+`zh-exam-hsk4` questions at about HSK 3 and 4 (the new HSK, in force from July 2026). An exam pack
 is a collection of questions, each tagged with its section, its question type and, optionally, the dictionary word
 or grammar lesson it tests, and the paper the level's exam follows. A practice exam draws its questions from the
 collection at random, type by type, as many as the paper asks; a reading text and its questions are one item, so
 they are always drawn together and shown on one screen. There is no listening part.
 
 Nothing in a pack is taken from a JLPT or HSK paper, a preparation book or other published material
-(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/zh-exam-hsk3/AUTHORING.md`).
+(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/zh-exam-hsk3/AUTHORING.md`, `plugins/data/zh-exam-hsk4/AUTHORING.md`).
 
 ## Authored files and the build
 
@@ -51,6 +51,7 @@ The HSK types (sections `reading` and `writing`):
 | `word-bank` | `reading` | a bank with questions | each stem holds one gap `（　　）`; the bank holds the words |
 | `short-text` | `reading` | a text with questions | as above |
 | `medium-text` | `reading` | a text with questions | as above |
+| `passage-sentences` | `reading` | a text and a bank with questions | none needed: the text numbers its blanks `[1]` … `[n]`; the bank holds the sentences (or parts) that fill them |
 | `write-character` | `writing` | one question | the sentence with one gap holding the pinyin of the character to write, `（yě）` |
 
 A gap is `（` and `）` with only spaces (ASCII or U+3000) between them. An underline is two underscores on each side
@@ -115,6 +116,18 @@ A text item (`label` only when the passage holds several texts, each with its ow
    "bank": ["健康", "突然", "习惯", "满意", "安静", "经过"],
    "questions": [{"id": "hsk3-word-bank-0001-1", "stem": "图书馆里很（　　），大家都在看书。", "answer": 4,
                   "explanation": {"en": "…"}, "tests": {"word": {"form": "安静", "reading": "ānjìng"}}}]}
+  ```
+
+- A `passage-sentences` item is a bank item with a `passage` as well: its texts number their blanks `[1]` … `[n]`
+  from 1 in order, one question per blank in that order (as `text-grammar`), and a question's `stem` may be empty or
+  left out. Each blank takes a different bank option; a bank as long as the blanks has no distractor.
+
+  ```json
+  {"id": "hsk4-passage-sentences-0001", "section": "reading", "type": "passage-sentences",
+   "passage": {"texts": [{"text": "周末我常常去爬山。山不高，路也不难走，[1]。山上空气新鲜，[2]。"}]},
+   "bank": ["一个小时就能到山顶", "站在山顶能看到整个城市", "我们会在山下的小饭馆吃饭"],
+   "questions": [{"id": "hsk4-passage-sentences-0001-1", "answer": 0, "explanation": {"en": "…"}},
+                 {"id": "hsk4-passage-sentences-0001-2", "answer": 1, "explanation": {"en": "…"}}]}
   ```
 
 - A `write-character` question has no `choices` or `answer` but `accept`: 1 to 4 accepted answers (the character,

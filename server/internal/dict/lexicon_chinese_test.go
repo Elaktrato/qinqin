@@ -377,7 +377,7 @@ func TestLexiconJSONPack(t *testing.T) {
 func TestLexiconJSONDataOnlyLanguage(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	m := pack.Manifest{
-		ID: "es-demo", Name: "Demo Spanish dictionary", Version: "1.0", Type: "dictionary", Language: "es",
+		ID: "es-mini", Name: "Demo Spanish dictionary", Version: "1.0", Type: "dictionary", Language: "es",
 		License: "CC0", Attribution: "Qinqin test fixtures", Format: "json",
 	}
 	pk := lexPack(t, m, "dictionary.json", `{"entries": [
@@ -391,7 +391,7 @@ func TestLexiconJSONDataOnlyLanguage(t *testing.T) {
 	if got, want := readingList(hola), []string{"latin|Hola|hola"}; !reflect.DeepEqual(got, want) {
 		t.Errorf("readings = %v, want %v", got, want)
 	}
-	if got, want := senseGlosses(t, sqlDB, hola), []string{"es-demo: hello"}; !reflect.DeepEqual(got, want) {
+	if got, want := senseGlosses(t, sqlDB, hola), []string{"es-mini: hello"}; !reflect.DeepEqual(got, want) {
 		t.Errorf("senses = %v, want %v", got, want)
 	}
 }

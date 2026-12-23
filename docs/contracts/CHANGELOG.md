@@ -11,6 +11,40 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `conjugation` also applies to German, Spanish, Portuguese, Russian and Lithuanian, from the studied verbs'
   `conjugation` tables; its item key `<entryId>:<family>` takes a tense as the family there (`5678:preterite`), and
   the workspace-settings key `conjugation.families` names that language's tenses, with their own defaults.
+
+## Graded readers in word languages: German, Russian, Portuguese and Malay (contract 280)
+
+- **`graded/format.json`**: a file of a word language (a language whose profile has `segmentation: spaces`) writes its
+  paragraphs in the language's own script: digits and letters outside its script are refused (Chinese and Japanese
+  keep refusing Latin letters and digits); a gloss `reading` may be empty; new cases: a valid German file with an
+  empty reading, a valid Russian file, German digits, Russian Latin letters, German Han characters.
+- **`graded/catalogue.json`**: the catalogue lists `de`, `ms`, `pt` and `ru` texts beside `ja` and `zh`; a word
+  language's `length` counts words (letters for Chinese and Japanese). New entries: `de-a1-new-flat`, `ru-a1-hello`.
+
+## HSK 4 sentences into a passage (contract 279)
+
+- **Exam packs** (`exam-packs/README.md`): new reading type `passage-sentences`, a bank item with a `passage` whose
+  texts number their blanks `[1]` … `[n]`, one question per blank in order, each answering with a different bank
+  option; its questions' stems may be empty. `items.json` gains its valid and refused cases. The `exam` event keeps
+  such an item's texts and bank as it keeps the others'.
+
+## German grammar explained in English: a course lesson's own explanation language (contract 278)
+
+- **`courses/fill.json`**: a grammar lesson of the filled course carries `explained`, the language the named lesson is
+  explained in, when the lesson is installed and its pack is not explained in English (de-course names de-grammar-hr, explained in
+  Croatian, and lists the English de-grammar-en in `in`); absent means English. A client reads it as the named
+  lesson's language when it picks the lesson of the workspace's explanation language. New case: "grammar explained in
+  another language than English"; the fill input gains `explained` (pack id → language).
+
+## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence (contract 277)
+
+- **`topics/labels.json`** (#209, Korean plan K13): a labels file may have `license` `CC-BY-SA-2.0-KR` (labels adapted
+  from the Basic Korean Dictionary keep its licence), and an agent label may have `review` `suggested` (confidence
+  0.40): the labelling agent's suggestion, which no teacher agent has reviewed yet; `by` names the labeller. A new
+  `files` case pins both. The server embeds `labels/ko.json`: the 11,613 beginner and intermediate entries of
+  `ko-words`, keyed `krdict:<id>` (homographs apart), all `suggested` until their teacher review, so a Korean course
+  fills its units by theme. No route's answer changes shape.
+
 ## Lithuanian in the Reader (contract 276)
 
 - **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's

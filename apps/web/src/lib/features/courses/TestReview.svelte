@@ -73,7 +73,7 @@
 				</li>
 			{/each}
 			{#each review.grammar as point (point)}
-				{@const href = grammarLink(point)}
+				{@const href = grammarLink(grammar.get(point)?.[0]?.from ?? point)}
 				<li>
 					<Row
 						label={grammar.get(point)?.[0]?.title ?? point}

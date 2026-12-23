@@ -1,0 +1,601 @@
+{
+ "version": 1,
+ "language": "ms",
+ "scheme": "ms-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "ms-a1-new-friend",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Kawan baru",
+   "paragraphs": [
+    "— Hai! Siapa nama awak?",
+    "— Hai! Nama saya Aisyah. Awak pula?",
+    "— Saya Daniel. Awak tinggal di mana?",
+    "— Saya tinggal di Kuala Lumpur, dekat sekolah ini. Awak?",
+    "— Saya tinggal di Petaling Jaya. Awak pelajar di sini?",
+    "— Ya, saya pelajar baru. Saya belajar bahasa Inggeris dan bahasa Cina.",
+    "— Bagus! Saya juga belajar bahasa Cina. Jom kita belajar sama-sama.",
+    "— Boleh! Terima kasih, Daniel.",
+    "— Sama-sama. Jumpa esok!"
+   ],
+   "names": [
+    "Aisyah",
+    "Daniel",
+    "Kuala Lumpur",
+    "Petaling Jaya"
+   ],
+   "glosses": [
+    {
+     "word": "pula",
+     "reading": "",
+     "meaning": "in turn (Awak pula? = and you?)"
+    }
+   ]
+  },
+  {
+   "id": "ms-a1-my-family",
+   "level": 0,
+   "kind": "story",
+   "title": "Keluarga saya",
+   "paragraphs": [
+    "Nama saya Hafiz. Umur saya sepuluh tahun. Saya tinggal di sebuah rumah kecil di kampung dengan keluarga saya.",
+    "Ayah saya seorang guru. Dia mengajar di sekolah saya. Ibu saya bekerja di sebuah kedai roti. Roti ibu sangat sedap!",
+    "Saya ada seorang kakak dan seorang adik. Kakak saya suka membaca buku. Adik saya masih kecil. Dia suka bermain dengan kucing kami.",
+    "Pada hari Ahad, kami selalu makan nasi lemak di rumah nenek. Saya sayang keluarga saya."
+   ],
+   "names": [
+    "Hafiz"
+   ],
+   "glosses": [
+    {
+     "word": "nasi lemak",
+     "reading": "",
+     "meaning": "rice cooked in coconut milk, a common breakfast"
+    }
+   ]
+  },
+  {
+   "id": "ms-a1-breakfast",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Di kedai makan",
+   "paragraphs": [
+    "— Selamat pagi, cik. Nak makan apa?",
+    "— Selamat pagi. Saya nak roti canai satu, telur goreng satu.",
+    "— Nak minum apa?",
+    "— Teh tarik satu.",
+    "— Baik. Ada lagi?",
+    "— Tak ada. Terima kasih.",
+    "— Sama-sama. Makanan sampai sekejap lagi.",
+    "— Berapa semuanya?",
+    "— Semuanya tujuh ringgit.",
+    "— Ini duitnya. Terima kasih!",
+    "— Sama-sama. Datang lagi!"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "roti canai",
+     "reading": "",
+     "meaning": "flat fried bread"
+    },
+    {
+     "word": "teh tarik",
+     "reading": "",
+     "meaning": "\"pulled\" milk tea"
+    }
+   ]
+  },
+  {
+   "id": "ms-a1-rain",
+   "level": 0,
+   "kind": "story",
+   "title": "Hujan petang",
+   "paragraphs": [
+    "Hari ini panas. Pada waktu petang, Mei Ling berjalan pulang dari sekolah.",
+    "Tiba-tiba hujan turun. Mei Ling tidak membawa payung. Dia berlari ke sebuah kedai kecil.",
+    "Di kedai itu, ada seorang nenek. Nenek itu memberi Mei Ling teh panas. “Duduklah di sini dulu,” kata nenek itu.",
+    "Mereka bercakap dan minum teh. Selepas setengah jam, hujan berhenti. “Terima kasih, nenek!” kata Mei Ling. Kemudian dia pulang ke rumah dengan gembira."
+   ],
+   "names": [
+    "Mei Ling"
+   ],
+   "glosses": [
+    {
+     "word": "tiba-tiba",
+     "reading": "",
+     "meaning": "suddenly"
+    },
+    {
+     "word": "payung",
+     "reading": "",
+     "meaning": "umbrella"
+    }
+   ]
+  },
+  {
+   "id": "ms-a1-kl",
+   "level": 0,
+   "kind": "info",
+   "title": "Kuala Lumpur",
+   "paragraphs": [
+    "Kuala Lumpur ialah bandar paling besar di Malaysia. Ramai orang tinggal dan bekerja di sini.",
+    "Di Kuala Lumpur, ada banyak kedai, restoran, hotel dan pasar. Makanan di sini sedap dan tidak mahal.",
+    "Orang di Kuala Lumpur bercakap dalam bahasa Melayu, bahasa Inggeris, bahasa Cina dan bahasa Tamil.",
+    "Cuaca di sini panas sepanjang tahun. Pada waktu petang, hujan selalu turun. Jadi, jangan lupa bawa payung!"
+   ],
+   "names": [
+    "Kuala Lumpur",
+    "Malaysia",
+    "Tamil"
+   ],
+   "glosses": [
+    {
+     "word": "sepanjang",
+     "reading": "",
+     "meaning": "throughout, all through"
+    },
+    {
+     "word": "payung",
+     "reading": "",
+     "meaning": "umbrella"
+    }
+   ]
+  },
+  {
+   "id": "ms-a2-lost-phone",
+   "level": 1,
+   "kind": "story",
+   "title": "Telefon yang hilang",
+   "paragraphs": [
+    "Semalam, Amir naik bas ke tempat kerja seperti biasa. Apabila sampai di pejabat, dia mencari telefonnya di dalam beg, tetapi telefon itu tiada.",
+    "Amir sangat risau. Semua gambar dan nombor telefon kawan-kawannya ada di dalam telefon itu. Dia ingat dia menggunakan telefon itu di dalam bas.",
+    "Seorang kawan sepejabat meminjamkan telefonnya kepada Amir. Amir menelefon nombornya sendiri. Selepas beberapa kali, seorang lelaki menjawab.",
+    "“Saya jumpa telefon ini di dalam bas,” kata lelaki itu. “Saya ada di kedai kopi dekat stesen bas sampai pukul satu.”",
+    "Pada waktu rehat tengah hari, Amir pergi ke kedai kopi itu dan mendapat semula telefonnya. Amir sangat gembira. Dia membeli secawan kopi dan sepinggan mi goreng untuk lelaki itu."
+   ],
+   "names": [
+    "Amir"
+   ],
+   "glosses": [
+    {
+     "word": "risau",
+     "reading": "",
+     "meaning": "worried"
+    },
+    {
+     "word": "kawan sepejabat",
+     "reading": "",
+     "meaning": "colleague (from the same office)"
+    }
+   ]
+  },
+  {
+   "id": "ms-a2-doctor",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "Di klinik",
+   "paragraphs": [
+    "— Selamat pagi, encik. Apa masalah encik?",
+    "— Selamat pagi, doktor. Saya sakit kepala dan sakit tekak sejak tiga hari yang lalu.",
+    "— Encik ada demam?",
+    "— Ya, semalam saya rasa panas dan sejuk.",
+    "— Cuba buka mulut. Ya, tekak encik merah. Encik selesema.",
+    "— Teruk ke, doktor?",
+    "— Tidak teruk. Saya beri ubat untuk demam. Makan ubat ini tiga kali sehari selepas makan. Minum banyak air dan berehat di rumah.",
+    "— Boleh saya pergi kerja esok?",
+    "— Lebih baik encik berehat dua hari. Ini sijil cuti sakit.",
+    "— Terima kasih, doktor."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "tekak",
+     "reading": "",
+     "meaning": "throat"
+    },
+    {
+     "word": "demam",
+     "reading": "",
+     "meaning": "fever"
+    },
+    {
+     "word": "selesema",
+     "reading": "",
+     "meaning": "a cold"
+    },
+    {
+     "word": "cuti sakit",
+     "reading": "",
+     "meaning": "sick leave"
+    },
+    {
+     "word": "sijil",
+     "reading": "",
+     "meaning": "certificate (sijil cuti sakit: sick note)"
+    }
+   ]
+  },
+  {
+   "id": "ms-a2-hari-raya",
+   "level": 1,
+   "kind": "info",
+   "title": "Hari Raya Aidilfitri",
+   "paragraphs": [
+    "Hari Raya Aidilfitri ialah hari besar bagi orang Islam di Malaysia. Hari Raya datang selepas sebulan berpuasa pada bulan Ramadan.",
+    "Sebelum Hari Raya, ramai orang yang bekerja di bandar balik ke kampung. Jalan raya menjadi sangat sesak. Orang Malaysia menyebut perjalanan ini sebagai “balik kampung”.",
+    "Pada pagi Hari Raya, keluarga memakai baju baru dan pergi ke masjid untuk solat Hari Raya. Selepas itu, anak-anak meminta maaf kepada ibu bapa mereka.",
+    "Kemudian, mereka makan ketupat, rendang dan kuih. Kawan-kawan dan jiran datang ke rumah. Kanak-kanak suka Hari Raya kerana mereka mendapat duit raya dalam sampul kecil."
+   ],
+   "names": [
+    "Hari Raya Aidilfitri",
+    "Hari Raya",
+    "Islam",
+    "Malaysia",
+    "Ramadan"
+   ],
+   "glosses": [
+    {
+     "word": "berpuasa",
+     "reading": "",
+     "meaning": "to fast"
+    },
+    {
+     "word": "sesak",
+     "reading": "",
+     "meaning": "congested, crowded"
+    },
+    {
+     "word": "masjid",
+     "reading": "",
+     "meaning": "mosque"
+    },
+    {
+     "word": "ketupat",
+     "reading": "",
+     "meaning": "rice cake in woven palm leaves"
+    },
+    {
+     "word": "rendang",
+     "reading": "",
+     "meaning": "spicy slow-cooked meat"
+    },
+    {
+     "word": "sampul",
+     "reading": "",
+     "meaning": "envelope"
+    },
+    {
+     "word": "sebagai",
+     "reading": "",
+     "meaning": "as (menyebut X sebagai Y: to call X Y)"
+    }
+   ]
+  },
+  {
+   "id": "ms-a2-birthday",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "Hadiah untuk ayah",
+   "paragraphs": [
+    "— Kak, hari Sabtu ini hari jadi ayah. Kakak dah beli hadiah?",
+    "— Belum lagi. Kau ada idea?",
+    "— Ayah suka memasak. Apa kata kita beli kuali baru untuk dia?",
+    "— Bagus idea tu! Kuali lama ayah pun dah buruk.",
+    "— Tapi kuali yang bagus mahal. Duit saya tak cukup.",
+    "— Tak apa, kita bayar sama-sama. Esok selepas sekolah kita pergi ke pasar raya.",
+    "— Boleh. Kita beli kek juga?",
+    "— Kek biar mak yang buat. Kek mak paling sedap!"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "hari jadi",
+     "reading": "",
+     "meaning": "birthday"
+    },
+    {
+     "word": "kuali",
+     "reading": "",
+     "meaning": "wok"
+    }
+   ]
+  },
+  {
+   "id": "ms-a2-train",
+   "level": 1,
+   "kind": "story",
+   "title": "Naik kereta api ke Ipoh",
+   "paragraphs": [
+    "Pada cuti sekolah yang lalu, Siti dan adiknya pergi ke Ipoh dengan kereta api. Perjalanan dari Kuala Lumpur mengambil masa kira-kira dua setengah jam.",
+    "Di dalam kereta api, mereka melihat ke luar tingkap. Mereka nampak ladang kelapa sawit, bukit hijau dan kampung kecil.",
+    "Di Ipoh, nenek mereka menunggu di stesen. Nenek membawa mereka makan di sebuah kedai kopi lama. Mereka minum kopi putih Ipoh yang terkenal dan makan roti bakar.",
+    "Petang itu, mereka berjalan-jalan di bandar lama dan melihat lukisan besar di dinding. Malam itu, Siti berkata, “Saya mahu datang ke Ipoh lagi!”"
+   ],
+   "names": [
+    "Siti",
+    "Ipoh",
+    "Kuala Lumpur"
+   ],
+   "glosses": [
+    {
+     "word": "kira-kira",
+     "reading": "",
+     "meaning": "about, approximately"
+    },
+    {
+     "word": "kelapa sawit",
+     "reading": "",
+     "meaning": "oil palm"
+    },
+    {
+     "word": "terkenal",
+     "reading": "",
+     "meaning": "famous"
+    }
+   ]
+  },
+  {
+   "id": "ms-b1-first-day",
+   "level": 2,
+   "kind": "story",
+   "title": "Hari pertama bekerja",
+   "paragraphs": [
+    "Pada hari Isnin, Farid mula bekerja di sebuah syarikat komputer di Pulau Pinang. Dia baru tamat belajar di universiti beberapa bulan yang lalu, jadi dia agak gementar.",
+    "Dia bangun awal pagi kerana tidak mahu lambat. Dia begitu gementar sehingga hampir tidak dapat makan sarapan.",
+    "Di pejabat, ketuanya, Puan Lim, menunjukkan meja kerja Farid dan memperkenalkannya kepada rakan-rakan sekerja. Semua orang peramah, tetapi Farid tidak dapat mengingati nama semua orang.",
+    "Pada waktu makan tengah hari, mereka makan bersama di kantin. Seorang rakan sekerja yang lebih tua bercerita bahawa pada hari pertamanya dia menyangka pengurus syarikat itu seorang pelatih baru. Semua orang ketawa, dan akhirnya Farid berasa lebih tenang.",
+    "Malam itu, dia menelefon ibunya. “Macam mana hari ini?” tanya ibunya. “Penat,” jawab Farid, “tetapi saya rasa saya akan suka bekerja di sana.”"
+   ],
+   "names": [
+    "Farid",
+    "Pulau Pinang",
+    "Lim"
+   ],
+   "glosses": [
+    {
+     "word": "kantin",
+     "reading": "",
+     "meaning": "canteen"
+    },
+    {
+     "word": "gementar",
+     "reading": "",
+     "meaning": "nervous"
+    },
+    {
+     "word": "peramah",
+     "reading": "",
+     "meaning": "friendly"
+    },
+    {
+     "word": "menyangka",
+     "reading": "",
+     "meaning": "to assume, to think wrongly"
+    },
+    {
+     "word": "pengurus",
+     "reading": "",
+     "meaning": "manager"
+    },
+    {
+     "word": "pelatih",
+     "reading": "",
+     "meaning": "trainee, intern"
+    },
+    {
+     "word": "tenang",
+     "reading": "",
+     "meaning": "calm"
+    }
+   ]
+  },
+  {
+   "id": "ms-b1-flat",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "Bilik untuk disewa",
+   "paragraphs": [
+    "— Helo, selamat petang. Saya telefon tentang iklan bilik untuk disewa. Bilik itu masih kosong?",
+    "— Selamat petang. Ya, masih kosong. Encik mahu datang tengok?",
+    "— Ya, tetapi sebelum itu saya ada beberapa soalan. Berapa sewa sebulan?",
+    "— Lima ratus ringgit sebulan, termasuk air dan elektrik.",
+    "— Ada internet? Saya bekerja dari rumah, jadi saya memerlukan bilik yang tenang dan internet yang laju.",
+    "— Ada. Kawasan ini juga sangat tenang dan selamat, kerana ada pengawal keselamatan dua puluh empat jam. Encik juga boleh berkongsi mesin basuh dengan penyewa lain.",
+    "— Jauh tak dari stesen LRT?",
+    "— Tak jauh, lebih kurang sepuluh minit berjalan kaki. Dekat sini pun ada kedai makan dan pasar raya.",
+    "— Bagus. Boleh saya datang tengok malam ini?",
+    "— Boleh. Datang pukul lapan. Nanti saya hantar alamat."
+   ],
+   "names": [
+    "LRT"
+   ],
+   "glosses": [
+    {
+     "word": "penyewa",
+     "reading": "",
+     "meaning": "tenant"
+    },
+    {
+     "word": "iklan",
+     "reading": "",
+     "meaning": "advertisement"
+    },
+    {
+     "word": "sewa",
+     "reading": "",
+     "meaning": "rent"
+    },
+    {
+     "word": "termasuk",
+     "reading": "",
+     "meaning": "including"
+    },
+    {
+     "word": "mesin basuh",
+     "reading": "",
+     "meaning": "washing machine"
+    }
+   ]
+  },
+  {
+   "id": "ms-b1-durian",
+   "level": 2,
+   "kind": "info",
+   "title": "Durian, raja buah",
+   "paragraphs": [
+    "Di Malaysia, durian dikenali sebagai “raja buah”. Buah ini besar, berduri dan mempunyai bau yang sangat kuat. Ada orang suka baunya, ada juga yang tidak tahan langsung.",
+    "Kerana baunya yang kuat, buah ini tidak dibenarkan di banyak hotel, dan juga dalam pengangkutan awam seperti kereta api dan bas.",
+    "Musim buah ini biasanya pada pertengahan tahun. Pada masa itu, banyak gerai di tepi jalan menjualnya. Orang datang dari jauh untuk merasa buah yang terbaik, seperti Musang King.",
+    "Selain dimakan begitu sahaja, buah ini juga sesuai untuk membuat kuih, aiskrim dan dodol. Bagi ramai orang Malaysia, makan durian bersama keluarga ialah satu kenangan yang manis."
+   ],
+   "names": [
+    "Malaysia",
+    "Musang King"
+   ],
+   "glosses": [
+    {
+     "word": "durian",
+     "reading": "",
+     "meaning": "durian, a large spiky fruit"
+    },
+    {
+     "word": "berduri",
+     "reading": "",
+     "meaning": "thorny, spiky"
+    },
+    {
+     "word": "tahan",
+     "reading": "",
+     "meaning": "to stand, to bear"
+    },
+    {
+     "word": "pengangkutan awam",
+     "reading": "",
+     "meaning": "public transport"
+    },
+    {
+     "word": "gerai",
+     "reading": "",
+     "meaning": "stall"
+    },
+    {
+     "word": "pertengahan",
+     "reading": "",
+     "meaning": "middle (pertengahan tahun: mid-year)"
+    },
+    {
+     "word": "dodol",
+     "reading": "",
+     "meaning": "sweet sticky toffee-like treat"
+    },
+    {
+     "word": "kenangan",
+     "reading": "",
+     "meaning": "memory"
+    }
+   ]
+  },
+  {
+   "id": "ms-b1-grandma",
+   "level": 2,
+   "kind": "story",
+   "title": "Nenek dan telefon pintar",
+   "paragraphs": [
+    "Nenek saya berumur lapan puluh tiga tahun dan tinggal seorang diri di sebuah kampung di Kelantan. Pada hari jadinya, kami memberinya sebuah telefon pintar supaya dia dapat melihat kami lebih kerap.",
+    "Pada mulanya, nenek tidak berminat langsung. “Nak buat apa dengan benda ini?” tanya nenek. “Nenek dah ada telefon!”",
+    "Jadi, pada hujung minggu berikutnya, saya pergi melawatnya dan menerangkan semuanya dengan sabar: cara membuat panggilan, mengambil gambar dan menghantar mesej. Pada awalnya, dia selalu tersalah tekan, tetapi dia tidak berputus asa.",
+    "Dua minggu kemudian, saya menerima mesej pertamanya. Mesej itu pendek dan ada banyak salah ejaan, tetapi di hujungnya ada gambar muka tersenyum.",
+    "Sekarang, nenek membuat panggilan video hampir setiap malam. Baru-baru ini, dia mula menghantar gambar bunga-bunga di halamannya. Kadang-kadang saya tertanya-tanya, siapa sebenarnya yang mengajar siapa."
+   ],
+   "names": [
+    "Kelantan"
+   ],
+   "glosses": [
+    {
+     "word": "telefon pintar",
+     "reading": "",
+     "meaning": "smartphone"
+    },
+    {
+     "word": "kerap",
+     "reading": "",
+     "meaning": "often"
+    },
+    {
+     "word": "berputus asa",
+     "reading": "",
+     "meaning": "to give up"
+    },
+    {
+     "word": "ejaan",
+     "reading": "",
+     "meaning": "spelling"
+    },
+    {
+     "word": "halaman",
+     "reading": "",
+     "meaning": "yard, garden"
+    }
+   ]
+  },
+  {
+   "id": "ms-b1-batik",
+   "level": 2,
+   "kind": "info",
+   "title": "Batik",
+   "paragraphs": [
+    "Batik ialah kain yang dihiasi dengan corak dan warna yang cantik. Di Malaysia, kain ini terkenal terutamanya di negeri-negeri pantai timur seperti Kelantan dan Terengganu.",
+    "Ada dua cara utama untuk membuatnya. Bagi cara pertama, corak dilukis dengan tangan menggunakan lilin panas. Bagi cara kedua, corak dicetak dengan blok logam. Selepas itu, tukang mewarnakan kain, kemudian membuang lilin itu supaya corak kelihatan.",
+    "Batik Malaysia terkenal dengan corak bunga dan daun yang besar dan warna yang terang. Coraknya jarang menunjukkan manusia atau haiwan.",
+    "Sekarang, kain ini dipakai bukan sahaja pada majlis penting, tetapi juga di pejabat. Di Malaysia, pekerja kerajaan memakai baju batik pada hari-hari tertentu."
+   ],
+   "names": [
+    "Malaysia",
+    "Kelantan",
+    "Terengganu"
+   ],
+   "glosses": [
+    {
+     "word": "batik",
+     "reading": "",
+     "meaning": "batik, cloth patterned with wax and dye"
+    },
+    {
+     "word": "corak",
+     "reading": "",
+     "meaning": "pattern"
+    },
+    {
+     "word": "lilin",
+     "reading": "",
+     "meaning": "wax"
+    },
+    {
+     "word": "dicetak",
+     "reading": "",
+     "meaning": "printed"
+    },
+    {
+     "word": "logam",
+     "reading": "",
+     "meaning": "metal"
+    },
+    {
+     "word": "terang",
+     "reading": "",
+     "meaning": "bright"
+    }
+   ]
+  }
+ ]
+}

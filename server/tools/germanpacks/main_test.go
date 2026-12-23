@@ -19,7 +19,8 @@ func buildSample(t *testing.T) string {
 	var log bytes.Buffer
 	err := run([]string{"build", "--wiktionary", "testdata/dewiktionary-sample.jsonl", "--version", "2026-12-18", "--out", out,
 		"--rules", rulesPath, "--freq", "testdata/freq.txt",
-		"--tatoeba-de", "testdata/deu.tsv", "--tatoeba-hr", "testdata/hrv.tsv", "--tatoeba-links", "testdata/links.tsv", "--tatoeba-version", "2026-12-17"}, &log)
+		"--tatoeba-de", "testdata/deu.tsv", "--tatoeba-hr", "testdata/hrv.tsv", "--tatoeba-links", "testdata/links.tsv", "--tatoeba-version", "2026-12-17",
+		"--tatoeba-en", "testdata/eng.tsv", "--tatoeba-links-en", "testdata/links-en.tsv"}, &log)
 	if err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
@@ -114,6 +115,24 @@ func TestBuildSentences(t *testing.T) {
 	// Shortest first; "Hause" files under Haus through the rule table, "gehe" under gehen.
 	if h := groups[0].Sentences; len(h) != 2 || h[0].ID != 11 || h[1].ID != 10 || h[1].TBy != "carla" || h[0].TBy != "" {
 		t.Errorf("Haus sentences: %+v", h)
+	}
+	// The English pair: the same German sentences with their English translations, in a pack of its own that states
+	// its translation language (the Croatian one too).
+	en := readEntries[outGroup](t, filepath.Join(out, "de-sentences-tatoeba-en", "sentences.json"))
+	if len(en) != 2 || en[0].Word != "Haus" || len(en[0].Sentences) != 2 || en[0].Sentences[1].TBy != "dave" {
+		t.Fatalf("English groups: %+v", en)
+	}
+	for id, want := range map[string]string{idSentences: "hr", "de-sentences-tatoeba-en": "en"} {
+		b, err := os.ReadFile(filepath.Join(out, id, "manifest.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var m struct {
+			GlossLanguage string `json:"glossLanguage"`
+		}
+		if err := json.Unmarshal(b, &m); err != nil || m.GlossLanguage != want {
+			t.Errorf("%s: glossLanguage %q, want %q (%v)", id, m.GlossLanguage, want, err)
+		}
 	}
 }
 
