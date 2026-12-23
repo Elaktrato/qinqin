@@ -4,3 +4,204 @@
 # "drop" are left out; when none of "first" is found, the word is not filled and filled.tsv lists it. Lists are
 # comma-separated German (or English) headwords as the tables write them.
 lang	word	first	latam	drop	reason
+# The teachers' read of the first real build (2026-12-23, REVIEW.md "Fill round 1"): the held and "read:" groups and
+# the 300 most frequent filled words. A first of - is never offered: the word keeps no German meaning (all were wrong).
+de	perro salchicha	Dachshund			Standard term in Spain too; fine to fill
+de	portamonedas	Portemonnaie			Common in Spain; fine to fill
+de	lavamanos	Waschbecken			Used in Spain (alongside lavabo); fine to fill
+de	zopilote	Rabengeier			Standard Spanish bird name (Coragyps atratus); fine as species name
+de	garrapatero	Glattschnabelani			Standard Spanish bird name (garrapatero aní)
+de	que	dass		die	Main sense is the conjunction 'dass'; bare 'die' as relative pronoun is misleading
+de	en	auf		binnen	'binnen' is not a sense of en; keep spatial meanings
+de	con	mit		nebst	'nebst' is dated/formal, not a gloss for con
+de	querer	-		Wille	Noun el querer = love/affection, not 'Wille'
+de	si	wenn		wo	Main sense 'wenn/ob'; 'wo' is wrong
+de	yo	-		Selbst	Freud's ego is 'das Ich', not 'Selbst'
+de	saber	-		Können	Noun el saber = Wissen, not Können
+de	aquí	hier		hüben, herüber	Drop regional/directional glosses; aquí = hier
+de	más	plus		desto	'desto' is not a gloss for más
+de	creer	glauben		wähnen	'wähnen' is archaic/literary
+de	solo	allein		halt	'halt' (modal particle) is not a sense of solo
+de	pasar	geschehen		reisen, verabschieden	pasar is not 'reisen'; passing a law is aprobar in Spain
+de	muy	-		hoch, hellauf, längst	muy = sehr; none of the filled meanings fit
+de	venir	kommen		ausbleiben, : ausbleiben	'ausbleiben' is the opposite (no venir la regla)
+de	llamar	rufen		antelefonieren	'antelefonieren' is rare/regional
+de	padre	-	cool		'padre' = cool is Mexican slang; Spain slang means 'huge'
+de	cosa	Sache		Laden, Dingens, Chose, : Dingens	Drop colloquial/dated synonyms
+de	señor	Herr		Mister	'Mister' is not a German gloss for señor
+de	trabajar	arbeiten		hackeln	Austrian slang
+de	entonces	dann		derzeit	'derzeit' means currently in modern German
+de	quedar	bleiben		abbleiben	Dialectal German
+de	también	auch		obendrein, dito	Not glosses of también
+de	sobre	Briefumschlag		Couvert	Swiss spelling
+de	entrar	eintreten		eingeben	'enter data' is introducir in Spain
+de	seguro	sicher		gewandt, unverzagt, idiotensicher	Wrong senses
+de	dinero	Geld		Para	Turkish-derived slang
+de	intentar	versuchen		beabsichtigen, intendieren, gedenken	intentar = versuchen in Spain; 'intend' sense obsolete
+de	importar	importieren		sich jucken	Regional slang
+de	tanto	-		desto	Not a gloss for tanto
+de	usar	benutzen		verwerten	Wrong sense
+de	realmente	wahrhaftig		geradezu, überhaupt	Not glosses of realmente
+de	sacar	herausnehmen			Main meaning is 'herausnehmen'
+de	cuidar	pflegen		gaumen	'gaumen' is Swiss dialect
+de	probar	kosten			Main Spain sense is to try/taste
+de	caso	Fall			Fall is the main meaning; Kasus is grammar only
+de	leer	lesen		eröffnen	Wrong sense
+de	tocar	berühren			Main sense is 'berühren'
+de	rápido	schnell		dalli	Colloquial/dated interjection
+de	genial	genial		dufte	'dufte' is dated slang
+de	enviar	schicken		expedieren	Rare/technical
+de	camino	Weg		Gehsteig	camino is not a pavement
+de	pues	denn		maßen	Archaic
+de	detener	aufhalten			Main sense 'anhalten/aufhalten'
+de	echar	verjagen		setzen	'setzen' is not a sense of echar
+de	robar	stehlen		fringsen	Cologne dialect
+de	cerrar	schließen		vermauern	Too narrow/odd sense
+de	hacia	nach		gen	Archaic/poetic
+de	punto	Punkt			Main meaning Punkt
+de	parar	stoppen	stellen		'parar' = stellen/aufstellen is Latin American
+de	justo	gerecht		träf	'träf' is Swiss
+de	asesinar	ermorden			Main meaning ermorden
+de	suficiente	hinlänglich		suffizient	Rare learned word
+de	romper	brechen			Main meaning brechen
+de	subir	steigen			Main meaning steigen
+de	guerra	Krieg		Orlog	Archaic
+de	presentar	präsentieren			Main meaning
+de	molestar	stören		sekkieren	Austrian
+de	oportunidad	Chance		Opportunität	Rare learned word
+de	vender	verkaufen		schenken, verschleißen, als Wirt: schenken	Obsolete/odd senses
+de	próximo	nächst			Main meaning
+de	mandar	befehlen		walten	Wrong sense
+de	idiota	-		Tor	Archaic German
+de	unir	fügen		verlinken	Wrong sense
+de	desaparecer	verschwinden		sich entschweben	Not a German word in use
+de	guay	cool		dufte, steil	Dated/youth slang
+de	choricear	klauen		schoren	Dialectal German
+de	chorizar	-		schoren	Dialectal German (rare word)
+de	currar	malochen		roboten	Dated slang
+de	despotricar	wettern		raunzen	Austrian 'raunzen' means grumble
+de	mocoso	Blage		Schnottküken	Dialectal German
+de	hacer daño	wehtun		benachteiligen	Main meaning wehtun
+de	golilla	-	Unterlegscheibe		Washer sense is Chilean; Spain = ruff
+de	cabezota	bockig		aufmüpfig	'aufmüpfig' = rebellious, not stubborn
+de	impepinable	-		alternativlos	Means 'unbestreitbar', not 'alternativlos'
+de	chombo	-		Truthahngeier	Wrong: Panama ethnic slur, not a bird
+de	farra	-		Felchen, Rheinanke, Renke, Maräne	Obscure fish sense, wrongly labelled; farra = party
+de	carro	-	Spanien; Lateinamerika:, Auto, Straßenbahn		carro = Auto is Latin American; Spain = Karren/Wagen
+de	celular	-	Kurzform: Handy		Spain says móvil
+de	bodega	Bodega		Bauch, Schiff: Bauch	'Bauch' is wrong; ship's hold is Laderaum
+de	frutilla	-	regional auch: Erdbeere, Erdbeere		Spain says fresa
+de	licencia	-	Kurzwort: Führerschein		Spain says carné de conducir
+de	living	-	Am.: Wohnzimmer		Rioplatense/Chile; Spain says salón
+de	anteojos de sol	-	Am.: Sonnenbrille		Spain says gafas de sol
+de	humear	-		je nach Kontext: blaken	Obscure German
+de	encerar	-		Boden: wichsen	Dated, unwanted connotation; encerar = wachsen
+de	parlotear	quatschen (viel (und häufig Unsinn) reden/erzählen)		je nach Kontext: salbadern	Dated German
+de	algara	-		je nach Kontext: Razzia	Historical mounted raid, not a police raid
+de	pena	Strafe		Feder, je nach Kontext auch: Feder	'Feder' is not a sense of pena
+de	arresto	-		je nach Kontext: Knast	arresto = Festnahme/Arrest
+de	reconciliación	-		: Wiedervereinigung	Wrong sense
+de	entuerto	-		je nach Kontext: Tort	Archaic German
+de	halar	-		Segel: fieren	Wrong: fieren = let out, halar = haul
+de	noticia	Nachricht		Hiobsbotschaft, je nach Kontext: Hiobsbotschaft, desastrosa: Hiobsbotschaft, funesta: Hiobsbotschaft, horrorosa: Hiobsbotschaft, mala: Hiobsbotschaft	Hiobsbotschaft = bad news only (mala noticia)
+de	levadura	-		je nach Kontext: Sauerteig	levadura = Hefe
+de	multar	-		gebührenpflichtig: verwarnen	multar = mit einer Geldstrafe belegen
+de	protocolizar	-		Informatik: protokollieren	Means to notarise
+de	avispón	-		Ekuador: Holzbiene	avispón = Hornisse
+de	limón	Zitrone	Limone		Lime sense is Latin American
+de	concha	Schale	Muschi	Möse, Fut	Vulgar sense is Rioplatense; drop duplicates
+de	picar	naschen		durchdrehen, schnabulieren	Wrong/odd senses
+de	pasaje	Passage	Fahrkarte, Fahrschein, Flugschein		Ticket sense is Latin American (Spain: billete)
+de	culear	-	vögeln		Vulgar sense is Latin American
+de	pretender	beabsichtigen	vorgeben	intendieren, prätendieren	'pretend' sense is LatAm/proscribed; drop rare words
+de	mantecado	-	Milcheis		Spain: Christmas pastry; ice cream is Caribbean
+de	ampolleta	-	Glühbirne		Chilean
+de	espeso	zäh		rauch	Obscure/dialect German
+de	lazo	Schlaufe		Masche	Austrian
+de	garabatear	kritzeln		klieren	Dialect German
+de	bicicleta	Fahrrad		Velo	Swiss
+de	cortada	-	Abkürzung		Shortcut sense is Latin American
+de	piso	Stockwerk	Fußboden, Boden		Floor-surface sense is mainly LatAm; Spain = Stockwerk/Wohnung
+de	parlante	-	Lautsprecher		Spain says altavoz
+de	chupar	saugen		zuzeln	Bavarian/Austrian
+de	tigre	Tiger	Jaguar		Jaguar sense is Latin American
+de	maestro	Lehrer		Meisterin	Wrong gender
+de	disparate	Unsinn		Schmafu	Austrian
+de	hongo	-		Schwamm	Dialect; hongo = Pilz
+de	carpeta	Ordner		Portefeuille	Wrong/dated
+de	carrete	-	Fete		Chilean slang
+de	buey	Ochse		Elch	Wrong sense
+de	montacargas	Lastenaufzug	Gabelstapler		Forklift sense is Mexican
+de	pieza	Stück	Zimmer		Room sense is Latin American
+de	parado	arbeitslos		hackenstad, hacknstad, hockenstad, hocknstad	Austrian dialect words
+de	diablo	Teufel		Schaitan	Islamic term, not a gloss
+de	ligar	anmachen		anmachen	Main Spain sense is flirting; not 'pick a fight'
+de	bañero	-	Bademeister		Rioplatense/Chile; Spain says socorrista
+de	arveja	-	Erbse		LatAm/Canaries; Spain says guisante
+de	mordida	-	Bakschisch, Schmiergeld, Bestechungsgeld	Fakelaki	Bribe sense is Mexican; 'Fakelaki' is Greek
+de	regadera	Gießkanne	Dusche		Shower sense is Latin American
+de	departamento	Abteilung	Appartement		Apartment sense is Latin American
+de	subterráneo	-	Untergrundbahn, U-Bahn		Rioplatense; Spain says metro
+de	corpiño	Mieder	Büstenhalter		Bra sense is Rioplatense
+de	corchete	-	Heftklammer		Staple sense is Chilean (Spain: grapa)
+de	suéter	-		Strickjacke	suéter = Pullover, not cardigan
+de	cuerno	-		Schnecke	Hunting jargon
+de	ticket	Eintrittskarte		Kassazettel	Austrian
+de	gallina	Huhn		Hendl	Bavarian/Austrian
+de	bodeguero	-		Kellner	Misleading (Kellner = waiter today)
+de	patín	Schlittschuh		Trottinett	Swiss; scooter is patinete
+de	desparpajo	Ungezwungenheit	Chaos, Verwirrung		Mess sense is Central American
+de	borra	Bodensatz		Kalaumes, Schmontius	Obscure German
+de	pasto	Weide		Espan	Dialect German
+de	rico	reich		gewandt	Wrong sense
+de	chupete	Schnuller	Dauerlutscher		Lollipop sense is LatAm/Canaries
+de	oficialismo	-		Bürokratie	Means pro-government forces
+de	verraco	Eber		Watz	Dialect German
+de	parrilla	Grill	Dachgepäckträger		Roof rack sense is Latin American (Spain: baca)
+de	chupón	Nuckel	Knutschfleck		Hickey sense is LatAm (Spain: chupetón)
+de	llanta	Felge	Autoreifen		Tyre sense is Latin American
+de	boleto	-	Eintrittskarte, Ticket, Fahrschein		LatAm; Spain says billete/entrada
+de	penca	-	Pimmel		Vulgar sense is Latin American
+de	guerrero	Kämpfer		Recke	Archaic
+de	capear	-	schwänzen		Guatemalan
+de	estufa	Ofen		Rein	Austrian
+de	devanar	aufwickeln		weifen	Obscure German
+de	lastimar	schaden		versehren	Dated German
+de	cierro	-		Briefumschlag	Wrong sense
+de	maleza	Unkraut		Leiden	Wrong sense
+de	tierno	zärtlich		hold	Archaic
+de	boliche	-	Bowling, Nachtklub		LatAm senses; Spain says bolera/discoteca
+de	patatas fritas	Pommes frites		Bratkartoffel	Bratkartoffeln are not patatas fritas
+de	manubrio	Manubrium	Lenker		Spain says manillar
+de	trapear	-	scheuern, wischen		LatAm; Spain says fregar
+de	alcatraz	-		Tüte	Obsolete sense; Spain = gannet
+de	cucurucho	Tüte		Stanitzel	Austrian
+de	basurero	Müllkippe	Mülleimer		Bin sense is Latin American (Spain: papelera/cubo)
+de	tenida	-	Outfit		Andean/Chilean
+de	matadero	Schlachthof		Kuttelhof	Archaic
+de	colar	abseihen		kolieren	Pharmacy jargon
+de	prender	angehen	andrehen		Switch-on sense is Latin American
+de	bregar	malochen		roboten	Dated slang
+de	frisa	-	Bettdecke		Puerto Rican
+de	ser de	-		betragen	Wrong sense
+de	camellón	-	Verkehrsinsel		Mexican
+de	tronar	-		thronen	Wrong word (thronen = sit enthroned)
+de	agregar	anfügen		nachgeben	Wrong sense
+de	cancha	-		Spielraum	'Spielraum' means leeway; misleading
+de	cotorra	-		Ratschkathl	Bavarian
+de	ladino	ladinisch		plietsch	North German dialect
+de	bate	-	Schnüffler		Caribbean slang
+de	tina	Wanne		Schaff	Austrian
+de	colita	-	Haargummi	Ogonek	Hair tie sense is LatAm; Ogonek wrong
+de	festejar	-		verprügeln	Rare LatAm sense; festejar = feiern
+de	zumbar	schwirren		buzzern	Quiz-show jargon
+de	pringar	besudeln		graissieren	Obsolete
+de	matado	-		beeindruckt	Wrong sense
+de	joto	-	Schwuler		Mexican slur
+de	chalaca	-	Fallrückzieher		Peruvian (Spain: chilena)
+de	capar	-		kappen	Poultry jargon; capar = kastrieren
+de	arder	lodern		glosen	Archaic
+de	alentar	-		encouragieren	Obsolete German
+de	durmiente	-	Bahnschwelle		Spain says traviesa
+de	chulo	-	Truthahngeier		Colombian; Spain chulo = Zuhälter/Angeber
+de	esponjar	-		abwischen	Wrong sense
