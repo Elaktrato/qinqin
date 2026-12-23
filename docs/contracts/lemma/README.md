@@ -450,7 +450,9 @@ frequentative: ėjo is `past`, eidavo `freq`), `futr`, `cond`; `impr`; person an
 adjective's forms; a noun's carry none); `COMP`, `Supr`. Labels: `freq` past frequentative, the others as above
 ("past frequentative 1st person singular", "locative plural"). Each row's fifth field is the form with its accent marks
 (acute, grave or tilde: `docs/contracts/languages/accents.json`), which the profile folds out of the key like Russian
-stress; an adjective's definite (pronominal) forms are rows of the adjective (geroji: geras).
+stress; an adjective's definite (pronominal) forms are rows of the adjective (geroji: geras), its comparative and
+superlative forms too, with `COMP` and `Supr` (geresnis: `COMP,nomn,masc,sing`). A page of several forms at once (lies:
+3rd person future singular and plural) is written without a number.
 
 ### Portuguese clitics (#741)
 

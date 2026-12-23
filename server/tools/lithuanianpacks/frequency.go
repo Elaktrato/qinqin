@@ -86,10 +86,10 @@ func runFrequency(args []string, out io.Writer) error {
 // freqWord is one row of the list: a written form with its stressed spelling.
 type freqWord struct {
 	written, stress string
-	count           int64
+	count           float64
 }
 
-// freqIndex maps a form key (lower case, without accent marks) to the words (indexes into words) it is a form of.
+// freqIndex maps a form key (NFC, without accent marks) to the words (indexes into words) it is a form of.
 type freqIndex struct {
 	words []freqWord
 	byRow map[string]int   // written + "\t" + stress -> index
@@ -101,7 +101,8 @@ type freqIndex struct {
 	accented map[string]string
 }
 
-func formKey(s string) string { return strings.ToLower(norm.NFC.String(s)) }
+// formKey is a form as the index keys it: NFC, its letter case kept.
+func formKey(s string) string { return norm.NFC.String(s) }
 
 func (ix *freqIndex) addForm(form string, i int) {
 	k := formKey(form)
@@ -182,7 +183,7 @@ func (ix *freqIndex) readForms(path string) error {
 }
 
 type freqStats struct {
-	lines, bad, matched, unmatched, negated int
+	lines, bad, matched, unmatched, negated, shared int
 	all, matchedCount                       int64
 	topUnmatched                            []string
 	unmatchedRows                           []string // form TAB count, list order, the first maxUnmatchedRows
@@ -219,10 +220,19 @@ func negatedRests(k string) []string {
 	return out
 }
 
-// count adds each listed form's count to the words whose headword it is, else to every word it is a form of (kas
-// counts for the pronoun kas, not for kasti, whose future it also is; tai for tai, not for tas), else to the verbs of
-// its form without ne-.
+// count shares each listed form's count among its words: the words whose headword it is, else every word it is a form
+// of (kas counts for the pronoun kas, not for kasti, whose future it also is; tai for tai, not for tas), else the
+// verbs of its form without ne-. A form of one word gives it the whole count, and that count is the word's evidence;
+// a form of several words is shared in proportion to their evidence (yra counts for būti, whose other forms are
+// common, not for irti, whose present it also is), evenly when none has any. Keys keep their letter case: the list is
+// in lower case, so Gana (Ghana) and Jūs (the polite you) take nothing of gana and jūs.
 func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
+	type listed struct {
+		ws []int
+		n  int64
+	}
+	var rows []listed
+	evidence := make([]float64, len(ix.words))
 	sc := bufio.NewScanner(r)
 	for sc.Scan() {
 		st.lines++
@@ -237,12 +247,13 @@ func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 			continue
 		}
 		st.all += n
-		ws := ix.heads[formKey(f[0])]
+		k := formKey(f[0])
+		ws := ix.heads[k]
 		if len(ws) == 0 {
-			ws = ix.forms[formKey(f[0])]
+			ws = ix.forms[k]
 		}
 		if len(ws) == 0 {
-			ws = ix.negated(formKey(f[0]))
+			ws = ix.negated(k)
 			if len(ws) > 0 {
 				st.negated++
 			}
@@ -259,11 +270,30 @@ func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 		}
 		st.matched++
 		st.matchedCount += n
-		for _, i := range ws {
-			ix.words[i].count += n
+		if len(ws) == 1 {
+			evidence[ws[0]] += float64(n)
+		} else {
+			st.shared++
+		}
+		rows = append(rows, listed{ws, n})
+	}
+	if err := sc.Err(); err != nil {
+		return err
+	}
+	for _, r := range rows {
+		total := 0.0
+		for _, i := range r.ws {
+			total += evidence[i]
+		}
+		for _, i := range r.ws {
+			share := 1 / float64(len(r.ws))
+			if total > 0 {
+				share = evidence[i] / total
+			}
+			ix.words[i].count += float64(r.n) * share
 		}
 	}
-	return sc.Err()
+	return nil
 }
 
 // rowsCSV is the pack's freq.csv: term (the written form), reading (the accented form, so homographs rank apart),
@@ -374,9 +404,9 @@ func frequency(c freqConfig, out io.Writer) error {
 	for _, w := range ranked[:min(30, len(ranked))] {
 		top = append(top, w.stress)
 	}
-	report := fmt.Sprintf("# %s %s\n\n- list lines: %d (malformed %d); forms of a word: %d (%s%% of the running words; negated verb forms %d); no word: %d\n"+
+	report := fmt.Sprintf("# %s %s\n\n- list lines: %d (malformed %d); forms of a word: %d (%s%% of the running words; negated verb forms %d; shared among several words %d); no word: %d\n"+
 		"- words ranked: %d\n- the first %d: %s\n- the most frequent forms with no word: %s\n",
-		idFrequency, c.version, st.lines, st.bad, st.matched, pct(st.matchedCount), st.negated, st.unmatched, len(ranked), len(top),
+		idFrequency, c.version, st.lines, st.bad, st.matched, pct(st.matchedCount), st.negated, st.shared, st.unmatched, len(ranked), len(top),
 		strings.Join(top, ", "), strings.Join(st.topUnmatched, ", "))
 	fmt.Fprint(out, report)
 	if err := os.WriteFile(filepath.Join(c.out, "unmatched.tsv"), []byte(strings.Join(st.unmatchedRows, "\n")+"\n"), 0o644); err != nil {

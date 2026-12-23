@@ -29,8 +29,8 @@
 //
 // frequency (frequency.go) reads the lt-words and lt-forms packs build wrote and FrequencyWords' Lithuanian list
 // (checked against frequency-pin.json) and writes lt-frequency, the ranks that give the Top 500/1000/2000 decks: each
-// listed form's count goes to the words whose headword it is, else to every word it is a form of, else (a form in ne-)
-// to the verbs of the form without it; REPORT-frequency.md; and unmatched.tsv, the most frequent forms with no word
+// listed form's count goes to the words whose headword it is, else to the words it is a form of, else (a form in ne-)
+// to the verbs of the form without it, shared among several by their other evidence; REPORT-frequency.md; and unmatched.tsv, the most frequent forms with no word
 // (the input of the AI's next round, ai.go).
 //
 // The upstream servers are not reachable from every sandbox: the lithuanian-packs workflow downloads the extracts,

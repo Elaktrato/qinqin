@@ -77,6 +77,10 @@ func pageGrams(tags []string) []string {
 		}
 	}
 	slices.SortFunc(out, func(a, b string) int { return slices.Index(gramOrder, a) - slices.Index(gramOrder, b) })
+	// A page of several forms at once (lies: 3rd person future, singular and plural) names no number.
+	if slices.Contains(out, "sing") && slices.Contains(out, "plur") {
+		out = slices.DeleteFunc(out, func(g string) bool { return g == "sing" || g == "plur" })
+	}
 	return out
 }
 
@@ -108,9 +112,8 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 		return true
 	}
 	for _, l := range lx.lemmas {
-		if l.key != l.word+"|"+l.pos {
-			continue // a second homograph's forms are the first's
-		}
+		// A second homograph's forms are indexed too (antis "duck" declines unlike antis "bosom"); a row names only
+		// the word and part of speech, so a form both share is one row.
 		for _, c := range l.cells {
 			if emit(formRow{form: plain(c.form), lemma: l.word, pos: l.pos, tags: c.tags, stressed: c.form}) {
 				st.fromTables++

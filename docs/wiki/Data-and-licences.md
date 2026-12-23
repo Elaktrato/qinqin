@@ -525,7 +525,8 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
 - `lt-forms` (type `lemma-forms`): the form index that leads a case form or a conjugated verb to its word (*vaiko*:
   *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms.
 - `lt-frequency`: FrequencyWords' Lithuanian subtitle list (CC BY-SA 4.0), each form's count given to its word (a
-  headword's own count first; a negated verb form, *nežinau*, counts for *žinoti*).
+  headword's own count first; a form of several words shared by how common each is otherwise; a negated verb form,
+  *nežinau*, counts for *žinoti*).
 - The AI-written packs, apart from Wiktionary's and labelled so: `lt-words-ai` and `lt-forms-ai` (frequent words and
   forms Wiktionary lacks: *na*, *pamiršti*; *pamiršau* → *pamiršti*), `lt-en-ai` (their English meanings) and `lt-de-ai`
   (their German meanings, and German meanings for the Wiktionary words German Wiktionary lacks). An AI model (Claude)

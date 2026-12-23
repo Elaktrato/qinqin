@@ -48,10 +48,13 @@ Another spelling's entry (`spelling`) has no tables.
 
 The Lithuanian writer (`lt-words`): every form keeps the accent marks English Wiktionary writes (acute, grave or tilde
 over the stressed syllable, `docs/contracts/languages/accents.json`), without the dot it adds over an accented i or j.
-A noun's column only with all seven cases (six when the source has no vocative); an adjective's four columns from the
-forms tagged with its gender, case and number, each cell holding the first (indefinite) form: the definite
-(pronominal) form the source gives after it (geróji beside gerà) is left out of the table and kept in `lt-forms`. A
-form tagged comparative, superlative or definite, and a verb's participle declension, make no declension. A verb's
+A noun's column only with all seven cases (six when the source has no vocative); an adjective's four columns from its
+declension template's positive block (the `lt-decl-adj` templates list, by position, the positive, comparative and
+superlative forms and then their definite forms; the source's tags do not tell them apart): the comparative,
+superlative and definite (pronominal) forms (gerèsnis, geriáusias, geróji) are left out of the table and kept in
+`lt-forms`, the first two tagged `COMP` and `Supr`. A form tagged comparative, superlative or definite, a table's dash
+for a missing form and a verb's participle declension make no declension; a personal pronoun keeps only the column
+whose nominative is the pronoun itself (aš: its singular). A verb's
 tenses come from the `lt-conj` template's 35 forms in their fixed order: present, past, past frequentative, future
 and conditional (each only with all six persons), then the imperative's `2s`, `3s` (the te- form), `1p`, `2p`, `3p`. A
 cell lists the source's alternatives in its order (eĩname, eĩnam). The comparison is an adverb's forms tagged only

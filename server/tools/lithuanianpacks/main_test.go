@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -171,6 +172,13 @@ func TestBuildForms(t *testing.T) {
 	has("eidavau", "eiti", "freq,1per,sing", "eĩdavau")
 	has("namuose", "namas", "loc2,plur", "namuosè")
 	has("geroji", "geras", "nomn,femn,sing", "geróji")
+	has("geresnis", "geras", "COMP,nomn,masc,sing", "gerèsnis")
+	has("geriausias", "geras", "Supr,nomn,masc,sing", "geriáusias")
+	for _, r := range rows["geresnis"] {
+		if !slices.Contains(r.Tags, "COMP") {
+			t.Errorf("geresnis indexed as a positive form: %v", r)
+		}
+	}
 }
 
 // TestTablesContract: the fixture's Lithuanian cases are the attrs build writes for those entries of the test extract

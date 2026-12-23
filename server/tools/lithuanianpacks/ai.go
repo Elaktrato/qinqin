@@ -68,7 +68,7 @@ type aiWord struct {
 }
 
 type aiStats struct {
-	gapLines, notes, badLemma, wiktLemma, newWords, forms, deWikt, deNew, deEmpty, deNoWord int
+	gapLines, notes, badLemma, wiktLemma, newWords, forms, deWikt, deNew, deEmpty, deNoWord, deHomographs int
 }
 
 // aiSenses cleans an AI line's meanings: glosses cleaned, empty and over-long ones dropped, at most maxAIGlosses per
@@ -156,15 +156,21 @@ func readAI(lx *lexicon, gapsPath, dePath string) (*aiPacks, error) {
 			ap.st.deEmpty++
 			return nil
 		}
-		found := false
+		// A line names a word, not an entry: it goes to the one entry of that spelling with English and no German
+		// meanings; with several (irti "fall apart" and irti "row"), its senses would mix theirs, so it is left out.
+		var open []*lemma
 		for _, l := range lx.byWord[plain(d.Word)] {
 			if len(l.de) == 0 && len(l.en) > 0 {
-				ap.addDE(l.key, l.word, l.pos, senses)
-				found = true
+				open = append(open, l)
 			}
 		}
-		if !found {
+		switch len(open) {
+		case 0:
 			ap.st.deNoWord++
+		case 1:
+			ap.addDE(open[0].key, open[0].word, open[0].pos, senses)
+		default:
+			ap.st.deHomographs++
 		}
 		return nil
 	}); err != nil {
@@ -319,7 +325,7 @@ func (ap *aiPacks) write(dir, version string, inputs []string) (string, error) {
 	var r strings.Builder
 	fmt.Fprintf(&r, "\n## AI packs\n\n- ai-gaps lines: %d; names, foreign words and errors: %d; no usable word: %d\n", st.gapLines, st.notes, st.badLemma)
 	fmt.Fprintf(&r, "- forms whose word is in lt-words: %d; new words (%s): %d; forms (%s): %d\n", st.wiktLemma, idWordsAI, st.newWords, idFormsAI, scanned.Rows)
-	fmt.Fprintf(&r, "- %s: %d words; %s: %d lt-words words and %d new words (ai-de lines left empty by the AI %d, whose word has German meanings or is gone %d)\n",
-		idMeaningENAI, len(en), idMeaningDEAI, st.deWikt, st.deNew, st.deEmpty, st.deNoWord)
+	fmt.Fprintf(&r, "- %s: %d words; %s: %d lt-words words and %d new words (ai-de lines left empty by the AI %d, whose word has German meanings or is gone %d, "+
+		"left out for naming several homographs %d)\n", idMeaningENAI, len(en), idMeaningDEAI, st.deWikt, st.deNew, st.deEmpty, st.deNoWord, st.deHomographs)
 	return r.String(), nil
 }

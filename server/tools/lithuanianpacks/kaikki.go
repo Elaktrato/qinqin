@@ -174,11 +174,11 @@ func plain(s string) string {
 	return norm.NFC.String(lang.StripAccents(accented(s)))
 }
 
-// isWord reports whether s is a word the packs keep: letters, combining marks, a hyphen, an apostrophe or a space
-// between words.
+// isWord reports whether s is a word the packs keep: at least one letter; letters, combining marks, a hyphen, an
+// apostrophe or a space between words.
 func isWord(s string) bool {
-	if s == "" {
-		return false
+	if !strings.ContainsFunc(s, unicode.IsLetter) {
+		return false // "", and the dash a table writes for a missing form
 	}
 	for _, c := range s {
 		if !(unicode.IsLetter(c) || unicode.Is(unicode.Mn, c) || c == '-' || c == ' ' || c == '\'' || c == '’') {
