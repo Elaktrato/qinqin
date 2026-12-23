@@ -411,8 +411,9 @@ the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They h
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
-and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, for Korean the homograph each key names and both glosses, for Lithuanian a teacher agent of Standard Lithuanian in two rounds, and two German
-reviewer agents the German glosses; for Korean the first two rounds were played by the agent that built the set and
+and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, for Korean the homograph each key names and both glosses, and two German
+reviewer agents the German glosses; for Lithuanian one teacher agent of Standard Lithuanian read words, accents,
+pictures and both glosses in two rounds; for Korean the first two rounds were played by the agent that built the set and
 the third by two independent agents, a Korean and a German teacher, without an adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
 acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them

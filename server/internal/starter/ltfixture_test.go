@@ -93,13 +93,16 @@ func TestWriteLithuanianFixture(t *testing.T) {
 
 // The Lithuanian set (#206) names every word by its lt-words (or lt-words-ai) key, "<form>|<part of speech>", writes
 // the accented reading that entry gives (none when the dictionary has no accent marks for it), promises the picture of
-// that key, carries an English and a German review gloss, each used once, and every word has a meaning in one of the
-// meaning packs.
+// that key, and carries an English and a German review gloss, each used once. Every word has an English meaning
+// (enwiktionary-lt-en or lt-en-ai) and a German one (dewiktionary-lt-de or lt-de-ai), but for the few the packs lack
+// until their next refresh (sets/REVIEW.md), so a gap cannot grow unnoticed.
 func TestLithuanianSetNamesItsKeysAndMeanings(t *testing.T) {
 	set := shippedSet(t, "lt")
 	stress := map[string]string{}
 	entries := map[string]bool{}
-	meaning := map[string]bool{}
+	english, german := map[string]bool{}, map[string]bool{}
+	noEnglish := map[string]bool{"berniukas|noun": true}
+	noGerman := map[string]bool{"nulis|numeral": true, "sūris|noun": true, "dviratis|noun": true, "lietus|noun": true}
 	for _, p := range ltFixturePacks {
 		raw, err := os.ReadFile(filepath.Join(ltFixture, p.dir, p.file))
 		if err != nil {
@@ -126,8 +129,10 @@ func TestLithuanianSetNamesItsKeysAndMeanings(t *testing.T) {
 						stress[e.Key] = r.Value
 					}
 				}
+			} else if len(e.Senses) > 0 && strings.Contains(p.dir, "-en") {
+				english[e.Key] = true
 			} else if len(e.Senses) > 0 {
-				meaning[e.Key] = true
+				german[e.Key] = true
 			}
 		}
 	}
@@ -153,8 +158,11 @@ func TestLithuanianSetNamesItsKeysAndMeanings(t *testing.T) {
 			t.Errorf("%s and %s share the German gloss %q", prev, w.Form, w.GlossDe)
 		}
 		glossesDe[w.GlossDe] = w.Form
-		if !meaning[w.Key] {
-			t.Errorf("%s: no meaning in the Lithuanian packs", w.Key)
+		if english[w.Key] == noEnglish[w.Key] {
+			t.Errorf("%s: English meaning %v, but the list of words without one says %v", w.Key, english[w.Key], noEnglish[w.Key])
+		}
+		if german[w.Key] == noGerman[w.Key] {
+			t.Errorf("%s: German meaning %v, but the list of words without one says %v", w.Key, german[w.Key], noGerman[w.Key])
 		}
 	}
 }
