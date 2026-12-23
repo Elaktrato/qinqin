@@ -1206,6 +1206,22 @@ uploaded. Teacher-review corrections of the short meanings go into `server/tools
 data `server/tools/koreanpacks/testdata/krdict/` is an excerpt of 31 entries of the same export (CC BY-SA 2.0 KR), its
 examples, media links and unused languages removed.
 
+The same tool builds the fill-ins and the order (K4, K5a, K5b; the `korean-packs` workflow builds them all as release
+zips): `ko-words-wiktionary` and `enwiktionary-ko-en` from kaikki.org's extract of English Wiktionary's Korean entries
+(`https://kaikki.org/dictionary/Korean/`, the JSONL the page links; English Wiktionary's text is CC BY-SA 4.0, read
+2026-12-23 from its copyright page and kaikki.org's page, and read again into the workflow summary at every build;
+the words `ko-words` already has are not repeated); `ko-frequency` from FrequencyWords
+(`github.com/hermitdave/FrequencyWords` at commit `525f9b560de45753a5ea01069454e72e9aa541c6`, the commit the Russian
+and Portuguese lists use; `content/2018/ko/ko_full.txt`, 10,946,004 bytes, SHA-256
+`a6495622eb095d1d4cf6e934199a5cb674fbba7d8179525e273e9fcd0d4ac325`, pinned in
+`server/tools/koreanpacks/frequency-pin.json`; its README says "MIT License for code. CC-by-sa-4.0 for content", read
+2026-12-23), each eojeol's count added to the lemmas the `ko-lemma` rules give it (the rule for an ambiguous form is in
+the pack's report); and `ko-levels` from krdict's own `vocabularyLevel` (CC BY-SA 2.0 KR, so a krdict pack; only the
+order and the split of the advanced level come from `ko-frequency`, which is not copied into it). Its levels are
+labelled as the dictionary's own, not TOPIK (plan ruling 8.6). The fixtures under
+`server/tools/koreanpacks/testdata/frequency/` and `testdata/wiktionary/` are written for the tests (a list of 19 lines
+and 12 extract lines in the shape of the real files).
+
 `node scripts/check-sources.mjs` holds the packs to this (rule n, `KOREAN_PACKS`): the docs may name them before they
 exist; once a pack with `"language": "ko"` is under `plugins/data` or pinned in `remote-packs.tsv`, it must be declared
 there with its kind, its manifest has no `glossLanguage` (language-only and English packs) or exactly `de` or `es`, its
@@ -1220,10 +1236,10 @@ pinned.
 | **Basic Korean Dictionary, English** (`krdict-en`) | ko→en (`-`) | krdict's English equivalent of every sense, split into short meanings (the translated definitions wait for a long-definition field in `glosses-json`) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **Basic Korean Dictionary, Spanish** (`krdict-es`) | ko→es (`es`) | krdict's Spanish equivalents (owner answer Q4) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **AI Korean–German meanings** (`ko-de-ai`) | ko→de (`de`) | German meanings of the ≈ 11,300 beginner and intermediate words, written by an AI model from krdict's English and Korean definitions, labelled AI, a sample teacher-reviewed (owner answer Q2) | CC BY-SA 2.0 KR (made from krdict's text, so under its licence) | the AI's answers, committed with the builder | after K2 |
-| **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels, labelled "Basic Korean Dictionary level: beginner / intermediate / advanced (not TOPIK)" | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |
-| **Korean words from Wiktionary** (`ko-words-wiktionary`) | language-only (`-`) | Words krdict lacks, with part of speech and Hanja | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org, English Wiktionary (`kaikki.org/dictionary/Korean/`) | K4 |
+| **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels in a scheme named "Korean levels (Basic Korean Dictionary, not TOPIK)": Beginner, Intermediate, and Advanced split into its 2,000 words most frequent in subtitles (the frequency pack below) and the rest | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |
+| **Korean words from Wiktionary** (`ko-words-wiktionary`) | language-only (`-`) | Words krdict lacks, with part of speech, pronunciation and Hanja | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org, English Wiktionary (`kaikki.org/dictionary/Korean/`) | K4 |
 | **Wiktionary, English meanings** (`enwiktionary-ko-en`) | ko→en (`-`) | The English meanings of `ko-words-wiktionary` | CC BY-SA 4.0 (Wiktionary contributors) | same | K4 |
-| **Korean word frequency (subtitles)** (`ko-frequency`) | language-only (`-`) | Frequency ranks of dictionary words, the space-separated words of the list summed onto their lemmas | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ko/ko_full.txt` | K5a |
+| **Korean word frequency (subtitles)** (`ko-frequency`) | language-only (`-`) | Frequency ranks of dictionary words, the space-separated words of the list summed onto their lemmas and particles (pinned in `frequency-pin.json`) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ko/ko_full.txt` | K5a |
 | **Education Hanja** (`ko-hanja`) | language-only (`-`) | The 1,800 Hanja of Korean education (middle school 900 / high school 900) as a levels pack, their Hangul readings | Unicode License v3 (Unihan `kKoreanEducationHanja`, `kHangul`); the split CC BY-SA 4.0 if it comes from Korean Wiktionary | the pinned `unihan` pack; Korean Wiktionary's "한문 교육용 기초 한자 1800" | K9 |
 | **Tatoeba sentences, English** (`ko-sentences-tatoeba-en`) | sentences, en (`-`) | Korean sentences with an English translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`kor`, `eng`) | K6 |
 | **Tatoeba sentences, German** (`ko-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`kor`, `deu`) | K6 |

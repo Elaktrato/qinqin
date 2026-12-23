@@ -20,3 +20,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Korean word forms** (#209): the Reader and the lookup take Korean particles and endings off a word (학교에서는 →
   학교, 먹었어요 → 먹다, 공부했습니다 → 공부하다), irregular verbs included, and say which endings they took off. A rule
   table of the bundled `ko-lemma` pack, not yet reviewed by native-speaker teachers.
+- **Korean levels, frequency and more words** (#209): the Korean data builds now include the Basic Korean Dictionary's
+  own learner levels as level decks (Beginner, Intermediate, and Advanced split into its 2,000 most frequent words and
+  the rest; not TOPIK levels), a word frequency list from film and TV subtitles that gives Korean workspaces their Top
+  500, 1,000 and 2,000 decks, and about 11,600 words from English Wiktionary that the dictionary lacks, with their
+  English meanings. They arrive as remote packs once uploaded; the frequency ranks are not yet reviewed by teachers.
