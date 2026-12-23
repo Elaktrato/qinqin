@@ -1430,7 +1430,7 @@
 	"admin.users.lastAdminReason": "Paskutinio administratoriaus pašalinti negalima.",
 	"admin.users.lastSeen.justNow": "Ką tik",
 	"admin.users.lastSeen.never": "Niekada",
-	"admin.users.new": "Nauja",
+	"admin.users.new": "Nauja paskyra",
 	"admin.users.noMatch": "Atitinkančių paskyrų nėra.",
 	"admin.users.notice.passwordChange": "Naudotojas {name} atjungtas visur ir kito prisijungimo metu turės pasirinkti naują slaptažodį.",
 	"admin.users.notice.pictureRemoved": "Naudotojo {name} profilio nuotrauka pašalinta.",

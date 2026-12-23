@@ -552,7 +552,7 @@
 	"settings.languages.none": "nėra",
 	"settings.languages.removeFailed": "Nepavyko pašalinti kalbos.",
 	"settings.languages.removeLabel": "Pašalinti kalbą: {language} ({code})",
-	"settings.languages.removeTitle": "Pašalinti kalbą „{language}“?",
+	"settings.languages.removeTitle": "Pašalinti kalbą? ({language})",
 	"settings.languages.removed": "Pašalinta kalba: {language} ({code}).",
 	"settings.languages.title": "Kalbos",
 	"settings.languages.workspaces": "{count, plural, one {# darbo sritis} few {# darbo sritys} many {# darbo srities} other {# darbo sričių}}",
