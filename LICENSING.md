@@ -161,9 +161,9 @@ keyed to its entries, so they are an adaptation of krdict, and, as for the Korea
 whether 2.0 KR reaches 4.0 is left open), they stay under **CC BY-SA 2.0 KR**: the file's `license` is
 `CC-BY-SA-2.0-KR`, its `attribution` credits NIKL's Basic Korean Dictionary, and the Korean batches
 (`scripts/topics/ko/`) and the two tables are under the same licence (`scripts/topics/NOTICE.md`). Like the other
-labels files (CC BY-SA 4.0) it is embedded in the server, whereas the BY-SA packs are only served by it; embedding a
-CC BY-SA 2.0 KR labels file the same way is this change's reading of that practice, to be confirmed by the owner. They are
-**not yet reviewed** by teacher agents or by a person (`scripts/topics/ko/REVIEW.md`). Credited apart on the Sources page
+labels files (CC BY-SA 4.0) it is embedded in the server, whereas the BY-SA packs are only served by it; the owner
+confirmed on 2026-12-23 that the CC BY-SA 2.0 KR labels file is embedded the same way. They are suggestions
+reviewed by agents acting as a Korean teacher, **not yet by a person** (`scripts/topics/ko/REVIEW.md`). Credited apart on the Sources page
 ("qinqin Korean topic labels").
 
 ## Third-party data keeps its own licence
