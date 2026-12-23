@@ -142,6 +142,9 @@ func languageOf(field string) string {
 // (internal/api sourceInfo) shows those a workspace's Reader takes; Spanish is not one yet (#207).
 var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "es": true, "lt": true}
 
+// Serves reports whether the source serves works in language.
+func Serves(language string) bool { return browseLanguages[language] }
+
 var requiredColumns = []string{"Text#", "Type", "Title", "Language", "Authors"}
 
 func parseCatalog(raw []byte) (*catalog, error) {

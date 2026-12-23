@@ -2299,8 +2299,8 @@ credits (`apps/web/src/lib/sources/coreCredits.ts`).
   copyright flag must both say no copyright, and a row that does not is skipped
   (fail closed). The catalog is used under CC BY 4.0, as stated on aozora.gr.jp,
   and each book keeps its 底本 (source edition) credit.
-- **Project Gutenberg** (<https://www.gutenberg.org/>) — public-domain text
-  ebooks from the catalog. The catalog CSV has no rights column, so each imported
+- **Project Gutenberg** (<https://www.gutenberg.org/>) — text ebooks from the
+  catalog. The catalog CSV has no rights column, so each imported
   book carries the note "Distributed by Project Gutenberg as public domain in the
   USA; copyright status elsewhere may differ." A book is fetched only when a user
   imports it, one book per request, with requests rate limited and cached.
