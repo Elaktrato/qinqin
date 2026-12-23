@@ -68,6 +68,7 @@ test-results/
 /plugins/data/dewiktionary-pt-de/
 /plugins/data/dewiktionary-ru-de/
 /plugins/data/enwiktionary-de-en/
+/plugins/data/enwiktionary-ms-en/
 /plugins/data/enwiktionary-pt-en/
 /plugins/data/enwiktionary-ru-en/
 /plugins/data/glyph-forms/
@@ -81,6 +82,10 @@ test-results/
 /plugins/data/jmdict-es/
 /plugins/data/kanjidic2/
 /plugins/data/kanjivg-components/
+/plugins/data/ms-en-ai/
+/plugins/data/ms-forms/
+/plugins/data/ms-frequency/
+/plugins/data/ms-sentences-tatoeba-en/
 /plugins/data/openrussian-de/
 /plugins/data/openrussian-en/
 /plugins/data/pt-forms/
