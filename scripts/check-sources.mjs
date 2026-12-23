@@ -83,6 +83,7 @@ export const PROJECT_PACKS = [
 	'ko-grammar',
 	'ko-grammar-de',
 	'ms-decks',
+	'ko-decks',
 	'es-grammar',
 	'es-grammar-de',
 	'ja-lemma',

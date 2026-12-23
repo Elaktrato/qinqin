@@ -1259,7 +1259,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3) and the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above) are bundled so far**: the rows below are the planned
+standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above) and the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) are bundled so far**: the rows below are the planned
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
@@ -1340,7 +1340,7 @@ pinned.
 | **Korean grammar** (`ko-grammar`) | project, English | Grammar lessons ≈ beginner to intermediate, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
 | **Korean grammar in German** (`ko-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
 | **Korean course** (`ko-course`) | project | The course from Hangul to ≈ intermediate, in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | K16 |
-| **Ready-made Korean decks** (`ko-decks`) | project | ≈ 8 lists (survival phrases, numbers and counters, family terms, irregular verbs, loanwords, false friends) chosen from `ko-words` | CC BY 4.0 (qinqin contributors) | written for qinqin | K17 |
+| **Korean theme decks** (`ko-decks`, committed in `plugins/data/ko-decks`) | project | Eight ready-made decks of `ko-words` entries by key (`krdict:<id>`, so homographs stay apart): survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 53 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers; titles and notes in English and German; pronunciation and meanings come from the installed krdict packs (the deck words whose English equivalent is only a romanization get a meaning in `server/tools/koreanpacks/overrides.tsv`). Drafted by an AI model, **not yet reviewed by teacher agents or a person** (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin from `server/tools/koreanpacks/theme-decks.json`; `go run ./tools/koreanpacks decks --words <build>/ko-words` checks every key | K17 |
 | **Korean recordings** (`commons-audio-ko`) | local-only | Recordings of Korean words | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release | — |
 
 **Considered and not used**

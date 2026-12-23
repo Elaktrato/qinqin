@@ -8,3 +8,52 @@
 # marked rude and never shown as a plain meaning; 커피's first sense is the ground coffee, not "coffee fruit".
 krdict-en	krdict:64115	2	(derogatory) son of a bitch
 krdict-en	krdict:27372	1	ground coffee | coffee beans
+# From the ko-decks draft (#209, K17; plugins/data/ko-decks/REVIEW.md): the first sense of the deck words whose English
+# equivalent in the export is only a romanization ("ga"), "(no equivalent expression)" or broken text, so a card shows
+# a meaning. Written by the drafting agent and NOT yet teacher-reviewed; the decks' review checks them.
+krdict-en	krdict:86289	1	subject marker (after a consonant)
+krdict-en	krdict:66341	1	subject marker (after a vowel)
+krdict-en	krdict:86111	1	topic or contrast marker (after a consonant)
+krdict-en	krdict:85851	1	topic or contrast marker (after a vowel)
+krdict-en	krdict:86355	1	object marker (after a consonant)
+krdict-en	krdict:85764	1	object marker (after a vowel)
+krdict-en	krdict:86290	1	of | possessive marker
+krdict-en	krdict:68853	1	at, in (where something happens) | from
+krdict-en	krdict:69713	1	to (a person or animal)
+krdict-en	krdict:69714	1	to (a person, spoken)
+krdict-en	krdict:69701	1	to (an honored person)
+krdict-en	krdict:70321	1	from (a person)
+krdict-en	krdict:68864	1	from (a person, spoken)
+krdict-en	krdict:73012	1	subject marker (honorific)
+krdict-en	krdict:78628	1	and | with (after a vowel)
+krdict-en	krdict:78624	1	and | with (after a consonant)
+krdict-en	krdict:78635	1	and | with (spoken)
+krdict-en	krdict:80333	1	and | with (casual, after a vowel)
+krdict-en	krdict:86141	1	and | with (casual, after a consonant)
+krdict-en	krdict:86258	1	also | too
+krdict-en	krdict:86554	1	only | just
+krdict-en	krdict:70055	1	from | starting with
+krdict-en	krdict:69698	1	until | up to | as far as
+krdict-en	krdict:85761	1	to, toward | by, with (after a vowel or ㄹ)
+krdict-en	krdict:85784	1	to, toward | by, with (after a consonant)
+krdict-en	krdict:70060	1	than
+krdict-en	krdict:68275	1	like | as
+krdict-en	krdict:22776	1	like | as
+krdict-en	krdict:70331	1	every | each
+krdict-en	krdict:70070	1	nothing but | only (with a negative verb)
+krdict-en	krdict:89214	1	or (after a consonant)
+krdict-en	krdict:89218	1	or (after a vowel)
+krdict-en	krdict:86116	1	polite ending particle
+krdict-en	krdict:22784	1	piece | counter for things
+krdict-en	krdict:51771	1	counter for animals
+krdict-en	krdict:40639	1	counter for vehicles and machines
+krdict-en	krdict:26846	1	number (in a sequence) | time(s)
+krdict-en	krdict:26823	1	year (counter)
+krdict-en	krdict:62598	1	day (counter)
+krdict-en	krdict:27780	1	person (honorific)
+krdict-en	krdict:41688	1	honorific title after a name or title
+krdict-en	krdict:62078	1	who
+krdict-en	krdict:31953	1	that | it
+krdict-en	krdict:67855	1	maternal uncle
+krdict-en	krdict:600590	1	low-rise apartment building
+krdict-en	krdict:60411	1	plastic film | plastic bag | vinyl
