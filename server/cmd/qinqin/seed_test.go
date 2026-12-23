@@ -17,6 +17,7 @@ import (
 	"qinqin/internal/dbtest"
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
+	"qinqin/internal/packs"
 )
 
 // committedPacks is the repo's committed seed pack directory, relative
@@ -24,10 +25,17 @@ import (
 const committedPacks = "../../../plugins/data"
 
 // samplePacks holds the hand-written samples, out of the default seed
-// root: the dictionaries zh-mini and ja-mini (their entries would
-// duplicate CC-CEDICT's and JMdict's) and the level packs hsk-mini and
-// jlpt-mini (their badges would duplicate the bundled HSK and JLPT lists).
+// root: the dictionaries zh-mini, ja-mini and es-mini (their entries would
+// duplicate CC-CEDICT's, JMdict's and es-words') and the level packs
+// hsk-mini and jlpt-mini (their badges would duplicate the bundled HSK and
+// JLPT lists).
 const samplePacks = "../../../plugins/samples"
+
+// No demo pack ships since the Spanish demo dictionary es-demo was retired
+// with the real Spanish packs (#207); the sample es-mini, which took its
+// place in the seed tests, stands in for one, so the tests still see the
+// seed, auto-seed, reseed and doctor treat a demo pack as before.
+func init() { packs.DemoPacks["es-mini"] = true }
 
 // openTestDB opens a fresh migrated database in a temp data directory
 // and returns it with the directory.
@@ -38,17 +46,15 @@ func openTestDB(t *testing.T) (*sql.DB, string) {
 	return sqlDB, filepath.Dir(path)
 }
 
-// smallPacks copies the hand-written sample packs (es-demo from the
-// committed packs directory; the zh-mini and ja-mini dictionaries and the
-// hsk-mini and jlpt-mini level packs from plugins/samples) into a temp
-// dir. Seed tests exercise the committed acceptance paths (zh/ja/es
+// smallPacks copies the hand-written sample packs (the es-mini, zh-mini and
+// ja-mini dictionaries and the hsk-mini and jlpt-mini level packs from
+// plugins/samples) into a temp dir; es-mini is the tests' demo pack. Seed tests exercise the committed acceptance paths (zh/ja/es
 // dictionaries plus zh/ja level packs) without importing the full bundled
 // dictionaries, which would add minutes to every run.
 func smallPacks(t *testing.T) string {
 	t.Helper()
 	dest := t.TempDir()
-	copyTree(t, filepath.Join(committedPacks, "es-demo"), filepath.Join(dest, "es-demo"))
-	for _, name := range []string{"ja-mini", "zh-mini", "hsk-mini", "jlpt-mini"} {
+	for _, name := range []string{"es-mini", "ja-mini", "zh-mini", "hsk-mini", "jlpt-mini"} {
 		copyTree(t, filepath.Join(samplePacks, name), filepath.Join(dest, name))
 	}
 	return dest
@@ -68,7 +74,7 @@ func TestDefaultRootHoldsNoDictionarySamples(t *testing.T) {
 			t.Errorf("default root holds the %s sample dictionary %s; it belongs in plugins/samples", p.pack.Language, p.pack.ID)
 		}
 	}
-	for _, name := range []string{"ja-mini", "zh-mini", "hsk-mini", "jlpt-mini"} {
+	for _, name := range []string{"es-mini", "ja-mini", "zh-mini", "hsk-mini", "jlpt-mini"} {
 		if _, err := os.Stat(filepath.Join(samplePacks, name, "manifest.json")); err != nil {
 			t.Errorf("sample %s: %v", name, err)
 		}
@@ -97,7 +103,7 @@ func TestDefaultRootHoldsNoLevelSamples(t *testing.T) {
 		}
 	}
 	slices.Sort(schemes)
-	if want := []string{"de-levels", "hsk-chars", "hsk-words", "jlpt-kanji", "jlpt-words", "joyo-grades", "kanken-kanji", "ko-hanja", "lt-levels", "pt-levels", "ru-levels", "tgh-chars"}; !slices.Equal(schemes, want) {
+	if want := []string{"de-levels", "es-levels", "hsk-chars", "hsk-words", "jlpt-kanji", "jlpt-words", "joyo-grades", "kanken-kanji", "ko-hanja", "lt-levels", "pt-levels", "ru-levels", "tgh-chars"}; !slices.Equal(schemes, want) {
 		t.Errorf("default level packs = %v, want %v", schemes, want)
 	}
 }
@@ -160,7 +166,7 @@ func TestSeedIdempotent(t *testing.T) {
 	if first.entries == 0 || first.senses == 0 || first.members == 0 {
 		t.Fatalf("first seed counts = %+v, want entries, senses, and level members", first)
 	}
-	for _, pack := range []string{"hsk-mini", "jlpt-mini", "es-demo"} {
+	for _, pack := range []string{"hsk-mini", "jlpt-mini", "es-mini"} {
 		if !strings.Contains(out.String(), pack) {
 			t.Errorf("seed output does not mention sample pack %s:\n%s", pack, out.String())
 		}

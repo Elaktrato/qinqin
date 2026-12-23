@@ -450,14 +450,14 @@ func TestImportSetsDictionaryLanguage(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
 	importFixture(t, ctx, sqlDB)
-	es, err := pack.LoadPack("../../../plugins/data/es-demo")
+	es, err := pack.LoadPack("../../../plugins/samples/es-mini")
 	if err != nil {
-		t.Fatalf("load es-demo: %v", err)
+		t.Fatalf("load es-mini: %v", err)
 	}
 	if _, err := dict.ImportLexicon(ctx, sqlDB, &es); err != nil {
-		t.Fatalf("import es-demo: %v", err)
+		t.Fatalf("import es-mini: %v", err)
 	}
-	for packID, want := range map[string]string{"mkgloss": "zh", "es-demo": "es"} {
+	for packID, want := range map[string]string{"mkgloss": "zh", "es-mini": "es"} {
 		var got string
 		if err := sqlDB.QueryRow(`SELECT language FROM dictionaries WHERE pack_id = ?`, packID).Scan(&got); err != nil || got != want {
 			t.Errorf("%s language = %q (err %v), want %q", packID, got, err, want)

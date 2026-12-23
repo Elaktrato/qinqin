@@ -475,8 +475,7 @@ export const PORTUGUESE_PACKS = {
 
 /**
  * The Spanish packs the plan names (docs/superpowers/plans/2026-12-23-spanish-plan.md), with the kinds, meaning
- * languages and licences of rule l (see docs/sources.md, "Spanish (#207)"). `es-demo` is the hand-written demo
- * dictionary the real packs retire.
+ * languages and licences of rule l (see docs/sources.md, "Spanish (#207)").
  */
 export const SPANISH_PACKS = {
 	'es-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -487,7 +486,6 @@ export const SPANISH_PACKS = {
 	'dewiktionary-es-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'es-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'es-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
-	'es-demo': { kind: 'project', gloss: 'en', licence: 'CC0 1.0' },
 	'es-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
 	'es-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },

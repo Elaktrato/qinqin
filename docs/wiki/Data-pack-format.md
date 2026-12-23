@@ -6,8 +6,8 @@ A data pack carries content: a dictionary, a level list, a frequency list, sente
 
 ```json
 {
-  "id": "es-demo",
-  "name": "Spanish demo",
+  "id": "es-mini",
+  "name": "Spanish mini dictionary (sample)",
   "version": "1.0",
   "type": "dictionary",
   "language": "es",

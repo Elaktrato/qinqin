@@ -60,12 +60,6 @@ Docker image, or a checkout after `make data`, seeds offline (`qinqin seed`):
 
 Optional, local only (not bundled): **Chinese components** (`zh-components`) for the radical and part lookup; see "Character components".
 
-**Other**
-
-The hand-written CC0 demo dictionary `es-demo` (Spanish–English, in
-`plugins/data/`) shows a runtime-added, data-only language; its data is
-original to the project.
-
 **Chinese**
 
 | Pack | Provides | License | Upstream |
@@ -79,9 +73,7 @@ original to the project.
 Each bundled upstream pack directory carries its `manifest.json` (including `license`,
 `attribution` and, where the pack needs more than a line, a `notice`), the full license text (`LICENSE`; `jlpt-kanji` also
 `LICENSE-KANJIDIC2` for its derived levels), and credits
-(`ATTRIBUTION.md`); `es-demo` is an exception: it has only its
-`manifest.json` and `dictionary.json` (a tiny demo dictionary written for this
-project; its licence and attribution are in the manifest); `joyo-grades` and `tgh-chars` carry copies of the KANJIDIC2 and Unihan licences; `kanken-kanji` carries the KANJIDIC2 licence as `LICENSE` and the standard MIT text with the crate's author as `LICENSE-kanji-crate`; `hsk-words` and `hsk-chars` have no `LICENSE`, as no
+(`ATTRIBUTION.md`); `joyo-grades` and `tgh-chars` carry copies of the KANJIDIC2 and Unihan licences; `kanken-kanji` carries the KANJIDIC2 licence as `LICENSE` and the standard MIT text with the crate's author as `LICENSE-kanji-crate`; `hsk-words` and `hsk-chars` have no `LICENSE`, as no
 reuse licence is granted for them; their `ATTRIBUTION.md` gives the CTI Legal
 Notice terms instead. The dictionary files are redistributed **unmodified**;
 the download-and-bundle procedure lives in `scripts/fetch-seeds.sh`. The level
@@ -1470,7 +1462,8 @@ Spanish as a study language with English and German meanings: the plan is
 **Spain's** (Castilian: *vosotros*, Spain's words, the IPA of Madrid; owner, 2026-12-23); Latin American words and senses
 are shown and labelled, never taught as the norm. The Portuguese rules apply: one language pair per dictionary pack
 (es→en or es→de), shared data in language-only `es-*` packs, every licence read again from the source's own page when it
-is pinned. The hand-written `es-demo` pack (CC0 1.0) is retired once the packs below are pinned.
+is pinned. The eight remote packs below are pinned in `plugins/data/remote-packs.tsv` from the `data-2026-12-23`
+release (the `kaikki-2026-12-23` extracts); the hand-written `es-demo` dictionary (CC0 1.0) they replace is retired.
 
 **Sources surveyed (2026-12-23)**
 
@@ -1487,15 +1480,14 @@ kept)
 
 | Pack | Kind | Licence | Built by |
 |---|---|---|---|
-| `es-words` | words, IPA of Spain, grammar, conjugation tables, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` (the `spanish-packs` workflow) |
-| `es-forms` | form index: conjugated forms, forms with pronouns joined, plurals and feminines, contraction parts | CC BY-SA 4.0 | `server/tools/spanishpacks` |
-| `enwiktionary-es-en` | English meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` |
-| `dewiktionary-es-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/spanishpacks` |
-| `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
-| `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
-| `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
-| `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
-| `es-demo` | the hand-written demo dictionary, retired once the packs above are pinned | CC0 1.0 | hand-written |
+| `es-words` | words, IPA of Spain, grammar, conjugation tables, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` (the `spanish-packs` workflow); pinned, `data-2026-12-23` |
+| `es-forms` | form index: conjugated forms, forms with pronouns joined, plurals and feminines, contraction parts | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-23` |
+| `enwiktionary-es-en` | English meanings | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-23` |
+| `dewiktionary-es-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-23` |
+| `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-23` |
+| `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-23` |
+| `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-23` |
+| `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-23` |
 | `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
 | `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
 | `es-decks` | eight theme decks of `es-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first), forms of address, false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/es-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/spanishpacks/gloss-overrides.tsv`) | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/spanishpacks decks` from `server/tools/spanishpacks/theme-decks.json` |

@@ -44,7 +44,7 @@ func writeOrderPack(t *testing.T, root, dir string, files map[string]string) {
 // path order within a type.
 func TestSeedOrderIsPinned(t *testing.T) {
 	sqlDB, _ := openTestDB(t)
-	root := smallPacks(t) // es-demo, ja-mini, zh-mini dictionaries; hsk-mini, jlpt-mini levels
+	root := smallPacks(t) // es-mini, ja-mini, zh-mini dictionaries; hsk-mini, jlpt-mini levels
 	manifest := func(id, typ, lang, format string) string {
 		l := `"language":"` + lang + `",`
 		if lang == "" {
@@ -163,7 +163,7 @@ func TestSeedOrderIsPinned(t *testing.T) {
 		}
 	}
 	want := []string{
-		"order-dictionary dictionary", "es-demo dictionary", "ja-mini dictionary", "zh-mini dictionary", "order-glosses dictionary",
+		"order-dictionary dictionary", "es-mini dictionary", "ja-mini dictionary", "zh-mini dictionary", "order-glosses dictionary",
 		"i-frequency frequency",
 		"hsk-mini levels", "jlpt-mini levels",
 		"zh-mini sentences",

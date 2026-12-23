@@ -342,6 +342,25 @@ owner, Tatoeba id and licence (`credits.tsv`), the CC BY 2.0 FR URI and the CC0 
 filing under words credited to `pt-forms` (CC BY-SA 4.0). A variety filter keeps European and neutral Portuguese only;
 it chooses sentences and never edits them.
 
+### Spanish data (#207): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
+
+The packs for the Spanish of Spain are recorded, with every source, in `docs/sources.md`, "Spanish (#207)", and follow
+the Portuguese rules above: one language pair per dictionary pack (es→en or es→de), the shared data in language-only
+packs with no meanings.
+
+| Packs | Licence | From |
+|---|---|---|
+| `es-words`, `enwiktionary-es-en`, `dewiktionary-es-de`, `es-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
+| `es-frequency`, `es-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018), grouped by `es-words`; the levels are a project estimate from the frequency list and the teachers' placements |
+| `es-sentences-tatoeba-en`, `es-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+| `es-grammar`, `es-grammar-de`, `es-course`, `es-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person) |
+
+The eight upstream packs are built by the `spanish-packs` workflow (`server/tools/spanishpacks`, `server/tools/ptfrequency
+--language es`, `server/tools/tatoeba spanish`), each with its licence as `LICENSE` and its credits and inputs (URL, size,
+SHA-256) in `ATTRIBUTION.md`, and are remote packs pinned from the `data-2026-12-23` release. Like every BY-SA pack they
+are served by the running server and never compiled into the binary, the web build or the APK. They replace the
+hand-written CC0 demo dictionary `es-demo`, which is retired.
+
 ### Malay data (#210): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
 
 The Malay packs teach the Malay of Malaysia and are recorded, with every source, in `docs/sources.md`, "Malay". The
