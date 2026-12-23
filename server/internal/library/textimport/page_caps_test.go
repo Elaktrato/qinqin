@@ -300,6 +300,11 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 		`<b hidden><div>x</b>余下</div><p>之后</p>`:                                                            "余下|之后|",
 		`<p><a hidden>跳过</p><div><b hidden>菜单 <a href=x>首页</a> 东西</b> 可见</div>`:                            "可见|",
 		`<p>文</p><svg><foreignObject><div><svg><title/><path/></svg></div></foreignObject></svg><p>更多</p>`: "文|更多|",
+		`<p>始め。</p><svg><title>図標</svg><p>本文一。</p>`:                                                        "始め。|本文一。|",
+		`<p>始め。</p><math><mi>x<mo>+</mo></math><p>本文一。</p>`:                                                "始め。|本文一。|",
+		`<p>始め。</p><svg><foreignObject><div>x</div></svg><p>本文一。</p>`:                                      "始め。|本文一。|",
+		`<p>始め。</p><svg><foreignObject><svg><path></svg></svg><p>本文一。</p>`:                                 "始め。|本文一。|",
+		`<table><tr><td><i class="icon" aria-hidden="true"/>名前<td>二番目<tr><td>三番目</table><p>本文</p>`:         "二番目|三番目|本文|",
 		`<p>文</p><frameset><p>更多</p>`:                                                                      "文|更多|",
 		`<p>前</p><math><annotation-xml><p>本文の続き。</p>`:                                                      "前|本文の続き。|",
 	} {

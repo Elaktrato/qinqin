@@ -71,11 +71,14 @@ func checkShape(data []byte, enc string) error {
 // declaredEncoding matches the encoding an XML declaration names.
 var declaredEncoding = regexp.MustCompile(`^\s*<\?xml[^>]*\bencoding\s*=\s*["']([^"']*)["']`)
 
-// toUTF8 returns data in UTF-8 and the WHATWG name of the encoding it was written in: the one its XML declaration
-// names, else the charset of ctype, else UTF-8. The shape scan and the decoder then read the same characters (in
-// Shift_JIS or Big5 a second byte can be a ] or another byte of markup, which a scan of the raw bytes would misread).
+// toUTF8 returns data in UTF-8 and the WHATWG name of the encoding it was written in: UTF-8 after a UTF-8 byte order
+// mark, else the one its XML declaration names, else the charset of ctype, else UTF-8. The shape scan and the decoder
+// then read the same characters (in Shift_JIS or Big5 a second byte can be a ] or another byte of markup, which a scan of the raw bytes would misread).
 // ErrNotFeed: an unknown encoding, or one that does not write markup as ASCII (UTF-16, ISO-2022-JP).
 func toUTF8(data []byte, ctype string) ([]byte, string, error) {
+	if rest, ok := bytes.CutPrefix(data, []byte("\xef\xbb\xbf")); ok {
+		return rest, "utf-8", nil // a UTF-8 byte order mark wins over the header
+	}
 	head := data[:min(len(data), 256)]
 	label := ""
 	if m := declaredEncoding.FindSubmatch(head); m != nil {

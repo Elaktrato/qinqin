@@ -156,6 +156,7 @@ func TestFeedEncodings(t *testing.T) {
 		{"an unknown encoding", `<?xml version="1.0" encoding="x-none"?>`, "application/rss+xml", false},
 		{"the declaration wins over the header", `<?xml version="1.0" encoding="UTF-8"?>`, "text/xml; charset=utf-16le", true},
 		{"the header's encoding declared again", ``, "text/xml; charset=big5", true},
+		{"a byte order mark over the header", "\uFEFF" + `<?xml version="1.0" encoding="UTF-8"?>`, "text/xml; charset=utf-16le", true},
 	} {
 		doc := c.prolog + feed
 		if c.name == "the header's encoding declared again" {

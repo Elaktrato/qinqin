@@ -193,7 +193,7 @@ and the device's reflow of a page's lines).
   its link, else its title, a newline and its date as written), so one guid in two feeds names two items;
   `link` an absolute http(s) address or `''`; `published` RFC 3339 UTC or `''`; `summary` plain text of at most
   `maxSummary` code points; `full` when the item's own text holds at least `fullTextMin` Han and kana characters.
-  At most `maxItems` items, in feed order; an item whose key came before is dropped. A feed's encoding is its XML
+  At most `maxItems` items, in feed order; an item whose key came before is dropped. A feed's encoding is UTF-8 after a UTF-8 byte order mark, else its XML
   declaration's, else the charset of the answer's `Content-Type`, else UTF-8. A feed with an element of more than 64
   attributes, an item of more than 256 child elements or elements nested more than 128 deep, or a feed whose encoding
   does not write markup in ASCII (UTF-16, ISO-2022-JP), or that declares a second encoding further on, is

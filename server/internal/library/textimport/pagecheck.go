@@ -63,6 +63,11 @@ var scopeMarkers = map[string]bool{
 	"applet": true, "marquee": true,
 }
 
+// cellStarts are the start tags that may close an open table cell.
+var cellStarts = map[string]bool{
+	"td": true, "th": true, "tr": true, "tbody": true, "thead": true, "tfoot": true,
+}
+
 // unwrapped are the inline formatting elements: cleanPage keeps their text
 // but not the tags, which the parser would otherwise copy into every
 // following block while they stay open.
@@ -216,6 +221,10 @@ func cleanPage(r io.Reader) ([]byte, error) {
 				if name != "embed" && (tt == html.StartTagToken || (name != "svg" && name != "math")) {
 					skip, skipDepth = name, 1
 				}
+			case name == "frameset" || name == "frame":
+				// Left out: a frameset the parser met in the cleaned page but
+				// not in the page (whose dropped text came first) would
+				// replace its body.
 			case unwrapped[name]:
 				if name == "a" || name == "nobr" {
 					// The parser closes an open one here.
@@ -235,6 +244,12 @@ func cleanPage(r io.Reader) ([]byte, error) {
 					hiddenOpen++
 				}
 			default:
+				if cellStarts[name] {
+					// A new cell or row closes an open cell, and the parser
+					// forgets the formatting elements opened in it.
+					clear(open)
+					hiddenOpen = 0
+				}
 				// The parser ignores the slash of a self-closing tag that is
 				// not void, so every tag is written as a start tag.
 				out.WriteString("<" + name + attrs.String() + ">")
@@ -243,10 +258,18 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			raw, _ := z.TagName()
 			name := string(raw)
 			if skip == "svg" || skip == "math" {
-				switch n := len(frames); {
-				case n > 0 && frames[n-1].name == name:
-					frames = frames[:n-1]
-				case n == 0 && name == skip:
+				// As the parser does, an end tag closes the nearest open frame
+				// of its name with all above it; the svg or math skipped ends
+				// at its own.
+				i := len(frames) - 1
+				for i >= 0 && frames[i].name != name {
+					i--
+				}
+				switch {
+				case i >= 0:
+					frames = frames[:i]
+				case name == skip:
+					frames = nil
 					if skipDepth--; skipDepth == 0 {
 						skip = ""
 					}
