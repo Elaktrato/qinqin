@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Lithuanian tables and forms (contract 269)
+## Lithuanian tables and forms (contract 271)
 
 - **`inflection/tables.json`** (version 4, #206): declension rows `locative` and `vocative` (after `prepositional`,
   before `short`), columns `masculine-plural` and `feminine-plural` (a Lithuanian adjective, after `plural`) and the
