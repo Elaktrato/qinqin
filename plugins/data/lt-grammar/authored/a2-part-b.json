@@ -1432,9 +1432,9 @@
 						"translation": "What's the date today?",
 						"focus": "Kelinta",
 						"distractors": [
-							"Kelinti",
-							"Kelintą",
-							"Kuri"
+							"Kelintė",
+							"Kelinto",
+							"Kelintam"
 						],
 						"contrast": false,
 						"noOrder": true,

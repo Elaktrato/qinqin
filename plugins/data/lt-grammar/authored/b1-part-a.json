@@ -160,7 +160,7 @@
 						"text": "Jeigu per pamoką ko nors nesuprasite, paklauskite mokytojo.",
 						"translation": "If you don't understand something in the lesson, ask the teacher.",
 						"focus": "Jeigu",
-						"distractors": ["Ar", "Kad", "Nors"],
+						"distractors": ["Ar", "Bei", "Nors"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["clearly-wrong"]
@@ -412,7 +412,7 @@
 						"text": "Jonas sakė, kad serga.",
 						"translation": "Jonas said he was ill.",
 						"focus": "serga",
-						"distractors": ["sirgti", "sirgtų", "sergant"],
+						"distractors": ["sirgti", "sergančio", "sergant"],
 						"contrast": false,
 						"noOrder": false,
 						"kinds": ["similar", "clearly-wrong"]
@@ -442,7 +442,7 @@
 						"text": "Jis man atsakė, kad nieko nežino.",
 						"translation": "He answered that he didn't know anything.",
 						"focus": "nežino",
-						"distractors": ["žino", "nežinoti", "nežinotų"],
+						"distractors": ["žino", "nežinoti", "nežinodamas"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
