@@ -10,7 +10,7 @@
 	"flashcards.anki.failed": "Nepavyko perskaityti failo.",
 	"flashcards.anki.field": "Laukas {n}",
 	"flashcards.anki.file": "Anki failas",
-	"flashcards.anki.found": "Jūsų žodynuose rasta {matched} iš {notes} įrašų",
+	"flashcards.anki.found": "Jūsų žodynuose rasta įrašų: {matched} iš {notes}",
 	"flashcards.anki.hint": ".apkg arba CSV su jūsų kartojimų istorija",
 	"flashcards.anki.import": "{count, plural, one {Importuoti # žodį} few {Importuoti # žodžius} many {Importuoti # žodžio} other {Importuoti # žodžių}}",
 	"flashcards.anki.importing": "Importuojama…",

@@ -675,7 +675,7 @@
 	"reader.words.cardsFailed": "Nepavyko įkelti jūsų kortelių, todėl negalima suskaičiuoti žodžių, kuriuos žinote.",
 	"reader.words.chaptersFailed": "{count, plural, one {Nepavyko suskaičiuoti # skyriaus.} few {Nepavyko suskaičiuoti # skyrių.} many {Nepavyko suskaičiuoti # skyriaus.} other {Nepavyko suskaičiuoti # skyrių.}}",
 	"reader.words.countBook": "Suskaičiuoti visą knygą",
-	"reader.words.counting": "Skaičiuojama… {done} iš {total} dalių",
+	"reader.words.counting": "Skaičiuojama… Dalys: {done} iš {total}",
 	"reader.words.coverageBook": "Žinote {percent} šios knygos žodžių",
 	"reader.words.coverageChapter": "Žinote {percent} šio skyriaus žodžių",
 	"reader.words.deck": "Kaladė",

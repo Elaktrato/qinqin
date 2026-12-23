@@ -12,7 +12,7 @@
 	"friends.error.action": "Nepavyko. Bandykite dar kartą.",
 	"friends.goal.accept": "Priimti",
 	"friends.goal.barNamed": "Bendras tikslas su naudotoju {name}",
-	"friends.goal.days": "{done} iš {of} dienų",
+	"friends.goal.days": "Dienos: {done} iš {of}",
 	"friends.goal.decline": "Atmesti",
 	"friends.goal.end": "Baigti bendrą tikslą",
 	"friends.goal.endNamed": "Baigti bendrą tikslą su naudotoju {name}",

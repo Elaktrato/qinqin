@@ -173,7 +173,7 @@
 	"practice.exam.report.ofMax": "{score} iš {max}",
 	"practice.exam.report.onTrack": "Einate gerai · {score} / {max}",
 	"practice.exam.report.partRight": "Teisingai {right} iš {total}",
-	"practice.exam.report.points": "{score} iš {max} taškų",
+	"practice.exam.report.points": "Taškai: {score} iš {max}",
 	"practice.exam.report.print": "Spausdinti arba išsaugoti kaip PDF",
 	"practice.exam.report.printLong": "Spausdinti arba išsaugoti kaip PDF",
 	"practice.exam.report.reading": "Skaitymas",

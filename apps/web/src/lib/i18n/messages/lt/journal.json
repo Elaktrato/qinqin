@@ -193,7 +193,7 @@
 	"journal.talk.answered": "Pašnekovas atsakė.",
 	"journal.talk.back": "Visi pokalbiai",
 	"journal.talk.begin": "Leisti pašnekovui pradėti",
-	"journal.talk.count": "{count} iš {max} žinučių",
+	"journal.talk.count": "Žinutės: {count} iš {max}",
 	"journal.talk.discard": "Atmesti",
 	"journal.talk.discardConfirm": "Atmesti šį pokalbį? To negalima anuliuoti.",
 	"journal.talk.discardFailed": "Nepavyko atmesti pokalbio.",
