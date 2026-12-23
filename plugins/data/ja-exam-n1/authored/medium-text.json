@@ -1,56 +1,176 @@
 [
 	{
-		"id": "n1-medium-text-0001",
+		"id": "n1-medium-text-0002",
 		"section": "reading",
 		"type": "medium-text",
 		"passage": {
 			"texts": [
 				{
-					"text": "かつて、人は手紙の返事を何日も待った。待つ間に、相手の言葉を何度も思い返し、自分の書いた内容を省みた。今では、送った瞬間に既読の印がつき、返事が遅れれば不安になる。便利さが増すほど、私たちは待つことが苦手になったようだ。\n\nしかし、待つ時間は単なる空白ではない。答えがすぐに出ない問いを抱えたまま過ごす時間こそが、考えを深め、他者への想像力を育ててきたのではないか。すぐに返事をしなければならないという思い込みから少し離れ、あえて待つことを選ぶ。そうした小さな抵抗が、情報に追われる日々の中で自分の考えを取り戻す一歩になるだろう。"
+					"text": "図書館で働いていると言うと、本に囲まれていてうらやましいとよく言われる。だが、司書の仕事の中には、あまり知られていない、気の重いものもある。本を捨てることだ。\n\n棚の広さには限りがある。新しい本を入れるには、その分だけ古い本を抜かなければならない。貸し出しの記録を見れば、何年も借りられていない本はすぐにわかる。それを順に抜いていくだけなら、作業は一日で終わるだろう。\n\nところが、実際に棚の前に立つと、__そう簡単にはいかない__。ある郷土史の本は、十二年間、一度も借りられていなかった。しかし開いてみると、今はもうない村の祭りの様子が、老人たちの語り口のまま書き留められている。調べてみると、ほかに所蔵している図書館は見当たらなかった。借りられなかったことは、必要とされていないことの証明にはならない。必要とする人が、まだ現れていないだけかもしれないのだ。\n\nもちろん、すべてを残すことはできない。だからこそ、数字の出した答えをいったん脇に置き、一冊ずつ手に取って考える時間が要る。捨てる本を選ぶことは、まだ見ぬ利用者のために何を残すかを選ぶことでもあるのだから。"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-medium-text-0001-1",
-				"stem": "筆者によると、手紙の時代、待つ時間は人に何をもたらしたか。",
+				"id": "n1-medium-text-0002-1",
+				"stem": "__そう簡単にはいかない__とあるが、なぜか。",
 				"choices": [
-					"相手の言葉や自分の書いたことを振り返る機会",
-					"返事が遅れることへの不安",
-					"すぐに返事を書く習慣",
-					"たくさんの手紙を書く楽しみ"
+					"貸し出しの記録だけでは、残すべき本かどうかを判断できないから",
+					"棚の広さに対して、抜かなければならない本が多すぎるから",
+					"長い間借りられていない本を探し出すのに、手間がかかるから",
+					"捨てる前に、引き取ってくれる図書館を見つけなければならないから"
 				],
 				"answer": 0,
 				"explanation": {
-					"en": "The first paragraph: while waiting, people went back over the other person's words and their own letter."
+					"en": "The local history book shows that a book nobody has borrowed may still be worth keeping, so the record alone cannot decide. Finding unborrowed books is said to be immediate (すぐにわかる). The writer checked whether other libraries own the book, not whether they would take it, and the number of books to remove is never called too large.",
+					"ja": "郷土史の本の例から、借りられていなくても残す価値のある本があり、記録だけでは決められないことがわかる。借りられていない本は「すぐにわかる」とある。ほかの図書館については、所蔵しているかを調べただけで、引き取り先を探したのではない。抜く本が多すぎるとも述べていない。"
 				}
 			},
 			{
-				"id": "n1-medium-text-0001-2",
-				"stem": "「そうした小さな抵抗」とは何か。",
+				"id": "n1-medium-text-0002-2",
+				"stem": "本を捨てることについて、筆者の考えに合うのはどれか。",
 				"choices": [
-					"便利な道具を使わないこと",
-					"すぐに返事をしなければという思い込みから離れ、あえて待つこと",
-					"手紙で返事を書くこと",
-					"情報を集めるのをやめること"
-				],
-				"answer": 1,
-				"explanation": {
-					"en": "そうした points back to the sentence before it: stepping away from the urge to reply at once and choosing to wait."
-				}
-			},
-			{
-				"id": "n1-medium-text-0001-3",
-				"stem": "筆者が最も言いたいことは何か。",
-				"choices": [
-					"手紙をもっと使うべきだ。",
-					"返事はできるだけ早く出すべきだ。",
-					"あえて待つことで、自分の考えを取り戻すことができる。",
-					"便利な道具は使わないほうがよい。"
+					"新しい本を入れるために、利用の少ない本から順に抜くべきだ。",
+					"ほかの図書館にない本は、利用がなくてもすべて残すべきだ。",
+					"将来それを必要とする人のことも考えて、一冊ずつ判断するべきだ。",
+					"利用者の意見を聞いたうえで、捨てる本を決めるべきだ。"
 				],
 				"answer": 2,
 				"explanation": {
-					"en": "The last sentence carries the point: choosing to wait helps you get your own thinking back."
+					"en": "The last paragraph asks for time to consider each book for users not yet seen. The writer admits that not everything can be kept and gives no rule that unique books always stay. Removing by low use is the mechanical method the writer sets aside. Asking users is not mentioned; the users in question have not appeared yet.",
+					"ja": "最後の段落で、まだ見ぬ利用者のために、一冊ずつ手に取って考える時間が要ると述べている。すべてを残すことはできないとあり、ほかにない本は必ず残すという決まりも示していない。利用の少ない順に抜くのは、筆者が脇に置こうとしている方法である。利用者の意見を聞くとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ブナやナラといった木は、毎年同じように実をつけるわけではない。ほとんど実らない年が続いたかと思うと、ある年、広い範囲の木がそろって大量の実を落とす。天候や、木が蓄えた養分の量が関わっているとされるが、それだけでは、なぜ足並みをそろえるのかという疑問が残る。\n\n有力な説の一つは、実を食べる動物との関係に注目したものである。ネズミや昆虫は、木の実を食べて増える。もし毎年ほどほどの量が実れば、それに見合った数の動物が常に森で暮らし、実はあらかた食べられてしまうだろう。ところが、実りの乏しい年が続けば、動物の数は減る。そこへ突然、食べきれないほどの実が落ちてくれば、かなりの数が食べられずに残り、芽を出すことができる。\n\nこの仕組みは、一本の木だけでは成り立たない。周囲の木が実らない年に一本だけがたくさんの実をつければ、動物がそこに集まってくるだけだ。つまり、__そろっていること自体が武器__なのである。\n\n一見すると、実のならない年は、木にとって失敗の年に思える。だが、長い目で見れば、その不作こそが次の豊作を生かしている。毎年安定した成果を上げることだけが、優れた戦略とは限らないのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0003-1",
+				"stem": "この説によると、実りの乏しい年にはどのような効果があるか。",
+				"choices": [
+					"木が養分を蓄え、翌年により大きな実をつけられるようになる。",
+					"実を食べる動物が減り、豊作の年に実が残りやすくなる。",
+					"動物が木の実以外のものを食べて生きるようになる。",
+					"動物がほかの森へ移り、豊作の年にも戻ってこなくなる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Paragraph 2: poor years make the animals fewer, so in a rich year many seeds are left uneaten. Stored nutrients are mentioned in paragraph 1 as a factor, but not as this theory's explanation, and nothing is said about bigger seeds. The text has the animals decrease; it does not say that they move away or change their food.",
+					"ja": "第二段落に、実りの乏しい年が続くと動物が減り、豊作の年に実が残って芽を出せるとある。養分は第一段落で要因の一つとして挙げられているだけで、この説の説明ではなく、実の大きさにも触れていない。動物は「減る」のであって、移動したり食べ物を変えたりするとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0003-2",
+				"stem": "__そろっていること自体が武器__とは、どういうことか。",
+				"choices": [
+					"多くの木が集まって生えていることで、動物が近づきにくくなるということ",
+					"多くの木が毎年同じ量の実をつけることで、動物の数を抑えられるということ",
+					"周囲の木とは違う年に実をつけることで、動物に見つかりにくくなるということ",
+					"多くの木が同じ年に実をつけるからこそ、実が食べ尽くされずに済むということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "If only one tree bore fruit, the animals would gather there; when all do so at once, there is more than can be eaten. The same amount every year would keep a matching number of animals alive, so it does not hold them down. Growing close together is not discussed, and fruiting in a different year from the neighbours is the case that fails.",
+					"ja": "一本だけが実をつけると動物が集まるが、多くの木が同時に実をつければ食べきれない、という意味である。毎年同じ量なら、それに見合う数の動物が常にいるので、動物の数は抑えられない。木が集まって生えていることは問題にしていない。周囲と違う年に実をつけるのは、うまくいかない例である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "駅前の広場に、しゃれたベンチが置かれた。座る面が緩やかに傾いていて、途中にいくつも仕切りがある。数分腰を下ろすにはよいが、長くは座っていられない。横になることなど、とてもできない。\n\nこうした設計の巧みなところは、誰も叱られないことだ。「長時間の利用はご遠慮ください」という看板があれば、私たちは禁じられていることに気づき、それが妥当かどうかを考えることもできる。ところが、座りにくいベンチは何も言わない。座った人は、何となく居心地が悪くなって立ち去るだけで、自分が追い払われたとは思わない。\n\n私が気にかかるのは、この「何となく」である。広場に誰がどのくらいいてよいのかは、本来、そこを使う人々が話し合って決めるべき事柄だ。意見が分かれてもよいし、話し合った末に、長時間の利用は断ろうという結論になってもよい。だが、物の形によって先に答えを出されてしまうと、話し合う機会そのものが失われる。しかも、失われたことにさえ、私たちはなかなか気づかないのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0004-1",
+				"stem": "筆者は、看板と座りにくいベンチの違いをどのように述べているか。",
+				"choices": [
+					"看板は禁止の是非を考えるきっかけになるが、ベンチはそうならない。",
+					"看板は設置した側の考えを示すが、ベンチを置いた側には特に考えがない。",
+					"看板では長時間の利用を防げないが、ベンチなら確実に防げる。",
+					"看板は人を不快にさせるが、ベンチは座った人を不快にさせない。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A sign lets us notice the ban and ask whether it is reasonable; the bench says nothing, so nobody asks. How well each works is not compared. The bench does make people uncomfortable (居心地が悪くなって), and its design is described as clever, so there is an intention behind it.",
+					"ja": "看板なら禁止が妥当かどうかを考えられるが、ベンチは何も言わないので考えるきっかけがない。効果の大きさは比べていない。座った人は「居心地が悪く」なるので、不快にさせないとは言えない。「設計の巧みなところ」とあるように、ベンチにも意図がある。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0004-2",
+				"stem": "筆者が最も問題だと考えていることは何か。",
+				"choices": [
+					"長く座っていたい人が、広場から追い払われてしまうこと",
+					"見た目が優先され、使いやすさが軽く見られていること",
+					"長時間の利用を認めるかどうかで、人々の意見が分かれてしまうこと",
+					"広場の使い方が、話し合われないまま物の形によって決められてしまうこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The last paragraph says the shape gives the answer first and the chance to discuss is lost unnoticed. The writer would accept a decision against long stays, so driving people away is not the main problem in itself. Divided opinions are said to be fine, and looks versus comfort is not the issue: the discomfort is deliberate.",
+					"ja": "最後の段落で、物の形によって先に答えを出され、話し合う機会が失われることを問題にしている。話し合った結果なら長時間の利用を断ってもよいとしているので、追い払われること自体が最大の問題ではない。意見が分かれることは構わないと述べている。座りにくいのは意図的なもので、見た目を優先した結果ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "異動が決まり、後任のために引き継ぎの資料を作った。手順を一つずつ書き出し、画面の写真も添えた。これさえ読めば、誰でも明日から同じ仕事ができる。そう自負していた。\n\nところが一か月後、後任から電話があった。毎月決まって届く取引先の書類が、今月はまだ届かないという。私は反射的に答えていた。「あそこの担当者は月末に忙しくなるから、二十日過ぎに一度電話を入れておくといいよ」。そう言ってから、__はっとした__。そんなことは資料のどこにも書いていない。書き忘れたのではない。自分が毎月そうしていたことに、そのとき初めて気づいたのである。\n\n仕事に慣れるとは、考えなくてもできることが増えていくことだ。それは有能さの証しである一方、自分が何をしているのかを、自分でも説明できなくなっていくことでもある。手順書に書けるのは、いわば水面に出ている部分だけで、仕事を本当に支えているものは、その下に沈んでいる。\n\nそれ以来、私は資料を渡すだけで引き継ぎを終えるのをやめた。しばらく隣で一緒に働いてもらい、不思議に思ったことは何でも聞いてほしいと頼む。沈んでいるものを引き上げてくれるのは、慣れていない人の目だからだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0005-1",
+				"stem": "__はっとした__とあるが、なぜか。",
+				"choices": [
+					"大切なことを資料に書き忘れていたことに気づいたから",
+					"取引先の事情を後任に誤って伝えていたことに気づいたから",
+					"意識せずに行っていた仕事があることに気づいたから",
+					"後任が資料をよく読んでいなかったことに気づいたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer had been making that call every month without being aware of it. 書き忘れたのではない rules out having forgotten to write it down. The advice was not in the material at all, so the successor is not at fault for missing it, and the advice given on the phone is not said to be wrong.",
+					"ja": "「自分が毎月そうしていたことに、そのとき初めて気づいた」とある。「書き忘れたのではない」と明言しているので、書き忘れは誤り。資料に書かれていなかったのだから、後任の読み方の問題でもない。伝えた事情が誤りだったとも述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0005-2",
+				"stem": "引き継ぎについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"手順をより詳しく書き出せば、誰でも同じ仕事ができるようになる。",
+					"仕事に慣れていない人の疑問が、言葉にしていなかったことを伝える助けになる。",
+					"資料は役に立たないので、作らずに隣で仕事を見せたほうがよい。",
+					"仕事に慣れた人ほど、後任にわかりやすく説明することができる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer now has the successor work alongside and ask questions, because fresh eyes bring up what lies below the surface. More detailed steps cannot help, as the writer was not aware of what was missing. Being used to a job makes it harder to explain, and the writer stopped relying on the material alone, not making it.",
+					"ja": "沈んでいるものを引き上げるのは慣れていない人の目だとして、何でも聞いてもらっている。自分で気づいていないことは、手順を詳しくしても書けない。慣れるほど説明できなくなると述べているので、慣れた人ほどわかりやすく説明できるというのは反対の内容である。やめたのは資料を渡すだけで終えることで、資料作りそのものではない。"
 				}
 			}
 		]

@@ -1,47 +1,49 @@
 [
 	{
-		"id": "n1-compare-texts-0001",
+		"id": "n1-compare-texts-0002",
 		"section": "reading",
 		"type": "compare-texts",
 		"passage": {
 			"texts": [
 				{
 					"label": "A",
-					"text": "在宅勤務の最大の利点は、通勤に使っていた時間を自由に使えることだ。満員電車のストレスから解放され、仕事に集中できるという声も多い。ただし、同僚と顔を合わせる機会が減るため、ちょっとした相談がしにくくなるという問題もある。会社は、在宅で働く社員が孤立しないよう、気軽に話せる仕組みを用意すべきだろう。"
+					"text": "担い手の不足から、祭りを取りやめる地域が増えている。私の町でも、数年前から、神輿（注）の担ぎ手を近くの大学の学生や、よそから移り住んだ人に頼むようになった。当初は「外の人に頼ってまで続ける意味があるのか」という声もあった。だが、準備のために何度も集まり、古くからの住民が祭りの由来を語って聞かせるうちに、町に愛着を持つ若者が現れ、ほかの行事にも顔を出してくれるようになった。担い手の範囲を広げることは、祭りだけでなく、地域のつながりを保つことにもなると思う。もっとも、人手を集めることばかりに気を取られ、祭りに込められた意味を伝える努力を怠れば、ただの催し物になってしまうだろう。"
 				},
 				{
 					"label": "B",
-					"text": "在宅勤務が広がって数年がたつが、若手社員の育成に不安を感じる管理職は少なくない。先輩の仕事ぶりを近くで見て学ぶ機会が、画面越しでは得にくいからだ。在宅勤務の効率の良さは認めるが、少なくとも入社して間もない時期は、出社して働く日を設けるのが望ましい。"
+					"text": "伝統行事を守るために、地域の外から参加者を募る動きが広がっている。事情は理解できるが、続けること自体が目的になってはいないだろうか。祭りはもともと、豊作や無事を共に願う人々が、自分たちの暮らしのために営んできたものだ。その願いが共有されないまま形だけが繰り返されるなら、見物客は喜ぶかもしれないが、それはもう祭りとは呼べない。規模を小さくして、住民だけで無理なくできる形に改めてもよい。場合によっては、記録を丁寧に残したうえで、終えるという決断もあってよいはずだ。何のための祭りなのかを、そこに暮らす人々が改めて問い直すことが先だろう。\n\n（注）神輿：祭りのときに大勢で担ぐ、神を乗せるための乗り物"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-compare-texts-0001-1",
-				"stem": "AとBのどちらの文章でも触れられている点は何か。",
+				"id": "n1-compare-texts-0002-1",
+				"stem": "AとBの認識で共通していることは何か。",
 				"choices": [
-					"在宅勤務では通勤の負担がなくなること",
-					"在宅勤務では人と直接関わる機会が減ること",
-					"在宅勤務では若手社員の給料が下がること",
-					"在宅勤務は会社の経費を減らせること"
+					"祭りの規模を小さくすれば、住民だけでも続けることができる。",
+					"祭りは、込められた意味や願いが伝わらなければ、形だけのものになる。",
+					"祭りに参加する人が増えれば、地域のつながりが強くなる。",
+					"祭りを続けるためには、地域の外の人の協力が欠かせない。"
 				],
 				"answer": 1,
 				"explanation": {
-					"en": "A mentions fewer chances to see colleagues; B mentions fewer chances to watch seniors at work. Only A mentions commuting."
+					"en": "A says that without passing on its meaning the festival becomes a mere event; B says that without the shared wish only the form is repeated. Outside help is supported by A only, B alone suggests a smaller festival, and stronger local ties appear only in A.",
+					"ja": "Aは意味を伝えなければ「ただの催し物」になると述べ、Bは願いが共有されなければ「もう祭りとは呼べない」と述べている。外の人の協力を肯定するのはAだけ、規模を小さくする案を出しているのはBだけである。地域のつながりに触れているのもAだけである。"
 				}
 			},
 			{
-				"id": "n1-compare-texts-0001-2",
-				"stem": "在宅勤務について、AとBはどのように述べているか。",
+				"id": "n1-compare-texts-0002-2",
+				"stem": "地域の外の人に頼って祭りを続けることについて、AとBはどのように述べているか。",
 				"choices": [
-					"Aは在宅勤務をやめるべきだと述べ、Bは続けるべきだと述べている。",
-					"AもBも、在宅勤務には利点がないと述べている。",
-					"Aは孤立を防ぐ仕組みが必要だと述べ、Bは新人には出社する日が必要だと述べている。",
-					"Aは若手の育成が難しいと述べ、Bは通勤時間が無駄だと述べている。"
+					"Aは地域のためにもなると述べ、Bはその前に祭りの目的を考え直すべきだと述べている。",
+					"AもBも、見物客に喜んでもらうための工夫として評価している。",
+					"AもBも、住民だけで続けられない祭りは終えるべきだと述べている。",
+					"Aは祭りの意味が失われるのでやめるべきだと述べ、Bは記録を残せば問題ないと述べている。"
 				],
-				"answer": 2,
+				"answer": 0,
 				"explanation": {
-					"en": "Each text ends with its proposal: A a way to keep people from being isolated, B office days for new staff."
+					"en": "A reports good results, including stronger ties in the town. B asks whether continuing has become an end in itself and wants residents to ask first what the festival is for. A warns only against neglecting the meaning; it does not oppose outside help. In B, records go with ending a festival. Only B accepts ending one as an option, and only in some cases. Neither praises the practice as a way to please spectators.",
+					"ja": "Aは担い手を広げたことで地域のつながりも保てると述べ、Bは何のための祭りかを問い直すことが先だと述べている。Aは意味を伝える努力を怠ることを心配しているだけで、やめるべきだとは言っていない。Bの記録は、祭りを終える場合の話である。終えることを選択肢として認めているのはBだけで、それも「場合によっては」という条件付きである。見物客を喜ばせる工夫としては、AもBも評価していない。"
 				}
 			}
 		]

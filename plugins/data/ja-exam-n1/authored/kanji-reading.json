@@ -1,67 +1,139 @@
 [
 	{
-		"id": "n1-kanji-reading-0001",
+		"id": "n1-kanji-reading-0004",
 		"section": "vocab",
 		"type": "kanji-reading",
-		"stem": "彼の発言は、事態を収めるどころか、かえって混乱を__助長__した。",
+		"stem": "連絡が取れないまま三日が過ぎ、家族の不安は__募る__ばかりだった。",
 		"choices": [
-			"じょちょう",
-			"じょうちょう",
-			"じょじょう",
-			"ぞうちょう"
-		],
-		"answer": 0,
-		"explanation": {
-			"en": "助長 is read じょちょう: 助 is じょ with a short vowel. It means encouraging something, usually something bad."
-		},
-		"tests": {
-			"word": {
-				"form": "助長",
-				"reading": "じょちょう"
-			}
-		}
-	},
-	{
-		"id": "n1-kanji-reading-0002",
-		"section": "vocab",
-		"type": "kanji-reading",
-		"stem": "長年の努力が__報われ__、ようやく新製品の開発に成功した。",
-		"choices": [
-			"あらわれ",
-			"むくわれ",
-			"つぐなわれ",
-			"おぎなわれ"
-		],
-		"answer": 1,
-		"explanation": {
-			"en": "報われる (むくわれる): to be rewarded, to pay off. 償う (つぐなう, to make up for) and 補う (おぎなう, to supply) are other verbs."
-		},
-		"tests": {
-			"word": {
-				"form": "報われる",
-				"reading": "むくわれる"
-			}
-		}
-	},
-	{
-		"id": "n1-kanji-reading-0003",
-		"section": "vocab",
-		"type": "kanji-reading",
-		"stem": "交渉は__円滑__に進み、予定より早く契約がまとまった。",
-		"choices": [
-			"えんこつ",
-			"えんがつ",
-			"えんかち",
-			"えんかつ"
+			"せまる",
+			"つもる",
+			"まさる",
+			"つのる"
 		],
 		"answer": 3,
 		"explanation": {
-			"en": "円滑 is read えんかつ: smooth, without trouble. 滑 is かつ here (as in 潤滑, じゅんかつ)."
+			"en": "募る is read つのる: (of a feeling) to grow stronger and stronger. It can also mean to invite applications. まさる is written 勝る (to surpass), せまる 迫る (to draw near) and つもる 積もる (to pile up); 積もる is close in meaning, but it is not a reading of 募.",
+			"ja": "「募る」は「つのる」と読み、ここでは気持ちがますます強くなることを表す。「参加者を募る」のように、広く集めるという意味もある。「まさる」は「勝る」、「せまる」は「迫る」と書く。「つもる」は「積もる」で、「不安が積もる」のように意味は近いが、「募」の読み方ではない。"
 		},
 		"tests": {
 			"word": {
-				"form": "円滑",
-				"reading": "えんかつ"
+				"form": "募る",
+				"reading": "つのる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0005",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "引っ越しをきっかけに、幼なじみとはすっかり__疎遠__になってしまった。",
+		"choices": [
+			"とえん",
+			"そえん",
+			"そおん",
+			"とおん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "疎遠 is read そえん: drifting apart, no longer in close touch. 疎 is そ (as in 過疎, かそ), never と, and 遠 is えん here; its reading おん is limited to a few words such as 久遠 (くおん).",
+			"ja": "「疎遠」は「そえん」と読み、付き合いが減って親しくなくなることを表す。「疎」は「過疎（かそ）」と同じく「そ」で、「と」とは読まない。「遠」を「おん」と読むのは「久遠（くおん）」など一部の語に限られる。"
+		},
+		"tests": {
+			"word": {
+				"form": "疎遠",
+				"reading": "そえん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0006",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "雪に包まれた古い町並みには、何とも言えない__風情__がある。",
+		"choices": [
+			"ふうじょう",
+			"ふうぜい",
+			"ふぜい",
+			"ふじょう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "風情 is read ふぜい: a tasteful, evocative charm. 風 is ふ here, not the usual ふう, and 情 is ぜい, not the usual じょう. The other choices use one or both of the usual readings, which this word does not follow.",
+			"ja": "「風情」は「ふぜい」と読み、しみじみとした味わいや趣を表す。「風」は「ふう」、「情」は「じょう」と読むことが多いが、この語では「ふ」「ぜい」という特別な読み方をする。「ふうぜい」「ふじょう」「ふうじょう」は、一般的な読み方につられた誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "風情",
+				"reading": "ふぜい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0007",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "会場では、活動を紹介する冊子が無料で__頒布__された。",
+		"choices": [
+			"はんぷ",
+			"ぶんぷ",
+			"はんぽ",
+			"ぶんぽ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "頒布 is read はんぷ: handing something out widely. ぶんぷ is 分布 (distribution over an area), a different word. 布 is ふ or ぷ here, never ぽ, so はんぽ and ぶんぽ are out.",
+			"ja": "「頒布」は「はんぷ」と読み、広く配ることを表す。「ぶんぷ」は「分布」で、ある範囲に散らばって存在することを表す別の語である。「布」を「ぽ」と読むことはないため、「はんぽ」「ぶんぽ」は誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "頒布",
+				"reading": "はんぷ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0008",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "調査団は、被害の状況を確かめるため、直ちに現地へ__赴いた__。",
+		"choices": [
+			"しりぞいた",
+			"でむいた",
+			"おもむいた",
+			"みちびいた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "赴く is read おもむく: to go to a place, usually with a duty or purpose. 出向く (でむく) means nearly the same, but it is a different word and not a reading of 赴. しりぞく is 退く (to withdraw) and みちびく is 導く (to lead).",
+			"ja": "「赴く」は「おもむく」と読み、任務や目的のためにある場所へ行くことを表す。「出向く（でむく）」は意味が近いが別の語で、「赴」の読み方ではない。「しりぞく」は「退く」で後ろへ下がること、「みちびく」は「導く」で人を案内することを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "赴く",
+				"reading": "おもむく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0009",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "資金が集まらず、駅前の再開発計画は途中で__頓挫__した。",
+		"choices": [
+			"とんせつ",
+			"どんざ",
+			"とんさ",
+			"とんざ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "頓挫 is read とんざ: (of a plan) to break down partway. 頓 is とん without voicing (as in 整頓, せいとん) and 挫 is ざ (as in 挫折, ざせつ), so どんざ and とんさ are out. とんせつ gives 挫 the reading of 折, its partner in 挫折.",
+			"ja": "「頓挫」は「とんざ」と読み、計画などが途中で行き詰まることを表す。「頓」は「整頓（せいとん）」と同じく「とん」で濁らず、「挫」は「挫折（ざせつ）」と同じく「ざ」と読む。「とんせつ」は、「挫折」の「折」の読み方と取り違えたものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "頓挫",
+				"reading": "とんざ"
 			}
 		}
 	}

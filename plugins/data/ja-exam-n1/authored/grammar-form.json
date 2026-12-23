@@ -1,59 +1,196 @@
 [
 	{
-		"id": "n1-grammar-form-0001",
+		"id": "n1-grammar-form-0004",
 		"section": "grammar",
 		"type": "grammar-form",
-		"stem": "社長の頼み（　　）、断るわけにはいかない。",
+		"stem": "小学校の運動会とはいえ、六年生（　　）、走る姿にもなかなかの迫力がある。",
 		"choices": [
-			"とあって",
+			"をよそに",
+			"はおろか",
 			"ともなると",
-			"とはいえ",
-			"とあれば"
-		],
-		"answer": 3,
-		"explanation": {
-			"en": "N とあれば: if it is N (a special case), then. \"If it is the president asking, I cannot refuse.\" とあって states a cause seen from outside and does not go with the speaker's own resolve."
-		},
-		"tests": {
-			"grammar": "ja-grammar:n1-toareba"
-		}
-	},
-	{
-		"id": "n1-grammar-form-0002",
-		"section": "grammar",
-		"type": "grammar-form",
-		"stem": "台風の接近により、私たちは旅行の中止を（　　）。",
-		"choices": [
-			"余儀なくさせた",
-			"余儀なくされた",
-			"禁じ得なかった",
-			"免れなかった"
-		],
-		"answer": 1,
-		"explanation": {
-			"en": "〜を余儀なくされる: to be forced by circumstances to do something. The travellers are the ones forced, so the passive された form is needed."
-		},
-		"tests": {
-			"grammar": "ja-grammar:n1-woyoginakusareru"
-		}
-	},
-	{
-		"id": "n1-grammar-form-0003",
-		"section": "grammar",
-		"type": "grammar-form",
-		"stem": "兄が社交的なのに（　　）、弟は人見知りで無口だ。",
-		"choices": [
-			"加えて",
-			"応じて",
-			"ひきかえ",
-			"先立って"
+			"にひきかえ"
 		],
 		"answer": 2,
 		"explanation": {
-			"en": "〜のにひきかえ: in contrast to. The sentence sets the two brothers against each other."
+			"en": "Nともなると: once it comes to N, a stage where things are different. Sixth-graders are big enough to look impressive. にひきかえ (in contrast to) and をよそに (ignoring) would need someone else to do the running, and はおろか (let alone) needs a more extreme case after it.",
+			"ja": "「Nともなると」は、Nという段階になれば当然それまでとは違うという意味で、六年生は体も大きく迫力があることを表す。「にひきかえ」「をよそに」では走る人が別に必要になる。「はおろか」は、後により程度の高い事柄が来なければならない。"
 		},
 		"tests": {
-			"grammar": "ja-grammar:n1-nihikikae"
+			"grammar": "ja-grammar:n1-tomonaruto"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "降りしきる雨（　　）、大勢の市民が町の復興を願う行進に参加した。",
+		"choices": [
+			"を皮切りに",
+			"を踏まえて",
+			"をおいて",
+			"をものともせず"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nをものともせず: undaunted by N. People marched although it was pouring. を皮切りに is starting with, をおいて (ほかにない) is apart from, and を踏まえて is on the basis of; none of them makes sense with rain here.",
+			"ja": "「Nをものともせず」は、困難なNを少しも恐れずに行うこと。「を皮切りに」は一連の行動の始まり、「をおいて」は「〜をおいてほかにない」の形で唯一であること、「を踏まえて」は根拠にすることを表し、雨とは結び付かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-womonotomosezu"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "どれほど立派な設備を（　　）、使いこなせる人がいなければ宝の持ち腐れだ。",
+		"choices": [
+			"そろえたところで",
+			"そろえて以来",
+			"そろえるからには",
+			"そろえようものなら"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vたところで: even if one does it, it will be no use. It goes with どれほど and the negative judgement 宝の持ち腐れだ (a waste). ようものなら introduces a bad consequence of daring to do something, からには (now that) leads to a resolve or duty, and て以来 means ever since.",
+			"ja": "「どれほど〜たところで」は、どんなに〜しても無駄だという意味で、「宝の持ち腐れだ」という否定的な評価と合う。「ようものなら」は、もしそうしたら大変な結果になるという意味。「からには」の後には決意や義務が、「て以来」の後にはその時から続く状態が来る。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-tatokorode"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "最新の翻訳ソフト（　　）、方言の微妙な響きまで訳し分けることはまだできない。",
+		"choices": [
+			"ともなれば",
+			"といえども",
+			"とあって",
+			"とあれば"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nといえども: even N, however capable it is. One might expect the newest software to manage, but it cannot yet. ともなれば (once it comes to N) would lead one to expect that the software can do it. とあれば means if the situation is N, and とあって gives a special circumstance as the reason; neither leads to まだできない.",
+			"ja": "「Nといえども」は、Nほどのものであってもという意味で、最新のソフトでもまだできないことがあると述べている。「ともなれば」は、Nほどの段階になれば当然そうなるという意味なので、後には「できる」という内容が来るはずである。「とあれば」は、Nという事情ならという条件を、「とあって」は、Nという特別な事情なのでという理由を表し、「まだできない」という内容につながらない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-toiedomo"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "視察（　　）、税金で観光地を巡っていた議員たちに批判が集まった。",
+		"choices": [
+			"にかこつけて",
+			"に即して",
+			"にひきかえ",
+			"にかまけて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nにかこつけて: using N as an excuse to do something else, here an official inspection trip as an excuse for sightseeing. に即して is in line with, にひきかえ is in contrast to, and にかまけて is being so taken up with N that one neglects other things.",
+			"ja": "「Nにかこつけて」は、Nを口実にして別のことをするという意味で、視察を口実に観光をしていたことが批判されている。「に即して」は事実や基準に合わせて、「にひきかえ」は正反対であることを表す。「にかまけて」は、Nに気を取られてほかのことをおろそかにするという意味で、口実にすることは表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-nikakotsukete"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "担当者に一言（　　）、話がここまでこじれることはなかっただろうに。",
+		"choices": [
+			"確認しようにも",
+			"確認するにつけても",
+			"確認してさえいれば",
+			"確認したからには"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜さえ〜ば with 〜なかっただろうに: if only one had checked, things would not have become so tangled. したからには is now that one has, しようにも (できない) is even if one tries to, and につけても is whenever one does; none sets up an unreal condition.",
+			"ja": "「〜さえ〜ば…なかっただろうに」は、実際にはしなかったことを悔やむ仮定の言い方。「からには」は、した以上は当然という意味。「ようにも」の後には「できない」などが来る。「につけても」は、するたびに思うという意味で、いずれも事実に反する仮定にならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（メールで）\nお忙しいところ恐れ入りますが、来週中にご意見を（　　）幸いです。",
+		"choices": [
+			"お聞きいただければ",
+			"お聞きになれば",
+			"お聞かせできれば",
+			"お聞かせいただければ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "The writer wants the other person to tell them an opinion: 聞かせる (to let hear) plus いただければ (if I could have you do it). お聞かせできれば would mean the writer tells their own opinion. お聞きいただければ and お聞きになれば both make the other person the one who listens.",
+			"ja": "意見を言うのは相手で、聞くのは自分である。「聞かせる」に「いただければ」を付け、聞かせてもらえればという依頼になる。「お聞かせできれば」では、自分が意見を言うことになる。「お聞きいただければ」「お聞きになれば」では、聞くのが相手になってしまう。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "どんな難局にも冷静に対処してきた彼女は、責任ある仕事を任せる（　　）人物だ。",
+		"choices": [
+			"にたえない",
+			"ばかりの",
+			"までもない",
+			"に足る"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vるに足る: worth doing, good enough for it, here someone good enough to be trusted with work. にたえない is unbearable to, or not worth doing (見るにたえない), which clashes with the praise, までもない is there is no need to, and ばかりの after a dictionary form means just about to or only getting more so.",
+			"ja": "「Vるに足る」は、そうするだけの価値や資格が十分にあるという意味で、仕事を任せられる人物だと述べている。「にたえない」は「見るにたえない」のように、ひどくて我慢できない、またはそうする価値がないという意味で、彼女への高い評価と合わない。「までもない」はその必要がないことを表す。「ばかりの」は辞書形に付くと、あとはそうするだけ、または、そうなる一方だという意味になる。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-nitaru"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "前の日に電話で確認しておけば、無駄足を（　　）。",
+		"choices": [
+			"踏まないではおかなかった",
+			"踏まずに済んだものを",
+			"踏むに決まっていたものを",
+			"踏まざるを得なかった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜ば…ものを: if only one had, it would have been fine, and yet. ずに済む is to get by without something happening, so the wasted trip (無駄足を踏む) could have been avoided. に決まっている means something is certain to happen, so the sentence would say that checking would have led to the wasted trip, the opposite of what is meant. ざるを得なかった (could not help) and ないではおかなかった (was bound to) make the trip unavoidable, which contradicts the first half.",
+			"ja": "「〜ば…ものを」は、そうすればよかったのにという残念な気持ちや不満を表す。「踏まずに済む」は、無駄足という悪い結果を避けられるという意味で、文に合う。「に決まっている」は、必ずそうなるという確信を表すので、確認しておけば無駄足を踏んだはずだという逆の意味になる。「踏まざるを得なかった」「踏まないではおかなかった」は、避けられなかったという意味になり、前の部分と矛盾する。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-monowo"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "創業以来最大の危機（　　）、社長は社員の雇用だけは必ず守ると明言した。",
+		"choices": [
+			"にもまして",
+			"に基づいて",
+			"にあって",
+			"をもって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nにあって: in the (special) situation of N, here in the middle of a crisis. にもまして is even more than, に基づいて is based on, and をもって is by means of or as of (a date); none of them gives the situation in which the president spoke.",
+			"ja": "「Nにあって」は、Nという特別な状況の中でという意味で、ここでは、危機のさなかでも雇用を守ると述べたことを表す。「にもまして」はそれ以上に、「に基づいて」はそれを根拠にして、「をもって」はその手段や時点でという意味で、危機のさなかに明言したというこの文の内容には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-niatte"
 		}
 	}
 ]

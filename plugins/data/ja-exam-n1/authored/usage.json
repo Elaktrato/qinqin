@@ -1,45 +1,139 @@
 [
 	{
-		"id": "n1-usage-0001",
+		"id": "n1-usage-0003",
 		"section": "vocab",
 		"type": "usage",
-		"stem": "おろそか",
+		"stem": "打診",
 		"choices": [
-			"彼はおろそかな性格で、誰とでもすぐ仲良くなる。",
-			"この料理はおろそかな味付けで、とても食べやすい。",
-			"忙しくても、家族との時間をおろそかにしてはいけない。",
-			"試験の結果がおろそかだったので、もう一度受けることにした。"
+			"取引先に共同開発の可能性を打診したところ、前向きな回答が得られた。",
+			"道に迷ってしまい、通りかかった人に駅までの行き方を打診した。",
+			"機械の動きがおかしいので、専門の業者に故障の原因を打診してもらった。",
+			"友人の体調が心配で、毎日のように電話をかけて様子を打診している。"
 		],
-		"answer": 2,
+		"answer": 0,
 		"explanation": {
-			"en": "おろそかにする: to neglect, to treat carelessly. It describes how something is handled, not a person's character, a taste or a result."
+			"en": "打診する: to sound someone out, to feel out their intentions before a formal proposal. Asking the way is 尋ねる, finding the cause of a fault is 調べる or 点検する, and checking how a friend is doing is 様子を聞く or うかがう.",
+			"ja": "「打診」は、正式に申し入れる前に、相手の意向を前もって確かめること。道は「尋ねる」、故障の原因は「調べる・点検する」、友人の様子は「うかがう」が適切で、いずれも相手の意向を探っているのではない。"
 		},
 		"tests": {
 			"word": {
-				"form": "疎か",
-				"reading": "おろそか"
+				"form": "打診",
+				"reading": "だしん"
 			}
 		}
 	},
 	{
-		"id": "n1-usage-0002",
+		"id": "n1-usage-0004",
 		"section": "vocab",
 		"type": "usage",
-		"stem": "目論む",
+		"stem": "兼ね合い",
 		"choices": [
-			"明日は雨が降ると目論んで、傘を持って出かけた。",
-			"先生の話を目論みながら、ノートを取った。",
-			"窓から外の景色を目論んで、しばらく休んだ。",
-			"彼は会社を乗っ取ろうと目論んでいたが、計画は事前に発覚した。"
+			"彼女は医師の兼ね合いで、週に一度、大学でも教えている。",
+			"予算との兼ね合いで、会場の規模を縮小せざるを得なかった。",
+			"急な仕事が入ったので、友人との兼ね合いを来週に延ばしてもらった。",
+			"駅から近いという兼ね合いで、この店はいつも客でにぎわっている。"
 		],
-		"answer": 3,
+		"answer": 1,
 		"explanation": {
-			"en": "目論む (もくろむ): to plan or scheme, often something others would object to. Expecting rain is 予想する, listening is 聞く, looking at a view is 眺める."
+			"en": "兼ね合い: the balance between two things that have to be weighed against each other, here the venue and the budget. Teaching alongside one's work as a doctor is 〜のかたわら, an advantage that brings in customers is a 利点 or 強み, and an appointment is 約束.",
+			"ja": "「兼ね合い」は、両方をうまく成り立たせるための釣り合いのこと。医師の仕事をしながら教えることは「医師の仕事のかたわら」、駅から近いという有利な点は「利点・強み」、友人と会う予定は「約束」と言う。"
 		},
 		"tests": {
 			"word": {
-				"form": "目論む",
-				"reading": "もくろむ"
+				"form": "兼ね合い",
+				"reading": "かねあい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0005",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "水入らず",
+		"choices": [
+			"初めて会う人ばかりだったが、会は水入らずの雰囲気で進んだ。",
+			"平日の昼間の映画館は水入らずで、好きな席に座ることができた。",
+			"久しぶりに夫婦水入らずで、ゆっくりと温泉旅行を楽しんだ。",
+			"一人暮らしを始めてからは、休日はたいてい部屋で水入らずに過ごしている。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "水入らず: only close family or intimates, with no outsiders present. It needs at least two people who are close, so someone living alone spends the day 一人でのんびり. A nearly empty cinema is がらがら or 空いている, and a pleasant mood among people who have just met is なごやかな.",
+			"ja": "「水入らず」は、内輪の親しい者だけで、他人が交じっていないこと。親しい者どうしが一緒にいることを言うので、一人で過ごす場合は「一人でのんびり」などと言う。映画館に客が少ないのは「がらがら・空いている」である。初対面の人ばかりの会は内輪の集まりではないので、「和やかな雰囲気」などと言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "水入らず",
+				"reading": "みずいらず"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0006",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "目減り",
+		"choices": [
+			"物価が上がり続ければ、銀行に預けたお金の価値は目減りしていく。",
+			"急な下り坂に差しかかったので、車の速度を目減りした。",
+			"薬を飲んでしばらくすると、頭の痛みはすっかり目減りした。",
+			"眼鏡を替えてから、長時間本を読んでも目減りしなくなった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "目減りする: (of a quantity or real value) to shrink little by little. Pain easing is 和らぐ or 治まる. 目減りする takes no object, and slowing a car down is 落とす. Eyes getting tired is 疲れる.",
+			"ja": "「目減り」は、量や実質的な価値が少しずつ減っていくこと。痛みは「和らぐ・治まる」と言う。「目減りする」は自動詞なので「速度を」とは言えず、「落とす」を使う。目については「疲れる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "目減り",
+				"reading": "めべり"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0007",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "出直す",
+		"choices": [
+			"修理を頼んだ時計が、新品のようになって店から出直してきた。",
+			"録音の声がよく聞こえなかったので、巻き戻して出直した。",
+			"作文に間違いが見つかったので、その部分だけ出直した。",
+			"担当者が留守だったので、日を改めて出直すことにした。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "出直す: to go away and come again later, or to make a fresh start (in life, business and so on). It is not used for repeating a single action: listening to a recording again is 聞き直す. Correcting part of a composition is 書き直す, and an item coming back from repair is 戻ってくる.",
+			"ja": "「出直す」は、いったん帰って改めて来ること。また、人生や事業などを新たな気持ちで初めからやり直すこと。録音をもう一度聞くような個々の動作には使わず、「聞き直す」と言う。作文は「書き直す」、修理した品は「戻ってくる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "出直す",
+				"reading": "でなおす"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0008",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "取り柄",
+		"choices": [
+			"この仕事に応募するには、三年以上の経験という取り柄が必要だ。",
+			"私の取り柄といえば、体が丈夫なことくらいだ。",
+			"今月は客が増えて、店に大きな取り柄が出た。",
+			"もうけた金は、三人の取り柄が同じになるように分けた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "取り柄: a good point, often one's only one, said modestly or critically. Money a shop makes is 利益, something required of applicants is a 条件, and each person's share is 取り分.",
+			"ja": "「取り柄」は、その人や物の良いところ、長所のこと。店のもうけは「利益」、応募に必要な事柄は「条件」、分けてもらう分は「取り分」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "取り柄",
+				"reading": "とりえ"
 			}
 		}
 	}

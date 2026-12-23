@@ -1,56 +1,116 @@
 [
 	{
-		"id": "n1-short-text-0001",
+		"id": "n1-short-text-0003",
 		"section": "reading",
 		"type": "short-text",
 		"passage": {
 			"texts": [
 				{
-					"text": "失敗を恐れるなと言うのはたやすい。しかし、失敗した人を責める空気が残る職場で、その言葉は何の意味も持たない。挑戦を本当に促したいのであれば、まず必要なのは、失敗を個人の責任として片付けず、組織全体の学びとして共有する仕組みである。言葉だけの励ましは、かえって人を慎重にさせることさえある。"
+					"text": "設備の点検で「異常なし」という報告が何年も続くと、点検の回数を減らしてはどうかという声が必ず上がる。費用をかけて何も見つからないのは無駄だ、というわけである。だが、異常がないと言えるのは、調べたからだ。調べなければ、異常がないのか、あるのに気づいていないだけなのか、その区別さえつかない。点検の成果は、見つかった故障の数ではなく、安心して使い続けられた日々の長さによって測られるべきものだろう。"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-short-text-0001-1",
-				"stem": "筆者の考えに合うものはどれか。",
+				"id": "n1-short-text-0003-1",
+				"stem": "点検について、筆者はどのように考えているか。",
 				"choices": [
-					"失敗を恐れないよう、繰り返し励ますことが大切だ。",
-					"挑戦を促すには、失敗を共有し学びに変える仕組みが必要だ。",
-					"失敗した人の責任をはっきりさせることが、組織の学びになる。",
-					"慎重な人ほど、職場で新しいことに挑戦しやすい。"
+					"何も見つからなくても、異常がないと確かめられたこと自体に価値がある。",
+					"異常なしという報告は、見落としの可能性があるので信用できない。",
+					"故障をより多く見つけられるように、方法を見直すべきだ。",
+					"何年も異常が見つからなければ、回数を減らして費用を抑えるべきだ。"
 				],
-				"answer": 1,
+				"answer": 0,
 				"explanation": {
-					"en": "The writer says encouragement alone does not help; what is needed is a way to share failures as something the whole organisation learns from."
+					"en": "Only because one has checked can one say that nothing is wrong, and the result should be measured by the days of safe use. Cutting back to save money is the opinion the writer argues against. Finding more faults is exactly the wrong measure (故障の数ではなく). The writer worries about not checking at all, not about reports of 異常なし being wrong.",
+					"ja": "異常がないと言えるのは調べたからであり、点検の成果は安心して使えた日々の長さで測るべきだと述べている。回数を減らして費用を抑えるというのは、筆者が反論している意見である。「見つかった故障の数ではなく」とあるので、多く見つけることを目指すのも合わない。筆者が問題にしているのは調べない場合であって、「異常なし」という報告が信用できないとは述べていない。"
 				}
 			}
 		]
 	},
 	{
-		"id": "n1-short-text-0002",
+		"id": "n1-short-text-0004",
 		"section": "reading",
 		"type": "short-text",
 		"passage": {
 			"texts": [
 				{
-					"text": "ある調査によると、読書量の多い子どもほど語彙が豊かだという。だが、これを根拠に「本を読ませれば語彙が増える」と言い切るのは早計だ。言葉に関心のある子どもが、もともと本を好んで読んでいるだけかもしれないからである。二つのことが同時に見られるからといって、一方が他方の原因だとは限らない。"
+					"text": "会員の皆様\n\nいつも市民プールをご利用いただき、誠にありがとうございます。\nシステムの更新に伴い、9月10日から12日までの3日間、インターネットでのご予約ができなくなります。期間中のご予約は、窓口またはお電話で承ります。\n更新後に初めてログインされる際には、パスワードの再設定が必要です。再設定のご案内は、ご登録のメールアドレスにお送りします。現在お使いでないアドレスが登録されている場合は、ご案内を受け取ることができませんので、9月9日までにご変更をお願いいたします。\nご不便をおかけいたしますが、ご理解のほどよろしくお願いいたします。"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-short-text-0002-1",
-				"stem": "筆者がこの文章で最も言いたいことは何か。",
+				"id": "n1-short-text-0004-1",
+				"stem": "システムの更新前にしておくよう、この文書が会員に求めていることは何か。",
 				"choices": [
-					"読書は子どもの語彙を確実に増やす。",
-					"言葉に関心のない子どもには本を読ませるべきではない。",
-					"二つの事柄が一緒に見られても、因果関係があるとは言えない。",
-					"語彙の豊かな子どもは、読書をする必要がない。"
+					"メールアドレスをまだ登録していない場合、窓口か電話で登録しておくこと",
+					"9月10日から12日までの利用分を、インターネットで予約しておくこと",
+					"パスワードを忘れないように、新しいものに設定し直しておくこと",
+					"登録したメールアドレスを今は使っていない場合、使えるものに変更しておくこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The only thing to do by 9 September is to change a registered address that is no longer in use, as the reset notice will be sent there. The password is reset after the update, at the first login. Bookings can still be made at the counter or by phone during those three days, so none has to be made beforehand. The counter and the phone are for bookings; registering an address there is not mentioned.",
+					"ja": "9月9日までにするよう求めているのは、使っていないメールアドレスの変更だけである。再設定の案内がそのアドレスに送られるからだ。パスワードの再設定は、更新後に初めてログインするときに行う。3日間の予約は窓口や電話でもできるので、前もって予約しておく必要はない。窓口と電話は予約のためのもので、そこでアドレスを登録するとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "町を歩いていて、空き地の前で足が止まることがある。以前ここに何が建っていたのか、どうしても思い出せないのだ。毎日のように前を通っていたはずなのに、である。私たちは、見慣れたものほど見ていない。見ているつもりで、実は「いつもと同じだ」と確かめているにすぎないのだ。失って初めてその存在に気づくとよく言うが、より正確に言えば、失って初めて、自分がそれを見ていなかったことに気づくのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0005-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"毎日見ているものほど、小さな変化に気づきやすい。",
+					"町の風景は、変わってしまうとすぐに忘れられる。",
+					"見慣れたものは、見ているつもりでも実際にはよく見ていない。",
+					"身近なものの大切さは、失ってみなければわからない。"
 				],
 				"answer": 2,
 				"explanation": {
-					"en": "The last sentence states the point: things seen together are not necessarily cause and effect."
+					"en": "The claim is 見慣れたものほど見ていない: we only confirm that things are as usual. The common saying about realising what one had is quoted and then corrected: what we notice is that we had not been looking, not how precious the thing was. Noticing small changes easily is the opposite, and the building was not forgotten after it went; it was never really seen.",
+					"ja": "「見慣れたものほど見ていない」が筆者の主張である。「失って初めて気づく」という言い方は引用したうえで言い直しており、大切さに気づくという話ではない。変化に気づきやすいというのは反対の内容である。また、変わった後に忘れたのではなく、初めからよく見ていなかったのである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "贈り物を選ぶのが苦手だという人は多い。相手の好みを知り尽くしていなければ喜ばれないと思い込んでいるからだ。しかし、好きなものは本人がいちばんよく知っているし、たいていはもう持っている。贈り物の面白さは、むしろ、自分では決して選ばないものが思いがけず生活に入り込んでくるところにある。期待外れに終わることもあるだろう。それでも、人の目に自分がこう映っているのかと知ることは、好みどおりの品を受け取るよりもはるかに得がたい経験である。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0006-1",
+				"stem": "贈り物について、筆者はどのように考えているか。",
+				"choices": [
+					"好みに合わない品でも、使ううちに気に入るようになる。",
+					"受け取る人が、他人から見た自分を知る機会になる。",
+					"相手がまだ持っていないものを選ぶことが何より大切だ。",
+					"相手の好みをよく調べて選べば、必ず喜んでもらえる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer values learning how one appears in another person's eyes more than getting something to one's taste. Studying the other's tastes is the belief the writer calls a mistaken assumption. The text says a gift may miss, not that one comes to like it, and what people already own is mentioned only to show why matching tastes is pointless.",
+					"ja": "最後の文で、人の目に自分がどう映っているかを知ることを、得がたい経験だとしている。好みを調べれば喜ばれるというのは、筆者が思い込みだと述べている考えである。外れることもあるとは言うが、後で気に入るとは述べていない。相手がもう持っているという話は、好みに合わせても面白くない理由として挙げただけである。"
 				}
 			}
 		]

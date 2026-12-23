@@ -1,42 +1,59 @@
 [
 	{
-		"id": "n1-opinion-text-0001",
+		"id": "n1-opinion-text-0002",
 		"section": "reading",
 		"type": "opinion-text",
 		"passage": {
 			"texts": [
 				{
-					"text": "近ごろ、「分かりやすい説明」がもてはやされている。複雑な問題を短い言葉でまとめ、図を使って一目で理解させる。そうした説明は確かに便利だ。忙しい現代人にとって、要点だけを素早くつかめることの価値は大きい。\n\nしかし、私はこの風潮に一抹の不安を覚える。世の中の問題の多くは、本来、簡単には割り切れないものである。それを無理に単純化すれば、こぼれ落ちるものが必ずある。分かりやすい説明に慣れきってしまうと、私たちは、すぐには分からないものを前にしたとき、考え続けることをやめてしまうのではないか。\n\n分からないという状態は、決して居心地のよいものではない。だが、その居心地の悪さに耐えながら考えることこそが、物事を深く理解するための唯一の道なのだと私は思う。分かりやすさを求めること自体が悪いわけではない。大切なのは、分かりやすさの裏に何が省かれているのかを、常に意識しておくことだろう。"
+					"text": "クラスの出し物から国の政治に至るまで、意見が分かれると、私たちは当然のように多数決に頼る。手を挙げてもらって数えれば、短い時間で結論が出る。しかも一人一票だから、公平だと感じられる。\n\nだが、多数決が教えてくれるのは、どちらを望む人が多いかということだけである。どちらが正しいかは教えてくれないし、それぞれの人がどれほど強く望んでいるのかもわからない。例えば、十人の職場で、六人が「どちらかといえばこちら」という程度の気持ちで選んだ案が、それでは仕事を続けられないという四人の切実な反対を押し切って通ってしまうこともある。軽い賛成も重い反対も、同じ一票として数えられるからだ。\n\nとはいえ、多数決をやめるべきだと言いたいのではない。全員が納得するまで話し合うのは理想だが、時間は限られているし、全員一致を条件にすれば、一人の反対ですべてが止まってしまう。最後に決着をつけるための手段は、やはり必要である。\n\n問題は、最後の手段であるはずの多数決が、最初の手段になっていることだ。意見が割れたと見るや採決に移ってしまえば、反対する人がなぜ反対なのか、誰も知らないまま終わる。理由がわかっていれば、案を少し手直しするだけで、四人の困難を取り除けたかもしれない。六人のほうも、事情を知れば考えを変えたかもしれない。採決の前の話し合いは、相手を言い負かして票を増やすためのものではない。数に置き換えたとたんに見えなくなるものを、見えるようにしておくためのものなのだ。\n\nもう一つ、決まった後のことがある。多数の側は、しばしば「もう決まったことだから」と言って、それ以上の議論を封じようとする。しかし、採決で決まったのは、当面どうするかということであって、少数の側が間違っていたということではない。選んだ案がうまくいかなかったとき、立て直しの手がかりは、少数の側が挙げた反対の理由の中に見つかることが多い。少数の意見を記録し、見直しの機会を設けておくことは、敗れた側への思いやりなどではなく、決定をよりよいものにしていくための備えなのである。\n\n数えることは簡単だ。簡単だからこそ、数える前と数えた後に何をするかで、その集団の成熟の度合いが問われるのだと思う。"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-opinion-text-0001-1",
-				"stem": "筆者が不安を覚えているのはなぜか。",
+				"id": "n1-opinion-text-0002-1",
+				"stem": "十人の職場の例で、筆者が言おうとしていることは何か。",
 				"choices": [
-					"分かりやすい説明をする人が減っているから",
-					"分かりやすさに慣れると、分からないことを考え続けなくなるおそれがあるから",
-					"複雑な問題を説明できる人がいないから",
-					"図を使った説明は間違いが多いから"
-				],
-				"answer": 1,
-				"explanation": {
-					"en": "The second paragraph ends with the worry: used to easy explanations, we may stop thinking when something is hard."
-				}
-			},
-			{
-				"id": "n1-opinion-text-0001-2",
-				"stem": "この文章で筆者が最も言いたいことは何か。",
-				"choices": [
-					"分かりやすい説明は避けるべきだ。",
-					"忙しい人には要点だけを伝えればよい。",
-					"分かりやすさの陰で省かれているものを意識することが大切だ。",
-					"複雑な問題は専門家に任せるべきだ。"
+					"多数決は、人数の少ない集団には向いていない。",
+					"多数決では、少数の側の意見のほうが正しいことが多い。",
+					"多数決の結果には、一人一人の思いの強さが反映されない。",
+					"多数決では、深く考えずに一票を投じる人が多い。"
 				],
 				"answer": 2,
 				"explanation": {
-					"en": "The last sentence: what matters is to keep in mind what the simple version leaves out. The writer says seeking clarity is not bad in itself."
+					"en": "The mild preference of six beats the desperate objection of four, because every vote counts the same. The writer says a vote does not show which side is right, not that the minority usually is. The six have a weak preference, which is not the same as not thinking, and the size of the group is not the point of the example.",
+					"ja": "六人の軽い賛成が四人の切実な反対を押し切るのは、どちらも同じ一票として数えられるからである。筆者は、どちらが正しいかはわからないと述べているだけで、少数の側が正しいことが多いとは述べていない。六人は望む気持ちが弱いのであって、考えていないのではない。集団の人数も問題にしていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0002-2",
+				"stem": "筆者によると、採決の前の話し合いは何のために必要か。",
+				"choices": [
+					"賛成と反対のどちらが多いかを前もって確かめるため",
+					"賛成や反対の背後にある事情を明らかにするため",
+					"全員の意見を一致させて、採決をせずに済ませるため",
+					"反対する人を説得して、賛成の票を増やすため"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It makes visible what disappears once views are turned into numbers, that is, the reasons and circumstances behind them. Winning votes by argument is explicitly denied. Full agreement is called an ideal that would block decisions, and finding out which side is larger is what the vote itself does.",
+					"ja": "数に置き換えると見えなくなるもの、つまり賛成や反対の理由や事情を見えるようにするためだと述べている。言い負かして票を増やすためではないと明言している。全員一致は、求めればすべてが止まってしまうとしている。どちらが多いかは、採決そのものでわかることである。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0002-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"多数決で決まったことには、少数の側も従って協力するべきだ。",
+					"多数決に頼るのをやめ、全員が納得するまで話し合いを続けるべきだ。",
+					"多数決で敗れた側の気持ちを思いやり、不満が残らないようにするべきだ。",
+					"多数決は必要だが、その前後で少数の意見をくみ取り、生かすことが大切だ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer keeps voting as a last step and asks what is done before it (hearing the reasons) and after it (recording minority views and reviewing). Doing away with it is rejected in paragraph 3. Telling the minority to go along is close to the もう決まったことだから attitude that is criticised, and consideration for the losing side is expressly said not to be the reason.",
+					"ja": "筆者は、最後の手段としての多数決を認めたうえで、前の話し合いと、後の記録や見直しを重視している。多数決をやめるべきだという考えは、第三段落で否定している。決まったことに従うよう求めるのは、批判されている態度に近い。少数意見を残すのは「敗れた側への思いやりなどではなく」、決定をよりよくするためだと述べている。"
 				}
 			}
 		]

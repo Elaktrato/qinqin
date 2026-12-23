@@ -1,49 +1,126 @@
 [
 	{
-		"id": "n1-sentence-order-0001",
+		"id": "n1-sentence-order-0003",
 		"section": "grammar",
 		"type": "sentence-order",
-		"stem": "あの店のケーキは、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 人気がある。",
+		"stem": "彼が会社を辞めたのは、仕事に追われて ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 疑問を抱いたからにほかならない。",
 		"choices": [
-			"開店前から",
-			"ほど",
-			"行列が",
-			"できる"
+			"時間さえ",
+			"ままならない",
+			"家族と過ごす",
+			"生活に"
 		],
-		"answer": 3,
+		"answer": 0,
 		"order": [
-			0,
 			2,
-			3,
-			1
+			0,
+			1,
+			3
 		],
 		"explanation": {
-			"en": "開店前から 行列が できる ほど 人気がある: so popular that a queue forms before the shop opens. The third part is できる."
+			"en": "家族と過ごす 時間さえ ままならない 生活に 疑問を抱いた: he came to doubt a life in which he could not even find time to be with his family. ままならない needs 時間さえ before it and describes 生活, and 疑問を抱く takes に. The second part is 時間さえ.",
+			"ja": "「家族と過ごす 時間さえ ままならない 生活に」の順になる。「ままならない」は「時間さえ」を受けて「生活」を修飾し、「生活に」が「疑問を抱いた」につながる。二番目は「時間さえ」。"
 		}
 	},
 	{
-		"id": "n1-sentence-order-0002",
+		"id": "n1-sentence-order-0004",
 		"section": "grammar",
 		"type": "sentence-order",
-		"stem": "祖父は ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ やまない。",
+		"stem": "新製品の発売日を公表した ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ わけにはいかない。",
 		"choices": [
-			"願って",
-			"故郷の",
-			"遠く離れた",
-			"発展を"
+			"してでも",
+			"以上は",
+			"間に合わせない",
+			"多少の無理を"
 		],
-		"answer": 1,
+		"answer": 0,
 		"order": [
-			2,
 			1,
 			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "公表した 以上は 多少の無理を してでも 間に合わせない わけにはいかない: now that the release date has been announced, it has to be met, even if that takes some strain. 以上は follows 公表した, 無理をする gives 無理を してでも, and 間に合わせないわけにはいかない means one has to be in time. The third part is してでも.",
+			"ja": "「以上は 多少の無理を してでも 間に合わせない」の順になる。「以上は」は「公表した」に付く。「無理をする」に「てでも」が付いて「無理をしてでも」となり、「間に合わせないわけにはいかない」は、必ず間に合わせなければならないという意味になる。三番目は「してでも」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ijou-karaniwa"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0005",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "市は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 工事を始めた。",
+		"choices": [
+			"駅周辺の段差をなくす",
+			"高齢者が",
+			"整えるべく",
+			"安心して外出できる環境を"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
 			0
 		],
 		"explanation": {
-			"en": "遠く離れた 故郷の 発展を 願って やまない: \"never stops wishing for the growth of his faraway home town\". 〜てやまない shows a strong, lasting feeling. The second part is 故郷の."
+			"en": "高齢者が 安心して外出できる環境を 整えるべく 駅周辺の段差をなくす 工事を始めた: the city began work to remove the steps around the station, in order to create surroundings in which elderly people can go out without worry. 整えるべく takes 環境を and states the purpose, and 駅周辺の段差をなくす describes 工事, so it comes last. The third part is 整えるべく.",
+			"ja": "「高齢者が 安心して外出できる環境を 整えるべく 駅周辺の段差をなくす」の順になる。「べく」は目的を表し、「環境を整えるべく」とまとまる。「駅周辺の段差をなくす」は「工事」を修飾するので、最後に来る。三番目は「整えるべく」。"
 		},
 		"tests": {
-			"grammar": "ja-grammar:n1-teyamanai"
+			"grammar": "ja-grammar:n1-beku"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0006",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いくら専門家の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 態度は望ましくない。",
+		"choices": [
+			"といって",
+			"意見だから",
+			"うのみにするような",
+			"それを"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "専門家の 意見だから といって それを うのみにするような 態度は望ましくない: just because it is an expert's opinion, it is not good to swallow it whole. からといって forms one unit after 意見だ, and うのみにする takes それを. The third part is それを.",
+			"ja": "「意見だから といって それを うのみにするような」の順になる。「からといって」で一つの表現になり、「うのみにする」は「それを」を受ける。「ような」は「態度」につながる。三番目は「それを」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-karatoitte"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0007",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "開会式の直前になって司会者に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ しまった。",
+		"choices": [
+			"来られない",
+			"どうしたものかと",
+			"頭を抱えて",
+			"と言われ"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "司会者に 来られない と言われ どうしたものかと 頭を抱えて しまった: told by the host just before the ceremony that they could not come, I was at my wits' end over what to do. と言われ quotes 来られない, and どうしたものかと is the thought behind 頭を抱える. The third part is どうしたものかと.",
+			"ja": "「来られない と言われ どうしたものかと 頭を抱えて」の順になる。「と言われ」は「来られない」を受け、「どうしたものかと」は「頭を抱える」ときの気持ちを表す。三番目は「どうしたものかと」。"
 		}
 	}
 ]

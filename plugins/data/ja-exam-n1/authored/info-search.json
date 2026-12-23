@@ -1,42 +1,44 @@
 [
 	{
-		"id": "n1-info-search-0001",
+		"id": "n1-info-search-0002",
 		"section": "reading",
 		"type": "info-search",
 		"passage": {
 			"texts": [
 				{
-					"text": "みどり市 市民文化講座（春）のご案内\n\n| 講座 | 曜日・時間 | 回数 | 受講料 |\n| A 書道入門 | 火曜 10:00〜12:00 | 全6回 | 6,000円 |\n| B はじめての写真 | 土曜 14:00〜16:00 | 全4回 | 8,000円 |\n| C 中国語会話 | 木曜 19:00〜20:30 | 全8回 | 12,000円 |\n| D 家庭料理 | 日曜 10:00〜13:00 | 全3回 | 9,000円 |\n\n※ 市外にお住まいの方は、受講料が2割増しになります。\n※ 申し込みは3月10日（金）まで。定員を超えた場合は抽選となります。"
+					"text": "あおば市立 陶芸工房 ご利用案内\n\n【利用区分と料金】（一人1回）\n| 区分 | 時間 | 一般 | 学生 |\n| 午前 | 9:00〜12:00 | 600円 | 300円 |\n| 午後 | 13:00〜17:00 | 800円 | 400円 |\n| 夜間 | 18:00〜21:00 | 700円 | 350円 |\n・市外に住んでいる方の利用料金は、上の表の1.5倍です。\n・粘土は1キロ300円、作品を焼く費用は1点200円です（一般・学生、市内・市外とも同じ）。粘土の持ち込みはできません。\n・休館日：月曜日（祝日の場合は翌日）。日曜日は夜間の利用ができません。\n\n【初めて利用する方】\n・制作を始める前に、「初回講習」（無料、約1時間）を受けてください。\n・初回講習は毎週土曜日の10時からです。前日までに電話でお申し込みください。\n・講習を受けた日の午後の区分から利用できます。\n・ほかの陶芸施設の講習修了証をお持ちの方は、受講の必要はありません。利用当日に修了証をお持ちください。\n\n【予約】\n・利用日の1か月前から前日まで、電話または窓口で受け付けます。\n・午前と午後の区分は、空きがあれば予約なしでも利用できます。夜間は予約が必要です。\n\n【作品の焼成と受け取り】\n・制作した作品は工房で2週間乾燥させ、その後の最初の水曜日に焼きます。\n・焼いた日の6日後から受け取れます。1か月以内に受け取りがない場合は、処分します。\n\nあおば市立 陶芸工房（電話受付 9:00〜17:00）"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-info-search-0001-1",
-				"stem": "隣の市に住む会社員の山田さんは、平日は18時まで働いている。土曜日か平日の夜に、1万円以内で受けられる講座を探している。山田さんが受けられる講座はどれか。",
+				"id": "n1-info-search-0002-1",
+				"stem": "市外に住む大学生のリーさんは、午後の区分を1回利用する。粘土を2キロ買い、作品を1点焼いてもらうつもりである。リーさんが払う金額は、全部でいくらになるか。",
 				"choices": [
-					"Aだけ",
-					"Bだけ",
-					"BとC",
-					"CとD"
+					"1,800円",
+					"1,400円",
+					"2,000円",
+					"1,200円"
 				],
 				"answer": 1,
 				"explanation": {
-					"en": "Outside the city the fee is 20% more: B costs 9,600 yen and is on Saturday. C is on a weekday evening but costs 14,400 yen."
+					"en": "The student fee for the afternoon is 400 yen, 1.5 times that for someone from outside the city is 600 yen, and clay (2 × 300) and firing (200) cost the same for everyone: 1,400 yen. 1,200 yen leaves out the surcharge, 1,800 yen applies it to the clay and the firing too, and 2,000 yen uses the general fee instead of the student one.",
+					"ja": "学生の午後の料金は400円で、市外に住んでいるため1.5倍の600円になる。粘土は2キロで600円、焼く費用は200円で、これらは市外の人も同じなので、合計1,400円である。1,200円は1.5倍にするのを忘れた金額、1,800円は粘土や焼く費用まで1.5倍にした金額、2,000円は一般の料金で計算した金額である。"
 				}
 			},
 			{
-				"id": "n1-info-search-0001-2",
-				"stem": "市内に住む佐藤さんは、平日の昼間に受けられる講座に申し込みたい。正しいものはどれか。",
+				"id": "n1-info-search-0002-2",
+				"stem": "市内に住む木村さんは、陶芸をしたことがなく、この工房を利用するのも初めてである。今日は水曜日で、今週の土曜日に作品を作りたい。木村さんはどうすればよいか。",
 				"choices": [
-					"Cに3月10日までに申し込めばよい。",
-					"Aは定員を超えても必ず受けられる。",
-					"Dの受講料は1万800円になる。",
-					"Aに3月10日までに申し込めばよい。"
+					"予約をせずに土曜日の10時に行って初回講習を受け、そのまま午後の区分を利用する。",
+					"金曜日までに電話で初回講習を申し込み、土曜日の午前の区分で、講習を受けながら作品を作る。",
+					"金曜日までに電話で初回講習を申し込み、土曜日に講習を受けてから、午後の区分を利用する。",
+					"金曜日までに午前の区分を予約し、土曜日に修了証を持って行って作品を作る。"
 				],
-				"answer": 3,
+				"answer": 2,
 				"explanation": {
-					"en": "A (Tuesday morning) is the only weekday daytime course; entries close on 10 March. Over capacity there is a draw, and in-city D costs 9,000 yen."
+					"en": "A first-time user has to apply for the Saturday course by phone by the day before and may use the workshop from the afternoon session of the same day. Making something during the course in the morning is not possible, as the course comes before any work. Sessions may be used without a booking if there is room, but the course has to be applied for. The certificate is for people who have done a course elsewhere, and 木村さん has never done pottery.",
+					"ja": "初めての人は、前日までに電話で申し込んで土曜日の初回講習を受ければ、その日の午後の区分から利用できる。講習は制作を始める前に受けるものなので、午前に講習を受けながら作ることはできない。予約なしで利用できるのは午前と午後の区分で、講習には申し込みが必要である。修了証はほかの施設で講習を受けた人のもので、陶芸をしたことがない木村さんは持っていない。"
 				}
 			}
 		]

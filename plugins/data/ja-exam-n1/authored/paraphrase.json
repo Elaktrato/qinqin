@@ -1,45 +1,139 @@
 [
 	{
-		"id": "n1-paraphrase-0001",
+		"id": "n1-paraphrase-0003",
 		"section": "vocab",
 		"type": "paraphrase",
-		"stem": "この計画には__いささか__無理があると思う。",
+		"stem": "彼の証言には、__つじつまが合わない__点がいくつもある。",
 		"choices": [
-			"かなり",
-			"少し",
-			"明らかに",
-			"最初から"
+			"記憶があいまいな",
+			"説明が足りない",
+			"矛盾している",
+			"証拠がない"
 		],
-		"answer": 1,
+		"answer": 2,
 		"explanation": {
-			"en": "いささか is a formal \"a little, somewhat\": 少し."
+			"en": "つじつまが合わない: things do not fit together logically, so 矛盾している. A vague memory (記憶があいまいな), too little explanation (説明が足りない) and missing evidence (証拠がない) can go with it, but none of them means that the parts contradict each other.",
+			"ja": "「つじつまが合わない」は、話の前後の筋道が通らないこと、つまり「矛盾している」こと。記憶のあいまいさ、説明の不足、証拠の欠如は、その原因や背景にはなりうるが、筋が通らないという意味そのものではない。"
 		},
 		"tests": {
 			"word": {
-				"form": "いささか",
-				"reading": "いささか"
+				"form": "つじつま",
+				"reading": "つじつま"
 			}
 		}
 	},
 	{
-		"id": "n1-paraphrase-0002",
+		"id": "n1-paraphrase-0004",
 		"section": "vocab",
 		"type": "paraphrase",
-		"stem": "彼の予想は__ことごとく__外れた。",
+		"stem": "新しい監督の__高圧的な__態度に、選手たちは不満を抱いている。",
 		"choices": [
-			"ほとんど",
-			"意外にも",
-			"少しずつ",
-			"すべて"
+			"力で押さえつけるような",
+			"人によって変わる",
+			"自信がなさそうな",
+			"何を考えているかわからない"
 		],
-		"answer": 3,
+		"answer": 0,
 		"explanation": {
-			"en": "ことごとく: every one, without exception: すべて. ほとんど (\"almost all\") leaves exceptions."
+			"en": "高圧的な: overbearing, using one's power to make people obey, so 力で押さえつけるような. The other choices mean changing from person to person, hard to read, and lacking confidence.",
+			"ja": "「高圧的な」は、権力や立場を使って相手を従わせようとする様子で、「力で押さえつけるような」が最も近い。相手によって変わること、考えが読めないこと、自信がないことは、いずれも相手を威圧するという意味を含まない。"
 		},
 		"tests": {
 			"word": {
-				"form": "ことごとく",
-				"reading": "ことごとく"
+				"form": "高圧的",
+				"reading": "こうあつてき"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0005",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "書類の準備に__手間取って__、出発が遅れてしまった。",
+		"choices": [
+			"飽きて",
+			"時間がかかって",
+			"失敗して",
+			"気を取られて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "手間取る: to take longer than expected, so 時間がかかって. 失敗して is failing, 飽きて is getting tired of something, and 気を取られて is being distracted by it; each could also cause a delay, but none is what the word means.",
+			"ja": "「手間取る」は、思ったより時間がかかること。「失敗して」「飽きて」「気を取られて」も出発が遅れる理由にはなるが、「手間取る」自体に、失敗する、嫌になる、ほかのことに注意が向くという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手間取る",
+				"reading": "てまどる"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0006",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "結論の出ない議論を続けて、__いたずらに__時間を費やしてしまった。",
+		"choices": [
+			"のんびりと",
+			"予想以上に",
+			"知らないうちに",
+			"無駄に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "いたずらに: to no purpose, in vain, so 無駄に. It is not the noun いたずら (mischief). 予想以上に (more than expected), 知らないうちに (without noticing) and のんびりと (at leisure) all fit the sentence but do not say that the time was wasted.",
+			"ja": "「いたずらに」は「何の成果もなく、無駄に」という意味で、悪ふざけの「いたずら」とは違う。「予想以上に」「知らないうちに」「のんびりと」も文には入るが、時間が無駄になったという意味は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "徒に",
+				"reading": "いたずらに"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0007",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "選手たちは、今年こそ優勝すると__意気込んでいる__。",
+		"choices": [
+			"言いふらしている",
+			"言い張っている",
+			"張り切っている",
+			"信じ込んでいる"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "意気込む: to be fired up and determined, so 張り切っている. 信じ込んでいる is being convinced, 言い張っている insisting, and 言いふらしている telling everyone about it.",
+			"ja": "「意気込む」は、やってやろうと張り切ること。「信じ込む」は疑わずに思い込むこと、「言い張る」は主張を曲げないこと、「言いふらす」は多くの人に言って回ることで、いずれも意欲にあふれている様子は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "意気込む",
+				"reading": "いきごむ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0008",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この計画を進めるには、まず住民の__コンセンサス__を得なければならない。",
+		"choices": [
+			"協力",
+			"合意",
+			"信頼",
+			"意見"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "コンセンサス: consensus, so 合意. 信頼 (trust), 協力 (cooperation) and 意見 (opinions) can all be sought from residents, but none of them means general agreement.",
+			"ja": "「コンセンサス」は、関係者の意見の一致、つまり「合意」のこと。「信頼」「協力」「意見」も住民から得るものとして文には入るが、意見が一致するという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "コンセンサス",
+				"reading": "こんせんさす"
 			}
 		}
 	}

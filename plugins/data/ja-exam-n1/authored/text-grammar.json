@@ -1,53 +1,70 @@
 [
 	{
-		"id": "n1-text-grammar-0001",
+		"id": "n1-text-grammar-0002",
 		"section": "grammar",
 		"type": "text-grammar",
 		"passage": {
 			"texts": [
 				{
-					"text": "最近、紙の手帳を使う人が再び増えているという。スマートフォンがあれば予定の管理は十分にできる[1]、わざわざ手で書くのはなぜだろうか。ある利用者は、書くことで頭が整理されるのだと話す。画面の上では次々に流れていく情報も、紙に書けば手元に残る。[2]、書いたものを後から読み返すことで、自分の考えの変化にも気づけるという。\n\n便利さだけを基準にすれば、紙の手帳は時代遅れに見える[3]。しかし、人がものを書くのは、記録のためだけではないのである。"
+					"text": "以下は、ある翻訳家が書いた文章である。\n\n長年使ってきた辞書の表紙が、とうとう外れてしまった。大学に入った年に買ったものだから、三十年近く手元に置いていたことになる。電子辞書もインターネットもあるのだから、もう必要ないだろう。妻にそう言われ、私も一度はうなずいた。[1]、いざ捨てようとすると、手が止まるのである。\n\nページをめくると、至るところに線が引いてある。若いころの私が引いたものだ。なぜこんな易しい単語に、と首をかしげたくなるものもあれば、今見ても意味のつかみにくい言葉もある。線の一本一本が、かつて私がどこでつまずいたのかを[2]。\n\n電子辞書にも、調べた言葉の履歴は残る。しかし、新しい言葉を調べるたびに、古いものから順に消えていく。便利な道具は、私の失敗をいつまでも覚えていて[3]。そう思うと、この古い辞書が急にいとおしくなった。\n\n結局、近所の製本店に修理を頼むことにした。費用を聞いて、妻はあきれていた。新しい辞書が二冊は買える値段だったからだ。それでも、戻ってきた辞書を開いたとき、私は少しも惜しいとは思わなかった。直してもらったのは、辞書というより、[4]。"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-text-grammar-0001-1",
+				"id": "n1-text-grammar-0002-1",
 				"choices": [
-					"にもかかわらず",
-					"ばかりか",
-					"からには",
-					"とたん"
-				],
-				"answer": 0,
-				"explanation": {
-					"en": "にもかかわらず: even though. A phone is enough, and yet people write by hand."
-				}
-			},
-			{
-				"id": "n1-text-grammar-0001-2",
-				"choices": [
+					"したがって",
 					"ところが",
-					"つまり",
-					"さらに",
-					"それなら"
-				],
-				"answer": 2,
-				"explanation": {
-					"en": "さらに adds a second benefit (reading it back later) to the first (it stays on paper)."
-				}
-			},
-			{
-				"id": "n1-text-grammar-0001-3",
-				"choices": [
-					"ことはない",
-					"かもしれない",
-					"はずがない",
-					"ものか"
+					"ちなみに",
+					"それどころか"
 				],
 				"answer": 1,
 				"explanation": {
-					"en": "かもしれない concedes a point that しかし then answers. The other three deny it, which clashes with しかし."
+					"en": "The writer agreed to throw it away, but then could not: ところが marks a turn against what was expected. したがって (therefore) gives a consequence, それどころか (far from it; what is more) introduces something that goes well beyond what was just said, and ちなみに adds a side remark.",
+					"ja": "一度は捨てることに納得したのに、いざとなると捨てられないという、予想に反する展開なので「ところが」が入る。「したがって」は当然の結果、「それどころか」は前の内容を超える事柄、「ちなみに」は補足を導く。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0002-2",
+				"choices": [
+					"教えてくれるのだ",
+					"教えてもらうのだ",
+					"教わったのだ",
+					"教えてやるのだ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The lines (線の一本一本が) are the subject and the writer benefits, so くれる is right. やる would have the writer's side do the favour, and もらう and 教わる would make the lines the ones being taught.",
+					"ja": "主語は「線の一本一本」で、恩恵を受けるのは筆者なので、「教えてくれる」が正しい。「教えてやる」では恩恵の向きが逆になる。「教えてもらう」「教わる」では、線のほうが教えられる側になってしまう。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0002-3",
+				"choices": [
+					"やるほかはない",
+					"しまわないとも限らない",
+					"もらうわけにはいかない",
+					"くれるわけではない"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The tool (便利な道具は) does not do the writer the favour of remembering, as the history disappears: 覚えていてくれるわけではない. もらう does not fit with the tool as the subject, やるほかはない (has no choice but to) would give the tool a will of its own, and しまわないとも限らない (might end up doing) contradicts the vanishing history.",
+					"ja": "履歴は消えていくので、道具は筆者のために失敗を覚えてはくれない、という意味になる。主語は「便利な道具」なので「もらう」は合わず、「やるほかはない」では道具の意志になってしまう。「しまわないとも限らない」は、覚えている可能性を述べることになり、履歴が消えるという内容と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0002-4",
+				"choices": [
+					"妻と過ごしてきた年月だったのかもしれない",
+					"便利な道具に頼りすぎる生活だったのかもしれない",
+					"私が言葉と格闘してきた時間だったのかもしれない",
+					"翻訳という仕事への自信だったのかもしれない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The dictionary matters because its lines record where the writer struggled with words, so what was repaired is that time. The years with the wife, confidence in the work of translating and a life too dependent on tools are not what the text says the dictionary holds.",
+					"ja": "線の一本一本は、筆者が言葉につまずいた跡である。だから直したのは、言葉と格闘してきた時間だと言える。妻との年月、仕事への自信、便利な道具に頼る生活は、この辞書に残っているものとして述べられていない。"
 				}
 			}
 		]

@@ -12,7 +12,8 @@
 		],
 		"answer": 2,
 		"explanation": {
-			"en": "うやむや: left vague and unsettled, which fits a question that was put off. まちまち is \"varied\", ちぐはぐ \"mismatched\", さんざん \"terrible\"."
+			"en": "うやむや: left vague and unsettled, which fits a question that was put off. まちまち means that things differ from one to the next (opinions, prices), ちぐはぐ that things do not match each other, and さんざん that a result or experience was terrible; none describes a matter left without a conclusion.",
+			"ja": "「うやむや」は、物事がはっきりしないまま終わることを表し、結論を先送りした状態と合う。「まちまち」は、意見や値段などがそれぞれ違っていること、「ちぐはぐ」は、二つ以上のものがうまくかみ合っていないこと、「さんざん」は、結果や経験がひどく悪いことを表し、いずれも結論が出ていない状態は表さない。"
 		},
 		"tests": {
 			"word": {
@@ -22,46 +23,163 @@
 		}
 	},
 	{
-		"id": "n1-context-0002",
+		"id": "n1-context-0004",
 		"section": "vocab",
 		"type": "context",
-		"stem": "試合終了間際に、（　　）の逆転ゴールが決まった。",
+		"stem": "提案の方向性には賛成だが、予算の裏付けがまったくなく、（　　）に欠ける。",
 		"choices": [
-			"一石二鳥",
-			"起死回生",
-			"自業自得",
-			"試行錯誤"
+			"人間味",
+			"現実味",
+			"新鮮味",
+			"円熟味"
 		],
 		"answer": 1,
 		"explanation": {
-			"en": "起死回生: a dramatic turnaround from a hopeless position. The others mean two birds with one stone, you reap what you sow, and trial and error."
+			"en": "現実味に欠ける: to lack realism, which is what a plan without any budget behind it lacks. 人間味 is human warmth, 新鮮味 is freshness or novelty, and 円熟味 is the maturity of an experienced artist; none of them depends on a budget.",
+			"ja": "予算の裏付けがない計画は、実現しそうに感じられない。それを「現実味に欠ける」と言う。「人間味」は人間らしい温かさ、「新鮮味」は新しさ、「円熟味」は経験を積んだ人の芸などの深みを表し、いずれも予算の有無とは関係がない。"
 		},
 		"tests": {
 			"word": {
-				"form": "起死回生",
-				"reading": "きしかいせい"
+				"form": "現実味",
+				"reading": "げんじつみ"
 			}
 		}
 	},
 	{
-		"id": "n1-context-0003",
+		"id": "n1-context-0005",
 		"section": "vocab",
 		"type": "context",
-		"stem": "景気の先行きが（　　）なため、企業は設備投資に慎重になっている。",
+		"stem": "値段を下げれば利益が出ず、上げれば客が離れるという（　　）に、多くの店が苦しんでいる。",
 		"choices": [
-			"不本意",
-			"不手際",
-			"不用意",
-			"不透明"
+			"ジレンマ",
+			"スランプ",
+			"ブランク",
+			"タブー"
 		],
-		"answer": 3,
+		"answer": 0,
 		"explanation": {
-			"en": "不透明: unclear, hard to foresee, said of the economy's outlook. 不本意 is \"unwilling\", 不手際 \"a blunder\", 不用意 \"careless\"."
+			"en": "ジレンマ: a dilemma, where either choice brings trouble. スランプ is a period of poor form, タブー something one must not do or mention, ブランク a gap in a career or activity; none describes being caught between two bad options.",
+			"ja": "値段を下げても上げても困るという、板挟みの状態が「ジレンマ」である。「スランプ」は一時的な不調、「タブー」は触れてはならない事柄、「ブランク」は仕事や活動の空白期間を表し、二つの選択肢の間で身動きが取れない状態は表せない。"
 		},
 		"tests": {
 			"word": {
-				"form": "不透明",
-				"reading": "ふとうめい"
+				"form": "ジレンマ",
+				"reading": "じれんま"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "これといった目標もなく、（　　）と毎日を過ごしていた学生時代を、今になって悔やんでいる。",
+		"choices": [
+			"歴然",
+			"漫然",
+			"断然",
+			"整然"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "漫然と過ごす: to spend time aimlessly, which matches これといった目標もなく. 歴然 means plainly evident (of a difference), 整然 neat and orderly, 断然 by far or decidedly.",
+			"ja": "「漫然と過ごす」は、はっきりした目的もなくぼんやり過ごすこと。「これといった目標もなく」と合う。「歴然」は違いなどが明らかな様子、「整然」はきちんと整った様子、「断然」は「断然よい」のように程度の差がはっきりしている様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "漫然",
+				"reading": "まんぜん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "記者に矛盾を指摘された社長は、あいまいな説明でその場を（　　）。",
+		"choices": [
+			"取り立てた",
+			"取り寄せた",
+			"取り繕った",
+			"取り下げた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "その場を取り繕う: to smooth over an awkward moment, here with a vague explanation. 取り下げる is to withdraw (a claim), 取り寄せる to order something in, 取り立てる to collect (a debt) or to single out.",
+			"ja": "「その場を取り繕う」は、都合の悪い場面を何とかごまかすこと。「取り下げる」は訴えや要求を引っ込めること、「取り寄せる」は注文して届けさせること、「取り立てる」は金などを強制的に集めることや特に取り上げることを表し、「その場を」とは結び付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "取り繕う",
+				"reading": "とりつくろう"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "十年前のけんか以来続いていた兄弟の間の（　　）が、父の入院をきっかけにようやく解けた。",
+		"choices": [
+			"わだかまり",
+			"いたわり",
+			"しきたり",
+			"こだわり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "わだかまりが解ける: lingering bad feeling clears up. しきたり is a custom, いたわり is consideration for someone, and こだわり is a fixation or particular care about something; none of these lies between two people after a quarrel and then dissolves (解ける).",
+			"ja": "「わだかまり」は心に残ったすっきりしない感情で、「解ける」と一緒に使う。「しきたり」は昔からの習慣、「いたわり」は優しく気遣うこと、「こだわり」は特定のことに強くとらわれることで、けんかの後に兄弟の間に残り、やがて「解ける」ものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "わだかまり",
+				"reading": "わだかまり"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "被害が広がる一方なのに、市の対応は終始（　　）に回り、住民の不満を招いた。",
+		"choices": [
+			"片手",
+			"下手",
+			"裏手",
+			"後手"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "後手に回る: to be always a step behind, reacting too late. 下手 (したて), as in 下手に出る, is about acting humbly towards someone, not about failing to keep up with the damage; 裏手 is the area behind a building, so 裏手に回る is literally to go round to the back, and 片手 is one hand; none describes a late response.",
+			"ja": "「後手に回る」は、先に手を打てず、対応が遅れてばかりいること。「下手（したて）」は、「下手に出る」のように、相手に対してへりくだった態度を取ることを表し、被害の広がりに対応が追いつかないという内容には合わない。「裏手」は建物などの裏のほうで、「裏手に回る」と言えば実際に裏側へ移動することになる。「片手」は一方の手のことで、対応の遅れを表す言い方にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "後手",
+				"reading": "ごて"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "信頼していた部下に裏切られた社長の（　　）は、察するに余りある。",
+		"choices": [
+			"心当たり",
+			"心得",
+			"心地",
+			"心中"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "心中 (しんちゅう): what someone feels deep inside; 心中は察するに余りある is a set way to say that one can hardly imagine how they must feel. 心地 is how something feels to be in or use (寝心地), 心得 is knowledge or rules to keep in mind, and 心当たり is an idea of who or what it might be.",
+			"ja": "「心中（しんちゅう）」は心の中の思いのことで、「心中は察するに余りある」は、そのつらさは想像しきれないほどだという意味。「心地」は「寝心地」のように、その状態で受ける感じ、「心得」は身に付けておくべき知識や注意、「心当たり」は思い当たることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "心中",
+				"reading": "しんちゅう"
 			}
 		}
 	}
