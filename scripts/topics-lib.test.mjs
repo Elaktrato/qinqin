@@ -493,3 +493,33 @@ test('ptPrune: the words a new build no longer lists leave the batch with their 
 	});
 	assert.deepEqual(ptPrune(batch, new Set(['pão', 'jack'])).dropped, []);
 });
+
+test('buildLabels: a Spanish word no teacher has read yet is the labeller’s suggestion alone (disputed, by the labeller), and the teachers who answered decide it once they have (#207)', () => {
+	assert.equal(senseRows('es'), false);
+	const batch = {
+		language: 'es',
+		batch: 1,
+		reviewers: { suggest: 'es-labeller', a: 'es-teacher-1', b: 'es-teacher-2', c: 'es-adjudicator' },
+		items: [
+			{ i: 1, key: 'pan|noun', form: 'pan' },
+			{ i: 2, key: 'zumo|noun', form: 'zumo' }
+		],
+		suggest: [{ i: 1, t: ['food'] }, { i: 2, t: ['drink'] }]
+	};
+	const file = buildLabels('es', [batch], new Map(), IDS, { attribution: 'A', reviewers: [] });
+	assert.deepEqual(file.labels, [
+		{ key: 'pan|noun', form: 'pan', topics: ['food'], confidence: 0.5, basis: 'agent', review: 'disputed', by: ['es-labeller'] },
+		{ key: 'zumo|noun', form: 'zumo', topics: ['drink'], confidence: 0.5, basis: 'agent', review: 'disputed', by: ['es-labeller'] }
+	]);
+	// one teacher has answered: still disputed, but the teacher who read it is named, not the labeller
+	const half = { ...batch, a: [{ i: 1, v: 'ok' }] };
+	assert.deepEqual(buildLabels('es', [half], new Map(), IDS, { attribution: 'A', reviewers: [] }).labels[0].by, ['es-teacher-1']);
+	const both = { ...half, b: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }], a: [{ i: 1, v: 'ok' }, { i: 2, v: 'ok' }] };
+	assert.deepEqual(
+		buildLabels('es', [both], new Map(), IDS, { attribution: 'A', reviewers: [] }).labels.map((l) => [l.review, l.by]),
+		[
+			['confirmed', ['es-teacher-1', 'es-teacher-2']],
+			['confirmed', ['es-teacher-1', 'es-teacher-2']]
+		]
+	);
+});

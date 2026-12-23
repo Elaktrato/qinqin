@@ -95,7 +95,7 @@ and say if you changed it. The same credit line is used on the Sources page.
 
 The data of the writing-system trainer (kana, Hangul and Cyrillic charts, their example words and keyboard key hints:
 `apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`,
-`starter-ja.json`, `starter-ru.json` and `starter-pt.json`, #214, #724, #748) are written by the project and are under CC BY 4.0 like the rest of its written content.
+`starter-ja.json`, `starter-ru.json`, `starter-pt.json` and `starter-es.json`, #214, #724, #748, #207) are written by the project and are under CC BY 4.0 like the rest of its written content.
 Issue #204 asked for CC0 for the charts and an earlier version of this file made them an exception; the owner decided on
 2026-11-26 that there is **no exception**: credit "qinqin contributors, CC BY 4.0". The files carry
 `"license": "CC-BY-4.0"`; a `NOTICE` next to each (the copies in the web build and in the server binary) names the
@@ -144,7 +144,7 @@ not yet by a person (`REVIEW-pt.md` beside it).
 
 ### The topic labels: CC BY-SA 4.0
 
-The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json` and `pt.json` (#747)) are written for the project
+The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json`, `pt.json` (#747) and `es.json` (#207)) are written for the project
 (the topics were suggested by an agent and reviewed by agents acting as native-language teachers, or taken from the
 group of the word's OpenMoji picture through the project's own group → topic table) and are shared under
 **CC BY-SA 4.0**, not the project's CC BY 4.0 (orchestrator ruling, 2026-11-28, under the owner's "licensing first"

@@ -34,6 +34,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   28 at ≈ B1, each with example sentences, gap and word-order exercises. Latin American forms are named as such, never
   taught as the norm; the levels are estimates. Written by an AI model and reviewed by AI agents acting as native
   teachers; no person has reviewed them yet.
+- **Spanish topic labels and Starter words (#207).** The 2,662 words of ≈ A1–≈ B1 of the Spanish levels now have
+  topics (food, family, travel …) for the coming Spanish course, and the server ships 151 Starter words of the Spanish
+  of Spain with pictures (coche, zumo, móvil, ordenador, patata; never the Latin American word), for the Starter mode
+  Spanish gets later. Chosen by an AI agent acting as a native teacher of the Spanish of Spain; the review by AI
+  teacher agents is still to come, and no person has reviewed them yet. The images packs now also map these Spanish
+  words.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.
