@@ -150,6 +150,7 @@ func TestSpanishContext(t *testing.T) {
 		{"casar", "verb", ""}, {"la", "article", ""}, {"la", "pronoun", ""}, {"la", "noun", "m"}, {"el", "article", ""},
 		{"los", "pronoun", ""}, {"ver", "verb", ""}, {"padre", "noun", "m"}, {"padre", "adjective", ""}, {"más", "adverb", ""},
 		{"más", "conjunction", ""}, {"ido", "adjective", ""}, {"ir", "verb", ""}, {"libro", "noun", "m"},
+		{"dicho", "noun", "m"}, {"dicho", "adjective", ""}, {"decir", "verb", ""}, {"lo", "pronoun", ""}, {"bueno", "adjective", ""},
 	} {
 		k := e[0] + "\t" + e[1]
 		words.byLemma[k] = []entryWord{{key: e[0] + "|" + e[1], written: e[0], pos: e[1]}}
@@ -166,6 +167,7 @@ func TestSpanishContext(t *testing.T) {
 		"los":     {{form: "los", lemma: "el", pos: "article", tags: "masc,plur"}},
 		"libros":  {{form: "libros", lemma: "libro", pos: "noun", tags: "NOUN,plur"}},
 		"ido":     {{form: "ido", lemma: "ir", pos: "verb", tags: "PCP,masc,sing"}},
+		"dicho":   {{form: "dicho", lemma: "decir", pos: "verb", tags: "PCP,masc,sing"}},
 	}}
 	l := &wordLinker{forms: forms, words: words, names: newNameCounts(), rules: r.Spanish, headwords: true,
 		context: newContextLinker(r.Spanish.Context, words)}
@@ -186,6 +188,9 @@ func TestSpanishContext(t *testing.T) {
 		{"He ido.", "ido", "ir|verb", "a form of haber before it"},
 		{"Su padre.", "padre", "padre|noun", "su: a singular noun; and nouns before adjectives"},
 		{"Quiero más.", "más", "más|adverb", "preferReadings: the adverb"},
+		{"Es un dicho.", "dicho", "", "un rules out the participle preferReadings names; noun and adjective both fit"},
+		{"Dicho y hecho.", "dicho", "decir|verb", "nothing tells: preferReadings names the verb"},
+		{"Lo bueno.", "lo", "", "lo has only its pronoun reading here and bueno is no verb"},
 	} {
 		toks := splitWords(tc.text, spanishLang)
 		i := slices.IndexFunc(toks, func(w wordToken) bool { return strings.EqualFold(w.text, tc.word) })

@@ -408,7 +408,11 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		case verbOnly:
 			pairs = slices.DeleteFunc(pairs, func(p pair) bool { return !pronoun(p) })
 		case verbNever:
-			pairs = slices.DeleteFunc(pairs, pronoun)
+			kept := slices.DeleteFunc(slices.Clone(pairs), pronoun)
+			if len(kept) == 0 {
+				return ambiguous() // a pronoun alone before a word that is no verb
+			}
+			pairs = kept
 		default:
 			var ok bool
 			if pairs, ok = preferred(pairs); !ok {
@@ -418,17 +422,22 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 	case l.context != nil && slices.ContainsFunc(pairs, verb) && slices.ContainsFunc(pairs, func(p pair) bool { return !verb(p) }):
 		// A verb form spelled like another word is told by the word
 		// before it, or not filed (context.go), unless preferReadings
-		// names the reading to take then.
+		// names the reading to take among those left.
 		// Two readings that both fit (o seguro: the noun and the
 		// adjective) are not filed either.
-		if told := pairsOf(l.context.decide(toks, i, rows)); len(told) == 1 {
-			pairs = told
-		} else {
+		// preferReadings chooses among what the context left: never a
+		// reading it ruled out (un dicho: not decir).
+		told := pairsOf(l.context.decide(toks, i, rows))
+		if len(told) == 0 {
+			told = pairs
+		}
+		if len(told) > 1 {
 			var ok bool
-			if pairs, ok = preferred(pairs); !ok {
+			if told, ok = preferred(told); !ok {
 				return ambiguous()
 			}
 		}
+		pairs = told
 	}
 	if pref, ok := l.rules.PreferLemmas[written]; ok && len(pairs) > 1 {
 		if chosen := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return p.lemma != pref }); len(chosen) > 0 {

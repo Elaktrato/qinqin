@@ -38,7 +38,7 @@ const (
 // spanishVariety are the Spanish names: es-words' variety LatAm and old.
 var spanishVariety = &varietyNames{
 	other: "LatAm", old: "old", tag: markLatAmTag, word: markLatAmWord, oldMark: markOldSpell,
-	marks: []string{markLatAmTag, markLatAmWord, markOldSpell, markPhrase}, keptTagged: "Spanish of Spain",
+	marks: []string{markLatAmTag, markLatAmWord, markOldSpell, markAccent, markPhrase}, keptTagged: "Spanish of Spain",
 	tagRe: regexp.MustCompile(`spain|espan|castil|peninsul|europe|latin|americ|mexic|argentin|rioplat|colombi|chile|venezuel|peru|cuba|urugua|puerto ric|caribe|andin|centroameric|vose|check|native|^@|\bes ?(es|mx|ar|419)\b`),
 }
 
