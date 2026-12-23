@@ -1,0 +1,11 @@
+{
+  "id": "ko-lemma",
+  "name": "Korean lemmatizer rules",
+  "version": "2026-12-23",
+  "type": "lemma-rules",
+  "language": "ko",
+  "license": "CC-BY-4.0",
+  "attribution": "Korean lemmatizer rule table written for qinqin by the project; qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+  "format": "rules-json",
+  "notice": "The rules that lead a Korean word with its particles and endings (학교에서는, 갔어요, 추워서, 읽으세요) back to the dictionary word, written for qinqin and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: qinqin contributors, CC BY 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe rules were checked against the sample word forms of the Basic Korean Dictionary; their labels are not yet reviewed by native-speaker teachers."
+}

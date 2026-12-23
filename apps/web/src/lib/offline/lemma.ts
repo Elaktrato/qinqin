@@ -2,9 +2,11 @@
 // offline match (#455): it decodes a rule table exactly as strictly as the server (one JSON object, no duplicate
 // and no unknown key, every limit) and deinflects a surface by chained suffix rewrites gated by word class, with the
 // same candidate bound and work budget, counted unit for unit. The contract's deinflect.json, budget.json and
-// parse.json check it (lemma.test.ts).
+// parse.json check it (lemma.test.ts). A jamo table (format 3, Korean) runs on Hangul taken apart into jamo (jamo.ts).
 
-export const FORMAT = 2;
+import { compose, decompose } from './jamo';
+
+export const FORMAT = 3;
 export const MAX_CANDIDATES = 64;
 export const MAX_WORK = 4096;
 export const MAX_GROWTH = 64;
@@ -31,6 +33,8 @@ const LIMITS = {
 export interface Pred {
 	minRunes?: number;
 	notOnly?: string;
+	/** Format 3: the stem's last code point is in this script. */
+	lastIn?: string;
 	notSuffix?: string[];
 	allOf?: Pred[];
 	anyOf?: Pred[];
@@ -86,8 +90,30 @@ const SCRIPTS: Record<string, (ch: string) => boolean> = {
 	hiragana: (ch) => /\p{Script=Hiragana}/u.test(ch),
 	katakana: (ch) => ch === 'ー' || /\p{Script=Katakana}/u.test(ch),
 	han: (ch) => /\p{Script=Han}/u.test(ch),
-	latin: (ch) => /\p{Script=Latin}/u.test(ch)
+	latin: (ch) => /\p{Script=Latin}/u.test(ch),
+	// Format 3: the conjoining vowels and final consonants of a jamo table's decomposed text.
+	'jamo-vowel': (ch) => ch >= '\u1161' && ch <= '\u1175',
+	'jamo-final': (ch) => ch >= '\u11a8' && ch <= '\u11c2'
 };
+
+const FORMAT3_SCRIPTS = new Set(['jamo-vowel', 'jamo-final']);
+
+/** newer: p or a predicate in it uses what format 3 added. */
+const newer = (p: Pred | undefined): boolean =>
+	p !== undefined &&
+	(p.lastIn !== undefined ||
+		FORMAT3_SCRIPTS.has(p.notOnly ?? '') ||
+		(p.allOf ?? []).some(newer) ||
+		(p.anyOf ?? []).some(newer));
+
+/** decomposedPred: p with its notSuffix entries taken apart into jamo (a jamo table's rule predicates). */
+function decomposedPred(p: Pred): Pred {
+	const q: Pred = { ...p };
+	if (p.notSuffix) q.notSuffix = p.notSuffix.map(decompose);
+	if (p.allOf) q.allOf = p.allOf.map(decomposedPred);
+	if (p.anyOf) q.anyOf = p.anyOf.map(decomposedPred);
+	return q;
+}
 
 /** inScript: s is non-empty and every code point is in the script (an engine script name; unknown: false). */
 export function inScript(script: string, s: string): boolean {
@@ -136,6 +162,11 @@ function holds(p: Pred, stem: string, b: Work): boolean {
 			}
 		}
 		if (!b.spend(1 + scanCost(n)) || !outside) return false;
+	}
+	if (p.lastIn) {
+		const last = [...stem].at(-1);
+		if (!b.spend(1 + scanCost(last === undefined ? 0 : 1)) || last === undefined || !SCRIPTS[p.lastIn](last))
+			return false;
 	}
 	for (const s of p.notSuffix ?? []) {
 		if (!b.spend(1 + scanCost(runes(s))) || stem.endsWith(s)) return false;
@@ -213,12 +244,14 @@ function int(v: unknown, where: string): number {
 
 function decodePred(v: unknown, where: string): Pred {
 	if (!isObj(v)) refuse(`${where}: not an object`);
-	keysOnly(v, ['minRunes', 'notOnly', 'notSuffix', 'allOf', 'anyOf'], where);
+	keysOnly(v, ['minRunes', 'notOnly', 'lastIn', 'notSuffix', 'allOf', 'anyOf'], where);
 	const p: Pred = {};
 	const min = int(v.minRunes, where);
 	if (min !== 0) p.minRunes = min;
 	const notOnly = str(v.notOnly, where);
 	if (notOnly !== '') p.notOnly = notOnly;
+	const lastIn = str(v.lastIn, where);
+	if (lastIn !== '') p.lastIn = lastIn;
 	const notSuffix = strList(v.notSuffix, where);
 	if (notSuffix?.length) p.notSuffix = notSuffix;
 	for (const k of ['allOf', 'anyOf'] as const) {
@@ -237,9 +270,10 @@ function validatePred(p: Pred, depth: number): void {
 		refuse('too many predicate children');
 	if ((p.notSuffix ?? []).length > LIMITS.notSuffix) refuse('too many notSuffix entries');
 	for (const s of p.notSuffix ?? []) if (runes(s) > LIMITS.affixRunes) refuse('notSuffix entry too long');
-	if (!p.minRunes && !p.notOnly && !p.notSuffix?.length && !p.allOf?.length && !p.anyOf?.length)
+	if (!p.minRunes && !p.notOnly && !p.lastIn && !p.notSuffix?.length && !p.allOf?.length && !p.anyOf?.length)
 		refuse('empty stem predicate');
 	if (p.notOnly && SCRIPTS[p.notOnly] === undefined) refuse(`unknown script ${JSON.stringify(p.notOnly)}`);
+	if (p.lastIn && SCRIPTS[p.lastIn] === undefined) refuse(`unknown script ${JSON.stringify(p.lastIn)}`);
 	for (const q of [...(p.allOf ?? []), ...(p.anyOf ?? [])]) validatePred(q, depth + 1);
 }
 
@@ -255,13 +289,23 @@ export class LemmaTable {
 	readonly compounds: Compound[];
 	readonly hints: Hints;
 	readonly rules: Rule[];
+	/** Format 3: the rules run on Hangul taken apart into conjoining jamo (Korean). */
+	readonly jamo: boolean;
+	/** The rules as the engine runs them: a jamo table's From, To and notSuffix entries decomposed. */
+	readonly #run: Rule[];
 	readonly #byLast = new Map<string, number[]>();
 	readonly #in: Set<string>[];
 	readonly #fromRunes: number[];
 	readonly #toRunes: number[];
 
 	private constructor(raw: Record<string, unknown>) {
-		keysOnly(raw, ['format', 'language', 'version', 'maxDepth', 'classes', 'compounds', 'hints', 'rules'], 'table');
+		keysOnly(
+			raw,
+			['format', 'language', 'version', 'maxDepth', 'classes', 'compounds', 'hints', 'rules', 'jamo'],
+			'table'
+		);
+		if (raw.jamo !== undefined && raw.jamo !== null && typeof raw.jamo !== 'boolean') refuse('jamo');
+		this.jamo = raw.jamo === true;
 		this.format = int(raw.format, 'format');
 		this.language = str(raw.language, 'language');
 		this.version = str(raw.version, 'version');
@@ -321,10 +365,18 @@ export class LemmaTable {
 			return out;
 		});
 		this.#validate();
-		this.#in = this.rules.map((r) => new Set(r.in ?? []));
-		this.#fromRunes = this.rules.map((r) => runes(r.from));
-		this.#toRunes = this.rules.map((r) => runes(r.to));
-		this.rules.forEach((r, i) => {
+		this.#run = this.jamo
+			? this.rules.map((r) => ({
+					...r,
+					from: decompose(r.from),
+					to: decompose(r.to),
+					...(r.stem ? { stem: decomposedPred(r.stem) } : {})
+				}))
+			: this.rules;
+		this.#in = this.#run.map((r) => new Set(r.in ?? []));
+		this.#fromRunes = this.#run.map((r) => runes(r.from));
+		this.#toRunes = this.#run.map((r) => runes(r.to));
+		this.#run.forEach((r, i) => {
 			const last = [...r.from].at(-1);
 			if (last === undefined) return;
 			const list = this.#byLast.get(last);
@@ -353,6 +405,11 @@ export class LemmaTable {
 		if (h.keepWhole!.includes('')) refuse('hints: empty keepWhole entry');
 		if (this.format < 2 && (h.keepWhole!.length > 0 || this.rules.some((r) => r.chainOnly)))
 			refuse('keepWhole and chainOnly need format 2');
+		if (
+			this.format < 3 &&
+			(this.jamo || this.rules.some((r) => newer(r.stem)) || this.compounds.some((c) => newer(c.stem)))
+		)
+			refuse('jamo, lastIn and the jamo scripts need format 3');
 		if (this.language === '') refuse('no language');
 		if (!LANGUAGE.test(this.language)) refuse(`language ${JSON.stringify(this.language)}`);
 		if (this.maxDepth < 1 || this.maxDepth > 8) refuse(`maxDepth ${this.maxDepth} outside 1..8`);
@@ -423,7 +480,8 @@ export class LemmaTable {
 	/** deinflectBudget: deinflect with a budget of `max` units; also the units spent (budget.json). */
 	deinflectBudget(surface: string, max: number): { candidates: Candidate[]; work: number } {
 		const b = new Work(max);
-		const candidates = this.#deinflect(surface, b);
+		if (!this.jamo) return { candidates: this.#deinflect(surface, b), work: b.used };
+		const candidates = this.#deinflect(decompose(surface), b).map((c) => ({ ...c, form: compose(c.form) }));
 		return { candidates, work: b.used };
 	}
 
@@ -440,7 +498,7 @@ export class LemmaTable {
 				const last = [...n.form].at(-1);
 				if (last === undefined) continue;
 				for (const i of this.#byLast.get(last) ?? []) {
-					const r = this.rules[i];
+					const r = this.#run[i];
 					if (!b.spend(1)) return out;
 					if ((depth > 0 && !this.#in[i].has(n.class)) || (depth === 0 && r.chainOnly)) continue;
 					if (!b.spend(scanCost(this.#fromRunes[i]))) return out;

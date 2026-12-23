@@ -1212,6 +1212,76 @@ owner's local session, which record what they read)
 | **Camões I.P. / QuaREPE / Português Fundamental** level lists | **Rejected**: copyrighted reference works, nothing reproduced; level labels never claim to be official | — | — | — |
 | **Priberam, Infopédia, Michaelis, Aulete, Houaiss, VOP/MorDebe, dict.cc, PONS, Linguee, machine translation** | **Rejected**: proprietary or no data licence | — | — | — |
 
+## Korean
+
+Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
+the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
+standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` is bundled so far** (`plugins/data/ko-lemma`, K3): the rows below are the planned
+packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
+pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
+Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
+translation language each) and **shared data in language-only packs** (`ko-*`: headword, part of speech, standard
+pronunciation, Hanja origin, learner level, sample forms, frequency), which no meaning pack repeats.
+
+The backbone is the **Basic Korean Dictionary** (한국어기초사전, krdict) of the National Institute of Korean Language
+(국립국어원, NIKL), a learners' dictionary with English and ten other languages on every sense, three learner levels,
+Hanja origins, the standard pronunciation in Hangul, sample conjugated forms and grammar expressions. Its text is under
+**CC BY-SA 2.0 KR** (NIKL's copyright policy for the dictionary's text since 2019-03-11); the owner accepted that licence
+for the packs built from it (2026-12-22, plan answer Q1), which stay under CC BY-SA 2.0 KR itself and are kept apart
+from CC BY-SA 4.0 packs (one source per pack). krdict's **audio, pictures and video are not open and never ship**, and
+nothing links to NIKL's media server. The export is read from the commit-pinned mirror
+`github.com/spellcheck-ko/korean-dict-nikl` (`krdict/001.xml`–`011.xml`, export dated 2026-06-19; the commit is pinned
+in the builder), cleaned of stray control characters but never edited (fixes go into a committed overrides file).
+
+`server/tools/koreanpacks` builds `ko-words`, `krdict-en` and `krdict-es` from the export (K2; every file checked
+against its SHA-256 in `server/tools/koreanpacks/pin.json`); the packs become remote packs once their release zips are
+uploaded. Teacher-review corrections of the short meanings go into `server/tools/koreanpacks/overrides.tsv`. The test
+data `server/tools/koreanpacks/testdata/krdict/` is an excerpt of 31 entries of the same export (CC BY-SA 2.0 KR), its
+examples, media links and unused languages removed.
+
+`node scripts/check-sources.mjs` holds the packs to this (rule n, `KOREAN_PACKS`): the docs may name them before they
+exist; once a pack with `"language": "ko"` is under `plugins/data` or pinned in `remote-packs.tsv`, it must be declared
+there with its kind, its manifest has no `glossLanguage` (language-only and English packs) or exactly `de` or `es`, its
+pin row says language `ko` and gloss `-`, `de` or `es`, its licence keeps the one below, and a local-only pack is never
+pinned.
+
+**Planned packs**
+
+| Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
+|---|---|---|---|---|---|
+| **Korean words** (`ko-words`) | language-only (`-`) | One entry per krdict entry, keyed `krdict:<id>` (homonyms apart): headword, part of speech, standard pronunciation (reading type `pron`), Hanja or loanword origin, learner level, semantic category, sample forms, related words, grammar expressions | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
+| **Basic Korean Dictionary, English** (`krdict-en`) | ko→en (`-`) | krdict's English equivalent of every sense, split into short meanings (the translated definitions wait for a long-definition field in `glosses-json`) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
+| **Basic Korean Dictionary, Spanish** (`krdict-es`) | ko→es (`es`) | krdict's Spanish equivalents (owner answer Q4) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
+| **AI Korean–German meanings** (`ko-de-ai`) | ko→de (`de`) | German meanings of the ≈ 11,300 beginner and intermediate words, written by an AI model from krdict's English and Korean definitions, labelled AI, a sample teacher-reviewed (owner answer Q2) | CC BY-SA 2.0 KR (made from krdict's text, so under its licence) | the AI's answers, committed with the builder | after K2 |
+| **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels, labelled "Basic Korean Dictionary level: beginner / intermediate / advanced (not TOPIK)" | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |
+| **Korean words from Wiktionary** (`ko-words-wiktionary`) | language-only (`-`) | Words krdict lacks, with part of speech and Hanja | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org, English Wiktionary (`kaikki.org/dictionary/Korean/`) | K4 |
+| **Wiktionary, English meanings** (`enwiktionary-ko-en`) | ko→en (`-`) | The English meanings of `ko-words-wiktionary` | CC BY-SA 4.0 (Wiktionary contributors) | same | K4 |
+| **Korean word frequency (subtitles)** (`ko-frequency`) | language-only (`-`) | Frequency ranks of dictionary words, the space-separated words of the list summed onto their lemmas | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ko/ko_full.txt` | K5a |
+| **Education Hanja** (`ko-hanja`) | language-only (`-`) | The 1,800 Hanja of Korean education (middle school 900 / high school 900) as a levels pack, their Hangul readings | Unicode License v3 (Unihan `kKoreanEducationHanja`, `kHangul`); the split CC BY-SA 4.0 if it comes from Korean Wiktionary | the pinned `unihan` pack; Korean Wiktionary's "한문 교육용 기초 한자 1800" | K9 |
+| **Tatoeba sentences, English** (`ko-sentences-tatoeba-en`) | sentences, en (`-`) | Korean sentences with an English translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`kor`, `eng`) | K6 |
+| **Tatoeba sentences, German** (`ko-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`kor`, `deu`) | K6 |
+| **Korean word forms and particles** (`ko-lemma`) | project (`-`) | The rule table that takes particles and endings off a word (갔어요 → 가다); bundled, generated by `go run ./tools/koreanpacks lemma-rules` and checked against krdict's sample forms | CC BY 4.0 (qinqin contributors) | written for qinqin | K3 |
+| **Korean grammar** (`ko-grammar`) | project, English | Grammar lessons ≈ beginner to intermediate, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
+| **Korean grammar in German** (`ko-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
+| **Korean course** (`ko-course`) | project | The course from Hangul to ≈ intermediate, in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | K16 |
+| **Ready-made Korean decks** (`ko-decks`) | project | ≈ 8 lists (survival phrases, numbers and counters, family terms, irregular verbs, loanwords, false friends) chosen from `ko-words` | CC BY 4.0 (qinqin contributors) | written for qinqin | K17 |
+| **Korean recordings** (`commons-audio-ko`) | local-only | Recordings of Korean words | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release | — |
+
+**Considered and not used**
+
+| Source | Why not |
+|---|---|
+| German Wiktionary, Korean | kaikki.org has no Korean extract of German Wiktionary; its few entries are not worth a pack (German meanings come from `ko-de-ai`) |
+| mecab-ko-dic (eunjeon), `kagome-dict-ko` | a morphological analyser of hundreds of megabytes built partly from corpus data whose provenance is not documented; a rule table on jamo does the work (plan ruling 8.3) |
+| 표준국어대사전, 우리말샘 (NIKL) | monolingual; their text is CC BY-SA 2.0 KR, but their quoted examples from publications are not open |
+| TOPIK word lists and past papers | copyright, no open licence |
+| NIKL's 2003 learners' vocabulary list | no licence stated |
+| Naver and Daum dictionaries | proprietary |
+| krdict's audio and pictures | not open, not redistributable |
+| Sejong corpus | restricted |
+| Kokoro (natural voice) | no Korean voice; the device voice (ko-KR) speaks |
+| Noto Sans KR / Noto Serif KR (SIL OFL 1.1) | licence fine, not needed now: every device ships a Korean font (owner answer Q8) |
+
 ## Spanish (#207)
 
 Spanish as a study language with English and German meanings: the plan is

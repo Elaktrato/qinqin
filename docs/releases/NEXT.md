@@ -9,6 +9,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
+  shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
+  it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
+  native teachers; no person has reviewed it yet (`docs/i18n/ko/`).
+- **Korean search** (#209): in a Korean workspace, the Revised Romanization finds a word (`saram` finds 사람) and so do
+  its initial consonants (`ㅅㄹ` finds 사랑), as in a Korean dictionary; typed answers on cards do not judge spaces
+  (공부 하다 is right for 공부하다), and Hangul pasted as separate letters is read as the syllables it spells. The Korean
+  dictionary data follows.
+- **Korean word forms** (#209): the Reader and the lookup take Korean particles and endings off a word (학교에서는 →
+  학교, 먹었어요 → 먹다, 공부했습니다 → 공부하다), irregular verbs included, and say which endings they took off. A rule
+  table of the bundled `ko-lemma` pack, not yet reviewed by native-speaker teachers.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for

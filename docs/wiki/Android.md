@@ -40,7 +40,7 @@ A new phone: Android's backup and device-to-device transfer do not copy the app'
 
 ## Server address
 
-The first screen ("Welcome to qinqin") asks for your server's address; it speaks English, German, Spanish, Croatian, Japanese, Malay or Simplified Chinese, following the phone's language. Type the address the way you would in a browser:
+The first screen ("Welcome to qinqin") asks for your server's address; it speaks English, German, Spanish, Croatian, Japanese, Korean, Malay or Simplified Chinese, following the phone's language. Type the address the way you would in a browser:
 
 - `qinqin.example.org` becomes `https://qinqin.example.org`. A pasted page address (`https://qinqin.example.org/study`) keeps only the server part: qinqin lives at the root of its address.
 - **https is required.** Plain `http://` is accepted only for addresses on your own network (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x`, `localhost`, `*.local`, a bare name such as `nas`, IPv6 `fd..`/`fe80..`/`::1`), with a visible warning: anyone on that network can read what you send. On the Android emulator, the host computer is `http://10.0.2.2:PORT`.

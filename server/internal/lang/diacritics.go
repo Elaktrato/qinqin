@@ -54,12 +54,37 @@ func StripDiacritics(s string) string {
 
 // FormFold is the key a written form is searched by in a language whose
 // profile folds diacritics (Portuguese): lower case without marks (Café is
-// cafe, ação acao). Empty in any other language: its forms have no key.
+// cafe, ação acao). Empty in any other language: its forms have no key
+// but their own search key (FormKey).
 func FormFold(language, text string) string {
 	if !ProfileOf(language).Folds(FoldDiacritics) {
 		return ""
 	}
 	return StripDiacritics(strings.ToLower(text))
+}
+
+// FormKey is the search key a written form is stored with (forms.fold):
+// FormFold, and in Korean (FoldHangul, #209) the form's Revised
+// Romanization (HangulSearchKey: 사람 is saram), which only search reads.
+// The other readers of FormFold (the older spellings, the typed-answer
+// partners) mean the folding of marks, which Korean has none of.
+func FormKey(language, text string) string {
+	if ProfileOf(language).Folds(FoldHangul) {
+		return HangulSearchKey(text)
+	}
+	return FormFold(language, text)
+}
+
+// QueryFold is the key search looks a query up by among the forms' keys
+// (FormKey): the query's own FormFold, except in Korean, where only a query
+// typed in Latin letters is looked up by its romanization (HangulQueryKey:
+// saram finds 사람); a Hangul query is matched as written, so 사 does not
+// find every form whose romanization begins with sa.
+func QueryFold(language, query string) string {
+	if ProfileOf(language).Folds(FoldHangul) {
+		return HangulQueryKey(query)
+	}
+	return FormFold(language, query)
 }
 
 // CurrentSpellings returns, in a language whose profile folds ao1990
