@@ -64,7 +64,7 @@
 	"groups.class.deleted": "„{title}“ nebėra paskirta.",
 	"groups.class.done.auto": "Atlikta",
 	"groups.class.done.marked": "Pažymėta kaip atlikta",
-	"groups.class.doneCount": "Atliko: {done} iš {total} mokinių",
+	"groups.class.doneCount": "Atliko mokinių: {done} iš {total}",
 	"groups.class.due": "Terminas: {date}",
 	"groups.class.dueToday": "Terminas šiandien",
 	"groups.class.edit.open": "Redaguoti",

@@ -73,7 +73,7 @@
 	"stats.map.change": "Keisti",
 	"stats.map.filter.all": "Visi",
 	"stats.map.filter.learning": "Mokomasi",
-	"stats.map.filtered": "{count, plural, one {Atitinka {shown} iš {total} rašmenų.} few {Atitinka {shown} iš {total} rašmenų.} many {Atitinka {shown} iš {total} rašmenų.} other {Atitinka {shown} iš {total} rašmenų.}}",
+	"stats.map.filtered": "{count, plural, one {Filtrą atitinkančių rašmenų: {shown} iš {total}.} few {Filtrą atitinkančių rašmenų: {shown} iš {total}.} many {Filtrą atitinkančių rašmenų: {shown} iš {total}.} other {Filtrą atitinkančių rašmenų: {shown} iš {total}.}}",
 	"stats.map.gridLabel": "{group}: rašmenys",
 	"stats.map.group.common": "Dažni",
 	"stats.map.group.frequency": "Dažnumas",

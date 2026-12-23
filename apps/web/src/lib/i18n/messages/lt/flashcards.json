@@ -215,7 +215,7 @@
 	"flashcards.deck.chooseDeck": "Pasirinkite kaladę",
 	"flashcards.deck.confirmMove": "Patvirtinti perkėlimą",
 	"flashcards.deck.copiedFrom": "Nukopijuota iš: {source}",
-	"flashcards.deck.count": "{shown} iš {total} žodžių",
+	"flashcards.deck.count": "Žodžiai: {shown} iš {total}",
 	"flashcards.deck.delete": "Ištrinti",
 	"flashcards.deck.deleteDeck": "Ištrinti kaladę",
 	"flashcards.deck.deleteDeckQuestion": "Ištrinti „{deck}“?",

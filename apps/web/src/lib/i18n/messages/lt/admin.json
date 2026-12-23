@@ -688,7 +688,7 @@
 	"admin.maintenance.intro": "Kol vyksta techninė priežiūra, serveris atmeta visus pakeitimus: žmonės vis dar gali skaityti ir ieškoti, o jų kartojimai laukia įrenginiuose, kol priežiūra baigsis. Prisijungti gali tik administratoriai. Atnaujinimai, atsarginės kopijos ir taisymai toliau veikia.",
 	"admin.maintenance.loadError": "Techninės priežiūros nustatymų įkelti nepavyko.",
 	"admin.maintenance.message": "Pranešimas visiems",
-	"admin.maintenance.messageHint": "Rodomas visiems, taip pat prisijungimo puslapyje. Ženklų: {count} iš {max}.",
+	"admin.maintenance.messageHint": "Rodomas visiems, taip pat prisijungimo puslapyje. Simbolių: {count} iš {max}.",
 	"admin.maintenance.refresh": "Atnaujinti",
 	"admin.maintenance.save": "Išsaugoti pranešimą",
 	"admin.maintenance.saveError": "Pakeitimo išsaugoti nepavyko.",
