@@ -59,6 +59,8 @@ export type SetupWrite =
 	| { kind: 'workspace'; language: string }
 	| { kind: 'appLanguage'; language: string }
 	| { kind: 'known'; workspace: number; upTo: number }
+	/** Step 2 answered where this workspace starts: Home's start offer no longer asks it again (startOffer.ts). */
+	| { kind: 'startAsked'; workspace: number }
 	| { kind: 'goal'; workspace: number; minutes: number }
 	| { kind: 'reminder' }
 	| { kind: 'feature'; id: string; enabled: boolean }
@@ -115,6 +117,7 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 			const out: SetupWrite[] = input.starts
 				.filter((s) => s.choice === 'some' && s.upTo > 0)
 				.map((s) => ({ kind: 'known', workspace: s.workspace, upTo: s.upTo }));
+			for (const s of input.starts) out.push({ kind: 'startAsked', workspace: s.workspace });
 			for (const m of input.meanings ?? [])
 				if (m.order.length > 0 || m.reset === true)
 					out.push({ kind: 'dictionaryOrder', workspace: m.workspace, order: [...m.order] });

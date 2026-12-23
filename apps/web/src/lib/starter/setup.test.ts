@@ -68,7 +68,7 @@ describe('what each step writes', () => {
 		).toEqual([{ kind: 'workspace', language: 'zh' }]);
 	});
 
-	it('step 2: "I know some" declares the levels up to the chosen one; brand new writes nothing; a check is remembered', () => {
+	it('step 2: "I know some" declares the levels up to the chosen one; every answer is noted so Home does not ask again', () => {
 		expect(
 			stepWrites({
 				step: 2,
@@ -79,7 +79,13 @@ describe('what each step writes', () => {
 					{ workspace: 15, choice: 'some', upTo: 0 }
 				]
 			})
-		).toEqual([{ kind: 'known', workspace: 12, upTo: 2 }]);
+		).toEqual([
+			{ kind: 'known', workspace: 12, upTo: 2 },
+			{ kind: 'startAsked', workspace: 12 },
+			{ kind: 'startAsked', workspace: 13 },
+			{ kind: 'startAsked', workspace: 14 },
+			{ kind: 'startAsked', workspace: 15 }
+		]);
 	});
 
 	it('step 3: the daily goal in minutes for every workspace Setup made, and the reminder when it is on', () => {
@@ -179,7 +185,10 @@ describe('the meaning language (step 2)', () => {
 					{ workspace: 13, order: [] }
 				]
 			})
-		).toEqual([{ kind: 'dictionaryOrder', workspace: 12, order: [3, 1, 2] }]);
+		).toEqual([
+			{ kind: 'startAsked', workspace: 12 },
+			{ kind: 'dictionaryOrder', workspace: 12, order: [3, 1, 2] }
+		]);
 	});
 
 	it('asks only a workspace without a dictionary order of its own, whose dictionaries offer more than one language', () => {

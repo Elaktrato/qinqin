@@ -19,6 +19,8 @@ export interface SetupDeps {
 	levelsOf(language: string): Promise<{ scheme: Scheme; data: SchemeLevels } | null>;
 	knownIds(workspace: number): Promise<ReadonlySet<number>>;
 	setKnown(workspace: number, ids: readonly number[], batch: KnownBatch): Promise<void>;
+	/** Notes on the workspace that Setup asked where it starts (the workspace-settings key START_ASKED_KEY). */
+	markStartAsked(workspace: number): Promise<void>;
 	saveGoal(workspace: number, row: NonNullable<ReturnType<typeof goalRow>>): Promise<void>;
 	/** Turns the reminder on for this device (the Android shell's own notifications). */
 	remind(time: string): Promise<void>;
@@ -79,6 +81,9 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 				if (ids.length > 0) await deps.setKnown(w.workspace, ids, batch);
 				break;
 			}
+			case 'startAsked':
+				await deps.markStartAsked(w.workspace);
+				break;
 			case 'goal': {
 				const row = goalRow(w.minutes, deps.today());
 				if (row !== null) await deps.saveGoal(w.workspace, row);

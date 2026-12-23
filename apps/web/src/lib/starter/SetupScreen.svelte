@@ -76,6 +76,7 @@
 		type StartChoice
 	} from './setup';
 	import { firstSchemeLevels, loadSchemeLevels, runWrites, type SetupDeps } from './setupRun';
+	import { START_ASKED_KEY } from './startOffer';
 	import { getSchemes } from '#lib/api/schemes.ts';
 
 	const session = useSession();
@@ -116,6 +117,11 @@
 		knownIds: async (ws) => new Set((await getStudyData(session.study, ws, { force: true })).known ?? []),
 		setKnown: (ws, ids, batch) => setKnownMarks(session.study, ws, ids, true, { batch }),
 		saveGoal: (ws, row) => saveGoals(session.study, ws, row),
+		async markStartAsked(ws) {
+			const settings = session.workspaces.list.find((w) => w.id === ws)?.settings;
+			if (settings?.[START_ASKED_KEY] === true) return;
+			await session.workspaces.setSettings(ws, { [START_ASKED_KEY]: true });
+		},
 		async remind(time) {
 			// The phone's own notifications: nothing is sent to the server or a push service.
 			const permission = await devicePort.requestPermission().catch(() => 'unsupported' as const);

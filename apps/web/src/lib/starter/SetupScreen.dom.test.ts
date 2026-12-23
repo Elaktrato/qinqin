@@ -43,6 +43,7 @@ beforeEach(() => {
 		})),
 		knownIds: vi.fn(async () => new Set([10])),
 		setKnown: vi.fn(async () => undefined),
+		markStartAsked: vi.fn(async () => undefined),
 		saveGoal: vi.fn(async () => undefined),
 		remind: vi.fn(async () => undefined),
 		saveFeature: vi.fn(async () => undefined),
