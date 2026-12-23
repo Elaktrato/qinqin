@@ -267,10 +267,10 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 		return b.String()
 	}
 	for page, want := range map[string][]string{
-		`<p>開始<button><div>甲</div></button>続き</p><p>本文です。</p>`:                 {"本文です。"},
-		`<ul><li><nav>目次<li>乙</li></nav><article>記事の本文</article>`:               {"記事の本文"},
-		`<p>前<script src=x /><p>中</p><script>1</script><p>後</p>`:                {"前", "後"},
-		`<article><p>前文<svg><path d="x"><p>後文</p></article>`:                    {"前文", "後文"},
+		`<p>開始<button><div>甲</div></button>続き</p><p>本文です。</p>`:                   {"本文です。"},
+		`<ul><li><nav>目次<li>乙</li></nav><article>記事の本文</article>`:                {"記事の本文"},
+		`<p>前<script src=x /><p>中</p><script>1</script><p>後</p>`:                 {"前", "後"},
+		`<article><p>前文<svg><path d="x"><p>後文</p></article>`:                     {"前文", "後文"},
 		`<table>` + strings.Repeat("<tr><td>行<td>文", 450) + `</table><p>終わり</p>`: {"終わり"},
 	} {
 		got := text(page)

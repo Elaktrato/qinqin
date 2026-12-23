@@ -4,6 +4,8 @@ import zhFixture from '../../../../../../docs/contracts/segment/zh-cases.json';
 import type { SegmentMatch } from '#lib/api/types.ts';
 import { readingParts, unreachedEntries } from './readingText';
 
+const ids = () => ({ ids: new Set<number>(), phrases: [] });
+
 // The fixture's tokens as /api/segment sends them with readings: offsets in
 // text order, one entry and a reading per token, `function` only when true.
 function matchesOf(c: (typeof fixture.cases)[number]): SegmentMatch[] {
@@ -30,7 +32,7 @@ function matchesOf(c: (typeof fixture.cases)[number]): SegmentMatch[] {
 describe('a reading lesson never shows a function word as unreached (segment/cases.json)', () => {
 	it.each(fixture.cases)('$name', (c) => {
 		const matches = matchesOf(c);
-		const parts = readingParts(c.text, matches, new Set());
+		const parts = readingParts(c.text, matches, ids());
 		expect(parts.map((p) => p.text).join('')).toBe(c.text);
 		// Nothing is reached: every word but the function words gets a reading and a gloss.
 		expect(unreachedEntries(parts).map((u) => u.entryId)).toEqual(
@@ -65,7 +67,7 @@ describe('a Chinese reading lesson never shows a function word as unreached (seg
 			at += len;
 			return m;
 		});
-		const parts = readingParts(c.text, matches, new Set());
+		const parts = readingParts(c.text, matches, ids());
 		expect(parts.map((p) => p.text).join('')).toBe(c.text);
 		expect(unreachedEntries(parts).map((u) => u.reading.value)).toEqual(
 			c.tokens.filter((t) => !('function' in t && t.function)).map((t) => t.reading)

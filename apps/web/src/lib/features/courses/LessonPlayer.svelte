@@ -42,7 +42,7 @@
 	import { lessonParts, lessonWords } from './lessonStart';
 	import { courseEvent, recordCourseEvent } from './progress';
 	import ReadingStep from './ReadingStep.svelte';
-	import { reachedEntries } from './readingText';
+	import { reachedWords } from './readingText';
 	import { lessonLabel, roadmap, titleText } from './roadmap';
 	import { courseHref, type CourseRoute } from './route';
 	import { FlowRun } from './run.svelte';
@@ -446,7 +446,7 @@
 	const isTest = $derived(route.view !== 'lesson');
 	const variant = $derived(scriptVariant(convert));
 	const lang = $derived(studyLang(language, { variant }) ?? language);
-	const reached = $derived(reachedEntries(view?.course, view?.state?.met, view?.history?.known));
+	const reached = $derived(reachedWords(view?.course, view?.state?.met, view?.history?.known));
 	const unitText = $derived.by(() => {
 		const text = found?.unit?.text ?? null;
 		return text === null ? null : { ...text, title: convert(text.title), body: convert(text.body) };

@@ -47,6 +47,15 @@ var spellingQueries = map[string][]string{
 	"pt": {"cafe", "Café", "acção", "AVÓ", "lisboa"},
 }
 
+// preReformQueries are the pre-1918 Russian spelling cases (lang.PreReformSearchSpellings) per language.
+var preReformQueries = map[string][]string{
+	"ru": {"хлѣбъ", "Хлѣбъ", "ХЛѢБЪ", "хлѣ́бъ", "Россія", "Россiя", "міръ", "каѳедра", "Ѳедоръ", "мѵро", "новаго", "Новаго", "синяго", "новыя",
+		"синія", "здания", "возка", "разсказаннаго", "iюня", "Iюня", "какъ-то", "какъ‑то", "онѣ", "ОНѢ", "Ея", "обезпеченіе", "небезпокойный",
+		"черезчуръ", "безопасный", "саго", "Живаго", "Київ", "дом", "хлеб", "съ", "ъ", "Thomas", ""},
+	"pt": {"pharmacia", "хлѣбъ"},
+	"de": {"хлѣбъ"},
+}
+
 var searchQueries = []searchCase{
 	{Name: "zh: an exact written form", Lang: "zh", Query: "中国"},
 	{Name: "zh: toneless pinyin, exact then prefix", Lang: "zh", Query: "zhongguo"},
@@ -117,6 +126,19 @@ var searchQueries = []searchCase{
 	{Name: "ru: a German vulgar label ranks last too (#789)", Lang: "ru", Query: "kommen"},
 	{Name: "ru: a plain meaning found too: no mark, by rank (#789)", Lang: "ru", Query: "end"},
 	{Name: "ru: slang is a normal meaning (owner, 2026-12-21)", Lang: "ru", Query: "money"},
+	{Name: "ru: a word printed before 1918 finds today's spelling", Lang: "ru", Query: "хлѣбъ"},
+	{Name: "ru: an older word capitalised", Lang: "ru", Query: "Хлѣбъ"},
+	{Name: "ru: an older word with a stress mark", Lang: "ru", Query: "хлѣ́бъ"},
+	{Name: "ru: і for и", Lang: "ru", Query: "міръ"},
+	{Name: "ru: an older ending", Lang: "ru", Query: "новаго"},
+	{Name: "ru: зс is сс", Lang: "ru", Query: "разсказъ"},
+	{Name: "ru: без before a voiceless consonant", Lang: "ru", Query: "безполезный"},
+	{Name: "ru: онѣ is они", Lang: "ru", Query: "онѣ"},
+	{Name: "ru: an older prefix and letter together", Lang: "ru", Query: "Обезпеченіе"},
+	{Name: "ru: today's spelling as typed comes first", Lang: "ru", Query: "хлеб"},
+	{Name: "ru: a word found as typed reads no older spelling", Lang: "ru", Query: "Живаго"},
+	{Name: "ru: a capitalised older ending with nothing found as typed", Lang: "ru", Query: "Новаго"},
+	{Name: "ru: an older spelling of no word finds nothing", Lang: "ru", Query: "домъ"},
 	{Name: "pt: an exact written form", Lang: "pt", Query: "café"},
 	{Name: "pt: no accent finds the accented form", Lang: "pt", Query: "cafe"},
 	{Name: "pt: no tilde and no cedilla", Lang: "pt", Query: "acao"},
@@ -160,6 +182,7 @@ func TestSearchFixture(t *testing.T) {
 	addRussianFixture(t, w, lines)
 	addPortugueseFixture(t, w, lines)
 	addRudeFixture(t, w, lines)
+	addPreReformFixture(t, w, lines)
 	store := lexicon.Store{DB: w.db}
 	var plains []map[string]string
 	for _, l := range []string{"zh", "ja", "es", "de", "ru", "pt"} {
@@ -178,6 +201,16 @@ func TestSearchFixture(t *testing.T) {
 				pre = []string{}
 			}
 			spellings = append(spellings, map[string]any{"lang": l, "query": q, "spellings": sp, "prefixes": pre})
+		}
+	}
+	preReform := []map[string]any{}
+	for _, l := range []string{"ru", "pt", "de"} {
+		for _, q := range preReformQueries[l] {
+			sp := lang.PreReformSearchSpellings(l, q)
+			if sp == nil {
+				sp = []string{}
+			}
+			preReform = append(preReform, map[string]any{"lang": l, "query": q, "spellings": sp})
 		}
 	}
 	cases := make([]searchCase, 0, len(searchQueries))
@@ -221,15 +254,19 @@ func TestSearchFixture(t *testing.T) {
 			"languages/diacritics.json): after the spellings, the forms whose key (lower case without accents, tilde or cedilla: " +
 			"lang.FormFold) is the query's, and with the prefixes the forms whose key the query's begins; then, only when no tier so far " +
 			"found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: " +
-			"acção finds ação, pacto never pato). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); " +
+			"acção finds ação, pacto never pato). Russian: then, only when no tier so far found a word, the forms written as a spelling of " +
+			"today of the query as one printed before the 1918 reform (preReform: lang.PreReformSearchSpellings, the query without stress " +
+			"marks, as typed and in lower case, through the Reader's lang.OlderSpellings, then their written spellings in turns: хлѣбъ finds хлеб). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); " +
 			"web: apps/web/src/lib/offline/search.test.ts.",
 		"plain":     plains,
 		"spellings": spellings,
+		"preReform": preReform,
 		"dictionaries": append(fixtureDictionaries(lines),
 			map[string]any{"id": fixtureDeDict, "language": "de", "lines": lines[dictionarySubject(fixtureDeDict).String()]},
 			map[string]any{"id": fixtureRuDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRuDict).String()]},
 			map[string]any{"id": fixturePtDict, "language": "pt", "lines": lines[dictionarySubject(fixturePtDict).String()]},
-			map[string]any{"id": fixtureRudeDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRudeDict).String()]}),
+			map[string]any{"id": fixtureRudeDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRudeDict).String()]},
+			map[string]any{"id": fixturePreReformDict, "language": "ru", "lines": lines[dictionarySubject(fixturePreReformDict).String()]}),
 		"cases": cases,
 	})
 }
@@ -390,6 +427,27 @@ func addRudeFixture(t *testing.T, w *world, lines map[string][]string) {
 		}
 	}
 	sub := dictionarySubject(fixtureRudeDict)
+	w.build(sub)
+	lines[sub.String()] = w.lines(sub, 1)
+}
+
+// fixturePreReformDict is a third Russian dictionary of the search fixture: words a text printed before the 1918
+// reform writes otherwise (хлѣбъ, міръ, новаго, разсказъ, безполезный, онѣ).
+const fixturePreReformDict = 7
+
+func addPreReformFixture(t *testing.T, w *world, lines map[string][]string) {
+	t.Helper()
+	w.dictionary(fixturePreReformDict, "ru-pre1918-fixture", "ru", "server", 0)
+	store := lexicon.Store{DB: w.db}
+	for _, wd := range [][2]string{{"хлеб", "bread"}, {"мир", "world; peace"}, {"нового", "new (genitive)"}, {"рассказ", "story"},
+		{"бесполезный", "useless"}, {"они", "they"}, {"Живаго", "Zhivago"}, {"живого", "alive (genitive)"}, {"обеспечение", "provision"}} {
+		le := &lexicon.Entry{Language: "ru", Kind: "word", Key: "w:" + wd[0], Forms: []lexicon.Form{{Text: wd[0]}},
+			Senses: []lexicon.Sense{{Glosses: []string{wd[1]}}}}
+		if _, err := store.Put(context.Background(), le, fixturePreReformDict); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sub := dictionarySubject(fixturePreReformDict)
 	w.build(sub)
 	lines[sub.String()] = w.lines(sub, 1)
 }

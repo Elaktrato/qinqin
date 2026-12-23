@@ -160,18 +160,24 @@ type textReport struct {
 // this unit and every unit before it): read with the fewest new words, using every dictionary match at every position
 // (the greedy segmenter of the reading lesson can split a text against its words), at most maxNewWords new words. A
 // match is known when its entry is a reached word, or its text, dictionary form or compound stem is a reached word's
-// form (another entry of the same word), or it is a grammar word (grammarPOS). It also records the reading lesson's
-// own segmentation, for review.
+// form (another entry of the same word), or it is a grammar word (grammarPOS). A set phrase among the reached words
+// (a word of several words, bom dia, faz favor) counts as met where it stands whole in the text, every word of it,
+// although the reading lesson's segmenter reads it a word at a time (the client's readingText.ts reachedPhrases). It
+// also records the reading lesson's own segmentation, for review.
 func checkTexts(ctx context.Context, t *testing.T, seg segment.Service, language string, f Filled) []textReport {
 	t.Helper()
 	reached := map[int64]bool{}
 	forms := map[string]bool{}
+	var phrases []string
 	var out []textReport
 	for _, s := range f.Sections {
 		for _, u := range s.Units {
 			for _, w := range u.Words {
 				reached[w.EntryID] = true
 				forms[w.Form] = true
+				if p := strings.TrimSpace(w.Form); strings.ContainsFunc(p, unicode.IsSpace) {
+					phrases = append(phrases, strings.ToLower(p))
+				}
 				// An inflected form of a reached word (bin, gefahren, Bücher) is not a new word: German entries keep
 				// their tables as attrs (docs/contracts/inflection).
 				for _, f := range tableForms(ctx, t, seg.Lookup.Lexicon, w.EntryID) {
@@ -182,16 +188,17 @@ func checkTexts(ctx context.Context, t *testing.T, seg segment.Service, language
 				continue
 			}
 			r := textReport{Unit: u.ID, Reached: len(reached)}
-			r.Reading, r.New = bestReading(ctx, t, seg.Lookup, language, u.Text.Body, reached, forms, grammarWords[language])
+			r.Reading, r.New = bestReading(ctx, t, seg.Lookup, language, u.Text.Body, reached, forms, grammarWords[language], phrases)
 			matches, err := seg.Segment(ctx, language, u.Text.Body)
 			if err != nil {
 				t.Fatal(err)
 			}
+			spans := phraseSpans([]rune(u.Text.Body), phrases)
 			for _, m := range matches {
 				if len(m.Entries) == 0 {
 					continue
 				}
-				if reached[m.Entries[0].ID] {
+				if reached[m.Entries[0].ID] || slices.ContainsFunc(spans, func(s [2]int) bool { return m.Start >= s[0] && m.End <= s[1] }) {
 					r.Reader = append(r.Reader, m.Surface)
 					continue
 				}
@@ -210,7 +217,7 @@ func checkTexts(ctx context.Context, t *testing.T, seg segment.Service, language
 
 // bestReading reads text with the fewest new words (then the fewest tokens) over every dictionary match at every
 // position, and returns its tokens and its distinct new words.
-func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language, text string, reached map[int64]bool, forms, grammar map[string]bool) ([]string, []string) {
+func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language, text string, reached map[int64]bool, forms, grammar map[string]bool, phrases []string) ([]string, []string) {
 	t.Helper()
 	type step struct {
 		cost, tokens, prev int
@@ -231,6 +238,10 @@ func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language,
 			best[to] = c
 		}
 	}
+	starts := map[int][]int{}
+	for _, s := range phraseSpans(runes, phrases) {
+		starts[s[0]] = append(starts[s[0]], s[1])
+	}
 	for i := range runes {
 		if best[i] == nil {
 			continue
@@ -238,6 +249,9 @@ func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language,
 		if !unicode.IsLetter(runes[i]) {
 			relax(i+1, i, 0, "", "", 0)
 			continue
+		}
+		for _, end := range starts[i] {
+			relax(end, i, 0, string(runes[i:end]), "", -1)
 		}
 		l := lookup.LangOf(language)
 		l.Budget = lookup.NewBudget(lookup.MaxRequestWork)
@@ -302,6 +316,28 @@ func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language,
 	slices.Reverse(tokens)
 	slices.Reverse(news)
 	return tokens, news
+}
+
+// phraseSpans returns where the phrases (lower case) stand in runes as whole words, case aside: [start, end) in code
+// points.
+func phraseSpans(runes []rune, phrases []string) [][2]int {
+	lower := []rune(strings.ToLower(string(runes)))
+	if len(lower) != len(runes) {
+		return nil
+	}
+	letter := func(i int) bool {
+		return i >= 0 && i < len(lower) && (unicode.IsLetter(lower[i]) || unicode.Is(unicode.Mn, lower[i]))
+	}
+	var out [][2]int
+	for _, p := range phrases {
+		want := []rune(p)
+		for i := 0; i+len(want) <= len(lower); i++ {
+			if !letter(i-1) && !letter(i+len(want)) && slices.Equal(lower[i:i+len(want)], want) {
+				out = append(out, [2]int{i, i + len(want)})
+			}
+		}
+	}
+	return out
 }
 
 // tableForms returns the words of an entry's inflection tables (attrs declension, conjugation, comparison): each cell's

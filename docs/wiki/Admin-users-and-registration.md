@@ -212,7 +212,7 @@ These actions ask for **your own password again** plus your second step: with an
 - a server backup;
 - making someone a group admin, allowing a group's invite links to create accounts, deleting a group;
 - the bulk actions, saving the inactive account policy switched on, the off-site backup settings and key, applying an update, adding, changing or removing a sign-in provider;
-- uninstalling a pack, a dictionary, a level scheme or a sentence pack, removing a study language, pruning the safety copies, removing orphaned files, clearing a person's AI voice clips, taking a shared deck down, disabling an account from a report, and removing a shared AI endpoint (#367, contract 149); making a problem-report reader key (contract 259). Hiding reported content, warning and dismissing stay one tap: a hide is undone by Unhide.
+- uninstalling a pack, a dictionary, a level scheme or a sentence pack, removing a study language, pruning the safety copies, removing orphaned files, clearing a person's AI voice clips, taking a shared deck down, disabling an account from a report, and removing a shared AI endpoint (#367, contract 149); making a problem-report reader key (contract 260). Hiding reported content, warning and dismissing stay one tap: a hide is undone by Unhide.
 
 An administrator whose only second step is an emailed code gives the password alone, so give administrators an authenticator app. Wrong codes here have their own budget (10 per 15 minutes, 30 a day) and do not lock you out of signing in. The exact rules are in `docs/contracts/auth/README.md` ("Administration") and `admin-reauth.json`.
 

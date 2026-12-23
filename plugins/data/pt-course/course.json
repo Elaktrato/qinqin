@@ -842,10 +842,10 @@
      ],
      "text": {
       "title": "Prazer!",
-      "body": "— Olá! Eu chamo-me Rita. E o senhor, como se chama?\n— O meu nome é Paulo Costa. Prazer!\n— Prazer! Desculpe, Costa é o apelido?\n— É. Paulo é o nome e Costa é o apelido.\n— Obrigada, senhor Costa!",
+      "body": "— Bom dia! Eu chamo-me Rita. E o senhor, como se chama?\n— O meu nome é Paulo Costa. Prazer!\n— Prazer! Desculpe, Costa é o apelido?\n— É. Paulo é o nome e Costa é o apelido.\n— Obrigada, senhor Costa!",
       "translation": {
-       "en": "“Hello! My name is Rita. And you, what's your name?”\n“My name is Paulo Costa. Nice to meet you!”\n“Nice to meet you! Sorry, is Costa your surname?”\n“Yes. Paulo is my first name and Costa is my surname.”\n“Thank you, Mr Costa!”",
-       "de": "„Hallo! Ich heiße Rita. Und Sie, wie heißen Sie?“\n„Mein Name ist Paulo Costa. Freut mich!“\n„Freut mich auch! Entschuldigung, ist Costa Ihr Nachname?“\n„Ja. Paulo ist mein Vorname und Costa mein Nachname.“\n„Danke, Herr Costa!“"
+       "en": "“Good morning! My name is Rita. And you, what's your name?”\n“My name is Paulo Costa. Nice to meet you!”\n“Nice to meet you! Sorry, is Costa your surname?”\n“Yes. Paulo is my first name and Costa is my surname.”\n“Thank you, Mr Costa!”",
+       "de": "„Guten Morgen! Ich heiße Rita. Und Sie, wie heißen Sie?“\n„Mein Name ist Paulo Costa. Freut mich!“\n„Freut mich auch! Entschuldigung, ist Costa Ihr Nachname?“\n„Ja. Paulo ist mein Vorname und Costa mein Nachname.“\n„Danke, Herr Costa!“"
       }
      }
     },
@@ -966,10 +966,10 @@
      ],
      "text": {
       "title": "No café",
-      "body": "— Faz favor!\n— Olá! O que vai ser?\n— Queria um café e um pastel de nata.\n— E para a senhora?\n— Um galão e uma tosta de queijo.\n— Mais alguma coisa?\n— Não, obrigado. Posso pagar com cartão?\n— Pode, sim.",
+      "body": "— Faz favor!\n— Bom dia! O que vai ser?\n— Queria um café e um pastel de nata, por favor.\n— E para a senhora?\n— Um galão e uma tosta mista.\n— Mais alguma coisa?\n— Não, obrigado. Posso pagar com cartão?\n— Pode, sim.",
       "translation": {
-       "en": "“Excuse me!”\n“Hello! What will it be?”\n“I'd like an espresso and a custard tart.”\n“And for you, madam?”\n“A milky coffee and a cheese toastie.”\n“Anything else?”\n“No, thank you. Can I pay by card?”\n“Yes, you can.”",
-       "de": "„Entschuldigung!“\n„Hallo! Was darf es sein?“\n„Ich hätte gern einen Espresso und ein Pastel de Nata.“\n„Und für Sie?“\n„Einen Milchkaffee und einen Käsetoast.“\n„Sonst noch etwas?“\n„Nein, danke. Kann ich mit Karte zahlen?“\n„Ja, natürlich.“"
+       "en": "“Excuse me!”\n“Good morning! What will it be?”\n“I'd like an espresso and a custard tart, please.”\n“And for you, madam?”\n“A milky coffee and a ham and cheese toastie.”\n“Anything else?”\n“No, thank you. Can I pay by card?”\n“Yes, you can.”",
+       "de": "„Entschuldigung!“\n„Guten Morgen! Was darf es sein?“\n„Ich hätte gern einen Espresso und ein Pastel de Nata, bitte.“\n„Und für Sie?“\n„Einen Milchkaffee und einen Schinken-Käse-Toast.“\n„Sonst noch etwas?“\n„Nein, danke. Kann ich mit Karte zahlen?“\n„Ja, natürlich.“"
       }
      }
     },
