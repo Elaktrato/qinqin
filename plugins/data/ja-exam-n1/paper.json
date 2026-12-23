@@ -13,7 +13,9 @@
 				"de": "Wähle die beste Lesung des unterstrichenen Wortes.",
 				"es": "Elige la mejor lectura de la palabra subrayada.",
 				"hr": "Odaberi najbolje čitanje podcrtane riječi.",
-				"zh-Hans": "请选出画线词语最恰当的读音。"
+				"zh-Hans": "请选出画线词语最恰当的读音。",
+				"ko": "밑줄 친 말의 읽는 법으로 가장 알맞은 것을 하나 고르세요.",
+				"ms": "Pilih bacaan terbaik bagi perkataan yang bergaris."
 			}
 		},
 		{
@@ -26,7 +28,9 @@
 				"de": "Wähle das beste Wort für die Lücke (　　).",
 				"es": "Elige la mejor palabra para el hueco (　　).",
 				"hr": "Odaberi najbolju riječ za prazninu (　　).",
-				"zh-Hans": "请选出填入（　　）最恰当的词语。"
+				"zh-Hans": "请选出填入（　　）最恰当的词语。",
+				"ko": "(　　)에 들어갈 말로 가장 알맞은 것을 하나 고르세요.",
+				"ms": "Pilih perkataan terbaik untuk tempat kosong (　　)."
 			}
 		},
 		{
@@ -39,7 +43,9 @@
 				"de": "Wähle das Wort oder den Ausdruck, der dem unterstrichenen Wort in der Bedeutung am nächsten kommt.",
 				"es": "Elige la palabra o expresión de significado más cercano a la palabra subrayada.",
 				"hr": "Odaberi riječ ili izraz najbliži po značenju podcrtanoj riječi.",
-				"zh-Hans": "请选出与画线词语意思最接近的一项。"
+				"zh-Hans": "请选出与画线词语意思最接近的一项。",
+				"ko": "밑줄 친 말과 의미가 가장 가까운 것을 하나 고르세요.",
+				"ms": "Pilih perkataan atau frasa yang paling hampir maknanya dengan perkataan yang bergaris."
 			}
 		},
 		{
@@ -52,7 +58,9 @@
 				"de": "Wähle den Satz, in dem das Wort am besten verwendet wird.",
 				"es": "Elige la oración que usa mejor la palabra.",
 				"hr": "Odaberi rečenicu u kojoj je riječ najbolje upotrijebljena.",
-				"zh-Hans": "请选出该词用法最恰当的句子。"
+				"zh-Hans": "请选出该词用法最恰当的句子。",
+				"ko": "다음 말의 쓰임으로 가장 알맞은 문장을 하나 고르세요.",
+				"ms": "Pilih ayat yang menggunakan perkataan itu dengan paling baik."
 			}
 		},
 		{
@@ -65,7 +73,9 @@
 				"de": "Wähle die beste Form für die Lücke (　　) im Satz.",
 				"es": "Elige la mejor forma para el hueco (　　) de la oración.",
 				"hr": "Odaberi najbolji oblik za prazninu (　　) u rečenici.",
-				"zh-Hans": "请选出填入句中（　　）最恰当的形式。"
+				"zh-Hans": "请选出填入句中（　　）最恰当的形式。",
+				"ko": "문장의 (　　)에 들어갈 형태로 가장 알맞은 것을 하나 고르세요.",
+				"ms": "Pilih bentuk terbaik untuk tempat kosong (　　) dalam ayat."
 			}
 		},
 		{
@@ -78,7 +88,9 @@
 				"de": "Bringe die vier Teile in die richtige Reihenfolge und wähle den, der an die Stelle ★ gehört.",
 				"es": "Ordena las cuatro partes y elige la que va en ★.",
 				"hr": "Poredaj četiri dijela pravilnim redom i odaberi onaj koji ide na mjesto ★.",
-				"zh-Hans": "将四个部分按正确顺序排列，选出填入★的一项。"
+				"zh-Hans": "将四个部分按正确顺序排列，选出填入★的一项。",
+				"ko": "네 부분을 올바른 순서로 늘어놓았을 때 ★에 들어갈 것을 하나 고르세요.",
+				"ms": "Susun empat bahagian mengikut urutan yang betul dan pilih bahagian yang masuk di ★."
 			}
 		},
 		{
@@ -91,7 +103,9 @@
 				"de": "Lies den Text und wähle ab [1] für jede Lücke die beste Antwort.",
 				"es": "Lee el texto y, desde [1], elige la mejor respuesta para cada hueco.",
 				"hr": "Pročitaj tekst i od [1] nadalje odaberi najbolji odgovor za svaku prazninu.",
-				"zh-Hans": "阅读文章，从[1]开始，为每个空格选出最恰当的一项。"
+				"zh-Hans": "阅读文章，从[1]开始，为每个空格选出最恰当的一项。",
+				"ko": "글을 읽고 [1]부터 차례로 빈칸에 들어갈 가장 알맞은 것을 하나씩 고르세요.",
+				"ms": "Baca teks itu dan, bermula dari [1], pilih jawapan terbaik untuk setiap tempat kosong."
 			}
 		},
 		{
@@ -104,7 +118,9 @@
 				"de": "Lies den Text und wähle die beste Antwort auf die Frage.",
 				"es": "Lee el texto y elige la mejor respuesta a la pregunta.",
 				"hr": "Pročitaj tekst i odaberi najbolji odgovor na pitanje.",
-				"zh-Hans": "阅读文章，选出问题的最佳答案。"
+				"zh-Hans": "阅读文章，选出问题的最佳答案。",
+				"ko": "다음 글을 읽고 질문의 답으로 가장 알맞은 것을 하나 고르세요.",
+				"ms": "Baca teks itu dan pilih jawapan terbaik bagi soalan."
 			}
 		},
 		{
@@ -117,7 +133,9 @@
 				"de": "Lies den Text und wähle für jede Frage die beste Antwort.",
 				"es": "Lee el texto y elige la mejor respuesta a cada pregunta.",
 				"hr": "Pročitaj tekst i odaberi najbolji odgovor na svako pitanje.",
-				"zh-Hans": "阅读文章，为每个问题选出最佳答案。"
+				"zh-Hans": "阅读文章，为每个问题选出最佳答案。",
+				"ko": "다음 글을 읽고 각 질문의 답으로 가장 알맞은 것을 하나씩 고르세요.",
+				"ms": "Baca teks itu dan pilih jawapan terbaik bagi setiap soalan."
 			}
 		},
 		{
@@ -130,7 +148,9 @@
 				"de": "Lies den Text und wähle für jede Frage die beste Antwort.",
 				"es": "Lee el texto y elige la mejor respuesta a cada pregunta.",
 				"hr": "Pročitaj tekst i odaberi najbolji odgovor na svako pitanje.",
-				"zh-Hans": "阅读文章，为每个问题选出最佳答案。"
+				"zh-Hans": "阅读文章，为每个问题选出最佳答案。",
+				"ko": "다음 글을 읽고 각 질문의 답으로 가장 알맞은 것을 하나씩 고르세요.",
+				"ms": "Baca teks itu dan pilih jawapan terbaik bagi setiap soalan."
 			}
 		},
 		{
@@ -143,7 +163,9 @@
 				"de": "Lies die beiden Texte A und B und wähle für jede Frage die beste Antwort.",
 				"es": "Lee los dos textos, A y B, y elige la mejor respuesta a cada pregunta.",
 				"hr": "Pročitaj dva teksta, A i B, i odaberi najbolji odgovor na svako pitanje.",
-				"zh-Hans": "阅读A和B两篇文章，为每个问题选出最佳答案。"
+				"zh-Hans": "阅读A和B两篇文章，为每个问题选出最佳答案。",
+				"ko": "A와 B 두 글을 읽고 각 질문의 답으로 가장 알맞은 것을 하나씩 고르세요.",
+				"ms": "Baca dua teks, A dan B, dan pilih jawapan terbaik bagi setiap soalan."
 			}
 		},
 		{
@@ -156,7 +178,9 @@
 				"de": "Lies den Text mit Blick auf die Meinung des Verfassers und wähle für jede Frage die beste Antwort.",
 				"es": "Lee el texto prestando atención a la opinión del autor y elige la mejor respuesta a cada pregunta.",
 				"hr": "Pročitaj tekst pazeći na autorovo mišljenje i odaberi najbolji odgovor na svako pitanje.",
-				"zh-Hans": "注意作者的观点阅读文章，为每个问题选出最佳答案。"
+				"zh-Hans": "注意作者的观点阅读文章，为每个问题选出最佳答案。",
+				"ko": "글쓴이의 생각에 주의하며 글을 읽고 각 질문의 답으로 가장 알맞은 것을 하나씩 고르세요.",
+				"ms": "Baca teks itu dengan memberi perhatian kepada pandangan penulis dan pilih jawapan terbaik bagi setiap soalan."
 			}
 		},
 		{
@@ -169,7 +193,9 @@
 				"de": "Lies die Mitteilung und wähle für jede Frage die beste Antwort.",
 				"es": "Lee el aviso y elige la mejor respuesta a cada pregunta.",
 				"hr": "Pročitaj obavijest i odaberi najbolji odgovor na svako pitanje.",
-				"zh-Hans": "阅读通知，为每个问题选出最佳答案。"
+				"zh-Hans": "阅读通知，为每个问题选出最佳答案。",
+				"ko": "안내문을 읽고 각 질문의 답으로 가장 알맞은 것을 하나씩 고르세요.",
+				"ms": "Baca notis itu dan pilih jawapan terbaik bagi setiap soalan."
 			}
 		}
 	]
