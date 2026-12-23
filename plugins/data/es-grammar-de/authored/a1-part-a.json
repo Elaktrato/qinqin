@@ -1,0 +1,2560 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Subjektpronomen: tú, vosotros, usted, ustedes",
+      "lesson": {
+        "id": "a1-subject-pronouns-address",
+        "level": "a1",
+        "title": "Subjektpronomen: yo, tú, vosotros, usted und die vier Wörter für du, ihr und Sie",
+        "summary": "Das Spanische hat für jede Person ein Pronomen und vier Wörter für die Anrede: tú und vosotros (vertraut, eine oder mehrere Personen), usted und ustedes (förmlich). In Spanien ist die vertraute Anrede der Normalfall, und die Pronomen lässt man meist weg.",
+        "pattern": [
+          "yo, tú, él / ella / usted, nosotros / nosotras, vosotros / vosotras, ellos / ellas / ustedes",
+          "eine Person: tú (vertraut), usted (förmlich); mehrere: vosotros (vertraut), ustedes (förmlich)",
+          "usted hat die Verbform von él: ¿Cómo estás? (tú) / ¿Cómo está usted? (usted)"
+        ],
+        "body": [
+          "Die Subjektpronomen sind yo (ich), tú (du), él (er), ella (sie), nosotros (wir), vosotros (ihr), ellos und ellas (sie, Plural) sowie die höflichen Formen usted und ustedes (Sie). Tú und él tragen einen Akzent, der sie von tu (dein) und el (der) unterscheidet. Nosotros, vosotros und ellos haben eine weibliche Form, nosotras, vosotras und ellas, die man nur verwendet, wenn die ganze Gruppe aus Frauen besteht. Eine gemischte Gruppe bekommt die männliche Form: Ana und Pedro sind ellos, und eine Gruppe aus neun Frauen und einem Mann ist immer noch ellos. Im Deutschen heißt sie im Plural immer gleich; im Spanischen musst du hier unterscheiden. Schriftlich werden usted und ustedes oft zu Ud. und Uds. oder Vd. und Vds. abgekürzt.",
+          "In Spanien gibt es vier Wörter für die Anrede. Tú (du) sagst du zu einer Person, die du kennst oder als gleichgestellt behandelst: Freunde, Familie, Kollegen, Mitschüler, der Kellner in der Bar und im Alltag die meisten Menschen unter etwa fünfzig. Vosotros (vosotras für eine Gruppe von Frauen) ist der Plural von tú, also ihr: zu einer Gruppe von Freunden, zu deinen Eltern, zu deinen Kollegen. Usted (eine Person) und ustedes (mehrere) sind förmlich, also Sie: zu einem älteren Unbekannten, in einer sehr förmlichen Situation oder in einem offiziellen Brief. In Spanien sagt man viel seltener usted als in Lateinamerika und viel seltener als im Deutschen Sie; usted zu einem jungen Menschen oder zu einem Kollegen klingt kühl, fast ein wenig ironisch. Das ist der klassische Fehler von Deutschsprachigen: Wer in Deutschland einen Kollegen siezt, würde denselben Kollegen in Spanien normalerweise duzen. Im Zweifel beginnst du bei älteren Menschen mit usted und richtest dich nach ihnen: Duzen sie dich, duzt du zurück. In Lateinamerika wird vosotros nicht verwendet: Dort ist ustedes der Plural für alle, auch für Freunde, und in einigen Ländern ersetzt vos das tú. In Spanien brauchst du vosotros, und du hörst es ständig.",
+          "Usted und ustedes kommen von einem alten Titel, vuestra merced (Euer Gnaden). Deshalb haben sie die Verbform von él und ellos, nicht die von tú und vosotros. Das ist ähnlich wie im Deutschen, wo das höfliche Sie die Verbform von sie (Plural) hat. Zu einem Freund sagst du ¿Cómo estás? (Wie geht es dir?), zu einem älteren Unbekannten ¿Cómo está usted? (Wie geht es Ihnen?); zu einer Gruppe von Freunden ¿Cómo estáis?, zu einer Gruppe von Unbekannten ¿Cómo están ustedes? Ebenso ¿Cómo te llamas? (Wie heißt du?), aber ¿Cómo se llama usted? (Wie heißen Sie?). Die Verbformen lernst du in den nächsten Lektionen eine nach der anderen; merke dir vorerst, dass usted dieselbe Form hat wie él und ella.",
+          "Spanische Verben ändern ihre Endung für jede Person. Die Endung sagt also schon, wer etwas tut, und das Pronomen lässt man meist weg. Im Deutschen braucht jedes Verb ein Subjekt, deshalb setzen Deutschsprachige gern vor jedes Verb ein yo; das klingt nachdrücklich, als würdest du ständig ich betonen. Ein Subjektpronomen verwendest du für einen Gegensatz oder zur Betonung, allein als kurze Antwort (¿Quién? Yo. Wer? Ich.), nach y in einer kurzen Frage (Bien, ¿y tú? Gut, und du?) und bei usted, das man oft behält, um höflich zu klingen und um Verwechslungen mit él und ella zu vermeiden."
+        ],
+        "examples": [
+          {
+            "id": "a1-subject-pronouns-address-1",
+            "text": "Bien, gracias. ¿Y tú?",
+            "translation": "Gut, danke. Und du?",
+            "focus": "tú",
+            "distractors": [
+              "tu",
+              "ti",
+              "te"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-subject-pronouns-address-2",
+            "text": "Buenos días, señora Martín. ¿Cómo está usted?",
+            "translation": "Guten Morgen, Frau Martín. Wie geht es Ihnen?",
+            "focus": "usted",
+            "distractors": [
+              "tú",
+              "vosotros"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-subject-pronouns-address-3",
+            "text": "Muy bien. ¿Y vosotros, chicos?",
+            "translation": "Sehr gut. Und ihr, Leute?",
+            "focus": "vosotros",
+            "distractors": [
+              "vosotras",
+              "os",
+              "ti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-subject-pronouns-address-4",
+            "text": "—¿Quién? ¿Marta y Juan? —Sí, ellos.",
+            "translation": "„Wer? Marta und Juan?“ – „Ja, die beiden.“",
+            "focus": "ellos",
+            "distractors": [
+              "ellas",
+              "él",
+              "nosotros"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-subject-pronouns-address-5",
+            "text": "Y tú, ¿cómo te llamas?",
+            "translation": "Und du, wie heißt du?",
+            "focus": "tú",
+            "distractors": [
+              "usted",
+              "ti",
+              "yo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-subject-pronouns-address-6",
+            "text": "Y usted, ¿cómo se llama?",
+            "translation": "Und Sie, wie heißen Sie?",
+            "focus": "usted",
+            "distractors": [
+              "tú",
+              "vosotros",
+              "ti"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-subject-pronouns-address-7",
+            "text": "Buenas tardes, señores. ¿Cómo están ustedes?",
+            "translation": "Guten Tag, meine Herren. Wie geht es Ihnen?",
+            "focus": "ustedes",
+            "distractors": [
+              "vosotros",
+              "usted",
+              "tú"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Ser: wer du bist und woher du kommst",
+      "lesson": {
+        "id": "a1-ser",
+        "level": "a1",
+        "title": "Ser: wer du bist und woher du kommst (soy, eres, es, somos, sois, son)",
+        "summary": "Ser (sein) sagt, wer du bist: deinen Namen, deine Herkunft, deine Nationalität und deinen Beruf, der ohne Artikel steht (soy profesora). Ser beschreibt auch, wie Menschen und Dinge sind. Das Subjektpronomen lässt man meist weg: soy de Valencia.",
+        "pattern": [
+          "yo soy, tú eres, él / ella / usted es, nosotros somos, vosotros sois, ellos / ellas / ustedes son",
+          "Soy Ana. Soy de Valencia. Soy española. Soy profesora.",
+          "kein Artikel vor dem Beruf: Laura es médica (nicht es una médica)"
+        ],
+        "body": [
+          "Ser ist unregelmäßig: soy (ich bin), eres (du bist), es (er, sie, es ist, und usted es, Sie sind), somos (wir sind), sois (ihr seid), son (sie sind, und ustedes son, Sie sind). Sois gehört zu vosotros und wird in Spanien ständig verwendet: ¿Sois de aquí? (Seid ihr von hier?, zu einer Gruppe von Freunden). In Lateinamerika würdest du stattdessen ustedes son hören. Denk an die letzte Lektion: usted hat die dritte Person, Usted es el señor García, ¿verdad? (Sie sind Herr García, nicht wahr?).",
+          "Mit ser stellst du dich und andere vor. Für den Namen: Soy Ana (Ich bin Ana); genauso häufig hörst du Me llamo Ana (Ich heiße Ana). Für die Herkunft ser + de: Soy de Valencia (Ich bin aus Valencia), Somos de Londres (Wir sind aus London). Für die Nationalität richtet sich das Adjektiv nach dir: Ein Mann sagt Soy inglés, soy alemán, soy español; eine Frau sagt Soy inglesa, soy alemana, soy española. Für den Beruf ser + Beruf ohne Artikel: Soy profesora (Ich bin Lehrerin), Luis es camarero (Luis ist Kellner). Das ist wie im Deutschen, wo man auch nicht ich bin eine Lehrerin sagt; soy una profesora klingt falsch, wenn du einfach deinen Beruf nennst. Auch die Berufe haben eine weibliche Form: profesor, profesora; médico, médica; camarero, camarera. Ser beschreibt außerdem, wie jemand oder etwas ist: Las chicas son simpáticas (Die Mädchen sind nett), La casa es grande (Das Haus ist groß).",
+          "Weil die Endung die Person zeigt, lässt du das Subjektpronomen normalerweise weg: Soy de Bilbao ist der normale Satz; Yo soy de Bilbao ist nicht falsch, betont aber das ich. Setz das Pronomen nur für einen Gegensatz: Ella es de Sevilla, pero yo soy de Bilbao (Sie ist aus Sevilla, aber ich bin aus Bilbao). Da es er ist, sie ist, es ist oder Sie sind (usted) bedeuten kann, fügst du den Namen oder das Pronomen hinzu, wenn der Zusammenhang nicht klar ist. Sprichst du über zwei Personen einschließlich dir selbst, steht das Verb in der nosotros-Form: Mark y yo somos de Londres (Mark und ich sind aus London)."
+        ],
+        "examples": [
+          {
+            "id": "a1-ser-1",
+            "text": "Me llamo Carmen y soy de Valencia.",
+            "translation": "Ich heiße Carmen und bin aus Valencia.",
+            "focus": "soy",
+            "distractors": [
+              "eres",
+              "es",
+              "sois"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-2",
+            "text": "¿Vosotros sois de Madrid?",
+            "translation": "Seid ihr aus Madrid?",
+            "focus": "sois",
+            "distractors": [
+              "son",
+              "somos",
+              "eres"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-3",
+            "text": "Laura es profesora.",
+            "translation": "Laura ist Lehrerin.",
+            "focus": "es profesora",
+            "distractors": [
+              "es profesor",
+              "son profesora",
+              "somos profesora"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-4",
+            "text": "¿Eres inglesa, Sarah?",
+            "translation": "Bist du Engländerin, Sarah?",
+            "focus": "Eres",
+            "distractors": [
+              "Sois",
+              "Somos",
+              "Son"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-5",
+            "text": "Mark y yo somos de Londres.",
+            "translation": "Mark und ich sind aus London.",
+            "focus": "somos",
+            "distractors": [
+              "son",
+              "sois",
+              "soy"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-6",
+            "text": "Ella es de Sevilla, pero yo soy de Bilbao.",
+            "translation": "Sie ist aus Sevilla, aber ich bin aus Bilbao.",
+            "focus": "yo soy",
+            "distractors": [
+              "yo es",
+              "yo eres",
+              "me soy"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-7",
+            "text": "Usted es el señor García, ¿verdad?",
+            "translation": "Sie sind Herr García, nicht wahr?",
+            "focus": "es",
+            "distractors": [
+              "eres",
+              "sois",
+              "soy"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-8",
+            "text": "Las chicas son simpáticas.",
+            "translation": "Die Mädchen sind nett.",
+            "focus": "son",
+            "distractors": [
+              "es",
+              "eres",
+              "soy"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ser"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Genus und Artikel",
+      "lesson": {
+        "id": "a1-gender-articles",
+        "level": "a1",
+        "title": "Genus und Artikel: el, la, un, una",
+        "summary": "Jedes spanische Substantiv ist männlich oder weiblich, auch bei Dingen. Die Endung hilft oft (-o männlich; -a, -ción, -dad weiblich), aber es gibt Ausnahmen. Lerne deshalb jedes Substantiv mit seinem Artikel: el coche, la casa, un día, una mano.",
+        "pattern": [
+          "el + männliches Substantiv: el coche, el libro, el día; un coche, un día",
+          "la + weibliches Substantiv: la casa, la canción, la ciudad; una casa, una mano",
+          "el vor betontem a-: el agua, el aula (die Wörter bleiben aber weiblich)"
+        ],
+        "body": [
+          "Jedes spanische Substantiv ist männlich oder weiblich, auch Dinge und Begriffe, und der Artikel zeigt, welches Genus es hat. Der bestimmte Artikel (der, die) ist el bei einem männlichen und la bei einem weiblichen Substantiv: el libro (das Buch), la mesa (der Tisch). Der unbestimmte Artikel (ein, eine) ist un bei einem männlichen und una bei einem weiblichen Substantiv: un libro, una mesa. Ein sächliches Genus gibt es bei spanischen Substantiven nicht, also auch keinen dritten Artikel für Dinge: Ein spanisches das suchst du vergeblich. Dafür hast du bei jedem Substantiv nur zwei Möglichkeiten, und der Artikel muss immer zum Substantiv passen.",
+          "Die Endung ist ein guter Hinweis. Die meisten Substantive auf -o sind männlich (el libro, el piso, el vaso), die meisten auf -a weiblich (la casa, la mesa, la playa). Substantive auf -ción, -sión und -dad sind weiblich: la canción (das Lied), la estación (der Bahnhof), la televisión, la ciudad (die Stadt), la universidad. Andere Substantive auf -e oder auf Konsonant geben keinen Hinweis; die lernst du einfach: el coche (das Auto), el café, el hotel, la calle (die Straße), la noche (die Nacht), la luz (das Licht). Einige sehr häufige Wörter brechen die Regel. El día (der Tag), el mapa (die Landkarte), el problema, el programa, el idioma (die Sprache) und el sistema enden auf -a, sind aber männlich. La mano (die Hand) endet auf -o, ist aber weiblich, ebenso la foto und la moto, die Kurzformen von la fotografía und la motocicleta sind. Es heißt also el problema es el precio und la foto es de Toledo.",
+          "Ein weibliches Substantiv, das mit betontem a- beginnt, bekommt el statt la, nur damit nicht zwei a-Laute aufeinanderstoßen: el agua (das Wasser), el aula (das Klassenzimmer); meist bekommt es auch un statt una (un águila, ein Adler; una águila ist ebenfalls korrekt). Das Substantiv bleibt weiblich, ein Adjektiv danach ist also weiblich: el agua fría (das kalte Wasser). Das deutsche Genus hilft dir auch nicht, denn es weicht oft ab: el sol ist männlich, aber die Sonne weiblich, la luna ist weiblich, aber der Mond männlich, und el coche ist männlich, das Auto dagegen sächlich. Gewöhn dir an, jedes Substantiv mit seinem Artikel zu lernen: nicht coche, sondern el coche, nicht mano, sondern la mano. Der Plural kommt in der nächsten Lektion."
+        ],
+        "examples": [
+          {
+            "id": "a1-gender-articles-1",
+            "text": "El coche es nuevo.",
+            "translation": "Das Auto ist neu.",
+            "focus": "El coche",
+            "distractors": [
+              "La coche",
+              "Lo coche"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-articles-2",
+            "text": "La canción es preciosa.",
+            "translation": "Das Lied ist wunderschön.",
+            "focus": "La canción",
+            "distractors": [
+              "El canción",
+              "Lo canción"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-articles-3",
+            "text": "El problema es el precio.",
+            "translation": "Das Problem ist der Preis.",
+            "focus": "El problema",
+            "distractors": [
+              "La problema",
+              "Lo problema"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-articles-4",
+            "text": "La foto es de Toledo.",
+            "translation": "Das Foto ist aus Toledo.",
+            "focus": "La foto",
+            "distractors": [
+              "El foto",
+              "Lo foto"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-articles-5",
+            "text": "La ciudad es bonita.",
+            "translation": "Die Stadt ist schön.",
+            "focus": "La ciudad",
+            "distractors": [
+              "El ciudad",
+              "Lo ciudad"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-articles-6",
+            "text": "Es un mapa de Madrid.",
+            "translation": "Das ist eine Karte von Madrid.",
+            "focus": "un mapa",
+            "distractors": [
+              "una mapa",
+              "uno mapa"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-articles-7",
+            "text": "El agua de Madrid es buena.",
+            "reading": "/el ˈaɣwa ðe maˈðɾið es ˈβwena/",
+            "translation": "Das Wasser in Madrid ist gut.",
+            "focus": "El agua",
+            "distractors": [
+              "La agua",
+              "Lo agua"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-articles-8",
+            "text": "Es una universidad.",
+            "translation": "Das ist eine Universität.",
+            "focus": "una universidad",
+            "distractors": [
+              "un universidad",
+              "uno universidad"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Plural der Substantive und Artikel",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "Plural der Substantive und Artikel: los, las, unos, unas",
+        "summary": "Substantive auf Vokal hängen -s an (casas, cafés), Substantive auf Konsonant -es (ciudades, canciones). Auch die Artikel stehen im Plural: los, las, unos, unas. Eine gemischte Gruppe bekommt die männliche Form: los padres.",
+        "pattern": [
+          "Vokal + s: la casa, las casas; el café, los cafés",
+          "Konsonant + es: la ciudad, las ciudades; la canción, las canciones; la luz, las luces",
+          "el, la, un, una → los, las, unos, unas"
+        ],
+        "body": [
+          "Ein Substantiv auf Vokal hängt -s an: la casa, las casas (die Häuser); el libro, los libros; el café, los cafés; la calle, las calles. Ein Substantiv auf Konsonant hängt -es an: la ciudad, las ciudades (die Städte); el mes, los meses (die Monate); el hotel, los hoteles; el color, los colores. Deutschsprachige erwarten manchmal einen Plural ohne Endung wie das Zimmer, die Zimmer, aber im Spanischen zeigt jedes Substantiv im Plural normalerweise eine Endung. Ein z am Ende wird vor -es zu c: la luz, las luces (die Lichter); el lápiz, los lápices. Substantive auf -ción und -sión verlieren im Plural ihren Akzent, weil die Betonung auf derselben Silbe bleibt und diese Silbe nicht mehr die letzte ist: la canción, las canciones; la estación, las estaciones.",
+          "Auch die Artikel ändern sich: el wird zu los, la zu las, un zu unos und una zu unas: los coches, las casas, unos amigos, unas amigas. Achte darauf, den Artikel mit in den Plural zu setzen; la casas ist ein typischer Fehler. Unos und unas bedeuten einige oder ein paar: Son unos amigos de Ana (Das sind Freunde von Ana). Vor einer Zahl bedeuten sie ungefähr: Son unos veinte euros (Das macht ungefähr zwanzig Euro).",
+          "Besteht eine Gruppe aus Männern und Frauen, verwendet das Spanische den männlichen Plural. Los padres sind die Eltern (Vater und Mutter), los hermanos sind die Brüder oder die Geschwister, und mis tíos (meine Onkel) sind auch Onkel und Tante. Die Frage ¿Tienes hermanos? bedeutet also Hast du Geschwister? Las madres sind nur Mütter, las hermanas nur Schwestern."
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Las casas son grandes.",
+            "translation": "Die Häuser sind groß.",
+            "focus": "Las casas",
+            "distractors": [
+              "La casas",
+              "Los casas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Los cafés son baratos.",
+            "translation": "Die Kaffees sind billig.",
+            "focus": "cafés",
+            "distractors": [
+              "cafées",
+              "café"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Madrid y Barcelona son ciudades grandes.",
+            "translation": "Madrid und Barcelona sind große Städte.",
+            "focus": "ciudades",
+            "distractors": [
+              "ciudads",
+              "ciudadas",
+              "ciudad"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Las canciones son preciosas.",
+            "translation": "Die Lieder sind wunderschön.",
+            "focus": "canciones",
+            "distractors": [
+              "canciónes",
+              "cancións",
+              "canción"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Las luces son nuevas.",
+            "translation": "Die Lampen sind neu.",
+            "focus": "luces",
+            "distractors": [
+              "luzes",
+              "luzs",
+              "luz"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Los padres de Ana son de Cádiz.",
+            "translation": "Anas Eltern sind aus Cádiz.",
+            "focus": "Los padres",
+            "distractors": [
+              "Las padres",
+              "Los padre"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-7",
+            "text": "Son unos veinte euros.",
+            "translation": "Das macht ungefähr zwanzig Euro.",
+            "focus": "unos",
+            "distractors": [
+              "unas",
+              "uno",
+              "un"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Adjektive: Angleichung und Stellung",
+      "lesson": {
+        "id": "a1-adjective-agreement",
+        "level": "a1",
+        "title": "Adjektive: Angleichung und Stellung (un piso pequeño, una casa pequeña)",
+        "summary": "Ein Adjektiv richtet sich in Genus und Numerus nach seinem Substantiv und steht normalerweise dahinter: un piso pequeño, unas casas pequeñas. Adjektive auf -e oder Konsonant haben für beide Genera eine Form: grande, azul, joven.",
+        "pattern": [
+          "Adjektive auf -o: pequeño, pequeña, pequeños, pequeñas",
+          "auf -e oder Konsonant: grande, grandes; azul, azules; joven, jóvenes",
+          "Nationalität: español, española; alemán, alemana; inglés, inglesa"
+        ],
+        "body": [
+          "Spanische Adjektive richten sich in Genus und Numerus nach dem Substantiv. Adjektive auf -o haben vier Formen: un piso pequeño (eine kleine Wohnung), una casa pequeña, unos pisos pequeños, unas casas pequeñas. Adjektive auf -e oder auf Konsonant haben eine Form für männlich und weiblich und hängen im Plural nur -s oder -es an: un coche grande, una casa grande, unas casas grandes; un coche azul, unas camisetas azules; un chico joven, unas chicas jóvenes (jóvenes braucht einen Akzent, damit die Betonung auf jo- bleibt). Meistens steht das Adjektiv hinter dem Substantiv: un coche rojo (ein rotes Auto), una ciudad bonita (eine schöne Stadt), unos amigos simpáticos (nette Freunde). Im Deutschen steht es davor, deshalb sagen Lernende un rojo coche, und das ist falsch. Manche Adjektive können mit einer leichten Änderung im Ton auch vor dem Substantiv stehen, aber vorerst stellst du sie dahinter.",
+          "Die Angleichung gilt auch nach ser, weit weg vom Substantiv. Das finden Deutschsprachige ungewohnt, denn im Deutschen hat das Adjektiv nach sein keine Endung (das Haus ist klein); im Spanischen wird es trotzdem angeglichen: La casa es pequeña, nicht la casa es pequeño; Los pisos son caros. Farben verhalten sich wie andere Adjektive: rojo, roja, rojos, rojas (rot); blanco (weiß); negro (schwarz); amarillo (gelb); aber azul (blau), verde (grün) und gris (grau) haben für beide Genera eine Form. Weitere häufige Adjektive für Menschen und Orte sind alto und bajo (groß, klein, bei Menschen), simpático (nett), antiguo (alt, bei Gebäuden), moderno, bonito (schön, hübsch), feo (hässlich), caro und barato (teuer, billig), grande, pequeño, nuevo und viejo (alt).",
+          "Nationalitätsadjektive auf Konsonant sind anders: Sie hängen für die weibliche Form -a an. Español, española (spanisch); alemán, alemana (deutsch); inglés, inglesa (englisch); francés, francesa (französisch). Der Akzent von alemán, inglés und francés fällt in der weiblichen Form und im Plural weg, weil die Betonung nicht mehr auf der letzten Silbe liegt: Emma es inglesa, los chicos son ingleses. Wo das Deutsche ein Substantiv verwendet (Sie ist Engländerin), steht im Spanischen dieses Adjektiv. Nationalitäten und Sprachen schreibt man im Spanischen klein."
+        ],
+        "examples": [
+          {
+            "id": "a1-adjective-agreement-1",
+            "text": "Es un piso pequeño.",
+            "translation": "Das ist eine kleine Wohnung.",
+            "focus": "pequeño",
+            "distractors": [
+              "pequeña",
+              "pequeños"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjective-agreement-2",
+            "text": "Son unas casas pequeñas.",
+            "translation": "Das sind kleine Häuser.",
+            "focus": "pequeñas",
+            "distractors": [
+              "pequeños",
+              "pequeña",
+              "pequeñes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjective-agreement-3",
+            "text": "La casa es pequeña.",
+            "translation": "Das Haus ist klein.",
+            "focus": "pequeña",
+            "distractors": [
+              "pequeño",
+              "pequeños"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjective-agreement-4",
+            "text": "Es un coche azul.",
+            "translation": "Das ist ein blaues Auto.",
+            "focus": "azul",
+            "distractors": [
+              "azula",
+              "azulo"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjective-agreement-5",
+            "text": "Las chicas son jóvenes.",
+            "translation": "Die Mädchen sind jung.",
+            "focus": "jóvenes",
+            "distractors": [
+              "jóvenas",
+              "joven",
+              "jovenes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjective-agreement-6",
+            "text": "Anna es alemana.",
+            "translation": "Anna ist Deutsche.",
+            "focus": "alemana",
+            "distractors": [
+              "alemán",
+              "alemána",
+              "alemanes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjective-agreement-7",
+            "text": "Emma es inglesa y Tom es inglés.",
+            "translation": "Emma ist Engländerin, und Tom ist Engländer.",
+            "focus": "inglesa",
+            "distractors": [
+              "inglés",
+              "inglésa",
+              "ingleses"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjective-agreement-8",
+            "text": "Es una mesa grande.",
+            "translation": "Das ist ein großer Tisch.",
+            "focus": "grande",
+            "distractors": [
+              "granda",
+              "grando"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Fragen und Fragewörter",
+      "lesson": {
+        "id": "a1-question-words",
+        "level": "a1",
+        "title": "Fragen und Fragewörter: qué, quién, dónde, cómo, cuál, cuánto",
+        "summary": "Eine Ja-Nein-Frage hat dieselben Wörter wie der Aussagesatz, nur die Stimme geht nach oben. Fragewörter tragen immer einen Akzent, und das Verb folgt direkt darauf: ¿De dónde eres? Mit ser nimmst du cuál, nicht qué: ¿Cuál es tu número?",
+        "pattern": [
+          "Ja-Nein-Frage: ¿Eres de Madrid? (die Stimme geht nach oben)",
+          "Fragewort + Verb: ¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
+          "¿Cuál es tu número? aber ¿Qué día es hoy? / ¿Por qué? Porque..."
+        ],
+        "body": [
+          "Schriftlich beginnt eine spanische Frage mit ¿ und endet mit ?. Eine Ja-Nein-Frage hat normalerweise dieselben Wörter wie der Aussagesatz, und die Stimme steigt am Ende: Aus Eres de Madrid (Du bist aus Madrid) wird ¿Eres de Madrid? (Bist du aus Madrid?). Die Fragewörter sind qué (was), quién und quiénes (wer), dónde (wo), de dónde (woher), cómo (wie), cuál und cuáles (welcher, was), cuánto, cuánta, cuántos, cuántas (wie viel, wie viele), cuándo (wann) und por qué (warum). In der Frage tragen sie immer einen Akzent. Wie im Deutschen folgt das Verb direkt auf das Fragewort, und das Subjekt, falls es eins gibt, steht nach dem Verb: ¿De dónde es Lucía? (Woher kommt Lucía?). Präpositionen stehen vor dem Fragewort und bleiben dort: ¿De dónde eres?, nie ¿Dónde eres de?, wie man es vom deutschen Wo kommst du her? ableiten könnte. ¿Cómo te llamas? (Wie heißt du?) ist eine feste Wendung: Lerne sie als Ganzes.",
+          "Cuánto richtet sich nach dem Substantiv, nach dem es fragt: ¿Cuántas personas sois? (Wie viele seid ihr?), ¿Cuántos años...? (Wie viele Jahre...?). Quién wird bei mehreren Personen zu quiénes: ¿Quiénes son Pedro y Lola? Qué und cuál entsprechen oft beide dem deutschen was oder welcher. Vor einem Substantiv steht qué: ¿Qué día es hoy? (Welcher Tag ist heute?), ¿Qué número? In Lateinamerika hörst du vor einem Substantiv manchmal cuál, in Spanien heißt es qué. Mit ser, wenn du nach einer bestimmten Information fragst, nimmst du cuál: ¿Cuál es tu número de móvil? (Wie ist deine Handynummer?), ¿Cuál es la capital de Australia? (Was ist die Hauptstadt von Australien?). Qué es tu número klingt falsch; ¿Qué es? fragt nach einer Definition, wie in ¿Qué es un pincho? (Was ist ein Pincho?). Deutschsprachige verwechseln manchmal quién (wer) und dónde (wo); merke dir: quién heißt wer.",
+          "Im Spanischen klingen warum und weil fast gleich, werden aber verschieden geschrieben. Die Frage ist por qué, zwei Wörter mit Akzent: ¿Por qué es tan caro? (Warum ist es so teuer?). Die Antwort ist porque, ein Wort ohne Akzent: Porque es nuevo (Weil es neu ist). Beim Sprechen unterscheiden sie sich in der Betonung: por qué wird auf qué betont, porque auf por."
+        ],
+        "examples": [
+          {
+            "id": "a1-question-words-1",
+            "text": "¿De dónde eres?",
+            "translation": "Woher kommst du?",
+            "focus": "De dónde",
+            "distractors": [
+              "Dónde",
+              "De donde",
+              "Dónde de"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-2",
+            "text": "¿Cómo te llamas?",
+            "translation": "Wie heißt du?",
+            "focus": "Cómo",
+            "distractors": [
+              "Qué",
+              "Cuál",
+              "Como"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-3",
+            "text": "¿Cuál es tu número de móvil?",
+            "translation": "Wie ist deine Handynummer?",
+            "focus": "Cuál",
+            "distractors": [
+              "Qué",
+              "Cuáles",
+              "Quién"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-4",
+            "text": "¿Qué día es hoy?",
+            "translation": "Welcher Tag ist heute?",
+            "focus": "Qué",
+            "distractors": [
+              "Cuál",
+              "Quién",
+              "Cómo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-5",
+            "text": "¿Quiénes son Pedro y Lola?",
+            "translation": "Wer sind Pedro und Lola?",
+            "focus": "Quiénes",
+            "distractors": [
+              "Quién",
+              "Cuál",
+              "Dónde"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-6",
+            "text": "¿Cuántas personas sois?",
+            "translation": "Wie viele seid ihr?",
+            "focus": "Cuántas",
+            "distractors": [
+              "Cuántos",
+              "Cuánta",
+              "Cuánto"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-7",
+            "text": "—¿Por qué es tan caro? —Porque es nuevo.",
+            "reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+            "translation": "„Warum ist es so teuer?“ – „Weil es neu ist.“",
+            "focus": "Por qué",
+            "distractors": [
+              "Porque",
+              "Por que",
+              "Porqué"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-8",
+            "text": "¿Cuándo es tu cumpleaños?",
+            "translation": "Wann ist dein Geburtstag?",
+            "focus": "Cuándo",
+            "distractors": [
+              "Cuando",
+              "Quién",
+              "Quiénes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Präsens: Verben auf -ar",
+      "lesson": {
+        "id": "a1-present-ar",
+        "level": "a1",
+        "title": "Präsens: regelmäßige Verben auf -ar (hablo, hablas, habla, hablamos, habláis, hablan)",
+        "summary": "Regelmäßige Verben auf -ar verlieren das -ar und bekommen -o, -as, -a, -amos, -áis, -an. Verneint wird mit no vor dem Verb: no hablo alemán. Das Präsens drückt auch Gewohnheiten und Pläne aus: mañana trabajo.",
+        "pattern": [
+          "hablar: hablo, hablas, habla, hablamos, habláis, hablan",
+          "no + Verb: No hablo alemán. (no immer vor dem Verb, kein weiteres Wort)",
+          "Gewohnheiten und Pläne: Trabajo en un banco. Mañana Lucía trabaja en casa."
+        ],
+        "body": [
+          "Die meisten spanischen Verben enden im Infinitiv auf -ar: hablar (sprechen), trabajar (arbeiten), estudiar (lernen, studieren), comprar (kaufen), tomar (nehmen, etwas trinken), llegar (ankommen). Nimm das -ar weg und hänge die Endungen an: hablo (ich spreche), hablas (du sprichst), habla (er, sie spricht; usted habla, Sie sprechen), hablamos (wir sprechen), habláis (ihr sprecht), hablan (sie sprechen; ustedes hablan, Sie sprechen). Die vosotros-Form habláis hat einen Akzent auf dem á, den Deutschsprachige oft vergessen: Die Betonung liegt auf -áis, /aˈβlajs/. Wie bei ser zeigt die Endung die Person, deshalb lässt man das Pronomen meist weg: Me llamo Tom y trabajo en un banco (Ich heiße Tom und arbeite in einer Bank). Me llamo ist vorerst eine feste Wendung. Yo verwendest du nur für einen Gegensatz: Yo tomo un café con leche, ¿y tú? (Ich nehme einen Milchkaffee, und du?).",
+          "Für nicht setzt du no direkt vor das Verb: No hablo alemán (Ich spreche kein Deutsch), Lucía no trabaja hoy (Lucía arbeitet heute nicht). Im Deutschen steht nicht oder kein meist nach dem Verb; im Spanischen steht no immer davor, und für das deutsche kein brauchst du hier kein eigenes Wort: Hablo no alemán ist falsch. Auch die Frage braucht keine Umstellung und kein Hilfswort: ¿Hablas inglés? (Sprichst du Englisch?).",
+          "Wie das deutsche Präsens deckt das spanische Präsens mehr ab als nur die Gegenwart. Man verwendet es für Tatsachen und Gewohnheiten, Estudiamos inglés los lunes (Montags lernen wir Englisch), für das, was gerade passiert, ¿Qué compras? (Was kaufst du da?), und für feste Pläne in naher Zukunft, oft mit einer Zeitangabe: Mañana trabajo en casa (Morgen arbeite ich zu Hause). Einige sehr häufige Verben auf -ar ändern ihren Stamm, und viele Verben sind reflexiv; beides kommt in späteren Lektionen."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-ar-1",
+            "text": "Me llamo Tom y trabajo en un banco.",
+            "translation": "Ich heiße Tom und arbeite in einer Bank.",
+            "focus": "trabajo",
+            "distractors": [
+              "trabajas",
+              "trabajáis",
+              "trabajan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-ar-2",
+            "text": "¿Vosotros habláis inglés?",
+            "reading": "/boˈsotɾos aˈβlajs inˈɡles/",
+            "translation": "Sprecht ihr Englisch?",
+            "focus": "habláis",
+            "distractors": [
+              "hablais",
+              "hablan",
+              "hablamos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-ar-3",
+            "text": "No hablo alemán.",
+            "translation": "Ich spreche kein Deutsch.",
+            "focus": "No hablo",
+            "distractors": [
+              "Hablo no",
+              "No hago hablar"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-ar-4",
+            "text": "Mañana Lucía trabaja en casa.",
+            "translation": "Morgen arbeitet Lucía zu Hause.",
+            "focus": "trabaja",
+            "distractors": [
+              "trabajas",
+              "trabajo",
+              "trabajan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-ar-5",
+            "text": "Pablo y yo estudiamos inglés.",
+            "translation": "Pablo und ich lernen Englisch.",
+            "focus": "estudiamos",
+            "distractors": [
+              "estudian",
+              "estudiáis",
+              "estudio"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-ar-6",
+            "text": "Ana y Marta compran fruta en el mercado.",
+            "translation": "Ana und Marta kaufen Obst auf dem Markt.",
+            "focus": "compran",
+            "distractors": [
+              "compra",
+              "compráis",
+              "compramos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-ar-7",
+            "text": "Yo tomo un café con leche, ¿y tú?",
+            "translation": "Ich nehme einen Milchkaffee, und du?",
+            "focus": "tomo",
+            "distractors": [
+              "toma",
+              "tomas",
+              "tomamos"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Präsens: Verben auf -er und -ir",
+      "lesson": {
+        "id": "a1-present-er-ir",
+        "level": "a1",
+        "title": "Präsens: regelmäßige Verben auf -er und -ir (como, comes; vivo, vives)",
+        "summary": "Regelmäßige Verben auf -er enden auf -o, -es, -e, -emos, -éis, -en; Verben auf -ir haben dieselben Endungen, außer bei nosotros und vosotros: vivimos, vivís. Also coméis, aber vivís.",
+        "pattern": [
+          "comer: como, comes, come, comemos, coméis, comen",
+          "vivir: vivo, vives, vive, vivimos, vivís, viven",
+          "nur nosotros und vosotros sind anders: comemos, coméis / vivimos, vivís"
+        ],
+        "body": [
+          "Die zweite Gruppe von Verben endet auf -er: comer (essen), beber (trinken), leer (lesen), aprender (lernen), comprender (verstehen). Nimm das -er weg und hänge -o, -es, -e, -emos, -éis, -en an: como (ich esse), comes, come, comemos, coméis, comen. Die dritte Gruppe endet auf -ir: vivir (leben, wohnen), escribir (schreiben), abrir (öffnen). In vier Personen sind ihre Endungen dieselben wie bei den Verben auf -er: vivo, vives, vive, viven. Nur nosotros und vosotros sind anders, sie behalten das i des Infinitivs: vivimos (wir wohnen), vivís (ihr wohnt).",
+          "Bei den vosotros-Formen machen Lernende die meisten Fehler. Bei Verben auf -er heißt es -éis: coméis, bebéis, leéis, aprendéis. Bei Verben auf -ir heißt es -ís: vivís, escribís, abrís. Vivéis und escribéis gibt es nicht; ¿Dónde vivís? (Wo wohnt ihr?) ist die Frage an eine Gruppe von Freunden. Beide Endungen tragen einen Akzent, weil die Betonung auf der letzten Silbe liegt: /koˈmejs/, /biˈβis/. In Lateinamerika ersetzt ustedes viven das vosotros vivís, aber in Spanien brauchst du diese Formen jeden Tag.",
+          "Die dritte Person Singular der Verben auf -er und -ir endet auf -e, ohne -s: Lucía lee el periódico (Lucía liest die Zeitung), nie lees, denn das ist die tú-Form. Das -s gehört zum du, so wie im Deutschen das -st (du liest). Verneinung und Frage funktionieren wie bei den Verben auf -ar: Marta no bebe café (Marta trinkt keinen Kaffee), ¿Vosotros coméis en casa? (Esst ihr zu Hause?). Viele häufige Verben auf -er und -ir sind unregelmäßig; sie kommen später."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-er-ir-1",
+            "text": "¿Vosotros vivís en Madrid?",
+            "reading": "/boˈsotɾos βiˈβis em maˈðɾið/",
+            "translation": "Wohnt ihr in Madrid?",
+            "focus": "vivís",
+            "distractors": [
+              "vivéis",
+              "viven",
+              "vivimos"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-er-ir-2",
+            "text": "¿Vosotros coméis en casa?",
+            "translation": "Esst ihr zu Hause?",
+            "focus": "coméis",
+            "distractors": [
+              "comís",
+              "comen",
+              "comeis"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-er-ir-3",
+            "text": "Yo vivo en Madrid y mis padres viven en Toledo.",
+            "translation": "Ich wohne in Madrid, und meine Eltern wohnen in Toledo.",
+            "focus": "viven",
+            "distractors": [
+              "vive",
+              "vivís",
+              "vivimos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-er-ir-4",
+            "text": "Lucía lee el periódico.",
+            "translation": "Lucía liest die Zeitung.",
+            "focus": "lee",
+            "distractors": [
+              "lees",
+              "leen",
+              "leo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-er-ir-5",
+            "text": "Nosotros comemos a las dos.",
+            "translation": "Wir essen um zwei zu Mittag.",
+            "focus": "comemos",
+            "distractors": [
+              "comen",
+              "coméis",
+              "como"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-er-ir-6",
+            "text": "Mis amigos y yo escribimos en español.",
+            "translation": "Meine Freunde und ich schreiben auf Spanisch.",
+            "focus": "escribimos",
+            "distractors": [
+              "escribemos",
+              "escriben",
+              "escribís"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-er-ir-7",
+            "text": "Marta no bebe café.",
+            "translation": "Marta trinkt keinen Kaffee.",
+            "focus": "bebe",
+            "distractors": [
+              "bebes",
+              "beben",
+              "bebo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-er-ir-8",
+            "text": "Las tiendas abren a las diez.",
+            "translation": "Die Geschäfte öffnen um zehn.",
+            "focus": "abren",
+            "distractors": [
+              "abre",
+              "abrís",
+              "abrimos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Zahlen von 0 bis 100",
+      "lesson": {
+        "id": "a1-numbers-0-100",
+        "level": "a1",
+        "title": "Die Zahlen von 0 bis 100",
+        "summary": "Die Zahlen bis dreißig sind je ein Wort (dieciséis, veintidós); ab einunddreißig werden Zehner und Einer mit y verbunden: treinta y uno, cuarenta y cinco. Uno wird vor einem männlichen Substantiv zu un, vor einem weiblichen zu una.",
+        "pattern": [
+          "0–15: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince",
+          "16–29 in einem Wort: dieciséis, diecisiete, veinte, veintiuno, veintidós, veintitrés",
+          "30–100: treinta y uno, cuarenta y cinco, cincuenta, sesenta, setenta, ochenta, noventa, cien"
+        ],
+        "body": [
+          "Von cero bis quince hat jede Zahl ein eigenes Wort: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince. Von 16 bis 29 schreibt man die Zahlen in einem Wort: dieciséis, diecisiete, dieciocho, diecinueve, veinte, veintiuno, veintidós, veintitrés, veinticuatro, veinticinco, veintiséis, veintisiete, veintiocho, veintinueve. Dieciséis, veintidós, veintitrés und veintiséis tragen einen Akzent auf der letzten Silbe, /djeθiˈsejs/, /bejntiˈðos/. Veinte y dos in drei Wörtern ist veraltet: Schreib veintidós.",
+          "Die Zehner sind treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, und 100 ist cien. Ab 31 folgen die Einer auf die Zehner, verbunden mit y (und): treinta y uno, cuarenta y cinco, noventa y nueve. Vergiss das y nicht (cuarenta cinco ist falsch), und dreh vor allem die Reihenfolge nicht um: Deutschsprachige denken an fünfundzwanzig und sagen cinco y veinte, das versteht in Spanien niemand. Cien ist einfach cien, ohne un davor: Son cien euros (Das macht hundert Euro). Zahlen über hundert kommen mit den Jahreszahlen.",
+          "Uno und jede Zahl, die auf uno endet, ändert sich vor einem Substantiv: vor einem männlichen Substantiv wird es zu un, vor einem weiblichen zu una. Veintiún euros (einundzwanzig Euro), treinta y un años (einunddreißig Jahre), aber veintiuna personas (einundzwanzig Personen). Allein bleibt es uno: ¿Cuántos? Veintiuno. Zahlen brauchst du für Preise, Son treinta y cinco euros (Das macht fünfunddreißig Euro), und für das Alter, Mi abuela tiene noventa y un años (Meine Großmutter ist einundneunzig). In Spanien liest man Telefonnummern meist in Zweiergruppen: 645 28 19 07 ist seis, cuarenta y cinco, veintiocho, diecinueve, cero siete (manche lesen die erste Gruppe als seiscientos cuarenta y cinco)."
+        ],
+        "examples": [
+          {
+            "id": "a1-numbers-0-100-1",
+            "text": "Son veintidós euros.",
+            "translation": "Das macht zweiundzwanzig Euro.",
+            "focus": "veintidós",
+            "distractors": [
+              "veinte dos",
+              "veintedós",
+              "veintidos"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-0-100-2",
+            "text": "Somos dieciséis en clase.",
+            "reading": "/ˈsomos ðjeθiˈsejs en ˈklase/",
+            "translation": "Wir sind sechzehn in der Klasse.",
+            "focus": "dieciséis",
+            "distractors": [
+              "diesiséis",
+              "dieciseis",
+              "dieceséis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-0-100-3",
+            "text": "Son treinta y cinco euros.",
+            "translation": "Das macht fünfunddreißig Euro.",
+            "focus": "treinta y cinco",
+            "distractors": [
+              "treinta cinco",
+              "cinco y treinta",
+              "treintecinco"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-0-100-4",
+            "text": "Son veintiún euros.",
+            "reading": "/son bejnˈtjun ˈewɾos/",
+            "translation": "Das macht einundzwanzig Euro.",
+            "focus": "veintiún",
+            "distractors": [
+              "veintiuno",
+              "veintiuna",
+              "veintiunos"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-0-100-5",
+            "text": "Somos veintiuna personas.",
+            "translation": "Wir sind einundzwanzig Personen.",
+            "focus": "veintiuna",
+            "distractors": [
+              "veintiuno",
+              "veintiunas",
+              "veinte una"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-0-100-6",
+            "text": "Es el seis, cuarenta y cinco, veintiocho, diecinueve, cero siete.",
+            "translation": "Das ist die 645 28 19 07.",
+            "focus": "cuarenta y cinco",
+            "distractors": [
+              "cinco y cuarenta",
+              "cuarenta cinco",
+              "cuarentaycinco"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-0-100-7",
+            "text": "Mi abuela tiene noventa y un años.",
+            "translation": "Meine Großmutter ist einundneunzig.",
+            "focus": "noventa y un",
+            "distractors": [
+              "noventa y uno",
+              "noventa y una",
+              "uno y noventa"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-0-100-8",
+            "text": "Son cien euros.",
+            "translation": "Das macht hundert Euro.",
+            "focus": "cien",
+            "distractors": [
+              "ciento",
+              "un cien",
+              "un ciento"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Tener: Besitz, Alter und Befinden",
+      "lesson": {
+        "id": "a1-tener",
+        "level": "a1",
+        "title": "Tener: Besitz, Alter und wie du dich fühlst (tengo, tienes, tiene)",
+        "summary": "Tener (haben) ist unregelmäßig: tengo, tienes, tiene, tenemos, tenéis, tienen. Das Spanische verwendet es für das Alter, tengo treinta años, und für Hunger, Durst, Kälte, Hitze und mehr: tengo hambre, tengo frío.",
+        "pattern": [
+          "tengo, tienes, tiene, tenemos, tenéis, tienen",
+          "Alter: Tengo treinta años. ¿Cuántos años tienes? (nie soy treinta)",
+          "tener hambre, sed, frío, calor, sueño, prisa, miedo; tengo mucha hambre"
+        ],
+        "body": [
+          "Tener (haben) ist unregelmäßig. Die yo-Form ist tengo, und in den Formen, die auf dem Stamm betont sind, wird das e zu ie: tienes, tiene, tienen. Tenemos und tenéis behalten das e des Infinitivs: tengo (ich habe), tienes (du hast), tiene (er, sie hat; usted tiene, Sie haben), tenemos (wir haben), tenéis (ihr habt), tienen (sie haben; ustedes tienen, Sie haben). Du verwendest es für Besitz und für die Familie: Mis padres tienen una casa en el pueblo (Meine Eltern haben ein Haus im Dorf), ¿Vosotros tenéis coche? (Habt ihr ein Auto?), Tengo dos hermanos (Ich habe zwei Brüder, oder einen Bruder und eine Schwester).",
+          "Das Alter hat man im Spanischen: Tengo treinta años (Ich bin dreißig, wörtlich: Ich habe dreißig Jahre), ¿Cuántos años tienes? (Wie alt bist du?). Deutschsprachige übersetzen ich bin und sagen soy treinta oder estoy treinta, und das ist falsch. Sag immer años dazu, außer die Zahl ist durch die Frage schon klar.",
+          "Auch viele körperliche Empfindungen drückt man mit tener und einem Substantiv aus. Manchmal ist das wie im Deutschen (Hunger haben, Durst haben, Angst haben), oft aber steht im Deutschen sein oder mir ist mit einem Adjektiv: tener hambre (Hunger haben), tener sed (Durst haben), tener frío (mir ist kalt), tener calor (mir ist heiß), tener sueño (müde sein), tener prisa (es eilig haben), tener miedo (Angst haben). Also Tengo frío, nicht estoy frío; Lo siento, tengo prisa (Tut mir leid, ich habe es eilig); Los niños tienen sueño (Die Kinder sind müde). Estoy hambriento gibt es, klingt aber dramatisch, etwa wie ich bin am Verhungern: Im Alltag sagt man tengo hambre. Weil es Substantive sind, heißt sehr hier mucho, angeglichen an das Substantiv, nicht muy: tengo mucho frío, tengo mucho calor, und bei den weiblichen Substantiven hambre und sed tengo mucha hambre, tengo mucha sed. Tener que (müssen) bekommt später eine eigene Lektion."
+        ],
+        "examples": [
+          {
+            "id": "a1-tener-1",
+            "text": "Tengo treinta años.",
+            "translation": "Ich bin dreißig.",
+            "focus": "Tengo",
+            "distractors": [
+              "Soy",
+              "Estoy",
+              "Hay"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-tener-2",
+            "text": "¿Cuántos años tienes?",
+            "translation": "Wie alt bist du?",
+            "focus": "tienes",
+            "distractors": [
+              "eres",
+              "estás"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-tener-3",
+            "text": "¿Vosotros tenéis coche?",
+            "translation": "Habt ihr ein Auto?",
+            "focus": "tenéis",
+            "distractors": [
+              "tienéis",
+              "tienes",
+              "tenemos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-tener-4",
+            "text": "Tengo mucha hambre.",
+            "translation": "Ich habe großen Hunger.",
+            "focus": "mucha hambre",
+            "distractors": [
+              "mucho hambre",
+              "muy hambre"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-tener-5",
+            "text": "Mis padres tienen una casa en el pueblo.",
+            "translation": "Meine Eltern haben ein Haus im Dorf.",
+            "focus": "tienen",
+            "distractors": [
+              "tiene",
+              "tenen",
+              "tienéis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-tener-6",
+            "text": "—¿Tienes frío? —No, tengo calor.",
+            "translation": "„Ist dir kalt?“ – „Nein, mir ist heiß.“",
+            "focus": "tengo calor",
+            "distractors": [
+              "estoy calor",
+              "soy calor",
+              "tengo caliente"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-tener-7",
+            "text": "Lo siento, tengo prisa.",
+            "translation": "Tut mir leid, ich habe es eilig.",
+            "focus": "tengo prisa",
+            "distractors": [
+              "estoy prisa",
+              "soy prisa"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-tener-8",
+            "text": "Los niños tienen sueño.",
+            "translation": "Die Kinder sind müde.",
+            "focus": "tienen sueño",
+            "distractors": [
+              "están sueño",
+              "son sueño"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tener"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Estar: wo etwas ist und wie es dir geht",
+      "lesson": {
+        "id": "a1-estar",
+        "level": "a1",
+        "title": "Estar: wo etwas ist und wie es dir geht (estoy, estás, está)",
+        "summary": "Estar ist das zweite Verb für sein. Du verwendest es dafür, wo sich jemand oder etwas befindet, Madrid está en el centro, und dafür, wie es jemandem gerade geht: estoy cansado, ¿cómo estás?",
+        "pattern": [
+          "estoy, estás, está, estamos, estáis, están",
+          "Ort: Madrid está en el centro. ¿Dónde estás? Estoy en el trabajo.",
+          "Zustand: Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
+        ],
+        "body": [
+          "Estar (sein) ist in der yo-Form und in der Betonung unregelmäßig: estoy (ich bin), estás (du bist), está (er, sie, es ist; usted está, Sie sind), estamos (wir sind), estáis (ihr seid), están (sie sind; ustedes están, Sie sind). Está, están und estás tragen einen Akzent auf der letzten Silbe. Ohne ihn sind esta und estas andere Wörter (diese), deshalb ist der Akzent wichtig.",
+          "Die erste Verwendung von estar ist der Ort: wo sich eine Person, eine Sache oder ein Ort befindet. Madrid está en el centro de España (Madrid liegt im Zentrum Spaniens), Mis padres están en Sevilla (Meine Eltern sind in Sevilla), ¿Dónde estás? Estoy en el trabajo (Wo bist du? Ich bin bei der Arbeit). Deutschsprachige wählen hier oft ser, weil das Deutsche für alles sein verwendet, und sagen es en la calle: Wo sich etwas befindet, sagt man mit estar.",
+          "Die zweite Verwendung ist für Zustände und Gefühle, also wie es jemandem gerade geht: Estoy cansado (Ich bin müde), Elena está enfadada (Elena ist wütend), Estamos contentos (Wir sind froh). Die Begrüßung ¿Cómo estás? (Wie geht es dir?) fragt danach, und die Antwort ist Estoy bien, gracias oder einfach Bien. Das Adjektiv richtet sich nach der Person: Ein Mann sagt estoy cansado, eine Frau estoy cansada, und eine Gruppe estamos cansados. Bien und mal ändern sich nicht, weil sie Adverbien sind: estamos bien. Wann man Menschen mit ser und wann mit estar beschreibt, lernst du bald in einer eigenen Lektion."
+        ],
+        "examples": [
+          {
+            "id": "a1-estar-1",
+            "text": "Madrid está en el centro de España.",
+            "translation": "Madrid liegt im Zentrum Spaniens.",
+            "focus": "está",
+            "distractors": [
+              "es",
+              "esta",
+              "hay"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-estar-2",
+            "text": "—¿Cómo estás? —Muy bien, gracias.",
+            "translation": "„Wie geht es dir?“ – „Sehr gut, danke.“",
+            "focus": "estás",
+            "distractors": [
+              "eres",
+              "estas"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-estar-3",
+            "text": "Hoy Elena está cansada.",
+            "translation": "Heute ist Elena müde.",
+            "focus": "está cansada",
+            "distractors": [
+              "es cansada",
+              "está cansado",
+              "está cansados"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-estar-4",
+            "text": "Mis padres están en Sevilla.",
+            "translation": "Meine Eltern sind in Sevilla.",
+            "focus": "están",
+            "distractors": [
+              "son",
+              "estan",
+              "estáis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-estar-5",
+            "text": "¿Vosotros estáis bien?",
+            "translation": "Geht es euch gut?",
+            "focus": "estáis",
+            "distractors": [
+              "estás",
+              "estan",
+              "sois"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-estar-6",
+            "text": "Marta y Luis están enfadados.",
+            "translation": "Marta und Luis sind wütend.",
+            "focus": "enfadados",
+            "distractors": [
+              "enfadado",
+              "enfadadas",
+              "enfadada"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-estar-7",
+            "text": "—Ana, ¿dónde estás? —Estoy en el trabajo.",
+            "translation": "„Ana, wo bist du?“ – „Ich bin bei der Arbeit.“",
+            "focus": "Estoy",
+            "distractors": [
+              "Soy",
+              "Estás",
+              "Es"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "estar"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Hay oder estar",
+      "lesson": {
+        "id": "a1-hay",
+        "level": "a1",
+        "title": "Hay oder estar: es gibt, und wo sich etwas befindet",
+        "summary": "Hay bedeutet es gibt oder da ist, da sind, mit einer Form für Singular und Plural. Du verwendest es für Dinge, die noch nicht erwähnt wurden (hay un bar, no hay leche); estar sagt, wo sich etwas Bekanntes, Bestimmtes befindet (el bar está en la plaza).",
+        "pattern": [
+          "hay + un / una / unos / Zahl / ohne Artikel: Hay un bar. Hay dos farmacias. No hay leche.",
+          "el / la / Name + estar: El bar está en la plaza. El Museo del Prado está en Madrid.",
+          "¿Hay un cajero por aquí? / ¿Dónde está el cajero?"
+        ],
+        "body": [
+          "Hay bedeutet es gibt, im Singular wie im Plural; es ändert sich nie: Hay un bar en la plaza (Auf dem Platz gibt es eine Bar), Hay dos farmacias en la calle Mayor (In der Calle Mayor gibt es zwei Apotheken). Die Verneinung ist no hay: No hay leche (Es ist keine Milch da). Die Frage ist einfach ¿Hay...?: ¿Hay un cajero por aquí? (Gibt es hier in der Nähe einen Geldautomaten?). Hay kommt vom Verb haber, aber vorerst brauchst du nur diese eine Form. Deutschsprachige übersetzen es gibt Wort für Wort und sagen es hay; andere suchen eine Pluralform und sagen están dos bancos: Hay ist Singular und Plural zugleich, und davor steht kein Subjekt.",
+          "Hay führt etwas Neues ein: etwas, wonach du fragst oder das du zum ersten Mal erwähnst. Estar sagt, wo sich etwas Bestimmtes befindet: etwas schon Bekanntes, mit el, la, los, las, einem Namen oder mi und tu. Vergleiche Hay un bar en la plaza (Auf dem Platz gibt es eine Bar: Ich sage dir, dass es sie gibt) mit El bar está en la plaza (Die Bar ist auf dem Platz: Du weißt, welche Bar, und ich sage dir, wo sie ist). Die Faustregel stimmt fast immer: Nach hay kommen un, una, unos, unas, eine Zahl, mucho oder ein Substantiv ohne Artikel; vor estar stehen el, la, los, las oder ein Name. Es heißt also Hay un museo, aber El Museo del Prado está en el paseo del Prado. Hay el museo und están dos bancos sind typische Fehler.",
+          "Deshalb ändert sich auch die Frage. ¿Hay una farmacia por aquí? fragt, ob es in der Nähe eine Apotheke gibt; ¿Dónde está la farmacia? fragt, wo sich eine bestimmte Apotheke befindet. Die anderen Zeiten von haber kommen viel später."
+        ],
+        "examples": [
+          {
+            "id": "a1-hay-1",
+            "text": "Hay un bar en la plaza.",
+            "translation": "Auf dem Platz gibt es eine Bar.",
+            "focus": "Hay",
+            "distractors": [
+              "Está",
+              "Ha",
+              "Están"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-hay-2",
+            "text": "El bar está en la plaza.",
+            "translation": "Die Bar ist auf dem Platz.",
+            "focus": "está",
+            "distractors": [
+              "hay",
+              "es",
+              "están"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-hay-3",
+            "text": "Hay dos farmacias en la calle Mayor.",
+            "translation": "In der Calle Mayor gibt es zwei Apotheken.",
+            "focus": "Hay",
+            "distractors": [
+              "Están",
+              "Hayan",
+              "Ha"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-hay-4",
+            "text": "No hay leche.",
+            "translation": "Es ist keine Milch da.",
+            "focus": "hay",
+            "distractors": [
+              "está",
+              "están",
+              "hayan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-hay-5",
+            "text": "¿Hay un cajero por aquí?",
+            "translation": "Gibt es hier in der Nähe einen Geldautomaten?",
+            "focus": "Hay",
+            "distractors": [
+              "Está",
+              "Es",
+              "Están"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-hay-6",
+            "text": "El Museo del Prado está en el paseo del Prado.",
+            "translation": "Das Prado-Museum ist am Paseo del Prado.",
+            "focus": "está",
+            "distractors": [
+              "hay",
+              "es",
+              "están"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-hay-7",
+            "text": "Hay muchos turistas en Madrid.",
+            "translation": "In Madrid gibt es viele Touristen.",
+            "focus": "Hay",
+            "distractors": [
+              "Es",
+              "Ha",
+              "Hayan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Ser oder estar: der grundlegende Unterschied",
+      "lesson": {
+        "id": "a1-ser-estar-basics",
+        "level": "a1",
+        "title": "Ser oder estar: der grundlegende Unterschied",
+        "summary": "Ser sagt, was jemand oder etwas ist: Identität, Herkunft, Beruf, Eigenschaften, Material, Uhrzeit. Estar sagt, wo etwas ist und wie es gerade ist: Carlos es guapo, aber hoy Carlos está muy guapo.",
+        "pattern": [
+          "ser: Identität, Herkunft, Beruf, Eigenschaften, Material, Uhrzeit: Es de Granada. Son las tres.",
+          "estar: Ort und Zustand: Estamos en Toledo. Estoy enfadada.",
+          "es guapo (immer) / está guapo hoy (heute, sieht gut aus)"
+        ],
+        "body": [
+          "Das Spanische hat zwei Verben für sein, und durch Übersetzen kannst du nicht zwischen ihnen wählen, weil das deutsche sein beide abdeckt. Ser beschreibt, was jemand oder etwas ist. Es nennt die Identität, Soy Ana; die Herkunft, Lucía es de Granada; den Beruf, Marta y yo somos profesoras; Eigenschaften, die jemanden oder etwas ausmachen, Carlos es alto, La casa es grande; das Material, La mesa es de madera (Der Tisch ist aus Holz); und die Uhrzeit, Son las tres (Es ist drei Uhr).",
+          "Estar beschreibt, wo sich etwas befindet und in welchem Zustand es gerade ist. Es nennt den Ort, Marta y yo estamos en Toledo (Marta und ich sind in Toledo), und Zustände und Gefühle, die sich ändern können, Hoy estoy enfadada con Luis (Heute bin ich sauer auf Luis), El café está frío (Der Kaffee ist kalt, er ist kalt geworden). Deutschsprachige sagen oft soy cansado oder es en Madrid: Müdigkeit ist ein Zustand und Madrid ein Ort, also steht in beiden Fällen estar.",
+          "Bei manchen Adjektiven sind beide Verben möglich, und das Verb ändert die Bedeutung. Carlos es guapo heißt Carlos sieht gut aus: Das beschreibt ihn. ¡Hoy estás muy guapa! heißt Du siehst heute toll aus: Es geht darum, wie du jetzt aussiehst. Ebenso beschreibt La película es aburrida (Der Film ist langweilig) den Film, Estoy aburrido (Mir ist langweilig) dagegen, wie du dich fühlst. Eine gute Frage an dich selbst ist: Sage ich, wie etwas ist, oder wie es gerade ist? Manche Adjektive ändern mit ser und estar ihre Bedeutung ganz; sie kommen auf A2."
+        ],
+        "examples": [
+          {
+            "id": "a1-ser-estar-basics-1",
+            "text": "¡Hoy estás muy guapa!",
+            "translation": "Du siehst heute toll aus!",
+            "focus": "estás",
+            "distractors": [
+              "eres",
+              "estáis"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-estar-basics-2",
+            "text": "Lucía es de Granada.",
+            "translation": "Lucía ist aus Granada.",
+            "focus": "es",
+            "distractors": [
+              "está",
+              "hay"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-estar-basics-3",
+            "text": "Hoy estoy enfadada con Luis.",
+            "translation": "Heute bin ich sauer auf Luis.",
+            "focus": "estoy",
+            "distractors": [
+              "soy",
+              "es"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-estar-basics-4",
+            "text": "¡Uf! El café está frío.",
+            "translation": "Och nee! Der Kaffee ist kalt.",
+            "focus": "está",
+            "distractors": [
+              "es",
+              "hay"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-estar-basics-5",
+            "text": "La mesa es de madera.",
+            "translation": "Der Tisch ist aus Holz.",
+            "focus": "es de madera",
+            "distractors": [
+              "está de madera",
+              "hay de madera"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-estar-basics-6",
+            "text": "Son las tres.",
+            "translation": "Es ist drei Uhr.",
+            "focus": "Son",
+            "distractors": [
+              "Están",
+              "Hay",
+              "Es"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-estar-basics-7",
+            "text": "Marta y yo somos profesoras.",
+            "translation": "Marta und ich sind Lehrerinnen.",
+            "focus": "somos",
+            "distractors": [
+              "estamos",
+              "son",
+              "sois"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ser-estar-basics-8",
+            "text": "Marta y yo estamos en Toledo.",
+            "translation": "Marta und ich sind in Toledo.",
+            "focus": "estamos",
+            "distractors": [
+              "somos",
+              "son",
+              "están"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Dieser und jener: este, ese, aquel",
+      "lesson": {
+        "id": "a1-demonstratives",
+        "level": "a1",
+        "title": "Dieser und jener: este, ese, aquel und esto, eso, aquello",
+        "summary": "Das Spanische hat drei Reihen von Demonstrativa: este (dieser, bei mir), ese (der da, bei dir oder nicht weit) und aquel (der dort drüben). Jedes richtet sich nach seinem Substantiv. Für eine unbekannte Sache nimmst du esto, eso, aquello: ¿Qué es esto?",
+        "pattern": [
+          "este, esta, estos, estas (aquí: bei mir)",
+          "ese, esa, esos, esas (ahí: bei dir) / aquel, aquella, aquellos, aquellas (allí: weit weg)",
+          "esto, eso, aquello für eine unbekannte Sache oder einen Gedanken: ¿Qué es esto?"
+        ],
+        "body": [
+          "Im Deutschen kommst du meist mit zwei Wörtern aus, dieser und der da (jener ist selten), das Spanische hat drei. Este (dieser) steht für das, was beim Sprecher ist, passend zu aquí (hier): Este libro es muy bueno (Dieses Buch ist sehr gut). Ese (der da) steht für das, was bei der angesprochenen Person oder nicht weit weg ist, passend zu ahí (da): Esas gafas son de Ana (Die Brille da gehört Ana). Aquel (der dort drüben) steht für das, was von euch beiden weit weg ist, passend zu allí (dort drüben): Aquella casa de allí es de mis abuelos (Das Haus dort drüben gehört meinen Großeltern). Jedes richtet sich nach seinem Substantiv: este, esta, estos, estas; ese, esa, esos, esas; aquel, aquella, aquellos, aquellas. Beachte: Die männlichen Formen este und ese enden auf -e, und der männliche Plural heißt estos und esos.",
+          "In der Alltagssprache in Spanien ist ese sehr häufig, und viele verwenden es auch dort, wo aquel möglich wäre. Man verwendet es auch für die Zeit, für einen schon erwähnten Zeitpunkt: Ese día no trabajo (An dem Tag arbeite ich nicht). Wer nur dieser und der da kennt, meidet aquel gern ganz; du brauchst es nicht oft, aber verwende es für Dinge, die deutlich weit weg sind: aquellas montañas (die Berge dort drüben).",
+          "Wenn du nicht weißt, was etwas ist, oder wenn du eine Situation oder einen Gedanken meinst, gibt es kein Substantiv, nach dem sich das Wort richten kann. Dann nimmt das Spanische die neutralen Formen esto, eso und aquello, die sich nie ändern: ¿Qué es esto? (Was ist das?), ¿Qué es aquello de allí? (Was ist das dort drüben?), Eso es (Genau). Deutschsprachige sagen oft ¿Qué es este? über etwas, das sie nicht benennen können; este setzt aber ein männliches Substantiv voraus, für eine unbekannte Sache nimmst du also esto. Früher trugen die Demonstrativpronomen einen Akzent, wenn sie allein standen (éste); nach der heutigen Rechtschreibung der RAE schreibt man sie ohne: Este es mi hermano (Das ist mein Bruder)."
+        ],
+        "examples": [
+          {
+            "id": "a1-demonstratives-1",
+            "text": "¿Qué es esto?",
+            "translation": "Was ist das?",
+            "focus": "esto",
+            "distractors": [
+              "estos",
+              "estas",
+              "ésto"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-demonstratives-2",
+            "text": "Este libro es muy bueno.",
+            "translation": "Dieses Buch ist sehr gut.",
+            "focus": "Este",
+            "distractors": [
+              "Esto",
+              "Esta",
+              "Estos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-demonstratives-3",
+            "text": "Esas gafas son de Ana.",
+            "translation": "Die Brille da gehört Ana.",
+            "focus": "Esas",
+            "distractors": [
+              "Esos",
+              "Esa",
+              "Eso"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-demonstratives-4",
+            "text": "Aquella casa de allí es de mis abuelos.",
+            "translation": "Das Haus dort drüben gehört meinen Großeltern.",
+            "focus": "Aquella",
+            "distractors": [
+              "Aquel",
+              "Aquello",
+              "Aquellas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-demonstratives-5",
+            "text": "Ese día no trabajo.",
+            "translation": "An dem Tag arbeite ich nicht.",
+            "focus": "Ese",
+            "distractors": [
+              "Esa",
+              "Eso",
+              "Esos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-demonstratives-6",
+            "text": "¿Qué es aquello de allí?",
+            "translation": "Was ist das dort drüben?",
+            "focus": "aquello",
+            "distractors": [
+              "aquellos",
+              "aquellas",
+              "aquéllo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-demonstratives-7",
+            "text": "Estos zapatos son nuevos.",
+            "translation": "Diese Schuhe sind neu.",
+            "focus": "Estos",
+            "distractors": [
+              "Estas",
+              "Este",
+              "Estes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Possessivbegleiter: mi, tu, su, vuestro",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "Possessivbegleiter: mi, tu, su, nuestro, vuestro",
+        "summary": "Ein Possessivbegleiter richtet sich nach dem Besitz, nicht nach dem Besitzer: mis amigos, nuestras casas, vuestro piso. Su kann sein, ihr oder Ihr bedeuten (usted, ustedes); füge de + Person hinzu, wenn es nicht klar ist.",
+        "pattern": [
+          "mi / mis, tu / tus, su / sus (nur Singular und Plural)",
+          "nuestro, nuestra, nuestros, nuestras; vuestro, vuestra, vuestros, vuestras",
+          "su casa = la casa de él, de ella, de usted, de ellos, de ustedes"
+        ],
+        "body": [
+          "Die Possessivbegleiter stehen vor dem Substantiv: mi (mein), tu (dein), su (sein, ihr; Ihr bei usted), nuestro (unser), vuestro (euer) und noch einmal su (ihr, Plural; Ihr bei ustedes). Mi, tu und su hängen nur bei einem Substantiv im Plural ein -s an: mi amigo, mis amigos; tu llave, tus llaves (deine Schlüssel). Nuestro und vuestro haben vier Formen: nuestro piso, nuestra casa, nuestros amigos, nuestras casas. Der Possessivbegleiter tu hat keinen Akzent; tú mit Akzent ist das Pronomen du.",
+          "Der Possessivbegleiter richtet sich nach dem Besitz, nicht nach dem Besitzer. Ana vive con sus padres (Ana wohnt bei ihren Eltern): sus steht im Plural, weil padres Plural ist, nicht wegen Ana. Nuestra casa (unser Haus) ist weiblich, weil casa weiblich ist, auch wenn wir alle Männer sind. Die Endung kennst du aus dem Deutschen (mein Freund, meine Freunde); aber im Deutschen zeigt das Wort selbst auch den Besitzer, sein oder ihr. Im Spanischen deckt su beides ab, und dazu auch ihr (Plural) und das höfliche Ihr.",
+          "Weil su so vieles bedeuten kann, fügt das Spanische de + Person hinzu, wenn der Zusammenhang nicht reicht: Es su coche kann „Das ist sein, ihr oder Ihr Auto“ heißen, also kannst du el coche de él, el coche de ella, el coche de usted sagen. Bei usted ist su das normale Wort für Ihr: ¿Este es su coche, señor Martín? (Ist das Ihr Auto, Herr Martín?). Zu einer Gruppe von Freunden heißt der Possessivbegleiter vuestro, der Partner von vosotros: Chicos, ¿dónde están vuestras mochilas? (Leute, wo sind eure Rucksäcke?), ¿Vuestro piso es grande? In Lateinamerika verwendet man hier su und sus, weil vosotros dort nicht gebräuchlich ist, aber in Spanien ist vuestro die normale Form. Die Formen mío und el mío kommen auf A2."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Nuestra casa es pequeña.",
+            "translation": "Unser Haus ist klein.",
+            "focus": "Nuestra",
+            "distractors": [
+              "Nuestro",
+              "Nuestras",
+              "Nuestros"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "¿Vuestro piso es grande?",
+            "translation": "Ist eure Wohnung groß?",
+            "focus": "Vuestro",
+            "distractors": [
+              "Vuestra",
+              "Vuestros",
+              "Vosotros"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "Mis amigos son de Bilbao.",
+            "translation": "Meine Freunde sind aus Bilbao.",
+            "focus": "Mis",
+            "distractors": [
+              "Mi",
+              "Míos",
+              "Mías"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Ana vive con sus padres.",
+            "translation": "Ana wohnt bei ihren Eltern.",
+            "focus": "sus",
+            "distractors": [
+              "su",
+              "suyos",
+              "ses"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "¿Este es su coche, señor Martín?",
+            "translation": "Ist das Ihr Auto, Herr Martín?",
+            "focus": "su",
+            "distractors": [
+              "sus",
+              "suyo",
+              "vuestro"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "Tus llaves están en la mesa.",
+            "translation": "Deine Schlüssel liegen auf dem Tisch.",
+            "focus": "Tus",
+            "distractors": [
+              "Tu",
+              "Tús",
+              "Tuyas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "Chicos, ¿dónde están vuestras mochilas?",
+            "translation": "Leute, wo sind eure Rucksäcke?",
+            "focus": "vuestras",
+            "distractors": [
+              "vuestros",
+              "vuestra",
+              "vosotras"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Muy oder mucho",
+      "lesson": {
+        "id": "a1-muy-mucho",
+        "level": "a1",
+        "title": "Muy oder mucho: sehr, viel und viele",
+        "summary": "Muy (sehr) steht vor einem Adjektiv oder Adverb: muy grande, muy bien. Mucho steht nach einem Verb (trabaja mucho) und richtet sich vor einem Substantiv nach diesem (mucha gente, muchos amigos). Sag nie muy mucho.",
+        "pattern": [
+          "muy + Adjektiv oder Adverb: muy grande, muy bien, muy cerca",
+          "Verb + mucho: Trabaja mucho. / mucho, mucha, muchos, muchas + Substantiv: mucha gente",
+          "genauso poco und bastante: poca leche, pocos amigos, bastante grande"
+        ],
+        "body": [
+          "Muy bedeutet sehr und steht nur vor einem Adjektiv oder einem Adverb: Madrid es muy grande (Madrid ist sehr groß), Estoy muy bien (Mir geht es sehr gut), Vivimos muy cerca del centro (Wir wohnen ganz in der Nähe des Zentrums). Seine Form ändert sich nie.",
+          "Mucho hat zwei Aufgaben. Nach einem Verb bedeutet es viel und ändert sich nicht: Mi padre trabaja mucho (Mein Vater arbeitet viel), Lees mucho (Du liest viel). Vor einem Substantiv bedeutet es viel oder viele und richtet sich nach dem Substantiv: mucho dinero (viel Geld), mucha gente (viele Leute; gente ist weiblich und Singular), muchos amigos (viele Freunde), muchas casas. Mucho kann auch allein als Antwort stehen, wo das Deutsche sehr sagt: —¿Estás cansado? —Sí, mucho („Bist du müde?“ – „Ja, sehr.“). Muy kann nie allein stehen: sí, muy ist falsch.",
+          "Wer an sehr hungrig oder sehr beschäftigt denkt, sagt leicht muy hambre oder muy trabajo. Aber in tengo hambre ist hambre ein Substantiv, also braucht es mucha: Tengo mucha hambre (Ich habe großen Hunger), Tengo mucho trabajo (Ich habe viel Arbeit). Deutschsprachige übersetzen sehr viel als muy mucho; im Spanischen heißt es einfach mucho: Trabaja mucho. Poco (wenig, nicht viel, wenige) funktioniert genau wie mucho: Como poco (Ich esse wenig), poca leche, pocos amigos. Bastante (ziemlich, ziemlich viel, genug) steht wie muy vor Adjektiven, La casa es bastante grande (Das Haus ist ziemlich groß), und richtet sich vor Substantiven nur in der Zahl nach ihnen: bastantes bares. Die Endung -ísimo (grandísimo) kommt später."
+        ],
+        "examples": [
+          {
+            "id": "a1-muy-mucho-1",
+            "text": "Madrid es muy grande.",
+            "translation": "Madrid ist sehr groß.",
+            "focus": "muy",
+            "distractors": [
+              "mucho",
+              "mucha",
+              "muchos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-muy-mucho-2",
+            "text": "Mi padre trabaja mucho.",
+            "translation": "Mein Vater arbeitet viel.",
+            "focus": "mucho",
+            "distractors": [
+              "muy",
+              "mucha",
+              "muchos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-muy-mucho-3",
+            "text": "Hay mucha gente en la plaza.",
+            "translation": "Auf dem Platz sind viele Leute.",
+            "focus": "mucha",
+            "distractors": [
+              "mucho",
+              "muy",
+              "muchas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-muy-mucho-4",
+            "text": "Tengo muchos amigos en Sevilla.",
+            "translation": "Ich habe viele Freunde in Sevilla.",
+            "focus": "muchos",
+            "distractors": [
+              "muy",
+              "mucho",
+              "muchas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-muy-mucho-5",
+            "text": "Tengo mucho trabajo.",
+            "translation": "Ich habe viel Arbeit.",
+            "focus": "mucho",
+            "distractors": [
+              "muy",
+              "mucha"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-muy-mucho-6",
+            "text": "—¿Estás cansado? —Sí, mucho.",
+            "translation": "„Bist du müde?“ – „Ja, sehr.“",
+            "focus": "mucho",
+            "distractors": [
+              "muy",
+              "mucha"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-muy-mucho-7",
+            "text": "La casa es bastante grande.",
+            "translation": "Das Haus ist ziemlich groß.",
+            "focus": "bastante",
+            "distractors": [
+              "bastantes",
+              "mucho",
+              "mucha"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-muy-mucho-8",
+            "text": "Vivimos muy cerca del centro.",
+            "translation": "Wir wohnen ganz in der Nähe des Zentrums.",
+            "focus": "muy",
+            "distractors": [
+              "mucho",
+              "mucha"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Die Uhrzeit",
+      "lesson": {
+        "id": "a1-telling-time",
+        "level": "a1",
+        "title": "Die Uhrzeit: ¿Qué hora es? Son las dos y media",
+        "summary": "¿Qué hora es? Es la una; son las dos, las tres... Dazu kommen y cuarto, y media, menos cuarto oder die Minuten. ¿A qué hora...? A las ocho. In Spanien dauert la tarde von etwa zwei Uhr nachmittags bis neun Uhr abends.",
+        "pattern": [
+          "¿Qué hora es? Es la una. Son las dos. Son las tres y cuarto / y media / menos cuarto.",
+          "¿A qué hora...? A la una, a las ocho, a las 17:30",
+          "de la mañana, de la tarde (bis etwa 21 Uhr), de la noche"
+        ],
+        "body": [
+          "Nach der Uhrzeit fragst du mit ¿Qué hora es? (Wie spät ist es?). Die Antwort verwendet ser und den Artikel la oder las, weil hora (Stunde) weiblich ist und mitgedacht wird: Es la una (Es ist ein Uhr), mit es und la, weil eins Singular ist, und für alle anderen Stunden son las: Son las dos, son las diez. Im Deutschen sagt man es ist zwei, ohne Artikel; im Spanischen ist der Artikel Pflicht: son dos ist ein typischer Fehler. Minuten nach der vollen Stunde fügt man mit y (und) hinzu: Son las dos y cinco, y cuarto (Viertel nach), y veinte, y media (halb). Minuten vor der vollen Stunde zieht man mit menos (minus) ab: Son las ocho menos cuarto (Es ist Viertel vor acht), Son las ocho menos diez.",
+          "Vorsicht bei halb. Son las dos y media ist halb drei, also 2:30. Deutschsprachige denken an halb drei und sagen son las media tres, das gibt es nicht; im Spanischen zählst du immer von der Stunde aus, die schon vorbei ist. Wann etwas passiert, fragst du mit ¿A qué hora...? (Um wie viel Uhr...?), und die Antwort beginnt mit a la oder a las: El autobús llega a las ocho (Der Bus kommt um acht an), a la una. Fahrpläne, Geschäfte und das Radio verwenden die 24-Stunden-Zählung: El autobús llega a las 17:30, gesprochen a las diecisiete treinta.",
+          "Beim Sprechen fügt man de la mañana (morgens, vormittags), de la tarde (nachmittags oder abends) oder de la noche (nachts) hinzu. Spanien teilt den Tag auf seine eigene Weise ein: la mañana dauert bis zum Mittagessen, gegen zwei; mediodía ist die Mittagszeit, gegen zwei; la tarde geht bis etwa neun Uhr, las ocho de la tarde ist also 20 Uhr; und danach beginnt la noche. Nach einer Uhrzeit sagst du de la tarde. Ohne Uhrzeit sagst du por: Trabajo por la mañana (Ich arbeite vormittags), Por la tarde estudio (in Lateinamerika hörst du hier auch en la tarde). In Spanien isst man spät: En España comemos a las dos (In Spanien essen wir um zwei zu Mittag), und das Abendessen ist oft um neun oder zehn. ¿A qué hora cenáis? (Um wie viel Uhr esst ihr zu Abend?) ist unter Freunden eine ganz normale Frage."
+        ],
+        "examples": [
+          {
+            "id": "a1-telling-time-1",
+            "text": "—¿Qué hora es? —Es la una.",
+            "translation": "„Wie spät ist es?“ – „Es ist ein Uhr.“",
+            "focus": "Es la una",
+            "distractors": [
+              "Son la una",
+              "Es una",
+              "Son las una"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-telling-time-2",
+            "text": "Son las dos y cuarto.",
+            "translation": "Es ist Viertel nach zwei.",
+            "focus": "Son las",
+            "distractors": [
+              "Es las",
+              "Son",
+              "Están las"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-telling-time-3",
+            "text": "Son las dos y media.",
+            "translation": "Es ist halb drei.",
+            "focus": "las dos y media",
+            "distractors": [
+              "las media tres",
+              "las dos media",
+              "la media dos"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-telling-time-4",
+            "text": "Son las ocho menos cuarto.",
+            "translation": "Es ist Viertel vor acht.",
+            "focus": "menos cuarto",
+            "distractors": [
+              "menos de cuarto",
+              "cuarto menos",
+              "antes cuarto"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-telling-time-5",
+            "text": "El autobús llega a las 17:30.",
+            "translation": "Der Bus kommt um 17:30 Uhr an.",
+            "focus": "a las",
+            "distractors": [
+              "en las",
+              "a la",
+              "las"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-telling-time-6",
+            "text": "En España comemos a las dos.",
+            "translation": "In Spanien essen wir um zwei zu Mittag.",
+            "focus": "a las dos",
+            "distractors": [
+              "en las dos",
+              "a dos",
+              "las dos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-telling-time-7",
+            "text": "Lucía trabaja hasta las ocho de la tarde.",
+            "translation": "Lucía arbeitet bis acht Uhr abends.",
+            "focus": "de la tarde",
+            "distractors": [
+              "de las tarde",
+              "en la tarde",
+              "a la tarde"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-telling-time-8",
+            "text": "¿A qué hora cenáis?",
+            "translation": "Um wie viel Uhr esst ihr zu Abend?",
+            "focus": "A qué hora",
+            "distractors": [
+              "Qué hora",
+              "En qué hora",
+              "A cuál hora"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

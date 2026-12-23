@@ -23,6 +23,7 @@ describe('the activity sources', () => {
 			'script',
 			'grammar',
 			'course',
+			'exam',
 			...DRILL_IDS.map((id) => `drill.${id}`)
 		]);
 	});

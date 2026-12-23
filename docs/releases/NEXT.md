@@ -29,6 +29,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   año is wrong). Spanish text is marked as the Spanish of Spain (`es-ES`), the variety the coming Spanish course
   teaches, so a voice from Spain reads it when the device has one; Settings → Audio says when only a Latin American
   voice is there. Project Gutenberg's Spanish books show up in the Reader's sources.
+- **Spanish grammar lessons (#207).** The Grammar page has 102 lessons for the Spanish of Spain, explained in English
+  (`es-grammar`) and in German (`es-grammar-de`): 11 on sounds and spelling with IPA, then 33 at ≈ A1, 30 at ≈ A2 and
+  28 at ≈ B1, each with example sentences, gap and word-order exercises. Latin American forms are named as such, never
+  taught as the norm; the levels are estimates. Written by an AI model and reviewed by AI agents acting as native
+  teachers; no person has reviewed them yet.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.
@@ -45,3 +50,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   page and in This week goes from a lone pad through a small closed flower, a bud and an opening flower to full bloom as
   you reach your daily goal (without a goal, as you study), and rests as a moon on a vacation day. The month calendar
   shows the lotus on every day that had a goal. Petals follow your accent colour, everything else the theme.
+- **Japanese practice exams (#659).** Practice → Practice exams draws a timed N1 exam in the style of the JLPT (full,
+  short or one part; no listening) from a new question pack, `ja-exam-n1`. A reading text keeps all its questions on
+  one screen. The report estimates the scaled scores and a pass, breaks the results down by question type, explains
+  every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
+  tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
+  Administrators can upload exam packs like other packs.
