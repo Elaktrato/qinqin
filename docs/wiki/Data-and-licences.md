@@ -756,9 +756,9 @@ go run ./tools/tatoeba lithuanian --sentences lit_sentences_detailed.tsv --sente
   --version <version> --out <dir> --reports <dir>
 ```
 
-**Publishing.** None is pinned yet: they reach a server once their zips are uploaded to a `data-*` pre-release and their
-lines are committed to `plugins/data/remote-packs.tsv`; until then an administrator installs a build by hand (an upload
-in Server admin → Packs, or `qinqin seed --packs <folder>`).
+**Publishing.** The eleven built packs are pinned in `plugins/data/remote-packs.tsv` (release `data-2026-12-23`): `make
+data` downloads them and a new server's first start installs them. A newer build reaches a server once its zips are
+uploaded to a new `data-*` pre-release and their lines replace the old ones.
 
 ## Local-only packs
 

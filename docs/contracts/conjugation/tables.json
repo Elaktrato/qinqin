@@ -1,0 +1,452 @@
+{
+ "version": 1,
+ "rule": "conjugation/tables",
+ "note": "The conjugation drill in a language with conjugation tables (web only: apps/web/src/lib/features/practice/conjugation/tables.ts, lib/exercises/conjugationSettings.ts). families: per language (primary subtag) the tenses Settings lists, in order, and those on at the start (the workspace-settings key conjugation.families, settings.json's rules). check: a typed answer in a language against a cell's forms (the first is shown): canonical, accepted (another form of the cell) or wrong; compared without case, with white space collapsed, without a final . or !, without the in-word marks the language's profile folds (Russian stress marks, ё as е; Lithuanian accent marks); Spanish and Portuguese accents and the letters' own marks (ė, ü) count. words: an entry (written, readings, attrs) with the tenses switched on, and the tenses and persons the drill asks (a Portuguese vós is folded, never asked; a tense not switched on, or a word that is not a verb, gives none: null). questions: the person and the mode of the next question of a verb × tense from the number of the item's answers and the last grade (recognise first and after a wrong answer, produce otherwise; produce only when every person has the same form).",
+ "families": {
+  "de": {
+   "families": [
+    "present",
+    "perfect",
+    "past",
+    "subjunctive-ii"
+   ],
+   "defaults": [
+    "present",
+    "perfect"
+   ]
+  },
+  "es": {
+   "families": [
+    "present",
+    "preterite",
+    "imperfect",
+    "future",
+    "conditional",
+    "present-subjunctive",
+    "imperfect-subjunctive"
+   ],
+   "defaults": [
+    "present",
+    "preterite"
+   ]
+  },
+  "pt": {
+   "families": [
+    "present",
+    "preterite",
+    "imperfect",
+    "future",
+    "conditional",
+    "present-subjunctive",
+    "imperfect-subjunctive",
+    "future-subjunctive"
+   ],
+   "defaults": [
+    "present",
+    "preterite"
+   ]
+  },
+  "ru": {
+   "families": [
+    "present",
+    "future",
+    "past"
+   ],
+   "defaults": [
+    "present",
+    "future",
+    "past"
+   ]
+  },
+  "lt": {
+   "families": [
+    "present",
+    "past",
+    "future",
+    "past-frequentative",
+    "conditional"
+   ],
+   "defaults": [
+    "present",
+    "past",
+    "future"
+   ]
+  }
+ },
+ "parse": [
+  {
+   "name": "Spanish defaults",
+   "language": "es",
+   "settings": {},
+   "on": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "name": "German: one on, one off",
+   "language": "de",
+   "settings": {
+    "conjugation": {
+     "families": {
+      "past": true,
+      "perfect": false
+     }
+    }
+   },
+   "on": [
+    "present",
+    "past"
+   ]
+  },
+  {
+   "name": "a Japanese family is unknown in Russian",
+   "language": "ru",
+   "settings": {
+    "conjugation": {
+     "families": {
+      "te-form": true,
+      "past": false
+     }
+    }
+   },
+   "on": [
+    "present",
+    "future"
+   ]
+  },
+  {
+   "name": "Portuguese-Brazil uses pt",
+   "language": "pt-BR",
+   "settings": {},
+   "on": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "name": "no table language",
+   "language": "zh",
+   "settings": {},
+   "on": []
+  }
+ ],
+ "check": [
+  {
+   "name": "Spanish exact",
+   "language": "es",
+   "typed": "hablaste",
+   "forms": [
+    "hablaste"
+   ],
+   "verdict": "canonical"
+  },
+  {
+   "name": "case and spaces",
+   "language": "es",
+   "typed": "  Habló. ",
+   "forms": [
+    "habló"
+   ],
+   "verdict": "canonical"
+  },
+  {
+   "name": "a Spanish accent counts",
+   "language": "es",
+   "typed": "hablo",
+   "forms": [
+    "habló"
+   ],
+   "verdict": "wrong"
+  },
+  {
+   "name": "Russian without stress",
+   "language": "ru",
+   "typed": "говорю",
+   "forms": [
+    "говорю́"
+   ],
+   "verdict": "canonical"
+  },
+  {
+   "name": "Russian with stress typed",
+   "language": "ru",
+   "typed": "говорю́",
+   "forms": [
+    "говорю́"
+   ],
+   "verdict": "canonical"
+  },
+  {
+   "name": "Russian е for ё",
+   "language": "ru",
+   "typed": "идет",
+   "forms": [
+    "идёт"
+   ],
+   "verdict": "canonical"
+  },
+  {
+   "name": "Lithuanian without accents",
+   "language": "lt",
+   "typed": "einame",
+   "forms": [
+    "eĩname",
+    "eĩnam"
+   ],
+   "verdict": "canonical"
+  },
+  {
+   "name": "Lithuanian second form",
+   "language": "lt",
+   "typed": "einam",
+   "forms": [
+    "eĩname",
+    "eĩnam"
+   ],
+   "verdict": "accepted"
+  },
+  {
+   "name": "Lithuanian letter mark counts",
+   "language": "lt",
+   "typed": "ejome",
+   "forms": [
+    "ė̃jome"
+   ],
+   "verdict": "wrong"
+  },
+  {
+   "name": "German compound with spaces",
+   "language": "de",
+   "typed": "bin  gegangen",
+   "forms": [
+    "bin gegangen"
+   ],
+   "verdict": "canonical"
+  },
+  {
+   "name": "German second form",
+   "language": "de",
+   "typed": "gehe",
+   "forms": [
+    "geh!",
+    "gehe!"
+   ],
+   "verdict": "accepted"
+  },
+  {
+   "name": "empty",
+   "language": "pt",
+   "typed": "  ",
+   "forms": [
+    "fala"
+   ],
+   "verdict": "wrong"
+  },
+  {
+   "name": "a Portuguese accent counts",
+   "language": "pt",
+   "typed": "falamos",
+   "forms": [
+    "falámos"
+   ],
+   "verdict": "wrong"
+  },
+  {
+   "name": "Portuguese second form",
+   "language": "pt",
+   "typed": "falamos",
+   "forms": [
+    "falámos",
+    "falamos"
+   ],
+   "verdict": "accepted"
+  }
+ ],
+ "words": [
+  {
+   "name": "Russian imperfective: present and past",
+   "language": "ru",
+   "families": [
+    "present",
+    "future",
+    "past"
+   ],
+   "entry": {
+    "written": "говорить",
+    "readings": [
+     {
+      "type": "stress",
+      "value": "говори́ть"
+     }
+    ],
+    "attrs": {
+     "grammar": "{\"pos\":\"verb\",\"aspect\":\"imperfective\"}",
+     "conjugation": "{\"imperative\":{\"2p\":[\"говори́те\"],\"2s\":[\"говори́\"]},\"past\":{\"feminine\":[\"говори́ла\"],\"masculine\":[\"говори́л\"],\"neuter\":[\"говори́ло\"],\"plural\":[\"говори́ли\"]},\"present\":{\"1p\":[\"говори́м\"],\"1s\":[\"говорю́\"],\"2p\":[\"говори́те\"],\"2s\":[\"говори́шь\"],\"3p\":[\"говоря́т\"],\"3s\":[\"говори́т\"]}}"
+    }
+   },
+   "expect": {
+    "written": "говори́ть",
+    "tenses": {
+     "present": [
+      "1s",
+      "2s",
+      "3s",
+      "1p",
+      "2p",
+      "3p"
+     ],
+     "past": [
+      "masculine",
+      "feminine",
+      "neuter",
+      "plural"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Portuguese folds vós, only the tenses on",
+   "language": "pt",
+   "families": [
+    "present"
+   ],
+   "entry": {
+    "written": "falar",
+    "readings": [],
+    "attrs": {
+     "grammar": "{\"pos\":\"verb\"}",
+     "conjugation": "{\"present\":{\"1p\":[\"falamos\"],\"1s\":[\"falo\"],\"2p\":[\"falais\"],\"2s\":[\"falas\"],\"3p\":[\"falam\"],\"3s\":[\"fala\"]},\"preterite\":{\"1p\":[\"falámos\",\"falamos\"],\"1s\":[\"falei\"],\"2p\":[\"falastes\"],\"2s\":[\"falaste\"],\"3p\":[\"falaram\"],\"3s\":[\"falou\"]}}"
+    }
+   },
+   "expect": {
+    "written": "falar",
+    "tenses": {
+     "present": [
+      "1s",
+      "2s",
+      "3s",
+      "1p",
+      "3p"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lithuanian",
+   "language": "lt",
+   "families": [
+    "present",
+    "past",
+    "future"
+   ],
+   "entry": {
+    "written": "eiti",
+    "readings": [],
+    "attrs": {
+     "grammar": "{\"pos\":\"verb\"}",
+     "conjugation": "{\"conditional\":{\"1p\":[\"eĩtumėme\",\"eĩtumėm\",\"eĩtume\"],\"1s\":[\"eĩčiau\"],\"2p\":[\"eĩtumėte\",\"eĩtumėt\"],\"2s\":[\"eĩtum\",\"eĩtumei\"],\"3p\":[\"eĩtų\"],\"3s\":[\"eĩtų\"]},\"future\":{\"1p\":[\"eĩsime\",\"eĩsim\"],\"1s\":[\"eĩsiu\"],\"2p\":[\"eĩsite\",\"eĩsit\"],\"2s\":[\"eĩsi\"],\"3p\":[\"eĩs\"],\"3s\":[\"eĩs\"]},\"imperative\":{\"1p\":[\"eĩkime\",\"eĩkim\"],\"2p\":[\"eĩkite\",\"eĩkit\"],\"2s\":[\"eĩk\",\"eĩki\"],\"3p\":[\"teeĩna\",\"teeĩnie\"],\"3s\":[\"teeĩna\",\"teeĩnie\"]},\"past\":{\"1p\":[\"ė̃jome\",\"ė̃jom\"],\"1s\":[\"ėjaũ\"],\"2p\":[\"ė̃jote\",\"ė̃jot\"],\"2s\":[\"ėjaĩ\"],\"3p\":[\"ė̃jo\"],\"3s\":[\"ė̃jo\"]},\"past-frequentative\":{\"1p\":[\"eĩdavome\",\"eĩdavom\"],\"1s\":[\"eĩdavau\"],\"2p\":[\"eĩdavote\",\"eĩdavot\"],\"2s\":[\"eĩdavai\"],\"3p\":[\"eĩdavo\"],\"3s\":[\"eĩdavo\"]},\"present\":{\"1p\":[\"eĩname\",\"eĩnam\"],\"1s\":[\"einù\"],\"2p\":[\"eĩnate\",\"eĩnat\"],\"2s\":[\"einì\"],\"3p\":[\"eĩna\"],\"3s\":[\"eĩna\"]}}"
+    }
+   },
+   "expect": {
+    "written": "eiti",
+    "tenses": {
+     "present": [
+      "1s",
+      "2s",
+      "3s",
+      "1p",
+      "2p",
+      "3p"
+     ],
+     "past": [
+      "1s",
+      "2s",
+      "3s",
+      "1p",
+      "2p",
+      "3p"
+     ],
+     "future": [
+      "1s",
+      "2s",
+      "3s",
+      "1p",
+      "2p",
+      "3p"
+     ]
+    }
+   }
+  },
+  {
+   "name": "not a verb",
+   "language": "de",
+   "families": [
+    "present"
+   ],
+   "entry": {
+    "written": "Haus",
+    "readings": [],
+    "attrs": {
+     "grammar": "{\"pos\":\"noun\",\"gender\":\"n\"}",
+     "conjugation": "{\"present\":{\"1s\":[\"hause\"]}}"
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "no tense switched on",
+   "language": "ru",
+   "families": [
+    "future"
+   ],
+   "entry": {
+    "written": "говорить",
+    "readings": [],
+    "attrs": {
+     "conjugation": "{\"present\":{\"1s\":[\"говорю́\"]}}"
+    }
+   },
+   "expect": null
+  }
+ ],
+ "questions": [
+  {
+   "name": "first: recognise the first person",
+   "answers": [],
+   "person": "1s",
+   "mode": "recognise"
+  },
+  {
+   "name": "right: produce the next person",
+   "answers": [
+    3
+   ],
+   "person": "2s",
+   "mode": "produce"
+  },
+  {
+   "name": "wrong: recognise",
+   "answers": [
+    3,
+    1
+   ],
+   "person": "3s",
+   "mode": "recognise"
+  },
+  {
+   "name": "rotates past the last person",
+   "answers": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "person": "2s",
+   "mode": "produce"
+  }
+ ]
+}

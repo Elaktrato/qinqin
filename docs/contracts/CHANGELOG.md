@@ -17,6 +17,19 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   only "Kapitel", "Capítulo", "Глава", "Bab", "Skyrius" or "Poglavlje" with a number (Roman numerals in capitals),
   optionally followed by a colon, "n skyrius", or 제n장, starts a chapter.
 
+## Conjugation in the table languages (contract 281)
+
+- **Conjugation drill** (`conjugation/README.md` "Table languages", new fixture `conjugation/tables.json`): the drill
+  `conjugation` also applies to German, Spanish, Portuguese, Russian and Lithuanian, from the studied verbs'
+  `conjugation` tables; its item key `<entryId>:<family>` takes a tense as the family there (`5678:preterite`), and
+  the workspace-settings key `conjugation.families` names that language's tenses, with their own defaults.
+
+## Lithuanian in the Reader (contract 276)
+
+- **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's
+  browse and import serve Lithuanian works to a Lithuanian workspace.
+- The suggested feeds may be Lithuanian (15min, Bernardinai.lt); the AI prompts name `lt` Lithuanian.
+
 ## Learner-test choices (contract 275)
 
 - **Goal amounts** (`goals/README.md`, `goal-amounts.json`): `flashcards:studyTime` adds the time of each finished

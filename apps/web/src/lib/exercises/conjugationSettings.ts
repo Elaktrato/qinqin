@@ -1,7 +1,11 @@
 // The conjugation trainer's form families (#178; docs/contracts/conjugation/families.json, settings.json): which
-// families a Japanese workspace practises, the workspace-settings key `conjugation: {families: {<family>: boolean}}`.
-// Each family alone: a boolean, else its default (the beginner families on, the later ones off). Written one family
-// at a time by merge patch.
+// families a workspace practises, the workspace-settings key `conjugation: {families: {<family>: boolean}}`. Each
+// family alone: a boolean, else its default (the beginner families on, the later ones off). Written one family at a
+// time by merge patch. A Japanese workspace's families are the server's form families; a German, Spanish, Portuguese,
+// Russian or Lithuanian workspace's are the tenses of its words' conjugation tables (docs/contracts/conjugation/
+// tables.json), so the same key names another family set in each language (a workspace has one language).
+
+import type { Tense } from '#lib/entry/inflection.ts';
 
 /** The workspace-settings key (docs/contracts/settings/README.md). */
 export const CONJUGATION_SETTINGS_KEY = 'conjugation';
@@ -45,27 +49,92 @@ export const DEFAULT_CONJUGATION_FAMILIES: readonly ConjugationFamily[] = [
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
+/**
+ * The tenses the drill asks in a language with conjugation tables, in the order Settings lists them, and those on at
+ * the start (docs/contracts/conjugation/tables.json). Left out: the Portuguese simple pluperfect and personal
+ * infinitive, the Spanish future subjunctive (literary or archaic).
+ */
+export const TABLE_FAMILIES: Readonly<Record<string, { families: readonly Tense[]; defaults: readonly Tense[] }>> = {
+	de: { families: ['present', 'perfect', 'past', 'subjunctive-ii'], defaults: ['present', 'perfect'] },
+	es: {
+		families: [
+			'present',
+			'preterite',
+			'imperfect',
+			'future',
+			'conditional',
+			'present-subjunctive',
+			'imperfect-subjunctive'
+		],
+		defaults: ['present', 'preterite']
+	},
+	pt: {
+		families: [
+			'present',
+			'preterite',
+			'imperfect',
+			'future',
+			'conditional',
+			'present-subjunctive',
+			'imperfect-subjunctive',
+			'future-subjunctive'
+		],
+		defaults: ['present', 'preterite']
+	},
+	// A Russian verb has a present (imperfective) or a simple future (perfective), and every verb a past.
+	ru: { families: ['present', 'future', 'past'], defaults: ['present', 'future', 'past'] },
+	lt: {
+		families: ['present', 'past', 'future', 'past-frequentative', 'conditional'],
+		defaults: ['present', 'past', 'future']
+	}
+};
+
+const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0];
+
+/** tableLanguage: the key of TABLE_FAMILIES a workspace language uses (its primary subtag), or null for another. */
+export function tableLanguage(language: string): string | null {
+	const p = primary(language);
+	return Object.hasOwn(TABLE_FAMILIES, p) ? p : null;
+}
+
+/** conjugationFamiliesOf: the families a workspace language can switch on, in Settings order; none for another. */
+export function conjugationFamiliesOf(language: string): readonly string[] {
+	if (language === 'ja') return CONJUGATION_FAMILIES;
+	const table = tableLanguage(language);
+	return table === null ? [] : TABLE_FAMILIES[table].families;
+}
+
+function defaultFamiliesOf(language: string): readonly string[] {
+	if (language === 'ja') return DEFAULT_CONJUGATION_FAMILIES;
+	const table = tableLanguage(language);
+	return table === null ? [] : TABLE_FAMILIES[table].defaults;
+}
+
 /** Whether a value names a conjugation family. */
 export function isConjugationFamily(id: unknown): id is ConjugationFamily {
 	return typeof id === 'string' && (CONJUGATION_FAMILIES as readonly string[]).includes(id);
 }
 
-/** enabledFamilies: the families switched on in a workspace's settings, in family order. */
-export function enabledFamilies(settings: Record<string, unknown> | null | undefined): ConjugationFamily[] {
+/**
+ * enabledFamilies: the families switched on in a workspace's settings, in family order, for the workspace's language
+ * (Japanese when none is given).
+ */
+export function enabledFamilies(settings: Record<string, unknown> | null | undefined, language = 'ja'): string[] {
 	const stored = settings?.[CONJUGATION_SETTINGS_KEY];
 	const families = isObject(stored) && isObject(stored.families) ? stored.families : {};
-	return CONJUGATION_FAMILIES.filter((f) => {
+	const defaults = defaultFamiliesOf(language);
+	return conjugationFamiliesOf(language).filter((f) => {
 		const value = families[f];
-		return typeof value === 'boolean' ? value : DEFAULT_CONJUGATION_FAMILIES.includes(f);
+		return typeof value === 'boolean' ? value : defaults.includes(f);
 	});
 }
 
 /** conjugationFamilyPatch: the merge patch that switches one family (`PUT /api/workspaces/{id}` `{settings: patch}`). */
-export function conjugationFamilyPatch(family: ConjugationFamily, on: boolean): Record<string, unknown> {
+export function conjugationFamilyPatch(family: string, on: boolean): Record<string, unknown> {
 	return { [CONJUGATION_SETTINGS_KEY]: { families: { [family]: on } } };
 }
 
-/** hasConjugationSettings: the drill is Japanese, so Settings shows the switches in Japanese workspaces only. */
+/** hasConjugationSettings: Settings shows the switches where the drill applies (Japanese, the table languages). */
 export function hasConjugationSettings(language: string): boolean {
-	return language === 'ja';
+	return conjugationFamiliesOf(language).length > 0;
 }

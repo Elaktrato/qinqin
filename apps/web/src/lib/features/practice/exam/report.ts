@@ -178,3 +178,19 @@ export function missedGrammar(r: ExamRecord): { lesson: string; missed: number }
 	}
 	return out.sort((a, b) => b.missed - a.missed);
 }
+
+/**
+ * explanationOf is a question's explanation in `language`, else in English: the exam's own copy first, then the
+ * installed pack's (`installed`), because a full exam's event has no room for its explanations (examPayload). A
+ * question the pack has changed since is not explained from it. Empty when neither has one.
+ */
+export function explanationOf(q: ExamQuestion, installed: ExamQuestion | undefined, language: string): string {
+	const same =
+		installed !== undefined &&
+		installed.stem === q.stem &&
+		installed.answer === q.answer &&
+		installed.choices.length === q.choices.length &&
+		installed.choices.every((c, i) => c === q.choices[i]);
+	const pack = same ? installed.explanation : {};
+	return q.explanation[language] || pack[language] || q.explanation.en || pack.en || '';
+}

@@ -2,6 +2,7 @@
 // only while a drill applies (lib/features/index.ts), and the frame reads that on every page, so it must not load the
 // drills' questions, items and words. Each drill's definition takes its `appliesTo` from here (a test checks it).
 
+import { hasConjugationSettings } from '#lib/exercises/conjugationSettings.ts';
 import { hasToneSettings } from '#lib/exercises/toneSettings.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import { DRILL_IDS } from '#lib/studycore/drills.ts';
@@ -20,7 +21,8 @@ export const SAMPLE_DRILL = 'sample';
 /** The languages of each drill, by drill id (the registered ones and the sample harness). */
 export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => boolean>> = Object.freeze({
 	'tone-pairs': hasToneSettings,
-	conjugation: japanese,
+	// Japanese (the server conjugates) and the languages whose verbs have conjugation tables (de, es, pt, ru, lt).
+	conjugation: hasConjugationSettings,
 	// The Chinese languages (zh, zh-Hant): the languages with tones, as the tone settings.
 	'measure-words': hasToneSettings,
 	counters: japanese,
