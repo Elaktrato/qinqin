@@ -328,6 +328,9 @@ func TestGermanCaseFormGlosses(t *testing.T) {
 			t.Errorf("deCaseForm(%q) = %v, want %v", g, got, want)
 		}
 	}
+	if got := dePerson("Imperfekt der Wiederholung 1. Person Singular"); !slices.Contains(got, "frequentative") {
+		t.Errorf("dePerson(Wiederholung) = %v", got)
+	}
 	if _, _, ok := gloss(kSense{Glosses: []string{"mit Genitiv:"}}, "de"); ok {
 		t.Error(`"mit Genitiv:" kept as a German sense`)
 	}

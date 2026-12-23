@@ -99,6 +99,9 @@ type freqIndex struct {
 	// finite is forms without participles: a negated form is ne + a verb's finite form (nekaltas is no form of
 	// kalti, whose participle kaltas is also a word of its own).
 	finite map[string][]int
+	// number is a form's number for a word ("sing", "plur"; "" when its rows name none or both): evidence is
+	// counted per number, so metas' singular (metu) is no evidence for its plural (metų), which metai shares.
+	number map[string]map[int]string
 	// function is the words with a part of speech other than noun, adjective or verb (kas, tai, jo): their
 	// headword's count stays theirs.
 	function map[int]bool
@@ -185,13 +188,35 @@ func (ix *freqIndex) readForms(path string) error {
 	_, err = lemmaforms.Scan("lt", zr, func(r lemmaforms.Row) error {
 		if i, ok := ix.byKey[r.Lemma+"|"+r.POS]; ok {
 			ix.addForm(r.Form, i)
-			if k := formKey(r.Form); !slices.Contains(r.Tags, "PRTF") && !slices.Contains(ix.finite[k], i) {
+			k := formKey(r.Form)
+			if !slices.Contains(r.Tags, "PRTF") && !slices.Contains(ix.finite[k], i) {
 				ix.finite[k] = append(ix.finite[k], i)
 			}
+			ix.setNumber(k, i, r.Tags)
 		}
 		return nil
 	})
 	return err
+}
+
+// setNumber records the number a form's row names for word i; rows naming different numbers leave none.
+func (ix *freqIndex) setNumber(k string, i int, tags []string) {
+	num := ""
+	switch {
+	case slices.Contains(tags, "sing") && !slices.Contains(tags, "plur"):
+		num = "sing"
+	case slices.Contains(tags, "plur") && !slices.Contains(tags, "sing"):
+		num = "plur"
+	}
+	m := ix.number[k]
+	if m == nil {
+		m = map[int]string{}
+		ix.number[k] = m
+	}
+	if old, seen := m[i]; seen && old != num {
+		num = ""
+	}
+	m[i] = num
 }
 
 type freqStats struct {
@@ -244,11 +269,26 @@ func negatedRests(k string) []string {
 // in lower case, so Gana (Ghana) and Jūs (the polite you) take nothing of gana and jūs.
 func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 	type listed struct {
+		k  string
 		ws []int
 		n  int64
 	}
 	var rows []listed
 	evidence := make([]float64, len(ix.words))
+	byNumber := map[string][]float64{"sing": make([]float64, len(ix.words)), "plur": make([]float64, len(ix.words))}
+	add := func(k string, i int, n float64) {
+		evidence[i] += n
+		if num := ix.number[k][i]; num != "" {
+			byNumber[num][i] += n
+		}
+	}
+	// evidenceFor is a word's evidence for form k: of k's number, when k names one for it.
+	evidenceFor := func(k string, i int) float64 {
+		if num := ix.number[k][i]; num != "" {
+			return byNumber[num][i]
+		}
+		return evidence[i]
+	}
 	sc := bufio.NewScanner(r)
 	for sc.Scan() {
 		st.lines++
@@ -287,18 +327,18 @@ func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 		st.matched++
 		st.matchedCount += n
 		if len(ws) == 1 {
-			evidence[ws[0]] += float64(n)
+			add(k, ws[0], float64(n))
 		} else {
 			st.shared++
 			// The words whose headword this is count it as their evidence (dovana "gift" against dovanas "free",
 			// whose feminine forms are all of dovana's: dovana's own spelling is evidence for dovana).
 			if hs := ix.heads[k]; len(hs) > 0 {
 				for _, i := range hs {
-					evidence[i] += float64(n) / float64(len(hs))
+					add(k, i, float64(n)/float64(len(hs)))
 				}
 			}
 		}
-		rows = append(rows, listed{ws, n})
+		rows = append(rows, listed{k, ws, n})
 	}
 	if err := sc.Err(); err != nil {
 		return err
@@ -306,14 +346,14 @@ func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 	for _, r := range rows {
 		total := 0.0
 		for _, i := range r.ws {
-			total += evidence[i]
+			total += evidenceFor(r.k, i)
 		}
 		// Each word starts from a little evidence (at most maxPrior), so a word with a few counts of evidence cannot
 		// take all of a common form (dovana "gift" and dovanas "free" share every form but dovanu), while a word
 		// with much (būti) still takes nearly all of yra from irti.
 		prior := min(float64(r.n)/float64(len(r.ws)), maxPrior)
 		for _, i := range r.ws {
-			share := (evidence[i] + prior) / (total + prior*float64(len(r.ws)))
+			share := (evidenceFor(r.k, i) + prior) / (total + prior*float64(len(r.ws)))
 			ix.words[i].count += float64(r.n) * share
 		}
 	}
@@ -360,7 +400,7 @@ func frequency(c freqConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	ix := &freqIndex{byRow: map[string]int{}, byKey: map[string]int{}, forms: map[string][]int{}, verb: map[int]bool{}, finite: map[string][]int{}, function: map[int]bool{}, heads: map[string][]int{}, accented: map[string]string{}}
+	ix := &freqIndex{byRow: map[string]int{}, byKey: map[string]int{}, forms: map[string][]int{}, verb: map[int]bool{}, finite: map[string][]int{}, number: map[string]map[int]string{}, function: map[int]bool{}, heads: map[string][]int{}, accented: map[string]string{}}
 	if err := ix.readWords(filepath.Join(c.packs, idWords, "dictionary.json")); err != nil {
 		return err
 	}

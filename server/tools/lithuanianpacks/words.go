@@ -127,6 +127,9 @@ func (lx *lexicon) add(e kEntry, edition string) {
 		}
 	}
 	glosses = append(glosses, coarse...)
+	if edition == "de" && lx.find(word, pos) == nil {
+		glosses = slices.DeleteFunc(glosses, func(g string) bool { return deCaseForm.MatchString(g) && !strings.Contains(g, "Nominativ") })
+	}
 	if len(glosses) == 0 {
 		if pages == 0 {
 			if edition == "de" {
@@ -264,8 +267,9 @@ var deLabels = map[string]string{"vulgar": "vulgär", "obscene": "obszön", "der
 	"offensive": "beleidigend", "slur": "diskriminierend", "slang": "Slang"}
 
 // deCaseForm is a German Wiktionary gloss that only names a pronoun's case form ("Personalpronomen 2. Person Singular
-// Dativ", "Dativ Singular des Pronomens aš"): such a page is a form of the pronoun (lt-forms has it from the table),
-// no word of its own. A nominative names the pronoun itself (jos: "… Plural Femininum Nominativ: sie") and is kept.
+// Dativ", "Dativ Singular des Pronomens aš"): such a page with no English entry beside it is a form of the pronoun
+// (lt-forms has it from the table), no word of its own (tau: tu); joined to an English entry (jūsų, jų), it is that
+// word's German meaning. A gloss naming a nominative names the pronoun itself (jos, judu) and is kept.
 var deCaseForm = regexp.MustCompile(`^(\[\d+\]\s*)?(Personalpronomen\b.*\b(Genitiv|Dativ|Akkusativ|Instrumental|Lokativ|Vokativ)\b|.*\b(Genitiv|Dativ|Akkusativ|Instrumental|Lokativ|Vokativ)\b.*\bdes (Personal)?[Pp]ronomens\b)`)
 
 // dePerson is what a German Wiktionary form page names only in its gloss ("negierter Indikativ Präsens 1. Person
@@ -292,6 +296,7 @@ var deGlossWords = []struct {
 	{regexp.MustCompile(`(?i)\bnegiert`), "negative"},
 	{regexp.MustCompile(`\bPräsens\b`), "present"},
 	{regexp.MustCompile(`\b(Imperfekt|Präteritum)\b`), "past"},
+	{regexp.MustCompile(`\bWiederholung\b`), "frequentative"}, // "Imperfekt der Wiederholung"
 	{regexp.MustCompile(`\bFutur\b`), "future"},
 	{regexp.MustCompile(`\b(Konditional|Konjunktiv)\b`), "conditional"},
 	{regexp.MustCompile(`\bSingular\b`), "singular"},
@@ -309,7 +314,7 @@ func gloss(s kSense, edition string) (g string, rough, ok bool) {
 		return "", false, false
 	}
 	g = packkit.CleanText(s.Glosses[len(s.Glosses)-1])
-	if edition == "de" && (strings.HasSuffix(g, ":") || deCaseForm.MatchString(g)) {
+	if edition == "de" && strings.HasSuffix(g, ":") {
 		return "", false, false
 	}
 	var labels []string
