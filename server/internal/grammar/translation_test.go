@@ -37,9 +37,11 @@ func TestBundledGrammarTranslations(t *testing.T) {
 	want := map[string][2]string{
 		"ru-grammar-de": {"de", "ru-grammar"},
 		"pt-grammar-de": {"de", "pt-grammar"},
+		"ko-grammar-de": {"de", "ko-grammar"},
 		"de-grammar-hr": {"hr", ""},
 		"ru-grammar":    {"en", ""},
 		"pt-grammar":    {"en", ""},
+		"ko-grammar":    {"en", ""},
 		"zh-grammar":    {"en", ""},
 		"ja-grammar":    {"en", ""},
 	}

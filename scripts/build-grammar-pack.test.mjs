@@ -13,10 +13,13 @@ import {
 	PackError,
 	PT_DE_LEVELS,
 	PT_LEVELS,
+	KO_DE_LEVELS,
+	KO_LEVELS,
 	RU_DE_LEVELS,
 	RU_LEVELS,
 	buildGrammarPack,
 	checkIpa,
+	checkPron,
 	checkStress,
 	wholeWords
 } from './build-grammar-pack.mjs';
@@ -452,7 +455,7 @@ for (const [name, mutate, message] of [
 	['a stress mark on a one-vowel word', (e) => ({ ...e, text: 'Это мой дом.', reading: 'Э́то мо́й дом.', focus: 'мой', distractors: ['моя', 'моё'] }), /"мо́й" has one vowel and a stress mark/],
 	['a stress mark after a consonant', (e) => ({ ...e, reading: 'Э́то моя́ кн́ига.' }), /"кн́ига" has a stress mark that is not on a vowel/],
 	['three stress marks in one word', (e) => ({ ...e, text: 'Это молоко.', reading: 'Э́то мо́ло́ко́.', focus: 'молоко', distractors: ['молока', 'молоку'] }), /"мо́ло́ко́" has 3 stress marks/],
-	['an example without noOrder', ({ noOrder, ...e }) => e, /noOrder: Russian word order is free, want true/],
+	['an example without noOrder', ({ noOrder, ...e }) => e, /noOrder: the word order of this language is free, want true/],
 	['a stress mark in a distractor', (e) => ({ ...e, distractors: ['кни́гу', 'книги'] }), /distractors\[0\]: no stress marks/]
 ]) {
 	test(`the ru pack rejects ${name}`, async () => {
@@ -574,6 +577,77 @@ test('the pt-de pack teaches only lessons of pt-grammar, without naming them as 
 	assert.equal('sameAs' in lessons.lessons[0], false);
 	const missing = await ruBuild(ptFragment(), PACKS['pt-de'], { twinLessons: new Set(['other']) });
 	assert.match(missing.error, /l1: pt-grammar has no lesson "l1"/);
+});
+
+// The Korean packs (#209, K14): ko-grammar (English) and ko-grammar-de (German).
+const koExample = (id, contrast = false) => ({
+	id,
+	text: contrast ? '저는 학생이 아니에요.' : '저는 학생이에요.',
+	translation: contrast ? 'I am not a student.' : 'I am a student.',
+	focus: contrast ? '아니에요' : '학생이에요',
+	distractors: contrast ? ['아니예요', '이에요'] : ['학생예요', '학생이요'],
+	noOrder: true,
+	contrast,
+	kinds: ['similar', 'clearly-wrong']
+});
+const koFragment = (mutate = (e) => e) => ({
+	level: { id: 'x' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: {
+				...lesson('l1'),
+				examples: [koExample('l1-1'), koExample('l1-2'), koExample('l1-3'), koExample('l1-4', true)].map(mutate)
+			}
+		}
+	]
+});
+
+test('KO_LEVELS and KO_DE_LEVELS share their ids, the Korean packs have no level badge, and a Hangul pronunciation is optional', async () => {
+	assert.deepEqual(
+		KO_LEVELS.map((l) => l.id),
+		KO_DE_LEVELS.map((l) => l.id)
+	);
+	assert.deepEqual(
+		KO_LEVELS.map((l) => l.id),
+		['level-1', 'level-2', 'level-3', 'level-4']
+	);
+	assert.equal(PACKS.ko.dir, 'ko-grammar');
+	assert.equal(PACKS['ko-de'].dir, 'ko-grammar-de');
+	const { error, lessons } = await ruBuild(
+		koFragment((e) => (e.id === 'l1-1' ? { ...e, reading: '저는 학쌩이에요.' } : e)),
+		PACKS.ko
+	);
+	assert.equal(error, '');
+	assert.deepEqual(lessons.levels[0].schemeLevels, []);
+	assert.equal(lessons.lessons[0].examples[0].reading, '저는 학쌩이에요.');
+	assert.equal('reading' in lessons.lessons[0].examples[1], false);
+});
+
+for (const [name, mutate, message] of [
+	['a pronunciation equal to the text', (e) => ({ ...e, reading: e.text }), /reading: is the text itself/],
+	['a pronunciation in Latin letters', (e) => ({ ...e, reading: 'jeoneun hakssaeng-ieyo.' }), /reading: "j" is not a Hangul syllable/],
+	['a pronunciation without the sentence punctuation', (e) => ({ ...e, reading: '저는 학쌩이에요' }), /reading: its punctuation/],
+	['an example with a fixed word order', (e) => ({ ...e, noOrder: false }), /noOrder: .*free/]
+]) {
+	test(`the ko pack rejects ${name}`, async () => {
+		const { error } = await ruBuild(koFragment(mutate), PACKS.ko);
+		assert.match(error, message);
+	});
+}
+
+test('checkPron accepts Hangul with the text punctuation and refuses jamo', () => {
+	assert.equal(checkPron('못 해요.', '모태요.'), '');
+	assert.match(checkPron('좋아요?', '조아요.'), /punctuation/);
+	assert.match(checkPron('학교', '학ㄲ요'), /"ㄲ" is not a Hangul syllable/);
+});
+
+test('the ko-de pack teaches only lessons of ko-grammar', async () => {
+	const { error } = await ruBuild(koFragment(), PACKS['ko-de'], { twinLessons: new Set(['l1']) });
+	assert.equal(error, '');
+	const missing = await ruBuild(koFragment(), PACKS['ko-de'], { twinLessons: new Set(['other']) });
+	assert.match(missing.error, /l1: ko-grammar has no lesson "l1"/);
 });
 
 // The sounds-and-spelling lessons (#738): the Portuguese packs' first level, each lesson tagged pronunciation and

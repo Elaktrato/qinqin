@@ -179,6 +179,17 @@ unverified facts marked unverified) must stay the same in both places.
   Every lesson was **reviewed by agents acting as native European Portuguese teachers** (and the German pack also by
   agents acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors
   are possible.
+- **Korean grammar (beginner–intermediate)** (`ko-grammar`, type `grammar`; bundled) and **Koreanische Grammatik auf
+  Deutsch (Anfänger bis Mittelstufe)** (`ko-grammar-de`, type `grammar`; bundled; #209, K14): the same 100 grammar
+  points of standard South Korean in four levels of 25, explained in English and in German (one explanation language
+  per pack; the German pack is a translation of the English one, `translationOf`), each taught with 4–8 example
+  sentences, translations and exercise answers, and the sentence's pronunciation in Hangul where it differs from the
+  spelling, **written for qinqin by an AI model (Claude, Anthropic) and released under CC BY 4.0** (credit: "qinqin
+  contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ko-grammar` and
+  `plugins/data/ko-grammar-de`, each with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). No TOPIK material, textbook or
+  published grammar list was used: the choice and order of points are qinqin's own and the levels are estimates. Key
+  words name Basic Korean Dictionary headwords by their written form only. **Not yet reviewed by a person; a teacher
+  review is pending**; errors are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
@@ -1221,7 +1232,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` is bundled so far** (`plugins/data/ko-lemma`, K3): the rows below are the planned
+standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3) and the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above) are bundled so far**: the rows below are the planned
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
