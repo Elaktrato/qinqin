@@ -1319,7 +1319,7 @@
 	"admin.update.latest": "Naujausia laida",
 	"admin.update.loadError": "Nepavyko įkelti atnaujinimų būsenos.",
 	"admin.update.none": "nėra",
-	"admin.update.notes": "Leidimo pastabos",
+	"admin.update.notes": "Laidos pastabos",
 	"admin.update.openRelease": "Peržiūrėti laidą GitHub svetainėje",
 	"admin.update.prereleases": "Įtraukti išankstines laidas",
 	"admin.update.saveError": "Nepavyko išsaugoti nustatymo.",

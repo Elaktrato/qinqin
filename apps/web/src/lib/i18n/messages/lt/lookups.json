@@ -23,7 +23,7 @@
 	"lookups.emptyTitle": "Dar nieko neieškota",
 	"lookups.eventsNotDeleted": "Istorija išvalyta, bet senų paieškos įrašų ištrinti nepavyko. Dar kartą spauskite „Išvalyti istoriją“.",
 	"lookups.filter.noCard": "Dar be kortelės",
-	"lookups.forget": "{count, plural, one {Pamiršti jį} few {Pamiršti juos} many {Pamiršti juos} other {Pamiršti juos}}",
+	"lookups.forget": "{count, plural, one {Pamiršti # žodį} few {Pamiršti # žodžius} many {Pamiršti # žodžio} other {Pamiršti # žodžių}}",
 	"lookups.last": "paskutinį kartą {day}",
 	"lookups.list": "Žodžiai, kurių ieškota",
 	"lookups.loadFailed": "Nepavyko įkelti paieškos žodyne istorijos.",
