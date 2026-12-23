@@ -1,0 +1,11 @@
+{
+  "id": "ms-en-ai",
+  "name": "AI Malay–English meanings",
+  "version": "kaikki-2026-12-23+qinqin@065ba1b44",
+  "type": "dictionary",
+  "language": "ms",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English meanings written by an AI model (Claude, Anthropic) for qinqin, with English Wiktionary (https://en.wiktionary.org) and Wordnet Bahasa (https://wn-msa.sourceforge.net/) as hints; qinqin contributors",
+  "notice": "English meanings for frequent Malay words that [English Wiktionary](https://en.wiktionary.org) has no entry for (mostly affixed words with a meaning of their own, such as pengawasan or menghabiskan). An AI model (Claude, by Anthropic) wrote them for qinqin, given the root word's Wiktionary meaning and the English words [Wordnet Bahasa](https://wn-msa.sourceforge.net/) (MIT licence) links to the word; agents acting as Malay teachers reviewed them, but no person has checked them one by one, so a meaning can be wrong or too narrow. Because they were made with Wiktionary's text, they are shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Report a wrong meaning with the entry's correction button.",
+  "format": "json"
+}

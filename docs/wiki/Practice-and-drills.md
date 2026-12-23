@@ -6,7 +6,8 @@ and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, Korean, Spanish, Lithuanian and Malay with translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
+[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, Spanish, with
+[noun gender, plurals and verb forms](#spanish-grammar-drills) and translation, Korean, Lithuanian and Malay with translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -259,6 +260,32 @@ The articles, person cues and word lists are in `apps/web/src/lib/features/pract
 reviewed by agents acting as native European Portuguese teachers, not yet by a person; the words, their forms and
 meanings come from your Portuguese dictionary (`pt-words`).
 
+## Spanish grammar drills
+
+The same three drills for a Spanish workspace (the Spanish of Spain), built from the words of your cards.
+
+- **Noun gender** shows a noun you study and two buttons, **el** and **la**; after the answer the noun is shown with
+  its article (la casa). A feminine noun that begins with a stressed a takes el in the singular (el agua, el hacha) and
+  is never asked, so the drill never teaches la agua; nouns used only in the plural (gafas), numerals, letters,
+  months (no article: en julio), person nouns that take both articles (el or la cliente) and words the dictionary also
+  lists as nouns (el comer) are not asked either.
+- **Plurals** shows a noun you study that ends in a consonant and whose plural changes a letter or an accent, with its
+  article (la luz), and asks its plural (las ___) among three or four forms: the right one and the ones made by adding
+  -es with and without the word's accents (luces, luzes; canciones, canciónes; exámenes, examenes; árboles, arboles);
+  the plain -s form (luzs, cancións) only when there would be fewer than three forms without it. A noun whose plural
+  is just -es (ciudades) or -s (casas) is not asked.
+- **Verb forms** shows a verb you study, a tense (present, preterite, imperfect, with its Spanish name: the preterite
+  is the pretérito indefinido) and a person (yo ___, tú ___, él ___, nosotros ___, vosotros ___, ellos ___), and you
+  choose the form among the tense's six forms. Vosotros is asked: it is the plural you of Spain; the él form is also
+  the form of ella and usted, the ellos form of ellas and ustedes. Verbs said of no person (llover), verbs like gustar
+  and verbs used only with a pronoun (quejarse) are left out.
+
+The meaning shown under a word is its first one that the dictionary does not label archaic, obsolete, dated or as
+Latin America's (tomar is not shown as "chiefly Latin America"). The articles, person cues and word lists are in
+`apps/web/src/lib/features/practice/grammarData/es.json` (CC BY 4.0), reviewed by AI agents acting as native teachers
+of the Spanish of Spain (`REVIEW-es.md`), not yet by a person; the words, their forms and meanings come from your
+Spanish dictionary (`es-words`).
+
 ## Practice exams (Japanese)
 
 **Practice → Practice exams** offers an exam in the style of the JLPT when the server has an exam pack for the
@@ -276,6 +303,9 @@ a **short exam** (the same parts, fewer questions, 30 minutes) or **one part onl
   explanation, the **words to add** as cards (to your general deck) and the **grammar to repeat** with links to its
   lessons. With an AI key, **Ask the tutor** writes a short note on what to work on next. **Print or save as PDF**
   opens a printable report. Earlier reports and a score trend are under **All reports**.
+
+Once you have opened Practice exams online, the app keeps every level on the device, so you can start an exam without
+a connection, and a handed-in exam is sent when you are back online.
 
 A handed-in exam is a study event (`exam`) that keeps a copy of its questions, so its report stays the same when the
 pack changes; it counts one point on the heatmap. For developers: `docs/contracts/exam-packs/README.md`.

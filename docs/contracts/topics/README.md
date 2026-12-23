@@ -39,20 +39,21 @@ from the Basic Korean Dictionary's semantic categories and keeps its licence, CC
 ```
 
 A server accepts a file when: `version` is 1; `language` is `[a-z]{2,3}`; `license` is `CC-BY-SA-4.0` or
-`CC-BY-SA-2.0-KR` (contract 271: labels adapted from the Basic Korean Dictionary); `attribution`
+`CC-BY-SA-2.0-KR` (contract 274: labels adapted from the Basic Korean Dictionary); `attribution`
 is set; reviewer ids are `[a-z0-9][a-z0-9-]{0,39}` and distinct; there are 1–50,000 labels; and each label has:
 
 - `key` — the dictionary entry key (zh: the simplified form; ja: `j:<ent_seq>`; ru: the `ru-words` key `<stressed
   form>|<part of speech>`, #723; pt: the `pt-words` key `<headword>|<part of speech>`, with `|<n>` for a numbered
-  homograph, #747; ko: the `ko-words` key `krdict:<id>`, `krdict:<id>/<written>` for a phrase (`krdict:<id>/<n>` past the 100-character key limit), one Basic Korean
+  homograph, #747; es: the `es-words` key, the same shape, #207; ko: the `ko-words` key `krdict:<id>`, `krdict:<id>/<written>` for a phrase (`krdict:<id>/<n>` past the 100-character key limit), one Basic Korean
   Dictionary entry, so homographs are labelled apart, #209), and `form` — the word as a level list writes it, both 1–100 bytes; `reading` optional (the list's
   reading, ≤ 100 bytes; Chinese labels carry none, a label is the whole simplified-form entry with all its readings;
-  Russian labels carry the stressed form; Portuguese and Korean labels carry none);
+  Russian labels carry the stressed form; Portuguese, Spanish and Korean labels carry none, as `pt-levels` and `es-levels` name none);
 - `sense` — absent (0) for the whole word, else 1–99: the 1-based sense of the entry as the importer numbers it (one
   CC-CEDICT line per sense; JMdict senses with an English gloss). A sense row exists only where a common sense
-  belongs to a different topic than the word. Russian, Portuguese and Korean labels have none (Korean labels start from
-  the dictionary's classification of the entry, which is not given per sense). Russian and Portuguese senses come from the
-  meaning pack (`openrussian-en` or `openrussian-de`; `enwiktionary-pt-en` or `dewiktionary-pt-de`), so a sense number
+  belongs to a different topic than the word. Russian, Portuguese, Spanish and Korean labels have none (Korean labels start from
+  the dictionary's classification of the entry, which is not given per sense). Russian, Portuguese and Spanish senses come from the
+  meaning pack (`openrussian-en` or `openrussian-de`; `enwiktionary-pt-en` or `dewiktionary-pt-de`; `enwiktionary-es-en`
+  or `dewiktionary-es-de`), so a sense number
   would name another meaning in each workspace;
 - `topics` — 1 to 3 distinct ids of the list, best first;
 - `confidence` — in (0, 1]: the outcome of the review (below), not a probability;
@@ -77,7 +78,7 @@ teacher agent decides, seeing both versions and reasons. `confidence`:
 | `confirmed` | both teachers confirmed the suggestion | 0.95 |
 | `changed` | both teachers made the same change | 0.90 |
 | `adjudicated` | they differed; the third chose one teacher's version (0.80) or wrote its own (0.70) | 0.80 / 0.70 |
-| `disputed` | they differed and no decision was recorded | 0.50 |
+| `disputed` | they differed and no decision was recorded, or no teacher has read the word yet (`by` then names only the labeller) | 0.50 |
 | `suggested` | no teacher has reviewed the suggestion yet (`by` names the labeller; the Korean labels, reviewed by agents acting as Korean teachers only in samples and not yet by a person, #209) | 0.40 |
 | `picture` | from the picture's group, no teacher review | 0.60 |
 | `owner` | set by the owner | any |

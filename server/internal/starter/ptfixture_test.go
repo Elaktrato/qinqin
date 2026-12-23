@@ -8,6 +8,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"qinqin/internal/starter"
 )
 
 // ptFixture is the cut of the Portuguese packs the Starter set is resolved against (testdata/pt, #748): pt-words is a
@@ -37,13 +39,20 @@ func TestWritePortugueseFixture(t *testing.T) {
 	if src == "" {
 		t.Skip("QINQIN_PT_PACKS is not set")
 	}
-	set := shippedSet(t, "pt")
+	writeFixture(t, src, shippedSet(t, "pt"), ptFixture, ptFixturePacks, ptKeptAttrs)
+}
+
+// writeFixture writes the cut of a language's packs a Starter set is resolved against (testdata/pt, testdata/es): every
+// entry of the first pack (the language-only words) whose written form the set uses, with only the attrs kept, then
+// those entries' meanings in each meaning pack, one entry per line, and each pack's manifest as it is.
+func writeFixture(t *testing.T, src string, set starter.Set, fixture string, packs []struct{ dir, file string }, keptAttrs []string) {
+	t.Helper()
 	forms := map[string]bool{}
 	for _, w := range set.Words {
 		forms[w.Form] = true
 	}
 	keys := map[string]bool{}
-	for _, p := range ptFixturePacks {
+	for i, p := range packs {
 		raw, err := os.ReadFile(filepath.Join(src, p.dir, p.file))
 		if err != nil {
 			t.Fatal(err)
@@ -57,7 +66,7 @@ func TestWritePortugueseFixture(t *testing.T) {
 		var kept []string
 		for _, e := range body.Entries {
 			key, _ := e["key"].(string)
-			if p.dir == "pt-words" {
+			if i == 0 {
 				written, _ := e["written"].(string)
 				if !forms[written] {
 					continue
@@ -65,7 +74,7 @@ func TestWritePortugueseFixture(t *testing.T) {
 				keys[key] = true
 				if attrs, ok := e["attrs"].(map[string]any); ok {
 					for k := range attrs {
-						if !slices.Contains(ptKeptAttrs, k) {
+						if !slices.Contains(keptAttrs, k) {
 							delete(attrs, k)
 						}
 					}
@@ -81,7 +90,7 @@ func TestWritePortugueseFixture(t *testing.T) {
 			}
 			kept = append(kept, strings.TrimSuffix(b.String(), "\n"))
 		}
-		dir := filepath.Join(ptFixture, p.dir)
+		dir := filepath.Join(fixture, p.dir)
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			t.Fatal(err)
 		}

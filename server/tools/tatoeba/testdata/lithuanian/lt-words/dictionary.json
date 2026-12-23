@@ -1,0 +1,17 @@
+{"entries":[
+{"written": "aš", "key": "aš|pronoun", "kind": "word", "pos": ["pronoun"], "readings": [{"type": "stress", "value": "àš"}]},
+{"written": "jis", "key": "jis|pronoun", "kind": "word", "pos": ["pronoun"], "readings": [{"type": "stress", "value": "jìs"}]},
+{"written": "mes", "key": "mes|pronoun", "kind": "word", "pos": ["pronoun"], "readings": [{"type": "stress", "value": "mẽs"}]},
+{"written": "skaityti", "key": "skaityti|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "skaitýti"}]},
+{"written": "knyga", "key": "knyga|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "knygà"}]},
+{"written": "senas", "key": "senas|adjective", "kind": "word", "pos": ["adjective"], "readings": [{"type": "stress", "value": "sẽnas"}]},
+{"written": "būti", "key": "būti|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "bū́ti"}]},
+{"written": "antis", "key": "antis|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "ántis"}]},
+{"written": "plaukti", "key": "plaukti|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "plaũkti"}]},
+{"written": "katė", "key": "katė|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "katė̃"}]},
+{"written": "ir", "key": "ir|conjunction", "kind": "word", "pos": ["conjunction"], "readings": [{"type": "stress", "value": "ir̃"}]},
+{"written": "namas", "key": "namas|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "nãmas"}]},
+{"written": "didelis", "key": "didelis|adjective", "kind": "word", "pos": ["adjective"], "readings": [{"type": "stress", "value": "dìdelis"}]},
+{"written": "antis", "key": "antis|noun|2", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "añtis"}]},
+{"written": "vaikas", "key": "vaikas|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "vaĩkas"}]}
+]}

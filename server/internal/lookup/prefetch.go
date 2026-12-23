@@ -169,6 +169,7 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 	}
 	wins := make([][]rune, len(runes))
 	var hopKeys []string
+	seenHop := map[string]bool{}
 	for i := range runes {
 		// In word mode only words are prefetched: a compound's parts are
 		// read when a word matches nothing whole.
@@ -182,6 +183,16 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 		wins[i], windows[i] = window, probes
 		if _, ok := words[i]; ok {
 			hopKeys = append(hopKeys, indexKeys(l.Code, window, probes)[1:]...)
+			// The verb forms a Spanish word may be with its pronouns, and the
+			// pronouns (encliticProbes, addEnclitics).
+			for _, r := range lang.EncliticReadings(l.Code, string(window)) {
+				for _, w := range append([]string{r.Stem}, r.Pronouns...) {
+					if k := lemmaforms.Key(l.Code, w); !seenHop[k] {
+						seenHop[k] = true
+						hopKeys = append(hopKeys, k)
+					}
+				}
+			}
 		}
 	}
 	// The keys of the words' deinflections (forms.go hops), in one more read.

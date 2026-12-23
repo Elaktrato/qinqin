@@ -22,7 +22,7 @@
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
 	import { Button, ProgressLine, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
-	import { defaultServerLanguages, meaningsFor, seedSize } from './setupServer';
+	import { byLabel, defaultServerLanguages, meaningsFor, seedSize } from './setupServer';
 
 	type Deps = {
 		get: () => Promise<ServerLanguages>;
@@ -48,7 +48,9 @@
 	let picked = $state<string[] | null>(null);
 	let meaningsPicked = $state<string[] | null>(null);
 	const languages = $derived(picked ?? defaults.languages);
-	const meanings = $derived(meaningsFor(shown, languages));
+	const meanings = $derived(byLabel(meaningsFor(shown, languages), (m) => languageName(m.code), getLanguage()));
+	// Listed by name in the interface language, as the learner's own Setup lists them.
+	const offered = $derived(byLabel(shown.languages, (l) => languageLabel(l.code), getLanguage()));
 	const meaningsOn = $derived(
 		(meaningsPicked ?? defaults.meanings).filter((m) => meanings.some((x) => x.code === m))
 	);
@@ -165,7 +167,7 @@
 		<section aria-labelledby="setup-server-languages">
 			<SectionHeading id="setup-server-languages" text={t('app.setup.server.languages')} />
 			<ul class="rows">
-				{#each shown.languages as l (l.code)}
+				{#each offered as l (l.code)}
 					<li class="row">
 						<Flag code={l.code} size={24} decorative />
 						<SwitchRow

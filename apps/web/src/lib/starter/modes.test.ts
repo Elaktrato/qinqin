@@ -46,10 +46,14 @@ describe('study modes (Setup step 4)', () => {
 			'drill:sentence-dictation',
 			'drill:hear-pitch'
 		]);
-		// Spanish has translation (#207) and sentence dictation; a language without a profile lists no drill.
+		// Spanish has translation (#207), sentence dictation and its grammar drills (#207, Spanish plan S6); a language
+		// without a profile lists no drill.
 		expect(keys(['es']).filter((k) => k.startsWith('drill:'))).toEqual([
 			'drill:translation',
-			'drill:sentence-dictation'
+			'drill:sentence-dictation',
+			'drill:genders',
+			'drill:plurals',
+			'drill:verb-forms'
 		]);
 		expect(keys(['fr']).filter((k) => k.startsWith('drill:'))).toEqual([]);
 	});

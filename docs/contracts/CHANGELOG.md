@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence (contract 271)
+## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence (contract 274)
 
 - **`topics/labels.json`** (#209, Korean plan K13): a labels file may have `license` `CC-BY-SA-2.0-KR` (labels adapted
   from the Basic Korean Dictionary keep its licence), and an agent label may have `review` `suggested` (confidence
@@ -14,7 +14,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `ko-words`, keyed `krdict:<id>` (homographs apart), all `suggested` until their teacher review, so a Korean course
   fills its units by theme. No route's answer changes shape.
 
-## Korean in the Reader, Korean Starter words (contract 270)
+## Korean in the Reader, Korean Starter words (contract 273)
 
 - **`languages/profiles.json`, `ko`**: `wordCounts` and `translation` are true (#209, Korean plan K18): the Reader takes
   Korean books and counts their words, each word led to its dictionary form by the `ko-lemma` rules (particles and
@@ -27,6 +27,54 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   offer, the Settings section and the Starter deck `d-starter-ko` appear there. Three Korean histories.
 - `GET /api/starter-sets` lists the new set `starter-ko` (153 words named by `ko-words` key, `krdict:<id>`); its
   answers are unchanged.
+
+## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 272)
+
+- **The Reader and the add-on read Spanish** (#207, Spanish plan S8): `languages/profiles.json`, `es`: `wordCounts`
+  true (word counts, word states, the Words tab and the Reader's upload language, through `es-forms`) and `clitics`
+  the object pronouns Spanish joins to a verb (me, te, se, nos, os, lo, la, los, las, le, les: `pronoun`). A lookup of
+  a verb with pronouns joined (dámelo, levantarse, diciéndole) gives the verb with the chain `pronoun me`, `pronoun
+  lo` before the form's reason, then each pronoun as a part with the reason `attached pronoun`
+  (`lemma/README.md`, "Spanish enclitic pronouns"). The lookup answer's shape is unchanged.
+
+- **A bundled `es-course`** (#207, Spanish plan S7): the course list (`GET /api/courses`) can now hold a Spanish course,
+  with a start section whose units open `es-grammar`'s sounds lessons and level sections filled from `es-levels`. The
+  course format and the answers are unchanged; a client shows it as any other course.
+- **`languages/profiles.json`, `es`**: `genderAid` `grammar` (a noun's gender from es-words' `grammar` attr), `ipa`
+  true (its IPA readings follow Show IPA on cards, `settings/ipa-cards.json` gains Spanish cases) and `grammarDrills`
+  `["genders", "plurals", "verb-forms"]` (#207, Spanish plan S6).
+- **`drills/README.md`, "Grammar drills"**: Spanish's drill data (`grammarData/es.json`: el, los; la, las; the
+  present, preterite and imperfect with a frame for each of the six persons, vosotros included) read by the parser it
+  shares with Portuguese; `genders` asks el or la and never a feminine noun whose IPA begins with a stressed a (el
+  agua); `plurals` asks a noun ending in a consonant whose plural changes a letter or an accent, with the -es and -s
+  forms of the word with and without its accents (and -ces for -z) as the other choices; `verb-forms` asks six persons.
+  The drill ids and events are unchanged.
+- `GET /api/starter-sets` lists the new set `starter-es` (151 words of the Spanish of Spain named by `es-words` key,
+  #207); its answers are unchanged. Spanish has no Starter profile yet (`starter/README.md`), so no Starter deck or
+  Starter mode appears for it.
+- **`topics/`** (`README.md`): Spanish labels (`labels/es.json`) are keyed to `es-words` entries like the Portuguese
+  ones; review `disputed` (0.50) also marks a word no teacher has read yet, with `by` naming only the labeller.
+- **A bundled deck pack, `es-decks`** (#207): eight theme decks of the Spanish of Spain in the `decks-json` format of
+  `deck-packs/`, each word an `es-words` entry key with its `form` and no `reading`, as `pt-decks` has them; the Spain
+  and Latin America deck in pairs. No change to the routes or the format.
+
+## Lithuanian tables and forms (contract 271)
+
+- **`inflection/tables.json`** (version 4, #206): declension rows `locative` and `vocative` (after `prepositional`,
+  before `short`), columns `masculine-plural` and `feminine-plural` (a Lithuanian adjective, after `plural`) and the
+  tense `past-frequentative` (after `past`); three Lithuanian cases. The two cases that showed an unknown case with
+  `vocative` now use `ablative`.
+- **`lemma/forms.json`** labels: `freq` is "past frequentative"; `loc2` "locative" as before (a Lithuanian locative).
+- **Levels packs** (`levels.json`, #203): an entry `{"form", "reading", "key"}` may name its word by dictionary entry
+  key, tried first, as a deck pack's entry does (`deck-packs/README.md`); without a live word of that key the form and
+  reading resolve as before. `lt-levels` gives keys: Lithuanian words spelt alike fold to one plain reading.
+
+## Malay Starter words (contract 270)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `ms` (Malay, #210) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  written word. Two new histories cover it. The server's Starter sets gain `starter-ms` (158 words, each naming its
+  `enwiktionary-ms-en` or `ms-en-ai` entry by key).
 
 ## Korean Hanja, the Hangul keyboard: the profile's `hanja`, search by a word's Hanja, clusters in initial queries (contract 269)
 

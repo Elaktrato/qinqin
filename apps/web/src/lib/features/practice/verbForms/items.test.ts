@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { parsePtDrillData } from '../grammarData/portuguese';
 import pt from '../grammarData/pt.json';
 import { ptBase } from '../grammarData/testing/ptBase';
+import es from '../grammarData/es.json';
+import { ES_SPEC, parseRomanceDrillData } from '../grammarData/romance';
+import { esBase } from '../grammarData/testing/esBase';
 import { isRight, verbFormItems } from './items';
 
 const data = parsePtDrillData(pt)!;
@@ -72,5 +75,61 @@ describe('verbFormItems', () => {
 		const nos = items.find((i) => i.key === '1:preterite:1p')!.data!;
 		expect(isRight(nos, 'falámos')).toBe(true);
 		expect(isRight(nos, 'falamos')).toBe(false);
+	});
+});
+
+describe('Spanish verb forms (#207)', () => {
+	const spanish = parseRomanceDrillData(es, ES_SPEC)!;
+	const HABLAR = {
+		present: tense(['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan']),
+		preterite: tense(['hablé', 'hablaste', 'habló', 'hablamos', 'hablasteis', 'hablaron']),
+		imperfect: tense(['hablaba', 'hablabas', 'hablaba', 'hablábamos', 'hablabais', 'hablaban'])
+	};
+	const bases = new Map([
+		[1, esBase(1, 'hablar', { pos: 'verb' }, { conjugation: HABLAR, glosses: ['to speak'] })],
+		[2, esBase(2, 'llover', { pos: 'verb' }, { conjugation: HABLAR })],
+		[3, esBase(3, 'gustar', { pos: 'verb' }, { conjugation: HABLAR })]
+	]);
+
+	it('asks the six persons of Spain, vosotros among them', () => {
+		const items = verbFormItems([1], bases, spanish);
+		expect(items.map((i) => i.key)).toEqual(
+			['present', 'preterite', 'imperfect'].flatMap((t) =>
+				['1s', '2s', '3s', '1p', '2p', '3p'].map((p) => `1:${t}:${p}`)
+			)
+		);
+		const vosotros = items.find((i) => i.key === '1:preterite:2p')!.data!;
+		expect(vosotros).toMatchObject({
+			language: 'es',
+			answer: 'hablasteis',
+			frame: { before: 'vosotros ', after: '' }
+		});
+		expect([...vosotros.choices].sort()).toEqual(
+			['hablamos', 'hablaron', 'hablaste', 'hablasteis', 'hablé', 'habló'].sort()
+		);
+		expect(isRight(vosotros, 'hablasteis')).toBe(true);
+		expect(isRight(vosotros, 'hablaste')).toBe(false);
+	});
+
+	it('leaves out the verbs said of no person and the verbs like gustar', () => {
+		expect(verbFormItems([2, 3], bases, spanish)).toEqual([]);
+	});
+
+	it('shows the first meaning not labelled as Latin America’s (tomar), and leaves out graduar', () => {
+		const tomar = new Map([
+			[
+				1,
+				esBase(
+					1,
+					'tomar',
+					{ pos: 'verb' },
+					{ conjugation: HABLAR, glosses: ['(chiefly Latin America) to take', 'to have (a drink)'] }
+				)
+			],
+			[2, esBase(2, 'graduar', { pos: 'verb' }, { conjugation: HABLAR, glosses: ['(reflexive) to graduate'] })]
+		]);
+		const items = verbFormItems([1, 2], tomar, spanish);
+		expect(new Set(items.map((i) => i.data!.written))).toEqual(new Set(['tomar']));
+		expect(items[0].data!.gloss).toBe('to have (a drink)');
 	});
 });

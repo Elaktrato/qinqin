@@ -31,7 +31,8 @@ var repoRoot = filepath.Join("..", "..", "..")
 // ships (plugins/data/cedict and plugins/data/jmdict), imported with the real importer but cut down to the entries
 // that carry one of the set's forms or readings (every entry the resolver could choose between), and the Russian set
 // against its cut of ru-words and the two OpenRussian meaning packs (testdata/ru, rufixture_test.go), the Portuguese
-// set against its cut of pt-words and the two Wiktionary meaning packs (testdata/pt, ptfixture_test.go), the Korean set
+// set against its cut of pt-words and the two Wiktionary meaning packs (testdata/pt, ptfixture_test.go), the Spanish set
+// against its cut of es-words and its two Wiktionary meaning packs (testdata/es, esfixture_test.go), the Korean set
 // against its cut of ko-words and krdict-en (testdata/ko, kofixture_test.go). Every word must
 // resolve, to its own entry (its key's, when it names one), carrying the word's form (or kana) and its reading when
 // the set names one, and the picture
@@ -78,7 +79,7 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 	for _, fx := range []struct {
 		language, dir string
 		packs         []struct{ dir, file string }
-	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}, {"ko", koFixture, koFixturePacks}} {
+	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}, {"ms", msFixture, msFixturePacks}, {"es", esFixture, esFixturePacks}, {"ko", koFixture, koFixturePacks}} {
 		if words[fx.language] == nil {
 			continue
 		}

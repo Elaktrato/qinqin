@@ -184,6 +184,8 @@ func Lookup(ctx context.Context, q dbx.Querier, chars []string) ([]Form, string,
 		if err := rows.Scan(&f.PackID, &f.Char, &f.Script, &f.File, &f.Of, &f.Author, &f.License, &f.Page, &f.Revised, &f.SVG); err != nil {
 			return nil, "", fmt.Errorf("glyph-forms: lookup: %w", err)
 		}
+		// Forms imported before Read cleaned the credit still hold Commons' placeholder.
+		f.Author = CleanAuthor(f.Author, f.License)
 		if !slices.ContainsFunc(byChar[f.Char], func(o Form) bool { return o.Script == f.Script }) {
 			byChar[f.Char] = append(byChar[f.Char], f)
 		}

@@ -8,8 +8,8 @@ for your language says so.
 
 ## The bundled courses
 
-qinqin ships five courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`):
+qinqin ships six courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`, `es-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -45,9 +45,19 @@ qinqin ships five courses, installed with the other bundled packs (`zh-course`, 
   course leaves out about 100 words (word forms, names, Brazilian-only and genre words of a frequency band).
   Titles, explanations and translations are in English and in German, and a German interface opens the German grammar
   lessons (`pt-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set in Portugal.
+- **Spanish (Spain, ≈ A1–B1):** the Spanish of Spain (*vosotros*, Spain's words, Madrid's /θ/ and jota); Latin
+  American forms are mentioned, not taught. A start section "Sounds and spelling": the five vowels, stress and the
+  written accent, b, v, d and the two r sounds, c, z, s and the jota, ll, y, ch, ñ, h and x, diphthongs, linking and
+  intonation (the pronunciation lessons of the Spanish grammar, each sound written in IPA), then first phrases
+  (greetings, *tú*, *vosotros* and *usted*, please and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (16)
+  and ≈ B1 (15). The words come from `es-levels` (estimated levels, not the official Instituto Cervantes levels) once
+  your server has it; the course leaves out about 130 words (forms of *un* and the vulgar and genre words of a
+  frequency band). Titles, explanations and translations are in English and in German, and a German interface opens
+  the German grammar lessons (`es-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set
+  in Spain. It was reviewed by agents acting as native-speaker teachers of the Spanish of Spain, not yet by a person.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
-≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese) each end with a short reading text written for the course, with a translation; it uses the words you have met
+≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese and Spanish) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
