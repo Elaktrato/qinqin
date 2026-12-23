@@ -66,62 +66,86 @@ type StressMark struct {
 	Mark  rune
 }
 
-// StressMarks is the marks stressed writes into text, which spells the same
-// word or words without them (ApplyStress): Russian stress (U+0301 on a
-// Cyrillic letter; a grave there is secondary stress and gives none) and
-// Lithuanian accents (an acute, grave or tilde on a Latin letter). The
-// letters must be equal once stressed's marks are stripped (StripInWord) and
-// both are lower-cased; text may have no such marks of its own.
+// StressMarks is the marks stressed writes into text (ApplyStress), letter
+// by letter (NFD clusters: a base character and the marks after it; case
+// aside, by strings.ToLower): a letter of stressed that equals the text's is
+// unmarked; one that equals it once its in-word marks are dropped (Russian
+// U+0301 and U+0300 on a Cyrillic letter; an acute, grave or tilde on a
+// Latin letter and the dot of an accented i) gives a mark at that letter's
+// code-point index in text (NFC): U+0301 on a Cyrillic letter (a grave there
+// is secondary stress and gives none), the acute, grave or tilde on a Latin
+// one. A text letter's own Latin accent stays a letter (café in a Russian
+// sentence). False when the letters differ, or text has Russian stress marks
+// of its own (ё and е differ). The web port is stress.ts stressMarks.
 func StressMarks(text, stressed string) ([]StressMark, bool) {
-	t := []rune(norm.NFC.String(text))
-	if StripInWord(text) != string(t) {
+	if StripStress(text) != norm.NFC.String(text) {
 		return nil, false
 	}
-	plain := []rune(StripInWord(stressed))
-	if len(plain) != len(t) {
+	tc, sc := clusters(text), clusters(stressed)
+	if len(tc) != len(sc) {
 		return nil, false
 	}
-	for i := range t {
-		if unicode.ToLower(t[i]) != unicode.ToLower(plain[i]) {
-			return nil, false
-		}
+	// Lower-cased as the web port's goLower does, one code point at a time
+	// (İ is i); strings.EqualFold folds otherwise.
+	same := func(a, b string) bool {
+		la, lb := strings.ToLower(norm.NFC.String(a)), strings.ToLower(norm.NFC.String(b))
+		return la == lb
 	}
 	marks := []StressMark{}
-	add := func(i int, m rune) {
-		if i >= 0 && (len(marks) == 0 || marks[len(marks)-1].Index != i) {
-			marks = append(marks, StressMark{i, m})
-		}
-	}
-	i := -1         // the index in plain of the last rune kept
-	base := rune(0) // the last letter (not a mark), as decomposed
-	// One rune of the NFC spelling at a time: a composed letter (ĩ, ѐ) is
-	// one letter of plain whatever marks it loses; a mark written on its own
-	// (l + U+0303) is a mark of the letter before.
-	for _, r := range norm.NFC.String(stressed) {
-		if !unicode.Is(unicode.Mn, r) {
-			i++
-			parts := []rune(norm.NFD.String(string(r)))
-			base = parts[0]
-			for _, m := range parts[1:] {
-				if writtenInWord(base, m) {
-					add(i, m)
+	at := 0
+	for i, t := range tc {
+		s := sc[i]
+		if !same(string(t), string(s)) {
+			base := s[0]
+			kept := []rune{base}
+			var mark rune
+			for _, m := range s[1:] {
+				if !strippedInWord(base, m) {
+					kept = append(kept, m)
+				}
+				if mark == 0 && writtenInWord(base, m) {
+					mark = m
 				}
 			}
-			continue
+			if !same(string(t), string(kept)) {
+				return nil, false
+			}
+			if mark != 0 {
+				marks = append(marks, StressMark{at, mark})
+			}
 		}
-		switch {
-		case writtenInWord(base, r):
-			add(i, r)
-		case strippedInWord(base, r):
-			// secondary stress, or the dot that goes with an accent mark (i̇̃)
-		default:
-			i++ // a mark of its own that stays in plain
-		}
-	}
-	if i != len(plain)-1 {
-		return nil, false
+		at += len([]rune(norm.NFC.String(string(t))))
 	}
 	return marks, true
+}
+
+// clusters cuts s (NFD) into letters: a base character and the marks after
+// it; a leading mark is a letter of its own.
+func clusters(s string) [][]rune {
+	var out [][]rune
+	for _, r := range norm.NFD.String(s) {
+		if unicode.Is(unicode.Mn, r) && len(out) > 0 {
+			out[len(out)-1] = append(out[len(out)-1], r)
+		} else {
+			out = append(out, []rune{r})
+		}
+	}
+	return out
+}
+
+// StripReading removes the marks of language's in-word reading from s:
+// Russian stress where the profile folds stress, Lithuanian accents where it
+// folds accents; a Latin accent in Russian text (café) stays. The web port is
+// stress.ts stripReading.
+func StripReading(language, s string) string {
+	p := ProfileOf(language)
+	if p.Folds(FoldStress) {
+		s = StripStress(s)
+	}
+	if p.Folds(FoldAccents) {
+		s = StripAccents(s)
+	}
+	return s
 }
 
 // strippedInWord reports whether StripInWord drops m, a mark of base:

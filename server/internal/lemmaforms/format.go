@@ -191,7 +191,7 @@ func parseLine(language string, text []byte) (Row, error) {
 			return Row{}, fmt.Errorf("stressed form longer than %d code points", MaxStressedRunes)
 		case !norm.NFC.IsNormalString(r.Stressed):
 			return Row{}, errors.New("stressed form not in NFC")
-		case lang.StripInWord(r.Stressed) != r.Form:
+		case lang.StripReading(language, r.Stressed) != r.Form:
 			return Row{}, fmt.Errorf("stressed form %q is not the form %q with stress marks", r.Stressed, r.Form)
 		}
 	}

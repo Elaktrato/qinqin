@@ -16,10 +16,10 @@ of this review.
    ∂, п as n, г as a slanted г, б as δ, ш as w); round 5 checks them against the faces #713 pinned.
 2. **Two teachers, independently** (`claude -p --effort high`, no tools), with the whole content and a description of
    how the trainer shows it:
-   - `ru-teacher-1`: a native Russian speaker from Moscow, fifteen years teaching РКИ to adults, ТРКИ elementary to
-     first level, strict about stress, ё and natural register;
-   - `ru-teacher-2`: a native Russian speaker from Saint Petersburg who grew up partly in Germany, teaches Russian to
-     German- and English-speaking adults and writes graded readers; checks the German and English too.
+    - `ru-teacher-1`: a native Russian speaker from Moscow, fifteen years teaching РКИ to adults, ТРКИ elementary to
+      first level, strict about stress, ё and natural register;
+    - `ru-teacher-2`: a native Russian speaker from Saint Petersburg who grew up partly in Germany, teaches Russian to
+      German- and English-speaking adults and writes graded readers; checks the German and English too.
 3. **Adjudicator** (`ru-adjudicator`, the head of an РКИ department), who saw both reviews and the builder's facts
    (one Latin label per letter for every learner, the face the italics are drawn in, how a round is built, what the
    key hints name) and decided every point.
@@ -35,8 +35,8 @@ of this review.
   first rule, **Latin letters / Umschrift**, says how to read the transliteration and the brackets. Ъ and Ь are
   labelled `"` and `'` in the chart (the English names were English text for German learners); their names moved to
   the notes.
-- **Blocking points fixed.** Й was "the short i" (reads as the vowel of *sit*); "j" in English brackets ([padjést]
-  reads as *jam*); German brackets wrote ж as sch, so жи and ши looked alike; softness marked in some brackets only;
+- **Blocking points fixed.** Й was "the short i" (reads as the vowel of _sit_); "j" in English brackets ([padjést]
+  reads as _jam_); German brackets wrote ж as sch, so жи and ши looked alike; softness marked in some brackets only;
   the reduction rule said "further from the stress" although го́род has [ə] right after it; the е/я rule's own example
   сего́дня ends in [ə]; the soft-sign rule showed ночь, where ь softens nothing; семья́ "said apart" taught a pause.
 - **Words.** Dropped банк, теа́тр (an unstressed е before а no rule covers) and щи (for борщ); added вы, здра́вствуйте,
@@ -54,7 +54,7 @@ of this review.
 
 - **Blocking points fixed.** Э's example эта́ж has an unstressed [i] (now э́хо); ещё's note says there is no y after
   щ; German Г "nie wie g in Garage" (Garage starts with a plain g; now Genie) and Ж "g in Garage" (now Etage); the
-  German Latin rule warns against scht/schp in стол, спаси́бо; the English one says u is never as in *bus* ([mush],
+  German Latin rule warns against scht/schp in стол, спаси́бо; the English one says u is never as in _bus_ ([mush],
   [yuk]); "zeigt, welche" (comma).
 - **Also applied.** О unstressed can be а or ə; Ш like Ж (tongue further back); И "except ж, ш, ц"; ёлка "New Year tree
   (Christmas tree); spruce"; notes for спаси́бо and стул; a German devoicing hint (Tag, Hund); мёд and ключ for ночь

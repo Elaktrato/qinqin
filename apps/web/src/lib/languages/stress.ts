@@ -4,6 +4,8 @@
 // fixture.
 
 import { ACUTE, GRAVE, TILDE, accentMark, isLatin, softDotted, stripAccents } from './accents';
+import { goLower } from './diacritics';
+import { folds } from './profiles';
 
 const DOT_ABOVE = '\u0307';
 const VOWELS = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ';
@@ -85,10 +87,21 @@ export function foldStressYo(s: string): string {
 
 /**
  * stripInWord: every mark a reading written in the word may carry removed: Russian stress (stripStress) and Lithuanian
- * accents (accents.ts stripAccents). Only a reading's own spelling is ever stripped this way.
+ * accents (accents.ts stripAccents), whatever the language: for a reading's own spelling only.
  */
 export function stripInWord(s: string): string {
 	return stripAccents(stripStress(s));
+}
+
+/**
+ * stripReading: the marks of `language`'s in-word reading removed from `s` (lang.StripReading): Russian stress where the
+ * profile folds stress, Lithuanian accents where it folds accents; a Latin accent in Russian text (café) stays.
+ */
+export function stripReading(language: string | null | undefined, s: string): string {
+	let out = s;
+	if (folds(language, 'stress')) out = stripStress(out);
+	if (folds(language, 'accents')) out = stripAccents(out);
+	return out;
 }
 
 /** strippedInWord: stripInWord drops `m`, a mark of `base`. */
@@ -111,36 +124,45 @@ export interface StressMark {
 	mark: string;
 }
 
+/** clusters: `s` (NFD) cut into letters, each a base character and the marks after it (a leading mark on its own). */
+function clusters(s: string): string[][] {
+	const out: string[][] = [];
+	for (const c of s.normalize('NFD')) {
+		if (isMark(c) && out.length > 0) out[out.length - 1].push(c);
+		else out.push([c]);
+	}
+	return out;
+}
+
 /**
- * stressMarks: the marks `stressed` writes into `text` (NFC), when `stressed` spells `text` once its marks are stripped
- * (stripInWord; letter by letter, case aside; ё and е differ) and `text` has no such marks of its own; else null
- * (docs/contracts/languages/stress.json and accents.json, apply). Russian: U+0301 on a Cyrillic letter (a grave, or a
- * composed ѐ, is secondary stress and gives none). Lithuanian: an acute, grave or tilde on a Latin letter.
+ * stressMarks: the marks `stressed` writes into `text` (docs/contracts/languages/stress.json and accents.json, apply),
+ * letter by letter (NFD clusters, case aside as Go lower-cases): a letter of `stressed` that equals the text's is
+ * unmarked; one that equals it once its in-word marks are dropped (Russian U+0301 and U+0300 on a Cyrillic letter;
+ * an acute, grave or tilde on a Latin letter and the dot of an accented i) gives a mark at that letter's code-point
+ * index in `text` (NFC): U+0301 on a Cyrillic letter (a grave is secondary stress and gives none), the acute, grave or
+ * tilde on a Latin one. A text letter's own Latin accent stays a letter (café in a Russian sentence). Null when the
+ * letters differ, or `text` has Russian stress marks of its own (ё and е differ).
  */
 export function stressMarks(text: string, stressed: string): StressMark[] | null {
-	const t = [...text.normalize('NFC')];
-	if (stripInWord(text) !== t.join('')) return null;
-	const plain = [...stripInWord(stressed)];
-	if (plain.length !== t.length) return null;
-	for (let i = 0; i < t.length; i++) if (t[i].toLowerCase() !== plain[i].toLowerCase()) return null;
+	if (stripStress(text) !== text.normalize('NFC')) return null;
+	const tc = clusters(text);
+	const sc = clusters(stressed);
+	if (tc.length !== sc.length) return null;
+	const same = (a: string, b: string) => goLower(a.normalize('NFC')) === goLower(b.normalize('NFC'));
 	const marks: StressMark[] = [];
-	const add = (index: number, mark: string) => {
-		if (index >= 0 && marks.at(-1)?.index !== index) marks.push({ index, mark });
-	};
-	let i = -1;
-	let base = '';
-	for (const c of stressed.normalize('NFC')) {
-		if (!isMark(c)) {
-			i++;
-			const parts = [...c.normalize('NFD')];
-			base = parts[0];
-			for (const m of parts.slice(1)) if (writtenInWord(base, m)) add(i, m);
-			continue;
+	let at = 0;
+	for (let i = 0; i < tc.length; i++) {
+		const t = tc[i].join('');
+		const [base, ...rest] = sc[i];
+		if (!same(t, sc[i].join(''))) {
+			const kept = rest.filter((m) => !strippedInWord(base, m));
+			if (!same(t, base + kept.join(''))) return null;
+			const mark = rest.find((m) => writtenInWord(base, m));
+			if (mark !== undefined) marks.push({ index: at, mark });
 		}
-		if (writtenInWord(base, c)) add(i, c);
-		else if (!strippedInWord(base, c)) i++;
+		at += [...t.normalize('NFC')].length;
 	}
-	return i === plain.length - 1 ? marks : null;
+	return marks;
 }
 
 /** stressedVowels: the code-point indices in `text` (NFC) of the letters `stressed` marks (stressMarks), else null. */
@@ -172,17 +194,7 @@ export interface StressPart {
  * one plain part when `stressed` gives no mark that fits (stressedVowels). The parts join to `text` (NFC).
  */
 export function stressParts(text: string, stressed: string | null | undefined): StressPart[] {
-	const marks = (stressed ? stressMarks(text, stressed) : null) ?? [];
-	const kinds = new Map(marks.map((m) => [m.index, m.mark]));
-	let at = 0;
-	return stressPartsAt(
-		text,
-		marks.map((m) => m.index)
-	).map((part) => {
-		const kind = part.mark ? accentKind(kinds.get(at)) : undefined;
-		at += [...part.text].length;
-		return kind ? { ...part, accent: kind } : part;
-	});
+	return stressPartsAt(text, (stressed ? stressMarks(text, stressed) : null) ?? []);
 }
 
 /** accentKind: the accent a mark draws other than the acute (StressPart.accent), else undefined. */
@@ -193,12 +205,34 @@ export function accentKind(mark: string | undefined): 'grave' | 'tilde' | undefi
 }
 
 /**
- * stressPartsAt: `text` cut at the code-point indices `marks` (stressMarksOf, a sentence's marks shifted to a piece of
- * it): each such letter a part of its own; an index outside the text, or not a letter, is left out.
+ * A mark at a code-point index of a text: a bare index draws the acute (Russian stress), a StressMark the mark it names
+ * (Lithuanian accents, #206).
  */
-export function stressPartsAt(text: string, marks: readonly number[]): StressPart[] {
+export type MarkAt = number | StressMark;
+
+/** markIndex: the code-point index of a mark. */
+export function markIndex(m: MarkAt): number {
+	return typeof m === 'number' ? m : m.index;
+}
+
+/** shiftMarks: marks moved by `by` code points (a sentence's marks for a piece of it), each keeping its mark. */
+export function shiftMarks(marks: readonly MarkAt[], by: number): MarkAt[] {
+	return marks.map((m) => (typeof m === 'number' ? m + by : { index: m.index + by, mark: m.mark }));
+}
+
+/**
+ * stressPartsAt: `text` cut at the code-point indices `marks` (stressMarksOf, a sentence's marks shifted to a piece of
+ * it): each such letter a part of its own, with its accent when a mark names a grave or tilde; an index outside the
+ * text, or not a letter, is left out.
+ */
+export function stressPartsAt(text: string, marks: readonly MarkAt[]): StressPart[] {
 	const points = [...text.normalize('NFC')];
-	const vowels = [...new Set(marks)]
+	const kinds = new Map<number, 'grave' | 'tilde' | undefined>();
+	for (const m of marks) {
+		const i = markIndex(m);
+		if (!kinds.has(i)) kinds.set(i, typeof m === 'number' ? undefined : accentKind(m.mark));
+	}
+	const vowels = [...kinds.keys()]
 		.filter((v) => Number.isInteger(v) && v >= 0 && v < points.length && /^\p{L}$/u.test(points[v]))
 		.sort((a, b) => a - b);
 	if (vowels.length === 0) return [{ text: points.join(''), mark: false }];
@@ -206,7 +240,8 @@ export function stressPartsAt(text: string, marks: readonly number[]): StressPar
 	let at = 0;
 	for (const v of vowels) {
 		if (v > at) parts.push({ text: points.slice(at, v).join(''), mark: false });
-		parts.push({ text: points[v], mark: true });
+		const accent = kinds.get(v);
+		parts.push(accent ? { text: points[v], mark: true, accent } : { text: points[v], mark: true });
 		at = v + 1;
 	}
 	if (at < points.length) parts.push({ text: points.slice(at).join(''), mark: false });

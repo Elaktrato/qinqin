@@ -15,7 +15,7 @@
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import { hasInWordReadings } from '#lib/languages/profiles.ts';
-	import { stripStress } from '#lib/languages/stress.ts';
+	import { shiftMarks, stripReading, type MarkAt } from '#lib/languages/stress.ts';
 	import { useSentenceStress } from '#lib/languages/useSentenceStress.svelte.ts';
 
 	let {
@@ -52,10 +52,10 @@
 		});
 	};
 	const stress = useSentenceStress();
-	const shift = (marks: readonly number[], start: number) => marks.map((m) => m - start);
-	// A Russian sentence's reading is its stressed spelling (drawn in the text), never a line of its own.
+	const shift = (marks: readonly MarkAt[], start: number) => shiftMarks(marks, -start);
+	// A Russian (or Lithuanian) sentence's reading is its stressed spelling (drawn in the text), never a line of its own.
 	const ownReading = (sentence: Sentence) =>
-		hasInWordReadings(language) && stripStress(sentence.pinyin ?? '') === sentence.hanzi;
+		hasInWordReadings(language) && stripReading(language, sentence.pinyin ?? '') === sentence.hanzi;
 
 	// Pack sentences carry their source pack; user sentences have no
 	// pack, so they are labelled with the user that wrote them, or with the

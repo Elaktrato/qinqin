@@ -5,18 +5,19 @@
 import { existingApp } from '#lib/context/context.ts';
 import { hasInWordReadings } from './profiles';
 import { sentenceMarks } from './sentenceStress';
+import type { StressMark } from './stress';
 
 /** SentenceStressView: the stress marks of sentences, loaded once per text from the session's cache. */
 export class SentenceStressView {
-	readonly #cache: () => Map<string, Promise<number[]>> | null;
-	#marks = $state.raw(new Map<string, readonly number[]>());
+	readonly #cache: () => Map<string, Promise<StressMark[]>> | null;
+	#marks = $state.raw(new Map<string, readonly StressMark[]>());
 
-	constructor(cache: () => Map<string, Promise<number[]>> | null) {
+	constructor(cache: () => Map<string, Promise<StressMark[]>> | null) {
 		this.#cache = cache;
 	}
 
 	/** The marks of `text` (code-point indices); `given` a stressed spelling the sentence carries (its reading). */
-	marks(language: string, text: string, given?: string | null): readonly number[] {
+	marks(language: string, text: string, given?: string | null): readonly StressMark[] {
 		if (text === '' || !hasInWordReadings(language)) return [];
 		const key = `${language}\u0000${text}\u0000${given ?? ''}`;
 		const known = this.#marks.get(key);

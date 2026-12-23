@@ -5,9 +5,9 @@
 	// copying, selecting or reading the text aloud gives it as written. When `stressed` does not spell `text` (another
 	// word, е for ё, no mark), the text is plain. `marks` (code-point indices of `text`, a sentence's marks from
 	// lib/languages/sentenceStress) stand in for `stressed`.
-	import { stressParts, stressPartsAt } from '#lib/languages/stress.ts';
+	import { stressParts, stressPartsAt, type MarkAt } from '#lib/languages/stress.ts';
 
-	let { text, stressed, marks }: { text: string; stressed?: string | null; marks?: readonly number[] } = $props();
+	let { text, stressed, marks }: { text: string; stressed?: string | null; marks?: readonly MarkAt[] } = $props();
 	const parts = $derived(marks ? stressPartsAt(text, marks) : stressParts(text, stressed));
 </script>
 
