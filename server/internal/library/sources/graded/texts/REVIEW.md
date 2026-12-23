@@ -142,3 +142,26 @@ Findings for others:
   unless the dictionary's form entry is read (the level check does).
 - The segmenter reads `lava-loiça` as `lava` + `loiça` and German compounds with a linking s whole
   (`Weihnachtsmarkt`), so such words count as above the level even when their parts are known.
+
+## Malay (2026-12-23)
+
+`ms.json`: fifteen texts, five at each of ≈ A1–B1 of `ms-levels` (estimated, not an official list), in the Standard
+Malay of Malaysia: a new friend, breakfast at a kedai makan, rain, Kuala Lumpur; a lost phone, the doctor, Hari Raya
+and balik kampung, a birthday, the train to Ipoh; a first day at work, renting a room, durian, grandma's first
+smartphone, batik. Made the same way as the German, Russian and Portuguese texts: the level check with
+`enwiktionary-ms-en`, `ms-en-ai` and `ms-forms` (a reduplicated word, `kadang-kadang`, counts at its base word's
+level), two independent teachers (a Kuala Lumpur teacher of Malay to foreigners and a Penang university lecturer),
+adjudication, then a fresh third teacher (Johor Bahru).
+
+What the review changed: the quotation marks („…“ became “…”); `meminjamkan telefonnya kepada Amir` (lent, not gave)
+and the phone coming back; `ladang kelapa sawit`; `bercakap dalam bahasa Melayu`; `Awak pula?`; `Berapa semuanya?`
+and paying after the meal at the kedai makan (and a lower price); `sijil cuti sakit`; `solat Hari Raya`; `menyebut
+... sebagai “balik kampung”`; `pertengahan tahun`; `ada banyak salah ejaan`; `tanya nenek` after a quote; batik:
+`Batik Malaysia terkenal`, `Sekarang`, `Bagi cara pertama`, `mewarnakan`, and civil servants' batik days are a
+national rule (no "in some places", no "every month"). The teachers disagreed on `merasa` / `merasai` for tasting
+fruit; the third teacher's `merasa` (Kamus Dewan: to taste) was kept. The third teacher found no must; their two
+shoulds were applied.
+
+Findings for others:
+- `ms-forms` lacks many passive and affixed forms (`dibuat`, `digunakan`); words built on a known root then count as
+  unknown unless the dictionary has them whole.

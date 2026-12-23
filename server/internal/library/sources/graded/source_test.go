@@ -27,7 +27,7 @@ func TestShippedFiles(t *testing.T) {
 			t.Errorf("%s: the attribution does not say the texts were reviewed by agents", f.Language)
 		}
 	}
-	want := []string{"de", "ja", "pt", "ru", "zh"}
+	want := []string{"de", "ja", "ms", "pt", "ru", "zh"}
 	if !slices.Equal(langs, want) {
 		t.Fatalf("languages %v, want %v", langs, want)
 	}
@@ -106,9 +106,9 @@ func TestCatalogue(t *testing.T) {
 	all := graded.Catalogue("")
 	zh := graded.Catalogue("zh")
 	ja := graded.Catalogue("ja")
-	de, ru, pt := graded.Catalogue("de"), graded.Catalogue("ru"), graded.Catalogue("pt")
-	if len(all) != len(zh)+len(ja)+len(de)+len(ru)+len(pt) || len(zh) != 20 || len(ja) != 15 || len(de) != 15 || len(ru) != 15 || len(pt) != 15 {
-		t.Fatalf("catalogue: %d all, %d zh, %d ja, %d de, %d ru, %d pt", len(all), len(zh), len(ja), len(de), len(ru), len(pt))
+	de, ru, pt, ms := graded.Catalogue("de"), graded.Catalogue("ru"), graded.Catalogue("pt"), graded.Catalogue("ms")
+	if len(all) != len(zh)+len(ja)+len(de)+len(ru)+len(pt)+len(ms) || len(zh) != 20 || len(ja) != 15 || len(de) != 15 || len(ru) != 15 || len(pt) != 15 || len(ms) != 15 {
+		t.Fatalf("catalogue: %d all, %d zh, %d ja, %d de, %d ru, %d pt, %d ms", len(all), len(zh), len(ja), len(de), len(ru), len(pt), len(ms))
 	}
 	if d := de[0]; d.Scheme != "de-levels" || d.LevelName != "≈ A1" || d.Levels != 3 || d.Length <= 0 {
 		t.Fatalf("de entry = %+v", d)

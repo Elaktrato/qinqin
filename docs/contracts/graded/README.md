@@ -1,10 +1,10 @@
 # Graded readers (#231)
 
 Short stories, dialogues and informational texts written for qinqin at each level of a word level list: five a level,
-≈ HSK 1–4 (`hsk-words`), ≈ N5–N3 (`jlpt-words`) and the first three levels (A1–B1) of `de-levels`, `ru-levels` and
-`pt-levels`. Plan: `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
+≈ HSK 1–4 (`hsk-words`), ≈ N5–N3 (`jlpt-words`) and the first three levels (A1–B1) of `de-levels`, `ru-levels`,
+`pt-levels` and `ms-levels`. Plan: `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
 Owner code: `server/internal/library/sources/graded` (Go). The texts are embedded project data
-(`server/internal/library/sources/graded/texts/{de,ja,pt,ru,zh}.json`, CC BY 4.0, `NOTICE`, reviewed by agents acting as
+(`server/internal/library/sources/graded/texts/{de,ja,ms,pt,ru,zh}.json`, CC BY 4.0, `NOTICE`, reviewed by agents acting as
 teachers: `REVIEW.md`); no pack type (record 0008; plan Ruling 2). The library source `graded` serves them; a text is
 added to a workspace's library as a one-chapter book through `POST /api/library/sources/graded/import`.
 
@@ -61,14 +61,15 @@ with the server's segmenter (#348, #349) and then reads again, with the lowest-l
 match, each run of adjacent tokens above the declared level: the segmenter can split a text against its words or keep
 an expression of known words as one unlisted entry (#223 ruling 13). A word language is read word by word and not
 read again; its dictionary and form index packs (`words_test.go`: `enwiktionary-de-en`; `ru-words` and `ru-forms`;
-`pt-words` and `pt-forms`, with the language's lemma rules pack) are cut down to what the texts' words reach. A word
+`pt-words` and `pt-forms`; `enwiktionary-ms-en`, `ms-en-ai` and `ms-forms`, with the language's lemma rules pack) are cut down to what the texts' words reach. A word
 the dictionary has a short form entry for (German `bin`, `dem`, `gegangen`: "first-person singular present of sein")
-also counts at the level of the lemma that entry names, as a learner who knows `sein` reads `bin`. A client that counts
+also counts at the level of the lemma that entry names, as a learner who knows `sein` reads `bin`; a reduplicated
+word (Malay `kadang-kadang`) counts at its base word's level. A client that counts
 a text the same way (#183) uses the segmenter's tokens as they are.
 
 ## Catalogue (`GET /api/library/graded`)
 
-Signed-in; `?language=` narrows to one language (`de`, `ja`, `pt`, `ru`, `zh`; another code is an empty list). The answer is
+Signed-in; `?language=` narrows to one language (`de`, `ja`, `ms`, `pt`, `ru`, `zh`; another code is an empty list). The answer is
 `{"texts": [...]}` in file order (language, then the file's order: level by level). Each text: `id`, `language`,
 `scheme`, `level` (index), `levelName` (the scheme's name for it), `levels` (the number of levels of the file), `kind`,
 `title`, `length`, `names`, `glosses` (`{word, reading, meaning}`), `humanReviewed`. No paragraphs: a text is read as a

@@ -44,7 +44,7 @@ Any language can have a workspace; what it offers depends on the language's prof
 | Lithuanian (`lt`) | coming in v0.15.0: the language itself (accent marks, search) is in; its dictionaries are being built | none yet | none yet | dictation | not yet | accent marks in the word |
 | Spanish (`es`) | a small demo dictionary (the full Spanish of Spain is being built, #207) | none | none | translation, dictation | yes, through the form index, Gutenberg and the add-on | none |
 | Korean (`ko`) | Hanja readings (Unihan); the Basic Korean Dictionary with English or Spanish meanings and English Wiktionary arrive as remote packs | education Hanja (1,800); the dictionary's learner levels and a frequency list arrive with the remote packs | grammar in English or German (beginner to intermediate) | dictation, translation | yes, whole words (`ko-lemma`); no feeds yet | Hangul trainer, on-screen Hangul keys, Starter words |
-| Malay (`ms`) | none bundled yet | none | none | dictation, translation | no | none |
+| Malay (`ms`) | none bundled yet | none | none | dictation, translation | yes, through the form index, graded readers ≈ A1–B1 | none |
 
 The German, Russian and Portuguese dictionaries are remote packs like the Chinese and Japanese ones ([Russian](Data-and-licences#russian), [Portuguese](Data-and-licences#portuguese)): the image carries them, and a server installs those of the languages it is for. Flashcards, decks, the journal, stats and the rest work in every language.
 

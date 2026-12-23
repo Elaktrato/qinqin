@@ -6,6 +6,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -27,7 +28,13 @@ var wordPacks = map[string][]string{
 	"de": {"enwiktionary-de-en"},
 	"ru": {"ru-words", "ru-forms"},
 	"pt": {"pt-words", "pt-forms"},
+	"ms": {"enwiktionary-ms-en", "ms-en-ai", "ms-forms"},
 }
+
+// nopCloser is a writer whose Close does nothing (the file is closed on its own).
+type nopCloser struct{ io.Writer }
+
+func (nopCloser) Close() error { return nil }
 
 // dataDir is plugins/data of the repository.
 func dataDir(parts ...string) string {
@@ -101,7 +108,11 @@ func importWords(t *testing.T, sqlDB *sql.DB, language string, texts []string) {
 			t.Fatal(err)
 		}
 		if isForms(id) {
-			cutForms(t, language, filepath.Join(src, lemmaforms.File+".gz"), filepath.Join(dir, lemmaforms.File+".gz"), words, keep)
+			name := lemmaforms.File + ".gz"
+			if _, err := os.Stat(filepath.Join(src, name)); err != nil {
+				name = lemmaforms.File
+			}
+			cutForms(t, language, filepath.Join(src, name), filepath.Join(dir, name), words, keep)
 			p, err := pack.LoadPack(dir)
 			if err != nil {
 				t.Fatal(err)
@@ -131,7 +142,8 @@ func boolInt(b bool) int {
 	return 0
 }
 
-// cutForms copies the rows of a forms-tsv.gz whose form is one of words, and adds their lemmas to keep.
+// cutForms copies the rows of a forms-tsv file (gzipped when its name ends in .gz) whose form is one of words, and
+// adds their lemmas to keep.
 func cutForms(t *testing.T, language, from, to string, words, keep map[string]bool) {
 	t.Helper()
 	in, err := os.Open(from)
@@ -139,16 +151,24 @@ func cutForms(t *testing.T, language, from, to string, words, keep map[string]bo
 		t.Fatalf("%v (run make data)", err)
 	}
 	defer in.Close()
-	zr, err := gzip.NewReader(in)
-	if err != nil {
-		t.Fatal(err)
+	var r io.Reader = in
+	gz := strings.HasSuffix(from, ".gz")
+	if gz {
+		zr, err := gzip.NewReader(in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		r = zr
 	}
 	out, err := os.Create(to)
 	if err != nil {
 		t.Fatal(err)
 	}
-	zw := gzip.NewWriter(out)
-	sc := bufio.NewScanner(zr)
+	var zw io.WriteCloser = nopCloser{out}
+	if gz {
+		zw = gzip.NewWriter(out)
+	}
+	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 1<<20), 1<<20)
 	for sc.Scan() {
 		line := sc.Text()
@@ -249,10 +269,16 @@ var formOfGloss = regexp.MustCompile(`(?:\bof|\+) (\p{L}+)`)
 
 // formsOf maps each lower-case word of words that a dictionary of the language's wordPacks has a form entry for
 // (German: the irregular forms and the inflected articles and pronouns, which the lemma rules do not reach) to the
-// lemmas its glosses name. The level check counts such a word at its lemma's level: bin at sein's, dem at der's.
+// lemmas its glosses name, and a reduplicated word (x-x) to x. The level check counts such a word at its lemma's level: bin at sein's, dem at der's.
 func formsOf(t *testing.T, language string, words map[string]bool) map[string][]string {
 	t.Helper()
 	out := map[string][]string{}
+	for w := range words {
+		// A reduplicated word (Malay sama-sama, kadang-kadang) counts at its base word's level.
+		if a, b, ok := strings.Cut(w, "-"); ok && a == b && a != "" {
+			out[w] = append(out[w], a)
+		}
+	}
 	for _, id := range wordPacks[language] {
 		if isForms(id) {
 			continue

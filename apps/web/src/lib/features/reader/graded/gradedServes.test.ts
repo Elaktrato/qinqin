@@ -19,6 +19,7 @@ describe('lengthKey', () => {
 		expect(lengthKey('de')).toBe('reader.graded.lengthWords');
 		expect(lengthKey('ru')).toBe('reader.graded.lengthWords');
 		expect(lengthKey('pt')).toBe('reader.graded.lengthWords');
+		expect(lengthKey('ms')).toBe('reader.graded.lengthWords');
 		expect(lengthKey('zh')).toBe('reader.graded.length');
 		expect(lengthKey('ja')).toBe('reader.graded.length');
 	});
