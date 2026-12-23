@@ -114,7 +114,7 @@ test('a new learner goes from a new Portuguese workspace through the sounds, the
 	await page.getByRole('link', { name: 'Continue: The Portuguese of Portugal' }).click();
 	await playLesson(page);
 	await page.getByRole('link', { name: msg('courses.player.backToCourse') }).click();
-	const grammar = page.getByRole('link', { name: 'Continue: Grammar' });
+	const grammar = page.getByRole('link', { name: /^Continue: .+ · Grammar$/ });
 	await grammar.click();
 	await expect(page).toHaveURL(new RegExp(`/courses/play/${COURSE}/pt-start-welcome/grammar-sounds-ipa$`));
 	await playLesson(page, 'Reading the IPA: the symbols you will meet');

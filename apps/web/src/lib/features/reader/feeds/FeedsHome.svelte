@@ -40,7 +40,8 @@
 	let actionError = $state('');
 	let status = $state('');
 
-	// The "Just starting?" link only where the graded readers have texts in this language (null: not known yet).
+	// The "Just starting?" link only where the graded readers have texts in this language; null (not known yet,
+	// offline) keeps it, as the Read place keeps its Graded tile.
 	let graded = $state<boolean | null>(null);
 	$effect(() => {
 		const lang = language;
@@ -227,7 +228,7 @@
 				</li>
 			{/each}
 		</ul>
-		{#if graded === true && (level === 'beginner' || !levels.includes('beginner'))}
+		{#if graded !== false && (level === 'beginner' || !levels.includes('beginner'))}
 			<p class="hint">
 				{t('reader.feeds.gradedHint')} <a href={sourceTabHref(GRADED_SOURCE)}>{t('reader.feeds.gradedLink')}</a>
 			</p>
