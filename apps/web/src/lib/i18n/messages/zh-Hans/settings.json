@@ -329,6 +329,7 @@
 	"settings.audio.natural.title": "自然语音（来自服务器）",
 	"settings.audio.natural.unavailableNow": "自然语音暂时不可用，在恢复之前使用设备语音。",
 	"settings.audio.title": "音频",
+	"settings.audio.voiceLatinAmericanOnly": "此设备没有西班牙本土的西班牙语语音，因此使用拉丁美洲西班牙语语音。",
 	"settings.audio.voiceMissing": "这部手机没有安装{language}语音，因此设备语音无法朗读该语言。请在 Android 的文字转语音设置中安装语音包（选择你的引擎，然后点按“安装语音数据”）。",
 	"settings.audio.voiceSettings": "打开语音设置",
 	"settings.conjugation.intro": "“练习”中的活用专项练习会用这些形式考查你所学的动词和形容词。每个开启的形式都会逐词练习，并有各自的复习计划。",

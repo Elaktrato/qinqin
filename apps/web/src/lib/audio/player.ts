@@ -41,12 +41,12 @@ export interface Player {
 
 /**
  * The region whose voice a language prefers when none is asked for: mainland Chinese, Japanese of Japan, and the
- * Portuguese taught, Portugal's (#735, Portuguese plan ruling 8.9: most devices list a Brazilian voice first), and
- * Malaysia's Malay (#210).
+ * Portuguese taught, Portugal's (#735, Portuguese plan ruling 8.9: most devices list a Brazilian voice first), the
+ * Spanish taught, Spain's (#207), and Malaysia's Malay (#210).
  */
-const PREFERRED_REGION: Readonly<Record<string, string>> = { zh: 'cn', ja: 'jp', pt: 'pt', ms: 'my' };
-/** The languages whose taught variety is a region's: another region's voice speaks the other variety (pt: Brazil). */
-const TAUGHT_REGION: Readonly<Record<string, string>> = { pt: 'pt' };
+const PREFERRED_REGION: Readonly<Record<string, string>> = { zh: 'cn', ja: 'jp', pt: 'pt', es: 'es', ms: 'my' };
+/** The languages whose taught variety is a region's: another region's voice speaks the other variety (pt: Brazil; es: Latin America). */
+const TAUGHT_REGION: Readonly<Record<string, string>> = { pt: 'pt', es: 'es' };
 
 /** The region subtag of a language tag (zh-Hant-TW: tw), lower case; undefined when it names none. */
 function regionOf(tag: string): string | undefined {
@@ -60,7 +60,7 @@ function regionOf(tag: string): string | undefined {
 /**
  * deviceVoiceFor picks the voice for a language code ("zh", "ja") or a language with a region ("zh-TW", #568): any
  * voice whose language starts with the code, preferring one of the region asked for (zh-TW, zh-Hant-TW), then zh-CN,
- * ja-JP and pt-PT; null when the device has none.
+ * ja-JP, pt-PT and es-ES; null when the device has none.
  */
 export function deviceVoiceFor(lang: string, voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
 	const code = lang.toLowerCase().split(/[-_]/)[0];

@@ -1187,6 +1187,25 @@ owner's local session, which record what they read)
 | **Camões I.P. / QuaREPE / Português Fundamental** level lists | **Rejected**: copyrighted reference works, nothing reproduced; level labels never claim to be official | — | — | — |
 | **Priberam, Infopédia, Michaelis, Aulete, Houaiss, VOP/MorDebe, dict.cc, PONS, Linguee, machine translation** | **Rejected**: proprietary or no data licence | — | — | — |
 
+## Spanish (#207)
+
+Spanish as a study language with English and German meanings: the plan is
+`docs/superpowers/plans/2026-12-23-spanish-plan.md` (its §3 is the survey this section records). The variety taught is
+**Spain's** (Castilian: *vosotros*, Spain's words, the IPA of Madrid; owner, 2026-12-23); Latin American words and senses
+are shown and labelled, never taught as the norm. The Portuguese rules apply: one language pair per dictionary pack
+(es→en or es→de), shared data in language-only `es-*` packs, every licence read again from the source's own page when it
+is pinned. The hand-written `es-demo` pack (CC0 1.0) is retired once the packs below are pinned.
+
+**Sources surveyed (2026-12-23)**
+
+| Source | Use | Licence (as read; read again at pin time) | Notes |
+|---|---|---|---|
+| English Wiktionary via kaikki.org (`kaikki.org/dictionary/Spanish/`) | `es-words`, `enwiktionary-es-en`, `es-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 814,137 lines, 124,625 entries that are no form-of page; senses labelled `Spain` and `Latin-America` (and countries); verb tables with the combined clitic forms (*háblame*); IPA lines tagged Spain or Latin America where they differ |
+| German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Spanisch/`) | `dewiktionary-es-de` | CC BY-SA 4.0 / GFDL | 6,961 entries: German meanings are filled from the translation tables of German Wiktionary's German entries, as for Portuguese |
+| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/es/es_full.txt`) | `es-frequency`, `es-levels` | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018, Spain and Latin American subtitles mixed |
+| Tatoeba (`spa`, `eng`, `deu`, links) | sentence packs | CC BY 2.0 FR (some CC0 1.0) | both varieties: filtered for Spain's |
+| Instituto Cervantes, *Plan curricular* / *Niveles de referencia* | not used | copyrighted, no open licence | levels are estimates, labelled "≈ A1" and so on, never official |
+
 ## Pitch accent (#182)
 
 The licence check came first (plan `docs/superpowers/plans/2026-12-04-182-pitch-accent.md`, checked 2026-12-04).
