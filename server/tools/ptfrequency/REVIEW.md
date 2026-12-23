@@ -334,4 +334,16 @@ Not es-words headwords, so not placed: *mis*, *tus*, *padres*, *vacaciones* (*va
 (*duchar* placed); *regresar* is Latin American in English Wiktionary (`Latin-America, colloquial`), so it gets no
 level although it is used in Spain.
 
-Still to do: a round on the B1/B2 fill (`REPORT-levels.md`'s samples) and on the Top 500 after these fixes.
+## Round 2 (2026-12-23): the B1/B2 fill and the Top 500
+
+A teacher read the whole automatic fill (B1 1,300, B2 2,000 words) and the Top 500 of the CI build on the round 1
+placements: 236 keep-outs (feminine and plural forms such as *casada*, *esposas*; diminutives; participles whose
+infinitive is the card; names; English words; film interjections; Latin American words es-words does not mark: *acá*,
+*enojar*, *chequear*, *voltear*, *lastimar*, *billetera*, *refrigerador*), 21 moves (13 to A2: *acuerdo*, *razón*,
+*favor*, *tele*, *bici*...; 8 to B2: *dólar*, *señoría*, *majestad*, *alteza* and the informal *mierda*, *culo*,
+*cagar*, *teta*, as pt-levels does) and 23 stoplist lines (the strongest obscenities and slurs; *Sr.*, *Dr.*, *OK*,
+*hey*, *oh*, *ah*, *eh*, *ése*, *éste*, *sus*, *auto*; and entries that take another word's count: *dado*, *lamento*,
+*ruego*, *sospecho*, *largar*). *sentar* and *casar* stay: their own forms (*siéntate*, *casarse*) earn their place;
+only their rank is raised by *siento* and *casa*. All applied: A1 559, A2 803, B2 8 by hand, 483 kept out.
+
+Still to do: a person's look at the levels (humanReviewed: false).

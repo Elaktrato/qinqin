@@ -30,3 +30,28 @@ vale|noun	"vale" is valer's and the Spain "okay"; the voucher is rare
 sus|interjection	"sus" is the possessive
 sus|adjective	"sus" is the possessive
 list:mas	subtitles write más without its accent; the literary "but" (mas) is rare
+#
+# Round 2 (2026-12-23, REVIEW.md): rude words, Top 500 noise and entries that take another word's count
+puta	very strong obscenity and misogynist slur (pt precedent)
+joder	very strong obscenity (pt: foder stoplisted)
+cabrón	strong insult, vulgar
+polla	vulgar (penis); count not the young hen
+verga	vulgar, chiefly Latin American
+marica	homophobic slur
+Sr.	abbreviation; never a card
+Sra.	abbreviation; never a card
+Dr.	abbreviation; never a card
+OK	English; never a card
+hey	English interjection
+oh	interjection noise of film dialogue
+ah	interjection noise of film dialogue
+eh	interjection noise of film dialogue
+ése	old accented spelling of ese; its count belongs to ese
+éste	old accented spelling of este; its count belongs to este
+sus	plural of su; a form, not a card
+auto	count is the Latin American 'car' (Spain: coche); court-order sense rare
+dado	participle of dar (71k); the die noun takes dar's count
+lamento	'lo lamento' is lamentar (51k); the noun lament is literary
+ruego	'te ruego' is rogar; the noun plea is rare
+sospecho	verb form of sospechar; noun is obsolete
+largar	count is mostly the adjective largo (54k of ~75k); glosses miss largarse
