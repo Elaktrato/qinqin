@@ -359,6 +359,19 @@ func TestDeleteIfEmptyKeepsEveryLearnerTable(t *testing.T) {
 	}
 	bob := dbtest.User(t, db, "bob")
 	dbtest.Workspace(t, db, bob, "ja")
+	named := dbtest.Workspace(t, db, bob, "de")
+	set := dbtest.Workspace(t, db, bob, "ru")
+	if _, err := db.Exec(`UPDATE workspaces SET name = 'Mine' WHERE id = ?`, named); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`UPDATE workspaces SET settings = '{"script":"traditional"}' WHERE id = ?`, set); err != nil {
+		t.Fatal(err)
+	}
+	for _, ws := range []int64{named, set} {
+		if _, err := workspaces.DeleteIfEmpty(ctx, db, bob, ws); !errors.Is(err, workspaces.ErrNotEmpty) {
+			t.Errorf("workspace %d with a name or settings: DeleteIfEmpty = %v, want ErrNotEmpty", ws, err)
+		}
+	}
 	empty := dbtest.Workspace(t, db, bob, "zh")
 	if _, err := workspaces.DeleteIfEmpty(ctx, db, bob, empty); err != nil {
 		t.Fatalf("empty workspace: %v", err)

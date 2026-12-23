@@ -150,8 +150,8 @@ function localPass(
 	courseEvents: readonly Pick<StudyEvent, 'id' | 'ts' | 'type' | 'payload'>[],
 	day: StudyDay
 ): LocalPass {
-	// The course log only grows: its length and last id tell its content apart.
-	const key = `${reviewsKey(reviews)}|${courseEvents.length}:${courseEvents.at(-1)?.id ?? ''}`;
+	// The course events count by their ids (a lesson's start and finish), so the ids tell their content apart.
+	const key = `${reviewsKey(reviews)}|${courseEvents.map((e) => e.id).join(',')}`;
 	const hit = passes.get(key);
 	if (hit !== undefined && hit.day === day) return hit.pass;
 	summaryStats.logPasses += 1;

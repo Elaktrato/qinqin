@@ -1,8 +1,8 @@
 <script lang="ts">
 	// A course's script lesson (#225): the unit's writing system practised here, one trainer round (ten questions,
 	// recognise where the romaji shows), before the lesson goes on; the answers count in the script trainer too
-	// (scripts/record.ts). Continue comes once the round ends, or at once when nothing can be asked (no system, the
-	// progress could not be read). The trainer stays one link away for more.
+	// (scripts/record.ts). Continue comes once the round ends, or at once when nothing can be asked (no system or
+	// mode). Offline the round runs from the answers waiting on this device. The trainer stays one link away for more.
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { readAudioSettings } from '#lib/audio/settings.ts';
@@ -47,20 +47,15 @@
 
 	let progress = $state.raw<Map<string, ItemState> | null>(null);
 	let finished = $state(false);
-	let failed = $state(false);
 
 	$effect(() => {
 		const id = workspace?.id;
 		if (id === undefined || system === undefined) return;
 		let live = true;
-		void loadScriptProgress(log, id).then(
-			(loaded) => {
-				if (live) progress = loaded.progress;
-			},
-			() => {
-				if (live) failed = true;
-			}
-		);
+		// Offline it reads the answers still waiting on this device (never rejects).
+		void loadScriptProgress(log, id).then((loaded) => {
+			if (live) progress = loaded.progress;
+		});
 		return () => {
 			live = false;
 		};
@@ -74,7 +69,7 @@
 	}
 
 	// Nothing to practise here: the lesson goes on as before.
-	const free = $derived(system === undefined || mode === null || failed || workspace === null);
+	const free = $derived(system === undefined || mode === null || workspace === null);
 </script>
 
 <section class="scripts-step" aria-label={t('courses.player.scriptsPractice')}>

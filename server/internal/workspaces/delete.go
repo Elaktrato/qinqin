@@ -136,9 +136,9 @@ var derived = map[string]bool{"search_docs": true, "search_dirty": true, "remind
 // Derived reports whether DeleteIfEmpty ignores table's rows.
 func Derived(table string) bool { return derived[table] }
 
-// DeleteIfEmpty is Delete for a workspace that holds nothing: when any
-// table of the rules other than the derived ones has a row of the
-// workspace, it deletes nothing and returns ErrNotEmpty. Setup uses it to
+// DeleteIfEmpty is Delete for a workspace that holds nothing: when it has
+// a name or settings, or any table of the rules other than the derived
+// ones has a row of the workspace, it deletes nothing and returns ErrNotEmpty. Setup uses it to
 // drop the untouched default workspaces of languages the learner did not
 // pick; the check runs in the delete's transaction, so a write cannot
 // slip in between.
@@ -170,9 +170,11 @@ func deleteWorkspace(ctx context.Context, db *sql.DB, userID, id int64, onlyEmpt
 		return Deleted{}, err
 	}
 	defer tx.Rollback()
+	// With onlyEmpty the row itself must be untouched too: no name, no settings.
 	res, err := tx.ExecContext(ctx, `
 		DELETE FROM workspaces WHERE id = ?1 AND user_id = ?2
-		AND EXISTS (SELECT 1 FROM workspaces WHERE user_id = ?2 AND id <> ?1)`, id, userID)
+		AND EXISTS (SELECT 1 FROM workspaces WHERE user_id = ?2 AND id <> ?1)
+		AND (?3 = 0 OR (name = '' AND settings = '{}'))`, id, userID, onlyEmpty)
 	if err != nil {
 		return Deleted{}, err
 	}
@@ -184,6 +186,16 @@ func deleteWorkspace(ctx context.Context, db *sql.DB, userID, id int64, onlyEmpt
 			return Deleted{}, err
 		}
 		if owned {
+			if onlyEmpty {
+				var others bool
+				if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM workspaces WHERE user_id = ? AND id <> ?)`,
+					userID, id).Scan(&others); err != nil {
+					return Deleted{}, err
+				}
+				if others {
+					return Deleted{}, ErrNotEmpty // named, or with settings
+				}
+			}
 			return Deleted{}, ErrLastWorkspace
 		}
 		return Deleted{}, ErrNotFound
