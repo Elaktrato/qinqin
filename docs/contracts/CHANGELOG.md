@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Korean: Hangul search keys, the pronunciation reading, Hanja as Korean (contract 262)
+
+- **`languages/profiles.json`, `ko`**: `readings` `["pron"]` (the standard pronunciation in Hangul, not a
+  romanisation), `folding` `["hangul"]`, `compounds` false (#209, Korean plan K1).
+- **New `languages/hangul.json`**: syllable blocks and their jamo, initial consonants, batchim, NFC, the Revised
+  Romanization (only search reads it: owner answer Q3 b), a form's and a query's search key, initial-consonant queries.
+- **`GET /api/search` and the device search** (`offline/search.json`): in Korean the query is read in NFC; a query in
+  Latin letters finds the forms whose Revised Romanization it is or begins (`saram` and `sar` find 사람; the server
+  keeps the key in `forms.fold`, the device in its form index), and an initial-consonant query, also mixed with
+  syllables, finds the forms that begin with syllables of those initials (`ㅅㄹ` and `사ㄹ` find 사랑), after the
+  spellings. The answer's shape is unchanged. A Korean dictionary kept on a device needs installing again to be found
+  these ways (no Korean dictionary has shipped yet).
+- **`cards/typed-answers.json`**: Korean cases (conjoining jamo are the syllable, spaces are not judged, a
+  romanization is never an answer). The journal's and the AI's script check takes Hanja in Korean text as Korean.
+
 ## A word before an entry that only points at another (contract 261)
 
 - **`GET /api/search` and the lookup** (`lemma/README.md`, "Variant yields"; `lemma/pt-forms.json` gains *acabo*):

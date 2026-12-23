@@ -1,7 +1,8 @@
 // Search over the kept dictionaries (#455, docs/contracts/offline/search.json): the server's tiers
 // (server/internal/lexicon/search.go) over the device database. In order: the exact written form; in an alphabetic
 // language its other spellings (spellings.ts: haus for Haus, Strasse for Straße); in Russian, only when nothing was
-// found, today's spellings of a word printed before the 1918 reform (pre1918.ts: хлѣбъ finds хлеб); the exact plain reading (the query
+// found, today's spellings of a word printed before the 1918 reform (pre1918.ts: хлѣбъ finds хлеб); in Korean (#209) the
+// forms a Latin query's romanization is the key of and the forms an initial-consonant query stands for; the exact plain reading (the query
 // normalised by the language pack, searchPlain.ts); in an alphabetic language the written forms the query begins (by
 // rank, then the shortest form); a plain-reading prefix (bopomofo excluded), the two reading tiers each led by the
 // readings that have the tones a Chinese query gives (`hao4` puts hào before hǎo); a bopomofo prefix of the query as
@@ -20,7 +21,9 @@ import { baseOf, glossLanguageOf, keptDictionaries, recordsOf } from './entry';
 import { searchPlain } from './searchPlain';
 import { writtenPrefixes, writtenSpellings } from './spellings';
 import { preReformSearchSpellings } from './pre1918';
-import { currentSpellings, formFold } from '#lib/languages/diacritics.ts';
+import { currentSpellings, formFold, formKey, queryFold } from '#lib/languages/diacritics.ts';
+import { hangulInitialQuery, hangulInitials, matchesInitialQuery, normalizeHangul } from '#lib/languages/hangul.ts';
+import { folds } from '#lib/languages/profiles.ts';
 import { glossRudeMark } from '#lib/entry/senseDisplay.ts';
 import { strongerRude as stronger, type RudeMark } from '#lib/entry/glossLabels.ts';
 import { matchTones, readingTones, readQueryTones } from '#lib/search/pinyinQuery.ts';
@@ -75,8 +78,9 @@ function startsAtWord(text: string, q: string): boolean {
  */
 export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Promise<OfflineHitId[] | null> {
 	if (q.scheme || q.level) return null;
-	const text = q.text.trim();
 	const language = q.lang.toLowerCase();
+	// Korean typed or pasted as conjoining jamo is the syllable blocks the forms store (#209).
+	const text = folds(language, 'hangul') ? normalizeHangul(q.text.trim()) : q.text.trim();
 	if (text === '') return [];
 	const limit = Math.min(q.limit && q.limit > 0 ? q.limit : DEFAULT_LIMIT, MAX_LIMIT);
 	const dicts = await keptDictionaries(db);
@@ -123,12 +127,14 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 	}
 	// Portuguese (#735): the forms whose key is the query's (cafe finds café, acao ação: formFold), after the spellings;
 	// then, only when nothing was found, the current spellings of a spelling from before 1990 (acção finds ação).
-	const fold = formFold(language, text);
+	const fold = queryFold(language, text);
 	if (fold !== '' && out.length < limit) tier(await keyed(db, language, [fold]));
+	// Korean (#209): a query of initial consonants finds the forms that begin with syllables of them (ㅅㄹ finds 사랑).
+	if (out.length < limit) await initialTier(db, language, text, limit, out, seen, inScope);
 	const current = currentSpellings(language, text);
 	if (current.length > 0 && out.length === 0) {
-		const folds = [...new Set(current.map((c) => formFold(language, c)).filter((k) => k !== ''))];
-		if (folds.length > 0) tier(await keyed(db, language, folds));
+		const keys = [...new Set(current.map((c) => formFold(language, c)).filter((k) => k !== ''))];
+		if (keys.length > 0) tier(await keyed(db, language, keys));
 		else {
 			const found = (await Promise.all(current.map((c) => db.entriesByForm(c)))).flat();
 			tier(
@@ -181,7 +187,7 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 	return out;
 }
 
-/** keyed: the entries with a written form whose key (formFold) is one of keys, as written hits. */
+/** keyed: the entries with a written form whose key (formKey) is one of keys, as written hits. */
 async function keyed(
 	db: OfflineDB,
 	language: string,
@@ -189,7 +195,7 @@ async function keyed(
 ): Promise<{ entry: EntryRecord; source: string }[]> {
 	const found = (await Promise.all(keys.map((k) => db.entriesByForm(k)))).flat();
 	return found
-		.filter((e) => e.forms.some((f) => keys.includes(formFold(language, f.text))))
+		.filter((e) => e.forms.some((f) => keys.includes(formKey(language, f.text))))
 		.map((entry) => ({ entry, source: 'written' }));
 }
 
@@ -222,13 +228,57 @@ async function prefixTier(
 		}
 	};
 	for (const p of prefixes) await scan(p, (form) => form.startsWith(p));
-	// Portuguese (#735): the forms whose key the query's begins (caf finds café).
-	const fold = formFold(language, text);
-	if (fold !== '') await scan(fold, (form) => formFold(language, form).startsWith(fold));
+	// Portuguese (#735): the forms whose key the query's begins (caf finds café); Korean (#209): whose romanization
+	// it begins (sar finds 사랑).
+	const fold = queryFold(language, text);
+	if (fold !== '') await scan(fold, (form) => formKey(language, form).startsWith(fold));
 	const ranked = [...shortest.values()].sort((a, b) => {
 		const ak = a.entry.uk && a.entry.pri > 0 ? 1 : 0;
 		const bk = b.entry.uk && b.entry.pri > 0 ? 1 : 0;
 		return bk - ak || b.entry.pri - a.entry.pri || a.length - b.length || a.entry.id - b.entry.id;
+	});
+	for (const { entry } of ranked) {
+		if (out.length >= limit) return;
+		if (seen.has(entry.id)) continue;
+		seen.add(entry.id);
+		out.push({ id: entry.id, source: 'written' });
+	}
+}
+
+/**
+ * initialTier: in Korean, the entries with a written form an initial-consonant query stands for (hangulInitialQuery:
+ * ㅅㄹ finds 사랑 and 사람, 사ㄹ 사랑), read through the forms' initials kept in the form index (chunks.ts); the forms as
+ * long as the query first, then by rank, then the shortest, then id (the server's initialTier).
+ */
+async function initialTier(
+	db: OfflineDB,
+	language: string,
+	text: string,
+	limit: number,
+	out: OfflineHitId[],
+	seen: Set<number>,
+	inScope: (e: EntryRecord) => boolean
+): Promise<void> {
+	if (!folds(language, 'hangul')) return;
+	const q = hangulInitialQuery(text);
+	if (q === null) return;
+	const key = [...text].map((ch) => hangulInitials(ch) || ch).join('');
+	const shortest = new Map<number, { entry: EntryRecord; length: number }>();
+	for (const entry of await db.entriesByFormPrefix(key, TIER_CAP)) {
+		if (!inScope(entry)) continue;
+		for (const f of entry.forms) {
+			if (!matchesInitialQuery(q, f.text)) continue;
+			const length = [...f.text].length;
+			const had = shortest.get(entry.id);
+			if (had === undefined || length < had.length) shortest.set(entry.id, { entry, length });
+		}
+	}
+	const ranked = [...shortest.values()].sort((a, b) => {
+		const al = a.length > q.length ? 1 : 0;
+		const bl = b.length > q.length ? 1 : 0;
+		const ak = a.entry.uk && a.entry.pri > 0 ? 1 : 0;
+		const bk = b.entry.uk && b.entry.pri > 0 ? 1 : 0;
+		return al - bl || bk - ak || b.entry.pri - a.entry.pri || a.length - b.length || a.entry.id - b.entry.id;
 	});
 	for (const { entry } of ranked) {
 		if (out.length >= limit) return;

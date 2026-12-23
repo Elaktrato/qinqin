@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -93,6 +94,10 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 func (s Store) search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 	text := strings.TrimSpace(q.Text)
 	q.Lang = strings.ToLower(q.Lang)
+	if lang.ProfileOf(q.Lang).Folds(lang.FoldHangul) {
+		// Korean typed or pasted as conjoining jamo is the syllable blocks the forms store (#209).
+		text = lang.NormalizeHangul(text)
+	}
 	if q.Lang == "" {
 		return nil, fmt.Errorf("%w: language required", ErrInvalidQuery)
 	}
@@ -354,8 +359,13 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 	// finds café, acao ação: lang.FormFold), after the spellings; then, only
 	// when nothing was found, the current spellings of a spelling from before
 	// the 1990 agreement (acção finds ação: lang.CurrentSpellings).
-	if fold := lang.FormFold(q.Lang, text); fold != "" {
+	if fold := lang.QueryFold(q.Lang, text); fold != "" {
 		tiers = append(tiers, writtenTier(`f.fold = ? AND f.fold != ''`, filter, with(fold)))
+	}
+	// Korean (#209): a query of initial consonants finds the forms that
+	// begin with syllables of them (ㅅㄹ finds 사랑, lang.HangulInitialQuery).
+	if t := initialTier(q.Lang, text, filter, with); t != nil {
+		tiers = append(tiers, *t)
 	}
 	if current := lang.CurrentSpellings(q.Lang, text); len(current) > 0 {
 		var folds []string
@@ -559,8 +569,9 @@ func writtenPrefixTier(language, text, filter string, with func(...any) []any) *
 		conds = append(conds, `(f.text >= ? AND f.text < ?)`)
 		args = append(args, lo, hi)
 	}
-	// Portuguese (#735): the forms whose search key the query's begins (caf finds café).
-	if fold := lang.FormFold(language, text); fold != "" {
+	// Portuguese (#735): the forms whose search key the query's begins (caf
+	// finds café); Korean (#209): whose romanization it begins (sar finds 사랑).
+	if fold := lang.QueryFold(language, text); fold != "" {
 		lo, hi := prefixRange(fold)
 		conds = append(conds, `(f.fold >= ? AND f.fold < ? AND f.fold != '')`)
 		args = append(args, lo, hi)
@@ -571,6 +582,34 @@ func writtenPrefixTier(language, text, filter string, with func(...any) []any) *
 			WHERE (` + strings.Join(conds, " OR ") + `) AND f.deleted_at IS NULL` + filter + `
 			GROUP BY e.id ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, MIN(length(f.text)), e.id`,
 		args: with(args...),
+	}
+}
+
+// initialTier finds the written forms a Korean initial-consonant query
+// stands for (lang.HangulInitialQuery: ㅅㄹ finds 사랑 and 사람, 사ㄹ 사랑): the
+// first syllable's range seeks the forms index, each further one is checked
+// on its own character. The forms as long as the query first, then by rank,
+// then the shortest. Nil for any other query or language.
+func initialTier(language, text, filter string, with func(...any) []any) *searchTier {
+	if !lang.ProfileOf(language).Folds(lang.FoldHangul) {
+		return nil
+	}
+	ranges := lang.HangulInitialQuery(text)
+	if ranges == nil {
+		return nil
+	}
+	conds := []string{`f.text >= ? AND f.text < ?`, `length(f.text) >= ?`}
+	args := []any{string(ranges[0].From), string(ranges[0].To + 1), len(ranges)}
+	for i, r := range ranges[1:] {
+		conds = append(conds, `substr(f.text, `+strconv.Itoa(i+2)+`, 1) BETWEEN ? AND ?`)
+		args = append(args, string(r.From), string(r.To))
+	}
+	return &searchTier{
+		query: `SELECT e.id, 'written' FROM forms f
+			CROSS JOIN entries e ON e.id = f.entry_id
+			WHERE ` + strings.Join(conds, " AND ") + ` AND f.deleted_at IS NULL` + filter + `
+			GROUP BY e.id ORDER BY MIN(length(f.text)) > ? , (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, MIN(length(f.text)), e.id`,
+		args: append(with(args...), len(ranges)),
 	}
 }
 

@@ -16,9 +16,11 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
  * Portuguese (#735, docs/contracts/languages/diacritics.json): `diacritics` (accents, tilde and cedilla ignored in
  * search; a typed slip in them is corrected unless it spells another word), `ao1990` (a spelling from before the 1990
  * agreement is taken as the current one: acção is ação); Russian: `pre1918` (a word printed before the 1918 reform is
- * looked up as today's spelling by the server, and searched as one: хлѣбъ is хлеб; offline/pre1918.ts).
+ * looked up as today's spelling by the server, and searched as one: хлѣбъ is хлеб; offline/pre1918.ts); Korean (#209,
+ * docs/contracts/languages/hangul.json): `hangul` (search in NFC, a form also found by its Revised Romanization and by
+ * its initial consonants: saram and ㅅㄹ find 사람; hangul.ts).
  */
-export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918';
+export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918' | 'hangul';
 /**
  * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
  * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
@@ -321,7 +323,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 	{
 		code: 'ko',
 		script: 'other',
-		readings: [],
+		readings: ['pron'],
 		romanisations: [],
 		segmentation: 'spaces',
 		tones: false,
@@ -331,11 +333,11 @@ export const PROFILES: readonly LanguageProfile[] = [
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
 		writingSystems: ['hangul'],
-		folding: [],
+		folding: ['hangul'],
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: true,
+		compounds: false,
 		grammarDrills: [],
 		clitics: {},
 		ipa: false,

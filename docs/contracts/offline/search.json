@@ -1,5 +1,5 @@
 {
- "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: languages/stress.json). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first ([entryId, source, mark] for a gloss hit found only by rude meanings, ranked after the other gloss hits: senses/README.md, #789); offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress marks and each е also as ё and ё as е) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Portuguese (#735, languages/diacritics.json): after the spellings, the forms whose key (lower case without accents, tilde or cedilla: lang.FormFold) is the query's, and with the prefixes the forms whose key the query's begins; then, only when no tier so far found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: acção finds ação, pacto never pato). Russian: then, only when no tier so far found a word, the forms written as a spelling of today of the query as one printed before the 1918 reform (preReform: lang.PreReformSearchSpellings, the query without stress marks, as typed and in lower case, through the Reader's lang.OlderSpellings, then their written spellings in turns: хлѣбъ finds хлеб). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
+ "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: languages/stress.json). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first ([entryId, source, mark] for a gloss hit found only by rude meanings, ranked after the other gloss hits: senses/README.md, #789); offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress marks and each е also as ё and ё as е) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Portuguese (#735, languages/diacritics.json): after the spellings, the forms whose key (lower case without accents, tilde or cedilla: lang.FormFold) is the query's, and with the prefixes the forms whose key the query's begins; then, only when no tier so far found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: acção finds ação, pacto never pato). Russian: then, only when no tier so far found a word, the forms written as a spelling of today of the query as one printed before the 1918 reform (preReform: lang.PreReformSearchSpellings, the query without stress marks, as typed and in lower case, through the Reader's lang.OlderSpellings, then their written spellings in turns: хлѣбъ finds хлеб). Korean (#209, languages/hangul.json): the query in NFC; after the spellings, the forms whose key (their Revised Romanization, lang.FormKey) is a Latin query's (lang.QueryFold: saram finds 사람), then the forms an initial-consonant query stands for (lang.HangulInitialQuery: ㅅㄹ finds 사랑, 사ㄹ 사랑; the forms as long as the query first, then by rank, then the shortest), and with the prefixes the forms whose key a Latin query's begins. Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
  "cases": [
   {
    "name": "zh: an exact written form",
@@ -1460,6 +1460,125 @@
      "gloss"
     ]
    ]
+  },
+  {
+   "name": "ko: an exact written form",
+   "lang": "ko",
+   "query": "사람",
+   "expect": [
+    [
+     95,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ko: conjoining jamo are the syllable blocks",
+   "lang": "ko",
+   "query": "사람",
+   "expect": [
+    [
+     95,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ko: the romanization finds the word",
+   "lang": "ko",
+   "query": "saram",
+   "expect": [
+    [
+     95,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ko: the romanization with a space and a capital",
+   "lang": "ko",
+   "query": "Gongbu hada",
+   "expect": [
+    [
+     101,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ko: a romanization prefix",
+   "lang": "ko",
+   "query": "sar",
+   "expect": [
+    [
+     95,
+     "written"
+    ],
+    [
+     96,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ko: initial consonants",
+   "lang": "ko",
+   "query": "ㅅㄹ",
+   "expect": [
+    [
+     95,
+     "written"
+    ],
+    [
+     96,
+     "written"
+    ],
+    [
+     97,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ko: a word being typed: a syllable and an initial",
+   "lang": "ko",
+   "query": "사ㄹ",
+   "expect": [
+    [
+     95,
+     "written"
+    ],
+    [
+     96,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ko: a Hangul prefix finds no romanization",
+   "lang": "ko",
+   "query": "한국",
+   "expect": [
+    [
+     99,
+     "written"
+    ],
+    [
+     100,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ko: a gloss word",
+   "lang": "ko",
+   "query": "love",
+   "expect": [
+    [
+     96,
+     "gloss"
+    ]
+   ]
   }
  ],
  "dictionaries": [
@@ -1695,6 +1814,28 @@
     "[\"s\",93,0,[],[],[\"alive (genitive)\"],[],\"\"]",
     "[\"e\",94,\"word\",0,false,{},[[\"обеспечение\",[],0]],[]]",
     "[\"s\",94,0,[],[],[\"provision\"],[],\"\"]"
+   ]
+  },
+  {
+   "id": 8,
+   "language": "ko",
+   "lines": [
+    "[\"e\",95,\"word\",40,false,{},[[\"사람\",[],0]],[]]",
+    "[\"s\",95,0,[],[],[\"person\"],[],\"\"]",
+    "[\"e\",96,\"word\",30,false,{},[[\"사랑\",[],0]],[]]",
+    "[\"s\",96,0,[],[],[\"love\"],[],\"\"]",
+    "[\"e\",97,\"word\",0,false,{},[[\"서랍\",[],0]],[]]",
+    "[\"s\",97,0,[],[],[\"drawer\"],[],\"\"]",
+    "[\"e\",98,\"word\",20,false,{},[[\"사과\",[],0]],[]]",
+    "[\"s\",98,0,[],[],[\"apple\"],[],\"\"]",
+    "[\"e\",99,\"word\",10,false,{},[[\"한국\",[],0]],[]]",
+    "[\"s\",99,0,[],[],[\"Korea\"],[],\"\"]",
+    "[\"e\",100,\"word\",5,false,{},[[\"한국어\",[],0]],[]]",
+    "[\"s\",100,0,[],[],[\"Korean (language)\"],[],\"\"]",
+    "[\"e\",101,\"word\",0,false,{},[[\"공부하다\",[],0]],[]]",
+    "[\"s\",101,0,[],[],[\"to study\"],[],\"\"]",
+    "[\"e\",102,\"word\",0,false,{},[[\"꽃\",[],0]],[]]",
+    "[\"s\",102,0,[],[],[\"flower\"],[],\"\"]"
    ]
   }
  ],

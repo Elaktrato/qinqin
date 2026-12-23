@@ -51,7 +51,9 @@ type Profile struct {
 	// Compounds: in word mode (an alphabet), a word no entry matches whole
 	// is read as a compound of dictionary words (Hundehütte, lookup.Parts).
 	// False for Portuguese (#735), whose hyphenated words and clitics are
-	// read otherwise (Portuguese plan P3).
+	// read otherwise (Portuguese plan P3), and Korean (#209), whose words
+	// are a stem with particles and endings (the lemmatiser's, not
+	// dictionary pieces).
 	Compounds bool `json:"compounds"`
 	// GrammarDrills are the Practice drills of the language's grammar that
 	// read its own drill data (#722): "genders" (a noun's masculine,
@@ -103,7 +105,16 @@ const (
 	// ѵ, a final ъ, endings such as -аго and -ыя) is looked up as today's
 	// (хлѣбъ is хлеб, новаго нового; OlderSpellings).
 	FoldPre1918 = "pre1918"
+	// FoldHangul: Korean search (#209, hangul.json): queries and forms in
+	// NFC, a written form also found by its Revised Romanization (saram
+	// finds 사람: HangulSearchKey in forms.fold) and by its initial
+	// consonants (ㅅㄹ finds 사랑: HangulInitialQuery).
+	FoldHangul = "hangul"
 )
+
+// ReadingPron is the reading type of the standard pronunciation written in
+// Hangul (Korean, #209: 학교 is read [학꾜]); not a romanisation.
+const ReadingPron = "pron"
 
 // ReadingStress is the reading type of Russian stress (#709): the word
 // itself with U+0301 after its stressed vowel, written in the word, not
@@ -160,7 +171,7 @@ var Profiles = []Profile{
 		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: deParticles},
-	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "ko", Script: ScriptOther, Readings: []string{ReadingPron}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: []string{FoldHangul}, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo, FoldPre1918}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: []string{"genders", "aspect-pairs", "case-endings"}, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: ptClitics, IPA: true, SeparableParticles: noParticles},
 	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},

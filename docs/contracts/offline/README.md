@@ -188,14 +188,18 @@ key is the query's (lower case without accents, tilde or cedilla: `lang.FormFold
 `languages/diacritics.ts`; `cafe` finds café, `acao` ação; the device indexes each form's key with its text, the
 server in `forms.fold`), then, only when no tier so far found a word, the forms whose key is a current spelling's of
 the query read as one from before the 1990 agreement (`lang.CurrentSpellings`: `acção` finds ação, `pacto` never
-pato; #735, `languages/diacritics.json`); in Russian, only when no tier so far found a word, the forms written as a
+pato; #735, `languages/diacritics.json`); in Korean (#209, `languages/hangul.json`; the query in NFC first) the forms
+whose key, their Revised Romanization (`lang.FormKey`, ported as `formKey`), is a Latin query's (`lang.QueryFold`: `saram`
+finds 사람), then the forms an initial-consonant query stands for (`lang.HangulInitialQuery`: `ㅅㄹ` finds 사랑, `사ㄹ`
+사랑; the forms as long as the query first, then by rank, then the shortest; the device indexes each form's initials
+with its text); in Russian, only when no tier so far found a word, the forms written as a
 spelling of today of the query read as one printed before the 1918 reform (`lang.PreReformSearchSpellings`, ported in
 `pre1918.ts`: the Reader's `lang.OlderSpellings` of the query without stress marks, as typed and in lower case, then
 their written spellings in turns; `хлѣбъ` finds хлеб, `разсказъ` рассказ; the fixture's `preReform`); the exact
 plain reading of the query normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`; the generic
 pack folds Russian stress marks and ё in the query and in a reading's plain form, `languages/stress.json`); in an
 alphabetic language the written forms the query begins (`lang.WrittenPrefixes`, from 2 code points, and in Portuguese
-the forms whose key the query's begins; by rank, then the shortest form); a plain-reading prefix (bopomofo excluded), each of the two led, for a Chinese query that gives tones, by the readings that have them (`matchTones` in
+the forms whose key the query's begins, in Korean the forms whose romanization a Latin query's begins; by rank, then the shortest form); a plain-reading prefix (bopomofo excluded), each of the two led, for a Chinese query that gives tones, by the readings that have them (`matchTones` in
 `search/pinyinQuery.ts`, the port of `pinyin.MatchTones`); a bopomofo prefix of the query as typed, lower case; the
 glosses, where the words found only by vulgar or derogatory meanings come after the others, marked and showing the
 meaning they were found by (#789, `senses/README.md` "Search from a meaning"; a case's hit is then
