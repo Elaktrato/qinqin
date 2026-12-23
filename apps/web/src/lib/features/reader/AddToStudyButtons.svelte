@@ -251,7 +251,11 @@
 				(data) => {
 					if (stale) return;
 					decks = byAge(data.decks);
-					if (!busy) inStudy = hasCard(data.cards, entryId);
+					if (!busy) {
+						inStudy = hasCard(data.cards, entryId);
+						// The menu goes with the Deck button: closed, so it no longer pins the popup.
+						if (inStudy) menuOpen = false;
+					}
 					if (!marking) marked = (data.known ?? []).includes(entryId);
 				},
 				() => {}
