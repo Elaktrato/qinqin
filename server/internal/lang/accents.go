@@ -3,6 +3,7 @@ package lang
 import (
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"golang.org/x/text/unicode/norm"
 )
@@ -92,13 +93,20 @@ func StressMarks(text, stressed string) ([]StressMark, bool) {
 		return la == lb
 	}
 	marks := []StressMark{}
-	var prefix []rune // the text's clusters so far, to index the NFC text
+	// The mark follows the cluster's last code point in the NFC text (a
+	// letter NFC writes in two, с̈, takes it after both; NFC may also join
+	// clusters, as jamo into a Hangul syllable). committed is the NFC length
+	// of the text before the last cluster that starts with an ASCII
+	// character (nothing composes with one), pending the clusters since.
+	committed := 0
+	var pending []rune
 	for i, t := range tc {
-		prefix = append(prefix, t...)
-		// The mark follows the cluster's last code point in the NFC text (a
-		// letter NFC writes in two, с̈, takes it after both; NFC may also
-		// join clusters, as jamo into a Hangul syllable).
-		at := len([]rune(norm.NFC.String(string(prefix)))) - 1
+		if t[0] < utf8.RuneSelf && len(pending) > 0 {
+			committed += len([]rune(norm.NFC.String(string(pending))))
+			pending = pending[:0]
+		}
+		pending = append(pending, t...)
+		at := committed + len([]rune(norm.NFC.String(string(pending)))) - 1
 		s := sc[i]
 		if !same(string(t), string(s)) {
 			base := s[0]

@@ -150,12 +150,19 @@ export function stressMarks(text: string, stressed: string): StressMark[] | null
 	if (tc.length !== sc.length) return null;
 	const same = (a: string, b: string) => goLower(a.normalize('NFC')) === goLower(b.normalize('NFC'));
 	const marks: StressMark[] = [];
-	let prefix = '';
+	// The mark follows the cluster's last code point in the NFC text (с̈ takes it after both; NFC may join clusters).
+	// committed: the NFC length before the last cluster that starts with an ASCII character (nothing composes with one);
+	// pending: the clusters since.
+	let committed = 0;
+	let pending = '';
 	for (let i = 0; i < tc.length; i++) {
 		const t = tc[i].join('');
-		prefix += t;
-		// The mark follows the cluster's last code point in the NFC text (с̈ takes it after both; NFC may join clusters).
-		const at = [...prefix.normalize('NFC')].length - 1;
+		if (t.charCodeAt(0) < 0x80 && pending !== '') {
+			committed += [...pending.normalize('NFC')].length;
+			pending = '';
+		}
+		pending += t;
+		const at = committed + [...pending.normalize('NFC')].length - 1;
 		const [base, ...rest] = sc[i];
 		if (!same(t, sc[i].join(''))) {
 			const kept = rest.filter((m) => !strippedInWord(base, m));
