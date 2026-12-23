@@ -597,7 +597,7 @@
      {
       "id": "l2-buteo-kkaji-1",
       "text": "수업은 아홉 시부터 열두 시까지예요.",
-      "reading": "수어븐 아홉 씨부터 열두 시까지예요.",
+      "reading": "수어븐 아홉 씨부터 열뚜 시까지예요.",
       "translation": "Der Unterricht ist von neun bis zwölf.",
       "focus": "시부터",
       "distractors": [
@@ -1046,6 +1046,7 @@
      {
       "id": "l2-cheoreom-1",
       "text": "그 사람은 가수처럼 노래해요.",
+      "reading": "그 사라믄 가수처럼 노래해요.",
       "translation": "Diese Person singt wie ein Sänger.",
       "focus": "가수처럼",
       "distractors": [
@@ -1250,14 +1251,14 @@
     "id": "l2-nikka",
     "level": "level-2",
     "title": "Weil, da: -(으)니까",
-    "summary": "-(으)니까 nennt einen Grund, oft einen, den das Gegenüber einsehen soll, und anders als -아서 darf danach eine Bitte oder ein Vorschlag stehen: 비가 오니까 우산을 가져가세요 (es regnet, also nimm einen Schirm mit).",
+    "summary": "-(으)니까 nennt einen Grund, oft einen, den das Gegenüber einsehen soll, und anders als -아서 darf danach eine Bitte oder ein Vorschlag stehen: 비가 오니까 우산을 가져가세요 (es regnet, nehmen Sie also einen Schirm mit).",
     "pattern": [
      "Stamm (Vokal/ㄹ) + 니까: 가니까, 바쁘니까, 머니까",
      "Stamm (Konsonant) + 으니까: 먹으니까, 있으니까",
      "Vergangenheit erlaubt: 늦었으니까 택시를 타요"
     ],
     "body": [
-     "-(으)니까 hängt -니까 an einen Vokal und -으니까 an einen Konsonanten; Stämme auf ㄹ verlieren es (멀다 → 머니까). Es betont den Grund und ist die Form vor einer Aufforderung, einem Vorschlag oder Versprechen: 시간이 없으니까 빨리 가요 (wir haben keine Zeit, also beeilen wir uns), 추우니까 창문을 닫아 주세요 (es ist kalt, schließ bitte das Fenster).",
+     "-(으)니까 hängt -니까 an einen Vokal und -으니까 an einen Konsonanten; Stämme auf ㄹ verlieren es (멀다 → 머니까). Es betont den Grund und ist die Form vor einer Aufforderung, einem Vorschlag oder Versprechen: 시간이 없으니까 빨리 가요 (wir haben keine Zeit, also beeilen wir uns), 추우니까 창문을 닫아 주세요 (es ist kalt, schließen Sie bitte das Fenster).",
      "Anders als -아서/-어서 darf es die Vergangenheit tragen: 어제 많이 걸었으니까 오늘은 쉬어요 (gestern bin ich viel gelaufen, darum ruhe ich mich heute aus). In höflichen Wendungen wie Entschuldigung und Dank steht es nicht; dort ist -아서 richtig: 도와줘서 고마워요. Eine zweite Bedeutung ist die Entdeckung, „als ich …, da“: 집에 가니까 아무도 없었어요 (als ich nach Hause kam, war niemand da)."
     ],
     "examples": [
@@ -1265,7 +1266,7 @@
       "id": "l2-nikka-1",
       "text": "비가 오니까 우산을 가져가세요.",
       "reading": "비가 오니까 우사늘 가저가세요.",
-      "translation": "Es regnet, also nimm einen Schirm mit.",
+      "translation": "Es regnet, nehmen Sie also einen Schirm mit.",
       "focus": "오니까",
       "distractors": [
        "와서",
@@ -1299,7 +1300,7 @@
       "id": "l2-nikka-3",
       "text": "추우니까 창문을 닫아 주세요.",
       "reading": "추우니까 창무늘 다다 주세요.",
-      "translation": "Es ist kalt, schließ bitte das Fenster.",
+      "translation": "Es ist kalt, schließen Sie bitte das Fenster.",
       "focus": "추우니까",
       "distractors": [
        "춥으니까",

@@ -1,9 +1,8 @@
 # Review state of ko-grammar-de
 
-`humanReviewed: false`. **An AI agent drafted this pack; a teacher review is pending.** The 100 lessons were written
+`humanReviewed: false`. **An AI agent drafted this pack; agents acting as native Korean teachers reviewed it (two rounds); no person has reviewed it.** The 100 lessons were written
 for qinqin by an AI model (Claude, Anthropic) as plan item K14 of the Korean plan (owner answer Q6 a: lessons with
-English explanations in `ko-grammar` and German explanations in `ko-grammar-de`). No person and no agent acting as a
-teacher has reviewed them yet. The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
+English explanations in `ko-grammar` and German explanations in `ko-grammar-de`). No person has reviewed them. The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
 
 ## How it was made
 
@@ -35,3 +34,17 @@ teacher has reviewed them yet. The manifest's attribution and notice say so. Lic
   -(으)ㄹ지라도), and archaic or dialect forms.
 - Links to the Basic Korean Dictionary's grammar entries beyond key words: the lesson format names a word by its
   written form, not by a dictionary key, so homographs are left out.
+
+## Teacher reviews (2026-12-23)
+
+Agent review only (subagents acting as `ko-teacher-1`, a Seoul teacher of Korean at a university language institute;
+`ko-teacher-2`, a Korean teacher of German- and English-speaking adults; and `ko-adjudicator`, who decided every point;
+no person). Logs: `/mnt/project-files/korean/k14-review-r1-level{1,2,3,4}.md` and `k14-review-r2-levels{12,34}.md`
+in the project files.
+
+- **Round 1**, one reviewer set per level: 120 points accepted (pronunciations per 표준 발음법, wrong answers that were
+  in fact right, explanation errors such as tensing versus ㄴ-insertion in 할 일, 만/밖에, -더라고요 about one's own
+  feelings, German du/Sie against honorific Korean).
+- **Round 2**, fresh reviewers on levels 1–2 and 3–4: 36 points accepted (readings across word breaks and of numbers
+  with counters, 못하다 one word for lack of skill, two more wrong answers that could be right, German register).
+  No blocking point left.

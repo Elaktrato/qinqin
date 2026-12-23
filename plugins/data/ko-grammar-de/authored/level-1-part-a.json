@@ -74,6 +74,7 @@
      {
       "id": "l1-haeyo-4",
       "text": "우리는 도서관에서 공부해요.",
+      "reading": "우리는 도서과네서 공부해요.",
       "translation": "Wir lernen in der Bibliothek.",
       "focus": "공부해요",
       "distractors": [
@@ -211,6 +212,7 @@
      {
       "id": "l1-ieyo-5",
       "text": "그 사람은 가수예요.",
+      "reading": "그 사라믄 가수예요.",
       "translation": "Diese Person ist Sängerin.",
       "focus": "가수예요",
       "distractors": [
@@ -281,6 +283,7 @@
      {
       "id": "l1-anieyo-3",
       "text": "그 사람은 의사가 아니에요.",
+      "reading": "그 사라믄 의사가 아니에요.",
       "translation": "Diese Person ist kein Arzt.",
       "focus": "의사가",
       "distractors": [
@@ -862,6 +865,7 @@
      {
       "id": "l1-e-place-5",
       "text": "도서관에 가요. 거기에서 공부해요.",
+      "reading": "도서과네 가요. 거기에서 공부해요.",
       "translation": "Ich gehe in die Bibliothek. Dort lerne ich.",
       "focus": "도서관에",
       "distractors": [
@@ -1006,7 +1010,7 @@
      {
       "id": "l1-e-time-1",
       "text": "저는 아홉 시에 일어나요.",
-      "reading": "저는 아홉 시에 이러나요.",
+      "reading": "저는 아홉 씨에 이러나요.",
       "translation": "Ich stehe um neun auf.",
       "focus": "시에",
       "distractors": [
@@ -1226,7 +1230,7 @@
     ],
     "body": [
      "만 beschränkt eine Aussage auf eine Sache: 저는 물만 마셔요 (ich trinke nur Wasser), 동생만 왔어요 (nur mein jüngeres Geschwister ist gekommen). Es ersetzt 이/가 und 을/를, also ist 물만 „nur Wasser“ als Objekt und 동생만 „nur das Geschwister“ als Subjekt. Orts- und Personenpartikeln bleiben, und 만 folgt: 주말에만 쉬어요 (ich ruhe mich nur am Wochenende aus), 엄마에게만 말했어요 (ich habe es nur Mama gesagt).",
-     "Für „nur, nicht mehr als“ bei Mengen mit verneinender Bedeutung benutzt man 밖에 mit verneintem Verb (spätere Lektion): 천 원밖에 없어요 (ich habe nur 1.000 Won). Vergleiche: 천 원만 주세요 (Geben Sie mir bitte nur 1.000 Won)."
+     "Für „nur“ im Sinn von „nicht mehr als, weniger als erhofft“ benutzt man 밖에 mit verneintem Verb (spätere Lektion): 천 원밖에 없어요 (ich habe nur 1.000 Won). Vergleiche: 천 원만 주세요 (Geben Sie mir bitte nur 1.000 Won)."
     ],
     "examples": [
      {
@@ -1299,6 +1303,7 @@
      {
       "id": "l1-man-5",
       "text": "천 원만 주세요.",
+      "reading": "처눤만 주세요.",
       "translation": "Geben Sie mir bitte nur 1.000 Won.",
       "focus": "원만",
       "distractors": [
@@ -1386,7 +1391,7 @@
      {
       "id": "l1-and-with-4",
       "text": "떡볶이랑 김밥 주세요.",
-      "reading": "떡뽀끼랑 김밥 주세요.",
+      "reading": "떡뽀끼랑 김밥 쭈세요.",
       "translation": "Tteokbokki und Gimbap, bitte.",
       "focus": "떡볶이랑",
       "distractors": [

@@ -167,7 +167,7 @@
      {
       "id": "l4-causative-2",
       "text": "아침 7시에 깨워 주세요.",
-      "reading": "아침 일곱씨에 깨워 주세요.",
+      "reading": "아침 일곱 씨에 깨워 주세요.",
       "translation": "Wecken Sie mich bitte um sieben.",
       "focus": "깨워",
       "distractors": [
@@ -633,7 +633,7 @@
       "translation": "Morgen könnte es regnen.",
       "focus": "올지도",
       "distractors": [
-       "오는지도",
+       "오을지도",
        "온지도"
       ],
       "noOrder": true,
@@ -721,7 +721,7 @@
     "id": "l4-pyeonida",
     "level": "level-4",
     "title": "Eher, neigen zu: -는 편이다",
-    "summary": "Eine Partizipform + 편이다 sagt, dass etwas „eher, im Großen und Ganzen“ so ist: 저는 매운 음식을 잘 먹는 편이에요 (ich esse eher gern scharf), 이 동네는 조용한 편이에요 (diese Gegend ist ziemlich ruhig).",
+    "summary": "Eine Partizipform + 편이다 sagt, dass etwas „eher, im Großen und Ganzen“ so ist: 저는 매운 음식을 잘 먹는 편이에요 (ich vertrage scharfes Essen eher gut), 이 동네는 조용한 편이에요 (diese Gegend ist ziemlich ruhig).",
     "pattern": [
      "Verben + 는 편이다: 자주 가는 편이에요",
      "Adjektive + (으)ㄴ 편이다: 큰 편이에요, 작은 편이에요",
@@ -736,7 +736,7 @@
       "id": "l4-pyeonida-1",
       "text": "저는 매운 음식을 잘 먹는 편이에요.",
       "reading": "저는 매운 음시글 잘 멍는 펴니에요.",
-      "translation": "Ich esse eher gern scharf.",
+      "translation": "Ich vertrage scharfes Essen eher gut.",
       "focus": "먹는",
       "distractors": [
        "먹은",
@@ -834,7 +834,7 @@
      "gefolgt von einer Bitte oder einem Vorschlag"
     ],
     "body": [
-     "In der ersten Person kündigt -(으)ㄹ 테니까 an, was der Sprecher tun wird, damit das Gegenüber sich danach richtet: 제가 표를 살 테니까 커피를 사세요 (ich kaufe die Karten, kauf du also den Kaffee), 금방 갈 테니까 조금만 기다려 (ich bin gleich da, warte also kurz).",
+     "In der ersten Person kündigt -(으)ㄹ 테니까 an, was der Sprecher tun wird, damit das Gegenüber sich danach richtet: 제가 표를 살 테니까 커피를 사세요 (ich kaufe die Karten, kaufen Sie also den Kaffee), 금방 갈 테니까 조금만 기다려 (ich bin gleich da, warte also kurz).",
      "Bei einer dritten Person oder einer Lage drückt es eine sichere Vermutung aus: 길이 막힐 테니까 지하철을 타세요 (die Straßen werden verstopft sein, nehmen Sie also die U-Bahn), 많이 피곤할 테니까 일찍 자요 (du bist sicher müde, geh also früh schlafen)."
     ],
     "examples": [
@@ -857,7 +857,7 @@
      {
       "id": "l4-l-tenikka-2",
       "text": "제가 표를 살 테니까 커피를 사세요.",
-      "translation": "Ich kaufe die Karten, kauf du also den Kaffee.",
+      "translation": "Ich kaufe die Karten, kaufen Sie also den Kaffee.",
       "focus": "테니까",
       "distractors": [
        "때문에",
@@ -905,10 +905,10 @@
      },
      {
       "id": "l4-l-tenikka-5",
-      "text": "비가 오기 때문에 경기가 취소됐어요.",
-      "reading": "비가 오기 때무네 경기가 취소돼써요.",
+      "text": "비가 왔기 때문에 경기가 취소됐어요.",
+      "reading": "비가 왇끼 때무네 경기가 취소돼써요.",
       "translation": "Das Spiel wurde wegen des Regens abgesagt.",
-      "focus": "오기",
+      "focus": "왔기",
       "distractors": [
        "올 테니까",
        "올 테니"
@@ -1043,7 +1043,7 @@
      "Nomen + 대로: 계획대로, 마음대로, 순서대로"
     ],
     "body": [
-     "Im Sinn von „sobald“ ist der zweite Teil ein Versprechen oder eine Bitte: 일이 끝나는 대로 갈게요 (ich komme, sobald die Arbeit vorbei ist), 결과가 나오는 대로 알려 주세요 (sag mir Bescheid, sobald das Ergebnis da ist).",
+     "Im Sinn von „sobald“ ist der zweite Teil ein Versprechen oder eine Bitte: 일이 끝나는 대로 갈게요 (ich komme, sobald die Arbeit vorbei ist), 결과가 나오는 대로 알려 주세요 (sagen Sie mir Bescheid, sobald das Ergebnis da ist).",
      "Im Sinn von „genau wie, so wie“ beschreibt es die Art und Weise: 배운 대로 해 보세요 (versuchen Sie es so, wie Sie es gelernt haben), 생각한 대로 잘 됐어요 (es hat gut geklappt, so wie ich es mir gedacht hatte). Nach Nomen heißt 대로 „gemäß“: 계획대로 (nach Plan), 마음대로 하세요 (machen Sie, was Sie wollen)."
     ],
     "examples": [
@@ -1188,7 +1188,7 @@
      {
       "id": "l4-bakke-2",
       "text": "어제 3시간밖에 못 잤어요.",
-      "reading": "어제 세시간바께 몯 짜써요.",
+      "reading": "어제 세 시간바께 몯 짜써요.",
       "translation": "Letzte Nacht habe ich nur drei Stunden geschlafen.",
       "focus": "못",
       "distractors": [

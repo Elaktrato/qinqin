@@ -167,7 +167,7 @@
      {
       "id": "l4-causative-2",
       "text": "아침 7시에 깨워 주세요.",
-      "reading": "아침 일곱씨에 깨워 주세요.",
+      "reading": "아침 일곱 씨에 깨워 주세요.",
       "translation": "Please wake me at seven.",
       "focus": "깨워",
       "distractors": [
@@ -633,7 +633,7 @@
       "translation": "It might rain tomorrow.",
       "focus": "올지도",
       "distractors": [
-       "오는지도",
+       "오을지도",
        "온지도"
       ],
       "noOrder": true,
@@ -905,10 +905,10 @@
      },
      {
       "id": "l4-l-tenikka-5",
-      "text": "비가 오기 때문에 경기가 취소됐어요.",
-      "reading": "비가 오기 때무네 경기가 취소돼써요.",
+      "text": "비가 왔기 때문에 경기가 취소됐어요.",
+      "reading": "비가 왇끼 때무네 경기가 취소돼써요.",
       "translation": "The game was cancelled because of the rain.",
-      "focus": "오기",
+      "focus": "왔기",
       "distractors": [
        "올 테니까",
        "올 테니"
@@ -1188,7 +1188,7 @@
      {
       "id": "l4-bakke-2",
       "text": "어제 3시간밖에 못 잤어요.",
-      "reading": "어제 세시간바께 몯 짜써요.",
+      "reading": "어제 세 시간바께 몯 짜써요.",
       "translation": "I only slept three hours last night.",
       "focus": "못",
       "distractors": [

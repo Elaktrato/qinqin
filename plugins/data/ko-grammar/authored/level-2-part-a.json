@@ -597,7 +597,7 @@
      {
       "id": "l2-buteo-kkaji-1",
       "text": "수업은 아홉 시부터 열두 시까지예요.",
-      "reading": "수어븐 아홉 씨부터 열두 시까지예요.",
+      "reading": "수어븐 아홉 씨부터 열뚜 시까지예요.",
       "translation": "Class is from nine to twelve.",
       "focus": "시부터",
       "distractors": [
@@ -1046,6 +1046,7 @@
      {
       "id": "l2-cheoreom-1",
       "text": "그 사람은 가수처럼 노래해요.",
+      "reading": "그 사라믄 가수처럼 노래해요.",
       "translation": "That person sings like a singer.",
       "focus": "가수처럼",
       "distractors": [

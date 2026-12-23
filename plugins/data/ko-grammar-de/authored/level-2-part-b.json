@@ -91,7 +91,7 @@
      {
       "id": "l2-myeon-5",
       "text": "이 문제를 알면 말해 주세요.",
-      "translation": "Wenn du die Lösung weißt, sag sie mir bitte.",
+      "translation": "Wenn Sie die Lösung wissen, sagen Sie sie mir bitte.",
       "focus": "알면",
       "distractors": [
        "알으면",
@@ -338,7 +338,7 @@
      "-아/어 보고 싶어요: ich möchte es ausprobieren"
     ],
     "body": [
-     "보다 (sehen) nach der -아/-어-Form eines anderen Verbs heißt, etwas zu tun, um zu sehen, wie es ist: 이 옷을 입어 보세요 (probieren Sie diese Kleidung an), 한번 해 볼게요 (ich versuche es einmal). -아/어 보세요 ist die übliche freundliche Empfehlung im Geschäft und unter Freunden.",
+     "보다 (sehen) nach der -아/-어-Form eines anderen Verbs heißt, etwas zu tun, um zu sehen, wie es ist: 이 옷을 입어 보세요 (probieren Sie diese Kleidung an), 한번 해 볼게요 (ich versuche es einmal). -아/어 보세요 ist die übliche freundliche Empfehlung im Geschäft und gegenüber allen, mit denen man höflich spricht.",
      "In der Vergangenheit spricht es über Erfahrung: 김치를 먹어 봤어요? (Hast du schon einmal Kimchi gegessen?) – 네, 먹어 봤어요. Bei 가다 und 오다 heißt es 가 보다 und 와 보다: 제주도에 가 봤어요 (ich war schon auf Jeju). Für „noch nie“ steht 안 -아/어 봤어요 oder -아/어 본 적이 없어요 (spätere Lektion)."
     ],
     "examples": [
@@ -1074,7 +1074,7 @@
       "focus": "가요",
       "distractors": [
        "갈까요",
-       "가세요"
+       "가읍시다"
       ],
       "noOrder": true,
       "contrast": true,
@@ -1166,7 +1166,7 @@
       "focus": "가요",
       "distractors": [
        "갑시다요",
-       "가세요"
+       "가읍시다"
       ],
       "noOrder": true,
       "contrast": true,

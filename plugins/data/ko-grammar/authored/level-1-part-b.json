@@ -270,6 +270,7 @@
      {
       "id": "l1-an-2",
       "text": "오늘은 안 바빠요.",
+      "reading": "오느른 안 바빠요.",
       "translation": "I am not busy today.",
       "focus": "안",
       "distractors": [
@@ -319,6 +320,7 @@
      {
       "id": "l1-an-5",
       "text": "저는 그 사람을 몰라요.",
+      "reading": "저는 그 사라믈 몰라요.",
       "translation": "I do not know that person.",
       "focus": "몰라요",
       "distractors": [
@@ -345,12 +347,12 @@
     "summary": "못 before a verb means \"cannot\": 못 가요 (I cannot go). It says that something prevents you, while 안 says you do not do it. With noun + 하다 verbs, 못 goes before 하다: 수영 못 해요.",
     "pattern": [
      "못 + verb: 못 먹어요, 못 갔어요",
-     "noun + 못 해요: 운전 못 해요",
+     "noun + 못 해요: 오늘은 운동 못 해요",
      "pronunciation: 못 가요 (said 몯 까요), 못 와요 (said 모 돠요)"
     ],
     "body": [
      "못 is the negative of ability or possibility: 오늘은 바빠서 못 가요 (I am busy today, so I cannot go), 매운 음식을 못 먹어요 (I cannot eat spicy food). Compare 안 먹어요, which only says that you do not eat it, perhaps by choice. 못 is used with verbs, not with adjectives.",
-     "As with 안, a verb made from a noun plus 하다 takes 못 in the middle: 수영 못 해요 (I cannot swim), 운전 못 해요 (I cannot drive). 못 changes the sound of what follows: 못 가요 (said 몯 까요), 못 해요 (said 모태요), and 못 먹어요 (said 몬 머거요). The longer form -지 못하다 means the same and comes later."
+     "As with 안, a verb made from a noun plus 하다 takes 못 in the middle: 오늘은 수영 못 해요 (I cannot swim today), 숙제를 못 했어요 (I could not do my homework). When you mean a lack of skill, 못하다 is written as one word: 저는 수영을 못해요 (I cannot swim, I never learned), 노래를 못해요 (I am bad at singing). 못 changes the sound of what follows: 못 가요 (said 몯 까요), 못 해요 (said 모태요), and 못 먹어요 (said 몬 머거요). The longer form -지 못하다 means the same and comes later."
     ],
     "examples": [
      {
@@ -389,9 +391,9 @@
      },
      {
       "id": "l1-mot-3",
-      "text": "저는 수영 못 해요.",
-      "reading": "저는 수영 모태요.",
-      "translation": "I cannot swim.",
+      "text": "오늘은 수영 못 해요.",
+      "reading": "오느른 수영 모태요.",
+      "translation": "I cannot swim today.",
       "focus": "수영 못 해요",
       "distractors": [
        "못 수영해요",
@@ -864,6 +866,7 @@
      {
       "id": "l1-question-words-5",
       "text": "지금 몇 시예요?",
+      "reading": "지금 멷 씨예요?",
       "translation": "What time is it now?",
       "focus": "몇",
       "distractors": [
@@ -986,7 +989,7 @@
      {
       "id": "l1-native-numbers-5",
       "text": "지금 세 시 십 분이에요.",
-      "reading": "지금 세 시 십 부니에요.",
+      "reading": "지금 세 시 십 뿌니에요.",
       "translation": "It is 3:10 now.",
       "focus": "세",
       "distractors": [
@@ -1041,7 +1044,7 @@
      {
       "id": "l1-sino-numbers-1",
       "text": "이거 오천 원이에요.",
-      "reading": "이거 오천 워니에요.",
+      "reading": "이거 오처눠니에요.",
       "translation": "This is 5,000 won.",
       "focus": "오천",
       "distractors": [
@@ -1092,7 +1095,7 @@
      {
       "id": "l1-sino-numbers-4",
       "text": "삼십 분 기다렸어요.",
-      "reading": "삼십 분 기다려써요.",
+      "reading": "삼십 뿐 기다려써요.",
       "translation": "I waited thirty minutes.",
       "focus": "삼십",
       "distractors": [
@@ -1109,7 +1112,7 @@
      {
       "id": "l1-sino-numbers-5",
       "text": "두 시 삼십 분에 만나요.",
-      "reading": "두 시 삼십 부네 만나요.",
+      "reading": "두 시 삼십 뿌네 만나요.",
       "translation": "Let's meet at 2:30.",
       "focus": "두",
       "distractors": [

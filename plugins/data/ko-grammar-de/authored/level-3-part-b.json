@@ -17,7 +17,7 @@
      "Frage: Stamm + 니? / 냐?: 어디 가니?, 뭐 먹냐?"
     ],
     "body": [
-     "Diese Formen gehören zur schlichten Stilebene gegenüber Freunden, Kindern und im Tagebuch. -자 ist das lockere „lass uns“: 우리 영화 보자! (lass uns einen Film sehen!), 오늘은 일찍 자자 (heute gehen wir früh schlafen). Der Befehl -아/어라 klingt streng, wie von Eltern: 숙제해라 (mach deine Hausaufgaben), 조심해라 (pass auf). Im weicheren 반말 sagt man oft einfach 와, 먹어.",
+     "Diese Formen gehören zur schlichten Stilebene gegenüber Freunden, Kindern und im Tagebuch. -자 ist das lockere „lass uns“: 우리 영화 보자! (lass uns einen Film sehen!), 오늘은 일찍 자자 (lass uns heute früh schlafen gehen). Der Befehl -아/어라 klingt streng, wie von Eltern: 숙제해라 (mach deine Hausaufgaben), 조심해라 (pass auf). Im weicheren 반말 sagt man oft einfach 와, 먹어.",
      "-니? ist eine sanfte lockere Frage, typisch für Erwachsene gegenüber Kindern: 밥 먹었니? (Hast du gegessen?). -냐? klingt rauer und ist unter engen Freunden üblich. „Nicht“ im 반말 heißt -지 마: 가지 마 (geh nicht). Diese Formen sind auch die Grundlage der indirekten Rede (-자고, -(으)라고, -냐고) in einer späteren Lektion."
     ],
     "examples": [
@@ -41,7 +41,7 @@
       "id": "l3-ja-ara-2",
       "text": "오늘은 일찍 자자.",
       "reading": "오느른 일찍 자자.",
-      "translation": "Heute gehen wir früh schlafen.",
+      "translation": "Lass uns heute früh schlafen gehen.",
       "focus": "자자",
       "distractors": [
        "자라",
@@ -318,7 +318,7 @@
      {
       "id": "l3-neyo-gunyo-4",
       "text": "아, 그래서 늦었군요.",
-      "reading": "아, 그래서 느저꾼뇨.",
+      "reading": "아, 그래서 느젇꾼뇨.",
       "translation": "Ach, deshalb warst du zu spät.",
       "focus": "늦었군요",
       "distractors": [
@@ -1042,7 +1042,7 @@
     ],
     "body": [
      "-다가 bezeichnet eine Handlung, die von einer anderen unterbrochen wird oder in sie übergeht: 학교에 가다가 친구를 만났어요 (auf dem Weg zur Schule habe ich einen Freund getroffen), 책을 읽다가 잠이 들었어요 (beim Lesen bin ich eingeschlafen). Dieselbe Person tut beides, und die Zeitform steht am letzten Verb.",
-     "Mit -았/었다가 war die erste Handlung abgeschlossen und wurde dann umgekehrt oder fortgesetzt: 창문을 열었다가 닫았어요 (ich habe das Fenster aufgemacht und dann wieder zu), 편의점에 갔다가 올게요 (ich gehe kurz in den Laden und komme wieder). Gesprochen fällt 가 oft weg: 가다 넘어졌어요."
+     "Mit -았/었다가 war die erste Handlung abgeschlossen und wurde dann umgekehrt oder fortgesetzt: 창문을 열었다가 닫았어요 (ich habe das Fenster aufgemacht und dann wieder zugemacht), 편의점에 갔다가 올게요 (ich gehe kurz in den Laden und komme wieder). Gesprochen fällt 가 oft weg: 가다 넘어졌어요."
     ],
     "examples": [
      {
@@ -1083,7 +1083,7 @@
       "id": "l3-daga-3",
       "text": "창문을 열었다가 닫았어요.",
       "reading": "창무늘 여럳따가 다다써요.",
-      "translation": "Ich habe das Fenster aufgemacht und dann wieder zu.",
+      "translation": "Ich habe das Fenster aufgemacht und dann wieder zugemacht.",
       "focus": "열었다가",
       "distractors": [
        "열다가",

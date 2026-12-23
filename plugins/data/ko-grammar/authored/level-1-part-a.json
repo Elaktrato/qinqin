@@ -74,6 +74,7 @@
      {
       "id": "l1-haeyo-4",
       "text": "우리는 도서관에서 공부해요.",
+      "reading": "우리는 도서과네서 공부해요.",
       "translation": "We study in the library.",
       "focus": "공부해요",
       "distractors": [
@@ -211,6 +212,7 @@
      {
       "id": "l1-ieyo-5",
       "text": "그 사람은 가수예요.",
+      "reading": "그 사라믄 가수예요.",
       "translation": "That person is a singer.",
       "focus": "가수예요",
       "distractors": [
@@ -281,6 +283,7 @@
      {
       "id": "l1-anieyo-3",
       "text": "그 사람은 의사가 아니에요.",
+      "reading": "그 사라믄 의사가 아니에요.",
       "translation": "That person is not a doctor.",
       "focus": "의사가",
       "distractors": [
@@ -862,6 +865,7 @@
      {
       "id": "l1-e-place-5",
       "text": "도서관에 가요. 거기에서 공부해요.",
+      "reading": "도서과네 가요. 거기에서 공부해요.",
       "translation": "I go to the library. I study there.",
       "focus": "도서관에",
       "distractors": [
@@ -1006,7 +1010,7 @@
      {
       "id": "l1-e-time-1",
       "text": "저는 아홉 시에 일어나요.",
-      "reading": "저는 아홉 시에 이러나요.",
+      "reading": "저는 아홉 씨에 이러나요.",
       "translation": "I get up at nine.",
       "focus": "시에",
       "distractors": [
@@ -1299,6 +1303,7 @@
      {
       "id": "l1-man-5",
       "text": "천 원만 주세요.",
+      "reading": "처눤만 주세요.",
       "translation": "Just give me 1,000 won, please.",
       "focus": "원만",
       "distractors": [
@@ -1386,7 +1391,7 @@
      {
       "id": "l1-and-with-4",
       "text": "떡볶이랑 김밥 주세요.",
-      "reading": "떡뽀끼랑 김밥 주세요.",
+      "reading": "떡뽀끼랑 김밥 쭈세요.",
       "translation": "Tteokbokki and gimbap, please.",
       "focus": "떡볶이랑",
       "distractors": [

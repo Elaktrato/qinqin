@@ -270,6 +270,7 @@
      {
       "id": "l1-an-2",
       "text": "오늘은 안 바빠요.",
+      "reading": "오느른 안 바빠요.",
       "translation": "Heute bin ich nicht beschäftigt.",
       "focus": "안",
       "distractors": [
@@ -319,6 +320,7 @@
      {
       "id": "l1-an-5",
       "text": "저는 그 사람을 몰라요.",
+      "reading": "저는 그 사라믈 몰라요.",
       "translation": "Ich kenne diese Person nicht.",
       "focus": "몰라요",
       "distractors": [
@@ -345,12 +347,12 @@
     "summary": "못 vor einem Verb heißt „nicht können“: 못 가요 (ich kann nicht gehen). Es sagt, dass etwas einen hindert, während 안 sagt, dass man es nicht tut. Bei Nomen + 하다 steht 못 vor 하다: 수영 못 해요.",
     "pattern": [
      "못 + Verb: 못 먹어요, 못 갔어요",
-     "Nomen + 못 해요: 운전 못 해요",
+     "Nomen + 못 해요: 오늘은 운동 못 해요",
      "Aussprache: 못 가요 (gesprochen 몯 까요), 못 와요 (gesprochen 모 돠요)"
     ],
     "body": [
      "못 verneint Fähigkeit oder Möglichkeit: 오늘은 바빠서 못 가요 (heute habe ich zu tun, darum kann ich nicht kommen), 매운 음식을 못 먹어요 (ich kann kein scharfes Essen essen). Dagegen sagt 안 먹어요 nur, dass man es nicht isst, vielleicht aus eigener Wahl. 못 steht bei Verben, nicht bei Adjektiven.",
-     "Wie bei 안 steht 못 bei Verben aus Nomen + 하다 in der Mitte: 수영 못 해요 (ich kann nicht schwimmen), 운전 못 해요 (ich kann nicht Auto fahren). 못 verändert den Klang des Folgenden: 못 가요 (gesprochen 몯 까요), 못 해요 (gesprochen 모태요), 못 먹어요 (gesprochen 몬 머거요). Die längere Form -지 못하다 bedeutet dasselbe und kommt später."
+     "Wie bei 안 steht 못 bei Verben aus Nomen + 하다 in der Mitte: 오늘은 수영 못 해요 (heute kann ich nicht schwimmen), 숙제를 못 했어요 (ich konnte die Hausaufgaben nicht machen). Geht es um fehlendes Können, schreibt man 못하다 zusammen: 저는 수영을 못해요 (ich kann nicht schwimmen, ich habe es nie gelernt), 노래를 못해요 (ich singe schlecht). 못 verändert den Klang des Folgenden: 못 가요 (gesprochen 몯 까요), 못 해요 (gesprochen 모태요), 못 먹어요 (gesprochen 몬 머거요). Die längere Form -지 못하다 bedeutet dasselbe und kommt später."
     ],
     "examples": [
      {
@@ -389,9 +391,9 @@
      },
      {
       "id": "l1-mot-3",
-      "text": "저는 수영 못 해요.",
-      "reading": "저는 수영 모태요.",
-      "translation": "Ich kann nicht schwimmen.",
+      "text": "오늘은 수영 못 해요.",
+      "reading": "오느른 수영 모태요.",
+      "translation": "Heute kann ich nicht schwimmen.",
       "focus": "수영 못 해요",
       "distractors": [
        "못 수영해요",
@@ -448,7 +450,7 @@
     "id": "l1-go-sipda",
     "level": "level-1",
     "title": "Etwas tun wollen: -고 싶어요",
-    "summary": "Stamm + -고 싶어요 sagt, was man tun möchte: 가고 싶어요 (ich möchte gehen). Für den Wunsch einer anderen Person steht -고 싶어 해요.",
+    "summary": "Stamm + -고 싶어요 sagt, was man tun möchte: 가고 싶어요 (ich möchte gehen). Für den Wunsch einer anderen Person steht -고 싶어 해요. Für eine Sache sagt man 갖고 싶어요 (ich möchte es haben); 원해요 ist förmlich.",
     "pattern": [
      "Stamm + 고 싶어요: 먹고 싶어요, 쉬고 싶어요",
      "Vergangenheit: 보고 싶었어요; Frage: 뭐 하고 싶어요?",
@@ -864,6 +866,7 @@
      {
       "id": "l1-question-words-5",
       "text": "지금 몇 시예요?",
+      "reading": "지금 멷 씨예요?",
       "translation": "Wie spät ist es jetzt?",
       "focus": "몇",
       "distractors": [
@@ -986,7 +989,7 @@
      {
       "id": "l1-native-numbers-5",
       "text": "지금 세 시 십 분이에요.",
-      "reading": "지금 세 시 십 부니에요.",
+      "reading": "지금 세 시 십 뿌니에요.",
       "translation": "Es ist jetzt 3:10 Uhr.",
       "focus": "세",
       "distractors": [
@@ -1041,7 +1044,7 @@
      {
       "id": "l1-sino-numbers-1",
       "text": "이거 오천 원이에요.",
-      "reading": "이거 오천 워니에요.",
+      "reading": "이거 오처눠니에요.",
       "translation": "Das kostet 5.000 Won.",
       "focus": "오천",
       "distractors": [
@@ -1092,7 +1095,7 @@
      {
       "id": "l1-sino-numbers-4",
       "text": "삼십 분 기다렸어요.",
-      "reading": "삼십 분 기다려써요.",
+      "reading": "삼십 뿐 기다려써요.",
       "translation": "Ich habe dreißig Minuten gewartet.",
       "focus": "삼십",
       "distractors": [
@@ -1109,7 +1112,7 @@
      {
       "id": "l1-sino-numbers-5",
       "text": "두 시 삼십 분에 만나요.",
-      "reading": "두 시 삼십 부네 만나요.",
+      "reading": "두 시 삼십 뿌네 만나요.",
       "translation": "Treffen wir uns um 2:30 Uhr.",
       "focus": "두",
       "distractors": [
