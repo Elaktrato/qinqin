@@ -101,9 +101,13 @@ type jsonReading struct {
 
 // hanjaPacks builds the entries of ko-hanja-chars (in codepoint order) and
 // the education Hanja of ko-hanja (fewest strokes first, then by
-// codepoint). An education Hanja without a Hangul reading, or a list of
-// another size than 1,800, is an error: the database changed shape.
+// codepoint). A kHangul value that did not parse, an education Hanja
+// without a Hangul reading, or a list of another size than 1,800 is an
+// error: the database changed shape.
 func hanjaPacks(data dict.UnihanData) ([]hanjaEntry, []string, error) {
+	if len(data.HangulErrors) > 0 {
+		return nil, nil, fmt.Errorf("unihan: %d kHangul values do not parse, the first: %s", len(data.HangulErrors), data.HangulErrors[0])
+	}
 	var (
 		entries []hanjaEntry
 		deck    []string

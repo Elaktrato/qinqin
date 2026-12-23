@@ -64,7 +64,12 @@ type UnihanData struct {
 	// allowed in Korean given names (kKoreanName: the year of the list).
 	// The zh import ignores them; koreanpacks builds the Korean Hanja
 	// packs from them.
-	Hangul          map[string][]HangulReading
+	Hangul map[string][]HangulReading
+	// HangulErrors names the kHangul lines that did not parse. They are
+	// left out of Hangul instead of failing the parse, so a change in a
+	// Korean-only field never stops the zh import; koreanpacks refuses to
+	// build while any is listed.
+	HangulErrors    []string
 	KoreanEducation map[string]string
 	KoreanName      map[string]string
 }
@@ -127,7 +132,11 @@ func ParseUnihan(r io.Reader) (UnihanData, error) {
 		case "kDefinition":
 			data.Definitions[ch], err = parseDefinition(parts[2])
 		case "kHangul":
-			data.Hangul[ch], err = parseHangul(parts[2])
+			if readings, herr := parseHangul(parts[2]); herr == nil {
+				data.Hangul[ch] = readings
+			} else {
+				data.HangulErrors = append(data.HangulErrors, fmt.Sprintf("line %d: %v", lineNo, herr))
+			}
 		case "kKoreanEducationHanja":
 			data.KoreanEducation[ch] = parts[2]
 		case "kKoreanName":

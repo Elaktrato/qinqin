@@ -316,12 +316,20 @@ func TestUnihanParseKorean(t *testing.T) {
 	}
 }
 
-// A kHangul value that is not Hangul syllables is an error naming its line.
-func TestUnihanParseRejectsMalformedHangul(t *testing.T) {
+// A kHangul value that is not Hangul syllables is left out and listed with
+// its line, not an error: the zh import ignores the Korean fields.
+func TestUnihanParseListsMalformedHangul(t *testing.T) {
 	for _, value := range []string{"hak:0E", "학교:0E", "ㅎ:0E", ":0E"} {
-		_, err := dict.ParseUnihan(strings.NewReader("U+5B78\tkHangul\t" + value + "\n"))
-		if err == nil || !strings.Contains(err.Error(), "line 1") {
-			t.Errorf("kHangul %q: err = %v, want a line 1 error", value, err)
+		data, err := dict.ParseUnihan(strings.NewReader("U+5B78\tkHangul\t" + value + "\n"))
+		if err != nil {
+			t.Errorf("kHangul %q: err = %v, want none", value, err)
+			continue
+		}
+		if len(data.HangulErrors) != 1 || !strings.HasPrefix(data.HangulErrors[0], "line 1:") {
+			t.Errorf("kHangul %q: HangulErrors = %q, want one line 1 entry", value, data.HangulErrors)
+		}
+		if _, ok := data.Hangul["學"]; ok {
+			t.Errorf("kHangul %q: kept in Hangul", value)
 		}
 	}
 }

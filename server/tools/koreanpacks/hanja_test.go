@@ -71,7 +71,8 @@ func TestHanjaPacks(t *testing.T) {
 	}
 }
 
-// A list of another size, or an education Hanja without a reading, fails.
+// A list of another size, an education Hanja without a reading, or a kHangul
+// value that did not parse fails.
 func TestHanjaPacksRejectsChangedShape(t *testing.T) {
 	if _, _, err := hanjaPacks(unihanSample(10)); err == nil || !strings.Contains(err.Error(), "holds 10") {
 		t.Errorf("10 Hanja: err = %v", err)
@@ -80,6 +81,11 @@ func TestHanjaPacksRejectsChangedShape(t *testing.T) {
 	d.KoreanEducation["㐀"] = "2007"
 	if _, _, err := hanjaPacks(d); err == nil || !strings.Contains(err.Error(), "no kHangul") {
 		t.Errorf("unread Hanja: err = %v", err)
+	}
+	d = unihanSample(educationCount)
+	d.HangulErrors = []string{`line 7: kHangul value "hak:0E": "hak" is not one Hangul syllable`}
+	if _, _, err := hanjaPacks(d); err == nil || !strings.Contains(err.Error(), "line 7") {
+		t.Errorf("unparsed kHangul: err = %v", err)
 	}
 }
 
