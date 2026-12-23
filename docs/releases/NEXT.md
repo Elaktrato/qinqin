@@ -15,3 +15,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   año is wrong). Spanish text is marked as the Spanish of Spain (`es-ES`), the variety the coming Spanish course
   teaches, so a voice from Spain reads it when the device has one; Settings → Audio says when only a Latin American
   voice is there. Project Gutenberg's Spanish books show up in the Reader's sources.
+- **The interface in Malay.** qinqin now speaks Bahasa Melayu (Standard Malay of Malaysia): the web app, the server's
+  mails, the Android widget and shortcuts, and the Android first-run screen. A browser or phone set to Malay gets it by
+  default (Indonesian keeps English); anyone can choose it in Settings → Account (Interface language) or per
+  workspace. Malay is also an explanation language for the journal's AI. Translated and reviewed by AI agents acting as
+  Malaysian localisers and teachers; no person has reviewed it yet (`docs/i18n/ms/`).

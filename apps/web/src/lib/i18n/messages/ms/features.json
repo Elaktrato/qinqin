@@ -1,0 +1,22 @@
+{
+	"features.ai.switchedOff": "Ciri AI dimatikan",
+	"features.ai.title": "Ciri AI",
+	"features.courses.switchedOff": "Kursus dimatikan",
+	"features.courses.title": "Kursus",
+	"features.flashcards.switchedOff": "Kad imbas dimatikan",
+	"features.flashcards.title": "Dek",
+	"features.grammar.switchedOff": "Tatabahasa dimatikan",
+	"features.grammar.title": "Tatabahasa",
+	"features.journal.switchedOff": "Jurnal dimatikan",
+	"features.journal.title": "Jurnal",
+	"features.practice.switchedOff": "Latihan dimatikan",
+	"features.practice.title": "Latihan",
+	"features.reader.switchedOff": "Pembaca dimatikan",
+	"features.reader.title": "Pembaca",
+	"features.scripts.switchedOff": "Latihan tulisan dimatikan",
+	"features.scripts.title": "Tulisan",
+	"features.stats.switchedOff": "Statistik dimatikan",
+	"features.stats.title": "Statistik",
+	"features.switchedOff.loadFailed": "Tidak dapat memuatkan tetapan anda. Muat semula halaman untuk mencuba lagi.",
+	"features.switchedOff.text": "Anda telah mematikan ini untuk diri sendiri. Hidupkan semula dalam <link>Tetapan → Ciri</link>."
+}

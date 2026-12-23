@@ -216,6 +216,8 @@ func TestLanguageChoice(t *testing.T) {
 		{"", "zh-TW, en;q=0.5", "en"},      // no zh-Hant catalogue
 		{"", "es-MX, en;q=0.5", "es"},      // es has a catalogue
 		{"", "hr-HR, de;q=0.5", "hr"},      // hr has a catalogue
+		{"", "ms-MY, en;q=0.5", "ms"},      // ms has a catalogue
+		{"", "id-ID, en;q=0.5", "en"},      // Indonesian is not Malay
 		{"", "fr, ko;q=0.5", "en"},
 	} {
 		if got := Language(c.setting, c.header); got != c.want {
