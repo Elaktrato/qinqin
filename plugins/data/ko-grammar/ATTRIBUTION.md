@@ -11,7 +11,7 @@ the conventions it follows. The same lessons explained in German are the pack `k
 - Author: written for qinqin. An AI model (Claude, Anthropic) wrote the lessons from a list of grammar points the
   project chose (the Korean plan, K14). Nothing was copied or paraphrased from a textbook, a website, TOPIK material,
   the Basic Korean Dictionary or a published grammar list.
-- **Not yet reviewed by a person.** A teacher review is pending (`REVIEW.md`); the manifest notice says so.
+- **Not yet reviewed by a person.** Agents acting as native Korean teachers reviewed it in two rounds (`REVIEW.md`); the manifest notice says so.
   Corrections are welcome.
 - Licence of the lessons: CC BY 4.0 (Creative Commons Attribution 4.0 International),
   https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",

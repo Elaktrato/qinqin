@@ -67,6 +67,8 @@ describe('blockSound', () => {
 		expect(blockSound('값')).toBe('갑');
 		expect(blockSound('꽃')).toBe('꼳');
 		expect(blockSound('밖')).toBe('박');
+		expect(blockSound('밟')).toBe('밥');
+		expect(blockSound('넓')).toBe('널');
 		expect(blockSound('닭')).toBe('닥');
 		expect(blockSound('앉')).toBe('안');
 		expect(blockSound('옷')).toBe('옫');

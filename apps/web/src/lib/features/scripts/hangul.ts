@@ -166,6 +166,8 @@ const FINAL_SOUND: Readonly<Record<string, string>> = {
 export function blockSound(text: string): string | null {
 	const p = decompose(text);
 	if (p === null || p.final === null) return null;
+	// 밟- is said with its ㅂ, not its ㄹ (Standard Pronunciation, article 10: 밟다 [밥따], 밟고 [밥꼬]).
+	if (text === '밟') return '밥';
 	const said = FINAL_SOUND[p.final];
 	return said === p.final ? null : composeSyllable(p.initial, p.medial, said);
 }
