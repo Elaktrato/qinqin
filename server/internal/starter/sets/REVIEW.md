@@ -390,10 +390,9 @@ that do not read as sunset), prato (a flat plate).
 by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
 
 **How the review was run, plainly:** the session that built the set had no tool to start separate reviewer agents, so
-both rounds below were done by the building agent itself, acting in turn as each reviewer named, with the list, each
-word's key, standard pronunciation, level, English and German set gloss, the picture and the first two meanings of
-`krdict-en` (what the card shows) in front of it. That is weaker than the independent teacher agents of the earlier
-languages; **a review by independent teacher agents, and by a person, is still owed** before `humanReviewed` changes.
+rounds 1 and 2 below were done by the building agent itself, acting in turn as each reviewer named. Round 3 was run by
+two **independent** agents started for it, each with only the list (form, English and German gloss, picture) in front
+of it. **A review by a person is still owed** before `humanReviewed` changes.
 
 ### How it was made
 
@@ -414,7 +413,10 @@ languages; **a review by independent teacher agents, and by a person, is still o
    picture dictionaries) on the 153 words.
 4. **Round 2:** `ko-teacher-2` (a maker of Korean picture materials for children, strict about how a Korean child reads
    a picture) on the reordered list, then the same German reviewer.
-5. **Checked by the tests**: every word resolves to its key in a cut of the real packs (`../testdata/ko`), writes the
+5. **Round 3 (independent agents, 2026-12-23):** `ko-teacher-3` (a Seoul teacher of Korean to English-speaking
+   beginners) and `de-teacher-3` (a German teacher who knows Korean), each started fresh on the list alone. Neither
+   found a blocking point.
+6. **Checked by the tests**: every word resolves to its key in a cut of the real packs (`../testdata/ko`), writes the
    form the key gives, is not an advanced word, has a meaning in `krdict-en`, gets the picture the set names, and no
    English gloss, German gloss or picture is used twice (`dictionaries_test.go`, `kofixture_test.go`, `starter_test.go`).
 
@@ -426,6 +428,13 @@ languages; **a review by independent teacher agents, and by a person, is still o
   분홍색 after 밤). 자동차 moved away from 차 (the tea at 13: a learner who meets 차 as tea next to 자동차 as car is
   confused, as 차 alone also means car).
 - **Round 2:** 경찰 en "police", de "Polizei" (the word is the police; the picture of an officer still fits).
+- **Round 3:** 경찰 en "police officer", de "Polizist" (both reviewers: the picture is one officer, and everyday
+  speech uses 경찰 for the person); 모자 en "hat" → "cap" (the picture is a cap; de "Mütze" was right); 할머니, 할아버지
+  de "Großmutter", "Großvater" → "Oma", "Opa" (the register of 엄마, 아빠 "Mama", "Papa"); 편의점 de "Minimarkt" →
+  "24-Stunden-Laden"; the seven -색 colours de as nouns ("Rot", "Weiß"), as the Korean words are nouns. Not taken:
+  Lehrer/Lehrerin-style pairs (the other sets use one form), 녹차 for 차 or 뛰다 for 달리다 (both reviewers called the
+  current choice acceptable). Words they found missing (사람, 친구, 옷, 신발, 방, 컵, 하늘, 김치, 동생, 보다) are for a
+  second set; most have no plain picture.
 - **Kept against a reviewer:** 먹다 with OpenMoji 1F37D (fork and knife with plate; Korean meals use spoon and
   chopsticks, but no plain picture of a person eating exists, as the Portuguese review found) and 20 places from 포크;
   하나 to 열 with Mulberry's digits (a Korean reads the digit 1 as 일, but the native numbers are the counting words a
