@@ -61,6 +61,7 @@ which the image downloads and checks when it is built):
 | Malay course (≈ A1–B1) (`ms-course`) | A beginner course for the Malay of Malaysia: a sounds-and-spelling start, then ≈ A1–B1 units with reading texts and English translations; the units' words come from `ms-levels` on your server; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Lithuanian grammar (≈ A1–B1) (`lt-grammar`) | Grammar lessons for Standard Lithuanian ≈ A1 to B1 explained in English, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Lithuanian theme decks (`lt-decks`) | Seven ready-made decks (survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs), chosen for qinqin from the Lithuanian dictionaries; their accents and meanings come from the installed Lithuanian packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Lithuanian course (≈ A1–B1) (`lt-course`) | A beginner course for Standard Lithuanian: a sounds-and-spelling start, then ≈ A1–B1 units with reading texts and English translations; the units' words come from `lt-levels` on your server; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
@@ -739,7 +740,7 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   first, then run `go run ./tools/lithuanianpacks levels --packs <dir> --version YYYY-MM-DD --out ../plugins/data`,
   where `<dir>` holds `lt-words`, `lt-words-ai` and `lt-frequency`.
 - `lt-grammar` (project, `grammar`, #206; committed in `plugins/data/lt-grammar`, CC BY 4.0): 88 [grammar lessons](Grammar-lessons)
-  explained in English, ≈ A1–B1, built from `authored/` by `node scripts/build-grammar-pack.mjs --pack lt`; reviewed by agents
+  explained in English, two sounds-and-spelling lessons (letters, stress) then ≈ A1–B1, built from `authored/` by `node scripts/build-grammar-pack.mjs --pack lt`; reviewed by agents
   acting as native-speaker teachers until a round found nothing blocking, not yet by a person (`REVIEW.md`).
 - `lt-decks` (project, `decks`, #206; committed in `plugins/data/lt-decks`, CC BY 4.0): seven theme decks under Ready-made
   decks (survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs), titled and explained in English and German, each word an `lt-words` or `lt-words-ai`
@@ -747,6 +748,7 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   `server/tools/lithuanianpacks/theme-decks.json`: `go run ./tools/lithuanianpacks decks --packs <dir>` writes `decks.json`
   from it and a build, and with `--check` (run by the workflow on every build) fails when a deck word is gone or its
   accents changed.
+- `lt-course` (project, `course`, #206; committed in `plugins/data/lt-course`, CC BY 4.0): the Lithuanian [course](Courses) ≈ A1–B1 with a sounds-and-spelling start and 37 reading texts in English; it names no words (the server fills the units from `lt-levels` with the Lithuanian topic labels) and leaves out 8 (`skip`); reviewed by agents acting as native-speaker teachers in four rounds, not yet by a person (`REVIEW.md`).
 
 **Building them** (maintainers): label a pull request `lithuanian-packs` (or run the `lithuanian-packs` workflow by
 hand). It downloads the two extracts, reads each Wiktionary's licence page (it stops unless it names CC BY-SA), builds

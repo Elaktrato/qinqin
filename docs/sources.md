@@ -316,6 +316,18 @@ unverified facts marked unverified) must stay the same in both places.
   words the fill leaves out (film words, alcohol, gambling and pork, insults, bare clitics, spelling variants,
   Indonesian forms); that is the project's choice, not a copy of the list. The content was **reviewed by agents
   acting as native-speaker teachers of Malaysian Malay, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Lithuanian course (≈ A1–B1)** (`lt-course`, type `course`; bundled, #206): the course skeleton (a start section
+  "Sounds and spelling" that opens the `lt-grammar` letters and stress lessons, with greetings, please and thank you
+  and numbers; sections ≈ A1–B1, units, themes, the placement of the `lt-grammar` lessons, checkpoints), the start
+  section's notes and checks and the reading texts of ≈ A1–B1 with their English translations, **written for qinqin
+  by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/lt-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
+  The selection and order are qinqin's own, not taken from a textbook or a published list. The pack contains **no
+  level-list words** for its units: each server fills them from its installed `lt-levels` (estimated levels, CC BY-SA
+  4.0, "Lithuanian (#206)" below), the Lithuanian topic labels and `lt-frequency`. Its `skip` list names 8 words the
+  fill leaves out (slang and loan words, a wrong spelling, a word with a misleading dictionary entry); that is the
+  project's choice, not a copy of the list. An AI model wrote it; it was **reviewed by agents acting as native-speaker
+  teachers of Lithuanian in four rounds, not yet by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -1455,8 +1467,9 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 | **Tatoeba sentences, English** (`lt-sentences-tatoeba-en`) | sentences, en (`-`) | Lithuanian sentences with an English translation, filed under the `lt-words` (and `lt-words-ai`) entries | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`lit`, `eng`, `lit-eng_links`), the export's tags, user languages and reviews |
 | **Tatoeba sentences, German** (`lt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`lit`, `deu`, `lit-deu_links`) |
 | **Lithuanian levels, estimated** (`lt-levels`, bundled) | levels (bundled, not pinned) | Estimated A1–B2 word levels, labelled "not official": 4,728 dictionary words (4,738 entries) placed by hand (with their accent marks where the dictionary gives them) in four levels, each level in `lt-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `lt-frequency`; the placements qinqin's own, compatible) | the placements `server/tools/lithuanianpacks/levels-placements.tsv`, `lt-frequency` |
-| **Lithuanian grammar** (`lt-grammar`, committed in `plugins/data/lt-grammar`) | grammar (committed, not pinned) | 88 grammar lessons explained in English, ≈ A1–B1 (levels are estimates, qinqin's own selection), the examples written without accent marks. Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| **Lithuanian grammar** (`lt-grammar`, committed in `plugins/data/lt-grammar`) | grammar (committed, not pinned) | 88 grammar lessons explained in English, two sounds-and-spelling lessons (letters, stress) then ≈ A1–B1 (levels are estimates, qinqin's own selection), the examples written without accent marks. Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
 | **Lithuanian theme decks** (`lt-decks`, committed in `plugins/data/lt-decks`) | decks (committed, not pinned) | Seven ready-made decks of dictionary words by their `lt-words` or `lt-words-ai` entry key (`<word>\|<part of speech>`), with the accented spelling as the reading: survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs; titles and notes in English and German; accents and meanings come from the installed `lt-words` and meaning packs; 13 words are AI-written, so the decks need `lt-words-ai` to show all of them. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; source `server/tools/lithuanianpacks/theme-decks.json`, `go run ./tools/lithuanianpacks decks` writes and checks it against the dictionary packs |
+| **Lithuanian course** (`lt-course`, committed in `plugins/data/lt-course`) | course (committed, not pinned) | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English; no level-list words (the server fills units from `lt-levels`). Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
 
 The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
 and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by

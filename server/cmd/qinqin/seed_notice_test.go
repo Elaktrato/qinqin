@@ -62,6 +62,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"pt-course":          {"CC BY 4.0", "no level-list words", "pt-levels", "not the official Camões", "agents acting as native-speaker teachers", "not yet by a person"},
 		"es-course":          {"CC BY 4.0", "no level-list words", "es-levels", "not the official Instituto Cervantes", "AI model", "agents acting as native-speaker teachers", "not yet reviewed by a person"},
 		"ms-course":          {"CC BY 4.0", "no level-list words", "ms-levels", "not Indonesian", "agents acting as native-speaker teachers", "not yet by a person"},
+		"lt-course":          {"CC BY 4.0", "no level-list words", "lt-levels", "no official Lithuanian CEFR word list", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ja-lemma":           {"CC BY 4.0", "built into the server", "data package"},
 		"de-lemma":           {"CC BY 4.0", "Irregular forms"},
 		"ko-lemma":           {"CC BY 4.0", "Basic Korean Dictionary", "not yet reviewed"},

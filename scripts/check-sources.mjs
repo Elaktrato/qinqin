@@ -84,6 +84,7 @@ export const PROJECT_PACKS = [
 	'ms-course',
 	'lt-grammar',
 	'lt-decks',
+	'lt-course',
 	'pt-decks',
 	'ko-grammar',
 	'ko-grammar-de',
@@ -560,7 +561,8 @@ export const LITHUANIAN_PACKS = {
 	'lt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'lt-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'lt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
+	'lt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'lt-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p and q). */
