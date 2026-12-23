@@ -90,6 +90,8 @@ var coreRules = []Rule{
 	// A course step (#225, docs/contracts/courses/counting.json): a finished lesson that is not a grammar lesson
 	// (its grammar run counts), a unit test or a section exam; one point per step per learner day.
 	{Type: "course", Feature: "courses", Item: ItemCourse},
+	// A practice exam handed in (#659, docs/contracts/exam-packs/README.md): one point per exam.
+	{Type: "exam", Feature: "practice"},
 }
 
 // ItemCourse is the course step's identity: [kind, course, unit or section, lesson].

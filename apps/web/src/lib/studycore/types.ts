@@ -309,6 +309,11 @@ export interface StudyHistory extends StudyData {
 	 * it; absent means none (test mocks).
 	 */
 	notebookMarks?: NotebookMark[];
+	/**
+	 * The workspace's practice-exam events (#659: `exam` and `exam.note`, examEvents.ts), queued ones included.
+	 * `historyOf` always sets it; absent means none (test mocks).
+	 */
+	examEvents?: StudyEvent[];
 	/** How many stored duplicate cards were folded away. */
 	merged: number;
 }

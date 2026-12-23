@@ -1,0 +1,37 @@
+{
+ "language": "ms",
+ "batch": 24,
+ "reviewers": {
+  "suggest": "ms-labeller",
+  "a": "ms-teacher-1",
+  "b": "ms-teacher-2",
+  "c": "ms-adjudicator"
+ },
+ "items": [
+  {"i":3451,"key":"jubin","form":"jubin"},
+  {"i":3452,"key":"pelat","form":"pelat"},
+  {"i":3453,"key":"perokok","form":"perokok"},
+  {"i":3454,"key":"perpuluhan","form":"perpuluhan"}
+ ],
+ "suggest": [
+  {"i":3451,"t":["home"]},
+  {"i":3452,"t":["language","communication"]},
+  {"i":3453,"t":["health","people"]},
+  {"i":3454,"t":["numbers","science"]}
+ ],
+ "a": [
+  {"i":3451,"v":"ok"},
+  {"i":3452,"v":"ok"},
+  {"i":3453,"v":"ok"},
+  {"i":3454,"v":"change","t":["numbers"],"n":"decimals belong to the numbers unit; science is a loose association"}
+ ],
+ "b": [
+  {"i":3451,"v":"ok"},
+  {"i":3452,"v":"ok"},
+  {"i":3453,"v":"ok"},
+  {"i":3454,"v":"ok"}
+ ],
+ "c": [
+  {"i":3454,"t":["numbers"],"n":"decimals belong to the numbers unit"}
+ ]
+}

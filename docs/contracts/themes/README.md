@@ -304,7 +304,7 @@ frame's (#356).
 | `Stat` | `value`, `label`, `change?` (`{text, direction}`) | big number, small muted label; the change in words plus an arrow |
 | `Panel` | `raised?` | the one box: the content surface, an inset that must read as one object |
 | `RippleMark` | `strength` (0–1), `vacation?`, `animate?`, `delay?` (ms), `size?`, `label?` | a drop with one to three rings (light, from a half, full; a vacation day one dashed ring) in `--accent`; `animate` spreads the rings from the middle out after `delay`; still otherwise and under reduced motion (faint) |
-| `LotusMark` | `size?`, `label?`, `art?` | today's lotus: petals in `--accent`, the pad in `--good`, on `--raised`; `art` is the owner's drawing (#107) |
+| `LotusMark` | `stage?` (`soil`/`sprout`/`bud`/`opening`/`bloom`/`resting`), `size?`, `label?`, `plain?` | the owner's lotus (#107), a day's progress: petals in `--accent`, the pad in `--good`, the seed pod and the vacation moon in `--warn`, the water in `--line`; on a `--raised` circle (today) unless `plain` |
 | `KoiField` | `seed`, `count?` (0–24), `width?`, `height?`, `place?` (`top`/`bottom`), `still?`, `art?` (SVG koi URLs) | the procedural pond behind a view (the parent isolates it); the same seed and size draw the same pond (the board's mulberry32); koi colours from `--chart-2`, `--warn`, `--muted` with `--grade-again` and `--chart-2` spots at 18–33 %; hidden from assistive technology |
 | `DoneCheck` | `still?`, `label?` | the session-done check: two accent rings ripple out twice, then rest faintly |
 | `ServerRings` | `size?`, `still?`, children | three slow `--line` rings behind the server screen's logo |

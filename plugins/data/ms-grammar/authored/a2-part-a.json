@@ -1,0 +1,2026 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The passive with di-",
+			"lesson": {
+				"id": "a2-di-passive",
+				"level": "a2",
+				"title": "The passive with di-",
+				"summary": "Malay often puts the thing acted on first and gives the verb the prefix di-: Buku itu dibaca oleh Ali (The book was read by Ali). oleh introduces the doer. The di- passive is everywhere in writing and the news. Keep the prefix di- (joined) apart from the preposition di (at, in).",
+				"pattern": [
+					"thing + di- + root (+ oleh + doer)",
+					"Ali membaca buku itu. / Buku itu dibaca oleh Ali.",
+					"dibaca, ditulis (joined) but di rumah, di pejabat (apart)"
+				],
+				"body": [
+					"In an ordinary active sentence the doer comes first and the verb carries meN-: Ali membaca buku itu (Ali reads the book). To put the book in first place, Malay turns the sentence round: the object moves to the front, the verb loses meN- and takes di- on its root instead: Buku itu dibaca oleh Ali (The book was read by Ali). The root is the dictionary form you find under the meN- verb: membaca (to read) comes from baca, so you get dibaca; menulis (to write) comes from tulis, so ditulis (was written), not dinulis; memasak (to cook) gives dimasak (was cooked); menghantar (to send) gives dihantar (was sent). The sound changes of meN- disappear in the passive, so always go back to the root.",
+					"The doer is introduced by oleh (by): Surat ini ditulis oleh pengurus (This letter was written by the manager). Very often the doer is unknown or does not matter, and then you simply leave it out: Kereta saya dicuri (My car was stolen). The di- form itself says nothing about time, so you add a time word or an aspect word when you need one: Rumah itu akan dijual (The house will be sold), Kerja itu sudah disiapkan (The work has been finished). The di- passive is used with a doer that is a name, a noun or dia (he, she) and mereka (they). When the doer is saya (I), kami (we) or awak (you), Malay uses a different passive, explained in the lesson on saying who did it.",
+					"Malay uses the passive far more than English does. Newspapers and the television news are full of it: Seorang lelaki ditahan polis (A man was detained by the police). In speech, too, you use it whenever the thing is what you are talking about: Nasi sudah dimasak? (Has the rice been cooked?). It is not stiff or bookish, so do not avoid it.",
+					"Do not confuse the prefix di- with the preposition di (at, in, on). The prefix is written joined to a verb: dibaca, dijual, dibuka (was opened). The preposition is a separate word before a place: di rumah (at home), di pejabat (at the office), di kantin (in the canteen), di mana (where). A quick test: if what follows is an action, join it; if it is a place, write it apart. Even shop signs get this wrong, so learn it early."
+				],
+				"examples": [
+					{
+						"id": "a2-di-passive-1",
+						"text": "Buku itu dibaca oleh Ali.",
+						"translation": "The book was read by Ali.",
+						"focus": "dibaca",
+						"distractors": [
+							"membaca",
+							"di baca",
+							"baca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-2",
+						"text": "Kereta saya dicuri semalam.",
+						"translation": "My car was stolen yesterday.",
+						"focus": "dicuri",
+						"distractors": [
+							"mencuri",
+							"di curi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-3",
+						"text": "Surat ini ditulis oleh pengurus.",
+						"translation": "This letter was written by the manager.",
+						"focus": "ditulis",
+						"distractors": [
+							"dinulis",
+							"menulis",
+							"di tulis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-4",
+						"text": "Rumah itu akan dijual tahun depan.",
+						"translation": "The house will be sold next year.",
+						"focus": "dijual",
+						"distractors": [
+							"menjual",
+							"di jual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-5",
+						"text": "Seorang lelaki ditahan oleh polis malam tadi.",
+						"translation": "A man was detained by the police last night.",
+						"focus": "oleh",
+						"distractors": [
+							"dari",
+							"untuk",
+							"dengan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-6",
+						"text": "Nasi lemak ini dimasak oleh ibu saya.",
+						"translation": "This nasi lemak was cooked by my mother.",
+						"focus": "dimasak",
+						"distractors": [
+							"memasak",
+							"di masak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-7",
+						"text": "Kami makan tengah hari di kantin.",
+						"translation": "We have lunch in the canteen.",
+						"focus": "di kantin",
+						"distractors": [
+							"dikantin",
+							"di-kantin"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-8",
+						"text": "Ali membaca buku itu setiap malam.",
+						"translation": "Ali reads that book every night.",
+						"focus": "membaca",
+						"distractors": [
+							"dibaca",
+							"di baca"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"baca",
+					"tulis",
+					"oleh",
+					"curi",
+					"jual",
+					"masak"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Saying who did it: buku itu saya baca",
+			"lesson": {
+				"id": "a2-object-focus",
+				"level": "a2",
+				"title": "Saying who did it: buku itu saya baca",
+				"summary": "When the doer is a pronoun such as saya, kami or awak, the Malay passive has no prefix: the object comes first, then the pronoun, then the bare verb: Buku itu saya baca (I read that book). Aspect words go before the pronoun. Never use di- with saya or kami.",
+				"pattern": [
+					"thing + (aspect word) + pronoun + root verb",
+					"Buku itu saya baca. / Surat itu sudah kami hantar.",
+					"not: Buku itu dibaca oleh saya."
+				],
+				"body": [
+					"In the lesson on the di- passive you met Buku itu dibaca oleh Ali (The book was read by Ali). When the doer is saya (I), kami (we, not including you), kita (we, including you), awak or kamu (you) or anda (you, formal), Standard Malay builds the passive differently. The object still comes first, but then comes the pronoun, followed straight away by the bare root of the verb with no prefix at all: Buku itu saya baca (That book, I read it; I read that book). Kereta ini kami beli tahun lepas (We bought this car last year). The pronoun and the verb belong together, and nothing may come between them.",
+					"Aspect words and negatives, such as sudah (already), telah (already, formal), belum (not yet), akan (will), sedang (in the middle of) and tidak (not), stand before the pronoun: Surat itu sudah kami hantar (We have already sent the letter), Kerja rumah itu belum saya buat (I have not done that homework yet). In relaxed speech you will hear Surat itu kami dah hantar, with dah (spoken sudah) after the pronoun, but in writing and careful speech the aspect word comes first.",
+					"Why bother, when an active sentence exists? Saya membaca buku itu (I read the book) is perfectly correct. The passive is chosen when the thing is already the topic, for example in an answer: Mana kunci kereta? Kunci itu saya letakkan di atas meja (Where are the car keys? I put them on the table). Malaysians use it constantly, in speech and in writing. What you must not do is mix the two passives: dibaca oleh saya and dihantar oleh kami are treated as mistakes in Standard Malay grammar. With a name or a noun as the doer, use di- with oleh: Surat itu dihantar oleh Encik Rahman (The letter was sent by Mr Rahman). With dia (he, she) and mereka (they) the standard form is di-: Buku itu dibacanya or Buku itu dibaca oleh mereka; Buku itu dia baca is common in speech."
+				],
+				"examples": [
+					{
+						"id": "a2-object-focus-1",
+						"text": "Buku itu saya baca semalam.",
+						"translation": "I read that book yesterday.",
+						"focus": "baca",
+						"distractors": [
+							"dibaca",
+							"membaca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-2",
+						"text": "Surat itu sudah kami hantar.",
+						"translation": "We have already sent the letter.",
+						"focus": "hantar",
+						"distractors": [
+							"dihantar",
+							"menghantar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-3",
+						"text": "Kereta ini kami beli tahun lepas.",
+						"translation": "We bought this car last year.",
+						"focus": "beli",
+						"distractors": [
+							"dibeli",
+							"membeli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-4",
+						"text": "Kunci itu saya letakkan di atas meja.",
+						"translation": "I put the key on the table.",
+						"focus": "letakkan",
+						"distractors": [
+							"diletakkan",
+							"meletakkan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-5",
+						"text": "Kerja rumah itu belum saya buat.",
+						"translation": "I haven't done that homework yet.",
+						"focus": "saya buat",
+						"distractors": [
+							"dibuat oleh saya",
+							"saya dibuat"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-6",
+						"text": "Rumah ini kami sewa.",
+						"translation": "We rent this house.",
+						"focus": "sewa",
+						"distractors": [
+							"disewa",
+							"menyewa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-7",
+						"text": "Surat itu dihantar oleh Encik Rahman.",
+						"translation": "The letter was sent by Mr Rahman.",
+						"focus": "dihantar",
+						"distractors": [
+							"hantar",
+							"menghantar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"baca",
+					"hantar",
+					"beli",
+					"letak",
+					"sudah",
+					"belum"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "The suffix -kan: doing for someone, making something happen",
+			"lesson": {
+				"id": "a2-kan",
+				"level": "a2",
+				"title": "The suffix -kan: making something happen, doing it for someone",
+				"summary": "The suffix -kan makes a verb that causes something (membersihkan, to clean; menghidupkan, to switch on), turns a verb like jatuh (fall) into one with an object (menjatuhkan, to drop), or says who you do something for (membelikan adik baju). It also works with di- and in polite requests.",
+				"pattern": [
+					"meN- + root + -kan: bersih, membersihkan; jatuh, menjatuhkan",
+					"Ibu membelikan adik baju. (bought my sibling a shirt)",
+					"dibersihkan / Tolong bukakan pintu."
+				],
+				"body": [
+					"The first job of -kan is to make something happen. Add it to an adjective or to a verb that has no object, and you get a verb meaning to make something so: bersih (clean) gives membersihkan (to clean, to make clean), hidup (alive, on) gives menghidupkan (to switch on, to start), jatuh (to fall) gives menjatuhkan (to drop, to make fall), naik (to go up) gives menaikkan (to raise). Compare Gelas itu jatuh (The glass fell) with Budak itu menjatuhkan gelas (The child dropped the glass): the first has no object, the second does, and -kan is what makes that possible. When the root ends in k, you write kk: naikkan, masukkan (put in).",
+					"The second job is benefactive: doing something for someone. The person who benefits comes straight after the verb, then the thing: Ibu membelikan adik baju baru (Mother bought my little brother a new shirt). This means the same as Ibu membeli baju baru untuk adik, with untuk (for). Without -kan, Ibu membeli adik would mean that Mother bought the child itself, so the suffix matters. Other common ones are membuatkan (to make for someone) and mengambilkan (to fetch for someone).",
+					"A -kan verb takes di- like any other: Bilik itu sudah dibersihkan (The room has been cleaned), Enjin dihidupkan (The engine was started). In commands and requests the meN- falls away and -kan stays: Bersihkan bilik awak! (Clean your room!), Tolong hidupkan kipas (Please switch on the fan). With tolong (please, literally help), -kan makes a request sound directed at the listener and friendly: Tolong bukakan pintu (Please open the door for me). Tolong buka pintu is also correct and a little plainer."
+				],
+				"examples": [
+					{
+						"id": "a2-kan-1",
+						"text": "Saya membersihkan dapur setiap pagi.",
+						"translation": "I clean the kitchen every morning.",
+						"focus": "membersihkan",
+						"distractors": [
+							"membersih",
+							"dibersihkan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-2",
+						"text": "Tolong hidupkan kipas itu.",
+						"translation": "Please switch on the fan.",
+						"focus": "hidupkan",
+						"distractors": [
+							"hidup",
+							"menghidup"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-3",
+						"text": "Ibu membelikan adik baju baru.",
+						"translation": "Mother bought my little brother a new shirt.",
+						"focus": "membelikan",
+						"distractors": [
+							"membeli",
+							"dibelikan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-4",
+						"text": "Budak itu menjatuhkan gelas.",
+						"translation": "The child dropped the glass.",
+						"focus": "menjatuhkan",
+						"distractors": [
+							"menjatuh",
+							"jatuh"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-5",
+						"text": "Gelas itu jatuh dari meja.",
+						"translation": "The glass fell off the table.",
+						"focus": "jatuh",
+						"distractors": [
+							"menjatuhkan",
+							"dijatuh"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-6",
+						"text": "Bilik mesyuarat sudah dibersihkan.",
+						"translation": "The meeting room has been cleaned.",
+						"focus": "dibersihkan",
+						"distractors": [
+							"membersihkan",
+							"dibersih"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-7",
+						"text": "Tolong bukakan pintu, tangan saya penuh.",
+						"translation": "Please open the door, my hands are full.",
+						"focus": "bukakan",
+						"distractors": [
+							"bukaan",
+							"terbuka",
+							"pembuka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-8",
+						"text": "Lampu itu hidup sepanjang malam.",
+						"translation": "The light was on all night.",
+						"focus": "hidup",
+						"distractors": [
+							"hidupkan",
+							"menghidupkan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bersih",
+					"hidup",
+					"beli",
+					"jatuh",
+					"buka",
+					"tolong"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "The suffix -i: doing at or to something, again and again",
+			"lesson": {
+				"id": "a2-i",
+				"level": "a2",
+				"title": "The suffix -i: doing it at a place or to someone",
+				"summary": "The suffix -i makes the place or the person a direct object: duduk di kerusi becomes menduduki, dekat becomes mendekati (to approach). It marks feelings towards someone (menyukai, mencintai) and, rarely, repeated action (memukuli). With di-: disukai.",
+				"pattern": [
+					"meN- + root + -i + place or person",
+					"hadir ke majlis / menghadiri majlis (to attend an event)",
+					"menyukai, menghormati / disukai, dihormati"
+				],
+				"body": [
+					"Many Malay verbs need a preposition before a place: duduk di kerusi (sit on the chair), hadir ke majlis (come to an event), masuk ke bilik (go into the room). The suffix -i absorbs the preposition and makes the place a direct object: menduduki (to occupy, to sit), menghadiri majlis (to attend an event), memasuki bilik (to enter the room). naik bas (get on a bus, take a bus) has no preposition, but its -i verb works the same way: menaiki bas (to board, to travel by bus). Likewise dekat (near) gives mendekati (to approach, to go near): Kucing itu mendekati budak kecil itu (The cat approached the little child). These -i verbs sound a little more formal than the plain verb with a preposition. A very Malaysian use is menduduki peperiksaan (to sit an exam): Adik saya akan menduduki peperiksaan SPM (My younger sibling will sit the SPM exam).",
+					"With roots for feelings, -i points the feeling at someone: suka (fond of) gives menyukai (to like), cinta (love) gives mencintai (to love), hormat (respect) gives menghormati (to respect), sayang (dear) gives menyayangi (to love dearly, to cherish). In everyday speech people often just say suka or sayang, but in writing these -i verbs are the normal choice.",
+					"With some action verbs, -i adds the idea of doing it again and again, or to many things: memukul (to hit) and memukuli (to beat, hit repeatedly). In Malaysia this use is rare, and you meet it mostly in Indonesian books and films; Malaysians say memukul berkali-kali (to hit again and again). Recognise it, but do not use it. Like -kan verbs, -i verbs take di- in the passive: Lagu itu disukai ramai (The song is liked by many), Majlis itu dihadiri oleh menteri (The event was attended by the minister). Note that -i keeps the place or person as the object; the next lesson shows how this differs from -kan."
+				],
+				"examples": [
+					{
+						"id": "a2-i-1",
+						"text": "Ramai orang menghadiri majlis itu.",
+						"translation": "Many people attended the event.",
+						"focus": "menghadiri",
+						"distractors": [
+							"menghadirkan",
+							"dihadiri"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-2",
+						"text": "Kucing itu mendekati budak kecil itu.",
+						"translation": "The cat approached the little child.",
+						"focus": "mendekati",
+						"distractors": [
+							"mendekat",
+							"pendekatan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-3",
+						"text": "Semua pelajar menyukai cikgu baru itu.",
+						"translation": "All the pupils like the new teacher.",
+						"focus": "menyukai",
+						"distractors": [
+							"menyuka",
+							"disukai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-4",
+						"text": "Lagu itu disukai ramai.",
+						"translation": "The song is liked by many.",
+						"focus": "disukai",
+						"distractors": [
+							"menyukai",
+							"suka"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-5",
+						"text": "Adik saya akan menduduki peperiksaan SPM tahun ini.",
+						"translation": "My younger sibling will sit the SPM exam this year.",
+						"focus": "menduduki",
+						"distractors": [
+							"diduduki",
+							"mendudukkan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-6",
+						"text": "Dia duduk di kerusi dekat tingkap.",
+						"translation": "She sat on the chair near the window.",
+						"focus": "duduk",
+						"distractors": [
+							"menduduki",
+							"mendudukkan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-7",
+						"text": "Kami sangat menghormati datuk.",
+						"translation": "We greatly respect our grandfather.",
+						"focus": "menghormati",
+						"distractors": [
+							"dihormati",
+							"kehormatan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-8",
+						"text": "Setiap pagi saya menaiki bas ke tempat kerja.",
+						"translation": "Every morning I take the bus to work.",
+						"focus": "menaiki",
+						"distractors": [
+							"menaikkan",
+							"dinaiki"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"duduk",
+					"dekat",
+					"suka",
+					"cinta",
+					"hormat",
+					"hadir",
+					"naik"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "-kan or -i?",
+			"lesson": {
+				"id": "a2-kan-or-i",
+				"level": "a2",
+				"title": "-kan or -i? Which noun becomes the object",
+				"summary": "Some roots take both -kan and -i, with different objects. With -kan the thing that moves is the object: menghadiahkan jam kepada isteri. With -i the person or place that receives it is the object: menghadiahi isteri jam.",
+				"pattern": [
+					"-kan: verb + thing + kepada / di + person or place",
+					"-i: verb + person or place + thing (or dengan + thing)",
+					"menghadiahkan jam kepada isteri / menghadiahi isteri jam"
+				],
+				"body": [
+					"Some roots can take either -kan or -i, and the sentence means much the same, but the nouns change places. The rule: with -kan, the thing that moves or is given is the direct object, and the person or place comes after kepada (to) or di (in, at). With -i, the person or place that receives it is the direct object, and the thing follows it, sometimes after dengan (with).",
+					"Take hadiah (gift). Encik Lim menghadiahkan sebuah jam kepada isterinya (Mr Lim gave a watch to his wife as a present): the watch is the object of menghadiahkan (to give as a present). Encik Lim menghadiahi isterinya sebuah jam (Mr Lim presented his wife with a watch): the wife is the object of menghadiahi (to present someone with). The same works with bekal (supplies, provisions): Kerajaan membekalkan makanan kepada mangsa banjir (The government supplied food to the flood victims) puts the food first, while Kerajaan membekali mangsa banjir dengan makanan (The government supplied the flood victims with food) puts the victims first. Grammar books also give tanam (plant) and kirim (send): menanamkan and menanami, mengirimkan and mengirimi. In Malaysia, though, people plant with plain menanam (menanam padi, to plant rice), keep menanamkan for ideas (menanamkan minat, to instil an interest), and send with menghantar or mengirimkan; mengirimi sounds Indonesian to most Malaysians.",
+					"Tips. Ask what comes right after the verb. If it is the object that moves, the gift or the food or the letter, use -kan. If it is the person or the place that ends up with it, use -i. The passive follows the same rule: Hadiah itu dikirimkan melalui pos (The gift was sent by post), but Mangsa banjir dibekali makanan (The flood victims were supplied with food). If you put kepada after an -i verb, or a person straight after a -kan verb of giving, the sentence goes wrong. This rule is about verbs of giving and sending; the -kan of doing something for someone, as in Ibu membelikan adik baju from the lesson on -kan, is a different job, and there the person does come straight after the verb."
+				],
+				"examples": [
+					{
+						"id": "a2-kan-or-i-1",
+						"text": "Encik Lim menghadiahkan sebuah jam kepada isterinya.",
+						"translation": "Mr Lim gave his wife a watch as a present.",
+						"focus": "menghadiahkan",
+						"distractors": [
+							"menghadiahi",
+							"menghadiah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-2",
+						"text": "Syarikat itu menghadiahi setiap pekerja sebuah hamper.",
+						"translation": "The company presented every worker with a hamper.",
+						"focus": "menghadiahi",
+						"distractors": [
+							"menghadiahkan",
+							"menghadiah"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-3",
+						"text": "Kerajaan membekalkan makanan kepada mangsa banjir.",
+						"translation": "The government supplied food to the flood victims.",
+						"focus": "membekalkan",
+						"distractors": [
+							"membekali",
+							"dibekali"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-4",
+						"text": "Kerajaan membekali mangsa banjir dengan makanan dan selimut.",
+						"translation": "The government supplied the flood victims with food and blankets.",
+						"focus": "membekali",
+						"distractors": [
+							"membekalkan",
+							"dibekalkan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-5",
+						"text": "Saya mengirimkan gambar itu kepada kawan saya.",
+						"translation": "I sent the picture to my friend.",
+						"focus": "mengirimkan",
+						"distractors": [
+							"mengirimi",
+							"dikirimi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-6",
+						"text": "Pelajar terbaik dihadiahi sebuah komputer riba.",
+						"translation": "The best pupil was presented with a laptop.",
+						"focus": "dihadiahi",
+						"distractors": [
+							"dihadiahkan",
+							"menghadiahi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-7",
+						"text": "Hadiah itu dikirimkan melalui pos.",
+						"translation": "The gift was sent by post.",
+						"focus": "dikirimkan",
+						"distractors": [
+							"dikirimi",
+							"mengirimkan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hadiah",
+					"bekal",
+					"kirim",
+					"tanam"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "The prefix ter-: by accident, a state, the most",
+			"lesson": {
+				"id": "a2-ter",
+				"level": "a2",
+				"title": "The prefix ter-: by accident, a state, the most",
+				"summary": "ter- has four uses: something done by accident or without meaning to (tertidur, terlupa), a state that results (terbuka, open; terletak, located), with tidak what cannot be done (tidak terangkat), and the superlative (terbaik, the best).",
+				"pattern": [
+					"ter- + root: tertidur, terjatuh, terlupa (by accident)",
+					"terbuka, tertutup, terletak (a state)",
+					"tidak terangkat (cannot be lifted) / terbaik (the best)"
+				],
+				"body": [
+					"The prefix ter- often marks something that happens without anyone meaning it to: tertidur (to fall asleep, doze off), terjatuh (to fall, trip), terlupa (to forget, slip one's mind), termakan (to eat by mistake), terambil (to take by mistake). Saya tertidur di depan televisyen (I fell asleep in front of the TV) says you did not plan to sleep. Compare di- in the passive, which suggests someone acted on purpose: Pintu itu dibuka oleh pengawal (The door was opened by the guard), while Pintu itu terbuka (The door is open, came open) says nothing about anyone doing it.",
+					"ter- also describes a state that is the result of an action: terbuka (open), tertutup (closed, shut), tertulis (written), terletak (located, situated). Bangunan itu terletak di Jalan Ampang (The building is on Jalan Ampang). These work like adjectives and are very common in descriptions and notices: Tingkap itu tertutup rapat (The window is shut tight).",
+					"With tidak (not), ter- says that something cannot be done: Beg itu terlalu berat sehingga tidak terangkat (The bag is so heavy it can't be lifted), tidak tertahan (unbearable), tidak terkira (countless). Finally, with adjectives ter- makes the superlative: baik (good) gives terbaik (the best), besar (big) gives terbesar (the biggest), cantik (pretty) gives tercantik (the prettiest), mahal (expensive) gives termahal. It means the same as paling (most) with the adjective: terbaik and paling baik are both correct, but never put both together. Note that terlalu (too) is a word of its own, not a superlative."
+				],
+				"examples": [
+					{
+						"id": "a2-ter-1",
+						"text": "Saya tertidur di depan televisyen.",
+						"translation": "I fell asleep in front of the TV.",
+						"focus": "tertidur",
+						"distractors": [
+							"ditidur",
+							"menidurkan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-2",
+						"text": "Maaf, saya terlupa membawa buku awak.",
+						"translation": "Sorry, I forgot to bring your book.",
+						"focus": "terlupa",
+						"distractors": [
+							"dilupa",
+							"melupa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-3",
+						"text": "Pintu pejabat masih terbuka.",
+						"translation": "The office door is still open.",
+						"focus": "terbuka",
+						"distractors": [
+							"membuka",
+							"berbuka"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-4",
+						"text": "Bangunan itu terletak di Jalan Ampang.",
+						"translation": "The building is on Jalan Ampang.",
+						"focus": "terletak",
+						"distractors": [
+							"diletak",
+							"meletak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-5",
+						"text": "Beg itu terlalu berat sehingga tidak terangkat.",
+						"translation": "The bag is so heavy that it can't be lifted.",
+						"focus": "terangkat",
+						"distractors": [
+							"berangkat",
+							"mengangkat"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-6",
+						"text": "Inilah nasi lemak terbaik di Kuala Lumpur.",
+						"translation": "This is the best nasi lemak in Kuala Lumpur.",
+						"focus": "terbaik",
+						"distractors": [
+							"dibaik",
+							"berbaik"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-7",
+						"text": "Dia terjatuh dari tangga semalam.",
+						"translation": "He fell down the stairs yesterday.",
+						"focus": "terjatuh",
+						"distractors": [
+							"menjatuh",
+							"berjatuh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-8",
+						"text": "Pintu itu dibuka oleh pengawal pada pukul lapan.",
+						"translation": "The door was opened by the guard at eight o'clock.",
+						"focus": "dibuka",
+						"distractors": [
+							"membuka",
+							"berbuka"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tidur",
+					"lupa",
+					"buka",
+					"letak",
+					"angkat",
+					"baik"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "ke-...-an: what happens to you",
+			"lesson": {
+				"id": "a2-ke-an",
+				"level": "a2",
+				"title": "ke-...-an: what happens to you",
+				"summary": "Wrapped round a root, ke-...-an often describes something unpleasant that happens to you: kehujanan (caught in the rain), ketinggalan (left behind), kecurian (robbed), kesejukan (cold). It also makes abstract nouns like kebersihan. Indonesian kebesaran (too big) is not Malaysian usage.",
+				"pattern": [
+					"ke- + root + -an: kehujanan, ketinggalan, kecurian",
+					"Kami kehujanan. (We got caught in the rain.)",
+					"kepanasan (suffering from the heat) / kebersihan (cleanliness)"
+				],
+				"body": [
+					"The circumfix ke-...-an goes round a root: ke + hujan + an gives kehujanan. One of its main jobs is to describe something that happens to someone, usually against their will and usually unpleasant. The subject is the one who suffers: Kami kehujanan (We got caught in the rain, from hujan, rain), Kita akan ketinggalan bas (We'll miss the bus, from tinggal, to stay or be left), Rumah jiran saya kecurian (My neighbour's house was burgled, from curi, to steal), Budak itu kesejukan (The child is cold, suffering from the cold, from sejuk, cold). Others you will hear often are kepanasan (too hot, suffering from heat), kelaparan (starving) and ketakutan (frightened, from takut, afraid).",
+					"Compare the plain sentence with the suffering one: Pencuri itu mencuri telefon bimbit saya (The thief stole my mobile phone) is about what the thief did; Saya kecurian telefon bimbit (I had my mobile phone stolen) is about what happened to me. There is no doer and no oleh in a ke-...-an sentence.",
+					"In Indonesian, ke-...-an with an adjective also means too: baju itu kebesaran (the shirt is too big). Malaysians do not use it this way; in Malaysia kebesaran means greatness or grandeur (pakaian kebesaran, ceremonial dress). Say terlalu besar (too big), or in speech besar sangat. Finally, ke-...-an also makes abstract nouns from adjectives: bersih (clean) gives kebersihan (cleanliness), sihat (healthy) gives kesihatan (health). These nouns have their own lesson; for now, recognise that kebersihan is a thing, not something that happens to you."
+				],
+				"examples": [
+					{
+						"id": "a2-ke-an-1",
+						"text": "Kami kehujanan dalam perjalanan pulang.",
+						"translation": "We got caught in the rain on the way home.",
+						"focus": "kehujanan",
+						"distractors": [
+							"menghujan",
+							"kehujankan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-2",
+						"text": "Cepat, nanti kita ketinggalan bas!",
+						"translation": "Quick, or we'll miss the bus!",
+						"focus": "ketinggalan",
+						"distractors": [
+							"ketinggalkan",
+							"bertinggal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-3",
+						"text": "Rumah jiran saya kecurian minggu lepas.",
+						"translation": "My neighbour's house was burgled last week.",
+						"focus": "kecurian",
+						"distractors": [
+							"mencuri",
+							"pencurian"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-4",
+						"text": "Budak itu menggigil kesejukan.",
+						"translation": "The child was shivering with cold.",
+						"focus": "kesejukan",
+						"distractors": [
+							"sejukan",
+							"menyejukkan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-5",
+						"text": "Kami kepanasan di dalam kereta kerana penghawa dingin rosak.",
+						"translation": "We were sweltering in the car because the air conditioner was broken.",
+						"focus": "kepanasan",
+						"distractors": [
+							"memanaskan",
+							"pemanasan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-6",
+						"text": "Kebersihan tandas awam sangat penting.",
+						"translation": "The cleanliness of public toilets is very important.",
+						"focus": "Kebersihan",
+						"distractors": [
+							"Bersihan",
+							"Berbersih"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-7",
+						"text": "Pencuri itu mencuri telefon bimbit saya.",
+						"translation": "The thief stole my mobile phone.",
+						"focus": "mencuri",
+						"distractors": [
+							"kecurian",
+							"dicuri"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hujan",
+					"tinggal",
+					"curi",
+					"sejuk",
+					"panas",
+					"bersih"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Nouns with -an: makanan, minuman",
+			"lesson": {
+				"id": "a2-an",
+				"level": "a2",
+				"title": "Nouns with -an: makanan, minuman",
+				"summary": "Add -an to a verb root and you get the thing: makan (eat) gives makanan (food), minum (drink) gives minuman (a drink), tulis (write) gives tulisan (handwriting). With time words -an means every: bulanan (monthly), tahunan (yearly). Doubled with -an it means all kinds: sayur-sayuran.",
+				"pattern": [
+					"root + -an = the thing: makanan, minuman, tulisan, bacaan, jualan",
+					"bulan + -an = bulanan (monthly), tahun + -an = tahunan (yearly)",
+					"sayur-sayuran (vegetables of all kinds)"
+				],
+				"body": [
+					"The suffix -an turns a verb root into a noun, usually the thing that the action deals with or produces: makan (to eat) gives makanan (food), minum (to drink) gives minuman (a drink), tulis (to write) gives tulisan (writing, handwriting), baca (to read) gives bacaan (reading material, something to read), jual (to sell) gives jualan (goods for sale, a sale), pakai (to wear) gives pakaian (clothes). You add -an to the bare root, never to the meN- form: makanan, not memakanan. These nouns are everyday words: Makanan di gerai itu murah dan sedap (The food at that stall is cheap and tasty).",
+					"With words for units of time, -an makes an adjective meaning happening every so often: hari (day) gives harian (daily), minggu (week) gives mingguan (weekly), bulan (month) gives bulanan (monthly), tahun (year) gives tahunan (yearly, annual). They come after the noun they describe, like other Malay adjectives: gaji bulanan (monthly salary), mesyuarat tahunan (annual meeting), akhbar harian (daily newspaper).",
+					"Doubling a root and adding -an gives a sense of variety, many of different kinds: sayur (vegetable) gives sayur-sayuran (all kinds of vegetables), buah (fruit) gives buah-buahan (fruit of all kinds). You will meet more of this in the lesson on doubling words. Do not confuse -an nouns with peN- nouns: tulisan is the writing, penulis (writer) is the person who writes; that pattern has its own lesson."
+				],
+				"examples": [
+					{
+						"id": "a2-an-1",
+						"text": "Makanan di gerai itu murah dan sedap.",
+						"translation": "The food at that stall is cheap and tasty.",
+						"focus": "Makanan",
+						"distractors": [
+							"Memakan",
+							"Pemakan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-2",
+						"text": "Minuman apa yang awak mahu?",
+						"translation": "What drink would you like?",
+						"focus": "Minuman",
+						"distractors": [
+							"Peminum",
+							"Meminum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-3",
+						"text": "Tulisan budak itu sangat kemas.",
+						"translation": "That child's handwriting is very neat.",
+						"focus": "Tulisan",
+						"distractors": [
+							"Tulis",
+							"Penulis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-4",
+						"text": "Gaji bulanan saya masuk pada hujung bulan.",
+						"translation": "My monthly salary comes in at the end of the month.",
+						"focus": "bulanan",
+						"distractors": [
+							"bulan",
+							"berbulan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-5",
+						"text": "Mesyuarat tahunan syarikat akan diadakan pada bulan Mac.",
+						"translation": "The company's annual meeting will be held in March.",
+						"focus": "tahunan",
+						"distractors": [
+							"tahun",
+							"bertahun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-6",
+						"text": "Ibu membeli sayur-sayuran di pasar pagi.",
+						"translation": "Mother buys all kinds of vegetables at the morning market.",
+						"focus": "sayur-sayuran",
+						"distractors": [
+							"sayuran-sayuran",
+							"bersayur-sayur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-7",
+						"text": "Kedai itu ada jualan murah minggu ini.",
+						"translation": "That shop is having a sale this week.",
+						"focus": "jualan",
+						"distractors": [
+							"penjual",
+							"berjual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-8",
+						"text": "Ali sedang menulis surat.",
+						"translation": "Ali is writing a letter.",
+						"focus": "menulis",
+						"distractors": [
+							"tulisan",
+							"penulis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"makan",
+					"minum",
+					"tulis",
+					"baca",
+					"jual",
+					"bulan",
+					"tahun",
+					"sayur"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "peN- and peN-...-an: doers and processes",
+			"lesson": {
+				"id": "a2-pen",
+				"level": "a2",
+				"title": "peN- and peN-...-an: doers and processes",
+				"summary": "peN- makes a person or a tool from a verb, with the same sound changes as meN-: penulis (writer), pembaca (reader), pemandu (driver), penyapu (broom). peN-...-an makes the process or the field: pendidikan (education). Verbs with ber- take pe-: pelajar (student), petinju (boxer).",
+				"pattern": [
+					"menulis / penulis, memandu / pemandu, menyapu / penyapu, mengajar / pengajar",
+					"peN- + root + -an: penulisan, pembacaan, pendidikan",
+					"belajar / pelajar, bertinju / petinju"
+				],
+				"body": [
+					"If you know the meN- form of a verb, you already know its peN- form: swap meN- for peN- and the sound changes are the same. The result is the person who does it, or a tool that does it. menulis (to write) gives penulis (writer); membaca (to read) gives pembaca (reader); memandu (to drive, from pandu) gives pemandu (driver), with the p dropped just as in memandu; menyapu (to sweep, from sapu) gives penyapu (broom), with s becoming ny; mengajar (to teach, from ajar) gives pengajar (instructor, teacher). Before t, d, c, j it is pen- (pencuri, thief), before b, p it is pem-, before s it is peny-, before k, g, h and vowels it is peng-, and before l, r, m, n, w, y it is just pe- (pelukis, painter). As with meN-, a root that starts with t, p, s or k loses that sound: tulis, penulis; pandu, pemandu; sapu, penyapu; karang, pengarang (author).",
+					"Wrap peN-...-an round the root and you get the process, the activity or sometimes the place: penulisan (the writing, the act of writing), pembacaan (reading, the act), pendidikan (education, from didik, to bring up), penerbangan (flight, from terbang, to fly). So penulis is the person, tulisan is the thing written, and penulisan is the activity: Penulisan laporan itu mengambil masa dua minggu (Writing the report took two weeks).",
+					"Verbs that use ber- instead of meN- make their doer with plain pe-, with no sound change: belajar (to study) gives pelajar (student), bertinju (to box) gives petinju (boxer), bekerja (to work) gives pekerja (worker), bertani (to farm) gives petani (farmer). This is why the student is pelajar but the teacher is pengajar: they come from belajar and mengajar."
+				],
+				"examples": [
+					{
+						"id": "a2-pen-1",
+						"text": "Penulis buku ini berasal dari Pulau Pinang.",
+						"translation": "The writer of this book comes from Penang.",
+						"focus": "Penulis",
+						"distractors": [
+							"Petulis",
+							"Pentulis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-2",
+						"text": "Pemandu bas itu sangat berhati-hati.",
+						"translation": "The bus driver is very careful.",
+						"focus": "Pemandu",
+						"distractors": [
+							"Pempandu",
+							"Pepandu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-3",
+						"text": "Tolong ambil penyapu di belakang pintu.",
+						"translation": "Please get the broom from behind the door.",
+						"focus": "penyapu",
+						"distractors": [
+							"pensapu",
+							"pesapu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-4",
+						"text": "Encik Ahmad ialah pengajar di kolej itu.",
+						"translation": "Mr Ahmad is an instructor at that college.",
+						"focus": "pengajar",
+						"distractors": [
+							"penajar",
+							"pemajar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-5",
+						"text": "Semua pelajar mesti memakai kasut sekolah.",
+						"translation": "All pupils must wear school shoes.",
+						"focus": "pelajar",
+						"distractors": [
+							"pebelajar",
+							"penlajar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-6",
+						"text": "Pendidikan percuma penting untuk semua kanak-kanak.",
+						"translation": "Free education is important for all children.",
+						"focus": "Pendidikan",
+						"distractors": [
+							"Pendidik",
+							"Pedidikan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-7",
+						"text": "Penulisan laporan itu mengambil masa dua minggu.",
+						"translation": "Writing the report took two weeks.",
+						"focus": "Penulisan",
+						"distractors": [
+							"Petulisan",
+							"Pentulisan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-8",
+						"text": "Petinju itu menang dalam pusingan ketiga.",
+						"translation": "The boxer won in the third round.",
+						"focus": "Petinju",
+						"distractors": [
+							"Pentinju",
+							"Bertinju"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tulis",
+					"baca",
+					"pandu",
+					"sapu",
+					"ajar",
+					"didik",
+					"belajar",
+					"tinju"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "per-...-an and ke-...-an nouns",
+			"lesson": {
+				"id": "a2-per-an",
+				"level": "a2",
+				"title": "Nouns with per-...-an and ke-...-an",
+				"summary": "per-...-an makes nouns from ber- verbs: berjalan gives perjalanan (journey), berniaga gives perniagaan (business). ke-...-an makes abstract nouns, mostly from adjectives: sihat gives kesihatan (health), merdeka gives kemerdekaan (independence).",
+				"pattern": [
+					"ber- verb becomes per-...-an: berjalan / perjalanan, berkahwin / perkahwinan",
+					"adjective becomes ke-...-an: bersih / kebersihan, sihat / kesihatan",
+					"ada / keadaan (situation, condition)"
+				],
+				"body": [
+					"Many verbs with ber- have a noun made with per-...-an: berjalan (to walk, travel) gives perjalanan (journey, trip), bertemu (to meet) gives pertemuan (meeting), berniaga (to do business) gives perniagaan (business), berkahwin (to marry) gives perkahwinan (marriage, wedding), bermain (to play) gives permainan (game), bersatu (to unite) gives persatuan (association, society). The noun names the activity or the event: Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa dua jam (The trip from Kuala Lumpur to Ipoh takes two hours).",
+					"ke-...-an makes abstract nouns, mostly from adjectives and other state words: bersih (clean) gives kebersihan (cleanliness), sihat (healthy) gives kesihatan (health), merdeka (free, independent) gives kemerdekaan (independence), selamat (safe) gives keselamatan (safety), and ada (there is, to exist) gives keadaan (situation, condition). Malaysia mencapai kemerdekaan pada tahun 1957 (Malaysia gained independence in 1957). In the lesson on what happens to you, ke-...-an described a misfortune; here it simply names a quality.",
+					"How do you choose? Look at the root. If the root is used as a ber- verb (berniaga, berkahwin), the noun is per-...-an. If it is an adjective or a state (sihat, merdeka), the noun is ke-...-an. If the verb takes meN- (menulis, mendidik), the noun of the process is peN-...-an, as in the previous lesson: penulisan, pendidikan. Some roots take more than one with different meanings: kebersihan is cleanliness, a quality, while pembersihan is the cleaning, an activity. When you learn a new noun, note its verb; that is the surest guide."
+				],
+				"examples": [
+					{
+						"id": "a2-per-an-1",
+						"text": "Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa dua jam.",
+						"translation": "The trip from Kuala Lumpur to Ipoh takes two hours.",
+						"focus": "Perjalanan",
+						"distractors": [
+							"Kejalanan",
+							"Pejalanan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-2",
+						"text": "Pertemuan kami dengan pengurus dibatalkan.",
+						"translation": "Our meeting with the manager was cancelled.",
+						"focus": "Pertemuan",
+						"distractors": [
+							"Ketemuan",
+							"Penemuan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-3",
+						"text": "Abang saya membuka perniagaan kecil di Shah Alam.",
+						"translation": "My older brother started a small business in Shah Alam.",
+						"focus": "perniagaan",
+						"distractors": [
+							"keniagaan",
+							"peniagaan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-4",
+						"text": "Majlis perkahwinan mereka diadakan di dewan orang ramai.",
+						"translation": "Their wedding reception was held in the community hall.",
+						"focus": "perkahwinan",
+						"distractors": [
+							"kekahwinan",
+							"pengahwinan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-5",
+						"text": "Kesihatan ibu bapa saya semakin baik.",
+						"translation": "My parents' health is getting better.",
+						"focus": "Kesihatan",
+						"distractors": [
+							"Persihatan",
+							"Pensihatan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-6",
+						"text": "Malaysia mencapai kemerdekaan pada tahun 1957.",
+						"translation": "Malaysia gained independence in 1957.",
+						"focus": "kemerdekaan",
+						"distractors": [
+							"permerdekaan",
+							"pemerdekaan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-7",
+						"text": "Bagaimana keadaan datuk awak sekarang?",
+						"translation": "How is your grandfather now?",
+						"focus": "keadaan",
+						"distractors": [
+							"peradaan",
+							"adaan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-8",
+						"text": "Kebersihan kawasan rumah ialah tanggungjawab semua orang.",
+						"translation": "Keeping the area around the house clean is everyone's responsibility.",
+						"focus": "Kebersihan",
+						"distractors": [
+							"Perbersihan",
+							"Bersihan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jalan",
+					"temu",
+					"niaga",
+					"kahwin",
+					"sihat",
+					"merdeka",
+					"ada",
+					"bersih"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Doubling words: more than one, kinds, back and forth",
+			"lesson": {
+				"id": "a2-doubling",
+				"level": "a2",
+				"title": "Doubling words: more than one, kinds, back and forth",
+				"summary": "Doubling a word can mark plurality or variety (buku-buku, buah-buahan), turn an adjective into an adverb (cepat-cepat, perlahan-lahan), make a verb relaxed and aimless (jalan-jalan), or mean each other (tolong-menolong). Some words exist only doubled: rama-rama (butterfly).",
+				"pattern": [
+					"buku-buku (books), buah-buahan (fruit of all kinds)",
+					"cepat-cepat (quickly), jalan-jalan (stroll), tolong-menolong (help each other)",
+					"rama-rama, labah-labah: one butterfly, one spider"
+				],
+				"body": [
+					"Malay nouns do not change for the plural; usually the context or a number shows it. Doubling a noun stresses that there are several, often of different kinds: buku-buku (books, various books), rumah-rumah (houses). Do not double after a number or a word like banyak (many) or semua (all), which already show the plural: tiga buku (three books), banyak rumah (many houses), not tiga buku-buku. Doubling with -an stresses variety: buah-buahan (fruit of all kinds), sayur-sayuran (all kinds of vegetables).",
+					"Doubling an adjective often makes an adverb: cepat (fast) gives cepat-cepat (quickly, hurriedly), baik (good) gives baik-baik (carefully, properly), elok (nice) gives elok-elok (carefully). Some are doubled only in part: perlahan (slow) gives perlahan-lahan (slowly). Doubling a verb root makes the action relaxed or done without a fixed aim: jalan-jalan (to go for a stroll, go out), duduk-duduk (to sit around), tengok-tengok (to have a look around, spoken). Petang Ahad kami suka jalan-jalan di taman (On Sunday afternoons we like to stroll in the park).",
+					"A verb root followed by its meN- form means doing it to each other: pukul-memukul (to hit each other), tolong-menolong (to help one another), kunjung-mengunjungi (to visit each other). Penduduk kampung itu selalu tolong-menolong (The villagers always help one another).",
+					"Finally, some words exist only in doubled form, and the doubling does not mean more than one: rama-rama (butterfly), labah-labah (spider), biri-biri (sheep), kura-kura (tortoise), kanak-kanak (child, children). Ada rama-rama kuning di dalam bilik (There is a yellow butterfly in the room) can mean just one. Rama or labah on their own mean nothing here. You may also read kupu-kupu (butterfly), the word used in Indonesia; in Malaysia rama-rama is the everyday word."
+				],
+				"examples": [
+					{
+						"id": "a2-doubling-1",
+						"text": "Saya ada tiga buku dalam beg.",
+						"translation": "I have three books in my bag.",
+						"focus": "buku",
+						"distractors": [
+							"buku-buku",
+							"buku-bukuan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-2",
+						"text": "Kanak-kanak suka makan buah-buahan.",
+						"translation": "Children like eating fruit.",
+						"focus": "buah-buahan",
+						"distractors": [
+							"buahan-buahan",
+							"berbuah-buah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-3",
+						"text": "Jalan perlahan-lahan, lantai licin.",
+						"translation": "Walk slowly, the floor is slippery.",
+						"focus": "perlahan-lahan",
+						"distractors": [
+							"lahan-perlahan",
+							"berlahan-lahan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-4",
+						"text": "Dia cepat-cepat menutup pintu.",
+						"translation": "He quickly shut the door.",
+						"focus": "cepat-cepat",
+						"distractors": [
+							"kecepatan",
+							"cepatan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-5",
+						"text": "Petang Ahad kami suka jalan-jalan di taman.",
+						"translation": "On Sunday afternoons we like to stroll in the park.",
+						"focus": "jalan-jalan",
+						"distractors": [
+							"perjalanan-jalan",
+							"berjalanan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-6",
+						"text": "Penduduk kampung itu selalu tolong-menolong.",
+						"translation": "The villagers always help one another.",
+						"focus": "tolong-menolong",
+						"distractors": [
+							"menolong-tolong",
+							"pertolongan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-7",
+						"text": "Dua budak lelaki itu pukul-memukul di padang.",
+						"translation": "The two boys were hitting each other on the field.",
+						"focus": "pukul-memukul",
+						"distractors": [
+							"pukulan-memukul",
+							"memukul-pukulan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-8",
+						"text": "Ada rama-rama kuning di dalam bilik.",
+						"translation": "There is a yellow butterfly in the room.",
+						"focus": "rama-rama",
+						"distractors": [
+							"rama",
+							"ramaan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"buku",
+					"buah",
+					"cepat",
+					"perlahan",
+					"jalan",
+					"tolong",
+					"pukul",
+					"rama-rama",
+					"labah-labah"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "yang: the one that, who, which",
+			"lesson": {
+				"id": "a2-yang",
+				"level": "a2",
+				"title": "yang: the one that, who, which",
+				"summary": "yang links a noun to a description: orang yang tinggal di situ (the person who lives there), baju yang merah (the red shirt). Without a noun it means the one: Yang mana? (Which one?). When the noun is the object of the verb, the verb is passive: buku yang saya beli.",
+				"pattern": [
+					"noun + yang + verb or adjective: orang yang tinggal di situ",
+					"yang + adjective without a noun: yang merah (the red one), Yang mana? (Which one?)",
+					"buku yang saya beli / kek yang dibuat oleh ibu (passive)"
+				],
+				"body": [
+					"yang (who, which, that) joins a noun to a description that follows it. It works for people and things alike, so English who, which and that are all yang: Orang yang tinggal di situ seorang doktor (The person who lives there is a doctor), Pelajar yang paling rajin akan mendapat hadiah (The most hard-working pupil will get a prize). Never use siapa (who?) or di mana (where?) to join a description; those are question words only.",
+					"With an adjective, yang is optional but adds emphasis or picks one out from others: kereta besar (a big car) is neutral, kereta yang besar (the car that is big, the big one) contrasts it with others. Without any noun, yang plus a description means the one: Yang merah itu milik saya (The red one is mine). Yang mana? or Yang mana satu? asks which one. In questions with siapa and apa, yang often follows to make the focus clear: Siapa yang datang tadi? (Who was it that came just now?).",
+					"Here is the point that trips English speakers up. yang can only stand for the subject of the verb that follows. If the noun is the object, the thing done to, the verb must be passive. So you say Buku yang saya beli semalam sangat menarik (The book I bought yesterday is very interesting), with the pronoun passive from the lesson on saying who did it, and Kek yang dibuat oleh ibu habis dimakan (The cake that Mother made was all eaten), with di-. Kek yang ibu membuat, a word-by-word copy of English, is wrong."
+				],
+				"examples": [
+					{
+						"id": "a2-yang-1",
+						"text": "Orang yang tinggal di situ seorang doktor.",
+						"translation": "The person who lives there is a doctor.",
+						"focus": "yang",
+						"distractors": [
+							"siapa",
+							"di mana",
+							"itu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-2",
+						"text": "Saya mahu baju yang merah.",
+						"translation": "I want the red shirt.",
+						"focus": "yang",
+						"distractors": [
+							"apa",
+							"siapa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-3",
+						"text": "Yang mana satu awak suka?",
+						"translation": "Which one do you like?",
+						"focus": "Yang mana",
+						"distractors": [
+							"Apa mana",
+							"Siapa mana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-4",
+						"text": "Buku yang saya beli semalam sangat menarik.",
+						"translation": "The book I bought yesterday is very interesting.",
+						"focus": "saya beli",
+						"distractors": [
+							"saya dibeli",
+							"dibeli saya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-5",
+						"text": "Pelajar yang paling rajin akan mendapat hadiah.",
+						"translation": "The most hard-working pupil will get a prize.",
+						"focus": "yang",
+						"distractors": [
+							"siapa",
+							"mana"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-6",
+						"text": "Siapa yang datang tadi?",
+						"translation": "Who was it that came just now?",
+						"focus": "yang",
+						"distractors": [
+							"apa",
+							"mana"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-7",
+						"text": "Yang merah itu milik saya.",
+						"translation": "The red one is mine.",
+						"focus": "Yang",
+						"distractors": [
+							"Siapa",
+							"Itu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-8",
+						"text": "Kek yang dibuat oleh ibu habis dimakan.",
+						"translation": "The cake that Mother made was all eaten.",
+						"focus": "dibuat",
+						"distractors": [
+							"membuat",
+							"buat"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"yang",
+					"mana",
+					"tinggal",
+					"beli"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Time clauses: apabila, ketika, semasa, sebelum, selepas",
+			"lesson": {
+				"id": "a2-when",
+				"level": "a2",
+				"title": "Time clauses: apabila, ketika, semasa, sebelum, selepas",
+				"summary": "Malay joins time clauses with apabila (when, whenever), ketika and semasa (when, while), sebelum (before), selepas (after), sejak (since), sehingga (until) and sambil (while doing something else). Bila is spoken apabila, and also the question word when?",
+				"pattern": [
+					"apabila / bila, ketika, semasa / sewaktu, sebelum, selepas / sesudah / setelah",
+					"sejak (since), sehingga / hingga (until), sambil (while also doing)",
+					"Dia makan sambil menonton televisyen."
+				],
+				"body": [
+					"Malay verbs do not show tense, so time clauses carry much of the meaning. apabila (when, whenever) introduces something that happens, often repeatedly: Apabila hujan turun, jalan ini selalu banjir (When it rains, this road always floods). In speech apabila is shortened to bila; in writing and formal speech, use apabila for this when. Be careful: bila is also the question word when?, as in Bila awak balik ke kampung? (When are you going back to your hometown?), but apabila is never a question word. ketika (when, at the time when) points to one moment in the past or future: Ketika saya sampai, mereka sudah pulang (When I arrived, they had already gone home). semasa and sewaktu (while, during) cover a stretch of time, and can be followed by a noun or a place as well as a clause: Semasa di universiti, saya tinggal di asrama (While at university, I lived in a hostel).",
+					"sebelum (before) and selepas (after) work as in English: Basuh tangan sebelum makan (Wash your hands before eating). selepas is the everyday word in Malaysia; sesudah and setelah mean the same and are more formal or literary. sejak (since) gives a starting point: Saya sudah tinggal di Johor Bahru sejak tahun 2015 (I have lived in Johor Bahru since 2015). sehingga or hingga (until) gives the end: Tunggu di sini sehingga saya kembali (Wait here until I come back).",
+					"sambil (while) is special: it joins two things the same person does at the same time, and is followed directly by a verb: Dia makan sambil menonton televisyen (He eats while watching TV). Use semasa or ketika, not sambil, when two different people or events overlap. The time clause can come first or second; when it comes first, put a comma after it in writing."
+				],
+				"examples": [
+					{
+						"id": "a2-when-1",
+						"text": "Basuh tangan sebelum makan.",
+						"translation": "Wash your hands before eating.",
+						"focus": "sebelum",
+						"distractors": [
+							"hingga",
+							"sejak"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-2",
+						"text": "Dia makan sambil menonton televisyen.",
+						"translation": "He eats while watching TV.",
+						"focus": "sambil",
+						"distractors": [
+							"sejak",
+							"hingga"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-3",
+						"text": "Saya sudah tinggal di Johor Bahru sejak tahun 2015.",
+						"translation": "I have lived in Johor Bahru since 2015.",
+						"focus": "sejak",
+						"distractors": [
+							"sambil",
+							"ketika"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-4",
+						"text": "Ketika saya sampai, mereka sudah pulang.",
+						"translation": "When I arrived, they had already gone home.",
+						"focus": "Ketika",
+						"distractors": [
+							"Sambil",
+							"Sejak"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-5",
+						"text": "Tunggu di sini sehingga saya kembali.",
+						"translation": "Wait here until I come back.",
+						"focus": "sehingga",
+						"distractors": [
+							"sejak",
+							"sambil"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-6",
+						"text": "Apabila hujan turun, jalan ini selalu banjir.",
+						"translation": "When it rains, this road always floods.",
+						"focus": "Apabila",
+						"distractors": [
+							"Sehingga",
+							"Sambil"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-7",
+						"text": "Bila awak balik ke kampung?",
+						"translation": "When are you going back to your hometown?",
+						"focus": "Bila",
+						"distractors": [
+							"Apabila",
+							"Semasa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-8",
+						"text": "Semasa di universiti, saya tinggal di asrama.",
+						"translation": "While at university, I lived in a hostel.",
+						"focus": "Semasa",
+						"distractors": [
+							"Sambil",
+							"Sehingga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"apabila",
+					"ketika",
+					"semasa",
+					"sebelum",
+					"selepas",
+					"sejak",
+					"hingga",
+					"sambil"
+				]
+			}
+		}
+	]
+}

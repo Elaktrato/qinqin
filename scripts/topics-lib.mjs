@@ -176,11 +176,11 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
  * Whether a language's labels may have sense rows. Russian (#723) and Portuguese (#747) labels are whole words: their
  * senses come from the meaning pack (openrussian-en or openrussian-de; enwiktionary-pt-en or dewiktionary-pt-de), so a
  * sense number would name another meaning in an English and a German workspace. German labels are whole words too: its
- * meanings come from two packs (dewiktionary-hr, de-hr-ai) that number their senses differently. Spanish (#207) is as
- * Portuguese (enwiktionary-es-en or dewiktionary-es-de).
+ * meanings come from two packs (dewiktionary-hr, de-hr-ai) that number their senses differently, and so do Malay's
+ * (enwiktionary-ms-en, ms-en-ai, #210). Spanish (#207) is as Portuguese (enwiktionary-es-en or dewiktionary-es-de).
  */
 export function senseRows(language) {
-	return !['ru', 'de', 'pt', 'es'].includes(language);
+	return !['ru', 'de', 'pt', 'es', 'ms'].includes(language);
 }
 
 const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;
@@ -520,4 +520,27 @@ export function coverage(levels, file, keyOf) {
 		const labelled = words - missing.length;
 		return { level: level.name, words, labelled, share: words ? labelled / words : 0, missing };
 	});
+}
+
+/**
+ * The Malay words to label (#210): the words the ms-levels placements (a TSV: word, tab, level; # comments) give the
+ * levels named, in level then file order, each once, keyed by its written form as the Malay dictionaries are.
+ * `senses`: word -> its English meanings (one string per sense), the first four shown to the agents.
+ */
+export function msTargets(placements, senses, levelNames) {
+	const byLevel = new Map(levelNames.map((l) => [l, []]));
+	const seen = new Set();
+	for (const line of placements.split('\n')) {
+		if (line === '' || line.startsWith('#')) continue;
+		const [word, level] = line.split('\t');
+		if (!byLevel.has(level) || seen.has(word)) continue;
+		seen.add(word);
+		byLevel.get(level).push(word);
+	}
+	return [...byLevel.values()].flat().map((word) => ({
+		key: word,
+		form: word,
+		senses: (senses.get(word) ?? []).slice(0, 4).map((g, i) => ({ n: i + 1, glosses: [g] })),
+		picture: []
+	}));
 }

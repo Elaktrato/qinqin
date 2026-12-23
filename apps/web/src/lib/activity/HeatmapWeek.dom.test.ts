@@ -144,6 +144,19 @@ describe('HeatmapWeek', () => {
 		expect(document.querySelectorAll('.week-days .lotus-mark')).toHaveLength(1);
 	});
 
+	it("today's lotus shows the goal's stage, without a goal the tint level's (#107)", async () => {
+		vi.mocked(fetchActivity).mockImplementation(async (from, to) => reply(from, to, CELLS));
+		const stage = () => document.querySelector<HTMLElement>('.week-days .lotus-mark')?.dataset.stage;
+		const { unmount } = render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
+		// 21 points: the deepest tint.
+		await waitFor(() => expect(stage()).toBe('bloom'));
+		unmount();
+		withGoal();
+		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
+		// 21 of 50.
+		await waitFor(() => expect(stage()).toBe('bud'));
+	});
+
 	it('the block is one link to /stats/week with an accessible name', async () => {
 		render(ActivityHeatmap, { props: { layout: 'week' }, context: ctx.context });
 		const link = await screen.findByRole('link', { name: 'This week — open Stats, Week' });

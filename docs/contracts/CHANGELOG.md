@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels and theme decks (contract 268)
+## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels and theme decks (contract 269)
 
 - **`languages/profiles.json`, `es`**: `genderAid` `grammar` (a noun's gender from es-words' `grammar` attr), `ipa`
   true (its IPA readings follow Show IPA on cards, `settings/ipa-cards.json` gains Spanish cases) and `grammarDrills`
@@ -24,6 +24,15 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **A bundled deck pack, `es-decks`** (#207): eight theme decks of the Spanish of Spain in the `decks-json` format of
   `deck-packs/`, each word an `es-words` entry key with its `form` and no `reading`, as `pt-decks` has them; the Spain
   and Latin America deck in pairs. No change to the routes or the format.
+
+## Practice exams (contract 268)
+
+- **Exam routes** (`exam-packs/README.md`, Routes): `GET /api/exam-packs` (public) lists the installed exam packs with
+  their paper, `GET /api/exam-packs/{id}` serves a pack's items with their answers, `POST /api/exam-packs/words`
+  resolves a report's words against the dictionaries, and `POST /api/exams/tutor` writes the AI tutor's note.
+- **Two new study events** (`events/README.md`): `exam`, a handed-in practice exam with a copy of its questions and
+  the answers (`exam-packs/README.md`, Exams), which counts one point under `practice` in activity
+  (`events/activity.json`); and `exam.note`, the tutor's note on one exam, which counts nothing.
 
 ## Lithuanian: profile and accent marks (contract 267)
 

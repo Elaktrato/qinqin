@@ -4,7 +4,7 @@
 //   node scripts/build-topic-labels.mjs [--check]
 //       the labels files server/internal/topics/labels/<lang>.json from the
 //       committed inputs (no network, no agent): the batches in
-//       scripts/topics/<lang>/batch-NN.json (zh, ja, ru, de, pt, es), the picture mapping
+//       scripts/topics/<lang>/batch-NN.json (zh, ja, ru, de, pt, es, ms), the picture mapping
 //       scripts/images/openmoji/map.tsv, the concept groups
 //       scripts/topics/openmoji-groups.tsv and the group -> topic table
 //       scripts/topics/openmoji-topics.tsv. --check fails when a committed
@@ -31,7 +31,7 @@ import {
 } from './topics-lib.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt', 'es'];
+export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt', 'es', 'ms'];
 const OUT = (lang) => join(root, 'server/internal/topics/labels', `${lang}.json`);
 
 /** Everything the build and the agent step read, from the committed files. */
@@ -43,8 +43,9 @@ export function inputs() {
 	const reviewers = JSON.parse(readFileSync(join(root, 'scripts/topics/reviewers.json'), 'utf8'));
 	const topicOf = groupTopics(table, ids);
 	// Portuguese labels come only from the reviewed batches (ruling P13.3); 852's picture rows are for cards. Spanish
-	// labels likewise (#207): the Starter set's picture rows label no word.
-	const picture = (lang) => (lang === 'pt' || lang === 'es' ? new Map() : pictureTopics(map, lang, groups, topicOf));
+	// labels likewise (#207): the Starter set's picture rows label no word. Malay's labels come only from the reviewed
+	// batches too (#210).
+	const picture = (lang) => (lang === 'pt' || lang === 'es' || lang === 'ms' ? new Map() : pictureTopics(map, lang, groups, topicOf));
 	return { ids, picture, reviewers };
 }
 

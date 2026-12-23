@@ -66,8 +66,22 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words
   that differ from Indonesian, words from English, and counting words, each with a short note in English or Malay.
   Chosen for qinqin and reviewed by an agent acting as a teacher of Malaysian Malay.
+- **Malay grammar lessons.** A Malay workspace gets 82 grammar lessons explained in English: six on sounds and
+  spelling (with IPA), then ≈ A1 to B1, from word order, pronouns and the meN- and ber- verbs to the passive, -kan and
+  -i, and formal writing, each with fill-the-gap and word-order practice. The Malay of Malaysia is taught; Indonesian
+  forms are named as Indonesian. Written for qinqin by an AI model and reviewed by agents acting as Malaysian teachers.
 - **The interface in Malay.** qinqin now speaks Bahasa Melayu (Standard Malay of Malaysia): the web app, the server's
   mails, the Android widget and shortcuts, and the Android first-run screen. A browser or phone set to Malay gets it by
   default (Indonesian keeps English); anyone can choose it in Settings → Account (Interface language) or per
   workspace. Malay is also an explanation language for the journal's AI. Translated and reviewed by AI agents acting as
   Malaysian localisers and teachers; no person has reviewed it yet (`docs/i18n/ms/`).
+- **The lotus opens with your day** (#107): the owner's drawings replace the stand-in lotus. Today's lotus on the home
+  page and in This week goes from a lone pad through a small closed flower, a bud and an opening flower to full bloom as
+  you reach your daily goal (without a goal, as you study), and rests as a moon on a vacation day. The month calendar
+  shows the lotus on every day that had a goal. Petals follow your accent colour, everything else the theme.
+- **Japanese practice exams (#659).** Practice → Practice exams draws a timed N1 exam in the style of the JLPT (full,
+  short or one part; no listening) from a new question pack, `ja-exam-n1`. A reading text keeps all its questions on
+  one screen. The report estimates the scaled scores and a pass, breaks the results down by question type, explains
+  every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
+  tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
+  Administrators can upload exam packs like other packs.

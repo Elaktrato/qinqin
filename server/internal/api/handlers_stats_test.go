@@ -112,6 +112,7 @@ func TestStatsActivityDefaults(t *testing.T) {
 		{"script", "scripts", "count"},
 		{"grammar", "grammar", "count"},
 		{"course", "courses", "count"},
+		{"exam", "practice", "count"},
 	}
 	// Then one count source per registered drill (docs/contracts/drills/).
 	for _, id := range drills.IDs {
