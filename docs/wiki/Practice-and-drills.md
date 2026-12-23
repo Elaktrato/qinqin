@@ -108,7 +108,7 @@ Study → More study options → Conjugation; at the start these are on:
 Within a tense the questions take turns through its persons (European Portuguese vós is never asked; Spanish asks
 vosotros). A **new** item, or one you just got wrong, shows a form (hablaste) and asks whose it is: tap the pronoun
 (where two persons share the form, as German wir and sie gehen, either is right). After that you **type the form** for
-the pronoun shown (tú ___) and press Enter or **Check**; **Show choices** offers four forms (Hard when right). Case,
+the pronoun shown (tú ___) and press Enter or **Check**; **Show choices** offers up to four forms, one per spelling (Hard when right). Case,
 extra spaces and a final full stop do not count. Russian stress marks are optional and е is right for ё; Lithuanian
 accent marks are optional too. Spanish and Portuguese accents are spelling, so hablo is not habló. Where a cell has
 two forms (Lithuanian einame and einam), the second is right and the answer names the first.

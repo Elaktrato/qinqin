@@ -105,10 +105,10 @@ describe('table items and choices', () => {
 			['present'],
 			''
 		) as TableWord;
-		const r = tableRecogniseChoices(gehen, 'present', '1p', rng);
-		expect(r.right).toEqual(['1p', '3p']);
-		expect(r.options).toContain('1p');
-		expect(r.options).not.toContain('3p');
+		const r = tableRecogniseChoices(gehen, 'present', '3p', rng);
+		expect(r.right).toEqual(['3p', '1p']);
+		expect(r.options).toContain('3p');
+		expect(r.options).not.toContain('1p');
 		expect(r.options.length).toBeLessThanOrEqual(4);
 	});
 

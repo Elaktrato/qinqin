@@ -171,7 +171,8 @@ export function tableProduceChoices(word: TableWord, tense: Tense, person: Perso
 
 /**
  * tableRecogniseChoices: the persons to choose from when a form is shown: the person asked and up to three persons
- * whose forms do not hold it; every person whose forms hold it is right (German wir and sie gehen).
+ * whose forms do not hold it; every person whose forms hold it is right (German wir and sie gehen), the person asked
+ * first.
  */
 export function tableRecogniseChoices(
 	word: TableWord,
@@ -181,7 +182,8 @@ export function tableRecogniseChoices(
 ): { options: Person[]; right: Person[] } {
 	const shown = formsOf(word, tense, person)[0];
 	if (shown === undefined) return { options: [], right: [] };
-	const right = personsWith(word, tense, shown);
+	// The person asked first: the one right person among the options, the one the question marks as the answer.
+	const right = [person, ...personsWith(word, tense, shown).filter((p) => p !== person)];
 	const wrong = (word.tenses[tense] ?? []).map((r) => r.person).filter((p) => !right.includes(p));
 	return { options: shuffled([person, ...shuffled(wrong, rng).slice(0, 3)], rng), right };
 }
