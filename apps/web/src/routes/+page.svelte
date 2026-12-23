@@ -91,6 +91,8 @@
 		app.homeEdit.take();
 		// A new account goes on to Setup once (#368).
 		if (takeSetupNext(tabStorage())) {
+			// Offered now: Back from Setup's first step lands on Home, which does not send it there again.
+			if (session.user !== null) markSetupOffered(deviceStorage(), session.user);
 			void goto('/setup', { replace: true });
 			return;
 		}
