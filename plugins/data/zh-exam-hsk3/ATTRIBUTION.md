@@ -26,5 +26,6 @@ in the layout of `paper.json` and shows a report afterwards (#659).
 
 ## State
 
-Version 0.1 holds one sample exam (35 questions), solved by a fresh reviewer who did not see the answers. The larger
-collection follows. Not reviewed by a native speaker.
+Version 0.2 holds 181 questions (10 reply-matching and 10 word-bank sets, 30 short texts, 10 mid-length texts, 30
+characters from pinyin), about five full exams. Every question was solved by a fresh reviewer who did not see the
+answers, and the wording was checked against the HSK 1–3 word list. Not reviewed by a native speaker.
