@@ -5,7 +5,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-(nothing yet)
+- Chinese characters take their everyday reading first only once the Chinese dictionary is imported again:
+  reinstall CC-CEDICT under Packs (or run `qinqin seed`) after the update.
 
 ## New
 
@@ -99,8 +100,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning
   first (the course taught 上 as shǎng and 中 as "(bound form) China"; now shàng "up" and zhōng "middle"); the
   character origins credit the Ancient Chinese characters project instead of a Wikimedia Commons placeholder sentence;
-  the end of a lesson and the roadmap name the unit of a "Script" or "Grammar" lesson they continue to; a grammar lesson's title keeps its
-  case (its IPA no longer turns into capitals); the Read place shows the **Graded** tile only in a language with graded
+  the end of a lesson and the roadmap name the unit of the lesson they continue to ("Hello! · Reading") unless the
+  lesson has its own title; a grammar lesson's title keeps its case (its IPA no longer turns into capitals); the Read place shows the **Graded** tile only in a language with graded
   readers (Chinese and Japanese); level badges keep a long note in parentheses ("OpenRussian levels (not official ТРКИ
   levels)"); Setup lists the server's languages by name and opens another device on the language picked; and the
   skip link no longer leaves a grey smudge in the top-left corner.
