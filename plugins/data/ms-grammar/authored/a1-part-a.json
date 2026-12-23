@@ -1,0 +1,1990 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Word order: subject, verb, object",
+			"lesson": {
+				"id": "a1-word-order",
+				"level": "a1",
+				"title": "Word order: subject, verb, object, and no verb to be",
+				"summary": "A Malay sentence runs subject, verb, object, as in English: Saya minum kopi. There is no verb to be before an adjective or a place (Dia penat, Saya di rumah), describing words follow the noun, and time words go at the start or the end.",
+				"pattern": [
+					"subject + verb + object: Saya minum kopi.",
+					"subject + adjective or place, no to be: Dia penat. Saya di rumah.",
+					"time word at the start or the end: Esok saya bekerja. Saya bekerja esok."
+				],
+				"body": [
+					"The basic Malay sentence follows the same order as English: first the subject, then the verb, then the object. Saya minum kopi (I drink coffee), Ali membaca buku (Ali reads a book), Mereka suka nasi lemak (they like nasi lemak, rice cooked in coconut milk). The verb never changes for the person or the time: minum (drink) is the same word for I, you and they, and for yesterday, today and tomorrow. That makes the order of the words, and a few helper words you will meet later, the main tools of Malay grammar.",
+					"Malay has no verb to be in sentences that describe someone or say where something is. You simply put the subject next to the description: Dia penat (he is tired, literally he tired), Kopi ini panas (this coffee is hot), Saya di rumah (I am at home, literally I at home), Ibu di pejabat (Mother is at the office). Adding a word for is here is one of the commonest beginner mistakes: Dia ialah penat is wrong. Before a place you will also hear ada (literally there is): Ibu ada di pejabat (Mother is at the office). That is correct, but never needed, and ada never goes before an adjective. There are two linking words, ialah and adalah, but they belong between two nouns or in formal writing, and they have a lesson of their own.",
+					"Inside a noun phrase the order is the reverse of English: the describing word comes after the noun. Rumah besar (a big house, literally house big), kopi panas (hot coffee), and the owner comes after the thing owned: kereta saya (my car, literally car I), beg Siti (Siti's bag). Both points get their own lessons later. Time words such as esok (tomorrow), semalam (yesterday), sekarang (now) and hari ini (today) move freely: they usually go at the very start or at the very end of the sentence, so Esok saya bekerja and Saya bekerja esok (I am working tomorrow; bekerja, to work) are both correct. Put them there rather than between the verb and its object."
+				],
+				"examples": [
+					{
+						"id": "a1-word-order-1",
+						"text": "Saya minum kopi setiap pagi.",
+						"translation": "I drink coffee every morning.",
+						"focus": "minum kopi",
+						"distractors": [
+							"kopi minum",
+							"adalah minum kopi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-2",
+						"text": "Dia penat hari ini.",
+						"translation": "He's tired today.",
+						"focus": "Dia penat",
+						"distractors": [
+							"Dia ialah penat",
+							"Dia ada penat"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-3",
+						"text": "Saya di rumah sekarang.",
+						"translation": "I'm at home now.",
+						"focus": "Saya di rumah",
+						"distractors": [
+							"Saya ialah di rumah",
+							"Saya rumah di"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-4",
+						"text": "Ali membaca buku di perpustakaan.",
+						"translation": "Ali is reading a book in the library.",
+						"focus": "membaca buku",
+						"distractors": [
+							"buku membaca",
+							"ialah membaca buku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-5",
+						"text": "Mereka ada rumah besar.",
+						"translation": "They have a big house.",
+						"focus": "rumah besar",
+						"distractors": [
+							"besar rumah",
+							"rumah ialah besar"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-6",
+						"text": "Adik saya suka kucing.",
+						"translation": "My younger brother likes cats.",
+						"focus": "suka kucing",
+						"distractors": [
+							"kucing suka",
+							"ialah suka kucing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-7",
+						"text": "Kopi ini panas.",
+						"translation": "This coffee is hot.",
+						"focus": "panas",
+						"distractors": [
+							"ialah panas",
+							"ada panas"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"minum",
+					"penat",
+					"rumah",
+					"besar",
+					"esok",
+					"sekarang"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Personal pronouns: saya, awak, dia, kami, kita, mereka",
+			"lesson": {
+				"id": "a1-pronouns",
+				"level": "a1",
+				"title": "Personal pronouns: saya, awak, dia, kami, kita, mereka",
+				"summary": "Malay pronouns show politeness rather than gender: dia is both he and she. Saya is the safe word for I; there are two words for we, kami (not including you) and kita (including you); and you has several forms, from polite anda to familiar engkau.",
+				"pattern": [
+					"I: saya (polite, safe), aku (close friends, family)",
+					"you: awak, kamu, anda (ads, forms), engkau or kau (familiar); he, she: dia, beliau",
+					"we: kami (not you), kita (you too); they: mereka"
+				],
+				"body": [
+					"Malay pronouns never change form: saya means I, me and, after a noun, my (buku saya, my book). Saya is the word to use with everyone you do not know well; it is never wrong. Aku is also I, but only between close friends, with younger family members and in songs and prayers. With aku goes engkau, usually shortened to kau (you): Aku tunggu kau (I'll wait for you). Using aku or kau with a stranger or an older person sounds rude.",
+					"For you, Malay has several words, and none of them is neutral in every situation. Awak is the everyday you between people of about the same age, colleagues and friends. Kamu is similar, a little more often used by adults to children and in East Malaysia. Anda is polite but impersonal: you see it in advertisements, forms, signs and instructions (Sila tulis nama anda, please write your name), and you hear it on television, but people rarely say it face to face. With older people and people you should respect, Malaysians avoid all of these and use a title or a family word instead, which is the subject of the next lesson.",
+					"Dia means both he and she; Malay pronouns have no gender at all, so the context tells you who is meant. Beliau is a respectful he or she for important or older people who are not present: a minister, a teacher, a well-known writer (Beliau sedang menunggu, he is waiting). Ia is it, for things and animals in writing; in older or formal texts it can also mean he or she, but in everyday Malay use dia for people. Mereka is they, for people.",
+					"Malay has two words for we, and English speakers must learn to choose. Kami means we but not you: the speaker and others, without the listener. A shop assistant says Maaf, kami sudah tutup (sorry, we are closed) because the customer is not part of the shop. Kita means we including you: Jom kita makan (come on, let's eat; jom is spoken) invites the listener. In relaxed Malaysian speech kita is sometimes used for kami, but learn the difference and use it: getting it right sounds educated and clear."
+				],
+				"examples": [
+					{
+						"id": "a1-pronouns-1",
+						"text": "Jom kita makan dulu.",
+						"translation": "Come on, let's eat first.",
+						"focus": "kita",
+						"distractors": [
+							"kami",
+							"mereka"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-2",
+						"text": "Maaf, kami sudah tutup.",
+						"translation": "Sorry, we're closed.",
+						"focus": "kami",
+						"distractors": [
+							"kita",
+							"aku"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-3",
+						"text": "Ini Aminah. Dia kawan saya.",
+						"translation": "This is Aminah. She's my friend.",
+						"focus": "Dia",
+						"distractors": [
+							"Mereka",
+							"Kami"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-4",
+						"text": "Aku tunggu kau di kedai.",
+						"translation": "I'll wait for you at the shop.",
+						"focus": "kau",
+						"distractors": [
+							"anda",
+							"aku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-5",
+						"text": "Ali dan Siti pelajar. Mereka tinggal di Pulau Pinang.",
+						"translation": "Ali and Siti are students. They live in Penang.",
+						"focus": "Mereka",
+						"distractors": [
+							"Dia",
+							"Beliau"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-6",
+						"text": "Datuk Hashim sudah tiba. Beliau sedang menunggu di bilik mesyuarat.",
+						"translation": "Datuk Hashim has arrived. He's waiting in the meeting room.",
+						"focus": "Beliau",
+						"distractors": [
+							"Aku",
+							"Mereka"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-7",
+						"text": "Sila tulis nama anda di sini.",
+						"translation": "Please write your name here.",
+						"focus": "anda",
+						"distractors": [
+							"engkau",
+							"aku"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"saya",
+					"aku",
+					"awak",
+					"kamu",
+					"anda",
+					"engkau",
+					"dia",
+					"ia",
+					"beliau",
+					"kami",
+					"kita",
+					"mereka"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Saying \"you\": names, titles and family words",
+			"lesson": {
+				"id": "a1-address",
+				"level": "a1",
+				"title": "Saying you: names, titles and family words",
+				"summary": "Malaysians often avoid the words for you. They use a title such as encik or puan, a family word such as abang or mak cik, or the person's name instead. This is how to talk politely to older people and strangers.",
+				"pattern": [
+					"title or family word as you: Encik nak minum apa? Mak cik apa khabar?",
+					"the same word for I: Kakak pergi dulu (I am off now, said by an older sister)",
+					"anda: ads, forms and signs, not face to face"
+				],
+				"body": [
+					"In English you can say you to anyone. In Malay, awak and kamu sound too familiar for an older person, a customer or a stranger, and engkau sounds rude. Instead, Malaysians call the person by a title, a family word or the name, and then keep using that word where English has you: Encik nak minum apa? (what would you like to drink, sir? literally what does sir want to drink?; nak is the spoken form of hendak, want), Puan Lim, ini dokumen puan (Mrs Lim, here are your documents).",
+					"The titles you need first are encik (Mr, sir) for a man, puan (Mrs, madam) for a married or older woman, cik (Miss) for a young or unmarried woman, and tuan (sir) for a man of rank or in very formal service language. They go before a name (Encik Ahmad, Puan Lim, Cik Aina) or stand alone as a polite you. Family words work the same way and are warmer: abang (older brother) for a young man a bit older than you, kakak or kak (older sister) for a young woman, adik (younger sibling) for a child or someone clearly younger, and pak cik (uncle) and mak cik (auntie) for men and women of your parents' age. At a market stall Mak cik, berapa harga pisang ini? (auntie, how much are these bananas?) is both polite and friendly; it does not mean you are related.",
+					"Speakers also use these words, or their own name, for themselves where English has I. An older sister says to her little brother Adik nak ikut kakak? (do you want to come with me?), where adik is you and kakak is I. Among friends a name can replace you: Siti nak pergi mana? (where are you going, Siti?). Anda, finally, is the polite you of advertisements, forms, signs and announcements, written for everyone at once: Dapatkan telefon bimbit anda hari ini (get your mobile phone today). In conversation, choose a title or a family word."
+				],
+				"examples": [
+					{
+						"id": "a1-address-1",
+						"text": "Encik nak minum apa?",
+						"translation": "What would you like to drink, sir?",
+						"focus": "Encik",
+						"distractors": [
+							"Kau",
+							"Aku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-2",
+						"text": "Mak cik, berapa harga pisang ini?",
+						"translation": "Auntie, how much are these bananas?",
+						"focus": "Mak cik",
+						"distractors": [
+							"Awak",
+							"Engkau"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-3",
+						"text": "Puan Lim, ini dokumen puan.",
+						"translation": "Mrs Lim, here are your documents.",
+						"focus": "puan",
+						"distractors": [
+							"kamu",
+							"engkau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-4",
+						"text": "Adik nak ikut kakak ke pasar?",
+						"translation": "Do you want to come to the market with me? (an older sister to a younger sibling)",
+						"focus": "kakak",
+						"distractors": [
+							"adik",
+							"kamu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-5",
+						"text": "Ini baki cik, ya.",
+						"translation": "Here's your change, miss.",
+						"focus": "cik",
+						"distractors": [
+							"engkau",
+							"aku"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-6",
+						"text": "Abang, satu teh tarik, ya.",
+						"translation": "One teh tarik, please. (to a young man at a stall)",
+						"focus": "Abang",
+						"distractors": [
+							"Engkau",
+							"Aku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-7",
+						"text": "Dapatkan telefon bimbit baharu anda hari ini!",
+						"translation": "Get your new mobile phone today!",
+						"focus": "anda",
+						"distractors": [
+							"engkau",
+							"aku"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"encik",
+					"puan",
+					"cik",
+					"tuan",
+					"abang",
+					"kakak",
+					"adik",
+					"pak cik",
+					"mak cik",
+					"anda"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Linking nouns: ialah and adalah",
+			"lesson": {
+				"id": "a1-ialah-adalah",
+				"level": "a1",
+				"title": "Linking words: ialah and adalah",
+				"summary": "Ialah links a subject to a noun phrase (Kuala Lumpur ialah ibu negara Malaysia); adalah does the same job in formal writing before adjectives and explanations. In everyday speech both are usually left out: Dia guru.",
+				"pattern": [
+					"subject + ialah + noun phrase: Ini ialah buku saya. (formal)",
+					"subject + adalah + adjective or explanation: Keputusannya adalah baik. (formal writing)",
+					"speech: no link word: Dia guru. Rumah itu besar."
+				],
+				"body": [
+					"You have seen that Malay needs no verb to be: Dia penat (he is tired), Saya di rumah (I am at home). When the description is a noun, as in he is a teacher, everyday Malay again just puts the two side by side: Dia guru (he is a teacher), Ini kereta saya (this is my car). In careful speech and in writing, however, a link word often stands between two nouns: ialah. Kuala Lumpur ialah ibu negara Malaysia (Kuala Lumpur is the capital of Malaysia), Encik Rahman ialah pengurus syarikat ini (Encik Rahman is the manager of this company). Ialah makes the sentence sound clear and defining, like a textbook or a news report.",
+					"Adalah is the formal partner of ialah. School grammar puts ialah before a noun phrase and adalah before an adjective or a phrase with a preposition, especially in writing: Keputusan peperiksaan itu adalah baik (the results of the exam are good), Hadiah ini adalah untuk ibu saya (this present is for my mother). In real writing you will also see adalah before nouns; that is common, but ialah is the safer choice there.",
+					"Never put ialah before an adjective: Rumah itu ialah besar is wrong. Neither word goes before a verb or before tidak: Saya adalah suka kopi and Dia adalah tidak datang are both wrong. And in speech, leave both words out before an adjective: say Kawan saya baik sangat (my friend is really nice), not Kawan saya adalah baik sangat, which sounds like a badly translated letter. A simple rule for beginners: in conversation, use neither; in writing, use ialah between two nouns and keep adalah for formal statements."
+				],
+				"examples": [
+					{
+						"id": "a1-ialah-adalah-1",
+						"text": "Kuala Lumpur ialah ibu negara Malaysia.",
+						"translation": "Kuala Lumpur is the capital of Malaysia.",
+						"focus": "ialah",
+						"distractors": [
+							"ada",
+							"sangat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-2",
+						"text": "Keputusan peperiksaan itu adalah baik.",
+						"translation": "The exam results are good.",
+						"focus": "adalah",
+						"distractors": [
+							"ialah",
+							"ada"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-3",
+						"text": "Encik Rahman ialah pengurus syarikat ini.",
+						"translation": "Encik Rahman is the manager of this company.",
+						"focus": "ialah",
+						"distractors": [
+							"sangat",
+							"di"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-4",
+						"text": "Kawan saya baik sangat.",
+						"translation": "My friend is really nice.",
+						"focus": "baik sangat",
+						"distractors": [
+							"ialah baik sangat",
+							"adalah baik sangat"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-5",
+						"text": "Hadiah ini adalah untuk ibu saya.",
+						"translation": "This present is for my mother.",
+						"focus": "adalah",
+						"distractors": [
+							"ialah",
+							"sangat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-6",
+						"text": "Bahasa Melayu ialah bahasa rasmi Malaysia.",
+						"translation": "Malay is the official language of Malaysia.",
+						"focus": "ialah",
+						"distractors": [
+							"sangat",
+							"dengan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ialah",
+					"adalah",
+					"guru",
+					"ibu negara"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Saying no: tidak and bukan",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Saying no: tidak and bukan",
+				"summary": "Malay has two words for not. Tidak (spoken tak) goes before verbs and adjectives: Saya tidak suka durian. Bukan goes before nouns and pronouns: Itu bukan kereta saya. Bukan also makes contrasts and the tag question ..., bukan?",
+				"pattern": [
+					"tidak (tak) + verb or adjective: Saya tidak suka. Hari ini tak panas.",
+					"bukan + noun or pronoun: Itu bukan kereta saya. Bukan saya!",
+					"bukan X, tetapi Y; tag: Awak orang Malaysia, bukan?"
+				],
+				"body": [
+					"To say not with a verb or an adjective, put tidak in front of it: Saya tidak suka durian (I don't like durian), Hari ini tidak panas (it isn't hot today), Dia tidak datang (he didn't come). In everyday speech tidak is almost always shortened to tak: Dia tak datang semalam (he didn't come yesterday), Saya tak tahu (I don't know). Tak is fine in conversation and text messages, but write tidak in anything formal.",
+					"To say not with a noun or a pronoun, use bukan: Itu bukan kereta saya (that's not my car), Saya bukan guru (I'm not a teacher), Bukan saya! (it wasn't me!). English uses one word, not, for both cases, so ask yourself what follows: an action or a quality takes tidak, a thing or a person takes bukan. Saying tidak kereta or bukan suka on its own is a typical beginner mistake.",
+					"Bukan is also the word for a correction, not this but that. The pattern is bukan ... tetapi ... (not ... but ...), with tapi in speech: Saya bukan guru, tetapi pelajar (I'm not a teacher but a student). Here bukan can even stand before an adjective or a verb, because it corrects a word rather than simply denying it: Dia bukan malas, tetapi penat (he isn't lazy, he's tired). Finally, bukan at the end of a sentence turns it into a tag question, like isn't it or aren't you in English: Awak orang Malaysia, bukan? (you're Malaysian, aren't you?). In speech the tag is shortened to kan: Esok cuti, kan? (tomorrow is a holiday, isn't it?)."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Saya tidak suka durian.",
+						"translation": "I don't like durian.",
+						"focus": "tidak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Itu bukan kereta saya.",
+						"translation": "That's not my car.",
+						"focus": "bukan",
+						"distractors": [
+							"tidak",
+							"tak"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Dia tak datang semalam.",
+						"translation": "He didn't come yesterday.",
+						"focus": "tak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Hari ini tidak panas.",
+						"translation": "It isn't hot today.",
+						"focus": "tidak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Saya bukan guru, tetapi pelajar.",
+						"translation": "I'm not a teacher but a student.",
+						"focus": "bukan",
+						"distractors": [
+							"tidak",
+							"tak"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Dia bukan malas, tetapi penat.",
+						"translation": "He isn't lazy, he's tired.",
+						"focus": "bukan",
+						"distractors": [
+							"jangan",
+							"belum"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Awak orang Malaysia, bukan?",
+						"translation": "You're Malaysian, aren't you?",
+						"focus": "bukan",
+						"distractors": [
+							"tidak",
+							"belum"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tidak",
+					"tak",
+					"bukan",
+					"tetapi",
+					"tapi",
+					"kan"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Yes-no questions",
+			"lesson": {
+				"id": "a1-yes-no",
+				"level": "a1",
+				"title": "Yes-no questions: rising voice, adakah and -kah",
+				"summary": "In speech a yes-no question is often just a statement with a rising voice: Awak dah makan? Formal Malay starts it with adakah, or adds -kah to the word being asked about. Answer with ya, tidak, bukan, sudah or belum.",
+				"pattern": [
+					"speech: statement + rising voice: Awak dah makan?",
+					"formal: Adakah + statement? or the asked word + -kah: Diakah yang datang?",
+					"answers: ya, tidak (tak), bukan (nouns), sudah, belum (not yet)"
+				],
+				"body": [
+					"The easiest way to ask a yes-no question in Malay is to say a statement with your voice going up at the end: Awak sudah makan? (have you eaten?), Ini bas ke KLCC? (is this the bus to KLCC?). The words stay in the same order as in the statement. This is what you will hear most in everyday conversation.",
+					"In careful speech and in writing, a yes-no question begins with adakah (literally is it that): Adakah awak sudah makan? Adakah kedai itu buka pada hari Ahad? (is that shop open on Sundays?). Do not use apakah here: apakah is a formal what, and Malaysian school grammar counts a yes-no question with apakah as wrong, though you will meet it in Indonesian and in song lyrics. Adakah is ada (there is) plus the question ending -kah, and -kah can also be attached directly to the word you are asking about, which is then moved to the front: Diakah yang menelefon saya semalam? (was it him who phoned me yesterday?), Mahalkah harga rumah di sini? (are houses expensive here?). This -kah is written joined to the word and belongs to formal or literary style.",
+					"For the answer, Malay has no single word for no. Ya means yes. To say no to a question about an action or a quality, use tidak or tak; about a noun, use bukan: Dia orang Jepun? Bukan, dia orang Korea (is she Japanese? No, she's Korean). Questions with sudah (already; dah in speech) are answered with sudah (yes, already) or belum (not yet), never with tidak: Awak sudah makan? Belum (have you eaten? Not yet). Malaysians often answer by repeating the key word: Ada? Ada (is there any? Yes, there is). A statement followed by bukan, or kan in speech, asks for agreement: Esok cuti, kan? (tomorrow's a holiday, isn't it?)."
+				],
+				"examples": [
+					{
+						"id": "a1-yes-no-1",
+						"text": "Adakah awak sudah makan?",
+						"translation": "Have you eaten?",
+						"focus": "Adakah",
+						"distractors": [
+							"Apakah",
+							"Siapakah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-2",
+						"text": "Awak sudah makan? Belum, sekejap lagi.",
+						"translation": "Have you eaten? Not yet, in a moment.",
+						"focus": "Belum",
+						"distractors": [
+							"Bukan",
+							"Ya"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-3",
+						"text": "Dia orang Jepun? Bukan, dia orang Korea.",
+						"translation": "Is she Japanese? No, she's Korean.",
+						"focus": "Bukan",
+						"distractors": [
+							"Belum",
+							"Sudah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-4",
+						"text": "Diakah yang menelefon saya semalam?",
+						"translation": "Was it him who phoned me yesterday?",
+						"focus": "Diakah",
+						"distractors": [
+							"Adakah",
+							"Apakah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-5",
+						"text": "Mahalkah harga rumah di sini?",
+						"translation": "Are houses expensive here?",
+						"focus": "Mahalkah",
+						"distractors": [
+							"Mahal-kah",
+							"Kahmahal"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-6",
+						"text": "Awak sudah siap? Sudah, jom pergi.",
+						"translation": "Are you ready? Yes, let's go.",
+						"focus": "Sudah",
+						"distractors": [
+							"Belum",
+							"Bukan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-7",
+						"text": "Adakah ini bas ke KLCC? Ya, naiklah.",
+						"translation": "Is this the bus to KLCC? Yes, get on.",
+						"focus": "Ya",
+						"distractors": [
+							"Belum",
+							"Bukan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-8",
+						"text": "Esok cuti, kan?",
+						"translation": "Tomorrow's a holiday, isn't it?",
+						"focus": "kan",
+						"distractors": [
+							"kah",
+							"lah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"adakah",
+					"ya",
+					"tidak",
+					"bukan",
+					"sudah",
+					"dah",
+					"belum",
+					"kan"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Question words: apa, siapa, bila, kenapa, bagaimana, berapa",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Question words: apa, siapa, bila, kenapa, bagaimana, berapa",
+				"summary": "Malay question words are apa (what), siapa (who), bila (when), kenapa or mengapa (why), bagaimana or spoken macam mana (how), berapa (how much, how many) and yang mana (which). They can start the question or stay where the answer would be.",
+				"pattern": [
+					"apa, siapa, bila, kenapa (mengapa), bagaimana (macam mana), berapa, yang mana",
+					"at the front: Bila awak balik? or in the answer's place: Awak balik bila?",
+					"berapa + noun: berapa harga, berapa orang"
+				],
+				"body": [
+					"Apa means what: Apa ini? (what is this?), Awak nak makan apa? (what do you want to eat?). Siapa means who and is used for people: Siapa lelaki itu? (who is that man?). For someone's name, Malaysians say both Apa nama awak? and Siapa nama awak?; school grammar prefers siapa, because a name belongs to a person. Bila asks when: Bila awak balik ke kampung? (when are you going back to your home village?). Kenapa asks why in everyday speech; mengapa is the same word in a more formal style: Kenapa awak lambat? (why are you late?).",
+					"Bagaimana means how, in manner or condition: Bagaimana keadaan ibu awak? (how is your mother?). In speech the usual word is macam mana: Macam mana nak pergi ke stesen? (how do I get to the station?). Berapa asks how much or how many and goes before the noun: Berapa harga baju ini? (how much is this shirt?), Awak ada berapa orang anak? (how many children do you have?), where orang is the counting word for people. Yang mana means which, choosing from things in view: Kereta awak yang mana? (which car is yours?).",
+					"Malay question words do not have to come first. They can start the question, which is the usual written style, or stand where the answer will go, which is very common in speech: Bila awak balik? and Awak balik bila? both mean when are you going back?, and Apa nama awak? and Nama awak apa? both ask your name. The voice falls at the end of a question with a question word, unlike a yes-no question. In formal writing a question word often takes -kah: Siapakah, Apakah, Bilakah; you will meet this in signs and textbooks."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Apa nama awak?",
+						"translation": "What's your name?",
+						"focus": "Apa",
+						"distractors": [
+							"Bila",
+							"Berapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Siapa lelaki itu?",
+						"translation": "Who is that man?",
+						"focus": "Siapa",
+						"distractors": [
+							"Apa",
+							"Bila"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "Bila awak balik ke kampung?",
+						"translation": "When are you going back to your village?",
+						"focus": "Bila",
+						"distractors": [
+							"Berapa",
+							"Siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "Kenapa awak lambat?",
+						"translation": "Why are you late?",
+						"focus": "Kenapa",
+						"distractors": [
+							"Siapa",
+							"Berapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "Berapa harga baju ini?",
+						"translation": "How much is this shirt?",
+						"focus": "Berapa",
+						"distractors": [
+							"Bila",
+							"Siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Awak ada berapa orang anak?",
+						"translation": "How many children do you have?",
+						"focus": "berapa",
+						"distractors": [
+							"bila",
+							"siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Bagaimana keadaan ibu awak?",
+						"translation": "How is your mother?",
+						"focus": "Bagaimana",
+						"distractors": [
+							"Berapa",
+							"Siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "Kereta awak yang mana?",
+						"translation": "Which car is yours?",
+						"focus": "yang mana",
+						"distractors": [
+							"siapa",
+							"bila"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"apa",
+					"siapa",
+					"bila",
+					"kenapa",
+					"mengapa",
+					"bagaimana",
+					"macam mana",
+					"berapa",
+					"yang mana"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Where: di mana, ke mana, dari mana",
+			"lesson": {
+				"id": "a1-where",
+				"level": "a1",
+				"title": "Where: di mana, ke mana, dari mana",
+				"summary": "Mana is where, and it takes the same small words as a place: di mana (where, at what place), ke mana (where to), dari mana (where from). In speech, di mana is often kat mana. Awak dari mana? asks where someone comes from.",
+				"pattern": [
+					"di mana: where something is; ke mana: where to; dari mana: where from",
+					"speech: kat mana (= di mana), pergi mana (= pergi ke mana)",
+					"Awak dari mana? Saya dari Ipoh."
+				],
+				"body": [
+					"English uses one word, where, for being somewhere, going somewhere and coming from somewhere. Malay asks with mana plus the same small word that the answer will use. Di means at or in, so di mana asks for a location: Awak tinggal di mana? (where do you live?), Saya tinggal di Ipoh (I live in Ipoh). Ke means to, so ke mana asks for a destination: Awak nak pergi ke mana? (where are you going? nak, spoken for hendak, means want to or going to), Saya nak pergi ke pasar (I'm going to the market). Dari means from, so dari mana asks for a starting point: Bas ini datang dari mana? (where does this bus come from?).",
+					"The most common mistake is di mana with a verb of movement: with pergi (go), datang (come), balik (go home) and similar verbs, choose ke mana or dari mana. Ke mana mereka pergi semalam? (where did they go yesterday?), not Di mana mereka pergi. As with other question words, the phrase can come first or at the end: Di mana tandas? and Tandas di mana? (where's the toilet?) are both fine.",
+					"Awak dari mana? (where are you from?) is the usual way to ask about someone's home town or country; the answer is Saya dari Melaka or Saya dari England. The same question can also mean where have you just been, so the situation decides. More formally, berasal dari mana (berasal, to originate) asks only where someone originally comes from: Awak berasal dari mana? In everyday Malaysian speech di is often replaced by kat: Kau kat mana sekarang? (where are you now?), and ke is often dropped after pergi: Nak pergi mana? (where are you off to?). Use these with friends; write di mana and ke mana."
+				],
+				"examples": [
+					{
+						"id": "a1-where-1",
+						"text": "Awak tinggal di mana?",
+						"translation": "Where do you live?",
+						"focus": "di mana",
+						"distractors": [
+							"ke mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-2",
+						"text": "Awak nak pergi ke mana?",
+						"translation": "Where are you going?",
+						"focus": "ke mana",
+						"distractors": [
+							"di mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-3",
+						"text": "Awak berasal dari mana?",
+						"translation": "Where are you from originally?",
+						"focus": "dari mana",
+						"distractors": [
+							"ke mana",
+							"di mana"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-4",
+						"text": "Tandas di mana?",
+						"translation": "Where's the toilet?",
+						"focus": "di mana",
+						"distractors": [
+							"ke mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-5",
+						"text": "Rumah awak kat mana?",
+						"translation": "Where's your house?",
+						"focus": "kat mana",
+						"distractors": [
+							"ke mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-6",
+						"text": "Bas ini datang dari mana?",
+						"translation": "Where does this bus come from?",
+						"focus": "dari mana",
+						"distractors": [
+							"di mana",
+							"ke mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-7",
+						"text": "Ke mana mereka pergi semalam?",
+						"translation": "Where did they go yesterday?",
+						"focus": "Ke mana",
+						"distractors": [
+							"Di mana",
+							"Dari mana"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mana",
+					"di",
+					"ke",
+					"dari",
+					"kat",
+					"pergi",
+					"datang"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "No plural ending: how Malay counts and says \"many\"",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "No plural ending: how Malay says one or many",
+				"summary": "Malay nouns have no plural ending: buku is book or books. Number words, banyak, semua, beberapa and para show that there are several. Doubling (buku-buku) also marks plural, but only when nothing else does: never after a number or semua.",
+				"pattern": [
+					"noun alone: buku = book or books; the context decides",
+					"dua, banyak, semua, beberapa, para + noun, not doubled: semua pelajar",
+					"doubling when nothing else shows plural: buku-buku itu (those books)"
+				],
+				"body": [
+					"A Malay noun stays the same whether there is one or many: buku can be a book, the book, books or the books. Malay speakers rarely feel the need to say which, and the situation usually makes it clear: Saya beli buku (I bought a book, or some books). When the number matters, you say it with a number or a quantity word in front of the noun: dua anak (two children), banyak kereta (a lot of cars), semua pelajar (all the students), beberapa kawan (a few friends, several friends). Para goes before nouns for groups of people in formal language: para pelajar (the students), para hadirin (the audience, the guests).",
+					"Doubling the noun is the other way to mark plural, written with a hyphen: buku-buku, kucing-kucing. Use it when you want to stress that there are several and no other word shows it: Buku-buku itu di atas meja (the books are on the table). Do not double a noun that already has a number or a quantity word in front: dua anak, not dua anak-anak; semua pelajar, not semua pelajar-pelajar. That would say the plural twice, and Malay teachers mark it wrong, even though you will sometimes hear it.",
+					"Doubling is less common than English speakers expect. In everyday speech most plural nouns are simply left single, and a doubled word can have a special meaning of its own: kanak-kanak (children) and rama-rama (butterfly) exist only in the doubled form, and some doubled words mean a kind of thing or a variety. For now, remember the simple rule: one word for one and many, a number or quantity word when it matters, and doubling only when nothing else shows the plural."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Dia ada dua orang anak.",
+						"translation": "She has two children.",
+						"focus": "anak",
+						"distractors": [
+							"anak-anak",
+							"anaks"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Semua pelajar sudah datang.",
+						"translation": "All the students have come.",
+						"focus": "pelajar",
+						"distractors": [
+							"pelajar-pelajar",
+							"pelajars"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Banyak kereta di jalan hari ini.",
+						"translation": "There are lots of cars on the road today.",
+						"focus": "kereta",
+						"distractors": [
+							"kereta-kereta",
+							"keretas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Beberapa kawan saya tinggal di Johor.",
+						"translation": "Several of my friends live in Johor.",
+						"focus": "kawan",
+						"distractors": [
+							"kawan-kawan",
+							"kawans"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Para pelajar diminta berkumpul di dewan.",
+						"translation": "The students are asked to gather in the hall.",
+						"focus": "Para",
+						"distractors": [
+							"Seorang",
+							"Sebuah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Buku-buku itu di atas meja.",
+						"translation": "The books are on the table.",
+						"focus": "Buku-buku",
+						"distractors": [
+							"Dua buku-buku",
+							"Banyak buku-buku"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"banyak",
+					"semua",
+					"beberapa",
+					"para",
+					"buku",
+					"pelajar"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Numbers: satu, dua, tiga and se-",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Numbers: satu, dua, tiga, belas, puluh and se-",
+				"summary": "Malay numbers are built like a kit: satu to sembilan, then belas (teen), puluh (ten), ratus (hundred), ribu (thousand) and juta (million). For one ten, one hundred and one thousand, satu becomes se-: sepuluh, seratus, seribu.",
+				"pattern": [
+					"0 kosong, 1 satu, 2 dua, 3 tiga, 4 empat, 5 lima, 6 enam, 7 tujuh, 8 lapan, 9 sembilan, 10 sepuluh",
+					"11 sebelas, 13 tiga belas, 20 dua puluh, 25 dua puluh lima, 100 seratus, 300 tiga ratus",
+					"1000 seribu, 2000 dua ribu, 1 000 000 sejuta; RM2.50 dua ringgit lima puluh sen"
+				],
+				"body": [
+					"The numbers from one to nine are satu, dua, tiga, empat, lima, enam, tujuh, lapan and sembilan. Lapan (eight) is the Malaysian form; Indonesian says delapan. Zero is kosong (literally empty) in everyday use and sifar in mathematics and formal contexts. Phone numbers are read digit by digit, usually in small groups, with kosong for 0: kosong satu dua, tiga empat lima (012-345).",
+					"Bigger numbers are built from a few words. Belas makes the teens: sebelas (11), dua belas (12), tiga belas (13). Puluh means ten times: dua puluh (20), tiga puluh (30), and the units follow: dua puluh lima (25), sembilan puluh sembilan (99). Ratus is hundred, ribu thousand and juta million, always with the multiplier first: tiga ratus (300), lima ribu (5000), dua juta (2 million). A long number is read in the same order as in English: seribu dua ratus tiga puluh (1230).",
+					"When the multiplier is one, satu is replaced by the prefix se-, joined to the word: sepuluh (10), sebelas (11), seratus (100), seribu (1000), sejuta (one million). So one hundred is seratus, not satu ratus, and one thousand is seribu, not satu ribu. Prices in Malaysia are in ringgit (written RM) and sen, with 100 sen to a ringgit: RM2.50 is dua ringgit lima puluh sen, and RM10 is sepuluh ringgit. In shops people often leave out sen: dua ringgit lima puluh (2.50)."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Saya ada sepuluh ringgit.",
+						"translation": "I've got ten ringgit.",
+						"focus": "sepuluh",
+						"distractors": [
+							"satu puluh",
+							"puluh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "Harga buku ini dua puluh lima ringgit.",
+						"translation": "This book costs twenty-five ringgit.",
+						"focus": "dua puluh lima",
+						"distractors": [
+							"dua lima puluh",
+							"puluh dua lima"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Ada seratus orang di dewan.",
+						"translation": "There are a hundred people in the hall.",
+						"focus": "seratus",
+						"distractors": [
+							"satu ratus",
+							"ratus"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Umur saya tiga belas tahun.",
+						"translation": "I'm thirteen years old.",
+						"focus": "tiga belas",
+						"distractors": [
+							"belas tiga",
+							"sepuluh tiga"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Harga air ini dua ringgit lima puluh sen.",
+						"translation": "This drink costs two ringgit fifty sen.",
+						"focus": "lima puluh sen",
+						"distractors": [
+							"puluh lima sen",
+							"sen lima puluh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Nombor saya kosong satu dua, tiga empat lima, enam tujuh lapan sembilan.",
+						"translation": "My number is 012-345 6789.",
+						"focus": "kosong",
+						"distractors": [
+							"tiada",
+							"sepuluh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Harga telefon ini seribu dua ratus ringgit.",
+						"translation": "This phone costs one thousand two hundred ringgit.",
+						"focus": "seribu dua ratus",
+						"distractors": [
+							"satu ribu dua ratus",
+							"ribu dua ratus"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"satu",
+					"belas",
+					"puluh",
+					"ratus",
+					"ribu",
+					"juta",
+					"kosong",
+					"ringgit",
+					"sen",
+					"lapan"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Counting words: orang, ekor, buah, biji",
+			"lesson": {
+				"id": "a1-classifiers",
+				"level": "a1",
+				"title": "Counting words: orang, ekor, buah, biji, helai",
+				"summary": "When you count things in Malay, a counting word goes between the number and the noun: dua orang pelajar, tiga ekor kucing. The counting word depends on the kind of thing. With se- it means a or one: sebuah rumah, seorang guru.",
+				"pattern": [
+					"number + counting word + noun: dua orang pelajar, tiga ekor kucing",
+					"orang (people), ekor (animals), buah (most things), biji (small round things), helai (flat, thin things)",
+					"se- + counting word = a, one: seorang, seekor, sebuah, sebiji, sehelai"
+				],
+				"body": [
+					"English has a few counting words of its own, as in two pieces of paper or three loaves of bread. Malay uses them much more often. The pattern is number, then counting word, then noun: dua orang pelajar (two students, literally two person student), tiga ekor kucing (three cats, literally three tail cat). The counting word is chosen by the kind of thing you count, not by the number.",
+					"Five counting words cover most of daily life. Orang (person) is for people: seorang guru (a teacher), lima orang pekerja (five workers). Ekor (tail) is for animals, even fish and birds: dua ekor ayam (two chickens). Buah (fruit) is the general word for most objects, large things, buildings and vehicles: sebuah rumah (a house), dua buah kereta (two cars), sebuah buku (a book). Biji (seed) is for small, round things such as eggs, fruit and cups: sebiji telur (an egg), tiga biji oren (three oranges). Helai is for thin, flat things such as paper, clothes and hair: sehelai kertas (a sheet of paper), dua helai baju (two shirts).",
+					"With one, the counting word takes the prefix se-, and this is how Malay says a or an when it needs to: Seorang lelaki sedang menunggu di luar (a man is waiting outside), Mereka tinggal di sebuah rumah besar (they live in a big house). Counting words are expected in writing and careful speech. In relaxed conversation they are often dropped after numbers, so Dia ada dua kereta (he has two cars) is normal speech, and orang for people stays the longest. What you should never do is double the noun after a number: dua kereta, not dua kereta-kereta."
+				],
+				"examples": [
+					{
+						"id": "a1-classifiers-1",
+						"text": "Ada dua orang pelajar di dalam kelas.",
+						"translation": "There are two students in the classroom.",
+						"focus": "orang",
+						"distractors": [
+							"ekor",
+							"buah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-2",
+						"text": "Saya ada tiga ekor kucing.",
+						"translation": "I have three cats.",
+						"focus": "ekor",
+						"distractors": [
+							"orang",
+							"biji"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-3",
+						"text": "Mereka tinggal di sebuah rumah besar.",
+						"translation": "They live in a big house.",
+						"focus": "sebuah",
+						"distractors": [
+							"seekor",
+							"seorang"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-4",
+						"text": "Saya makan dua biji telur pagi tadi.",
+						"translation": "I ate two eggs this morning.",
+						"focus": "biji",
+						"distractors": [
+							"ekor",
+							"orang"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-5",
+						"text": "Boleh beri saya sehelai kertas?",
+						"translation": "Could you give me a sheet of paper?",
+						"focus": "sehelai",
+						"distractors": [
+							"seekor",
+							"seorang"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-6",
+						"text": "Seorang lelaki sedang menunggu di luar.",
+						"translation": "A man is waiting outside.",
+						"focus": "Seorang",
+						"distractors": [
+							"Sebuah",
+							"Seekor"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-7",
+						"text": "Dia ada dua kereta.",
+						"translation": "He has two cars.",
+						"focus": "dua kereta",
+						"distractors": [
+							"dua kereta-kereta",
+							"kereta dua ekor"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"orang",
+					"ekor",
+					"buah",
+					"biji",
+					"helai"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Possession: buku saya, bukunya",
+			"lesson": {
+				"id": "a1-possession",
+				"level": "a1",
+				"title": "Possession: rumah saya, kereta Ali, bukunya",
+				"summary": "In Malay the owner comes after the thing owned: rumah saya (my house), kereta Ali (Ali's car). The endings -ku, -mu and -nya are short forms of aku, kamu and dia. In speech you will also hear saya punya; kepunyaan means belonging to.",
+				"pattern": [
+					"thing + owner: rumah saya, kereta Ali, beg kawan saya",
+					"-ku (my), -mu (your), -nya (his, her, its, their): rumahku, ibumu, bukunya",
+					"noun + adjective + owner: kereta baharu saya; spoken: saya punya (mine)"
+				],
+				"body": [
+					"Malay has no separate words for my, your or his and no possessive ending like the English 's. You simply put the owner after the thing: rumah saya (my house, literally house I), kereta Ali (Ali's car), beg kawan saya (my friend's bag). The pronoun does not change: saya is I and my, dia is he, she, his and her, mereka is they and their.",
+					"Three pronouns have a short form that is written joined to the noun. -ku comes from aku and means my, in familiar or literary style: rumahku (my house). -mu comes from kamu or engkau and means your: ibumu (your mother). -nya comes from dia and means his, her or its, and often their or simply the: bukunya (his book, her book, the book). -nya is extremely common in both speech and writing, while -ku and -mu sound intimate or poetic; with people you do not know, say rumah saya, and for your use a title, as in rumah encik (your house, sir).",
+					"When a noun has both an adjective and an owner, the adjective comes first, right after the noun, and the owner last: kereta baharu saya (my new car; baharu is the standard written form of new, and in speech most people say baru), rumah besar Ali (Ali's big house). In everyday Malaysian speech you will also hear punya, which marks the owner before the thing or alone: saya punya kereta (my car), Ini saya punya (this is mine). It is spoken and informal; write kereta saya. Kepunyaan (property, belonging) is the formal word, used mainly in questions and statements about who owns something: Beg ini kepunyaan siapa? (whose bag is this?)."
+				],
+				"examples": [
+					{
+						"id": "a1-possession-1",
+						"text": "Ini rumah saya.",
+						"translation": "This is my house.",
+						"focus": "rumah saya",
+						"distractors": [
+							"saya rumah",
+							"rumah ialah saya"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-2",
+						"text": "Kereta Ali rosak.",
+						"translation": "Ali's car has broken down.",
+						"focus": "Kereta Ali",
+						"distractors": [
+							"Ali kereta",
+							"Kereta ialah Ali"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-3",
+						"text": "Bukunya di atas meja.",
+						"translation": "His book is on the table.",
+						"focus": "Bukunya",
+						"distractors": [
+							"Nyabuku",
+							"Dia buku"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-4",
+						"text": "Rumahku dekat dengan sekolah.",
+						"translation": "My house is close to the school.",
+						"focus": "Rumahku",
+						"distractors": [
+							"Kurumah",
+							"Aku rumah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-5",
+						"text": "Kereta baharu saya berwarna merah.",
+						"translation": "My new car is red.",
+						"focus": "Kereta baharu saya",
+						"distractors": [
+							"Kereta saya baharu",
+							"Saya kereta baharu"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-6",
+						"text": "Ini saya punya.",
+						"translation": "This is mine.",
+						"focus": "saya punya",
+						"distractors": [
+							"saya ada",
+							"ada saya"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-7",
+						"text": "Beg ini kepunyaan siapa?",
+						"translation": "Whose bag is this?",
+						"focus": "kepunyaan",
+						"distractors": [
+							"ada",
+							"ialah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"punya",
+					"kepunyaan",
+					"aku",
+					"kamu",
+					"dia",
+					"saya"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Adjectives after the noun",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Adjectives after the noun: rumah besar",
+				"summary": "A Malay adjective follows its noun: rumah besar (a big house), air sejuk (cold water). On its own after the subject it means is: Rumah itu besar. Yang before an adjective picks out one thing (yang merah, the red one) or stresses a quality.",
+				"pattern": [
+					"noun + adjective: rumah besar, kopi panas, kucing hitam",
+					"subject + adjective = is: Rumah itu besar. Kopi ini panas dan manis.",
+					"yang + adjective: yang merah (the red one); kucing kecil yang comel"
+				],
+				"body": [
+					"In Malay the adjective comes after the noun it describes, the opposite of English: rumah besar (a big house), air sejuk (cold water, a cold drink), baju merah (a red shirt). Malay adjectives never change their form: no plural, no gender, no agreement. Putting the adjective first, as in besar rumah, is the most typical English-speaker mistake; it is not Malay.",
+					"When the adjective comes after a complete subject, such as rumah itu (that house), it works as the whole predicate and means is: Rumah itu besar (that house is big). Compare rumah besar itu (that big house), which is only a noun phrase, not a sentence. No ialah or adalah is needed before the adjective in this kind of sentence. Two adjectives are joined with dan (and): Kopi ini panas dan manis (this coffee is hot and sweet).",
+					"Yang (which, who, the one that) before an adjective does two jobs. Without a noun it means the ... one: Saya mahu yang merah, bukan yang biru (I want the red one, not the blue one). After a noun it picks out one thing from others or adds a second description: kucing kecil yang comel (a cute little cat, literally cat small which cute), baju putih yang cantik (a pretty white shirt). A short, basic adjective such as kecil (small) or putih (white) usually sits right after the noun, and a second one follows with yang. You will learn more uses of yang later."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Saya suka baju merah itu.",
+						"translation": "I like that red shirt.",
+						"focus": "baju merah",
+						"distractors": [
+							"merah baju",
+							"baju ialah merah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Rumah itu besar.",
+						"translation": "That house is big.",
+						"focus": "besar",
+						"distractors": [
+							"ialah besar",
+							"ada besar"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Saya mahu yang merah, bukan yang biru.",
+						"translation": "I want the red one, not the blue one.",
+						"focus": "yang merah",
+						"distractors": [
+							"merah yang",
+							"itu merah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Kopi ini panas dan manis.",
+						"translation": "This coffee is hot and sweet.",
+						"focus": "panas dan manis",
+						"distractors": [
+							"panas manis dan",
+							"dan panas manis"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "Dia ada kucing kecil yang comel.",
+						"translation": "She has a cute little cat.",
+						"focus": "kucing kecil yang comel",
+						"distractors": [
+							"kecil kucing yang comel",
+							"comel kecil kucing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Saya mahu air sejuk.",
+						"translation": "I'd like a cold drink.",
+						"focus": "air sejuk",
+						"distractors": [
+							"sejuk air",
+							"air ialah sejuk"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"besar",
+					"kecil",
+					"merah",
+					"panas",
+					"sejuk",
+					"yang"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "This and that: ini and itu",
+			"lesson": {
+				"id": "a1-ini-itu",
+				"level": "a1",
+				"title": "This and that: ini and itu, sini, situ, sana",
+				"summary": "Ini (this) and itu (that) come after the noun: buku ini, rumah itu. At the start of a sentence they mean this is and that is: Ini buku saya. Itu also works like the for something already known. Sini, situ and sana mean here, there and over there.",
+				"pattern": [
+					"noun + ini / itu: buku ini (this book), rumah itu (that house)",
+					"Ini / Itu + noun = this is, that is: Ini buku saya.",
+					"sini (here), situ (there, near you), sana (over there): di sini, ke sana"
+				],
+				"body": [
+					"Ini means this and itu means that. Like adjectives, they come after the noun: buku ini (this book), rumah itu (that house), kereta baharu itu (that new car). They do not change for plural: buku ini can be this book or these books. Saying ini buku for this book is a common mistake, because that order means something else.",
+					"At the start of a sentence, followed by a noun, ini and itu mean this is and that is, with no extra word: Ini buku saya (this is my book), Itu rumah kawan saya (that is my friend's house). So the order changes the meaning: buku ini is this book, but Ini buku is this is a book. Itu is also how Malay often says the, for something both speakers already know about: Saya beli kereta semalam. Kereta itu berwarna biru (I bought a car yesterday. The car is blue).",
+					"For places, Malay has three words: sini (here, near me), situ (there, near you or a place just mentioned) and sana (over there, far from both of us). They are used after di, ke and dari: Mari duduk di sini (come and sit here), Kunci awak ada di situ (your keys are there), Pejabat saya di sana (my office is over there), Dia datang dari sana (he came from over there). In everyday speech ini and itu are often shortened to ni and tu, as in buku ni and rumah tu; write the full forms."
+				],
+				"examples": [
+					{
+						"id": "a1-ini-itu-1",
+						"text": "Saya suka rumah itu.",
+						"translation": "I like that house.",
+						"focus": "rumah itu",
+						"distractors": [
+							"itu rumah",
+							"situ rumah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-2",
+						"text": "Ini buku saya.",
+						"translation": "This is my book.",
+						"focus": "Ini",
+						"distractors": [
+							"Sini",
+							"Situ"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-3",
+						"text": "Kedai itu tutup pada hari Ahad.",
+						"translation": "That shop is closed on Sundays.",
+						"focus": "Kedai itu",
+						"distractors": [
+							"Itu kedai",
+							"Situ kedai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-4",
+						"text": "Saya beli kereta semalam. Kereta itu berwarna biru.",
+						"translation": "I bought a car yesterday. The car is blue.",
+						"focus": "Kereta itu",
+						"distractors": [
+							"Itu kereta",
+							"Situ kereta"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-5",
+						"text": "Mari duduk di sini.",
+						"translation": "Come and sit here.",
+						"focus": "sini",
+						"distractors": [
+							"ini",
+							"itu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-6",
+						"text": "Kunci awak ada di situ, di atas meja.",
+						"translation": "Your keys are there, on the table.",
+						"focus": "situ",
+						"distractors": [
+							"itu",
+							"ini"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-7",
+						"text": "Pejabat saya di sana, dekat stesen LRT.",
+						"translation": "My office is over there, near the LRT station.",
+						"focus": "sana",
+						"distractors": [
+							"itu",
+							"ini"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ini",
+					"itu",
+					"sini",
+					"situ",
+					"sana"
+				]
+			}
+		}
+	]
+}
