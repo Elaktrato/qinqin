@@ -36,3 +36,34 @@ func FuzzReadEntries(f *testing.F) {
 		}
 	})
 }
+
+// FuzzReadEntriesWikt: the extract reader never panics, and every word it
+// returns makes a word line and a gloss line the packs can hold.
+func FuzzReadEntriesWikt(f *testing.F) {
+	sample, err := os.ReadFile("testdata/wiktionary/extract.jsonl")
+	if err != nil {
+		f.Fatal(err)
+	}
+	f.Add(sample)
+	f.Add([]byte(`{"word":"가가","lang_code":"ko","pos":"noun","senses":[{"glosses":["(",""],"raw_glosses":["("],"tags":["vulgar"]}]}`))
+	f.Add([]byte(`{"word":"가가","lang_code":"ko","pos":"particle","sounds":[{"hangeul":"가"}],"forms":[{"form":"家","tags":["hanja"]}],"senses":[{"glosses":["x` + "\x00" + `"]}]}`))
+	f.Fuzz(func(t *testing.T, data []byte) {
+		var st wiktStats
+		words, err := readEntriesWikt(bytes.NewReader(data), map[string]bool{"학생": true}, &st)
+		if err != nil {
+			return
+		}
+		dl, gl := wiktLines(words)
+		if len(dl) != len(gl) {
+			t.Fatalf("%d word lines, %d gloss lines", len(dl), len(gl))
+		}
+		for i, l := range dl {
+			if !allHangul(l.Written) || l.Written == "학생" || len(l.POS) != 1 || l.Key != gl[i].Key {
+				t.Fatalf("bad line %+v", l)
+			}
+			if len(gl[i].Senses) == 0 || len(gl[i].Senses) > maxSenses {
+				t.Fatalf("bad senses %+v", gl[i])
+			}
+		}
+	})
+}

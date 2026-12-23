@@ -1,0 +1,8 @@
+{
+  "entries": [
+    {"written":"약실","key":"enwikt:약실|noun","kind":"word","pos":["noun"],"readings":[{"type":"pron","value":"약씰"}],"attrs":{"origin":"藥室","originKind":"hanja"}},
+    {"written":"씹새끼","key":"enwikt:씹새끼|noun","kind":"word","pos":["noun"]},
+    {"written":"쩔다","key":"enwikt:쩔다|verb","kind":"word","pos":["verb"],"readings":[{"type":"pron","value":"쩔다"}]},
+    {"written":"요컨대","key":"enwikt:요컨대|adverb","kind":"word","pos":["adverb"]}
+  ]
+}

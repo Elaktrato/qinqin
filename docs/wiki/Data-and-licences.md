@@ -558,6 +558,39 @@ go run ./tools/koreanpacks build --krdict korean-dict-nikl/krdict --version krdi
 QINQIN_KRDICT=$PWD/korean-dict-nikl/krdict go test ./tools/koreanpacks -run TestRealExport   # builds and imports the whole export
 ```
 
+From those and two more sources the same tool builds:
+
+- `ko-words-wiktionary` and `enwiktionary-ko-en` (CC BY-SA 4.0, `koreanpacks wiktionary`): the Hangul words of two
+  syllables or more that English Wiktionary has and `ko-words` lacks (≈ 11,600, mostly nouns), with their pronunciation
+  and Hanja where given, and their English meanings, read from kaikki.org's extract (`kaikki.org/dictionary/Korean/`).
+  Entries that only point at another spelling, proper nouns and affixes are left out; vulgar, offensive and derogatory
+  senses come last, labelled.
+- `ko-frequency` (CC BY-SA 4.0, `koreanpacks frequency`): Hermit Dave's FrequencyWords list for Korean (OpenSubtitles
+  2018, the commit and SHA-256 in `server/tools/koreanpacks/frequency-pin.json`). The list counts words as written
+  between spaces; each count goes to the dictionary words the `ko-lemma` rules lead the form to and to its particles
+  (학교에서는 counts for 학교, 에서 and 는). A form read several ways counts for the word of the most basic krdict level,
+  then the reading the fewest rules make, then a noun's before a verb's, shared on a tie.
+  `frequency-contractions.tsv` names spoken contractions by hand (건 = 것 + 은), `frequency-stoplist.tsv` the names
+  and subtitle junk kept out. With the meaning packs it also writes `gaps.tsv`, the 5,000 most frequent words a pair has
+  no meaning for. Its Top 500, 1,000 and 2,000 decks need no other change.
+- `ko-levels` (CC BY-SA 2.0 KR, `koreanpacks levels`): krdict's own learner levels, **not TOPIK levels**: Beginner,
+  Intermediate, and the advanced level split into its 2,000 words most frequent in `ko-frequency` and the rest; each
+  level lists its words most frequent first. Words only (no phrases, idioms, affixes, endings or grammar expressions).
+
+**Building them** (maintainers): label a pull request `korean-packs` (or run the `korean-packs` workflow by hand). It
+clones the export at the pin, downloads the Wiktionary extract and the FrequencyWords list (their URL, size and SHA-256
+and the licence statements read on the day go into the summary), builds every pack above, and uploads the pack folders
+as `korean-packs`, the reports, `gaps.tsv` and the licence texts as `korean-packs-report`, and the zips as
+`korean-packs-release`, with the lines that pin them in `plugins/data/remote-packs.tsv` in its summary. A maintainer
+uploads the zips to the data release and commits the pins.
+
+```sh
+go run ./tools/koreanpacks wiktionary --words /tmp/ko-packs/ko-words --extract kaikki.org-dictionary-Korean.jsonl --version v --out /tmp/ko-packs
+go run ./tools/koreanpacks frequency --words /tmp/ko-packs/ko-words --words /tmp/ko-packs/ko-words-wiktionary --list ko_full.txt \
+  --meanings /tmp/ko-packs/krdict-en --meanings /tmp/ko-packs/enwiktionary-ko-en --meanings /tmp/ko-packs/krdict-es --version v --out /tmp/ko-packs
+go run ./tools/koreanpacks levels --words /tmp/ko-packs/ko-words --frequency /tmp/ko-packs/ko-frequency --version v --out /tmp/ko-packs
+```
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".

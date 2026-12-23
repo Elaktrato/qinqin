@@ -1,0 +1,10 @@
+{
+  "note": "FrequencyWords' Korean list the ko-frequency pack is built from (Korean plan K5a, #209). The korean-packs workflow downloads it from raw.githubusercontent.com at this commit (the commit the Russian and Portuguese lists use); go run ./tools/koreanpacks frequency checks its size and SHA-256 before it builds. README.md at the commit says \"MIT License for code. CC-by-sa-4.0 for content.\"; the list is content (OpenSubtitles 2018). Read 2026-12-23.",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/ko/ko_full.txt",
+  "bytes": 10946004,
+  "sha256": "a6495622eb095d1d4cf6e934199a5cb674fbba7d8179525e273e9fcd0d4ac325",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-23"
+}

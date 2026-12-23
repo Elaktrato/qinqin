@@ -40,3 +40,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   first particles through the honorific, the irregular verbs and connectives to reported speech, each with 4–8 examples
   that show the pronunciation in Hangul where it differs from the spelling. Written by an AI model; a teacher review is
   pending.
+- **Korean levels, frequency and more words** (#209): the Korean data builds now include the Basic Korean Dictionary's
+  own learner levels as level decks (Beginner, Intermediate, and Advanced split into its 2,000 most frequent words and
+  the rest; not TOPIK levels), a word frequency list from film and TV subtitles that gives Korean workspaces their Top
+  500, 1,000 and 2,000 decks, and about 11,600 words from English Wiktionary that the dictionary lacks, with their
+  English meanings. They arrive as remote packs once uploaded; the frequency ranks are not yet reviewed by teachers.
