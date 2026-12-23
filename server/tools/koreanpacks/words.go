@@ -1,6 +1,7 @@
 package main
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -302,7 +303,62 @@ func dictionary(entries []xEntry, st *wordStats) []built {
 		st.kept++
 		out = append(out, built{dictLine{Written: written, Key: key, Kind: "word", POS: []string{pos}, Readings: readings, Attrs: attrs}, e})
 	}
+	basicFirst(out)
 	return out
+}
+
+// levelRank orders krdict's levels: beginner first, a word without a level last.
+func levelRank(level string) int {
+	switch level {
+	case "beginner":
+		return 0
+	case "intermediate":
+		return 1
+	case "advanced":
+		return 2
+	}
+	return 3
+}
+
+// firstRank orders the entries of one headword: a particle without a
+// pronunciation first, then by level (levelRank).
+func firstRank(l dictLine) int {
+	if len(l.Readings) == 0 && len(l.POS) > 0 && l.POS[0] == "particle" {
+		return -1
+	}
+	return levelRank(l.Attrs["level"])
+}
+
+// basicFirst reorders the entries that share a headword so a particle comes
+// first and then the most basic level (krdict's own order otherwise), each
+// group keeping the places its entries had. A list that names a word by its
+// written form and pronunciation (ko-levels, ko-frequency, the Top decks)
+// resolves to the first entry so written that has the pronunciation
+// (lexicon.Store.BestWordReadingID: the lowest id among words of no
+// priority), so 가다 (go, beginner) wins over a rarer homonym; a row with no
+// pronunciation (ko-frequency's particles, which krdict gives none) resolves
+// to the first entry so written, the particle: the frequency row 가 is the
+// subject particle, the level entry 가 [가] the noun.
+func basicFirst(out []built) {
+	slots := map[string][]int{}
+	for i, b := range out {
+		slots[b.line.Written] = append(slots[b.line.Written], i)
+	}
+	for _, idx := range slots {
+		if len(idx) < 2 {
+			continue
+		}
+		group := make([]built, len(idx))
+		for j, i := range idx {
+			group[j] = out[i]
+		}
+		slices.SortStableFunc(group, func(a, b built) int {
+			return firstRank(a.line) - firstRank(b.line)
+		})
+		for j, i := range idx {
+			out[i] = group[j]
+		}
+	}
 }
 
 func unitName(u string) string {

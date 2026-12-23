@@ -69,6 +69,11 @@ func licenceText(applies string) string {
 		"this copy was read from " + legalCodeSrc + " and converted to plain text.\n\n" + ccBySA2KR
 }
 
+func bySA4Licence(applies string) string {
+	return "Applies to: " + applies + "\n\nCreative Commons Attribution-ShareAlike 4.0 International, verbatim from\n" +
+		"https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt\n\n" + ccBySA4
+}
+
 func attribution(m manifest, extra ...string) string {
 	var b strings.Builder
 	b.WriteString("# " + m.Name + "\n\n")

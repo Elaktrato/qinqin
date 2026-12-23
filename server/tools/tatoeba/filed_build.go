@@ -165,15 +165,20 @@ func buildFiled(c filedConfig) error {
 			}
 		}
 	}
-	fmt.Fprintf(c.Log, "reading the form index for %d distinct words\n", len(need))
-	if run.forms, err = loadForms(c.Forms, c.lang.code, need); err != nil {
-		return err
+	if c.table != nil {
+		fmt.Fprintf(c.Log, "leading %d distinct words to their headwords with the lemma rules\n", len(need))
+		run.forms = tableForms(c.table, c.tablePack, run.words, need)
+	} else {
+		fmt.Fprintf(c.Log, "reading the form index for %d distinct words\n", len(need))
+		if run.forms, err = loadForms(c.Forms, c.lang.code, need); err != nil {
+			return err
+		}
 	}
 	skipWords := map[string]bool{}
 	for _, w := range rr.SkipWords {
 		skipWords[w] = true
 	}
-	linker := &wordLinker{forms: run.forms, words: run.words, names: names, rules: rr, skip: skipWords, headwords: c.lang.headwords, held: map[string]bool{}}
+	linker := &wordLinker{forms: run.forms, words: run.words, names: names, rules: rr, skip: skipWords, headwords: c.lang.headwords, held: map[string]bool{}, table: c.table}
 	for _, w := range rr.HeldWords {
 		linker.held[w] = true
 	}

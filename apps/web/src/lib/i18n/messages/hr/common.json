@@ -36,6 +36,7 @@
 	"common.keyboard.backspace": "Backspace",
 	"common.keyboard.name": "Tipkovnica: {language}",
 	"common.keyboard.phonetic": "Fonetski",
+	"common.keyboard.shift": "Shift",
 	"common.keyboard.show": "Zaslonska tipkovnica",
 	"common.keyboard.space": "Razmaknica",
 	"common.loading": "Učitavanje…",
