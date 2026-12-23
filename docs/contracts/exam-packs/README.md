@@ -175,7 +175,7 @@ An HSK pack's paper also writes `scoring` and `choices`:
 
 `paper` is `paper.json` without `level`; `items` are the authored items, type by type in the paper's order and in file order
 within a type. The server stores the file as imported (registry table `exam_packs`) and refuses it unless every rule
-above holds, unknown members included, and nothing follows the object.
+above holds, unknown members included (also a null member or one spelled in another letter case), and nothing follows the object.
 
 ## Routes
 
