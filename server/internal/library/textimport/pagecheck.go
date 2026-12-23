@@ -37,13 +37,6 @@ var skipped = map[string]bool{
 	"noframes": true, "xmp": true, "plaintext": true, "frameset": true,
 }
 
-// rawText are the skipped elements the tokenizer reads as one run of text
-// up to their end tag, also when the start tag is written self-closing.
-var rawText = map[string]bool{
-	"script": true, "style": true, "noscript": true, "iframe": true, "textarea": true, "noembed": true,
-	"noframes": true, "xmp": true, "plaintext": true,
-}
-
 // breakout are the start tags that end foreign content (svg, math) in the
 // parser while it is open: cleanPage stops skipping there too (and at a
 // font with a color, face or size).
