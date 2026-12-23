@@ -152,7 +152,7 @@
 	"search.tabs.label": "Rodyti",
 	"search.tabs.notes": "Mano užrašai",
 	"search.tabs.words": "Žodžiai",
-	"search.tags.inDecks": "{count, plural, one {# kaladėje} few {# kaladėse} many {# kaladės} other {# kaladžių}}",
+	"search.tags.inDecks": "{count, plural, one {Įtraukta į # kaladę} few {Įtraukta į # kalades} many {Įtraukta į # kaladės} other {Įtraukta į # kaladžių}}",
 	"search.tags.note": "Pastaba",
 	"search.title": "Paieška",
 	"search.tone.all": "Visi",
