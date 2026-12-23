@@ -577,9 +577,22 @@ From those and two more sources the same tool builds:
   Intermediate, and the advanced level split into its 2,000 words most frequent in `ko-frequency` and the rest; each
   level lists its words most frequent first. Words only (no phrases, idioms, affixes, endings or grammar expressions).
 
+`server/tools/tatoeba` (`go run ./tools/tatoeba korean`) adds the example sentences:
+
+- `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de` (one translation language each): Tatoeba's Korean sentences
+  (CC BY 2.0 FR, some CC0 1.0) with an English or German translation, at most five under each `ko-words` entry,
+  shortest first. Each word as written between spaces (punctuation stripped) is led to its dictionary word by the
+  `ko-lemma` rules (갔어요 under 가다, 학교에서 under 학교), so the filing derives from krdict (CC BY-SA 2.0 KR). A
+  sentence with a word the rules lead to no dictionary word is left out. A word read several ways goes to the entry
+  of the most basic krdict level (사과 "apple" before 사과 "apology"), then the reading the fewest rules make, then a
+  main word before an auxiliary and a noun before a verb; a tie is not filed. `rules.json`'s `korean` section holds
+  the rules, `skip-ko.tsv` the teacher review's leave-outs (`REVIEW-ko.md`; not reviewed yet).
+
 **Building them** (maintainers): label a pull request `korean-packs` (or run the `korean-packs` workflow by hand). It
-clones the export at the pin, downloads the Wiktionary extract and the FrequencyWords list (their URL, size and SHA-256
-and the licence statements read on the day go into the summary), builds every pack above, and uploads the pack folders
+clones the export at the pin, downloads the Wiktionary extract, the FrequencyWords list and Tatoeba's Korean, English
+and German exports (their URL, size and SHA-256 and the licence statements read on the day go into the summary; the
+build stops when Tatoeba's downloads page does not state CC BY 2.0 FR), builds every pack above (the teacher review's
+sample `review-ko.tsv` is also in the log), and uploads the pack folders
 as `korean-packs`, the reports, `gaps.tsv` and the licence texts as `korean-packs-report`, and the zips as
 `korean-packs-release`, with the lines that pin them in `plugins/data/remote-packs.tsv` in its summary. A maintainer
 uploads the zips to the data release and commits the pins.

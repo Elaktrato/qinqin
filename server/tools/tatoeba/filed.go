@@ -28,6 +28,11 @@ type filedLang struct {
 	clitics bool
 	// variety: the sentences go through the variety filter (variety.go).
 	variety bool
+	// lemmaTable: the language has no form index; its words are led to
+	// the words packs' headwords by its lemma rules (ko-lemma,
+	// filedConfig.Lemma), and a word read several ways goes to the reading
+	// ranked first (korean_link.go).
+	lemmaTable bool
 	// The packs' licence, credit, notice, LICENSE and ATTRIBUTION.md.
 	licence, attribution string
 	notice               func(p FiledPack, date string, perWord int) string

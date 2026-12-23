@@ -50,3 +50,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   default (Indonesian keeps English); anyone can choose it in Settings → Account (Interface language) or per
   workspace. Malay is also an explanation language for the journal's AI. Translated and reviewed by AI agents acting as
   Malaysian localisers and teachers; no person has reviewed it yet (`docs/i18n/ms/`).
+- **Korean example sentences** (#209): the Korean data builds now include Tatoeba's Korean sentences with English or
+  German translations, up to five under each dictionary word, shortest first. Each word of a sentence is led back to
+  its dictionary word by the Korean word-form rules (갔어요 under 가다), and a word that could be several dictionary
+  words goes to the most basic one or is not filed. They arrive as remote packs once uploaded; the sentences are not
+  yet reviewed by teachers.
