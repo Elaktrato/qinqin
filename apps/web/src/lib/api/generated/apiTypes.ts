@@ -29,19 +29,17 @@ export interface ApiAnswers {
 	'POST /api/account/dictionaries': Scoped;
 	'POST /api/account/dictionaries/check': DictionaryCheck;
 	'DELETE /api/account/dictionaries/{id}': void;
-	'PUT /api/account/email':
-		| {
-				email: string;
-				emailVerified: boolean;
-				verification: string;
-				emailChange: EmailChangeView | null;
-		  }
-		| {
-				email: string | null;
-				emailVerified: boolean;
-				verification: string;
-				emailChange: EmailChangeView | null;
-		  };
+	'PUT /api/account/email': {
+		email: string;
+		emailVerified: boolean;
+		verification: string;
+		emailChange: EmailChangeView | null;
+	} | {
+		email: string | null;
+		emailVerified: boolean;
+		verification: string;
+		emailChange: EmailChangeView | null;
+	};
 	'DELETE /api/account/email/change': void;
 	'GET /api/account/email/change': {
 		emailChange: EmailChangeView | null;
@@ -49,27 +47,23 @@ export interface ApiAnswers {
 	'POST /api/account/email/resend': {
 		resendAfter: number;
 	};
-	'POST /api/account/email/verify':
-		| {
-				emailVerified: boolean;
-				emailChange: EmailChangeView | null;
-		  }
-		| {
-				emailVerified: boolean;
-				emailChange: null;
-		  };
+	'POST /api/account/email/verify': {
+		emailVerified: boolean;
+		emailChange: EmailChangeView | null;
+	} | {
+		emailVerified: boolean;
+		emailChange: null;
+	};
 	'POST /api/account/export': {
 		url: string;
 		expiresInSeconds: number;
 	};
-	'POST /api/account/mfa/email':
-		| {
-				confirm: boolean;
-				resendAfter: number;
-		  }
-		| {
-				email: boolean;
-		  };
+	'POST /api/account/mfa/email': {
+		confirm: boolean;
+		resendAfter: number;
+	} | {
+		email: boolean;
+	};
 	'POST /api/account/mfa/email/confirm': {
 		email: boolean;
 	};
@@ -294,19 +288,17 @@ export interface ApiAnswers {
 	'GET /api/admin/invites': {
 		invites: Invite[];
 	};
-	'POST /api/admin/invites':
-		| {
-				invite: Invite;
-				token: string;
-				joinPath: string;
-				registerPath: string | null;
-				newAccounts: boolean;
-		  }
-		| {
-				invite: Invite;
-				token: string;
-				path: string;
-		  };
+	'POST /api/admin/invites': {
+		invite: Invite;
+		token: string;
+		joinPath: string;
+		registerPath: string | null;
+		newAccounts: boolean;
+	} | {
+		invite: Invite;
+		token: string;
+		path: string;
+	};
 	'DELETE /api/admin/invites/{id}': void;
 	'GET /api/admin/language-packs': LanguagePacksAnswer;
 	'DELETE /api/admin/language-packs/{code}': LanguagePacksAnswer;
@@ -399,38 +391,10 @@ export interface ApiAnswers {
 		notified: boolean;
 	};
 	'GET /api/admin/reports': {
-		reports: {
-			id: number;
-			target: SafetyTarget;
-			subject: NameRef;
-			group: NameRef | null;
-			reason: string;
-			note: string;
-			status: string;
-			resolution: string | null;
-			hidden: boolean;
-			hiddenHere: boolean;
-			createdAt: string;
-			resolvedAt: string | null;
-			reporter?: NameRef | null;
-		}[];
+		reports: { id: number; target: SafetyTarget; subject: NameRef; group: NameRef | null; reason: string; note: string; status: string; resolution: string | null; hidden: boolean; hiddenHere: boolean; createdAt: string; resolvedAt: string | null; reporter?: NameRef | null }[];
 	};
 	'POST /api/admin/reports/{id}/actions': {
-		report: {
-			id: number;
-			target: SafetyTarget;
-			subject: NameRef;
-			group: NameRef | null;
-			reason: string;
-			note: string;
-			status: string;
-			resolution: string | null;
-			hidden: boolean;
-			hiddenHere: boolean;
-			createdAt: string;
-			resolvedAt: string | null;
-			reporter?: NameRef | null;
-		};
+		report: { id: number; target: SafetyTarget; subject: NameRef; group: NameRef | null; reason: string; note: string; status: string; resolution: string | null; hidden: boolean; hiddenHere: boolean; createdAt: string; resolvedAt: string | null; reporter?: NameRef | null };
 	};
 	'DELETE /api/admin/schemes/{id}': void;
 	'DELETE /api/admin/sentences/{pack}': void;
@@ -481,17 +445,15 @@ export interface ApiAnswers {
 		files: number;
 		bytes: number;
 	};
-	'GET /api/admin/storage/files':
-		| {
-				computedAt: null;
-				total: number;
-				files: FileRow[];
-		  }
-		| {
-				computedAt: string;
-				total: number;
-				files: FileRow[];
-		  };
+	'GET /api/admin/storage/files': {
+		computedAt: null;
+		total: number;
+		files: FileRow[];
+	} | {
+		computedAt: string;
+		total: number;
+		files: FileRow[];
+	};
 	'GET /api/admin/storage/orphans': {
 		orphans: OrphanFiles[];
 		files: number;
@@ -520,17 +482,15 @@ export interface ApiAnswers {
 	'POST /api/admin/storage/refresh': {
 		scan: StorageStatus;
 	};
-	'GET /api/admin/storage/users':
-		| {
-				computedAt: null;
-				total: number;
-				users: StorageUser[];
-		  }
-		| {
-				computedAt: string;
-				total: number;
-				users: StorageUser[];
-		  };
+	'GET /api/admin/storage/users': {
+		computedAt: null;
+		total: number;
+		users: StorageUser[];
+	} | {
+		computedAt: string;
+		total: number;
+		users: StorageUser[];
+	};
 	'DELETE /api/admin/storage/users/{id}/ai-audio': {
 		clips: number;
 		bytes: number;
@@ -542,14 +502,12 @@ export interface ApiAnswers {
 		waitSeconds: number;
 	};
 	'POST /api/admin/update/check': UpdateView;
-	'POST /api/admin/update/provider/test':
-		| {
-				ok: boolean;
-		  }
-		| {
-				ok: boolean;
-				reason: string;
-		  };
+	'POST /api/admin/update/provider/test': {
+		ok: boolean;
+	} | {
+		ok: boolean;
+		reason: string;
+	};
 	'POST /api/admin/update/seed': {
 		seed: SeedView;
 	};
@@ -663,64 +621,55 @@ export interface ApiAnswers {
 		resendAfter: number;
 		expiresAt: string;
 	};
-	'POST /api/auth/email-login/verify':
-		| {
-				status: string;
-		  }
-		| {
-				status: string;
-				challenge: string;
-				methods: string[];
-				emailHint: string | null;
-				expiresAt: string;
-		  }
-		| {
-				status: string;
-				user: ModelUser;
-				methods?: string[];
-				token?: string;
-				session?: string;
-		  };
+	'POST /api/auth/email-login/verify': {
+		status: string;
+	} | {
+		status: string;
+		challenge: string;
+		methods: string[];
+		emailHint: string | null;
+		expiresAt: string;
+	} | {
+		status: string;
+		user: ModelUser;
+		methods?: string[];
+		token?: string;
+		session?: string;
+	};
 	'POST /api/auth/invite/check': {
 		expiresAt: string | null;
 		emailPolicy: string;
 	};
-	'POST /api/auth/login':
-		| {
-				status: string;
-		  }
-		| {
-				status: string;
-				challenge: string;
-				methods: string[];
-				emailHint: string | null;
-				expiresAt: string;
-		  }
-		| {
-				status: string;
-				user: ModelUser;
-				methods?: string[];
-				token?: string;
-				session?: string;
-		  };
-	'POST /api/auth/login/mfa':
-		| {
-				status: string;
-		  }
-		| {
-				status: string;
-				challenge: string;
-				methods: string[];
-				emailHint: string | null;
-				expiresAt: string;
-		  }
-		| {
-				status: string;
-				user: ModelUser;
-				methods?: string[];
-				token?: string;
-				session?: string;
-		  };
+	'POST /api/auth/login': {
+		status: string;
+	} | {
+		status: string;
+		challenge: string;
+		methods: string[];
+		emailHint: string | null;
+		expiresAt: string;
+	} | {
+		status: string;
+		user: ModelUser;
+		methods?: string[];
+		token?: string;
+		session?: string;
+	};
+	'POST /api/auth/login/mfa': {
+		status: string;
+	} | {
+		status: string;
+		challenge: string;
+		methods: string[];
+		emailHint: string | null;
+		expiresAt: string;
+	} | {
+		status: string;
+		user: ModelUser;
+		methods?: string[];
+		token?: string;
+		session?: string;
+	};
 	'POST /api/auth/login/mfa/email': {
 		resendAfter: number;
 	};
@@ -729,24 +678,21 @@ export interface ApiAnswers {
 		publicKey: PublicKeyCredentialRequestOptions;
 		expiresAt: string;
 	};
-	'POST /api/auth/login/mfa/passkey/finish':
-		| {
-				status: string;
-		  }
-		| {
-				status: string;
-				challenge: string;
-				methods: string[];
-				emailHint: string | null;
-				expiresAt: string;
-		  }
-		| {
-				status: string;
-				user: ModelUser;
-				methods?: string[];
-				token?: string;
-				session?: string;
-		  };
+	'POST /api/auth/login/mfa/passkey/finish': {
+		status: string;
+	} | {
+		status: string;
+		challenge: string;
+		methods: string[];
+		emailHint: string | null;
+		expiresAt: string;
+	} | {
+		status: string;
+		user: ModelUser;
+		methods?: string[];
+		token?: string;
+		session?: string;
+	};
 	'POST /api/auth/logout': void;
 	'GET /api/auth/me': {
 		id: number;
@@ -764,33 +710,28 @@ export interface ApiAnswers {
 		avatarUrl: string | null;
 		hasPassword: boolean;
 	};
-	'POST /api/auth/oidc/complete':
-		| {
-				status: string;
-		  }
-		| {
-				status: string;
-				challenge: string;
-				methods: string[];
-				emailHint: string | null;
-				expiresAt: string;
-		  }
-		| {
-				status: string;
-				user: ModelUser;
-				methods?: string[];
-				token?: string;
-				session?: string;
-		  }
-		| {
-				status: string;
-				link: OIDCLink;
-		  }
-		| {
-				status: string;
-				confirmation: string;
-				expiresAt: string;
-		  };
+	'POST /api/auth/oidc/complete': {
+		status: string;
+	} | {
+		status: string;
+		challenge: string;
+		methods: string[];
+		emailHint: string | null;
+		expiresAt: string;
+	} | {
+		status: string;
+		user: ModelUser;
+		methods?: string[];
+		token?: string;
+		session?: string;
+	} | {
+		status: string;
+		link: OIDCLink;
+	} | {
+		status: string;
+		confirmation: string;
+		expiresAt: string;
+	};
 	'POST /api/auth/oidc/{slug}/start': {
 		url: string;
 		binding: string;
@@ -813,47 +754,39 @@ export interface ApiAnswers {
 		publicKey: PublicKeyCredentialRequestOptions;
 		expiresAt: string;
 	};
-	'POST /api/auth/passkey/finish':
-		| {
-				status: string;
-		  }
-		| {
-				status: string;
-				challenge: string;
-				methods: string[];
-				emailHint: string | null;
-				expiresAt: string;
-		  }
-		| {
-				status: string;
-				user: ModelUser;
-				methods?: string[];
-				token?: string;
-				session?: string;
-		  };
-	'POST /api/auth/register':
-		| {
-				status: string;
-		  }
-		| ModelUser;
-	'POST /api/auth/reset':
-		| {
-				status: string;
-		  }
-		| {
-				status: string;
-				challenge: string;
-				methods: string[];
-				emailHint: string | null;
-				expiresAt: string;
-		  }
-		| {
-				status: string;
-				user: ModelUser;
-				methods?: string[];
-				token?: string;
-				session?: string;
-		  };
+	'POST /api/auth/passkey/finish': {
+		status: string;
+	} | {
+		status: string;
+		challenge: string;
+		methods: string[];
+		emailHint: string | null;
+		expiresAt: string;
+	} | {
+		status: string;
+		user: ModelUser;
+		methods?: string[];
+		token?: string;
+		session?: string;
+	};
+	'POST /api/auth/register': {
+		status: string;
+	} | ModelUser;
+	'POST /api/auth/reset': {
+		status: string;
+	} | {
+		status: string;
+		challenge: string;
+		methods: string[];
+		emailHint: string | null;
+		expiresAt: string;
+	} | {
+		status: string;
+		user: ModelUser;
+		methods?: string[];
+		token?: string;
+		session?: string;
+	};
 	'POST /api/auth/reset-request': Record<string, never>;
 	'POST /api/auth/reset/check': {
 		username: string;
@@ -1105,38 +1038,10 @@ export interface ApiAnswers {
 	'GET /api/groups/{id}/permissions': GroupPermissionsOut;
 	'PUT /api/groups/{id}/permissions': GroupPermissionsOut;
 	'GET /api/groups/{id}/reports': {
-		reports: {
-			id: number;
-			target: SafetyTarget;
-			subject: NameRef;
-			group: NameRef | null;
-			reason: string;
-			note: string;
-			status: string;
-			resolution: string | null;
-			hidden: boolean;
-			hiddenHere: boolean;
-			createdAt: string;
-			resolvedAt: string | null;
-			reporter?: NameRef | null;
-		}[];
+		reports: { id: number; target: SafetyTarget; subject: NameRef; group: NameRef | null; reason: string; note: string; status: string; resolution: string | null; hidden: boolean; hiddenHere: boolean; createdAt: string; resolvedAt: string | null; reporter?: NameRef | null }[];
 	};
 	'POST /api/groups/{id}/reports/{reportId}/actions': {
-		report: {
-			id: number;
-			target: SafetyTarget;
-			subject: NameRef;
-			group: NameRef | null;
-			reason: string;
-			note: string;
-			status: string;
-			resolution: string | null;
-			hidden: boolean;
-			hiddenHere: boolean;
-			createdAt: string;
-			resolvedAt: string | null;
-			reporter?: NameRef | null;
-		};
+		report: { id: number; target: SafetyTarget; subject: NameRef; group: NameRef | null; reason: string; note: string; status: string; resolution: string | null; hidden: boolean; hiddenHere: boolean; createdAt: string; resolvedAt: string | null; reporter?: NameRef | null };
 	};
 	'DELETE /api/groups/{id}/shared-books/{bookId}': void;
 	'GET /api/hearing': HearingCapabilities;
@@ -1144,13 +1049,11 @@ export interface ApiAnswers {
 	'POST /api/hearing/subtitles': PieceText;
 	'POST /api/hearing/transcribe': Transcription;
 	'GET /api/image-packs': ListImagePacksPackJSON[];
-	'GET /api/images/entries/{id}':
-		| {
-				picture: null;
-		  }
-		| {
-				picture: PictureJSON;
-		  };
+	'GET /api/images/entries/{id}': {
+		picture: null;
+	} | {
+		picture: PictureJSON;
+	};
 	'GET /api/images/reports': {
 		reports: ReportJSON[];
 	};

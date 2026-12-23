@@ -5,7 +5,12 @@
 		{
 			"id": "hiragana",
 			"language": "ja",
-			"groups": ["basic", "dakuten", "handakuten", "combo"],
+			"groups": [
+				"basic",
+				"dakuten",
+				"handakuten",
+				"combo"
+			],
 			"items": [
 				{
 					"glyph": "あ",
@@ -66,7 +71,9 @@
 					"glyph": "し",
 					"roman": "shi",
 					"group": "basic",
-					"alt": ["si"]
+					"alt": [
+						"si"
+					]
 				},
 				{
 					"glyph": "す",
@@ -92,13 +99,17 @@
 					"glyph": "ち",
 					"roman": "chi",
 					"group": "basic",
-					"alt": ["ti"]
+					"alt": [
+						"ti"
+					]
 				},
 				{
 					"glyph": "つ",
 					"roman": "tsu",
 					"group": "basic",
-					"alt": ["tu"]
+					"alt": [
+						"tu"
+					]
 				},
 				{
 					"glyph": "て",
@@ -149,7 +160,9 @@
 					"glyph": "ふ",
 					"roman": "fu",
 					"group": "basic",
-					"alt": ["hu"]
+					"alt": [
+						"hu"
+					]
 				},
 				{
 					"glyph": "へ",
@@ -235,7 +248,9 @@
 					"glyph": "を",
 					"roman": "wo",
 					"group": "basic",
-					"alt": ["o"]
+					"alt": [
+						"o"
+					]
 				},
 				{
 					"glyph": "ん",
@@ -276,7 +291,9 @@
 					"glyph": "じ",
 					"roman": "ji",
 					"group": "dakuten",
-					"alt": ["zi"]
+					"alt": [
+						"zi"
+					]
 				},
 				{
 					"glyph": "ず",
@@ -302,13 +319,17 @@
 					"glyph": "ぢ",
 					"roman": "ji",
 					"group": "dakuten",
-					"alt": ["di"]
+					"alt": [
+						"di"
+					]
 				},
 				{
 					"glyph": "づ",
 					"roman": "zu",
 					"group": "dakuten",
-					"alt": ["du"]
+					"alt": [
+						"du"
+					]
 				},
 				{
 					"glyph": "で",
@@ -389,37 +410,49 @@
 					"glyph": "しゃ",
 					"roman": "sha",
 					"group": "combo",
-					"alt": ["sya"]
+					"alt": [
+						"sya"
+					]
 				},
 				{
 					"glyph": "しゅ",
 					"roman": "shu",
 					"group": "combo",
-					"alt": ["syu"]
+					"alt": [
+						"syu"
+					]
 				},
 				{
 					"glyph": "しょ",
 					"roman": "sho",
 					"group": "combo",
-					"alt": ["syo"]
+					"alt": [
+						"syo"
+					]
 				},
 				{
 					"glyph": "ちゃ",
 					"roman": "cha",
 					"group": "combo",
-					"alt": ["tya"]
+					"alt": [
+						"tya"
+					]
 				},
 				{
 					"glyph": "ちゅ",
 					"roman": "chu",
 					"group": "combo",
-					"alt": ["tyu"]
+					"alt": [
+						"tyu"
+					]
 				},
 				{
 					"glyph": "ちょ",
 					"roman": "cho",
 					"group": "combo",
-					"alt": ["tyo"]
+					"alt": [
+						"tyo"
+					]
 				},
 				{
 					"glyph": "にゃ",
@@ -500,19 +533,25 @@
 					"glyph": "じゃ",
 					"roman": "ja",
 					"group": "combo",
-					"alt": ["zya"]
+					"alt": [
+						"zya"
+					]
 				},
 				{
 					"glyph": "じゅ",
 					"roman": "ju",
 					"group": "combo",
-					"alt": ["zyu"]
+					"alt": [
+						"zyu"
+					]
 				},
 				{
 					"glyph": "じょ",
 					"roman": "jo",
 					"group": "combo",
-					"alt": ["zyo"]
+					"alt": [
+						"zyo"
+					]
 				},
 				{
 					"glyph": "びゃ",
@@ -706,7 +745,12 @@
 		{
 			"id": "katakana",
 			"language": "ja",
-			"groups": ["basic", "dakuten", "handakuten", "combo"],
+			"groups": [
+				"basic",
+				"dakuten",
+				"handakuten",
+				"combo"
+			],
 			"items": [
 				{
 					"glyph": "ア",
@@ -767,7 +811,9 @@
 					"glyph": "シ",
 					"roman": "shi",
 					"group": "basic",
-					"alt": ["si"]
+					"alt": [
+						"si"
+					]
 				},
 				{
 					"glyph": "ス",
@@ -793,13 +839,17 @@
 					"glyph": "チ",
 					"roman": "chi",
 					"group": "basic",
-					"alt": ["ti"]
+					"alt": [
+						"ti"
+					]
 				},
 				{
 					"glyph": "ツ",
 					"roman": "tsu",
 					"group": "basic",
-					"alt": ["tu"]
+					"alt": [
+						"tu"
+					]
 				},
 				{
 					"glyph": "テ",
@@ -850,7 +900,9 @@
 					"glyph": "フ",
 					"roman": "fu",
 					"group": "basic",
-					"alt": ["hu"]
+					"alt": [
+						"hu"
+					]
 				},
 				{
 					"glyph": "ヘ",
@@ -936,7 +988,9 @@
 					"glyph": "ヲ",
 					"roman": "wo",
 					"group": "basic",
-					"alt": ["o"]
+					"alt": [
+						"o"
+					]
 				},
 				{
 					"glyph": "ン",
@@ -977,7 +1031,9 @@
 					"glyph": "ジ",
 					"roman": "ji",
 					"group": "dakuten",
-					"alt": ["zi"]
+					"alt": [
+						"zi"
+					]
 				},
 				{
 					"glyph": "ズ",
@@ -1003,13 +1059,17 @@
 					"glyph": "ヂ",
 					"roman": "ji",
 					"group": "dakuten",
-					"alt": ["di"]
+					"alt": [
+						"di"
+					]
 				},
 				{
 					"glyph": "ヅ",
 					"roman": "zu",
 					"group": "dakuten",
-					"alt": ["du"]
+					"alt": [
+						"du"
+					]
 				},
 				{
 					"glyph": "デ",
@@ -1090,37 +1150,49 @@
 					"glyph": "シャ",
 					"roman": "sha",
 					"group": "combo",
-					"alt": ["sya"]
+					"alt": [
+						"sya"
+					]
 				},
 				{
 					"glyph": "シュ",
 					"roman": "shu",
 					"group": "combo",
-					"alt": ["syu"]
+					"alt": [
+						"syu"
+					]
 				},
 				{
 					"glyph": "ショ",
 					"roman": "sho",
 					"group": "combo",
-					"alt": ["syo"]
+					"alt": [
+						"syo"
+					]
 				},
 				{
 					"glyph": "チャ",
 					"roman": "cha",
 					"group": "combo",
-					"alt": ["tya"]
+					"alt": [
+						"tya"
+					]
 				},
 				{
 					"glyph": "チュ",
 					"roman": "chu",
 					"group": "combo",
-					"alt": ["tyu"]
+					"alt": [
+						"tyu"
+					]
 				},
 				{
 					"glyph": "チョ",
 					"roman": "cho",
 					"group": "combo",
-					"alt": ["tyo"]
+					"alt": [
+						"tyo"
+					]
 				},
 				{
 					"glyph": "ニャ",
@@ -1201,19 +1273,25 @@
 					"glyph": "ジャ",
 					"roman": "ja",
 					"group": "combo",
-					"alt": ["zya"]
+					"alt": [
+						"zya"
+					]
 				},
 				{
 					"glyph": "ジュ",
 					"roman": "ju",
 					"group": "combo",
-					"alt": ["zyu"]
+					"alt": [
+						"zyu"
+					]
 				},
 				{
 					"glyph": "ジョ",
 					"roman": "jo",
 					"group": "combo",
-					"alt": ["zyo"]
+					"alt": [
+						"zyo"
+					]
 				},
 				{
 					"glyph": "ビャ",
