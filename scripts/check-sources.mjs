@@ -469,7 +469,11 @@ export const LITHUANIAN_PACKS = {
 	'lt-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'enwiktionary-lt-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'dewiktionary-lt-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' }
+	'dewiktionary-lt-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'lt-words-ai': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-forms-ai': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-de-ai': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m and n). */

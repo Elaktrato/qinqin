@@ -1,7 +1,7 @@
 // Command lithuanianpacks builds the packs that make Lithuanian a study language (#206). Run it from server/:
 //
 //	go run ./tools/lithuanianpacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir>
-//	    [--enwikt-url <url>] [--dewikt-url <url>]
+//	    [--enwikt-url <url>] [--dewikt-url <url>] [--ai-gaps tools/lithuanianpacks/ai-gaps.jsonl.gz] [--ai-de tools/lithuanianpacks/ai-de.jsonl.gz]
 //
 // build reads kaikki.org's extracts (wiktextract JSONL, plain or .gz) of English Wiktionary's and German Wiktionary's
 // Lithuanian entries and writes into <dir>:
@@ -18,6 +18,10 @@
 //   - lt-forms: the form index (format forms-tsv) of lt-words' tables and of the pages of inflected forms, each form
 //     with its accented spelling;
 //
+//   - lt-words-ai, lt-forms-ai, lt-en-ai and lt-de-ai: the AI-written packs, kept apart from Wiktionary's (ai.go):
+//     the frequent words and forms Wiktionary lacks with their meanings, and German meanings for Wiktionary's words
+//     with none, from the AI's answers committed beside this file;
+//
 //   - REPORT.md: the counts.
 //
 //     go run ./tools/lithuanianpacks frequency --packs <dir> --list lt_full.txt --version <version> --out <dir>
@@ -26,7 +30,8 @@
 // frequency (frequency.go) reads the lt-words and lt-forms packs build wrote and FrequencyWords' Lithuanian list
 // (checked against frequency-pin.json) and writes lt-frequency, the ranks that give the Top 500/1000/2000 decks: each
 // listed form's count goes to the words whose headword it is, else to every word it is a form of, else (a form in ne-)
-// to the verbs of the form without it; and REPORT-frequency.md.
+// to the verbs of the form without it; REPORT-frequency.md; and unmatched.tsv, the most frequent forms with no word
+// (the input of the AI's next round, ai.go).
 //
 // The upstream servers are not reachable from every sandbox: the lithuanian-packs workflow downloads the extracts,
 // records their size, SHA-256 and Wiktionary's licence text, and runs build (docs/wiki/Data-and-licences.md).
@@ -48,7 +53,7 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/lithuanianpacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>]
+  go run ./tools/lithuanianpacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--ai-gaps <jsonl>] [--ai-de <jsonl>]
   go run ./tools/lithuanianpacks frequency --packs <dir> --list lt_full.txt --version <version> --out <dir> [--list-pin <json>]`
 
 func run(args []string, out io.Writer) error {
@@ -70,6 +75,8 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.dewikt, "dewikt", "", "kaikki.org's extract of German Wiktionary's Lithuanian entries (JSONL, plain or .gz)")
 	fs.StringVar(&c.enURL, "enwikt-url", "https://kaikki.org/dictionary/Lithuanian/", "where the English extract was downloaded (for ATTRIBUTION.md)")
 	fs.StringVar(&c.deURL, "dewikt-url", "https://kaikki.org/dewiktionary/Litauisch/", "where the German extract was downloaded (for ATTRIBUTION.md)")
+	fs.StringVar(&c.aiGaps, "ai-gaps", "tools/lithuanianpacks/ai-gaps.jsonl.gz", "the AI's words and forms for frequent forms Wiktionary lacks (\"\" leaves the AI packs out)")
+	fs.StringVar(&c.aiDE, "ai-de", "tools/lithuanianpacks/ai-de.jsonl.gz", "the AI's German meanings for Wiktionary words with none (\"\" leaves the AI packs out)")
 	fs.StringVar(&c.version, "version", "", "the packs' version")
 	fs.StringVar(&c.out, "out", "", "the directory to write")
 	if err := fs.Parse(rest); err != nil {

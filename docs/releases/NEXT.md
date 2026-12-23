@@ -15,7 +15,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Lithuanian dictionaries** (#206): `server/tools/lithuanianpacks` and the `lithuanian-packs` workflow build the
   Lithuanian words with their accent marks, gender and tables (lt-words, about 7,500 words), their English and German
   meanings from Wiktionary, the form index that leads vaiko to vaikas and ėjo to eiti (lt-forms) and the subtitle
-  frequency ranks (lt-frequency). A word page shows the Lithuanian tables: seven cases (the locative and the vocative
+  frequency ranks (lt-frequency), and, kept apart and labelled AI-written, about 1,700 frequent words Wiktionary lacks
+  with English and German meanings and German meanings for 5,600 Wiktionary words (lt-words-ai, lt-forms-ai, lt-en-ai,
+  lt-de-ai). A word page shows the Lithuanian tables: seven cases (the locative and the vocative
   are new rows), an adjective's genders in the singular and the plural, and the past frequentative (eidavau). The zips
   are uploaded and pinned in a later step.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds

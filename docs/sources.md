@@ -1198,7 +1198,14 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 | **Lithuanian word forms** (`lt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes, accented form) of the `lt-words` tables and the pages of inflected forms | CC BY-SA 4.0 (Wiktionary contributors) | same |
 | **Lithuanian word frequency (subtitles)** (`lt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/lt/lt_full.txt` at the commit `server/tools/lithuanianpacks/frequency-pin.json` names (README: "CC-by-sa-4.0 for content", read 2026-12-23) |
 
-All five are built by `server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and are not pinned yet.
+| **Lithuanian words (AI-written)** (`lt-words-ai`) | language-only (`-`) | Frequent words Wiktionary lacks (na, ei, pamiršti) with part of speech and gender, no accents | CC BY-SA 4.0 (qinqin contributors; written by an AI model, Claude) | the AI's answers committed as `server/tools/lithuanianpacks/ai-gaps.jsonl.gz`, for the most frequent FrequencyWords forms no Wiktionary word explained |
+| **Lithuanian word forms (AI-written)** (`lt-forms-ai`) | language-only (`-`) | Frequent forms that lead to their word (pamiršau: pamiršti), no grammemes | CC BY-SA 4.0 (same) | same |
+| **AI Lithuanian–English meanings** (`lt-en-ai`) | lt→en (`-`) | The English meanings of the `lt-words-ai` words | CC BY-SA 4.0 (same) | same |
+| **AI Lithuanian–German meanings** (`lt-de-ai`) | lt→de (`de`) | The German meanings of the `lt-words-ai` words and of the `lt-words` words German Wiktionary gives none, the latter written from English Wiktionary's meanings (hence CC BY-SA) | CC BY-SA 4.0 (same; English Wiktionary contributors) | `ai-gaps.jsonl.gz` and `ai-de.jsonl.gz` beside the tool |
+
+The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
+and notice, so a server can leave them out. Nobody has checked their lines one by one. All nine are built by
+`server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and are not pinned yet.
 
 ## Spanish (#207)
 

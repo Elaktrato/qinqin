@@ -20,7 +20,8 @@ import (
 func buildFixture(t *testing.T) string {
 	t.Helper()
 	out := filepath.Join(t.TempDir(), "out")
-	if err := run([]string{"build", "--enwikt", "testdata/en.jsonl", "--dewikt", "testdata/de.jsonl", "--version", "test", "--out", out}, io.Discard); err != nil {
+	if err := run([]string{"build", "--enwikt", "testdata/en.jsonl", "--dewikt", "testdata/de.jsonl", "--version", "test", "--out", out,
+		"--ai-gaps", "testdata/ai-gaps.jsonl", "--ai-de", "testdata/ai-de.jsonl"}, io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	return out
@@ -245,5 +246,46 @@ func TestFrequency(t *testing.T) {
 	}
 	if err := run([]string{"frequency", "--packs", out, "--list", list, "--list-pin", pin, "--version", "test", "--out", t.TempDir()}, io.Discard); err == nil {
 		t.Error("a list that differs from its pin was read")
+	}
+}
+
+func TestBuildAI(t *testing.T) {
+	out := buildFixture(t)
+	words := readLines[dictLine](t, filepath.Join(out, idWordsAI, "dictionary.json"))
+	if len(words) != 2 || words["na|particle"].Written != "na" || words["pamiršti|verb"].Written != "pamiršti" {
+		t.Errorf("lt-words-ai %v, want na and pamiršti (vaikas is Wiktionary's, saša a name)", words)
+	}
+	en := readLines[glossLine](t, filepath.Join(out, idMeaningENAI, "glosses.json"))
+	if s := en["pamiršti|verb"].Senses; len(s) != 1 || s[0][0] != "to forget" {
+		t.Errorf("lt-en-ai pamiršti %v", s)
+	}
+	de := readLines[glossLine](t, filepath.Join(out, idMeaningDEAI, "glosses.json"))
+	if s := de["geras|adjective"].Senses; len(s) != 1 || s[0][0] != "gut" {
+		t.Errorf("lt-de-ai geras %v (German Wiktionary has no geras in the test extract)", s)
+	}
+	if _, ok := de["namas|noun"]; ok {
+		t.Error("lt-de-ai gives namas, which German Wiktionary already has, a meaning")
+	}
+	if _, ok := de["na|particle"]; !ok {
+		t.Error("lt-de-ai has no na")
+	}
+	f, err := os.Open(filepath.Join(out, idFormsAI, lemmaforms.FileGz))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = f.Close() }()
+	zr, err := gzip.NewReader(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	if _, err := lemmaforms.Scan("lt", zr, func(r lemmaforms.Row) error {
+		got = append(got, r.Form+">"+r.Lemma)
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(got, " ") != "vaikai>vaikas pamiršau>pamiršti pamiršk>pamiršti" {
+		t.Errorf("lt-forms-ai %v", got)
 	}
 }

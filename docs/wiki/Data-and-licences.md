@@ -526,6 +526,12 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms.
 - `lt-frequency`: FrequencyWords' Lithuanian subtitle list (CC BY-SA 4.0), each form's count given to its word (a
   headword's own count first; a negated verb form, *nežinau*, counts for *žinoti*).
+- The AI-written packs, apart from Wiktionary's and labelled so: `lt-words-ai` and `lt-forms-ai` (frequent words and
+  forms Wiktionary lacks: *na*, *pamiršti*; *pamiršau* → *pamiršti*), `lt-en-ai` (their English meanings) and `lt-de-ai`
+  (their German meanings, and German meanings for the Wiktionary words German Wiktionary lacks). An AI model (Claude)
+  wrote them from the most frequent subtitle forms no Wiktionary word explained; its answers are committed beside the
+  tool (`ai-gaps.jsonl.gz`, `ai-de.jsonl.gz`), and `frequency` writes `unmatched.tsv`, the next round's input. Nobody
+  has checked them line by line. `lt-frequency` counts their words too.
 
 **Building them** (maintainers): label a pull request `lithuanian-packs` (or run the `lithuanian-packs` workflow by
 hand). It downloads the two extracts, reads each Wiktionary's licence page (it stops unless it names CC BY-SA), builds

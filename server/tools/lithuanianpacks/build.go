@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"qinqin/tools/internal/packkit"
@@ -11,6 +12,7 @@ import (
 
 type buildConfig struct {
 	enwikt, dewikt, enURL, deURL, version, out string
+	aiGaps, aiDE                               string // the AI's answers (ai.go); "" leaves the AI packs out
 }
 
 // readFile reads one extract into lx and returns where it came from.
@@ -100,6 +102,18 @@ func build(c buildConfig) error {
 		return err
 	}
 	report.WriteString(fr)
+	if c.aiGaps != "" && c.aiDE != "" {
+		ap, err := readAI(lx, c.aiGaps, c.aiDE)
+		if err != nil {
+			return err
+		}
+		aiInputs := append(slices.Clone(inputs), "the AI's answers: server/tools/lithuanianpacks/ai-gaps.jsonl.gz and ai-de.jsonl.gz")
+		ar, err := ap.write(c.out, c.version, aiInputs)
+		if err != nil {
+			return err
+		}
+		report.WriteString(ar)
+	}
 	return os.WriteFile(filepath.Join(c.out, "REPORT.md"), []byte(report.String()), 0o644)
 }
 

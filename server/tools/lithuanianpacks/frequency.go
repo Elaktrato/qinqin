@@ -97,6 +97,8 @@ type freqIndex struct {
 	forms map[string][]int // form key -> words
 	verb  map[int]bool     // the words that are verbs
 	heads map[string][]int // headword key -> words
+	// accented is the first accented spelling of each written word.
+	accented map[string]string
 }
 
 func formKey(s string) string { return strings.ToLower(norm.NFC.String(s)) }
@@ -122,7 +124,8 @@ func (ix *freqIndex) readWords(path string) error {
 	}
 	// A word without accent marks shares the row of an accented homograph of its spelling (taip and taĩp: English
 	// Wiktionary's adverb and conjunction, one written word), so one word is not ranked twice.
-	accentedOf := map[string]string{}
+	// (lt-words-ai's words, read after lt-words, have no accents: they share lt-words' rows.)
+	accentedOf := ix.accented
 	for _, e := range f.Entries {
 		if _, ok := accentedOf[e.Written]; !ok && len(e.Readings) > 0 {
 			accentedOf[e.Written] = e.Readings[0].Value
@@ -182,7 +185,11 @@ type freqStats struct {
 	lines, bad, matched, unmatched, negated int
 	all, matchedCount                       int64
 	topUnmatched                            []string
+	unmatchedRows                           []string // form TAB count, list order, the first maxUnmatchedRows
 }
+
+// maxUnmatchedRows is how many forms with no word unmatched.tsv lists: the next AI round's input.
+const maxUnmatchedRows = 5000
 
 // negated is the verbs a negated form is a form of: Lithuanian writes ne together with a verb (nežinau: ne + žinau,
 // of žinoti; nebuvo: ne + buvo, of būti), so a form in ne- that is no word's counts for the verbs of the form without
@@ -245,6 +252,9 @@ func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 			if len(st.topUnmatched) < 100 {
 				st.topUnmatched = append(st.topUnmatched, fmt.Sprintf("%s %d", f[0], n))
 			}
+			if len(st.unmatchedRows) < maxUnmatchedRows {
+				st.unmatchedRows = append(st.unmatchedRows, f[0]+"\t"+f[1])
+			}
 			continue
 		}
 		st.matched++
@@ -273,8 +283,8 @@ func rowsCSV(words []freqWord) ([]byte, error) {
 	return buf.Bytes(), w.Error()
 }
 
-func frequencyManifest(version string, pin listPin) packkit.Manifest {
-	return packkit.Manifest{
+func frequencyManifest(version string, pin listPin, withAI bool) packkit.Manifest {
+	m := packkit.Manifest{
 		ID: idFrequency, Name: "Lithuanian word frequency (subtitles)", Version: version, Type: "frequency",
 		Language: "lt", License: "CC BY-SA 4.0", Format: "freq-csv",
 		Attribution: "FrequencyWords by Hermit Dave (" + freqURL + ", commit " + pin.Commit[:7] + "), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); " +
@@ -284,6 +294,11 @@ func frequencyManifest(version string, pin listPin) packkit.Manifest {
 			"its dictionary form, using the words and forms of the lt-words and lt-forms packs (Wiktionary, CC BY-SA 4.0); a form of " +
 			"several words counts for each of them. This was done automatically and may contain errors.",
 	}
+	if withAI {
+		m.Attribution += "; words and forms Wiktionary lacks from lt-words-ai and lt-forms-ai (" + aiCredit + ")"
+		m.Notice += " Frequent words and forms Wiktionary lacks come from the AI-written lt-words-ai and lt-forms-ai."
+	}
+	return m
 }
 
 func frequency(c freqConfig, out io.Writer) error {
@@ -291,12 +306,26 @@ func frequency(c freqConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	ix := &freqIndex{byRow: map[string]int{}, byKey: map[string]int{}, forms: map[string][]int{}, verb: map[int]bool{}, heads: map[string][]int{}}
+	ix := &freqIndex{byRow: map[string]int{}, byKey: map[string]int{}, forms: map[string][]int{}, verb: map[int]bool{}, heads: map[string][]int{}, accented: map[string]string{}}
 	if err := ix.readWords(filepath.Join(c.packs, idWords, "dictionary.json")); err != nil {
 		return err
 	}
+	// The AI-written words and forms (ai.go) count too when the build wrote them: na, ei, pamiršti are among the most
+	// frequent words and Wiktionary has none of them.
+	withAI := false
+	if _, err := os.Stat(filepath.Join(c.packs, idWordsAI, "dictionary.json")); err == nil {
+		withAI = true
+		if err := ix.readWords(filepath.Join(c.packs, idWordsAI, "dictionary.json")); err != nil {
+			return err
+		}
+	}
 	if err := ix.readForms(filepath.Join(c.packs, idForms, lemmaforms.FileGz)); err != nil {
 		return err
+	}
+	if withAI {
+		if err := ix.readForms(filepath.Join(c.packs, idFormsAI, lemmaforms.FileGz)); err != nil {
+			return err
+		}
 	}
 	f, err := os.Open(c.list)
 	if err != nil {
@@ -326,9 +355,12 @@ func frequency(c freqConfig, out io.Writer) error {
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err
 	}
-	m := frequencyManifest(c.version, pin)
+	m := frequencyManifest(c.version, pin, withAI)
 	inputs := fmt.Sprintf("Input: %s at commit %s, %s (%d bytes, SHA-256 %s; server/tools/lithuanianpacks/frequency-pin.json), lt-words and lt-forms",
 		pin.Repository, pin.Commit, pin.Path, pin.Bytes, pin.SHA256)
+	if withAI {
+		inputs += ", lt-words-ai and lt-forms-ai"
+	}
 	if err := packkit.WritePack(filepath.Join(c.out, idFrequency), m, map[string][]byte{
 		"freq.csv": data,
 		"LICENSE": []byte(packkit.BySALicence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL +
@@ -347,5 +379,8 @@ func frequency(c freqConfig, out io.Writer) error {
 		idFrequency, c.version, st.lines, st.bad, st.matched, pct(st.matchedCount), st.negated, st.unmatched, len(ranked), len(top),
 		strings.Join(top, ", "), strings.Join(st.topUnmatched, ", "))
 	fmt.Fprint(out, report)
+	if err := os.WriteFile(filepath.Join(c.out, "unmatched.tsv"), []byte(strings.Join(st.unmatchedRows, "\n")+"\n"), 0o644); err != nil {
+		return err
+	}
 	return os.WriteFile(filepath.Join(c.out, "REPORT-frequency.md"), []byte(report), 0o644)
 }
