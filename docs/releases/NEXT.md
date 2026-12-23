@@ -193,6 +193,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Writing characters is more forgiving of short strokes drawn with a finger: the wobble of a hand no longer counts
+  against a short stroke more than against a long one, so a stroke like the second of 着 is accepted about 19 times in
+  20 instead of 8 in 10. A stroke drawn backwards or out of order is still not accepted, and two dots drawn in one
+  motion (兴, 学) are still not taken for one. This holds for Chinese, Japanese and Korean Hanja writing alike.
 - The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
   lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning
