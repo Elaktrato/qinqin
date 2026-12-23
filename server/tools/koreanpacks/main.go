@@ -105,7 +105,7 @@ func run(args []string, stdout, stderr io.Writer) error {
 		}
 	}
 	if len(args) == 0 || args[0] != "build" {
-		return errors.New("usage: koreanpacks build --krdict <dir> --version <version> --out <dir> [--pin <pin.json>]\n       koreanpacks lemma-rules [--out <rules.json>]")
+		return errors.New("usage: koreanpacks build --krdict <dir> --version <version> --out <dir> [--pin <pin.json>] [--overrides <file>]\n       koreanpacks lemma-rules [--out <rules.json>]")
 	}
 	fs := flag.NewFlagSet("build", flag.ContinueOnError)
 	fs.SetOutput(stderr)
@@ -114,6 +114,7 @@ func run(args []string, stdout, stderr io.Writer) error {
 	fs.StringVar(&c.version, "version", "", "the packs' version")
 	fs.StringVar(&c.out, "out", "", "the output folder")
 	fs.StringVar(&c.pin, "pin", "tools/koreanpacks/pin.json", "the pin of the export")
+	fs.StringVar(&c.overrides, "overrides", "", "a meaning-overrides file instead of the embedded overrides.tsv (tests)")
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
 	}

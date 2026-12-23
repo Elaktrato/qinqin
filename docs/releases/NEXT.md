@@ -10,7 +10,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## New
 
 - **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
-  words with pictures from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
+  words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
   home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and
   the word in Hangul, with its standard pronunciation in brackets below where the sound differs from the spelling
   (학교 [학꾜]), then the word with the picture as a hint, then the normal card; never romanisation. Homographs are
