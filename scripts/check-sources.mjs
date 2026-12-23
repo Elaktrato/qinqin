@@ -82,6 +82,8 @@ export const PROJECT_PACKS = [
 	'pt-grammar-de',
 	'pt-decks',
 	'ms-decks',
+	'es-grammar',
+	'es-grammar-de',
 	'ja-lemma',
 	'zh-course',
 	'ja-course',
@@ -479,7 +481,9 @@ export const SPANISH_PACKS = {
 	'dewiktionary-es-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'es-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'es-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
-	'es-demo': { kind: 'project', gloss: 'en', licence: 'CC0 1.0' }
+	'es-demo': { kind: 'project', gloss: 'en', licence: 'CC0 1.0' },
+	'es-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' }
 };
 
 /** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
