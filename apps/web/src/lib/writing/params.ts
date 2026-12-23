@@ -13,8 +13,11 @@ export const MATCH = {
 	minHalfCos: 0.3,
 	/** Mean point distance after aligning position and size, over the stroke length. */
 	maxShape: 0.24,
-	/** Short strokes are normalised by at least this length, so a hand's wobble on a dot is not magnified. */
-	shapeFloor: 0.18,
+	/**
+	 * Short strokes are normalised by at least this length, so a hand's wobble on a dot is not magnified. 0.24 (was
+	 * 0.18): a finger on a phone pad drew 着's short second stroke right only about 7 times in 10 (2026-12-23).
+	 */
+	shapeFloor: 0.24,
 	/** ...and long strokes and joins by at most this, so a long stroke is not judged loosely in absolute terms. */
 	shapeCap: 0.4,
 	/** Farthest point of either path from the other, over the stroke length (at least shapeFloor). */
