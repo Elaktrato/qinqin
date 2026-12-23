@@ -230,6 +230,14 @@
    "accented": "cafe",
    "out": null,
    "marks": null
+  },
+  {
+   "text": "가a",
+   "accented": "가á",
+   "out": "가á",
+   "marks": [
+    1
+   ]
   }
  ]
 }

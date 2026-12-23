@@ -92,8 +92,13 @@ func StressMarks(text, stressed string) ([]StressMark, bool) {
 		return la == lb
 	}
 	marks := []StressMark{}
-	at := 0
+	var prefix []rune // the text's clusters so far, to index the NFC text
 	for i, t := range tc {
+		prefix = append(prefix, t...)
+		// The mark follows the cluster's last code point in the NFC text (a
+		// letter NFC writes in two, с̈, takes it after both; NFC may also
+		// join clusters, as jamo into a Hangul syllable).
+		at := len([]rune(norm.NFC.String(string(prefix)))) - 1
 		s := sc[i]
 		if !same(string(t), string(s)) {
 			base := s[0]
@@ -114,7 +119,6 @@ func StressMarks(text, stressed string) ([]StressMark, bool) {
 				marks = append(marks, StressMark{at, mark})
 			}
 		}
-		at += len([]rune(norm.NFC.String(string(t))))
 	}
 	return marks, true
 }

@@ -150,9 +150,12 @@ export function stressMarks(text: string, stressed: string): StressMark[] | null
 	if (tc.length !== sc.length) return null;
 	const same = (a: string, b: string) => goLower(a.normalize('NFC')) === goLower(b.normalize('NFC'));
 	const marks: StressMark[] = [];
-	let at = 0;
+	let prefix = '';
 	for (let i = 0; i < tc.length; i++) {
 		const t = tc[i].join('');
+		prefix += t;
+		// The mark follows the cluster's last code point in the NFC text (с̈ takes it after both; NFC may join clusters).
+		const at = [...prefix.normalize('NFC')].length - 1;
 		const [base, ...rest] = sc[i];
 		if (!same(t, sc[i].join(''))) {
 			const kept = rest.filter((m) => !strippedInWord(base, m));
@@ -160,7 +163,6 @@ export function stressMarks(text: string, stressed: string): StressMark[] | null
 			const mark = rest.find((m) => writtenInWord(base, m));
 			if (mark !== undefined) marks.push({ index: at, mark });
 		}
-		at += [...t.normalize('NFC')].length;
 	}
 	return marks;
 }
