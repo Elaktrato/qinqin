@@ -4,7 +4,7 @@
 section of 30 units, 50 reading texts with English and German translations) was written for qinqin by an AI model.
 The author checked it in two passes acting as Korean teachers, and **it was reviewed by agents acting as native-speaker
 teachers (a Seoul teacher of Korean and a German teacher of Korean, independent agents given only the course content),
-not yet by a person** (independent round 1 below). The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
+not yet by a person** (independent rounds 1 and 2 below). The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
 
 ## How it was made
 
@@ -20,7 +20,7 @@ not yet by a person** (independent round 1 below). The manifest's attribution an
    unit, so 학교, 하다 or 좋다 arrived only in the last units in the first drafts. With the topics as they are, the
    most frequent words without a beginner topic (것, 있다, 하다, 저, 이름 …) fill the first units.
 3. **Texts.** One text per unit, checked with `TestBundledCoursesRealFill` (`QINQIN_COURSE_DB`): at most four new
-   words a text; after independent round 1, 16 texts have none, 22 one, 6 two, 4 three and 2 four. Names (마크, 민지, 지수, 수진, 민호, 지영)
+   words a text; after independent round 2, 16 texts have none, 22 one, 6 two, 4 three and 2 four. Names (마크, 민지, 지수, 수진, 민호, 지영)
    and place names (한국, 부산, 서울, 제주도, 설악산), which the level list does not hold, count as new words, so the
    texts use few.
 4. **Review passes.** No independent subagent could be started in the writing session, so the author did the two
@@ -90,13 +90,55 @@ All nine blocking findings were applied. Where both reviewers flagged the same p
   the course, and are left for a `ko-grammar` review. German 28 (-느라고 in ko-i-way-home) gave way to the Seoul fix
   (-는데), as -느라고 is a level-4 form taught later.
 
+## Independent round 2 (2026-12-23)
+
+Fresh agents, again a Seoul teacher and a German teacher of Korean, given only the content after round 1
+(`review-ind2-seoul.md` and `review-ind2-german.md` with the project's Korean plan files, `korean/k16/`).
+
+| Reviewer | Findings | Blocking | Minor | Verdict |
+| -------- | -------- | -------- | ----- | ------- |
+| a Seoul teacher of Korean | 14 | 1 | 13 | not ready until the blocking item is fixed, then ready |
+| a German teacher of Korean (the German, one Korean point) | 13 | 0 | 13 | ship |
+
+- **Blocking, applied.** ko-i-way-home: 우산을 사다가 (momentary, and also read as "buy and then") is now 우산을
+  고르다가 옛날 친구를 만났어요, "While I was choosing an umbrella", „Beim Aussuchen eines Schirms“.
+- **Minor, applied (Korean).** The ㅢ note (Seoul 2 with German 2): after a consonant ㅣ is the only standard
+  pronunciation (희망 히망); both are standard only for ㅢ in the middle of a word (회의) and the particle 의, in English
+  and German (the 시계 note already says both are standard for ㅖ). ㅅ before ㅣ sounds close to sh (시), „fast wie
+  sch“. ko-b-work: 그렇지만 여러분이 모두 친절하셔서 걱정하지 않습니다 instead of telling the colleagues what they are like
+  (-셔서 as a set form, like 안녕하십니까). ko-i-cooking: 이 국을 먹으면 감기도 빨리 나아요. 엄마가 늘 그렇게 말해요 (no
+  그러는데 that calls for a reported ending). ko-i-moving 할머니를 새집에 모셔서; ko-i-museum 플래시는 사용하시면 안 돼요;
+  ko-i-holiday 어른들이 차례를 지내시는 동안; ko-i-guessing: the old resident takes fruit (과일을 가지고, „mit etwas Obst“),
+  as 이사떡 comes from the household that moves in.
+- **Minor, applied (German).** „Nach einem Konsonanten spricht man es wie ㅣ“; „Doppelschlusskonsonanten“; 앞
+  „Vorderseite; vorn“; the nasals „die an derselben Stelle im Mund gebildet werden“; „Videospiele“; „eine warme
+  Nudelsuppe“; „Nächste Woche werde ich viel zu tun haben und beschäftigt sein“; „Es tut mir wirklich leid“;
+  „U-Bahn-Fahrpreise“; „gute Vorsätze fassen“; „Es ist ja das letzte Mal – wie wäre es mit Samgyeopsal?“; „die ich
+  als Kind so oft gegessen habe“.
+- **Kept, with a note.** Seoul 14 (ko-i-goodbye 꼭 연락할 거예요 → 연락할게요): -(으)ㄹ게요 has no lesson of its own in
+  `ko-grammar` (the l2-geoyeyo note calls it "a later lesson"), so the text keeps -(으)ㄹ 거예요; change it once a
+  -(으)ㄹ게요 lesson exists.
+- **Not taken.** Seoul 5 (adnominal and ㅂ-irregular forms such as 매운 음식, 큰 건물, 매워요 before their lessons, as
+  glossed chunks): a course unit has no per-unit vocabulary list or gloss field, so there is no place for a short gloss
+  (as for round 1 Seoul 9). Seoul 12's optional part (children joining the bows at 차례) was left out: the sentence
+  models -는 동안, and the honorific fix was taken. Seoul 4, 7 and 8 concern `ko-grammar` lesson notes (below).
+
 ## Still to do
 
-- **A second independent round** with fresh agents, given only the current content, to confirm that no blocking
-  finding is left.
 - **Word forms the lookup does not take apart yet** (`ko-lemma`), seen in the texts: 아니에요 (아니다), -기로
   (운동하기로), -느라고 (쓰느라고), -(으)ㄹ 뿐만 아니라 (아니라), -(으)ㄹ 테니까 (테니까) and -았/었으면. The reading lesson
   shows such a form as an unknown word; the texts keep them because the grammar lessons teach them.
+
+## Still to do (ko-grammar)
+
+From independent round 2 (Seoul teacher); the course text stays as it is because it models the lesson's form:
+
+- **l1 notes (Seoul 4).** ko-b-school 선생님은 한국어를 가르쳐요 and ko-b-family 아버지는 선생님이에요: say in a level-1
+  note that -시- is added for teachers and parents later (l2-honorific-si), or teach 가르치세요 as a chunk.
+- **l2-eupsida (Seoul 7).** ko-b-plans 저녁도 같이 먹읍시다: warn that -(으)ㅂ시다 is not used to elders or superiors,
+  and that friends say 먹어요.
+- **l2-gesseoyo (Seoul 8).** ko-b-now 내일 제가 전화하겠어요: say that a promise to a friend is usually -(으)ㄹ게요, and
+  that -겠어요 / -겠습니다 sounds more formal.
 
 ## Known limits
 
