@@ -5,13 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Spanish: Starter words and topic labels (contract 268)
+## Spanish: Starter words, topic labels and theme decks (contract 268)
 
 - `GET /api/starter-sets` lists the new set `starter-es` (151 words of the Spanish of Spain named by `es-words` key,
   #207); its answers are unchanged. Spanish has no Starter profile yet (`starter/README.md`), so no Starter deck or
   Starter mode appears for it.
 - **`topics/`** (`README.md`): Spanish labels (`labels/es.json`) are keyed to `es-words` entries like the Portuguese
   ones; review `disputed` (0.50) also marks a word no teacher has read yet, with `by` naming only the labeller.
+- **A bundled deck pack, `es-decks`** (#207): eight theme decks of the Spanish of Spain in the `decks-json` format of
+  `deck-packs/`, each word an `es-words` entry key with its `form` and no `reading`, as `pt-decks` has them; the Spain
+  and Latin America deck in pairs. No change to the routes or the format.
 
 ## Lithuanian: profile and accent marks (contract 267)
 

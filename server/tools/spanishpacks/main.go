@@ -4,6 +4,7 @@
 //	go run ./tools/spanishpacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir>
 //	    [--enwikt-url <url>] [--dewikt-url <url>] [--sample 300]
 //	    [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>]
+//	    [--gloss-overrides <tsv>]
 //
 // build reads kaikki.org's extracts (wiktextract JSONL, plain or .gz) of English Wiktionary's and German Wiktionary's
 // Spanish entries and writes into <dir>:
@@ -26,6 +27,10 @@
 // English entries), a word with no meaning in a pair takes the German (English) words whose translation table lists it
 // (tools/internal/wiktfill; the teachers' check words in fill-checks.tsv), and filled.tsv lists them with what was
 // held back, dropped or is to be read.
+//
+// The teacher review's meaning fixes (register labels, region warnings, a first meaning added or moved) are read from
+// gloss-overrides.tsv (--gloss-overrides; "" reads none) and applied to the meaning packs (tools/internal/packkit's
+// gloss overrides, shared with portuguesepacks); REPORT.md counts them and lists the lines finding no gloss.
 //
 //	go run ./tools/spanishpacks decks --out ../plugins/data/es-decks/decks.json [--words <build>/es-words]
 //
@@ -53,7 +58,7 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/spanishpacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>]`
+  go run ./tools/spanishpacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>] [--gloss-overrides <tsv>]`
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
@@ -81,6 +86,7 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.deDEURL, "dewikt-de-url", "https://kaikki.org/dewiktionary/Deutsch/", "where the German entries' extract was downloaded (for ATTRIBUTION.md)")
 	fs.StringVar(&c.enENURL, "enwikt-en-url", "https://kaikki.org/dictionary/English/", "where the English entries' extract was downloaded (for ATTRIBUTION.md)")
 	fs.StringVar(&c.fillChecks, "fill-checks", "tools/spanishpacks/fill-checks.tsv", "the teacher review's check words for the fill")
+	fs.StringVar(&c.glossOverrides, "gloss-overrides", "tools/spanishpacks/gloss-overrides.tsv", "the teacher review's meaning fixes (#207)")
 	fs.IntVar(&c.sample, "sample", 300, "the lines of review-sample.tsv")
 	if err := fs.Parse(rest); err != nil {
 		return err

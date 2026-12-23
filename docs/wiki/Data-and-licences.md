@@ -53,7 +53,7 @@ which the image downloads and checks when it is built):
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 | Spanish grammar (Spain, ≈ A1–B1) (`es-grammar`) | Grammar lessons for the Spanish of Spain ≈ A1 to B1 explained in English, with the sounds-and-spelling lessons and IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Spanische Grammatik auf Deutsch (Spanien, ≈ A1–B1) (`es-grammar-de`) | The same Spanish grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
-| Spanish theme decks (Spain) (`es-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `es-words`; their pronunciation and meanings come from the installed packs; drafted by an AI model, review by agents acting as native-speaker teachers pending, not reviewed by a person | CC BY 4.0 |
+| Spanish theme decks (Spain) (`es-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `es-words`; their pronunciation and meanings come from the installed packs; drafted by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
@@ -579,7 +579,10 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   the `es-words` entries; Spain's and common senses first, Latin American ones last with their label ("(Latin America)
   car", "(Peru) bus"). German Wiktionary has few Spanish entries, so a word with no meaning in a pair takes the German
   (English) words whose translation table lists it, by the Portuguese rules above (the shared
-  `server/tools/internal/wiktfill`; the check words in `server/tools/spanishpacks/fill-checks.tsv`).
+  `server/tools/internal/wiktfill`; the check words in `server/tools/spanishpacks/fill-checks.tsv`). The teacher
+  review's meaning fixes for the Starter and deck words (a vulgar sense removed or labelled, the sense of Spain first, a
+  missing German meaning added) are lines of `server/tools/spanishpacks/gloss-overrides.tsv`, applied by the build as
+  Portuguese's are; Wiktionary's text is not edited.
 - `es-forms` (language-only, type `lemma-forms`): the form index that leads a conjugated verb (voseo's *hablás* too), a
   verb with pronouns joined (*dámelo*: *dar*; *háblame*: *hablar*), a plural or a feminine to its word (*fui*: *ir* and
   *ser*) and a contraction to its parts (*del*: *de*, *el*)
@@ -610,7 +613,9 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   the same thing second, to recognise (coche/carro, ordenador/computadora, móvil/celular). `go run ./tools/spanishpacks
   decks` writes its `decks.json` from `theme-decks.json` and stops on a missing key, an obsolete word, another spelling
   or a Latin American word anywhere but the second slot of a pair; the `spanish-packs` workflow checks every key against
-  the `es-words` it builds. Drafted by an AI model; the teacher review is pending (`REVIEW.md` of the pack). Like
+  the `es-words` it builds. Drafted by an AI model, then reviewed by agents acting as native-speaker teachers of the
+  Spanish of Spain and an adjudicator, not yet by a person (`REVIEW.md` of the pack); their meaning fixes are lines of
+  `server/tools/spanishpacks/gloss-overrides.tsv`, which the build applies to the meaning packs. Like
   `ru-decks`, the decks give words no level badge.
 
 **Building them** (maintainers): label a pull request `spanish-packs` (or run the `spanish-packs` workflow by hand once

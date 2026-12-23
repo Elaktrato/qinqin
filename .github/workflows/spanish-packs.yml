@@ -6,7 +6,8 @@ name: spanish-packs
 # index of es-words' tables, the forms with pronouns joined and English Wiktionary's pages of inflected forms), from
 # kaikki.org's extracts of English and German Wiktionary. Words with no meaning in a pair take the German (English)
 # words whose translation table lists them (tools/internal/wiktfill: kaikki.org's extracts of German Wiktionary's
-# German entries and English Wiktionary's English entries).
+# German entries and English Wiktionary's English entries). The teacher review's meaning fixes
+# (tools/spanishpacks/gloss-overrides.tsv, the build's default --gloss-overrides) are applied to the meaning packs.
 # es-frequency and es-levels (Spanish plan S3, #203: `go run ./tools/ptfrequency --language es`): the frequency ranks
 # of the es-words words, from FrequencyWords' pinned es_full.txt (server/tools/ptfrequency/es/pin.json) with es-forms'
 # forms, and estimated A1–B2 levels, "not official Instituto Cervantes levels", from es-frequency and the teachers'

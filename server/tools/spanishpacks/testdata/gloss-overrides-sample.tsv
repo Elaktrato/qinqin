@@ -1,0 +1,12 @@
+# The sample build's gloss overrides (#207): one en line, one de line, one that finds no gloss; a meaning removed and
+# added first, two added first in file order, one added last, one added to a word with none.
+lang	key	gloss	new	reason
+en	coche|noun	car, automobile	car — test line	test
+de	coche|noun	Auto	Auto (test)	test
+en	mar|noun	cat	sea (test)	test: finds no gloss
+en	casa|noun	home	-	test: a meaning moved, removed here
+en	casa|noun	+	home	test: and added first
+en	dar|verb	+	to hand (test)	test: added first
+en	dar|verb	+	to deal (test)	test: added second
+de	casa|noun	+last	Haushalt (test)	test: added last
+de	mar|noun	+	Meer (test)	test: a word with no German meaning gets one

@@ -1,11 +1,11 @@
 # es-decks: review of the Spanish theme decks (#207)
 
-**Status: awaiting an independent teacher review.** The eight decks, their order, titles and notes were drafted by an
-AI model from the `es-words` build of 2026-12-23 (the release packs `es-words`, `enwiktionary-es-en`,
-`dewiktionary-es-de`). They have **not yet been reviewed** by agents acting as native-speaker teachers of Spanish from
-Spain or as native German and English speakers, and not by a person (`humanReviewed` false; the manifest notice says
-so). The review follows the rounds of `pt-decks` (`plugins/data/pt-decks/REVIEW.md`); its findings and what was applied
-go below this draft's notes.
+**Status: reviewed by agents acting as native-speaker teachers, not yet by a person.** The eight decks, their order,
+titles and notes were drafted by an AI model from the `es-words` build of 2026-12-23 (the release packs `es-words`,
+`enwiktionary-es-en`, `dewiktionary-es-de`), then read by two agents acting as teachers of the Spanish of Spain and an
+adjudicator (below, "The review"), with the Starter set (`server/internal/starter/sets/REVIEW.md`, "Spanish (#207)").
+No person has reviewed them (`humanReviewed` false; the manifest notice says so). The review followed the rounds of
+`pt-decks` (`plugins/data/pt-decks/REVIEW.md`).
 
 ## What the reviewers get
 
@@ -46,9 +46,9 @@ names the countries. Reviewers should say where another word is the better choic
 
 ## Points for the reviewers
 
-These were seen while drafting and are left to the review; `pt-decks` fixed such points with lines of
-`server/tools/portuguesepacks/gloss-overrides.tsv`. **`spanishpacks` has no gloss overrides yet**, so a meaning fix the
-review asks for needs that file ported first (a separate change: it alters the meaning packs' build, not this pack).
+These were seen while drafting and left to the review; `pt-decks` fixed such points with lines of
+`server/tools/portuguesepacks/gloss-overrides.tsv`. The review's answers are below ("The review"): the gloss overrides
+were ported to `spanishpacks` for them (`server/tools/spanishpacks/gloss-overrides.tsv`).
 
 - **The first meaning is not the one the deck teaches** (the card shows the first meanings first): tía ("(colloquial,
   Spain) girl, woman" — aunt is missing in English), novia ("(El Salvador) a type of sweet roll" before girlfriend),
@@ -77,3 +77,50 @@ review asks for needs that file ported first (a separate change: it alters the m
   abuelos as one card): the notes say how they are filed.
 - vos is Latin American (LatAm in `es-words`): only in the Spain and Latin America deck, beside tú.
 - Sizes are close to `pt-decks` (53–76 a deck, 61 pairs); the review may shorten them.
+
+## The review (2026-12-23)
+
+The draft decks and the Starter set went, as one packet each (every word with its key, the first English and German
+meanings the cards show, the deck notes), to two agents working independently, then to an adjudicator:
+
+- `es-teacher-1`: a native speaker of the Spanish of Spain from Salamanca, who teaches Spanish to adult beginners.
+- `es-teacher-2`: a native speaker of the Spanish of Spain from Madrid who also speaks German, teaching German-speaking
+  learners; read the German meanings and notes with the Spanish.
+- `es-adjudicator`: saw both reviews and the packets and decided every finding.
+
+On the decks, `es-teacher-1` raised 150 findings (140 accepted as proposed, 7 with changes, 3 refused) and
+`es-teacher-2` 177 (160, 14, 3). Refused: *dowager* for family-31, camarón (es-latam-66), alubia (es-latam-53), a
+coche/auto pair, and a change to *firma* (ff-de-27). The rulings on contested points:
+
+- **Vulgar and slang senses** among a beginner word's first meanings are removed where regional or marginal (cuchara,
+  queso, oso, pájaro, amigo, plátano, chorizo, gamba, entender, caballo, perro …) and labelled where they are real usage
+  in Spain (pelota and huevo: „(vulgär, meist Plural) Eier“); *coger*'s Latin American vulgar sense is kept on purpose,
+  as the es-latam note teaches the contrast; leche's vulgar sense became "(colloquial, Spain) mala leche: bad temper".
+- **carta**: "map" is only *carta náutica*, so it became "playing card" (and German Zuschrift „Spielkarte“); the ff-en
+  and ff-de notes now say carta is only partly a false friend.
+- **Meanings put first** (removed and added again first): hombre, tarta, profesor, caña, cuenta, piso, discusión, novio,
+  caballero; **missing German meanings** added for many deck words (carro, jugo, celular, ustedes, policía, llamar …).
+- Kept: *con permiso* (current in Spain; only its German meaning added), *estacionamiento* in its pair (relabelled
+  "formal in Spain, on signs"). comer's German „fressen“ became „(Spanien) zu Mittag essen“; *bizarro* gets its labelled
+  colloquial "weird"; prospecto loses „Prospekt“; excitado keeps only „(sexuell) erregt“.
+
+Applied: 339 lines of `server/tools/spanishpacks/gloss-overrides.tsv` (the Starter set's and the decks' meaning fixes;
+each checked against the release packs' `glosses.json`: all apply, none misses), and in `theme-decks.json` the
+additions *a lo mejor* (survival, after tal vez), *aseo* (los aseos, after servicio), setecientos and novecientos
+(numbers), *vino blanco* and *verdura* (food), *argumento* and *remover* (ff-en), every key checked against `es-words`.
+Refused as taste: ensaladilla rusa, agua con/sin gas, contestar, a card for tratar de usted, falda for pasta. The
+survival, numbers, food, address, ff-en and ff-de notes were rewritten as the adjudicator wrote them (tú forms beside
+perdone and disculpe, me llamo under llamar; un, primer, tercer, cien mil and the irregular hundreds; almuerzo by
+region; dos besos between women and between a man and a woman; carta partly false), shortened where a note passed 600
+bytes. ff-en-1 asked to show embarazada: the deck format shows the word of the key (`embarazado|adjective`, the
+masculine headword), so the card stays and the note names the feminine.
+
+Sizes now: survival 61, numbers 81, family 51, food 77, es-latam 55 pairs, address 25, ff-en 51, ff-de 30 (486 words).
+
+### Follow-ups (data-pack faults beyond these words)
+
+From the adjudication, left to the `spanishpacks` build (`server/tools/spanishpacks/REVIEW.md`): Wiktionary markup in
+German meanings (`[1]`, `^([2])`, „Koseformen zu [1]“); German meanings that give a definition before the word
+(„Kardinalzahl zwischen 1 und 3“, months, weekdays, „Person, die …“); deck words with no German meaning (a check that
+every deck word has one); wrong or missing region labels in the German pack („(Spanien) Natel“, Butter for manteca,
+Sahne for crema); Austrian or regional German words (Geldbörsl, Obers, Binokel).

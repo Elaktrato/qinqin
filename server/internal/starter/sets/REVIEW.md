@@ -387,9 +387,9 @@ that do not read as sunset), prato (a flat plate).
 ## Spanish (#207)
 
 `starter-es.json` (151 words) was chosen for qinqin by an agent acting as a native-speaker teacher of the Spanish of
-Spain and **awaits the independent teacher review** (two teachers, German reviewers and an adjudicator, as for
-Portuguese; run by the orchestrator). `humanReviewed: false`; the `attribution` says the set is still to be reviewed.
-Licence: CC BY 4.0 (`NOTICE`).
+Spain and **reviewed by agents acting as native-speaker teachers, not yet by a person** (two teachers, one of them
+German-speaking, and an adjudicator; "The review" below). `humanReviewed: false`; the `attribution` says so. Licence:
+CC BY 4.0 (`NOTICE`).
 
 ### How it was made
 
@@ -413,7 +413,7 @@ Licence: CC BY 4.0 (`NOTICE`).
    meaning in both meaning packs, it gets the picture the set names, and no English gloss, German gloss or picture is
    used twice (`dictionaries_test.go`, `esfixture_test.go`, `starter_test.go`).
 
-### Open questions for the reviewers
+### Open questions for the reviewers (answered in "The review" below)
 
 - **Meaning packs (the card shows them):** German avión opens with "Mehlschwalbe" (house martin), ratón with
   "Computermaus", uva with "Wein", pelota and huevo list "Testikel", leche, perro and pez carry slang or insults
@@ -427,3 +427,33 @@ Licence: CC BY 4.0 (`NOTICE`).
   workspace offers it until a Spanish profile with its stages and its article rule (el, la, los, las; *el agua*) is
   added. The Sources page text (`sources.core.starterWords`, `sources.core.topicLabels` in eight languages) should
   name Spanish once the review has run.
+
+### The review (2026-12-23)
+
+The set and the Spanish theme decks (`plugins/data/es-decks/REVIEW.md`) went as one packet each to two agents working
+independently (no tools), then to an adjudicator who saw both reviews and decided every finding:
+
+- `es-teacher-1`: a native speaker of the Spanish of Spain from Salamanca, who teaches Spanish to adult beginners.
+- `es-teacher-2`: a native speaker of the Spanish of Spain from Madrid who also speaks German and teaches
+  German-speaking learners; read the German glosses and meanings with the Spanish.
+- `es-adjudicator`.
+
+On the set, `es-teacher-1` raised 28 findings (22 accepted as proposed, 4 with changes, 2 refused), `es-teacher-2` 39
+(35, 3, 1). Refused: escuela → colegio (S45: escuela is the general word and fits the picture; colegio is taught in both
+false-friend decks), dropping „rücken“ from correr (S125: *córrete un poco* is everyday Spain usage) and a plural note
+(S105).
+
+Applied to `starter-es.json`: pelota's picture is OpenMoji 1F3BE (a small ball; a football is a *balón*), barco is
+"boat, ship" / „Schiff, Boot“ with the ship 1F6A2 (a sailing boat is a *velero*), tarta „Torte, Kuchen“, televisión
+"television, TV" / „Fernsehen, Fernseher“, regalo "gift, present"; the map rows of pelota and barco changed with them
+(`scripts/images/openmoji/manual.tsv` and `map.tsv`; the images packs need a rebuild to serve them). Not applied:
+naranja's picture stays Mulberry `orange`, which the review took for the colour swatch: Mulberry's
+`symbol-info.csv` (the pinned 3.6.1) files it under Food Fruit, and `pt` uses it for laranja.
+
+62 of the 339 lines of `server/tools/spanishpacks/gloss-overrides.tsv` are the Starter words' meanings (vulgar and
+slang senses removed or labelled: perro, pelota, huevo, leche, cuchara, oso …; avión's „Mauersegler“ out and
+„Mehlschwalbe“ last; the word before its definition: hombre „Mann“, silla „Stuhl“, barco „Schiff“, profesor; carta's
+"map" now "playing card"; gato the car jack).
+
+Follow-up: escribir's conjugation offers the archaic participle *escripto* beside *escrito* (S101). `spanishpacks`
+has no override for table forms; it is noted in `server/tools/spanishpacks/REVIEW.md`.

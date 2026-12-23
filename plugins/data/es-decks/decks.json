@@ -2,7 +2,7 @@
   "version": 1,
   "language": "es",
   "decks": [
-    {"id":"survival","note":{"de":"Die Wörter stehen in ihrer Grundform; manche Alltagswendungen findet man daher unter ihrem Verb: perdone und disculpe (Entschuldigung!) unter perdonar und disculpar, no entiendo (ich verstehe nicht) unter entender und me llamo (ich heiße) unter llamar. vale ist das alltägliche „okay“ Spaniens. Ein Mann sagt encantado, eine Frau encantada.","en":"Words appear in their dictionary form, so some everyday phrases are filed under their verb: perdone and disculpe (excuse me) come from perdonar and disculpar, no entiendo (I don't understand) from entender, and me llamo (my name is) from llamar. vale is the everyday OK of Spain. A man says encantado, a woman encantada."},"title":{"de":"Wichtige Wörter und Wendungen für die ersten Tage","en":"Survival words and phrases"},"entries":[
+    {"id":"survival","note":{"de":"Die Wörter stehen in ihrer Grundform; manche Alltagswendungen findet man daher unter ihrem Verb: perdone und disculpe (Entschuldigung!, zu jemandem, den man siezt) unter perdonar und disculpar; wen man duzt, dem sagt man perdona und disculpa. no entiendo (ich verstehe nicht) steht unter entender und me llamo (ich heiße) unter llamarse, eingeordnet bei llamar. vale ist das alltägliche „okay“ Spaniens. Ein Mann sagt encantado, eine Frau encantada.","en":"Words appear in their dictionary form, so some everyday phrases are filed under their verb: perdone and disculpe (excuse me, to someone you call usted) come from perdonar and disculpar; to someone you call tú, Spain says perdona and disculpa. no entiendo (I don't understand) comes from entender, and me llamo (my name is) from llamarse, filed under llamar. vale is the everyday OK of Spain. A man says encantado, a woman encantada."},"title":{"de":"Wichtige Wörter und Wendungen für die ersten Tage","en":"Survival words and phrases"},"entries":[
       {"key":"hola|interjection","form":"hola"},
       {"key":"buenos días|interjection","form":"buenos días"},
       {"key":"buenas tardes|interjection","form":"buenas tardes"},
@@ -26,6 +26,7 @@
       {"key":"de acuerdo|interjection","form":"de acuerdo"},
       {"key":"claro|interjection","form":"claro"},
       {"key":"tal vez|adverb","form":"tal vez"},
+      {"key":"a lo mejor|adverb","form":"a lo mejor"},
       {"key":"no pasa nada|phrase","form":"no pasa nada"},
       {"key":"encantado|adjective","form":"encantado"},
       {"key":"mucho gusto|interjection","form":"mucho gusto"},
@@ -43,6 +44,7 @@
       {"key":"qué|pronoun","form":"qué"},
       {"key":"baño|noun","form":"baño"},
       {"key":"servicio|noun","form":"servicio"},
+      {"key":"aseo|noun","form":"aseo"},
       {"key":"farmacia|noun","form":"farmacia"},
       {"key":"hospital|noun","form":"hospital"},
       {"key":"urgencias|noun","form":"urgencias"},
@@ -63,7 +65,7 @@
       {"key":"abierto|adjective","form":"abierto"},
       {"key":"cerrado|adjective","form":"cerrado"}
     ]},
-    {"id":"numbers","note":{"de":"uno wird vor männlichen Substantiven zu un (un café), vor weiblichen zu una (una hora), so auch veintiún años. Die Hunderter ab doscientos haben weibliche Formen (doscientas personas). cien ist genau 100 (cien euros); ab 101 heißt es ciento (ciento uno). 16 bis 29 schreibt man in einem Wort (dieciséis, veintidós). Wochentage und Monate schreibt man klein. In Spanien dauert la mañana bis zum Mittagessen (gegen zwei), la tarde bis etwa neun; la madrugada sind die frühen Morgenstunden. Uhrzeit: las dos y cuarto, y media, menos cuarto.","en":"uno becomes un before a masculine noun (un café) and una before a feminine one (una hora), as in veintiún años. The hundreds from doscientos have feminine forms (doscientas personas). cien is exactly 100 (cien euros); from 101 it is ciento (ciento uno). 16 to 29 are one word (dieciséis, veintidós). Days and months take lower case. In Spain la mañana lasts until lunch (about two) and la tarde until about nine; la madrugada is the small hours. Time: las dos y cuarto, y media, menos cuarto."},"title":{"de":"Zahlen und Zeit","en":"Numbers and time"},"entries":[
+    {"id":"numbers","note":{"de":"uno wird vor männlichen Substantiven zu un (un café, veintiún años), vor weiblichen zu una (una hora); primero, tercero werden zu primer, tercer (el primer día). Die Hunderter ab doscientos haben weibliche Formen (doscientas); quinientos, setecientos, novecientos sind unregelmäßig. cien ist genau 100, auch in cien mil; ab 101 ciento (ciento uno). 16 bis 29: ein Wort (dieciséis). Wochentage und Monate klein. In Spanien dauert la mañana bis zum Mittagessen (gegen zwei), la tarde bis etwa neun; la madrugada: die frühen Morgenstunden. Uhrzeit: las dos y cuarto, y media, menos cuarto.","en":"uno becomes un before a masculine noun (un café, veintiún años), una before a feminine one (una hora); primero and tercero become primer and tercer (el primer día). From doscientos the hundreds have feminine forms (doscientas); quinientos, setecientos and novecientos are irregular. cien is exactly 100, also in cien mil; from 101, ciento (ciento uno). 16 to 29 are one word (dieciséis). Days and months take lower case. In Spain la mañana lasts until lunch (about two), la tarde until about nine; la madrugada is the small hours. Time: las dos y cuarto, y media, menos cuarto."},"title":{"de":"Zahlen und Zeit","en":"Numbers and time"},"entries":[
       {"key":"cero|numeral","form":"cero"},
       {"key":"uno|numeral","form":"uno"},
       {"key":"dos|numeral","form":"dos"},
@@ -97,6 +99,8 @@
       {"key":"ciento|numeral","form":"ciento"},
       {"key":"doscientos|numeral","form":"doscientos"},
       {"key":"quinientos|numeral","form":"quinientos"},
+      {"key":"setecientos|numeral","form":"setecientos"},
+      {"key":"novecientos|numeral","form":"novecientos"},
       {"key":"mil|numeral","form":"mil"},
       {"key":"millón|noun","form":"millón"},
       {"key":"primero|adjective","form":"primero"},
@@ -197,7 +201,7 @@
       {"key":"chica|noun","form":"chica"},
       {"key":"chaval|noun","form":"chaval"}
     ]},
-    {"id":"food","note":{"de":"In Spanien gibt es la comida (Mittagessen, die Hauptmahlzeit) gegen zwei und la cena gegen neun; la merienda ist der Nachmittagsimbiss. In der Bar: un café solo ist ein Espresso, un cortado einer mit etwas Milch, un café con leche ein großer Milchkaffee; una caña ein kleines Bier vom Fass. Tapas sind Häppchen, raciones größere Portionen zum Teilen, pinchos die Häppchen des Nordens. Die tortilla ist das Kartoffelomelett, ein bocadillo ein belegtes Baguette. Man bittet um la cuenta; Trinkgeld fällt klein aus.","en":"In Spain la comida (lunch, the main meal) is at about two and la cena at about nine; la merienda is the afternoon snack. At the bar: un café solo is an espresso, un cortado one with a dash of milk, un café con leche a large white coffee; una caña is a small draught beer. Tapas are small bites, raciones larger plates to share, pinchos the bites of the north. A tortilla is the potato omelette, a bocadillo a filled baguette. Ask for la cuenta; tips are small."},"title":{"de":"Essen, Trinken und die Bar","en":"Food, drink and the bar"},"entries":[
+    {"id":"food","note":{"de":"In Spanien gibt es la comida (Mittagessen, die Hauptmahlzeit) gegen zwei und la cena gegen neun; la merienda ist der Nachmittagsimbiss. el almuerzo ist je nach Region das Mittagessen oder ein zweites Frühstück. In der Bar: un café solo ist ein Espresso, un cortado einer mit etwas Milch, un café con leche ein großer Milchkaffee; una caña ein kleines Bier vom Fass. Tapas sind Häppchen, raciones größere Portionen zum Teilen, pinchos die Häppchen des Nordens. tortilla ist das Kartoffelomelett, bocadillo ein belegtes Baguette. Man bittet um la cuenta; Trinkgeld fällt klein aus.","en":"In Spain la comida (lunch, the main meal) is at about two and la cena at about nine; la merienda is the afternoon snack. el almuerzo is lunch in some regions and a mid-morning snack in others. At the bar: un café solo is an espresso, un cortado one with a dash of milk, un café con leche a large white coffee; una caña is a small draught beer. Tapas are small bites, raciones larger plates to share, pinchos the bites of the north. A tortilla is the potato omelette, a bocadillo a filled baguette. Ask for la cuenta; tips are small."},"title":{"de":"Essen, Trinken und die Bar","en":"Food, drink and the bar"},"entries":[
       {"key":"café|noun","form":"café"},
       {"key":"café solo|noun","form":"café solo"},
       {"key":"cortado|noun","form":"cortado"},
@@ -210,6 +214,7 @@
       {"key":"caña|noun","form":"caña"},
       {"key":"vino|noun","form":"vino"},
       {"key":"vino tinto|noun","form":"vino tinto"},
+      {"key":"vino blanco|noun","form":"vino blanco"},
       {"key":"botella|noun","form":"botella"},
       {"key":"vaso|noun","form":"vaso"},
       {"key":"taza|noun","form":"taza"},
@@ -251,6 +256,7 @@
       {"key":"patatas bravas|noun","form":"patatas bravas"},
       {"key":"ensalada|noun","form":"ensalada"},
       {"key":"fruta|noun","form":"fruta"},
+      {"key":"verdura|noun","form":"verdura"},
       {"key":"manzana|noun","form":"manzana"},
       {"key":"naranja|noun","form":"naranja"},
       {"key":"huevo|noun","form":"huevo"},
@@ -386,7 +392,7 @@
       {"key":"vosotros|pronoun","form":"vosotros"},
       {"key":"ustedes|pronoun","form":"ustedes"}
     ]},
-    {"id":"address","note":{"de":"Spanien duzt (tú) viel: Familie, Freunde, Kollegen, Gleichaltrige, oft auch Verkaufspersonal. usted (Verb in der 3. Person) gilt Älteren, Behörden, förmlichen Situationen oder im Zweifel. Für mehrere sagt Spanien vosotros oder vosotras vertraut und ustedes förmlich; Lateinamerika für beides ustedes. don und doña stehen vor dem Vornamen (doña Carmen). Förmliche E-Mails beginnen mit Estimado señor und enden mit Atentamente oder Un saludo; unter Freunden Un abrazo oder Besos. Man grüßt mit dos besos, einem Kuss auf jede Wange.","en":"Spain uses tú widely: family, friends, colleagues, people your age, often shop staff. Use usted (verb in the third person) with older people, officials, in formal settings or when unsure. For several people Spain says vosotros or vosotras informally and ustedes formally; Latin America uses ustedes for both. don and doña go before a first name (doña Carmen). Formal emails begin Estimado señor and end Atentamente or Un saludo; to friends, Un abrazo or Besos. People greet with dos besos, a kiss on each cheek."},"title":{"de":"Anredeformen","en":"Forms of address"},"entries":[
+    {"id":"address","note":{"de":"Spanien duzt (tú) viel: Familie, Freunde, Kollegen, Gleichaltrige, oft Verkaufspersonal. usted (Verb in der 3. Person) gilt Älteren, Behörden, förmlichen Situationen oder im Zweifel. Für mehrere sagt Spanien vosotros oder vosotras vertraut und ustedes förmlich; Lateinamerika für beides ustedes. don und doña stehen vor dem Vornamen (doña Carmen). Förmliche E-Mails beginnen mit Estimado señor und enden mit Atentamente oder Un saludo; unter Freunden Un abrazo oder Besos. Man grüßt mit dos besos (Wangenküsse) unter Frauen und zwischen Mann und Frau; Männer geben sich meist die Hand.","en":"Spain uses tú widely: family, friends, colleagues, people your age, often shop staff. Use usted (verb in the third person) with older people, officials, in formal settings or when unsure. For several people Spain says vosotros or vosotras informally and ustedes formally; Latin America uses ustedes for both. don and doña go before a first name (doña Carmen). Formal emails begin Estimado señor and end Atentamente or Un saludo; to friends, Un abrazo or Besos. People greet with dos besos, a kiss on each cheek, between women and between a man and a woman; men usually shake hands."},"title":{"de":"Anredeformen","en":"Forms of address"},"entries":[
       {"key":"tú|pronoun","form":"tú"},
       {"key":"usted|pronoun","form":"usted"},
       {"key":"vosotros|pronoun","form":"vosotros"},
@@ -413,7 +419,7 @@
       {"key":"oiga|interjection","form":"oiga"},
       {"key":"hombre|interjection","form":"hombre"}
     ]},
-    {"id":"ff-en","note":{"de":"Jedes Wort sieht aus wie ein englisches, bedeutet aber meist etwas anderes: embarazada (die weibliche Form von embarazado) heißt schwanger (engl. embarrassed = verlegen); constipado heißt erkältet (engl. constipated = verstopft); éxito ist Erfolg (engl. exit = Ausgang) und carpeta eine Mappe (engl. carpet = Teppich).","en":"Each word looks like an English word but usually means something else: embarazada (the feminine of embarazado) means pregnant, not embarrassed (avergonzado); constipado means having a cold, not constipated; éxito is success, not an exit (salida); and carpeta is a folder, not a carpet (alfombra)."},"title":{"de":"Falsche Freunde für Englischsprachige","en":"False friends for English speakers"},"entries":[
+    {"id":"ff-en","note":{"de":"Jedes Wort sieht aus wie ein englisches, bedeutet aber meist etwas anderes: embarazada (die weibliche Form von embarazado) heißt schwanger (engl. embarrassed = verlegen); constipado heißt erkältet (engl. constipated = verstopft); éxito ist Erfolg (engl. exit = Ausgang) und carpeta eine Mappe (engl. carpet = Teppich). Manche sind nur zum Teil falsch: carta ist Brief, Speisekarte oder Spielkarte, eine Gruß-, Visiten- oder Ausweiskarte (engl. card) aber heißt tarjeta.","en":"Each word looks like an English word but usually means something else: embarazada (the feminine of embarazado) means pregnant, not embarrassed (avergonzado); constipado means having a cold, not constipated; éxito is success, not an exit (salida); and carpeta is a folder, not a carpet (alfombra). Some are only partly false: carta is a letter, a menu or a playing card, but a greeting card, business card or ID card is a tarjeta."},"title":{"de":"Falsche Freunde für Englischsprachige","en":"False friends for English speakers"},"entries":[
       {"key":"embarazado|adjective","form":"embarazado"},
       {"key":"constipado|adjective","form":"constipado"},
       {"key":"éxito|noun","form":"éxito"},
@@ -462,9 +468,11 @@
       {"key":"intoxicación|noun","form":"intoxicación"},
       {"key":"suburbio|noun","form":"suburbio"},
       {"key":"en absoluto|adverb","form":"en absoluto"},
-      {"key":"carta|noun","form":"carta"}
+      {"key":"carta|noun","form":"carta"},
+      {"key":"argumento|noun","form":"argumento"},
+      {"key":"remover|verb","form":"remover"}
     ]},
-    {"id":"ff-de","note":{"de":"Jedes Wort sieht aus wie ein deutsches, bedeutet aber meist etwas anderes: ein regalo ist ein Geschenk, kein Regal; ein mantel ist eine Tischdecke, kein Mantel; gimnasio ist ein Fitnessstudio oder eine Turnhalle, kein Gymnasium; und bravo heißt wild oder mutig, nicht brav.","en":"Each word looks like a German word but usually means something else: a regalo is a present, not a shelf (Regal); a mantel is a tablecloth, not a coat (Mantel); gimnasio is a gym, not a Gymnasium (a German grammar school); and bravo means fierce or brave, not well-behaved (brav)."},"title":{"de":"Falsche Freunde für Deutschsprachige","en":"False friends for German speakers"},"entries":[
+    {"id":"ff-de","note":{"de":"Jedes Wort sieht aus wie ein deutsches, bedeutet aber meist etwas anderes: ein regalo ist ein Geschenk, kein Regal; ein mantel ist eine Tischdecke, kein Mantel; gimnasio ist ein Fitnessstudio oder eine Turnhalle, kein Gymnasium; und bravo heißt wild oder mutig, nicht brav. Manche sind nur zum Teil falsch: carta ist Brief, Speisekarte oder Spielkarte, aber eine Fahr- oder Eintrittskarte heißt billete oder entrada, eine Landkarte mapa und eine Postkarte postal.","en":"Each word looks like a German word but usually means something else: a regalo is a present, not a shelf (Regal); a mantel is a tablecloth, not a coat (Mantel); gimnasio is a gym, not a Gymnasium (a German grammar school); and bravo means fierce or brave, not well-behaved (brav). Some are only partly false: carta is a letter, a menu (Speisekarte) or a playing card, but a ticket is a billete or entrada, a map a mapa and a postcard a postal."},"title":{"de":"Falsche Freunde für Deutschsprachige","en":"False friends for German speakers"},"entries":[
       {"key":"regalo|noun","form":"regalo"},
       {"key":"mantel|noun","form":"mantel"},
       {"key":"gimnasio|noun","form":"gimnasio"},
