@@ -9,6 +9,7 @@ import {
 	DE_LEVELS,
 	JA_LEVELS,
 	LEVELS,
+	MS_LEVELS,
 	PACKS,
 	PackError,
 	PT_DE_LEVELS,
@@ -20,6 +21,7 @@ import {
 	buildGrammarPack,
 	checkIpa,
 	checkPron,
+	checkMsIpa,
 	checkStress,
 	wholeWords
 } from './build-grammar-pack.mjs';
@@ -723,4 +725,21 @@ test('a pronunciation lesson outside the sounds level is refused', async () => {
 		PACKS.pt
 	);
 	assert.match(error, /tags: a pronunciation lesson belongs to level "sounds"/);
+});
+
+// The Malay pack (#210): Malay explained in English, its own IPA symbols.
+test('the ms pack is ms-grammar with a sounds level and the Malay IPA', () => {
+	assert.equal(PACKS.ms.dir, 'ms-grammar');
+	assert.deepEqual(
+		MS_LEVELS.map((l) => l.id),
+		['sounds', 'a1', 'a2', 'b1']
+	);
+	assert.equal(PACKS.ms.soundsLevel, 'sounds');
+	assert.equal(PACKS.ms.ipaCheck, checkMsIpa);
+	assert.equal(checkMsIpa('/ˈsaja ˈmakan ˈnasi/'), '');
+	assert.equal(checkMsIpa('/ˈanaʔ ˈt͡ʃantiʔ/'), '');
+	assert.equal(checkMsIpa('/bəˈsar/'), '');
+	assert.match(checkMsIpa('/ˈcantik/'), /"c" is not a symbol/);
+	assert.match(checkMsIpa('saya'), /between slashes/);
+	assert.match(checkMsIpa('/ɐ̃/'), /not a symbol/);
 });

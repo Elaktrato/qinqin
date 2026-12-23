@@ -192,7 +192,8 @@ may have to break a word uses `hyphens: auto` (the page's `lang` picks the dicti
 ### Screenshot baselines
 
 `apps/web/e2e/screenshots/baselines.spec.ts` (#402, the Playwright project `screenshots`) photographs the core
-screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings → Appearance and layout) in qinqin Day and
+screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings → Appearance and layout, Courses,
+Grammar, Practice, Groups, Setup, Server admin as the administrator, and the signed-out sign-in page) in qinqin Day and
 Night, and Home in every other theme of the qinqin pack and the first theme of each other bundled pack, at the
 360 × 740 phone and at 1280 × 800, and compares each with its PNG in
 `apps/web/e2e/screenshots/baselines/<theme>/<screen>.<width>.png`. `npm run e2e` runs them with the rest; CI's
