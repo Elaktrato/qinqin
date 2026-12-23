@@ -1,8 +1,8 @@
 // Package graded holds the graded readers (#231): short stories, dialogues and informational texts written for
-// qinqin at each level of a word level list (≈ HSK 1–4, ≈ N5–N3), five a level, CC BY 4.0, reviewed by agents acting
-// as teachers. They are embedded project data (texts/*.json, the format in docs/contracts/graded/), served as the
-// library source "graded": a text is added to a workspace's library as a one-chapter book. The level rule
-// (rule.go) is what the level check (level_test.go) holds every text to.
+// qinqin at each level of a word level list (≈ HSK 1–4, ≈ N5–N3, A1–B1 for German, Russian and Portuguese), five a
+// level, CC BY 4.0, reviewed by agents acting as teachers. They are embedded project data (texts/*.json, the format
+// in docs/contracts/graded/), served as the library source "graded": a text is added to a workspace's library as a
+// one-chapter book. The level rule (rule.go) is what the level check (level_test.go) holds every text to.
 package graded
 
 import (
@@ -18,6 +18,8 @@ import (
 	"sync"
 	"unicode"
 	"unicode/utf8"
+
+	"qinqin/internal/lang"
 )
 
 // FormatVersion is the text file format of docs/contracts/graded/README.md.
@@ -159,6 +161,7 @@ func (f *File) checkText(t *Text) error {
 	if !plain(t.Title, maxTitleRunes) {
 		return fmt.Errorf("title must be 1 to %d characters without control characters", maxTitleRunes)
 	}
+	words := WordLanguage(f.Language)
 	if len(t.Paragraphs) == 0 || len(t.Paragraphs) > maxParagraphs {
 		return fmt.Errorf("paragraphs: %d, want 1 to %d", len(t.Paragraphs), maxParagraphs)
 	}
@@ -170,8 +173,13 @@ func (f *File) checkText(t *Text) error {
 			if unicode.IsControl(r) {
 				return fmt.Errorf("paragraph %q has a control character", short(p))
 			}
-			if r < utf8.RuneSelf && (unicode.IsLetter(r) || unicode.IsDigit(r)) {
+			switch {
+			case !words && r < utf8.RuneSelf && (unicode.IsLetter(r) || unicode.IsDigit(r)):
 				return fmt.Errorf("paragraph %q has Latin letters or digits", short(p))
+			case words && unicode.IsDigit(r):
+				return fmt.Errorf("paragraph %q has digits", short(p))
+			case words && unicode.IsLetter(r) && !lang.FitsScript(f.Language, string(r)):
+				return fmt.Errorf("paragraph %q has a letter outside the language's script", short(p))
 			}
 		}
 	}
@@ -187,16 +195,17 @@ func (f *File) checkText(t *Text) error {
 	if len(t.Glosses) > maxGlosses {
 		return fmt.Errorf("gloss: %d glosses, at most %d", len(t.Glosses), maxGlosses)
 	}
-	words := map[string]bool{}
+	glossed := map[string]bool{}
 	for _, g := range t.Glosses {
-		if !plain(g.Word, maxWordRunes) || !plain(g.Reading, maxReadingRunes) || !plain(g.Meaning, maxMeaningRunes) {
+		reading := plain(g.Reading, maxReadingRunes) || (words && g.Reading == "")
+		if !plain(g.Word, maxWordRunes) || !reading || !plain(g.Meaning, maxMeaningRunes) {
 			return fmt.Errorf("gloss %q needs a word, a reading and a meaning (at most %d, %d and %d characters)",
 				g.Word, maxWordRunes, maxReadingRunes, maxMeaningRunes)
 		}
-		if words[g.Word] {
+		if glossed[g.Word] {
 			return fmt.Errorf("gloss %q repeated", g.Word)
 		}
-		words[g.Word] = true
+		glossed[g.Word] = true
 	}
 	return nil
 }
@@ -217,14 +226,33 @@ func short(s string) string {
 	return s
 }
 
-// Length is the number of letters of a text's paragraphs (Han, kana; punctuation and spaces not counted).
-func Length(t Text) int {
+// WordLanguage reports whether a language is written in words with spaces between them (German, Russian,
+// Portuguese...): its paragraphs are written in the language's own script (no digits), a gloss's reading may be
+// empty and its texts' length counts words. The Han languages (zh, ja) are written without spaces: no ASCII letters
+// or digits, a reading on every gloss, length in letters.
+func WordLanguage(language string) bool { return lang.ProfileOf(language).Segmentation == "spaces" }
+
+// Length is a text's length: for a word language the number of words of its paragraphs (runs of letters, joined by
+// an apostrophe or a hyphen), else the number of letters (Han, kana; punctuation and spaces not counted).
+func Length(language string, t Text) int {
+	words := WordLanguage(language)
 	n := 0
 	for _, p := range t.Paragraphs {
-		for _, r := range p {
-			if unicode.IsLetter(r) {
+		in := false
+		rs := []rune(p)
+		for i, r := range rs {
+			letter := unicode.IsLetter(r) || unicode.Is(unicode.Mn, r)
+			if !words {
+				if unicode.IsLetter(r) {
+					n++
+				}
+				continue
+			}
+			joiner := (r == '-' || r == '\'' || r == '’') && in && i+1 < len(rs) && unicode.IsLetter(rs[i+1])
+			if letter && !in {
 				n++
 			}
+			in = letter || joiner
 		}
 	}
 	return n
@@ -239,7 +267,7 @@ var (
 	loadErr  error
 )
 
-// Files returns the embedded text files, in language order (ja, zh). A file that does not parse is a build bug;
+// Files returns the embedded text files, in language code order (de, ja, pt, ru, zh). A file that does not parse is a build bug;
 // the tests parse every one.
 func Files() ([]File, error) {
 	loadOnce.Do(func() {

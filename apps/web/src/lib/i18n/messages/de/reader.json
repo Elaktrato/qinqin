@@ -303,6 +303,7 @@
 	"reader.graded.kind.info": "Sachtext",
 	"reader.graded.kind.story": "Geschichte",
 	"reader.graded.length": "{count, plural, one {# Zeichen} other {# Zeichen}}",
+	"reader.graded.lengthWords": "{count, plural, one {# Wort} other {# Wörter}}",
 	"reader.graded.level": "Stufe",
 	"reader.graded.loading": "Stufenlektüren werden geladen…",
 	"reader.graded.newWords": "{count, plural, one {# Wort über der Stufe} other {# Wörter über der Stufe}}",

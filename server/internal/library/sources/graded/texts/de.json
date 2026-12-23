@@ -1,0 +1,488 @@
+{
+ "version": 1,
+ "language": "de",
+ "scheme": "de-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "de-a1-new-flat",
+   "level": 0,
+   "kind": "story",
+   "title": "Die neue Wohnung",
+   "paragraphs": [
+    "Ich heiße Anna und ich bin neu in der Stadt. Meine Wohnung ist klein, aber schön. Sie hat ein Zimmer, eine Küche und ein Bad.",
+    "Am Morgen trinke ich Kaffee und esse ein Brot. Dann fahre ich mit dem Bus zur Arbeit. Ich arbeite in einem Büro.",
+    "Am Abend koche ich. Manchmal kommt meine Freundin Lena. Wir essen zusammen und sprechen viel. Die Wohnung ist klein, aber ich bin hier glücklich."
+   ],
+   "names": [
+    "Anna",
+    "Lena"
+   ],
+   "glosses": [
+    {
+     "word": "glücklich",
+     "reading": "",
+     "meaning": "happy"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-bakery",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "In der Bäckerei",
+   "paragraphs": [
+    "„Guten Morgen! Was möchten Sie?“",
+    "„Guten Morgen. Ich möchte vier Brötchen, bitte.“",
+    "„Gern. Noch etwas?“",
+    "„Ja, ein Stück Kuchen. Was kostet der Kuchen?“",
+    "„Der Apfelkuchen kostet zwei Euro.“",
+    "„Gut, dann nehme ich ein Stück Apfelkuchen.“",
+    "„Das macht dann vier Euro achtzig.“",
+    "„Hier, bitte. Danke schön!“",
+    "„Danke! Einen schönen Tag noch!“"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "Apfelkuchen",
+     "reading": "der Apfelkuchen",
+     "meaning": "apple cake"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-my-family",
+   "level": 0,
+   "kind": "story",
+   "title": "Meine Familie",
+   "paragraphs": [
+    "Das ist meine Familie. Mein Vater heißt Peter. Er ist Lehrer. Meine Mutter heißt Maria. Sie ist Ärztin und arbeitet viel.",
+    "Ich habe einen Bruder und eine Schwester. Mein Bruder ist zwölf Jahre alt. Er spielt gern Fußball. Meine Schwester ist schon zwanzig. Sie studiert in Hamburg.",
+    "Wir haben auch einen Hund. Er heißt Bruno und ist sehr lieb. Am Sonntag gehen wir zusammen in den Park."
+   ],
+   "names": [
+    "Peter",
+    "Maria",
+    "Hamburg",
+    "Bruno"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "de-a1-weekend",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Am Wochenende",
+   "paragraphs": [
+    "„Hallo Tom, hast du am Samstag Zeit?“",
+    "„Hallo Sara! Am Samstag arbeite ich bis drei Uhr. Warum?“",
+    "„Ich gehe am Abend ins Kino. Kommst du mit?“",
+    "„Ja, gern! Welcher Film ist das?“",
+    "„Eine Komödie. Der Film ist um acht Uhr.“",
+    "„Super. Wollen wir auch etwas essen?“",
+    "„Gut! Ich kenne ein kleines Restaurant am Markt.“",
+    "„Dann treffen wir uns um sieben Uhr am Markt. Bis Samstag!“",
+    "„Bis Samstag, Tom!“"
+   ],
+   "names": [
+    "Tom",
+    "Sara"
+   ],
+   "glosses": [
+    {
+     "word": "Komödie",
+     "reading": "die Komödie",
+     "meaning": "comedy"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-sunday",
+   "level": 0,
+   "kind": "info",
+   "title": "Der Sonntag in Deutschland",
+   "paragraphs": [
+    "In Deutschland arbeiten am Sonntag nicht viele Menschen. Die meisten Supermärkte sind am Sonntag zu. Man kann dann nicht einkaufen.",
+    "Aber viele Bäckereien sind am Morgen auf. Viele Menschen kaufen am Sonntag Brötchen und frühstücken lange mit der Familie.",
+    "Am Nachmittag gehen viele Leute in den Park oder fahren Fahrrad. Oft trinken sie Kaffee und essen Kuchen. Am Montag sind die Supermärkte wieder auf."
+   ],
+   "names": [],
+   "glosses": []
+  },
+  {
+   "id": "de-a2-lost-key",
+   "level": 1,
+   "kind": "story",
+   "title": "Der Schlüssel",
+   "paragraphs": [
+    "Gestern hatte Jonas einen schlechten Tag. Er kam spät von der Arbeit nach Hause und wollte die Tür aufmachen. Aber sein Schlüssel war nicht in der Tasche.",
+    "Er suchte in seiner Jacke und in seinem Rucksack. Nichts! Dann rief er seine Nachbarin an. Frau Weber hat nämlich einen zweiten Schlüssel für seine Wohnung.",
+    "Leider war Frau Weber nicht zu Hause. Jonas wartete eine Stunde vor dem Haus. Es war kalt, und er hatte Hunger.",
+    "Endlich kam Frau Weber. „Jonas! Warten Sie schon lange?“, fragte sie. Sie gab ihm den Schlüssel, und er konnte endlich in seine Wohnung.",
+    "Am nächsten Morgen fand Jonas seinen Schlüssel im Büro. Er lag unter dem Schreibtisch. Jetzt hat er immer einen Schlüssel im Auto."
+   ],
+   "names": [
+    "Jonas",
+    "Weber"
+   ],
+   "glosses": [
+    {
+     "word": "Rucksack",
+     "reading": "der Rucksack",
+     "meaning": "backpack"
+    },
+    {
+     "word": "nämlich",
+     "reading": "",
+     "meaning": "you see, namely"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-doctor",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "Beim Arzt",
+   "paragraphs": [
+    "„Guten Tag, Frau Schmidt. Was fehlt Ihnen denn?“",
+    "„Guten Tag, Herr Wagner. Ich habe seit drei Tagen Kopfschmerzen und Fieber.“",
+    "„Haben Sie auch Husten?“",
+    "„Ja, ein bisschen. Und mein Hals tut weh.“",
+    "„Machen Sie bitte den Mund auf. Ja, der Hals ist rot. Sie haben eine Erkältung.“",
+    "„Muss ich Tabletten nehmen?“",
+    "„Ich schreibe Ihnen ein Medikament gegen das Fieber auf. Nehmen Sie es dreimal am Tag nach dem Essen. Trinken Sie viel Tee und bleiben Sie im Bett.“",
+    "„Kann ich morgen arbeiten?“",
+    "„Nein, besser nicht. Ich schreibe Sie bis Freitag krank. Gute Besserung!“",
+    "„Vielen Dank, Herr Wagner.“"
+   ],
+   "names": [
+    "Schmidt",
+    "Wagner"
+   ],
+   "glosses": [
+    {
+     "word": "Gute Besserung",
+     "reading": "",
+     "meaning": "get well soon"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-recycling",
+   "level": 1,
+   "kind": "info",
+   "title": "Müll trennen",
+   "paragraphs": [
+    "In Deutschland trennen die Menschen ihren Müll. Zu Hause gibt es deshalb mehrere Mülltonnen in vielen Farben.",
+    "Papier kommt in die blaue Mülltonne, zum Beispiel alte Zeitungen. Verpackungen kommen in die gelbe Mülltonne.",
+    "Altes Essen, Obst und Gemüse gehören in die braune Mülltonne. Alles andere kommt in die graue oder schwarze Mülltonne.",
+    "Glas kommt nicht in eine Mülltonne. Für Glas gibt es auf der Straße große Glascontainer, für weißes, grünes und braunes Glas.",
+    "Für viele Flaschen bezahlt man im Geschäft etwas mehr, das Pfand. Bringt man die leere Flasche zurück, bekommt man das Geld wieder."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "trennen",
+     "reading": "",
+     "meaning": "to separate, to sort"
+    },
+    {
+     "word": "Verpackungen",
+     "reading": "die Verpackung",
+     "meaning": "packaging"
+    },
+    {
+     "word": "Glascontainer",
+     "reading": "der Glascontainer",
+     "meaning": "bottle bank"
+    },
+    {
+     "word": "Pfand",
+     "reading": "das Pfand",
+     "meaning": "deposit on a bottle"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-train",
+   "level": 1,
+   "kind": "story",
+   "title": "Der Zug hat Verspätung",
+   "paragraphs": [
+    "Lisa wohnt in Köln. Am Freitag wollte sie ihre Eltern in München besuchen. Sie kaufte ein Ticket im Internet und fuhr früh zum Bahnhof.",
+    "Auf dem Bahnhof hörte sie eine Durchsage: „Der Zug nach München hat circa vierzig Minuten Verspätung.“ Lisa war nicht froh, aber sie hatte ein Buch dabei.",
+    "Sie kaufte sich einen Kaffee und setzte sich auf eine Bank. Neben ihr saß eine alte Frau. Die Frau wollte auch nach München fahren, zu ihrer Enkelin.",
+    "Die beiden sprachen lange. Die Zeit ging schnell vorbei. Endlich kam der Zug, und sie fuhren zusammen nach München.",
+    "Am Abend war Lisa bei ihren Eltern. „Wie war die Fahrt?“, fragte ihre Mutter. „Lang“, sagte Lisa, „aber sehr nett.“"
+   ],
+   "names": [
+    "Lisa",
+    "Köln",
+    "München"
+   ],
+   "glosses": [
+    {
+     "word": "Verspätung",
+     "reading": "die Verspätung",
+     "meaning": "delay"
+    },
+    {
+     "word": "Durchsage",
+     "reading": "die Durchsage",
+     "meaning": "announcement"
+    },
+    {
+     "word": "circa",
+     "reading": "",
+     "meaning": "about, approximately"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-party",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "Eine Party für Mia",
+   "paragraphs": [
+    "„Du, Ben, nächste Woche hat Mia Geburtstag. Wollen wir eine Party für sie machen?“",
+    "„Gute Idee! Aber es muss eine Überraschung sein. Wo können wir feiern?“",
+    "„Bei mir. Meine Wohnung ist groß genug, und meine Mitbewohner sind am Wochenende weg.“",
+    "„Super. Ich backe einen Kuchen. Mia mag doch Schokolade, oder?“",
+    "„Ja, sehr! Ich kaufe die Getränke und lade die anderen Freunde ein.“",
+    "„Und wie kommt Mia zu dir? Sie darf ja nichts wissen.“",
+    "„Ich frage sie, ob sie am Samstag mit mir einen Film sieht. Dann kommt sie um acht, und alle sind schon da.“",
+    "„Perfekt. Hoffentlich sagt niemand etwas!“"
+   ],
+   "names": [
+    "Ben",
+    "Mia"
+   ],
+   "glosses": [
+    {
+     "word": "Überraschung",
+     "reading": "die Überraschung",
+     "meaning": "surprise"
+    },
+    {
+     "word": "Mitbewohner",
+     "reading": "der Mitbewohner",
+     "meaning": "flatmate"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-christmas-market",
+   "level": 2,
+   "kind": "info",
+   "title": "Weihnachtsmärkte",
+   "paragraphs": [
+    "Im Dezember gibt es in fast jeder deutschen Stadt einen Weihnachtsmarkt. Die ersten Märkte öffnen meistens Ende November, und die meisten schließen kurz vor Weihnachten.",
+    "Auf dem Markt stehen viele kleine Häuser aus Holz. Dort verkauft man Geschenke, Kerzen und schöne Dinge für die Wohnung. Überall riecht es nach Bratwurst und Lebkuchen.",
+    "Das typische Getränk ist der Glühwein, ein heißer roter Wein mit Zimt. Für Kinder gibt es heißen Saft ohne Alkohol. Oft trinkt man aus einer bunten Tasse, und viele Leute nehmen sie als Erinnerung mit nach Hause.",
+    "Einer der bekanntesten Märkte ist der Christkindlesmarkt in Nürnberg. Jedes Jahr besuchen ihn sehr viele Menschen aus der ganzen Welt.",
+    "Für viele Deutsche gehört der Besuch auf dem Weihnachtsmarkt einfach zur Zeit vor Weihnachten. Man trifft sich nach der Arbeit mit Freunden, auch wenn es ziemlich kalt ist."
+   ],
+   "names": [
+    "Nürnberg",
+    "Christkindlesmarkt"
+   ],
+   "glosses": [
+    {
+     "word": "Weihnachtsmarkt",
+     "reading": "der Weihnachtsmarkt",
+     "meaning": "Christmas market"
+    },
+    {
+     "word": "Bratwurst",
+     "reading": "die Bratwurst",
+     "meaning": "fried sausage"
+    },
+    {
+     "word": "Lebkuchen",
+     "reading": "der Lebkuchen",
+     "meaning": "gingerbread"
+    },
+    {
+     "word": "Glühwein",
+     "reading": "der Glühwein",
+     "meaning": "mulled wine"
+    },
+    {
+     "word": "Zimt",
+     "reading": "der Zimt",
+     "meaning": "cinnamon"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-first-day",
+   "level": 2,
+   "kind": "story",
+   "title": "Der erste Arbeitstag",
+   "paragraphs": [
+    "Am Montag begann für Ahmet ein neues Leben. Nach seinem Studium hatte er endlich eine Stelle als Ingenieur gefunden, in einer Firma in Stuttgart.",
+    "Er stand sehr früh auf, weil er auf keinen Fall zu spät kommen wollte. Trotzdem war er so nervös, dass er sein Frühstück kaum essen konnte. Er hatte keine Ahnung, was ihn erwartete.",
+    "In der Firma wartete schon seine Chefin, Frau Keller. Sie zeigte ihm sein Büro und stellte ihn den Kollegen vor. Alle waren freundlich, aber Ahmet konnte sich die vielen Namen einfach nicht merken. Das war ihm ziemlich peinlich.",
+    "Zum Mittagessen gingen alle gemeinsam in die Kantine. Dort erzählte ein älterer Kollege von seiner eigenen Erfahrung: An seinem ersten Tag hatte er den Chef aus Versehen für einen neuen Praktikanten gehalten. Alle lachten, und Ahmet konnte sich endlich ein bisschen entspannen.",
+    "Am Abend rief er seine Mutter an. „Und, wie war es?“, wollte sie wissen. „Anstrengend“, antwortete er, „aber ich habe einen guten Eindruck. Ich glaube, ich werde es hier schaffen.“"
+   ],
+   "names": [
+    "Ahmet",
+    "Stuttgart",
+    "Keller"
+   ],
+   "glosses": [
+    {
+     "word": "Ingenieur",
+     "reading": "der Ingenieur",
+     "meaning": "engineer"
+    },
+    {
+     "word": "Kantine",
+     "reading": "die Kantine",
+     "meaning": "staff canteen"
+    },
+    {
+     "word": "Versehen",
+     "reading": "aus Versehen",
+     "meaning": "by mistake"
+    },
+    {
+     "word": "Praktikanten",
+     "reading": "der Praktikant",
+     "meaning": "intern"
+    },
+    {
+     "word": "anstrengend",
+     "reading": "",
+     "meaning": "tiring"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-cleaning-plan",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "Der Putzplan",
+   "paragraphs": [
+    "„Leute, wir müssen reden. Die Küche sieht furchtbar aus. Seit Tagen steht das schmutzige Geschirr in der Spüle.“",
+    "„Das ist nicht von mir, Julia. Ich habe die ganze Woche fast nur in der Uni gegessen.“",
+    "„Ich weiß, Max. Ich will auch niemandem die Schuld geben. Aber so geht es nicht weiter. Ich schlage einen Putzplan vor.“",
+    "„Und wie soll der aussehen?“",
+    "„Ganz einfach: Wir sind zu dritt, also gibt es drei Aufgaben. Einer putzt die Küche, einer das Bad, und einer bringt den Müll raus und saugt den Flur. Jede Woche wechseln wir.“",
+    "„Klingt fair. Aber was passiert, wenn jemand seine Aufgabe vergisst?“",
+    "„Dann muss er in der nächsten Woche für alle kochen“, sagte Julia und lachte.",
+    "„Na gut, das ist ein guter Grund, nichts zu vergessen. Ich hänge den Plan gleich an den Kühlschrank.“"
+   ],
+   "names": [
+    "Julia",
+    "Max"
+   ],
+   "glosses": [
+    {
+     "word": "Putzplan",
+     "reading": "der Putzplan",
+     "meaning": "cleaning rota"
+    },
+    {
+     "word": "Geschirr",
+     "reading": "das Geschirr",
+     "meaning": "dishes"
+    },
+    {
+     "word": "Spüle",
+     "reading": "die Spüle",
+     "meaning": "kitchen sink"
+    },
+    {
+     "word": "saugen",
+     "reading": "",
+     "meaning": "to vacuum"
+    },
+    {
+     "word": "Flur",
+     "reading": "der Flur",
+     "meaning": "hallway"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-bike-city",
+   "level": 2,
+   "kind": "info",
+   "title": "Mit dem Fahrrad durch die Stadt",
+   "paragraphs": [
+    "In vielen deutschen Städten fahren immer mehr Menschen mit dem Fahrrad zur Arbeit, zur Schule oder zum Einkaufen. Das Fahrrad ist billig, gesund und gut für die Umwelt.",
+    "Besonders bekannt dafür ist Münster in Nordrhein-Westfalen. Dort gibt es mehr Fahrräder als Einwohner, und um die Altstadt führt ein breiter Weg nur für Radfahrer und Fußgänger.",
+    "Wer in Deutschland Fahrrad fährt, muss einige Regeln kennen. Man fährt auf dem Radweg, wenn es einen gibt, sonst meistens auf der Straße. Im Dunkeln braucht das Fahrrad Licht, und beim Abbiegen gibt man mit der Hand ein Zeichen.",
+    "Ein Helm ist in Deutschland keine Pflicht, aber viele Experten empfehlen ihn. Gerade Kinder tragen fast immer einen Helm.",
+    "Immer mehr Leute kaufen sich außerdem ein E-Bike. Damit kann man auch weite Strecken oder Berge ohne große Mühe schaffen."
+   ],
+   "names": [
+    "Münster",
+    "Nordrhein-Westfalen"
+   ],
+   "glosses": [
+    {
+     "word": "Altstadt",
+     "reading": "die Altstadt",
+     "meaning": "old town"
+    },
+    {
+     "word": "Fußgänger",
+     "reading": "der Fußgänger",
+     "meaning": "pedestrian"
+    },
+    {
+     "word": "Radweg",
+     "reading": "der Radweg",
+     "meaning": "cycle lane"
+    },
+    {
+     "word": "Pflicht",
+     "reading": "die Pflicht",
+     "meaning": "obligation, requirement"
+    },
+    {
+     "word": "E-Bike",
+     "reading": "das E-Bike",
+     "meaning": "electric bicycle"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-grandma",
+   "level": 2,
+   "kind": "story",
+   "title": "Oma und das Handy",
+   "paragraphs": [
+    "Meine Oma ist über achtzig Jahre alt und wohnt allein in einem kleinen Dorf. Zum Geburtstag haben wir ihr ein Handy geschenkt, damit sie uns öfter sehen kann.",
+    "Zuerst war sie gar nicht begeistert. „Was soll ich denn mit so einem Ding?“, fragte sie. „Ich habe doch ein Telefon.“",
+    "Also bin ich am Wochenende zu ihr gefahren und habe ihr alles erklärt: wie man anruft, wie man Fotos macht und wie man Nachrichten schreibt. Am Anfang drückte sie oft auf die falschen Tasten, aber sie gab nicht auf.",
+    "Zwei Wochen später bekam ich die erste Nachricht von ihr. Sie war ziemlich kurz und hatte viele Fehler, aber am Ende stand ein lachendes Gesicht.",
+    "Heute ruft sie uns fast jeden Abend mit Video an. Neulich hat sie sogar angefangen, Fotos von ihrem Garten zu schicken. Manchmal frage ich mich, wer hier eigentlich wem etwas beigebracht hat."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "Tasten",
+     "reading": "die Taste, die Tasten",
+     "meaning": "key, button"
+    },
+    {
+     "word": "lachendes Gesicht",
+     "reading": "",
+     "meaning": "smiley face"
+    }
+   ]
+  }
+ ]
+}

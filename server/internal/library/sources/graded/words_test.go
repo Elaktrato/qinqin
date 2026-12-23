@@ -1,0 +1,291 @@
+package graded_test
+
+import (
+	"bufio"
+	"compress/gzip"
+	"context"
+	"database/sql"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strings"
+	"testing"
+	"unicode"
+
+	"qinqin/internal/dict"
+	"qinqin/internal/lang"
+	"qinqin/internal/lemma"
+	"qinqin/internal/lemmaforms"
+	"qinqin/internal/pack"
+)
+
+// wordPacks are the shipped packs the level check reads a word language's texts with: its dictionary (the one the
+// language's level list belongs to) and, where the language has one, its form index.
+var wordPacks = map[string][]string{
+	"de": {"enwiktionary-de-en"},
+	"ru": {"ru-words", "ru-forms"},
+	"pt": {"pt-words", "pt-forms"},
+}
+
+// dataDir is plugins/data of the repository.
+func dataDir(parts ...string) string {
+	return filepath.Join(append([]string{"..", "..", "..", "..", "..", "plugins", "data"}, parts...)...)
+}
+
+// textWords are the lower-case words of texts (runs of letters and combining marks), each hyphenated or apostrophe
+// word also in its parts.
+func textWords(language string, texts []string) map[string]bool {
+	out := map[string]bool{}
+	for _, t := range texts {
+		for _, w := range strings.FieldsFunc(t, func(r rune) bool {
+			return !unicode.IsLetter(r) && !unicode.Is(unicode.Mn, r) && r != '-' && r != '\'' && r != '’'
+		}) {
+			w = strings.Trim(w, "-'’")
+			if w == "" {
+				continue
+			}
+			out[lemmaforms.Key(language, w)] = true
+			out[strings.ToLower(w)] = true
+			for _, part := range strings.FieldsFunc(w, func(r rune) bool { return r == '-' || r == '\'' || r == '’' }) {
+				out[lemmaforms.Key(language, part)] = true
+				out[strings.ToLower(part)] = true
+			}
+		}
+	}
+	return out
+}
+
+// importWords imports the language's wordPacks into sqlDB, cut down to what reading texts can reach: the form
+// index rows of the texts' words, and the dictionary entries written as a word, a lemma the form index or the
+// lemma rules lead a word to, a separable verb of a word and a particle, or (in a language with compounds) a part
+// of a word. Without a form index pack or dictionary on disk (make data) the test fails.
+func importWords(t *testing.T, sqlDB *sql.DB, language string, texts []string) {
+	t.Helper()
+	ctx := context.Background()
+	words := textWords(language, texts)
+	keep := map[string]bool{}
+	for w := range words {
+		keep[w] = true
+	}
+	profile := lang.ProfileOf(language)
+	registerRules(t, language)
+	if tb := lemma.For(language); tb != nil {
+		for w := range words {
+			for _, c := range tb.Deinflect(w) {
+				keep[strings.ToLower(c.Form)] = true
+			}
+		}
+	}
+	for w := range words {
+		for _, p := range profile.SeparableParticles {
+			keep[p+w] = true
+		}
+	}
+	packs := wordPacks[language]
+	if len(packs) == 0 {
+		t.Fatalf("no word packs listed for %s (wordPacks)", language)
+	}
+	// Form index packs first: their lemmas widen the dictionary cut.
+	ordered := slices.Clone(packs)
+	slices.SortStableFunc(ordered, func(a, b string) int { return boolInt(!isForms(a)) - boolInt(!isForms(b)) })
+	for _, id := range ordered {
+		src := dataDir(id)
+		dir := t.TempDir()
+		raw, err := os.ReadFile(filepath.Join(src, "manifest.json"))
+		if err != nil {
+			t.Fatalf("%s: %v (run make data)", id, err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "manifest.json"), raw, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if isForms(id) {
+			cutForms(t, language, filepath.Join(src, lemmaforms.File+".gz"), filepath.Join(dir, lemmaforms.File+".gz"), words, keep)
+			p, err := pack.LoadPack(dir)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := lemmaforms.Import(ctx, sqlDB, p); err != nil {
+				t.Fatalf("%s: %v", id, err)
+			}
+			continue
+		}
+		cutDictionary(t, filepath.Join(src, "dictionary.json"), filepath.Join(dir, "dictionary.json"), words, keep, profile.Compounds)
+		p, err := pack.LoadPack(dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := dict.ImportLexicon(ctx, sqlDB, &p); err != nil {
+			t.Fatalf("%s: %v", id, err)
+		}
+	}
+}
+
+func isForms(id string) bool { return strings.HasSuffix(id, "-forms") }
+
+func boolInt(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+// cutForms copies the rows of a forms-tsv.gz whose form is one of words, and adds their lemmas to keep.
+func cutForms(t *testing.T, language, from, to string, words, keep map[string]bool) {
+	t.Helper()
+	in, err := os.Open(from)
+	if err != nil {
+		t.Fatalf("%v (run make data)", err)
+	}
+	defer in.Close()
+	zr, err := gzip.NewReader(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := os.Create(to)
+	if err != nil {
+		t.Fatal(err)
+	}
+	zw := gzip.NewWriter(out)
+	sc := bufio.NewScanner(zr)
+	sc.Buffer(make([]byte, 1<<20), 1<<20)
+	for sc.Scan() {
+		line := sc.Text()
+		cols := strings.Split(line, "\t")
+		if len(cols) < 2 || strings.HasPrefix(line, "#") {
+			continue
+		}
+		if words[lemmaforms.Key(language, cols[0])] || words[strings.ToLower(cols[0])] {
+			if _, err := zw.Write([]byte(line + "\n")); err != nil {
+				t.Fatal(err)
+			}
+			keep[strings.ToLower(cols[1])] = true
+		}
+	}
+	if err := sc.Err(); err != nil {
+		t.Fatal(err)
+	}
+	if err := zw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := out.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// cutDictionary copies the entries of a dictionary.json whose written form (lower case) is in keep, or, with
+// compounds, is a part of at least three letters of one of words.
+func cutDictionary(t *testing.T, from, to string, words, keep map[string]bool, compounds bool) {
+	t.Helper()
+	raw, err := os.ReadFile(from)
+	if err != nil {
+		t.Fatalf("%v (run make data)", err)
+	}
+	var file map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &file); err != nil {
+		t.Fatal(err)
+	}
+	var entries []json.RawMessage
+	if err := json.Unmarshal(file["entries"], &entries); err != nil {
+		t.Fatal(err)
+	}
+	var list []string
+	for w := range words {
+		list = append(list, w)
+	}
+	var kept []json.RawMessage
+	for _, e := range entries {
+		var head struct {
+			Written string `json:"written"`
+		}
+		if err := json.Unmarshal(e, &head); err != nil {
+			t.Fatal(err)
+		}
+		w := strings.ToLower(head.Written)
+		ok := keep[w]
+		if !ok && compounds && len([]rune(w)) >= 3 {
+			ok = slices.ContainsFunc(list, func(x string) bool { return strings.Contains(x, w) })
+		}
+		if ok {
+			kept = append(kept, e)
+		}
+	}
+	body, err := json.Marshal(kept)
+	if err != nil {
+		t.Fatal(err)
+	}
+	file["entries"] = body
+	out, err := json.Marshal(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(to, out, 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// registerRules registers the language's shipped lemma rules pack (plugins/data/<language>-lemma), as a server
+// that installed it has them.
+func registerRules(t *testing.T, language string) {
+	t.Helper()
+	raw, err := os.ReadFile(dataDir(language+"-lemma", "rules.json"))
+	if os.IsNotExist(err) {
+		return
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	tb, err := lemma.Parse(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lemma.Register(tb)
+}
+
+// formOfGloss finds the lemmas a short form entry's gloss names ("first-person singular present of sein – to be",
+// "dative masculine/neuter singular of der: the", "contraction of zu + der", "past participle of gehen").
+var formOfGloss = regexp.MustCompile(`(?:\bof|\+) (\p{L}+)`)
+
+// formsOf maps each lower-case word of words that a dictionary of the language's wordPacks has a form entry for
+// (German: the irregular forms and the inflected articles and pronouns, which the lemma rules do not reach) to the
+// lemmas its glosses name. The level check counts such a word at its lemma's level: bin at sein's, dem at der's.
+func formsOf(t *testing.T, language string, words map[string]bool) map[string][]string {
+	t.Helper()
+	out := map[string][]string{}
+	for _, id := range wordPacks[language] {
+		if isForms(id) {
+			continue
+		}
+		raw, err := os.ReadFile(dataDir(id, "dictionary.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var file struct {
+			Entries []struct {
+				Written string   `json:"written"`
+				Glosses []string `json:"glosses"`
+			} `json:"entries"`
+		}
+		if err := json.Unmarshal(raw, &file); err != nil {
+			t.Fatal(err)
+		}
+		for _, e := range file.Entries {
+			w := strings.ToLower(e.Written)
+			if !words[w] {
+				continue
+			}
+			for _, g := range e.Glosses {
+				if !strings.Contains(g, " of ") {
+					continue
+				}
+				for _, m := range formOfGloss.FindAllStringSubmatch(g, -1) {
+					if !slices.Contains(out[w], m[1]) {
+						out[w] = append(out[w], m[1])
+					}
+				}
+			}
+		}
+	}
+	return out
+}

@@ -33,7 +33,7 @@ func TestGradedCatalogue(t *testing.T) {
 		return out.Texts
 	}
 	all, zh, ja, es := get(""), get("?language=zh"), get("?language=ja"), get("?language=es")
-	if len(all) != 35 || len(zh) != 20 || len(ja) != 15 || es == nil || len(es) != 0 {
+	if len(all) != 80 || len(zh) != 20 || len(ja) != 15 || es == nil || len(es) != 0 {
 		t.Fatalf("all %d, zh %d, ja %d, es %v", len(all), len(zh), len(ja), es)
 	}
 	if resp := doJSON(t, http.MethodGet, ts.URL, "/api/library/graded?language=Z!", alice, nil); resp.StatusCode != http.StatusBadRequest {

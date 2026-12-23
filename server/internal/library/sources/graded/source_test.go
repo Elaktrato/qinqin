@@ -27,10 +27,11 @@ func TestShippedFiles(t *testing.T) {
 			t.Errorf("%s: the attribution does not say the texts were reviewed by agents", f.Language)
 		}
 	}
-	if !slices.Equal(langs, []string{"ja", "zh"}) {
-		t.Fatalf("languages %v, want [ja zh]", langs)
+	want := []string{"de", "ja", "pt", "ru", "zh"}
+	if !slices.Equal(langs, want) {
+		t.Fatalf("languages %v, want %v", langs, want)
 	}
-	if got := graded.Languages(); !slices.Equal(got, []string{"ja", "zh"}) {
+	if got := graded.Languages(); !slices.Equal(got, want) {
 		t.Fatalf("Languages() = %v", got)
 	}
 }
@@ -105,8 +106,12 @@ func TestCatalogue(t *testing.T) {
 	all := graded.Catalogue("")
 	zh := graded.Catalogue("zh")
 	ja := graded.Catalogue("ja")
-	if len(all) != len(zh)+len(ja) || len(zh) != 20 || len(ja) != 15 {
-		t.Fatalf("catalogue: %d all, %d zh, %d ja", len(all), len(zh), len(ja))
+	de, ru, pt := graded.Catalogue("de"), graded.Catalogue("ru"), graded.Catalogue("pt")
+	if len(all) != len(zh)+len(ja)+len(de)+len(ru)+len(pt) || len(zh) != 20 || len(ja) != 15 || len(de) != 15 || len(ru) != 15 || len(pt) != 15 {
+		t.Fatalf("catalogue: %d all, %d zh, %d ja, %d de, %d ru, %d pt", len(all), len(zh), len(ja), len(de), len(ru), len(pt))
+	}
+	if d := de[0]; d.Scheme != "de-levels" || d.LevelName != "≈ A1" || d.Levels != 3 || d.Length <= 0 {
+		t.Fatalf("de entry = %+v", d)
 	}
 	if len(graded.Catalogue("es")) != 0 {
 		t.Fatal("es is not empty")
@@ -119,5 +124,22 @@ func TestCatalogue(t *testing.T) {
 		if zh[i].Level < zh[i-1].Level {
 			t.Fatalf("zh is not in level order at %s", zh[i].ID)
 		}
+	}
+}
+
+// TestLength: a Han language's text is as long as its letters, a word language's as its words (a hyphenated or
+// apostrophe word is one word).
+func TestLength(t *testing.T) {
+	zh := graded.Text{Paragraphs: []string{"“你好！”", "我是学生。"}}
+	if n := graded.Length("zh", zh); n != 6 {
+		t.Errorf("zh length %d, want 6", n)
+	}
+	pt := graded.Text{Paragraphs: []string{"— Olá! Chamo-me Sofia.", "O pequeno-almoço é às sete d’aqui."}}
+	if n := graded.Length("pt", pt); n != 9 {
+		t.Errorf("pt length %d, want 9", n)
+	}
+	ru := graded.Text{Paragraphs: []string{"Ты хорошо говоришь по-русски!"}}
+	if n := graded.Length("ru", ru); n != 4 {
+		t.Errorf("ru length %d, want 4", n)
 	}
 }
