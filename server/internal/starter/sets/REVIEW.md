@@ -1,7 +1,7 @@
-# Starter words: review notes (#275, #724, #748, #209)
+# Starter words: review notes (#275, #724, #748, #207, #209)
 
-The Russian set (#724), the European Portuguese set (#748) and the Korean set (#209) have their own sections,
-"Russian (#724)", "European Portuguese (#748)" and "Korean (#209)", at the end.
+The Russian set (#724), the European Portuguese set (#748), the Spanish set (#207) and the Korean set (#209) have their
+own sections, "Russian (#724)", "European Portuguese (#748)", "Spanish (#207)" and "Korean (#209)", at the end.
 
 `starter-zh.json` (146 words) and `starter-ja.json` (145 words) were chosen for qinqin and **reviewed by agents
 acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`; the `attribution` says so). The owner
@@ -383,6 +383,99 @@ guarda-chuva.
 
 ler (a plain reading picture), paragem (a bus-pictogram stop sign), comer (a person eating), noite and manhã (pictures
 that do not read as sunset), prato (a flat plate).
+
+## Malay (#210, 2026-12-23)
+
+`starter-ms.json`: 158 everyday words of Standard Malay of Malaysia, each named by its `enwiktionary-ms-en` key (the
+word itself; four, matahari, sup, tiket and sofa, resolve to `ms-en-ai`), with an English review gloss and no German
+one (no Malay pack has German meanings). The pictures reuse the Portuguese set's concepts for the same meanings; the
+seasons, snow, the tram, the metro, cheese and church were left out as not everyday in Malaysia, and local words with
+OpenMoji pictures were added (masjid, kelapa, mangga, cili, gajah, monyet, harimau, nanas, tembikai, teksi, pulau).
+
+**Review.** One agent acting as a teacher of Malaysian Malay (DBP usage) read every word, gloss and picture. Applied:
+abang "older brother" and kakak "older sister" (not "brother", "sister"); ayam "chicken" (not "hen"); baju "top
+(clothing)"; bandar "town, city"; kaki "foot, leg"; oren with an orange-fruit picture (OpenMoji 1F34A, so it does not
+read as the colour); added nyamuk, cicak, ketam, udang, jagung, mi, penyu, kampung and orang utan. sifar, not kosong,
+for zero (kosong's first meaning is "empty"). Kept: bapa (ayah is the home word; bapa the standard one), datuk (also
+a title; atuk/tok at home), the bare roots dengar and tulis beside berenang (all common as written), anjing.
+
+**Meanings.** The card shows the meaning pack's first meaning: buku, bintang, teh, surat and others led with a rare
+meaning in Wiktionary's order; `server/tools/malaypacks/sense-first.tsv` (REVIEW-senses.md there) puts the everyday one
+first in the pack build. lelaki and perempuan lead with "male", "female" (fine for man, woman).
+
+## Spanish (#207)
+
+`starter-es.json` (151 words) was chosen for qinqin by an agent acting as a native-speaker teacher of the Spanish of
+Spain and **reviewed by agents acting as native-speaker teachers, not yet by a person** (two teachers, one of them
+German-speaking, and an adjudicator; "The review" below). `humanReviewed: false`; the `attribution` says so. Licence:
+CC BY 4.0 (`NOTICE`).
+
+### How it was made
+
+1. **Pool.** Common, picturable words of Spain from `es-words` (the release packs of 2026-12-23): Spain's vocabulary
+   only (coche, zumo, móvil, ordenador, patata, gafas, autobús, bolígrafo, nevera, tarta), never a word `es-words`
+   labels Latin American (`variety` LatAm) or old. Each word names its `es-words` entry by key, so a homograph whose
+   first entry is another word takes the right one: `café|noun` (not the Latin American adjective "brown"),
+   `helado|noun`, `chico|noun`, `vestido|noun`, `cerdo|noun`, `móvil|noun`, `naranja|noun`; the colours name the
+   adjective (`negro|adjective`, `rosa|adjective`).
+2. **Draft (the builder, 2026-12-23).** The Portuguese set's structure and order, word for word where Spain has the
+   same everyday word, with the same pictures (hand-made map rows keyed by the `es-words` key in
+   `scripts/images/<pack>/manual.tsv` and `map.tsv`, 103 OpenMoji and 48 Mulberry; no new picture). Every word has an
+   English and a German review gloss and a meaning in both `enwiktionary-es-en` and `dewiktionary-es-de`.
+3. **Changes against the Portuguese list.** Out for want of a German meaning in `dewiktionary-es-de`: plátano (banana),
+   metro (`metro|noun|2`), falda, tenedor, váter, frigorífico (nevera instead), pantalones (pantalón instead). Out
+   because the card's first meaning is another word: tienda (tent), billete (banknote); entrada (entrance) not taken
+   for the ticket picture. Out: conejo (a common vulgar slang meaning in Spain). In their places: tomate, oso,
+   elefante, limón, camión, sandía, galleta, león.
+4. **Checked by the tests**: every word resolves to its key in a cut of the release packs (`../testdata/es`), the
+   variety is not Latin American or old, every noun has a gender (for el/la on a future Starter front), the word has a
+   meaning in both meaning packs, it gets the picture the set names, and no English gloss, German gloss or picture is
+   used twice (`dictionaries_test.go`, `esfixture_test.go`, `starter_test.go`).
+
+### Open questions for the reviewers (answered in "The review" below)
+
+- **Meaning packs (the card shows them):** German avión opens with "Mehlschwalbe" (house martin), ratón with
+  "Computermaus", uva with "Wein", pelota and huevo list "Testikel", leche, perro and pez carry slang or insults
+  second; English carne opens with "flesh", profesor with "professor", coche with a regional label, zapatilla's first
+  meaning is Catalan. Which are release-blocking (as Portuguese listed them)?
+- **Words:** madre/padre or mamá/papá for a first list; escuela or colegio for the school picture; nevera or
+  frigorífico; tarta for the birthday-cake picture; pelota or balón for the football; camión's gloss "lorry".
+- **Order and look-alikes:** the Portuguese order was kept; check tomate/manzana/fresa, limón/naranja,
+  camión/autobús/coche, oso/elefante/león and the Mulberry family diagrams.
+- **No Starter mode for Spanish yet** (`starterProfile`, `docs/contracts/starter/stages.json`): the set ships but no
+  workspace offers it until a Spanish profile with its stages and its article rule (el, la, los, las; *el agua*) is
+  added. The Sources page text (`sources.core.starterWords`, `sources.core.topicLabels` in eight languages) should
+  name Spanish once the review has run.
+
+### The review (2026-12-23)
+
+The set and the Spanish theme decks (`plugins/data/es-decks/REVIEW.md`) went as one packet each to two agents working
+independently (no tools), then to an adjudicator who saw both reviews and decided every finding:
+
+- `es-teacher-1`: a native speaker of the Spanish of Spain from Salamanca, who teaches Spanish to adult beginners.
+- `es-teacher-2`: a native speaker of the Spanish of Spain from Madrid who also speaks German and teaches
+  German-speaking learners; read the German glosses and meanings with the Spanish.
+- `es-adjudicator`.
+
+On the set, `es-teacher-1` raised 28 findings (22 accepted as proposed, 4 with changes, 2 refused), `es-teacher-2` 39
+(35, 3, 1). Refused: escuela → colegio (S45: escuela is the general word and fits the picture; colegio is taught in both
+false-friend decks), dropping „rücken“ from correr (S125: *córrete un poco* is everyday Spain usage) and a plural note
+(S105).
+
+Applied to `starter-es.json`: pelota's picture is OpenMoji 1F3BE (a small ball; a football is a *balón*), barco is
+"boat, ship" / „Schiff, Boot“ with the ship 1F6A2 (a sailing boat is a *velero*), tarta „Torte, Kuchen“, televisión
+"television, TV" / „Fernsehen, Fernseher“, regalo "gift, present"; the map rows of pelota and barco changed with them
+(`scripts/images/openmoji/manual.tsv` and `map.tsv`; the images packs need a rebuild to serve them). Not applied:
+naranja's picture stays Mulberry `orange`, which the review took for the colour swatch: Mulberry's
+`symbol-info.csv` (the pinned 3.6.1) files it under Food Fruit, and `pt` uses it for laranja.
+
+62 of the 339 lines of `server/tools/spanishpacks/gloss-overrides.tsv` are the Starter words' meanings (vulgar and
+slang senses removed or labelled: perro, pelota, huevo, leche, cuchara, oso …; avión's „Mauersegler“ out and
+„Mehlschwalbe“ last; the word before its definition: hombre „Mann“, silla „Stuhl“, barco „Schiff“, profesor; carta's
+"map" now "playing card"; gato the car jack).
+
+Follow-up: escribir's conjugation offers the archaic participle *escripto* beside *escrito* (S101). `spanishpacks`
+has no override for table forms; it is noted in `server/tools/spanishpacks/REVIEW.md`.
 
 ## Korean (#209)
 

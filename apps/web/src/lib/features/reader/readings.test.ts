@@ -193,12 +193,12 @@ describe('ReadingsController as the one match source', () => {
 		expect(deReadings).not.toHaveBeenCalled();
 	});
 
-	it('a language whose words the Reader does not read (Spanish): no word states', async () => {
+	it('a language whose words the Reader does not read (French): no word states', async () => {
 		const segment = vi.fn(async () => []);
 		const c = new ReadingsController(segment);
 		await c.run({
 			key: 'e',
-			lang: 'es',
+			lang: 'fr',
 			runs,
 			start: 0,
 			display: display({ highlightWords: true }),

@@ -10,6 +10,7 @@ vi.mock('#lib/api/libraryShare.ts', async (orig) => ({
 	loadSharedBooks: vi.fn(() => Promise.resolve({ withMe: [], mine: [] }))
 }));
 vi.mock('#lib/api/library.ts', () => ({
+	listSources: vi.fn(() => Promise.resolve([{ id: 'graded', name: 'Graded readers', languages: ['ja', 'zh'] }])),
 	listBooks: vi.fn(),
 	listAllBooks: vi.fn(),
 	previewImport: vi.fn(),

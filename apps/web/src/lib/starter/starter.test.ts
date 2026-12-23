@@ -299,6 +299,23 @@ describe('Starter mode and hidden romanisation (#284)', () => {
 	});
 });
 
+describe('Malay Starter fronts (#210)', () => {
+	const kucing = { language: 'ms', written: 'kucing', readings: [{ type: 'ipa', value: '/ˈkut͡ʃiŋ/' }] };
+	const word = { usuallyKana: false };
+	it('stages 1 and 2 show the word as it is written, never the IPA', () => {
+		expect(starterProfile('ms-MY')).toBe('ms');
+		for (const stage of [1, 2]) {
+			expect(starterFront('ms', stage, word, kucing)?.main).toBe('kucing');
+		}
+	});
+	it('the third stage is the normal card, the picture on the front, then a hint', () => {
+		expect(starterFront('ms', 3, word, kucing)).toBeNull();
+		expect(starterForcedHints('ms', 1, word)).toEqual({ picture: 'always', reading: 'never' });
+		expect(starterForcedHints('ms', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
+		expect([1, 2, 3].map((s) => stageNote('ms', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+});
+
 describe('Portuguese Starter fronts (#748)', () => {
 	const noun = (written: string, grammar: object) => ({
 		language: 'pt',

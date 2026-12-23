@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"qinqin/tools/internal/packkit"
 )
 
 // The meaning-pack gaps the Portuguese Starter cards showed (build 51056719839, P15 review round 1; #742, #736), on
@@ -115,7 +117,7 @@ func TestGlossOverrideAddRemove(t *testing.T) {
 		"lang\tkey\tgloss\tnew\treason\nen\tk\t+\t-\tr\n",
 		"lang\tkey\tgloss\tnew\treason\nen\tk\t+first\tb\tr\n",
 	} {
-		if _, err := parseGlossOverrides(strings.NewReader(bad)); err == nil {
+		if _, err := packkit.ParseGlossOverrides(strings.NewReader(bad)); err == nil {
 			t.Errorf("%q parses", bad)
 		}
 	}

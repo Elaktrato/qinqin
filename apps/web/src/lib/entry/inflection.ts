@@ -7,7 +7,10 @@
 
 import { stripStress } from '#lib/languages/stress.ts';
 
-/** The declension rows: the German four cases, the Russian six, and a Russian adjective's short form. */
+/**
+ * The declension rows: the German four cases, the Russian six, the Lithuanian seven (its locative and vocative, #206),
+ * and a Russian adjective's short form.
+ */
 export const CASES = [
 	'nominative',
 	'genitive',
@@ -15,13 +18,29 @@ export const CASES = [
 	'accusative',
 	'instrumental',
 	'prepositional',
+	'locative',
+	'vocative',
 	'short'
 ] as const;
 export type Case = (typeof CASES)[number];
-/** The declension columns: a noun's numbers; a Russian adjective's genders and the plural. */
-export const NUMBERS = ['singular', 'masculine', 'feminine', 'neuter', 'plural'] as const;
+/**
+ * The declension columns: a noun's numbers; a Russian adjective's genders and the plural; a Lithuanian adjective's
+ * genders in the singular and the plural (#206).
+ */
+export const NUMBERS = [
+	'singular',
+	'masculine',
+	'feminine',
+	'neuter',
+	'plural',
+	'masculine-plural',
+	'feminine-plural'
+] as const;
 export type GrammaticalNumber = (typeof NUMBERS)[number];
-/** The tenses in table order: German's and Russian's, and Portuguese's (indicative, conditional, subjunctive, personal infinitive). */
+/**
+ * The tenses in table order: German's and Russian's, Portuguese's (indicative, conditional, subjunctive, personal
+ * infinitive) and Lithuanian's past frequentative (#206).
+ */
 export const TENSES = [
 	'present',
 	'preterite',
@@ -30,6 +49,7 @@ export const TENSES = [
 	'future',
 	'conditional',
 	'past',
+	'past-frequentative',
 	'perfect',
 	'subjunctive-ii',
 	'present-subjunctive',
@@ -196,7 +216,7 @@ export function hasInflection(i: Inflection): boolean {
 
 /**
  * The pronoun of each row of a conjugation table in the studied language (data in that language, not interface text):
- * German, Russian (its past by gender: он, она́, оно́, они́) and European Portuguese (#736); a language without a list
+ * German, Russian (its past by gender: он, она́, оно́, они́), European Portuguese (#736), Lithuanian (#206) and Spanish (#207); a language without a list
  * shows none.
  */
 const PRONOUN_LISTS: Readonly<Record<string, Readonly<Partial<Record<Person, string>>>>> = {
@@ -213,7 +233,17 @@ const PRONOUN_LISTS: Readonly<Record<string, Readonly<Partial<Record<Person, str
 		neuter: 'оно́',
 		plural: 'они́'
 	},
-	pt: { '1s': 'eu', '2s': 'tu', '3s': 'ele/ela/você', '1p': 'nós', '2p': 'vós', '3p': 'eles/elas/vocês' }
+	pt: { '1s': 'eu', '2s': 'tu', '3s': 'ele/ela/você', '1p': 'nós', '2p': 'vós', '3p': 'eles/elas/vocês' },
+	lt: { '1s': 'aš', '2s': 'tu', '3s': 'jis/ji', '1p': 'mes', '2p': 'jūs', '3p': 'jie/jos' },
+	// The Spanish of Spain (#207): vosotros is taught, ustedes is the formal plural.
+	es: {
+		'1s': 'yo',
+		'2s': 'tú',
+		'3s': 'él/ella/usted',
+		'1p': 'nosotros/nosotras',
+		'2p': 'vosotros/vosotras',
+		'3p': 'ellos/ellas/ustedes'
+	}
 };
 
 /** pronounsOf: the pronoun list of a study language (its primary subtag); empty for a language without one. */
@@ -223,10 +253,11 @@ export function pronounsOf(language: string): Readonly<Partial<Record<Person, st
 
 /**
  * The imperative's addressees where they differ from the conjugation's pronouns: a Portuguese imperative's third
- * persons are said to você and vocês (#736).
+ * persons are said to você and vocês (#736), a Spanish one's to usted and ustedes (#207).
  */
 const IMPERATIVE_PRONOUNS: Readonly<Record<string, Readonly<Partial<Record<Person, string>>>>> = {
-	pt: { '3s': 'você', '3p': 'vocês' }
+	pt: { '3s': 'você', '3p': 'vocês' },
+	es: { '3s': 'usted', '3p': 'ustedes' }
 };
 
 /** imperativePronounsOf: the pronoun shown beside each imperative form of a study language. */

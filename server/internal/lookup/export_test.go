@@ -65,3 +65,10 @@ func WordProbes(language string, rules *lemma.Table, window string) ([]WordProbe
 
 // SetOlderLeft sets how many more distinct words c lets olderParts read.
 func SetOlderLeft(c *Cache, n int) { c.olderLeft = n }
+
+// FormsRead reports whether c holds the form index's read of key, rows or
+// none.
+func FormsRead(c *Cache, key string) bool {
+	_, ok := c.lemmaForms[key]
+	return ok
+}

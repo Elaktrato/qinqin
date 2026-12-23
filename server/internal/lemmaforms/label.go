@@ -11,7 +11,8 @@ import (
 // form (animacy, aspect, transitivity, a proper name) are not named.
 // Portuguese packs (#741) use the project's: PINF, GER, PCP, CNTR, dimin, augm, pret,
 // imperf, plupf, cond, subj, neg, beside the shared ones (pres, futr, impr,
-// the persons, genders and numbers). Each group is named in this order: the
+// the persons, genders and numbers). Lithuanian packs (#206) use the shared
+// ones, loc2 for the locative and freq for the past frequentative. Each group is named in this order: the
 // kind of form, tense, mood, voice, person, case, gender, number.
 var labelGroups = [][][2]string{
 	{{"INFN", "infinitive"}, {"PRTF", "participle"}, {"PRTS", "short participle"}, {"GRND", "adverbial participle"},
@@ -19,7 +20,8 @@ var labelGroups = [][][2]string{
 		{"PINF", "personal infinitive"}, {"GER", "gerund"}, {"PCP", "past participle"}, {"CNTR", "part of a contraction"},
 		{"dimin", "diminutive"}, {"augm", "augmentative"}},
 	{{"pres", "present"}, {"past", "past"}, {"futr", "future"},
-		{"pret", "preterite"}, {"imperf", "imperfect"}, {"plupf", "pluperfect"}, {"cond", "conditional"}},
+		{"pret", "preterite"}, {"imperf", "imperfect"}, {"plupf", "pluperfect"}, {"cond", "conditional"},
+		{"freq", "past frequentative"}},
 	{{"neg", "negative"}, {"subj", "subjunctive"}, {"impr", "imperative"}},
 	{{"actv", "active"}, {"pssv", "passive"}},
 	{{"1per", "1st person"}, {"2per", "2nd person"}, {"3per", "3rd person"}},
