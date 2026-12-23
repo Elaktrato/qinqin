@@ -59,6 +59,124 @@
 		]
 	},
 	{
+		"id": "n1-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "十五年もふたを閉じたままだったピアノを、娘が弾きたいと言い出した。紹介された調律師は六十過ぎの小柄な人で、しばらく鍵盤をたたいてから、「よく眠っていましたね」と笑った。\n\n作業は二時間余り続いた。同じ音を何度も繰り返す響きが気になって、私はとうとう部屋をのぞきに行き、見当違いなことを尋ねた。「頭の中にある正しい音に、一つずつ合わせていくのですか」。調律をする人なら、聞いた音の高さを即座に言い当てる耳を持っているに違いない。そう思い込んでいたのである。\n\n調律師は首を振った。「そんな耳はありません。私が聴いているのは、音ではなくて、音と音の間です」。\n\nそう言って、二つの音を同時に鳴らし、消えていくのを待つ。言われたとおりに耳を澄ますと、響きの中に、ゆるやかな波のようなものがあった。二つの音が、完全に溶け合う関係からわずかに外れているときに生じる「うなり」だという。では、その波を消していくのが仕事なのか。そう聞くと、__また首を振られた__。\n\n二つの音を、うなりが全くなくなるまで合わせる。それを次々に繰り返していくと、一つ一つの響きは美しいのに、一回りして元の音に戻るところで、どうしてもずれが出てしまう。誰かが間違えたのではない。音とはそういうものなのだそうだ。昔は、そのずれを、めったに使わない音の組み合わせに押しつけることもあったらしい。今のピアノでは、ずれを細かく分けて、すべての音に少しずつ引き受けてもらう。だから、ほとんどの和音には、かすかなうなりがわざと残してある。「どこも完璧ではないから、どこから弾き始めても困らないんですよ」。\n\n私はそれまで、調和とは、ずれのない状態のことだと思っていた。ずれが見つかれば、どこかに誤りがあり、それを正せば済むのだと。しかし、この人の耳が確かめているのは、ずれがないことではなかった。残すべき分だけが残っているか、一か所に偏っていないか。それを、響きが消えるまで待って聴き分けているのだ。\n\n帰り際に、次はいつ頼めばよいかと聞くと、「弦はもう緩み始めていますから」と言って、半年後の日付を手帳に書き込んだ。その夜、娘がたどたどしく鳴らす音階に耳を澄ましてみたが、私にはうなりなど聞き取れなかった。ただ、どの音も少しずつ譲り合ってそこに並んでいるのだと思うと、聞き慣れたはずの音階が、前よりも奥行きのあるものに感じられた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0003-1",
+				"stem": "__また首を振られた__とあるが、なぜか。",
+				"choices": [
+					"うなりをすべてなくすことが、調律の目的ではないから",
+					"うなりは弦の古さが原因で、調律では消せないものだから",
+					"うなりではなく、一つ一つの音の高さを聴いているから",
+					"うなりを聴き分けるのは、調律師にとっても難しいから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The next paragraph explains that removing the beats everywhere makes the tuning fail when one comes full circle, so some are left on purpose. The beats come from the relation between two notes, not from old strings. Listening to each note's own pitch is the writer's first mistaken idea, already denied, and the tuner does hear the beats and shows them to the writer.",
+					"ja": "次の段落で、うなりが全くなくなるように合わせていくと最後にずれが出るため、わざとうなりを残していると説明している。うなりは二つの音の関係から生じるもので、弦の古さが原因だとは述べていない。一つ一つの音の高さを聴いているというのは、筆者が初めに抱いていた思い込みで、すでに否定されている。調律師はうなりを筆者に聴かせており、聴き分けるのが難しいとは言っていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0003-2",
+				"stem": "今のピアノの調律では、避けられないずれをどのように扱っているか。",
+				"choices": [
+					"二つの音を丁寧に合わせることを繰り返して、取り除いている。",
+					"特定の所に集まらないように、全体に薄く行き渡らせている。",
+					"弾く曲に応じて、ずれを引き受ける音をその都度変えている。",
+					"めったに使わない音の組み合わせに、まとめて負わせている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The discrepancy is divided up finely and every note takes a little of it. Putting it all on combinations that are hardly used is what was sometimes done in the past. Matching two notes perfectly again and again is exactly what produces the discrepancy, and changing the tuning for each piece is not mentioned; the point is that one can start anywhere without trouble.",
+					"ja": "ずれを細かく分け、すべての音に少しずつ引き受けてもらうとある。めったに使わない組み合わせに押しつけるのは、昔行われることのあった方法である。二つの音を完全に合わせることを繰り返すと、ずれはなくなるどころか、最後に現れてしまう。曲に応じて調律を変えるという話はなく、どこから弾いても困らないようにしてあると述べている。"
+				}
+			},
+			{
+				"id": "n1-long-text-0003-3",
+				"stem": "調律師の仕事を通して、筆者は調和についてどのように考えるようになったか。",
+				"choices": [
+					"ずれの原因となった誤りを見つけ出し、正していった結果である。",
+					"正しい音の高さを知る人だけが、作り出すことのできるものである。",
+					"ずれのない響きを目指して、少しずつ近づいていく過程である。",
+					"取り除けないずれが、偏ることなく分け合われている状態である。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer comes to see that the tuner checks whether the right amount of discrepancy is left and whether it is evenly spread, and imagines the notes giving way to one another a little. That a discrepancy is an error to be put right is what the writer believed before. The tuner says they do not have an ear that names pitches, and a sound free of discrepancies is not the goal, so harmony is not a gradual approach to it.",
+					"ja": "調律師が確かめているのは、残すべき分だけのずれが、一か所に偏らずに残っているかどうかである。筆者は、どの音も少しずつ譲り合っていると受け止めている。ずれは誤りであり、正せば済むというのは、以前の考えである。調律師は、音の高さを言い当てる耳は持っていないと話している。ずれのない響きは目標ではないので、それに近づいていく過程だとも言えない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、商談や会議の通訳を仕事とする人が書いた文章である。\n\n通訳は話す仕事だと思われている。私自身、駆け出しのころはそう信じて疑わなかった。二つの言葉の間に空白が生まれるのは、自分の力が足りない証拠だ。そう考えて、誰かが話し終えると間を置かずに訳し、訳し終えればすぐに次の言葉を待ち構えた。\n\nある商談でのことだ。日本側が価格を示すと、相手の責任者は腕を組んだまま黙り込んだ。五秒、十秒。その静けさに最初に耐えられなくなったのは、私だった。訳し方が悪かったのかもしれないと思い、先ほどの説明を、言葉を換えてもう一度繰り返したのである。すると、相手は顔を上げ、値下げを求めてきた。商談はまとまったものの、帰り道、日本側の担当者に静かに言われた。「__あの十秒は、私たちのものだったんですよ__」\n\nすぐには意味が飲み込めなかった。しかし、後で録音を聞くと、私の声には確かに焦りがにじんでいた。頼まれもしない説明の繰り返しは、相手の耳に、売る側が不安になって言い訳を始めたように響いたのだろう。相手はただ、考えていただけかもしれない。考える時間も、それを黙って待つ姿勢も、双方の大切な発言だったのに、私はそこに自分の声をかぶせてしまったのだ。\n\nそれからは、誰も話していない時間に何が起きているかを見るようになった。ためらい、怒り、計算、相手への気遣い。沈黙にも中身がある。とはいえ、それを私が言葉にするわけにはいかない。「お怒りのようです」などと言えば、それはもう通訳ではなく、私の解釈である。私にできるのは、話し手が作った間を、同じ長さのまま、向かいに座る人に手渡すことだけだ。\n\nもちろん、黙ってさえいればよいというものでもない。訳が聞き取れなかったために生まれた沈黙なら、直ちに補わなければならない。考えている沈黙か、困っている沈黙か。それを見分けるには、言葉を聞くとき以上に、視線や手元に注意を払う必要がある。何もしていないように見える数秒の間、実は、私は最も忙しく働いているのである。\n\n先日、若い同僚に、よい通訳とはどんな通訳かと聞かれた。以前の私なら、速くて正確な通訳だと答えただろう。今なら、終わった後で「通訳がいたことを忘れていました」と言われる通訳だと答える。そのためには、言葉に通じているだけでは足りない。話すことと同じくらい、話さずにいることにも、技術が要るのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0004-1",
+				"stem": "__あの十秒は、私たちのものだったんですよ__という言葉で、担当者は何を言おうとしたのか。",
+				"choices": [
+					"価格を下げるかどうかを、自分たちだけで相談する時間が必要だった。",
+					"説明を補うのは、通訳ではなく自分たちがするべきことだった。",
+					"相手の反応を黙って待つことも、自分たちの交渉の一部だった。",
+					"気まずい沈黙を破る役目は、自分たちに任せてほしかった。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer comes to see that waiting in silence was itself something the Japanese side was saying, and that it was spoiled by speaking over it. A private talk about the price is not mentioned. The other two both assume that somebody should have spoken during the ten seconds, more explanation or an end to the silence, while the point is that it should have been left alone.",
+					"ja": "筆者は後で、黙って待つ姿勢も「大切な発言」だったと理解している。つまり、沈黙を保つことが交渉の一部だったのである。価格について相談する時間が欲しかったという話はない。説明を補うのも、沈黙を破るのも、誰かがその十秒の間に話すべきだったという考えになり、黙って待つことに意味があったという趣旨と合わない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0004-2",
+				"stem": "話し合いの途中で沈黙が生まれたとき、今の筆者はどのようにしているか。",
+				"choices": [
+					"沈黙が長引かないように、直前の訳を別の言い方で繰り返す。",
+					"沈黙に込められた気持ちを読み取って、それを相手に言葉で伝える。",
+					"理由が何であっても、誰かが口を開くまで黙って待つ。",
+					"沈黙の理由を見極め、補う必要がなければそのままにしておく。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer watches eyes and hands to tell a thinking silence from a troubled one, adds something only when the interpretation was not caught, and otherwise passes the pause on as it is. Putting the feelings into words would be 私の解釈, not interpreting. Repeating in other words is the early mistake. Waiting whatever the reason is ruled out by 黙ってさえいればよいというものでもない.",
+					"ja": "視線や手元から、考えている沈黙か困っている沈黙かを見分け、訳が聞き取れなかった場合だけ補い、そうでなければ間をそのまま手渡している。込められた気持ちを言葉にすれば「私の解釈」になってしまうと述べている。別の言い方で繰り返すのは、若いころの失敗である。「黙ってさえいればよいというものでもない」とあるので、理由にかかわらず待つというのも合わない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0004-3",
+				"stem": "筆者は、どのような通訳がよい通訳だと考えているか。",
+				"choices": [
+					"当事者どうしのやり取りを妨げず、存在を感じさせない通訳",
+					"言葉の知識に頼らず、表情や態度から意味を読み取る通訳",
+					"速く正確に訳し、会話に空白を生じさせない通訳",
+					"双方の本心をくみ取り、話し合いを合意へと導く通訳"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer's answer is an interpreter of whom people say that they forgot one was there. Fast and exact, with no gap, is the ideal of the writer's early days. Leading the talks to an agreement would put the interpreter in the foreground. Knowing the languages is said to be not enough on its own, which is not the same as not relying on it.",
+					"ja": "「通訳がいたことを忘れていました」と言われるのがよい通訳だと答えている。速く正確で空白を作らないというのは、以前の筆者の理想である。話し合いを合意へ導くのでは、通訳が前に出ることになる。言葉に通じている「だけでは足りない」と述べているのであって、言葉の知識に頼らなくてよいとは言っていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-long-text-0005",
 		"section": "reading",
 		"type": "long-text",

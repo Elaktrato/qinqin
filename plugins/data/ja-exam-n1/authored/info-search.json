@@ -44,6 +44,94 @@
 		]
 	},
 	{
+		"id": "n1-info-search-0003",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなみ交通 定期券・回数券のご案内\n（運賃：市内全線、大人1回 220円）\n\n【定期券】市内全線で、何回でも乗車できます。\n| 種類 | 1か月 | 3か月 |\n| 一般定期券 | 8,800円 | 25,000円 |\n| 通学定期券 | 6,600円 | 18,800円 |\n\n・通学定期券を新しく購入する際は、学校が発行した今年度の通学証明書が必要です。学生証では購入できません。\n・続けて購入する場合、証明書は不要です。ただし、4月1日以降の最初の購入の際は、続けて購入する方も、新年度の証明書を提出してください。\n・使用開始日の14日前から購入できます。\n\n【回数券】\n| 種類 | 枚数 | 価格 | 利用できる時間 |\n| 普通回数券 | 11枚 | 2,200円 | 制限なし |\n| 昼間回数券 | 14枚 | 2,200円 | 平日の10時から16時までに乗車する場合 |\n\n・乗車1回につき1枚必要です。1枚ずつの販売はしていません。\n・有効期間は、購入日から6か月です。\n\n【販売場所】\n| 場所 | 営業時間 | 取り扱い |\n| 営業所の窓口 | 平日 9:00〜19:00　土曜日 9:00〜17:00（日曜日・祝日は休み） | すべての定期券・回数券 |\n| 駅前の券売機 | 毎日 6:00〜22:00 | 回数券、続けて購入する定期券（証明書の提出が必要な場合を除く） |\n| バスの車内 | 運行時間中 | 普通回数券のみ |\n\n【払い戻し】\n・定期券は、残りの期間が1か月以上ある場合に限り、営業所の窓口で払い戻しいたします（手数料520円）。\n・回数券は、払い戻しできません。\n\nみなみ交通 お客様窓口（営業所内）"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-info-search-0003-1",
+				"stem": "森さんは、来月、パートの仕事で平日に12日間バスに乗る。行きは朝8時台、帰りは午後3時台に乗り、それぞれ1日1回である。来月乗る分について、合計が最も安くなるように支払うと、全部でいくらになるか。",
+				"choices": [
+					"5,280円",
+					"4,840円",
+					"4,620円",
+					"4,400円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The 12 morning rides need one ordinary book (11 rides, 2,200 yen) plus one single fare (220 yen); the 12 afternoon rides are covered by one daytime book (14 rides, 2,200 yen). That makes 4,620 yen. 4,400 yen overlooks that the ordinary book has 11 tickets and one morning ride is left over. 4,840 yen uses ordinary books for both directions (two books and two single fares), and 5,280 yen pays the single fare 24 times. The monthly pass costs 8,800 yen, so it does not pay.",
+					"ja": "行きの12回は10時より前なので、普通回数券1冊（11回分、2,200円）と現金1回分（220円）で2,420円になる。帰りの12回は昼間回数券1冊（14回分、2,200円）で足りる。合計は4,620円である。4,400円は、普通回数券が11枚しかなく、行きが1回分足りないことを見落とした金額。4,840円は、帰りにも普通回数券を使い、2冊と現金2回分で計算した金額。5,280円は、24回すべてを現金で払った金額である。定期券は1か月8,800円なので、これより高くなる。"
+				}
+			},
+			{
+				"id": "n1-info-search-0003-2",
+				"stem": "大学生のカンさんは、3か月の通学定期券を持っているが、4月12日（日）で期限が切れる。続けて購入し、13日（月）の朝8時のバスから新しい定期券で乗りたい。今日は4月10日（金）で、4月になってからまだ定期券を購入していない。カンさんはどうすればよいか。",
+				"choices": [
+					"11日（土）の17時までに、学生証と今の定期券を持って営業所の窓口へ行く。",
+					"13日（月）の朝、新年度の証明書を持って営業所の窓口へ行く。",
+					"12日（日）に、今の定期券を持って駅前の券売機へ行く。",
+					"11日（土）の17時までに、新年度の証明書を持って営業所の窓口へ行く。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "This is the first purchase since 1 April, so a certificate for the new school year is needed even to continue a pass, and it has to be handed in at the office counter. The office is closed on Sunday, so Saturday until 17:00 is the last chance. A student card is not accepted in place of the certificate. The ticket machine cannot sell passes for which a certificate has to be submitted, and on Monday the office opens at 9:00, after the 8:00 bus.",
+					"ja": "4月1日以降の最初の購入なので、続けて購入する場合でも、新年度の証明書を提出しなければならない。証明書が必要な定期券は営業所の窓口で扱っており、日曜日は休みなので、土曜日の17時までに行く必要がある。学生証は証明書の代わりにならない。駅前の券売機では、証明書の提出が必要な定期券は購入できない。月曜日は、窓口が開くのが9時なので、朝8時のバスに間に合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-info-search-0004",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "さくら坂外国語学院　6月の短期コース\n\n【コース一覧】\n| コース | 期間・曜日 | 時間 | 受講料 | 教材費 |\n| A 会話初級 | 6月8日〜24日の月・水（全6回） | 18:30〜20:00 | 24,000円 | 2,000円 |\n| B 会話中級 | 6月9日〜25日の火・木（全6回） | 18:30〜20:00 | 27,000円 | 2,000円 |\n| C 発音集中 | 6月13日〜27日の土（全3回） | 10:00〜12:00 | 15,000円 | 1,000円 |\n| D ビジネス文書 | 6月13日〜27日の土（全3回） | 13:00〜16:00 | 21,000円 | 1,000円 |\n\n【費用について】\n・当学院で初めて受講する方は、上の費用のほかに入学金5,000円が必要です。\n・割引：二つ以上のコースに同時に申し込む方、または学生の方（学生証が必要）は、受講料が10％引きになります。両方に当てはまる場合も、割引は10％です。入学金と教材費は割引の対象になりません。\n\n【レベルチェック】\n・BまたはDを受講する方は、申し込む前にレベルチェック（無料、約30分）を受けてください。\n・レベルチェックは毎週水曜日と土曜日に行います。前日までに電話で予約してください。\n・過去1年以内に当学院でAを修了した方は、レベルチェックを受けずにBに申し込めます。ほかの学校の修了証は使えません。\n\n【申し込み】\n・各コースの開始日の1週間前までに、受付窓口またはホームページでお申し込みください。\n・受講料などは、申し込んだ日から5日以内にお支払いください。\n・開始日の3日前までにキャンセルした場合は、入学金を除く全額をお返しします。その後の返金はできません。\n\n窓口の受付時間：火曜日〜土曜日 10:00〜19:00（日曜日・月曜日は、窓口は休みです。月曜日の授業は行います）"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-info-search-0004-1",
+				"stem": "大学生のグエンさんは、AとCを同時に申し込む。この学院で受講するのは初めてで、学生証も持っている。グエンさんが支払う金額は、全部でいくらになるか。",
+				"choices": [
+					"43,100円",
+					"39,200円",
+					"42,800円",
+					"38,100円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The course fees are 24,000 + 15,000 = 39,000 yen, and with 10% off 35,100 yen. The materials (3,000) and the entrance fee (5,000) are not reduced, which makes 43,100 yen. 39,200 yen takes 20% off for both reasons, 42,800 yen reduces the materials as well, and 38,100 yen forgets the entrance fee.",
+					"ja": "受講料は24,000円と15,000円で39,000円、10％引きで35,100円になる。教材費の合計3,000円と入学金5,000円は割引されないので、全部で43,100円である。39,200円は、二つの割引を重ねて20％引きにした金額、42,800円は教材費まで割引した金額、38,100円は入学金を加えるのを忘れた金額である。"
+				}
+			},
+			{
+				"id": "n1-info-search-0004-2",
+				"stem": "今日は5月28日（木）である。会社員の西田さんは、6月のBを受講したい。3年前にこの学院でAを修了している。西田さんはどうすればよいか。",
+				"choices": [
+					"レベルチェックは受けずに、Aを修了していることを伝えて、6月2日までに申し込む。",
+					"6月2日までに申し込みを済ませ、その後、6月3日にレベルチェックを受ける。",
+					"5月29日までに予約して30日にレベルチェックを受け、6月2日までに申し込む。",
+					"5月30日に予約をせずに行ってレベルチェックを受け、その日のうちに申し込む。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Three years is more than one, so 西田さん needs the level check. B starts on Tuesday 9 June, so the deadline is 2 June. The only check day before that is Saturday 30 May, to be booked by phone by the 29th. A check on Wednesday 3 June would come after applying and after the deadline. Skipping it is only for those who finished A within the past year, and going without a booking is not allowed.",
+					"ja": "Aを修了したのは3年前で、「過去1年以内」に当てはまらないので、レベルチェックが必要である。Bは6月9日に始まるため、申し込みは6月2日まで。それまでに行われるレベルチェックは5月30日（土）だけで、前日の29日までに電話で予約しなければならない。6月3日では、申し込む前に受けるという決まりに反する。修了していることを伝えて免除されるのは1年以内の場合だけである。予約をせずに行っても受けられない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-info-search-0005",
 		"section": "reading",
 		"type": "info-search",

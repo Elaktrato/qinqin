@@ -138,6 +138,282 @@
 		}
 	},
 	{
+		"id": "n1-usage-0009",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "内訳",
+		"choices": [
+			"この時計は内訳が複雑で、分解すると元に戻せなくなる。",
+			"彼は会社を辞めた内訳を、最後まで誰にも話さなかった。",
+			"友人と旅行の内訳を話し合い、二日目は美術館に行くことにした。",
+			"集まった寄付金の内訳は、個人からが六割、企業からが四割である。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "内訳: a breakdown, the individual items that make up a total amount or number. Why someone left a company is a 理由, わけ or 事情 (内訳 contains 訳 but does not mean reason), the inside of a watch is its 仕組み or 構造, and what to do on which day of a trip is the 日程 or 計画.",
+			"ja": "「内訳」は、金額や数量の全体が、どのような項目からできているかを示したもの。会社を辞めた訳は「理由・事情」と言う。「訳」の字が入っていても、「内訳」に理由という意味はない。時計の内部は「仕組み・構造」、旅行でどの日に何をするかは「日程・計画」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "内訳",
+				"reading": "うちわけ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0010",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ゆだねる",
+		"choices": [
+			"雨が降りそうだったので、出かける息子に傘をゆだねた。",
+			"高い棚の本を取るため、本棚にはしごをゆだねた。",
+			"計画を進めるかどうかの最終的な判断は、住民の投票にゆだねられた。",
+			"大きな荷物は駅のロッカーにゆだねて、身軽に町を歩いた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ゆだねる: to leave a decision, a role or oneself entirely to someone or something else. Giving a child an umbrella to take along is 持たせる, putting luggage in a locker is 預ける, and leaning a ladder against a shelf is 立てかける. 預ける is the closest, but it is about having a thing kept for a while, not about handing over a decision.",
+			"ja": "「ゆだねる」は、判断や権限、自分の身などを、すっかり相手に任せること。出かける子どもに傘を渡すのは「持たせる」、荷物をロッカーに入れるのは「預ける」、はしごを本棚に寄せて立てるのは「立てかける」と言う。「預ける」は意味が近く見えるが、物を一時的に保管してもらうことで、判断などを任せることとは違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ゆだねる",
+				"reading": "ゆだねる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0011",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "作動",
+		"choices": [
+			"子育てを支える新しい制度は、来年の四月から作動する予定だ。",
+			"祖父は八十歳になった今も、毎朝畑に出て元気に作動している。",
+			"この薬は胃に作動し、食べ物の消化を助けてくれる。",
+			"停電が起きても、非常用の発電機が自動的に作動するので心配はない。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "作動: (of a device or mechanism) to operate, to go into action. A medicine having an effect on the stomach is 作用する, a new system of public support coming into effect is 始まる or 施行される, and a person who is still active in the fields is 働いている.",
+			"ja": "「作動」は、機械や装置が働くこと。薬が体に影響を与えるのは「作用する」、制度が実際に行われるようになるのは「始まる」や「施行される」、人が元気に畑仕事をしているのは「働いている」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "作動",
+				"reading": "さどう"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0012",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "煩雑",
+		"choices": [
+			"経理の仕事は伝票の処理が煩雑で、慣れるまでに半年はかかる。",
+			"弟の部屋は煩雑で、床に服や雑誌が散らばっている。",
+			"昼休みの食堂は煩雑で、空いている席が見つからなかった。",
+			"上の階の足音が煩雑で、昨夜はなかなか寝つけなかった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "煩雑: complicated and troublesome, said of procedures, paperwork and the like. An untidy room is 乱雑 or 散らかっている, a noise that keeps one awake is うるさい (the character 煩 can be read that way, but 煩雑 is not about sound), and a canteen full of people is 混雑している or 混んでいる.",
+			"ja": "「煩雑」は、手続きや事務などが込み入っていて面倒な様子を表す。部屋が片付いていないのは「乱雑だ・散らかっている」、足音が気になるのは「うるさい」、食堂に人が多いのは「混雑している・混んでいる」と言う。「煩」は「うるさい」という意味も持つ字だが、「煩雑」は音については使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "煩雑",
+				"reading": "はんざつ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0013",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "気配",
+		"choices": [
+			"相手の気配を損ねないように、言葉を選んで誘いを断った。",
+			"振り返ってみると誰もいなかったが、確かに人の気配がした。",
+			"この机は古いが、どっしりとした気配が気に入って、長年使っている。",
+			"この旅館は客への気配が行き届いていて、何度でも泊まりたくなる。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "気配: a sign by which one senses that someone or something is there or that something is about to happen. Thoughtful attention to guests is 気配り, a word that looks similar but means something else. What one avoids spoiling in the other person is their 機嫌 or 気分, and the solid, dignified look of an old desk is its 風格 or 重厚感.",
+			"ja": "「気配」は、姿は見えなくても、人がいることや何かが起こりそうなことが何となく感じられる様子を表す。客への細かい心遣いは「気配り」で、字は似ているが別の語である。断るときに損ねないようにするのは相手の「機嫌・気分」、古い机のどっしりとした感じは「風格・重厚感」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "気配",
+				"reading": "けはい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0014",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "素朴",
+		"choices": [
+			"この計算は素朴だから、小学生でもすぐに答えが出せる。",
+			"昼食は駅の売店でパンを買って、素朴に済ませた。",
+			"子どもの素朴な問いかけに、専門家も思わず考え込んでしまった。",
+			"入社したばかりで仕事に素朴なので、先輩に教わってばかりいる。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "素朴: simple and unaffected, with nothing added for show; also said, as here, of a question asked just as it comes to mind. Being new to a job is 不慣れ, having a quick lunch is 簡単に済ませる, and a sum that anyone can do is 簡単 or 単純. 素朴 has to do with the absence of decoration or pretence, not with little experience, little trouble or low difficulty.",
+			"ja": "「素朴」は、飾り気がなく、ありのままである様子を表す。ここでは、思ったことをそのまま尋ねる問いかけについて使っている。仕事に慣れていないのは「不慣れ」、昼食を手軽にとるのは「簡単に済ませる」、すぐに解ける計算は「簡単だ・単純だ」と言う。経験が浅いことや、手間がかからないこと、難しくないことを表す語ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "素朴",
+				"reading": "そぼく"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0015",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "入手",
+		"choices": [
+			"厳しい練習を重ねて、彼女は見事なバランス感覚を入手した。",
+			"迷子になっていた飼い犬を、一週間ぶりに無事入手した。",
+			"長い間探していた絶版の写真集を、古書店でようやく入手した。",
+			"駅のホームで財布を入手したので、すぐに交番に届けた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "入手する: to get hold of something, such as goods or information, that one wants. Finding a wallet on a platform is 拾う, building up a sense of balance through practice is 身に付ける, and finding one's own lost dog is 見つける or 保護する.",
+			"ja": "「入手」は、欲しい物や必要な情報などを手に入れること。落ちている財布は「拾う」、練習によって得た感覚は「身に付ける」、いなくなった自分の犬は「見つける」「保護する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "入手",
+				"reading": "にゅうしゅ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0016",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "密集",
+		"choices": [
+			"全国から寄せられた寄付が、三日間で一億円も密集した。",
+			"試験が近いので、テレビを消して勉強に密集することにした。",
+			"日当たりのよい斜面には、小さな白い花が密集して咲いていた。",
+			"食生活と健康は密集した関係にあると言われている。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "密集する: to stand or gather close together in one place. Giving one's whole mind to studying is 集中する, donations adding up is 集まる, and a close relationship is 密接な関係.",
+			"ja": "「密集」は、多くのものが狭い場所にすきまなく集まっていること。一つのことに意識を向けるのは「集中する」、寄付の金額が増えていくのは「集まる」、関係が深いことは「密接な」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "密集",
+				"reading": "みっしゅう"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0017",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "広大",
+		"choices": [
+			"入院が長引いたため、広大な費用がかかってしまった。",
+			"丘の上から見渡すと、広大な麦畑が風に揺れていた。",
+			"彼は、世界中の昔話を一冊にまとめるという広大な計画を語った。",
+			"この上着は私には広大なので、小さいサイズに替えてもらった。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "広大な: vast, said of land, space and the like. A huge sum of money is 莫大な費用, a plan on a grand scale is 壮大な計画, and clothes that are too big are simply 大きい.",
+			"ja": "「広大」は、土地や空間などが非常に広く大きい様子を表す。金額が非常に大きいことは「莫大な」、計画の規模が大きく立派なことは「壮大な」と言う。服のサイズが合わないときは「大きい」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "広大",
+				"reading": "こうだい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0018",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "食いしばる",
+		"choices": [
+			"緊張のあまり、膝の上で拳を固く食いしばっていた。",
+			"映画の悲しい結末に、彼女は必死に涙を食いしばっていた。",
+			"荷物が崩れないように、縄で固く食いしばっておいた。",
+			"ゴールまで残り一キロ、彼は歯を食いしばって走り続けた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "食いしばる: to clench the teeth, usually in 歯を食いしばる, for bearing pain or hardship. Holding back tears is こらえる, tying a load with rope is 縛る, and clenching a fist is 握りしめる.",
+			"ja": "「食いしばる」は、「歯を食いしばる」の形で、上下の歯を強くかみ合わせること、また、つらさを懸命に耐えることを表す。涙は「こらえる」、荷物は縄で「縛る」、拳は「握りしめる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "食いしばる",
+				"reading": "くいしばる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0019",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ほんのり",
+		"choices": [
+			"湯上がりの子どもの頬は、ほんのりと赤く染まっていた。",
+			"連休は遠出をせず、家でほんのりと過ごすつもりだ。",
+			"徹夜明けで頭がほんのりとして、人の話が耳に入らなかった。",
+			"綿をたっぷり詰め直すと、座布団はほんのりと膨らんだ。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ほんのり: faintly and softly, said of colour, scent, warmth or taste. A head that is not clear for lack of sleep is ぼんやり, spending a holiday at one's ease is のんびり, and a cushion swelling softly is ふっくら or ふんわり.",
+			"ja": "「ほんのり」は、色や香り、温かさなどがかすかに感じられる様子を表す。寝不足で頭がはっきりしないことは「ぼんやり」、くつろいで過ごすことは「のんびり」、柔らかく膨らむ様子は「ふっくら」や「ふんわり」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ほんのり",
+				"reading": "ほんのり"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0020",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "加入",
+		"choices": [
+			"味が薄かったので、スープに塩を少し加入した。",
+			"隣人どうしの激しい口論に、通報を受けた警察が加入した。",
+			"入社した年に労働組合に加入し、今では役員を務めている。",
+			"前の仕事が長引き、会議には途中から加入した。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "加入する: to join an organisation or take out a policy or contract, so that one becomes a member. Putting salt in soup is 加える or 足す, coming to a meeting partway through is 参加する or 加わる, and police stepping into a quarrel is 介入する.",
+			"ja": "「加入」は、団体や保険などに入って、その一員や契約者になること。塩は「加える」「足す」、会議には途中から「参加する」「加わる」、争い事に第三者が割って入るのは「介入する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "加入",
+				"reading": "かにゅう"
+			}
+		}
+	},
+	{
 		"id": "n1-usage-0021",
 		"section": "vocab",
 		"type": "usage",

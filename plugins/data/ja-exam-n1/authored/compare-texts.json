@@ -49,6 +49,104 @@
 		]
 	},
 	{
+		"id": "n1-compare-texts-0003",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私の勤める高校では、三年前から、制服を着るかどうかを生徒が自分で選べるようになった。家庭の経済力の差が服装に出るのではないかと心配する声もあったが、多くの生徒は手持ちの動きやすい服を着回しており、高い制服一式を買わずに済んで助かったという保護者も少なくない。何より大きいのは、場に合った服装とは何かを、生徒が自分の頭で考えるようになったことだ。決められた物を着ているだけでは、こうした判断力は育ちにくい。もっとも、これは生徒たちが一年かけて議論を重ね、自分たちで勝ち取った仕組みである。学校が一方的に「明日から自由だ」と告げていたら、戸惑いが広がるだけに終わったかもしれない。"
+				},
+				{
+					"label": "B",
+					"text": "服装を自由にすれば生徒の個性が伸びるとよく言われるが、私は素直にうなずけない。私が通っていた高校には制服がなく、毎朝、同級生の目を気にしながら服を選んでいた。何を着てもよいはずなのに、流行から外れた服は着ていけなかったのである。制服は個性を抑えるものと見られがちだが、服装で人と比べられる心配から解放してくれるものでもある。もちろん、暑さや寒さに合わず、動きにくい制服を我慢して着ろと言うつもりはない。素材や形をいくつか用意し、その中から選べるようにすればよい。その際、大人だけで話を進めるのではなく、毎日それを着て過ごす生徒の声を聞いてほしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0003-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"服装を自由にすると、家庭の経済力の差が目立ってしまう。",
+					"制服には、周りと比べられる不安を減らす働きがある。",
+					"服装の決まりを見直すときは、生徒が関わることが大切だ。",
+					"服装を自分で選ぶことで、生徒の判断する力が育つ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A values that the students argued for a year and won the arrangement themselves; B asks that the voices of those who wear the uniform be heard. A mentions the worry about income differences but replies that many students simply wear clothes they already have, and B does not raise it. Uniforms easing the fear of comparison is B's point alone, and judgement growing through choice is A's alone.",
+					"ja": "Aは、生徒が議論を重ねて自分たちで実現したことに意味があると述べ、Bは、制服を着る生徒の声を聞いてほしいと述べている。経済力の差は、Aが心配する声として紹介したうえで、多くの生徒は手持ちの服を着回していると答えており、Bは触れていない。比べられる不安が減るというのはBだけ、判断力が育つというのはAだけの意見である。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0003-2",
+				"stem": "服装を自由にすることについて、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、制服を着るかどうかを生徒に選ばせるのが最もよいと述べている。",
+					"Aは生徒が自分で考えるようになったと述べ、Bは人の目に縛られかねないと述べている。",
+					"Aは保護者の負担が重くなると述べ、Bは生徒の個性が伸びるようになると述べている。",
+					"Aは生徒の戸惑いが今も続いていると述べ、Bは生徒が流行に敏感になると述べている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A reports that students now think for themselves about suitable clothes; B recalls choosing clothes under the eyes of classmates, free only in name. In A, parents were glad to save the cost, and confusion is what might have happened had the school imposed the change. Individuality is a common claim that B doubts. B wants a choice of materials and styles within a uniform, not a choice between wearing one and not.",
+					"ja": "Aは、場に合った服装を生徒が自分で考えるようになったと評価し、Bは、同級生の目が気になって自由に選べなかった経験を述べている。Aでは、制服を買わずに済んで助かったという保護者の声が紹介されており、負担が重くなったのではない。個性が伸びるというのは、Bが疑問を示している意見である。生徒の戸惑いは、学校が一方的に決めていた場合の想像である。Bが勧めているのは制服の素材や形を選べるようにすることで、着るかどうかを選ばせることではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-compare-texts-0004",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "担任をしているクラスで、毎日の宿題を出すのをやめてみた。全員に同じ問題を課しても、すでにわかっている子には退屈な作業でしかなく、わからない子は答えを写して出すだけになっていたからだ。提出することが目的になった宿題に、学ぶ意味があるとは思えない。代わりに、家で何をするかを自分で決め、週に一度、その内容をクラスで話してもらうことにした。初めは戸惑う子も多かったが、祖父に昔の遊びを教わってきた子もいれば、苦手な計算に毎日取り組んだ子もいる。自分で学ぶことを決める力は、与えられた課題をこなしているだけでは育たない。うまくいかない経験も含めて、任せてみる価値はあると思う。"
+				},
+				{
+					"label": "B",
+					"text": "宿題を廃止する学校が話題になっている。確かに、漢字を決められた回数だけ書き写し、出せば終わりという宿題なら、なくなっても困らないだろう。しかし、家で何をするかを子どもに任せるとなると、話は別だ。相談できる大人がいて、本や道具もそろっている家の子は、自由な時間を生かせる。そうでない子は、何をしてよいかわからないまま過ごすことになりかねない。宿題には、どの家の子にも学ぶきっかけを等しく手渡すという役割がある。なくすのではなく、一人一人の理解に合わせて内容を変え、出されたものには教師がきちんと目を通して返す。手間はかかるが、見直すべきなのはそこだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0004-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"家で何を学ぶかは、子ども自身が決めるのがよい。",
+					"ただ提出させるだけの宿題には、あまり意味がない。",
+					"宿題の内容は、一人一人の理解に合わせて変えるべきだ。",
+					"宿題をなくすと、家庭によって学ぶ機会に差が出る。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A sees no point in homework whose aim is handing it in, and B says that nobody would miss homework that is over once it is handed in. Fitting the tasks to each child and the gap between homes come up in B only, and letting children decide for themselves is A's approach, which B has doubts about.",
+					"ja": "Aは「提出することが目的になった宿題」に学ぶ意味はないと述べ、Bも「出せば終わり」という宿題ならなくなっても困らないと述べている。理解に合わせて内容を変えることと、家庭による差に触れているのはBだけである。子ども自身に決めさせるのはAの考えで、Bはそれに疑問を示している。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0004-2",
+				"stem": "家で何をするかを子どもに任せることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは戸惑う子が多いのでやめるべきだと述べ、Bは教師の助言があればよいと述べている。",
+					"Aは教師の手間を減らせると評価し、Bは教師の手間が増えると心配している。",
+					"AもBも、家族の協力があれば、どの子の学力も伸びると期待している。",
+					"Aは自ら学ぶ力を育てると評価し、Bは家庭の環境が影響すると心配している。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A thinks that the power to decide what to learn grows this way; B fears that children without support or materials at home will be lost. A mentions confused children but still finds it worth trying. The extra work in B is for improving homework, not for leaving the choice to the children, and A does not speak of saving effort. Neither expects family help to raise every child's results.",
+					"ja": "Aは、自分で学ぶことを決める力を育てるために任せる価値があると述べ、Bは、相談できる大人や道具のない家の子が困ることを心配している。Aは戸惑う子がいたことを認めながらも、続ける価値があるとしている。Bの言う手間は、宿題を見直す場合のものであり、Aは手間が減るとは述べていない。家族の協力でどの子の学力も伸びるという期待は、AにもBにも書かれていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-compare-texts-0005",
 		"section": "reading",
 		"type": "compare-texts",

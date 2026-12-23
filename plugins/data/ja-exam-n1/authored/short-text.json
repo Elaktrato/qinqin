@@ -116,6 +116,238 @@
 		]
 	},
 	{
+		"id": "n1-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "祖父の残した古い地図を広げると、私の住む町は、至るところが桑畑（注）の記号で埋まっている。その記号は、最近の地図ではもう使われていない。一方、新たに加わったものもある。過去の災害を伝える石碑の記号だ。石碑の多くは、ずっと以前からそこに立っていた。あったのに、描かれていなかったのである。地図は土地の姿をそのまま写すものだと思われている。しかし、何を載せ、何を省くかを決めるのは人だ。地図には、それを作った時代の目が写っている。\n\n（注）桑畑：絹糸を作る虫の餌にする木を植えた畑"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0007-1",
+				"stem": "地図について、筆者が言いたいことは何か。",
+				"choices": [
+					"作る人の考えに左右されず、土地の姿を忠実に写すべきものである。",
+					"使われなくなった記号も、昔を伝えるために残しておくべきである。",
+					"新旧の地図を比べれば、土地の姿がどう変わったかが正確にわかる。",
+					"何が載っているかに、その時代の人々が何を重んじたかが表れる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "People decide what to put in and what to leave out, so a map shows what its age thought important. The stones had been standing there all along without being drawn, so comparing maps does not simply show how the land changed. The writer states that human choice is always involved but does not call for maps free of it, and says nothing about keeping old symbols.",
+					"ja": "何を載せ、何を省くかを人が決める以上、地図にはその時代の人々の関心が表れる、というのが筆者の主張である。石碑は以前からあったのに描かれていなかったのだから、地図の違いがそのまま土地の変化を示すとは言えない。人の選択が入ることは事実として述べているだけで、それを避けるべきだとは言っていない。古い記号を残すべきだとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "大野 様\n\nいつも市立図書館をご利用いただき、ありがとうございます。\n10月5日が返却期限の『川辺の植物図鑑』が、まだ返却されておりません。次の予約が入っており、延長はいたしかねますので、10月20日までに、窓口または返却ポスト（24時間利用可）へお返しください。ご返却が済むまで、新たな貸し出しは停止いたします。\n破損や紛失の場合は、期限までに、必ずお電話でご相談ください。\nなお、本状と行き違いにご返却いただいておりましたら、ご容赦ください。\n\n市立図書館 貸出係"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0008-1",
+				"stem": "この文書の内容に合うものはどれか。",
+				"choices": [
+					"大野さんは、図書館が開いている時間に、この本を返しに行かなければならない。",
+					"この本を返すまで、大野さんはほかの本を借りることができない。",
+					"電話で申し込めば、大野さんは10月20日までこの本を借りることができる。",
+					"この本をなくした場合、大野さんは同じ本を買って返さなければならない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "新たな貸し出しは停止いたします: until the book is back, no other books can be borrowed. An extension is refused because someone else has reserved the book; 20 October is a deadline for bringing it back, not a new loan period. The return box can be used at any hour. If the book has been lost, 大野さん is asked to phone; nothing is said about buying a replacement.",
+					"ja": "「ご返却が済むまで、新たな貸し出しは停止いたします」とあるので、返すまではほかの本を借りられない。次の予約が入っているため、延長は断られている。10月20日は返却を求める期限で、貸し出し期間が延びたのではない。返却ポストは24時間使えるので、開館時間に行く必要はない。紛失した場合については電話で相談するよう求めているだけで、同じ本を買って返すとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "冬の朝、道端の植え込みの枝に、片方だけの手袋が掛けてあった。交番に届けるほどの物ではないが、踏まれるままにしておくのも忍びない。拾った人はそう考えたのだろう。持ち主が戻ってくるかどうかはわからない。戻ってきたとしても、誰が掛けてくれたのかを知ることはない。親切というと、相手の喜ぶ顔が思い浮かぶ。だが、その顔を見ることはないと知りながら、わずかな手間をかけて立ち去る人がいる。見知らぬ者どうしが隣り合う町を住みよくしているのは、案外、この程度の淡い気遣いなのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0009-1",
+				"stem": "筆者の考えに合うものはどれか。",
+				"choices": [
+					"見知らぬ者どうしが声をかけ合うことで、町は住みよい場所になる。",
+					"親切は、相手が喜ぶ顔を見届けてこそ、本当に意味のあるものになる。",
+					"報われたかどうかわからない小さな親切が、町の暮らしを支えている。",
+					"たとえ価値の低い物でも、拾ったら交番に届けるのが町に住む人の務めだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The person who hung up the glove will not learn whether it helped, and the writer thinks that such slight consideration makes a town good to live in. Seeing the other person's happy face is the common idea of kindness that the writer turns away from. The glove is described as not worth taking to the police, and the two people involved do not meet or speak.",
+					"ja": "手袋を掛けた人は、持ち主が喜ぶかどうかを知ることができない。筆者は、そのような淡い気遣いが町を住みよくしていると述べている。相手の喜ぶ顔を思い浮かべるのは親切についての一般的な見方で、筆者は「だが」の後で別の形を示している。手袋は「交番に届けるほどの物ではない」とされている。拾った人と持ち主は顔を合わせることもないので、声をかけ合うという話でもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "庭木を雪から守る囲いを作るのを手伝い、庭師に縄の結び方を教わった。私が力任せに固く結ぶと、庭師は笑って、自分の結び目を見せてくれた。風に揺すられても緩まないのに、端を一度引くと、あっけなくほどける。春になれば囲いは外す。そのときに刃物で切るほかないようでは、結んだうちに入らないのだそうだ。私は丈夫に仕上げることだけを考えていたが、庭師は、結びながら、数か月後にそれをほどく手のことまで考えていた。よい仕事とは、終わらせ方をも形にしておくことなのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0010-1",
+				"stem": "筆者は、どのような仕事をよい仕事だと考えているか。",
+				"choices": [
+					"役目を終えるときのことまで見越した仕事",
+					"どんな力が加わっても形が崩れない丈夫な仕事",
+					"道具に頼らず、手だけで素早く仕上げる仕事",
+					"使った材料が次の年にも無駄にならない仕事"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The gardener ties the rope with the hand that will untie it in spring in mind, and the writer concludes that good work includes how it will come to an end. Sturdiness was the writer's own aim at first, and it turned out not to be enough. A blade is mentioned only as something that should not be needed to undo the knot; speed is not discussed. Nothing is said about using the rope again the next year.",
+					"ja": "庭師は、春に縄をほどくときのことまで考えて結んでいる。筆者はそこから、終わらせ方をも形にしておくのがよい仕事だと考えている。丈夫に仕上げることは、筆者が初めに目指していたことで、それだけでは足りないとわかったのである。刃物の話は、切らなければほどけない結び方ではいけないという意味で、道具を使わないことや仕上げる速さを述べたものではない。縄を次の年にも使うという話はない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "よく通る声で断言されると、中身を確かめもしないうちにうなずいてしまうことがある。声の大きさは、話の正しさとは何の関係もないはずなのに、である。以前、会議の録音を文字に起こす仕事をして、そのことを思い知らされた。その場では圧倒された発言が、文字にしてみると、同じ主張の繰り返しでしかなかった。一方、誰も取り上げなかった小さな声の一言が、問題の核心を突いていた。それ以来、私は、迫力のある発言ほど、頭の中で音を消し、文字に置き換えて聞くようにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0011-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"会議での発言は、後で確認できるように文字に残しておくべきだ。",
+					"声の大きい人の意見は内容が乏しいので、聞き流してもかまわない。",
+					"声の小さい人も、自分の意見を堂々と述べられるようになるべきだ。",
+					"話し方の勢いに惑わされず、話の内容そのものを見極めるべきだ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer turns forceful remarks into text in the mind so as to judge only what is said. Quiet speakers are not asked to change; it was the listeners who missed the point. Writing the recording down is how the writer noticed the problem, not advice for meetings. One loud speaker's words proved empty, but the writer listens to forceful remarks more carefully and does not ignore them.",
+					"ja": "迫力のある発言ほど文字に置き換えて聞くというのは、声の力に影響されずに、内容だけを判断するためである。声の小さい人に話し方を変えるよう求めてはいない。録音を文字に起こしたのは、問題に気づいたきっかけであって、会議の発言を記録するべきだという主張ではない。大きな声の発言に中身がなかった例はあるが、筆者はそのような発言を注意して聞こうとしているのであって、聞き流してよいとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "隣の家の奥さんとは、もう二十年来の付き合いになるが、今でも互いに敬語で話している。水くさいと言う人もいる。だが、旅行の間に鍵を預け合い、家族の病気のことまで相談できるのは、むしろこの敬語のおかげだと私は感じている。ここから先へは踏み込まないという線が、言葉の上に引いてある。だから、お互いに安心して、その線のすぐそばまで近づけるのだ。敬語は人を遠ざけるものと思われがちだが、長く近くにいるための手すりにもなるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0012-1",
+				"stem": "敬語について、筆者はどのように考えているか。",
+				"choices": [
+					"一定の距離が保たれるため、かえって安心して親しく付き合える。",
+					"親しい相手にこそ、日ごろの感謝を表すために使うことが望ましい。",
+					"使い続けているかぎり、個人的な悩みまで打ち明けることは難しい。",
+					"付き合いが長くなるにつれて、使わずに話すほうが自然になっていく。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The line drawn by polite speech lets both come close without worry. That long friends should drop it is closer to the view of those who say 水くさい, not the writer's. The writer speaks of a line not to be crossed, not of showing thanks. The two do talk about illness in the family, so it does not stop them from sharing private matters.",
+					"ja": "踏み込まないという線があるからこそ、安心して近づけると述べている。長い付き合いなら敬語をやめるほうが自然だというのは、「水くさい」と言う人に近い考えで、二十年来敬語を続けている筆者の考えではない。筆者が注目しているのは相手との距離で、感謝を表すことではない。家族の病気のことまで相談しているのだから、個人的な悩みを打ち明けにくいというのも合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "扇風機の調子が悪くなり、買い替えも覚悟して町の修理店に持ち込んだ。店主は、分解する前に、いつ、どんな音がするのかと私に尋ねた。答えようとして、言葉に詰まった。もう十五年、夏になれば毎日のように使っていながら、音に耳を澄ましたことなど一度もなかったのだ。油を差してもらうと、羽根は再び軽やかに回り始めた。その夏、私は、風の強さを変えたときのわずかな音の違いまで聞き分けられるようになった。__直ったのは機械だけではなかった__らしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0013-1",
+				"stem": "__直ったのは機械だけではなかった__とは、どういうことか。",
+				"choices": [
+					"調子が悪いのは一か所だけだと思っていたが、ほかにもあったということ",
+					"自分も、使っている物の様子に注意を向けるようになったということ",
+					"自分も、機械の簡単な故障なら直せるようになったということ",
+					"新品に買い替えたいと思っていた気持ちが、すっかり消えたということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer had never listened to the machine and now hears small changes in its sound: the writer's own inattention was put right too. Hearing the changes is not the same as being able to repair the machine. The fan ran again once it was oiled, and no second fault is mentioned. The writer was prepared to buy a new one, but did not wish to.",
+					"ja": "それまで音を気にしたこともなかった筆者が、わずかな変化まで聞き分けるようになった。つまり、物に無関心だった自分の態度も改まったということである。音を聞き分けられることと、故障を直せることとは違う。油を差しただけで再び回り始めており、ほかの故障の話はない。買い替えは「覚悟して」いただけで、買い替えたいと思っていたわけではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "居住者の皆様\n\n給水ポンプの交換に伴う断水のお知らせ\n\n10月15日（木）の9時から16時まで、給水ポンプの交換を行います。この間、全戸で水が使えません。トイレも流せなくなりますので、必要な分の水を前日までにためておいてください。1階集会室のトイレは、ポンプを通さない別の水道管を使っているため、当日もご利用いただけます。\n断水の終了直後は、濁った水が出ることがあります。初めに洗面所などの蛇口から透明になるまで水を流し、給湯器や洗濯機はその後でお使いください。\n作業が長引く場合は、館内放送でお知らせします。\n\n管理組合"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0014-1",
+				"stem": "断水が終わった後にすることとして、このお知らせに書かれていることは何か。",
+				"choices": [
+					"ためておいた水を使い切ってから、蛇口の水を使い始めること",
+					"給湯器のお湯を、濁りがなくなるまで流し続けること",
+					"給湯器などを使う前に、蛇口の水を透明になるまで流すこと",
+					"水が濁っていたら、透明になるまで集会室の水を使うこと"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Residents should first run a tap such as the one in the washroom until the water is clear, and only then use the water heater or washing machine. Running the heater while the water is cloudy is exactly what the order is meant to avoid. The meeting room toilet is for the time without water, and nothing is said about using up the stored water.",
+					"ja": "まず洗面所などの蛇口から透明になるまで水を流し、給湯器や洗濯機はその後で使うように書かれている。濁っている間に給湯器のお湯を流すと、この順番に反することになる。集会室のトイレは断水中に使えるもので、終わった後の話ではない。ためておいた水を使い切るようにとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-short-text-0015",
 		"section": "reading",
 		"type": "short-text",

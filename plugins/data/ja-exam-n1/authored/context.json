@@ -184,6 +184,328 @@
 		}
 	},
 	{
+		"id": "n1-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "引っ越すことを打ち明けるつもりだったが、友人の楽しそうな顔を見ているうちに、つい（　　）しまった。",
+		"choices": [
+			"言いそびれて",
+			"言い含めて",
+			"言い放って",
+			"言いふらして"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "言いそびれる: to miss the chance to say something. The speaker meant to tell the friend but could not bring it up. 言いふらす is to spread something around, 言い放つ is to say something flatly and without reserve, and 言い含める is to explain something carefully so that the listener accepts it; with all three, something does get said.",
+			"ja": "「言いそびれる」は、言おうと思っていたのに、言う機会を逃すこと。打ち明けるつもりだったのに言えなかったという内容に合う。「言いふらす」は多くの人に言って回ること、「言い放つ」は遠慮せずきっぱりと言うこと、「言い含める」は納得するようによく言い聞かせることで、いずれも実際に何かを言ったことになってしまう。"
+		},
+		"tests": {
+			"word": {
+				"form": "言いそびれる",
+				"reading": "いいそびれる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "時間が足りずに説明しきれなかった点については、資料の最後のページで（　　）しておきました。",
+		"choices": [
+			"補償",
+			"補給",
+			"補修",
+			"補足"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "補足: adding what was missing from an explanation. 補償 is compensating for a loss, 補給 is supplying something that has been used up, such as water or fuel, and 補修 is repairing a damaged part of a building or road. All contain 補 (to make up for), but they take different objects.",
+			"ja": "「補足」は、説明などの足りないところを付け足すこと。「補償」は与えた損害を金などで償うこと、「補給」は水分や燃料など、使って減ったものを補うこと、「補修」は建物や道路などの傷んだ部分を直すことを表す。どれも「補う」という意味を含むが、説明しきれなかった点に付け足す場合には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "補足",
+				"reading": "ほそく"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "新幹線が開通して以来、この区間の旅客輸送に占める飛行機の（　　）は、年々小さくなっている。",
+		"choices": [
+			"マージン",
+			"ノルマ",
+			"シェア",
+			"スケール"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "シェア: the share of a whole market held by one company, product or service, here the part of all passenger transport that goes by air. マージン is the profit margin between cost and selling price, ノルマ is a quota of work or sales that one has to meet, and スケール is scale, the size of something. スケール can also be small, but it does not say what part of a whole (〜に占める) something makes up.",
+			"ja": "「シェア」は、ある市場全体の中で、一つの会社や商品、サービスなどが占める割合のことで、ここでは旅客輸送全体のうち飛行機が運ぶ部分を指す。「マージン」は仕入れ値と売り値の差から出る利益、「ノルマ」は割り当てられた仕事や売り上げの量を表す。「スケール」は物事の規模のことで、「小さい」とは言えるが、「〜に占める」と結び付いて全体の中の割合を表すことはない。"
+		},
+		"tests": {
+			"word": {
+				"form": "シェア",
+				"reading": "しぇあ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "何年も連絡のなかった兄が、昨日の夕方、（　　）帰ってきて、家族を驚かせた。",
+		"choices": [
+			"めっきり",
+			"てっきり",
+			"ばったり",
+			"ひょっこり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ひょっこり: turning up unexpectedly, without warning. ばったり can also express something unexpected, but in that sense it goes with meeting someone by chance (ばったり会う), not with coming home. てっきり introduces a belief that proved wrong (てっきり〜と思っていた), and めっきり describes a marked change (めっきり寒くなった).",
+			"ja": "「ひょっこり」は、予想していないときに不意に現れる様子を表す。「ばったり」にも思いがけないという意味があるが、「街でばったり会う」のように偶然出会う場合に使い、家に帰ってくることには使わない。「てっきり」は「てっきり〜と思っていた」の形で思い違いを、「めっきり」は「めっきり寒くなった」のように変化が目立つことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "ひょっこり",
+				"reading": "ひょっこり"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "練習の方法を変えてから選手の動きが見違えるほどよくなり、監督は確かな（　　）を感じている。",
+		"choices": [
+			"手応え",
+			"手回し",
+			"手つき",
+			"手心"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "手応え: a response that tells one that one's efforts are working; 確かな手応えを感じる is a common combination. 手心 is leniency (手心を加える), 手回し is arranging things beforehand (手回しがよい), and 手つき is the way someone moves their hands. 確かな手つき can be said of a skilful worker, but it is not what a coach senses from players' progress.",
+			"ja": "「手応え」は、働きかけに対して返ってくる確かな反応のことで、「確かな手応えを感じる」のように使う。「手心」は「手心を加える」の形で相手に合わせて扱いを緩めること、「手回し」は前もって準備しておくこと、「手つき」は手の動かし方を表す。「確かな手つき」という言い方はあるが、職人などの手の動きのことで、選手の成長から感じるものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手応え",
+				"reading": "てごたえ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "霧が晴れるにつれて、湖の向こう岸に立つ塔の形が（　　）と見えてきた。",
+		"choices": [
+			"ぴったり",
+			"くっきり",
+			"がっちり",
+			"きっぱり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "くっきり: standing out with a clear outline, here the tower once the fog has gone. きっぱり is also about clarity, but it describes a firm attitude, as in きっぱりと断る. ぴったり is an exact fit or something sticking closely, and がっちり is a sturdy build or a firm grip.",
+			"ja": "「くっきり」は、物の輪郭がはっきりと目立って見える様子を表す。「きっぱり」も「はっきり」に近いが、「きっぱりと断る」のように、迷いのない態度や言い方について使う。「ぴったり」は隙間なく合う様子やちょうど合う様子、「がっちり」は体や造りが丈夫な様子や、しっかりつかむ様子を表し、景色が鮮明に見えることは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "くっきり",
+				"reading": "くっきり"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "案内冊子には会社の（　　）が年表の形で載っており、創業から今日までの歩みがひと目でわかる。",
+		"choices": [
+			"伝承",
+			"沿革",
+			"遍歴",
+			"由来"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "沿革: the history of how an organisation or place has developed; companies and schools often present theirs as a timeline. 由来 is the origin of something, such as a name or custom, and does not cover the whole course up to today. 遍歴 is travelling from place to place or a person's varied experiences, and 伝承 is handing down old stories and customs.",
+			"ja": "「沿革」は、会社や学校、土地などの移り変わりのことで、年表の形で示されることが多い。「由来」は名前や習慣などがどこから来たかという起こりを表し、今日までの歩み全体を指すものではない。「遍歴」は各地を巡り歩くことや、人がさまざまな経験を重ねること、「伝承」は昔からの言い伝えや習慣を受け継ぐことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "沿革",
+				"reading": "えんかく"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "辞書では同じ意味とされる言葉でも、実際に使ってみると（　　）が微妙に違うことがある。",
+		"choices": [
+			"コントラスト",
+			"ニュアンス",
+			"リアクション",
+			"テクニック"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ニュアンス: the fine shade of meaning or feeling a word carries, which can differ between words with the same dictionary meaning. コントラスト is a contrast between things set side by side, such as light and dark, リアクション a reaction, and テクニック skill in doing something; none of them is a property that a word itself has.",
+			"ja": "「ニュアンス」は、言葉などの持つ微妙な意味合いや感じのことで、意味がほぼ同じ言葉の間でも違うことがある。「コントラスト」は明暗など、並べた物どうしの違いが際立つこと、「リアクション」は何かに対する反応、「テクニック」は物事を行う技術のことで、いずれも言葉そのものが持つ意味合いは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ニュアンス",
+				"reading": "にゅあんす"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "創業者が早くから海外に販売網を広げたことが、今日の会社の発展の（　　）となった。",
+		"choices": [
+			"規範",
+			"前例",
+			"基準",
+			"基盤"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "発展の基盤: the foundation on which the company's growth rests, here a sales network built early. 基準 is a standard for judging or comparing, 前例 an earlier case that can be followed, and 規範 a model or norm of conduct; none of them is what growth is built on.",
+			"ja": "「基盤」は物事を支える土台のことで、早くに築いた販売網が、その後の発展を支えたという意味になる。「基準」は比べたり判断したりするときのよりどころ、「前例」は手本や参考にできる以前の例、「規範」は従うべき行動の決まりや手本のことで、いずれも発展を支える土台は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "基盤",
+				"reading": "きばん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼女は、大学の研究者と町の中小企業とを結ぶ（　　）の役目を果たしている。",
+		"choices": [
+			"肩代わり",
+			"橋渡し",
+			"口出し",
+			"受け渡し"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "橋渡し: acting as a go-between who links two sides, which matches とを結ぶ. 肩代わり is taking over someone's debt or burden, 受け渡し is handing goods or money over, and 口出し is meddling with remarks.",
+			"ja": "「橋渡し」は、両者の間に立って関係を取り持つことで、「とを結ぶ」と合う。「肩代わり」は他人の借金や負担を代わりに引き受けること、「受け渡し」は品物や金を渡したり受け取ったりすること、「口出し」は横から意見を言って干渉することで、人と人とを結び付ける役目は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "橋渡し",
+				"reading": "はしわたし"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "一人一人が日ごろから運動を心がけることは、本人の健康を守り、（　　）国全体の医療費の削減にもつながる。",
+		"choices": [
+			"ひいては",
+			"かえって",
+			"あわよくば",
+			"ましてや"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ひいては: and by extension, going on from the individual to the whole country. かえって means on the contrary, against what was intended. あわよくば is said of what a person hopes to gain if luck is with them, not of a general result such as つながる. ましてや (let alone, all the more so) goes on to a case where the same is even more true; it does not carry an effect on to a wider area.",
+			"ja": "「ひいては」は、あることが元になって、その影響がさらに広い範囲に及ぶことを表す。ここでは個人の健康から国全体へと話が広がっている。「かえって」は予想や意図とは逆になること、「あわよくば」は、うまくいけば自分の望みをかなえたいという人のねらいを表す語で、一般的な結果を述べる「つながる」とは合わない。「ましてや」は、程度の軽い例を挙げた後で、なおさらだと述べるときに使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "延いては",
+				"reading": "ひいては"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "父は口が悪くてよく誤解されるが、そのたびに母が「照れているだけなんですよ」と（　　）を入れてくれる。",
+		"choices": [
+			"チェック",
+			"クレーム",
+			"スイッチ",
+			"フォロー"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "フォローを入れる: to step in with a word that makes up for someone's slip or shortcoming, as the mother does here. チェックを入れる is to look for mistakes and クレームを入れる to lodge a complaint, neither of which would help the father. スイッチを入れる is to turn something on.",
+			"ja": "「フォローを入れる」は、人の失敗や足りないところを、言葉を添えるなどして補い助けること。「チェックを入れる」は誤りがないか調べること、「クレームを入れる」は苦情を言うことで、どちらも父の誤解を解く助けにはならない。「スイッチを入れる」は機械などを動くようにすることである。"
+		},
+		"tests": {
+			"word": {
+				"form": "フォロー",
+				"reading": "ふぉろー"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "姉は、失敗しても「次はうまくいくよ」と笑っていられる、（　　）な性格だ。",
+		"choices": [
+			"悲観的",
+			"客観的",
+			"楽観的",
+			"好意的"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "楽観的: optimistic, expecting that things will turn out well, as 次はうまくいくよ shows. 悲観的 is the opposite, pessimistic. 客観的 is objective, looking at things without letting feelings in, and 好意的 is favourable or well-meaning towards someone; neither describes expecting the best after a failure.",
+			"ja": "「楽観的」は、物事がうまくいくと明るく考える様子で、「次はうまくいくよ」という言葉に合う。「悲観的」は反対に、悪いほうに考える様子である。「客観的」は、自分の感情や立場を離れて物事を見る様子、「好意的」は相手に好感を持って接する様子で、どちらも失敗した後に明るい見通しを持つことは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "楽観的",
+				"reading": "らっかんてき"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "新しい社長は、長年裏方に徹してきた社員を海外事業の責任者に（　　）し、社内を驚かせた。",
+		"choices": [
+			"雇用",
+			"適用",
+			"併用",
+			"起用"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "起用する: to pick someone for an important part or position, as in 責任者に起用する. 雇用 is employing someone for wages, but this person already works there. 適用 is applying a rule or law to a case, and 併用 is using two things, such as medicines, together.",
+			"ja": "「起用」は、人を選んで大事な役目に就かせること。「雇用」は賃金を払って人を雇うことだが、この人はすでに社員である。「適用」は規則や法律などを実際の場合に当てはめること、「併用」は薬など二つ以上のものを一緒に使うことで、人を役目に就かせることは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "起用",
+				"reading": "きよう"
+			}
+		}
+	},
+	{
 		"id": "n1-context-0025",
 		"section": "vocab",
 		"type": "context",

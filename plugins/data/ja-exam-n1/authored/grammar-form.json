@@ -194,6 +194,376 @@
 		}
 	},
 	{
+		"id": "n1-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "普段は早起きの苦手な父も、孫の晴れ舞台（　　）、朝早くから並んで最前列に席を取る。",
+		"choices": [
+			"をよそに",
+			"といえども",
+			"にしては",
+			"とあれば"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nとあれば: if it is N, then (one will gladly go that far). For a grandchild's big day the father even gets up early. といえども (even for N) would lead one to expect that he does not get up, にしては (for N, considering that it is N) judges something against what one would expect of it, and をよそに (ignoring N) contradicts taking a seat in the front row to watch.",
+			"ja": "「Nとあれば」は、Nのためなら、Nという事情なら特別に、という意味で、孫の晴れ舞台のためなら、苦手な早起きもすることを表す。「といえども」は、Nであってもという意味なので、後には、やはり起きられないという内容が来るはずである。「にしては」は、Nから予想されることと違うという評価を表す。「をよそに」は、Nを気にかけずにという意味で、最前列で見ようとすることと矛盾する。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-toareba"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "小さな町工場で生まれたこの部品が、宇宙開発に欠かせないものになろうとは、当時は誰も（　　）。",
+		"choices": [
+			"想像だにしなかった",
+			"想像に難くなかった",
+			"想像せずにはいられなかった",
+			"想像するまでもなかった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nだにしない: not even do N; 想像だにしない is not to imagine something even for a moment. 〜ようとは expresses surprise at something nobody expected. に難くない means easy to imagine, するまでもない means there is no need to, and せずにはいられない means one cannot help doing it; all three would mean that people could picture it, which does not go with 〜ようとは.",
+			"ja": "「想像だにしない」は、想像することさえしないという意味で、「〜ようとは」が表す、思いもよらなかったという驚きと合う。「想像に難くない」は簡単に想像できること、「想像するまでもない」は想像する必要もないほど明らかなこと、「想像せずにはいられない」はどうしても想像してしまうことを表す。いずれも予想できた、または思い描いていたという内容になり、「〜ようとは」とつながらない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-sura-dani"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "引っ越してきたばかりの部屋には、家具（　　）、カーテンさえまだなく、話し声がやけに響いた。",
+		"choices": [
+			"にもまして",
+			"はおろか",
+			"とあいまって",
+			"にひきかえ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "AはおろかBさえない: not even B, let alone A. There was no furniture, of course, and not even curtains. にひきかえ (in contrast to) sets two opposite things side by side, but here both were missing. にもまして (even more than) compares degrees, and とあいまって (together with) says that two things combine to produce an effect.",
+			"ja": "「AはおろかBさえない」は、Aはもちろん、もっと手軽なBもないという意味。家具がないのは言うまでもなく、カーテンもなかったのである。「にひきかえ」は対照的な二つを比べる言い方だが、ここではどちらもなかった。「にもまして」は、それ以上にという程度の比較、「とあいまって」は、二つのことが一緒になって効果を生むことを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-waoroka"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "駅前の歩道に止められた自転車は、持ち主の事情（　　）、一時間を過ぎれば一台残らず撤去される。例外は一切認められない。",
+		"choices": [
+			"のいかんによっては",
+			"もさることながら",
+			"に即して",
+			"のいかんによらず"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nのいかんによらず: regardless of what N is. It fits 一台残らず (every single one) and the next sentence, which allows no exceptions. のいかんによっては (depending on) and に即して (in line with) would make the removal depend on the owner's circumstances, which clashes with that sentence. もさることながら (N is important, but something else even more so) would mean that the circumstances count as well.",
+			"ja": "「Nのいかんによらず」は、Nがどうであっても関係なくという意味で、「一台残らず」「例外は一切認められない」と合う。「のいかんによっては」は、事情によって撤去される場合とされない場合があるという意味になり、「に即して」は、事情に合わせてという意味になるので、どちらも例外を認めないことと矛盾する。「もさることながら」は、Nも無視できないが、ほかにもっと重要なことがあるという意味で、持ち主の事情も考慮されることになってしまう。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-ikan"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "前半は互角の戦いだったが、後半に入って疲れが出たのか、わがチームはやや押され（　　）だ。",
+		"choices": [
+			"放題",
+			"っぱなし",
+			"気味",
+			"ずじまい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vます-stem + 気味: showing a slight tendency; it goes well with やや (somewhat). っぱなし would mean being pushed back the whole time and 放題 being pushed around without limit; both are too strong for やや. ずじまい means ending without having done something, so 押されずじまい would say the team was never pushed back.",
+			"ja": "「動詞のます形＋気味」は、少しその傾向があるという意味で、「やや」とよく合う。「押されっぱなし」はずっと押されたままであること、「押され放題」は相手の思うままに押されることで、どちらも「やや」とは程度が合わない。「押されずじまい」は、押されないまま終わったという意味になり、疲れが出たという流れと合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-gimi-gachi"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "住民が不安になる気持ちはよくわかる。だからといって、根拠のないうわさを（　　）。",
+		"choices": [
+			"広めずには済まない",
+			"広めていいということにはならない",
+			"広めるよりほかはない",
+			"広めないとも限らない"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "だからといって…ということにはならない: that does not mean that it is all right to. The speaker understands the fear but does not accept it as an excuse. よりほかはない (there is no choice but to) and ずには済まない (one cannot get by without) would make spreading rumours unavoidable, and ないとも限らない (might well) only states a possibility; none of them limits the first sentence in the way だからといって requires.",
+			"ja": "「だからといって〜ということにはならない」は、前の事情を認めたうえで、それだけでは理由にならないと打ち消す言い方。不安は理解できても、うわさを広めてよい理由にはならないと述べている。「広めるよりほかはない」「広めずには済まない」では、広めるのが避けられないことになる。「広めないとも限らない」は、広める可能性があるという意味で、打ち消しにはならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（ホテルのフロントで、係員が客に）\n「先ほど（　　）お荷物は、こちらの二点でお間違いないでしょうか。」",
+		"choices": [
+			"お預かりした",
+			"お預けした",
+			"お預かりいただいた",
+			"お預かりになった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The staff member is the one who took charge of the luggage, so 預かる in the humble form: お預かりした. お預けした would mean that the staff member left luggage with someone else. お預かりになった is the respectful form, which makes the guest the person who looked after it, and お預かりいただいた also says that the guest kindly kept it for the hotel.",
+			"ja": "荷物を預かったのは係員なので、「預かる」に謙譲の形「お〜する」を使って「お預かりした」と言う。「お預けした」では、係員が荷物を誰かに預けたことになる。「お預かりになった」は尊敬の形で、預かったのが客になってしまう。「お預かりいただいた」も、客に預かってもらったという意味になる。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この仕事には、細かい決まりがほとんどない。（　　）、何かあったときには自分で判断しなければならないということだ。",
+		"choices": [
+			"あわよくば",
+			"裏を返せば",
+			"さもなければ",
+			"ともすれば"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "裏を返せば: seen from the other side. It presents the same fact, having few rules, from its less pleasant side, and it goes with 〜ということだ. ともすれば means being apt to, and describes something that easily happens. あわよくば (if things go well) expresses a hope for a lucky chance, and さもなければ (or else) says what happens if the condition before it is not met.",
+			"ja": "「裏を返せば」は、同じことを反対の側から見ればという意味で、決まりが少ないという事実を、自分で判断する必要があるという面から言い直している。文末の「ということだ」とも合う。「ともすれば」は、そうなりやすいという傾向を表す。「あわよくば」は、うまくいけばという期待を、「さもなければ」は、前に述べたとおりでない場合にどうなるかを表し、いずれも前の文を別の面から言い直すことにはならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "身内だけの集まり（　　）、取引先も招いた式典に普段着で現れるとは、非常識にもほどがある。",
+		"choices": [
+			"であればこそ",
+			"だからといって",
+			"とはいえ",
+			"ならまだしも"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nならまだしも: N might still be acceptable, but. Everyday clothes could be forgiven at a family gathering, but not at a ceremony with business partners. とはいえ (although it is), だからといって (just because it is) and であればこそ (precisely because it is) all take it as a fact that only family were there, which contradicts 取引先も招いた.",
+			"ja": "「Nならまだしも」は、Nならまだ許せるが、実際はそうではないので許せないという意味で、「身内だけの集まり」と「取引先も招いた式典」を対比している。「とはいえ」は、そうではあるがという逆接、「だからといって」は、それを理由にしてもという意味、「であればこそ」は、まさにそうだからという理由の強調を表す。いずれも、実際に身内だけの集まりだったことになり、「取引先も招いた」と矛盾する。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "早く独り立ちしてもらいたいと思っていたのに、いざ息子が家を（　　）、今度は食卓の静けさが身にしみる。",
+		"choices": [
+			"出るまでもなく",
+			"出ようにも出られず",
+			"出たら出たで",
+			"出ようが出まいが"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "VたらVたで: once it has actually happened, that brings its own problem. The parents had wanted their son to move out, yet now the quiet table makes them feel lonely. 出ようが出まいが (whether he leaves or not) does not fit いざ, which points to the moment he really leaves. 出ようにも出られず (wants to leave but cannot) and 出るまでもなく (without even having to leave) would mean that he is still at home.",
+			"ja": "「出たら出たで」のような「VたらVたで」は、実際にそうなると、それはそれでまた別の問題や思いが生じることを表す。独り立ちを望んでいたのに、実際に出ていくと寂しいという内容に合う。「出ようが出まいが」は、出ても出なくても同じという意味で、実際にそのときが来たことを表す「いざ」とつながらない。「出ようにも出られず」は出たくても出られないこと、「出るまでもなく」は出る必要もないことで、息子がまだ家にいることになってしまう。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "口には出さないが、弟も弟（　　）母の体を気遣っているのだろう。台所の重い鍋が、いつの間にか下の棚に移してあった。",
+		"choices": [
+			"にしてみれば",
+			"ながらに",
+			"ともなると",
+			"なりに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "弟も弟なりに: he too, in his own way and within his limits. ながらに is used in set words such as 涙ながらに (in tears) and 子供ながらに (child though one is); 弟も弟ながらに is not said. ともなると (once it comes to that) follows a rank, an age or a time, such as 部長 or 連休, and says what naturally comes with it, not the way someone does something. にしてみれば (from his point of view) introduces how something looks or feels to him and would need a judgement after it, not the way he does something.",
+			"ja": "「Nなりに」は、十分ではなくても、Nにできる範囲で、Nらしいやり方でという意味で、「弟も弟なりに」のような形でよく使う。「ながらに」は「涙ながらに」「子供ながらに」のような決まった語に付き、「弟も弟ながらに」とは言わない。「ともなると」は、地位・年齢・時期などを表す語に付いて、そこまでの段階になれば当然、という意味を表し、気遣い方を表すことはできない。「にしてみれば」は、その人の立場から見た感じ方や評価を述べる言い方で、「気遣っている」という行為のしかたを表すことはできない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-narini"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "携帯電話を家に忘れてきたうえ、番号も覚えていなかったので、遅れると（　　）。",
+		"choices": [
+			"連絡しようにもできなかった",
+			"連絡せずにはおかなかった",
+			"連絡しかねなかった",
+			"連絡するまでもなかった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vようにも…できない: even if one wants to, one cannot, here for lack of a phone and a number. までもなかった says that there was no need to call, ずにはおかなかった that one was bound to call, and しかねなかった that one might well have called, as an undesirable result; none follows from having no phone.",
+			"ja": "「Vようにも…できない」は、そうしたくても事情があってできないという意味で、電話が手元になく、番号もわからない状況に合う。「するまでもなかった」はその必要がなかったこと、「せずにはおかなかった」は必ずそうしたこと、「しかねなかった」はそうするおそれがあったことを表し、電話がないという理由からは続かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-ounimo-nai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "大雪の朝、玄関先の雪をかく（　　）また積もっていくので、しまいには腹が立ってきた。",
+		"choices": [
+			"からには",
+			"そばから",
+			"までもなく",
+			"ついでに"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vるそばから: no sooner has one done it than it is undone, again and again, usually with annoyance. からには (now that) leads to a resolve or duty, ついでに (while one is at it) adds something that the same person does, and までもなく means without even needing to.",
+			"ja": "「Vるそばから」は、しても、すぐに次のことが起こって無駄になるという繰り返しを、不満を込めて述べる言い方。「からには」の後には決意や義務などが来る。「ついでに」は、同じ人がある機会を利用して別のこともする場合に使う。「までもなく」は、そうする必要もなくという意味で、いずれも、かいた所にまた雪が積もることにはつながらない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-sobakara"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "予約の受け付けが始まる（　　）、申し込みが相次ぎ、席は五分とたたずに埋まった。",
+		"choices": [
+			"に先立って",
+			"や否や",
+			"かたわら",
+			"につれて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vるや否や: the very moment something happens, the next thing follows. につれて needs a change that goes on little by little, not a single moment such as the start of booking. に先立って means ahead of, but nobody can book before booking opens, and かたわら means alongside one's main work.",
+			"ja": "「Vるや否や」は、あることが起こったのとほとんど同時に、次のことが起こる様子を表す。「につれて」は、少しずつ進む変化に伴って別の変化が起こることを表すので、「始まる」という一瞬の出来事には合わない。「に先立って」はその前にという意味で、受け付けの前に席が埋まることになってしまう。「かたわら」は、本業の一方で別のことをする場合に使う。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-gahayaika-yainaya"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A「走れば、五十五分の電車に間に合うかな」\nB「あと二分しかないんだよ。どんなに急いだって（　　）よ」",
+		"choices": [
+			"間に合いっこない",
+			"間に合わなくもない",
+			"間に合いかねない",
+			"間に合うに越したことはない"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vっこない: there is no way that it can happen, a casual and firm denial that suits あと二分しかない and どんなに急いだって. 間に合わなくもない says that they might make it after all. かねない is used of a bad result that may come about, but catching the train is what they want, and に越したことはない says that it would be best to be in time.",
+			"ja": "「Vっこない」は、絶対に〜ないと強く否定する話し言葉で、「あと二分しかない」「どんなに急いだって」と合う。「間に合わなくもない」は、何とか間に合うかもしれないという意味になる。「かねない」は、悪い結果になるおそれがあることを表すので、望んでいる「間に合う」には合わない。「間に合うに越したことはない」は、間に合うのがいちばんよいという意味で、Bの返事にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kkonai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（手紙で）\n旅行の写真を同封いたしました。ご家族の皆様とご一緒に（　　）幸いです。",
+		"choices": [
+			"お見せいただければ",
+			"お目にかけられれば",
+			"ご覧いただければ",
+			"拝見いただければ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The person who looks at the photos is the receiver of the letter, so the respectful ご覧 is needed: ご覧いただければ幸いです. 拝見 is the humble word for one's own looking and is not used for what the other person does. お見せいただければ would ask the receiver to show the photos to someone, which does not fit ご家族の皆様とご一緒に. お目にかけられれば means if I could show them to you, but the writer has already enclosed them.",
+			"ja": "写真を見るのは手紙を受け取る相手なので、「見る」の尊敬語「ご覧」を使って「ご覧いただければ幸いです」と言う。「拝見」は自分が見ることをへりくだって言う語で、相手が見ることには使わない。「お見せいただければ」では、相手がほかの人に見せることになり、「ご一緒に」と合わない。「お目にかけられれば」は、自分が相手に見せることができればという意味で、すでに写真を同封していることと合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "軽い気持ちで町内会の会計係になったら、毎晩帳簿とにらめっこだ。こんなことなら（　　）。",
+		"choices": [
+			"引き受けるどころじゃなかった",
+			"引き受けずじまいだった",
+			"引き受けないんじゃなかった",
+			"引き受けるんじゃなかった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vるんじゃなかった: I should not have done it, said with regret, and it goes well with こんなことなら (if I had known it would turn out like this). 引き受けずじまいだった says that one ended up never taking it on, but the speaker did. 引き受けないんじゃなかった would regret not taking it on. 引き受けるどころじゃなかった means one was in no position to take it on, but the speaker did.",
+			"ja": "「辞書形＋んじゃなかった」は、しなければよかったという後悔を表し、「こんなことなら」とよく合う。「引き受けずじまいだった」は、結局引き受けないまま終わったという意味で、事実と合わない。「引き受けないんじゃなかった」では、引き受けなかったことを後悔することになり、逆の意味になる。「引き受けるどころじゃなかった」は、引き受ける余裕などなかったという意味で、実際に引き受けたという内容と合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "急な頼みだったので、てっきり断られる（　　）、二つ返事で引き受けてくれた。",
+		"choices": [
+			"どころではないと思っていたら",
+			"ものとばかり思っていたら",
+			"はずがないと思っていたら",
+			"には及ばないと思っていたら"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "てっきり…ものとばかり思っていた: I was quite sure that it would be so, and it was not. はずがない (cannot be refused) would have expected the yes that came, so there is no contrast. どころではない says that something is out of the question or goes far beyond, and には及ばない that there is no need for it; neither states what one was sure would happen.",
+			"ja": "「てっきり〜ものとばかり思っていた」は、そうに違いないと信じていたのに、実際は違ったという場合に使う。「はずがないと思っていたら」では、引き受けてもらえると予想していたことになり、後の内容が意外でなくなる。「どころではない」はそんな余裕や程度ではないこと、「には及ばない」はその必要がないことを表し、信じていた内容を示す言い方にならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "通勤電車のこの混雑、何とか（　　）。毎朝こうでは、会社に着く前に疲れ切ってしまう。",
+		"choices": [
+			"なるまでもない",
+			"なるというものだ",
+			"ならないことか",
+			"ならないものか"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "何とかならないものか: is there no way to do something about it? 〜ないものか voices a strong wish for something that is hard to bring about. までもない says that there is no need for something, which does not fit a wish for the crowding to ease, なるというものだ claims that it will of course work out, which clashes with the complaint that follows, and ことか is an exclamation that goes with words such as どんなに or 何度.",
+			"ja": "「何とか〜ないものか」は、難しいとわかっていても、どうにかしてそうなってほしいと強く願う気持ちを表す。「なるまでもない」の「までもない」は、そうする必要がないという意味で、混雑を何とかしてほしいという気持ちとは合わない。「ならないことか」の「ことか」は、「どんなに」「何度」などと一緒に使って、程度の大きさを感情を込めて述べる言い方である。「なるというものだ」では、当然何とかなるはずだと言い切ることになり、後の不満と合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "地域の医療にこれほど尽くした人物なのだから、その名はもっと広く（　　）。",
+		"choices": [
+			"知られてしかるべきだ",
+			"知られるにとどまる",
+			"知られて久しい",
+			"知られかねない"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vてしかるべきだ: it is only right that it should be so. もっと shows that the name is not yet known well enough. 知られて久しい says that it has long been known, かねない treats becoming known as a danger, and にとどまる says that it goes no further than being known.",
+			"ja": "「Vてしかるべきだ」は、そうなるのが当然だという意味で、功績のわりに名が知られていないことへの不満を表している。「知られて久しい」は、知られてから長い時間がたっていることを表し、「もっと」と合わない。「知られかねない」は、知られることを悪い結果として心配する言い方である。「知られるにとどまる」は、知られるだけで、それ以上には進まないという意味になる。"
+		}
+	},
+	{
 		"id": "n1-grammar-form-0034",
 		"section": "grammar",
 		"type": "grammar-form",

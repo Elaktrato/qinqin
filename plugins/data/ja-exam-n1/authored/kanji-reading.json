@@ -138,6 +138,282 @@
 		}
 	},
 	{
+		"id": "n1-kanji-reading-0010",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この地方に伝わる踊りの起源は、三百年以上前にまで__遡る__と言われている。",
+		"choices": [
+			"よみがえる",
+			"へだたる",
+			"たちのぼる",
+			"さかのぼる"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "遡る is read さかのぼる: to go back in time to an origin, or to go upstream. たちのぼる is 立ち上る (of smoke or steam, to rise), よみがえる is 蘇る (to come back to life, to come back to mind) and へだたる is 隔たる (to be distant from). たちのぼる shares the ending のぼる, and the other two can also be used about the past, but none is a reading of 遡.",
+			"ja": "「遡る」は「さかのぼる」と読み、時間をたどって昔に戻ることや、川の流れと反対の方向に進むことを表す。「たちのぼる」は「立ち上る」で、煙や湯気が上へ昇ること、「よみがえる」は「蘇る」で、生き返ることや記憶などが再び現れること、「へだたる」は「隔たる」で、距離や時間が離れていることを表す。形や意味に近いところはあっても、「遡」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "遡る",
+				"reading": "さかのぼる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0011",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "石畳の坂道に、港町として栄えたころの__名残__が感じられる。",
+		"choices": [
+			"おもかげ",
+			"なのこり",
+			"なごり",
+			"なざん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "名残 is read なごり: a trace that remains after something has passed. The word has a special reading, so simply joining the usual readings of the two characters, なのこり or なざん, does not work. おもかげ is 面影, a word close in meaning (a look that calls the past to mind), but it is not a reading of 名残.",
+			"ja": "「名残」は「なごり」と読み、物事が過ぎ去った後に残っている跡や気配を表す。特別な読み方をする語で、「なのこり」や「なざん」のように、それぞれの漢字の普通の読み方をつなげても正しい読みにはならない。「おもかげ」は「面影」で、昔を思い起こさせる様子という近い意味を持つが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "名残",
+				"reading": "なごり"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0012",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "再三の要請にもかかわらず、期限までに回答がなかったことは誠に__遺憾__だ。",
+		"choices": [
+			"ゆいがん",
+			"いかん",
+			"いがん",
+			"ゆいかん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "遺憾 is read いかん: regrettable, often used in formal statements. 遺 is い here, as in 遺産 (いさん); the reading ゆい is found in 遺言 (ゆいごん), which is where ゆいかん and ゆいがん come from. 憾 is かん, like 感, and is not voiced in this word, so いがん is wrong as well.",
+			"ja": "「遺憾」は「いかん」と読み、期待どおりにならず残念に思うことを表す。改まった場で使われることが多い。「遺」は「遺産（いさん）」と同じく「い」と読む。「ゆいかん」「ゆいがん」は、「遺言（ゆいごん）」の「ゆい」につられた誤りである。「憾」は「感」と同じ「かん」で、この語では濁らないため、「いがん」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "遺憾",
+				"reading": "いかん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0013",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "どんなに鍛えていても、年を取れば筋力は少しずつ__衰える__ものだ。",
+		"choices": [
+			"おとろえる",
+			"おびえる",
+			"ととのえる",
+			"とだえる"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "衰える is read おとろえる: to become weak, to decline. ととのえる is 整える (to put in order), とだえる is 途絶える (to stop coming, to break off) and おびえる is 怯える (to be frightened). とだえる is about something being cut off, not about its strength going down.",
+			"ja": "「衰える」は「おとろえる」と読み、力や勢いが弱くなることを表す。「ととのえる」は「整える」で、きちんとした状態にすること、「とだえる」は「途絶える」で、続いていたものが途中で切れること、「おびえる」は「怯える」で、怖がることを表す。いずれも「衰」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "衰える",
+				"reading": "おとろえる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0014",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "閉館後は、警備員が一時間おきに館内を__巡回__している。",
+		"choices": [
+			"しゅうかい",
+			"じゅんかい",
+			"じゅんかん",
+			"しゅんかい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "巡回 is read じゅんかい: going round a set area in turn, as on patrol. 巡 is じゅん, not しゅん. じゅんかん is 循環 (circulation, as of blood or air) and しゅうかい is 周回 (going round in laps) or 集会 (a meeting); they sound similar but are different words.",
+			"ja": "「巡回」は「じゅんかい」と読み、決まった場所を順に見て回ることを表す。「巡」は「じゅん」と読み、「しゅん」とは読まない。「じゅんかん」は「循環」で、血液や空気などが回って元に戻ることを繰り返すこと、「しゅうかい」は「周回」や「集会」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "巡回",
+				"reading": "じゅんかい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0015",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この小説は実際の事件を基にしているが、結末には大胆な__脚色__が加えられている。",
+		"choices": [
+			"きゃしょく",
+			"きゃくしき",
+			"きゃくしょく",
+			"じゅんしょく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "脚色 is read きゃくしょく: adding changes to a true story to make it more interesting, or turning a story into a script. 色 has the reading しき in words such as 色彩 (しきさい), but it is しょく here. 脚 is きゃ in 脚立 (きゃたつ), but きゃく in this word. じゅんしょく is 潤色, which also means embellishing a story, but it is a different word.",
+			"ja": "「脚色」は「きゃくしょく」と読み、事実に手を加えて話を面白くすることや、物語を劇や映画の脚本にすることを表す。「色」には「色彩（しきさい）」のような「しき」という読み方もあるが、ここでは「しょく」と読む。「脚」を「きゃ」と読むのは「脚立（きゃたつ）」などで、この語では「きゃく」である。「じゅんしょく」は「潤色」で、話を飾って面白くするという近い意味を持つが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "脚色",
+				"reading": "きゃくしょく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0016",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "激しい揺れで壁にひびが入ったが、建物は倒壊だけは__免れた__。",
+		"choices": [
+			"まぬがれた",
+			"はずれた",
+			"のがれた",
+			"まぎれた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "免れる is read まぬがれる (also まぬかれる): to escape something bad such as damage or responsibility. のがれる, written 逃れる, is very close in meaning, but it is a different word and not the reading of 免れる. まぎれる is 紛れる (to get mixed in, to be distracted) and はずれる is 外れる (to come off, to miss).",
+			"ja": "「免れる」は「まぬがれる」（「まぬかれる」とも）と読み、災いや責任など好ましくないことに遭わずに済むことを表す。「のがれる」は「逃れる」と書き、「難を逃れる」のように意味はとても近いが、別の語であり、「免れる」の読み方ではない。「まぎれる」は「紛れる」、「はずれる」は「外れる」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "免れる",
+				"reading": "まぬがれる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0017",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "久しぶりに着た礼服は、肩の辺りが__窮屈__でたまらなかった。",
+		"choices": [
+			"きょうしゅつ",
+			"きゅうしゅつ",
+			"きゅうくつ",
+			"きょうくつ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "窮屈 is read きゅうくつ: too tight, cramped. 窮 is きゅう, as in 困窮 (こんきゅう), not きょう, and 屈 is くつ, as in 退屈 (たいくつ). しゅつ is the reading of the similar-looking 出: きゅうしゅつ is 救出 (rescue) and きょうしゅつ is 供出 (handing over goods to the authorities).",
+			"ja": "「窮屈」は「きゅうくつ」と読み、狭かったり小さかったりして、体を自由に動かせないことを表す。「窮」は「困窮（こんきゅう）」と同じく「きゅう」で、「きょう」とは読まない。「屈」は「退屈（たいくつ）」と同じく「くつ」である。「しゅつ」は形の似た「出」の読み方で、「きゅうしゅつ」は「救出」、「きょうしゅつ」は「供出」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "窮屈",
+				"reading": "きゅうくつ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0018",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "打球は、美しい__軌跡__を描いてスタンドに飛び込んだ。",
+		"choices": [
+			"ついせき",
+			"きせき",
+			"けいせき",
+			"きてき"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "軌跡 is read きせき: the path that something moving traces, here a ball in flight; it is also used for the course of a person's life or work. けいせき is 形跡 (signs that something happened), ついせき is 追跡 (pursuit) and きてき is 汽笛 (a steam whistle). 軌 is き, as in 軌道 (きどう), and 跡 is せき in this word.",
+			"ja": "「軌跡」は「きせき」と読み、動く物が通った道筋を表す。人や組織がたどってきた歩みについても使う。「軌」は「軌道（きどう）」と同じく「き」、「跡」はこの語では「せき」と読む。「けいせき」は「形跡」で何かがあったことを示す跡、「ついせき」は「追跡」で後を追うこと、「きてき」は「汽笛」で汽車や船が鳴らす笛のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "軌跡",
+				"reading": "きせき"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0019",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "山あいの寺は、時折聞こえる鳥の声のほかは、深い__静寂__に包まれていた。",
+		"choices": [
+			"じょうじゃく",
+			"せいしゅく",
+			"せいじゅく",
+			"せいじゃく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "静寂 is read せいじゃく: stillness. 寂 is じゃく here. せいしゅく is 静粛 (keeping quiet, as in 静粛に願います) and せいじゅく is 成熟 (maturity). 静 is read じょう in a few words such as 静脈 (じょうみゃく), but not in this one.",
+			"ja": "「静寂」は「せいじゃく」と読み、物音がせず、ひっそりとしていることを表す。「寂」はここでは「じゃく」と読む。「せいしゅく」は「静粛」で、声や音を立てずに慎むこと、「せいじゅく」は「成熟」で、十分に成長することである。「静」を「じょう」と読むのは「静脈（じょうみゃく）」などで、「じょうじゃく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "静寂",
+				"reading": "せいじゃく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0020",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "両者の主張は平行線のままで、歩み寄りの__兆し__はいまだに見られない。",
+		"choices": [
+			"きざし",
+			"まなざし",
+			"ひざし",
+			"こころざし"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "兆し is read きざし: a sign that something is about to happen. まなざし is 眼差し (the look in someone's eyes), ひざし is 日差し (sunlight) and こころざし is 志 (an aim one has set one's heart on). They end in the same sounds but are different words.",
+			"ja": "「兆し」は「きざし」と読み、物事が起ころうとしていることを感じさせるしるしを表す。「まなざし」は「眼差し」で物を見るときの目の様子、「ひざし」は「日差し」で差してくる日の光、「こころざし」は「志」で心に決めた目標のことである。終わりの音は同じだが、いずれも別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "兆し",
+				"reading": "きざし"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0021",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "卒業生の一人から、学校に__匿名__で多額の寄付があった。",
+		"choices": [
+			"かくめい",
+			"しょめい",
+			"とくめい",
+			"じゃくめい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "匿名 is read とくめい: without giving one's name. 匿 is とく; it contains the shape of 若, which is read じゃく in 若年 (じゃくねん), hence the mistake じゃくめい. しょめい is 署名 (a signature), close to the opposite in meaning, and かくめい is 革命 (a revolution).",
+			"ja": "「匿名」は「とくめい」と読み、自分の名前を明かさないことを表す。「匿」は「とく」と読む。中に「若」の形があるため、「若年（じゃくねん）」の「じゃく」につられて「じゃくめい」と読み誤りやすい。「しょめい」は「署名」で、自分の名前を書くこと、「かくめい」は「革命」で、社会の仕組みなどが根本から変わることである。"
+		},
+		"tests": {
+			"word": {
+				"form": "匿名",
+				"reading": "とくめい"
+			}
+		}
+	},
+	{
 		"id": "n1-kanji-reading-0022",
 		"section": "vocab",
 		"type": "kanji-reading",

@@ -176,6 +176,358 @@
 		]
 	},
 	{
+		"id": "n1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "花を見つけて巣に戻ったミツバチは、仲間の前で体を震わせながら短い直線を進み、元の位置に戻っては同じ動きを繰り返す。よく知られた「ダンス」である。暗い巣の中で、垂直な面の上を動くため、太陽の方向は「真上」に置き換えられる。真上から右に四十度傾いた向きに進めば、太陽から右に四十度の方角に花がある。進む時間が長いほど、花は遠い。仲間は踊り手の体に触れて、これを読み取るという。\n\nでは、ダンスに接したハチは皆、教えられた花へ向かうのだろうか。観察によれば、そうとは限らない。すでに通い慣れた花のあるハチの多くは、正確な知らせを受けても、まず自分の覚えている場所へ飛んでいく。仲間の知らせが頼りにされるのは、主に、その花が枯れてしまったときや、まだ花の場所を知らないときである。\n\nせっかくの知らせを聞き流すとは、いかにも無駄なことに思える。しかし、全員がただちに一つの知らせに従えば、同じ花に仲間が押し寄せ、ほかの花の様子を知る者がいなくなってしまう。花は次々に咲き、次々に枯れる。それぞれが自分の記憶を確かめに行き、当てが外れて初めて仲間に頼る。__この足並みの乱れ__は、巣全体から見れば、変わり続ける野原の情報を絶えず集めておく仕組みになっているとも考えられるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0006-1",
+				"stem": "ダンスについて、本文の内容に合うものはどれか。",
+				"choices": [
+					"真上に向かって進むときは、花が巣の真上にあることを示している。",
+					"同じ動きを繰り返す回数が多いほど、花が遠いことを示している。",
+					"踊り手は太陽の位置を見ながら、花のある方角へ体を向けている。",
+					"進む向きと時間の長さが、花のある方角と距離を示している。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The angle gives the direction relative to the sun, and the time spent moving gives the distance. 'Straight up' stands for the direction of the sun, so moving straight up means towards the sun, not above the nest. The movement is repeated, but the distance is shown by the time of the straight run, not by the number of repetitions. The dance takes place in the dark nest, so the dancer does not look at the sun.",
+					"ja": "進む向きが太陽を基準にした方角を、進む時間が距離を表している。「真上」は太陽の方向を置き換えたものなので、真上に進めば太陽の方角に花があるという意味になり、巣の真上ということではない。動きは繰り返されるが、距離を表すのは回数ではなく、進む時間の長さである。ダンスは暗い巣の中で行われるので、太陽を見ながら踊るのではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0006-2",
+				"stem": "__この足並みの乱れ__とは、どういうことか。",
+				"choices": [
+					"ダンスをするハチによって、仲間に教える花の場所が違っていること",
+					"仲間が押し寄せた花を避けて、別の花へ移っていくハチが多いこと",
+					"仲間の知らせよりも、自分の覚えている花を優先するハチが多いこと",
+					"仲間の知らせを正しく読み取れず、違う方角へ飛ぶハチが多いこと"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "この points back to bees going to check their own remembered places first and relying on the others only when that fails. They receive accurate information and set it aside; they do not misread it. Crowding at one flower is what would happen if all obeyed, not something bees are seen avoiding, and differences between dancers are not discussed.",
+					"ja": "「この」が指すのは、それぞれがまず自分の記憶にある花を確かめに行き、当てが外れて初めて仲間に頼るということである。知らせは正確に伝わっているので、読み取りを誤っているのではない。同じ花に仲間が押し寄せるのは、全員が知らせに従った場合の話で、混んだ花を避ける行動は述べられていない。踊り手による違いにも触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "通勤の道にあった歩道橋が、古くなったという理由で取り壊された。跡には信号機と横断歩道が設けられ、車で通う私は、以前なら止まらずに済んだ場所で、毎朝待たされるようになった。正直に言えば、初めのうちは腹が立った。\n\n聞けばその歩道橋は、五十年余り前、近くの小学校に通う子どもたちを事故から守るために造られたのだという。車が急に増えた時代には、必要なものだったに違いない。\n\nところが、信号を待ちながら、目の前を横切る人々を眺めていて、気づいたことがある。つえをついたお年寄りや、ベビーカーを押す人が思いのほか多いのだ。以前、この道でそういう人を見かけた覚えはない。急に町に現れたはずはないから、それまでは遠くの交差点まで回っていたか、渡るのを諦めていたのだろう。\n\n歩道橋が歩く人を守っていたことは確かだ。だが同時にそれは、車が止まらずに済むよう、歩く人のほうに階段を上り下りさせる仕組みでもあった。私が「走りやすい道」だと思っていたものは、__人の払った手間__の上に成り立っていたのである。そう考えると、毎朝の一分足らずは、新たに課された負担というより、長い間ほかの人に立て替えてもらっていた分を、ようやく自分で払い始めたようなものだ。信号が青に変わっても、すぐには車を出さず、最後の一人が渡り終えるのを見届けるようになった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0007-1",
+				"stem": "__人の払った手間__とは、何を指しているか。",
+				"choices": [
+					"歩行者が、階段を使ったり遠回りをしたりしてきたこと",
+					"運転する人が、歩行者に気を配りながら走ってきたこと",
+					"近所の人が、子どもたちの登校を毎朝見守ってきたこと",
+					"町の人々が、費用を出し合って歩道橋を造り上げたこと"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The road was easy to drive on because people on foot had to climb the stairs or go a long way round so that cars need not stop. The bridge was built to protect children, but the text does not say who paid for it or that anyone watched over them. The drivers were spared trouble; they were not the ones who took it.",
+					"ja": "車が止まらずに済んだのは、歩く人が階段を上り下りしたり、遠くの交差点まで回ったりしていたからである。歩道橋が子どもたちを守るために造られたことは述べているが、誰が費用を出したかや、登校を見守る人がいたかには触れていない。運転する人は手間を免れていた側で、払っていた側ではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0007-2",
+				"stem": "筆者は、信号で待つ時間を今はどのように考えているか。",
+				"choices": [
+					"歩道橋を直して使い続けていれば、本来は必要のなかったもの",
+					"歩行者に負わせていた負担を、自分も引き受けるようになったもの",
+					"町に暮らす人々の様子に目を向ける、貴重なゆとりを与えてくれるもの",
+					"歩行者の安全のために、運転する人が新たに我慢しなければならないもの"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer compares the wait to paying back what others had been paying on their behalf (立て替えてもらっていた分). 新たに課された負担というより rules out the idea of a new burden to put up with. The writer did notice people while waiting, but does not say that the wait is valuable as a pause, the irritation at being made to wait belongs to the beginning, and the writer never says that the bridge should have been kept.",
+					"ja": "ほかの人に立て替えてもらっていた分を、自分で払い始めたようなものだと述べている。「新たに課された負担というより」とあるので、新しい我慢だとは考えていない。待っている間に人々の様子に気づいたのは事実だが、ゆとりの時間として評価しているのではない。待たされることに腹を立てていたのは初めのうちで、歩道橋を残すべきだったという考えは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "大学で外国語の作文を教えている。数年前から、学生の書く文が急に整ってきた。機械翻訳を使っているのは明らかだった。私は使用を禁じ、見つけるたびに書き直しを命じた。\n\n考えが変わったのは、ある学生の作文を読んでからだ。用紙には、機械の訳文と、それを線で消して直した跡が、そのまま残っていた。誘いを断る場面で、彼女は日本語で「遠慮しておきます」と考えた。だが、機械が出してきたのは、本当は行きたいのにためらっている、と読める文だった。自分が伝えたいのはためらいではなく、断りである。そう気づいた彼女は、辞書を何冊も引いて別の表現を選んでいた。その表現は、実を言えば少し不自然だった。それでも私は、整った訳文を写しただけの作文より、彼女の作文に高い点をつけた。\n\n機械の訳がどれほど優れているかは、ここでは問題ではない。彼女には言いたいことがあり、だからこそ、訳文を見て「違う」と思うことができた。言葉を探すという作業は、そこから始まる。出てきた文をそのまま写す学生は、正しい文を手に入れる代わりに、自分が何を言おうとしているのかを確かめる機会を手放しているのである。\n\n今では、機械翻訳を使ってもよいことにしている。ただし、訳文のどこに納得できなかったかを、必ず一つ書いてもらう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0008-1",
+				"stem": "筆者が彼女の作文に高い点をつけたのはなぜか。",
+				"choices": [
+					"機械の訳文を使わず、辞書だけを頼りに書き上げていたから",
+					"機械の訳文よりも自然で正確な表現を、自分で見つけていたから",
+					"自分の意図と訳文のずれに気づき、合う表現を探していたから",
+					"機械翻訳を使ったことを隠さずに、正直に示していたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She saw that the machine's sentence sounded hesitant although she meant to decline, and looked for words that said so. Her choice was in fact 少し不自然, so it was not praised for being natural. She did start from the machine's sentence, and the traces left on the paper let the writer see her thinking; honesty about using the tool is not given as the reason.",
+					"ja": "彼女は、断りたいという自分の意図と、ためらっていると読める訳文との違いに気づき、伝えたいことに合う表現を探した。筆者はその点を評価している。選んだ表現は「少し不自然だった」とあるので、機械より自然だったからではない。機械の訳文を出発点にしており、辞書だけで書いたのでもない。直した跡が残っていたことは述べているが、正直さを評価の理由にはしていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0008-2",
+				"stem": "機械翻訳と外国語の学習について、筆者の考えに合うものはどれか。",
+				"choices": [
+					"訳文を自分の言いたいことと照らし合わせるなら、学びにつながる。",
+					"訳文を写すだけでも、正しい文に触れられるので学習に役立つ。",
+					"訳文の誤りを見抜ける力がつくまでは、使わせないほうがよい。",
+					"訳文の質が高くなったので、自分で言葉を探す必要は少なくなった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer now allows machine translation, provided students say what in the result did not satisfy them, that is, compare it with what they meant. No level of ability is set as a condition for using it. Students who just copy get a correct sentence but lose the chance to check what they want to say, and how good the machine is does not matter to the argument (問題ではない).",
+					"ja": "筆者は、訳文のどこに納得できなかったかを書くことを条件に、使用を認めている。訳文を自分の言いたいことと比べることに、学ぶ意味を見ているのである。一定の力がつくまで使わせないという条件は示していない。写すだけの学生は、正しい文と引き換えに大切な機会を手放していると述べている。訳の質については「問題ではない」としており、言葉を探す作業はむしろ重視している。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "空はなぜ青いのか。太陽の光にはさまざまな色が混じっている。それが空気の分子に当たると四方へ散らされるのだが、波長の短い青い光は、波長の長い赤い光よりもはるかに散らされやすい。そのため、太陽のない方を見上げても、散らされた青い光が目に届く。よく聞く説明は、たいていここで終わる。\n\nだが、少し考えると疑問がわく。目に見える光のうち、波長が最も短いのは、青ではなく紫だ。散らされやすさだけで決まるのなら、空は紫に見えてもよいはずである。そうならないのは、一つには、太陽の光に含まれる紫が青より少ないためであり、また一つには、人の目が紫の光をあまり強く感じないためである。空の青さは、光と空気だけでなく、見る者の目があって初めて生まれるのだ。\n\nもう一つ、忘れられがちなことがある。光を散らすのは、はるか上空の空気だけではない。晴れた日に遠くの山が青みを帯びて見えるのは、山と私たちの間にある空気もまた、同じように光を散らしているからだ。すぐ前の木が青く見えないのは、間にある空気がわずかで、散らされる光も少ないからにすぎない。\n\n私たちは空を、頭上の高い所に張られた青い天井のように思い描く。しかし、__空は手の届かない所にある__と考えるのは、正しくない。空を青くしているものは、この指先からもう始まっているのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0009-1",
+				"stem": "空が紫に見えない理由として、本文で述べられているものはどれか。",
+				"choices": [
+					"人の目は、波長が短い光ほど強く感じるようにできているから",
+					"紫の光は青い光に比べて、空気の分子に散らされにくいから",
+					"紫の光は上空で散らされてしまい、地上まで届かないから",
+					"太陽の光に紫が比較的少なく、人の目も紫を感じにくいから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Two reasons are given: sunlight contains less violet than blue, and the human eye does not respond strongly to violet. Violet has the shortest wavelength, so by the explanation in the text it is scattered more easily, not less. That violet does not reach the ground is not stated, and if eyes responded more strongly to shorter wavelengths, violet would stand out.",
+					"ja": "太陽の光に含まれる紫が青より少ないことと、人の目が紫をあまり強く感じないことの二つが挙げられている。紫は波長が最も短いので、本文の説明に従えば、青よりも散らされやすいことになる。紫が地上まで届かないとは述べていない。波長が短いほど強く感じるのなら、紫が目立つはずで、本文の内容と逆になる。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0009-2",
+				"stem": "__空は手の届かない所にある__と考えるのは正しくないと、筆者が言うのはなぜか。",
+				"choices": [
+					"青く見える遠くの山までなら、歩いて行けるから",
+					"空を青く見せる空気は、自分のすぐそばにもあるから",
+					"空の高さは、天気や場所によって違って感じられるから",
+					"空の青さは、見る人の目の中で作られるものだから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The air between us and distant mountains scatters light just as the air high above does, so what makes the sky blue begins right at our fingertips. That the eye plays a part is said in the second paragraph, but it is the reason for the sky not being violet. The mountains serve as evidence that nearby air scatters light too, not as a place to go. That the sky seems higher or lower depending on the weather or the place is not mentioned.",
+					"ja": "光を散らして青く見せているのは上空の空気だけではなく、自分の周りの空気も同じ働きをしている。だから、空を青くしているものは「指先からもう始まっている」と言える。目の働きは第二段落で述べられているが、空が紫に見えない理由の説明である。遠くの山は、近くの空気も光を散らすことを示す例で、そこへ行けるという話ではない。空の高さの感じ方が天気や場所によって変わるという話は、本文にない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の住む市に新しい駅ができることになり、駅名の案が募られた。最も票を集めたのは「みらいの丘」である。ところが、鉄道会社が選んだのは、五十票にも届かなかった「沼田」だった。沼田は、駅ができる一帯の古くからの地名である。暗い、田舎くさい、家が売れなくなると、不満の声が相次いだ。\n\n鉄道会社の説明はこうだった。駅名をいちばん必要とするのは、そこに住む人ではなく、初めて訪れる人である。「みらいの丘」では、どこにあるのか見当がつかない。「沼田」なら、地図にも、バス停にも、学校の名にも使われている。聞けば場所がわかるというのが、駅名の第一の役目だ、と。\n\nもっともな理屈だと思う。だが、私がこの決定を支持する理由は、もう一つある。沼田という名は、ここがかつて水の多い低い土地だったことを伝えているのだ。「名前に沼とあるのを忘れるな」と、大雨のたびに祖父は言っていた。今は整然と家が並び、沼の面影はどこにもない。だからこそ、人々が毎日口にする駅名の中に、それが残っている意味は大きい。\n\n美しい名前は、町がこれからどうなりたいかを語る。古い名前は、町がどのような場所だったかを語る。願いなら、看板にでも書いておけばよい。しかし、__記憶は、呼ばれ続けなければ消えてしまう__のである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0010-1",
+				"stem": "鉄道会社は、なぜ「沼田」を駅名に選んだのか。",
+				"choices": [
+					"古くから住んでいる人々にとって、最も親しみの持てる名だから",
+					"名が広く通用していて、よそから来る人にも場所がわかるから",
+					"その土地がかつて沼だったことを、後の世代に伝える必要があるから",
+					"「みらいの丘」という名が、実際の土地の様子と合っていないから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Paragraph 2: the name is already on maps, bus stops and a school, so a first-time visitor can tell where the station is. Passing on that the land was a swamp is the writer's own extra reason, given in paragraph 3. The company thinks of visitors, not of residents. みらいの丘 was turned down because it does not tell one where the place is, not because it misdescribes the land.",
+					"ja": "第二段落に、初めて訪れる人のための名であり、地図やバス停などにも使われていて場所がわかるからだとある。沼だったことを伝えるというのは、第三段落で述べられている筆者自身の理由である。鉄道会社が考えているのは訪れる人のことで、住む人の親しみではない。「みらいの丘」が退けられたのは、どこにあるのかわからないからで、土地の様子と合わないからではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0010-2",
+				"stem": "__記憶は、呼ばれ続けなければ消えてしまう__とは、どういうことか。",
+				"choices": [
+					"土地の過去は、その名が日々使われることで伝わっていくということ",
+					"土地の過去は、看板などに書いて示さなければ忘れられてしまうということ",
+					"町の将来への願いは、駅の名にしなければ実現しないということ",
+					"古い地名は、住民が反対し続けなければ変えられてしまうということ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The swamp has gone from view, so it lives on only because people say the name every day. Signs are named as the place for wishes, not for memories. Wishes about the future are the other side of the contrast. The residents objected to the old name; they did not fight to keep it.",
+					"ja": "沼の面影が消えた今、人々が毎日口にする名の中にだけ、土地の過去が残っているという意味である。看板は「願い」を書く場所として挙げられており、記憶を残す手段として述べられたのではない。将来への願いは、記憶と対比されているものである。住民の不満は古い地名のほうに向けられていたので、反対して地名を守るという話ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "小説の校正刷り（注）が戻ってくると、余白に鉛筆の細い字が並んでいる。「三十二ページでは左利きでしたが？」「この駅から海は見えないようです」。校正者の書き込みである。初めて見たとき、私は不注意を責められているような気がして、赤面しながら片端から直していった。\n\nその受け止め方が変わったのは、年老いた漁師が話す場面でのことだ。わざと文法を崩したせりふの横に、校正者はこう書いていた。「このままで？」。誤りだと決めつけるのでも、黙って見過ごすのでもない。私は少し考え、「このままで」と書いて返した。\n\n後に本人に会い、あの書き込みに感心したと伝えると、意外な答えが返ってきた。「わざとだろうとは思いました。でも、わかったつもりになるのが、いちばん怖いんです」。長く読んでいると、著者の癖も、言いたいことも見えてくる。すると、書かれた字ではなく、頭の中にある正しい文のほうを読んでしまうのだという。だから、見当がついたときほど、__知らないふりをして尋ねる__のだそうだ。\n\n文章を正すのが校正者の仕事だと、私は思っていた。しかし、直すかどうかを決めるのは著者である。校正者は、答えを持ってくるのではない。書いた本人が通り過ぎてしまった場所で、もう一度足を止めさせてくれるのだ。\n\n（注）校正刷り：誤りがないかを確かめるために、試しに印刷したもの"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0011-1",
+				"stem": "校正者が__知らないふりをして尋ねる__のはなぜか。",
+				"choices": [
+					"著者の意図を決めつけて直すと、作品の味わいを損なってしまうから",
+					"誤りをはっきり指摘すると、著者を責めているように受け取られるから",
+					"著者の意図がわかったと思うと、実際の字が目に入らなくなるから",
+					"著者の癖や言いたいことは、尋ねてみなければわからないものだから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Proofreaders who think they have understood read the right sentence in their heads instead of the letters on the page. Harm to the work is not mentioned. Feeling blamed was the writer's own first reaction, not the proofreader's reason. The author's habits and intentions do become visible to a practised reader; that is the very danger.",
+					"ja": "わかったつもりになると、実際の字ではなく、頭の中の正しい文を読んでしまうからだと校正者は話している。作品の味わいが損なわれるという話はしていない。責められていると感じたのは、初めのころの筆者の受け止め方であって、校正者が挙げた理由ではない。著者の癖や言いたいことは、長く読んでいれば見えてくるとあり、それこそが危険だとされている。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0011-2",
+				"stem": "校正者の仕事について、筆者は今どのように考えているか。",
+				"choices": [
+					"著者の思い違いを正し、同じ誤りを繰り返させない仕事だ。",
+					"著者に代わって、文章をより正しいものに直す仕事だ。",
+					"著者の言いたいことをくみ取り、よりよい表現を示す仕事だ。",
+					"著者に自分の文章を見直させ、考える機会を与える仕事だ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The last paragraph: the proofreader makes the author stop once more where the author had passed by, and the author decides. Correcting the text for the author is what the writer used to think. The proofreader brings no answer, and so does not offer better wording, and nothing is said about keeping the author from repeating mistakes.",
+					"ja": "最後の段落で、書いた本人にもう一度足を止めさせてくれると述べている。文章を正す仕事だというのは、以前の筆者の考えである。「答えを持ってくるのではない」とあるので、よりよい表現を示すことも合わない。直すかどうかを決めるのは著者だとあり、思い違いを正して同じ誤りを繰り返させないようにするとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "実家の棚から、四十年ほど前の料理番組を録画したテープが出てきた。再生して驚いたのは、その遅さである。講師は材料の分量を二度ずつ読み上げ、鍋が煮立つまでの間、画面にはただ鍋が映っている。今、私が携帯電話で見ている料理の動画なら、一分足らずで皿に盛るところまで進む。\n\n遅いのには理由があった。録画して見る人がまだ少なかった当時、多くの人は鉛筆を手に、放送に合わせて作り方を書き取っていたのだ。今は何度でも止め、戻すことができる。二度読む必要も、待たせる必要もない。作り手が時間を削るのは当然だろう。\n\nところが、見続けるうちに、別のことに気がついた。鍋が煮立つのを待つ間、講師は実によくしゃべるのである。「焦げつきそうなら、慌てて混ぜずに火から下ろしましょう」「うちでは余った大根もここに入れてしまいます」。分量でも手順でもない、いわば余談だ。だが、台所で本当に困ったときに私を助けてくれたのは、たいていこの種の言葉だった。\n\n手順だけを取り出した動画は、そのとおりにできる人には申し分ない。しかし、料理は、そのとおりにいかなくなったところからが長いのだ。__無駄として切り落とされた時間__に入っていたのは、道順ではなく、道に迷ったときの歩き方だったのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0012-1",
+				"stem": "昔の料理番組の進み方が遅かったのは、なぜか。",
+				"choices": [
+					"煮立つまでの時間の長さを、見ている人に実感させるため",
+					"講師が、手順を外れたときの対処まで詳しく説明するため",
+					"見ている人が、作り方をその場で書き留められるようにするため",
+					"見ている人が、放送に合わせて同じ料理を作り上げられるようにするため"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Paragraph 2: many viewers wrote the recipe down as it was broadcast, pencil in hand. They were writing, not cooking along. The advice for when things go wrong came up while the pot was heating; it was not the reason for the slow pace. Letting viewers feel how long the pot takes is not mentioned.",
+					"ja": "第二段落に、多くの人が放送に合わせて作り方を書き取っていたとある。放送に合わせてしていたのは、料理ではなく書き取ることである。困ったときの対処の話は、鍋が煮立つのを待つ間に出てきた余談で、番組の進み方を遅くした理由ではない。煮立つまでの時間を実感させるという目的は述べられていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0012-2",
+				"stem": "筆者は、__無駄として切り落とされた時間__をどのようなものだと考えているか。",
+				"choices": [
+					"手順にとらわれずに、料理を楽しむ心を伝える時間",
+					"思いどおりに進まないときに役立つ知恵を伝える時間",
+					"正しい手順を、見ている人に一つ一つ確実に覚えさせる時間",
+					"放送の長さに合わせて、番組の進み方を調整する時間"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "What the lecturer said while waiting was how to act when things go wrong: 道に迷ったときの歩き方. The route itself, that is the correct steps, is what the short videos keep. Enjoying cooking is not the point of the examples, which are practical help in trouble. Adjusting the programme to its slot is not mentioned.",
+					"ja": "待ち時間の余談に入っていたのは、「道に迷ったときの歩き方」、つまり手順どおりにいかないときの対処の知恵である。正しい手順は「道順」に当たり、今の動画にも残っている。挙げられた余談は困ったときに助けになる言葉で、料理を楽しむ心の話ではない。放送の長さを調整するための時間だったとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "父は畑の脇に小さな台を置き、形のふぞろいな野菜を一袋百円で売っている。店番はいない。代金は、空き缶で作った箱に入れてもらう。夕方、売れた袋の数と箱の中身を照らし合わせると、たいてい一割ほど足りないという。\n\n見かねた私は、「カメラで撮影しています」と書いた紙を台に貼った。本当はカメラなどない。効き目はすぐに現れ、代金の不足はほとんどなくなった。ところが、父は浮かない顔をしている。箱の中から、あるものが消えたというのだ。「ナスがおいしかったです」「お釣りはけっこうです」。代金に添えて時々入っていた、客の書き置きである。\n\nひと月で、父は紙を剥がした。「見張られている店で、礼を書こうと思う人はいないよ」。そう言われて初めて、私は、あの紙が誰に向けられていたのかを考えた。代金を払わないごく一部の人に宛てたつもりで、私は、きちんと払ってくれる大勢の人を毎日疑っていたことになる。\n\n以来、箱の中身は再び一割ほど足りない。損は損である。だが父は、店番を雇うよりずっと安いと笑う。私には、それが負け惜しみには聞こえない。その一割と引き換えに父が手にしているのは、顔も知らない客を疑わずに過ごせる一日なのだから。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0013-1",
+				"stem": "父が紙を剥がしたのはなぜか。",
+				"choices": [
+					"紙のせいで、客との温かいやり取りが失われてしまったから",
+					"カメラが本当はないことを、客に知られてしまったから",
+					"紙を貼ってから、野菜を買ってくれる客が減ってしまったから",
+					"紙を貼っても、代金を払わない人は減らなかったから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The father missed the notes from customers and said that nobody writes thanks in a shop where they are watched. The missing money had almost stopped, so the sign did work. That there was no camera is told to the reader, not found out by the customers, and what disappeared was the notes, not the customers.",
+					"ja": "客の書き置きが消えたことを残念に思い、見張られている店で礼を書く人はいないと言っている。代金の不足はほとんどなくなったのだから、紙の効果はあった。カメラがないことを客に知られたとは書かれていない。消えたのは客の書き置きで、客の数が減ったとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0013-2",
+				"stem": "代金が一割ほど足りないことを、筆者は今どのように受け止めているか。",
+				"choices": [
+					"野菜の形が悪いのだから、払わない人がいても無理はないと考えている。",
+					"店番を雇う余裕がない以上、我慢するしかないと考えている。",
+					"客を信じて待っていれば、いずれなくなるはずだと考えている。",
+					"人を信じて商売を続けるための、納得のいく費用だと考えている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "In exchange for the one tenth the father gets days without suspecting anyone, and the writer agrees that this is worth it. The text does not link the odd shapes of the vegetables with the missing money. 負け惜しみには聞こえない shows that the writer does not see it as something one has to put up with. The shortfall came back after the sign was removed, and the writer does not say that it will end.",
+					"ja": "一割と引き換えに、客を疑わずに過ごせる一日を手にしていると述べ、それだけの価値を認めている。野菜の形がふぞろいだという話は、払わない人がいることとは結び付けられていない。「負け惜しみには聞こえない」とあるので、仕方なく我慢していると見ているのではない。不足は紙を剥がした後に元に戻っており、いずれなくなるとは述べていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-medium-text-0014",
 		"section": "reading",
 		"type": "medium-text",

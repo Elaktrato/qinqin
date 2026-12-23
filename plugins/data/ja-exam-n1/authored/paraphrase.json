@@ -138,6 +138,282 @@
 		}
 	},
 	{
+		"id": "n1-paraphrase-0009",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "吹雪の中を歩き続け、日が暮れる前に__かろうじて__山小屋にたどり着いた。",
+		"choices": [
+			"意外にも",
+			"難なく",
+			"運よく",
+			"やっとのことで"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "かろうじて: only just, by a narrow margin, so やっとのことで (at last and with great effort). 運よく (luckily) and 意外にも (surprisingly) could also describe reaching the hut, but they say nothing about how hard it was or how close it came to failing. 難なく (without any difficulty) is close to the opposite.",
+			"ja": "「かろうじて」は、もう少しでだめになるところを何とか、という意味で、「やっとのことで」が最も近い。「運よく」は運がよかったこと、「意外にも」は予想と違ったことを表し、苦労や危うさがあったという意味は含まない。「難なく」は簡単にという意味で、むしろ反対である。"
+		},
+		"tests": {
+			"word": {
+				"form": "かろうじて",
+				"reading": "かろうじて"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0010",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "会議で急に意見を求められ、新人の彼は__うろたえて__しまった。",
+		"choices": [
+			"慌てて",
+			"おびえて",
+			"ためらって",
+			"照れて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "うろたえる: to be thrown into confusion by something unexpected and not know what to do, so 慌てて. 照れる is to be bashful, ためらう is to hesitate, unable to decide whether to act, and おびえる is to be frightened. Each is a possible reaction to being called on, but none means losing one's composure.",
+			"ja": "「うろたえる」は、思いがけない出来事に、どうしてよいかわからず慌てること。「照れる」は恥ずかしがること、「ためらう」は決心がつかず迷うこと、「おびえる」は怖がることを表す。急に意見を求められたときの反応としてはどれもありうるが、落ち着きを失って慌てるという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "うろたえる",
+				"reading": "うろたえる"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0011",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "質問が私生活のことに及ぶと、その俳優は__露骨に__不快感を示した。",
+		"choices": [
+			"自分でも気づかずに",
+			"いつもと同じように",
+			"隠そうともせずに",
+			"わざと大げさに"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "露骨に: openly, making no attempt to hide one's feelings, so 隠そうともせずに. 自分でも気づかずに means without being aware of it, わざと大げさに is putting on an exaggerated show, and いつもと同じように is as always. 露骨 says that the feeling is not concealed; it does not say that it is acted.",
+			"ja": "「露骨に」は、感情や意図を隠さず、そのまま表に出す様子を表し、「隠そうともせずに」が最も近い。「自分でも気づかずに」は無意識であること、「いつもと同じように」は普段と変わらないことを表す。「わざと大げさに」は、実際以上に見せようとする演技のことで、感情を隠さないこととは違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "露骨",
+				"reading": "ろこつ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0012",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "別々の電車で来る友人たちとは、昼前に美術館の入り口で__落ち合う__予定だ。",
+		"choices": [
+			"待機する",
+			"合流する",
+			"解散する",
+			"話し合う"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "落ち合う: to meet at an agreed place, so 合流する (to join up). 解散する is to split up, 話し合う is to talk something over, and 待機する is to stand by and wait. One may talk or wait at such a place, but 落ち合う itself is about people coming together there.",
+			"ja": "「落ち合う」は、別々に来た人が、決めておいた場所で一緒になることで、「合流する」が最も近い。「解散する」は集まっていた人が別れること、「話し合う」は互いに意見を述べること、「待機する」は準備をして待つことを表す。その場所で待ったり話したりすることはあっても、「落ち合う」自体の意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "落ち合う",
+				"reading": "おちあう"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0013",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "県は来年度から、この補助金の所得制限を__撤廃する__方針だ。",
+		"choices": [
+			"なくす",
+			"緩める",
+			"改める",
+			"強める"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "撤廃する: to do away with a rule, system or restriction completely, so なくす. 緩める (to relax) leaves a restriction in place in a milder form, 改める (to revise) changes its content, and 強める (to tighten) goes in the opposite direction.",
+			"ja": "「撤廃する」は、それまでの制度や決まりなどを取りやめて、完全になくすこと。「緩める」は制限を軽くすることで、制限そのものは残る。「改める」は内容を変えることで、なくすとは限らない。「強める」は制限をさらに厳しくすることで、反対の方向になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "撤廃",
+				"reading": "てっぱい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0014",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "姉は、荷物を詰めている私を何度も__せかした__。",
+		"choices": [
+			"呼び止めた",
+			"からかった",
+			"急がせた",
+			"励ました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "せかす: to hurry someone, to press them to be quick, so 急がせた. 励ます is to encourage, からかう is to tease, and 呼び止める is to call out to someone to make them stop. All of these can be done to a person who is packing, but none means trying to make that person go faster.",
+			"ja": "「せかす」は、早くするように相手を急がせること。「励ます」は元気づけること、「からかう」は冗談を言うなどして相手を困らせ、面白がること、「呼び止める」は声をかけて立ち止まらせることを表す。荷物を詰めている人に対する行動としてはどれもありうるが、早くさせるという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "せかす",
+				"reading": "せかす"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0015",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "まじめな兄が会社を辞めて旅に出ると言い出したのには、家族一同、__仰天した__。",
+		"choices": [
+			"びっくりした",
+			"うんざりした",
+			"がっかりした",
+			"ひやひやした"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "仰天する: to be astounded, so びっくりした. がっかりした is being disappointed, うんざりした being fed up, and ひやひやした being nervous that something may go wrong. A family could feel any of these on hearing such news, but none is what 仰天 means.",
+			"ja": "「仰天する」は、非常に驚くことで、「びっくりした」が最も近い。「がっかりした」は期待が外れて失望すること、「うんざりした」は嫌になること、「ひやひやした」は悪いことが起こらないかと気をもむことを表す。どれも家族の反応としては考えられるが、驚くという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "仰天",
+				"reading": "ぎょうてん"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0016",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "知らない人から届いたメールの添付ファイルを、__むやみに__開いてはいけない。",
+		"choices": [
+			"誰にも相談せずに",
+			"よく考えずに",
+			"人に隠れて",
+			"急いで"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "むやみに: without thinking about what may follow, so よく考えずに. It can also mean to excess. 人に隠れて (behind others' backs), 急いで (in a hurry) and 誰にも相談せずに (without asking anyone) could all be warned against here, but someone in a hurry or acting alone may still have thought about it.",
+			"ja": "「むやみに」は、結果をよく考えずに行う様子を表す。度を越している様子を表すこともある。「人に隠れて」「急いで」「誰にも相談せずに」も文には入るが、それぞれ、人に知られないようにすること、速くすること、一人で決めることを表し、考えが足りないという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "無闇に",
+				"reading": "むやみに"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0017",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "彼は地図を__ろくに__確かめもせずに、さっさと歩き出した。",
+		"choices": [
+			"一度も",
+			"最後まで",
+			"きちんと",
+			"自分で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ろくに with a negative: not properly, not enough, so きちんと. 一度も would mean that he did not look at the map even once, whereas ろくに leaves room for a quick glance. 最後まで is about stopping partway, and 自分で about leaving it to someone else.",
+			"ja": "「ろくに〜ない」は、十分に、または満足に〜しないという意味で、「きちんと」が最も近い。「一度も」では全然見なかったことになるが、「ろくに」は、少しは見た場合にも使う。「最後まで」は途中でやめたこと、「自分で」は人に任せたことになり、確かめ方が不十分だったという意味とは違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ろくに",
+				"reading": "ろくに"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0018",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あらゆる検査をしても故障の原因がわからず、技術者も__お手上げだった__。",
+		"choices": [
+			"責任を感じていた",
+			"人手が足りなかった",
+			"納得していなかった",
+			"どうすることもできなかった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "お手上げだ: there is nothing more one can do, so どうすることもできなかった. Not being satisfied (納得していなかった), feeling responsible (責任を感じていた) and being short of hands (人手が足りなかった) could all be true of the engineers, but none says that they had run out of ways to deal with it.",
+			"ja": "「お手上げ」は、手の打ちようがなくなること、つまり「どうすることもできない」こと。「納得していなかった」「責任を感じていた」「人手が足りなかった」も、このときの技術者の様子としては考えられるが、対処の方法がなくなったという意味は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "お手上げ",
+				"reading": "おてあげ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0019",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "旅行中の写真を__不用意に__公開したため、家が留守であることが知られてしまった。",
+		"choices": [
+			"一度に大量に",
+			"用心せずに",
+			"毎日のように",
+			"許可を取らずに"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "不用意に: without due care, not thinking of the danger, so 用心せずに. 許可を取らずに is without permission, 一度に大量に many at a time, and 毎日のように almost every day. Photos could be posted in any of these ways, but the word itself speaks of a lack of caution.",
+			"ja": "「不用意に」は、必要な注意や用心をしないで行う様子で、「用心せずに」が最も近い。「許可を取らずに」は人の承諾を得ていないこと、「一度に大量に」は量の多さ、「毎日のように」は回数の多さを表す。写真の公開のしかたとしてはどれも考えられるが、注意が足りないという意味は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不用意",
+				"reading": "ふようい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0020",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この神社の祭りは、江戸時代の作法を今も__踏襲している__。",
+		"choices": [
+			"そのまま受け継いでいる",
+			"一部だけ取り入れている",
+			"詳しく調べている",
+			"わかりやすく改めている"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "踏襲する: to carry on earlier ways as they are, so そのまま受け継いでいる. 一部だけ取り入れている is taking over only a part, 詳しく調べている is studying them closely, which does not mean following them, and わかりやすく改めている is changing them so that they are easier to understand.",
+			"ja": "「踏襲する」は、それまでのやり方をそのまま受け継ぐこと。「一部だけ取り入れている」は部分的に採用すること、「わかりやすく改めている」は手を加えて変えることで、どちらもそのまま続けることにはならない。「詳しく調べている」は、研究しているだけで、そのとおりに行うという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "踏襲",
+				"reading": "とうしゅう"
+			}
+		}
+	},
+	{
 		"id": "n1-paraphrase-0021",
 		"section": "vocab",
 		"type": "paraphrase",

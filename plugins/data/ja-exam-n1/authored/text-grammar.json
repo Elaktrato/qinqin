@@ -70,6 +70,146 @@
 		]
 	},
 	{
+		"id": "n1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、あるエッセイストが書いた文章である。\n\n子どものころ、近所の銭湯の番台（注）には、いつも同じおばあさんが座っていた。愛想のよい人ではなかった。客が来ても、聞こえるか聞こえないかの声で「はい」と言うだけである。[1]、気にする客は一人もいないようだった。\n\nある晩、父と銭湯に行くと、おばあさんが珍しく自分から口を開いた。「角の山田さん、三日見えないね」。それを聞いた父は、湯にも入らずに山田さんの家へ走った。一人で暮らしていた山田さんは、高い熱を出して動けなくなっていたところを、父に[2]。\n\nおばあさんは、客の顔も、来る時刻も、連れ立って来る相手も、残らず知っていたのだろう。それでいて、本人に向かって「昨日はどうしたの」などと尋ねることは決してなかった。だとすれば、あの無愛想は、[3]。人が裸になる場所を預かる者として、見ていることを相手に感じさせまいとしていたのだ。\n\n数年前にその銭湯は改装され、番台は券売機に替わった。誰とも顔を合わせずに済むのだから、確かに気は楽である。だが、券売機は、三日続けて来ない客がいても、誰かにそれを[4]。湯につかりながら、今この町で、来ない人に気づくのはいったい誰なのだろうと、私は考えていた。\n\n（注）番台：銭湯の入り口にある、料金を受け取り、脱衣所を見守る人が座る高い台"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0003-1",
+				"choices": [
+					"そのうえ",
+					"それでも",
+					"そのため",
+					"すなわち"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One would expect customers to mind such an unfriendly woman, but none did, so それでも (even so) is right. そのため (for that reason) would make her unfriendliness the cause of their not minding, そのうえ (on top of that) adds a further point in the same direction, and すなわち (that is) says the same thing in other words.",
+					"ja": "愛想がなければ客は気にしそうなものだが、実際には誰も気にしていなかった、という流れなので、「それでも」が入る。「そのため」では、愛想がないことが、気にしない原因になってしまう。「そのうえ」は同じ方向の事柄を付け加える言葉、「すなわち」は前の内容を言い換える言葉で、予想に反する内容にはつながらない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0003-2",
+				"choices": [
+					"助けられたのだった",
+					"助けさせたのだった",
+					"助けてくれたのだった",
+					"助けてやったのだった"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is 山田さん and the helper is marked with に (父に), so the passive 助けられた is right. 助けてくれた and 助けてやった would make 山田さん the one who helped, and 助けさせた would mean that 山田さん made the father help.",
+					"ja": "主語は「山田さん」で、助けた人が「父に」で示されているため、受け身の「助けられた」が正しい。「助けてくれた」「助けてやった」では、山田さんが助けた側になってしまう。「助けさせた」は、山田さんが父に命じて助けさせたという意味になり、動けなくなっていたという状況に合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0003-3",
+				"choices": [
+					"客に嫌われていたからにほかならない",
+					"客の顔を覚えられなかったからだろう",
+					"客が減って困っていたからかもしれない",
+					"客に関心がなかったからではあるまい"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "She knew all about her customers but did not show it, and the next sentence explains that she did not want them to feel watched. So her manner did not come from a lack of interest. Not being able to remember faces contradicts 客の顔も…残らず知っていた, no customer minded her manner, so she was not disliked, and falling numbers are not mentioned.",
+					"ja": "おばあさんは客のことを残らず知っていながら、それを口にしなかった。次の文でも、見ていることを感じさせまいとしていたと説明しているので、無愛想は関心のなさから来たものではないと言える。顔を覚えられなかったというのは「残らず知っていた」と矛盾する。無愛想を気にする客はいなかったので、嫌われていたとも言えない。客が減っていたことは述べられていない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0003-4",
+				"choices": [
+					"知らせるに越したことはない",
+					"知らせないとも限らない",
+					"知らせてはくれない",
+					"知らせずにはおかない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "だが contrasts the ease of the machine with what has been lost: it does not tell anyone that a customer has stopped coming. 知らせずにはおかない (is bound to tell) and 知らせないとも限らない (might tell) credit the machine with what the old woman did, and then the question in the last sentence would make no sense. に越したことはない (it would be best to) gives advice.",
+					"ja": "「だが」の後なので、気楽になった一方で失われたものが述べられる。券売機は、おばあさんのように、来ない客がいることを誰かに教えてはくれないのである。「知らせずにはおかない」は必ず知らせること、「知らせないとも限らない」は知らせるかもしれないことを表し、来ない人に気づくのは誰なのかという最後の問いにつながらない。「知らせるに越したことはない」は、知らせるほうがよいという意味で、券売機の説明にならない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\n急な雨に降られ、たまたま目に入った喫茶店に駆け込んだ。ところが、閉店の時刻になっても雨はいっこうにやまない。覚悟を決めて外へ出ようとすると、店主が奥から傘を一本持ってきて、「必ず返しに来てくださいね」と念を押した。見れば、どこにでも売っているビニール傘である。\n\n少し意外だった。こういうとき、たいていの人は「返さなくていいですよ」と言って[1]。相手に気を遣わせまいとする、ありがたい心遣いだ。[2]、そう言われて受け取った傘が、誰にもらったのかもわからないまま、わが家の玄関に何本もたまっているのも事実である。\n\n一週間後、私は傘を返すためだけに電車を途中で降りた。コーヒーを頼み、先日の礼を言うと、店主は「そろそろ来るころだと思っていました」と笑った。以来、その店には月に二、三度は足を運んでいる。返さなくてもいい傘だったら、[3]。\n\n人から何かを借りたままでいるのは、落ち着かないものだ。だが、その落ち着かなさがあるからこそ、人はもう一度会いに行く。「返しに来て」という店主の一言は、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0004-1",
+				"choices": [
+					"もらうものだ",
+					"くれるものだ",
+					"くれないものだ",
+					"やるものだ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "たいていの人 is the subject and people like the writer receive the kindness, so くれる is right, and ものだ states how things usually are. もらう would make the lender the receiver, やる would look at it from the giver's side, and くれない would clash with ありがたい心遣いだ right after it.",
+					"ja": "主語は「たいていの人」で、親切を受けるのは筆者の側なので、「くれるものだ」が入る。「ものだ」は、一般にそうであることを表す。「もらうものだ」では、貸す側が恩恵を受けることになる。「やるものだ」は与える側からの言い方で、視点が合わない。「くれないものだ」では、直後の「ありがたい心遣いだ」とつながらない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0004-2",
+				"choices": [
+					"とはいえ",
+					"だからこそ",
+					"つまり",
+					"そのうえ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer calls the words a kind thought, but then admits that such umbrellas only pile up: とはいえ (even so) goes with 〜のも事実である to set a reservation against the praise. そのうえ would add another good point, つまり would restate it, and だからこそ (for that very reason) would make the pile of umbrellas a result to be stressed.",
+					"ja": "ありがたい心遣いだと認めたうえで、もらった傘がたまっているという、好ましくない面を付け加えている。前の内容を認めながら反対の面を述べる「とはいえ」が合い、「〜のも事実である」とも呼応する。「そのうえ」は同じ方向の事柄を加える場合、「つまり」は言い換える場合に使う。「だからこそ」は、前の事柄をまさにその理由として強調する言い方で、評価が変わるこの流れに合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0004-3",
+				"choices": [
+					"店主に礼を言わずには帰れなかったに違いない",
+					"何度でも借りに行っていたに違いない",
+					"二度と訪ねることはなかったに違いない",
+					"もっと早く返しに行っていたに違いない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer became a regular because the umbrella had to be returned; without that duty there would have been no second visit. An umbrella that need not be returned would not have been returned sooner, thanking the owner does not depend on it, and going back again and again to borrow runs against the idea that the duty to return is what brought the writer back.",
+					"ja": "傘を返しに行ったことがきっかけで、店に通うようになった。返す必要がなければ、「二度と訪ねることはなかった」はずである。返さなくてもいい傘なら、「もっと早く返しに行っていた」とは言えない。「店主に礼を言わずには帰れなかった」かどうかは、返す必要の有無とは関係がない。「何度でも借りに行っていた」では、返す約束が再び足を運ばせたという話の流れに合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0004-4",
+				"choices": [
+					"傘をなくされたくないという気持ちの表れだったのだろう",
+					"借りた側の負担を軽くするための配慮だったのだろう",
+					"物を大切に使うよう促す忠告だったのだろう",
+					"また会うための約束を手渡してくれるものだったのだろう"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The paragraph says that being in someone's debt makes one go and see them again, so the owner's words were a promise to meet once more. The umbrella is a cheap one, so fear of losing it is not the point. Lightening the burden is what 返さなくていい does, not 返しに来て, and care for things is not discussed.",
+					"ja": "借りたままの落ち着かなさが人をもう一度会いに行かせる、という前の文を受けて、店主の言葉を「また会うための約束」だとまとめている。どこにでも売っている傘なので、「なくされたくない」という気持ちは話の中心にならない。「借りた側の負担を軽くする」のは「返さなくていい」という言葉のほうである。「物を大切に使う」ことについては述べていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-text-grammar-0005",
 		"section": "grammar",
 		"type": "text-grammar",

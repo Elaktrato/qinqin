@@ -59,6 +59,124 @@
 		]
 	},
 	{
+		"id": "n1-opinion-text-0003",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "町内会の夏祭りで、会計が合わないことがあった。帳簿をつけていた男性は、「責任を取って係を降ります」と頭を下げた。集まった人々は、もう十分だという顔でうなずき、その話は終わりになった。潔い態度だったと思う。ところが翌年、別の人が同じところで同じ間違いをした。釣り銭用に用意した金まで、売り上げに数えていたのだ。前の年に会計を担当した男性に聞けば、すぐに防げたことである。だが、彼はもう集まりに顔を出さなくなっており、誰も聞こうとはしなかった。\n\n私たちは「責任を取る」という言葉を、その立場を退くという意味で使うことが多い。大きな失敗があれば、誰かが辞めることを求められ、辞めれば一区切りついたと見なされる。確かに、何事もなかったように居座られては、迷惑を受けた側は納得できないだろう。しかし、何が起き、どこで判断を誤ったのかを最もよく知っているのは、たいていその当人である。辞めさせてしまえば、その知識も一緒に去っていく。幕を引くことと、同じ失敗を防ぐことは、別の事柄なのだ。\n\n「責任」という二字は、「責める」と「任せる」という字からできている。任されたことを引き受けるという意味が、この言葉の半分を占めているはずである。それなのに、私たちは「責」の字ばかりを大きく書いてきたように思う。\n\nすると、__おかしなことが起こる__。責任が重いとされる役ほど、引き受ける人がいなくなるのだ。失敗すれば責められて去るだけの役なら、断るのが賢いからである。力のある人は尻込みし、断りきれなかった人が仕方なくその席に座る。責任を厳しく問えば、皆が慎重になって物事はうまくいくと考えられがちだが、問い方を誤れば、かえって誰も責任を負おうとしない集団ができてしまう。\n\n失敗した人を黙って許せと言いたいのではない。その場にとどまって、問われたことに答え、次の人が同じ所でつまずかないように手を貸してもらいたいのだ。それは、辞めるより楽なようでいて、実はずっとつらい。自分の失敗と、何度も向き合わなければならないからである。そのつらさを引き受けることをこそ、責任を取ると呼びたい。\n\n今年の祭りの前に、私は例の男性を訪ね、帳簿のつけ方を教えてほしいと頼んだ。彼は驚いた顔をしたが、やがて奥から一冊のノートを出してきた。釣り銭の扱いをはじめ、注意すべき点が細かい字で書き込んである。誰にも聞かれないまま、二年近くしまわれていたノートだった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0003-1",
+				"stem": "夏祭りの会計の例で、筆者が言おうとしていることは何か。",
+				"choices": [
+					"失敗した人が潔く退けば、周囲の人は気持ちを切り替えることができる。",
+					"失敗した人が退いた後は、より経験のある人に仕事を任せるべきだ。",
+					"失敗の原因は当人にもわからないので、同じことが繰り返されやすい。",
+					"失敗した人が退くと、再発を防ぐための手がかりも失われかねない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The man knew what had gone wrong, but once he had stepped down nobody asked him, and the mistake was repeated. People did consider the matter closed, but the writer tells this to show what closing it cost. The person concerned is said to know the cause best, so it was not unknown, and the experience of the successor is not discussed.",
+					"ja": "失敗の原因を知っていた男性が係を降り、誰も話を聞かなかったために、翌年も同じ間違いが起きた。人々がそれで話を終わりにしたのは事実だが、筆者はそのために失われたものを問題にしている。何を誤ったかを最もよく知っているのは当人だと述べているので、当人にもわからないというのは合わない。後任の人の経験については何も述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0003-2",
+				"stem": "__おかしなことが起こる__とあるが、どのようなことか。",
+				"choices": [
+					"責任を感じている人ほど、失敗した後も役を退こうとしないこと",
+					"責任のある役に就いた人ほど、周りの人を責めるようになること",
+					"責任の重い役ほど避けられ、力のある人が就かなくなること",
+					"責任を厳しく問われるほど、人が慎重になって失敗が減ること"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The following sentences explain it: the heavier the responsibility, the fewer people take it on; capable people hold back, and those who could not refuse end up in the post. That strictness makes people careful is the common belief the writer argues against. Staying on after a failure and blaming those around one are not described as results here.",
+					"ja": "直後に、責任が重いとされる役ほど引き受ける人がいなくなり、力のある人が尻込みすると説明している。厳しく問えば慎重になってうまくいくというのは、筆者が反対している一般的な考えである。失敗した人が役を退こうとしないことや、役に就いた人が周りを責めるようになることは、ここで起こることとして述べられていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0003-3",
+				"stem": "責任について、筆者が最も言いたいことは何か。",
+				"choices": [
+					"失敗と向き合い、その経験を次の人のために役立てることが大切だ。",
+					"責任のある役は、失敗を恐れない力のある人に任せなければならない。",
+					"失敗した人を責めずに許し、同じ役を続けられるようにすることが大切だ。",
+					"失敗によって迷惑を受けた人が納得できるように、速やかに退くべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The fifth paragraph wants the person to stay, answer questions and help the next one, and calls accepting that pain 責任を取る. The writer says expressly that this is not a call simply to forgive. Stepping down so that others are satisfied is the usual meaning, which the writer finds insufficient, and capable people shying away is described as a result of blame, not turned into a rule for choosing people.",
+					"ja": "第五段落で、その場にとどまって問いに答え、次の人に手を貸すこと、そのつらさを引き受けることを、責任を取ると呼びたいと述べている。「黙って許せと言いたいのではない」とあるので、責めずに許すという主張ではない。迷惑を受けた人の気持ちには理解を示しているが、退くだけでは再発を防げないと考えている。力のある人が尻込みするというのは、責めてばかりいることの結果として挙げたもので、誰に任せるべきかを論じているのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-opinion-text-0004",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私は、かまどで米を炊くことができない。炊飯器があるからだ。それを恥じたことも、不便に感じたこともない。便利な道具が現れるたびに、人は何らかの技能を手放してきた。それを一つ一つ嘆いていては、きりがない。「昔の人は何でも自分でできた」と言われると、私はつい、では火をおこすところから始めますかと言い返したくなる。\n\nそれでも近ごろ、手放してもかまわない技能と、そうでない技能があるような気がしている。そう感じたのは、近所のパン屋での小さな出来事からである。パンを三つと牛乳を一本買うと、若い店員がレジの画面を見て、「六千四百円です」と言った。打ち間違いに決まっている。ところが、店員は画面と私の顔を見比べるばかりで、何がおかしいのかわからない様子だった。私も人のことは言えない。翻訳ソフトが出した外国語の文を、正しいかどうか考えもせずに、そのまま相手に送ったことがあるからだ。\n\n店員に足りなかったのは、計算の速さではない。速さなら、機械に任せておけばよい。足りなかったのは、「せいぜい千円くらいだろう」という見当である。この見当は、それだけを取り出して教わるようなものではない。自分で計算し、間違え、やり直しているうちに、いつの間にか身に付くものだ。つまり、計算という技能は、答えを出す力であると同時に、答えを疑う力をも育てていたのである。道具は、前者を見事に肩代わりしてくれる。しかし、後者までは引き受けてくれない。しかも、道具が正しく動いている間は、それが失われたことに誰も気づかない。\n\n炊飯器が失敗すれば、かまどを使えない私にもすぐわかる。出来のよしあしを、自分の舌で確かめられるからだ。だが、計算や翻訳となると、技能を失った者には、結果が正しいかどうかさえ判断できない。手放してもよいかどうかの境目は、ここにあるのだと思う。\n\nだからといって、何もかも手作業に戻せと言うつもりはない。道具に答えを聞く前に、自分で見当をつけてみるだけでよいのだ。電卓をたたく前に、おおよその額を思い浮かべる。翻訳させる前に、一文だけ自分で訳してみる。当たらなくてもかまわない。道具の答えと食い違ったときに「おや」と手が止まる、その小さな引っかかりこそ、道具がどれほど便利になっても、手元に残しておくべきものなのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0004-1",
+				"stem": "筆者は、パン屋の店員に何が足りなかったと考えているか。",
+				"choices": [
+					"おおよその額を思い描き、金額がおかしいと気づく感覚",
+					"客の表情から、相手が何に困っているのかを察する心遣い",
+					"打ち間違いを防ぐために、画面をよく確かめる注意深さ",
+					"機械に頼らずに、正しい金額を素早く計算する能力"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "What was missing is 「せいぜい千円くらいだろう」という見当, the rough idea that would have shown the mistake. The writer says outright that speed of calculation is not it. The clerk did look at the screen, again and again, and still saw nothing wrong. Looking at the writer's face is part of the scene, but consideration for customers is not the subject.",
+					"ja": "「せいぜい千円くらいだろう」という見当がないために、金額のおかしさに気づけなかったと述べている。計算の速さは「機械に任せておけばよい」と明言している。店員は何度も画面を見ているのに、おかしさがわからなかったのだから、画面を確かめる注意深さの問題ではない。客の顔も見てはいるが、客への心遣いについては論じていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0004-2",
+				"stem": "筆者によると、手放してもかまわないのはどのような技能か。",
+				"choices": [
+					"日々の生活の中で、実際に使う機会がなくなってしまった技能",
+					"道具に任せれば、人が行うよりもはるかに速く、しかも正確にできる技能",
+					"それを失っても、道具の出した結果のよしあしが判断できる技能",
+					"道具が故障したときに、代わりにできる人が周りにいる技能"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The rice example: the writer cannot cook rice over a wood fire in a traditional かまど, but can taste whether the rice cooker has done it well. With calculation and translation the loss also takes away the power to judge, and that is where the writer draws the line. Speed is true of calculation too, which should not be given up. How often a skill is used and whether others can stand in are not the test.",
+					"ja": "かまどで炊けなくても、米の出来は自分の舌で確かめられる。結果のよしあしを判断できるかどうかを、筆者は境目としている。道具のほうが速く正確だという点は計算にも当てはまるが、計算は手放してはならない例として挙げられている。使う機会の有無や、代わりにできる人がいるかどうかは、境目として述べられていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0004-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"技能を失うのは進歩の結果なのだから、受け入れるべきだ。",
+					"道具を使いながらも、その答えを疑える力は持ち続けるべきだ。",
+					"道具の答えは、必ず自分でやり直して確かめるべきだ。",
+					"道具も間違える以上、大切なことは手作業で行うべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer accepts tools but asks us to make a guess first, so that we stop and wonder when the answer differs. Going back to doing things by hand is rejected in the last paragraph. Accepting the loss is right for rice cooking, but not for every skill. A rough guess or one sentence is enough; the writer does not ask for everything to be done again.",
+					"ja": "道具を使う前に見当をつけ、食い違ったときに手が止まるようにしておくことを勧めている。手作業に戻せと言うつもりはないと、最後の段落で断っている。技能を失うことを受け入れてよいのは米を炊くような場合で、すべてではない。求めているのはおおよその見当や一文だけの訳で、毎回すべてをやり直して確かめることではない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-opinion-text-0005",
 		"section": "reading",
 		"type": "opinion-text",
