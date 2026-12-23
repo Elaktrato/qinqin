@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {"written":"saya","key":"saya","kind":"word","pos":["pronoun"],"glosses":["I, me"]},
+    {"written":"makan","key":"makan","kind":"word","pos":["verb"],"glosses":["to eat"]},
+    {"written":"nasi","key":"nasi","kind":"word","pos":["noun"],"glosses":["cooked rice"]},
+    {"written":"dia","key":"dia","kind":"word","pos":["pronoun"],"glosses":["he, she"]},
+    {"written":"sedang","key":"sedang","kind":"word","pos":["adverb"],"glosses":["in the middle of (doing)"]},
+    {"written":"baca","key":"baca","kind":"word","pos":["verb"],"glosses":["to read"]},
+    {"written":"buku","key":"buku","kind":"word","pos":["noun"],"glosses":["book"]},
+    {"written":"itu","key":"itu","kind":"word","pos":["determiner"],"glosses":["that"]},
+    {"written":"oleh","key":"oleh","kind":"word","pos":["preposition"],"glosses":["by"]},
+    {"written":"suka","key":"suka","kind":"word","pos":["verb"],"glosses":["to like"]},
+    {"written":"baru","key":"baru","kind":"word","pos":["adjective"],"glosses":["new"]},
+    {"written":"bisa","key":"bisa","kind":"word","pos":["adjective"],"glosses":["venomous"]}
+  ]
+}

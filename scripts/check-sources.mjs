@@ -58,6 +58,8 @@
 //      keeps the source's licence, and a local-only pack is never pinned.
 //   m. the Portuguese packs (#732, PORTUGUESE_PACKS): rule l for "language": "pt" (docs/sources.md, "Portuguese
 //      (European)").
+//   n. the Malay packs (#210, MALAY_PACKS): rule l for "language": "ms" (docs/sources.md, "Malay (#210)").
+//   o. the Korean packs (#209, KOREAN_PACKS): rule l for "language": "ko" (docs/sources.md, "Korean").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -79,6 +81,7 @@ export const PROJECT_PACKS = [
 	'ja-lemma',
 	'zh-course',
 	'ja-course',
+	'ja-exam-n1',
 	'ru-course',
 	'de-course',
 	'pt-course',
@@ -458,7 +461,45 @@ export const PORTUGUESE_PACKS = {
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l and m). */
+/** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
+export const MALAY_PACKS = {
+	'enwiktionary-ms-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
+};
+
+// ---- Rule o: the Korean packs (#209, Korean plan K0) ----
+
+/**
+ * The Korean packs the plan names (docs/superpowers/plans/2026-12-22-korean-plan.md, §5; owner answers Q1 a, Q2 b,
+ * Q4 b), with the kinds, meaning languages and licences of rule l (see docs/sources.md, "Korean"). The packs built
+ * from the Basic Korean Dictionary (krdict) keep CC BY-SA 2.0 KR (owner, 2026-12-22: plan ruling 8.2), the AI German
+ * meanings written from it too; `ko-hanja` (the education Hanja from Unihan) keeps the Unicode License.
+ */
+export const KOREAN_PACKS = {
+	'ko-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 2.0 KR' },
+	'ko-words-wiktionary': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 2.0 KR' },
+	'ko-hanja': { kind: 'language', gloss: 'en', licence: 'Unicode' },
+	'krdict-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 2.0 KR' },
+	'krdict-es': { kind: 'meanings', gloss: 'es', licence: 'CC BY-SA 2.0 KR' },
+	'ko-de-ai': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 2.0 KR' },
+	'enwiktionary-ko-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'ko-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'ko-lemma': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ko-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ko-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
+	'ko-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ko-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n and o). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -467,11 +508,13 @@ const ONE_PAIR_LANGUAGES = [
 		table: PORTUGUESE_PACKS,
 		tableName: 'PORTUGUESE_PACKS',
 		section: 'Portuguese (European)'
-	}
+	},
+	{ lang: 'ms', name: 'Malay', table: MALAY_PACKS, tableName: 'MALAY_PACKS', section: 'Malay (#210)' },
+	{ lang: 'ko', name: 'Korean', table: KOREAN_PACKS, tableName: 'KOREAN_PACKS', section: 'Korean' }
 ];
 
 /**
- * russianProblems checks rule l, and the same rule for Portuguese (rule m). manifests maps the id of each pack under
+ * russianProblems checks rule l, and the same rule for Portuguese (rule m) Malay (rule n) and Korean (rule o). manifests maps the id of each pack under
  * plugins/data to [dir, manifest].
  */
 function russianProblems(root, manifests) {
@@ -812,7 +855,9 @@ export function checkSources(root) {
 		...FETCHED_PACKS,
 		...GENERATED_PACKS,
 		...Object.keys(RUSSIAN_PACKS),
-		...Object.keys(PORTUGUESE_PACKS)
+		...Object.keys(PORTUGUESE_PACKS),
+		...Object.keys(MALAY_PACKS),
+		...Object.keys(KOREAN_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 

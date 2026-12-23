@@ -142,6 +142,13 @@ slip is then accepted with its correction shown. `slip` names the correction (`m
 card comes with the Portuguese cards (plan P8). The rules were reviewed by agents acting as native European Portuguese
 teachers (`languages/REVIEW.md`).
 
+## Typed answers in Korean (`typed-answers.json`)
+
+In a Korean workspace (`folding`: `hangul`; #209, `languages/hangul.json`) the answer key is NFKC, so Hangul typed as
+conjoining jamo (some input methods, text copied from a PDF) is the syllable blocks the dictionary stores, and spaces
+are never judged: `공부 하다` is right for 공부하다, and the card shows the dictionary's spacing. A romanization is never an
+answer (`saram` is not 사람).
+
 ## Word salad (`word-salad.json`)
 
 The sentence a word salad card (kind `sentence`) shows is chosen per showing, nothing stored:

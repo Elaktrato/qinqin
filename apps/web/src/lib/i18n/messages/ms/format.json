@@ -1,0 +1,6 @@
+{
+	"format.duration.days": "{count, plural, other {# hari}}",
+	"format.duration.hours": "{count, plural, other {# jam}}",
+	"format.duration.minutes": "{count, plural, other {# minit}}",
+	"format.duration.seconds": "{count, plural, other {# saat}}"
+}

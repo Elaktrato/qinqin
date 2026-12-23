@@ -789,7 +789,7 @@ func loadRows(ctx context.Context, tx *sql.Tx, query string, args ...any) ([][]s
 
 // encodeChildren renders e's forms, readings and senses as the text
 // column values Put writes and compares, ord being the slice position (a
-// form's last: its search key, lang.FormFold). Column order matches put.
+// form's last: its search key, lang.FormKey). Column order matches put.
 func encodeChildren(e *Entry) (forms, readings, senses [][]string, err error) {
 	forms, readings, senses = [][]string{}, [][]string{}, [][]string{}
 	for i, f := range e.Forms {
@@ -797,7 +797,7 @@ func encodeChildren(e *Entry) (forms, readings, senses [][]string, err error) {
 		if err != nil {
 			return nil, nil, nil, err
 		}
-		forms = append(forms, []string{f.Text, strconv.Itoa(i), flags, strconv.Itoa(f.Pri), lang.FormFold(e.Language, f.Text)})
+		forms = append(forms, []string{f.Text, strconv.Itoa(i), flags, strconv.Itoa(f.Pri), lang.FormKey(e.Language, f.Text)})
 	}
 	for i, r := range e.Readings {
 		flags, err := encodeList(r.Flags)

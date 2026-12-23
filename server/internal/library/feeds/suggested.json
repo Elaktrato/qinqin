@@ -1,6 +1,6 @@
 {
- "_doc": "The feeds the reader suggests (docs/contracts/library/feeds.json, docs/wiki/Reader.md#news-and-feeds): news and reading sites in Chinese, Japanese, German, Russian and European Portuguese, easy to hard. level is beginner (about HSK 1-3, JLPT N5-N4, CEFR A1-A2), intermediate (HSK 4-5, N3, B1-B2) or advanced (HSK 6 and up, N2-N1, C1 and up); levelHint is the site's own range, shown as written. Only addresses are shipped: every article is fetched by the learner's server when they open it. Check them with QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive (from server/).",
- "checked": "2026-12-22",
+ "_doc": "The feeds the reader suggests (docs/contracts/library/feeds.json, docs/wiki/Reader.md#news-and-feeds): news and reading sites in Chinese, Japanese, German, Russian, European Portuguese and Malay, easy to hard. level is beginner (about HSK 1-3, JLPT N5-N4, CEFR A1-A2), intermediate (HSK 4-5, N3, B1-B2) or advanced (HSK 6 and up, N2-N1, C1 and up); levelHint is the site's own range, shown as written. Only addresses are shipped: every article is fetched by the learner's server when they open it. Check them with QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive (from server/).",
+ "checked": "2026-12-23",
  "feeds": [
   {
    "id": "chinese-in-levels",
@@ -125,6 +125,24 @@
    "url": "https://www.rtp.pt/noticias/rss",
    "siteUrl": "https://www.rtp.pt/noticias/",
    "language": "pt",
+   "level": "advanced",
+   "levelHint": "B2–C1"
+  },
+  {
+   "id": "kosmo",
+   "name": "Kosmo!",
+   "url": "https://www.kosmo.com.my/feed/",
+   "siteUrl": "https://www.kosmo.com.my/",
+   "language": "ms",
+   "level": "intermediate",
+   "levelHint": "B1–B2"
+  },
+  {
+   "id": "utusan-malaysia",
+   "name": "Utusan Malaysia",
+   "url": "https://www.utusan.com.my/feed/",
+   "siteUrl": "https://www.utusan.com.my/",
+   "language": "ms",
    "level": "advanced",
    "levelHint": "B2–C1"
   }

@@ -1,0 +1,55 @@
+[
+	{
+		"id": "n1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "最近、紙の手帳を使う人が再び増えているという。スマートフォンがあれば予定の管理は十分にできる[1]、わざわざ手で書くのはなぜだろうか。ある利用者は、書くことで頭が整理されるのだと話す。画面の上では次々に流れていく情報も、紙に書けば手元に残る。[2]、書いたものを後から読み返すことで、自分の考えの変化にも気づけるという。\n\n便利さだけを基準にすれば、紙の手帳は時代遅れに見える[3]。しかし、人がものを書くのは、記録のためだけではないのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0001-1",
+				"choices": [
+					"にもかかわらず",
+					"ばかりか",
+					"からには",
+					"とたん"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "にもかかわらず: even though. A phone is enough, and yet people write by hand."
+				}
+			},
+			{
+				"id": "n1-text-grammar-0001-2",
+				"choices": [
+					"ところが",
+					"つまり",
+					"さらに",
+					"それなら"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "さらに adds a second benefit (reading it back later) to the first (it stays on paper)."
+				}
+			},
+			{
+				"id": "n1-text-grammar-0001-3",
+				"choices": [
+					"ことはない",
+					"かもしれない",
+					"はずがない",
+					"ものか"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "かもしれない concedes a point that しかし then answers. The other three deny it, which clashes with しかし."
+				}
+			}
+		]
+	}
+]

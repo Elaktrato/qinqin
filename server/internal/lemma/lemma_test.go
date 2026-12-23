@@ -164,7 +164,8 @@ func TestParseRejects(t *testing.T) {
 	for name, src := range map[string]string{
 		"not json":          `{`,
 		"unknown key":       `{` + base + `, "rules": [], "extra": 1}`,
-		"format 3":          strings.Replace(`{`+base+`, "rules": []}`, `"format": 1`, `"format": 3`, 1),
+		"format 4":          strings.Replace(`{`+base+`, "rules": []}`, `"format": 1`, `"format": 4`, 1),
+		"jamo in format 2":  strings.Replace(`{`+base+`, "jamo": true, "rules": []}`, `"format": 1`, `"format": 2`, 1),
 		"format 0":          strings.Replace(`{`+base+`, "rules": []}`, `"format": 1`, `"format": 0`, 1),
 		"depth 0":           strings.Replace(`{`+base+`, "rules": []}`, `"maxDepth": 2`, `"maxDepth": 0`, 1),
 		"depth 9":           strings.Replace(`{`+base+`, "rules": []}`, `"maxDepth": 2`, `"maxDepth": 9`, 1),
@@ -246,8 +247,8 @@ func TestFormat2Hints(t *testing.T) {
 	}
 	// format 1 tables stay valid; a format newer than the engine's is refused
 	parse(t, `{"format": 1, "language": "xf", "version": "t", "maxDepth": 1, "classes": {}, "hints": {}, "rules": []}`)
-	if _, err := lemma.Parse([]byte(`{"format": 3, "language": "xf", "version": "t", "maxDepth": 1, "classes": {}, "hints": {}, "rules": []}`)); err == nil {
-		t.Error("format 3 parsed")
+	if _, err := lemma.Parse([]byte(`{"format": 4, "language": "xf", "version": "t", "maxDepth": 1, "classes": {}, "hints": {}, "rules": []}`)); err == nil {
+		t.Error("format 4 parsed")
 	}
 	if _, err := lemma.Parse([]byte(`{"format": 2, "language": "xf", "version": "t", "maxDepth": 1, "classes": {}, "hints": {"keepWhole": [""]}, "rules": []}`)); err == nil {
 		t.Error("an empty keepWhole entry parsed")

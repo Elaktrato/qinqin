@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "lemma/budget",
- "_doc": "The work budget of one Deinflect call (README.md, Rules and chaining, Bound). work is the number of units the call spent: a rule is considered for a form only when its from ends in the form's last code point; each such (form, rule) pair costs 1, and its suffix comparison ceil(runes(from)/8) when the class and chainOnly gating let it through; a predicate leaf costs 1 + ceil(scanned/8): minRunes scans min(stem runes, minRunes), notOnly the runes up to and including the first one outside the script (all when none is), a notSuffix entry its own runes. A unit that does not fit stops the call. A candidate longer than the surface plus 64 code points is dropped. A case without budget runs with maxWork; forms are the candidates' forms in output order.",
+ "_doc": "The work budget of one Deinflect call (README.md, Rules and chaining, Bound). work is the number of units the call spent: a rule is considered for a form only when its from ends in the form's last code point; each such (form, rule) pair costs 1, and its suffix comparison ceil(runes(from)/8) when the class and chainOnly gating let it through; a predicate leaf costs 1 + ceil(scanned/8): minRunes scans min(stem runes, minRunes), notOnly the runes up to and including the first one outside the script (all when none is), a notSuffix entry its own runes, lastIn (format 3) the stem's last rune (none when the stem is empty). A unit that does not fit stops the call. A candidate longer than the surface plus 64 code points is dropped. A case without budget runs with maxWork; forms are the candidates' forms in output order. A jamo table (format 3) counts in the decomposed text: the surface, From and To with every Hangul syllable taken apart into its conjoining jamo.",
  "maxWork": 4096,
  "cases": [
   {
@@ -345,6 +345,68 @@
     "xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba",
     "xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba"
    ]
+  },
+  {
+   "name": "a jamo table runs on the decomposed surface and composes its candidates; lastIn costs 1 + ceil(1/8)",
+   "surface": "갔다",
+   "table": {
+    "format": 3,
+    "language": "xk",
+    "version": "t",
+    "maxDepth": 1,
+    "jamo": true,
+    "classes": {
+     "w": {
+      "any": true
+     }
+    },
+    "hints": {},
+    "rules": [
+     {
+      "from": "ᆻ다",
+      "to": "다",
+      "reason": "past",
+      "out": "w",
+      "stem": {
+       "lastIn": "jamo-vowel"
+      }
+     }
+    ]
+   },
+   "work": 4,
+   "forms": [
+    "가다"
+   ]
+  },
+  {
+   "name": "a lastIn that does not hold produces nothing, its cost spent",
+   "surface": "갔다",
+   "table": {
+    "format": 3,
+    "language": "xk",
+    "version": "t",
+    "maxDepth": 1,
+    "jamo": true,
+    "classes": {
+     "w": {
+      "any": true
+     }
+    },
+    "hints": {},
+    "rules": [
+     {
+      "from": "ᆻ다",
+      "to": "다",
+      "reason": "past",
+      "out": "w",
+      "stem": {
+       "lastIn": "jamo-final"
+      }
+     }
+    ]
+   },
+   "work": 4,
+   "forms": []
   }
  ]
 }

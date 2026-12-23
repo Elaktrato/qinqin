@@ -1,0 +1,46 @@
+[
+	{
+		"id": "n1-usage-0001",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "おろそか",
+		"choices": [
+			"彼はおろそかな性格で、誰とでもすぐ仲良くなる。",
+			"この料理はおろそかな味付けで、とても食べやすい。",
+			"忙しくても、家族との時間をおろそかにしてはいけない。",
+			"試験の結果がおろそかだったので、もう一度受けることにした。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "おろそかにする: to neglect, to treat carelessly. It describes how something is handled, not a person's character, a taste or a result."
+		},
+		"tests": {
+			"word": {
+				"form": "疎か",
+				"reading": "おろそか"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0002",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "目論む",
+		"choices": [
+			"明日は雨が降ると目論んで、傘を持って出かけた。",
+			"先生の話を目論みながら、ノートを取った。",
+			"窓から外の景色を目論んで、しばらく休んだ。",
+			"彼は会社を乗っ取ろうと目論んでいたが、計画は事前に発覚した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "目論む (もくろむ): to plan or scheme, often something others would object to. Expecting rain is 予想する, listening is 聞く, looking at a view is 眺める."
+		},
+		"tests": {
+			"word": {
+				"form": "目論む",
+				"reading": "もくろむ"
+			}
+		}
+	}
+]

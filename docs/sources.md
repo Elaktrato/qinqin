@@ -138,6 +138,14 @@ unverified facts marked unverified) must stay the same in both places.
   Its N5 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
   the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
   Japanese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
+- **Japanese practice exam (≈ JLPT N1)** (`ja-exam-n1`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N1 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N1 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Version 0.1 holds sample questions only. It **has not been reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -728,6 +736,31 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
   hence CC BY-SA 4.0. Some basic words have no entry in the German dictionaries yet and so no level (Abendessen,
   T-Shirt, Klasse as a noun, Fest, Recht as a noun).
 
+## Malay (#210)
+
+Malay as a study language: Standard Malay of Malaysia (`ms`, Tatoeba's `zsm`) in Latin (Rumi) script, with English
+meanings. Indonesian is a separate language and is kept out: Tatoeba's `ind` is never read, Wordnet Bahasa is read only
+for its Malay (`zsm`) lemmas, and Wiktionary's Indonesian-only meanings keep their "(Indonesia)" label. Jawi spellings
+are left out. `server/tools/malaypacks` and `go run ./tools/tatoeba malay` build the packs in the `malay-packs`
+workflow; they become remote packs once a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv`.
+Licences read on 2026-12-23 from each source's own pages and files.
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **Wiktionary Malay–English** (`enwiktionary-ms-en`) | About 10,000 Malay words with their English meanings (labels such as "(colloquial)" or "(Indonesia)" kept in front; Indonesian-only, obsolete, archaic, dated and rare meanings after the others), their IPA, and short entries for form and spelling pages ("passive of makan – to eat"); for 287 frequent words a reviewed list (`server/tools/malaypacks/sense-first.tsv`) moves the everyday meaning to the front | CC BY-SA 4.0 (English Wiktionary contributors) | https://kaikki.org/dictionary/Malay/ (wiktextract extract of https://en.wiktionary.org); licence read from https://en.wiktionary.org/wiki/Wiktionary:Copyrights at build time |
+| **Malay word forms** (`ms-forms`) | A form index (`forms-tsv`) that leads an affixed or doubled word to the word it is built on (mengatakan, dimakan, rumahnya, buku-buku): Wiktionary's forms and form-of pages, and qinqin's affix rules (`server/tools/malaypacks/affix.go`) run over the frequency list's and the sentences' words | CC BY-SA 4.0 (from Wiktionary; the rules qinqin's own) | the extract above |
+| **Malay word frequency (subtitles)** (`ms-frequency`) | Frequency ranks of Malay dictionary words: each listed word's count added to the word it is, else to the root `ms-forms` gives it; Indonesian-only words, names and words no dictionary has take no count | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/ms/ms_full.txt` at the commit `server/tools/malaypacks/pin.json` names; README: "CC-by-sa-4.0 for content") |
+| **Tatoeba Malay sentences with English translations** (`ms-sentences-tatoeba-en`) | Tatoeba's Standard Malay sentences with an English translation, filed under the words through `ms-forms` (at most five a word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | https://downloads.tatoeba.org/exports/per_language/ (`zsm`, `eng`, `zsm-eng_links`) |
+| **AI Malay–English meanings** (`ms-en-ai`) | English meanings for frequent Malay words Wiktionary has no entry for (mostly affixed words with a meaning of their own), written by an AI model (Claude, Anthropic) and reviewed by agents acting as Malay teachers, not yet by a person | CC BY-SA 4.0 (made with Wiktionary's text as a hint, so under its licence) | the AI's answers, committed as `server/tools/malaypacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
+| **Malay levels, estimated** (`ms-levels`, bundled with the pins) | Estimated A1–B2 word levels for Malay, labelled "not an official list" (no official Malay CEFR word list exists): about 5,800 dictionary words placed by agents acting as teachers of Malay in four levels, each level in `ms-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `ms-frequency`; the placements qinqin's own) | the placements `server/tools/malaypacks/levels-placements.tsv` (`server/tools/malaypacks/REVIEW-levels.md`), `ms-frequency` |
+
+- **Wordnet Bahasa** (https://wn-msa.sourceforge.net/, MIT licence, via the Open Multilingual Wordnet's
+  `wns/msa/wn-data-zsm.tab`) and **Princeton WordNet 3.0** (WordNet licence, via NLTK's data) are read only to give the
+  AI the English words a gap word is linked to. Their links are largely automatic and loose (melepaskan sits in 52
+  synsets), so they are never shown as meanings and no pack carries their data.
+- **Checked and left out:** Kamus Dewan and PRPM's online dictionaries (Dewan Bahasa dan Pustaka; no open licence),
+  KBBI (Indonesian, not Malay), the Leipzig Corpora word lists (non-commercial licence).
+
 ## Russian (#705)
 
 Russian as a study language with English and German meanings: the plan is
@@ -1178,6 +1211,76 @@ owner's local session, which record what they read)
 | **DELAF-PB / Unitex-PB**, **LABEL-LEX**, **CETEMPúblico / Linguateca**, **Dicionário Aberto**, **FreeDict** por-eng/por-deu, **Piper** pt_PT voices | Not used or not planned; licences to be read locally (the plan's Appendix A.4) | LGPLLR (DELAF-PB); the others not read | — | to be read locally |
 | **Camões I.P. / QuaREPE / Português Fundamental** level lists | **Rejected**: copyrighted reference works, nothing reproduced; level labels never claim to be official | — | — | — |
 | **Priberam, Infopédia, Michaelis, Aulete, Houaiss, VOP/MorDebe, dict.cc, PONS, Linguee, machine translation** | **Rejected**: proprietary or no data licence | — | — | — |
+
+## Korean
+
+Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
+the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
+standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` is bundled so far** (`plugins/data/ko-lemma`, K3): the rows below are the planned
+packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
+pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
+Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
+translation language each) and **shared data in language-only packs** (`ko-*`: headword, part of speech, standard
+pronunciation, Hanja origin, learner level, sample forms, frequency), which no meaning pack repeats.
+
+The backbone is the **Basic Korean Dictionary** (한국어기초사전, krdict) of the National Institute of Korean Language
+(국립국어원, NIKL), a learners' dictionary with English and ten other languages on every sense, three learner levels,
+Hanja origins, the standard pronunciation in Hangul, sample conjugated forms and grammar expressions. Its text is under
+**CC BY-SA 2.0 KR** (NIKL's copyright policy for the dictionary's text since 2019-03-11); the owner accepted that licence
+for the packs built from it (2026-12-22, plan answer Q1), which stay under CC BY-SA 2.0 KR itself and are kept apart
+from CC BY-SA 4.0 packs (one source per pack). krdict's **audio, pictures and video are not open and never ship**, and
+nothing links to NIKL's media server. The export is read from the commit-pinned mirror
+`github.com/spellcheck-ko/korean-dict-nikl` (`krdict/001.xml`–`011.xml`, export dated 2026-06-19; the commit is pinned
+in the builder), cleaned of stray control characters but never edited (fixes go into a committed overrides file).
+
+`server/tools/koreanpacks` builds `ko-words`, `krdict-en` and `krdict-es` from the export (K2; every file checked
+against its SHA-256 in `server/tools/koreanpacks/pin.json`); the packs become remote packs once their release zips are
+uploaded. Teacher-review corrections of the short meanings go into `server/tools/koreanpacks/overrides.tsv`. The test
+data `server/tools/koreanpacks/testdata/krdict/` is an excerpt of 31 entries of the same export (CC BY-SA 2.0 KR), its
+examples, media links and unused languages removed.
+
+`node scripts/check-sources.mjs` holds the packs to this (rule n, `KOREAN_PACKS`): the docs may name them before they
+exist; once a pack with `"language": "ko"` is under `plugins/data` or pinned in `remote-packs.tsv`, it must be declared
+there with its kind, its manifest has no `glossLanguage` (language-only and English packs) or exactly `de` or `es`, its
+pin row says language `ko` and gloss `-`, `de` or `es`, its licence keeps the one below, and a local-only pack is never
+pinned.
+
+**Planned packs**
+
+| Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
+|---|---|---|---|---|---|
+| **Korean words** (`ko-words`) | language-only (`-`) | One entry per krdict entry, keyed `krdict:<id>` (homonyms apart): headword, part of speech, standard pronunciation (reading type `pron`), Hanja or loanword origin, learner level, semantic category, sample forms, related words, grammar expressions | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
+| **Basic Korean Dictionary, English** (`krdict-en`) | ko→en (`-`) | krdict's English equivalent of every sense, split into short meanings (the translated definitions wait for a long-definition field in `glosses-json`) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
+| **Basic Korean Dictionary, Spanish** (`krdict-es`) | ko→es (`es`) | krdict's Spanish equivalents (owner answer Q4) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
+| **AI Korean–German meanings** (`ko-de-ai`) | ko→de (`de`) | German meanings of the ≈ 11,300 beginner and intermediate words, written by an AI model from krdict's English and Korean definitions, labelled AI, a sample teacher-reviewed (owner answer Q2) | CC BY-SA 2.0 KR (made from krdict's text, so under its licence) | the AI's answers, committed with the builder | after K2 |
+| **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels, labelled "Basic Korean Dictionary level: beginner / intermediate / advanced (not TOPIK)" | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |
+| **Korean words from Wiktionary** (`ko-words-wiktionary`) | language-only (`-`) | Words krdict lacks, with part of speech and Hanja | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org, English Wiktionary (`kaikki.org/dictionary/Korean/`) | K4 |
+| **Wiktionary, English meanings** (`enwiktionary-ko-en`) | ko→en (`-`) | The English meanings of `ko-words-wiktionary` | CC BY-SA 4.0 (Wiktionary contributors) | same | K4 |
+| **Korean word frequency (subtitles)** (`ko-frequency`) | language-only (`-`) | Frequency ranks of dictionary words, the space-separated words of the list summed onto their lemmas | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ko/ko_full.txt` | K5a |
+| **Education Hanja** (`ko-hanja`) | language-only (`-`) | The 1,800 Hanja of Korean education (middle school 900 / high school 900) as a levels pack, their Hangul readings | Unicode License v3 (Unihan `kKoreanEducationHanja`, `kHangul`); the split CC BY-SA 4.0 if it comes from Korean Wiktionary | the pinned `unihan` pack; Korean Wiktionary's "한문 교육용 기초 한자 1800" | K9 |
+| **Tatoeba sentences, English** (`ko-sentences-tatoeba-en`) | sentences, en (`-`) | Korean sentences with an English translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`kor`, `eng`) | K6 |
+| **Tatoeba sentences, German** (`ko-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`kor`, `deu`) | K6 |
+| **Korean word forms and particles** (`ko-lemma`) | project (`-`) | The rule table that takes particles and endings off a word (갔어요 → 가다); bundled, generated by `go run ./tools/koreanpacks lemma-rules` and checked against krdict's sample forms | CC BY 4.0 (qinqin contributors) | written for qinqin | K3 |
+| **Korean grammar** (`ko-grammar`) | project, English | Grammar lessons ≈ beginner to intermediate, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
+| **Korean grammar in German** (`ko-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
+| **Korean course** (`ko-course`) | project | The course from Hangul to ≈ intermediate, in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | K16 |
+| **Ready-made Korean decks** (`ko-decks`) | project | ≈ 8 lists (survival phrases, numbers and counters, family terms, irregular verbs, loanwords, false friends) chosen from `ko-words` | CC BY 4.0 (qinqin contributors) | written for qinqin | K17 |
+| **Korean recordings** (`commons-audio-ko`) | local-only | Recordings of Korean words | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release | — |
+
+**Considered and not used**
+
+| Source | Why not |
+|---|---|
+| German Wiktionary, Korean | kaikki.org has no Korean extract of German Wiktionary; its few entries are not worth a pack (German meanings come from `ko-de-ai`) |
+| mecab-ko-dic (eunjeon), `kagome-dict-ko` | a morphological analyser of hundreds of megabytes built partly from corpus data whose provenance is not documented; a rule table on jamo does the work (plan ruling 8.3) |
+| 표준국어대사전, 우리말샘 (NIKL) | monolingual; their text is CC BY-SA 2.0 KR, but their quoted examples from publications are not open |
+| TOPIK word lists and past papers | copyright, no open licence |
+| NIKL's 2003 learners' vocabulary list | no licence stated |
+| Naver and Daum dictionaries | proprietary |
+| krdict's audio and pictures | not open, not redistributable |
+| Sejong corpus | restricted |
+| Kokoro (natural voice) | no Korean voice; the device voice (ko-KR) speaks |
+| Noto Sans KR / Noto Serif KR (SIL OFL 1.1) | licence fine, not needed now: every device ships a Korean font (owner answer Q8) |
 
 ## Spanish (#207)
 

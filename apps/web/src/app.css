@@ -205,6 +205,15 @@ html {
 	hyphens: auto;
 }
 
+/* Korean lines break at the spaces between words, never inside one (#209): the browser's default breaks Hangul between
+   any two syllables, as for Chinese, so a label read 자연스러운 음 / 성. keep-all also holds Japanese and Chinese text
+   on a Korean page together, which has no spaces, so a word or such a text wider than its box may break anywhere
+   (anywhere, unlike break-word, also lets a box shrink below the longest word instead of sticking out). */
+:lang(ko) {
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+}
+
 /* Scrollbars (owner request, 2026-11-25): thin, rounded and in the theme's
    own colours everywhere, instead of the system's grey bar with arrow
    buttons. The thumb is the theme's muted text colour at low strength (in
