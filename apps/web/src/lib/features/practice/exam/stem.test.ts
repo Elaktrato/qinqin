@@ -35,6 +35,12 @@ describe('pinyin over each word', () => {
 		expect(rubyReading('不去学校')).toBe('');
 		expect(plainText('[1] __a__')).toBe('[1] __a__');
 	});
+
+	it('keeps a group whole in a table cell', () => {
+		expect(textBlocks('| {时间|shíjiān} | {地方|dìfang} |')).toEqual([
+			{ kind: 'table', head: ['{时间|shíjiān}', '{地方|dìfang}'], rows: [] }
+		]);
+	});
 });
 
 describe('textBlocks', () => {

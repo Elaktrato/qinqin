@@ -14,7 +14,12 @@
 		{#if p.kind === 'underline'}<u>
 				<span class="visually-hidden" lang={getLanguage()}>
 					{t('practice.exam.run.underlined')}
-				</span>{p.text}<span class="visually-hidden" lang={getLanguage()}>
+				</span>{#each stemPieces(p.text) as q, k (k)}{#if q.kind === 'ruby'}<ruby>
+							{q.text}<rt>{q.reading}</rt>
+						</ruby>{:else if q.kind === 'text'}{q.text}{/if}{/each}<span
+					class="visually-hidden"
+					lang={getLanguage()}
+				>
 					{t('practice.exam.run.underlinedEnd')}
 				</span>
 			</u>{:else if p.kind === 'blank'}<span class="blank" class:star={p.star}>

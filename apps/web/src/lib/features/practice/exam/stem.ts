@@ -44,7 +44,7 @@ const cells = (line: string) =>
 	line
 		.trim()
 		.slice(1, -1)
-		.split('|')
+		.split(/\|(?![^{}]*\})/)
 		.map((c) => c.trim());
 
 /**

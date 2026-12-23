@@ -148,8 +148,9 @@ On a paper with `pinyin: true`, every word of a stem, a choice, a bank option, a
 spaces, at most 96 bytes), as the paper prints it over the word (`{不|bú}` with its tone change). No Han character
 stands outside a group, and no `{` or `}` outside one; punctuation, gaps, numbered blanks and a write-character
 question's pinyin gap `（chá）` stay outside. Explanations, `accept` and `tests` are written plain. A client draws
-each group as the word with its reading over it, and reads `{不|bú}{去|qù}` as 不去 wherever it needs the plain
-words (the tutor's note). A paper without `pinyin` holds no `{…|…}` group.
+each group as the word with its reading over it (also in a label, a table cell or an underlined part), converts the
+plain words for a learner who reads traditional (一只 → 一隻 across groups), and reads `{不|bú}{去|qù}` as 不去 wherever
+it needs the plain words (the tutor's note). A paper without `pinyin` holds no `{…|…}` group.
 
 ```json
 {"id": "hsk1-short-text-0001", "section": "reading", "type": "short-text",
@@ -250,7 +251,7 @@ part names its `part` (a section) after `mode`. `items` copies each drawn item
 (a single question as one question with no `texts`), so a report reads the same after the pack changes. The copied
 questions keep their explanation in English and the interface language only. The payload stays at or under 60 KiB
 of JSON (a backup restore refuses an event over 64 KiB): while it is over, the copy keeps English explanations only,
-then none, then drops the texts, then cuts stems and choices to 100 characters, and last leaves stems and choices
+then none, then drops the texts, then cuts stems and choices to 100 characters (written plain, without their pinyin), and last leaves stems and choices
 empty; the ids and answers always stay, so the exam still scores. A bank item's copy
 keeps its `bank` (before `questions`) and its questions have no `choices`; a `write-character` question keeps its
 `accept` and has no `choices` or `answer`. The size steps cut bank options like choices. `answers` maps a question id

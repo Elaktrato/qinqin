@@ -3,13 +3,13 @@
 		"id": "hsk2-match-reply-0001",
 		"section": "reading",
 		"type": "match-reply",
-		"bank": ["{颜色|yánsè}{不错|búcuò}，{就|jiù}{是|shì}{有点儿|yǒudiǎnr}{贵|guì}。", "{我|wǒ}{身体|shēntǐ}{不|bù}{舒服|shūfu}。", "{半|bàn}{个|gè}{小时|xiǎoshí}{了|le}。", "{等|děng}{一会儿|yíhuìr}{吧|ba}，{我|wǒ}{还|hái}{没|méi}{准备|zhǔnbèi}{好|hǎo}。", "{我|wǒ}{去|qù}{过|guo}{两|liǎng}{次|cì}。", "{我|wǒ}{坐|zuò}{地铁|dìtiě}{来|lái}{的|de}。"],
+		"bank": ["{颜色|yánsè}{不错|búcuò}，{就|jiù}{是|shì}{有点儿|yǒudiǎnr}{贵|guì}。", "{我|wǒ}{身体|shēntǐ}{不|bù}{舒服|shūfu}。", "{半|bàn}{个|gè}{小时|xiǎoshí}{了|le}。", "{等|děng}{一会儿|yíhuìr}{吧|ba}，{我|wǒ}{还|hái}{没有|méiyǒu}{准备|zhǔnbèi}{好|hǎo}。", "{我|wǒ}{去|qù}{过|guo}{两|liǎng}{次|cì}。", "{我|wǒ}{坐|zuò}{地铁|dìtiě}{来|lái}{的|de}。"],
 		"questions": [
 			{"id": "hsk2-match-reply-0001-1", "stem": "{你|nǐ}{怎么|zěnme}{来|lái}{的|de}？", "answer": 5, "explanation": {"en": "我坐地铁来的。 answers 你怎么来的？"}},
 			{"id": "hsk2-match-reply-0001-2", "stem": "{你|nǐ}{等|děng}{了|le}{多|duō}{长|cháng}{时间|shíjiān}{了|le}？", "answer": 2, "explanation": {"en": "半个小时了。 answers 你等了多长时间了？"}},
 			{"id": "hsk2-match-reply-0001-3", "stem": "{这|zhè}{件|jiàn}{衣服|yīfu}{怎么样|zěnmeyàng}？", "answer": 0, "explanation": {"en": "颜色不错，就是有点儿贵。 answers 这件衣服怎么样？"}},
 			{"id": "hsk2-match-reply-0001-4", "stem": "{你|nǐ}{为什么|wèi shénme}{不|bú}{去|qù}{踢|tī}{足球|zúqiú}？", "answer": 1, "explanation": {"en": "我身体不舒服。 answers 你为什么不去踢足球？"}},
-			{"id": "hsk2-match-reply-0001-5", "stem": "{我们|wǒmen}{什么|shénme}{时候|shíhou}{出门|chūmén}？", "answer": 3, "explanation": {"en": "等一会儿吧，我还没准备好。 answers 我们什么时候出门？"}}
+			{"id": "hsk2-match-reply-0001-5", "stem": "{我们|wǒmen}{什么|shénme}{时候|shíhou}{出门|chūmén}？", "answer": 3, "explanation": {"en": "等一会儿吧，我还没有准备好。 answers 我们什么时候出门？"}}
 		]
 	},
 	{
@@ -81,13 +81,13 @@
 		"id": "hsk2-match-reply-0007",
 		"section": "reading",
 		"type": "match-reply",
-		"bank": ["{不|bú}{是|shì}，{去年|qùnián}{开始|kāishǐ}{学|xué}{的|de}。", "{没意思|méi yìsi}，{我|wǒ}{看|kàn}{了|le}{一会儿|yíhuìr}{就|jiù}{睡|shuì}{了|le}。", "{他|tā}{生病|shēngbìng}{了|le}，{在|zài}{医院|yīyuàn}{呢|ne}。", "{我|wǒ}{在|zài}{车站|chēzhàn}{等|děng}{你|nǐ}。", "{有|yǒu}，{你|nǐ}{有|yǒu}{什么|shénme}{事情|shìqing}？", "{鱼|yú}{太|tài}{贵|guì}{了|le}，{我|wǒ}{没|méi}{买|mǎi}。"],
+		"bank": ["{不|bú}{是|shì}，{去年|qùnián}{开始|kāishǐ}{学|xué}{的|de}。", "{没意思|méi yìsi}，{我|wǒ}{看|kàn}{了|le}{一会儿|yíhuìr}{就|jiù}{睡|shuì}{了|le}。", "{他|tā}{生病|shēngbìng}{了|le}，{在|zài}{医院|yīyuàn}{呢|ne}。", "{我|wǒ}{在|zài}{车站|chēzhàn}{等|děng}{你|nǐ}。", "{有|yǒu}，{你|nǐ}{有|yǒu}{什么|shénme}{事情|shìqing}？", "{鱼|yú}{太|tài}{贵|guì}{了|le}，{我|wǒ}{没有|méiyǒu}{买|mǎi}。"],
 		"questions": [
-			{"id": "hsk2-match-reply-0007-1", "stem": "{你|nǐ}{知道|zhīdào}{小|Xiǎo}{王|Wáng}{为什么|wèi shénme}{没|méi}{来|lái}{吗|ma}？", "answer": 2, "explanation": {"en": "他生病了，在医院呢。 answers 你知道小王为什么没来吗？"}},
+			{"id": "hsk2-match-reply-0007-1", "stem": "{你|nǐ}{知道|zhīdào}{小|Xiǎo}{王|Wáng}{为什么|wèi shénme}{没有|méiyǒu}{来|lái}{吗|ma}？", "answer": 2, "explanation": {"en": "他生病了，在医院呢。 answers 你知道小王为什么没有来吗？"}},
 			{"id": "hsk2-match-reply-0007-2", "stem": "{这个|zhège}{星期六|xīngqīliù}{你|nǐ}{有|yǒu}{时间|shíjiān}{吗|ma}？", "answer": 4, "explanation": {"en": "有，你有什么事情？ answers 这个星期六你有时间吗？"}},
 			{"id": "hsk2-match-reply-0007-3", "stem": "{你|nǐ}{觉得|juéde}{这个|zhège}{电影|diànyǐng}{有意思|yǒu yìsi}{吗|ma}？", "answer": 1, "explanation": {"en": "没意思，我看了一会儿就睡了。 answers 你觉得这个电影有意思吗？"}},
 			{"id": "hsk2-match-reply-0007-4", "stem": "{你|nǐ}{从小|cóngxiǎo}{就|jiù}{会|huì}{游泳|yóuyǒng}{吗|ma}？", "answer": 0, "explanation": {"en": "不是，去年开始学的。 answers 你从小就会游泳吗？"}},
-			{"id": "hsk2-match-reply-0007-5", "stem": "{你|nǐ}{买|mǎi}{的|de}{鱼|yú}{呢|ne}？", "answer": 5, "explanation": {"en": "鱼太贵了，我没买。 answers 你买的鱼呢？"}}
+			{"id": "hsk2-match-reply-0007-5", "stem": "{你|nǐ}{买|mǎi}{的|de}{鱼|yú}{呢|ne}？", "answer": 5, "explanation": {"en": "鱼太贵了，我没有买。 answers 你买的鱼呢？"}}
 		]
 	},
 	{

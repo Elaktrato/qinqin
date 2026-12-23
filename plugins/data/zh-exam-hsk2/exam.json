@@ -271,10 +271,10 @@
 				},
 				{
 					"id": "hsk2-word-bank-0003-2",
-					"stem": "（　　）{下雨|xià yǔ}{了|le}，{所以|suǒyǐ}{我们|wǒmen}{没|méi}{出去|chūqù}。",
+					"stem": "（　　）{下雨|xià yǔ}{了|le}，{所以|suǒyǐ}{我们|wǒmen}{没有|méiyǒu}{出去|chūqù}。",
 					"answer": 1,
 					"explanation": {
-						"en": "因为下雨了，所以我们没出去。"
+						"en": "因为下雨了，所以我们没有出去。"
 					},
 					"tests": {
 						"word": {
@@ -420,7 +420,7 @@
 				"{颜色|yánsè}{不错|búcuò}，{就|jiù}{是|shì}{有点儿|yǒudiǎnr}{贵|guì}。",
 				"{我|wǒ}{身体|shēntǐ}{不|bù}{舒服|shūfu}。",
 				"{半|bàn}{个|gè}{小时|xiǎoshí}{了|le}。",
-				"{等|děng}{一会儿|yíhuìr}{吧|ba}，{我|wǒ}{还|hái}{没|méi}{准备|zhǔnbèi}{好|hǎo}。",
+				"{等|děng}{一会儿|yíhuìr}{吧|ba}，{我|wǒ}{还|hái}{没有|méiyǒu}{准备|zhǔnbèi}{好|hǎo}。",
 				"{我|wǒ}{去|qù}{过|guo}{两|liǎng}{次|cì}。",
 				"{我|wǒ}{坐|zuò}{地铁|dìtiě}{来|lái}{的|de}。"
 			],
@@ -462,7 +462,7 @@
 					"stem": "{我们|wǒmen}{什么|shénme}{时候|shíhou}{出门|chūmén}？",
 					"answer": 3,
 					"explanation": {
-						"en": "等一会儿吧，我还没准备好。 answers 我们什么时候出门？"
+						"en": "等一会儿吧，我还没有准备好。 answers 我们什么时候出门？"
 					}
 				}
 			]
@@ -752,15 +752,15 @@
 				"{他|tā}{生病|shēngbìng}{了|le}，{在|zài}{医院|yīyuàn}{呢|ne}。",
 				"{我|wǒ}{在|zài}{车站|chēzhàn}{等|děng}{你|nǐ}。",
 				"{有|yǒu}，{你|nǐ}{有|yǒu}{什么|shénme}{事情|shìqing}？",
-				"{鱼|yú}{太|tài}{贵|guì}{了|le}，{我|wǒ}{没|méi}{买|mǎi}。"
+				"{鱼|yú}{太|tài}{贵|guì}{了|le}，{我|wǒ}{没有|méiyǒu}{买|mǎi}。"
 			],
 			"questions": [
 				{
 					"id": "hsk2-match-reply-0007-1",
-					"stem": "{你|nǐ}{知道|zhīdào}{小|Xiǎo}{王|Wáng}{为什么|wèi shénme}{没|méi}{来|lái}{吗|ma}？",
+					"stem": "{你|nǐ}{知道|zhīdào}{小|Xiǎo}{王|Wáng}{为什么|wèi shénme}{没有|méiyǒu}{来|lái}{吗|ma}？",
 					"answer": 2,
 					"explanation": {
-						"en": "他生病了，在医院呢。 answers 你知道小王为什么没来吗？"
+						"en": "他生病了，在医院呢。 answers 你知道小王为什么没有来吗？"
 					}
 				},
 				{
@@ -792,7 +792,7 @@
 					"stem": "{你|nǐ}{买|mǎi}{的|de}{鱼|yú}{呢|ne}？",
 					"answer": 5,
 					"explanation": {
-						"en": "鱼太贵了，我没买。 answers 你买的鱼呢？"
+						"en": "鱼太贵了，我没有买。 answers 你买的鱼呢？"
 					}
 				}
 			]
@@ -1210,14 +1210,14 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "{小|Xiǎo}{李|Lǐ}{昨天|zuótiān}{没|méi}{来|lái}{上课|shàngkè}，{因为|yīnwèi}{他|tā}{生病|shēngbìng}{了|le}。"
+						"text": "{小|Xiǎo}{李|Lǐ}{昨天|zuótiān}{没有|méiyǒu}{来|lái}{上课|shàngkè}，{因为|yīnwèi}{他|tā}{生病|shēngbìng}{了|le}。"
 					}
 				]
 			},
 			"questions": [
 				{
 					"id": "hsk2-short-text-0014-1",
-					"stem": "{小|Xiǎo}{李|Lǐ}{为什么|wèi shénme}{没|méi}{来|lái}{上课|shàngkè}？",
+					"stem": "{小|Xiǎo}{李|Lǐ}{为什么|wèi shénme}{没有|méiyǒu}{来|lái}{上课|shàngkè}？",
 					"choices": [
 						"{他|tā}{忘|wàng}{了|le}",
 						"{他|tā}{去|qù}{旅游|lǚyóu}{了|le}",
@@ -1492,7 +1492,7 @@
 			"id": "hsk2-write-character-0009",
 			"section": "writing",
 			"type": "write-character",
-			"stem": "{我|wǒ}{这|zhè}{几|jǐ}{天|tiān}{很|hěn}（máng），{没|méi}{时间|shíjiān}。",
+			"stem": "{我|wǒ}{这|zhè}{几|jǐ}{天|tiān}{很|hěn}（máng），{没有|méiyǒu}{时间|shíjiān}。",
 			"accept": [
 				"忙"
 			],

@@ -120,9 +120,9 @@
 		"id": "hsk2-short-text-0014",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "{小|Xiǎo}{李|Lǐ}{昨天|zuótiān}{没|méi}{来|lái}{上课|shàngkè}，{因为|yīnwèi}{他|tā}{生病|shēngbìng}{了|le}。"}]},
+		"passage": {"texts": [{"text": "{小|Xiǎo}{李|Lǐ}{昨天|zuótiān}{没有|méiyǒu}{来|lái}{上课|shàngkè}，{因为|yīnwèi}{他|tā}{生病|shēngbìng}{了|le}。"}]},
 		"questions": [
-			{"id": "hsk2-short-text-0014-1", "stem": "{小|Xiǎo}{李|Lǐ}{为什么|wèi shénme}{没|méi}{来|lái}{上课|shàngkè}？", "choices": ["{他|tā}{忘|wàng}{了|le}", "{他|tā}{去|qù}{旅游|lǚyóu}{了|le}", "{他|tā}{生病|shēngbìng}{了|le}"], "answer": 2, "explanation": {"en": "因为他生病了."}}
+			{"id": "hsk2-short-text-0014-1", "stem": "{小|Xiǎo}{李|Lǐ}{为什么|wèi shénme}{没有|méiyǒu}{来|lái}{上课|shàngkè}？", "choices": ["{他|tā}{忘|wàng}{了|le}", "{他|tā}{去|qù}{旅游|lǚyóu}{了|le}", "{他|tā}{生病|shēngbìng}{了|le}"], "answer": 2, "explanation": {"en": "因为他生病了."}}
 		]
 	},
 	{

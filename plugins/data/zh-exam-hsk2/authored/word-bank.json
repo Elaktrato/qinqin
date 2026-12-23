@@ -32,7 +32,7 @@
 		"bank": ["{次|cì}", "{因为|yīnwèi}", "{眼睛|yǎnjing}", "{虽然|suīrán}", "{可能|kěnéng}", "{让|ràng}"],
 		"questions": [
 			{"id": "hsk2-word-bank-0003-1", "stem": "{我|wǒ}{去|qù}{过|guo}{上海|Shànghǎi}{两|liǎng}（　　）。", "answer": 0, "explanation": {"en": "我去过上海两次。"}, "tests": {"word": {"form": "次", "reading": "cì"}}},
-			{"id": "hsk2-word-bank-0003-2", "stem": "（　　）{下雨|xià yǔ}{了|le}，{所以|suǒyǐ}{我们|wǒmen}{没|méi}{出去|chūqù}。", "answer": 1, "explanation": {"en": "因为下雨了，所以我们没出去。"}, "tests": {"word": {"form": "因为", "reading": "yīnwèi"}}},
+			{"id": "hsk2-word-bank-0003-2", "stem": "（　　）{下雨|xià yǔ}{了|le}，{所以|suǒyǐ}{我们|wǒmen}{没有|méiyǒu}{出去|chūqù}。", "answer": 1, "explanation": {"en": "因为下雨了，所以我们没有出去。"}, "tests": {"word": {"form": "因为", "reading": "yīnwèi"}}},
 			{"id": "hsk2-word-bank-0003-3", "stem": "{今天|jīntiān}{天|tiān}{阴|yīn}{了|le}，{下午|xiàwǔ}（　　）{会|huì}{下雨|xià yǔ}。", "answer": 4, "explanation": {"en": "今天天阴了，下午可能会下雨。"}, "tests": {"word": {"form": "可能", "reading": "kěnéng"}}},
 			{"id": "hsk2-word-bank-0003-4", "stem": "（　　）{这个|zhège}{菜|cài}{有点儿|yǒudiǎnr}{贵|guì}，{但是|dànshì}{很|hěn}{好吃|hǎochī}。", "answer": 3, "explanation": {"en": "虽然这个菜有点儿贵，但是很好吃。"}, "tests": {"word": {"form": "虽然", "reading": "suīrán"}}},
 			{"id": "hsk2-word-bank-0003-5", "stem": "{妈妈|māma}{不|bù}（　　）{我|wǒ}{晚上|wǎnshang}{出去|chūqù}{玩|wán}。", "answer": 5, "explanation": {"en": "妈妈不让我晚上出去玩。"}, "tests": {"word": {"form": "让", "reading": "ràng"}}}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { examPayload, parseExamEvent, type ExamRecord } from './exam';
-import { scriptedExam, scriptedItems } from './examScript';
+import { rubyAware, scriptedExam, scriptedItems } from './examScript';
 import { choiceMark, instructionOf, levelLabel, speaksPackLanguage } from './labels';
 import { isRightAnswer, parseItem, parsePackInfo, type ExamItem } from './pack';
 import { scoreExam, wholeExam } from './report';
@@ -213,6 +213,16 @@ describe('HSK scores', () => {
 		const facts = tutorFacts(rec([item], { 'hsk1-word-bank-0001-1': 1 }));
 		expect(facts.at(-1)).toContain('你（ ）什么名字？');
 		expect(facts.at(-1)).toContain('chose "喝", right "叫"');
+	});
+});
+
+describe('pinyin papers in traditional', () => {
+	it('converts across the groups, so a phrase reads right, and keeps the pinyin', () => {
+		const to = (t: string) => t.replace(/一只/g, '一隻').replace(/学/g, '學');
+		const conv = rubyAware(to);
+		expect(conv('{一|yì}{只|zhī}{狗|gǒu}')).toBe('{一|yì}{隻|zhī}{狗|gǒu}');
+		expect(conv('{学校|xuéxiào}。')).toBe('{學校|xuéxiào}。');
+		expect(conv('学校')).toBe('學校');
 	});
 });
 

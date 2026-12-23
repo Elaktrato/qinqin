@@ -67,7 +67,7 @@
 		"id": "hsk2-write-character-0009",
 		"section": "writing",
 		"type": "write-character",
-		"stem": "{我|wǒ}{这|zhè}{几|jǐ}{天|tiān}{很|hěn}（máng），{没|méi}{时间|shíjiān}。",
+		"stem": "{我|wǒ}{这|zhè}{几|jǐ}{天|tiān}{很|hěn}（máng），{没有|méiyǒu}{时间|shíjiān}。",
 		"accept": ["忙"],
 		"explanation": {"en": "忙 máng: busy."}
 	},
