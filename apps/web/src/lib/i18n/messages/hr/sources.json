@@ -15,7 +15,7 @@
 	"sources.core.aozoraLicense": "Samo djela u javnom vlasništvu; katalog CC BY 4.0",
 	"sources.core.figtree": "Font sučelja. Isporučuje se uz aplikaciju neizmijenjen i poslužuje ga tvoj vlastiti poslužitelj, nikad se ne učitava s tuđeg poslužitelja. Licenciran pod SIL Open Font License, Version 1.1, čiji se tekst isporučuje uz ovu aplikaciju.",
 	"sources.core.gradedReaders": "Stupnjevana štiva Čitača (kratke priče, dijalozi i tekstovi za ≈ HSK 1–4 i ≈ N5–N3), napisana za qinqin. Pregledali su ih agenti u ulozi nastavnika, a čovjek još nije.",
-	"sources.core.gutenberg": "Ništa iz Project Gutenberga ne isporučuje se uz aplikaciju: poslužitelj preuzima njegov katalog i, kad korisnik uveze knjigu, kinesku ili japansku e-knjigu u tekstnom obliku s gutenberg.org. Katalog nema stupac o pravima, pa svaka uvezena knjiga nosi napomenu „Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.“",
+	"sources.core.gutenberg": "Ništa iz Project Gutenberga ne isporučuje se uz aplikaciju: poslužitelj preuzima njegov katalog i, kad korisnik uveze knjigu, e-knjigu u tekstnom obliku na jeziku radnog prostora s gutenberg.org. Katalog nema stupac o pravima, pa svaka uvezena knjiga nosi napomenu „Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.“",
 	"sources.core.gutenbergLicense": "Javno vlasništvo u SAD-u",
 	"sources.core.hanziWriter": "Crta animacije redoslijeda poteza i kartice pisanja.",
 	"sources.core.lucide": "Linijske ikone sučelja. Kopirani su samo oblici koje aplikacija koristi i iscrtani su malo tanje; ništa se ne učitava s tuđeg poslužitelja. Licencirano pod ISC License, a ikone izvedene iz Feathera pod MIT License; oba se teksta isporučuju uz ovu aplikaciju.",

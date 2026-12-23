@@ -1,5 +1,5 @@
-// Package gutenberg searches and imports Chinese and Japanese texts of
-// Project Gutenberg. The catalog is pg_catalog.csv; a work is fetched as
+// Package gutenberg searches and imports Project Gutenberg's texts in the
+// languages it serves (browseLanguages). The catalog is pg_catalog.csv; a work is fetched as
 // its image-free epub, which goes through the epub parser and its hard
 // output caps.
 package gutenberg
