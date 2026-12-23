@@ -274,7 +274,7 @@
 						"text": "Būtų gerai, jei visi ateitų laiku.",
 						"translation": "It would be good if everyone came on time.",
 						"focus": "ateitų",
-						"distractors": ["atėjo", "ateina", "ateitum"],
+						"distractors": ["atėjo", "ateiti", "ateitum"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -1052,7 +1052,7 @@
 						"text": "Prašoma neliesti eksponatų.",
 						"translation": "Please do not touch the exhibits.",
 						"focus": "Prašoma",
-						"distractors": ["Prašomas", "Prašantis", "Prašyti"],
+						"distractors": ["Prašomą", "Prašantis", "Prašyti"],
 						"contrast": false,
 						"noOrder": false,
 						"kinds": ["similar", "clearly-wrong"]

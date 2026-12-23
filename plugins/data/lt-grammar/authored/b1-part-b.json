@@ -1452,7 +1452,7 @@
 						"focus": "Juk",
 						"distractors": [
 							"Bei",
-							"Gi",
+							"Nė",
 							"Nei"
 						],
 						"noOrder": true,
@@ -1483,7 +1483,7 @@
 						"translation": "Even children know that.",
 						"focus": "Net",
 						"distractors": [
-							"Gi",
+							"Bei",
 							"Dar",
 							"Nei"
 						],
@@ -1567,7 +1567,7 @@
 						"focus": "Argi",
 						"distractors": [
 							"Ar gi",
-							"Gi",
+							"Nors",
 							"Bei"
 						],
 						"noOrder": true,
