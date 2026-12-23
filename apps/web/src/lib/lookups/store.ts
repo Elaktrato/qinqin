@@ -38,6 +38,7 @@ export class LookupEventsNotDeletedError extends Error {
 const rows = (ws: number): KeyedScope => keyedData(ws);
 const global = (): KeyedScope => keyedData(null);
 
+/** The workspace's lookup history row, parsed (empty when there is none). */
 export async function loadHistory(ws: number): Promise<LookupHistory> {
 	return parseLookups(await rows(ws).find(LOOKUPS_KEY));
 }
@@ -154,6 +155,7 @@ export async function repairAfterClear(lookups: LookupsState, ws: number, cleare
 	});
 }
 
+/** The user-global lookup recording switch, parsed (on when there is none). */
 export async function loadLookupCfg(): Promise<LookupCfg> {
 	return parseLookupCfg(await global().find(LOOKUP_CFG_KEY));
 }

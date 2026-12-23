@@ -51,6 +51,7 @@ function later(a: string | null, b: string | null): string | null {
 	return Date.parse(b) > Date.parse(a) ? b : a;
 }
 
+/** Home prompts never dismissed. */
 export function emptyHomePrompts(): HomePrompts {
 	return { levelCheck: {}, milestonesHiddenAt: null };
 }

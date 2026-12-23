@@ -60,6 +60,7 @@ export function columnCount(template: string): number {
 	return Math.max(1, value.split(/\s+/).length);
 }
 
+/** A count in the interface language's number format. */
 export function formatCount(value: number): string {
 	return formatNumber(value);
 }

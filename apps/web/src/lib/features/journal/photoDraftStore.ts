@@ -11,6 +11,10 @@ export interface PhotoDraft {
 	engine: string;
 }
 
+/**
+ * Keeps the photo import's draft in sessionStorage so it survives a reload; silently does nothing when storage is
+ * blocked.
+ */
 export function saveDraft(d: PhotoDraft): void {
 	try {
 		sessionStorage.setItem(KEY, JSON.stringify(d));
@@ -19,6 +23,10 @@ export function saveDraft(d: PhotoDraft): void {
 	}
 }
 
+/**
+ * The stored photo draft of this workspace; null when there is none, it is malformed, or it belongs to another
+ * workspace.
+ */
 export function loadDraft(workspaceId: number): { photoId: string; text: string; engine: string } | null {
 	try {
 		const raw = sessionStorage.getItem(KEY);
@@ -40,6 +48,7 @@ export function loadDraft(workspaceId: number): { photoId: string; text: string;
 	}
 }
 
+/** Removes the stored photo draft. */
 export function clearDraft(): void {
 	try {
 		sessionStorage.removeItem(KEY);

@@ -24,14 +24,17 @@ const OWN_STATUS_KEYS: Readonly<Record<string, MessageKey>> = {
 	closed: 'problems.mine.closed'
 };
 
+/** kindLabel: the words of a report kind; an unknown kind as it is. */
 export function kindLabel(kind: string): string {
 	return Object.hasOwn(KIND_KEYS, kind) ? t(KIND_KEYS[kind]) : kind;
 }
 
+/** statusLabel: the words of a report status in the inbox; an unknown status as it is. */
 export function statusLabel(status: string): string {
 	return Object.hasOwn(STATUS_KEYS, status) ? t(STATUS_KEYS[status]) : status;
 }
 
+/** ownStatusLabel: the words of a report status as its reporter sees it; an unknown status as it is. */
 export function ownStatusLabel(status: string): string {
 	return Object.hasOwn(OWN_STATUS_KEYS, status) ? t(OWN_STATUS_KEYS[status]) : status;
 }

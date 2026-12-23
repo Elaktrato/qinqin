@@ -19,6 +19,8 @@ type GoalFacts struct {
 	Status string `json:"status"` // open, met, vacation, none
 }
 
+// StreakFacts is the streak a client derived: its length in days and
+// whether today already counts.
 type StreakFacts struct {
 	Current  int  `json:"current"`
 	TodayMet bool `json:"todayMet"`

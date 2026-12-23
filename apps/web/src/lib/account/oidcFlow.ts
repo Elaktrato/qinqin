@@ -32,6 +32,7 @@ interface Kept {
 	pending?: PendingAction | null;
 }
 
+/** The handoff and error a provider sign-in's return address carries in its fragment; null when absent. */
 export function readOidcFragment(hash: string): { handoff: string | null; error: string | null } {
 	const params = new URLSearchParams(hash.startsWith('#') ? hash.slice(1) : hash);
 	return { handoff: params.get('oidc') || null, error: params.get('oidc-error') || null };

@@ -22,6 +22,7 @@ import { loadReminderSettings, type ReminderSettings } from './settings';
 /** The window event the Settings tab fires after a save, so the runtime republishes and replans. */
 export const REMINDERS_CHANGED = 'qinqin:reminders-changed';
 
+/** Tells the reminders runtime that the settings changed (a window event); does nothing outside a browser. */
 export function notifyRemindersChanged(): void {
 	if (typeof window !== 'undefined') window.dispatchEvent(new Event(REMINDERS_CHANGED));
 }

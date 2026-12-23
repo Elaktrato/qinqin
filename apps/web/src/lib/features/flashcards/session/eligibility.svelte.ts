@@ -70,6 +70,7 @@ interface Row {
 	at: number;
 }
 
+/** The session's eligibility index (#288): per entry, the companion card kinds the server says can be made of it. */
 export class EligibilityIndex {
 	readonly #deps: EligibilityDeps;
 	readonly #rows = new Map<number, Row>();

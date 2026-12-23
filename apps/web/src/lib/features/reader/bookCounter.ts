@@ -19,6 +19,7 @@ export interface BookCounter {
 	abort(): void;
 }
 
+/** A whole-book word counter that fetches and segments chapters on demand, keeping only a tally per chapter. */
 export function createBookCounter(opts: {
 	getChapter: (n: number, signal: AbortSignal) => Promise<{ paragraphs: Run[][] }>;
 	segment: SegmentFn;

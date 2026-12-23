@@ -29,6 +29,7 @@ export interface InstalledDictionariesDeps {
 	language(): string;
 }
 
+/** InstalledDictionaries: the session's list of installed dictionaries, loaded once on first read. */
 export class InstalledDictionaries {
 	readonly #deps: InstalledDictionariesDeps;
 	#list = $state.raw<readonly InstalledDictionary[]>([]);

@@ -19,10 +19,12 @@ export interface MaintenanceChange {
 	until?: string | null;
 }
 
+/** GET /api/admin/maintenance: the maintenance mode and its message. */
 export function getAdminMaintenance(): Promise<AdminMaintenance> {
 	return api<AdminMaintenance, 'GET /api/admin/maintenance'>('/api/admin/maintenance');
 }
 
+/** PUT /api/admin/maintenance: turns maintenance mode on or off; returns the new state. */
 export function putAdminMaintenance(change: MaintenanceChange): Promise<AdminMaintenance> {
 	return api<AdminMaintenance, 'PUT /api/admin/maintenance'>('/api/admin/maintenance', {
 		method: 'PUT',

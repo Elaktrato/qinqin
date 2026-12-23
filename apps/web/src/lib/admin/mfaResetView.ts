@@ -27,6 +27,7 @@ export function resetLines(mfa: MfaFactors): string[] {
 	return lines;
 }
 
+/** The notice that the account's two-step sign-in was reset. */
 export function resetNotice(username: string): string {
 	return t('admin.mfaReset.notice', { name: username });
 }

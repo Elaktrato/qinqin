@@ -41,7 +41,7 @@ fingerprint, face or PIN, so it is a complete sign-in and also the second step a
 "Require two-factor authentication for everyone"). Attestation is not asked for, so any authenticator works.
 
 - **The address:** passkeys are bound to one address, the server's public address: `QINQIN_PUBLIC_URL` when set (see
-  [Environment variables](Admin-environment-variables)), otherwise the **Public address** of Admin → Email. It must be
+  [Environment variables](Admin-environment-variables)), otherwise the **Address of this site** of Admin → Email. It must be
   `https://` with a domain name (`http://localhost` also works for testing). An IP address, plain http or no address
   turns passkeys off and Settings says why. Changing the host name later makes existing passkeys unusable (they stay
   listed and can be removed); people add new ones.
@@ -57,7 +57,7 @@ fingerprint, face or PIN, so it is a complete sign-in and also the second step a
 
 ## Sign-in services (OpenID Connect)
 
-Admin → **Sign-in** lets people sign in with an account at an OpenID Connect service: a self-hosted Keycloak,
+Admin → **Sign-in providers** (**Add a sign-in service**) lets people sign in with an account at an OpenID Connect service: a self-hosted Keycloak,
 Authentik or Authelia, or Google or Microsoft (#337), and with GitHub, Discord or X, which qinqin knows itself (#343,
 see [GitHub, Discord and X](#github-discord-and-x) below).
 
@@ -71,13 +71,13 @@ see [GitHub, Discord and X](#github-discord-and-x) below).
   refused). The service must answer over HTTPS; one at a private address (your LAN) needs
   `QINQIN_OIDC_ALLOW_PRIVATE=1`. Saving an enabled service checks that it can be reached.
 - **New accounts** through a service need both the registration mode (open, invite only with an invite link, or with
-  approval) and the service's **Allow new accounts** switch (off by default). Such accounts have no password until
+  approval) and the service's **Allow new accounts through this service** switch (off by default). Such accounts have no password until
   the person sets one, and their email address is stored unverified. With approval (#379), the sign-up waits in
   **Sign-ups** like a password one ([Accounts and registration](Admin-users-and-registration#sign-ups-admin--sign-up));
   each later sign-in with the service says it still waits, and approving links the new account to the service.
 - **Groups from the service** (#379): name the service's **Groups claim** (the claim of its ID token that lists the
   person's groups, often `groups`; Keycloak needs a group mapper that adds it, Authentik and Authelia send it with the
-  `groups` scope; an object of roles, as some services send, counts by its keys) and add **group rules**. A rule maps
+  `groups` scope; an object of roles, as some services send, counts by its keys) and add **Group rules** (**Add a rule**). A rule maps
   one exact value to one qinqin group or to **Server administrator**. Only the values a rule lists do anything: a
   service group called `admin` gives nothing without an administrator rule. The rules apply when an account is made
   through the service (the person joins the groups, and becomes an administrator with such a rule), not at later
@@ -102,7 +102,7 @@ see [GitHub, Discord and X](#github-discord-and-x) below).
 GitHub, Discord and X (#343) don't speak OpenID Connect; pick them as the
 **Service** when adding one, and qinqin uses their fixed addresses (no issuer, no discovery). Register an app at
 the service with the callback URL: GitHub *Settings › Developer settings › OAuth Apps*, Discord *Developer Portal ›
-OAuth2 › Redirects*, X *Developer Portal › User authentication settings* (type Web App). qinqin always asks for
+Applications › your app › OAuth2* (add it as a redirect), X *Developer Portal › User authentication settings* (type Web App). qinqin always asks for
 `user:email` (GitHub), `identify email` (Discord) or `users.read tweet.read` (X), with PKCE. The person's
 account id is what gets linked; the email is GitHub's primary address, Discord's address, or X's confirmed address
 (only with `users.email` added to the extra scopes and "Request email from users" on at X), and each says whether
@@ -119,7 +119,7 @@ sign-in** on, an account with a second step also gives its code (the trust still
 - Passwords are hashed with argon2id. Session tokens are 64 random hex characters; the database keeps only their SHA-256, so a stolen database or backup (taken after migration 032) hands out no live session. A session unused for 90 days, or signed in more than 365 days ago, stops working and is pruned.
 - Personal access tokens (`qq_pat_…`) are stored the same way and never reach account, admin, backup or AI routes ([API access tokens](API-Access-tokens)).
 - Every response carries a strict `Content-Security-Policy` and the other browser security headers; HSTS is on when `QINQIN_PUBLIC_URL` is https ([Security headers](Admin-proxy-and-rate-limiting#security-headers)).
-- Secrets (AI keys, the SMTP password, authenticator secrets, the push key, the off-site credential) are sealed with `QINQIN_SECRET`; keep it safe. Where every secret lives, rotation and what backups hold: [Secrets at rest](Admin-secrets).
+- Secrets (AI keys, the server's AI key, the SMTP password, authenticator secrets, the push key, the off-site credential, sign-in services' client secrets) are sealed with `QINQIN_SECRET`; keep it safe. Where every secret lives, rotation and what backups hold: [Secrets at rest](Admin-secrets).
 - **Password policy** (Admin → Security → Passwords, #316): new passwords need at least 12 characters (raise it up
   to 128), a number, an uppercase and a lowercase letter and a special character, and may not be the username. The rules cannot be switched off.
   The **common-password check** is optional: no list ships with qinqin (the terms of the data it comes from are
@@ -128,7 +128,7 @@ sign-in** on, an account with a second step also gives its code (the trust still
   gzip) and set `QINQIN_COMMON_PASSWORDS_FILE` to its path; the server refuses to start when the file cannot be
   read. Admin → Security shows whether a list is installed, and the password forms list the rule only then. An optional maximum age (off by default) asks for a new password at the first sign-in
   after it. Existing passwords are not checked until you require new passwords.
-- **Sign everyone out** (Admin → Security) and **Select** (Server admin → Accounts, then the people): require a
+- **Everyone at once** (Admin → Security, **Sign out or require new passwords…**) and **Select** (Server admin → Accounts, then the people): require a
   new password at the next sign-in, sign out on every device, or both, optionally revoking access tokens and
   emailing the people (verified addresses, when mail is set up). The dialog counts the people, sessions and tokens
   first. A required change also ends the sessions and tokens; passkeys and two-step sign-in stay, and someone who
@@ -136,7 +136,7 @@ sign-in** on, an account with a second step also gives its code (the trust still
   asked for a new password yourself (your other sessions end): change your own password if it may be known. It
   asks for your password plus your second step (authenticator or recovery code; a recovery code when your second
   step is a passkey), or a passkey confirmation; five runs, then one per 12 minutes. Every run is in the audit log,
-  with one line per changed account. A group's page (Admin → Groups) has the same action for its active members (#313).
+  with one line per changed account. A group's page (Admin → Groups) has the same action for its active members (**Sign out or require new passwords for the members…**, #313).
 - Sign-in, registration and code routes are throttled ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting#sign-in-throttling)).
 
 ## AI providers

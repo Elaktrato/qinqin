@@ -45,6 +45,10 @@ function slotName(s: AiVoiceSettings, text: string, lang: string): string {
 	return `ai-voice:${s.provider}|${s.model}|${s.voice}|${lang}|${text}`;
 }
 
+/**
+ * The session's AI voice (#301): fetches and keeps clips, and cools down after a failure so plays fall back to the
+ * device voice.
+ */
 export class AiVoice implements AiSpeech {
 	#deps: AiVoiceDeps;
 	#coolUntil = $state(0);

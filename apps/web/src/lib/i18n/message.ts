@@ -24,6 +24,7 @@ export type MessageErrorKind =
 	| 'missingArg'
 	| 'pluralNotNumber';
 
+/** A catalogue message is malformed; `kind` says how. */
 export class MessageError extends Error {
 	readonly kind: MessageErrorKind;
 	constructor(kind: MessageErrorKind, message: string, detail = '') {

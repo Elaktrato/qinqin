@@ -47,6 +47,7 @@ export function holdValue<T>(session: Session, widget: string, scope: string | n
 	if (KEPT_ON_DEVICE.has(widget)) keepValue(session, widget, String(scope), value);
 }
 
+/** A widget's load that shows the last value held for the session at once and refreshes behind it (#290). */
 export class WidgetLoad<T> {
 	/** The value shown: the last load's, or the held one until it answers. */
 	value = $state.raw<T | null>(null);

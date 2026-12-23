@@ -39,6 +39,7 @@ export function parseJournalRoute(rest: string): JournalRoute {
 	return list;
 }
 
+/** The URL of a journal view. */
 export function journalHref(route: JournalRoute): string {
 	switch (route.view) {
 		case 'list':

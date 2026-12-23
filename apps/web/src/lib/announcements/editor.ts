@@ -38,6 +38,7 @@ export function fromLocalInput(v: string): string {
 	return Number.isNaN(d.getTime()) ? '' : d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 }
 
+/** The editor's form for a new announcement in a language. */
 export function emptyForm(lang: string): AnnouncementForm {
 	return {
 		audience: 'all',
@@ -53,6 +54,7 @@ export function emptyForm(lang: string): AnnouncementForm {
 	};
 }
 
+/** The editor's form for a stored announcement, times in local time. */
 export function formOf(a: Announcement): AnnouncementForm {
 	return {
 		audience: a.audience,

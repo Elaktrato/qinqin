@@ -25,6 +25,10 @@ function blocksGradeKeys(target: EventTarget | null): boolean {
 	return target.closest('input, textarea, select, [contenteditable="true"], [data-card-input]') !== null;
 }
 
+/**
+ * Reveals the card's answer from the keyboard, the way its Show answer button does; a card that does not reveal on a
+ * key is left alone.
+ */
 export function revealByKey(c: StudySessionController): void {
 	const resolved = c.resolved;
 	if (resolved === null || !revealsOnKey(resolved.item.kind)) return;

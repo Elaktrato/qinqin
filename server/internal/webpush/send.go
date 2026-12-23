@@ -128,8 +128,10 @@ type SendError struct {
 	Kind   string
 }
 
+// Error names the kind and the HTTP status (0: no answer).
 func (e *SendError) Error() string { return fmt.Sprintf("webpush: %s %d", e.Kind, e.Status) }
 
+// Is makes a 404 or 410 answer ErrGone: the subscription should be deleted.
 func (e *SendError) Is(target error) bool {
 	return target == ErrGone && (e.Status == http.StatusNotFound || e.Status == http.StatusGone)
 }

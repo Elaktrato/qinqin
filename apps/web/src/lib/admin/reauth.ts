@@ -11,6 +11,7 @@ export type Reauth =
 	| { passkeyConfirmation: string }
 	| { providerConfirmation: string; code?: string };
 
+/** The fallback text of a refused re-authentication. */
 export function reauthErrorFallback(): string {
 	return t('admin.reauth.error.fallback');
 }

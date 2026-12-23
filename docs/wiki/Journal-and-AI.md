@@ -2,7 +2,7 @@
 
 The **Journal** (`/journal`, the journal icon in the top bar or the phone menu) is a core feature where you write dated entries per workspace, in the language you are learning. It is on until you switch it off in [Settings → Features](Settings-tour#features).
 
-The AI features (a review with corrections in the margin, topic ideas, a [conversation partner](#conversation-partner), turning a photo of a page into an entry, [AI example sentences](Searching-and-entries#ai-examples) on a dictionary entry, and the translation of a sentence you saved, **Translate with AI**, #184) are optional. They use **your own API key** for a provider you choose, or the key your administrator provides ([AI from your server](#ai-from-your-server)); qinqin ships no key and sends nothing to any provider on its own. Reading a photo **offline** needs no AI at all.
+The AI features (a review with corrections in the margin, topic ideas, a [conversation partner](#conversation-partner), turning a photo of a page into an entry, the **Was it understood?** check of a speaking take, [AI example sentences](Searching-and-entries#ai-examples) on a dictionary entry, and the translation of a sentence you saved, **Translate with AI**, #184) are optional. They use **your own API key** for a provider you choose, or the key your administrator provides ([AI from your server](#ai-from-your-server)); qinqin ships no key and sends nothing to any provider on its own. Reading a photo **offline** needs no AI at all.
 
 If you would rather not use AI at all, switch off **AI features** in [Settings → Features](Settings-tour#features) (Setup asks too, as **Use AI features**). Every AI button and page is then hidden and photos and scanned PDFs are read offline; corrections and sentences the AI made before stay.
 
@@ -12,10 +12,11 @@ If you would rather not use AI at all, switch off **AI features** in [Settings �
 
 On a wide screen the journal is three columns: your entries on the left (date, title, a small dot when an entry has been reviewed), the page in the middle (date, title, text), and the margin on the right (topic ideas while you write; corrections after a review, like comments in a document). From 720 px the page and margin stay side by side and the entries move behind an **All entries** link; on a phone the list is its own view and the entry shows one column.
 
-- **New entry** starts one; the text saves by itself as you type ("Saving…", "Saved"; "Not saved. Retrying when you keep typing, or press Save."). An entry holds up to 50,000 characters; a review reads at most 5,000 ("Longer than 5,000 characters: you can save it, but shorten it to get a review"). **Delete** removes an entry and its review (asked first).
-- **Share this entry** (below the text) lets friends and groups read it, comment and suggest corrections ([Journal sharing](Journal-sharing)).
-- **Upload photo** starts a photo draft ([Photo to entry](#photo-to-entry)); **Resume photo draft** comes back to an open one.
-- **Journal settings** (per workspace): **Correction guidance** (up to 2,000 characters, for example "I am a beginner, keep explanations short"; it cannot change the languages or the format of the review) and the **Explanation language** the AI explains in (English, German, French, Spanish, Croatian, Italian, Portuguese, Dutch, Russian, Japanese, Chinese (Simplified), Chinese (Traditional) or Korean). Until you choose one, it is your interface language (the workspace's, else your account's, else your browser's): German, Spanish, Croatian, Japanese or Chinese (Simplified) when the interface is in one of them, else English.
+- **Write today's entry** starts one (the editor is headed **New entry** until it is saved); the text saves by itself as you type ("Saving…", "Saved"; "Not saved. Retrying when you keep typing, or press Save."). An entry holds up to 50,000 characters; a review reads at most 5,000 ("Longer than 5,000 characters: you can save it, but shorten it to get a review"). **Delete** removes an entry and its review (asked first).
+- **Share this entry** (the share button at the top of an entry) lets friends and groups read it, comment and suggest corrections ([Journal sharing](Journal-sharing)).
+- **From a photo of a page** starts a photo draft ([Photo to entry](#photo-to-entry)); **Resume photo draft** comes back to an open one.
+- **Journal settings** is the gear button at the top of the entries column.
+- The journal settings (per workspace): **Correction guidance** (up to 2,000 characters, for example "I am a beginner, keep explanations short"; it cannot change the languages or the format of the review) and the **Explanation language** the AI explains in (English, German, French, Spanish, Croatian, Italian, Portuguese, Dutch, Russian, Japanese, Chinese (Simplified), Chinese (Traditional) or Korean). Until you choose one, it is your interface language (the workspace's, else your account's, else your browser's): German, Spanish, Croatian, Japanese or Chinese (Simplified) when the interface is in one of them, else English.
 
 Journal entries count for the [heatmap](Stats-and-heatmap), [daily goals](Daily-goals), the [weekly summary](Weekly-summary) and [milestones](Milestones). They sync and are part of [your data](Your-data). The journal needs a connection.
 
@@ -55,7 +56,7 @@ time, so it goes with the entry, a new review or the mark, and nobody else ever 
 
 ## Conversation partner
 
-**Talk with the AI** (in the entries column, `/journal/talk`) is a chat in the workspace's language with the AI at your level, on your own key (or your server's) like the rest of the journal.
+**Talk it through** (in the entries column, `/journal/talk`) opens the **Conversation partner**: a chat in the workspace's language with the AI at your level, on your own key (or your server's) like the rest of the journal.
 
 - **Start a conversation** with an optional **Topic** (type one, or take one of the **Topic ideas**; empty lets the partner pick an everyday topic) and **Your level**: Beginner, Elementary, Intermediate or Advanced. A new conversation starts at the level of your latest one. **Let the partner begin**, then write your answers under **Your message** and **Send** (Ctrl+Enter or ⌘+Enter on a keyboard).
 - Your messages get the journal's corrections: mistakes and suggestions are underlined in your message and listed in the margin, or on a phone behind **Show corrections** in the same bottom sheet as a review. The explanations use the explanation language of the Journal settings, and the correction guidance applies.
@@ -99,7 +100,7 @@ A custom endpoint shows "Added by your admin · <host>" wherever you type a key 
 
 ### AI from your server
 
-Your administrator may provide AI for your group (#342). Then Settings → AI says **"AI from your server"** with the provider and model, and you need no key: every AI button works with the server's key. Below it is what you used this month (calls and tokens, against the limits your administrator set) and when your budget starts again. Your text goes to that provider through your server's account, and the provider's terms apply.
+Your administrator may provide AI for your group (#342). Then Settings → AI shows **AI from your server** ("Your administrator provides AI on this server, so you don't need a key of your own") with the provider and model, and you need no key: every AI button works with the server's key. Below it is what you used this month (calls and tokens, against the limits your administrator set) and when your budget starts again. Your text goes to that provider through your server's account, and the provider's terms apply.
 
 When your budget is used up, AI buttons say so until the first of the next month. If you are allowed your own key, you can add one at any time: your own key is used from then on and never counts toward the budget. Remove it to go back to the server's AI.
 
@@ -109,7 +110,7 @@ Only when you press an AI button, and only to the active provider: the entry tex
 
 ## Limits
 
-30 provider calls per user and rolling hour across all providers (checking a key, a repeated request, every conversation turn and every generation of AI examples count), one AI call in flight per user, 5,000 characters per review, 1,000 characters per conversation message, 50 messages per conversation, 20 open conversations per workspace, 10 MiB and 25 megapixels per photo, at most 10 pending photos and 30 uploads per user and hour, 60 offline reads per user and hour (shared with Search's [photo lookup](Searching-and-entries#look-up-from-a-photo)), replies capped at 8 MiB and 150 seconds per call. When the hourly limit is used up the page says "You have used all AI calls for this hour. Try again in …".
+30 provider calls per user and rolling hour across all providers (checking a key, a repeated request, every conversation turn and every generation of AI examples count), one AI call in flight per user, 5,000 characters per review, 1,000 characters per conversation message, 50 messages per conversation, 20 open conversations per workspace, 10 MiB and 25 megapixels per photo, at most 10 pending photos and 30 uploads per user and hour, 60 offline reads per user and hour (shared with Search's [photo lookup](Searching-and-entries#look-up-from-a-photo)), replies capped at 8 MiB and 150 seconds per call. When the hourly limit is used up the page says "You have used all AI calls for this hour. Try again in …". The AI voice (below) and **Check if it was understood** after a speaking take ([Flashcards and study sessions](Flashcards-study-sessions)) have limits of their own: 200 new voice clips and 120 transcriptions an hour.
 
 ## AI voices
 

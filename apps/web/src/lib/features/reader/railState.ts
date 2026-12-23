@@ -23,6 +23,7 @@ const KEY = 'qinqin.reader.rail';
 
 export const DEFAULT_RAIL_STATE: Readonly<RailState> = Object.freeze({ open: true, tab: 'bookmarks' });
 
+/** The side rail's stored open state and tab; the defaults for anything missing, malformed or unreadable. */
 export function loadRailState(storage: PrefsStorage | null): RailState {
 	try {
 		const raw: unknown = JSON.parse(storage?.getItem(KEY) ?? 'null');
@@ -37,6 +38,7 @@ export function loadRailState(storage: PrefsStorage | null): RailState {
 	}
 }
 
+/** Remembers the side rail's open state and tab; a storage failure is ignored. */
 export function saveRailState(storage: PrefsStorage | null, state: RailState): void {
 	try {
 		storage?.setItem(KEY, JSON.stringify({ open: state.open, tab: state.tab }));

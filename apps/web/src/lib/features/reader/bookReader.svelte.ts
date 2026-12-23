@@ -71,6 +71,7 @@ export interface BookReaderOptions {
 	at: () => SourcePlace | null;
 }
 
+/** The state and data of one book reading view; build it during BookView's init so its effects run in order. */
 export class BookReader {
 	readonly session: Session;
 	readonly app: AppContext;

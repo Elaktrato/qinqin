@@ -9,6 +9,10 @@ import { pushStudy } from '#lib/studycore/commands/write.ts';
 import { PartialPushError } from '#lib/sync/push.ts';
 import { planSharedImport, type ImportPlan, type SharedImportSource } from './sharedImport';
 
+/**
+ * Pushes a planned shared-deck import (#142); when the server skipped rows, plans once more against the fresh rows
+ * and pushes the rest.
+ */
 export async function pushSharedImport(
 	study: StudyState,
 	workspaceId: number,

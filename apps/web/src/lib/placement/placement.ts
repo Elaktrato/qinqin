@@ -60,6 +60,7 @@ function step(state: number): [number, number] {
 	return [((t ^ (t >>> 14)) >>> 0) / 4294967296, next];
 }
 
+/** Picks `size` distinct indexes below `count` from a seeded state; returns them and the next state. */
 export function pick(count: number, size: number, rng: number): [number[], number] {
 	const pool = Array.from({ length: count }, (_, i) => i);
 	const out: number[] = [];
@@ -81,6 +82,7 @@ function begin(state: PlacementState): PlacementState {
 	return { ...state, rng, probe: { level, picks, known: 0, asked: 0 } };
 }
 
+/** Starts a placement test over the levels' item counts; throws when a level has no items. */
 export function startPlacement(config: PlacementConfig): PlacementState {
 	for (const count of config.counts) {
 		if (!Number.isInteger(count) || count < 1) throw new Error('placement: every level needs at least one item');
@@ -116,6 +118,7 @@ export function answer(state: PlacementState, known: boolean): PlacementState {
 	return { ...state, log, probe: next };
 }
 
+/** The placed level (the highest passed, 0 for none), whether it is done and how many answers it took. */
 export function placementResult(state: PlacementState): PlacementResult {
 	return { done: state.probe === null, placed: state.lo, answered: state.log.length };
 }

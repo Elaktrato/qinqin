@@ -66,6 +66,7 @@ export function changeFrom(a: Appearance, saved?: Appearance): AppearanceChange 
 	return out as AppearanceChange;
 }
 
+/** Whether the appearance draft differs from what is saved. */
 export function isDirty(draft: Appearance, saved: Appearance): boolean {
 	return JSON.stringify(changeFrom(draft)) !== JSON.stringify(changeFrom(saved));
 }

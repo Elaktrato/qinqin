@@ -67,6 +67,7 @@ export interface PublishInput {
 
 export type SharedDeckSort = 'newest' | 'rating' | 'imports';
 
+/** GET /api/shared-decks: the published decks, filtered by text and language, newest first unless sorted otherwise. */
 export async function listSharedDecks(
 	query: { q?: string; language?: string; sort?: SharedDeckSort } = {}
 ): Promise<SharedDeck[]> {
@@ -79,6 +80,7 @@ export async function listSharedDecks(
 	return Array.isArray(out?.decks) ? out.decks : [];
 }
 
+/** GET /api/shared-decks/{id}: a published deck with its words resolved against the dictionary. */
 export function getSharedDeck(id: number): Promise<SharedPreview> {
 	return api<SharedPreview, 'GET /api/shared-decks/{id}'>(`/api/shared-decks/${id}`);
 }
@@ -100,6 +102,7 @@ export function resolveDeckFile(file: unknown): Promise<SharedPreview> {
 	return api<SharedPreview, 'POST /api/shared-decks/file'>('/api/shared-decks/file', { method: 'POST', body: file });
 }
 
+/** POST /api/shared-decks: publishes a deck (pending until approved when the server requires approval). */
 export async function publishDeck(input: PublishInput): Promise<SharedDeck> {
 	const out = await api<{ deck: SharedDeck }, 'POST /api/shared-decks'>('/api/shared-decks', {
 		method: 'POST',
@@ -108,6 +111,7 @@ export async function publishDeck(input: PublishInput): Promise<SharedDeck> {
 	return out.deck;
 }
 
+/** DELETE /api/shared-decks/{id}: takes a published deck down. */
 export function unpublishDeck(id: number): Promise<void> {
 	return api<void, 'DELETE /api/shared-decks/{id}'>(`/api/shared-decks/${id}`, { method: 'DELETE' });
 }
@@ -117,11 +121,13 @@ export interface SharedDecksAdmin {
 	pending: SharedDeck[];
 }
 
+/** GET /api/admin/shared-decks: whether publishing needs approval, and the decks waiting for it. */
 export async function sharedDecksAdmin(): Promise<SharedDecksAdmin> {
 	const out = await api<SharedDecksAdmin, 'GET /api/admin/shared-decks'>('/api/admin/shared-decks');
 	return { requireApproval: out?.requireApproval === true, pending: Array.isArray(out?.pending) ? out.pending : [] };
 }
 
+/** PUT /api/admin/shared-decks/settings: turns the approval requirement on or off. */
 export function setRequireApproval(requireApproval: boolean): Promise<{ requireApproval: boolean }> {
 	return api<{ requireApproval: boolean }, 'PUT /api/admin/shared-decks/settings'>(
 		'/api/admin/shared-decks/settings',
@@ -129,6 +135,7 @@ export function setRequireApproval(requireApproval: boolean): Promise<{ requireA
 	);
 }
 
+/** POST /api/admin/shared-decks/{id}/approve: approves a pending deck. */
 export function approveSharedDeck(id: number): Promise<{ deck: SharedDeck }> {
 	return api<{ deck: SharedDeck }, 'POST /api/admin/shared-decks/{id}/approve'>(
 		`/api/admin/shared-decks/${id}/approve`,
@@ -152,6 +159,7 @@ export interface RatingAnswer {
 	myRating: number | null;
 }
 
+/** PUT /api/shared-decks/{id}/rating: rates a deck in stars; returns the deck's rating and the person's own. */
 export function rateSharedDeck(id: number, stars: number): Promise<RatingAnswer> {
 	return api<RatingAnswer, 'PUT /api/shared-decks/{id}/rating'>(`/api/shared-decks/${id}/rating`, {
 		method: 'PUT',
@@ -159,6 +167,7 @@ export function rateSharedDeck(id: number, stars: number): Promise<RatingAnswer>
 	});
 }
 
+/** DELETE /api/shared-decks/{id}/rating: removes the person's rating. */
 export function unrateSharedDeck(id: number): Promise<RatingAnswer> {
 	return api<RatingAnswer, 'DELETE /api/shared-decks/{id}/rating'>(`/api/shared-decks/${id}/rating`, {
 		method: 'DELETE'
@@ -178,6 +187,7 @@ export interface DeckComment {
 	replies?: DeckComment[];
 }
 
+/** GET /api/shared-decks/{id}/comments: a published deck's comments. */
 export async function deckComments(id: number): Promise<DeckComment[]> {
 	const out = await api<{ comments: DeckComment[] }, 'GET /api/shared-decks/{id}/comments'>(
 		`/api/shared-decks/${id}/comments`
@@ -185,6 +195,7 @@ export async function deckComments(id: number): Promise<DeckComment[]> {
 	return Array.isArray(out?.comments) ? out.comments : [];
 }
 
+/** POST /api/shared-decks/{id}/comments: comments on a deck, or replies to a comment. */
 export async function addDeckComment(id: number, text: string, replyTo?: number): Promise<DeckComment> {
 	const out = await api<{ comment: DeckComment }, 'POST /api/shared-decks/{id}/comments'>(
 		`/api/shared-decks/${id}/comments`,
@@ -196,6 +207,7 @@ export async function addDeckComment(id: number, text: string, replyTo?: number)
 	return out.comment;
 }
 
+/** PUT /api/shared-decks/{id}/comments/{commentId}: edits the person's comment. */
 export async function editDeckComment(id: number, commentId: number, text: string): Promise<DeckComment> {
 	const out = await api<{ comment: DeckComment }, 'PUT /api/shared-decks/{id}/comments/{commentId}'>(
 		`/api/shared-decks/${id}/comments/${commentId}`,
@@ -207,6 +219,7 @@ export async function editDeckComment(id: number, commentId: number, text: strin
 	return out.comment;
 }
 
+/** DELETE /api/shared-decks/{id}/comments/{commentId}: deletes a comment. */
 export function deleteDeckComment(id: number, commentId: number): Promise<void> {
 	return api<void, 'DELETE /api/shared-decks/{id}/comments/{commentId}'>(
 		`/api/shared-decks/${id}/comments/${commentId}`,

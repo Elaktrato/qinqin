@@ -31,6 +31,7 @@ export const MAX_IMAGE_PIXELS = 25_000_000;
 /** Why a PDF could not be read. */
 export type PdfProblem = 'tooLarge' | 'tooManyPages' | 'password' | 'unreadable' | 'timeout';
 
+/** A PDF could not be read; `problem` says why. */
 export class PdfReadError extends Error {
 	constructor(readonly problem: PdfProblem) {
 		super(`pdf: ${problem}`);

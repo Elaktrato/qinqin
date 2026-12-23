@@ -9,6 +9,7 @@ import { CARD_FILTERS_KEY, parseSavedFilters, savedFiltersData, type SavedFilter
 /** What a write came to: stored, nothing to store into, or the error to show. */
 export type StoreResult = 'stored' | 'no-workspace' | { error: string };
 
+/** The workspace's saved card filters; only the latest read or write's list is kept. */
 export class SavedFiltersStore {
 	list = $state.raw<SavedFilter[]>([]);
 	#api: Api;

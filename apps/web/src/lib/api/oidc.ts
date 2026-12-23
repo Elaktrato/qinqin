@@ -50,6 +50,10 @@ export interface ProviderProof extends OwnProof {
 	providerConfirmation?: string;
 }
 
+/**
+ * POST /api/auth/oidc/{slug}/start (no auth): starts a sign-in with an identity provider; returns where to send the
+ * browser.
+ */
 export function startProviderSignIn(
 	slug: string,
 	opts: { invite?: string; return?: 'web' | 'app' } = {}
@@ -70,10 +74,12 @@ export function completeProvider(handoff: string, binding: string, signedIn: boo
 	});
 }
 
+/** GET /api/account/oidc: the identity-provider accounts linked to the person's account. */
 export function listLinkedAccounts(): Promise<LinkedAccounts> {
 	return api<LinkedAccounts, 'GET /api/account/oidc'>('/api/account/oidc');
 }
 
+/** POST /api/account/oidc/{slug}/link: starts linking an identity-provider account; re-authenticated. */
 export function startLink(slug: string, proof: ProviderProof): Promise<OidcStart> {
 	return api<OidcStart, 'POST /api/account/oidc/{slug}/link'>(`/api/account/oidc/${encodeURIComponent(slug)}/link`, {
 		method: 'POST',
@@ -81,6 +87,7 @@ export function startLink(slug: string, proof: ProviderProof): Promise<OidcStart
 	});
 }
 
+/** POST /api/account/oidc/{slug}/confirm: starts a re-authentication through the identity provider. */
 export function startProviderConfirm(slug: string): Promise<OidcStart> {
 	return api<OidcStart, 'POST /api/account/oidc/{slug}/confirm'>(
 		`/api/account/oidc/${encodeURIComponent(slug)}/confirm`,
@@ -88,6 +95,7 @@ export function startProviderConfirm(slug: string): Promise<OidcStart> {
 	);
 }
 
+/** DELETE /api/account/oidc/links/{id}: unlinks an identity-provider account; re-authenticated. */
 export function unlinkAccount(id: number, proof: ProviderProof): Promise<void> {
 	return api<void, 'DELETE /api/account/oidc/links/{id}'>(`/api/account/oidc/links/${id}`, {
 		method: 'DELETE',
@@ -172,10 +180,12 @@ export interface ProviderInput {
 	passkeyConfirmation?: string;
 }
 
+/** GET /api/admin/oidc/providers: the configured identity providers. */
 export function adminListProviders(): Promise<AdminProviders> {
 	return api<AdminProviders, 'GET /api/admin/oidc/providers'>('/api/admin/oidc/providers');
 }
 
+/** POST /api/admin/oidc/providers: adds an identity provider; returns the full list. */
 export function adminCreateProvider(input: ProviderInput): Promise<AdminProviders> {
 	return api<AdminProviders, 'POST /api/admin/oidc/providers'>('/api/admin/oidc/providers', {
 		method: 'POST',
@@ -183,6 +193,7 @@ export function adminCreateProvider(input: ProviderInput): Promise<AdminProvider
 	});
 }
 
+/** PUT /api/admin/oidc/providers/{id}: replaces an identity provider's settings; returns the full list. */
 export function adminUpdateProvider(id: number, input: ProviderInput): Promise<AdminProviders> {
 	return api<AdminProviders, 'PUT /api/admin/oidc/providers/{id}'>(`/api/admin/oidc/providers/${id}`, {
 		method: 'PUT',
@@ -190,6 +201,7 @@ export function adminUpdateProvider(id: number, input: ProviderInput): Promise<A
 	});
 }
 
+/** DELETE /api/admin/oidc/providers/{id}: removes an identity provider; re-authenticated. */
 export function adminDeleteProvider(id: number, reauth: Reauth): Promise<void> {
 	return api<void, 'DELETE /api/admin/oidc/providers/{id}'>(`/api/admin/oidc/providers/${id}`, {
 		method: 'DELETE',

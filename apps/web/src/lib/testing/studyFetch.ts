@@ -12,6 +12,7 @@ import * as build from './study';
 export const WORKSPACE_ID = 7;
 export const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 
+/** An in-memory Storage. */
 export function fakeStorage(): Storage {
 	const data = new Map<string, string>();
 	return {
@@ -54,6 +55,7 @@ export interface KeyedDataRow {
 	deletedAt: string | null;
 }
 
+/** A keyed data row of the test user in the test workspace, with the given fields replaced. */
 export function pluginRow(key: string, data: unknown, overrides: Partial<KeyedDataRow> = {}): KeyedDataRow {
 	return {
 		key,
@@ -67,10 +69,12 @@ export function pluginRow(key: string, data: unknown, overrides: Partial<KeyedDa
 	};
 }
 
+/** A test deck. */
 export function deck(id: string, name: string, createdAt = '2026-01-01T00:00:00Z'): Deck {
 	return { id, name, createdAt };
 }
 
+/** A test study card. */
 export function card(
 	id: string,
 	entryId: number,
@@ -81,6 +85,7 @@ export function card(
 	return build.card({ id, entryId, deckIds, createdAt, written });
 }
 
+/** The calls the mocked fetch received. */
 export function calls(): Array<[string, RequestInit | undefined]> {
 	return vi.mocked(fetch).mock.calls as Array<[string, RequestInit | undefined]>;
 }
@@ -95,6 +100,7 @@ export function putBodies(): Array<{ url: string; body: unknown }> {
 		}));
 }
 
+/** The parsed bodies of every POST /api/sync/push the mocked fetch received. */
 export function pushBodies(): Array<Record<string, unknown>> {
 	return calls()
 		.filter(([url, init]) => String(url) === '/api/sync/push' && init?.method === 'POST')
@@ -113,6 +119,7 @@ export interface Written {
 	deleted: boolean;
 }
 
+/** A push body's rows, read back as legacy keyed rows. */
 export function itemsOf(body: Record<string, unknown>): Written[] {
 	return STUDY_COLLECTIONS.flatMap((collection) =>
 		((body[collection] as Record<string, unknown>[] | undefined) ?? []).map((item) => {
@@ -168,6 +175,7 @@ export function pushAnswer(init: RequestInit | undefined, skip: (key: string) =>
 	return rawResponse({ dataAccepted: keys.length - skipped, dataSkipped: skipped, dataRefused: 0 });
 }
 
+/** Whether a fetch call is a POST /api/sync/push. */
 export function isPush(input: unknown, init?: RequestInit): boolean {
 	return String(input) === '/api/sync/push' && init?.method === 'POST';
 }
@@ -183,6 +191,7 @@ export function respondPull(pull: unknown, events: unknown[] = []): void {
 	});
 }
 
+/** A test review event of a card. */
 export function reviewEvent(id: string, cardId: string, workspaceId = WORKSPACE_ID): StudyEvent {
 	return build.review({ id, cardId, workspaceId, ts: '2026-02-01T00:00:00.000Z' }) as StudyEvent;
 }

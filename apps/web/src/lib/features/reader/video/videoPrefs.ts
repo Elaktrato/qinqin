@@ -20,6 +20,7 @@ function stored(storage: PrefsStorage | null): Record<string, unknown> {
 	return typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
 }
 
+/** The video player's stored preferences; the defaults for anything missing, malformed or unreadable. */
 export function loadVideoPrefs(storage: PrefsStorage | null): VideoPrefs {
 	try {
 		const { speed, pauseAfter, showSecond } = stored(storage);
@@ -33,6 +34,7 @@ export function loadVideoPrefs(storage: PrefsStorage | null): VideoPrefs {
 	}
 }
 
+/** Stores a change to the video player's preferences over what is stored; a storage failure is ignored. */
 export function saveVideoPrefs(storage: PrefsStorage | null, change: Partial<VideoPrefs>): void {
 	try {
 		let base: Record<string, unknown> = {};

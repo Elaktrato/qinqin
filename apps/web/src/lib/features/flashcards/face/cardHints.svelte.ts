@@ -4,6 +4,7 @@
 import { getContext, setContext } from 'svelte';
 import { EMPTY_PLAN, nextHint, visibleHints, type HintKind, type HintPlan } from './hints';
 
+/** The hint state of the card on screen (#215): how many hints were revealed, by the card's hint plan. */
 export class CardHints {
 	#plan: () => HintPlan;
 	#locked: () => boolean;
@@ -41,6 +42,7 @@ export class CardHints {
 
 const KEY = Symbol('qinqin.cardHints');
 
+/** Makes the hints available to the card rendered below (read with useCardHints). */
 export function provideCardHints(hints: CardHints): void {
 	setContext(KEY, hints);
 }

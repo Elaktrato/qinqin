@@ -14,6 +14,8 @@ import (
 	"qinqin/internal/imaging"
 )
 
+// Photo refusals: a format other than JPEG, PNG or WebP, or a picture over
+// maxMegapixels.
 var (
 	ErrUnsupportedImage = errors.New("journal: not a JPEG, PNG or WebP image")
 	ErrImageTooLarge    = errors.New("journal: image over 25 megapixels")

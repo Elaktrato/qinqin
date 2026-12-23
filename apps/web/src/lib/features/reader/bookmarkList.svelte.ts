@@ -18,6 +18,10 @@ export interface BookmarkApi {
 
 const isGone = (err: unknown) => err instanceof ApiError && err.status === 404;
 
+/**
+ * The open book's bookmarks with optimistic changes: each shows at once and is rolled back when the server refuses
+ * it.
+ */
 export class BookmarkList {
 	items = $state<Bookmark[]>([]);
 	bookId = $state<number | null>(null);

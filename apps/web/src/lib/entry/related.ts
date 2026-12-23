@@ -4,6 +4,7 @@
 import { parseXref } from '#lib/features/reader/entryDisplay.ts';
 import type { Entry } from '#lib/api/types.ts';
 
+/** The entry's cross-referenced words, in order, distinct, never the word itself (#104). */
 export function relatedWords(entry: Entry): string[] {
 	const out: string[] = [];
 	const seen = new Set<string>();

@@ -77,6 +77,7 @@ function decode(data: unknown): unknown {
 const isPositiveInt = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= 1;
 const clamp = (n: number) => Math.min(n, LOOKUP_MAX_COUNT);
 
+/** An empty lookup history. */
 export const emptyHistory = (): LookupHistory => ({ clearedAt: null, items: [], extra: {} });
 
 function parseItem(raw: unknown): LookupItem | null {
@@ -212,6 +213,7 @@ export function mergeLookups(h: LookupHistory, hits: readonly LookupHit[]): Look
 	return { clearedAt: h.clearedAt, items: sortAndCap([...byId.values()]), extra: { ...h.extra } };
 }
 
+/** The history without the given entries' lookups. */
 export function removeLookups(h: LookupHistory, entryIds: readonly number[]): LookupHistory {
 	const drop = new Set(entryIds);
 	return {
@@ -221,6 +223,7 @@ export function removeLookups(h: LookupHistory, entryIds: readonly number[]): Lo
 	};
 }
 
+/** The history cleared at `now`: no items, with the clear time recorded. */
 export function clearedLookups(h: LookupHistory, now: Date): LookupHistory {
 	return { clearedAt: now.toISOString(), items: [], extra: { ...h.extra } };
 }
@@ -266,6 +269,7 @@ export function parseLookupCfg(data: unknown): LookupCfg {
 	return { record: row.record !== false, extra };
 }
 
+/** The `lookupcfg` row to write, keeping the members this version does not know. */
 export function serializeLookupCfg(
 	record: boolean,
 	previous?: { extra: Record<string, unknown> }

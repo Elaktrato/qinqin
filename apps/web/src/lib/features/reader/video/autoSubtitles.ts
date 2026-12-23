@@ -58,6 +58,7 @@ async function sendPiece(
 	}
 }
 
+/** newAutoState: the state of a run that has written nothing yet. */
 export function newAutoState(): AutoState {
 	return { cues: [], doneMs: 0 };
 }

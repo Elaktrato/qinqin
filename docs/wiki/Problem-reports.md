@@ -6,7 +6,7 @@ them and turn them into GitHub issues.
 
 ## Sending a report
 
-**Settings → Report a problem** (also linked from **Settings → About** and from the "Something went wrong" page). In
+**Settings → Report a problem** (also linked from **Settings → About and licences** and from the "Something went wrong" page). In
 the Android app and the [browser add-on](Browser-Add-on) it is the same page of the web app.
 
 - **What kind of problem:** something does not work, wrong or missing content, an idea, or something else.

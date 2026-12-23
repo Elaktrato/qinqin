@@ -44,6 +44,7 @@ export function latinStack(face: Exclude<LatinFont, 'default'>, installed: Insta
 /** Text without a line height of its own is at the browser's `normal` (≈ 1.2); relaxed and loose set one. */
 const BODY_LINE: Record<Appearance['lineSpacing'], string | null> = { normal: null, relaxed: '1.5', loose: '1.8' };
 
+/** The reading settings' custom properties for an appearance; null removes a property. */
 export function readingVars(a: Appearance, installed: InstalledFaces): ReadingVars {
 	return {
 		'--ui-scale': String(a.uiSize / 100),
@@ -56,6 +57,7 @@ export function readingVars(a: Appearance, installed: InstalledFaces): ReadingVa
 	};
 }
 
+/** Sets the reading custom properties on the root element, removing the null ones. */
 export function applyReading(v: ReadingVars, root: HTMLElement): void {
 	for (const [name, value] of Object.entries(v)) {
 		if (value === null) root.style.removeProperty(name);
@@ -82,6 +84,7 @@ function deviceStorage(): Storage | null {
 	}
 }
 
+/** Keeps the reading properties on the device for the next start; a storage failure is ignored. */
 export function saveLastReading(v: ReadingVars, storage: Storage | null = deviceStorage()): void {
 	try {
 		storage?.setItem(LAST_READING_KEY, JSON.stringify(v));

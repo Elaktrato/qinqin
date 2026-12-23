@@ -20,6 +20,10 @@ export interface CourseHomeModel {
 	words: { met: number; total: number };
 }
 
+/**
+ * What Home's "Continue course" widget shows for the course: where the learner is, the next lesson's link and the
+ * progress.
+ */
 export function courseHome(course: HomeCourse, state: CourseState): CourseHomeModel {
 	const units = state.sections.flatMap((s) => s.units);
 	const done = units.filter((u) => u.status === 'done').length;

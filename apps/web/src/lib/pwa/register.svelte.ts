@@ -53,6 +53,7 @@ export interface WorkerRegistration {
 	apply(): void;
 }
 
+/** Registers the service worker (secure pages only), notices an update waiting and applies it when the user asks. */
 export function createWorkerRegistration(env: RegistrationEnv): WorkerRegistration {
 	let available = $state(false);
 	let registration: RegistrationLike | null = null;

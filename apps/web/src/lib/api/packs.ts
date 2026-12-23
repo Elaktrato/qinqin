@@ -128,6 +128,7 @@ export async function installStaged(token: string, license: string): Promise<voi
 	});
 }
 
+/** GET /api/admin/packs/staged/{token}: the state of a staged (uploaded, not yet imported) pack. */
 export function stagedStatus(token: string, signal?: AbortSignal): Promise<StagedStatus> {
 	return api<StagedStatus, 'GET /api/admin/packs/staged/{token}'>(
 		`/api/admin/packs/staged/${encodeURIComponent(token)}`,
@@ -161,6 +162,7 @@ export async function waitForImport(
 	}
 }
 
+/** DELETE /api/admin/packs/staged/{token}: throws a staged pack away. */
 export async function discardStaged(token: string): Promise<void> {
 	await api<void, 'DELETE /api/admin/packs/staged/{token}'>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, {
 		method: 'DELETE'

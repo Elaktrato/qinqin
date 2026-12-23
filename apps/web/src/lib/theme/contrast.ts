@@ -75,6 +75,7 @@ export function review(theme: Theme): Check[] {
 	return out;
 }
 
+/** How many of the contrast checks fail. */
 export function failing(checks: readonly Check[]): number {
 	return checks.filter((c) => !c.pass).length;
 }

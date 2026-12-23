@@ -40,7 +40,7 @@ const (
 	MaxLabel = 254
 	// MinGoalMinutes and MaxGoalMinutes bound a shared goal.
 	MinGoalMinutes = 5
-	MaxGoalMinutes = 240
+	MaxGoalMinutes = 240 // minutes a day
 )
 
 // Nudge kinds.

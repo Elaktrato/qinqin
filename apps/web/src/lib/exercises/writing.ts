@@ -3,6 +3,7 @@ import type { ReviewGrade } from '#lib/studycore/types.ts';
 // Script=Han also admits 々 〆 〇; usableChars drops them (no stroke files).
 const HAN = /^\p{Script=Han}$/u;
 
+/** Whether a character is Han script. */
 export function isHan(ch: string): boolean {
 	return HAN.test(ch);
 }
@@ -23,6 +24,10 @@ export interface CharOutcome {
 	revealed: boolean;
 }
 
+/**
+ * The suggested grade for written characters: Again when one was revealed or mistakes pass a quarter of the strokes,
+ * Hard with fewer, Good with none.
+ */
 export function suggestWritingGrade(outcomes: CharOutcome[]): ReviewGrade {
 	if (outcomes.length === 0) return 1;
 	if (outcomes.some((o) => o.revealed)) return 1;

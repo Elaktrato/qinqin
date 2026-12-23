@@ -34,6 +34,10 @@ export interface PlanRun {
 
 const cpLength = (text: string) => Array.from(text).length;
 
+/**
+ * Cuts a paragraph's runs at highlight and reading edges into the pieces ChapterText renders; a reading is kept only
+ * over a piece that is exactly its word.
+ */
 export function planParagraph(
 	runs: Run[],
 	drawn: Highlight[],

@@ -26,6 +26,7 @@ export function parsePracticeRoute(rest: string, available: readonly string[]): 
 	return parts[1] === WEAKEST ? { view: 'drillWeakest', drill: parts[0] } : { view: 'list' };
 }
 
+/** The URL of a practice view. */
 export function practiceHref(route: PracticeRoute): string {
 	if (route.view === 'weakest') return `/practice/${WEAKEST}`;
 	if (route.view === 'drill') return `/practice/${route.drill}`;

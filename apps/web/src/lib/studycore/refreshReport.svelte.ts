@@ -6,6 +6,7 @@
 
 export type RefreshSource = 'study' | 'log';
 
+/** Which workspaces' last background refresh failed (#290), so a page showing held rows can say so. */
 export class RefreshReport {
 	#failed = $state.raw<ReadonlySet<string>>(new Set());
 

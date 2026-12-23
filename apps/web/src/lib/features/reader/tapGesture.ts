@@ -40,6 +40,7 @@ export interface PointerSample {
 
 const tapping = (type: string): boolean => type === 'touch' || type === 'pen';
 
+/** Tells taps from drags, long presses, scrolls, pinches and flings, from the pointer events and scrolls it is fed. */
 export class TapTracker {
 	#start: PointerSample | null = null;
 	#lastScroll: number | null = null;

@@ -17,6 +17,7 @@ const KEY = 'qinqin.reader.prefs';
 
 export const DEFAULT_PREFS: ReaderPrefs = { furigana: true, variant: 'original' };
 
+/** The reader's stored preferences; the defaults for anything missing, malformed or unreadable. */
 export function loadPrefs(storage: PrefsStorage | null): ReaderPrefs {
 	try {
 		const raw: unknown = JSON.parse(storage?.getItem(KEY) ?? 'null');

@@ -571,6 +571,7 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 	return body;
 }
 
+/** The deck a stored deck row holds. */
 export function deckOf(r: DeckBody): Deck {
 	return {
 		id: r.id,
@@ -580,6 +581,7 @@ export function deckOf(r: DeckBody): Deck {
 	};
 }
 
+/** The deck row to write for a deck, keeping the unknown members in `extra`. */
 export function deckRow(d: Deck, extra: Extra = {}): DeckBody {
 	const body: DeckBody = { id: d.id, name: d.name, createdAt: d.createdAt, source: d.source ?? null, extra: {} };
 	body.extra = withoutShadowed('decks', { ...body, extra });
@@ -599,6 +601,7 @@ export function settingsOf(r: DeckSettingsBody): DeckSettings {
 	};
 }
 
+/** The deck settings row to write; card kinds this version does not know are kept. */
 export function settingsRow(s: DeckSettings): DeckSettingsBody {
 	const body: DeckSettingsBody = {
 		deckId: s.deckId,
@@ -618,6 +621,7 @@ export function limitsOf(r: LimitsBody): Partial<LimitPair> {
 	return out;
 }
 
+/** The daily limits row to write for a deck (null: the workspace); a limit left out of `pair` is stored as unset. */
 export function limitsRow(deckId: string | null, pair: Partial<LimitPair>, extra: Extra = {}): LimitsBody {
 	const body: LimitsBody = {
 		deckId,
@@ -640,6 +644,7 @@ export function setOf(r: FsrsSetBody): ParamSet | null {
 	return set;
 }
 
+/** The FSRS parameter set row to write. */
 export function setRow(s: ParamSet, extra: Extra = {}): FsrsSetBody {
 	const body: FsrsSetBody = {
 		id: s.id,
@@ -655,10 +660,12 @@ export function setRow(s: ParamSet, extra: Extra = {}): FsrsSetBody {
 	return body;
 }
 
+/** The active parameter set and when it changed, from its row. */
 export function activeOf(r: FsrsActiveBody): { setId: string | null; changedAt: string | null } {
 	return { setId: r.setId, changedAt: r.changedAt };
 }
 
+/** The active parameter set row to write. */
 export function activeRow(setId: string | null, changedAt: string | null, extra: Extra = {}): FsrsActiveBody {
 	const body: FsrsActiveBody = { setId, changedAt, extra: {} };
 	body.extra = withoutShadowed('fsrsActive', { ...body, extra });

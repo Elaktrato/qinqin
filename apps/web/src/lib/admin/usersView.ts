@@ -42,6 +42,7 @@ export function actionNeedsReauth(id: UserActionId, target: { admin: boolean; se
 	return p !== null && userPatchNeedsReauth(target.admin, target.self, p);
 }
 
+/** Why the last administrator cannot be removed. */
 export function lastAdminReason(): string {
 	return t('admin.users.lastAdminReason');
 }

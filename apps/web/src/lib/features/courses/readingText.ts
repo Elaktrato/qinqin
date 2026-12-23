@@ -22,6 +22,10 @@ export interface Reached {
 	phrases: readonly string[];
 }
 
+/**
+ * Cuts a reading lesson's text into plain runs and found words, each word with its reading until the learner reached
+ * it.
+ */
 export function readingParts(text: string, matches: readonly SegmentMatch[], reached: Reached): ReadingPart[] {
 	const chars = [...text];
 	const inPhrase = phraseSpans(chars, reached.phrases);

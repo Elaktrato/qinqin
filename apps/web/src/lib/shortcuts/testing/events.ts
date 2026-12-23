@@ -12,6 +12,7 @@ export interface FixtureEvent {
 	defaultPrevented?: boolean;
 }
 
+/** A key event of the shortcuts fixture as the matcher reads it (tests only). */
 export function eventOf(e: FixtureEvent, inField = false) {
 	return {
 		key: e.key,

@@ -32,6 +32,10 @@ import type { BookReader } from './bookReader.svelte';
 
 const ALOUD_HIGHLIGHT = 'reader-aloud';
 
+/**
+ * The book reader's read aloud (#232): reads from the paragraph in view on into the next chapters, marking the
+ * sentence spoken.
+ */
 export class ReaderAloud {
 	readonly #r: BookReader;
 	#voiceSource: VoiceSource | null = null;

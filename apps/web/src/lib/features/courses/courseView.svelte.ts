@@ -17,6 +17,10 @@ import { courseVoice, hidesListening, shownCourse } from './shown';
 
 export type CourseViewStatus = 'loading' | 'ready' | 'none' | 'missing' | 'error';
 
+/**
+ * One open course for a page (#222): the installed courses, the chosen one and the learner's path, refreshed behind
+ * what is held.
+ */
 export class CourseView {
 	readonly #session: Session;
 	readonly #workspace: { id: number; language: string };

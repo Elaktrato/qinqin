@@ -68,6 +68,7 @@ export function pushTextsOf(raw: (key: PushTextKey) => string, locale: string): 
 	return { locale, messages };
 }
 
+/** Stores the push notification texts where the service worker reads them. */
 export async function writePushTexts(caches: CacheStorageLike, texts: PushTexts): Promise<void> {
 	const cache = await caches.open(PUSH_TEXTS_CACHE);
 	await cache.put(
@@ -76,6 +77,7 @@ export async function writePushTexts(caches: CacheStorageLike, texts: PushTexts)
 	);
 }
 
+/** Removes the stored push notification texts. */
 export async function clearPushTexts(caches: CacheStorageLike): Promise<void> {
 	await caches.delete(PUSH_TEXTS_CACHE);
 }

@@ -27,6 +27,7 @@ export async function listPrompts(workspaceId: number, source: 'tatoeba' | 'cour
 	return list(v?.prompts, parseCandidate);
 }
 
+/** GET /api/translation/prompts/ai: the stored AI-made translation prompt drafts. */
 export async function listDrafts(workspaceId: number): Promise<Draft[]> {
 	const v = await api<{ drafts?: unknown }, 'GET /api/translation/prompts/ai'>(
 		`/api/translation/prompts/ai${q(workspaceId)}`
@@ -46,6 +47,7 @@ export async function generateDrafts(workspaceId: number, level: string, signal?
 	return list(v?.drafts, parseDraft);
 }
 
+/** GET /api/translation/exercises: the workspace's translation exercises, read leniently. */
 export async function listExercises(workspaceId: number): Promise<Exercise[]> {
 	return list(await api<unknown>(`/api/translation/exercises${q(workspaceId)}`), parseExercise);
 }
@@ -60,6 +62,7 @@ export async function getExercise(workspaceId: number, id: string): Promise<Exer
 	}
 }
 
+/** DELETE /api/translation/exercises/{id}: deletes an exercise; one already gone counts as done. */
 export async function deleteExercise(workspaceId: number, id: string): Promise<void> {
 	try {
 		await api<unknown>(`/api/translation/exercises/${encodeURIComponent(id)}${q(workspaceId)}`, {

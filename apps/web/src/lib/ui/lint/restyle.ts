@@ -53,6 +53,7 @@ function exemptBorder(selector: string, prop: string, value: string): boolean {
 	return false;
 }
 
+/** The restyle rule findings (weight, caps, border, ...) in a Svelte file's styles or a CSS file. */
 export function restyleFindings(src: string, kind: 'svelte' | 'css'): Finding[] {
 	const style = styleBlocks(src, kind);
 	const allLines = linesOf(src);

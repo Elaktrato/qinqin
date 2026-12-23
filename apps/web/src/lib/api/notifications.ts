@@ -75,10 +75,12 @@ export function decodeInbox(raw: unknown): Inbox {
 	return { items, unread: num(o.unread) };
 }
 
+/** GET /api/notifications: the person's notification inbox, decoded. */
 export async function loadInbox(): Promise<Inbox> {
 	return decodeInbox(await api<unknown>('/api/notifications'));
 }
 
+/** GET /api/notifications/unread: how many notifications are unread (0 when the answer has none). */
 export async function unreadCount(): Promise<number> {
 	return num(obj(await api<unknown>('/api/notifications/unread')).unread);
 }

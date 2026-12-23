@@ -1,6 +1,7 @@
 // In-memory CacheStorage for tests of the service worker modules and their
 // page-side helpers. Keys keep insertion order, like the real Cache.keys().
 
+/** An in-memory Cache for tests; `putError` makes put() fail like a full disk. */
 export class FakeCache {
 	entries = new Map<string, Response>();
 	/** When set, put() rejects with this error (a full disk). */
@@ -47,6 +48,7 @@ export class FakeCache {
 	}
 }
 
+/** An in-memory CacheStorage for tests of the service worker code. */
 export class FakeCacheStorage {
 	stores = new Map<string, FakeCache>();
 

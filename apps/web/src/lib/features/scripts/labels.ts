@@ -4,12 +4,19 @@ import { labelRecord } from '#lib/i18n/index.ts';
 import type { KeyOrder } from '#lib/languages/screenKeyboard.ts';
 import type { Mode, SystemId } from './types';
 
+/** The name of a writing system; the id itself when it is unknown. */
 export const systemLabel = (id: string): string => (Object.hasOwn(SYSTEMS, id) ? SYSTEMS[id as SystemId] : id);
+/** The name of a chart group; the id itself when it is unknown. */
 export const groupLabel = (id: string): string => (Object.hasOwn(GROUPS, id) ? GROUPS[id] : id);
+/** The name of a practice mode. */
 export const modeLabel = (m: Mode): string => MODES[m];
+/** The one-line hint of a practice mode. */
 export const modeHint = (m: Mode): string => MODE_HINTS[m];
+/** The keyboard note of a writing system; '' when it has none. */
 export const keyboardNote = (id: string): string => (Object.hasOwn(KEYBOARD, id) ? KEYBOARD[id as SystemId] : '');
+/** The question prompt of a practice mode. */
 export const promptLabel = (m: Mode): string => PROMPTS[m];
+/** The name of an on-screen keyboard order (ЙЦУКЕН, phonetic). */
 export const layoutLabel = (l: KeyOrder): string => LAYOUTS[l];
 
 const SYSTEMS = labelRecord({

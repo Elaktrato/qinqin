@@ -53,14 +53,17 @@ export function wordsPerDayText(n: number, characters: boolean): string {
 	});
 }
 
+/** "n grammar points a week". */
 export function grammarPerWeekText(n: number): string {
 	return t('study.plan.amount.grammarPerWeek', { count: n, n: formatNumber(n) });
 }
 
+/** "n units a week". */
 export function unitsPerWeekText(n: number): string {
 	return t('study.plan.amount.unitsPerWeek', { count: n, n: formatNumber(n) });
 }
 
+/** "n reviews a day". */
 export function reviewsPerDayText(n: number): string {
 	return t('study.plan.amount.reviewsPerDay', { count: n, n: formatNumber(n) });
 }
@@ -81,6 +84,7 @@ export function recentText(recentPace: number | null, characters: boolean): stri
 	return t(characters ? 'study.plan.recent.characters' : 'study.plan.recent.words', { n });
 }
 
+/** "n days left". */
 export function daysLeftText(daysLeft: number): string {
 	return t('study.plan.daysLeft', { count: daysLeft, n: formatNumber(daysLeft) });
 }

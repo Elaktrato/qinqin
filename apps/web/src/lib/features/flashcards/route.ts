@@ -72,6 +72,7 @@ export function parseDecodedFlashcardsRoute(rest: string): FlashcardsRoute {
 
 const enc = encodeURIComponent;
 
+/** The URL of a flashcards view. */
 export function flashcardsHref(route: FlashcardsRoute): string {
 	switch (route.view) {
 		case 'list':

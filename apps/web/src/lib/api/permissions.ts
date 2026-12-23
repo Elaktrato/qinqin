@@ -45,6 +45,7 @@ export interface GroupPermissions {
 	permissions: Partial<Record<PermissionKey, GroupPermission>>;
 }
 
+/** GET /api/account/permissions: the person's feature permissions; empty when the answer has none. */
 export async function myPermissions(): Promise<Partial<Record<PermissionKey, PermissionDecision>>> {
 	const out = await api<
 		{ permissions: Partial<Record<PermissionKey, PermissionDecision>> },
@@ -53,10 +54,12 @@ export async function myPermissions(): Promise<Partial<Record<PermissionKey, Per
 	return out?.permissions && typeof out.permissions === 'object' ? out.permissions : {};
 }
 
+/** GET /api/admin/permissions: the server's permission defaults. */
 export function adminPermissions(): Promise<AdminPermissions> {
 	return api<AdminPermissions, 'GET /api/admin/permissions'>('/api/admin/permissions');
 }
 
+/** PUT /api/admin/permissions: changes the server's permission defaults. */
 export function setPermissionDefaults(defaults: Partial<Record<PermissionKey, boolean>>): Promise<AdminPermissions> {
 	return api<AdminPermissions, 'PUT /api/admin/permissions'>('/api/admin/permissions', {
 		method: 'PUT',
@@ -64,6 +67,7 @@ export function setPermissionDefaults(defaults: Partial<Record<PermissionKey, bo
 	});
 }
 
+/** GET /api/admin/groups/{id}/permissions: a group's permissions, administrator's route. */
 export function adminGroupPermissions(groupId: number): Promise<GroupPermissions> {
 	return api<GroupPermissions, 'GET /api/admin/groups/{id}/permissions'>(`/api/admin/groups/${groupId}/permissions`);
 }
@@ -82,6 +86,7 @@ export function setAdminGroupPermissions(
 	});
 }
 
+/** GET /api/groups/{id}/permissions: a group's permissions, group admin's route. */
 export function groupPermissions(groupId: number): Promise<GroupPermissions> {
 	return api<GroupPermissions, 'GET /api/groups/{id}/permissions'>(`/api/groups/${groupId}/permissions`);
 }

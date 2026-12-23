@@ -72,6 +72,7 @@ function isQueuedRow(value: unknown): value is QueuedRow {
 	);
 }
 
+/** Whether a stored value is a well-formed outbox item (an event or a row write with its owner and queue time). */
 export function isOutboxItem(value: unknown): value is OutboxItem {
 	if (typeof value !== 'object' || value === null) return false;
 	const item = value as Record<string, unknown>;
@@ -323,6 +324,7 @@ class IdbStore implements OutboxStore {
 	}
 }
 
+/** The outbox's storage: IndexedDB when the browser has it, localStorage otherwise. */
 export function createOutboxStore(deps: OutboxStoreDeps): OutboxStore {
 	return deps.indexedDB === null ? new LocalStore(deps.local) : new IdbStore(deps.indexedDB, deps.local);
 }

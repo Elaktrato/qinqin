@@ -14,6 +14,7 @@ export interface AppUpdateDeps {
 	online(): boolean;
 }
 
+/** AppUpdateState: the Android app's update status and actions (check, Update, Later, Allow) for the notice and About. */
 export class AppUpdateState {
 	/** The shell's status; null in a browser, an older app, a store build or a build that never checks. */
 	status = $state.raw<AppUpdateStatus | null>(null);

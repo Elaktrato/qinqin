@@ -84,6 +84,7 @@ export interface CardActions {
 	destroy(): void;
 }
 
+/** The card management controller: serialised writes, partial-failure handling and a single undo that expires. */
 export function createCardActions(deps: CardActionsDeps): CardActions {
 	const setTimer = deps.setTimer ?? setTimeout;
 	const clearTimer = deps.clearTimer ?? clearTimeout;

@@ -26,6 +26,7 @@ export interface RegistrationList {
 	max: number;
 }
 
+/** GET /api/admin/registrations: the open registration requests and the cap on them. */
 export async function listRegistrations(): Promise<RegistrationList> {
 	const out = await api<RegistrationList, 'GET /api/admin/registrations'>('/api/admin/registrations');
 	return { requests: Array.isArray(out?.requests) ? out.requests : [], max: out?.max ?? 0 };
@@ -42,6 +43,7 @@ export function approveRegistration(
 	);
 }
 
+/** POST /api/admin/registrations/{id}/deny: denies a request with a message; `notified` says whether it was mailed. */
 export function denyRegistration(id: number, message: string): Promise<{ notified: boolean }> {
 	return api<{ notified: boolean }, 'POST /api/admin/registrations/{id}/deny'>(
 		`/api/admin/registrations/${id}/deny`,

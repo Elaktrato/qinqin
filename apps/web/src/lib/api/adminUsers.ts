@@ -81,11 +81,13 @@ export interface DeletionPreview {
 	challenges?: number;
 }
 
+/** GET /api/admin/users: every account; none when the answer has no list. */
 export async function listUsers(): Promise<AdminUserDto[]> {
 	const out = await api<{ users: AdminUserDto[] }, 'GET /api/admin/users'>('/api/admin/users');
 	return Array.isArray(out?.users) ? out.users : [];
 }
 
+/** POST /api/admin/users: creates an account; creating an administrator needs re-authentication. */
 export function createUser(body: {
 	username: string;
 	password: string;
@@ -100,6 +102,7 @@ export function createUser(body: {
 	return api<AdminUserDto, 'POST /api/admin/users'>('/api/admin/users', { method: 'POST', body });
 }
 
+/** PATCH /api/admin/users/{id}: changes an account's flags or email. */
 export function patchUser(
 	id: number,
 	body: {
@@ -125,6 +128,10 @@ export function revokeUserSessions(id: number, reauth: Reauth): Promise<{ revoke
 	);
 }
 
+/**
+ * POST /api/admin/users/{id}/reset-link: issues a password-reset link (re-authenticated); returns its path and
+ * expiry.
+ */
 export function issueResetLink(
 	id: number,
 	reauth: Reauth,
@@ -139,18 +146,24 @@ export function issueResetLink(
 	);
 }
 
+/** DELETE /api/admin/users/{id}/reset-link: revokes the account's open reset link. */
 export function revokeResetLink(id: number): Promise<void> {
 	return api<void, 'DELETE /api/admin/users/{id}/reset-link'>(`/api/admin/users/${id}/reset-link`, {
 		method: 'DELETE'
 	});
 }
 
+/** GET /api/admin/users/{id}/deletion-preview: what deleting the account would remove. */
 export function deletionPreview(id: number): Promise<DeletionPreview> {
 	return api<DeletionPreview, 'GET /api/admin/users/{id}/deletion-preview'>(
 		`/api/admin/users/${id}/deletion-preview`
 	);
 }
 
+/**
+ * DELETE /api/admin/users/{id}: deletes an account; `confirm` is the text the administrator typed to confirm, and
+ * the administrator re-authenticates.
+ */
 export function deleteUser(id: number, confirm: string, reauth: Reauth): Promise<void> {
 	return api<void, 'DELETE /api/admin/users/{id}'>(`/api/admin/users/${id}`, {
 		method: 'DELETE',
@@ -207,6 +220,7 @@ export interface BulkResult {
 	emailsQueued: number;
 }
 
+/** POST /api/admin/users/bulk/preview: the accounts a bulk action would touch. */
 export function previewBulk(scope: BulkScope): Promise<BulkPreview> {
 	return api<BulkPreview, 'POST /api/admin/users/bulk/preview'>('/api/admin/users/bulk/preview', {
 		method: 'POST',
@@ -214,6 +228,7 @@ export function previewBulk(scope: BulkScope): Promise<BulkPreview> {
 	});
 }
 
+/** POST /api/admin/users/bulk: runs a bulk action on accounts. */
 export function runBulk(body: BulkRequest): Promise<BulkResult> {
 	return api<BulkResult, 'POST /api/admin/users/bulk'>('/api/admin/users/bulk', { method: 'POST', body });
 }

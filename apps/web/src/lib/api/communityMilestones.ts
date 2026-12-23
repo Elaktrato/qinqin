@@ -5,6 +5,7 @@ import { api } from './client';
 
 export type CommunityDays = Record<string, string[]>;
 
+/** loadCommunityDays: the learner days of each community family's units. */
 export async function loadCommunityDays(): Promise<CommunityDays> {
 	return (await api<{ days: CommunityDays }, 'GET /api/milestones/community'>('/api/milestones/community')).days;
 }
