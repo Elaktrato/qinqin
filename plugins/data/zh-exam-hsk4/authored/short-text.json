@@ -183,9 +183,9 @@
 		"id": "hsk4-short-text-0021",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "我家附近新开了一个图书馆，环境很好，书也很多，最重要的是周末也开门，所以我每个星期六都去那儿看书。"}]},
+		"passage": {"texts": [{"text": "我的同事老张每天骑自行车上班，路上要四十分钟。他说，骑车不但能锻炼身体，还不用担心堵车，有时候比开车还快。"}]},
 		"questions": [
-			{"id": "hsk4-short-text-0021-1", "stem": "说话人喜欢那个图书馆，最重要的原因是：", "choices": ["离家近", "书是新的", "不要钱", "周末开门"], "answer": 3, "explanation": {"en": "最重要的是周末也开门."}}
+			{"id": "hsk4-short-text-0021-1", "stem": "老张骑自行车上班的一个原因是：", "choices": ["离公司很近", "家里没有汽车", "公司让大家骑车", "能锻炼身体"], "answer": 3, "explanation": {"en": "骑车不但能锻炼身体: one of the reasons he gives."}}
 		]
 	},
 	{
