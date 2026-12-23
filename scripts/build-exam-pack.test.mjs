@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { buildExam, checkItem, grammarIndex, PackError, TYPES } from './build-exam-pack.mjs';
+import { buildExam, checkItem, checkPinyin, grammarIndex, PackError, TYPES } from './build-exam-pack.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pack = join(root, 'plugins/data/ja-exam-n1');
@@ -18,6 +18,7 @@ test('items contract', () => {
 		let err = null;
 		try {
 			checkItem(structuredClone(c.item), c.level, null, c.choices ?? 4);
+			checkPinyin(c.item, c.pinyin === true);
 		} catch (e) {
 			if (!(e instanceof PackError)) throw e;
 			err = e;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stemPieces, textBlocks } from './stem';
+import { plainText, rubyReading, stemPieces, textBlocks } from './stem';
 
 describe('stemPieces', () => {
 	it('splits underlines, blanks and numbered blanks from the text', () => {
@@ -15,6 +15,25 @@ describe('stemPieces', () => {
 			{ kind: 'text', text: '。' }
 		]);
 		expect(stemPieces('ふつうの文')).toEqual([{ kind: 'text', text: 'ふつうの文' }]);
+	});
+});
+
+describe('pinyin over each word', () => {
+	it('reads {word|reading} groups as ruby pieces beside the rest', () => {
+		expect(stemPieces('{你|nǐ}{喝|hē}（　　）{吗|ma}？')).toEqual([
+			{ kind: 'ruby', text: '你', reading: 'nǐ' },
+			{ kind: 'ruby', text: '喝', reading: 'hē' },
+			{ kind: 'text', text: '（　　）' },
+			{ kind: 'ruby', text: '吗', reading: 'ma' },
+			{ kind: 'text', text: '？' }
+		]);
+	});
+
+	it('gives the plain text and the reading word by word', () => {
+		expect(plainText('{不|bú}{去|qù}{学校|xuéxiào}')).toBe('不去学校');
+		expect(rubyReading('{不|bú}{去|qù}{学校|xuéxiào}')).toBe('bú qù xuéxiào');
+		expect(rubyReading('不去学校')).toBe('');
+		expect(plainText('[1] __a__')).toBe('[1] __a__');
 	});
 });
 

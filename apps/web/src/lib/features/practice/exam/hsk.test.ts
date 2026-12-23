@@ -194,6 +194,26 @@ describe('HSK scores', () => {
 		);
 		expect(facts.at(-1)).toContain('wrote "开", right "关"');
 	});
+
+	it('tells the tutor a pinyin paper’s words without their pinyin', () => {
+		const item = parseItem({
+			id: 'hsk1-word-bank-0001',
+			section: 'reading',
+			type: 'word-bank',
+			bank: ['{叫|jiào}', '{喝|hē}', '{本|běn}'],
+			questions: [
+				{
+					id: 'hsk1-word-bank-0001-1',
+					stem: '{你|nǐ}（　　）{什么|shénme}{名字|míngzi}？',
+					answer: 0,
+					explanation: { en: 'Called.' }
+				}
+			]
+		})!;
+		const facts = tutorFacts(rec([item], { 'hsk1-word-bank-0001-1': 1 }));
+		expect(facts.at(-1)).toContain('你（ ）什么名字？');
+		expect(facts.at(-1)).toContain('chose "喝", right "叫"');
+	});
 });
 
 describe('HSK labels', () => {

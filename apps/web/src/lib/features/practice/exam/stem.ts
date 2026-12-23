@@ -1,14 +1,23 @@
 // How a stem and a text are written (docs/contracts/exam-packs/README.md, "Question types"), split into the pieces
 // the exam screens draw: underlined parts (`__x__`), the starred blank (`＿★＿`), other blanks (`＿＿＿`), numbered
-// blanks (`[1]`), and a text's paragraphs and tables (lines `| a | b |`).
+// blanks (`[1]`), a word with its pinyin over it (`{汉字|hànzì}`, a low HSK paper), and a text's paragraphs and tables
+// (lines `| a | b |`).
 
 export type StemPiece =
 	| { kind: 'text'; text: string }
 	| { kind: 'underline'; text: string }
 	| { kind: 'blank'; star: boolean }
-	| { kind: 'number'; n: number };
+	| { kind: 'number'; n: number }
+	| { kind: 'ruby'; text: string; reading: string };
 
-const PIECE = /(__[^_]+?__|＿★＿|＿＿＿|\[\d+\])/;
+const PIECE = /(__[^_]+?__|＿★＿|＿＿＿|\[\d+\]|\{[^{}|]+\|[^{}|]+\})/;
+const RUBY = /\{([^{}|]+)\|([^{}|]+)\}/g;
+
+/** plainText is a stem, choice or text without the pinyin of its words: `{汉字|hànzì}` reads 汉字. */
+export const plainText = (text: string): string => text.replace(RUBY, '$1');
+
+/** rubyReading is the pinyin of the words of a choice or option, word by word; empty when it has none. */
+export const rubyReading = (text: string): string => [...text.matchAll(RUBY)].map((m) => m[2]).join(' ');
 
 /** stemPieces splits a stem or a paragraph into its pieces. */
 export function stemPieces(text: string): StemPiece[] {
@@ -22,6 +31,8 @@ export function stemPieces(text: string): StemPiece[] {
 			if (p === '＿＿＿') return { kind: 'blank', star: false };
 			const n = /^\[(\d+)\]$/.exec(p);
 			if (n !== null) return { kind: 'number', n: Number(n[1]) };
+			const r = /^\{([^{}|]+)\|([^{}|]+)\}$/.exec(p);
+			if (r !== null) return { kind: 'ruby', text: r[1], reading: r[2] };
 			return { kind: 'text', text: p };
 		});
 }

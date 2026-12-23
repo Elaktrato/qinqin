@@ -313,14 +313,52 @@ function checkBankItem(item, type, where, grammarLessons, choices) {
 	});
 }
 
+const RUBY = /\{([^{}|]*)\|([^{}|]*)\}/g;
+const RUBY_READING = /^[a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛÜ' ]+$/;
+const HAN = /\p{Script=Han}/u;
+
+/**
+ * checkPinyin checks an item's words against the paper (README, "Pinyin"): with pinyin, every Han character of a
+ * stem, choice, bank option, text or label stands in a {word|reading} group; without, no group at all.
+ */
+export function checkPinyin(item, pinyin) {
+	const strings = [
+		item.stem,
+		...(item.choices ?? []),
+		...(item.bank ?? []),
+		...(item.passage?.texts ?? []).flatMap((t) => [t.label, t.text]),
+		...(item.questions ?? []).flatMap((q) => [q.stem, ...(q.choices ?? [])])
+	].filter((s) => typeof s === 'string');
+	for (const s of strings) {
+		const where = `item ${item.id}: ${JSON.stringify(s)}`;
+		const groups = [...s.matchAll(RUBY)];
+		if (!pinyin) {
+			if (groups.length > 0) fail(`${where}: a {word|reading} group on a paper without pinyin`);
+			continue;
+		}
+		for (const [g, word, reading] of groups) {
+			if (word === '' || [...word].length > 16 || ![...word].every((c) => HAN.test(c)))
+				fail(`${where}: group ${g}: the word is 1 to 16 Han characters`);
+			if (bytes(reading) > 96 || !RUBY_READING.test(reading))
+				fail(`${where}: group ${g}: the reading is pinyin of at most 96 bytes`);
+		}
+		for (const c of s.replace(RUBY, '')) {
+			if (c === '{' || c === '}') fail(`${where}: a brace outside a {word|reading} group`);
+			if (HAN.test(c)) fail(`${where}: ${c} has no pinyin: write it inside a {word|reading} group`);
+		}
+	}
+}
+
 /** checkPaper checks paper.json: the level, the minutes and the question types in exam order. */
 export function checkPaper(paper, language) {
 	if (!isObject(paper)) fail('paper.json: want an object');
-	onlyKeys(paper, ['level', 'scoring', 'choices', 'minutes', 'shortMinutes', 'types'], 'paper.json');
+	onlyKeys(paper, ['level', 'scoring', 'choices', 'pinyin', 'minutes', 'shortMinutes', 'types'], 'paper.json');
 	if (paper.scoring !== undefined && paper.scoring !== 'jlpt' && paper.scoring !== 'hsk')
 		fail('paper.json: scoring is jlpt or hsk');
 	if (paper.choices !== undefined && paper.choices !== 3 && paper.choices !== 4)
 		fail('paper.json: choices is 3 or 4');
+	if (paper.pinyin !== undefined && typeof paper.pinyin !== 'boolean') fail('paper.json: pinyin is true or false');
+	if (paper.pinyin === true && paper.scoring !== 'hsk') fail('paper.json: pinyin belongs to an hsk paper');
 	if (typeof paper.level !== 'string' || !/^[a-z0-9]{1,8}$/.test(paper.level))
 		fail('paper.json: level is not 1 to 8 of a-z and 0-9');
 	const { minutes, shortMinutes } = paper;
@@ -414,6 +452,7 @@ export function buildExam(dir, grammarLessons = null) {
 		for (const item of list) {
 			try {
 				checkItem(item, paper.level, grammarLessons, paper.choices ?? 4);
+				checkPinyin(item, paper.pinyin === true);
 				if (item.type !== type) fail(`item ${item.id}: a ${item.type} item in ${name}`);
 			} catch (e) {
 				if (e instanceof PackError) fail(`authored/${name}: ${e.message}`);
@@ -452,6 +491,7 @@ export function buildExam(dir, grammarLessons = null) {
 		paper: {
 			...(paper.scoring !== undefined ? { scoring: paper.scoring } : {}),
 			...(paper.choices !== undefined ? { choices: paper.choices } : {}),
+			...(paper.pinyin !== undefined ? { pinyin: paper.pinyin } : {}),
 			minutes: paper.minutes,
 			shortMinutes: paper.shortMinutes,
 			types: paper.types
