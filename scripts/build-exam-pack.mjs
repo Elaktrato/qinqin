@@ -30,6 +30,8 @@ export class PackError extends Error {}
 // The question types in exam order: section and shape (internal/exampacks/format.go holds the same list).
 export const TYPES = [
 	{ id: 'kanji-reading', section: 'vocab', shape: 'underline' },
+	{ id: 'orthography', section: 'vocab', shape: 'underline' },
+	{ id: 'word-formation', section: 'vocab', shape: 'gap' },
 	{ id: 'context', section: 'vocab', shape: 'gap' },
 	{ id: 'paraphrase', section: 'vocab', shape: 'underline' },
 	{ id: 'usage', section: 'vocab', shape: 'word' },

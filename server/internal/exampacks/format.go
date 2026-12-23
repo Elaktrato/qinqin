@@ -92,6 +92,8 @@ type QuestionType struct {
 // Types are the question types, in exam order. The Node build (scripts/build-exam-pack.mjs) holds the same list.
 var Types = []QuestionType{
 	{ID: "kanji-reading", Section: SectionVocab, Shape: ShapeUnderline},
+	{ID: "orthography", Section: SectionVocab, Shape: ShapeUnderline},
+	{ID: "word-formation", Section: SectionVocab, Shape: ShapeGap},
 	{ID: "context", Section: SectionVocab, Shape: ShapeGap},
 	{ID: "paraphrase", Section: SectionVocab, Shape: ShapeUnderline},
 	{ID: "usage", Section: SectionVocab, Shape: ShapeWord},

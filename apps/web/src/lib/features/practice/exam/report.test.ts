@@ -7,6 +7,7 @@ import {
 	missedGrammar,
 	missedQuestions,
 	missedWords,
+	jlptPass,
 	PASS_BOTH,
 	scaled,
 	scoreExam
@@ -91,6 +92,49 @@ describe('scoreExam', () => {
 		const pass = scoreExam(rec(section('reading', 'shortText', 10, 6)));
 		expect(pass).toMatchObject({ total: 36, max: 60, passMark: 34, passed: true, partOnly: true });
 		expect(scoreExam(rec(section('reading', 'shortText', 10, 5))).passed).toBe(false);
+	});
+});
+
+describe('scoreExam per JLPT level', () => {
+	const at = (level: string, mode: ExamRecord['mode'], ...parts: ReturnType<typeof section>[]): ExamRecord => ({
+		...rec(...parts),
+		level,
+		mode
+	});
+
+	it("scales each level's pass mark of 180 to the 120 points taken, rounded up", () => {
+		expect(jlptPass('n1')).toEqual({ both: 67, one: 34, combined: false });
+		expect(jlptPass('n2')).toEqual({ both: 60, one: 30, combined: false });
+		expect(jlptPass('n3')).toEqual({ both: 64, one: 32, combined: false });
+		expect(jlptPass('n4')).toEqual({ both: 60, one: 30, combined: true });
+		expect(jlptPass('n5')).toEqual({ both: 54, one: 27, combined: true });
+		expect(jlptPass('hsk3')).toEqual(jlptPass('n1'));
+	});
+
+	it('passes N2 at 60 of 120 with each part at 19 or more', () => {
+		// knowledge 10/20 = 30, reading 10/20 = 30 → 60
+		const s = scoreExam(
+			at('n2', 'full', section('vocab', 'context', 20, 10), section('reading', 'shortText', 20, 10))
+		);
+		expect(s).toMatchObject({ total: 60, max: 120, passMark: 60, passed: true, combined: false });
+	});
+
+	it('scores N4 and N5 as one section out of 120, every question alike', () => {
+		// 13 of 20 vocabulary and 2 of 10 reading: 15/30 × 120 = 60
+		const s = scoreExam(
+			at('n4', 'full', section('vocab', 'context', 20, 13), section('reading', 'shortText', 10, 2))
+		);
+		expect(s).toMatchObject({ total: 60, max: 120, passMark: 60, passed: true, partOnly: false, combined: true });
+		// N5 passes at 54: 13/30 × 120 = 52 is under it
+		const low = scoreExam(
+			at('n5', 'full', section('vocab', 'context', 20, 11), section('reading', 'shortText', 10, 2))
+		);
+		expect(low).toMatchObject({ total: 52, passMark: 54, passed: false, combined: true });
+	});
+
+	it('scores a one-part N5 exam on the same 120 scale', () => {
+		const s = scoreExam(at('n5', 'part', section('vocab', 'context', 10, 5)));
+		expect(s).toMatchObject({ total: 60, max: 120, passMark: 54, passed: true, partOnly: true, combined: true });
 	});
 });
 

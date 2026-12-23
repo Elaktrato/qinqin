@@ -30,6 +30,8 @@ A type's `section` is fixed; the paper sets the order. The JLPT types:
 | Type | Section | Item | Stem |
 |---|---|---|---|
 | `kanji-reading` | `vocab` | one question | the sentence, the asked word underlined once as `__…__` |
+| `orthography` | `vocab` | one question | the sentence, the asked word underlined once in kana as `__…__`; the choices are spellings in kanji (N2–N5) |
+| `word-formation` | `vocab` | one question | the sentence with one gap `（　　）` for a prefix, suffix or part of a compound (N2) |
 | `context` | `vocab` | one question | the sentence with one gap `（　　）` |
 | `paraphrase` | `vocab` | one question | the sentence, the word to paraphrase underlined once as `__…__` |
 | `usage` | `vocab` | one question | the word whose use is asked; the choices are sentences using it |
@@ -231,10 +233,14 @@ it cannot read, and answers of questions not in `items`.
 
 ## Scores
 
-`jlpt` scoring: as on the JLPT, vocabulary and grammar together are *language knowledge*, and reading is the second scored part. Each
-part is right ÷ questions × 60, rounded. With both parts the score is out of 120 and passes at 67 (the real 100 of 180
-scaled to the two parts taken) with at least 19 in each part; one part alone is out of 60 and is "on track" at 34. A
-report says these are estimates.
+`jlpt` scoring follows the pack's `level`. At N1, N2 and N3, as on the JLPT, vocabulary and grammar together are
+*language knowledge*, and reading is the second scored part. Each part is right ÷ questions × 60, rounded. With both
+parts the score is out of 120 and passes at the level's real pass mark of 180 scaled to the 120 points taken, rounded
+up (N1 100 → 67, N2 90 → 60, N3 95 → 64), with at least 19 in each part; one part alone is out of 60 and is "on track"
+at half that pass mark, rounded up (34, 30, 32). At N4 and N5, as on the JLPT, language knowledge and reading are one
+scored section: right ÷ questions × 120, rounded, every question alike, passing at N4 90 → 60 and N5 80 → 54 (and at
+least 38, the section's minimum); a one-part exam is scored on the same scale and is "on track" at the same mark. An
+unknown level is scored as N1. A report says these are estimates.
 
 `hsk` scoring: as on the new HSK, each section taken (reading, writing) is right ÷ questions × 100, rounded, and the
 exam passes at 60% of the sections' total (the real HSK 1–4 pass at 60% of the whole paper, listening included). A

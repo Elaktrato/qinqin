@@ -14,6 +14,8 @@ const SECTION_KEYS: Readonly<Record<Section, MessageKey>> = {
 
 const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
 	'kanji-reading': 'practice.exam.type.kanjiReading',
+	orthography: 'practice.exam.type.orthography',
+	'word-formation': 'practice.exam.type.wordFormation',
 	context: 'practice.exam.type.context',
 	paraphrase: 'practice.exam.type.paraphrase',
 	usage: 'practice.exam.type.usage',

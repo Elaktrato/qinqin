@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## JLPT N2–N5 exam types and scores (contract 276)
+
+- **Exam packs** (`exam-packs/README.md`, Question types): new `vocab` types `orthography` (a word underlined in kana,
+  `__…__`; the choices are kanji spellings) and `word-formation` (one gap `（　　）` for a prefix, suffix or compound part),
+  in exam order after `kanji-reading`. `items.json` gains their valid and refused cases.
+- **JLPT scores per level** (`exam-packs/README.md`, Scores): the pass mark follows the pack's level (the real one of
+  180 scaled to 120 and rounded up: N1 67, N2 60, N3 64, N4 60, N5 54; one part at half, rounded up); at N4 and N5
+  language knowledge and reading are one section out of 120 (minimum 38).
+
 ## Learner-test choices (contract 275)
 
 - **Goal amounts** (`goals/README.md`, `goal-amounts.json`): `flashcards:studyTime` adds the time of each finished
