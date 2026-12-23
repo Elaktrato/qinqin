@@ -23,6 +23,7 @@ type bundledReseeder struct {
 	dataDir  string
 	roots    []string
 	onChange func(typ, packID, language string) // the running builder's PackChanged; nil: none
+	rebuild  func()                             // the running builder's KickReconcile, once the reseed ends; nil: none
 }
 
 // due loads the bundled packs of the roots that exist and keeps the changed
@@ -87,6 +88,9 @@ func (r *bundledReseeder) Due(ctx context.Context) ([]string, error) {
 // Run reimports the due packs in seed's order and returns how many it
 // imported; the first failing pack stops it.
 func (r *bundledReseeder) Run(ctx context.Context) (int, error) {
+	if r.rebuild != nil {
+		defer r.rebuild()
+	}
 	found, err := r.due(ctx)
 	if err != nil {
 		return 0, err

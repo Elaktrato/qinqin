@@ -155,6 +155,7 @@ func (f *firstSeeder) Bundled(ctx context.Context) ([]api.BundledLanguage, error
 // (with meanings) wants that serve it and are not installed in their
 // bundled version, then records the server's choice.
 func (f *firstSeeder) Install(ctx context.Context, language string, meanings []string, progress func(done, total int)) (int, error) {
+	defer f.kickRebuild()
 	list, offered, err := f.bundle()
 	if err != nil {
 		return 0, err
@@ -194,6 +195,7 @@ func (f *firstSeeder) Install(ctx context.Context, language string, meanings []s
 // Remove uninstalls the installed bundled packs of language alone, in the
 // reverse of seed's order, then records the server's choice.
 func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(typ, packID string)) (n int, err error) {
+	defer f.kickRebuild()
 	// The choice follows what is installed, also after a removal that stopped partway.
 	defer func() {
 		if cErr := f.recordChoice(ctx, false, language); err == nil {
