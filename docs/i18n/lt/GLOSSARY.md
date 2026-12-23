@@ -116,7 +116,7 @@ gramatikos taisyklė · measure word (Chinese) skaitvardinis žodis · counter (
 raktas · pitch accent tono kirtis (Hear the pitch: Klausyti tono kirčio) · tone tonas · aspect (Russian) veikslas,
 imperfective / perfective eigos / įvykio veikslas · character (length of a text or field, any script) simbolis (simbolių; „ženklas“ only for a stress, tone or accent mark) · graded readers
 skaitiniai pagal lygį · feed naujienų srautas (short: srautas) · highlight paryškinimas · bookmark žymė · tag žyma ·
-suspend / unsuspend sustabdyti / atnaujinti · bury atidėti iki rytojaus (buried: atidėta) · cram intensyvus kartojimas
+suspend / unsuspend sustabdyti / grąžinti į kartojimą · bury atidėti iki rytojaus (buried: atidėta) · cram intensyvus kartojimas
 (Cram these cards: Intensyviai kartoti šias korteles) · lapses pamiršimai · new / learning / young / mature / mastered
 nauja / mokomasi / jauna / išmokta / įvaldyta · recall (retention figure) prisiminimas · answer grades „Dar kartą“ /
 „Sunku“ / „Gerai“ / „Lengva“ · card types: Vocab „Žodžiai“, Reverse „Atvirkštinė“, Cloze „Praleistas žodis“,

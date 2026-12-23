@@ -13,10 +13,10 @@
 	"mail.emailRemoved.subject": "Jūsų qinqin el. pašto adresas pašalintas",
 	"mail.inactiveDeleteOn.body": "{date} jūsų paskyra ir visi jos duomenys bus ištrinti.",
 	"mail.inactiveDisableOn.body": "{date} jūsų paskyra bus išjungta.",
-	"mail.inactiveDisabled.body": "Sveiki, {user},\n\njūsų paskyra serveryje {site} išjungta, nes ilgai nebuvo naudojama. Nebegalite su ja prisijungti.\n\n{lines}\n\nNorėdami ją vėl naudoti, paprašykite serverio {site} administratoriaus ją įjungti.\n",
+	"mail.inactiveDisabled.body": "Sveiki, {user},\n\nJūsų paskyra serveryje {site} išjungta, nes ilgai nebuvo naudojama. Nebegalite su ja prisijungti.\n\n{lines}\n\nNorėdami ją vėl naudoti, paprašykite serverio {site} administratoriaus ją įjungti.\n",
 	"mail.inactiveDisabled.subject": "Jūsų paskyra serveryje {site} išjungta",
 	"mail.inactiveKept.body": "Kol kas jūsų duomenys saugomi.",
-	"mail.inactiveWarning.body": "Sveiki, {user},\n\njūsų paskyra serveryje {site} ilgai nebuvo naudojama. Serverio {site} administratoriai šalina nenaudojamas paskyras.\n\n{lines}\n\nNorėdami išsaugoti paskyrą, prisijunkite iki tos datos: {link}\nPakanka prisijungti vieną kartą.\n\nJei paskyros nebereikia, nieko daryti nereikia.\n",
+	"mail.inactiveWarning.body": "Sveiki, {user},\n\nJūsų paskyra serveryje {site} ilgai nebuvo naudojama. Serverio {site} administratoriai šalina nenaudojamas paskyras.\n\n{lines}\n\nNorėdami išsaugoti paskyrą, prisijunkite iki tos datos: {link}\nPakanka prisijungti vieną kartą.\n\nJei paskyros nebereikia, nieko daryti nereikia.\n",
 	"mail.inactiveWarning.subject": "Jūsų paskyra serveryje {site} bus pašalinta, jei neprisijungsite",
 	"mail.journalActivity.body": "Serveryje {site} kažkas pasidalijo su jumis dienoraščio įrašu arba atsakė į įrašą, kuriuo pasidalijote ar kurį komentavote.\n\nAtidaryti qinqin: {link}\n\nGaunate šį laišką, nes įjungti el. pašto priminimai. Juos galite pakeisti skiltyje „Nustatymai → Pranešimai“.\n",
 	"mail.journalActivity.subject": "Nauja veikla bendrinamuose dienoraščio įrašuose",
@@ -24,7 +24,7 @@
 	"mail.loginCode.subject": "Jūsų qinqin prisijungimo kodas",
 	"mail.mfaCode.body": "Jūsų dviejų veiksnių prisijungimo prie {site} patikros kodas:\n\n{code}\n\nKodas galioja {minutes} min. ir tinka vieną kartą.\n\nJei tai buvote ne jūs, kažkas žino jūsų slaptažodį: pakeiskite jį ir nepaisykite šio kodo.\n",
 	"mail.mfaCode.subject": "Jūsų qinqin dviejų veiksnių prisijungimo kodas",
-	"mail.offsiteFailed.body": "Suplanuota serverio {site} išorinė atsarginė kopija nepavyko.\n\nAtidarykite „Nustatymai → Serverio administravimas → Atsarginės kopijos“, kad pamatytumėte priežastį ir paleistumėte kopijavimą iš naujo. Kol kopija nepavyks, naujausia kopija atsarginių kopijų saugykloje bus senesnė nei planuota.\n\nGaunate šį laišką, nes esate serverio {site} administratorius.\n",
+	"mail.offsiteFailed.body": "Suplanuota serverio {site} išorinė atsarginė kopija nepavyko.\n\nAtidarykite „Nustatymai → Serverio administravimas → Atsarginės kopijos“, kad pamatytumėte priežastį ir paleistumėte kopijavimą iš naujo. Kol atsarginė kopija nebus sėkmingai sukurta, naujausia kopija atsarginių kopijų saugykloje bus senesnė nei planuota.\n\nGaunate šį laišką, nes esate serverio {site} administratorius.\n",
 	"mail.offsiteFailed.subject": "qinqin išorinė atsarginė kopija nepavyko",
 	"mail.passwordChangeRequired.body": "Serverio {site} administratorius reikalauja, kad pasirinktumėte naują slaptažodį.\n\nBuvote atjungti visuose įrenginiuose, o jūsų prieigos žetonai panaikinti. Kitą kartą prisijungę slaptažodžiu turėsite pasirinkti naują. Prieigos raktai ir toliau veikia: jei prisijungsite prieigos raktu, naują slaptažodį pasirinksite iškart po to.\n\nJei nepavyksta prisijungti, prisijungimo puslapyje spustelėkite „Pamiršote slaptažodį?“ arba kreipkitės į administratorių.\n",
 	"mail.passwordChangeRequired.subject": "Pasirinkite naują qinqin slaptažodį",
@@ -55,5 +55,5 @@
 	"mail.test.body": "Tai bandomasis laiškas iš {site}. El. laiškų siuntimas veikia.\n\nJei tai buvote ne jūs, nepaisykite šio laiško: jį išsiuntė svetainės administratorius.\n",
 	"mail.test.subject": "qinqin bandomasis laiškas",
 	"mail.verifyEmail.body": "Patvirtinkite šį el. pašto adresą savo paskyrai {site} šiuo kodu:\n\n{code}\n\nKodas galioja {minutes} min.\n\nJei tai buvote ne jūs, nepaisykite šio laiško: adresas liks nepatvirtintas.\n",
-	"mail.verifyEmail.subject": "Patvirtinkite savo el. pašto adresą qinqin"
+	"mail.verifyEmail.subject": "Patvirtinkite savo qinqin el. pašto adresą"
 }

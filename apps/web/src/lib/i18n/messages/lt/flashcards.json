@@ -59,7 +59,7 @@
 	"flashcards.browse.done.reset": "{count, plural, one {Iš naujo nustatyta # kortelė.} few {Iš naujo nustatytos # kortelės.} many {Iš naujo nustatyta # kortelės.} other {Iš naujo nustatyta # kortelių.}}",
 	"flashcards.browse.done.suspended": "{count, plural, one {Sustabdyta # kortelė.} few {Sustabdytos # kortelės.} many {Sustabdyta # kortelės.} other {Sustabdyta # kortelių.}}",
 	"flashcards.browse.done.tagged": "{count, plural, one {Žyma „{tag}“ pridėta # kortelei.} few {Žyma „{tag}“ pridėta # kortelėms.} many {Žyma „{tag}“ pridėta # kortelės.} other {Žyma „{tag}“ pridėta # kortelių.}}",
-	"flashcards.browse.done.unsuspended": "{count, plural, one {Atnaujinta # kortelė.} few {Atnaujintos # kortelės.} many {Atnaujinta # kortelės.} other {Atnaujinta # kortelių.}}",
+	"flashcards.browse.done.unsuspended": "{count, plural, one {# kortelė grąžinta į kartojimą.} few {# kortelės grąžintos į kartojimą.} many {# kortelės grąžinta į kartojimą.} other {# kortelių grąžinta į kartojimą.}}",
 	"flashcards.browse.done.untagged": "{count, plural, one {Žyma „{tag}“ pašalinta iš # kortelės.} few {Žyma „{tag}“ pašalinta iš # kortelių.} many {Žyma „{tag}“ pašalinta iš # kortelės.} other {Žyma „{tag}“ pašalinta iš # kortelių.}}",
 	"flashcards.browse.empty": "Kortelių dar nėra. Pridėkite žodžių iš jų įrašo puslapio.",
 	"flashcards.browse.endSelection": "Baigta",

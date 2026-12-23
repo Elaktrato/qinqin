@@ -3,14 +3,14 @@
     <!-- Lithuanian. app_name comes from identity.json (app/build.gradle resValue). -->
     <string name="title_activity_main">qinqin</string>
     <string name="shortcut_change_server">Keisti serverį</string>
-    <string name="lookup_in_qinqin">Ieškoti qinqin</string>
+    <string name="lookup_in_qinqin">Ieškoti programoje qinqin</string>
     <!-- The home-screen widget and the app shortcuts (#468). -->
     <string name="shortcut_study">Mokytis</string>
     <string name="shortcut_look_up">Ieškoti</string>
     <string name="shortcut_add_word">Pridėti žodį</string>
     <string name="widget_label">Šiandienos mokymasis</string>
     <string name="widget_description">Dabar kartotinos kortelės, šiandien likusios naujos kortelės ir jūsų serija, su mygtukais „Ieškoti“ ir „Pridėti žodį“.</string>
-    <string name="widget_due">kartoti</string>
+    <string name="widget_due">laukia</string>
     <string name="widget_new">naujos</string>
     <string name="widget_streak_preview">dienų iš eilės</string>
     <string name="widget_open_to_update">Atidarykite, kad atnaujintumėte</string>

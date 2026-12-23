@@ -686,7 +686,7 @@
 	"settings.reminders.notify.generic.title": "qinqin",
 	"settings.reminders.notify.goal.body": "Šiandienos tikslas dar nepasiektas.",
 	"settings.reminders.notify.goal.title": "Jūsų dienos tikslas",
-	"settings.reminders.notify.inbox.body": "{count, plural, one {# naujas pranešimas qinqin.} few {# nauji pranešimai qinqin.} many {# naujo pranešimo qinqin.} other {# naujų pranešimų qinqin.}}",
+	"settings.reminders.notify.inbox.body": "{count, plural, one {# naujas pranešimas programoje qinqin.} few {# nauji pranešimai programoje qinqin.} many {# naujo pranešimo programoje qinqin.} other {# naujų pranešimų programoje qinqin.}}",
 	"settings.reminders.notify.inbox.title": "Kažkas naujo",
 	"settings.reminders.notify.journal.body": "Bendrinamame dienoraščio įraše yra kažkas naujo.",
 	"settings.reminders.notify.journal.title": "Bendrinamas dienoraštis",

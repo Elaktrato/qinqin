@@ -61,7 +61,7 @@ func TestNonceIsRandomHex(t *testing.T) {
 
 func TestLanguageName(t *testing.T) {
 	cases := map[string]string{"zh": "Chinese", "ja": "Japanese", "ko": "Korean", "es": "Spanish (Spain)", "en": "English",
-		"zh-Hans": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)", "de": "German", "pt": "European Portuguese", "xx": "xx"}
+		"zh-Hans": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)", "de": "German", "pt": "European Portuguese", "lt": "Lithuanian", "xx": "xx"}
 	for code, want := range cases {
 		if got := LanguageName(code); got != want {
 			t.Errorf("LanguageName(%q) = %q, want %q", code, got, want)
