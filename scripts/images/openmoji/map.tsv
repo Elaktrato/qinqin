@@ -1332,6 +1332,94 @@ ja	飛行機	0	2708	100	manual	airplane
 ja	馬	0	1F40E	100	manual	horse
 ja	魚	0	1F41F	100	manual	fish
 ja	鳥	0	1F426	100	manual	bird
+lt	akis|noun	0	1F441	100	manual	#206 Starter: eye
+lt	ausis|noun	0	1F442	100	manual	#206 Starter: ear
+lt	autobusas|noun	0	1F68C	100	manual	#206 Starter: bus
+lt	automobilis|noun	0	1F697	100	manual	#206 Starter: car
+lt	bankas|noun	0	1F3E6	100	manual	#206 Starter: bank
+lt	batas|noun	0	1F97E	100	manual	#206 Starter: shoe, boot
+lt	berniukas|noun	0	1F466	100	manual	#206 Starter: boy
+lt	bilietas|noun	0	1F3AB	100	manual	#206 Starter: ticket
+lt	bulvė|noun	0	1F954	100	manual	#206 Starter: potato
+lt	burna|noun	0	1F444	100	manual	#206 Starter: mouth
+lt	dovana|noun	0	1F381	100	manual	#206 Starter: gift
+lt	druska|noun	0	1F9C2	100	manual	#206 Starter: salt
+lt	duona|noun	0	1F35E	100	manual	#206 Starter: bread
+lt	durys|noun	0	1F6AA	100	manual	#206 Starter: door
+lt	dviratis|noun	0	1F6B2	100	manual	#206 Starter: bicycle
+lt	gėlė|noun	0	1F33C	100	manual	#206 Starter: flower
+lt	jūra|noun	0	1F30A	100	manual	#206 Starter: sea
+lt	katė|noun	0	1F408	100	manual	#206 Starter: cat
+lt	kėdė|noun	0	1FA91	100	manual	#206 Starter: chair
+lt	kiaušinis|noun	0	1F95A	100	manual	#206 Starter: egg
+lt	kinas|noun	0	1F3A6	100	manual	#206 Starter: cinema
+lt	knyga|noun	0	1F4D6	100	manual	#206 Starter: book
+lt	koja|noun	0	1F9B5	100	manual	#206 Starter: leg
+lt	kojinė|noun	0	1F9E6	100	manual	#206 Starter: sock
+lt	kompiuteris|noun	0	1F4BB	100	manual	#206 Starter: computer
+lt	laikraštis|noun	0	1F4F0	100	manual	#206 Starter: newspaper
+lt	laiškas|noun	0	2709	100	manual	#206 Starter: letter
+lt	langas|noun	0	1FA9F	100	manual	#206 Starter: window
+lt	ledai|noun	0	1F368	100	manual	#206 Starter: ice cream
+lt	lėktuvas|noun	0	2708	100	manual	#206 Starter: plane
+lt	lietus|noun	0	1F327	100	manual	#206 Starter: rain
+lt	ligoninė|noun	0	1F3E5	100	manual	#206 Starter: hospital
+lt	lova|noun	0	1F6CF	100	manual	#206 Starter: bed
+lt	medis|noun	0	1F333	100	manual	#206 Starter: tree
+lt	mėnulis|noun	0	1F319	100	manual	#206 Starter: moon
+lt	mergaitė|noun	0	1F467	100	manual	#206 Starter: little girl
+lt	mėsa|noun	0	1F969	100	manual	#206 Starter: meat
+lt	miegoti|verb	0	1F634	100	manual	#206 Starter: to sleep
+lt	miestas|noun	0	1F3D9	100	manual	#206 Starter: city
+lt	mokykla|noun	0	1F3EB	100	manual	#206 Starter: school
+lt	mokytojas|noun	0	1F9D1-200D-1F3EB	100	manual	#206 Starter: teacher
+lt	moteris|noun	0	1F469	100	manual	#206 Starter: woman
+lt	muziejus|noun	0	1F3DB	100	manual	#206 Starter: museum
+lt	muzika|noun	0	1F3B5	100	manual	#206 Starter: music
+lt	namas|noun	0	1F3E0	100	manual	#206 Starter: house
+lt	nosis|noun	0	1F443	100	manual	#206 Starter: nose
+lt	obuolys|noun	0	1F34E	100	manual	#206 Starter: apple
+lt	paltas|noun	0	1F9E5	100	manual	#206 Starter: coat
+lt	paštas|noun	0	1F3E4	100	manual	#206 Starter: post office
+lt	pieštukas|noun	0	270F	100	manual	#206 Starter: pencil
+lt	pomidoras|noun	0	1F345	100	manual	#206 Starter: tomato
+lt	raktas|noun	0	1F511	100	manual	#206 Starter: key
+lt	ranka|noun	0	270B	100	manual	#206 Starter: hand
+lt	rašiklis|noun	0	1F58A	100	manual	#206 Starter: pen
+lt	rašyti|verb	0	270D	100	manual	#206 Starter: to write
+lt	ryžis|noun	0	1F35A	100	manual	#206 Starter: rice
+lt	šalikas|noun	0	1F9E3	100	manual	#206 Starter: scarf
+lt	salotos|noun	0	1F957	100	manual	#206 Starter: salad
+lt	šaukštas|noun	0	1F944	100	manual	#206 Starter: spoon
+lt	saulė|noun	0	2600	100	manual	#206 Starter: sun
+lt	šeima|noun	0	1F46A	100	manual	#206 Starter: family
+lt	skambinti|verb	0	1F4DE	100	manual	#206 Starter: to phone
+lt	sniegas|noun	0	2744	100	manual	#206 Starter: snow
+lt	sofa|noun	0	1F6CB	100	manual	#206 Starter: sofa
+lt	stotelė|noun	0	1F68F	100	manual	#206 Starter: bus stop
+lt	stotis|noun	0	1F689	100	manual	#206 Starter: station
+lt	studentas|noun	0	1F9D1-200D-1F393	100	manual	#206 Starter: university student
+lt	suknelė|noun	0	1F457	100	manual	#206 Starter: dress
+lt	sultys|noun	0	1F9C3	100	manual	#206 Starter: juice
+lt	šuo|noun	0	1F415	100	manual	#206 Starter: dog
+lt	sūris|noun	0	1F9C0	100	manual	#206 Starter: cheese
+lt	šventė|noun	0	1F389	100	manual	#206 Starter: celebration
+lt	sviestas|noun	0	1F9C8	100	manual	#206 Starter: butter
+lt	taksi|noun	0	1F695	100	manual	#206 Starter: taxi
+lt	teatras|noun	0	1F3AD	100	manual	#206 Starter: theatre
+lt	telefonas|noun	0	1F4F1	100	manual	#206 Starter: phone
+lt	televizorius|noun	0	1F4FA	100	manual	#206 Starter: television
+lt	traukinys|noun	0	1F684	100	manual	#206 Starter: train
+lt	tualetas|noun	0	1F6BD	100	manual	#206 Starter: toilet
+lt	vaikas|noun	0	1F9D2	100	manual	#206 Starter: child
+lt	valgyti|verb	0	1F37D	100	manual	#206 Starter: to eat
+lt	vanduo|noun	0	1F4A7	100	manual	#206 Starter: water
+lt	veidas|noun	0	1F642	100	manual	#206 Starter: face
+lt	viešbutis|noun	0	1F3E8	100	manual	#206 Starter: hotel
+lt	višta|noun	0	1F414	100	manual	#206 Starter: chicken
+lt	vonia|noun	0	1F6C1	100	manual	#206 Starter: bath, bathroom
+lt	vyras|noun	0	1F468	100	manual	#206 Starter: man
+lt	žuvis|noun	0	1F41F	100	manual	#206 Starter: fish
 ms	air	0	1F4A7	100	manual	#210 Starter: water
 ms	aiskrim	0	1F368	100	manual	#210 Starter: ice cream
 ms	anggur	0	1F347	100	manual	#210 Starter: grape

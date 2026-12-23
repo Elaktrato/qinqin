@@ -135,6 +135,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   letters, stress and the accent marks, greetings and numbers, then 37 units, each with its theme, grammar lessons and
   a short reading text set in Lithuania with an English translation. The units fill with words from the estimated
   Lithuanian levels once the Lithuanian data packs are installed. Reviewed by agents acting as Lithuanian teachers.
+- **Starter words for Lithuanian.** A Lithuanian workspace gets the Starter set: 148 everyday words with pictures
+  (katė, duona, medis, jūra...), each shown first with its picture and its accent marks (vaĩkas), then with the
+  picture as a hint, then as a normal card. Chosen for qinqin and reviewed by an agent acting as a teacher of
+  Standard Lithuanian.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

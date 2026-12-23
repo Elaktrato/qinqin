@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Lithuanian Starter words (contract 277)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `lt` (Lithuanian, #206) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  word with its accent marks (the entry's `stress` reading), or the written word where the dictionary has none. Two new
+  histories cover it. The server's Starter sets gain `starter-lt` (148 words, each naming its `lt-words` or
+  `lt-words-ai` entry by key).
+
 ## Lithuanian in the Reader (contract 276)
 
 - **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's

@@ -22,7 +22,7 @@
 	"sources.core.opencc": "阅读器中的繁简转换使用 opencc-js：该库采用 MIT License，其转换词典由 [opencc-data](https://github.com/nk2028/opencc-data) 生成，采用 Apache License, Version 2.0。两份许可文本都随应用一起提供。",
 	"sources.core.pdfjs": "在你的设备上读取你添加到阅读器的 PDF：使用 pdf.js（Apache License 2.0）、Adobe 的中日文 CMaps（BSD 3-Clause），以及用于扫描页面的 JBIG2（来自 PDFium，BSD 3-Clause）和 JPEG 2000（OpenJPEG，BSD 2-Clause）解码器的 JavaScript 版本。PDF 绝不会被发送到任何地方。所有许可文本都随应用一起提供。",
 	"sources.core.qinqinThemes": "qinqin Day 和 qinqin Night 主题的颜色内置在应用中，因此在服务器的主题列表到达之前以及离线时也能正常显示。全部内置主题的署名见“主题”部分。",
-	"sources.core.starterWords": "入门词是入门模式和课程最开始的词语：中文、日语、俄语、欧洲葡萄牙语、马来语和韩语各约 150 个配有图片的常用词。词语的选择、顺序以及与图片的搭配均专为 qinqin 制作，由扮演中文、日语、俄语、欧洲葡萄牙语、马来语和韩语母语教师的智能体审阅，尚未经过人工审阅。词典词条及其对应的图片保留各自的许可。",
+	"sources.core.starterWords": "入门词是入门模式和课程最开始的词语：中文、日语、俄语、欧洲葡萄牙语、马来语、韩语和立陶宛语各约 150 个配有图片的常用词。词语的选择、顺序以及与图片的搭配均专为 qinqin 制作，由扮演中文、日语、俄语、欧洲葡萄牙语、马来语、韩语和立陶宛语母语教师的智能体审阅，尚未经过人工审阅。词典词条及其对应的图片保留各自的许可。",
 	"sources.core.title": "应用内置",
 	"sources.core.topicLabels": "话题标签将词语按主题（食物、家庭、旅行……）分类，供课程使用。它们专为 qinqin 编写：由智能体提出，并由扮演中文、日语、俄语、欧洲葡萄牙语、马来西亚马来语和立陶宛语母语教师的智能体审阅，尚未经过人工审阅；部分来自词语对应的 OpenMoji 图片所属的分组。以 CC BY-SA 4.0 共享：它们参考了 OpenMoji 的表情分组以及 CC-CEDICT、JMdict、OpenRussian 和英文 Wiktionary 的词语和义项。",
 	"sources.core.tsFsrs": "安排记忆卡片的复习。",
