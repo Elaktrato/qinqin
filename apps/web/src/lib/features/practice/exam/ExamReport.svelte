@@ -34,7 +34,6 @@
 	import { choiceMark, examTitle, sectionLabel, typeLabel } from './labels';
 	import {
 		COMBINED_MAX,
-		COMBINED_MINIMUM,
 		HSK_PART_MAX,
 		PART_MAX,
 		PART_MINIMUM,
@@ -246,17 +245,16 @@
 		{/each}
 		{#if s.combined}
 			<BarRow
-				label={t('practice.exam.report.combined')}
+				label={s.knowledge.total === 0
+					? t('practice.exam.report.reading')
+					: s.reading.total === 0
+						? t('practice.exam.report.knowledge')
+						: t('practice.exam.report.combined')}
 				value={t('practice.exam.report.ofMax', { score: s.total, max: COMBINED_MAX })}
 				share={s.total / COMBINED_MAX}
-				sub={t('practice.exam.report.combinedSub', {
-					vocab: s.sections.vocab.right,
-					vocabTotal: s.sections.vocab.total,
-					grammar: s.sections.grammar.right,
-					grammarTotal: s.sections.grammar.total,
-					reading: s.reading.right,
-					readingTotal: s.reading.total,
-					min: COMBINED_MINIMUM
+				sub={t('practice.exam.report.partRight', {
+					right: s.knowledge.right + s.reading.right,
+					total: s.knowledge.total + s.reading.total
 				})}
 			/>
 		{/if}

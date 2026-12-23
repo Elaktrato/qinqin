@@ -261,7 +261,7 @@ describe('the practice exam area', () => {
 
 	// A full exam's event is over the size cap with its explanations, so it is kept without them.
 	describe('a report', () => {
-		const saved = (explanation: Record<string, string>) => {
+		const saved = (explanation: Record<string, string>, extra: Record<string, unknown> = {}) => {
 			const { startedAt: _s, flagged: _f, translated: _t, instructions: _i, ...rest } = exam(NOW);
 			const items = rest.items.map((it) => ({
 				...it,
@@ -273,7 +273,7 @@ describe('the practice exam area', () => {
 						id: 'R1',
 						ts: new Date(NOW).toISOString(),
 						type: 'exam',
-						payload: { ...rest, seconds: 60, items, answers: { 'n1-context-0001': 2 } }
+						payload: { ...rest, seconds: 60, items, answers: { 'n1-context-0001': 2 }, ...extra }
 					}
 				]
 			} as never);
@@ -296,6 +296,16 @@ describe('the practice exam area', () => {
 			await open();
 			expect(await screen.findByText('Kept.')).toBeTruthy();
 			expect(vi.mocked(getExamPack)).not.toHaveBeenCalled();
+		});
+
+		it('scores an N5 part on the one 120-point section, named after the part taken', async () => {
+			saved({ en: 'Kept.' }, { pack: 'ja-exam-n5', level: 'n5' });
+			render(ExamArea, { props: { workspace, route: { view: 'examReport', id: 'R1' } }, context: ctx.context });
+			expect(await screen.findByText('0 of 120')).toBeTruthy();
+			expect(screen.getByText('0 of 1 right')).toBeTruthy();
+			expect(screen.getByText('Language knowledge')).toBeTruthy();
+			expect(screen.queryByText('Language knowledge and reading')).toBeNull();
+			expect(screen.queryByText(/of 60/)).toBeNull();
 		});
 
 		it('still opens when the pack cannot be loaded', async () => {

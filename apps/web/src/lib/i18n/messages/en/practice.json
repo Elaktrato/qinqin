@@ -151,7 +151,6 @@
 	"practice.exam.report.byPart": "Scores by part",
 	"practice.exam.report.byType": "By question type",
 	"practice.exam.report.combined": "Language knowledge and reading",
-	"practice.exam.report.combinedSub": "Vocabulary {vocab} of {vocabTotal} · grammar {grammar} of {grammarTotal} · reading {reading} of {readingTotal} · at least {min} to pass",
 	"practice.exam.report.estimate": "An estimate: the real exam scales its scores, and this one leaves out listening, so the pass mark is the real one scaled to the two parts taken.",
 	"practice.exam.report.estimateCombined": "An estimate: the real exam scales its scores, and this one leaves out listening, so the pass mark is the real one scaled to the language knowledge and reading section.",
 	"practice.exam.report.estimateHsk": "An estimate: the real HSK scores each section out of 100 and passes at 60% of the total. This exam leaves out listening and free writing, so the pass mark is 60% of the sections taken.",

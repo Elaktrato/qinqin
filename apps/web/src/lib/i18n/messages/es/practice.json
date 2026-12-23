@@ -142,7 +142,6 @@
 	"practice.exam.report.byPart": "Puntuación por parte",
 	"practice.exam.report.byType": "Por tipo de pregunta",
 	"practice.exam.report.combined": "Conocimientos de la lengua y lectura",
-	"practice.exam.report.combinedSub": "Vocabulario {vocab} de {vocabTotal} · gramática {grammar} de {grammarTotal} · lectura {reading} de {readingTotal} · al menos {min} para aprobar",
 	"practice.exam.report.estimate": "Es una estimación: el examen real ajusta sus puntuaciones, y este deja fuera la comprensión auditiva, así que el aprobado es el real ajustado a las dos partes hechas.",
 	"practice.exam.report.estimateCombined": "Es una estimación: el examen real ajusta sus puntuaciones, y este deja fuera la comprensión auditiva, así que el aprobado es el real ajustado a la parte de conocimientos de la lengua y lectura.",
 	"practice.exam.report.estimateHsk": "Una estimación: el HSK real puntúa cada sección sobre 100 y se aprueba con el 60 % del total. Este examen deja fuera la comprensión auditiva y la escritura libre, así que el aprobado es el 60 % de las secciones hechas.",

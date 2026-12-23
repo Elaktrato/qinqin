@@ -142,7 +142,6 @@
 	"practice.exam.report.byPart": "各部分得分",
 	"practice.exam.report.byType": "按题型",
 	"practice.exam.report.combined": "语言知识与阅读",
-	"practice.exam.report.combinedSub": "词汇 {vocab} / {vocabTotal} · 语法 {grammar} / {grammarTotal} · 阅读 {reading} / {readingTotal} · 至少 {min} 分才能合格",
 	"practice.exam.report.estimate": "这是估算：正式考试会换算分数，而本次考试不含听力，因此合格线是把正式标准按所考的两个部分折算后的结果。",
 	"practice.exam.report.estimateCombined": "这是估算：正式考试会换算分数，而本次考试不含听力，因此合格线是把正式标准按“语言知识与阅读”部分折算后的结果。",
 	"practice.exam.report.estimateHsk": "这是估算：正式的 HSK 每部分满分 100 分，总分达到 60% 即合格。本练习不含听力和自由写作，所以合格线按所考部分的 60% 计算。",

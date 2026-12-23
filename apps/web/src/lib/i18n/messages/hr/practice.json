@@ -142,7 +142,6 @@
 	"practice.exam.report.byPart": "Bodovi po dijelu",
 	"practice.exam.report.byType": "Po vrsti pitanja",
 	"practice.exam.report.combined": "Poznavanje jezika i čitanje",
-	"practice.exam.report.combinedSub": "Vokabular {vocab} od {vocabTotal} · gramatika {grammar} od {grammarTotal} · čitanje {reading} od {readingTotal} · za prolaz najmanje {min}",
 	"practice.exam.report.estimate": "Procjena: pravi ispit preračunava bodove, a ovaj izostavlja slušanje, pa je prag prolaza pravi prag preračunat na dva položena dijela.",
 	"practice.exam.report.estimateCombined": "Procjena: pravi ispit preračunava bodove, a ovaj izostavlja slušanje, pa je prag prolaza pravi prag preračunat na dio poznavanje jezika i čitanje.",
 	"practice.exam.report.estimateHsk": "Procjena: pravi HSK boduje svaki dio do 100 bodova, a prolaz je 60 % ukupnih bodova. Ovaj ispit izostavlja slušanje i slobodno pisanje, pa je prag 60 % riješenih dijelova.",

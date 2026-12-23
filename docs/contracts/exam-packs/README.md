@@ -1,6 +1,6 @@
 # Exam packs
 
-Practice exams for one level of one language (#659): `ja-exam-n1` holds questions at about JLPT N1, `zh-exam-hsk3`
+Practice exams for one level of one language (#659): `ja-exam-n1` and `ja-exam-n2` hold questions at about JLPT N1 and N2, `zh-exam-hsk3`
 questions at about HSK 3 (the new HSK, in force from July 2026). An exam pack
 is a collection of questions, each tagged with its section, its question type and, optionally, the dictionary word
 or grammar lesson it tests, and the paper the level's exam follows. A practice exam draws its questions from the
@@ -8,7 +8,7 @@ collection at random, type by type, as many as the paper asks; a reading text an
 they are always drawn together and shown on one screen. There is no listening part.
 
 Nothing in a pack is taken from a JLPT or HSK paper, a preparation book or other published material
-(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/zh-exam-hsk3/AUTHORING.md`).
+(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/zh-exam-hsk3/AUTHORING.md`).
 
 ## Authored files and the build
 
@@ -238,9 +238,10 @@ it cannot read, and answers of questions not in `items`.
 parts the score is out of 120 and passes at the level's real pass mark of 180 scaled to the 120 points taken, rounded
 up (N1 100 → 67, N2 90 → 60, N3 95 → 64), with at least 19 in each part; one part alone is out of 60 and is "on track"
 at half that pass mark, rounded up (34, 30, 32). At N4 and N5, as on the JLPT, language knowledge and reading are one
-scored section: right ÷ questions × 120, rounded, every question alike, passing at N4 90 → 60 and N5 80 → 54 (and at
-least 38, the section's minimum); a one-part exam is scored on the same scale and is "on track" at the same mark. An
-unknown level is scored as N1. A report says these are estimates.
+scored section: right ÷ questions × 120, rounded, every question alike, passing at N4 90 → 60 and N5 80 → 54 (the real
+section minimum, 38 of 120, is below either and so left out); a one-part exam is scored on the same scale and is "on
+track" at the same mark. At every level an exam with no questions in one of the two parts counts as one part, whatever
+its plan, and stays out of score comparisons. An unknown level is scored as N1. A report says these are estimates.
 
 `hsk` scoring: as on the new HSK, each section taken (reading, writing) is right ÷ questions × 100, rounded, and the
 exam passes at 60% of the sections' total (the real HSK 1–4 pass at 60% of the whole paper, listening included). A

@@ -151,7 +151,6 @@
 	"practice.exam.report.byPart": "Punkte nach Teil",
 	"practice.exam.report.byType": "Nach Fragetyp",
 	"practice.exam.report.combined": "Sprachwissen und Lesen",
-	"practice.exam.report.combinedSub": "Wortschatz {vocab} von {vocabTotal} · Grammatik {grammar} von {grammarTotal} · Lesen {reading} von {readingTotal} · mindestens {min} zum Bestehen",
 	"practice.exam.report.estimate": "Eine Schätzung: Die echte Prüfung skaliert ihre Punkte, und diese lässt das Hören weg, also ist die Bestehensgrenze die echte, auf die zwei abgelegten Teile umgerechnet.",
 	"practice.exam.report.estimateCombined": "Eine Schätzung: Die echte Prüfung skaliert ihre Punkte, und diese lässt das Hören weg, also ist die Bestehensgrenze die echte, auf den Teil Sprachwissen und Lesen umgerechnet.",
 	"practice.exam.report.estimateHsk": "Eine Schätzung: Die echte HSK bewertet jeden Teil mit bis zu 100 Punkten, bestanden ist ab 60 % der Gesamtpunkte. Diese Prüfung lässt Hören und freies Schreiben aus, daher liegt die Grenze bei 60 % der abgelegten Teile.",

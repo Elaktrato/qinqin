@@ -299,9 +299,9 @@ a **short exam** (the same parts, fewer questions, 30 minutes) or **one part onl
   ends, the exam is handed in as it stands. If you leave, the exam waits, but the clock keeps going; if the time runs out while you are away, it is handed in the next time you open Practice exams.
   **Show the instructions in my language** translates the exam's Japanese instructions where the pack has them.
 - The **report** shows language knowledge and reading on the JLPT's 0–60 scale and an estimate of passing: the
-  level's pass mark scaled to the 120 points of the two parts (N1 67, N2 60, N3 64), at least 19 in each part, and half
-  the pass mark for one part alone. At N4 and N5 the JLPT counts both parts as one section, so the report shows one
-  score out of 120 (pass N4 60, N5 54, at least 38). Then come the results by question type, every missed question with its
+  level's pass mark scaled to the 120 points of the two parts (N1 67, N2 60, N3 64), at least 19 in each part, and, at
+  N1–N3, half the pass mark for one part alone. At N4 and N5 the JLPT counts both parts as one section, so the report
+  shows one score out of 120 (pass N4 60, N5 54), and a single part is scored on the same 120 scale. Then come the results by question type, every missed question with its
   explanation, the **words to add** as cards (to your general deck) and the **grammar to repeat** with links to its
   lessons. With an AI key, **Ask the tutor** writes a short note on what to work on next. **Print or save as PDF**
   opens a printable report. Earlier reports and a score trend are under **All reports**.

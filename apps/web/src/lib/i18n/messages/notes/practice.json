@@ -40,7 +40,6 @@
 	"practice.exam.print.hint": "Above the printable report. Name the print dialog's PDF option as browsers do in your language.",
 	"practice.exam.report.aiMark": "Short tag marking text written by AI.",
 	"practice.exam.report.combined": "Report: the one scored section of JLPT N4 and N5, where vocabulary, grammar and reading are scored together out of 120 (JLPT 言語知識（文字・語彙・文法）・読解).",
-	"practice.exam.report.combinedSub": "Report: the line under the combined section. {min} is the section's minimum score (38).",
 	"practice.exam.report.estimateCombined": "Report, N4 and N5: why the score is an estimate and how the pass mark was scaled without listening.",
 	"practice.exam.report.missed": "Section heading. {count} is the number of missed questions.",
 	"practice.exam.report.missedLabel": "Missed question heading. {n} is its number in the exam, {type} a question type name.",

@@ -106,9 +106,11 @@ describe('scoreExam per JLPT level', () => {
 		expect(jlptPass('n1')).toEqual({ both: 67, one: 34, combined: false });
 		expect(jlptPass('n2')).toEqual({ both: 60, one: 30, combined: false });
 		expect(jlptPass('n3')).toEqual({ both: 64, one: 32, combined: false });
-		expect(jlptPass('n4')).toEqual({ both: 60, one: 30, combined: true });
-		expect(jlptPass('n5')).toEqual({ both: 54, one: 27, combined: true });
-		expect(jlptPass('hsk3')).toEqual(jlptPass('n1'));
+		// N4 and N5: a part is on the same 120 scale, so one part needs the full mark
+		expect(jlptPass('n4')).toEqual({ both: 60, one: 60, combined: true });
+		expect(jlptPass('n5')).toEqual({ both: 54, one: 54, combined: true });
+		// a running exam without a level ('') is scored as N1
+		expect(jlptPass('')).toEqual(jlptPass('n1'));
 	});
 
 	it('passes N2 at 60 of 120 with each part at 19 or more', () => {
@@ -117,6 +119,29 @@ describe('scoreExam per JLPT level', () => {
 			at('n2', 'full', section('vocab', 'context', 20, 10), section('reading', 'shortText', 20, 10))
 		);
 		expect(s).toMatchObject({ total: 60, max: 120, passMark: 60, passed: true, combined: false });
+	});
+
+	it('fails N3 at its pass mark when a part is under 19', () => {
+		// knowledge 6/20 = 18, reading 23/30 = 46 → 64, the N3 pass mark, but knowledge is under 19
+		const s = scoreExam(
+			at('n3', 'full', section('vocab', 'context', 20, 6), section('reading', 'shortText', 30, 23))
+		);
+		expect(s).toMatchObject({ total: 64, passMark: 64, passed: false });
+	});
+
+	it('passes one part at N2 and N3 at half the pass mark', () => {
+		expect(scoreExam(at('n2', 'part', section('reading', 'shortText', 10, 5)))).toMatchObject({
+			total: 30,
+			max: 60,
+			passMark: 30,
+			passed: true,
+			partOnly: true
+		});
+		expect(scoreExam(at('n3', 'part', section('vocab', 'context', 20, 10)))).toMatchObject({
+			total: 30,
+			passMark: 32,
+			passed: false
+		});
 	});
 
 	it('scores N4 and N5 as one section out of 120, every question alike', () => {
@@ -135,6 +160,17 @@ describe('scoreExam per JLPT level', () => {
 	it('scores a one-part N5 exam on the same 120 scale', () => {
 		const s = scoreExam(at('n5', 'part', section('vocab', 'context', 10, 5)));
 		expect(s).toMatchObject({ total: 60, max: 120, passMark: 54, passed: true, partOnly: true, combined: true });
+		const reading = scoreExam(at('n4', 'part', section('reading', 'shortText', 4, 2)));
+		expect(reading).toMatchObject({ total: 60, max: 120, passMark: 60, passed: true, partOnly: true });
+	});
+
+	it('counts an N4 exam without reading questions as one part, whatever its plan', () => {
+		const s = scoreExam(at('n4', 'full', section('vocab', 'context', 10, 10)));
+		expect(s).toMatchObject({ partOnly: true, combined: true });
+	});
+
+	it('does not pass an N4 exam without questions', () => {
+		expect(scoreExam(at('n4', 'full'))).toMatchObject({ total: 0, passed: false, questions: 0 });
 	});
 });
 

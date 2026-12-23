@@ -151,7 +151,6 @@
 	"practice.exam.report.byPart": "Markah mengikut bahagian",
 	"practice.exam.report.byType": "Mengikut jenis soalan",
 	"practice.exam.report.combined": "Pengetahuan bahasa dan bacaan",
-	"practice.exam.report.combinedSub": "Kosa kata {vocab} daripada {vocabTotal} · tatabahasa {grammar} daripada {grammarTotal} · bacaan {reading} daripada {readingTotal} · sekurang-kurangnya {min} untuk lulus",
 	"practice.exam.report.estimate": "Anggaran: peperiksaan sebenar menskalakan markahnya, dan peperiksaan ini tidak termasuk pendengaran, jadi markah lulus ialah markah lulus sebenar yang diskalakan kepada dua bahagian yang diambil.",
 	"practice.exam.report.estimateCombined": "Anggaran: peperiksaan sebenar menskalakan markahnya, dan peperiksaan ini tidak termasuk pendengaran, jadi markah lulus ialah markah lulus sebenar yang diskalakan kepada bahagian pengetahuan bahasa dan bacaan.",
 	"practice.exam.report.estimateHsk": "Anggaran: HSK sebenar memberi markah setiap bahagian daripada 100 dan lulus pada 60% jumlah markah. Peperiksaan ini tidak termasuk mendengar dan penulisan bebas, jadi markah lulus ialah 60% bahagian yang diambil.",

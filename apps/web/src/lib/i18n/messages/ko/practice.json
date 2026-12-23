@@ -151,7 +151,6 @@
 	"practice.exam.report.byPart": "영역별 점수",
 	"practice.exam.report.byType": "문제 유형별",
 	"practice.exam.report.combined": "언어지식·독해",
-	"practice.exam.report.combinedSub": "어휘 {vocabTotal}개 중 {vocab}개 · 문법 {grammarTotal}개 중 {grammar}개 · 독해 {readingTotal}개 중 {reading}개 · 합격하려면 최소 {min}점",
 	"practice.exam.report.estimate": "추정치예요. 실제 시험은 점수를 환산하고, 이 시험은 청해를 빼므로 합격선은 실제 합격선을 응시한 두 영역에 맞춰 환산한 값이에요.",
 	"practice.exam.report.estimateCombined": "추정치예요. 실제 시험은 점수를 환산하고, 이 시험은 청해를 빼므로 합격선은 실제 합격선을 언어지식·독해 영역에 맞춰 환산한 값이에요.",
 	"practice.exam.report.estimateHsk": "추정치예요. 실제 HSK는 영역마다 100점 만점이고 총점의 60%면 합격이에요. 이 시험은 듣기와 자유 작문을 빼서 합격선을 응시한 영역의 60%로 잡았어요.",

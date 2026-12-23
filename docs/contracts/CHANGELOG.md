@@ -11,8 +11,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `__…__`; the choices are kanji spellings) and `word-formation` (one gap `（　　）` for a prefix, suffix or compound part),
   in exam order after `kanji-reading`. `items.json` gains their valid and refused cases.
 - **JLPT scores per level** (`exam-packs/README.md`, Scores): the pass mark follows the pack's level (the real one of
-  180 scaled to 120 and rounded up: N1 67, N2 60, N3 64, N4 60, N5 54; one part at half, rounded up); at N4 and N5
-  language knowledge and reading are one section out of 120 (minimum 38).
+  180 scaled to 120 and rounded up: N1 67, N2 60, N3 64, N4 60, N5 54). N1–N3: one part at half, rounded up; at N4 and N5
+  language knowledge and reading are one section out of 120, and a one-part exam is on that scale at the full mark. An
+  exam with no questions in one part counts as one part at every level (`partOnly`).
 
 ## Learner-test choices (contract 275)
 

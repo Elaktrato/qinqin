@@ -151,7 +151,6 @@
 	"practice.exam.report.byPart": "科目別得点",
 	"practice.exam.report.byType": "問題形式別",
 	"practice.exam.report.combined": "言語知識・読解",
-	"practice.exam.report.combinedSub": "語彙 {vocabTotal}問中{vocab}問 · 文法 {grammarTotal}問中{grammar}問 · 読解 {readingTotal}問中{reading}問 · 基準点{min}",
 	"practice.exam.report.estimate": "推定値です。本番の得点は尺度化され、この試験は聴解を含まないため、合格点は本番の基準を受験した2科目に換算したものです。",
 	"practice.exam.report.estimateCombined": "推定値です。本番の得点は尺度化され、この試験は聴解を含まないため、合格点は本番の基準を「言語知識・読解」の得点区分に換算したものです。",
 	"practice.exam.report.estimateHsk": "推定です。実際のHSKは各パート100点満点で、合計の60%で合格です。この試験は聴解と自由作文を含まないため、合格点は受けたパートの60%にしています。",
