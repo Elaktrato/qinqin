@@ -78,3 +78,35 @@ func TestBundledPortugueseDecksImport(t *testing.T) {
 		}
 	}
 }
+
+// The committed ms-decks pack (#210) imports: its seven theme decks, each
+// titled in English and Malay, every word's key its written form.
+func TestBundledMalayDecksImport(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/ms-decks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	r, err := deckpacks.Import(ctx, sqlDB, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Decks != 7 {
+		t.Fatalf("%d decks, want 7", r.Decks)
+	}
+	got, err := deckpacks.Get(ctx, sqlDB, "ms-decks")
+	if err != nil || got.File == nil || got.License != "CC-BY-4.0" || got.Language != "ms" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	for _, d := range got.File.Decks {
+		if d.Title["en"] == "" || d.Title["ms"] == "" || d.Note["en"] == "" || d.Note["ms"] == "" {
+			t.Errorf("deck %s: titles %v, notes %d", d.ID, d.Title, len(d.Note))
+		}
+		for _, e := range d.Entries {
+			if e.Key == "" || e.Key != e.Form {
+				t.Errorf("deck %s: %+v: key is not its form", d.ID, e)
+			}
+		}
+	}
+}

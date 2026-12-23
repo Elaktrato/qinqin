@@ -77,6 +77,7 @@ export const PROJECT_PACKS = [
 	'pt-grammar',
 	'pt-grammar-de',
 	'pt-decks',
+	'ms-decks',
 	'ja-lemma',
 	'zh-course',
 	'ja-course',
@@ -466,6 +467,7 @@ export const MALAY_PACKS = {
 	'ms-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
 };
