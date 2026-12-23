@@ -50,9 +50,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with English and German meanings and German meanings for 5,600 Wiktionary words (lt-words-ai, lt-forms-ai, lt-en-ai,
   lt-de-ai), and Tatoeba's Lithuanian example sentences with English or German translations, filed under the words
   (lt-sentences-tatoeba-en, lt-sentences-tatoeba-de). A word page shows the Lithuanian tables: seven cases (the locative and the vocative
-  are new rows), an adjective's genders in the singular and the plural, and the past frequentative (eidavau). The zips
-  are uploaded and pinned in a later step. Estimated levels (#203, lt-levels, "not official") give a Lithuanian
+  are new rows), an adjective's genders in the singular and the plural, and the past frequentative (eidavau). `make data`
+  and a new server's first start install them. Estimated levels (#203, lt-levels, "not official") give a Lithuanian
   workspace ≈ A1 to ≈ B2 level decks: 4,728 words placed by agents acting as teachers of Lithuanian.
+- **Lithuanian in the Reader** (#206): a Lithuanian workspace reads books, pages, Project Gutenberg works and feeds.
+  Pointing at a case form or a conjugated verb opens its word (vaikai: vaikas, skaitė: skaityti) through the form index
+  (lt-forms), each word is drawn with its accent (vaikaĩ, knygàs), and the Words tab counts words by their dictionary
+  form. Two Lithuanian news feeds are suggested: 15min and Bernardinai.lt. The browser add-on looks Lithuanian words up too.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for
@@ -175,6 +179,30 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
   tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
   Administrators can upload exam packs like other packs. Once Practice exams has been opened online, every level also starts offline.
+  The pack holds 1,057 questions of all 13 types, enough for 16 full exams without a repeat, each with an explanation
+  in Japanese and English that says why the other choices are wrong. They were written by an AI model and checked by AI
+  agents acting as test takers and teachers; no native speaker has reviewed them yet. A report shows the explanations in
+  your interface language where the pack has it, otherwise in English.
+- **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
+  languages you didn't pick leave the switcher (only their untouched default workspaces; the server keeps any workspace
+  that holds something). Accounts made by an administrator, by invitation or through single sign-on get Setup at
+  their first sign-in too. Setup's goal step names the study modes each goal turns on for your languages.
+- **Course lessons count toward the daily goal.** The study-time goal (now "Study time (cards and course lessons)")
+  adds each finished lesson, up to 30 minutes, on Home, the activity calendar, the weekly summary, Stats and what
+  friends and groups see.
+- **Traditional characters everywhere you study.** Choosing traditional characters in the course or in Settings now
+  also shows cards, the tone-pair and measure-word drills and the Reader in them. Writing, sentence and fill-the-gap
+  cards and the dictionary stay simplified.
+- **Script lessons have you practise.** A course's script lesson now runs a short round of the script trainer before
+  it counts as done; the answers count in the trainer too.
+- **Simple German news.** nachrichtenleicht.de (Deutschlandfunk's news in simple German, about A2) is a suggested feed
+  in the Reader.
+- Study all says so when the selected Chinese words are single characters, which have fewer exercises.
+- **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
+  HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
+  three choices, and characters typed from pinyin. The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
+  checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
 
 ## Fixes
 

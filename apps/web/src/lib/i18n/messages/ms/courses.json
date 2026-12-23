@@ -82,6 +82,7 @@
 	"courses.player.say": "Dengar, kemudian sebut perkataan itu dengan kuat.",
 	"courses.player.sayWord": "Sebut",
 	"courses.player.scripts": "Latih aksara dalam latihan tulisan:",
+	"courses.player.scriptsPractice": "Satu pusingan latihan ringkas sebelum anda teruskan.",
 	"courses.player.test": "Ujian unit: {unit}",
 	"courses.player.testUnavailable": "Ujian ini tidak dapat memuatkan semua perkataan dan tatabahasanya, jadi ia tidak dimulakan dan tiada apa-apa direkodkan. Semak sambungan anda dan cuba lagi.",
 	"courses.question.again": "Sekali lagi",

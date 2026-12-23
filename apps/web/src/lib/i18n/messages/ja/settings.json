@@ -778,7 +778,7 @@
 	"settings.screens.twostep": "2段階認証",
 	"settings.screens.workspaces": "ワークスペース",
 	"settings.screens.yourdata": "自分のデータ",
-	"settings.script.intro": "コースの単語や文章を表示する字体です。",
+	"settings.script.intro": "コースとカードで中国語を表示する字体です。ここで選ぶと、この端末のリーダーも同じ字体になります。",
 	"settings.script.simplified": "簡体字（简体字）",
 	"settings.script.title": "中国語の字体",
 	"settings.script.traditional": "繁体字（繁體字）",

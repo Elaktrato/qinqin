@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence (contract 274)
+## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence (contract 277)
 
 - **`topics/labels.json`** (#209, Korean plan K13): a labels file may have `license` `CC-BY-SA-2.0-KR` (labels adapted
   from the Basic Korean Dictionary keep its licence), and an agent label may have `review` `suggested` (confidence
@@ -13,6 +13,39 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `files` case pins both. The server embeds `labels/ko.json`: the 11,613 beginner and intermediate entries of
   `ko-words`, keyed `krdict:<id>` (homographs apart), all `suggested` until their teacher review, so a Korean course
   fills its units by theme. No route's answer changes shape.
+
+## Lithuanian in the Reader (contract 276)
+
+- **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's
+  browse and import serve Lithuanian works to a Lithuanian workspace.
+- The suggested feeds may be Lithuanian (15min, Bernardinai.lt); the AI prompts name `lt` Lithuanian.
+
+## Learner-test choices (contract 275)
+
+- **Goal amounts** (`goals/README.md`, `goal-amounts.json`): `flashcards:studyTime` adds the time of each finished
+  course lesson: from the latest `lesson-started` of the same lesson (course, unit, lesson) after its previous finish
+  to the `lesson-finished`, at most 30 minutes, on the learner day of the finish; a finish without a start counts
+  nothing. New fixture case. Friends' goal amounts, shared week minutes, the shared goal's days (`friends/`), the
+  group board's minutes (`group-board/`), the weekly summary's study time (`weekly/`) and Stats' "studied this month"
+  (`stats/`) follow it.
+- **`DELETE /api/workspaces/{id}?ifEmpty=1`**: deletes only a workspace with no name, no settings and no row in any
+  table of its delete rules but the derived ones (search index, reminder snapshot); otherwise 409 with the new error
+  `not_empty` (`auth/errors.json`), and nothing is deleted.
+- **Workspace settings** (`settings/`): new key `setupStart` (boolean): Setup acted on where the learner starts; Home's
+  start offer then leaves out "Find my level first" and "I know some already".
+
+## HSK practice exams (contract 274)
+
+- **Exam packs** (`exam-packs/README.md`): a paper may set `scoring` (`jlpt`, the default, or `hsk`) and `choices`
+  (3 or 4, the default; `sentence-order` keeps 4) and lists its types in its own order (each section's types
+  together, sections in their usual order; an `hsk` paper holds only reading and writing, a `jlpt` paper no writing).
+  exam.json is read to its exact shape: no null member, member names spelled exactly. New section `writing` and
+  question types `match-reply` and `word-bank` (bank items: a `bank` of 3 to 7 options, questions answering with a
+  bank index, each option at most once) and `write-character` (a pinyin gap `（yě）` and `accept`, no choices or
+  answer). `items.json` gains their valid and refused cases. `GET /api/exam-packs` adds `scoring`.
+- **`exam` event** (`events/README.md`): `scoring` after `level` when `hsk`; a bank item's copy keeps `bank` and its
+  questions drop `choices`; a typed question keeps `accept`, drops `choices` and `answer`, and its answer is a string.
+- **HSK scores** (`exam-packs/README.md`, Scores): each section taken out of 100, passing at 60% of their total.
 
 ## Korean in the Reader, Korean Starter words (contract 273)
 

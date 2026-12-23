@@ -686,6 +686,7 @@
 	"study.types.hidden.noWriting": "{types}: u ovim riječima nema znakova s redoslijedom poteza.",
 	"study.types.hidden.notInLevels": "{types}: ne uči se u sesijama po razini.",
 	"study.types.hidden.nothingNow": "{types}: trenutačno nema ništa za učenje.",
+	"study.types.hidden.onlyCharacters": "{types}: dolaze uz riječi, a ovdje su kartice pojedinačni znakovi.",
 	"study.types.hidden.seed": "Primjeri rečenica instaliraju se na poslužitelju naredbom qinqin seed.",
 	"study.types.intro": "Odaberi barem jednu. Obrnuta, Praznina, Slušanje, Diktat i Govor vrijede za sve špilove; u odjeljku „Napredne postavke“ možeš prilagoditi pojedini špil. Kartice rečenica, pisanja i tonova izrađuju se iz riječi u tvojim špilovima kad ih prvi put učiš.",
 	"study.types.saveFailed": "Spremanje vrste kartice nije uspjelo. Pokušaj ponovno.",

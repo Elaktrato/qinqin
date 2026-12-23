@@ -55,6 +55,103 @@
       "note": "a is new on 11-15 only; 90 s counts 60 s; b has no durationMs (0); c's grade 5 review is invalid and adds nothing, its grade 2 review makes it new on 11-16"
     },
     {
+      "name": "finished course lessons add the time since their start, capped at 30 minutes",
+      "op": "flashcards",
+      "zone": "UTC",
+      "reviews": [
+        {
+          "id": "01JGOAL0000000000000000C01",
+          "ts": "2026-11-16T09:00:00Z",
+          "cardId": "a",
+          "grade": 3,
+          "durationMs": 30000
+        }
+      ],
+      "course": [
+        {
+          "id": "01JGOAL0000000000000000C02",
+          "ts": "2026-11-16T10:00:00Z",
+          "payload": {
+            "kind": "lesson-started",
+            "course": "zh-course",
+            "unit": "hello",
+            "lesson": "words-1"
+          }
+        },
+        {
+          "id": "01JGOAL0000000000000000C03",
+          "ts": "2026-11-16T10:04:30Z",
+          "payload": {
+            "kind": "lesson-finished",
+            "course": "zh-course",
+            "unit": "hello",
+            "lesson": "words-1",
+            "score": 5,
+            "total": 6,
+            "words": [
+              "好"
+            ]
+          }
+        },
+        {
+          "id": "01JGOAL0000000000000000C04",
+          "ts": "2026-11-16T11:00:00Z",
+          "payload": {
+            "kind": "lesson-started",
+            "course": "zh-course",
+            "unit": "hello",
+            "lesson": "words-2"
+          }
+        },
+        {
+          "id": "01JGOAL0000000000000000C05",
+          "ts": "2026-11-16T13:00:00Z",
+          "payload": {
+            "kind": "lesson-finished",
+            "course": "zh-course",
+            "unit": "hello",
+            "lesson": "words-2",
+            "score": 6,
+            "total": 6,
+            "words": []
+          }
+        },
+        {
+          "id": "01JGOAL0000000000000000C06",
+          "ts": "2026-11-17T08:00:00Z",
+          "payload": {
+            "kind": "lesson-finished",
+            "course": "zh-course",
+            "unit": "hello",
+            "lesson": "words-1",
+            "score": 6,
+            "total": 6,
+            "words": []
+          }
+        },
+        {
+          "id": "01JGOAL0000000000000000C07",
+          "ts": "2026-11-17T08:10:00Z",
+          "payload": {
+            "kind": "unit-test",
+            "course": "zh-course",
+            "unit": "hello",
+            "score": 8,
+            "total": 10,
+            "passed": true,
+            "early": false
+          }
+        }
+      ],
+      "expect": {
+        "2026-11-16": {
+          "newCards": 1,
+          "studySeconds": 2100
+        }
+      },
+      "note": "words-1 counts 270 s; words-2 was open two hours and counts 1800 s; with the review's 30 s that is 2100 s. The second words-1 finish has no start after the first finish and the unit test has no start: neither counts, so 11-17 has no amounts."
+    },
+    {
       "name": "an invalid review before the first valid one does not make a card new",
       "op": "flashcards",
       "zone": "UTC",

@@ -46,8 +46,8 @@ The numbers are **computed on request** from the friend's event log and rows, ne
 | item | value |
 |---|---|
 | `streak` | `{current, todayDone}`: consecutive learner days with a review or a grammar lesson run, ending today, or ending yesterday while today has none (`api.json` `streak`). The Stats streak's rule without vacation days. |
-| `goal` | `{workspaces: [{language, metric, target, amount, unit, met}]}`: per workspace, the **primary** goal in effect today (`goals/`, `goals:workspace`, version 1) and today's amount: `activity:<type>` the activity cell of the workspace (seconds sources in whole minutes), `flashcards:studyTime` the capped study time in whole minutes, `flashcards:new` the cards whose first valid review is today. `unit` is `count` or `minutes`; `met` is `amount ≥ target` on the raw value. Vacation days are not applied; a goal of an unknown activity type is left out. |
-| `week` | `{from, daysActive, reviews, studyMinutes}`: the ISO week of the friend's today (Monday `from` to today): days with any activity, review events, flashcards study time (each review's `meta.durationMs` capped at 60 s) in whole minutes. |
+| `goal` | `{workspaces: [{language, metric, target, amount, unit, met}]}`: per workspace, the **primary** goal in effect today (`goals/`, `goals:workspace`, version 1) and today's amount: `activity:<type>` the activity cell of the workspace (seconds sources in whole minutes), `flashcards:studyTime` the study time (`goals/`: capped reviews and finished course lessons) in whole minutes, `flashcards:new` the cards whose first valid review is today. `unit` is `count` or `minutes`; `met` is `amount ≥ target` on the raw value. Vacation days are not applied; a goal of an unknown activity type is left out. |
+| `week` | `{from, daysActive, reviews, studyMinutes}`: the ISO week of the friend's today (Monday `from` to today): days with any activity, review events, study time (each review's `meta.durationMs` capped at 60 s, plus finished course lessons as `goals/` counts them) in whole minutes. |
 | `course` | `{title, section, level}`: the newest course step (`courses/`) whose course is installed: the course title, the section's title and level (null for a start section). All three null: no step yet. |
 
 Learner days follow the friend's own zone history (`study-day/`).
@@ -68,7 +68,7 @@ the one the caller's list shows (its week is not before the earlier of the two p
 own week, so two friends in different ISO weeks (time zones) can accept each other's goal. Other minutes replace
 it as the caller's proposal. One goal per pair; `DELETE` ends it. In `GET /api/friends` each friend's `goal` is
 `{minutes, week, proposedByMe, accepted, me, friend}`; once accepted, `me` and `friend` give `{days}`: the learner
-days of that week (each in their own zone) with at least `minutes` of flashcards study time. A goal of an earlier week
+days of that week (each in their own zone) with at least `minutes` of study time (cards and course lessons). A goal of an earlier week
 is no longer shown.
 
 ## Routes

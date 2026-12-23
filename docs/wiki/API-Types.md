@@ -2168,6 +2168,7 @@ interface ExamPackBody {
 	hash: string;
 	minutes: number;
 	shortMinutes: number;
+	scoring: string;
 	types: ExamPaperTypeBody[];
 }
 ```
@@ -2189,6 +2190,7 @@ interface ExamPackItemsBody {
 	hash: string;
 	minutes: number;
 	shortMinutes: number;
+	scoring: string;
 	types: ExamPaperTypeBody[];
 	items: ExampacksItem[];
 }
@@ -2207,9 +2209,11 @@ interface ExampacksItem {
 	choices?: string[];
 	answer?: number;
 	order?: number[];
+	accept?: string[];
 	explanation?: Record<string, string>;
 	tests?: Tests;
 	passage?: Passage;
+	bank?: string[];
 	questions?: ExampacksQuestion[];
 }
 ```
@@ -2222,9 +2226,10 @@ Uses [ExampacksQuestion](#exampacksquestion), [Passage](#passage), [Tests](#test
 interface ExampacksQuestion {
 	id: string;
 	stem: string;
-	choices: string[];
-	answer: number | null;
+	choices?: string[];
+	answer?: number;
 	order?: number[];
+	accept?: string[];
 	explanation: Record<string, string>;
 	tests?: Tests;
 }

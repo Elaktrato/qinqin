@@ -221,15 +221,99 @@ func WeekBetween(ctx context.Context, db *sql.DB, userID int64, hist studyday.Hi
 	return w, nil
 }
 
-// studyTime is the study milliseconds per learner day of from..to.
+// studyTime is the study milliseconds per learner day of from..to: the
+// capped answer time of reviews (studyTimeRule) plus the time of finished
+// course lessons (lessonTime), as docs/contracts/goals/ counts
+// flashcards:studyTime.
 func studyTime(ctx context.Context, db *sql.DB, userID int64, hist studyday.History, from, to studyday.Date, workspace *int64) (map[string]float64, error) {
 	cells, err := stats.Activity(ctx, db, userID, hist.Windows(from, to), workspace, []stats.Rule{studyTimeRule})
 	if err != nil {
 		return nil, fmt.Errorf("friends: study time: %w", err)
 	}
-	out := map[string]float64{}
+	out, err := lessonTime(ctx, db, userID, hist, from, to, workspace)
+	if err != nil {
+		return nil, fmt.Errorf("friends: lesson time: %w", err)
+	}
 	for _, c := range cells {
 		out[c.Day] += c.Raw
+	}
+	return out, nil
+}
+
+// maxLessonMs caps the time one course lesson counts (docs/contracts/goals/).
+const maxLessonMs = 30 * 60 * 1000
+
+// lessonTime is the time of finished course lessons per learner day of
+// from..to (the day of the finish), in milliseconds: each lesson-finished
+// counts the time since the latest lesson-started of the same lesson
+// (workspace, course, unit, lesson) after that lesson's previous finish,
+// capped at maxLessonMs; a finish without such a start counts nothing.
+// Every course event of the person is read (a start may lie days before),
+// a few per lesson.
+func lessonTime(ctx context.Context, db *sql.DB, userID int64, hist studyday.History, from, to studyday.Date, workspace *int64) (map[string]float64, error) {
+	q := `SELECT id, workspace_id, ts, type, payload FROM study_events WHERE user_id = ? AND type = ?`
+	args := []any{userID, courses.EventType}
+	if workspace != nil {
+		q += ` AND workspace_id = ?`
+		args = append(args, *workspace)
+	}
+	rows, err := db.QueryContext(ctx, q, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	type step struct {
+		key  string
+		at   time.Time
+		id   string
+		done bool
+	}
+	var steps []step
+	for rows.Next() {
+		var e courses.StoredEvent
+		var ws int64
+		var payload string
+		if err := rows.Scan(&e.ID, &ws, &e.TS, &e.Type, &payload); err != nil {
+			return nil, err
+		}
+		e.Payload = json.RawMessage(payload)
+		p, ok := courses.ParseProgress(e)
+		if !ok || (p.Kind != courses.EventLessonStarted && p.Kind != courses.EventLessonFinished) {
+			continue
+		}
+		at, err := time.Parse(time.RFC3339Nano, e.TS)
+		if err != nil {
+			continue
+		}
+		key, _ := json.Marshal([]any{ws, p.Course, p.Unit, p.Lesson})
+		steps = append(steps, step{key: string(key), at: at, id: e.ID, done: p.Kind == courses.EventLessonFinished})
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	sort.Slice(steps, func(i, j int) bool {
+		if !steps[i].at.Equal(steps[j].at) {
+			return steps[i].at.Before(steps[j].at)
+		}
+		return steps[i].id < steps[j].id
+	})
+	started := map[string]time.Time{}
+	out := map[string]float64{}
+	for _, s := range steps {
+		if !s.done {
+			started[s.key] = s.at
+			continue
+		}
+		start, ok := started[s.key]
+		delete(started, s.key)
+		if !ok {
+			continue
+		}
+		day := hist.DayOf(s.at)
+		if day.Before(from) || to.Before(day) {
+			continue
+		}
+		out[day.String()] += float64(min(s.at.Sub(start).Milliseconds(), maxLessonMs))
 	}
 	return out, nil
 }

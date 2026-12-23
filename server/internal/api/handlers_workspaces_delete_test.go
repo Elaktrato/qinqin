@@ -547,3 +547,28 @@ func TestDeleteWorkspaceFailureRollsBack(t *testing.T) {
 		}
 	}
 }
+
+func TestDeleteWorkspaceIfEmpty(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	alice := registerUser(t, ts.URL, "alice", "")
+	createWorkspace(t, ts.URL, alice, "ja", "")
+	full := createWorkspace(t, ts.URL, alice, "zh", "notes")
+	empty := createWorkspace(t, ts.URL, alice, "zh", "")
+	batch := map[string]any{"events": []map[string]any{{
+		"id": eventID(1), "workspaceId": full, "device": "web",
+		"ts": "2026-11-14T10:00:00Z", "type": "review", "payload": map[string]any{"cardId": "c"},
+	}}}
+	if resp := doJSON(t, http.MethodPost, ts.URL, "/api/events/batch", alice, batch); resp.StatusCode != http.StatusOK {
+		t.Fatalf("events batch: status = %d", resp.StatusCode)
+	}
+	path := func(id int64) string { return "/api/workspaces/" + strconv.FormatInt(id, 10) + "?ifEmpty=1" }
+	if got := doJSON(t, http.MethodDelete, ts.URL, path(full), alice, nil).StatusCode; got != http.StatusConflict {
+		t.Errorf("DELETE ?ifEmpty=1 of a workspace with a review: status = %d, want 409", got)
+	}
+	if n := countWhere(t, sqlDB, `SELECT COUNT(*) FROM study_events WHERE workspace_id = ?`, full); n != 1 {
+		t.Errorf("the review was deleted (%d left)", n)
+	}
+	if got := doJSON(t, http.MethodDelete, ts.URL, path(empty), alice, nil).StatusCode; got != http.StatusNoContent {
+		t.Errorf("DELETE ?ifEmpty=1 of an empty workspace: status = %d, want 204", got)
+	}
+}

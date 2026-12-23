@@ -7,6 +7,7 @@
 
 import { errorText } from '#lib/api/apiErrors.ts';
 import { t } from '#lib/i18n/index.ts';
+import { storedWritten } from '#lib/languages/hanScript.ts';
 import {
 	GENERAL_DECK_ID,
 	type AnswerEvent,
@@ -136,7 +137,8 @@ export async function gradeItem({
 		// The item's workspace (checked above), never the one selected now (#174).
 		card = await addCard(workspaceId, item.entryId, {
 			kind,
-			written: entry.written,
+			// The stored form, never the shown one (inHanScript): cards keep what the dictionary stores.
+			written: storedWritten(entry),
 			...(isCharacter ? { entryKind: 'character' as const } : {}),
 			// Only vocab (the example on its front) and sentence cards carry a
 			// sentence; writing and tone cards never store one.

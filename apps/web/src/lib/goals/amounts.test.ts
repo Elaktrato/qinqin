@@ -34,6 +34,8 @@ type Case =
 			zone?: string;
 			zones?: ZoneChange[];
 			reviews: FixtureReview[];
+			/** Course events (`type: course`): finished lessons add their time. */
+			course?: { id: string; ts: string; payload: Record<string, unknown> }[];
 			expect: Record<string, unknown>;
 	  }
 	| { name: string; op: 'activity'; workspace: number; cells: ActivityCell[]; expect: Record<string, unknown> };
@@ -43,7 +45,8 @@ describe('goal-amounts.json', () => {
 	it.each(cases.map((c) => [c.name, c] as const))('%s', (_name, c) => {
 		if (c.op === 'flashcards') {
 			const day = studyDay(c.zones ?? [{ zone: c.zone!, from: null }]);
-			expect(toObject(flashcardAmounts(c.reviews.map(event), day.dayOf))).toEqual(c.expect);
+			const course = (c.course ?? []).map((e) => ({ ...e, type: 'course' }));
+			expect(toObject(flashcardAmounts(c.reviews.map(event), day.dayOf, course))).toEqual(c.expect);
 		} else {
 			expect(toObject(activityAmounts(c.cells, c.workspace))).toEqual(c.expect);
 		}

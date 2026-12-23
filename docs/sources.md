@@ -145,7 +145,16 @@ unverified facts marked unverified) must stay the same in both places.
   `plugins/data/ja-exam-n1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
   of the JLPT N1 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
-  scores are estimates. Version 0.1 holds sample questions only. It **has not been reviewed by a native speaker**.
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers. It **has not been reviewed by a native speaker**.
+- **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
+  and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
+  (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
+  CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk3`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 3 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
+  official HSK exam: scores are estimates. Version 0.2 holds 181 questions, about five full exams. It **has not been reviewed by a native
+  speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -866,7 +875,7 @@ Licences read on 2026-12-23 from each source's own pages and files.
 | **Malay word frequency (subtitles)** (`ms-frequency`) | Frequency ranks of Malay dictionary words: each listed word's count added to the word it is, else to the root `ms-forms` gives it; Indonesian-only words, names and words no dictionary has take no count | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/ms/ms_full.txt` at the commit `server/tools/malaypacks/pin.json` names; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba Malay sentences with English translations** (`ms-sentences-tatoeba-en`) | Tatoeba's Standard Malay sentences with an English translation, filed under the words through `ms-forms` (at most five a word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | https://downloads.tatoeba.org/exports/per_language/ (`zsm`, `eng`, `zsm-eng_links`) |
 | **AI Malay–English meanings** (`ms-en-ai`) | English meanings for frequent Malay words Wiktionary has no entry for (mostly affixed words with a meaning of their own), written by an AI model (Claude, Anthropic) and reviewed by agents acting as Malay teachers, not yet by a person | CC BY-SA 4.0 (made with Wiktionary's text as a hint, so under its licence) | the AI's answers, committed as `server/tools/malaypacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
-| **Malay levels, estimated** (`ms-levels`, bundled with the pins) | Estimated A1–B2 word levels for Malay, labelled "not an official list" (no official Malay CEFR word list exists): about 5,800 dictionary words placed by agents acting as teachers of Malay in four levels, each level in `ms-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `ms-frequency`; the placements qinqin's own) | the placements `server/tools/malaypacks/levels-placements.tsv` (`server/tools/malaypacks/REVIEW-levels.md`), `ms-frequency` |
+| **Malay levels, estimated** (`ms-levels`, committed in `plugins/data/ms-levels`) | Estimated A1–B2 word levels for Malay, labelled "not an official list" (no official Malay CEFR word list exists): about 5,800 dictionary words placed by agents acting as teachers of Malay in four levels, each level in `ms-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `ms-frequency`; the placements qinqin's own) | the placements `server/tools/malaypacks/levels-placements.tsv` (`server/tools/malaypacks/REVIEW-levels.md`), `ms-frequency` |
 | **Malay theme decks** (`ms-decks`, committed in `plugins/data/ms-decks`) | Seven ready-made decks of dictionary words by key (the word itself): survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words; titles and notes in English and Malay; pronunciation and meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai`. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `go run ./tools/malaypacks decks` checks every word against the dictionary packs |
 | **Malay grammar** (`ms-grammar`, committed in `plugins/data/ms-grammar`) | 82 grammar lessons explained in English: six sounds-and-spelling lessons with IPA, then ≈ A1–B1 (levels are estimates, qinqin's own selection; no Dewan Bahasa dan Pustaka text reproduced). Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
 | **Malay course** (`ms-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English; no level-list words (the server fills units from `ms-levels`) | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | #210 (bundled) |
@@ -1466,7 +1475,8 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 
 The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
 and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by
-`server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and are not pinned yet.
+`server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and pinned in `plugins/data/remote-packs.tsv`
+(release `data-2026-12-23`), like the two sentence packs.
 
 The two sentence packs are built by `server/tools/tatoeba lithuanian` in the same workflow, after `lt-forms`, as the
 Russian ones are (above): the same licence check of Tatoeba's downloads page on the day of the download, the shared
@@ -2434,8 +2444,8 @@ credits (`apps/web/src/lib/sources/coreCredits.ts`).
   copyright flag must both say no copyright, and a row that does not is skipped
   (fail closed). The catalog is used under CC BY 4.0, as stated on aozora.gr.jp,
   and each book keeps its 底本 (source edition) credit.
-- **Project Gutenberg** (<https://www.gutenberg.org/>) — Chinese and Japanese text
-  ebooks from the catalog. The catalog CSV has no rights column, so each imported
+- **Project Gutenberg** (<https://www.gutenberg.org/>) — text ebooks from the
+  catalog. The catalog CSV has no rights column, so each imported
   book carries the note "Distributed by Project Gutenberg as public domain in the
   USA; copyright status elsewhere may differ." A book is fetched only when a user
   imports it, one book per request, with requests rate limited and cached.

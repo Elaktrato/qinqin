@@ -1,0 +1,10 @@
+{
+	"id": "e2e-es-reader",
+	"name": "Spanish end-to-end test words",
+	"version": "1",
+	"type": "dictionary",
+	"language": "es",
+	"license": "CC0-1.0",
+	"attribution": "Qinqin project — hand-written test data",
+	"format": "json"
+}

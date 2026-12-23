@@ -204,7 +204,7 @@ Malay (`ms`) is a study language with English meanings: Standard Malay of Malays
 - `ms-frequency`: FrequencyWords' Malay list (OpenSubtitles 2018, CC BY-SA 4.0, pinned in `server/tools/malaypacks/pin.json`), each word's count added to the word it is or comes from; Indonesian-only words take none.
 - `ms-en-ai`: English meanings for the frequent words no dictionary has, written by an AI model with the root's meaning and Wordnet Bahasa's English words as hints, then reviewed by agents acting as Malay teachers. The answers are committed as `server/tools/malaypacks/ai-glosses.jsonl.gz` (`{"word", "pos", "senses": [...]}`, or `{"word", "skip": true, "why"}` for a name, an English word or a plain clitic form), and the workflow builds the pack from them.
 - `ms-sentences-tatoeba-en` (`go run ./tools/tatoeba malay`): Tatoeba's Standard Malay sentences with English translations, filed through `ms-forms`.
-- `ms-levels` (`go run ./tools/malaypacks levels`, bundled once the dictionary packs are pinned): estimated A1–B2 word levels ("not an official list"; no official Malay CEFR word list exists), about 5,800 words placed by agents acting as teachers of Malay (`server/tools/malaypacks/levels-placements.tsv`, method in `REVIEW-levels.md`), each level in `ms-frequency` order; CC BY-SA 4.0. A Malay workspace gets the level decks ≈ A1 to ≈ B2 under Ready-made decks.
+- `ms-levels` (`go run ./tools/malaypacks levels`, committed in `plugins/data/ms-levels`, built against the pinned `ms-frequency`): estimated A1–B2 word levels ("not an official list"; no official Malay CEFR word list exists), about 5,800 words placed by agents acting as teachers of Malay (`server/tools/malaypacks/levels-placements.tsv`, method in `REVIEW-levels.md`), each level in `ms-frequency` order; CC BY-SA 4.0. A Malay workspace gets the level decks ≈ A1 to ≈ B2 under Ready-made decks.
 - `ms-decks` (project, `decks`, #210; committed in `plugins/data/ms-decks`, CC BY 4.0): seven theme decks under Ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), titled and explained in English and Malay, each word a dictionary key; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`). `go run ./tools/malaypacks decks` fails on a deck word no dictionary pack has, and the workflow runs it on every build.
 - `ms-grammar` (project, `grammar`, #210; committed in `plugins/data/ms-grammar`, CC BY 4.0): 82 [grammar lessons](Grammar-lessons) explained in English, six sounds-and-spelling lessons then ≈ A1–B1, built from `authored/` by `node scripts/build-grammar-pack.mjs --pack ms`; reviewed by agents acting as native-speaker teachers in three rounds, not yet by a person (`REVIEW.md`).
 - `ms-course` (project, `course`, #210; committed in `plugins/data/ms-course`, CC BY 4.0): the Malay [course](Courses) ≈ A1–B1 with a sounds-and-spelling start and 37 reading texts in English; it names no words (the server fills the units from `ms-levels`) and leaves out 98 (`skip`); reviewed by agents acting as native-speaker teachers in three rounds, not yet by a person (`REVIEW.md`).
@@ -772,9 +772,9 @@ go run ./tools/tatoeba lithuanian --sentences lit_sentences_detailed.tsv --sente
   --version <version> --out <dir> --reports <dir>
 ```
 
-**Publishing.** None is pinned yet: they reach a server once their zips are uploaded to a `data-*` pre-release and their
-lines are committed to `plugins/data/remote-packs.tsv`; until then an administrator installs a build by hand (an upload
-in Server admin → Packs, or `qinqin seed --packs <folder>`).
+**Publishing.** The eleven built packs are pinned in `plugins/data/remote-packs.tsv` (release `data-2026-12-23`): `make
+data` downloads them and a new server's first start installs them. A newer build reaches a server once its zips are
+uploaded to a new `data-*` pre-release and their lines replace the old ones.
 
 ## Local-only packs
 

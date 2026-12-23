@@ -82,6 +82,7 @@
 	"courses.player.say": "聞いてから、単語を声に出して言いましょう。",
 	"courses.player.sayWord": "言ってみる",
 	"courses.player.scripts": "文字トレーナーで文字を練習しましょう：",
+	"courses.player.scriptsPractice": "先に進む前に、少し練習しましょう。",
 	"courses.player.test": "ユニットテスト：{unit}",
 	"courses.player.testUnavailable": "このテストの単語と文法をすべて読み込めなかったため、テストは開始されず、何も記録されていません。接続を確認して、もう一度お試しください。",
 	"courses.question.again": "もう一回",

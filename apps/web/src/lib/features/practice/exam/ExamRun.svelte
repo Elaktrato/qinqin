@@ -1,15 +1,18 @@
 <script lang="ts">
 	// The exam (#659): the session look of a drill (close, progress line, count) with the clock; the part and question
-	// type as the accent tag; the paper's instruction; the stem; the four choices as a radio list (an answer can be
-	// changed, and nothing says right or wrong until the end). A text and all its questions are one screen: the text
-	// beside them on a wide screen, above them on a phone, never shown twice. Back / Next dock at the bottom; the
+	// type as the accent tag; the paper's instruction; the stem; the choices as a radio list, a bank item's questions
+	// as its options' marks, a typed answer as a field (an answer can be changed, and nothing says right or wrong
+	// until the end). A text (or a bank) and all its questions are one screen: the text beside them on a wide screen,
+	// above them on a phone, never shown twice. Back / Next dock at the bottom; the
 	// question list in a sheet; a check page before handing in. When the time is up the exam is handed in as it stands.
 	import { onDestroy } from 'svelte';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import {
 		Button,
 		ConfirmSheet,
+		Field,
 		IconButton,
+		InlineChoice,
 		ProgressLine,
 		RadioList,
 		ResultHead,
@@ -20,9 +23,10 @@
 	} from '#lib/ui/index.ts';
 	import ExamStem from './ExamStem.svelte';
 	import ExamPassage from './ExamPassage.svelte';
+	import ExamBank from './ExamBank.svelte';
 	import ExamQuestionGrid from './ExamQuestionGrid.svelte';
 	import { questionsOf } from './exam';
-	import { instructionOf, sectionLabel, typeLabel } from './labels';
+	import { choiceMark, instructionOf, sectionLabel, typeLabel } from './labels';
 	import { SECTIONS } from './pack';
 	import { clockText, screensOf, secondsLeft, type RunningExam } from './running';
 
@@ -51,7 +55,8 @@
 	let reviewing = $state(false);
 	const screen = $derived(screens[Math.min(index, screens.length - 1)]);
 	const current = $derived(Array.from({ length: screen.count }, (_, i) => screen.first + i));
-	const hasText = $derived(screen.item.texts.length > 0);
+	const hasText = $derived(screen.item.texts.length > 0 || screen.item.bank !== undefined);
+	const letters = $derived(exam.scoring === 'hsk');
 	const answered = $derived(all.filter(({ q }) => Object.hasOwn(exam.answers, q.id)).length);
 	const open = $derived(all.length - answered);
 	const flaggedCount = $derived(all.filter(({ q }) => exam.flagged.includes(q.id)).length);
@@ -90,7 +95,12 @@
 	});
 
 	const optionsOf = (choices: readonly string[]) =>
-		choices.map((c, i) => ({ value: String(i), label: t('practice.exam.run.choice', { n: i + 1, choice: c }) }));
+		choices.map((c, i) => ({
+			value: String(i),
+			label: t('practice.exam.run.choice', { n: choiceMark(i, letters), choice: c })
+		}));
+	const marksOf = (choices: readonly string[]) =>
+		choices.map((_, i) => ({ value: String(i), label: choiceMark(i, letters) }));
 	const screenOf = (n: number) =>
 		Math.max(
 			0,
@@ -99,6 +109,13 @@
 
 	function answer(id: string, value: string) {
 		onchange({ ...exam, answers: { ...exam.answers, [id]: Number(value) } });
+	}
+	// A typed answer; an emptied field leaves the question open.
+	function write(id: string, value: string) {
+		const answers = { ...exam.answers };
+		if (value.trim() === '') delete answers[id];
+		else answers[id] = value;
+		onchange({ ...exam, answers });
 	}
 	function toggleFlag(id: string) {
 		const flagged = exam.flagged.includes(id) ? exam.flagged.filter((f) => f !== id) : [...exam.flagged, id];
@@ -186,7 +203,10 @@
 
 		<div class="body">
 			{#if hasText}
-				<div class="text"><ExamPassage texts={screen.item.texts} {lang} /></div>
+				<div class="text">
+					{#if screen.item.texts.length > 0}<ExamPassage texts={screen.item.texts} {lang} />{/if}
+					{#if screen.item.bank !== undefined}<ExamBank bank={screen.item.bank} {lang} {letters} />{/if}
+				</div>
 			{/if}
 			<div class="question">
 				{#each screen.item.questions as q, i (q.id)}
@@ -209,14 +229,40 @@
 						{#if q.stem}
 							<ExamStem text={q.stem} {lang} size={hasText ? 'm' : 'l'} />
 						{/if}
-						<div {lang} class="choices">
-							<RadioList
-								label={t('practice.exam.run.answers', { n: n + 1 })}
-								value={Object.hasOwn(exam.answers, q.id) ? String(exam.answers[q.id]) : ''}
-								options={optionsOf(q.choices)}
-								onchange={(v) => answer(q.id, v)}
-							/>
-						</div>
+						{#if q.accept !== undefined}
+							<div class="typed">
+								<Field
+									label={t('practice.exam.run.typed', { n: n + 1 })}
+									hideLabel
+									{lang}
+									value={typeof exam.answers[q.id] === 'string' ? String(exam.answers[q.id]) : ''}
+									oninput={(e) => write(q.id, e.currentTarget.value)}
+									autocomplete="off"
+									autocapitalize="off"
+									spellcheck={false}
+									maxlength={20}
+								/>
+							</div>
+						{:else if screen.item.bank !== undefined}
+							<div class="marks">
+								<InlineChoice
+									label={t('practice.exam.run.answers', { n: n + 1 })}
+									hideLabel
+									value={Object.hasOwn(exam.answers, q.id) ? String(exam.answers[q.id]) : ''}
+									options={marksOf(q.choices)}
+									onchange={(v) => answer(q.id, v)}
+								/>
+							</div>
+						{:else}
+							<div {lang} class="choices">
+								<RadioList
+									label={t('practice.exam.run.answers', { n: n + 1 })}
+									value={Object.hasOwn(exam.answers, q.id) ? String(exam.answers[q.id]) : ''}
+									options={optionsOf(q.choices)}
+									onchange={(v) => answer(q.id, v)}
+								/>
+							</div>
+						{/if}
 					</div>
 				{/each}
 			</div>
@@ -350,6 +396,10 @@
 		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
 		align-items: start;
 	}
+	.text {
+		display: grid;
+		gap: var(--space-4);
+	}
 	.wide .text {
 		position: sticky;
 		top: calc(var(--safe-top) + var(--space-4));
@@ -383,6 +433,10 @@
 		font-size: var(--font-size-m);
 		font-weight: var(--weight-regular);
 		line-height: 1.6;
+	}
+	.typed {
+		max-width: 12rem;
+		font-family: var(--font-hanzi);
 	}
 	.choices :global([aria-checked='true'] .label) {
 		font-weight: var(--weight-bold);

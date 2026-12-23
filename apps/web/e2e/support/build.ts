@@ -55,8 +55,21 @@ export const fixturePortuguese = resolve(here, '..', 'fixtures', 'portuguese');
 export const fixturePortugueseCourse = resolve(here, '..', 'fixtures', 'portuguese-course');
 /** Portuguese words and a form index (lemma-forms) only the Portuguese Reader spec installs (#741). */
 export const fixturePortugueseReader = resolve(here, '..', 'fixtures', 'portuguese-reader');
+/** Two small Spanish packs, one meaning language each (English, German): the Spanish workspace spec (#207). */
+export const fixtureSpanish = resolve(here, '..', 'fixtures', 'spanish');
+/**
+ * Spanish words in the shape of es-words (grammar, variety, IPA and tables, no meanings), their English and German
+ * meanings as one meaning pack each and an English example: the Spanish word page, cards and drills specs (#207).
+ */
+export const fixtureSpanishWords = resolve(here, '..', 'fixtures', 'spanish-words');
+/** The words and levels the Spanish path and course screenshot specs fill es-course from (#207). */
+export const fixtureSpanishCourse = resolve(here, '..', 'fixtures', 'spanish-course');
+/** Spanish words, a meaning pack and a form index (lemma-forms) the Spanish Reader and path specs install (#207). */
+export const fixtureSpanishReader = resolve(here, '..', 'fixtures', 'spanish-reader');
 /** Malay words and a form index (lemma-forms) only the Malay Reader spec installs (#210). */
 export const fixtureMalayReader = resolve(here, '..', 'fixtures', 'malay-reader');
+/** Lithuanian words with their accents and a form index (lemma-forms) only the Lithuanian Reader spec installs (#206). */
+export const fixtureLithuanianReader = resolve(here, '..', 'fixtures', 'lithuanian-reader');
 /** The repository's bundled packs (plugins/data): the Portuguese Reader spec installs the real clitic rules, pt-lemma. */
 export const bundledPacks = resolve(here, '..', '..', '..', '..', 'plugins', 'data');
 /** A one-word French pack: a language no drill applies to (the practice spec without a drill). */

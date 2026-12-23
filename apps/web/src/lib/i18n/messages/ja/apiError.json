@@ -127,6 +127,7 @@
 	"apiError.noSpeech": "このプロバイダーはAIの読み上げ音声に対応していません。OpenAIかGoogle Geminiを選んでください。",
 	"apiError.noSubscription": "Webプッシュを登録している端末はまだありません。",
 	"apiError.noVision": "このモデルは写真を読み取れません。代わりにオフライン文字認識を使ってください。",
+	"apiError.notEmpty": "このワークスペースには内容があるため、残しました。",
 	"apiError.notEnabled": "認証アプリによる2段階認証はオンになっていません。",
 	"apiError.notFound": "見つかりませんでした。削除された可能性があります。",
 	"apiError.notImplemented": "この機能はここでは利用できません。",

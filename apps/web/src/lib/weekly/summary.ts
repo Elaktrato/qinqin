@@ -13,6 +13,7 @@ import type { DrillAnswer } from '#lib/studycore/drills.ts';
 import type { GrammarRun } from '#lib/studycore/grammarRuns.ts';
 import { isValidReview } from '#lib/studycore/scheduler.ts';
 import type { PracticeEvent, ReviewEvent } from '#lib/studycore/types.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { isVacationDay, type Run } from '#lib/studycore/vacation.ts';
 import { addDays, type StudyDay } from '../time/studyDay';
 import { reviewsKey } from './replay';
@@ -80,6 +81,8 @@ export interface WeekInputs {
 	courseSteps?: readonly CourseStep[];
 	/** The workspace's practice answers (#303): they keep the streak too. */
 	practice?: readonly PracticeEvent[];
+	/** The workspace's `course` events: finished lessons add to the study time (goals/amounts.ts lessonTimes). */
+	courseEvents?: readonly Pick<StudyEvent, 'id' | 'ts' | 'type' | 'payload'>[];
 	vacation: readonly Run[];
 	/** null = the activity request failed (offline). */
 	activity: { cells: readonly ActivityCell[]; sources: readonly ActivitySource[] } | null;
@@ -141,13 +144,19 @@ const MAX_PASSES = 4;
 /** The session's passes (context/caches.ts), by log content. */
 export type WeekPasses = Map<string, { day: StudyDay; pass: LocalPass }>;
 
-function localPass(passes: WeekPasses, reviews: readonly ReviewEvent[], day: StudyDay): LocalPass {
-	const key = reviewsKey(reviews);
+function localPass(
+	passes: WeekPasses,
+	reviews: readonly ReviewEvent[],
+	courseEvents: readonly Pick<StudyEvent, 'id' | 'ts' | 'type' | 'payload'>[],
+	day: StudyDay
+): LocalPass {
+	// The course events count by their ids (a lesson's start and finish), so the ids tell their content apart.
+	const key = `${reviewsKey(reviews)}|${courseEvents.map((e) => e.id).join(',')}`;
 	const hit = passes.get(key);
 	if (hit !== undefined && hit.day === day) return hit.pass;
 	summaryStats.logPasses += 1;
 	const pass = {
-		flash: flashcardAmounts(reviews, day.dayOf),
+		flash: flashcardAmounts(reviews, day.dayOf, courseEvents),
 		localDays: new Set(reviews.filter(isValidReview).map((r) => day.dayOf(Date.parse(r.ts))))
 	};
 	passes.delete(key);
@@ -175,7 +184,7 @@ export function weekSummary(passes: WeekPasses, input: WeekInputs): WeekSummary 
 	const week = datesBetween(monday, last);
 	const prev = datesBetween(prevMonday, compareThrough);
 
-	const { flash, localDays } = localPass(passes, reviews, day);
+	const { flash, localDays } = localPass(passes, reviews, input.courseEvents ?? [], day);
 	const act = activity === null ? null : activityAmounts(activity.cells, workspaceId);
 	const points = new Map<string, number>();
 	for (const cell of activity?.cells ?? []) {

@@ -7,23 +7,13 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { writingSystemsOf } from '#lib/languages/profiles.ts';
 	import { readAudioSettings } from '#lib/audio/settings.ts';
-	import { newUlid } from '#lib/events/ulid.ts';
-	import type { StudyEventBody } from '#lib/api/types.ts';
 	import { Button, PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
-	import { scriptPayload } from './events';
 	import { meaningLanguage } from './localised';
 	import { systemLabel } from './labels';
 	import { systemsFor } from './packs';
-	import {
-		clearDropped,
-		flushPending,
-		mergeLog,
-		readDropped,
-		readPending,
-		withoutSent,
-		writePending
-	} from './pending';
-	import { applyAnswer, deriveProgress, type ItemState } from './progress';
+	import { clearDropped, readDropped } from './pending';
+	import { applyAnswer, type ItemState } from './progress';
+	import { loadScriptProgress, recordScriptAnswer, type ScriptLog } from './record';
 	import { parseScriptsRoute, scriptsHref } from './route';
 	import ScriptsOverview from './ScriptsOverview.svelte';
 	import ScriptsPracticeRun from './ScriptsPracticeRun.svelte';
@@ -86,31 +76,25 @@
 		dropped = 0;
 	}
 
+	// The trainer's log: the session's events and this device's storage (record.ts).
+	const log: ScriptLog = {
+		post: (events) => session.events.post(events),
+		load: (id, opts) => session.events.load(id, opts),
+		storage
+	};
+
 	$effect(() => {
 		const id = workspace?.id;
 		if (id === undefined) return;
 		const mine = ++seq;
 		status = 'loading';
 		void (async () => {
-			await flushPending(storage(), id, (events) => session.events.post(events));
+			const loaded = await loadScriptProgress(log, id);
+			if (mine !== seq) return;
 			dropped = readDropped(storage(), id);
-			try {
-				const log = await session.events.load(id, { force: true });
-				if (mine !== seq) return;
-				progress = deriveProgress(
-					mergeLog(
-						log.filter((e) => e.workspaceId === id),
-						readPending(storage(), id)
-					)
-				);
-				status = 'ready';
-			} catch {
-				if (mine === seq) {
-					// Offline: what waits on this device still counts.
-					progress = deriveProgress(readPending(storage(), id));
-					status = 'error';
-				}
-			}
+			progress = loaded.progress;
+			// Offline: what waits on this device still counts.
+			status = loaded.offline ? 'error' : 'ready';
 		})();
 	});
 
@@ -121,19 +105,7 @@
 		const next = new Map(progress);
 		next.set(q.itemId, applyAnswer(next.get(q.itemId), ok, now));
 		progress = next;
-		const event: StudyEventBody = {
-			id: newUlid(now),
-			workspaceId: ws.id,
-			device: 'web',
-			ts: new Date(now).toISOString(),
-			type: 'script',
-			payload: scriptPayload(q.system, q.itemId, q.mode, ok)
-		};
-		dropped += writePending(storage(), ws.id, [...readPending(storage(), ws.id), event]);
-		void session.events.post([event]).then(
-			() => writePending(storage(), ws.id, withoutSent(readPending(storage(), ws.id), new Set([event.id]))),
-			() => undefined
-		);
+		dropped += recordScriptAnswer(log, ws.id, q, ok, now);
 	}
 
 	const title = $derived(system === undefined ? '' : systemLabel(system.id));

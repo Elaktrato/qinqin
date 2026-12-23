@@ -82,6 +82,7 @@
 	"courses.player.say": "Escucha y luego di la palabra en voz alta.",
 	"courses.player.sayWord": "Dilo",
 	"courses.player.scripts": "Practica los caracteres en «Escrituras»:",
+	"courses.player.scriptsPractice": "Una breve ronda de práctica antes de seguir.",
 	"courses.player.test": "Test de la unidad: {unit}",
 	"courses.player.testUnavailable": "Este test no pudo cargar todas sus palabras y su gramática, así que no se inició y no se registró nada. Comprueba tu conexión e inténtalo de nuevo.",
 	"courses.question.again": "Una vez más",
