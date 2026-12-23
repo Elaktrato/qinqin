@@ -34,6 +34,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   28 at ≈ B1, each with example sentences, gap and word-order exercises. Latin American forms are named as such, never
   taught as the norm; the levels are estimates. Written by an AI model and reviewed by AI agents acting as native
   teachers; no person has reviewed them yet.
+- **Starter words for Malay.** A Malay workspace gets the Starter set: 158 everyday Malaysian words with pictures
+  (kucing, nasi, masjid, kelapa, orang utan...), each shown first with its picture, then with the picture as a hint,
+  then as a normal card. Chosen for qinqin and reviewed by an agent acting as a teacher of Malaysian Malay.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

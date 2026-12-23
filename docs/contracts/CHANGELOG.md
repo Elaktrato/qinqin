@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Malay Starter words (contract 270)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `ms` (Malay, #210) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  written word. Two new histories cover it. The server's Starter sets gain `starter-ms` (158 words, each naming its
+  `enwiktionary-ms-en` or `ms-en-ai` entry by key).
+
 ## Practice exams (contract 268)
 
 - **Exam routes** (`exam-packs/README.md`, Routes): `GET /api/exam-packs` (public) lists the installed exam packs with

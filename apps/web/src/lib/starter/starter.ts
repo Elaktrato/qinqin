@@ -16,7 +16,7 @@ import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
 import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
 
-export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt';
+export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const STARTER_SETTINGS_KEY = 'starter';
@@ -32,13 +32,15 @@ export const STARTER_THRESHOLDS: Readonly<Record<StarterProfile, readonly number
 	// for two counted successes, then with the picture as a hint, then the normal card.
 	ru: [0, 2, 4],
 	// Portuguese (#748): as Russian, the picture to let go of; the word is learnt with its article (o gato, as calças).
-	pt: [0, 2, 4]
+	pt: [0, 2, 4],
+	// Malay (#210): as Russian, the picture to let go of; the word as it is written (Malay has no readings).
+	ms: [0, 2, 4]
 };
 
 /** The language profile that has stages, or null (other languages get Starter mode when #199 defines theirs). */
 export function starterProfile(language: string | undefined): StarterProfile | null {
 	const base = (language ?? '').trim().toLowerCase().split('-')[0];
-	return base === 'ja' || base === 'zh' || base === 'ru' || base === 'pt' ? base : null;
+	return base === 'ja' || base === 'zh' || base === 'ru' || base === 'pt' || base === 'ms' ? base : null;
 }
 
 /** What the rule needs to know about the word itself: Japanese words usually written in kana stop at stage 4. */
@@ -210,12 +212,14 @@ const RU_STAGES: readonly StageSpec[] = [
 ];
 
 // Portuguese (#748): the "reading" is the word with its definite article (o gato, a casa, os óculos), from the entry's
-// grammar; IPA is never on a front (Portuguese plan P8.5). The stages are Russian's.
+// grammar; IPA is never on a front (Portuguese plan P8.5). The stages are Russian's, and Malay's (#210), whose
+// "reading" is the written word.
 const STAGES: Readonly<Record<StarterProfile, readonly StageSpec[]>> = {
 	ja: JA_STAGES,
 	zh: ZH_STAGES,
 	ru: RU_STAGES,
-	pt: RU_STAGES
+	pt: RU_STAGES,
+	ms: RU_STAGES
 };
 
 const KANA_NORMAL: StageSpec = { stage: 4, picture: 'normal', main: 'reading', annotation: 'none', forced: {} };
@@ -307,6 +311,8 @@ function slotFor(
 	if (profile === 'ru') return readingOf(entry, 'stress') ?? written;
 	// Portuguese: a noun with its definite article; any other word as it is written.
 	if (profile === 'pt') return { text: withArticle(entry), lang: written.lang };
+	// Malay: the word as it is written (no readings, no articles).
+	if (profile === 'ms') return written;
 	const type = ['pinyin', 'bopomofo'].find((t) => shows(t));
 	return (type === undefined ? null : readingOf(entry, type)) ?? written;
 }
@@ -365,7 +371,8 @@ export function stageNote(
 		if (!shows('romaji') && (note === 'kana' || note === 'katakana' || note === 'noRomaji')) return null;
 		return note;
 	}
-	if (profile === 'ru' || profile === 'pt') return (['pictureHint', 'normal'] as const)[s - 2] ?? null;
+	if (profile === 'ru' || profile === 'pt' || profile === 'ms')
+		return (['pictureHint', 'normal'] as const)[s - 2] ?? null;
 	note = (['hanzi', 'pictureHint', 'noPinyin', 'normal'] as const)[s - 2] ?? null;
 	// Hidden pinyin (#284): no pinyin was shown to take away; with no reading standing in the characters came first.
 	if (note === 'noPinyin' && !shows('pinyin')) return null;
