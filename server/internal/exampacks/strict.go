@@ -43,6 +43,9 @@ func strictValue(v any, t reflect.Type, where string) error {
 				fields[name] = f.Type
 			}
 		}
+		if err := presence(obj, t, where); err != nil {
+			return err
+		}
 		for k, x := range obj {
 			ft, ok := fields[k]
 			if !ok {
@@ -85,4 +88,26 @@ func DecodeItem(raw []byte) (Item, error) {
 		return Item{}, err
 	}
 	return it, strictMembers(raw, reflect.TypeFor[Item]())
+}
+
+// presence: a member that is there counts, even when empty (as in the Node build): an item holding questions (a
+// passage or a bank) has none of a question's members at its top, and tests name a word or a grammar lesson, not both.
+func presence(obj map[string]any, t reflect.Type, where string) error {
+	where = strings.TrimPrefix(where, ".")
+	has := func(k string) bool { _, ok := obj[k]; return ok }
+	switch t {
+	case reflect.TypeFor[Item]():
+		if has("passage") || has("bank") || has("questions") {
+			for _, k := range []string{"stem", "choices", "answer", "order", "accept", "explanation", "tests"} {
+				if has(k) {
+					return fmt.Errorf("%s: an item that holds questions has no %q at its top", where, k)
+				}
+			}
+		}
+	case reflect.TypeFor[Tests]():
+		if has("word") && has("grammar") {
+			return fmt.Errorf("%s: tests names a word and a grammar lesson: one at most", where)
+		}
+	}
+	return nil
 }
