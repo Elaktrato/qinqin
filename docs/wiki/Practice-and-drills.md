@@ -269,7 +269,7 @@ a **short exam** (the same parts, fewer questions, 30 minutes) or **one part onl
   reading text keeps all its questions on one screen with it.
 - The timer runs from **Start**. Answers are not shown during the exam; change any answer, flag a question to come
   back to it, and see what is open in the question list and on the check page before you **hand in**. When the time
-  ends, the exam is handed in as it stands. If you leave, the exam waits for a day, but the clock keeps going.
+  ends, the exam is handed in as it stands. If you leave, the exam waits, but the clock keeps going; if the time runs out while you are away, it is handed in the next time you open Practice exams.
   **Show the instructions in my language** translates the exam's Japanese instructions where the pack has them.
 - The **report** shows language knowledge and reading on the JLPT's 0–60 scale, an estimate of passing (67 of 120,
   at least 19 in each part; one part alone: 34 of 60), the results by question type, every missed question with its

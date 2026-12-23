@@ -10,12 +10,10 @@
 
 {#snippet body()}
 	{#each pieces as p, i (i)}
-		{#if p.kind === 'underline'}<u>{p.text}</u>{:else if p.kind === 'blank'}<span
-				class="blank"
-				class:star={p.star}
-				aria-label={p.star ? t('practice.exam.run.starBlank') : t('practice.exam.run.blank')}
-			>
-				{p.star ? '★' : ''}
+		{#if p.kind === 'underline'}<u>{p.text}</u>{:else if p.kind === 'blank'}<span class="blank" class:star={p.star}>
+				<span class="visually-hidden">
+					{p.star ? t('practice.exam.run.starBlank') : t('practice.exam.run.blank')}
+				</span>{#if p.star}<span aria-hidden="true">★</span>{/if}
 			</span>{:else if p.kind === 'number'}<span class="number">{p.n}</span>{:else}{p.text}{/if}
 	{/each}
 {/snippet}

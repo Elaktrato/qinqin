@@ -147,7 +147,8 @@ The client draws, times and grades an exam; the server only serves the pack. An 
 each), short (`short` each, types with 0 left out) or one section's part (that section's types, `items` each). Per
 type, in paper order, it takes the items the learner never drew first, in random order, then the ones drawn longest
 ago (by the learner's `exam` events of the same pack). A full exam allows `minutes`, a short one `shortMinutes`, a
-part its share of `minutes` by questions, at least 5. When the time ends the exam is handed in as it stands.
+part its share of `minutes` by questions, at least 5. When the time ends the exam is handed in as it stands. The running exam is kept on the device; one whose time ran out while the learner was away is handed in, as it
+stands, the next time the practice exams open (or before a new exam replaces it).
 
 A handed-in exam is one `exam` study event (`events/README.md`), through the outbox, members in this order:
 
@@ -159,7 +160,10 @@ A handed-in exam is one `exam` study event (`events/README.md`), through the out
 ```
 
 `mode` is `full`, `short` or `part`; a part names its `part` (a section) after `mode`. `items` copies each drawn item
-(a single question as one question with no `texts`), so a report reads the same after the pack changes. `answers`
+(a single question as one question with no `texts`), so a report reads the same after the pack changes. The copied
+questions keep their explanation in English and the interface language only; the payload stays at or under 60 KiB
+of JSON (a backup restore refuses an event over 64 KiB), so a payload over it keeps English only, and then no
+explanations. `answers`
 maps a question id to the chosen choice (0–3); an unanswered question is absent. A reader drops an item or question
 it cannot read, and answers of questions not in `items`.
 

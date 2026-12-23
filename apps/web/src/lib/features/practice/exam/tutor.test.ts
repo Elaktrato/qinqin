@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamRecord } from './exam';
-import { MAX_TUTOR_MISSED, tutorFacts } from './tutor';
+import { MAX_TUTOR_FACT, MAX_TUTOR_MISSED, tutorFacts } from './tutor';
 
 const r: ExamRecord = {
 	id: 'R',
@@ -83,5 +83,11 @@ describe('tutorFacts', () => {
 			}))
 		};
 		expect(tutorFacts(many)).toHaveLength(1 + MAX_TUTOR_MISSED);
+	});
+
+	it('cuts a line to what the server takes', () => {
+		const facts = tutorFacts(r, () => '長'.repeat(500));
+		expect(facts[2].length).toBe(MAX_TUTOR_FACT);
+		expect(facts[2].endsWith('…')).toBe(true);
 	});
 });

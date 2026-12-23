@@ -3,7 +3,7 @@
 	// `exam` events) and the exam being taken, and shows the screen the address names (route.ts). Exams are drawn,
 	// timed and graded here; handing one in writes its `exam` event through the outbox.
 	import { goto } from '$app/navigation';
-	import { t } from '#lib/i18n/index.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import type { Workspace } from '#lib/api/types.ts';
@@ -23,7 +23,7 @@
 		type ExamPlan
 	} from './exam';
 	import type { ExamPack, ExamPackInfo } from './pack';
-	import { clearRunning, examStorage, loadRunning, saveRunning, type RunningExam } from './running';
+	import { clearRunning, examStorage, loadRunning, saveRunning, secondsLeft, type RunningExam } from './running';
 	import ExamHome from './ExamHome.svelte';
 	import ExamStart from './ExamStart.svelte';
 	import ExamRun from './ExamRun.svelte';
@@ -55,6 +55,11 @@
 				if (mine !== seq) return;
 				packs = list;
 				history = examHistory(h.examEvents ?? []);
+				// An exam whose time ran out while away is handed in as it stands (README, Exams); this runs after the
+				// load, outside the effect's tracking.
+				if (running !== null && secondsLeft(running, Date.now()) === 0) {
+					void handIn(running, route.view === 'examRun');
+				}
 			},
 			(err) => {
 				if (mine === seq) error = errorText(err, t('practice.exam.loadFailed'));
@@ -83,7 +88,9 @@
 		);
 	});
 
-	function start(pack: ExamPack, plan: ExamPlan, translated: boolean) {
+	async function start(pack: ExamPack, plan: ExamPlan, translated: boolean) {
+		// An open exam whose time is up is handed in, not replaced.
+		if (running !== null && secondsLeft(running, Date.now()) === 0 && !(await handIn(running, false))) return;
 		const items = drawExam(pack, plan, seenItems(history?.exams ?? [], pack.packId));
 		const exam: RunningExam = {
 			pack: pack.packId,
@@ -117,8 +124,9 @@
 
 	let handingIn = $state(false);
 	let handInError = $state('');
-	async function handIn(exam: RunningExam) {
-		if (handingIn) return;
+	/** handIn writes the exam's event and opens its report when `open`; false when it could not be kept. */
+	async function handIn(exam: RunningExam, open = true): Promise<boolean> {
+		if (handingIn) return false;
 		handingIn = true;
 		handInError = '';
 		const now = Date.now();
@@ -130,17 +138,25 @@
 			instructions: _instructions,
 			...rest
 		} = exam;
-		const event = examEvent(workspace.id, { ...rest, seconds }, now);
+		const event = examEvent(workspace.id, { ...rest, seconds }, now, ['en', getLanguage()]);
 		const kept = await session.outbox.recordEvent(event);
 		handingIn = false;
 		if (kept === null) {
 			handInError = t('practice.exam.run.handInFailed');
-			return;
+			return false;
 		}
 		running = null;
 		clearRunning(storage, workspace.id);
-		history = examHistory([...((await loadStudyHistory(session.study, workspace.id)).examEvents ?? []), kept]);
-		void goto(practiceHref({ view: 'examReport', id: kept.id }));
+		const before = history;
+		try {
+			history = examHistory([...((await loadStudyHistory(session.study, workspace.id)).examEvents ?? []), kept]);
+		} catch {
+			// The event is kept; the report still opens from it.
+			const exam = examHistory([kept]).exams;
+			history = { exams: [...exam, ...(before?.exams ?? [])], notes: before?.notes ?? new Map() };
+		}
+		if (open) void goto(practiceHref({ view: 'examReport', id: kept.id }));
+		return true;
 	}
 
 	async function saveNote(note: Omit<ExamNote, 'ts'>): Promise<boolean> {
@@ -180,7 +196,7 @@
 			busy={handingIn}
 			error={handInError}
 			onchange={change}
-			onhandin={handIn}
+			onhandin={(exam) => void handIn(exam)}
 			onleave={() => void goto(practiceHref({ view: 'exam' }))}
 		/>
 	{/if}
@@ -193,7 +209,7 @@
 			pack={startPack}
 			plan={route.plan}
 			{running}
-			onstart={(plan, translated) => start(startPack, plan, translated)}
+			onstart={(plan, translated) => void start(startPack, plan, translated)}
 			ondiscard={discard}
 		/>
 	{:else}

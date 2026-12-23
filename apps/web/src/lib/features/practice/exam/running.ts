@@ -1,6 +1,7 @@
 // The exam being taken (#659): kept on the device while it runs, so leaving the page or closing the app does not lose
-// it ("the exam waits for you, the clock keeps going"). One per workspace; dropped when handed in, left for good, or
-// a day after it started.
+// it ("the exam waits for you, the clock keeps going"). One per workspace; cleared when handed in or dropped. An exam
+// whose time is up is handed in the next time the practice exams open (ExamArea); one never opened again is dropped
+// RUNNING_TTL_MS after its time ended.
 
 import { parseItem, isSection, type ExamItem, type Section } from './pack';
 import type { ExamMode } from './exam';
@@ -23,8 +24,8 @@ export interface RunningExam {
 	instructions: Record<string, Record<string, string>>;
 }
 
-/** A running exam older than this is dropped. */
-export const RUNNING_TTL_MS = 24 * 60 * 60 * 1000;
+/** A running exam is dropped this long after its time ended, unless handed in before. */
+export const RUNNING_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 const key = (workspaceId: number) => `qinqin.exam.running.${workspaceId}`;
 
@@ -53,7 +54,7 @@ function instructionsOf(v: unknown): Record<string, Record<string, string>> {
 	return out;
 }
 
-/** parseRunning reads a kept exam; null when it is unreadable or older than RUNNING_TTL_MS at `now`. */
+/** parseRunning reads a kept exam; null when it is unreadable or its time ended more than RUNNING_TTL_MS before `now`. */
 export function parseRunning(raw: string | null, now: number): RunningExam | null {
 	if (raw === null) return null;
 	let v: unknown;
@@ -64,10 +65,10 @@ export function parseRunning(raw: string | null, now: number): RunningExam | nul
 	}
 	if (!isRecord(v) || typeof v.pack !== 'string' || !Array.isArray(v.items)) return null;
 	const startedAt = typeof v.startedAt === 'number' ? v.startedAt : NaN;
-	if (!Number.isFinite(startedAt) || now - startedAt > RUNNING_TTL_MS) return null;
 	const items = v.items.map(parseItem).filter((it): it is ExamItem => it !== null);
 	const minutes = typeof v.minutes === 'number' && v.minutes > 0 ? v.minutes : 0;
-	if (items.length === 0 || minutes === 0) return null;
+	if (!Number.isFinite(startedAt) || items.length === 0 || minutes === 0) return null;
+	if (now - (startedAt + minutes * 60_000) > RUNNING_TTL_MS) return null;
 	const answers: Record<string, number> = {};
 	if (isRecord(v.answers)) {
 		for (const [id, a] of Object.entries(v.answers)) if (typeof a === 'number' && a >= 0 && a <= 3) answers[id] = a;

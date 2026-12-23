@@ -9,6 +9,9 @@ import { missedQuestions, scoreExam } from './report';
 /** At most this many missed questions are sent (the server takes 60 lines). */
 export const MAX_TUTOR_MISSED = 50;
 
+/** A fact is cut to this many characters (the server refuses one over 400). */
+export const MAX_TUTOR_FACT = 400;
+
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
@@ -33,9 +36,8 @@ export function tutorFacts(
 			: m.q.tests?.grammar
 				? `; tests the grammar point ${grammarTitle(m.q.tests.grammar)}`
 				: '';
-		facts.push(
-			`Missed (${m.item.type}): ${what} — ${chose}, right "${cut(oneLine(m.q.choices[m.q.answer]), 60)}"${tests}.`
-		);
+		const line = `Missed (${m.item.type}): ${what} — ${chose}, right "${cut(oneLine(m.q.choices[m.q.answer]), 60)}"${tests}.`;
+		facts.push(cut(oneLine(line), MAX_TUTOR_FACT));
 	}
 	return facts;
 }

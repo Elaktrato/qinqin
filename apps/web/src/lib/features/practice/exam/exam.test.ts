@@ -6,6 +6,7 @@ import {
 	examHistory,
 	examNoteEvent,
 	examPayload,
+	MAX_EXAM_PAYLOAD,
 	parseExamEvent,
 	planCounts,
 	planMinutes,
@@ -147,6 +148,31 @@ describe('the exam event', () => {
 		const items = p.items as Record<string, unknown>[];
 		expect(Object.keys(items[0])).toEqual(['id', 'section', 'type', 'questions']);
 		expect(Object.keys(items[1])).toEqual(['id', 'section', 'type', 'texts', 'questions']);
+	});
+
+	it('keeps explanations in the given languages, and drops them to stay under the backup limit', () => {
+		const multi = (id: string): ExamItem => ({
+			...single(id, 'vocab', 'kanjiReading'),
+			questions: [{ ...q(id), explanation: { en: 'e', ja: 'j', de: 'd' } }]
+		});
+		const items = (p: Record<string, unknown>) => p.items as { questions: { explanation: object }[] }[];
+		const small = examPayload(record({ items: [multi('a')] }), ['en', 'de']);
+		expect(items(small)[0].questions[0].explanation).toEqual({ en: 'e', de: 'd' });
+
+		const long = (id: string): ExamItem => ({
+			...single(id, 'vocab', 'kanjiReading'),
+			questions: [{ ...q(id), explanation: { en: 'e'.repeat(1000), de: 'd'.repeat(4000) } }]
+		});
+		const many = Array.from({ length: 40 }, (_, i) => long(`l${i}`));
+		const bytes = (p: unknown) => new TextEncoder().encode(JSON.stringify(p)).length;
+		const englishOnly = examPayload(record({ items: many }), ['en', 'de']);
+		expect(items(englishOnly)[0].questions[0].explanation).toEqual({ en: 'e'.repeat(1000) });
+		expect(bytes(englishOnly)).toBeLessThanOrEqual(MAX_EXAM_PAYLOAD);
+
+		const huge = Array.from({ length: 80 }, (_, i) => long(`h${i}`));
+		const none = examPayload(record({ items: huge }), ['en', 'de']);
+		expect(items(none)[0].questions[0].explanation).toEqual({});
+		expect(bytes(none)).toBeLessThanOrEqual(MAX_EXAM_PAYLOAD);
 	});
 
 	it('names the part only for a part exam', () => {

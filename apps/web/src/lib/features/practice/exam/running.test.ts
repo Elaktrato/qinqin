@@ -53,10 +53,11 @@ describe('the running exam', () => {
 		expect(loadRunning(storage, 3, start + 1000)).toBeNull();
 	});
 
-	it('is dropped a day after it started, or when unreadable', () => {
+	it('is kept until RUNNING_TTL_MS after its time ended, and dropped when unreadable', () => {
 		const raw = JSON.stringify(exam);
-		expect(parseRunning(raw, start + RUNNING_TTL_MS)).not.toBeNull();
-		expect(parseRunning(raw, start + RUNNING_TTL_MS + 1)).toBeNull();
+		const end = start + 30 * 60_000;
+		expect(parseRunning(raw, end + RUNNING_TTL_MS)).not.toBeNull();
+		expect(parseRunning(raw, end + RUNNING_TTL_MS + 1)).toBeNull();
 		expect(parseRunning('{', start)).toBeNull();
 		expect(parseRunning(JSON.stringify({ ...exam, items: [] }), start)).toBeNull();
 		expect(parseRunning(JSON.stringify({ ...exam, minutes: 0 }), start)).toBeNull();

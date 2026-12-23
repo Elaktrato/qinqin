@@ -122,8 +122,41 @@ export function questionsOf(items: readonly ExamItem[]) {
 	return items.flatMap((item) => item.questions.map((q) => ({ item, q })));
 }
 
-/** examPayload is an `exam` event's payload, members in this order (docs/contracts/exam-packs/README.md, Exams). */
-export function examPayload(r: Omit<ExamRecord, 'id' | 'ts'>): Record<string, unknown> {
+/**
+ * An `exam` event's payload stays at or under this many bytes of JSON, below a backup's 64 KiB limit for one event
+ * (docs/contracts/exam-packs/README.md, Exams).
+ */
+export const MAX_EXAM_PAYLOAD = 60 * 1024;
+
+function withExplanations(items: readonly ExamItem[], keep: (lang: string) => boolean): ExamItem[] {
+	return items.map((it) => ({
+		...it,
+		questions: it.questions.map((q) => ({
+			...q,
+			explanation: Object.fromEntries(Object.entries(q.explanation).filter(([lang]) => keep(lang)))
+		}))
+	}));
+}
+
+const jsonBytes = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).length;
+
+/**
+ * examPayload is an `exam` event's payload, members in this order (docs/contracts/exam-packs/README.md, Exams). The
+ * copied questions keep their explanation in `languages` only (English and the interface language); when that is
+ * over MAX_EXAM_PAYLOAD, in English only, and when that is still over, none.
+ */
+export function examPayload(
+	r: Omit<ExamRecord, 'id' | 'ts'>,
+	languages: readonly string[] = ['en']
+): Record<string, unknown> {
+	const first = payloadOf({ ...r, items: withExplanations(r.items, (l) => languages.includes(l)) });
+	if (jsonBytes(first) <= MAX_EXAM_PAYLOAD) return first;
+	const english = payloadOf({ ...r, items: withExplanations(r.items, (l) => l === 'en') });
+	if (jsonBytes(english) <= MAX_EXAM_PAYLOAD) return english;
+	return payloadOf({ ...r, items: withExplanations(r.items, () => false) });
+}
+
+function payloadOf(r: Omit<ExamRecord, 'id' | 'ts'>): Record<string, unknown> {
 	const answers: Record<string, number> = {};
 	for (const { q } of questionsOf(r.items)) if (Object.hasOwn(r.answers, q.id)) answers[q.id] = r.answers[q.id];
 	return {
@@ -149,7 +182,8 @@ export function examPayload(r: Omit<ExamRecord, 'id' | 'ts'>): Record<string, un
 export function examEvent(
 	workspaceId: number,
 	r: Omit<ExamRecord, 'id' | 'ts'>,
-	now: number = Date.now()
+	now: number = Date.now(),
+	languages: readonly string[] = ['en']
 ): StudyEventBody {
 	return {
 		id: newUlid(now),
@@ -157,7 +191,7 @@ export function examEvent(
 		device: 'web',
 		ts: new Date(now).toISOString(),
 		type: EXAM_EVENT,
-		payload: examPayload(r)
+		payload: examPayload(r, languages)
 	};
 }
 
