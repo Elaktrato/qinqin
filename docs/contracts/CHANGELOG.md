@@ -5,12 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-
 ## Korean in the Reader (contract 270)
 
 - **`languages/profiles.json`, `ko`**: `wordCounts` and `translation` are true (#209, Korean plan K18): the Reader takes
   Korean books and counts their words, each word led to its dictionary form by the `ko-lemma` rules (particles and
   endings taken off), and the translation exercises' AI review is written for Korean.
+
 ## Korean Hanja, the Hangul keyboard: the profile's `hanja`, search by a word's Hanja, clusters in initial queries (contract 269)
 
 - **`languages/profiles.json`**: every profile gains `hanja` (true for `ko` only, #209, Korean plan K9): the language
