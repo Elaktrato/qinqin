@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	filippo.io/age v1.4.0
-	github.com/anthropics/anthropic-sdk-go/v2 v2.21.0
+	github.com/anthropics/anthropic-sdk-go/v2 v2.23.0
 	github.com/coreos/go-oidc/v3 v3.22.0
 	github.com/fxamacker/cbor/v2 v2.10.0
 	github.com/go-webauthn/webauthn v0.18.2
@@ -13,7 +13,7 @@ require (
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/client_model v0.6.3
 	github.com/prometheus/common v0.74.0
-	golang.org/x/crypto v0.61.0
+	golang.org/x/crypto v0.62.0
 	golang.org/x/image v0.49.0
 	golang.org/x/net v0.65.0
 	golang.org/x/oauth2 v0.38.0

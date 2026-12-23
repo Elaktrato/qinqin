@@ -1,56 +1,1856 @@
 [
 	{
-		"id": "n1-short-text-0001",
+		"id": "n1-short-text-0003",
 		"section": "reading",
 		"type": "short-text",
 		"passage": {
 			"texts": [
 				{
-					"text": "失敗を恐れるなと言うのはたやすい。しかし、失敗した人を責める空気が残る職場で、その言葉は何の意味も持たない。挑戦を本当に促したいのであれば、まず必要なのは、失敗を個人の責任として片付けず、組織全体の学びとして共有する仕組みである。言葉だけの励ましは、かえって人を慎重にさせることさえある。"
+					"text": "設備の点検で「異常なし」という報告が何年も続くと、点検の回数を減らしてはどうかという声が必ず上がる。費用をかけて何も見つからないのは無駄だ、というわけである。だが、異常がないと言えるのは、調べたからだ。調べなければ、異常がないのか、あるのに気づいていないだけなのか、その区別さえつかない。点検の成果は、見つかった故障の数ではなく、安心して使い続けられた日々の長さによって測られるべきものだろう。"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-short-text-0001-1",
-				"stem": "筆者の考えに合うものはどれか。",
+				"id": "n1-short-text-0003-1",
+				"stem": "点検について、筆者はどのように考えているか。",
 				"choices": [
-					"失敗を恐れないよう、繰り返し励ますことが大切だ。",
-					"挑戦を促すには、失敗を共有し学びに変える仕組みが必要だ。",
-					"失敗した人の責任をはっきりさせることが、組織の学びになる。",
-					"慎重な人ほど、職場で新しいことに挑戦しやすい。"
+					"何も見つからなくても、そう確かめられたことに価値がある。",
+					"異常なしという報告は、見落としの可能性があるので信用できない。",
+					"故障をより多く見つけられるように、方法を見直すべきだ。",
+					"何年も異常が見つからなければ、回数を減らして費用を抑えるべきだ。"
 				],
-				"answer": 1,
+				"answer": 0,
 				"explanation": {
-					"en": "The writer says encouragement alone does not help; what is needed is a way to share failures as something the whole organisation learns from."
+					"en": "Only because one has checked can one say that nothing is wrong, and the result should be measured by the days of safe use. Cutting back to save money is the opinion the writer argues against. Finding more faults is exactly the wrong measure (故障の数ではなく). The writer worries about not checking at all, not about reports of 異常なし being wrong.",
+					"ja": "異常がないと言えるのは調べたからであり、点検の成果は安心して使えた日々の長さで測るべきだと述べている。回数を減らして費用を抑えるというのは、筆者が反論している意見である。「見つかった故障の数ではなく」とあるので、多く見つけることを目指すのも合わない。筆者が問題にしているのは調べない場合であって、「異常なし」という報告が信用できないとは述べていない。"
 				}
 			}
 		]
 	},
 	{
-		"id": "n1-short-text-0002",
+		"id": "n1-short-text-0004",
 		"section": "reading",
 		"type": "short-text",
 		"passage": {
 			"texts": [
 				{
-					"text": "ある調査によると、読書量の多い子どもほど語彙が豊かだという。だが、これを根拠に「本を読ませれば語彙が増える」と言い切るのは早計だ。言葉に関心のある子どもが、もともと本を好んで読んでいるだけかもしれないからである。二つのことが同時に見られるからといって、一方が他方の原因だとは限らない。"
+					"text": "会員の皆様\n\nいつも市民プールをご利用いただき、誠にありがとうございます。\nシステムの更新に伴い、9月10日から12日までの3日間、インターネットでのご予約ができなくなります。期間中のご予約は、窓口またはお電話で承ります。\n更新後に初めてログインされる際には、パスワードの再設定が必要です。再設定のご案内は、ご登録のメールアドレスにお送りします。現在お使いでないアドレスが登録されている場合は、ご案内を受け取ることができませんので、9月9日までにご変更をお願いいたします。\nご不便をおかけいたしますが、ご理解のほどよろしくお願いいたします。"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-short-text-0002-1",
-				"stem": "筆者がこの文章で最も言いたいことは何か。",
+				"id": "n1-short-text-0004-1",
+				"stem": "システムの更新前にしておくよう、この文書が会員に求めていることは何か。",
 				"choices": [
-					"読書は子どもの語彙を確実に増やす。",
-					"言葉に関心のない子どもには本を読ませるべきではない。",
-					"二つの事柄が一緒に見られても、因果関係があるとは言えない。",
-					"語彙の豊かな子どもは、読書をする必要がない。"
+					"メールアドレスをまだ登録していない場合、窓口か電話で登録しておくこと",
+					"9月10日から12日までの利用分を、インターネットで予約しておくこと",
+					"パスワードを忘れないように、新しいものに設定し直しておくこと",
+					"登録済みのメールアドレスが古い場合、使えるものに変更しておくこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The only thing to do by 9 September is to change a registered address that is no longer in use, as the reset notice will be sent there. The password is reset after the update, at the first login. Bookings can still be made at the counter or by phone during those three days, so none has to be made beforehand. The counter and the phone are for bookings; registering an address there is not mentioned.",
+					"ja": "9月9日までにするよう求めているのは、使っていないメールアドレスの変更だけである。再設定の案内がそのアドレスに送られるからだ。パスワードの再設定は、更新後に初めてログインするときに行う。3日間の予約は窓口や電話でもできるので、前もって予約しておく必要はない。窓口と電話は予約のためのもので、そこでアドレスを登録するとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "町を歩いていて、空き地の前で足が止まることがある。以前ここに何が建っていたのか、どうしても思い出せないのだ。毎日のように前を通っていたはずなのに、である。私たちは、見慣れたものほど見ていない。見ているつもりで、実は「いつもと同じだ」と確かめているにすぎないのだ。失って初めてその存在に気づくとよく言うが、より正確に言えば、失って初めて、自分がそれを見ていなかったことに気づくのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0005-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"毎日見ているものほど、小さな変化に気づきやすい。",
+					"町の風景は、一度変わってしまうと、元の姿がすぐに忘れられてしまう。",
+					"見慣れたものは、見ているつもりでも実際にはよく見ていない。",
+					"身近なものの大切さは、失ってみなければわからない。"
 				],
 				"answer": 2,
 				"explanation": {
-					"en": "The last sentence states the point: things seen together are not necessarily cause and effect."
+					"en": "The claim is 見慣れたものほど見ていない: we only confirm that things are as usual. The common saying about realising what one had is quoted and then corrected: what we notice is that we had not been looking, not how precious the thing was. Noticing small changes easily is the opposite, and the building was not forgotten after it went; it was never really seen.",
+					"ja": "「見慣れたものほど見ていない」が筆者の主張である。「失って初めて気づく」という言い方は引用したうえで言い直しており、大切さに気づくという話ではない。変化に気づきやすいというのは反対の内容である。また、変わった後に忘れたのではなく、初めからよく見ていなかったのである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "贈り物を選ぶのが苦手だという人は多い。相手の好みを知り尽くしていなければ喜ばれないと思い込んでいるからだ。しかし、好きなものは本人がいちばんよく知っているし、たいていはもう持っている。贈り物の面白さは、むしろ、自分では決して選ばないものが思いがけず生活に入り込んでくるところにある。期待外れに終わることもあるだろう。それでも、人の目に自分がこう映っているのかと知ることは、好みどおりの品を受け取るよりもはるかに得がたい経験である。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0006-1",
+				"stem": "贈り物について、筆者はどのように考えているか。",
+				"choices": [
+					"好みに合わない品でも、使ううちに気に入るようになる。",
+					"受け取る人が、他人から見た自分を知る機会になる。",
+					"相手がまだ持っていないものを選ぶことが何より大切だ。",
+					"相手の好みをよく調べて選べば、必ず喜んでもらえる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer values learning how one appears in another person's eyes more than getting something to one's taste. Studying the other's tastes is the belief the writer calls a mistaken assumption. The text says a gift may miss, not that one comes to like it, and what people already own is mentioned only to show why matching tastes is pointless.",
+					"ja": "最後の文で、人の目に自分がどう映っているかを知ることを、得がたい経験だとしている。好みを調べれば喜ばれるというのは、筆者が思い込みだと述べている考えである。外れることもあるとは言うが、後で気に入るとは述べていない。相手がもう持っているという話は、好みに合わせても面白くない理由として挙げただけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "祖父の残した古い地図を広げると、私の住む町は、至るところが桑畑（注）の記号で埋まっている。その記号は、最近の地図ではもう使われていない。一方、新たに加わったものもある。過去の災害を伝える石碑の記号だ。石碑の多くは、ずっと以前からそこに立っていた。あったのに、描かれていなかったのである。地図は土地の姿をそのまま写すものだと思われている。しかし、何を載せ、何を省くかを決めるのは人だ。地図には、それを作った時代の目が写っている。\n\n（注）桑畑：絹糸を作る虫の餌にする木を植えた畑"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0007-1",
+				"stem": "地図について、筆者が言いたいことは何か。",
+				"choices": [
+					"作る人の考えに左右されず、土地の姿を忠実に写すべきものである。",
+					"使われなくなった記号も、昔を伝えるために残しておくべきである。",
+					"新旧の地図を比べれば、土地の姿がどう変わったかが正確にわかる。",
+					"何が載っているかに、その時代の人々が何を重んじたかが表れる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "People decide what to put in and what to leave out, so a map shows what its age thought important. The stones had been standing there all along without being drawn, so comparing maps does not simply show how the land changed. The writer states that human choice is always involved but does not call for maps free of it, and says nothing about keeping old symbols.",
+					"ja": "何を載せ、何を省くかを人が決める以上、地図にはその時代の人々の関心が表れる、というのが筆者の主張である。石碑は以前からあったのに描かれていなかったのだから、地図の違いがそのまま土地の変化を示すとは言えない。人の選択が入ることは事実として述べているだけで、それを避けるべきだとは言っていない。古い記号を残すべきだとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "大野 様\n\nいつも市立図書館をご利用いただき、ありがとうございます。\n10月5日が返却期限の『川辺の植物図鑑』が、まだ返却されておりません。次の予約が入っており、延長はいたしかねますので、10月20日までに、窓口または返却ポスト（24時間利用可）へお返しください。ご返却が済むまで、新たな貸し出しは停止いたします。\n破損や紛失の場合は、期限までに、必ずお電話でご相談ください。\nなお、本状と行き違いにご返却いただいておりましたら、ご容赦ください。\n\n市立図書館 貸出係"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0008-1",
+				"stem": "この文書の内容に合うものはどれか。",
+				"choices": [
+					"大野さんは、図書館が開いている時間に、この本を返しに行かなければならない。",
+					"この本を返すまで、大野さんはほかの本を借りることができない。",
+					"電話で申し込めば、大野さんは10月20日までこの本を借りることができる。",
+					"この本をなくした場合、大野さんは同じ本を買って返さなければならない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "新たな貸し出しは停止いたします: until the book is back, no other books can be borrowed. An extension is refused because someone else has reserved the book; 20 October is a deadline for bringing it back, not a new loan period. The return box can be used at any hour. If the book has been lost, 大野さん is asked to phone; nothing is said about buying a replacement.",
+					"ja": "「ご返却が済むまで、新たな貸し出しは停止いたします」とあるので、返すまではほかの本を借りられない。次の予約が入っているため、延長は断られている。10月20日は返却を求める期限で、貸し出し期間が延びたのではない。返却ポストは24時間使えるので、開館時間に行く必要はない。紛失した場合については電話で相談するよう求めているだけで、同じ本を買って返すとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "冬の朝、道端の植え込みの枝に、片方だけの手袋が掛けてあった。交番に届けるほどの物ではないが、踏まれるままにしておくのも忍びない。拾った人はそう考えたのだろう。持ち主が戻ってくるかどうかはわからない。戻ってきたとしても、誰が掛けてくれたのかを知ることはない。親切というと、相手の喜ぶ顔が思い浮かぶ。だが、その顔を見ることはないと知りながら、わずかな手間をかけて立ち去る人がいる。見知らぬ者どうしが隣り合う町を住みよくしているのは、案外、この程度の淡い気遣いなのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0009-1",
+				"stem": "筆者の考えに合うものはどれか。",
+				"choices": [
+					"見知らぬ者どうしが声をかけ合うことで、町は住みよい場所になる。",
+					"親切は、相手が喜ぶ顔を見届けてこそ、本当に意味のあるものになる。",
+					"報われたかどうかわからない小さな親切が、町の暮らしを支えている。",
+					"たとえ価値の低い物でも、拾ったら交番に届けるのが町に住む人の務めだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The person who hung up the glove will not learn whether it helped, and the writer thinks that such slight consideration makes a town good to live in. Seeing the other person's happy face is the common idea of kindness that the writer turns away from. The glove is described as not worth taking to the police, and the two people involved do not meet or speak.",
+					"ja": "手袋を掛けた人は、持ち主が喜ぶかどうかを知ることができない。筆者は、そのような淡い気遣いが町を住みよくしていると述べている。相手の喜ぶ顔を思い浮かべるのは親切についての一般的な見方で、筆者は「だが」の後で別の形を示している。手袋は「交番に届けるほどの物ではない」とされている。拾った人と持ち主は顔を合わせることもないので、声をかけ合うという話でもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "庭木を雪から守る囲いを作るのを手伝い、庭師に縄の結び方を教わった。私が力任せに固く結ぶと、庭師は笑って、自分の結び目を見せてくれた。風に揺すられても緩まないのに、端を一度引くと、あっけなくほどける。春になれば囲いは外す。そのときに刃物で切るほかないようでは、結んだうちに入らないのだそうだ。私は丈夫に仕上げることだけを考えていたが、庭師は、結びながら、数か月後にそれをほどく手のことまで考えていた。よい仕事とは、終わらせ方をも形にしておくことなのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0010-1",
+				"stem": "筆者は、どのような仕事をよい仕事だと考えているか。",
+				"choices": [
+					"役目を終えるときのことまで見越した仕事",
+					"どんな力が加わっても形が崩れない丈夫な仕事",
+					"道具に頼らず、手だけで素早く仕上げる仕事",
+					"使った材料が次の年にも無駄にならない仕事"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The gardener ties the rope with the hand that will untie it in spring in mind, and the writer concludes that good work includes how it will come to an end. Sturdiness was the writer's own aim at first, and it turned out not to be enough. A blade is mentioned only as something that should not be needed to undo the knot; speed is not discussed. Nothing is said about using the rope again the next year.",
+					"ja": "庭師は、春に縄をほどくときのことまで考えて結んでいる。筆者はそこから、終わらせ方をも形にしておくのがよい仕事だと考えている。丈夫に仕上げることは、筆者が初めに目指していたことで、それだけでは足りないとわかったのである。刃物の話は、切らなければほどけない結び方ではいけないという意味で、道具を使わないことや仕上げる速さを述べたものではない。縄を次の年にも使うという話はない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "よく通る声で断言されると、中身を確かめもしないうちにうなずいてしまうことがある。声の大きさは、話の正しさとは何の関係もないはずなのに、である。以前、会議の録音を文字に起こす仕事をして、そのことを思い知らされた。その場では圧倒された発言が、文字にしてみると、同じ主張の繰り返しでしかなかった。一方、誰も取り上げなかった小さな声の一言が、問題の核心を突いていた。それ以来、私は、迫力のある発言ほど、頭の中で音を消し、文字に置き換えて聞くようにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0011-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"会議での発言は、後で確認できるように文字に残しておくべきだ。",
+					"声の大きい人の意見は内容が乏しいので、聞き流してもかまわない。",
+					"声の小さい人も、自分の意見を堂々と述べられるようになるべきだ。",
+					"話し方の勢いに惑わされず、話の内容そのものを見極めるべきだ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer turns forceful remarks into text in the mind so as to judge only what is said. Quiet speakers are not asked to change; it was the listeners who missed the point. Writing the recording down is how the writer noticed the problem, not advice for meetings. One loud speaker's words proved empty, but the writer listens to forceful remarks more carefully and does not ignore them.",
+					"ja": "迫力のある発言ほど文字に置き換えて聞くというのは、声の力に影響されずに、内容だけを判断するためである。声の小さい人に話し方を変えるよう求めてはいない。録音を文字に起こしたのは、問題に気づいたきっかけであって、会議の発言を記録するべきだという主張ではない。大きな声の発言に中身がなかった例はあるが、筆者はそのような発言を注意して聞こうとしているのであって、聞き流してよいとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "隣の家の奥さんとは、もう二十年来の付き合いになるが、今でも互いに敬語で話している。水くさいと言う人もいる。だが、旅行の間に鍵を預け合い、家族の病気のことまで相談できるのは、むしろこの敬語のおかげだと私は感じている。ここから先へは踏み込まないという線が、言葉の上に引いてある。だから、お互いに安心して、その線のすぐそばまで近づけるのだ。敬語は人を遠ざけるものと思われがちだが、長く近くにいるための手すりにもなるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0012-1",
+				"stem": "敬語について、筆者はどのように考えているか。",
+				"choices": [
+					"一定の距離が保たれるため、かえって安心して親しく付き合える。",
+					"親しい相手にこそ、日ごろの感謝を表すために使うことが望ましい。",
+					"使い続けているかぎり、個人的な悩みまで打ち明けることは難しい。",
+					"付き合いが長くなるにつれて、使わずに話すほうが自然になっていく。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The line drawn by polite speech lets both come close without worry. That long friends should drop it is closer to the view of those who say 水くさい, not the writer's. The writer speaks of a line not to be crossed, not of showing thanks. The two do talk about illness in the family, so it does not stop them from sharing private matters.",
+					"ja": "踏み込まないという線があるからこそ、安心して近づけると述べている。長い付き合いなら敬語をやめるほうが自然だというのは、「水くさい」と言う人に近い考えで、二十年来敬語を続けている筆者の考えではない。筆者が注目しているのは相手との距離で、感謝を表すことではない。家族の病気のことまで相談しているのだから、個人的な悩みを打ち明けにくいというのも合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "扇風機の調子が悪くなり、買い替えも覚悟して町の修理店に持ち込んだ。店主は、分解する前に、いつ、どんな音がするのかと私に尋ねた。答えようとして、言葉に詰まった。もう十五年、夏になれば毎日のように使っていながら、音に耳を澄ましたことなど一度もなかったのだ。油を差してもらうと、羽根は再び軽やかに回り始めた。その夏、私は、風の強さを変えたときのわずかな音の違いまで聞き分けられるようになった。__直ったのは機械だけではなかった__らしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0013-1",
+				"stem": "__直ったのは機械だけではなかった__とは、どういうことか。",
+				"choices": [
+					"調子が悪いのは一か所だけだと思っていたが、ほかにもあったということ",
+					"自分も、使っている物の様子に注意を向けるようになったということ",
+					"自分も、機械の簡単な故障なら直せるようになったということ",
+					"新品に買い替えたいと思っていた気持ちが、すっかり消えたということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer had never listened to the machine and now hears small changes in its sound: the writer's own inattention was put right too. Hearing the changes is not the same as being able to repair the machine. The fan ran again once it was oiled, and no second fault is mentioned. The writer was prepared to buy a new one, but did not wish to.",
+					"ja": "それまで音を気にしたこともなかった筆者が、わずかな変化まで聞き分けるようになった。つまり、物に無関心だった自分の態度も改まったということである。音を聞き分けられることと、故障を直せることとは違う。油を差しただけで再び回り始めており、ほかの故障の話はない。買い替えは「覚悟して」いただけで、買い替えたいと思っていたわけではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "居住者の皆様\n\n給水ポンプの交換に伴う断水のお知らせ\n\n10月15日（木）の9時から16時まで、給水ポンプの交換を行います。この間、全戸で水が使えません。トイレも流せなくなりますので、必要な分の水を前日までにためておいてください。1階集会室のトイレは、ポンプを通さない別の水道管を使っているため、当日もご利用いただけます。\n断水の終了直後は、濁った水が出ることがあります。初めに洗面所などの蛇口から透明になるまで水を流し、給湯器や洗濯機はその後でお使いください。\n作業が長引く場合は、館内放送でお知らせします。\n\n管理組合"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0014-1",
+				"stem": "断水が終わった後にすることとして、このお知らせに書かれていることは何か。",
+				"choices": [
+					"ためておいた水を使い切ってから、蛇口の水を使い始めること",
+					"給湯器のお湯を、濁りがなくなるまで流し続けること",
+					"給湯器などを使う前に、蛇口の水を透明になるまで流すこと",
+					"水が濁っていたら、透明になるまで集会室の水を使うこと"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Residents should first run a tap such as the one in the washroom until the water is clear, and only then use the water heater or washing machine. Running the heater while the water is cloudy is exactly what the order is meant to avoid. The meeting room toilet is for the time without water, and nothing is said about using up the stored water.",
+					"ja": "まず洗面所などの蛇口から透明になるまで水を流し、給湯器や洗濯機はその後で使うように書かれている。濁っている間に給湯器のお湯を流すと、この順番に反することになる。集会室のトイレは断水中に使えるもので、終わった後の話ではない。ためておいた水を使い切るようにとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "用事のある日に限って、寄り道がしたくなる。郵便局へ急ぐ途中で古道具屋の店先をのぞき、知らない路地に入り込んでしまう。それなら時間のある休日にゆっくり歩けばよさそうなものだが、改めて同じ路地を訪ねてみると、これが案外つまらない。寄り道には、本来向かうべき場所が要るのだ。そこから少しだけ外れているという後ろめたさが、何でもない店先を輝かせる。予定のない暮らしに憧れる人は多いが、予定がすっかり消えてしまえば、寄り道の楽しみもまた消えるのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0015-1",
+				"stem": "寄り道について、筆者はどのように考えているか。",
+				"choices": [
+					"用事を後回しにするので、後ろめたさで楽しめなくなる。",
+					"予定に縛られない暮らしをすれば、もっと楽しめるようになる。",
+					"行くべきところが別にあるからこそ、楽しく感じられる。",
+					"時間を気にせずに済む休日にしてこそ、よさが味わえる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A detour needs a place one ought to be going to; being slightly off course is what makes it shine. On a free day the same alley was dull, so holidays are not better. The feeling of guilt (後ろめたさ) adds to the pleasure instead of spoiling it, and a life without plans would make the pleasure vanish.",
+					"ja": "「寄り道には、本来向かうべき場所が要る」とあり、そこから外れていることが楽しさを生むと述べている。休日に訪ねた路地はつまらなかったのだから、休日のほうがよいというのは逆である。後ろめたさは楽しみを奪うのではなく、店先を輝かせるものとして書かれている。予定のない暮らしでは、寄り道の楽しみも消えると述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "催しの記録係をしていた頃、来場者数の報告には「約二千人」と書くことにしていた。手元の計数器が千九百八十七を示していても、である。上司には手抜きだと言われた。確かに、一の位まで書いてあるほうが、きちんと数えたという印象を与える。だが、出入り自由の会場では、一度外に出て戻ってきた人を二度数えてしまうし、裏口から入った人は数に入らない。端数まで示せば、知りもしないことを知っているかのように見せることになる。おおよその数で書くのは、私なりの正直さだった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0016-1",
+				"stem": "筆者が来場者数を「約二千人」と書いていたのはなぜか。",
+				"choices": [
+					"おおよその数字を示すほうが、きちんと数えたと信じてもらえるから",
+					"出入りの多い会場では、来場者を計数器で数えること自体ができないから",
+					"細かい数字よりも、切りのよい数字のほうが読む人の印象に残るから",
+					"細かい数字を示すと、実際以上に正確だという印象を与えてしまうから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The counter gave an exact figure, but some people were counted twice and others not at all, so showing the last digit would claim knowledge the writer did not have. It is the exact figure, not the round one, that looks carefully counted. The writer did have a reading from the counter, and how memorable a number is does not come up.",
+					"ja": "二度数えた人や数えられなかった人がいるのに端数まで示せば、「知りもしないことを知っているかのように見せる」ことになる、と述べている。きちんと数えたという印象を与えるのは、おおよその数ではなく細かい数字のほうである。計数器は実際に使っており、その数字が正確とは限らないことが問題なのである。読む人の印象に残りやすいかどうかには触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "お客様各位\n\n当社製品をご愛用いただき、誠にありがとうございます。\nこのたび、折りたたみ式踏み台「ステップ・ミニ」の一部に、脚の留め具が外れるおそれのあることが判明いたしました。つきましては、裏面の製造番号がKで始まる製品を回収し、代金をお返しいたします。\n該当する製品をお持ちの方は、直ちにご使用を中止し、当社のお客様相談窓口までお電話ください。返送用の箱をお送りいたします。販売店では回収を行っておりません。なお、領収書は不要です。Kで始まらない製品は、引き続き安心してお使いいただけます。\nご迷惑をおかけし、誠に申し訳ございません。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0017-1",
+				"stem": "「ステップ・ミニ」を持っている人は、どうすればよいか。",
+				"choices": [
+					"製造番号にかかわらず、すぐに使うのをやめて、窓口に電話をする。",
+					"製造番号を確かめ、Kで始まっていれば、使うのをやめて窓口に電話をする。",
+					"製造番号を確かめ、Kで始まっていれば、買った店に持って行って代金を受け取る。",
+					"製造番号を確かめ、Kで始まっていれば、領収書を添えて箱に入れ、窓口に送る。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only products whose number starts with K are being recalled, and their owners are to stop using them and phone. Others may go on using theirs, so the number does matter. Shops do not take the product back. A box is sent after the phone call, and no receipt is needed.",
+					"ja": "回収の対象は製造番号がKで始まる製品だけで、持っている人は使用を中止して電話をするよう求められている。それ以外の製品はそのまま使えるので、番号にかかわらず使用をやめる必要はない。販売店では回収を行っていない。返送用の箱は電話の後に送られてくるもので、領収書も不要だとある。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "外国の市場で、三百七十の値がついた品に五百の札を出したときのことだ。店主は品物を私の手に載せて「三百七十」と言い、硬貨を一枚ずつ足しながら、「三百八十、四百、五百」と数え上げた。暗算が苦手なのだろうかと、初めは思った。だが、差額だけを黙って渡されれば、客はそれが正しいかどうか、自分で計算し直さなければならない。足していく数え方なら、目の前で一緒に数えるだけで済む。あれは計算の仕方である前に、相手に疑う手間をかけさせないための作法だったのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0018-1",
+				"stem": "店主の数え方を、筆者はどのように捉えているか。",
+				"choices": [
+					"釣り銭が正しいことを、客が楽に確かめられるようにする心遣い",
+					"計算の苦手な店主が、釣り銭を間違えないようにするための工夫",
+					"客にも差額を計算させて、間違いを防ごうとする用心深い習慣",
+					"釣り銭をごまかしているのではないかと、客に疑わせてしまうやり方"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Counting up lets the customer check simply by counting along, so the writer sees it as good manners towards the customer. That the owner was bad at sums is the writer's first guess, which is dropped. Having to work out the difference is the burden when the change is handed over in silence, and the method removes the need for suspicion; it does not cause it.",
+					"ja": "一緒に数えるだけで正しいとわかるので、「相手に疑う手間をかけさせないための作法」だと述べている。暗算が苦手だというのは最初に思ったことで、後で考えを改めている。客が差額を計算しなければならないのは、黙って釣り銭を渡される場合である。疑わせるのではなく、疑わずに済むようにするやり方である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "仕事に追われ、三味線の稽古をひと月まるまる休んでしまった。それでも月謝を持って行くと、師匠は当然のように受け取り、袋に判を押して返してくれた。一度も教わっていないのにと、釈然としない気持ちがなかったと言えばうそになる。ところが、稽古場に上がると、私の座布団がいつもの場所に敷いてあった。聞けば、休んでいる間も、火曜の七時には誰も入れずにいたのだという。私が払っていたのは、教わった分の代金というより、いつでも戻れる場所の代金だったらしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0019-1",
+				"stem": "月謝について、筆者が気づいたことは何か。",
+				"choices": [
+					"休んでいる間も自分の席を空けておいてもらう費用でもあった。",
+					"休んだ分の稽古を、後の月にまとめて受けるための費用でもあった。",
+					"稽古を休まないように、自分を励ますための費用でもあった。",
+					"師匠が新しい弟子を迎える準備をするための費用でもあった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The master had kept Tuesday at seven free for the writer all month, so the fee pays for いつでも戻れる場所. Making up missed lessons is not mentioned. Motivation to attend is a common view of such fees, but the text does not say it. The master let nobody else in, so the money was not for taking on new pupils.",
+					"ja": "師匠は火曜の七時を誰にも使わせずに空けており、筆者は、月謝を「いつでも戻れる場所の代金」だったと考えている。休んだ分を後で教えてもらうという話はない。休まないように励ますためというのは、よくある見方だが、本文では述べていない。師匠はほかの人を入れずにいたのだから、新しい弟子を迎えるためでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "友人の大森は、待ち合わせというと必ず本屋を選ぶ。それも「三階の、地図の棚の前」というように細かい。よほど本が好きなのだと思っていたが、ある日、電車が止まり、私は四十分も遅れてしまった。息を切らして駆け込むと、大森は登山地図から顔を上げ、「もう来たの」と少し残念そうに言った。おかげで、用意していたおわびの言葉は宙に浮いてしまった。考えてみれば、待つのが苦にならない場所とは、待たせる側にとってもありがたい場所である。大森が選んでいたのは、案外、そちらのほうだったのかもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0020-1",
+				"stem": "大森が本屋を選ぶ理由を、筆者はどのように考えるようになったか。",
+				"choices": [
+					"相手が遅れたことを、それとなく気づかせるため",
+					"細かく場所を決めて、互いに迷わず会えるようにするため",
+					"相手が来るまでの間、好きな本を思う存分読むため",
+					"遅れてくる人が、負い目を感じずに済むようにするため"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "そちら refers to a place that is also welcome for the one who keeps others waiting: thanks to it, the writer did not even need the apology. Reading to one's heart's content is what the writer believed at first (よほど本が好き). The exact spot is mentioned as a habit, not as the reason, and 大森 plays the lateness down instead of hinting at it.",
+					"ja": "「そちら」は、「待たせる側にとってもありがたい場所」を指す。筆者も、おわびを言わずに済んだ。好きな本を読むためというのは、初めに思っていた理由である。場所を細かく言うのは大森の習慣として挙げられているだけで、迷わないためだとは述べていない。大森の言葉は遅れを気にさせないもので、遅れたことを気づかせようとはしていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "手帳の来週の日曜に、「予定なし」と書き込んである。何もないなら空欄にしておけばよさそうなものだが、空欄は、見る人が見れば空席である。「その日、空いてる？」と聞かれて正直にうなずいているうちに、頼まれ事や付き合いで埋まってしまう。何も決めずに過ごす一日は、待っていれば巡ってくるものではなく、ほかの用事と同じように、先に押さえておかなければ手に入らない。だから私は、尋ねられたらこう答えることにしている。「あいにく、その日はふさがっていまして」。うそをついたつもりは少しもない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0021-1",
+				"stem": "筆者が「うそをついたつもりは少しもない」と言うのはなぜか。",
+				"choices": [
+					"断りにくい相手には、理由を言わないほうが親切だから",
+					"何もしない日を過ごすことも、一つの予定だと考えているから",
+					"日曜までには、頼まれ事や付き合いで実際に埋まってしまうから",
+					"疲れを取るために休むことは、仕事と同じくらい大切だから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer books the free day in advance like any other engagement, so saying that the day is taken is true for them. Being filled up by other people's requests is what the writer wants to prevent. Kindness in refusing is not discussed, and the text speaks of a day with nothing decided, not of rest from tiredness.",
+					"ja": "筆者は、何も決めずに過ごす日を「ほかの用事と同じように」前もって押さえているので、「ふさがっている」という答えは本当のことになる。頼まれ事で埋まるのは、筆者が避けようとしていることである。断り方の親切さについては述べていない。また、何も決めない一日の話であって、疲れを取るための休みの大切さを述べているのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "社員各位\n\n会議室の予約方法の変更について\n\n予約されたまま使われていない会議室が目立つため、11月2日（月）より、次のように改めます。\n1　開始時刻を15分過ぎても、入り口の端末で入室の登録がない場合、予約は自動的に取り消されます。\n2　毎週・毎月の会議のための「繰り返し予約」は廃止します。すでに入っている11月2日以降の繰り返し予約は、10月23日（金）にすべて削除されます。引き続き必要な分は、26日（月）以降、1回ずつ予約し直してください。\nなお、1回ごとの予約は、変更後もそのまま有効です。\n\n総務部"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0022-1",
+				"stem": "今、毎週の会議のために繰り返し予約をしていて、11月以降も会議を続ける社員は、どうすればよいか。",
+				"choices": [
+					"今の予約は有効なので、毎回15分以内に入室の登録だけをする。",
+					"11月2日以降に、繰り返し予約の登録を入り口の端末でし直す。",
+					"10月26日以降に、必要な日の分を一つずつ改めて予約する。",
+					"10月23日までに、不要になった日の予約を自分で削除する。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Repeat bookings from 2 November on will be deleted, and what is still needed must be booked again one by one from 26 October. The deletion on 23 October is automatic, so nobody has to delete anything. Repeat bookings are abolished, and the terminal at the door is for checking in. Only single bookings stay valid.",
+					"ja": "11月2日以降の繰り返し予約は削除されるので、必要な分は10月26日以降に1回ずつ予約し直す。10月23日の削除は一斉に行われるもので、自分で削除する必要はない。繰り返し予約は廃止されるうえ、入り口の端末は入室の登録に使うものである。変更後もそのまま有効なのは、1回ごとの予約だけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "方言が消えていくのは、若い人が使わなくなったからだとよく言われる。だが、夏に帰省したとき、私は別のことに気づいた。隣の人と威勢のいい土地の言葉でしゃべっていた祖母が、私のほうへ向き直ったとたん、よそ行きの言葉に切り替えたのである。わからないと困るだろう、という気遣いなのだ。ありがたいことだが、聞かされたことのない言葉を、使えるようになるはずもない。方言は、話す人がいなくなるより先に、若い世代に向けられなくなるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0023-1",
+				"stem": "方言が消えていくことについて、筆者はどのように考えているか。",
+				"choices": [
+					"年配の人が若い人に方言で話さなくなることから始まっている。",
+					"相手に通じる言葉を選んだ結果なので、受け入れるべきである。",
+					"若い人が方言に関心を失い、使おうとしなくなったことが原因である。",
+					"年配の人どうしでも、方言で話すことが少なくなってきている。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last sentence says that before its speakers are gone, dialect stops being addressed to the young, and the grandmother's switch is the example. That the young stopped using it is the common view that the writer sets against this. The grandmother does speak dialect with her neighbour. The writer is grateful for the consideration, but does not say that the loss should be accepted.",
+					"ja": "最後の文で、話す人がいなくなるより先に、方言が若い世代に向けられなくなると述べている。祖母が「私」に対して言葉を切り替えたことがその例である。若い人が使わなくなったからだというのは、よく言われる説明として挙げ、別の見方を示している。祖母は隣の人とは方言で話しているので、年配の人どうしで減っているとは言えない。気遣いを「ありがたい」とは言うが、方言が消えることを受け入れるべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "『町の水路をたどる』講演会にお申し込みの皆様\n\n11月8日（土）の講演会は、お申し込みが予定の人数を超えたため、会場を中央公民館から市民文化ホールに変更いたします。開演は予定どおり午後2時です。\nお手元の受講票は、会場名が変更前のままですが、そのままお使いいただけます。\n市民文化ホールには駐車場がございません。お車の方は、中央公民館の駐車場をご利用のうえ、午後1時15分に同館の正面玄関を出る送迎バス（無料、予約不要）にお乗りください。\nご都合が悪くなった方は、11月5日（水）までにお電話でお知らせください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0024-1",
+				"stem": "この講演会に車で行く人は、どうすればよいか。",
+				"choices": [
+					"市民文化ホールに車を止めて、2時までに受付を済ませる。",
+					"11月5日までに電話をして、送迎バスの席を予約しておく。",
+					"中央公民館で新しい受講票を受け取り、送迎バスに乗る。",
+					"中央公民館に車を止め、1時15分のバスで会場へ行く。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The new hall has no car park, so drivers park at 中央公民館 and take the 1.15 shuttle bus from there. The old ticket can be used as it is, so no new one is handed out. Parking at 市民文化ホール is not possible. The bus needs no booking; the call by 5 November is for people who can no longer come.",
+					"ja": "市民文化ホールには駐車場がないので、中央公民館に車を止め、そこから出る午後1時15分の送迎バスに乗る。受講票はそのまま使えるので、新しいものを受け取る必要はない。市民文化ホールに車を止めることはできない。送迎バスは予約が要らず、11月5日までの電話は、都合が悪くなった人がするものである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "引っ越した先の町で、いつものようにプラスチックの容器を洗って資源の袋に入れたところ、収集されずに残されていた。ここでは燃えるごみなのだという。ずいぶん遅れた町だ、と初めは思った。ところが聞いてみると、この町ではごみを燃やした熱で温水プールを温めており、容器を遠くの工場まで運んで再生するよりも無駄が少ないのだそうだ。同じ物でも、その先に何が待っているかによって、正しい捨て方は変わる。分別の表に書かれているのは、物の性質というより、町の事情なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0025-1",
+				"stem": "ごみの分別について、筆者が言いたいことは何か。",
+				"choices": [
+					"容器の汚れ具合によって、資源になるかどうかが変わる。",
+					"町ごとに分け方が違うと住民が混乱するので、統一するべきである。",
+					"正しい分け方は、集めた後にどう処理されるかによって決まる。",
+					"容器は再生するよりも、燃やして熱を利用するほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The same item is rightly thrown away in different ways depending on what comes next (その先に何が待っているか), so the sorting table shows the town's circumstances. The writer was surprised by the difference but does not ask for one rule for all. Burning being less wasteful is a fact about this town, not a general claim. The container was washed, and dirt is not what decided the matter.",
+					"ja": "「その先に何が待っているか」、つまり集めた後の処理のしかたによって正しい捨て方は変わり、分別の表はその町の事情を表していると述べている。町による違いに驚いてはいるが、統一するべきだとは述べていない。燃やすほうが無駄が少ないのはこの町の場合で、どこでもそうだとは言っていない。容器は洗ってあり、汚れ具合で扱いが変わったのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "字が汚いと言われ続けてきた私は、一念発起して、通信講座で練習したことがある。おかげで、仕事の打ち合わせの記録も見違えるほど整った。ところが、後で読み返すと、どの行も同じ顔をしていて、どこが肝心だったのかが伝わってこない。以前の記録では、慌てて書き殴った箇所こそ、話が大きく動いたところだったのだ。人に渡す書類なら、丁寧に書くに越したことはない。だが、自分のための覚え書きでは、字の乱れもまた、書き留めた内容の一部なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0026-1",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"人に渡す書類でも、重要な箇所は勢いのある字で書くほうがよい。",
+					"自分用の記録では、字の乱れが大事な箇所を知る手がかりになる。",
+					"字を整えることに気を取られると、話の内容を聞き逃してしまう。",
+					"丁寧な字で書いた記録ほど、後で読み返したときに理解しやすい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In the old notes the scrawled parts were where the talk took a turn, so in notes for oneself the untidiness is part of the content. The neat notes were the ones that did not show what mattered. For papers given to others the writer recommends careful writing. Missing what is said because of attention to one's hand is not mentioned; the trouble appeared only on rereading.",
+					"ja": "以前の記録では、書き殴った箇所が、話の大きく動いたところだったので、自分のための覚え書きでは字の乱れも内容の一部だと述べている。整った字の記録は、読み返しても肝心なところが伝わらなかったので、理解しやすいというのは逆である。人に渡す書類は丁寧に書くのがよいとしている。問題は読み返したときのことで、話を聞き逃したとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ラジオの相談番組で、昆虫の研究者が、子どもの質問に「それはわかりません」と答えるのを聞いた。正直な人だと感心したが、話はそこで終わらなかった。ここまでは観察で確かめられている、この先はまだ誰も調べていない、と説明が続いたのである。わからないと言うだけなら、何も知らない私にもできる。しかし、どこから先がわからないのかを示せるのは、その手前までを知り尽くした人だけだ。あの一言は、降参の印ではなく、知識の地図に引かれた境界線だったのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0027-1",
+				"stem": "研究者の「わかりません」について、筆者はどのように考えているか。",
+				"choices": [
+					"質問した子どもに、自分で調べるよう促すための答えだ。",
+					"解明されている範囲を熟知しているからこそ言えることだ。",
+					"専門家も一般の人と同じだと感じさせる、親しみやすい言葉だ。",
+					"知識の不足を隠さずに認める、誠実な態度の表れだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer says that only someone who knows everything up to the border can show where the unknown begins. Honesty was the first impression (正直な人だと感心したが), which the text then goes beyond. The writer can also say わからない, but this is contrasted with the expert, not called the same. That nobody has studied it yet is information, not a request to the child.",
+					"ja": "どこから先がわからないのかを示せるのは、その手前までを知り尽くした人だけだと述べている。正直だというのは最初に受けた印象で、「感心したが」の後で、それだけではないと論を進めている。何も知らない筆者も「わからない」とは言えるが、それは研究者との違いを示すための例である。「まだ誰も調べていない」は現状の説明で、子どもに調べるよう促してはいない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "山口 恵 様\n\n星見坂印刷の採用担当、森と申します。このたびはデザイナー職にご応募いただき、ありがとうございます。\nぜひ面接にお越しいただきたく、次の日程のうち、ご都合のつくものをすべて、6月12日（金）までにご返信ください。\n・6月17日（水）14時\n・6月18日（木）10時\n・6月19日（金）16時\nどの日程もご都合がつかない場合は、ご希望の日時を二つ以上お書きください。日時は15日（月）にこちらからお知らせします。\nなお、作品の見本は、面接の当日ではなく、ご返信の際に添付してお送りください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0028-1",
+				"stem": "山口さんは、三つの日程のうち二つに都合がつく。山口さんはどのように返信すればよいか。",
+				"choices": [
+					"その二つの日程に、ほかの希望の日時を二つ以上加えて知らせる。",
+					"その二つから希望する一つを選んで知らせ、作品の見本を添付する。",
+					"その二つの日程を両方とも知らせ、作品の見本は当日持参すると伝える。",
+					"その二つの日程を両方とも知らせ、作品の見本を添付する。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The mail asks for all the dates that suit (ご都合のつくものをすべて) and for the samples to be attached to the reply. Picking one of the two ignores すべて, as the company sets the date. Bringing the samples on the day is expressly ruled out, and other dates are wanted only from someone who can make none of the three.",
+					"ja": "「ご都合のつくものをすべて」とあるので、二つとも知らせ、作品の見本を返信に添付する。日時は会社が決めるので、自分で一つに絞るのは指示に合わない。見本は「面接の当日ではなく」とあり、当日に持っていくのではない。ほかの希望日時を書くのは、三つの日程のどれも都合がつかない場合だけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "自転車の長距離レースでは、集団から抜け出した数人が、違うチームに属しているのに、代わる代わる先頭を走ることがある。先頭は風をまともに受けて消耗するので、一人に任せきりにすれば、やがて全員が後ろの集団にのみ込まれてしまうからだ。もちろん、ゴールが近づけば、力を貸し合うのをやめて競り合う。彼らは、勝負を忘れて助け合っているわけではない。勝ちたいからこそ、勝負のできる場所まで互いを連れていくのである。競争と協力は正反対のものとされるが、協力があって初めて成り立つ競争もあるのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0029-1",
+				"stem": "筆者によると、違うチームの選手たちが力を貸し合うのはなぜか。",
+				"choices": [
+					"ゴールの前で競り合うと、全員が消耗してしまうから",
+					"勝ち負けよりも、互いに助け合うことを大切にしているから",
+					"優勝を争える位置に残るには、競争相手の力も必要だから",
+					"後ろの集団にいる同じチームの選手を、風から守りたいから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They take turns at the front so that none of them is caught before the finish: 勝ちたいからこそ. Valuing help above winning is exactly what the text denies (勝負を忘れて助け合っているわけではない). What wears them out is the wind at the front, not the final sprint, which they do ride against each other. Team-mates in the main group are not mentioned.",
+					"ja": "交代で先頭を走らなければ全員が後ろの集団に追いつかれるので、勝負のできる場所まで互いを連れていくのだと述べている。勝ち負けより助け合いを大切にしているという見方は、「勝負を忘れて助け合っているわけではない」と否定されている。消耗するのは先頭で風を受けるからで、ゴール前の競り合いは実際に行っている。後ろの集団にいる仲間を守るという話は出てこない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "会議の終わりに「反対の方はいませんか」と尋ねると、たいてい誰も口を開かない。進行役になりたての頃、私はそれを賛成の印だと受け取っていた。ある日、言い方を変えて「この案で困る人がいるとしたら、どんな人でしょう」と聞いてみた。すると、次々に手が挙がったのである。自分は反対だと名乗るには覚悟が要るが、誰かの困り事としてなら話しやすい。あの沈黙は、意見がないことを示していたのではない。意見を言いにくくする聞き方をしていると、私に教えていたのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0030-1",
+				"stem": "会議での沈黙について、筆者が気づいたことは何か。",
+				"choices": [
+					"沈黙の原因は、自分の問いかけ方のほうにあった。",
+					"沈黙が続くのは、意見をまとめる時間が足りないからだった。",
+					"黙っていた人は、全員がその案に反対していた。",
+					"黙っていた人は、ほかの人が困ることに無関心だった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With a different question the hands went up, so the silence came from a way of asking that made it hard to speak. The text does not say that everyone was against the plan, only that people had something to say. They did speak about people who might have trouble, so they were not indifferent, and lack of time is not mentioned.",
+					"ja": "聞き方を変えると次々に手が挙がったことから、意見を言いにくくする聞き方をしていたことに気づいたのである。言いたいことのある人がいたとは言えるが、全員が反対だったとは述べていない。誰かの困り事として進んで話したのだから、無関心だったのでもない。考える時間が足りないという話は出てこない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "母に煮物の作り方を尋ねると、しょうゆの量は「適当」だと言う。それでは困るので、母が注ぐ前と後の瓶の重さを量ってみた。三日続けて量ったが、三日とも違う。やはりいい加減なのかと思いかけて、気がついた。一日目の大根は太くて水気が多く、二日目のは小ぶりで、三日目には芋も入っていた。変わっていたのは、母の手元ではなく鍋の中身だったのだ。量を決めて毎回そのとおりに入れるほうが、よほど鍋の中を見ていないことになる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0031-1",
+				"stem": "母の作り方について、筆者はどのように考えているか。",
+				"choices": [
+					"量をあまり気にせず、その日の気分で味付けをしている。",
+					"量を決めてそのとおりに入れれば、もっとおいしくなる。",
+					"長年の経験から、量らなくても毎回同じ量を入れている。",
+					"材料をよく見て、それに合わせて量を加減している。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The amount changed because the daikon and the other ingredients changed, so the mother was looking at what was in the pot. The weights differed on all three days, so it is not the same amount each time. That she was careless is what the writer nearly concluded before noticing the ingredients. Using a fixed amount is described as not looking into the pot.",
+					"ja": "量が違っていたのは、大根などの材料が日によって違っていたからで、母は鍋の中身を見て加減していたのである。三日とも量は違ったので、毎回同じ量ではない。気分しだいのいい加減な味付けだというのは、筆者が思いかけて、すぐに改めた考えである。量を決めて入れることについては、鍋の中を見ていないことになると述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "近所の公園から、大勢でつかまって回る遊具が姿を消した。けがをした子がいたのだから、やむを得ない判断だと思う。ただ、跡に植えられた芝生を見るたびに、思い出すことがある。あの遊具には、いつも外側で押す役の子がいた。小さい子が乗ってくると、誰に言われたわけでもないのに、その子は押す力を弱めるのだった。勢いがつきすぎるとどうなるか、身をもって知っていたからだろう。__消えたのは、遊具だけではない__ような気がする。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0032-1",
+				"stem": "__消えたのは、遊具だけではない__とあるが、筆者はほかに何が消えたと考えているか。",
+				"choices": [
+					"危険を知り、相手に合わせて力を加減する機会",
+					"年の違う子どもたちが、一緒に集まれる広い場所",
+					"けがをした子を、周りの子が助けようとする気持ち",
+					"子どもが危ない遊びをしないように見守る大人の目"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The child who pushed had felt the danger and so eased off for the little ones; without the ride there is no such chance to learn that. The text mentions a child who was hurt, but not children helping. The park is still there, now with grass, so the space has not gone. The child eased off without being told by anyone, and adults watching over them do not appear.",
+					"ja": "押す役の子は、危なさを身をもって知っていたから、小さい子のために力を弱めた。遊具とともに、そうした加減を覚える機会もなくなったと感じている。けがをした子がいたとはあるが、助け合う気持ちの話はしていない。跡は芝生になっており、場所そのものがなくなったのではない。力を弱めたのは「誰に言われたわけでもない」ことで、見守る大人には触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "贈り物を注文すると、きれいに包まれて相手の家へ直接届く時代である。便利だが、どこか物足りない。店で買っていたころは、店員が紙を折る数分の間、することもなく待たされた。無駄な時間だと思っていたが、私はその手元を眺めながら、相手が箱を開けるときの顔を思い浮かべたり、添える言葉を考え直したりしていたのだ。今年の母の誕生日には、品物を自宅に届けてもらい、自分で包んでみた。角がそろわず、何度もやり直した。__久しぶりに贈り物をした気がした__。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0033-1",
+				"stem": "__久しぶりに贈り物をした気がした__とあるが、なぜか。",
+				"choices": [
+					"苦労して包んだことを、母がとても喜んでくれたから",
+					"ここ数年、母の誕生日に何も贈っていなかったから",
+					"包みながら、受け取る母のことを思う時間が持てたから",
+					"店に足を運び、時間をかけて品物を選ぶことができたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "While the shop assistant wrapped, the writer used to think about the person who would open the box. Wrapping the present at home brought that time back. The item was ordered and delivered, not chosen in a shop. The mother's reaction is not described, and nothing says that there had been no presents in recent years; what had been missing was the time spent thinking of the other person.",
+					"ja": "店で包装を待つ間、筆者は相手のことを考えていた。自分で包むことで、その時間を取り戻したのである。品物は届けてもらったもので、店で選んだのではない。母が喜んだかどうかは書かれていない。何も贈っていなかったとも述べておらず、欠けていたのは相手を思いながら過ごす時間である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "保護者の皆様\n\n園内で感染性胃腸炎と診断されるお子さんが増えています。\nおう吐や下痢の症状があったお子さんは、症状が治まり、普段どおりの食事がとれるようになってから登園してください。その際は、保護者の方がご記入になった「登園届」をお出しください。医師の証明書は必要ありません。\nおう吐などで汚れた衣類は、感染が広がるのを防ぐため、園では洗わず、袋に密閉してお返しします。ご家庭で消毒してから洗濯してください。\n\nあおむぎ坂保育園"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0034-1",
+				"stem": "症状のあった子どもを再び登園させるとき、保護者がしなければならないことは何か。",
+				"choices": [
+					"症状が治まったその日のうちに園に知らせ、登園の許可をもらうこと",
+					"いつもと同じように食事ができるのを確かめ、自分で書いた届を出すこと",
+					"診察を受けて、治ったことを示す証明書を医師に書いてもらうこと",
+					"園から返された衣類を消毒して洗い、登園の際に持って行くこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The child may come back once the symptoms have stopped and normal meals are possible, with a 登園届 filled in by the parent. A doctor's certificate is expressly not needed. The notice asks for no report on the day the symptoms stop and no permission; the form is handed in when the child returns. Soiled clothes are to be disinfected and washed at home, but nothing says that they must be brought back.",
+					"ja": "症状が治まって普段どおりの食事がとれるようになってから登園し、保護者が記入した登園届を出すことになっている。医師の証明書は必要ないと書かれている。治まった日に知らせて許可をもらうようにとは求めておらず、届は登園の際に出すものである。汚れた衣類は家庭で消毒して洗うようにとあるだけで、園に持って行く必要があるとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "職場の空調をめぐる苦情が絶えないので、試しに、設定温度の表示を紙で覆ってみた。温度は変えていない。すると、暑いと言う人も寒いと言う人も、目に見えて減ったのである。どうやら私たちは、肌で感じる前に数字を読んでいたらしい。二十八度と見れば汗ばみ、二十五度と見れば上着を探す。もちろん、暑さ寒さの感じ方は人によって違うから、扇風機や膝掛けは今も欠かせない。だが、苦情のかなりの部分は、部屋の空気ではなく、壁の数字に向けられていたのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0035-1",
+				"stem": "苦情が減ったのはなぜだと筆者は考えているか。",
+				"choices": [
+					"扇風機や膝掛けを使って、各自で調節するようになったから",
+					"空調の温度が、多くの人に合うものに改められたから",
+					"温度がわからず、苦情を言っても無駄だと思われたから",
+					"数字を見て、暑い、寒いと思い込むことがなくなったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "People had been reading the number before feeling the air, so covering it removed the cause of many complaints. The temperature was not changed (温度は変えていない). Fans and blankets are still needed because people differ, but they are not given as the reason for the drop. Nothing suggests that people gave up complaining.",
+					"ja": "「肌で感じる前に数字を読んでいた」とあり、数字が見えなくなったために苦情が減ったと考えている。「温度は変えていない」とあるので、温度が改められたのではない。扇風機や膝掛けは、感じ方の違いのために今も必要だと述べているだけで、苦情が減った理由ではない。言っても無駄だと思われたという話はない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "手帳に「例の件、先方に確認」とある。三か月前の私の字だ。だが、例の件とは何か、先方とは誰か、いくら眺めても思い出せない。わかりきったことだったから、書かなかったのだろう。メモをすれば安心して忘れられると言うが、そのとおり、私は見事に忘れていた。困るのは、忘れてしまいそうなことは書き留めるのに、忘れるはずがないと思うことは省いてしまう点である。本当に抜け落ちるのは後者のほうなのだ。メモを読むのは、書いたときの自分ではない。事情を何も知らない、赤の他人だと思ったほうがいい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0036-1",
+				"stem": "メモについて、筆者が言いたいことは何か。",
+				"choices": [
+					"忘れてしまいそうなことだけを選んで、簡潔に書き留めるべきだ。",
+					"わかりきったことでも、省かずに書いておくべきだ。",
+					"書くと安心して忘れてしまうので、大切なことは頭で覚えておくべきだ。",
+					"他人に読まれても困らないように、名前や用件は伏せておくべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "What seemed too obvious to write down is what got lost, and the later reader is like a stranger. The writer agrees that a note lets one forget, but does not say to rely on memory instead. The stranger is a comparison for one's later self, not a real person to hide things from, and noting only what one is likely to forget is the habit that caused the trouble.",
+					"ja": "わかりきっていると思って省いたことが思い出せなくなったのだから、後の自分を「赤の他人」と考えて書くべきだということになる。安心して忘れるとは述べているが、頭で覚えておけとは言っていない。「赤の他人」は後の自分のたとえで、実際に他人に読まれる心配をしているのではない。忘れてしまいそうなことだけを書くのは、失敗のもとになった習慣である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "株式会社こもれび文具\n購買部　森田様\n\n平素より大変お世話になっております。あけび紙工の中村でございます。\nこのたび社内の異動に伴い、10月1日付で、貴社の担当が私から小島に代わることとなりました。\n10月以降の新規のご注文やお見積もりのご依頼は、小島までお願いいたします。なお、9月末までに承ったご注文につきましては、納品が済むまで、引き続き私が対応いたします。\n近く、小島とともにご挨拶に伺いたく存じます。10月5日からの週でご都合のよい日時を、今月25日までに私宛てにお知らせいただけますと幸いです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0037-1",
+				"stem": "このメールの内容に合うのはどれか。",
+				"choices": [
+					"9月に注文した品が10月になっても届かなければ、中村さんに問い合わせればよい。",
+					"10月になったら、すべての注文に関する連絡を小島さんにしなければならない。",
+					"中村さんは異動するので、10月の挨拶には小島さんが一人で来ることになっている。",
+					"森田さんは、挨拶を受ける日時を決めて、今月25日までに小島さんに知らせる必要がある。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Orders taken by the end of September stay with 中村さん until delivery, even after 1 October. For that reason not everything goes to 小島さん from October, only new orders and requests for quotes. The date for the visit is to be sent to 中村さん (私宛てに), and the two will come together (小島とともに).",
+					"ja": "9月末までに受けた注文は、納品が済むまで中村さんが対応する。したがって、10月になっても、すべての連絡を小島さんにするわけではない。小島さんに頼むのは、10月以降の新しい注文や見積もりである。挨拶の日時は「私宛てに」とあるので、中村さんに知らせる。また、「小島とともに」とあるので、小島さんが一人で来るのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "畳職人だった祖父は、昼食を済ませると、どんなに仕事が立て込んでいても、二十分だけ横になった。眠くない日でも目を閉じる。暇な日にすればいいのにと私が言うと、祖父は、「疲れてから寝るのは後始末だ。__俺のは段取りだ__」と答えた。午後には、厚い畳を刃物で断つ仕事が待っている。手元が狂ってから休んだのでは、切り損ねた畳は元に戻らないのだ。私は机に向かう仕事に就いたが、忙しい日ほど、昼に一度席を離れることにしている。惜しんで浮かせた二十分は、たいてい午後のやり直しに消えるからである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0038-1",
+				"stem": "__俺のは段取りだ__とは、どういうことか。",
+				"choices": [
+					"仕事のない時間を無駄にせず、うまく休みに充てるということ",
+					"疲れがたまった分を、その日のうちに取り除くということ",
+					"失敗を防ぐために、疲れが出る前に休んでおくということ",
+					"休む時間を決めておけば、仕事が早く終わるということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "段取り is preparation. The grandfather rests before he gets tired, so that his hand will not slip in the afternoon, when a wrong cut cannot be undone. Getting rid of tiredness afterwards is what he calls 後始末. He lies down however busy he is, so it is not about using idle time, and he is guarding against a slip, not trying to finish early.",
+					"ja": "「段取り」は前もってする準備のことである。祖父は、午後に手元が狂って畳を切り損ねることのないように、疲れる前に休んでいた。たまった疲れを取るために寝ることは、祖父が「後始末」と呼んでいるものである。どんなに忙しくても横になるのだから、仕事のない時間の使い方の話ではない。仕事が早く終わるとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "生徒の作文に「よく書けています」と書いて返すと、一人が「どこがですか」と聞きに来た。私は答えに詰まった。よく書けていたのは本当で、うそをついたつもりはない。だが、同じ言葉を、その日だけで十人以上に書いていた。誰に渡しても通用する褒め言葉は、本当に読んでもらえたのかどうかさえ、相手に教えてくれない。それ以来、褒めるときは必ず、作文の中の一文を引くことにしている。褒め方が多少ぎこちなくなっても構わない。私が何に心を動かされたのかは、そのほうがずっとはっきり伝わるはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0039-1",
+				"stem": "筆者が褒め方を変えたのはなぜか。",
+				"choices": [
+					"十人以上の生徒に、事実とは違う褒め言葉を書いていたことを反省したから",
+					"生徒に直すべきところを尋ねられて、すぐに答えることができなかったから",
+					"どの生徒にも同じように、自然でわかりやすい言葉で褒めたいと思ったから",
+					"決まり文句では、作文をどう読んだのかが伝わらないと気づいたから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A phrase that suits anyone does not even tell the student whether the text was really read, so the writer now quotes a sentence. The praise was true (うそをついたつもりはない), so it was not a matter of untrue words. The writer accepts praise that is a little awkward and no longer treats everyone alike. The student asked where the good points were, not what to correct.",
+					"ja": "誰にでも通用する褒め言葉では、読んだのかどうかさえ伝わらないと気づき、作文の一文を引くようにした。「うそをついたつもりはない」とあるので、事実と違うことを書いたのではない。「ぎこちなくなっても構わない」と述べ、一人一人に合わせて褒めているので、同じように自然な言葉でというのも合わない。生徒が尋ねたのは直すべきところではなく、よく書けているところである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "勤め先の診療所の自動ドアは、閉まるのが遅い。冬は冷たい風が入り、「寒い」という苦情が絶えない。早められないかと業者に相談すると、できますが、と昔の点検記録を見せてくれた。以前、つえをついた患者さんが挟まれかけ、わざわざ遅くしたのだという。今、その遅さに助けられている人は、助けられているとは知らないから、何も言ってこない。届いた声だけを頼りに改善を重ねていけば、黙っている人に必要なものを、よかれと思って取り除いてしまいかねないのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0040-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"苦情に応えるだけでは、声を上げない人の役に立っているものを失うおそれがある。",
+					"事故を防ぐためには、多少の不便があっても設備の設定を変えるべきではない。",
+					"苦情が多いのは、設備がそうなっている理由を利用者に説明していないからだ。",
+					"不便を感じている人は、遠慮せずに自分の困っていることを伝えるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Those who are helped by the slow door do not know it and say nothing, so acting only on the complaints that arrive may take away what they need. The silent people are not told to speak up; they are not even aware of being helped. The writer warns about how to decide and gives no general rule against changing settings. Explaining the reason to users is not mentioned.",
+					"ja": "遅いドアに助けられている人は、それを知らないので何も言わない。届いた声だけに応えていると、その人たちに必要なものを取り除きかねないと述べている。黙っている人は助けられていることを知らないだけなので、困っていることを伝えるべきだという話ではない。設定を変えるなという一般的な決まりを述べているのでもない。利用者への説明が足りないとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "橋のたもとの柱に、橋の名が平仮名で「さくらはし」と刻まれていた。地元の人は「さくらばし」と呼んでいる。不思議に思って調べると、川の水が濁らないようにと、濁点を避ける習わしがあるらしい。もちろん、濁点を省けば水が澄むなどと、刻んだ人も本気で信じていたわけではあるまい。渡る人の多くは、気づきもしないだろう。それでも省いた。効き目を当てにせず、誰かに伝わることも当てにしない。だからこそ、濁点のないこの名前は、どんな標語よりも素直に、川を思う気持ちを表しているように見えた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0041-1",
+				"stem": "濁点のない橋の名前について、筆者はどのように感じているか。",
+				"choices": [
+					"川の水を汚さないように人々に呼びかけるうえで、標語よりもはるかに効果が大きい。",
+					"効果も人に気づかれることも期待しないところに、川への思いが素直に表れている。",
+					"濁点を省けば川が澄むと信じていた昔の人の、素朴な考え方がそのまま残されている。",
+					"地元の人が呼ぶ名前と違っているので、由来を知らない人に誤解されてしまいやすい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because the people who carved it counted neither on an effect nor on being noticed, the writer sees a sincere feeling for the river there. The comparison with slogans is about how openly the feeling shows, not about how well it works. The writer doubts that they really believed the water would clear. The local name does differ, but the writer does not speak of misunderstandings.",
+					"ja": "「効き目を当てにせず、誰かに伝わることも当てにしない。だからこそ」川を思う気持ちが素直に表れていると感じている。標語と比べているのは気持ちの表れ方で、呼びかけの効果ではない。水が澄むと「本気で信じていたわけではあるまい」とあるので、信じていた人の考え方だというのも合わない。呼び名との違いは調べるきっかけになっただけで、誤解されやすいとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "市民の皆様\n\n市内バス路線についてのアンケートのお願い\n\n市では、路線の見直しに向けてアンケートを行います。この封筒は、無作為に選んだ2,000世帯にお送りしています。\nご回答は、同居されている18歳以上の方のうち、次の誕生日が最も早く来る方お一人にお願いします。宛名の方でなくても構いません。バスを利用されない方のご意見も参考にいたしますので、普段のご利用にかかわらずお答えください。\n同封の用紙にご記入のうえ、11月20日（金）までにご返送ください。切手は不要です。\n\nみなみ市交通政策課"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0042-1",
+				"stem": "このアンケートに答えるよう求められているのは誰か。",
+				"choices": [
+					"封筒が届いた家の18歳以上の人の中で、市内のバスを最もよく利用している人",
+					"封筒が届いた家に住み、11月20日までに18歳の誕生日を迎える人",
+					"封筒が届いた家の18歳以上の人の中で、これから最初に誕生日を迎える人",
+					"封筒が届いた家の人の中で、宛名に名前が書かれている18歳以上の人"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "One person per household answers: among those aged 18 or over, the one whose birthday comes next. How much one uses the bus does not matter (普段のご利用にかかわらず). The person named on the envelope need not be the one to answer. 20 November is the date by which the form is to be sent back and has nothing to do with the birthday.",
+					"ja": "回答するのは、同居する18歳以上の人のうち、次の誕生日が最も早く来る一人である。「普段のご利用にかかわらず」とあるので、バスをよく利用する人とは限らない。「宛名の方でなくても構いません」とあり、宛名の人に決まっているのでもない。11月20日は用紙を返送する期限で、誕生日とは関係がない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "休みの日に緑色の上着で書店に行くと、知らない人から次々に本の場所を尋ねられた。店員の制服とよく似ていたらしい。戸惑いながらも棚まで案内すると、丁寧に礼を言われた。考えてみれば、見知らぬ人に声をかけられることなど、普段はまずない。制服は、着る人の立場を示すためのものだと思われている。だが、本当に助けられているのは、むしろ尋ねる側かもしれない。迷惑ではないか、怪しまれないか。そんなためらいを、服の色が取り払ってくれるのだから。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0043-1",
+				"stem": "制服について、筆者はどのように考えているか。",
+				"choices": [
+					"知らない人にも声をかけやすくする働きがある。",
+					"着る人に、困っている人を助けようと思わせる働きがある。",
+					"客が店員と間違えられないように、目立つ色にする必要がある。",
+					"着る人の立場を示すことに、最も大きな意味がある。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Because of the colour, people asked a stranger without hesitating; the writer concludes that a uniform helps the person who asks. Showing the wearer's position is the usual view, which the writer turns around with だが. The writer did help, but because people asked, not because the jacket awakened a wish to help. Being mistaken for staff is only the event that set off the thought; no change to uniforms is demanded.",
+					"ja": "服の色が、見知らぬ人に尋ねるときのためらいを取り払ってくれると述べている。着る人の立場を示すというのは一般的な見方で、筆者は「だが」以下で、助けられているのは尋ねる側だと言い直している。筆者が案内したのは尋ねられたからで、上着によって助けたい気持ちになったのではない。店員と間違えられたことは考えるきっかけにすぎず、色を変えるべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "部屋の壁を塗り替えようと見本帳を開いたら、白だけで四十種類もあった。並べると、確かにどれも違う。青みを帯びた白、かすかに黄色い白。三日迷って、これしかないという一つを選んだ。ところが、塗り上がった壁は、ただの白だった。隣に比べる白がないのだから、当然である。あれほど私を悩ませた違いは、見本帳の上にしかなかったのだ。選択肢が多いと迷うのは、欲が深いせいとは限らない。使い始めれば消えてしまう違いまで、並べられると見えてしまうからだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0044-1",
+				"stem": "筆者によると、選択肢が多いと迷うのはなぜか。",
+				"choices": [
+					"少しでもよいものを手に入れたいという欲が、強くなるから",
+					"どれもほとんど同じに見えて、違いを見分けられないから",
+					"選んだ後になって、ほかのもののほうがよかったと悔やみたくないから",
+					"実際に使うときには気にならない差まで、目についてしまうから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Side by side one sees differences that vanish once the thing is in use, like the whites in the sample book. Greed is the explanation the writer calls not necessarily right. The whites did look different when lined up, so the trouble is not that they could not be told apart. Fear of regret is not mentioned; the painted wall simply looked white.",
+					"ja": "並べられると、使い始めれば消えてしまう違いまで見えてしまうからだと述べている。欲が深いせいだという説明は、「とは限らない」と退けている。並べると「確かにどれも違う」とあるので、違いを見分けられないのではない。後で悔やむことを恐れたという話は出てこない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "定期利用者の皆様\n\n現在の定期利用の契約は、3月31日で終了します。4月以降も続けて利用される方は、3月20日までに管理事務所で更新の手続きをお済ませください。期限を過ぎますと、空きをお待ちの方に場所をお譲りします。\n更新された方には、その場で黄色の新しいシールをお渡しします。3月中は現在の青いシールで確認を行いますので、剥がさずにお使いになり、4月1日以降に貼り替えてください。\n続けて利用されない方は、3月31日までに自転車をお引き取りください。\n\n駅前第二駐輪場　管理事務所"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0045-1",
+				"stem": "4月以降も駐輪場を利用したい人は、どうしなければならないか。",
+				"choices": [
+					"3月20日までに更新の手続きをし、受け取った黄色のシールをその日に貼る。",
+					"3月31日までに自転車を引き取り、4月に改めて契約を申し込む。",
+					"3月20日までに更新の手続きをし、4月になってからシールを貼り替える。",
+					"3月31日までに更新の手続きをし、青いシールを事務所に返す。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The renewal has to be done by 20 March, and the new sticker goes on from 1 April, since the blue one is checked until the end of March. Putting the yellow one on at once would go against that. 31 March is the end of the contract, not the deadline for renewing, and nothing is said about returning the blue sticker. Removing the bicycle by 31 March is for those who do not go on.",
+					"ja": "更新の手続きは3月20日までで、3月中は青いシールで確認を行うため、貼り替えるのは4月1日以降である。受け取った日に貼ると、この指示に反する。3月31日は契約が終わる日で、更新の期限ではない。青いシールを返すとも書かれていない。3月31日までに自転車を引き取るのは、続けて利用しない人である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "町の天文台で、月に一度の観望会（注）を手伝っている。曇れば望遠鏡は役に立たないが、会は中止にせず、雲の切れ間を待ちながら星の話をする。よく晴れた晩の客は、望遠鏡をのぞき、「きれいですね」と言って十分ほどで帰っていく。ところが曇りの晩の客は、いつまでも空を見上げ、あの辺りには何が見えるはずなのかと尋ねてくる。来月も来ますと言うのも、決まって見られなかった人たちだ。見せることが、かえって興味を終わらせてしまう場合もあるらしい。\n\n（注）観望会：望遠鏡などで星を見る集まり"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0046-1",
+				"stem": "筆者が、曇りの晩の客の様子から気づいたことは何か。",
+				"choices": [
+					"実際に星を見せなければ、また来てもらうことは難しい。",
+					"見られなかったために、星への関心が深まることもある。",
+					"雲の切れ間に短時間だけ見る星のほうが、美しく感じられる。",
+					"星の話を聞かせるほうが、望遠鏡で見せるより喜ばれる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Those who saw nothing keep asking and promise to return, while those who saw the stars soon leave satisfied. Talks are held on cloudy nights, but the writer does not compare how much the two are enjoyed; what counts is that something remained unseen. That people must be shown stars to come again is the opposite of what happens, and how stars look between clouds is not described.",
+					"ja": "見られた客は満足してすぐに帰り、見られなかった客は熱心に尋ねて、また来ると言う。見せないことが関心を深める場合もあるというのである。星の話は曇りの晩にするとあるだけで、望遠鏡で見せるより喜ばれるとは述べていない。見せなければまた来てもらえないというのは、実際の様子と反対である。雲の切れ間から見る星の美しさについては書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "町の合唱団に入って三年になる。練習では全員が胸に名札を付けるので、初日から誰とでも名前で呼び合えた。ところが先日、駅で団員の一人に声をかけられ、顔も声の高さも思い出せるのに、名前だけがどうしても出てこなかった。私は三年の間、その人の名前を覚えていたのではなく、会うたびに読んでいただけだったのだ。名札は、忘れたときの助けになる。だが、忘れても困らないとなると、人は覚えようともしなくなるらしい。それ以来、名札に目をやる前に、一呼吸置くことにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0047-1",
+				"stem": "駅での経験から、筆者はどのようなことに気づいたか。",
+				"choices": [
+					"名札に頼り、名前を覚えようとしていなかった。",
+					"名前よりも顔や声のほうが、長く記憶に残るものだ。",
+					"名札がないと、三年付き合った人とも親しく話せない。",
+					"名札は、名前を忘れたときには役に立たない。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer had only been reading the names off the badges and never tried to learn them, because forgetting did no harm. The trouble at the station was the missing name, not a lack of closeness. That the face and voice were remembered is a fact of this meeting, not a general rule the writer draws, and the text says that a badge does help when one has forgotten.",
+					"ja": "名札があるので忘れても困らず、覚えようとしていなかったことに気づいたのである。駅で困ったのは名前が出てこなかったことで、親しく話せないことではない。顔や声を思い出せたのはこのときの事実で、一般にそのほうが記憶に残るとは述べていない。名札は「忘れたときの助けになる」と書かれている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "出張から戻ると、ベランダの鉢植えがからからに乾いていた。慌ててたっぷり水をやったが、水は土の表面を滑り、鉢の内側を伝って、そのまま底から抜けていく。乾き切った土は、水をはじくのだ。少しずつ、時間を置いて湿らせてやると、ようやく吸い込むようになった。職場に、前の部署で認められず、自信をなくした後輩がいる。先日、ここぞとばかりに褒めちぎったら、かえって身構えられてしまった。足りないからといって、一度に注げばよいわけではないらしい。今は、すれ違うたびに一言だけ声をかけている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0048-1",
+				"stem": "筆者が、すれ違うたびに一言だけ声をかけるようにしているのはなぜか。",
+				"choices": [
+					"褒めるよりも、こまめに注意するほうが後輩のためになると気づいたから",
+					"後輩に、褒められるのは迷惑だと言われてしまったから",
+					"褒められ慣れていない人には、少しずつ伝えるほうが届くと考えたから",
+					"一度にたくさん褒めると、後輩が努力をしなくなると思ったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Dry soil takes in water only little by little, and the writer applies this to the junior colleague, who became wary when praised all at once. The reaction was wariness; nothing is said about slacking off, and the colleague did not say that praise was unwelcome. The short remarks take the place of heavy praise; they are not warnings.",
+					"ja": "乾き切った土が少しずつしか水を吸わないように、自信をなくした後輩にも、一度に褒めるより少しずつ声をかけるほうがよいと考えたのである。後輩は身構えたのであって、努力をしなくなる心配は述べられていない。迷惑だと言われたわけでもない。短い一言は褒めちぎる代わりにかけているもので、注意に切り替えたのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0049",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "お取引先各位\n\n平素より格別のお引き立てを賜り、厚く御礼申し上げます。\n下記のとおり、春の新製品展示会を開催いたします。\n\n日時：5月20日（木）・21日（金）　10時〜17時\n会場：産業会館　2階展示室\n\nご入場には本状が必要です。本状1通につき、両日を通じて2名様までご入場いただけます。3名様以上でお越しの場合は、不足分の招待状をお送りいたしますので、5月13日（木）までに弊社の営業担当者へご連絡ください。\nなお、21日の午後は混雑が予想されますので、20日のご来場をお勧めいたします。\n\nひなた野製作所　営業部"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0049-1",
+				"stem": "この招待状を1通受け取った会社から、社員4人で展示会に行きたい場合、どうすればよいか。",
+				"choices": [
+					"招待状を1通持って、2人ずつ別の日に会場へ行く。",
+					"20日に会場へ行き、受付で招待状をもう1通受け取る。",
+					"13日までに担当者に連絡し、4人で来場する日時を予約しておく。",
+					"13日までに担当者に連絡し、招待状をもう1通送ってもらう。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "One letter admits two people, so a party of four needs one more, which is sent if the sales contact is told by the 13th. No booking of a day or time is asked for. Extra invitations are sent beforehand, not handed out at the door, and the 20th is recommended only because the afternoon of the 21st will be crowded. One letter covers two people over both days together, so splitting up over two days does not help.",
+					"ja": "招待状1通で入場できるのは2名までなので、4人ならもう1通必要である。不足分は、13日までに営業担当者に連絡すれば送ってもらえる。来場日時の予約は求められていない。追加の招待状は前もって送られるもので、受付でもらえるとは書かれていない。20日が勧められているのは、21日の午後の混雑を避けるためである。1通で入れるのは両日を通じて2名までなので、日を分けても4人は入れない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0050",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "苦情の電話を受ける仕事に就いた頃、私は相手が話し始めるやいなや、「申し訳ございません」と繰り返していた。誠意を示しているつもりだったのに、相手の怒りは収まるどころか、激しくなるばかりだった。見かねた先輩に言われた。「何に困っているのか、まだ聞いていないでしょう」。確かに、早く終わってほしいという思いが、あの言葉になっていたのかもしれない。その後は、最後まで聞き、困っている点を確かめてから、一度だけ謝るようにした。すると、「もういいですよ」と言われることが、かえって増えたのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0050-1",
+				"stem": "筆者は、以前の自分の謝り方のどこに問題があったと考えているか。",
+				"choices": [
+					"怒りの激しさに驚いて、謝る言葉がすぐに出てこなかったところ",
+					"事情を聞く前に謝ることで、話を終わらせようとしていたところ",
+					"自分たちに責任のないことまで、簡単に認めてしまっていたところ",
+					"謝るばかりで、問題を解決する方法を伝えていなかったところ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The senior colleague points out that the writer had not yet heard what the trouble was, and the writer admits that the words may have come from a wish to get it over with. Offering a solution and admitting blame too readily are not discussed. The words came at once, not too late.",
+					"ja": "先輩の指摘を受けて、筆者は、何に困っているのかを聞く前に、早く終わってほしいという思いから謝っていたのかもしれないと認めている。解決方法を伝えなかったことや、責任のないことまで認めたことは、話題になっていない。謝る言葉は、出てこなかったのではなく、早すぎたのである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0051",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "評判のパン屋の列に並んで三十分、前にはまだ二十人ほどいた。もう帰ろうかと何気なく振り返ると、いつの間にか、後ろに前よりも長い列ができていた。すると、不思議なことに帰る気が失せたのである。後ろに何人いようと、私の待ち時間が縮まるわけではないし、パンの味が変わるわけでもない。それでも心強く感じたのは、並ぶと決めた私の判断に、後から来た人たちが次々と賛成票を入れてくれたように思えたからだろう。列に並ぶ人は、前を向いてパンを待ちながら、背中では別のものを受け取っているのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0051-1",
+				"stem": "筆者が帰るのをやめたのはなぜか。",
+				"choices": [
+					"後ろの人たちに先を越されるのが、急に惜しく思えてきたから",
+					"後ろの人の多さによって、自分の選択が支持されたように感じたから",
+					"今帰ってしまえば、それまで待った三十分が無駄になると考えたから",
+					"後ろの列に比べれば、自分の待つ時間はもうわずかだと気づいたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The people joining behind felt like votes in favour of the writer's own decision (賛成票を入れてくれたように思えた). The writer says that the line behind does nothing for the waiting time. The thirty minutes already spent are mentioned, but at that point the writer was thinking of leaving in spite of them, and nothing is said about grudging others one's place.",
+					"ja": "後から来た人たちが、並ぶと決めた自分の判断に「賛成票を入れてくれたように思えた」と述べている。後ろに何人いても待ち時間は縮まらないとあるので、待ち時間が短いと気づいたのではない。三十分待ったことは述べているが、そのうえで帰ろうとしていたのだから、やめた理由ではない。先を越されるのが惜しいとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0052",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "社員各位\n\n定期健康診断のお知らせ\n\n5月18日（月）から22日（金）まで、3階の会議室で定期健康診断を行います。受診の日時は、別紙の割り当て表でご確認ください。都合の悪い方は、同じ部署の中で交代する相手を決めたうえで、5月11日（月）までに総務部へご連絡ください。\n前日の午後9時以降は、水以外の飲食をお控えください。問診票は、記入して当日お持ちください。\nなお、4月以降に人間ドックなどを受けた方は、受診の必要はありません。結果の写しを5月29日（金）までに総務部へご提出ください。\n\n総務部"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0052-1",
+				"stem": "割り当てられた日に出張の予定が入っている社員は、どうするように求められているか。",
+				"choices": [
+					"期限までに総務部に知らせて、都合のよい日時に割り当て直してもらう。",
+					"各自で人間ドックなどを受け、結果の写しを期限までに総務部に出す。",
+					"代わってくれる人を部署内で見つけてから、健康診断の当日に会場で申し出る。",
+					"代わってくれる人を部署内で見つけてから、期限までに総務部に知らせる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "People who cannot make their slot have to settle on someone in their own section to swap with first, and then tell General Affairs by 11 May. General Affairs is not asked to find a new slot. Telling them on the day would be after the deadline. The copy of the results is for those who have already had a full check-up since April, not a way out for those who are busy.",
+					"ja": "都合の悪い人は、まず同じ部署の中で交代する相手を決め、そのうえで5月11日までに総務部に連絡することになっている。総務部が日時を割り当て直すのではない。当日に会場で申し出るのでは期限に間に合わない。結果の写しを出すのは、4月以降にすでに人間ドックなどを受けた人であって、都合の悪い人への指示ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0053",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "高校生の兄は、毎晩同じロックのアルバムをかけていた。壁越しに響いてくるのは低い音ばかりで、小学生だった私は、うるさいと何度も壁をたたいたものだ。先日、そのアルバムを初めて通して聴いた。歌にも旋律にも覚えがないのに、低音だけは、次にどう動くかが先にわかる。そして気づいた。自分の意志で集めてきたはずの私のレコードは、どれも低音のよく動く曲ばかりなのである。好みとは自分で選び取るものだと思っていた。だが、選ぶための物差しは、選んだ覚えのないところで手渡されていたらしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0053-1",
+				"stem": "筆者は、自分の音楽の好みについて、どのように考えるようになったか。",
+				"choices": [
+					"自分で選んだつもりの曲にも、望まずに聞いていた音の影響が及んでいる。",
+					"兄と同じ音を聞いて育ったために、兄と同じアルバムを好んで聴くようになった。",
+					"子どもの頃は嫌いだった音楽でも、大人になればよさがわかるものだ。",
+					"人の影響を受けずに選んできたからこそ、集めた曲には共通点がある。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer's records all have lively bass lines, like the sound that came through the wall unasked, so the yardstick was handed over without being chosen. The brother's album is one the writer had never properly heard until now, not a favourite. That one comes to like in adulthood what one disliked as a child is not said. Having chosen free of influence is what the writer used to believe.",
+					"ja": "集めたレコードが低音のよく動く曲ばかりなのは、うるさいと思いながら壁越しに聞いていた音のためらしいと気づき、「選ぶための物差し」は選んだ覚えのないところで渡されていたと述べている。兄のアルバムは先日初めて通して聴いたもので、好んで聴いてきたのではない。嫌いだった音楽のよさがわかったという話でもない。影響を受けずに選んできたというのは、以前の思い込みである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0054",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "祖母の住む島では、留守にするときも玄関の鍵をかけない。人を信じているからだろうと、訪れた人は感心する。だが、祖母の話では少し違う。見慣れない顔が船から降りれば、昼までには島中がそれを知っている。戸に鍵がないのは、道に目があるからなのだ。その目は、よそから来た人だけに向くのではない。祖母がいつ医者に行ったかも、孫の私がどんな服で帰ってきたかも、残らず知れ渡る。都会の私は、鍵を持ち歩く代わりに、誰にも知られずに出かけられる。どちらの戸締まりが重いのか、私にはまだ決められない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0054-1",
+				"stem": "島の暮らしについて、筆者が述べていることは何か。",
+				"choices": [
+					"鍵をかけない代わりに、よそから来た人への警戒が年々強まっている。",
+					"鍵をかける必要がない分、都会の暮らしよりも自由で気楽である。",
+					"鍵をかけずに済むのは、互いの行動が知れ渡っているからこそである。",
+					"鍵をかけずに済むのは、島の人々が互いに信じ合っているからである。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "戸に鍵がないのは、道に目があるから: everybody's comings and goings are known, and that takes the place of a lock. Trust is the visitors' explanation, which the grandmother's account corrects. The writer cannot say which way of living weighs less, so island life is not called freer. Strangers are noticed at once, but nothing is said about growing suspicion.",
+					"ja": "「戸に鍵がないのは、道に目があるから」とあり、互いの行動が知れ渡っていることが鍵の代わりになっている。信じ合っているからだというのは訪れた人の解釈で、祖母の話によって改められている。どちらの戸締まりが重いか決められないとあるので、島のほうが自由だとは述べていない。よそから来た人はすぐに知られるが、警戒が強まっているという話はない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0055",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "隣の席の沢田さんが出張している間に、書類や本で埋まった机を片付けてあげた。戻ってきた沢田さんは、丁寧に礼を言ってくれた。ところが翌月、私が休暇から戻ると、今度は私の机が片付いていた。湯飲みは洗われ、鉛筆まで長さの順に並んでいる。礼を言うべきところだが、留守の間に部屋へ上がられたようで、どうにも居心地が悪い。あのときの沢田さんの礼が妙に丁寧だったわけが、ようやくわかった気がした。頼んでいない親切に、人は文句を言いにくい。だから、した側は、喜ばれたと思い込んだままでいられるのだ。以来、私は、手を出す前に一言尋ねることにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0055-1",
+				"stem": "この文章で筆者が言いたいことは何か。",
+				"choices": [
+					"親切にされたら、気に入らない点があっても、丁寧に礼を言っておくべきだ。",
+					"頼まれずにした親切は、相手が困っていても、した側にはそれが伝わりにくい。",
+					"職場の机は、留守の間に人に触られることのないように、整えておくべきだ。",
+					"人に親切にしておけば、いつか同じような親切が自分にも返ってくるものだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "People find it hard to complain about a kindness they did not ask for, so the one who did it goes on believing that it was welcome; that is why the writer now asks first. The writer's own desk was indeed tidied in return, but it felt uncomfortable, and the point is not that kindness comes back. Polite thanks are what hid 沢田さん's feelings, not something the writer recommends. The writer changes how to treat others' desks and gives no advice on keeping one's own tidy.",
+					"ja": "頼んでいない親切には文句を言いにくいので、した側は喜ばれたと思い込んだままになる、というのが筆者の気づきで、だから先に尋ねることにしたのである。筆者の机も片付けられていたが、居心地が悪かったのであり、親切が返ってくることを説いているのではない。丁寧な礼は、沢田さんの本当の気持ちを見えにくくしたもので、そうするように勧めてはいない。改めたのは人の机に手を出すときの態度で、自分の机を整えておくべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0056",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "旅館の廊下に、「恐れ入りますが、ここから先へのお立ち入りはご遠慮ください」という札があった。その下の英語は、「NO ENTRY」の二語だけである。回りくどい日本語より、よほどわかりやすい。そう言うと、日本語を習って三年になる友人は首を振った。「初めて日本語のほうを読めたとき、驚きました。ずっと命令されていると思っていたのに、本当は謝られていたんですね」。用件なら二語で足りる。だが、二語に縮めたとき、断る側の申し訳なさは抜け落ちていたのだ。両方を読んだ友人に言われるまで、私はそれに気づかなかった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0056-1",
+				"stem": "友人の言葉を聞いて、筆者が気づいたことは何か。",
+				"choices": [
+					"英語の表示は、日本人が思うよりも礼儀正しい表現だった。",
+					"日本語の丁寧な表現は、三年習っても理解するのが難しい。",
+					"短い英語では、相手を気遣う気持ちまでは伝わっていなかった。",
+					"回りくどい日本語は、外国人に用件を誤解されるおそれがある。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The two words carried the message, but the apologetic tone (断る側の申し訳なさ) had dropped out. The friend did not misunderstand the message in either language. The friend had taken the English as an order, so it did not seem polite, and could read the Japanese well enough to notice the apology.",
+					"ja": "用件は二語で伝わるが、「断る側の申し訳なさ」は抜け落ちていた、というのが気づいたことである。用件が誤解されたという話ではない。友人は英語を命令だと受け取っていたのだから、英語のほうが礼儀正しいというのも合わない。友人は日本語の札を読んで、謝られていることを理解している。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0057",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "小説をあとがきから読むと言うと、たいてい顔をしかめられる。結末がわかってしまってはつまらないだろう、というわけだ。だが、私が知りたいのは筋ではない。書いたのがどんな声で話す人なのかを、先に聞いておきたいのである。初対面の人に長々と話されれば退屈もするが、人柄を知っている相手なら、話が回り道をしても、何か考えがあるのだろうと待っていられる。どんな小説にも、読むのをやめたくなるところが一度はある。あとがきを先に読むのは、そのときに備えて、作者と顔見知りになっておくためなのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0057-1",
+				"stem": "筆者があとがきを先に読むのはなぜか。",
+				"choices": [
+					"結末を知っておけば、話が回り道をしても安心して楽しめるから",
+					"作者の考えを前もって理解し、内容を正しく読み取りたいから",
+					"途中で退屈しそうな小説かどうかを、読む前に見分けたいから",
+					"作者の人柄に触れておけば、退屈な箇所も読み続けられるから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer wants to get to know the author, as one waits patiently when someone one knows takes a detour. Knowing the ending is what other people suppose; the writer says the plot is not the point. Nothing is said about grasping the content correctly, and every novel is said to have its dull stretch, so it is not a way of sorting novels.",
+					"ja": "人柄を知っている相手の話なら、回り道をしても待っていられるように、作者と「顔見知り」になっておけば、やめたくなるところでも読み続けられるからである。結末については、「知りたいのは筋ではない」と述べている。内容を正しく読み取るためだとは述べていない。退屈なところはどんな小説にもあるとしており、小説を選び分けるためでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0058",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "林 様\n\nこのたびは、木の器の店「とちの実工房」にご注文いただき、ありがとうございます。\n\nご注文の「丸盆・茶」は、塗料の入荷が遅れ、予定の5月14日に発送できなくなりました。誠に申し訳ございません。次のいずれかをお選びのうえ、12日までにこのメールにご返信ください。\n\n1 6月上旬の発送までお待ちいただく（代金の1割を返金）\n2 色違いの「丸盆・黒」に替える（14日に発送、代金は同額）\n3 丸盆の注文を取り消す（丸盆の代金を全額返金）\n\nご返信がない場合は、1として承ります。同時にご注文の箸は、いずれの場合も14日に発送いたします。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0058-1",
+				"stem": "このメールの内容に合うものはどれか。",
+				"choices": [
+					"盆を5月中に発送してもらうには、12日までに返信して色を替えることを伝える必要がある。",
+					"12日までに返信をしないと、丸盆の注文は取り消され、代金は全額戻ってくることになる。",
+					"茶色の丸盆の発送を待つことにした場合は、箸も丸盆と一緒に6月上旬に発送される。",
+					"丸盆を黒に替えると14日に発送されるが、迷惑をかけたおわびとして代金の1割が戻ってくる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Only the black tray can be sent in May (on the 14th), and without a reply the shop will assume that the customer waits until June. So a customer who wants a tray in May has to answer by the 12th and choose the black one. No reply means waiting, not cancelling. The 10 per cent refund is for those who wait, and the chopsticks go out on the 14th in every case.",
+					"ja": "5月中に発送できるのは黒の丸盆だけで、返信をしなければ6月上旬まで待つことになる。したがって、5月中に盆を送ってもらうには、12日までに色を替えると返信しなければならない。返信がない場合は取り消しではなく、待つものとして扱われる。1割の返金は待つ場合のもので、黒に替えると代金は同額である。箸は「いずれの場合も14日に」発送される。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0059",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "五時に起きて一仕事済ませてから出社するという同僚は、その話をするとき、少し誇らしげである。夜中の二時まで起きて同じだけの仕事をしている私は、なぜか小声になる。朝の二時間も夜の二時間も、長さに変わりはないはずだ。もし会議がどれも夜の十時に始まる世の中だったら、あくびをかみ殺し、やる気がないと叱られるのは同僚のほうだろう。早起きが褒められるのは、それ自体が立派だからというより、世の中の時刻表にたまたま合っているからなのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0059-1",
+				"stem": "早起きについて、筆者はどのように考えているか。",
+				"choices": [
+					"会議の多い会社に勤めるなら、身につけておくべきだ。",
+					"夜よりも仕事がはかどるので、続ける価値がある。",
+					"社会の決めた時間に合っているので、高く評価されている。",
+					"誰にでもできることではないので、誇りにしてよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Early rising is praised because it happens to match the world's timetable, not because it is admirable in itself; if meetings began at ten at night, the early riser would be the one to be scolded. The writer says two hours in the morning and two at night are the same, so mornings are not said to be more productive. The colleague's pride is what the writer questions, and the meetings are only an imagined example, not advice.",
+					"ja": "早起きが褒められるのは、立派だからというより、世の中の時刻表にたまたま合っているからだと述べている。朝の二時間も夜の二時間も同じだとしているので、朝のほうがはかどるとは言っていない。誇らしげなのは同僚であり、筆者はその誇りの根拠を疑っている。会議の話は、夜型に合わせた世の中を想像するための例で、早起きを勧めるものではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0060",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "三年二組の皆様\n\n卒業二十年の同窓会を開きます。\n日時：8月15日（土）　17時〜19時30分\n会場：母校の食堂　　会費：5,000円（当日集めます）\n\n出席、欠席にかかわらず、同封のはがきを7月10日（金）までにお送りください。裏面には、恩師の原田先生へのひと言をお願いします。アルバムにまとめ、当日お贈りします。アルバムに載せたい写真をお持ちの方は、7月31日（金）までに、幹事の堀までメールでお送りください。\nはがきを出した後に出欠が変わった場合は、8月5日（水）までに、堀へお電話をお願いします。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0060-1",
+				"stem": "同窓会に出席できない人が、7月10日までにするよう求められていることは何か。",
+				"choices": [
+					"出席できないことを、電話で幹事に知らせること",
+					"先生へのひと言を書いて、同封のはがきを送ること",
+					"先生との思い出の写真を、電子メールで幹事に送ること",
+					"先生に贈るアルバムの費用を、幹事に払うこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The postcard, with a word to the teacher on the back, is due by 10 July whether or not one attends. Photos are only for those who have some, and by 31 July. The telephone is for changes made after the postcard has been sent. The fee is collected from those present on the day, and no separate cost for the album is mentioned.",
+					"ja": "はがきは、出席、欠席にかかわらず7月10日までに送り、裏に先生へのひと言を書くよう頼まれている。写真は、持っている人が7月31日までに送ればよい。電話は、はがきを出した後に出欠が変わった場合の連絡方法である。会費は当日集めるもので、アルバムの費用を別に払うとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0061",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "古本屋で料理の本を選ぶとき、私はいつも、汚れのないものを探していた。ある日、棚の前で見比べていると、店主が言った。「きれいな料理の本は、前の持ち主が一度も作らなかった本かもしれませんよ」。確かに、台所で使われた本には、油やしょうゆの跡が残る。勧められて、しみだらけの一冊を買い、いちばん汚れたページの煮物を作ってみると、驚くほどおいしい。私は良い本を見つける目を養ってきたつもりで、__使われなかった本を見つける目__を養っていたのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0061-1",
+				"stem": "__使われなかった本を見つける目__とは、どういうことか。",
+				"choices": [
+					"値段の安いものを選ぼうとして、誰も買おうとしなかったものを選んでしまうこと",
+					"珍しい料理の載ったものを選ぼうとして、難しくて誰も作れなかったものを選んでしまうこと",
+					"店主の意見に頼ろうとして、本の良し悪しが自分ではわからなくなってしまうこと",
+					"汚れのないものを選ぼうとして、誰も料理に使わなかったものを選んでしまうこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A cookery book that is really used in the kitchen gets stained, so the clean ones the writer looked for may be those from which nobody ever cooked. An eye for clean books therefore finds the ones that nobody cooked from. Price is not mentioned. Nor does the text say that the writer was after unusual or difficult dishes. Up to then the writer had been judging alone, not relying on the owner.",
+					"ja": "台所で使われた料理の本には汚れがつくので、筆者が探してきたきれいな本は、誰も料理に使わなかった本かもしれない。汚れのなさを基準にしていたために、そういう本ばかりを見つけていたのである。値段の話は出てこない。珍しい料理や難しい料理を求めていたとも書かれていない。これまで筆者は自分の目で選んできたのであり、店主に頼っていたのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0062",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "旅先で名産の干し柿を買い、「豊かな土地ですね」と言ったら、農家の人に苦笑された。この辺りは斜面ばかりで田が作れず、育つのは、そのままでは渋くて食べられない柿だけだった。それでも、冬を越すための金は要る。皮をむき、山から吹き下ろす冷たい風にさらしてみたのが始まりだという。名産品と聞くと、土地の恵みがあふれ出たもののように思いがちだ。だが、中には、乏しいものを何とか生かそうとした人々の、知恵の跡と呼ぶべきものもあるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0062-1",
+				"stem": "名産品について、筆者が言いたいことは何か。",
+				"choices": [
+					"恵まれない条件の中で、工夫を重ねて生み出されたものもある。",
+					"味の良さよりも、それが生まれた歴史によって評価されるべきだ。",
+					"その土地の豊かな自然を生かしたものほど、広く知られるようになる。",
+					"余った作物を無駄にしないために、作り始められたものが多い。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The dried persimmons came from a place with no rice fields and only astringent fruit, so some specialities are the mark of people making the most of very little. A rich natural setting is the assumption the farmer smiled at. The persimmons were not a surplus but all there was. The writer explains how the product began and does not say how specialities ought to be judged.",
+					"ja": "干し柿は、田が作れず渋柿しか育たない土地で、乏しいものを生かそうとして生まれた。豊かな自然の産物だというのは、農家の人に苦笑された筆者の思い込みである。柿は余っていたのではなく、それしか育たなかったのである。筆者は名産品の生まれ方について述べているだけで、何を基準に評価すべきかは論じていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0063",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "受け持ちのクラスの小テストで、三十人全員が満点を取った。教え方がよかったのだと、得意になって先輩の教師に話すと、先輩は少し考えてから、「それは__もったいないことをした__ね」と言った。百点を取った子が、百点分の力しかないのか、それともその倍の問題でも解けたのか、答案からは見分けがつかない。どこかでつまずいてくれれば、次に何を教えればよいかも決まるのに、その手がかりもない。並んだ満点が示していたのは、生徒の力の大きさではなく、私が作った物差しの短さだったのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0063-1",
+				"stem": "__もったいないことをした__とあるが、先輩はなぜそう言ったのか。",
+				"choices": [
+					"つまずいている生徒がいるのに、見落としてしまったから",
+					"すでにわかっている内容を教えて、時間を無駄にしたから",
+					"生徒の力がどこまで及ぶのかを知る機会を逃したから",
+					"満点に満足して、生徒が努力しなくなるおそれがあるから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "If everyone gets full marks, the test cannot show how far each pupil could have gone or what to teach next; the ruler was too short. Pupils becoming lazy is not mentioned. Nobody stumbled in this test, and that is exactly what gives no clue. The writer regrets the way the test was made, not having taught something already known.",
+					"ja": "全員が満点では、一人一人がどこまで解けるのかも、次に何を教えればよいのかもわからない。「物差しの短さ」とは、テストが力の限界まで測れなかったことを指す。生徒が努力しなくなるとは述べていない。つまずいた生徒を見落としたのではなく、誰もつまずかなかったために手がかりがないのである。問題にしているのはテストの作り方で、教える時間を無駄にしたことではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0064",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "熱い物を食べたり飲んだりするのが苦手なことを「猫舌」という。ぴったり当たる一語のない言語も多いそうだが、だから訳せないというわけではない。少し長くなるだけで、説明すれば通じる。留学生の友人も、すぐにわかってくれた。面白かったのは、その後である。熱い汁物が出ると、友人は「猫舌なので」と言って、ゆっくり冷ますようになった。以前は、口に合わないのかと心配されるのが嫌で、無理をして飲んでいたのだという。くどくどとわけを述べなくても、一語で言えば、相手も「ああ」とうなずいて終わる。名前は、説明の手間だけでなく、遠慮まで省いてくれるらしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0064-1",
+				"stem": "筆者によると、友人にとって「猫舌」という一語を知ったことには、どのような意味があったか。",
+				"choices": [
+					"自分の国の言葉では説明できないことが、説明できるようになった。",
+					"苦手なことを、我慢して克服しようと思うようになった。",
+					"自分が熱い物を苦手としていることに、初めて気づいた。",
+					"苦手なことを、気兼ねせずに人に伝えられるようになった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The friend used to force down hot soup so as not to worry anyone; now 猫舌なので is enough, and the word saves 遠慮 (holding back) as well as explanation. Putting up with hot soup is what the friend did before, not something the word brought about. The friend already knew that hot food was a problem. The writer says that the idea can be explained in other languages too; it just takes a few more words.",
+					"ja": "友人は、以前は心配されるのが嫌で無理をして飲んでいたが、今は「猫舌なので」と一言言って冷ましている。名前が「遠慮まで省いてくれる」とは、気兼ねなく言えるようになったということである。我慢していたのは言葉を知る前のことで、克服しようとしているのでもない。無理をして飲んでいたのだから、苦手なことは前から自分でわかっていた。ほかの言語でも、少し長くなるだけで説明すれば通じると述べているので、説明できなかったことができるようになったのでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0065",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "料理店で働き始めた頃、汁の味見を任された。一さじ口に含み、ちょうどいいと思ったところで塩を加えるのをやめると、料理長は首を振った。「今のは、一さじがちょうどいい味だ。客は一杯飲むんだぞ」。そこで、薄いと感じるくらいで止め、客に出すのと同じ量を飲んでみた。初めは頼りなかった味が、飲み終える頃には過不足なく感じられる。逆に、さっきの味を一杯飲むと、しまいには舌が疲れた。それ以来、人の書いた文章や知り合ったばかりの人について、すぐに何か言いたくなると、私はあの汁を思い出すことにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0065-1",
+				"stem": "筆者は、汁の味見の経験からどのようなことを学んだか。",
+				"choices": [
+					"第一印象をよくするためには、初めから強い個性を出したほうがよい。",
+					"わずかに触れただけの印象で、全体の良しあしを決めてはいけない。",
+					"物足りないと感じても、相手のために我慢することが必要だ。",
+					"自分がよいと思うものが、ほかの人にも好まれるとは限らない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One spoonful and a whole bowl give different judgements, and the writer applies this to texts and to people just met. A strong taste that pleases at once becomes tiring, so a strong first impression is not advised. The head cook contrasts one spoonful with one bowl, not the writer's taste with the customers'. The weak taste turned out right in the end, so it was not something to put up with.",
+					"ja": "一さじで感じる味と一杯飲んだときの味は違い、筆者はそれを、文章や知り合ったばかりの人への評価にも当てはめている。初めにちょうどよいと感じた味では、一杯飲むうちに舌が疲れてしまったので、初めから強く出すのがよいとは言えない。料理長が比べたのは一さじと一杯であり、筆者の好みと客の好みではない。薄い味は最後にはちょうどよく感じられたのであって、我慢するという話ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0066",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ゆうなぎ水族館　臨時休館のお知らせ\n\n設備の故障のため、11月10日（火）から13日（金）まで休館いたします。この間の日付の入館券をお持ちの方は、次のいずれかをお選びください。\n\n1　払い戻し：11月30日（月）までに、購入された売り場でお手続きください。インターネットで購入された方には自動的に返金しますので、手続きは不要です。\n2　別の日の入館：12月25日（金）までのお好きな日に入館できます。ご連絡は不要ですが、インターネットで購入された方は、返金を止めるため、11月14日（土）までに専用ページからお申し込みください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0066-1",
+				"stem": "インターネットで11月12日の入館券を買った人が、別の日に入館したい場合、どうすればよいか。",
+				"choices": [
+					"11月14日までに、専用ページから申し込む。",
+					"11月14日までに、水族館に電話で連絡する。",
+					"11月30日までに、券を買った売り場で手続きをする。",
+					"手続きをせずに、12月25日までに券を持って行く。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "People who bought online get their money back automatically, so to use the ticket on another day they have to stop the refund through the special page by 14 November. Coming without any procedure is possible for tickets bought elsewhere. Going to the ticket office by 30 November is how other buyers get a refund, and contact by phone is not mentioned.",
+					"ja": "インターネットで買った人には自動的に返金されるため、別の日に入館するには、11月14日までに専用ページから申し込んで返金を止める必要がある。連絡せずに券を持って行けばよいのは、売り場で買った人の場合である。11月30日までに売り場で行うのは、払い戻しの手続きである。電話で連絡する方法は書かれていない。"
 				}
 			}
 		]

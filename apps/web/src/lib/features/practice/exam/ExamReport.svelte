@@ -37,18 +37,21 @@
 		PART_MAX,
 		PART_MINIMUM,
 		byType,
+		explanationOf,
 		missedGrammar,
 		missedQuestions,
 		missedWords,
 		scoreExam,
 		type Missed
 	} from './report';
+	import type { ExamQuestion } from './pack';
 	import { tutorFacts } from './tutor';
 
 	let {
 		record,
 		note,
 		lang,
+		installed,
 		paper = false,
 		onnote
 	}: {
@@ -56,6 +59,8 @@
 		note: ExamNote | null;
 		/** The studied language: the questions' `lang`. */
 		lang: string;
+		/** The installed pack's questions by id, for the explanations the exam's own copy lacks. */
+		installed: ReadonlyMap<string, ExamQuestion>;
 		/** The printed report: no buttons, every missed question open. */
 		paper?: boolean;
 		onnote?: (note: Omit<ExamNote, 'ts'>) => Promise<boolean>;
@@ -397,6 +402,7 @@
 							expanded={paper ? undefined : !!openQ[m.q.id]}
 						/>
 						{#if openQ[m.q.id] || paper}
+							{@const why = explanationOf(m.q, installed.get(m.q.id), getLanguage())}
 							<div class="detail">
 								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.q.stem === '')}
 									<ExamPassage texts={m.item.texts} {lang} />
@@ -433,8 +439,8 @@
 										{/each}
 									</ol>
 								{/if}
-								{#if m.q.explanation[getLanguage()] ?? m.q.explanation.en}
-									<p class="why">{m.q.explanation[getLanguage()] ?? m.q.explanation.en}</p>
+								{#if why}
+									<p class="why">{why}</p>
 								{/if}
 							</div>
 						{/if}
