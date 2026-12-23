@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {"written": "saya", "kind": "word", "pos": ["pronoun"], "glosses": ["I, me"]},
+    {"written": "baca", "kind": "word", "pos": ["verb"], "glosses": ["to read"]},
+    {"written": "buku", "kind": "word", "pos": ["noun"], "glosses": ["book"]},
+    {"written": "itu", "kind": "word", "pos": ["determiner"], "glosses": ["that"]},
+    {"written": "di", "kind": "word", "pos": ["preposition"], "glosses": ["at, in"]},
+    {"written": "rumah", "kind": "word", "pos": ["noun"], "glosses": ["house"]},
+    {"written": "nasi", "kind": "word", "pos": ["noun"], "glosses": ["cooked rice"]},
+    {"written": "makan", "kind": "word", "pos": ["verb"], "glosses": ["to eat"]},
+    {"written": "makanan", "kind": "word", "pos": ["noun"], "glosses": ["food"]},
+    {"written": "oleh", "kind": "word", "pos": ["preposition"], "glosses": ["by"]},
+    {"written": "adik", "kind": "word", "pos": ["noun"], "glosses": ["younger sibling"]}
+  ]
+}
