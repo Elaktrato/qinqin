@@ -30,5 +30,5 @@ Lithuanian, notes of about 500 characters at most.
 ## Left for the dictionaries
 
 Some first meanings a card shows are not the everyday ones, and are fixed in the dictionary packs, not here:
-atsiprašau (a garbled meaning), berniukas and anūkė (no English meaning), manyti (only "to deem"), sveiki (given as an
+atsiprašau (a garbled meaning), berniukas (no English meaning), manyti (only "to deem"), sveiki (given as an
 adverb), aikštė (glade before square), švarus (sanitary before clean).
