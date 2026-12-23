@@ -412,7 +412,7 @@
 	"reader.library.retry": "Retry",
 	"reader.library.switch": "Switch to this workspace",
 	"reader.library.unknownAuthor": "Unknown author",
-	"reader.library.unsupported": "The reader supports Chinese, Japanese, German, Russian, Portuguese, Spanish, Malay and Lithuanian books. Switch to a workspace in one of these languages to add books.",
+	"reader.library.unsupported": "The reader supports Chinese, Japanese, Korean, German, Russian, Portuguese, Spanish, Lithuanian and Malay books. Switch to a workspace in one of these languages to add books.",
 	"reader.library.videoSub": "Video · {name}",
 	"reader.lookup.offlineMatch": "Offline match",
 	"reader.lookup.offlineMatchText": "Matched on this device: the longest word that starts here. It can differ from the server's match.",
@@ -705,7 +705,7 @@
 	"reader.words.undo": "Undo",
 	"reader.words.undone": "Undone: the words are no longer marked as known",
 	"reader.words.unmatched": "{count, plural, one {# passage is not in the dictionary} other {# passages are not in the dictionary}}",
-	"reader.words.unsupported": "Word counts are available for Chinese, Japanese, German, Russian, Portuguese, Spanish, Malay and Lithuanian books",
+	"reader.words.unsupported": "Word counts are available for Chinese, Japanese, Korean, German, Russian, Portuguese, Spanish, Lithuanian and Malay books",
 	"reader.words.wholeBook": "Whole book",
 	"reader.words.wordsOf": "Words of"
 }

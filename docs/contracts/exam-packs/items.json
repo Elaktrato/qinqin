@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "exam-packs/items",
- "note": "Items an exam pack may hold (valid: true) or that its checks refuse (valid: false), for a pack of the given level. Rules: README.md, Items and Question types. The Go importer (CheckItem after a strict decode) and the Node build (checkItem) must agree on every case.",
+ "note": "Items an exam pack may hold (valid: true) or that its checks refuse (valid: false), for a pack of the given level whose paper offers the given number of choices (absent: 4). Rules: README.md, Items and Question types. The Go importer (CheckItem after a strict decode) and the Node build (checkItem) must agree on every case.",
  "cases": [
   {
    "name": "kanji-reading with a word",
@@ -1807,6 +1807,605 @@
       "form": "発言",
       "reading": "はつげん"
      }
+    }
+   }
+  },
+  {
+   "name": "match-reply bank item",
+   "valid": true,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "没关系。",
+     "不是。",
+     "好的。",
+     "太好了！"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-2",
+      "stem": "是你的吗？",
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "word-bank with a gap per stem",
+   "valid": true,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-word-bank-0001",
+    "section": "reading",
+    "type": "word-bank",
+    "bank": [
+     "健康",
+     "突然",
+     "习惯"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-word-bank-0001-1",
+      "stem": "身体很（　　）。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      },
+      "tests": {
+       "word": {
+        "form": "健康",
+        "reading": "jiànkāng"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "word-bank stem without a gap",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-word-bank-0001",
+    "section": "reading",
+    "type": "word-bank",
+    "bank": [
+     "健康",
+     "突然",
+     "习惯"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-word-bank-0001-1",
+      "stem": "身体很健康。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "bank option answering two questions",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "没关系。",
+     "不是。",
+     "好的。",
+     "太好了！"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-2",
+      "stem": "是你的吗？",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "bank question with its own choices",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "没关系。",
+     "不是。",
+     "好的。",
+     "太好了！"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      },
+      "choices": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "bank of two options",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "a",
+     "b"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "对不起。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "more bank questions than options",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-match-reply-0001",
+    "section": "reading",
+    "type": "match-reply",
+    "bank": [
+     "a",
+     "b",
+     "c"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-match-reply-0001-1",
+      "stem": "一",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-2",
+      "stem": "二",
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-3",
+      "stem": "三",
+      "answer": 2,
+      "explanation": {
+       "en": "Why."
+      }
+     },
+     {
+      "id": "hsk3-match-reply-0001-4",
+      "stem": "四",
+      "answer": 2,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "write-character",
+   "valid": true,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（yě）走吧。",
+    "accept": [
+     "也"
+    ],
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "write-character with choices",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（yě）走吧。",
+    "accept": [
+     "也"
+    ],
+    "choices": [
+     "也",
+     "还",
+     "都"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "write-character without a pinyin gap",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（　）走吧。",
+    "accept": [
+     "也"
+    ],
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "write-character without accept",
+   "valid": false,
+   "level": "hsk3",
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（yě）走吧。",
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "accept on a choice question",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-context-0001",
+    "section": "vocab",
+    "type": "context",
+    "stem": "まだ（　　）が残る。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "accept": [
+     "あ"
+    ],
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "short-text with three choices on a three-choice paper",
+   "valid": true,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "今天下雨。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk3-short-text-0001-1",
+      "stem": "今天：",
+      "choices": [
+       "下雨",
+       "晴天",
+       "下雪"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "four choices on a three-choice paper",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "今天下雨。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk3-short-text-0001-1",
+      "stem": "今天：",
+      "choices": [
+       "下雨",
+       "晴天",
+       "下雪",
+       "刮风"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "bank on a text item",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "bank": [
+     "a",
+     "b",
+     "c"
+    ],
+    "passage": {
+     "texts": [
+      {
+       "text": "今天下雨。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk3-short-text-0001-1",
+      "stem": "今天：",
+      "choices": [
+       "下雨",
+       "晴天",
+       "下雪"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a write-character item with a null choices member",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "咱们（yě）走吧。",
+    "accept": [
+     "也"
+    ],
+    "explanation": {
+     "en": "Why."
+    },
+    "choices": null
+   }
+  },
+  {
+   "name": "a text item with a null tests member in a question",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "本文"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "n1-short-text-0001-1",
+      "stem": "どれか。",
+      "choices": [
+       "あ",
+       "い",
+       "う",
+       "え"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "Why."
+      },
+      "tests": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "a null word reading",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": null
+     }
+    }
+   }
+  },
+  {
+   "name": "a member in another letter case",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    },
+    "STEM": "彼の__発言__は問題になった。"
+   }
+  },
+  {
+   "name": "an empty stem at the top of a bank item",
+   "valid": false,
+   "level": "hsk3",
+   "choices": 3,
+   "item": {
+    "id": "hsk3-word-bank-0001",
+    "section": "reading",
+    "type": "word-bank",
+    "bank": [
+     "健康",
+     "突然",
+     "习惯"
+    ],
+    "questions": [
+     {
+      "id": "hsk3-word-bank-0001-1",
+      "stem": "身体很（　　）。",
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      },
+      "tests": {
+       "word": {
+        "form": "健康",
+        "reading": "jiànkāng"
+       }
+      }
+     }
+    ],
+    "stem": ""
+   }
+  },
+  {
+   "name": "a word test with an empty grammar lesson beside it",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     },
+     "grammar": ""
     }
    }
   }

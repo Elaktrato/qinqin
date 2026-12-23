@@ -11,6 +11,33 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   browse and import serve Lithuanian works to a Lithuanian workspace.
 - The suggested feeds may be Lithuanian (15min, Bernardinai.lt); the AI prompts name `lt` Lithuanian.
 
+## HSK practice exams (contract 274)
+
+- **Exam packs** (`exam-packs/README.md`): a paper may set `scoring` (`jlpt`, the default, or `hsk`) and `choices`
+  (3 or 4, the default; `sentence-order` keeps 4) and lists its types in its own order (each section's types
+  together, sections in their usual order; an `hsk` paper holds only reading and writing, a `jlpt` paper no writing).
+  exam.json is read to its exact shape: no null member, member names spelled exactly. New section `writing` and
+  question types `match-reply` and `word-bank` (bank items: a `bank` of 3 to 7 options, questions answering with a
+  bank index, each option at most once) and `write-character` (a pinyin gap `（yě）` and `accept`, no choices or
+  answer). `items.json` gains their valid and refused cases. `GET /api/exam-packs` adds `scoring`.
+- **`exam` event** (`events/README.md`): `scoring` after `level` when `hsk`; a bank item's copy keeps `bank` and its
+  questions drop `choices`; a typed question keeps `accept`, drops `choices` and `answer`, and its answer is a string.
+- **HSK scores** (`exam-packs/README.md`, Scores): each section taken out of 100, passing at 60% of their total.
+
+## Korean in the Reader, Korean Starter words (contract 273)
+
+- **`languages/profiles.json`, `ko`**: `wordCounts` and `translation` are true (#209, Korean plan K18): the Reader takes
+  Korean books and counts their words, each word led to its dictionary form by the `ko-lemma` rules (particles and
+  endings taken off), and the translation exercises' AI review is written for Korean.
+- **Starter stages for Korean** (`starter/stages.json`, #209, Korean plan K15): the profile `ko` with Russian's
+  thresholds `[0, 2, 4]` (the picture and the word, then the word with the picture as a hint, then the normal card).
+  The front's main text is the written word; its annotation is the entry's standard pronunciation (`pron`) in brackets
+  below the word where it differs from the spelling (`koFronts`: 학교 [학꾜]; a word that sounds as written or has no
+  pronunciation stands alone); no romanisation. `starterProfile` gives `ko` for a Korean workspace, so the Starter
+  offer, the Settings section and the Starter deck `d-starter-ko` appear there. Three Korean histories.
+- `GET /api/starter-sets` lists the new set `starter-ko` (153 words named by `ko-words` key, `krdict:<id>`); its
+  answers are unchanged.
+
 ## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 272)
 
 - **The Reader and the add-on read Spanish** (#207, Spanish plan S8): `languages/profiles.json`, `es`: `wordCounts`

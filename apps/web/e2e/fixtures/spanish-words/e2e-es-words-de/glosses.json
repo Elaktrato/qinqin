@@ -1,0 +1,71 @@
+{
+	"entries": [
+		{
+			"word": "casa",
+			"key": "casa|noun",
+			"senses": [
+				[
+					"Haus"
+				],
+				[
+					"Zuhause"
+				]
+			]
+		},
+		{
+			"word": "agua",
+			"key": "agua|noun",
+			"senses": [
+				[
+					"Wasser"
+				]
+			]
+		},
+		{
+			"word": "luz",
+			"key": "luz|noun",
+			"senses": [
+				[
+					"Licht"
+				]
+			]
+		},
+		{
+			"word": "ordenador",
+			"key": "ordenador|noun",
+			"senses": [
+				[
+					"(Spanien) Computer"
+				]
+			]
+		},
+		{
+			"word": "computadora",
+			"key": "computadora|noun",
+			"senses": [
+				[
+					"(Lateinamerika) Computer"
+				]
+			]
+		},
+		{
+			"word": "vídeo",
+			"key": "vídeo|noun",
+			"senses": [
+				[
+					"Video"
+				]
+			]
+		},
+		{
+			"word": "hablar",
+			"key": "hablar|verb",
+			"senses": [
+				[
+					"sprechen",
+					"reden"
+				]
+			]
+		}
+	]
+}

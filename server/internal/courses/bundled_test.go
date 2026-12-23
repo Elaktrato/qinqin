@@ -47,6 +47,9 @@ var bundledCourseList = []bundledCourse{
 	// reading text in every unit of ≈ A1–B1.
 	{id: "es-course", language: "es", grammarPack: "es-grammar", wordScheme: "es-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en", "de"}, latin: true},
+	// Malay (#210): English only, in Latin letters; the start section opens ms-grammar's sounds lessons.
+	{id: "ms-course", language: "ms", grammarPack: "ms-grammar", wordScheme: "ms-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en"}, latin: true},
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is

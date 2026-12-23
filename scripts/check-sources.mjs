@@ -81,6 +81,7 @@ export const PROJECT_PACKS = [
 	'pt-grammar',
 	'pt-grammar-de',
 	'ms-grammar',
+	'ms-course',
 	'pt-decks',
 	'ko-grammar',
 	'ko-grammar-de',
@@ -92,6 +93,7 @@ export const PROJECT_PACKS = [
 	'zh-course',
 	'ja-course',
 	'ja-exam-n1',
+	'zh-exam-hsk3',
 	'ru-course',
 	'de-course',
 	'pt-course',
@@ -501,6 +503,7 @@ export const MALAY_PACKS = {
 	'ms-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ms-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ms-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
 };

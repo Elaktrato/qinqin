@@ -7,7 +7,7 @@ to your workspace's language (today: Chinese, with tone pairs, hear the tones, m
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german) and translation, Russian, with
 [noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, Spanish, with
-[noun gender, plurals and verb forms](#spanish-grammar-drills) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
+[noun gender, plurals and verb forms](#spanish-grammar-drills) and translation, Korean, Lithuanian and Malay with translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -286,10 +286,10 @@ Latin America's (tomar is not shown as "chiefly Latin America"). The articles, p
 of the Spanish of Spain (`REVIEW-es.md`), not yet by a person; the words, their forms and meanings come from your
 Spanish dictionary (`es-words`).
 
-## Practice exams (Japanese)
+## Practice exams (Japanese and Chinese)
 
-**Practice → Practice exams** offers an exam in the style of the JLPT when the server has an exam pack for the
-workspace's language (bundled: N1, `ja-exam-n1`). Pick a **full exam** (vocabulary, grammar and reading, 110 minutes),
+**Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
+the workspace's language (bundled: JLPT N1, `ja-exam-n1`; HSK 3, `zh-exam-hsk3`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading, 110 minutes),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -306,6 +306,14 @@ a **short exam** (the same parts, fewer questions, 30 minutes) or **one part onl
 
 Once you have opened Practice exams online, the app keeps every level on the device, so you can start an exam without
 a connection, and a handed-in exam is sent when you are back online.
+
+For Chinese, the exams follow the new HSK (in force from July 2026, the levels of the app's HSK word lists): a
+**full exam** has reading (matching replies, words for the gaps, short and mid-length texts, three choices each) and
+writing (the character for the pinyin in brackets, typed), 40 minutes at HSK 3. In the matching parts the options
+stand beside the questions and each is used once at most. There is no listening and no free writing. The pack is
+written in simplified characters; a workspace that reads traditional sees each exam converted, and a typed character
+counts in either script. The **report** scores each section taken out of 100 and estimates a pass at 60% of their
+total.
 
 A handed-in exam is a study event (`exam`) that keeps a copy of its questions, so its report stays the same when the
 pack changes; it counts one point on the heatmap. For developers: `docs/contracts/exam-packs/README.md`.

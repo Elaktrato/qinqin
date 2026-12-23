@@ -146,6 +146,14 @@ unverified facts marked unverified) must stay the same in both places.
   of the JLPT N1 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Version 0.1 holds sample questions only. It **has not been reviewed by a native speaker**.
+- **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
+  and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
+  (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
+  CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk3`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 3 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
+  official HSK exam: scores are estimates. Version 0.2 holds 181 questions, about five full exams. It **has not been reviewed by a native
+  speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -296,6 +304,17 @@ unverified facts marked unverified) must stay the same in both places.
   copy of the list. The grammar points name `es-grammar` and, for a German interface, `es-grammar-de`. An AI model
   wrote it; it was **reviewed by two agents acting as native-speaker teachers of the Spanish of Spain and an
   adjudicator, and it is not yet reviewed by a person** (`REVIEW.md`); errors are possible.
+- **Malay course (≈ A1–B1)** (`ms-course`, type `course`; bundled, #210): the course skeleton (a start section
+  "Sounds and spelling" that opens the `ms-grammar` sounds lessons, with greetings, saying you and numbers to 20;
+  sections ≈ A1–B1, units, themes, the placement of the `ms-grammar` lessons, checkpoints), the start section's notes
+  and checks and the reading texts of ≈ A1–B1 with their English translations, **written for qinqin by the project
+  and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ms-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). It teaches the Malay of Malaysia, not
+  Indonesian. The pack contains **no level-list words** for its units: each server fills them from its installed
+  `ms-levels` (estimated levels, CC BY-SA 4.0), the Malay topic labels and `ms-frequency`. Its `skip` list names 98
+  words the fill leaves out (film words, alcohol, gambling and pork, insults, bare clitics, spelling variants,
+  Indonesian forms); that is the project's choice, not a copy of the list. The content was **reviewed by agents
+  acting as native-speaker teachers of Malaysian Malay, not yet by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -346,7 +365,7 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json` and `starter-es.json`
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json` and `starter-ko.json`
 (embedded in the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
@@ -361,16 +380,20 @@ the card shows the meaning of `enwiktionary-ms-en` (four words, matahari, sup, t
 names each word's `es-words` entry by its key the same way as the Portuguese one, with an English and a German gloss; its 151 words are words
 of the Spanish of Spain (coche, zumo, móvil, ordenador, patata), never one `es-words` labels Latin American, and it
 reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); Spanish has no Starter mode
-yet. The **project wrote them**: the choice and order of words, the
+yet. The Korean list (#209) names each word's `ko-words` entry by its
+key (`krdict:<id>`, so 사과 is the apple, not the apology), with an English and a German gloss; its 153 words are
+beginner words of the Basic Korean Dictionary but one intermediate word (포크), and the card shows the meaning of `krdict-en`
+and the word's standard pronunciation (`pron`) where it differs from the spelling. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210) and 151 (Spanish, #207) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207) and 153 (Korean, #209) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
-and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, and two German
-reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, for Korean the homograph each key names and both glosses, and two German
+reviewer agents the German glosses; for Korean the first two rounds were played by the agent that built the set and
+the third by two independent agents, a Korean and a German teacher, without an adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
 acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
 German-speaking, and an adjudicator); its `attribution` says so.
@@ -836,6 +859,7 @@ Licences read on 2026-12-23 from each source's own pages and files.
 | **Malay levels, estimated** (`ms-levels`, bundled with the pins) | Estimated A1–B2 word levels for Malay, labelled "not an official list" (no official Malay CEFR word list exists): about 5,800 dictionary words placed by agents acting as teachers of Malay in four levels, each level in `ms-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `ms-frequency`; the placements qinqin's own) | the placements `server/tools/malaypacks/levels-placements.tsv` (`server/tools/malaypacks/REVIEW-levels.md`), `ms-frequency` |
 | **Malay theme decks** (`ms-decks`, committed in `plugins/data/ms-decks`) | Seven ready-made decks of dictionary words by key (the word itself): survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words; titles and notes in English and Malay; pronunciation and meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai`. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `go run ./tools/malaypacks decks` checks every word against the dictionary packs |
 | **Malay grammar** (`ms-grammar`, committed in `plugins/data/ms-grammar`) | 82 grammar lessons explained in English: six sounds-and-spelling lessons with IPA, then ≈ A1–B1 (levels are estimates, qinqin's own selection; no Dewan Bahasa dan Pustaka text reproduced). Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| **Malay course** (`ms-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English; no level-list words (the server fills units from `ms-levels`) | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | #210 (bundled) |
 
 - **Wordnet Bahasa** (https://wn-msa.sourceforge.net/, MIT licence, via the Open Multilingual Wordnet's
   `wns/msa/wn-data-zsm.tab`) and **Princeton WordNet 3.0** (WordNet licence, via NLTK's data) are read only to give the
@@ -1320,7 +1344,9 @@ in the builder), cleaned of stray control characters but never edited (fixes go 
 against its SHA-256 in `server/tools/koreanpacks/pin.json`); the packs become remote packs once their release zips are
 uploaded. Teacher-review corrections of the short meanings go into `server/tools/koreanpacks/overrides.tsv`. The test
 data `server/tools/koreanpacks/testdata/krdict/` is an excerpt of 31 entries of the same export (CC BY-SA 2.0 KR), its
-examples, media links and unused languages removed.
+examples, media links and unused languages removed. The Starter tests' cut `server/internal/starter/testdata/ko/` (the
+`ko-words` entries of the 153 Starter forms and their `krdict-en` meanings, 245 entries, built by the same tool) is
+under the same licence and credit.
 
 The same tool builds the fill-ins and the order (K4, K5a, K5b; the `korean-packs` workflow builds them all as release
 zips): `ko-words-wiktionary` and `enwiktionary-ko-en` from kaikki.org's extract of English Wiktionary's Korean entries
@@ -2669,8 +2695,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,464 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,475 (zh 514, ja 1,801, ru 62, pt 51, ms 47) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,569 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111, ko 105) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,523 (zh 514, ja 1,801, ru 62, pt 51, ms 47, ko 48) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -2686,7 +2712,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.
-- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 141 KB and 96 KB) is derived data: the Unicode CLDR
+- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 147 KB and 99 KB) is derived data: the Unicode CLDR
   emoji annotations of Chinese and Japanese (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
   the annotations' names and keywords), the English glosses of CC-CEDICT and JMdict, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
@@ -2700,7 +2726,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   (`ко́шка|noun`) in `manual.tsv` (88 OpenMoji, 62 Mulberry), every picture looked at and reviewed with the set by
   teacher agents; the matcher does not run for Russian (`ru-words` is a remote pack, not repository data). **European Portuguese**
   (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows. **Malay** (#210) likewise: the 158 Starter words by their
-  `enwiktionary-ms-en` key (`kucing`), 111 OpenMoji and 47 Mulberry rows.
+  `enwiktionary-ms-en` key (`kucing`), 111 OpenMoji and 47 Mulberry rows. **Korean** (#209)
+  likewise: the 153 Starter words by their `ko-words` key (`krdict:18779`), 105 OpenMoji and 48 Mulberry rows.
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are

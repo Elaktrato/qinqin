@@ -1,0 +1,103 @@
+[
+	{
+		"id": "hsk3-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我家旁边新开了一家小饭馆。饭馆不大，只有六张桌子，但是每天中午来吃饭的人都很多。这里的菜不但好吃，而且很便宜，一碗面才十二块钱。开饭馆的是个年轻人，他说，他想让附近上班的人花不多的钱就能吃得饱、吃得好。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0001-1", "stem": "关于这家饭馆，可以知道：", "choices": ["中午吃饭的人很多", "饭馆很大", "一碗面要二十块"], "answer": 0, "explanation": {"en": "每天中午来吃饭的人都很多: many people come to eat there every lunchtime. It has only six tables and the food is cheap."}},
+			{"id": "hsk3-medium-text-0001-2", "stem": "那个年轻人开饭馆是为了让上班的人：", "choices": ["多点几个菜", "少吃一点儿", "花钱少也能吃好"], "answer": 2, "explanation": {"en": "花不多的钱就能吃得饱、吃得好: eat well without spending much."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "很多人觉得，早上起床以后马上去跑步对身体最好。其实，刚起床的时候，身体还没有准备好，最好先喝一杯水，做几分钟简单的运动，然后再去跑步。还有，跑步以后不要马上洗澡，应该先休息二十分钟。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0002-1", "stem": "起床以后，最好先：", "choices": ["马上出门跑步", "喝点儿水", "吃早饭"], "answer": 1, "explanation": {"en": "最好先喝一杯水: drink a glass of water first, then warm up."}},
+			{"id": "hsk3-medium-text-0002-2", "stem": "跑步以后应该：", "choices": ["马上洗澡", "再跑二十分钟", "先不要洗澡"], "answer": 2, "explanation": {"en": "应该先休息二十分钟: rest for twenty minutes before showering."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我叫李东，今年二十五岁，在一家银行工作。我每天工作八个小时，有时候晚上也要工作。工作虽然很忙，但是同事们都对我很好，我觉得很开心。周末我一般在家休息，有时候和朋友去爬山。我最想做的事是明年去国外旅游。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0003-1", "stem": "李东在哪儿工作？", "choices": ["学校", "银行", "医院"], "answer": 1, "explanation": {"en": "在一家银行工作: he works at a bank."}},
+			{"id": "hsk3-medium-text-0003-2", "stem": "李东周末一般：", "choices": ["去公司工作", "去国外旅游", "在家休息"], "answer": 2, "explanation": {"en": "周末我一般在家休息: he usually rests at home at weekends."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "很多人喜欢在睡觉以前看手机，觉得这样可以让自己休息一下。其实，这个习惯对身体不好。看手机会影响睡觉，看得越久，越不容易睡着。医生说，最好在睡觉前一个小时就别看手机了，可以听听音乐或者看看书。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0004-1", "stem": "医生觉得睡觉以前：", "choices": ["最好别看手机", "应该多看手机", "不能听音乐"], "answer": 0, "explanation": {"en": "最好在睡觉前一个小时就别看手机了."}},
+			{"id": "hsk3-medium-text-0004-2", "stem": "为什么睡觉前看手机不好？", "choices": ["手机太贵了", "会影响睡觉", "眼睛会变小"], "answer": 1, "explanation": {"en": "看手机会影响睡觉: using the phone affects sleep."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "上个星期六是我奶奶八十岁的生日。我们一家人都回到了奶奶家，给她过生日。妈妈和阿姨做了一大桌子菜，我和弟弟给奶奶买了一个大蛋糕。奶奶特别高兴，说这是她过得最快乐的一个生日。吃完饭，我们还一起照了一张照片。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0005-1", "stem": "上个星期六他们为什么去奶奶家？", "choices": ["奶奶生病了", "那儿有比赛", "给奶奶过生日"], "answer": 2, "explanation": {"en": "It was grandmother's 80th birthday."}},
+			{"id": "hsk3-medium-text-0005-2", "stem": "说话人和弟弟给奶奶买了什么？", "choices": ["蛋糕", "衣服", "照相机"], "answer": 0, "explanation": {"en": "我和弟弟给奶奶买了一个大蛋糕."}},
+			{"id": "hsk3-medium-text-0005-3", "stem": "奶奶觉得这个生日：", "choices": ["很一般", "很快乐", "人太少"], "answer": 1, "explanation": {"en": "这是她过得最快乐的一个生日."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我们学校的图书馆很大，一共有五层。一层和二层是中文书，三层是外文书，四层可以上网，五层是学生学习的地方。图书馆早上八点开门，晚上十点关门。借书不用给钱，一次最多可以借五本，一个月后要还。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0006-1", "stem": "想看外文书应该去几层？", "choices": ["一层", "三层", "五层"], "answer": 1, "explanation": {"en": "三层是外文书: foreign-language books are on the third floor."}},
+			{"id": "hsk3-medium-text-0006-2", "stem": "关于借书，可以知道：", "choices": ["借书要给钱", "可以借两个月", "一次最多借五本"], "answer": 2, "explanation": {"en": "一次最多可以借五本: at most five books at a time."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "小张找了一个新工作，在一家很有名的公司。新公司离他家很远，每天坐地铁要一个半小时，所以他要六点就起床。小张说，虽然有点儿累，但是他能学到很多东西，钱也比以前多，他很满意。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0007-1", "stem": "小张每天为什么起得很早？", "choices": ["公司离家远", "他要去锻炼", "公司八点上班"], "answer": 0, "explanation": {"en": "The company is far away: an hour and a half by underground."}},
+			{"id": "hsk3-medium-text-0007-2", "stem": "小张对新工作：", "choices": ["不太满意", "很满意", "想换一个"], "answer": 1, "explanation": {"en": "他很满意: he is satisfied despite being tired."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "春天来了，天气越来越好，公园里的花都开了，有红的、黄的、白的，非常漂亮。周末很多人带着孩子来公园玩儿，有的在玩儿球，有的在草地上休息。但是春天的天气变化很快，早上和晚上还比较冷，出门最好多带一件衣服。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0008-1", "stem": "春天公园里怎么样？", "choices": ["人很少", "很冷", "花都开了"], "answer": 2, "explanation": {"en": "公园里的花都开了."}},
+			{"id": "hsk3-medium-text-0008-2", "stem": "说话人觉得春天出门应该：", "choices": ["多带一件衣服", "早点儿回家", "带孩子去"], "answer": 0, "explanation": {"en": "最好多带一件衣服: mornings and evenings are still cold."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我有一个朋友叫马丁，他是美国人，在北京学了两年汉语。他汉语说得非常好，打电话的时候，很多人都以为他是中国人。马丁说，学汉语最好的办法就是多跟中国人聊天，不要怕说错。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0009-1", "stem": "关于马丁，可以知道：", "choices": ["他是中国人", "他在北京学过汉语", "他不会打电话"], "answer": 1, "explanation": {"en": "在北京学了两年汉语."}},
+			{"id": "hsk3-medium-text-0009-2", "stem": "马丁觉得学汉语最好的办法是：", "choices": ["多看书", "多写汉字", "多跟中国人说话"], "answer": 2, "explanation": {"en": "多跟中国人聊天: chat with Chinese people a lot."}}
+		]
+	},
+	{
+		"id": "hsk3-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "上周末我去商店买书包。我想买一个黑色的，可是店里只有红色的了。服务员说可以帮我从别的店里拿，三天以后就能到。我把电话号码给了服务员。今天下午服务员给我打电话，说书包已经到了，让我有时间去拿。"}]},
+		"questions": [
+			{"id": "hsk3-medium-text-0010-1", "stem": "说话人为什么那天没买书包？", "choices": ["没有黑色的", "书包太贵了", "商店关门了"], "answer": 0, "explanation": {"en": "店里只有红色的了: only red ones were left, and he wanted the black one."}},
+			{"id": "hsk3-medium-text-0010-2", "stem": "服务员今天下午打电话：", "choices": ["说书包卖完了", "让他去拿书包", "问他要什么颜色"], "answer": 1, "explanation": {"en": "书包已经到了，让我有时间去拿."}}
+		]
+	}
+]

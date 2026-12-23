@@ -48,6 +48,8 @@ describe('starterProfile', () => {
 		expect(starterProfile('ru')).toBe('ru');
 		expect(starterProfile('pt')).toBe('pt');
 		expect(starterProfile('pt-PT')).toBe('pt');
+		expect(starterProfile('ko')).toBe('ko');
+		expect(starterProfile('ko-KR')).toBe('ko');
 		expect(starterProfile('de')).toBeNull();
 		expect(starterProfile('es')).toBeNull();
 	});
@@ -355,5 +357,44 @@ describe('Portuguese Starter fronts (#748)', () => {
 	});
 	it('the Starter deck of a Portuguese workspace', () => {
 		expect(starterSetDeckId('pt')).toBe('d-starter-pt');
+	});
+});
+
+describe('Korean Starter fronts (#209)', () => {
+	const entry = (written: string, pron?: string) => ({
+		language: 'ko',
+		written,
+		readings: pron === undefined ? [] : [{ type: 'pron', value: pron }]
+	});
+	const word = { usuallyKana: false };
+	it('stages 1 and 2 show the word with its pronunciation in brackets below it', () => {
+		for (const stage of [1, 2]) {
+			expect(starterFront('ko', stage, word, entry('학교', '학꾜'))).toEqual({
+				main: '학교',
+				mainLang: 'ko',
+				annotation: '[학꾜]',
+				annotationLang: 'ko',
+				placement: 'below'
+			});
+		}
+	});
+	it('a word that sounds as written, or has no pronunciation, shows alone', () => {
+		expect(starterFront('ko', 1, word, entry('나무', '나무'))).toEqual({
+			main: '나무',
+			mainLang: 'ko',
+			annotation: null,
+			annotationLang: null,
+			placement: null
+		});
+		expect(starterFront('ko', 1, word, entry('버스'))?.annotation).toBeNull();
+	});
+	it('the third stage is the normal card, the picture on the front, then a hint', () => {
+		expect(starterFront('ko', 3, word, entry('학교', '학꾜'))).toBeNull();
+		expect(starterForcedHints('ko', 1, word)).toEqual({ picture: 'always', reading: 'never' });
+		expect(starterForcedHints('ko', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
+		expect([1, 2, 3].map((s) => stageNote('ko', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+	it('the Starter deck of a Korean workspace', () => {
+		expect(starterSetDeckId('ko')).toBe('d-starter-ko');
 	});
 });

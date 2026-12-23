@@ -10,6 +10,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
+  words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
+  home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and
+  the word in Hangul, with its standard pronunciation in brackets below where the sound differs from the spelling
+  (학교 [학꾜]), then the word with the picture as a hint, then the normal card; never romanisation. Homographs are
+  told apart (사과 is the apple, 차 the tea). The words, English and German glosses and pictures were reviewed by
+  agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
+  images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
+  `krdict-en`), which arrive as remote packs with this release's data.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
@@ -57,6 +66,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **On-screen Hangul keys.** Without a Korean keyboard, the keyboard button of an answer field or of search opens the
   2-set (두벌식) layout; the jamo join into syllable blocks as a Korean input method does (ㅎ ㅏ ㄴ → 한, then ㅏ → 하나),
   Shift gives the tense consonants and ㅒ ㅖ, and Backspace takes back one jamo.
+- **Korean in the Reader** (#209): a Korean workspace now takes books, texts, pages and epubs, counts their words by
+  dictionary form in the Words tab (학교에서는 counts for 학교, 먹었어요 for 먹다), and has the translation exercises;
+  the browser add-on looks Korean words up the same way. The lookups need the Korean dictionary packs. No Korean news
+  feeds yet.
 - **Korean grammar, explained in English and in German** (#209): two new grammar packs, `ko-grammar` (English) and
   `ko-grammar-de` (German), teach the same 100 points of standard Korean in four levels, from the polite 해요체 and the
   first particles through the honorific, the irregular verbs and connectives to reported speech, each with 4–8 examples
@@ -124,6 +137,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   spelling (with IPA), then ≈ A1 to B1, from word order, pronouns and the meN- and ber- verbs to the passive, -kan and
   -i, and formal writing, each with fill-the-gap and word-order practice. The Malay of Malaysia is taught; Indonesian
   forms are named as Indonesian. Written for qinqin by an AI model and reviewed by agents acting as Malaysian teachers.
+- **A Malay beginner course.** A Malay workspace gets a course from the first sounds to ≈ B1: a start section on
+  sounds, spelling, greetings and numbers, then 37 units, each with its theme, grammar lessons and a short reading text
+  set in Malaysia with an English translation. The units fill with words from the estimated Malay levels once the
+  Malay data packs are installed. Reviewed by agents acting as Malaysian teachers.
 - **The interface in Malay.** qinqin now speaks Bahasa Melayu (Standard Malay of Malaysia): the web app, the server's
   mails, the Android widget and shortcuts, and the Android first-run screen. A browser or phone set to Malay gets it by
   default (Indonesian keeps English); anyone can choose it in Settings → Account (Interface language) or per
@@ -149,6 +166,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
   tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
   Administrators can upload exam packs like other packs. Once Practice exams has been opened online, every level also starts offline.
+- **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
+  HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
+  three choices, and characters typed from pinyin. The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
+  checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
 
 ## Fixes
 
