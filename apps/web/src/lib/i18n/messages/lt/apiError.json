@@ -128,7 +128,7 @@
 	"apiError.noSubscription": "Dar nė vienas įrenginys neužsiprenumeravo žiniatinklio pranešimų.",
 	"apiError.noVision": "Šis modelis negali skaityti nuotraukų. Vietoj to atpažinkite tekstą neprisijungus.",
 	"apiError.notEmpty": "Šioje darbo srityje kažkas yra, todėl ji palikta.",
-	"apiError.notEnabled": "Dviejų veiksnių autentifikavimas su autentifikavimo programėle neįjungtas.",
+	"apiError.notEnabled": "Dviejų veiksnių autentifikavimas naudojant autentifikavimo programėlę neįjungtas.",
 	"apiError.notFound": "Nerasta. Galbūt buvo ištrinta.",
 	"apiError.notImplemented": "Čia tai nepasiekiama.",
 	"apiError.nothingToSeed": "Nė vienam paketui nereikia iš naujo vykdyti seed.",

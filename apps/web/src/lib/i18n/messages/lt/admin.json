@@ -1058,7 +1058,7 @@
 	"admin.signups.approveNamed": "Patvirtinti naudotoją {username}",
 	"admin.signups.approveTitle": "Patvirtinti naudotoją {username}?",
 	"admin.signups.approveWhat": "Paskyra sukuriama su asmens pasirinktu naudotojo vardu, slaptažodžiu ir el. pašto adresu. Adresas lieka nepatvirtintas, kol jo savininkas jo nepatvirtins.",
-	"admin.signups.approveWhatProvider": "Paskyra sukuriama be slaptažodžio ir susiejama su asmens {provider} paskyra: prisijungiama per {provider}. Naudotojo vardas sudarytas iš teikėjo atsiųstų duomenų.",
+	"admin.signups.approveWhatProvider": "Paskyra sukuriama be slaptažodžio ir susiejama su asmens {provider} paskyra: prisijungiama naudojant {provider}. Naudotojo vardas sudarytas iš teikėjo atsiųstų duomenų.",
 	"admin.signups.approved": "Naudotojas {username} dabar gali prisijungti.",
 	"admin.signups.approvedMailed": "Naudotojas {username} dabar gali prisijungti. Išsiųstas el. laiškas.",
 	"admin.signups.denied": "Naudotojo {username} registracija atmesta ir ištrinta.",

@@ -1,5 +1,5 @@
 {
-	"mail.announcement.body": "{site} turi jums skelbimą.\n\n{title}\n\n{text}\n\nAtidaryti qinqin: {link}\n\nGaunate šį laišką, nes turite paskyrą serveryje {site}, o administratorius šį skelbimą išsiuntė el. paštu.\n",
+	"mail.announcement.body": "Serveris {site} turi jums skelbimą.\n\n{title}\n\n{text}\n\nAtidaryti qinqin: {link}\n\nGaunate šį laišką, nes turite paskyrą serveryje {site}, o administratorius šį skelbimą išsiuntė el. paštu.\n",
 	"mail.announcement.subject": "Skelbimas iš serverio {site}",
 	"mail.confirmChange.body": "Jūsų kodas paskyros serveryje {site} pakeitimui patvirtinti (pavyzdžiui, naujam prieigos žetonui, prieigos raktui ar paskyros ištrynimui):\n\n{code}\n\nKodas galioja {minutes} min. ir tinka vieną kartą.\n\nJei jo neprašėte, kažkas yra prisijungęs prie jūsų paskyros: skiltyje „Nustatymai → Paskyra“ atsijunkite visur, pakeiskite slaptažodį ir nepaisykite šio kodo.\n",
 	"mail.confirmChange.subject": "Patvirtinkite qinqin paskyros pakeitimą",
@@ -30,7 +30,7 @@
 	"mail.passwordChangeRequired.subject": "Pasirinkite naują qinqin slaptažodį",
 	"mail.registrationApproved.body": "Jūsų registracija serveryje {site} patvirtinta. Dabar galite prisijungti pasirinktu naudotojo vardu ir slaptažodžiu.\n{note}\nJei nesiregistravote, nepaisykite šio laiško.\n",
 	"mail.registrationApproved.subject": "Jūsų qinqin paskyra patvirtinta",
-	"mail.registrationApprovedProvider.body": "Jūsų registracija serveryje {site} patvirtinta. Dabar prisijunkite per {provider}, kaip ir registruodamiesi.\n{note}\nJei nesiregistravote, nepaisykite šio laiško.\n",
+	"mail.registrationApprovedProvider.body": "Jūsų registracija serveryje {site} patvirtinta. Dabar prisijunkite naudodami {provider}, kaip ir registruodamiesi.\n{note}\nJei nesiregistravote, nepaisykite šio laiško.\n",
 	"mail.registrationApprovedProvider.subject": "Jūsų qinqin paskyra patvirtinta",
 	"mail.registrationDenied.body": "Jūsų registracija serveryje {site} nepatvirtinta, o jūsų įvesti duomenys ištrinti.\n{note}\nJei nesiregistravote, nepaisykite šio laiško.\n",
 	"mail.registrationDenied.subject": "Jūsų qinqin registracija nepatvirtinta",

@@ -137,7 +137,7 @@
 	"flashcards.browse.panel.stabilityDifficulty": "Stabilumas · sunkumas",
 	"flashcards.browse.panel.state": "Būsena",
 	"flashcards.browse.panel.suspendedSince": "nuo {day}",
-	"flashcards.browse.panel.trail": "{count, plural, one {# paskutinis kartojimas, nuo seniausio} few {Paskutiniai # kartojimai, nuo seniausio} many {Paskutiniai # kartojimo, nuo seniausio} other {Paskutiniai # kartojimų, nuo seniausio}}",
+	"flashcards.browse.panel.trail": "{count, plural, one {Paskutinis # kartojimas, nuo seniausio} few {Paskutiniai # kartojimai, nuo seniausio} many {Paskutiniai # kartojimo, nuo seniausio} other {Paskutiniai # kartojimų, nuo seniausio}}",
 	"flashcards.browse.panel.trailItem": "Kartojimas {n}: {grade}",
 	"flashcards.browse.panel.when": "Kada",
 	"flashcards.browse.reset.confirm": "{count, plural, one {Nustatyti iš naujo # kortelę} few {Nustatyti iš naujo # korteles} many {Nustatyti iš naujo # kortelės} other {Nustatyti iš naujo # kortelių}}",
