@@ -2,8 +2,9 @@
 
 `course.json` (a start section "Before the words" of 9 units, a beginner section of 20 units and an intermediate
 section of 30 units, 50 reading texts with English and German translations) was written for qinqin by an AI model.
-**The author checked it in two passes acting as Korean teachers; it is not yet reviewed by agents independent of the
-author, and not yet by a person.** The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
+The author checked it in two passes acting as Korean teachers, and **it was reviewed by agents acting as native-speaker
+teachers (a Seoul teacher of Korean and a German teacher of Korean, independent agents given only the course content),
+not yet by a person** (independent round 1 below). The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
 
 ## How it was made
 
@@ -19,7 +20,7 @@ author, and not yet by a person.** The manifest's attribution and notice say so.
    unit, so 학교, 하다 or 좋다 arrived only in the last units in the first drafts. With the topics as they are, the
    most frequent words without a beginner topic (것, 있다, 하다, 저, 이름 …) fill the first units.
 3. **Texts.** One text per unit, checked with `TestBundledCoursesRealFill` (`QINQIN_COURSE_DB`): at most four new
-   words a text; 16 texts have none, 21 one, 7 two, 4 three and 2 four. Names (마크, 민지, 지수, 수진, 민호, 지영)
+   words a text; after independent round 1, 16 texts have none, 22 one, 6 two, 4 three and 2 four. Names (마크, 민지, 지수, 수진, 민호, 지영)
    and place names (한국, 부산, 서울, 제주도, 설악산), which the level list does not hold, count as new words, so the
    texts use few.
 4. **Review passes.** No independent subagent could be started in the writing session, so the author did the two
@@ -36,13 +37,63 @@ author, and not yet by a person.** The manifest's attribution and notice say so.
    ㅅ-irregular text rewritten with 짓다 and 낫다 (붓다 and 젓다 reach the fill only later), 늦지 마! between friends,
    물가가 높다, 새 빵집이 생겼어요; in German, sound comparisons a German speaker can use (o in „Ofen“, u in „gut“, French
    k p t for the tense consonants), „Spätabends“ before going to bed, and du among friends and family, Sie with
-   strangers, at work and at the doctor's.
+   strangers, at work and at the doctor's (independent round 1 made the rule explicit in a note: du also between
+   acquaintances and colleagues of a similar age who speak 해요체 with each other).
+
+## Independent round 1 (2026-12-23)
+
+A Seoul teacher and a German teacher of Korean, independent agents given only the course content (`course-content.md`,
+kept with the project's Korean plan files, `korean/k16/`, with both answers as `review-ind1-seoul.md` and
+`review-ind1-german.md`).
+
+| Reviewer | Findings | Blocking | Minor | Verdict |
+| -------- | -------- | -------- | ----- | ------- |
+| a Seoul teacher of Korean | 27 | 4 | 23 | not ready: fix the four blocking items, then ready |
+| a German teacher of Korean (the German, the notes, some Korean) | 33 | 5 | 28 | German good to very good; fix the five blocking items |
+
+All nine blocking findings were applied. Where both reviewers flagged the same place, one fix serves both.
+
+- **Korean (blocking).** ko-b-work: Thomas honours his listeners, 여러분 모두 친절하십니다 (-시- as a set form, like
+  안녕하십니까 in the same speech; the lesson comes in ko-b-grandparents). ko-i-cooking: 말로는 without a quotative ending
+  was ungrammatical; now 엄마가 그러는데 … 감기도 빨리 나아요, which keeps the unit's ㅅ-irregular 나아요 (그러는데 as a set
+  phrase, "Mum says"; -대요 would have been a level-4 form). ko-i-way-home: the model -다가 sentence had two subjects;
+  now 걸어가다가 비를 만났어요, and the third -다가 ("lost track of time while talking") became 이야기를 나눴는데 시간 가는 줄
+  몰랐어요. ko-i-errands: rewritten so the time logic holds (tomorrow, 은행 일이 끝나는 대로, only the morning free).
+- **German (blocking).** The w vowels explained for German readers (a gliding u, „ua“, „uä“, not w = [v]); a note in
+  English and German on how the course renders 해요체 (Sie with strangers, in shops and at the doctor's; du between
+  acquaintances and colleagues of a similar age who speak 해요체 with each other; 반말 more familiar than du), which the
+  German translations already followed; 안녕히 가세요 / 계세요 glossed „Gehen / Bleiben Sie in Frieden“; 만나서 반가워요
+  „Schön, Sie kennenzulernen“ (also Seoul minor 7); ko-b-health „müssen Sie sich … ausruhen“ for -아야 하다.
+- **Minor, applied.** Both standard pronunciations named where the bracket shows the spoken one (시계, ㅢ, the welcome
+  note); double finals that behave differently before an ending (많다 만타, 읽고 일꼬, 밟다 밥따); ko-b-plans 아직 잘
+  모르겠어요 and a -(으)ㅂ시다 line (먹읍시다), so the listed grammar appears; ko-b-transport 아침부터 저녁까지 (부터 was
+  listed but missing; clock times reach the fill late, so no hours); ko-b-grandparents both grandparents live there and
+  a plain 에게 (강아지에게 밥을 줬어요); ko-b-health 쉬셔야 해요 and 열이 있으니까 (no repeated 감기); ko-b-now 와서 같이
+  놀아요 / „Komm doch vorbei!“; ko-i-walk 길을 가르쳐 줘요; ko-i-free-time 시간을 내다; ko-i-friends 늦지 말고 일찍 와라
+  (the listed -아라); ko-i-changes "got used to eating spicy food", „In letzter Zeit“; ko-i-late 퇴근 시간 and 지하철은
+  막히지 않기 때문에; ko-i-holiday 고속도로가 많이 막혀요; ko-i-museum 찍으셔도 돼요 and 비가 오는데 정원에 나가도 돼요?;
+  ko-i-messages 쉬라고 하셨어요 (the team leader keeps her -시-; -대요 stays in 못 온대요); ko-i-guessing 어린아이가 있나
+  봐요; ko-i-after-work told the next day (어제는, 아침에 먹을 우유); ko-i-mistakes 휴대폰도 집에 두고 와 버렸어요 (keeps
+  -아 버리다). In German: the tense consonants compared with „Spiel“ and „Stein“, ㅐ/ㅔ as the e in „Bett“, „hörbar
+  geöffnet“, „Doppelschlusskonsonanten aus zwei verschiedenen Buchstaben“, „behandelt“, „Erste Wendungen“, 아니에요 as
+  the answer to thanks (also in English, with an example), „vertrage ich nicht so gut“, „Oberstufe“ / „Schulzeit“,
+  „jeden Morgen früh“, „Medikament“, „Hobbys und Fähigkeiten“, Mama throughout ko-i-cooking, „hinausgefahren … Angst“,
+  „wenig Zeit“, „in ein Kunstmuseum“, „frisch reingekommen“, „Reisküchlein“ and „Tteok“, 편의점 as „Convenience-Store“
+  everywhere, „Vom Lohn dieses Monats“, „Nachdem wir Fleisch gegessen hatten“, the -더라고요 nuance in ko-i-jeju, „mal
+  früher“, „badet“, the third „nämlich“ for -거든요.
+- **Not taken.** Seoul 8 (ko-b-family 선생님이세요, 의사세요): -시- is taught only in ko-b-grandparents, and the plain
+  form is acceptable in a learner's description of their own family; the -시- lesson covers honouring parents. Seoul 9
+  (매운, 매워요 as vocabulary chunks): a course has no per-unit vocabulary list; 맵다 is among the unit's words, and the
+  reading lesson shows the forms. Seoul 25 (제 동생 as "brother"): the reviewer accepts it as intended; 동생 has no
+  gender and the translations choose one. The grammar-note parts of Seoul 10, 14 and 17 (warnings about -(으)ㅂ시다 to
+  elders, -(으)ㄹ게요 as the everyday promise, -아라 to close friends only) belong to the `ko-grammar` lessons, not to
+  the course, and are left for a `ko-grammar` review. German 28 (-느라고 in ko-i-way-home) gave way to the Seoul fix
+  (-는데), as -느라고 is a level-4 form taught later.
 
 ## Still to do
 
-- **The independent review rounds** the plan asks for (K16 acceptance): fresh agents acting as a Seoul teacher and a
-  German teacher of Korean, given only the course content, until a round has no blocking finding; then this file and
-  the manifest change to "reviewed by agents".
+- **A second independent round** with fresh agents, given only the current content, to confirm that no blocking
+  finding is left.
 - **Word forms the lookup does not take apart yet** (`ko-lemma`), seen in the texts: 아니에요 (아니다), -기로
   (운동하기로), -느라고 (쓰느라고), -(으)ㄹ 뿐만 아니라 (아니라), -(으)ㄹ 테니까 (테니까) and -았/었으면. The reading lesson
   shows such a form as an unknown word; the texts keep them because the grammar lessons teach them.

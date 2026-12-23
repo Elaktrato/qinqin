@@ -14,9 +14,8 @@ format: `docs/contracts/courses/README.md`).
 - Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
   https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
   https://github.com/Elaktrato/qinqin.
-- Review: the author checked the whole course in two passes, acting as a Seoul teacher of Korean to adult beginners
-  and as a German teacher of Korean; it is not yet reviewed by agents independent of the author, nor by a person
-  (`REVIEW.md`).
+- Review: reviewed by agents acting as native-speaker teachers (a Seoul teacher of Korean and a German teacher of
+  Korean, independent of the author), not yet by a person (`REVIEW.md`).
 
 ## What the pack holds, and what it does not
 

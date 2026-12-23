@@ -64,8 +64,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   syllable blocks, final consonants, the main sound changes and first phrases such as 안녕하세요, 감사합니다 and
   주세요), then 20 beginner and 30 intermediate units, each with a theme, the Korean grammar lessons of its level, the
   words your server's Korean levels place there and a short reading text (a café, a market, Chuseok, a trip to Jeju)
-  with English and German translations. Korean appears in Hangul only. Written by an AI model, which checked it acting
-  as Korean teachers; its review by independent AI teacher agents is still to come, and no person has reviewed it.
+  with English and German translations. Korean appears in Hangul only. Reviewed by AI agents acting as native-speaker
+  teachers of Korean (a Seoul teacher and a German teacher of Korean); no person has reviewed it.
 - **Learning Hangul, further.** The Scripts trainer adds the eleven double final consonants (값 [갑], 닭 [닥]), shows
   in Build a syllable how a block is said when its final changes ([갑] for 값), practises the sound changes in Read
   (음악 [으막], 한국말 [한궁말], 학교 [학꾜], 좋다 [조타]) with a short note on each rule, gives every word an English

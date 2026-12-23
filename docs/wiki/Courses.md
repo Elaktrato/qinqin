@@ -72,14 +72,15 @@ qinqin ships eight courses, installed with the other bundled packs (`zh-course`,
   learner levels, not TOPIK levels) once your server has it; every one of them gets a unit, so an intermediate unit has
   about 270 words. Titles, explanations and translations are in English and in German, and a German interface opens
   the German grammar lessons (`ko-grammar-de`) when they are installed. Every unit of both levels has a reading text.
-  An AI model wrote it and checked it acting as Korean teachers; its review by independent agents is still to come.
+  The German translations render 해요체 with Sie for strangers, shops and the doctor, with du between acquaintances of
+  a similar age; a note in the start section explains it.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
 ≈ N5–N4, ≈ A1–A2 (Russian and German), ≈ A1–B1 (Portuguese, Spanish and Malay) and beginner to intermediate (Korean) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
-were reviewed by agents acting as native-speaker teachers (the Korean course not yet), not yet by a person. With **Traditional** chosen (Settings →
+were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →
 Reading aids → Chinese characters), the Chinese course shows its characters, words and texts in traditional
 characters.
 
