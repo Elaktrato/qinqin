@@ -129,7 +129,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 			form := pe.Form
 			var e *lexicon.Entry
 			if unit == UnitWord {
-				e, err = store.BestWordReading(ctx, m.Language, form, pe.Reading)
+				e, err = bestWord(ctx, store, m.Language, pe)
 				if errors.Is(err, lexicon.ErrNotFound) && utf8.RuneCountInString(form) == 1 {
 					// A one-character word (HSK's 好) is a character
 					// entry in CC-CEDICT: the character is the member.
@@ -432,10 +432,27 @@ type packLevel struct {
 // packEntry is one listed entry: a written form, spelled as a plain JSON
 // string, or an object {"form": "風", "reading": "かぜ"} whose optional
 // reading picks, among the words written with the form, the one read so
-// (see lexicon.Store.BestWordReading).
+// (see lexicon.Store.BestWordReading). An optional key names the word
+// entry with that dictionary key first (lexicon.Store.KeyedWord), as a
+// deck pack's does: Lithuanian's adverb labaĩ and adjective lãbai fold
+// to one plain reading, so only the key tells them apart (lt-levels).
+// Without a live word of that key the form and reading resolve.
 type packEntry struct {
 	Form    string `json:"form"`
 	Reading string `json:"reading,omitempty"`
+	Key     string `json:"key,omitempty"`
+}
+
+// bestWord is the word entry pe names: the live word with its key, else
+// the best word of its form and reading.
+func bestWord(ctx context.Context, store lexicon.Store, language string, pe packEntry) (*lexicon.Entry, error) {
+	if pe.Key != "" {
+		e, err := store.KeyedWord(ctx, language, pe.Key)
+		if !errors.Is(err, lexicon.ErrNotFound) {
+			return e, err
+		}
+	}
+	return store.BestWordReading(ctx, language, pe.Form, pe.Reading)
 }
 
 // UnmarshalJSON accepts both spellings of a packEntry.
@@ -448,7 +465,7 @@ func (p *packEntry) UnmarshalJSON(data []byte) error {
 	type plain packEntry
 	var v plain
 	if err := json.Unmarshal(data, &v); err != nil {
-		return fmt.Errorf("an entry is a string or {\"form\", \"reading\"}: %w", err)
+		return fmt.Errorf("an entry is a string or {\"form\", \"reading\", \"key\"}: %w", err)
 	}
 	*p = packEntry(v)
 	return nil

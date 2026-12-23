@@ -458,9 +458,7 @@ const bestFormReadingQuery = `
 	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL` + localFilter + `
 	  AND EXISTS (SELECT 1 FROM readings r
 		WHERE r.entry_id = e.id AND r.deleted_at IS NULL AND (r.plain IN (?, ?) OR r.value = ?))
-	ORDER BY ` + searchOnlyLast + `,
-	  EXISTS (SELECT 1 FROM readings x WHERE x.entry_id = e.id AND x.deleted_at IS NULL AND x.value = ?) DESC,
-	  (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id
+	ORDER BY ` + searchOnlyLast + `, (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id
 	LIMIT 1`
 
 // BestWordReading is BestWord for a written form whose reading is known
@@ -470,11 +468,7 @@ const bestFormReadingQuery = `
 // plain form as a kana reading and as a pinyin reading (the language
 // pack folds each type its own way: a zh list's tone-marked "hángrén"
 // is plain "hangren", like CC-CEDICT's "háng rén"; a type the language
-// does not use only lowercases), or as written. Of several such entries
-// one whose reading is exactly the given one comes first: the plain form
-// of a stress reading drops the accents, so Lithuanian's adverb labaĩ and
-// adjective lãbai fold alike and only the accent picks the placed one.
-// With an empty reading,
+// does not use only lowercases), or as written. With an empty reading,
 // or one no entry of that form has, it is BestWord.
 func (s Store) BestWordReading(ctx context.Context, language, form, reading string) (*Entry, error) {
 	id, err := s.BestWordReadingID(ctx, language, form, reading)
@@ -489,7 +483,7 @@ func (s Store) BestWordReadingID(ctx context.Context, language, form, reading st
 		p := lang.For(language)
 		kana, toneless := p.NormalizeReading("kana", reading), p.NormalizeReading("pinyin", reading)
 		var id int64
-		err := s.DB.QueryRowContext(ctx, scoped(ctx, bestFormReadingQuery), form, language, s.NoLocal, kana, toneless, reading, reading).Scan(&id)
+		err := s.DB.QueryRowContext(ctx, scoped(ctx, bestFormReadingQuery), form, language, s.NoLocal, kana, toneless, reading).Scan(&id)
 		if err == nil {
 			return id, nil
 		}

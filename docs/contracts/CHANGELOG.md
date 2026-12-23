@@ -12,9 +12,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   tense `past-frequentative` (after `past`); three Lithuanian cases. The two cases that showed an unknown case with
   `vocative` now use `ablative`.
 - **`lemma/forms.json`** labels: `freq` is "past frequentative"; `loc2` "locative" as before (a Lithuanian locative).
-- **`deck-packs/resolution.json`**: a form and reading resolve first to the word whose reading is exactly the given
-  one. Stressed readings fold to one plain form (Russian за́мок and замо́к, Lithuanian lãbai and labaĩ), so a level
-  list's or a deck's accented reading now picks its word instead of the first word of the form (#203, `lt-levels`).
+- **Levels packs** (`levels.json`, #203): an entry `{"form", "reading", "key"}` may name its word by dictionary entry
+  key, tried first, as a deck pack's entry does (`deck-packs/README.md`); without a live word of that key the form and
+  reading resolve as before. `lt-levels` gives keys: Lithuanian words spelt alike fold to one plain reading.
 
 ## Lithuanian: profile and accent marks (contract 264)
 

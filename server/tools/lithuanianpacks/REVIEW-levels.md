@@ -6,8 +6,9 @@ VDU learner corpus, its CEFR database and the course books' word lists were not 
 were made and reviewed by agents acting as native-speaker teachers of Lithuanian as a foreign language (2026-12-23),
 not yet by a person.
 
-A placement names the word and its accented spelling as `lt-words` writes it (the word itself for an `lt-words-ai` word,
-which has no accent marks), so of two words spelt alike only the placed one gets the level.
+A placement names the word, its accented spelling as `lt-words` writes it (the word itself for an `lt-words-ai` word,
+which has no accent marks) and its entry key (`matyti|verb`, not the adverb `matyti|adverb` spelt and accented alike),
+so of two words spelt alike only the placed one gets the level.
 
 ## Candidates
 

@@ -3,8 +3,6 @@ package lexicon_test
 import (
 	"context"
 	"testing"
-
-	"qinqin/internal/lexicon"
 )
 
 // readingJMdict: 風 is a written form of two words. 振り (usually kana,
@@ -51,33 +49,6 @@ func TestBestWordReading(t *testing.T) {
 		e, err := st.BestWordReading(ctx, "ja", tc.form, tc.reading)
 		if err != nil || e.Key != tc.wantKey {
 			t.Errorf("BestWordReading(%s, %s) = %v, %v; want %s", tc.form, tc.reading, e, err, tc.wantKey)
-		}
-	}
-}
-
-// TestBestWordReadingStress: two Lithuanian words spelt alike fold to the
-// same plain reading (lãbai, the adjective, and labaĩ, the adverb); the
-// exact accented spelling picks its word, whichever was stored first.
-func TestBestWordReadingStress(t *testing.T) {
-	st := newStore(t)
-	d := addDictionary(t, st, "lt-test")
-	for _, e := range []struct{ key, stress string }{{"labai|adjective", "lãbai"}, {"labai|adverb", "labaĩ"}} {
-		mustPut(t, st, &lexicon.Entry{
-			Language: "lt", Kind: "word", Key: e.key,
-			Forms:    []lexicon.Form{{Text: "labai"}},
-			Readings: []lexicon.Reading{{Type: "stress", Value: e.stress, Plain: "labai"}},
-			Senses:   []lexicon.Sense{{Glosses: []string{e.key}}},
-		}, d)
-	}
-	ctx := context.Background()
-	for _, tc := range []struct{ reading, wantKey string }{
-		{"labaĩ", "labai|adverb"},
-		{"lãbai", "labai|adjective"},
-		{"labai", "labai|adjective"},
-	} {
-		e, err := st.BestWordReading(ctx, "lt", "labai", tc.reading)
-		if err != nil || e.Key != tc.wantKey {
-			t.Errorf("BestWordReading(labai, %s) = %v, %v; want %s", tc.reading, e, err, tc.wantKey)
 		}
 	}
 }

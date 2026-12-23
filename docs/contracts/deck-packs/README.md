@@ -44,9 +44,8 @@ server dictionaries, so the pack may be installed before or after its dictionary
 
 1. An entry with a `key` is the live word entry of the pack's language with that entry key.
 2. Otherwise, or when no live word has the key, `form` and `reading` resolve as a level list's word does: the word
-   entry with that written form and reading (one whose reading is exactly the given one first: the stressed за́мок and
-   замо́к fold to one plain reading, so only the exact stress tells them apart), else the best word of the written form.
-   A key is still the surer way: a Russian deck gives keys.
+   entry with that written form and reading, else the best word of the written form. A Russian stressed reading does
+   not tell two words of one written form apart (за́мок, замо́к): only the key does, so a Russian deck gives keys.
 3. An entry that resolves to nothing is left out; so is one that resolves to a word already earlier in the same deck.
    The same word may be in several decks.
 

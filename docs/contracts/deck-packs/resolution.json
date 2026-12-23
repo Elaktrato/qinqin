@@ -12,7 +12,7 @@
  "cases": [
   {"name": "the key picks the word", "entries": [{"key": "стать|verb", "form": "стать"}, {"key": "замо́к|noun", "form": "замок"}], "want": ["стать|verb", "замо́к|noun"]},
   {"name": "no key: the form and reading", "entries": [{"form": "да", "reading": "да"}], "want": ["да|other"]},
-  {"name": "no key, a written form of two words: the word whose stressed reading is exactly the given one, as a level list's", "entries": [{"form": "замок", "reading": "замо́к"}], "want": ["замо́к|noun"]},
+  {"name": "no key, a written form of two words: the first word of the form, as a level list's (a stress does not tell them apart; the key does)", "entries": [{"form": "замок", "reading": "замо́к"}], "want": ["за́мок|noun"]},
   {"name": "an unknown key falls back to the form and reading", "entries": [{"key": "за́мок|other", "form": "замок", "reading": "за́мок"}], "want": ["за́мок|noun"]},
   {"name": "an unknown word is left out", "entries": [{"form": "нет"}, {"form": "да"}], "want": ["да|other"]},
   {"name": "a repeated word is left out", "entries": [{"form": "да"}, {"key": "да|other", "form": "да"}], "want": ["да|other"]}

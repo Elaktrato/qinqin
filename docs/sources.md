@@ -1224,9 +1224,10 @@ CEFR database name no licence that allows reuse). So, as `de-levels` does for Ge
 estimate: agents acting as native-speaker teachers of Lithuanian placed the about 7,200 dictionary words `lt-frequency`
 ranks (A1, A2, B1, B2, above B2, or not a card), then two review rounds evened out each level and added set phrases the
 subtitle list ranks low. `server/tools/lithuanianpacks/REVIEW-levels.md` records the rounds. `go run
-./tools/lithuanianpacks levels` checks every placed word and accented spelling against `lt-words` and `lt-words-ai`
-and orders each level by `lt-frequency`. The pack is bundled (about 220 KB): its words are the placements, its order a
-ranking of a CC BY-SA list, hence CC BY-SA 4.0. Its words reach a server only with `lt-words` installed.
+./tools/lithuanianpacks levels` checks every placed entry key, word and accented spelling against `lt-words` and
+`lt-words-ai` and orders each level by `lt-frequency`; each entry carries its key, so of two words spelt alike only the
+placed one gets the level. The pack is bundled (about 330 KB): its words are the placements, its order a ranking of a
+CC BY-SA list, hence CC BY-SA 4.0. Its words reach a server only with `lt-words` and `lt-words-ai` installed.
 
 ## Spanish (#207)
 

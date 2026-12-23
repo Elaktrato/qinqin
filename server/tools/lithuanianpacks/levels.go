@@ -4,9 +4,9 @@ package main
 // CEFR word list exists (the VDU learner corpus and its CEFR database name no licence that allows reuse), so, as
 // de-levels does for German, the levels are qinqin's own: every word of levels-placements.tsv was placed by agents
 // acting as native-speaker teachers of Lithuanian, from the most frequent words of lt-frequency that lt-words and
-// lt-words-ai have (REVIEW-levels.md). A placement names the word with its accent marks, so of two words spelt alike
-// but accented differently only the placed one gets the level. lt-frequency only orders each level, most frequent
-// first. The pack is bundled (plugins/data/lt-levels): a Lithuanian workspace then has level decks under Ready-made
+// lt-words-ai have (REVIEW-levels.md). A placement names the word's entry key, so of two words spelt alike (the adverb
+// labaĩ and the adjective lãbai, whose readings fold alike) only the placed one gets the level. lt-frequency only
+// orders each level, most frequent first. The pack is bundled (plugins/data/lt-levels): a Lithuanian workspace then has level decks under Ready-made
 // decks.
 
 import (
@@ -79,14 +79,14 @@ func runLevels(args []string, out io.Writer) error {
 }
 
 // placement is a line of levels-placements.tsv: a word as lt-words writes it, its accented spelling (the word itself
-// when the dictionary has no accent marks for it) and its level index.
+// when the dictionary has no accent marks for it), its entry key and its level index.
 type placement struct {
-	word, accented string
-	level, line    int
+	word, accented, key string
+	level, line         int
 }
 
-// readPlacements reads levels-placements.tsv: tab-separated word, accented spelling and level (A1–B2); # starts a
-// comment; each word and accented spelling once.
+// readPlacements reads levels-placements.tsv: tab-separated word, accented spelling, entry key and level (A1–B2); #
+// starts a comment; each key once.
 func readPlacements(r io.Reader, name string) ([]placement, error) {
 	var out []placement
 	seen := map[string]int{}
@@ -99,8 +99,8 @@ func readPlacements(r io.Reader, name string) ([]placement, error) {
 			continue
 		}
 		cols := strings.Split(line, "\t")
-		if len(cols) != 3 {
-			return nil, fmt.Errorf("%s:%d: want the word, its accented spelling and the level (A1–B2), tab-separated", name, n)
+		if len(cols) != 4 {
+			return nil, fmt.Errorf("%s:%d: want the word, its accented spelling, its entry key and the level (A1–B2), tab-separated", name, n)
 		}
 		for i, f := range cols {
 			if len(f) > maxPlacementField || !utf8.ValidString(f) {
@@ -108,25 +108,24 @@ func readPlacements(r io.Reader, name string) ([]placement, error) {
 			}
 			cols[i] = norm.NFC.String(strings.TrimSpace(f))
 		}
-		if cols[0] == "" || cols[1] == "" {
-			return nil, fmt.Errorf("%s:%d: an empty word or accented spelling", name, n)
+		if cols[0] == "" || cols[1] == "" || cols[2] == "" {
+			return nil, fmt.Errorf("%s:%d: an empty word, accented spelling or key", name, n)
 		}
-		lv := slices.Index(levelCodes, cols[2])
+		lv := slices.Index(levelCodes, cols[3])
 		if lv < 0 {
-			return nil, fmt.Errorf("%s:%d: level %q, want one of %s", name, n, cols[2], strings.Join(levelCodes, ", "))
+			return nil, fmt.Errorf("%s:%d: level %q, want one of %s", name, n, cols[3], strings.Join(levelCodes, ", "))
 		}
-		key := cols[0] + "\t" + cols[1]
-		if prev, dup := seen[key]; dup {
-			return nil, fmt.Errorf("%s:%d: %s (%s) is on line %d too", name, n, cols[0], cols[1], prev)
+		if prev, dup := seen[cols[2]]; dup {
+			return nil, fmt.Errorf("%s:%d: %s is on line %d too", name, n, cols[2], prev)
 		}
-		seen[key] = n
-		out = append(out, placement{word: cols[0], accented: cols[1], level: lv, line: n})
+		seen[cols[2]] = n
+		out = append(out, placement{word: cols[0], accented: cols[1], key: cols[2], level: lv, line: n})
 	}
 	return out, sc.Err()
 }
 
-// readLevelHeadwords adds a dictionary pack's words to heads, each with its accented spellings (the written form when
-// the entry has none).
+// readLevelHeadwords adds a dictionary pack's entries to heads by key: the written form and accented spellings (the
+// written form when the entry has none), each as "written\taccented".
 func readLevelHeadwords(path string, heads map[string]map[string]bool) error {
 	b, err := os.ReadFile(path)
 	if err != nil {
@@ -139,14 +138,14 @@ func readLevelHeadwords(path string, heads map[string]map[string]bool) error {
 		return fmt.Errorf("%s: %w", path, err)
 	}
 	for _, e := range f.Entries {
-		if heads[e.Written] == nil {
-			heads[e.Written] = map[string]bool{}
+		if heads[e.Key] == nil {
+			heads[e.Key] = map[string]bool{}
 		}
 		if len(e.Readings) == 0 {
-			heads[e.Written][e.Written] = true
+			heads[e.Key][e.Written+"\t"+e.Written] = true
 		}
 		for _, r := range e.Readings {
-			heads[e.Written][r.Value] = true
+			heads[e.Key][e.Written+"\t"+r.Value] = true
 		}
 	}
 	return nil
@@ -221,11 +220,13 @@ func readLevelRanks(dir string) (*freqRanks, error) {
 	return fr, nil
 }
 
-// levelsEntry is an entry of levels.json: the written form and its accented spelling, which picks the placed word of
-// two spelt alike (levels.Import resolves it with lexicon.Store.BestWordReading).
+// levelsEntry is an entry of levels.json: the written form, its accented spelling and the entry key, which picks the
+// placed word of two spelt alike; without a word of that key (lt-words not installed as built) the form and reading
+// resolve (levels.Import).
 type levelsEntry struct {
 	Form    string `json:"form"`
 	Reading string `json:"reading"`
+	Key     string `json:"key"`
 }
 
 // levelsJSON writes each level's words by frequency rank (unranked words last), then written and accented form, one
@@ -241,12 +242,12 @@ func levelsJSON(ps []placement, fr *freqRanks) ([]byte, [4]int, error) {
 	for i, name := range levelDeckNames {
 		ws := byLevel[i]
 		slices.SortFunc(ws, func(a, c placement) int {
-			return cmp.Or(cmp.Compare(fr.rank(a), fr.rank(c)), cmp.Compare(a.word, c.word), cmp.Compare(a.accented, c.accented))
+			return cmp.Or(cmp.Compare(fr.rank(a), fr.rank(c)), cmp.Compare(a.word, c.word), cmp.Compare(a.key, c.key))
 		})
 		counts[i] = len(ws)
 		fmt.Fprintf(&b, "\t\t{\n\t\t\t\"name\": %q,\n\t\t\t\"entries\": [\n", name)
 		for j, w := range ws {
-			e, err := packkit.Marshal(levelsEntry{Form: w.word, Reading: w.accented}, "")
+			e, err := packkit.Marshal(levelsEntry{Form: w.word, Reading: w.accented, Key: w.key}, "")
 			if err != nil {
 				return nil, counts, err
 			}
@@ -311,15 +312,15 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	}
 	var unknown []string
 	for _, p := range ps {
-		if !heads[p.word][p.accented] {
-			unknown = append(unknown, fmt.Sprintf("%s %s (line %d)", p.word, p.accented, p.line))
+		if !heads[p.key][p.word+"\t"+p.accented] {
+			unknown = append(unknown, fmt.Sprintf("%s %s %s (line %d)", p.word, p.accented, p.key, p.line))
 		}
 		if fr.rank(p) == math.MaxInt32 {
 			fr.unranked++
 		}
 	}
 	if len(unknown) > 0 {
-		return fmt.Errorf("%d placements name no word of %s: %s", len(unknown), strings.Join(dicts, " or "), strings.Join(unknown, ", "))
+		return fmt.Errorf("%d placements name no entry of %s with that key, word and accented spelling: %s", len(unknown), strings.Join(dicts, " or "), strings.Join(unknown, ", "))
 	}
 	if len(ps) == 0 {
 		return errors.New("no word got a level")
