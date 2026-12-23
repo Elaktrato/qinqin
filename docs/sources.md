@@ -401,7 +401,7 @@ names each word's `lt-words` entry by its key (`katė|noun`; six words that Wikt
 `suknelė|noun`, name their `lt-words-ai` entry), writes the entry's accented reading (none for the nine words the
 dictionary has no accent marks for), and carries an English and a German gloss; its 148 words come from the Russian
 list's pictures, with the metro, the tram, the exercise book, pink, the handbag and the husband left out (not everyday in
-Lithuania or without an everyday word in the dictionary) and the tree, the moon, the sea and to eat added. The card
+Lithuania or without an everyday word in the dictionary; the husband because vyras is already the man) and the tree, the moon, the sea and to eat added. The card
 shows the meaning of `enwiktionary-lt-en` or `lt-en-ai`, `dewiktionary-lt-de` or `lt-de-ai`; berniukas (boy) has no
 English meaning yet and nulis, sūris, dviratis and lietus no German one. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary

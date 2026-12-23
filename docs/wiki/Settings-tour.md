@@ -47,7 +47,7 @@ Under Study. Hints, Feedback, Dictation, Writing cards, Conjugation and Starter 
 - **Dictation**: **Free replays** (how often a dictation card may play the word again before a replay counts as a hint) and **Play slowly (0.75×)**.
 - **Writing cards** (per workspace, Chinese and Japanese): **Draw the characters** (the default) on the writing pad, or **Type the word** with a keyboard or an input method (pinyin, kana), for example with a screen reader or when drawing is hard. A single card can still switch with **Type instead** or **Draw instead** ([Flashcards: study sessions](Flashcards-study-sessions#card-types), [Accessibility](Accessibility)).
 - **Conjugation** (per workspace, Japanese only): which form families the [conjugation drill](Practice-and-drills#the-conjugation-drill) asks: polite, polite past, plain negative, plain past and て-form (on at the start), potential, volitional, conditionals (〜ば, 〜たら), passive and causative (off). Each switch is saved on its own.
-- **Starter mode** (Japanese, Chinese, Russian, European Portuguese and Korean): **Show words step by step (Starter mode)** starts each Starter word as a picture with its pronunciation and shows more of the real script as you learn it; **Applies to** **The Starter words only** or **All my vocabulary cards** ([Courses](Courses)).
+- **Starter mode** (Japanese, Chinese, Russian, European Portuguese, Malay, Korean and Lithuanian): **Show words step by step (Starter mode)** starts each Starter word as a picture with its pronunciation and shows more of the real script as you learn it; **Applies to** **The Starter words only** or **All my vocabulary cards** ([Courses](Courses)).
 
 ## Reading aids
 
