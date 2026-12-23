@@ -428,7 +428,7 @@ CC BY 4.0 (`NOTICE`).
    for the ticket picture. Out: conejo (a common vulgar slang meaning in Spain). In their places: tomate, oso,
    elefante, limón, camión, sandía, galleta, león.
 4. **Checked by the tests**: every word resolves to its key in a cut of the release packs (`../testdata/es`), the
-   variety is not Latin American or old, every noun has a gender (for el/la on a future Starter front), the word has a
+   variety is not Latin American or old, every noun has a gender (for el/la on the Starter front), the word has a
    meaning in both meaning packs, it gets the picture the set names, and no English gloss, German gloss or picture is
    used twice (`dictionaries_test.go`, `esfixture_test.go`, `starter_test.go`).
 
@@ -442,10 +442,12 @@ CC BY 4.0 (`NOTICE`).
   frigorífico; tarta for the birthday-cake picture; pelota or balón for the football; camión's gloss "lorry".
 - **Order and look-alikes:** the Portuguese order was kept; check tomate/manzana/fresa, limón/naranja,
   camión/autobús/coche, oso/elefante/león and the Mulberry family diagrams.
-- **No Starter mode for Spanish yet** (`starterProfile`, `docs/contracts/starter/stages.json`): the set ships but no
-  workspace offers it until a Spanish profile with its stages and its article rule (el, la, los, las; *el agua*) is
-  added. The Sources page text (`sources.core.starterWords`, `sources.core.topicLabels` in eight languages) should
-  name Spanish once the review has run.
+- **Starter mode for Spanish** (`starterProfile`, `docs/contracts/starter/stages.json`, contract 276): added after the
+  review. A Spanish workspace offers the set; the front shows a noun with el, la, los or las from its `es-words`
+  grammar, and el before a feminine noun with a stressed initial a (*el agua*: the IPA begins with ˈa; la abuela keeps
+  la); in this set that is agua alone, and gafas is the one plural-only noun (las gafas); mar, médico and bebé are of
+  common gender and stay bare. The Sources page text (`sources.core.starterWords`, `sources.core.topicLabels` in eight
+  languages) names Spanish.
 
 ### The review (2026-12-23)
 

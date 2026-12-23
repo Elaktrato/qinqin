@@ -40,11 +40,12 @@ time order (a stable sort on the time; a review with an unreadable time or a gra
 | `pt` | 0, 2, 4 | 3 |
 | `ms` | 0, 2, 4 | 3 |
 | `ko` | 0, 2, 4 | 3 |
+| `es` | 0, 2, 4 | 3 |
 
 `justAdvanced` is true when the stage after the card's last review is higher than the stage before it: the card shows
 a one-time "New: now with hiragana" note (derived, nothing stored: the next review clears it).
 
-The profile of a language is `ja`, `zh`, `ru`, `pt`, `ms` or `ko` (a language tag's first subtag); a language without one has no Starter
+The profile of a language is `ja`, `zh`, `ru`, `pt`, `ms`, `ko` or `es` (a language tag's first subtag); a language without one has no Starter
 mode until its language profile (#199) defines stages.
 
 ## What the front shows
@@ -65,8 +66,12 @@ romanisation on cards, the Russian plan's owner answer 9.2). The picture stays o
 casa, os óculos and as calças for a plural-only noun; `ptArticles` in `stages.json`): a noun of common gender (estudante)
 or with no gender in the data (capital) and every other word stay bare. IPA is never on a front (the Portuguese plan's
 P8.5). Malay (#210) has Russian's stages too; its reading is the word as written (Malay has no readings or
-articles), so the stages only let go of the picture.
-P8.5). Korean (#209, contract 273) has Russian's thresholds: 1 picture + the written word, 2 the written word
+articles), so the stages only let go of the picture. Spanish (#207, contract 276), the Spanish of Spain, has
+Portugal's stages and its rule with el, la, los and las (el gato, la casa, las gafas, los prismáticos; `esArticles` in
+`stages.json`), and a feminine noun that begins with a stressed a takes el in the singular (el agua, el hacha; la
+abuela keeps la): the entry's IPA reading begins with ˈa (the h is silent), or, without IPA, its letters begin with á
+or há. A plural-only noun always takes los or las. A noun of common gender (médico) or with no gender and every other
+word stay bare, and IPA is never on a front. Korean (#209, contract 273) has Russian's thresholds: 1 picture + the written word, 2 the written word
 (picture a hint), 3 the normal card. Hangul is the only script, so the stages let go of the picture; below the word
 stands its standard pronunciation (the entry's `pron` reading) in brackets where the sound differs from the spelling
 (학교 [학꾜]; `koFronts` in `stages.json`), never as ruby over it, and a word that sounds as written (나무) or has no
