@@ -74,10 +74,10 @@ func runDecks(args []string, out io.Writer) error {
 		if !bytes.Equal(got, data) {
 			return fmt.Errorf("%s is not what theme-decks.json and the dictionary packs give: rerun the decks command without --check", *path)
 		}
-		fmt.Fprintf(out, "lt-decks: %d words, every one a word of the dictionary packs with the same accents\n", words)
+		fmt.Fprintf(out, "lt-decks: %d entries, every one a word of the dictionary packs with the same accents\n", words)
 		return nil
 	}
-	fmt.Fprintf(out, "lt-decks: %d words, %s\n", words, *path)
+	fmt.Fprintf(out, "lt-decks: %d entries, %s\n", words, *path)
 	return os.WriteFile(*path, data, 0o644)
 }
 
