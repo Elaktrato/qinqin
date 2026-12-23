@@ -20,7 +20,8 @@ import type { KnownIndex } from '#lib/studycore/known.ts';
 import { historyKnownIndex } from '#lib/studycore/knownHistory.ts';
 import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
-import { shortGloss, type WordInfo } from './flow';
+import type { CourseLesson, CourseUnit } from '#lib/api/courses.ts';
+import { grammarIn, shortGloss, type WordInfo } from './flow';
 import type { GapItem } from './tests';
 
 const CONCURRENCY = 4;
@@ -184,4 +185,40 @@ export function courseKnownIndex(
 	clock: StudyClock
 ): KnownIndex {
 	return historyKnownIndex(history, clock);
+}
+
+/**
+ * testGrammarPoints: for each grammar point a test's units name, the point of the lesson the grammar step shows
+ * (grammarIn: the workspace's explanation `languages`, #766); points whose lesson is not installed are left out.
+ */
+export function testGrammarPoints(units: readonly Pick<CourseUnit, 'lessons'>[], languages: readonly string[]) {
+	const shownOf = new Map<string, string>();
+	for (const u of units)
+		for (const l of u.lessons) {
+			if (l.kind !== 'grammar') continue;
+			const shown = grammarIn(l, languages, l.explained);
+			if (shown.available) shownOf.set(l.point, shown.point);
+		}
+	return shownOf;
+}
+
+/** shownPoint: the pack and lesson a grammar lesson's step shows (grammarIn), null when none is installed or the lesson
+ * is not a grammar lesson. */
+export function shownPoint(lesson: CourseLesson, languages: readonly string[]) {
+	if (lesson.kind !== 'grammar') return null;
+	const shown = grammarIn(lesson, languages, lesson.explained);
+	return shown.available ? splitPoint(shown.point) : null;
+}
+
+/** fileUnderNamed: the items loaded by shown point, filed under the named points; an item of another pack says so. */
+export function fileUnderNamed(
+	shownOf: ReadonlyMap<string, string>,
+	byShown: ReadonlyMap<string, GapItem[]>
+): Map<string, GapItem[]> {
+	const out = new Map<string, GapItem[]>();
+	for (const [named, shown] of shownOf) {
+		const items = byShown.get(shown);
+		if (items) out.set(named, named === shown ? items : items.map((i) => ({ ...i, from: shown })));
+	}
+	return out;
 }

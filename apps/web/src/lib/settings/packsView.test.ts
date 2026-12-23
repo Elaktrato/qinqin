@@ -42,7 +42,7 @@ function staged(over: Partial<StagedPack> = {}): StagedPack {
 		token: 't',
 		expiresAt: '2026-11-15T12:00:00Z',
 		manifest: {
-			id: 'es-demo',
+			id: 'es-mini',
 			name: 'Demo',
 			version: '2.0',
 			type: 'dictionary',

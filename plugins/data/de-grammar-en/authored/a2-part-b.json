@@ -1,0 +1,1178 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "Adjective endings after the definite article (der neue Tisch, den neuen Tisch)",
+      "lesson": {
+        "id": "a2-adj-definite",
+        "level": "a2",
+        "title": "Adjectives after the definite article: der neue Tisch, den neuen Tisch",
+        "summary": "After the definite article (der, die, das) an adjective has only two endings: -e or -en. The article already shows gender and case, so the adjective has an easy job.",
+        "pattern": ["der/die/das + adjective-e + noun (nominative singular)", "den/dem/der/die (plural) + adjective-en + noun"],
+        "body": [
+          "In English an adjective never changes: the new table, with the new table. In German an adjective in front of a noun always takes an ending. After the definite article der, die, das this is fairly simple, because the article already carries all the information about gender, number and case. So the adjective has only two possible endings: -e or -en.",
+          "The ending is -e in the nominative singular for all three genders (der neue Tisch, die neue Lampe, das neue Auto), and in the accusative singular of feminine and neuter nouns, because those look the same as the nominative (die neue Lampe, das neue Auto). Everywhere else it is -en: in the masculine accusative (den neuen Tisch), in the whole dative (dem neuen Tisch, der alten Frau) and in the whole plural (die roten Schuhe, den roten Schuhen). A useful rule: wherever the article has changed to den or dem, the adjective ends in -en.",
+          "A common mistake is to give the adjective an ending that shows gender as well, as in der neuer Tisch or das neues Auto. Those endings do exist, but only when there is no article in front that already shows the gender (other lessons cover this). After der, die, das the gender has already been shown.",
+          "The contrast example is a feminine noun in the accusative: Siehst du die neue Lampe? The adjective stays with -e because die does not change in the accusative. Compare a masculine noun, where the article changes to den and the adjective takes -en: Ich kaufe den neuen Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-definite-1",
+            "text": "Der neue Tisch ist sehr schön.",
+            "translation": "The new table is very nice.",
+            "focus": "neue",
+            "distractors": ["neuen", "neuer", "neues"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-2",
+            "text": "Ich kaufe den neuen Tisch.",
+            "translation": "I'm buying the new table.",
+            "focus": "neuen",
+            "distractors": ["neue", "neuer", "neues"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-3",
+            "text": "Ich helfe der alten Frau.",
+            "translation": "I'm helping the old woman.",
+            "focus": "alten",
+            "distractors": ["alte", "alter", "altes"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-4",
+            "text": "Das kleine Kind schläft.",
+            "translation": "The little child is sleeping.",
+            "focus": "kleine",
+            "distractors": ["kleinen", "kleines", "kleiner"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-5",
+            "text": "Die roten Schuhe sind teuer.",
+            "translation": "The red shoes are expensive.",
+            "focus": "roten",
+            "distractors": ["rote", "roter", "rotes"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-6",
+            "text": "Siehst du die neue Lampe?",
+            "translation": "Can you see the new lamp?",
+            "focus": "neue",
+            "distractors": ["neuen", "neuer", "neues"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["der"]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Adjective endings after the indefinite article and possessives (ein neuer Tisch, mein neues Auto)",
+      "lesson": {
+        "id": "a2-adj-indefinite",
+        "level": "a2",
+        "title": "Adjectives after the indefinite article and possessives: ein neuer Tisch, mein neues Auto",
+        "summary": "After ein, kein and possessives (mein, dein, unser ...) the adjective shows the gender itself in three places: ein neuer Tisch, ein neues Auto. Otherwise it ends in -e or -en.",
+        "pattern": ["ein + adjective-er (m.), eine + adjective-e (f.), ein + adjective-es (n.)", "einen/einem/einer/meinen + adjective-en + noun"],
+        "body": [
+          "The article ein has no ending in the masculine nominative, nor in the neuter nominative and accusative: ein Tisch, ein Auto. From ein alone you cannot tell whether the noun is masculine or neuter. So the adjective takes over that job: ein neuer Tisch (der Tisch), ein neues Auto (das Auto). Feminine nouns get -e, just as after the definite article: eine schöne Jacke. The same goes for kein and for the possessives mein, dein, sein, ihr, unser, euer, Ihr: mein neues Auto, kein alter Hund.",
+          "In all other forms the adjective ends in -en: in the masculine accusative (einen alten Hund), in the dative (in einem kleinen Haus, mit meiner neuen Jacke) and in the plural after kein and possessives (meine neuen Schuhe, keine kleinen Kinder). A handy rule: when the article ends in -en, -em or -er (einen, einem, einer, meinen), the adjective ends in -en, and the same is true for the whole plural (meine neuen Schuhe). Just watch out for unser and euer: there the -er is part of the word itself, not an ending, so it is unser neuer Tisch.",
+          "The hardest part is choosing between -er and -es, because you have to know the gender of the noun, and English gives you no help there. So always learn nouns with their article (der Tisch, das Auto); then you will know the adjective ending as well: der gives -er, das gives -es.",
+          "The contrast example has a definite article: Das neue Auto gehört meinem Bruder. After das the adjective only takes -e, because das already shows that the noun is neuter. Compare: ein neues Auto, but das neue Auto; ein neuer Tisch, but der neue Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-indefinite-1",
+            "text": "Das ist ein neuer Tisch.",
+            "translation": "This is a new table.",
+            "focus": "neuer",
+            "distractors": ["neue", "neuen", "neues"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-2",
+            "text": "Mein neues Auto ist rot.",
+            "translation": "My new car is red.",
+            "focus": "neues",
+            "distractors": ["neue", "neuer", "neuen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-3",
+            "text": "Ich habe einen alten Hund.",
+            "translation": "I have an old dog.",
+            "focus": "alten",
+            "distractors": ["alte", "alter", "altes"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-4",
+            "text": "Sie trägt eine schöne Jacke.",
+            "translation": "She's wearing a nice jacket.",
+            "focus": "schöne",
+            "distractors": ["schönen", "schöner", "schönes"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-5",
+            "text": "Wir wohnen in einem kleinen Haus.",
+            "translation": "We live in a small house.",
+            "focus": "kleinen",
+            "distractors": ["kleine", "kleines", "kleiner"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-6",
+            "text": "Meine neuen Schuhe sind sehr bequem.",
+            "translation": "My new shoes are very comfortable.",
+            "focus": "neuen",
+            "distractors": ["neue", "neuer", "neues"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-7",
+            "text": "Das neue Auto gehört meinem Bruder.",
+            "translation": "The new car belongs to my brother.",
+            "focus": "neue",
+            "distractors": ["neues", "neuen", "neuer"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["ein", "kein", "mein"]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Modal verbs in the Präteritum (konnte, musste, wollte, durfte, sollte)",
+      "lesson": {
+        "id": "a2-modal-past",
+        "level": "a2",
+        "title": "Modal verbs in the Präteritum: konnte, musste, wollte, durfte, sollte",
+        "summary": "To talk about the past with a modal verb, Germans almost always use the Präteritum, not the Perfekt: Ich musste arbeiten. The umlaut disappears and -te is added.",
+        "pattern": ["können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte", "ich/er konnte, du konntest, wir/sie konnten, ihr konntet"],
+        "body": [
+          "When you talk about the past with a modal verb (können, müssen, wollen, dürfen, sollen), German uses the simple past, the Präteritum, even in everyday speech. A Perfekt such as Ich habe arbeiten müssen does exist, but it is long and much less common. Just say: Gestern musste ich lange arbeiten. This is a bit like English, where had to, could and wanted to are simple past forms too.",
+          "To form the Präteritum, take the infinitive stem, drop the umlaut and add -te: können becomes konnte, müssen becomes musste, dürfen becomes durfte, and wollen and sollen simply add -te (wollte, sollte). Mögen becomes mochte. The personal endings are: ich konnte, du konntest, er konnte, wir konnten, ihr konntet, sie konnten. Note that the ich and er/sie/es forms are the same and have no -t at the end (ich musste, er musste).",
+          "Word order stays the same as in the present: the modal verb in second position, the infinitive at the very end of the sentence. A frequent mistake is to keep the umlaut and write müsste or könnte. Those are completely different forms, the Konjunktiv II (would have to, could / would be able to), and they do not refer to the past.",
+          "The contrast example is in the present tense: Morgen muss ich um sechs Uhr aufstehen. Morgen (tomorrow) points to the future, so musste would be wrong here. Compare: heute or morgen muss ich, but gestern musste ich."
+        ],
+        "examples": [
+          {
+            "id": "a2-modal-past-1",
+            "text": "Gestern musste ich lange arbeiten.",
+            "translation": "Yesterday I had to work late.",
+            "focus": "musste",
+            "distractors": ["muss", "musstest", "mussten"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-modal-past-2",
+            "text": "Als Kind konnte ich gut schwimmen.",
+            "translation": "As a child I could swim well.",
+            "focus": "konnte",
+            "distractors": ["kann", "konntest", "können"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-modal-past-3",
+            "text": "Warum wolltest du nicht mitkommen?",
+            "translation": "Why didn't you want to come along?",
+            "focus": "wolltest",
+            "distractors": ["wollte", "wolltet", "wollten"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-modal-past-4",
+            "text": "Wir durften im Park nicht Fußball spielen.",
+            "translation": "We weren't allowed to play football in the park.",
+            "focus": "durften",
+            "distractors": ["durfte", "durftet", "darfst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-5",
+            "text": "Ana sollte gestern ihre Mutter anrufen.",
+            "translation": "Ana was supposed to call her mother yesterday.",
+            "focus": "sollte",
+            "distractors": ["sollten", "solltest", "sollst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-6",
+            "text": "Morgen muss ich um sechs Uhr aufstehen.",
+            "translation": "Tomorrow I have to get up at six o'clock.",
+            "focus": "muss",
+            "distractors": ["musste", "müssen", "musst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["können", "müssen", "wollen", "dürfen", "sollen"]
+      }
+    },
+    {
+      "row": 19,
+      "label": "sollen and dürfen (advice, rules, permission; nicht dürfen vs. nicht müssen)",
+      "lesson": {
+        "id": "a2-sollen-duerfen",
+        "level": "a2",
+        "title": "sollen and dürfen: advice, rules, permission",
+        "summary": "Dürfen means to be allowed to (permission); sollen means to be supposed to, when someone else asks or advises it. Careful: nicht dürfen means must not, but nicht müssen means don't have to.",
+        "pattern": ["ich/er darf, du darfst, wir/sie dürfen, ihr dürft", "ich/er soll, du sollst, wir/sie sollen, ihr sollt"],
+        "body": [
+          "Dürfen expresses permission or a ban: Darf ich das Fenster öffnen? (May I open the window?), Hier darf man nicht rauchen. In the singular the vowel changes: ich darf, du darfst, er darf; in the plural the ü stays: wir dürfen, ihr dürft, sie dürfen. As with all modal verbs, the ich and er/sie/es forms have no ending.",
+          "Sollen means that someone else expects something of you: a doctor, a boss, your parents, a rule. Der Arzt sagt, ich soll im Bett bleiben (The doctor says I'm supposed to stay in bed). Du sollst mehr Wasser trinken is an instruction, often passed on from someone else (the doctor said so, for example). The forms are ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen. When the speakers themselves give advice, German usually uses the Konjunktiv form sollte (Du solltest mehr schlafen, You should sleep more), but that is a topic for another lesson.",
+          "The real trap for English speakers is the negative. Nicht dürfen means must not, so it is a ban: Kinder dürfen diesen Film nicht sehen. Nicht müssen means don't have to, so there is no obligation, but you may if you like: Am Sonntag musst du nicht arbeiten. Because müssen looks like must, many English speakers think nicht müssen is a ban. It isn't: English must not is German nicht dürfen.",
+          "That is why the contrast example has müssen with nicht: Am Sonntag musst du nicht arbeiten (you don't have to work on Sundays, but you can). If the sentence were Am Sonntag darfst du nicht arbeiten, it would mean that working on Sundays is forbidden."
+        ],
+        "examples": [
+          {
+            "id": "a2-sollen-duerfen-1",
+            "text": "Du sollst mehr Wasser trinken.",
+            "translation": "You're supposed to drink more water.",
+            "focus": "sollst",
+            "distractors": ["sollt", "soll", "sollen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-2",
+            "text": "Hier darf man nicht rauchen.",
+            "translation": "You're not allowed to smoke here.",
+            "focus": "darf",
+            "distractors": ["dürfen", "darfst", "dürft"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-3",
+            "text": "Darf ich das Fenster öffnen?",
+            "translation": "May I open the window?",
+            "focus": "Darf",
+            "distractors": ["Darfst", "Dürfen", "Dürft"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-4",
+            "text": "Der Arzt sagt, ich soll im Bett bleiben.",
+            "translation": "The doctor says I'm supposed to stay in bed.",
+            "focus": "soll",
+            "distractors": ["sollst", "sollen", "sollt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-5",
+            "text": "Kinder dürfen diesen Film nicht sehen.",
+            "translation": "Children aren't allowed to watch this film.",
+            "focus": "dürfen",
+            "distractors": ["darf", "dürft", "darfst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-6",
+            "text": "Am Sonntag musst du nicht arbeiten.",
+            "translation": "You don't have to work on Sundays.",
+            "focus": "musst",
+            "distractors": ["muss", "müssen", "müsst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["sollen", "dürfen", "müssen"]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Konjunktiv II for politeness and wishes (würde, hätte, wäre, könnte)",
+      "lesson": {
+        "id": "a2-wuerde-polite",
+        "level": "a2",
+        "title": "Konjunktiv II for politeness and wishes: würde, hätte, wäre, könnte",
+        "summary": "You make polite requests and express wishes with the Konjunktiv II: Könnten Sie mir helfen? Ich hätte gern einen Kaffee. Ich wäre gern am Meer. It works much like English would and could.",
+        "pattern": ["Könnten Sie / Könntest du / Würdest du ... bitte + infinitive?", "Ich hätte gern + accusative. Ich wäre gern + place. Ich würde gern + infinitive."],
+        "body": [
+          "The Konjunktiv II does many of the jobs of English would and could. At A2 you need it for two things: polite requests and wishes. Instead of Kannst du mir helfen? (Can you help me?) it is more polite to say Könntest du mir helfen? (Could you help me?) or Würdest du mir bitte helfen? (Would you help me, please?). In a café or shop you say Ich hätte gern einen Kaffee (I'd like a coffee).",
+          "The most important forms are hätte (from haben), wäre (from sein), könnte (from können) and würde (from werden). They all have an umlaut, and the endings are the same as in the Präteritum: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten. Unlike the past tense war, wäre has an -e in the ich and er/sie/es forms: ich wäre, er wäre (but ich war, er war); then du wär(e)st, wir wären. For other verbs, use würde + infinitive at the end: Wir würden gern nach Split fahren (We'd like to go to Split). The word gern shows that it is a wish, like English would like to.",
+          "Watch the umlaut, because without it you get the simple past: hatte means had, hätte means would have; war means was, wäre means would be; konnte means could (was able to), könnte means could (would be able to). Leaving out the two dots changes the meaning. If your keyboard has no ü or ä, write ue or ae (wuerde, haette).",
+          "The contrast example has wurde without an umlaut: Letztes Jahr wurde Marko Vater. This is the Präteritum of werden and means became. With würde the sentence would make no sense, because it describes something that really happened."
+        ],
+        "examples": [
+          {
+            "id": "a2-wuerde-polite-1",
+            "text": "Ich hätte gern einen Kaffee.",
+            "translation": "I'd like a coffee, please.",
+            "focus": "hätte",
+            "distractors": ["hättest", "hätten", "haben"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": false
+          },
+          {
+            "id": "a2-wuerde-polite-2",
+            "text": "Könnten Sie mir bitte helfen?",
+            "translation": "Could you help me, please? (polite)",
+            "focus": "Könnten",
+            "distractors": ["Könntest", "Konnten", "Könnte"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-wuerde-polite-3",
+            "text": "Würdest du bitte das Fenster schließen?",
+            "translation": "Would you close the window, please?",
+            "focus": "Würdest",
+            "distractors": ["Würde", "Würden", "Wurdest"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-4",
+            "text": "Ich wäre jetzt gern am Meer.",
+            "translation": "I'd love to be at the seaside right now.",
+            "focus": "wäre",
+            "distractors": ["war", "wären", "wärst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-5",
+            "text": "Wir würden gern nach Split fahren.",
+            "translation": "We'd like to go to Split.",
+            "focus": "würden",
+            "distractors": ["würde", "wurden", "würdet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-6",
+            "text": "Letztes Jahr wurde Marko Vater.",
+            "translation": "Marko became a father last year.",
+            "focus": "wurde",
+            "distractors": ["würde", "wurden", "wird"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["werden", "haben", "sein", "können"]
+      }
+    },
+    {
+      "row": 21,
+      "label": "The future with werden (and the present for future)",
+      "lesson": {
+        "id": "a2-futur",
+        "level": "a2",
+        "title": "The future with werden, and the present for the future",
+        "summary": "The future tense is made with werden and an infinitive at the end: Ich werde dich anrufen. When the context already makes clear that you mean the future, Germans usually just use the present tense.",
+        "pattern": ["werden (position 2) + ... + infinitive (at the end)", "ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden"],
+        "body": [
+          "The future tense (Futur I) is made with the helping verb werden plus an infinitive, rather like English will + verb. The difference is word order: werden stands in second position and the infinitive goes to the very end of the sentence. Ich werde dich nächste Woche anrufen means I'll call you next week. The forms of werden are irregular: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden.",
+          "The future with werden is used for plans and promises (Wir werden das Problem lösen), for predictions (Morgen wird es regnen) and for assumptions. In everyday speech, however, Germans very often use the present tense for the future, especially when a word like morgen, nächste Woche or im Sommer already shows the time: Ich fahre morgen nach Zagreb. English does something similar with I'm going to Zagreb tomorrow.",
+          "English speakers sometimes put the infinitive straight after werden, as in English I will call you, and say Ich werde anrufen dich. In German the infinitive always goes at the end of the main clause: Ich werde dich anrufen. Two false friends: werden on its own means to become (Er wird Arzt means He is going to be a doctor, literally he becomes a doctor), and German will is a form of wollen and means wants (Ich will means I want, not I will).",
+          "In the contrast example the future is expressed with the present tense: Ich fahre morgen nach Zagreb. There is no werden in the sentence, yet it talks about tomorrow, because the word morgen shows the time. This is the most common way of talking about plans."
+        ],
+        "examples": [
+          {
+            "id": "a2-futur-1",
+            "text": "Morgen wird es regnen.",
+            "translation": "It's going to rain tomorrow.",
+            "focus": "wird",
+            "distractors": ["werden", "wirst", "werde"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-futur-2",
+            "text": "Ich werde dich nächste Woche anrufen.",
+            "translation": "I'll call you next week.",
+            "focus": "werde",
+            "distractors": ["wird", "werden", "wirst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-3",
+            "text": "Wirst du im Sommer nach Kroatien fahren?",
+            "translation": "Will you go to Croatia in the summer?",
+            "focus": "Wirst",
+            "distractors": ["Wird", "Werdet", "Werde"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-4",
+            "text": "Wir werden das Problem lösen.",
+            "translation": "We'll solve the problem.",
+            "focus": "werden",
+            "distractors": ["wird", "werdet", "wirst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-futur-5",
+            "text": "Nach dem Studium werden Ana und Luka heiraten.",
+            "translation": "Ana and Luka will get married after university.",
+            "focus": "werden",
+            "distractors": ["wird", "werdet", "werde"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-6",
+            "text": "Ich fahre morgen nach Zagreb.",
+            "translation": "I'm going to Zagreb tomorrow.",
+            "focus": "fahre",
+            "distractors": ["fahren", "fährt", "fährst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["werden"]
+      }
+    },
+    {
+      "row": 22,
+      "label": "welcher, welche, welches and was für ein",
+      "lesson": {
+        "id": "a2-welcher",
+        "level": "a2",
+        "title": "welcher, welche, welches and was für ein",
+        "summary": "Welcher (which one of a set) has the same endings as the article der. Was für ein (what kind of) asks about the type, and ein in it changes like the indefinite article.",
+        "pattern": ["welcher (m.) / welche (f., pl.) / welches (n.) + noun?", "Was für ein / eine / einen + noun?"],
+        "body": [
+          "Welcher means which and asks for a choice from a known group: Welcher Bus fährt zum Bahnhof? Unlike English which, it changes its ending, and the endings are the same as the definite article's: der Bus gives welcher, die Farbe gives welche, das Buch gives welches. In the masculine accusative it is welchen (Welchen Film möchtest du sehen?), in the dative welchem and welcher (In welchem Hotel wohnt ihr?), and in the plural welche.",
+          "Was für ein means what kind of and asks about the type or qualities, not for a choice: Was für ein Auto hast du? An answer might be Einen kleinen VW. Note that für is not acting as the accusative preposition here, so the case of ein depends on its role in the sentence, not on für. In Was für eine Wohnung sucht ihr? the word eine is feminine accusative because Wohnung is the object. In the plural ein is dropped: Was für Bücher liest du?",
+          "A typical mistake is to use welche for every gender, or to forget the -en in the masculine accusative. Compare with the article: den Film, so welchen Film.",
+          "The contrast examples use was für ein instead of welcher. Welches Auto means which of these cars, while was für ein Auto means what kind of car. That is why the answer to a was für ein question often contains an adjective."
+        ],
+        "examples": [
+          {
+            "id": "a2-welcher-1",
+            "text": "Welcher Bus fährt zum Bahnhof?",
+            "translation": "Which bus goes to the station?",
+            "focus": "Welcher",
+            "distractors": ["Welche", "Welches", "Welchen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-2",
+            "text": "Welche Farbe magst du?",
+            "translation": "Which colour do you like?",
+            "focus": "Welche",
+            "distractors": ["Welcher", "Welches", "Welchen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-3",
+            "text": "Welches Buch liest du gerade?",
+            "translation": "Which book are you reading at the moment?",
+            "focus": "Welches",
+            "distractors": ["Welcher", "Welche", "Welchen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-4",
+            "text": "Welchen Film möchtest du sehen?",
+            "translation": "Which film would you like to see?",
+            "focus": "Welchen",
+            "distractors": ["Welcher", "Welches", "Welchem"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-5",
+            "text": "In welchem Hotel wohnt ihr?",
+            "translation": "Which hotel are you staying in?",
+            "focus": "welchem",
+            "distractors": ["welchen", "welcher", "welches"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-6",
+            "text": "Was für ein Auto hast du?",
+            "translation": "What kind of car do you have?",
+            "focus": "ein",
+            "distractors": ["einen", "eine", "einer"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-7",
+            "text": "Was für eine Wohnung sucht ihr?",
+            "translation": "What kind of flat are you looking for?",
+            "focus": "eine",
+            "distractors": ["einen", "ein", "einem"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["welcher", "was", "für"]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Indefinite pronouns jemand, niemand, etwas, nichts, alle, viele",
+      "lesson": {
+        "id": "a2-indefinite-pronouns",
+        "level": "a2",
+        "title": "Indefinite pronouns: jemand, niemand, etwas, nichts, alle, viele",
+        "summary": "Jemand (someone), niemand (no one), etwas (something), nichts (nothing), alle (everyone, all), viele (many). As in standard English, one negative word is enough.",
+        "pattern": ["jemand / niemand + verb in the 3rd person singular", "alle / viele + plural verb; etwas / nichts never change"],
+        "body": [
+          "Jemand means someone or anyone, and niemand means no one or nobody. Both take a verb in the third person singular: Ist jemand zu Hause? Niemand hat mich angerufen. In the accusative and dative they can have an ending (jemanden, niemandem), but in speech they are often used without it. Etwas means something or anything, and nichts means nothing. These two never change: Hast du etwas zu trinken? Es gibt nichts zu essen.",
+          "Alle means everyone or all, and viele means many. These are plural words, so the verb must be plural too: Alle sind schon da. Note the difference from English: everyone is singular (everyone is here), but alle is plural (alle sind da). They can also stand in front of a plural noun: alle Kinder, viele Leute. The singular alles means everything, and vieles means many things.",
+          "Just as in standard English (Nobody called me, not Nobody didn't call me), one negative word is enough in German. Niemand hat mich nicht angerufen is wrong. Niemand and nichts already make the sentence negative on their own.",
+          "The contrast example has nicht, not nichts: Ich komme heute nicht. Nicht is the word for not and negates a verb or a whole sentence (I'm not coming), while nichts is a pronoun meaning nothing and stands where a noun would stand, often as the object: Ich esse nichts (I'm not eating anything)."
+        ],
+        "examples": [
+          {
+            "id": "a2-indefinite-pronouns-1",
+            "text": "Ist jemand zu Hause?",
+            "translation": "Is anyone at home?",
+            "focus": "jemand",
+            "distractors": ["jemanden", "alle", "viele"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-2",
+            "text": "Hast du etwas zu trinken?",
+            "translation": "Have you got anything to drink?",
+            "focus": "etwas",
+            "distractors": ["jemand", "niemand", "alle"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-3",
+            "text": "Es gibt nichts zu essen.",
+            "translation": "There's nothing to eat.",
+            "focus": "nichts",
+            "distractors": ["niemand", "nicht", "jemand"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-4",
+            "text": "Niemand hat mich angerufen.",
+            "translation": "Nobody called me.",
+            "focus": "Niemand",
+            "distractors": ["Niemanden", "Nichts", "Alle"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-5",
+            "text": "Alle sind schon da.",
+            "translation": "Everyone is here already.",
+            "focus": "Alle",
+            "distractors": ["Jeder", "Jemand", "Niemand"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-6",
+            "text": "Viele Leute wohnen in der Stadt.",
+            "translation": "Lots of people live in the city.",
+            "focus": "Viele",
+            "distractors": ["Vieles", "Jeder", "Etwas"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-7",
+            "text": "Ich komme heute nicht.",
+            "translation": "I'm not coming today.",
+            "focus": "nicht",
+            "distractors": ["nichts", "niemand", "kein"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["jemand", "niemand", "etwas", "nichts", "alle", "viel"]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Time with seit, vor and für (seit zwei Jahren, vor zwei Jahren)",
+      "lesson": {
+        "id": "a2-seit-vor",
+        "level": "a2",
+        "title": "Time with seit, vor and für: seit zwei Jahren, vor zwei Jahren",
+        "summary": "Seit (for, since) + dative for something that is still going on, with the present tense. Vor (ago) + dative for a finished past event. Für (for) + accusative for a planned length of time.",
+        "pattern": ["seit + dative + present tense: Ich wohne seit zwei Jahren hier.", "vor + dative + past tense; für + accusative: für eine Woche"],
+        "body": [
+          "Seit describes something that started in the past and is still going on. German uses the present tense here, where English uses the present perfect: Ich wohne seit zwei Jahren in Berlin means I have lived (or I've been living) in Berlin for two years. Seit takes the dative, so the plural gets an -n: seit zwei Jahren, seit drei Tagen, seit einer Woche. The question is Seit wann ...? (Since when ...? / How long ...?)",
+          "Vor with a time expression means ago and says when something happened. The action is finished, so the verb is in the Perfekt or Präteritum: Vor drei Tagen hat Ivana mich besucht. Vor also takes the dative: vor einer Stunde, vor zwei Jahren. Unlike English ago, vor comes before the time expression: vor zwei Jahren = two years ago. Don't mix it up with seit: vor zwei Jahren means two years ago (once, finished), while seit zwei Jahren means for two years (and still going on).",
+          "The typical English speaker's mistake is to copy the English present perfect and use seit with the Perfekt: Ich habe seit zwei Jahren in Berlin gewohnt instead of Ich wohne seit zwei Jahren in Berlin. If the action is still going on, use the present tense. Also, do not translate English for with für in this case: for two years (until now) is seit zwei Jahren.",
+          "The contrast example has für: Wir fahren für eine Woche nach Wien. Für does not mark a starting point; it says how long something is meant to last, usually in the future (we're going for a week). Für takes the accusative, so it is eine Woche, not einer Woche."
+        ],
+        "examples": [
+          {
+            "id": "a2-seit-vor-1",
+            "text": "Ich wohne seit zwei Jahren in Berlin.",
+            "translation": "I've been living in Berlin for two years.",
+            "focus": "seit",
+            "distractors": ["vor", "für", "ab"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-2",
+            "text": "Vor drei Tagen hat Ivana mich besucht.",
+            "translation": "Ivana visited me three days ago.",
+            "focus": "Vor",
+            "distractors": ["Seit", "Für"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-3",
+            "text": "Seit wann lernst du Deutsch?",
+            "translation": "How long have you been learning German?",
+            "focus": "Seit",
+            "distractors": ["Vor", "Vom"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a2-seit-vor-4",
+            "text": "Der Film hat vor einer Stunde begonnen.",
+            "translation": "The film started an hour ago.",
+            "focus": "vor",
+            "distractors": ["seit", "für"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a2-seit-vor-5",
+            "text": "Petra ist seit einer Woche im Urlaub.",
+            "translation": "Petra has been on holiday for a week.",
+            "focus": "seit",
+            "distractors": ["vor", "für"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-6",
+            "text": "Wir fahren für eine Woche nach Wien.",
+            "translation": "We're going to Vienna for a week.",
+            "focus": "für",
+            "distractors": ["seit", "vor"],
+            "contrast": true,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["seit", "vor", "für"]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Possession: Annas Buch and das Buch von meinem Bruder",
+      "lesson": {
+        "id": "a2-genitive-names",
+        "level": "a2",
+        "title": "Possession: Annas Buch and das Buch von meinem Bruder",
+        "summary": "With names, German shows possession with -s and no apostrophe: Annas Buch (Anna's book). Otherwise, spoken German usually uses von + dative: das Auto von meinem Vater.",
+        "pattern": ["name + s + noun (no article): Annas Buch, Markos Wohnung", "article + noun + von + dative: das Auto von meinem Vater"],
+        "body": [
+          "When the owner is a person with a name, German adds -s to the name and puts it in front of the noun, much like English: Annas Buch, Markos Wohnung, Lenas Bruder. The noun has no article: you say Annas Buch, not das Annas Buch. The big difference from English is that the standard spelling has no apostrophe: Annas Buch, not Anna's Buch. Only when the name ends in s, ss, ß, z, tz or x do you write an apostrophe instead of the -s: Jonas' Fahrrad.",
+          "For all other owners, spoken German most often uses von + dative after the noun, a bit like English the car of my father, but completely normal in German: das Auto von meinem Vater, das Handy von meiner Schwester. This also works with names: die Freundin von Luka. Written German also has the genitive (das Auto meines Vaters), which you will learn in detail at a higher level. (Note the false friend: Handy means mobile phone.)",
+          "A common mistake is to forget that von always takes the dative and say von mein Vater. Remember: von meinem Vater, von meiner Mutter, von meinen Eltern. And don't add -s to an ordinary noun as in English: my father's car is das Auto von meinem Vater (or, in writing, das Auto meines Vaters), never mein Vaters Auto.",
+          "In the contrast example the owner is not a name but a noun with a possessive: Das ist das Auto von meinem Vater. Here you cannot just add -s as with a name; you use von and the dative meinem."
+        ],
+        "examples": [
+          {
+            "id": "a2-genitive-names-1",
+            "text": "Das ist Annas Buch.",
+            "translation": "This is Anna's book.",
+            "focus": "Annas",
+            "distractors": ["Anna", "Annes", "Annen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-2",
+            "text": "Markos Wohnung ist sehr groß.",
+            "translation": "Marko's flat is very big.",
+            "focus": "Markos",
+            "distractors": ["Marko", "Markoes", "Markon"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-3",
+            "text": "Wo ist Ivanas Tasche?",
+            "translation": "Where is Ivana's bag?",
+            "focus": "Ivanas",
+            "distractors": ["Ivana", "Ivanes", "Ivanen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-4",
+            "text": "Das ist das Auto von meinem Vater.",
+            "translation": "That's my father's car.",
+            "focus": "meinem",
+            "distractors": ["meinen", "meines", "mein"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-5",
+            "text": "Hier ist das Handy von meiner Schwester.",
+            "translation": "Here's my sister's mobile.",
+            "focus": "meiner",
+            "distractors": ["meine", "meinem", "meinen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-6",
+            "text": "Die Freundin von Luka kommt aus Split.",
+            "translation": "Luka's girlfriend is from Split.",
+            "focus": "von",
+            "distractors": ["aus", "zum", "der"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["von"]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Adverbial connectors with inversion: deshalb, trotzdem, dann, danach",
+      "lesson": {
+        "id": "a2-deshalb-trotzdem",
+        "level": "a2",
+        "title": "deshalb, trotzdem, dann, danach: the verb comes straight after",
+        "summary": "When deshalb (so, that's why), trotzdem (still, anyway), dann (then) or danach (after that) starts a clause, it takes the first position, so the verb comes straight after it and the subject follows the verb.",
+        "pattern": ["..., deshalb / trotzdem + verb + subject + ...", "Dann / Danach + verb + subject + ..."],
+        "body": [
+          "The words deshalb (so, that's why), trotzdem (still, anyway, even so), dann (then) and danach (after that) link two clauses, but grammatically they are not conjunctions; they are adverbs. So when one of them starts a clause, it fills the first position, and the verb must come second, straight after it. The subject moves behind the verb: Ich bin müde, deshalb gehe ich ins Bett. Es regnet, trotzdem fahren wir ans Meer.",
+          "It is the same rule as in Heute lerne ich: when something other than the subject takes the first position, the verb comes next and then the subject (this is called inversion). The rest of the sentence stays where it is, and a participle or infinitive goes to the end: Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+          "English speakers often get this wrong because in English the subject comes first after so or then: so I go, then we go. In German deshalb ich gehe is wrong. When deshalb, trotzdem, dann or danach comes first, the verb always follows it immediately. They can also stand after the verb, like other adverbs: Ich bin müde, ich gehe deshalb ins Bett.",
+          "The contrast example has denn: Ich bleibe zu Hause, denn ich bin krank. Denn (because) is a real conjunction that sits outside the clause and does not change the word order, so the subject comes first and then the verb, as in a normal statement. The same is true of und, aber, oder and sondern."
+        ],
+        "examples": [
+          {
+            "id": "a2-deshalb-trotzdem-1",
+            "text": "Ich bin müde, deshalb gehe ich ins Bett.",
+            "translation": "I'm tired, so I'm going to bed.",
+            "focus": "gehe ich",
+            "distractors": ["ich gehe", "gehen ich", "ich gehen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-2",
+            "text": "Es regnet, trotzdem fahren wir ans Meer.",
+            "translation": "It's raining, but we're still going to the seaside.",
+            "focus": "fahren wir",
+            "distractors": ["wir fahren", "fährt wir", "wir fährt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-3",
+            "text": "Zuerst essen wir, dann gehen wir ins Kino.",
+            "translation": "First we'll eat, then we'll go to the cinema.",
+            "focus": "gehen wir",
+            "distractors": ["wir gehen", "wir geht", "geht wir"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-4",
+            "text": "Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+            "translation": "Luka studied a lot, so he passed the exam.",
+            "focus": "hat er",
+            "distractors": ["er hat", "er haben", "haben er"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-5",
+            "text": "Danach trinken wir einen Kaffee.",
+            "translation": "After that we'll have a coffee.",
+            "focus": "trinken wir",
+            "distractors": ["wir trinken", "trinkt wir", "wir trinkt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-deshalb-trotzdem-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "I'm staying at home because I'm ill.",
+            "focus": "ich bin",
+            "distractors": ["bin ich", "ich sind", "sind ich"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["deshalb", "trotzdem", "dann", "danach"]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Order of adverbials: time, cause, manner, place (temporal, kausal, modal, lokal)",
+      "lesson": {
+        "id": "a2-tekamolo",
+        "level": "a2",
+        "title": "Order of adverbials: time, cause, manner, place (te-ka-mo-lo)",
+        "summary": "When a sentence has several adverbials, German usually puts them in this order: when, why, how, where or where to. The rule is remembered as te-ka-mo-lo.",
+        "pattern": ["temporal (wann?) + kausal (warum?) + modal (wie?) + lokal (wo? wohin?)", "Ich fahre morgen wegen der Arbeit mit dem Zug nach Wien."],
+        "body": [
+          "Adverbials are the parts of a sentence that say when, why, how or where something happens. German has a usual, neutral order for them. Remember it as te-ka-mo-lo: first time (temporal, wann?), then cause (kausal, warum?), then manner (modal, wie? womit?) and finally place or direction (lokal, wo? wohin?). For example: Ana bleibt heute wegen ihrer Erkältung zu Hause. Ich fahre morgen mit dem Zug nach Wien.",
+          "The most important part of the rule at A2 is that time comes before place: Wir gehen heute ins Kino, not Wir gehen ins Kino heute. The place or direction, especially with verbs of movement (fahren, gehen, kommen), stands closest to the end of the sentence, because it belongs closely to the verb. All four types rarely appear in one sentence, but two or three are common.",
+          "This is the opposite of the usual English order, where place comes before time: We're going to the cinema today. English speakers therefore often put the place first in German too. Also watch the prepositions in these phrases: ins Kino, zum Bäcker, in Graz, mit dem Zug. Te-ka-mo-lo is the basic order; you can move something to stress it, but this is the neutral version.",
+          "In the contrast example the time phrase is in first position: Am Montag fahre ich mit dem Bus zur Arbeit. The verb still stays in second position, the subject comes after it, and the remaining adverbials keep the te-ka-mo-lo order: first manner, then place."
+        ],
+        "examples": [
+          {
+            "id": "a2-tekamolo-1",
+            "text": "Wir gehen heute ins Kino.",
+            "translation": "We're going to the cinema today.",
+            "focus": "ins",
+            "distractors": ["im", "in", "am"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-tekamolo-2",
+            "text": "Ich wohne jetzt in Graz.",
+            "translation": "I live in Graz now.",
+            "focus": "in",
+            "distractors": ["nach", "zu", "im"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-tekamolo-3",
+            "text": "Ich fahre morgen mit dem Zug nach Wien.",
+            "translation": "I'm going to Vienna by train tomorrow.",
+            "focus": "dem",
+            "distractors": ["den", "der", "das"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-4",
+            "text": "Ana bleibt heute wegen ihrer Erkältung zu Hause.",
+            "translation": "Ana is staying at home today because of her cold.",
+            "focus": "wegen",
+            "distractors": ["weil", "deshalb", "denn"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-5",
+            "text": "Lena geht jeden Morgen schnell zum Bäcker.",
+            "translation": "Every morning Lena quickly pops to the baker's.",
+            "focus": "zum",
+            "distractors": ["zur", "nach", "im"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-6",
+            "text": "Am Montag fahre ich mit dem Bus zur Arbeit.",
+            "translation": "On Monday I take the bus to work.",
+            "focus": "fahre ich",
+            "distractors": ["ich fahre", "fahren ich", "ich fahren"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Perfekt of separable and inseparable verbs (aufgestanden, verstanden, eingekauft)",
+      "lesson": {
+        "id": "a2-partizip-separable",
+        "level": "a2",
+        "title": "Perfekt of separable and inseparable verbs: aufgestanden, verstanden, eingekauft",
+        "summary": "With separable verbs, ge- goes between the prefix and the stem: aufgestanden, eingekauft. Inseparable verbs (be-, ver-, er-, ge-, ent-, emp-, zer-, miss-) have no ge-: verstanden, bezahlt.",
+        "pattern": ["separable: prefix + ge + stem: auf-ge-standen, ein-ge-kauft, an-ge-rufen", "inseparable: no ge-: verstanden, bezahlt, bekommen"],
+        "body": [
+          "Separable verbs (trennbare Verben) such as aufstehen, einkaufen, ankommen and anrufen split off their prefix in the present tense and send it to the end of the sentence, a little like English phrasal verbs (get up, call back). In the past participle (Partizip II) the prefix stays at the front and ge- is slotted in between the prefix and the rest of the verb: aufstehen gives aufgestanden, einkaufen gives eingekauft, ankommen gives angekommen, anrufen gives angerufen. The rest of the participle is formed as for the basic verb: stehen, gestanden, so aufgestanden.",
+          "Inseparable verbs have the prefixes be-, ver-, er-, ge-, ent-, emp-, zer- and miss-. These prefixes never split off and are normally unstressed (miss- is the odd one out and is often stressed). Their participle has no ge-: verstehen gives verstanden, bezahlen gives bezahlt, bekommen gives bekommen. (False friend: bekommen means to get or receive, not to become.) The usual rules for the helping verb apply: verbs of movement and change of state take sein (Ich bin aufgestanden, Der Zug ist angekommen), the others take haben (Wir haben eingekauft).",
+          "Typical mistakes are geaufstanden, with ge- at the front, and geverstanden, with a ge- that does not belong there. Stress helps: separable verbs are stressed on the prefix (AUFstehen), inseparable ones on the stem (verSTEhen).",
+          "The contrast examples use the inseparable verbs verstehen and bezahlen. Verstanden has the same stem as aufgestanden, but because ver- is an inseparable prefix, no ge- is added at all. Compare: aufgestanden, but verstanden."
+        ],
+        "examples": [
+          {
+            "id": "a2-partizip-separable-1",
+            "text": "Ich bin heute um sechs Uhr aufgestanden.",
+            "translation": "I got up at six o'clock today.",
+            "focus": "aufgestanden",
+            "distractors": ["geaufstanden", "aufgesteht", "aufstanden"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-partizip-separable-2",
+            "text": "Hast du alles verstanden?",
+            "translation": "Did you understand everything?",
+            "focus": "verstanden",
+            "distractors": ["geverstanden", "verstehen", "verstandet"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-partizip-separable-3",
+            "text": "Wir haben im Supermarkt eingekauft.",
+            "translation": "We did our shopping at the supermarket.",
+            "focus": "eingekauft",
+            "distractors": ["geeinkauft", "eingekaufen", "einkauft"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-partizip-separable-4",
+            "text": "Der Zug ist pünktlich angekommen.",
+            "translation": "The train arrived on time.",
+            "focus": "angekommen",
+            "distractors": ["geankommen", "angekommt", "ankommen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-partizip-separable-5",
+            "text": "Wer hat das Essen bezahlt?",
+            "translation": "Who paid for the meal?",
+            "focus": "bezahlt",
+            "distractors": ["gebezahlt", "bezahlen", "bezahlte"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-partizip-separable-6",
+            "text": "Mein Bruder hat mich gestern angerufen.",
+            "translation": "My brother called me yesterday.",
+            "focus": "angerufen",
+            "distractors": ["geanrufen", "angeruft", "anrufen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["aufstehen", "verstehen", "einkaufen", "ankommen", "bezahlen", "anrufen"]
+      }
+    },
+    {
+      "row": 29,
+      "label": "dieser, jeder, alle (demonstrative and quantifying articles)",
+      "lesson": {
+        "id": "a2-dieser-jeder",
+        "level": "a2",
+        "title": "dieser, jeder, alle",
+        "summary": "Dieser (this) and jeder (every, each) have the same endings as the article der: dieser Rock, diese Jacke, dieses Kleid. Jeder is singular only; for the plural you use alle.",
+        "pattern": ["dieser / diese / dieses (like der / die / das), masculine accusative diesen", "jeder / jede / jedes + singular; alle + plural"],
+        "body": [
+          "Dieser means this and points to something specific. Unlike English this, it changes its ending, and the endings are the same as the definite article's: der Rock gives dieser Rock, die Jacke gives diese Jacke, das Kleid gives dieses Kleid. Like the article, it changes with case: the masculine accusative is diesen (Ich nehme diesen Rock), the dative is diesem or dieser, and the plural is diese (these).",
+          "Jeder means every or each and has the same endings: jeder Tag, jede Woche, jedes Jahr, with jeden in the masculine accusative (Jeden Tag fahre ich mit dem Rad). Jeder has no plural: to say all, use alle with a plural noun: alle Kinder, alle Leute. An adjective after dieser, jeder and alle takes the same endings as after der (dieser neue Rock, alle neuen Bücher).",
+          "The tricky part is the gender, which you cannot work out from English. This skirt is dieser Rock (masculine), but this dress is dieses Kleid (neuter) and this jacket is diese Jacke (feminine). Also note that a time phrase with jeder and no preposition is in the accusative: jeden Tag (every day), jeden Morgen (every morning).",
+          "In the contrast example, look at the verb: Jeder Schüler hat ein Heft. Jeder means every single one, so the verb is singular (hat), just as in English every pupil has. With alle the verb is plural: Alle Schüler haben ein Heft."
+        ],
+        "examples": [
+          {
+            "id": "a2-dieser-jeder-1",
+            "text": "Dieser Rock ist zu teuer.",
+            "translation": "This skirt is too expensive.",
+            "focus": "Dieser",
+            "distractors": ["Diese", "Dieses", "Diesen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-2",
+            "text": "Ich nehme diese Jacke.",
+            "translation": "I'll take this jacket.",
+            "focus": "diese",
+            "distractors": ["dieser", "dieses", "diesen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-3",
+            "text": "Jeden Tag fahre ich mit dem Rad.",
+            "translation": "I cycle every day.",
+            "focus": "Jeden",
+            "distractors": ["Jeder", "Jedes", "Jedem"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-4",
+            "text": "Jedes Kind bekommt ein Geschenk.",
+            "translation": "Every child gets a present.",
+            "focus": "Jedes",
+            "distractors": ["Jeder", "Jede", "Jeden"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-5",
+            "text": "Alle Kinder spielen im Garten.",
+            "translation": "All the children are playing in the garden.",
+            "focus": "Alle",
+            "distractors": ["Jedes", "Jeder", "Alles"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-6",
+            "text": "Jeder Schüler hat ein Heft.",
+            "translation": "Every pupil has an exercise book.",
+            "focus": "hat",
+            "distractors": ["haben", "habt", "hast"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["dieser", "jeder", "alle"]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Adjective endings without an article (kalter Kaffee, frisches Brot, mit kaltem Wasser)",
+      "lesson": {
+        "id": "a2-adj-no-article",
+        "level": "a2",
+        "title": "Adjectives without an article: kalter Kaffee, frisches Brot, mit kaltem Wasser",
+        "summary": "When there is no article in front of the adjective, the adjective takes the ending the article would have had: der gives kalter, das gives frisches, dem gives kaltem.",
+        "pattern": ["adjective + the article's ending: kalter Kaffee (der), kalte Milch (die), frisches Brot (das)", "dative m. and n.: adjective-em (mit kaltem Wasser); plural: deutsche Autos"],
+        "body": [
+          "Without an article there is no word to show gender and case, so the adjective takes over that job. Its ending is then almost the same as the last letter of the definite article: der Kaffee, so kalter Kaffee; die Milch, so kalte Milch; das Brot, so frisches Brot; den Fisch, so frischen Fisch; dem Wasser, so mit kaltem Wasser. In the plural it is deutsche Autos (like die Autos), and in the dative plural mit deutschen Autos.",
+          "Adjectives without an article are common with uncountable nouns (Kaffee, Milch, Wasser, Brot), with plurals that have no article (deutsche Autos, frische Eier), and on menus and in adverts. These are often the cases where English has no article either: cold coffee, fresh bread. The only exception to learn is the masculine and neuter genitive, but you will rarely need that at this level.",
+          "A common mistake is to put -en everywhere, because it sounds familiar from so many phrases, and say mit kalten Wasser. In standard German this is wrong: the neuter dative article is dem, so the adjective is kaltem. A quick check helps: imagine the article and copy its ending onto the adjective.",
+          "In the contrast example there is a definite article in front of the adjective: Der kalte Kaffee steht auf dem Tisch. The article der already shows that the noun is masculine, so the adjective only takes -e. Compare: kalter Kaffee, but der kalte Kaffee."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-no-article-1",
+            "text": "Kalter Kaffee schmeckt nicht gut.",
+            "translation": "Cold coffee doesn't taste good.",
+            "focus": "Kalter",
+            "distractors": ["Kalte", "Kaltes", "Kalten"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-no-article-2",
+            "text": "Wir kaufen frisches Brot.",
+            "translation": "We're buying fresh bread.",
+            "focus": "frisches",
+            "distractors": ["frische", "frischer", "frischen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-no-article-3",
+            "text": "Ich trinke gern kalte Milch.",
+            "translation": "I like drinking cold milk.",
+            "focus": "kalte",
+            "distractors": ["kalter", "kaltes", "kalten"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-4",
+            "text": "Wasch das Obst mit kaltem Wasser!",
+            "translation": "Wash the fruit in cold water!",
+            "focus": "kaltem",
+            "distractors": ["kalten", "kaltes", "kalter"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-no-article-5",
+            "text": "Deutsche Autos sind teuer.",
+            "translation": "German cars are expensive.",
+            "focus": "Deutsche",
+            "distractors": ["Deutschen", "Deutscher", "Deutsches"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-no-article-6",
+            "text": "Ich esse gern frischen Fisch.",
+            "translation": "I like eating fresh fish.",
+            "focus": "frischen",
+            "distractors": ["frischer", "frisches", "frischem"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-7",
+            "text": "Der kalte Kaffee steht auf dem Tisch.",
+            "translation": "The cold coffee is on the table.",
+            "focus": "kalte",
+            "distractors": ["kalter", "kalten", "kaltes"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ]
+      }
+    }
+  ]
+}

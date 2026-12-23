@@ -22,7 +22,7 @@ func TestReseederFindsChangedBundledPacks(t *testing.T) {
 	// the demo pack changes too but is never reseeded this way.
 	editManifest(t, filepath.Join(root, "hsk-mini"), "version", "9.9.9")
 	editManifest(t, filepath.Join(root, "zh-mini"), "notice", "New caveat.")
-	editManifest(t, filepath.Join(root, "es-demo"), "version", "9.9.9")
+	editManifest(t, filepath.Join(root, "es-mini"), "version", "9.9.9")
 	due, err = r.Due(ctx)
 	if err != nil || !slices.Equal(due, []string{"hsk-mini", "zh-mini"}) {
 		t.Fatalf("due %v, %v", due, err)
@@ -38,7 +38,7 @@ func TestReseederFindsChangedBundledPacks(t *testing.T) {
 		t.Errorf("still due after the run: %v", due)
 	}
 	var demoVersion string
-	sqlDB.QueryRow(`SELECT version FROM dictionaries WHERE pack_id = 'es-demo'`).Scan(&demoVersion)
+	sqlDB.QueryRow(`SELECT version FROM dictionaries WHERE pack_id = 'es-mini'`).Scan(&demoVersion)
 	if strings.HasPrefix(demoVersion, "9.9") {
 		t.Errorf("the demo pack was reseeded")
 	}

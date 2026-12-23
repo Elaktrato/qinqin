@@ -244,4 +244,18 @@ describe('grammarIn: the course grammar lesson in the workspace explanation lang
 			grammarIn({ ...lesson, in: { de: { point: 'ru-grammar-de:cases', available: false } } }, ['de'])
 		).toEqual({ point: 'ru-grammar:cases', available: true });
 	});
+	it('a course whose named lessons are explained in Croatian (de-course, `explained` hr)', () => {
+		const de = {
+			point: 'de-grammar-hr:a1-sein',
+			available: true,
+			in: { en: { point: 'de-grammar-en:a1-sein', available: true } }
+		};
+		expect(grammarIn(de, ['en', 'hr'], 'hr')).toEqual({ point: 'de-grammar-en:a1-sein', available: true });
+		expect(grammarIn(de, ['hr', 'en'], 'hr')).toEqual({ point: 'de-grammar-hr:a1-sein', available: true });
+		expect(grammarIn(de, ['es', 'hr'], 'hr')).toEqual({ point: 'de-grammar-hr:a1-sein', available: true });
+		expect(grammarIn({ ...de, in: { en: { ...de.in.en, available: false } } }, ['en'], 'hr')).toEqual({
+			point: 'de-grammar-hr:a1-sein',
+			available: true
+		});
+	});
 });

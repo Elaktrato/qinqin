@@ -6,7 +6,7 @@ import "strings"
 const (
 	idDictionary = "dewiktionary-hr"
 	idFrequency  = "de-frequency"
-	idSentences  = "de-sentences-tatoeba-hr"
+	idSentences  = "de-sentences-tatoeba-hr" // the Croatian pair; sentencesID names the others
 	idAI         = "de-hr-ai"
 
 	bySA4URI  = "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -40,12 +40,17 @@ func frequencyManifest(version string) manifest {
 	}
 }
 
-func sentencesManifest(version string) manifest {
+// sentencesID is the id of the German sentences pack with translations in gloss (hr, en).
+func sentencesID(gloss string) string { return "de-sentences-tatoeba-" + gloss }
+
+// sentencesManifest is the manifest of the German sentences pack with translations in gloss, whose English name is
+// name; glossLanguage makes the pack come only with that meaning language.
+func sentencesManifest(version, gloss, name string) manifest {
 	return manifest{
-		ID: idSentences, Name: "Tatoeba German sentences with Croatian translations", Version: version, Type: "sentences",
-		Language: "de", License: "CC BY 2.0 FR; word filing from German Wiktionary, CC BY-SA 4.0", Format: "json",
+		ID: sentencesID(gloss), Name: "Tatoeba German sentences with " + name + " translations", Version: version, Type: "sentences",
+		Language: "de", GlossLanguage: gloss, License: "CC BY 2.0 FR; word filing from German Wiktionary, CC BY-SA 4.0", Format: "json",
 		Attribution: "Tatoeba (https://tatoeba.org) and its contributors; each sentence shows its owner and links to its Tatoeba page",
-		Notice: "German example sentences with Croatian translations from [Tatoeba](https://tatoeba.org), export of " + version +
+		Notice: "German example sentences with " + name + " translations from [Tatoeba](https://tatoeba.org), export of " + version +
 			", written by Tatoeba's contributors and shared under [CC BY 2.0 FR](" + by2FRURI + "). Each sentence shows its owner and links to its page. " +
 			"qinqin filed the sentences under dictionary words with German Wiktionary's inflection tables ([CC BY-SA 4.0](" + bySA4URI + ")); " +
 			"the filing was made automatically and may contain errors.",
