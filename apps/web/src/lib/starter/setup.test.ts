@@ -306,11 +306,12 @@ describe('pickedFirst', () => {
 
 describe('the languages not picked (step 1)', () => {
 	const list = [
-		{ id: 1, name: '', settings: {} },
-		{ id: 2, name: '', settings: {} },
-		{ id: 3, name: 'Travel', settings: {} },
-		{ id: 4, name: '', settings: { dictionaryOrder: [1] } },
-		{ id: 5, name: '' }
+		{ id: 1, language: 'zh', name: '', settings: {} },
+		{ id: 2, language: 'ja', name: '', settings: {} },
+		{ id: 3, language: 'de', name: 'Travel', settings: {} },
+		{ id: 4, language: 'ru', name: '', settings: { dictionaryOrder: [1] } },
+		{ id: 5, language: 'pt', name: '' },
+		{ id: 6, language: 'ZH', name: '', settings: {} }
 	];
 
 	it('offers the unnamed default workspaces of other languages, without settings of their own', () => {

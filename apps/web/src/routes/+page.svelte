@@ -109,7 +109,8 @@
 			return;
 		}
 		// An account made by an administrator, an invite or single sign-on: Setup once per device while it looks new.
-		if (await opensSetup()) {
+		// Still on Home once the check is done (the learner may have gone on meanwhile).
+		if ((await opensSetup()) && location.pathname === '/') {
 			void goto('/setup', { replace: true });
 			return;
 		}
