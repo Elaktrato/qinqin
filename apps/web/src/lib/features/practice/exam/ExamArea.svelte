@@ -141,9 +141,23 @@
 		void goto(practiceHref({ view: 'examRun' }));
 	}
 
+	/**
+	 * gone: the stored copy of a kept exam is missing or another exam (another tab handed it in, dropped it or started
+	 * one); then `running` follows storage. An exam storage never kept (none, full or blocked) lives in memory only.
+	 */
+	function gone(exam: RunningExam): boolean {
+		const stored = loadRunning(storage, workspace.id);
+		const same = stored !== null && stored.startedAt === exam.startedAt && stored.pack === exam.pack;
+		if (!persisted || same) return false;
+		running = stored;
+		return true;
+	}
+
 	function change(exam: RunningExam) {
+		if (gone(exam)) return;
 		running = exam;
-		persisted = saveRunning(storage, workspace.id, exam);
+		// Once kept, the exam counts as kept even if a later write fails (the older copy is still there).
+		persisted = saveRunning(storage, workspace.id, exam) || persisted;
 	}
 
 	async function discard() {
@@ -162,14 +176,7 @@
 	/** handIn writes the exam's event and opens its report when `open`; false when it could not be kept or was gone. */
 	async function handIn(exam: RunningExam, open = true): Promise<boolean> {
 		if (handingIn) return false;
-		// Handed in or dropped meanwhile (another tab): only the exam still kept on the device is handed in.
-		// An exam storage never kept (none, full or blocked) is handed in from memory.
-		const stored = loadRunning(storage, workspace.id);
-		const other = stored !== null && (stored.startedAt !== exam.startedAt || stored.pack !== exam.pack);
-		if (persisted && (other || stored === null)) {
-			running = stored;
-			return false;
-		}
+		if (gone(exam)) return false;
 		handingIn = true;
 		handInError = '';
 		// The exam's own workspace: a switch while it saves must not touch the next workspace's exam or history.
@@ -191,7 +198,10 @@
 			if (mine === seq) handInError = t('practice.exam.run.handInFailed');
 			return false;
 		}
-		clearRunning(storage, wsId);
+		// Cleared only while storage holds this exam or none: never another tab's newer exam.
+		const left = loadRunning(storage, wsId);
+		if (left === null || (left.startedAt === exam.startedAt && left.pack === exam.pack))
+			clearRunning(storage, wsId);
 		if (mine !== seq) return true;
 		running = null;
 		const before = history;
