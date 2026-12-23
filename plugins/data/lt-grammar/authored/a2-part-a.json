@@ -257,7 +257,7 @@
 						"focus": "sūnaus",
 						"distractors": [
 							"sūnus",
-							"sūnų",
+							"sūnuje",
 							"sūnumi"
 						],
 						"noOrder": true,
@@ -918,7 +918,7 @@
 						"translation": "What will you give your son for his birthday?",
 						"focus": "sūnui",
 						"distractors": [
-							"sūnų",
+							"sūnuje",
 							"sūnumi",
 							"sūnus"
 						],

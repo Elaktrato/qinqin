@@ -154,7 +154,7 @@
         "pattern": [
           "Matau knygą. → Nematau knygos.",
           "nėra + genitive: Čia nėra kavos. (There is no coffee here.)",
-          "-as → -o, -is and -ys → -io, -us → -aus, -a → -os, -ė → -ės, plural → -ų"
+          "-as → -o, -ys and most -is → -io, -us → -aus, -a → -os, -ė → -ės, plural → -ų"
         ],
         "body": [
           "Lithuanian has a rule that English lacks: when you negate a verb, its direct object changes case. In a positive sentence the object is in the accusative, as in Matau knygą (I see the book) or Geriu kavą (I drink coffee). Put ne in front of the verb and the object goes into the genitive: Nematau knygos (I do not see the book), Negeriu kavos (I do not drink coffee). This is not a matter of style: Nematau knygą is simply wrong in Standard Lithuanian.",
@@ -611,7 +611,7 @@
         "pattern": [
           "iš + genitive: iš Lietuvos, iš Vilniaus, iš darbo, iš namų",
           "Iš kur jūs esate? Aš esu iš Anglijos.",
-          "-as → -o, -is and -ys → -io, -ius → -iaus, -us → -aus, -a → -os, -ė → -ės"
+          "-as → -o, -ys and most -is → -io, -ius → -iaus, -us → -aus, -a → -os, -ė → -ės"
         ],
         "body": [
           "The third place question is iš kur? (where from?). The answer uses iš (from, out of) and the genitive case: Esu iš Lietuvos (I am from Lithuania), Grįžtu iš darbo (I am coming back from work), Išeinu iš kambario (I am going out of the room). So the three place questions have three patterns: kur? meaning where takes the locative, kur? meaning where to takes į and the accusative, and iš kur? takes iš and the genitive.",

@@ -170,7 +170,7 @@
 						"text": "Jei bus šilta, mes eisime maudytis.",
 						"translation": "If it's warm, we'll go swimming.",
 						"focus": "eisime",
-						"distractors": ["eitume", "ėjome", "eisite"],
+						"distractors": ["eiti", "ėjome", "eisite"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -224,7 +224,7 @@
 						"text": "Jei būtų šilčiau, mes sėdėtume lauke.",
 						"translation": "If it were warmer, we would sit outside.",
 						"focus": "būtų",
-						"distractors": ["bus", "yra", "būtume"],
+						"distractors": ["būti", "yra", "būtume"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]

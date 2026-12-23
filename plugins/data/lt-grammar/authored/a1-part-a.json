@@ -1073,7 +1073,7 @@
         "id": "a1-plural",
         "level": "a1",
         "title": "Nominative plural of nouns",
-        "summary": "The plural of a subject depends on the singular ending: -as becomes -ai, -is and -ys become -iai, -us becomes -ūs, -a becomes -os and -ė becomes -ės. A few nouns, like žmogus, žmonės, are irregular.",
+        "summary": "The plural of a subject depends on the singular ending: -as becomes -ai, -ys and most -is become -iai, -us becomes -ūs, -a becomes -os and -ė becomes -ės. A few nouns, like žmogus, žmonės, are irregular.",
         "pattern": [
           "m: vaikas, vaikai; brolis, broliai; arklys, arkliai; sūnus, sūnūs",
           "f: knyga, knygos; upė, upės; naktis, naktys",
