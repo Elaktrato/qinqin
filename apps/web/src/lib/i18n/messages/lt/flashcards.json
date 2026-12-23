@@ -386,7 +386,7 @@
 	"flashcards.read.tapWord": "Bakstelėkite sakinio žodį, kad jį rastumėte žodyne.",
 	"flashcards.read.wordsLoading": "Ieškoma žodžių…",
 	"flashcards.ready.intro": "Tik skaitymui skirtos kaladės iš šio serverio sąrašų. Atidarykite vieną, kad pridėtumėte ją prie savo kaladžių arba mokytumėtės jos tokios, kokia yra.",
-	"flashcards.rescue.chars.add": "{count, plural, one {Pridėti korteles} few {Pridėti korteles} many {Pridėti korteles} other {Pridėti korteles}}",
+	"flashcards.rescue.chars.add": "{count, plural, one {Pridėti # rašmens kortelę} few {Pridėti # rašmenų korteles} many {Pridėti # rašmenų kortelės} other {Pridėti # rašmenų kortelių}}",
 	"flashcards.rescue.chars.added": "{count, plural, one {Pridėta # rašmens kortelė.} few {Pridėtos # rašmenų kortelės.} many {Pridėta # rašmenų kortelės.} other {Pridėta # rašmenų kortelių.}}",
 	"flashcards.rescue.chars.failed": "Nepavyko pridėti visų rašmenų kortelių.",
 	"flashcards.rescue.chars.text": "{count, plural, one {# šio žodžio rašmuo dar neturi kortelės:} few {# šio žodžio rašmenys dar neturi kortelės:} many {# šio žodžio rašmens dar neturi kortelės:} other {# šio žodžio rašmenų dar neturi kortelės:}}",

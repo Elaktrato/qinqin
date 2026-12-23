@@ -1030,7 +1030,7 @@
 	"settings.workspaces.none": "Darbo sričių dar nėra.",
 	"settings.workspaces.onlyOne": "Vienintelės darbo srities ištrinti negalima; pirmiausia sukurkite kitą.",
 	"settings.workspaces.rename": "Pervadinti",
-	"settings.workspaces.renameFailed": "Nepavyko pervardyti darbo srities.",
+	"settings.workspaces.renameFailed": "Nepavyko pervadinti darbo srities.",
 	"settings.workspaces.title": "Darbo sritys",
 	"settings.writing.draw": "Piešti rašmenis",
 	"settings.writing.drawNote": "Brūkšnys po brūkšnio rašymo lentelėje; kiekvienas brūkšnys tikrinamas.",

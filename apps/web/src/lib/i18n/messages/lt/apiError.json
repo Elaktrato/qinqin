@@ -196,7 +196,7 @@
 	"apiError.secretReentryRequired": "Paskirties vieta pasikeitė: iš naujo įveskite raktą arba slaptažodį.",
 	"apiError.secretRequired": "Įveskite paskirties vietos slaptąjį prieigos raktą arba slaptažodį.",
 	"apiError.secretUnavailable": "Serveris tam nenustatytas. Kreipkitės į administratorių.",
-	"apiError.seedRunning": "Komanda seed jau vykdoma.",
+	"apiError.seedRunning": "Komanda „seed“ jau vykdoma.",
 	"apiError.selfTarget": "Savo paskyrai čia to padaryti negalite. Naudokite skiltį „Nustatymai → Paskyra“.",
 	"apiError.setupExpired": "Nustatymo galiojimas baigėsi. Pradėkite iš naujo.",
 	"apiError.sharedDeckEmpty": "Šioje kaladėje dar nėra žodžių, kuriuos būtų galima bendrinti.",
