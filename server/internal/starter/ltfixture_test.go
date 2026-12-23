@@ -26,8 +26,11 @@ var ltFixturePacks = []struct{ dir, file string }{
 	{"lt-de-ai", "glosses.json"},
 }
 
+// ltEnglishPacks are the meaning packs of ltFixturePacks in English; the others are German.
+var ltEnglishPacks = map[string]bool{"enwiktionary-lt-en": true, "lt-en-ai": true}
+
 // TestWriteLithuanianFixture rewrites testdata/lt from a build of the Lithuanian packs (the lithuanian-packs
-// workflow's artifact, or the release zips unpacked; QINQIN_LT_PACKS names the directory that holds the packs of
+// workflow's `lithuanian-packs` artifact, or the release zips unpacked; QINQIN_LT_PACKS names the directory that holds the packs of
 // ltFixturePacks). It runs only with the variable; read the diff after it ran.
 func TestWriteLithuanianFixture(t *testing.T) {
 	src := os.Getenv("QINQIN_LT_PACKS")
@@ -129,7 +132,7 @@ func TestLithuanianSetNamesItsKeysAndMeanings(t *testing.T) {
 						stress[e.Key] = r.Value
 					}
 				}
-			} else if len(e.Senses) > 0 && strings.Contains(p.dir, "-en") {
+			} else if len(e.Senses) > 0 && ltEnglishPacks[p.dir] {
 				english[e.Key] = true
 			} else if len(e.Senses) > 0 {
 				german[e.Key] = true

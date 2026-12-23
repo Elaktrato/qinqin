@@ -8,6 +8,5 @@ German Wiktionary, CC BY-SA 4.0 (credit "English Wiktionary contributors" and "G
 kaikki.org), and from the project's reviewed AI-written words and meanings (`lt-words-ai`, `lt-en-ai`, `lt-de-ai`,
 CC BY-SA 4.0 with the dictionaries they fill). All are remote packs, not repository content, so the tests keep this cut.
 
-Rewrite it after the set or the packs change: unpack the workflow's `lithuanian-packs-release` artifact (or the release
-zips), then run `QINQIN_LT_PACKS=<dir> go test ./internal/starter -run TestWriteLithuanianFixture` from `server/` and
+Rewrite it after the set or the packs change: unpack the workflow's `lithuanian-packs` artifact (or the release zips), then run `QINQIN_LT_PACKS=<dir> go test ./internal/starter -run TestWriteLithuanianFixture` from `server/` and
 read the diff.
