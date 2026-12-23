@@ -1,0 +1,58 @@
+[
+	{
+		"id": "n1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "かつて、人は手紙の返事を何日も待った。待つ間に、相手の言葉を何度も思い返し、自分の書いた内容を省みた。今では、送った瞬間に既読の印がつき、返事が遅れれば不安になる。便利さが増すほど、私たちは待つことが苦手になったようだ。\n\nしかし、待つ時間は単なる空白ではない。答えがすぐに出ない問いを抱えたまま過ごす時間こそが、考えを深め、他者への想像力を育ててきたのではないか。すぐに返事をしなければならないという思い込みから少し離れ、あえて待つことを選ぶ。そうした小さな抵抗が、情報に追われる日々の中で自分の考えを取り戻す一歩になるだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0001-1",
+				"stem": "筆者によると、手紙の時代、待つ時間は人に何をもたらしたか。",
+				"choices": [
+					"相手の言葉や自分の書いたことを振り返る機会",
+					"返事が遅れることへの不安",
+					"すぐに返事を書く習慣",
+					"たくさんの手紙を書く楽しみ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The first paragraph: while waiting, people went back over the other person's words and their own letter."
+				}
+			},
+			{
+				"id": "n1-medium-text-0001-2",
+				"stem": "「そうした小さな抵抗」とは何か。",
+				"choices": [
+					"便利な道具を使わないこと",
+					"すぐに返事をしなければという思い込みから離れ、あえて待つこと",
+					"手紙で返事を書くこと",
+					"情報を集めるのをやめること"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "そうした points back to the sentence before it: stepping away from the urge to reply at once and choosing to wait."
+				}
+			},
+			{
+				"id": "n1-medium-text-0001-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"手紙をもっと使うべきだ。",
+					"返事はできるだけ早く出すべきだ。",
+					"あえて待つことで、自分の考えを取り戻すことができる。",
+					"便利な道具は使わないほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last sentence carries the point: choosing to wait helps you get your own thinking back."
+				}
+			}
+		]
+	}
+]

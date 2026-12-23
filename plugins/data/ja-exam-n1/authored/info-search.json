@@ -1,0 +1,44 @@
+[
+	{
+		"id": "n1-info-search-0001",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みどり市 市民文化講座（春）のご案内\n\n| 講座 | 曜日・時間 | 回数 | 受講料 |\n| A 書道入門 | 火曜 10:00〜12:00 | 全6回 | 6,000円 |\n| B はじめての写真 | 土曜 14:00〜16:00 | 全4回 | 8,000円 |\n| C 中国語会話 | 木曜 19:00〜20:30 | 全8回 | 12,000円 |\n| D 家庭料理 | 日曜 10:00〜13:00 | 全3回 | 9,000円 |\n\n※ 市外にお住まいの方は、受講料が2割増しになります。\n※ 申し込みは3月10日（金）まで。定員を超えた場合は抽選となります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-info-search-0001-1",
+				"stem": "隣の市に住む会社員の山田さんは、平日は18時まで働いている。土曜日か平日の夜に、1万円以内で受けられる講座を探している。山田さんが受けられる講座はどれか。",
+				"choices": [
+					"Aだけ",
+					"Bだけ",
+					"BとC",
+					"CとD"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Outside the city the fee is 20% more: B costs 9,600 yen and is on Saturday. C is on a weekday evening but costs 14,400 yen."
+				}
+			},
+			{
+				"id": "n1-info-search-0001-2",
+				"stem": "市内に住む佐藤さんは、平日の昼間に受けられる講座に申し込みたい。正しいものはどれか。",
+				"choices": [
+					"Cに3月10日までに申し込めばよい。",
+					"Aは定員を超えても必ず受けられる。",
+					"Dの受講料は1万800円になる。",
+					"Aに3月10日までに申し込めばよい。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A (Tuesday morning) is the only weekday daytime course; entries close on 10 March. Over capacity there is a draw, and in-city D costs 9,000 yen."
+				}
+			}
+		]
+	}
+]

@@ -138,6 +138,14 @@ unverified facts marked unverified) must stay the same in both places.
   Its N5 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
   the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
   Japanese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
+- **Japanese practice exam (≈ JLPT N1)** (`ja-exam-n1`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N1 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N1 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Version 0.1 holds sample questions only. It **has not been reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,

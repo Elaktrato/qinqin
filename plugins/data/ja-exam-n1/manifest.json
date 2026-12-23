@@ -1,0 +1,11 @@
+{
+  "id": "ja-exam-n1",
+  "name": "Japanese practice exam (≈ JLPT N1)",
+  "version": "0.1",
+  "type": "exam",
+  "language": "ja",
+  "license": "CC-BY-4.0",
+  "attribution": "Japanese practice-exam questions written for qinqin; qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). Modelled on the kinds of questions of the JLPT N1 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other published material. Not an official JLPT exam; scores are estimates. Not reviewed by a native speaker.",
+  "format": "exam-json",
+  "notice": "Japanese practice-exam questions written for qinqin, released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: qinqin contributors, CC BY 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe exam follows the kinds of questions and the rough layout of the JLPT N1 paper (language knowledge and reading; no listening). Every question, text and instruction is written for qinqin; none is taken from a JLPT paper, a preparation book or other published material. JLPT is a test run by the Japan Foundation and JEES; this pack is not connected with them, and its scores are estimates, not JLPT results. Version 0.1 holds sample questions only, and they have not been reviewed by a native speaker."
+}

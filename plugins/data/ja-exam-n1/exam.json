@@ -1,0 +1,779 @@
+{
+	"version": 1,
+	"language": "ja",
+	"level": "n1",
+	"paper": {
+		"minutes": 110,
+		"shortMinutes": 30,
+		"types": [
+			{
+				"type": "kanji-reading",
+				"items": 6,
+				"short": 2,
+				"instruction": {
+					"ja": "下線の言葉の読み方として、最もよいものを一つ選んでください。"
+				}
+			},
+			{
+				"type": "context",
+				"items": 7,
+				"short": 2,
+				"instruction": {
+					"ja": "（　　）に入る言葉として、最もよいものを一つ選んでください。"
+				}
+			},
+			{
+				"type": "paraphrase",
+				"items": 6,
+				"short": 1,
+				"instruction": {
+					"ja": "下線の言葉に意味が最も近いものを、一つ選んでください。"
+				}
+			},
+			{
+				"type": "usage",
+				"items": 6,
+				"short": 1,
+				"instruction": {
+					"ja": "次の言葉の使い方として、最もよいものを一つ選んでください。"
+				}
+			},
+			{
+				"type": "grammar-form",
+				"items": 10,
+				"short": 2,
+				"instruction": {
+					"ja": "文の（　　）に入る形として、最もよいものを一つ選んでください。"
+				}
+			},
+			{
+				"type": "sentence-order",
+				"items": 5,
+				"short": 1,
+				"instruction": {
+					"ja": "四つの部分を正しい順に並べたとき、★に入るものを一つ選んでください。"
+				}
+			},
+			{
+				"type": "text-grammar",
+				"items": 1,
+				"short": 1,
+				"instruction": {
+					"ja": "文章を読んで、[1]から順に、空欄に入る最もよいものを一つずつ選んでください。"
+				}
+			},
+			{
+				"type": "short-text",
+				"items": 4,
+				"short": 1,
+				"instruction": {
+					"ja": "次の文章を読んで、問いの答えとして最もよいものを一つ選んでください。"
+				}
+			},
+			{
+				"type": "medium-text",
+				"items": 3,
+				"short": 1,
+				"instruction": {
+					"ja": "次の文章を読んで、問いの答えとして最もよいものを一つずつ選んでください。"
+				}
+			},
+			{
+				"type": "long-text",
+				"items": 1,
+				"short": 0,
+				"instruction": {
+					"ja": "次の文章を読んで、問いの答えとして最もよいものを一つずつ選んでください。"
+				}
+			},
+			{
+				"type": "compare-texts",
+				"items": 1,
+				"short": 0,
+				"instruction": {
+					"ja": "AとBの二つの文章を読んで、問いの答えとして最もよいものを一つずつ選んでください。"
+				}
+			},
+			{
+				"type": "opinion-text",
+				"items": 1,
+				"short": 0,
+				"instruction": {
+					"ja": "筆者の考えに注意して文章を読み、問いの答えとして最もよいものを一つずつ選んでください。"
+				}
+			},
+			{
+				"type": "info-search",
+				"items": 1,
+				"short": 1,
+				"instruction": {
+					"ja": "案内を読んで、問いの答えとして最もよいものを一つずつ選んでください。"
+				}
+			}
+		]
+	},
+	"items": [
+		{
+			"id": "n1-kanji-reading-0001",
+			"section": "vocab",
+			"type": "kanji-reading",
+			"stem": "彼の発言は、事態を収めるどころか、かえって混乱を__助長__した。",
+			"choices": [
+				"じょちょう",
+				"じょうちょう",
+				"じょじょう",
+				"ぞうちょう"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "助長 is read じょちょう: 助 is じょ with a short vowel. It means encouraging something, usually something bad."
+			},
+			"tests": {
+				"word": {
+					"form": "助長",
+					"reading": "じょちょう"
+				}
+			}
+		},
+		{
+			"id": "n1-kanji-reading-0002",
+			"section": "vocab",
+			"type": "kanji-reading",
+			"stem": "長年の努力が__報われ__、ようやく新製品の開発に成功した。",
+			"choices": [
+				"あらわれ",
+				"むくわれ",
+				"つぐなわれ",
+				"おぎなわれ"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "報われる (むくわれる): to be rewarded, to pay off. 償う (つぐなう, to make up for) and 補う (おぎなう, to supply) are other verbs."
+			},
+			"tests": {
+				"word": {
+					"form": "報われる",
+					"reading": "むくわれる"
+				}
+			}
+		},
+		{
+			"id": "n1-kanji-reading-0003",
+			"section": "vocab",
+			"type": "kanji-reading",
+			"stem": "交渉は__円滑__に進み、予定より早く契約がまとまった。",
+			"choices": [
+				"えんこつ",
+				"えんがつ",
+				"えんかち",
+				"えんかつ"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "円滑 is read えんかつ: smooth, without trouble. 滑 is かつ here (as in 潤滑, じゅんかつ)."
+			},
+			"tests": {
+				"word": {
+					"form": "円滑",
+					"reading": "えんかつ"
+				}
+			}
+		},
+		{
+			"id": "n1-context-0001",
+			"section": "vocab",
+			"type": "context",
+			"stem": "会議の結論は先送りされ、問題は（　　）なまま残された。",
+			"choices": [
+				"まちまち",
+				"ちぐはぐ",
+				"うやむや",
+				"さんざん"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "うやむや: left vague and unsettled, which fits a question that was put off. まちまち is \"varied\", ちぐはぐ \"mismatched\", さんざん \"terrible\"."
+			},
+			"tests": {
+				"word": {
+					"form": "うやむや",
+					"reading": "うやむや"
+				}
+			}
+		},
+		{
+			"id": "n1-context-0002",
+			"section": "vocab",
+			"type": "context",
+			"stem": "試合終了間際に、（　　）の逆転ゴールが決まった。",
+			"choices": [
+				"一石二鳥",
+				"起死回生",
+				"自業自得",
+				"試行錯誤"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "起死回生: a dramatic turnaround from a hopeless position. The others mean two birds with one stone, you reap what you sow, and trial and error."
+			},
+			"tests": {
+				"word": {
+					"form": "起死回生",
+					"reading": "きしかいせい"
+				}
+			}
+		},
+		{
+			"id": "n1-context-0003",
+			"section": "vocab",
+			"type": "context",
+			"stem": "景気の先行きが（　　）なため、企業は設備投資に慎重になっている。",
+			"choices": [
+				"不本意",
+				"不手際",
+				"不用意",
+				"不透明"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "不透明: unclear, hard to foresee, said of the economy's outlook. 不本意 is \"unwilling\", 不手際 \"a blunder\", 不用意 \"careless\"."
+			},
+			"tests": {
+				"word": {
+					"form": "不透明",
+					"reading": "ふとうめい"
+				}
+			}
+		},
+		{
+			"id": "n1-paraphrase-0001",
+			"section": "vocab",
+			"type": "paraphrase",
+			"stem": "この計画には__いささか__無理があると思う。",
+			"choices": [
+				"かなり",
+				"少し",
+				"明らかに",
+				"最初から"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "いささか is a formal \"a little, somewhat\": 少し."
+			},
+			"tests": {
+				"word": {
+					"form": "いささか",
+					"reading": "いささか"
+				}
+			}
+		},
+		{
+			"id": "n1-paraphrase-0002",
+			"section": "vocab",
+			"type": "paraphrase",
+			"stem": "彼の予想は__ことごとく__外れた。",
+			"choices": [
+				"ほとんど",
+				"意外にも",
+				"少しずつ",
+				"すべて"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "ことごとく: every one, without exception: すべて. ほとんど (\"almost all\") leaves exceptions."
+			},
+			"tests": {
+				"word": {
+					"form": "ことごとく",
+					"reading": "ことごとく"
+				}
+			}
+		},
+		{
+			"id": "n1-usage-0001",
+			"section": "vocab",
+			"type": "usage",
+			"stem": "おろそか",
+			"choices": [
+				"彼はおろそかな性格で、誰とでもすぐ仲良くなる。",
+				"この料理はおろそかな味付けで、とても食べやすい。",
+				"忙しくても、家族との時間をおろそかにしてはいけない。",
+				"試験の結果がおろそかだったので、もう一度受けることにした。"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "おろそかにする: to neglect, to treat carelessly. It describes how something is handled, not a person's character, a taste or a result."
+			},
+			"tests": {
+				"word": {
+					"form": "疎か",
+					"reading": "おろそか"
+				}
+			}
+		},
+		{
+			"id": "n1-usage-0002",
+			"section": "vocab",
+			"type": "usage",
+			"stem": "目論む",
+			"choices": [
+				"明日は雨が降ると目論んで、傘を持って出かけた。",
+				"先生の話を目論みながら、ノートを取った。",
+				"窓から外の景色を目論んで、しばらく休んだ。",
+				"彼は会社を乗っ取ろうと目論んでいたが、計画は事前に発覚した。"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "目論む (もくろむ): to plan or scheme, often something others would object to. Expecting rain is 予想する, listening is 聞く, looking at a view is 眺める."
+			},
+			"tests": {
+				"word": {
+					"form": "目論む",
+					"reading": "もくろむ"
+				}
+			}
+		},
+		{
+			"id": "n1-grammar-form-0001",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "社長の頼み（　　）、断るわけにはいかない。",
+			"choices": [
+				"とあって",
+				"ともなると",
+				"とはいえ",
+				"とあれば"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "N とあれば: if it is N (a special case), then. \"If it is the president asking, I cannot refuse.\" とあって states a cause seen from outside and does not go with the speaker's own resolve."
+			},
+			"tests": {
+				"grammar": "ja-grammar:n1-toareba"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0002",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "台風の接近により、私たちは旅行の中止を（　　）。",
+			"choices": [
+				"余儀なくさせた",
+				"余儀なくされた",
+				"禁じ得なかった",
+				"免れなかった"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "〜を余儀なくされる: to be forced by circumstances to do something. The travellers are the ones forced, so the passive された form is needed."
+			},
+			"tests": {
+				"grammar": "ja-grammar:n1-woyoginakusareru"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0003",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "兄が社交的なのに（　　）、弟は人見知りで無口だ。",
+			"choices": [
+				"加えて",
+				"応じて",
+				"ひきかえ",
+				"先立って"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "〜のにひきかえ: in contrast to. The sentence sets the two brothers against each other."
+			},
+			"tests": {
+				"grammar": "ja-grammar:n1-nihikikae"
+			}
+		},
+		{
+			"id": "n1-sentence-order-0001",
+			"section": "grammar",
+			"type": "sentence-order",
+			"stem": "あの店のケーキは、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 人気がある。",
+			"choices": [
+				"開店前から",
+				"ほど",
+				"行列が",
+				"できる"
+			],
+			"answer": 3,
+			"order": [
+				0,
+				2,
+				3,
+				1
+			],
+			"explanation": {
+				"en": "開店前から 行列が できる ほど 人気がある: so popular that a queue forms before the shop opens. The third part is できる."
+			}
+		},
+		{
+			"id": "n1-sentence-order-0002",
+			"section": "grammar",
+			"type": "sentence-order",
+			"stem": "祖父は ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ やまない。",
+			"choices": [
+				"願って",
+				"故郷の",
+				"遠く離れた",
+				"発展を"
+			],
+			"answer": 1,
+			"order": [
+				2,
+				1,
+				3,
+				0
+			],
+			"explanation": {
+				"en": "遠く離れた 故郷の 発展を 願って やまない: \"never stops wishing for the growth of his faraway home town\". 〜てやまない shows a strong, lasting feeling. The second part is 故郷の."
+			},
+			"tests": {
+				"grammar": "ja-grammar:n1-teyamanai"
+			}
+		},
+		{
+			"id": "n1-text-grammar-0001",
+			"section": "grammar",
+			"type": "text-grammar",
+			"passage": {
+				"texts": [
+					{
+						"text": "最近、紙の手帳を使う人が再び増えているという。スマートフォンがあれば予定の管理は十分にできる[1]、わざわざ手で書くのはなぜだろうか。ある利用者は、書くことで頭が整理されるのだと話す。画面の上では次々に流れていく情報も、紙に書けば手元に残る。[2]、書いたものを後から読み返すことで、自分の考えの変化にも気づけるという。\n\n便利さだけを基準にすれば、紙の手帳は時代遅れに見える[3]。しかし、人がものを書くのは、記録のためだけではないのである。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-text-grammar-0001-1",
+					"choices": [
+						"にもかかわらず",
+						"ばかりか",
+						"からには",
+						"とたん"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "にもかかわらず: even though. A phone is enough, and yet people write by hand."
+					}
+				},
+				{
+					"id": "n1-text-grammar-0001-2",
+					"choices": [
+						"ところが",
+						"つまり",
+						"さらに",
+						"それなら"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "さらに adds a second benefit (reading it back later) to the first (it stays on paper)."
+					}
+				},
+				{
+					"id": "n1-text-grammar-0001-3",
+					"choices": [
+						"ことはない",
+						"かもしれない",
+						"はずがない",
+						"ものか"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "かもしれない concedes a point that しかし then answers. The other three deny it, which clashes with しかし."
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-short-text-0001",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "失敗を恐れるなと言うのはたやすい。しかし、失敗した人を責める空気が残る職場で、その言葉は何の意味も持たない。挑戦を本当に促したいのであれば、まず必要なのは、失敗を個人の責任として片付けず、組織全体の学びとして共有する仕組みである。言葉だけの励ましは、かえって人を慎重にさせることさえある。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-short-text-0001-1",
+					"stem": "筆者の考えに合うものはどれか。",
+					"choices": [
+						"失敗を恐れないよう、繰り返し励ますことが大切だ。",
+						"挑戦を促すには、失敗を共有し学びに変える仕組みが必要だ。",
+						"失敗した人の責任をはっきりさせることが、組織の学びになる。",
+						"慎重な人ほど、職場で新しいことに挑戦しやすい。"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer says encouragement alone does not help; what is needed is a way to share failures as something the whole organisation learns from."
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-short-text-0002",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "ある調査によると、読書量の多い子どもほど語彙が豊かだという。だが、これを根拠に「本を読ませれば語彙が増える」と言い切るのは早計だ。言葉に関心のある子どもが、もともと本を好んで読んでいるだけかもしれないからである。二つのことが同時に見られるからといって、一方が他方の原因だとは限らない。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-short-text-0002-1",
+					"stem": "筆者がこの文章で最も言いたいことは何か。",
+					"choices": [
+						"読書は子どもの語彙を確実に増やす。",
+						"言葉に関心のない子どもには本を読ませるべきではない。",
+						"二つの事柄が一緒に見られても、因果関係があるとは言えない。",
+						"語彙の豊かな子どもは、読書をする必要がない。"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The last sentence states the point: things seen together are not necessarily cause and effect."
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-medium-text-0001",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "かつて、人は手紙の返事を何日も待った。待つ間に、相手の言葉を何度も思い返し、自分の書いた内容を省みた。今では、送った瞬間に既読の印がつき、返事が遅れれば不安になる。便利さが増すほど、私たちは待つことが苦手になったようだ。\n\nしかし、待つ時間は単なる空白ではない。答えがすぐに出ない問いを抱えたまま過ごす時間こそが、考えを深め、他者への想像力を育ててきたのではないか。すぐに返事をしなければならないという思い込みから少し離れ、あえて待つことを選ぶ。そうした小さな抵抗が、情報に追われる日々の中で自分の考えを取り戻す一歩になるだろう。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-medium-text-0001-1",
+					"stem": "筆者によると、手紙の時代、待つ時間は人に何をもたらしたか。",
+					"choices": [
+						"相手の言葉や自分の書いたことを振り返る機会",
+						"返事が遅れることへの不安",
+						"すぐに返事を書く習慣",
+						"たくさんの手紙を書く楽しみ"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The first paragraph: while waiting, people went back over the other person's words and their own letter."
+					}
+				},
+				{
+					"id": "n1-medium-text-0001-2",
+					"stem": "「そうした小さな抵抗」とは何か。",
+					"choices": [
+						"便利な道具を使わないこと",
+						"すぐに返事をしなければという思い込みから離れ、あえて待つこと",
+						"手紙で返事を書くこと",
+						"情報を集めるのをやめること"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "そうした points back to the sentence before it: stepping away from the urge to reply at once and choosing to wait."
+					}
+				},
+				{
+					"id": "n1-medium-text-0001-3",
+					"stem": "筆者が最も言いたいことは何か。",
+					"choices": [
+						"手紙をもっと使うべきだ。",
+						"返事はできるだけ早く出すべきだ。",
+						"あえて待つことで、自分の考えを取り戻すことができる。",
+						"便利な道具は使わないほうがよい。"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The last sentence carries the point: choosing to wait helps you get your own thinking back."
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-long-text-0001",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "駅前の小さな書店が、また一軒店を閉じた。インターネットで本を注文すれば翌日には届く時代である。品ぞろえでも価格でも、町の書店が大型の通販サイトに勝つのは難しい。閉店の知らせを聞いても、多くの人は「時代の流れだから仕方がない」と受け止めるだろう。\n\nしかし、書店が失われることで消えるのは、本を買う場所だけではない。目的の本を探しに行ったはずが、隣の棚に並んでいた思いがけない一冊を手に取ってしまう。そうした偶然の出会いは、自分の関心に合わせて商品が勧められる通販サイトでは起こりにくい。通販サイトは、私たちが既に知っているものを、より早く、より安く届けてくれる。だが、自分がまだ知らないものに出会う機会は、むしろ減っているのではないだろうか。\n\nもちろん、町の書店をただ懐かしむだけでは何も変わらない。最近では、店主が選んだ本だけを並べる店や、喫茶店を併設して人が集まる場をつくる店も現れている。こうした店は、本を売ることよりも、本と人が出会う場を提供することに価値を見いだしていると言えよう。\n\n書店の数が減り続けるのは、おそらく避けられない。それでも、偶然の出会いを生む場所として生き残る道はある。その価値に気づくかどうかは、店だけでなく、本を読む私たち一人一人にもかかっている。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-long-text-0001-1",
+					"stem": "筆者によると、通販サイトにはどのような問題があるか。",
+					"choices": [
+						"本の値段が町の書店より高いこと",
+						"注文した本が届くまでに時間がかかること",
+						"知らない本に偶然出会う機会が少ないこと",
+						"品ぞろえが町の書店より少ないこと"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The second paragraph: sites recommend what matches what you already like, so chance finds become rarer."
+					}
+				},
+				{
+					"id": "n1-long-text-0001-2",
+					"stem": "筆者の考えに最も近いものはどれか。",
+					"choices": [
+						"町の書店は、通販サイトと同じ速さと価格を目指すべきだ。",
+						"町の書店は、本と人が出会う場として価値を持ちうる。",
+						"書店の数が減るのは時代の流れなので、気にする必要はない。",
+						"本を読む人は、通販サイトを使うのをやめるべきだ。"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The third and fourth paragraphs: a bookshop can survive as a place where people and books meet."
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-compare-texts-0001",
+			"section": "reading",
+			"type": "compare-texts",
+			"passage": {
+				"texts": [
+					{
+						"label": "A",
+						"text": "在宅勤務の最大の利点は、通勤に使っていた時間を自由に使えることだ。満員電車のストレスから解放され、仕事に集中できるという声も多い。ただし、同僚と顔を合わせる機会が減るため、ちょっとした相談がしにくくなるという問題もある。会社は、在宅で働く社員が孤立しないよう、気軽に話せる仕組みを用意すべきだろう。"
+					},
+					{
+						"label": "B",
+						"text": "在宅勤務が広がって数年がたつが、若手社員の育成に不安を感じる管理職は少なくない。先輩の仕事ぶりを近くで見て学ぶ機会が、画面越しでは得にくいからだ。在宅勤務の効率の良さは認めるが、少なくとも入社して間もない時期は、出社して働く日を設けるのが望ましい。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-compare-texts-0001-1",
+					"stem": "AとBのどちらの文章でも触れられている点は何か。",
+					"choices": [
+						"在宅勤務では通勤の負担がなくなること",
+						"在宅勤務では人と直接関わる機会が減ること",
+						"在宅勤務では若手社員の給料が下がること",
+						"在宅勤務は会社の経費を減らせること"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "A mentions fewer chances to see colleagues; B mentions fewer chances to watch seniors at work. Only A mentions commuting."
+					}
+				},
+				{
+					"id": "n1-compare-texts-0001-2",
+					"stem": "在宅勤務について、AとBはどのように述べているか。",
+					"choices": [
+						"Aは在宅勤務をやめるべきだと述べ、Bは続けるべきだと述べている。",
+						"AもBも、在宅勤務には利点がないと述べている。",
+						"Aは孤立を防ぐ仕組みが必要だと述べ、Bは新人には出社する日が必要だと述べている。",
+						"Aは若手の育成が難しいと述べ、Bは通勤時間が無駄だと述べている。"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Each text ends with its proposal: A a way to keep people from being isolated, B office days for new staff."
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-opinion-text-0001",
+			"section": "reading",
+			"type": "opinion-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "近ごろ、「分かりやすい説明」がもてはやされている。複雑な問題を短い言葉でまとめ、図を使って一目で理解させる。そうした説明は確かに便利だ。忙しい現代人にとって、要点だけを素早くつかめることの価値は大きい。\n\nしかし、私はこの風潮に一抹の不安を覚える。世の中の問題の多くは、本来、簡単には割り切れないものである。それを無理に単純化すれば、こぼれ落ちるものが必ずある。分かりやすい説明に慣れきってしまうと、私たちは、すぐには分からないものを前にしたとき、考え続けることをやめてしまうのではないか。\n\n分からないという状態は、決して居心地のよいものではない。だが、その居心地の悪さに耐えながら考えることこそが、物事を深く理解するための唯一の道なのだと私は思う。分かりやすさを求めること自体が悪いわけではない。大切なのは、分かりやすさの裏に何が省かれているのかを、常に意識しておくことだろう。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-opinion-text-0001-1",
+					"stem": "筆者が不安を覚えているのはなぜか。",
+					"choices": [
+						"分かりやすい説明をする人が減っているから",
+						"分かりやすさに慣れると、分からないことを考え続けなくなるおそれがあるから",
+						"複雑な問題を説明できる人がいないから",
+						"図を使った説明は間違いが多いから"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The second paragraph ends with the worry: used to easy explanations, we may stop thinking when something is hard."
+					}
+				},
+				{
+					"id": "n1-opinion-text-0001-2",
+					"stem": "この文章で筆者が最も言いたいことは何か。",
+					"choices": [
+						"分かりやすい説明は避けるべきだ。",
+						"忙しい人には要点だけを伝えればよい。",
+						"分かりやすさの陰で省かれているものを意識することが大切だ。",
+						"複雑な問題は専門家に任せるべきだ。"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The last sentence: what matters is to keep in mind what the simple version leaves out. The writer says seeking clarity is not bad in itself."
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-info-search-0001",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "みどり市 市民文化講座（春）のご案内\n\n| 講座 | 曜日・時間 | 回数 | 受講料 |\n| A 書道入門 | 火曜 10:00〜12:00 | 全6回 | 6,000円 |\n| B はじめての写真 | 土曜 14:00〜16:00 | 全4回 | 8,000円 |\n| C 中国語会話 | 木曜 19:00〜20:30 | 全8回 | 12,000円 |\n| D 家庭料理 | 日曜 10:00〜13:00 | 全3回 | 9,000円 |\n\n※ 市外にお住まいの方は、受講料が2割増しになります。\n※ 申し込みは3月10日（金）まで。定員を超えた場合は抽選となります。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-info-search-0001-1",
+					"stem": "隣の市に住む会社員の山田さんは、平日は18時まで働いている。土曜日か平日の夜に、1万円以内で受けられる講座を探している。山田さんが受けられる講座はどれか。",
+					"choices": [
+						"Aだけ",
+						"Bだけ",
+						"BとC",
+						"CとD"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Outside the city the fee is 20% more: B costs 9,600 yen and is on Saturday. C is on a weekday evening but costs 14,400 yen."
+					}
+				},
+				{
+					"id": "n1-info-search-0001-2",
+					"stem": "市内に住む佐藤さんは、平日の昼間に受けられる講座に申し込みたい。正しいものはどれか。",
+					"choices": [
+						"Cに3月10日までに申し込めばよい。",
+						"Aは定員を超えても必ず受けられる。",
+						"Dの受講料は1万800円になる。",
+						"Aに3月10日までに申し込めばよい。"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "A (Tuesday morning) is the only weekday daytime course; entries close on 10 March. Over capacity there is a draw, and in-city D costs 9,000 yen."
+					}
+				}
+			]
+		}
+	]
+}
