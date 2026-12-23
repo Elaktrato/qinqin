@@ -51,4 +51,4 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   one screen. The report estimates the scaled scores and a pass, breaks the results down by question type, explains
   every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
   tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
-  Administrators can upload exam packs like other packs.
+  Administrators can upload exam packs like other packs. Once opened online, practice exams also start offline.
