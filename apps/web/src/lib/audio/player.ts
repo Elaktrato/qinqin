@@ -41,10 +41,10 @@ export interface Player {
 
 /**
  * The region whose voice a language prefers when none is asked for: mainland Chinese, Japanese of Japan, and the
- * Portuguese taught, Portugal's (#735, Portuguese plan ruling 8.9: most devices list a Brazilian voice first), and the
- * Spanish taught, Spain's (#207).
+ * Portuguese taught, Portugal's (#735, Portuguese plan ruling 8.9: most devices list a Brazilian voice first), the
+ * Spanish taught, Spain's (#207), and Malaysia's Malay (#210).
  */
-const PREFERRED_REGION: Readonly<Record<string, string>> = { zh: 'cn', ja: 'jp', pt: 'pt', es: 'es' };
+const PREFERRED_REGION: Readonly<Record<string, string>> = { zh: 'cn', ja: 'jp', pt: 'pt', es: 'es', ms: 'my' };
 /** The languages whose taught variety is a region's: another region's voice speaks the other variety (pt: Brazil; es: Latin America). */
 const TAUGHT_REGION: Readonly<Record<string, string>> = { pt: 'pt', es: 'es' };
 

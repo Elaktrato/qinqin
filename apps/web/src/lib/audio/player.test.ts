@@ -232,6 +232,9 @@ describe('deviceVoiceFor', () => {
 		// Only Brazilian voices: one is used (silence would be worse), and the hint says so.
 		expect(deviceVoiceFor('pt', [v('pt-BR'), v('en-GB')])?.lang).toBe('pt-BR');
 		expect(deviceVoiceFor('pt', [v('pt')])?.lang).toBe('pt');
+		// Malay (#210) prefers Malaysia's voice; an Indonesian voice is another language.
+		expect(deviceVoiceFor('ms', [v('ms-SG'), v('ms-MY'), v('id-ID')])?.lang).toBe('ms-MY');
+		expect(deviceVoiceFor('ms', [v('id-ID')])).toBeNull();
 	});
 	it('otherVariantVoice: the voice that would speak is of another variety than the one taught (#735)', () => {
 		expect(otherVariantVoice('pt', [v('pt-BR'), v('en-GB')])).toBe(true);
