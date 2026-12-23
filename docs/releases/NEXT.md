@@ -110,6 +110,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
+  lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning
   first (the course taught 上 as shǎng and 中 as "(bound form) China"; now shàng "up" and zhōng "middle"); the
   character origins credit the Ancient Chinese characters project instead of a Wikimedia Commons placeholder sentence;

@@ -6,7 +6,7 @@
 	import { addCard } from '#lib/features/flashcards/commands/cards.ts';
 	import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
-	import { getStudyData, hasCard } from '#lib/studycore/data.ts';
+	import { getStudyData, hasCard, onStudyChange, touches } from '#lib/studycore/data.ts';
 	import { PROMPT_MIN_COUNT } from '#lib/lookups/lookups.ts';
 	import type { Deck } from '#lib/studycore/types.ts';
 	import { popupWritten } from './browse';
@@ -195,6 +195,11 @@
 		}
 	}
 
+	/** The decks in the order they were made (the menu's order). */
+	function byAge(list: readonly Deck[]): Deck[] {
+		return [...list].sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+	}
+
 	$effect(() => {
 		const entryId = result.entryId;
 		const ws = workspaceId;
@@ -209,9 +214,7 @@
 			(data) => {
 				if (stale) return;
 				marked = (data.known ?? []).includes(entryId);
-				decks = [...data.decks].sort(
-					(a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id)
-				);
+				decks = byAge(data.decks);
 				inStudy = hasCard(data.cards, entryId);
 				const settings = session.workspaces.list.find((w) => w.id === ws)?.settings ?? null;
 				const auto = autoSaveApplies({
@@ -232,6 +235,31 @@
 		);
 		return () => {
 			stale = true;
+		};
+	});
+
+	// The study rows can arrive after the first read: the cache serves what it holds and a follow-up round brings rows
+	// written in the last second (a course lesson's deck and card just before the Reader opened). Without this the
+	// popup kept the first read's deck list, offered General alone and added the word there.
+	$effect(() => {
+		const entryId = result.entryId;
+		const ws = workspaceId;
+		let stale = false;
+		const off = onStudyChange(session.study, (changed) => {
+			if (!touches(changed, ws)) return;
+			getStudyData(session.study, ws).then(
+				(data) => {
+					if (stale) return;
+					decks = byAge(data.decks);
+					if (!busy) inStudy = hasCard(data.cards, entryId);
+					if (!marking) marked = (data.known ?? []).includes(entryId);
+				},
+				() => {}
+			);
+		});
+		return () => {
+			stale = true;
+			off();
 		};
 	});
 
