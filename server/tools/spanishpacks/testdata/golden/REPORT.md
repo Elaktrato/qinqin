@@ -2,33 +2,33 @@
 
 ## Read
 
-- English Wiktionary: https://kaikki.org/dictionary/Spanish/ (22735 bytes, sha256 447c52bd01991e3109a741fe3b6d7b0995df02d1111b5f6e6ae9aec66280e88d)
+- English Wiktionary: https://kaikki.org/dictionary/Spanish/ (23327 bytes, sha256 11d72ec34aebb249cbcd8a9a291adb828e137d33eae68a9ebe87b9fd20df8bf4)
 - German Wiktionary: https://kaikki.org/dewiktionary/Spanisch/ (1367 bytes, sha256 41706140a4e54f86ca4621476431447a051b2458e4d0aabd83fee99ca37a5fce)
-- English extract: 48 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 45 Spanish entries read
+- English extract: 50 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 47 Spanish entries read
 - first unreadable lines of the English extract: line 47 (): unexpected end of JSON input
 - German extract: 7 lines (0 unreadable), 0 of other languages, 0 letters, affixes or symbols, 7 Spanish entries read
-- form pages (the form index's; no entry): 5; English pages with meanings: 37
+- form pages (the form index's): 7, of which entries too (eso, ellos, ti, female nouns such as sobrina, peor): 2; English pages with meanings: 37
 - other-spelling pages: 5 (alternative form 1, common 1, misspelling 1, obsolete spelling 1, superseded spelling 1)
 - other spellings linked to a headword: 2; to one the extract lacks (kept as entries with their line): 1; misspellings left out: 1
-- sense labels read: de LatAm 2, de common 7, en ES 3, en LatAm 6, en common 38
+- sense labels read: de LatAm 2, de common 7, en ES 3, en LatAm 6, en common 40
 - German pages: joined to an entry 5 (by IPA among homographs 1), new entries 1, without a meaning 0
 
 ## es-words
 
-- entries: 41 (ES 3, LatAm 3, common 33, old (a spelling) 2); keys over 100 characters left out: 0
-- IPA of Spain: 35 entries; only a Latin American pronunciation (none written): 1; none: 3
-- grammar: 39; conjugations: 6
+- entries: 43 (ES 3, LatAm 3, common 35, old (a spelling) 2); keys over 100 characters left out: 0
+- IPA of Spain: 37 entries; only a Latin American pronunciation (none written): 1; none: 3
+- grammar: 41; conjugations: 6
 - tenses with fewer than six persons (kept, the cells empty): 3; voseo forms left out of the tables: 2; verb forms with a space left out: 0; later tables (forms with pronouns, pronominal use) read only for the form index: 1; one-word forms with pronouns indexed: 5
 - form tags read (the most common): verb|first-person,plural,indicative,present 3; verb|first-person,plural,indicative,preterite 3; verb|first-person,singular,indicative,present 3; verb|first-person,singular,indicative,preterite 3; verb|gerund 3; verb|masculine,participle,past,singular 3; verb|second-person,plural,indicative,present 3; verb|second-person,plural,indicative,preterite 3; verb|second-person,singular,indicative,present 3; verb|second-person,singular,indicative,preterite 3; verb|third-person,plural,indicative,present 3; verb|third-person,plural,indicative,preterite 3; verb|third-person,singular,indicative,present 3; verb|third-person,singular,indicative,preterite 3; verb|first-person,imperative,plural 2; verb|imperative,informal,second-person,singular 2; verb|feminine,participle,past,plural 1; verb|feminine,participle,past,singular 1; verb|first-person,imperative,negative,plural 1; verb|first-person,plural,conditional,indicative 1; verb|first-person,plural,future,subjunctive 1; verb|first-person,plural,imperfect,imperfect-se,subjunctive 1; verb|first-person,plural,imperfect,subjunctive 1; verb|first-person,plural,indicative,future 1; verb|first-person,plural,indicative,imperfect 1; verb|first-person,plural,present,subjunctive 1; verb|first-person,present,singular 1; verb|first-person,singular,conditional,indicative 1; verb|first-person,singular,future,subjunctive 1; verb|first-person,singular,imperfect,imperfect-se,subjunctive 1
 
 ## enwiktionary-es-en
 
-- words with meanings: 39 (46 senses); other spellings with their line: 2; entries without a meaning: 0
+- words with meanings: 41 (48 senses); other spellings with their line: 2; entries without a meaning: 0
 - senses left out: over 300 characters 0, past 32 0
 
 ## dewiktionary-es-de
 
-- words with meanings: 10 (13 senses); other spellings with their line: 2; entries without a meaning: 29
+- words with meanings: 10 (13 senses); other spellings with their line: 2; entries without a meaning: 31
 - senses left out: over 300 characters 0, past 32 0
 
 ## enwiktionary-es-en: the fill from English Wiktionary's English entries' translation tables
@@ -51,6 +51,6 @@
 
 ## es-forms
 
-- 142 forms of 27 lemmas (71 grammeme lists): 6 verbs, 18 nouns and adjectives, 2 contractions
-- from English Wiktionary's form pages: 2 forms; links to no word of the page's part of speech: 0
+- 143 forms of 28 lemmas (71 grammeme lists): 6 verbs, 19 nouns and adjectives, 2 contractions
+- from English Wiktionary's form pages: 2 forms; links to no word of the page's part of speech: 2
 - forms that are no single word, left out: 0 (); contraction parts with no entry: 0

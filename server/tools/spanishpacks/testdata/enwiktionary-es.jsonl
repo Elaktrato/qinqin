@@ -46,3 +46,5 @@
 {"word": "house", "lang": "English", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["house"]}]}
 {"word": "roto", "lang_code": "es"
 {"word": "me", "lang": "Spanish", "lang_code": "es", "pos": "pron", "senses": [{"glosses": ["accusative of yo: me"], "tags": ["accusative", "form-of"], "form_of": [{"word": "yo"}]}, {"glosses": ["Used as an emphatic pronoun or as an expletive."], "tags": ["Latin-America", "colloquial"]}], "sounds": [{"ipa": "/me/"}]}
+{"word": "eso", "lang": "Spanish", "lang_code": "es", "pos": "pron", "senses": [{"glosses": ["neuter singular of ése; that"], "tags": ["form-of", "neuter", "singular"], "form_of": [{"word": "ése"}]}], "sounds": [{"ipa": "/ˈeso/"}]}
+{"word": "sobrina", "lang": "Spanish", "lang_code": "es", "pos": "noun", "head_templates": [{"name": "es-noun", "args": {"1": "f"}}], "forms": [{"form": "sobrinas", "tags": ["plural"]}], "senses": [{"glosses": ["female equivalent of sobrino: niece"], "tags": ["feminine", "form-of"], "form_of": [{"word": "sobrino"}]}], "sounds": [{"ipa": "/soˈbɾina/"}]}

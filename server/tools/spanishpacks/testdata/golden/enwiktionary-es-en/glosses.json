@@ -40,6 +40,8 @@
     {"word":"dímelo","key":"dímelo|interjection","senses":[["you don't say"]]},
     {"word":"banco","key":"banco|noun","senses":[["bench"],["park bench"],["workbench"],["bank (institution)"]]},
     {"word":"me","key":"me|pronoun","senses":[["(Latin America) Used as an emphatic pronoun or as an expletive."]]},
+    {"word":"eso","key":"eso|pronoun","senses":[["neuter singular of ése; that"]]},
+    {"word":"sobrina","key":"sobrina|noun","senses":[["female equivalent of sobrino: niece"]]},
     {"word":"tortilla","key":"tortilla|noun","senses":[["tortilla"]]}
   ]
 }

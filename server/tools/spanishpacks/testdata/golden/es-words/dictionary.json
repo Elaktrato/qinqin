@@ -40,6 +40,8 @@
     {"written":"dímelo","key":"dímelo|interjection","kind":"word","pos":["interjection"],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"banco","key":"banco|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"/ˈbanko/"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"bancos\"]}"}},
     {"written":"me","key":"me|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/me/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
+    {"written":"eso","key":"eso|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/ˈeso/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
+    {"written":"sobrina","key":"sobrina|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"/soˈbɾina/"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"sobrinas\"]}"}},
     {"written":"tortilla","key":"tortilla|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"torˈtiʎa"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"tortillas\"]}"}}
   ]
 }

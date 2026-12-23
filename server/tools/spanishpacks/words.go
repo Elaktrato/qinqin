@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"maps"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -105,14 +106,14 @@ func labelled(gloss, variety string, labels map[string]string) string {
 
 // wordStats counts the words.
 type wordStats struct {
-	formPages, altPages, lemmas          int
-	alt                                  map[string]int // other-spelling pages by kind
-	altResolved, altOwn, misspellings    int
-	ipa                                  ipaStats
-	senseLabels                          map[string]int // English and German senses by variety label
-	keysTooLong                          int
-	tables                               tableStats
-	deMatched, deByIPA, deNew, deDropped int
+	formPages, formWords, altPages, lemmas int
+	alt                                    map[string]int // other-spelling pages by kind
+	altResolved, altOwn, misspellings      int
+	ipa                                    ipaStats
+	senseLabels                            map[string]int // English and German senses by variety label
+	keysTooLong                            int
+	tables                                 tableStats
+	deMatched, deByIPA, deNew, deDropped   int
 }
 
 // lexicon is the entries of es-words in order, with an index by written form.
@@ -204,6 +205,13 @@ func (lx *lexicon) addEnglish(e kEntry) {
 	if isFormPage(e) {
 		lx.st.formPages++
 		lx.formPages = append(lx.formPages, newFormPage(e))
+		if !wordForm(e) {
+			return
+		}
+		lx.st.formWords++
+		l := &lemma{word: e.Word, pos: packkit.PosName(e.Pos), etym: int(e.EtymologyNumber), entry: e}
+		l.en = lx.senses(e, true)
+		lx.push(l)
 		return
 	}
 	if isAltPage(e) {
@@ -242,10 +250,31 @@ func (lx *lexicon) addLemma(e kEntry) {
 }
 
 // englishSenses is an English page's senses, labelled, without the senses that are another word's form.
-func (lx *lexicon) englishSenses(e kEntry) []sense {
+func (lx *lexicon) englishSenses(e kEntry) []sense { return lx.senses(e, false) }
+
+// wordFormRe is a form's sense that makes a word a learner meets as such: a feminine person noun, a comparative.
+var wordFormRe = regexp.MustCompile(`^(female equivalent of|comparative degree of)\b`)
+
+// pronounFormRe is a pronoun form's sense that makes a word of its own: the neuter demonstratives (eso, esto, aquello),
+// the prepositional forms (ti, mí) and the plural subject pronouns (ellos, ellas). Not mucha, otras or suya, whose
+// table entry is enough.
+var pronounFormRe = regexp.MustCompile(`^(neuter (singular )?of|prepositional (form )?of|plural of (él|ella)\b)`)
+
+// wordForm reports whether a page of forms is also an entry of its own, with its form senses as meanings (eso,
+// ellos, ti, sobrina, enfermera, peor). Its forms still go to the form index.
+func wordForm(e kEntry) bool {
+	re := wordFormRe
+	if e.Pos == "pron" || e.Pos == "det" {
+		re = pronounFormRe
+	}
+	return slices.ContainsFunc(e.Senses, func(s kSense) bool { return re.MatchString(glossOf(s)) })
+}
+
+// senses is an English page's senses, labelled; the senses that are another word's form only with keepForms.
+func (lx *lexicon) senses(e kEntry, keepForms bool) []sense {
 	var out []sense
 	for _, s := range withParents(e) {
-		if len(s.FormOf) > 0 && len(s.AltOf) == 0 {
+		if len(s.FormOf) > 0 && len(s.AltOf) == 0 && !keepForms {
 			continue
 		}
 		g := glossOf(s)

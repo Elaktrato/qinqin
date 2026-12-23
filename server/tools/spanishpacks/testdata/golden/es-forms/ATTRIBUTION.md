@@ -4,7 +4,7 @@ Spanish word forms with their dictionary form, part of speech and grammemes: the
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- English Wiktionary extract: https://kaikki.org/dictionary/Spanish/ (22735 bytes, sha256 447c52bd01991e3109a741fe3b6d7b0995df02d1111b5f6e6ae9aec66280e88d)
+- English Wiktionary extract: https://kaikki.org/dictionary/Spanish/ (23327 bytes, sha256 11d72ec34aebb249cbcd8a9a291adb828e137d33eae68a9ebe87b9fd20df8bf4)
 - German Wiktionary extract: https://kaikki.org/dewiktionary/Spanisch/ (1367 bytes, sha256 41706140a4e54f86ca4621476431447a051b2458e4d0aabd83fee99ca37a5fce)
-- 142 forms of 27 lemmas (71 grammeme lists): 6 verbs, 18 nouns and adjectives, 2 contractions
+- 143 forms of 28 lemmas (71 grammeme lists): 6 verbs, 19 nouns and adjectives, 2 contractions
 - Built by server/tools/spanishpacks (docs/wiki/Data-and-licences.md).

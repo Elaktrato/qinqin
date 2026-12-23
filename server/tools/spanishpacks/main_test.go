@@ -268,6 +268,8 @@ func TestMeanings(t *testing.T) {
 		"zebra|noun":       {"obsolete spelling of cebra"},
 		"tortilla|noun":    {"tortilla"}, // filled from English Wiktionary's English entries
 		"computadora|noun": {"(Latin America) computer"},
+		"eso|pronoun":      {"neuter singular of ése; that"}, // a pronoun's form page is an entry too
+		"sobrina|noun":     {"female equivalent of sobrino: niece"},
 	} {
 		var got []string
 		for _, s := range en[key] {
