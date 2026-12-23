@@ -167,6 +167,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
   tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
   Administrators can upload exam packs like other packs. Once Practice exams has been opened online, every level also starts offline.
+  The pack holds 1,057 questions of all 13 types, enough for 16 full exams without a repeat, each with an explanation
+  in Japanese and English that says why the other choices are wrong. They were written by an AI model and checked by AI
+  agents acting as test takers and teachers; no native speaker has reviewed them yet. A report shows the explanations in
+  your interface language where the pack has it, otherwise in English.
 - **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
   languages you didn't pick leave the switcher (only their untouched default workspaces; the server keeps any workspace
   that holds something). Accounts made by an administrator, by invitation or through single sign-on get Setup at

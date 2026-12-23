@@ -1,36 +1,1037 @@
 [
 	{
-		"id": "n1-sentence-order-0001",
+		"id": "n1-sentence-order-0003",
 		"section": "grammar",
 		"type": "sentence-order",
-		"stem": "あの店のケーキは、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 人気がある。",
+		"stem": "彼が会社を辞めたのは、仕事に追われて ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 疑問を抱いたからにほかならない。",
 		"choices": [
-			"開店前から",
-			"ほど",
-			"行列が",
-			"できる"
+			"時間さえ",
+			"ままならない",
+			"家族と過ごす",
+			"生活に"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "家族と過ごす 時間さえ ままならない 生活に 疑問を抱いた: he came to doubt a life in which he could not even find time to be with his family. ままならない needs 時間さえ before it and describes 生活, and 疑問を抱く takes に. The second part is 時間さえ.",
+			"ja": "「家族と過ごす 時間さえ ままならない 生活に」の順になる。「ままならない」は「時間さえ」を受けて「生活」を修飾し、「生活に」が「疑問を抱いた」につながる。二番目は「時間さえ」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0004",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "新製品の発売日を公表した ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ わけにはいかない。",
+		"choices": [
+			"してでも",
+			"以上は",
+			"間に合わせない",
+			"多少の無理を"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "公表した 以上は 多少の無理を してでも 間に合わせない わけにはいかない: now that the release date has been announced, it has to be met, even if that takes some strain. 以上は follows 公表した, 無理をする gives 無理を してでも, and 間に合わせないわけにはいかない means one has to be in time. The third part is してでも.",
+			"ja": "「以上は 多少の無理を してでも 間に合わせない」の順になる。「以上は」は「公表した」に付く。「無理をする」に「てでも」が付いて「無理をしてでも」となり、「間に合わせないわけにはいかない」は、必ず間に合わせなければならないという意味になる。三番目は「してでも」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ijou-karaniwa"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0005",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "市は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 工事を始めた。",
+		"choices": [
+			"駅周辺の段差をなくす",
+			"高齢者が",
+			"整えるべく",
+			"安心して外出できる環境を"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "高齢者が 安心して外出できる環境を 整えるべく 駅周辺の段差をなくす 工事を始めた: the city began work to remove the steps around the station, in order to create surroundings in which elderly people can go out without worry. 整えるべく takes 環境を and states the purpose, and 駅周辺の段差をなくす describes 工事, so it comes last. The third part is 整えるべく.",
+			"ja": "「高齢者が 安心して外出できる環境を 整えるべく 駅周辺の段差をなくす」の順になる。「べく」は目的を表し、「環境を整えるべく」とまとまる。「駅周辺の段差をなくす」は「工事」を修飾するので、最後に来る。三番目は「整えるべく」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-beku"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0006",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いくら専門家の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 態度は望ましくない。",
+		"choices": [
+			"といって",
+			"意見だから",
+			"うのみにするような",
+			"それを"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "専門家の 意見だから といって それを うのみにするような 態度は望ましくない: just because it is an expert's opinion, it is not good to swallow it whole. からといって forms one unit after 意見だ, and うのみにする takes それを. The third part is それを.",
+			"ja": "「意見だから といって それを うのみにするような」の順になる。「からといって」で一つの表現になり、「うのみにする」は「それを」を受ける。「ような」は「態度」につながる。三番目は「それを」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-karatoitte"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0007",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "開会式の直前になって司会者に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ しまった。",
+		"choices": [
+			"来られない",
+			"どうしたものかと",
+			"頭を抱えて",
+			"と言われ"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "司会者に 来られない と言われ どうしたものかと 頭を抱えて しまった: told by the host just before the ceremony that they could not come, I was at my wits' end over what to do. と言われ quotes 来られない, and どうしたものかと is the thought behind 頭を抱える. The third part is どうしたものかと.",
+			"ja": "「来られない と言われ どうしたものかと 頭を抱えて」の順になる。「と言われ」は「来られない」を受け、「どうしたものかと」は「頭を抱える」ときの気持ちを表す。三番目は「どうしたものかと」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0008",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "部長があれほど厳しく言ったのは、君の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ほしい。",
+		"choices": [
+			"からこそだと",
+			"誰よりも信じている",
+			"受け止めて",
+			"可能性を"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "君の 可能性を 誰よりも信じている からこそだと 受け止めて ほしい: I want you to take it that the manager spoke so sternly precisely because they believe in your potential more than anyone. 君の needs a noun, 可能性を; 信じている takes it as its object and is followed by からこそだ; と leads to 受け止めて, which joins ほしい. The third part is からこそだと.",
+			"ja": "「可能性を 誰よりも信じている からこそだと 受け止めて」の順になる。「君の」の後には名詞の「可能性を」が続き、それを「信じている」が受ける。「〜のは…からこそだ」で理由を強調し、「と」が「受け止めて」につながる。「ほしい」の前に来るのは「受け止めて」である。三番目は「からこそだと」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-karakoso"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0009",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "このたび刊行された町の歴史書は、住民の有志が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ものだ。",
+		"choices": [
+			"書き上げた",
+			"資料をもとに",
+			"わたって集めた",
+			"二十年に"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "住民の有志が 二十年に わたって集めた 資料をもとに 書き上げた ものだ: the book was written by volunteers on the basis of material they had gathered over twenty years. 二十年に joins わたって, わたって集めた describes 資料, and 資料をもとに leads to 書き上げた, which describes ものだ. The third part is 資料をもとに.",
+			"ja": "「二十年に わたって集めた 資料をもとに 書き上げた」の順になる。「二十年にわたって」で、長い期間続いたことを表す。「わたって集めた」は「資料」を修飾し、「資料をもとに」が「書き上げた」につながる。三番目は「資料をもとに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-watatte"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0010",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いくら急いでいた ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ のは失礼だ。",
+		"choices": [
+			"立ち去る",
+			"とはいえ",
+			"礼の一つも言わずに",
+			"世話になった人に"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "いくら急いでいた とはいえ 世話になった人に 礼の一つも言わずに 立ち去る のは失礼だ: however much of a hurry one was in, it is rude to leave without a word of thanks to someone who has helped. いくら〜とはいえ forms one pattern, 礼を言う takes 人に before it, and 立ち去る has to stand directly before のは. The second part is 世話になった人に.",
+			"ja": "「とはいえ 世話になった人に 礼の一つも言わずに 立ち去る」の順になる。「いくら〜とはいえ」で、どんなに〜であってもという意味を表す。「世話になった人に」は「礼の一つも言わずに」にかかり、「立ち去る」が「のは」につながる。二番目は「世話になった人に」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0011",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "入門書を一冊読んだ ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ものではない。",
+		"choices": [
+			"その道を究めた",
+			"かのような口を",
+			"くらいで",
+			"きく"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "一冊読んだ くらいで その道を究めた かのような口を きく ものではない: one should not talk as though one had mastered a field after reading a single introductory book. くらいで follows 読んだ and plays the act down, かのような needs a clause before it, here その道を究めた, and 口をきく is a set phrase. The second part is その道を究めた.",
+			"ja": "「くらいで その道を究めた かのような口を きく」の順になる。「読んだくらいで」は、読んだだけのことでと軽く見る言い方。「かのような」は「その道を究めた」を受け、「口をきく」で話すという意味になる。「Vるものではない」は、そうするべきではないという忠告を表す。二番目は「その道を究めた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0012",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この橋の名には、川を挟んで ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 願いが込められている。",
+		"choices": [
+			"二つの村が",
+			"長年対立してきた",
+			"二度と争う",
+			"ことのないようにとの"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "川を挟んで 長年対立してきた 二つの村が 二度と争う ことのないようにとの 願い: the wish that the two villages, long opposed across the river, should not quarrel again. 長年対立してきた describes 二つの村, 二度と needs the negative ことのない after it, and ようにとの leads to 願い. The third part is 二度と争う.",
+			"ja": "「長年対立してきた 二つの村が 二度と争う ことのないようにとの」の順になる。「長年対立してきた」は「二つの村」を修飾する。「二度と」は後ろに否定の表現を必要とするので、「二度と争う」の後に「ことのない」が続く。「ようにとの」は「願い」の内容を示す。三番目は「二度と争う」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0013",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "「寝牛岩」と呼ばれるこの大きな岩は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ この名が付いたと伝えられている。",
+		"choices": [
+			"牛が横たわっている",
+			"沖から眺めると",
+			"かのように見える",
+			"ことから"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "沖から眺めると 牛が横たわっている かのように見える ことから この名が付いた: seen from the sea, the rock looks like a cow lying down, and that is where the name came from. かのように follows 横たわっている, 沖から眺めると needs a result such as 見える after it, and ことから gives the origin of the name. The third part is かのように見える.",
+			"ja": "「沖から眺めると 牛が横たわっている かのように見える ことから」の順になる。「かのように」は「横たわっている」に付き、「沖から眺めると」は「見える」にかかる。「ことから」は名前の由来を表すので、「この名が付いた」の直前に来る。三番目は「かのように見える」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kotokara"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0014",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "見え透いた言い訳を聞かされると、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 私の悪い癖だ。",
+		"choices": [
+			"言って",
+			"皮肉の一つも",
+			"いられないのが",
+			"やらずには"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "皮肉の一つも 言って やらずには いられないのが 私の悪い癖だ: it is a bad habit of mine that, when I am given a transparent excuse, I cannot help throwing a sarcastic remark back. 皮肉の一つも goes with 言って, 言ってやる is to say something at someone, ずにはいられない means cannot help doing, and のが leads to 私の悪い癖だ. The second part is 言って.",
+			"ja": "「皮肉の一つも 言って やらずには いられないのが」の順になる。「皮肉の一つも」は「言って」にかかり、「言ってやる」に「ずにはいられない」が付いて「言ってやらずにはいられない」となる。「のが」は「私の悪い癖だ」につながる。二番目は「言って」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-zunihairarenai"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0015",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "どれほど腹が立った ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ と思う。",
+		"choices": [
+			"いかがなものか",
+			"一言の相談も",
+			"なしに辞めてしまうのは",
+			"にせよ"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "どれほど腹が立った にせよ 一言の相談も なしに辞めてしまうのは いかがなものか と思う: however angry they were, I do not think it right to quit without a word to anyone beforehand. にせよ follows 腹が立った after どれほど, 一言の相談も belongs with なしに, and いかがなものかと思う is a set way to voice disapproval. The third part is なしに辞めてしまうのは.",
+			"ja": "「にせよ 一言の相談も なしに辞めてしまうのは いかがなものか」の順になる。「どれほど〜にせよ」で一つの表現になり、「一言の相談も」は「なしに」と結び付く。「いかがなものかと思う」は、よくないという気持ちを遠回しに述べる言い方である。三番目は「なしに辞めてしまうのは」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0016",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いくら立派に見えても、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 絵に描いた餅にすぎない。",
+		"choices": [
+			"現場の声に耳を",
+			"傾ける",
+			"立てた計画は",
+			"ことなしに"
 		],
 		"answer": 3,
 		"order": [
 			0,
-			2,
+			1,
 			3,
-			1
+			2
 		],
 		"explanation": {
-			"en": "開店前から 行列が できる ほど 人気がある: so popular that a queue forms before the shop opens. The third part is できる."
+			"en": "現場の声に耳を 傾ける ことなしに 立てた計画は 絵に描いた餅にすぎない: however fine it looks, a plan made without listening to the people on the ground is only pie in the sky. 耳を傾ける is a set phrase, ことなしに (without doing) follows the dictionary form and goes with 立てた, and 計画は is the topic of the last part. The third part is ことなしに.",
+			"ja": "「現場の声に耳を 傾ける ことなしに 立てた計画は」の順になる。「耳を」は「傾ける」と結び付き、「ことなしに」は辞書形に付いて「〜しないで」という意味を表し、「立てた」にかかる。「計画は」は「絵に描いた餅にすぎない」の主題になる。三番目は「ことなしに」。"
 		}
 	},
 	{
-		"id": "n1-sentence-order-0002",
+		"id": "n1-sentence-order-0017",
 		"section": "grammar",
 		"type": "sentence-order",
-		"stem": "祖父は ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ やまない。",
+		"stem": "その噂が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 友人に話してしまった。",
 		"choices": [
-			"願って",
-			"故郷の",
-			"遠く離れた",
-			"発展を"
+			"ものだとは",
+			"疑いも",
+			"せずに",
+			"根も葉もない"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "その噂が 根も葉もない ものだとは 疑いも せずに 友人に話してしまった: I told a friend, without even suspecting that the rumour was groundless. 根も葉もない describes もの, ものだとは is what one did not suspect, and 疑いもせずに is a stronger form of 疑わずに. The third part is 疑いも.",
+			"ja": "「根も葉もない ものだとは 疑いも せずに」の順になる。「根も葉もない」は「もの」を修飾し、「ものだとは」は疑わなかった内容を示す。「疑いもせずに」は「疑わずに」を強めた言い方である。三番目は「疑いも」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0018",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "たった一人の判断の誤りが、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ を忘れてはならない。",
+		"choices": [
+			"ということ",
+			"発展し得る",
+			"揺るがす事態に",
+			"会社全体を"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "会社全体を 揺るがす事態に 発展し得る ということ を忘れてはならない: one must not forget that one person's error of judgement can grow into a situation that shakes the whole company. 揺るがす takes 会社全体を, 発展する takes に, and only the noun phrase ということ can stand before を. The third part is 発展し得る.",
+			"ja": "「会社全体を 揺るがす事態に 発展し得る ということ」の順になる。「揺るがす」は「会社全体を」を受け、「発展する」は「事態に」を受ける。「し得る」は、そうなる可能性があるという意味である。「を忘れてはならない」の前には名詞が必要なので、「ということ」が最後に来る。三番目は「発展し得る」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-uru"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0019",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この保育園では、子どもの ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ を伸ばそうとしている。",
+		"choices": [
+			"応じた遊びを",
+			"発達の段階に",
+			"取り入れることで",
+			"考える力"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "子どもの 発達の段階に 応じた遊びを 取り入れることで 考える力 を伸ばそうとしている: the nursery tries to develop children's ability to think by bringing in games suited to their stage of development. 応じた needs に before it, 取り入れる takes 遊びを, and 考える力 has to stand directly before を. The second part is 応じた遊びを.",
+			"ja": "「発達の段階に 応じた遊びを 取り入れることで 考える力」の順になる。「応じた」は「段階に」を受け、「取り入れる」は「遊びを」を受ける。「を伸ばそう」の直前には、助詞の付いていない名詞「考える力」が来る。二番目は「応じた遊びを」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-ojite"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0020",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "自分の歌を録音で ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ない。",
+		"choices": [
+			"ことほど",
+			"気恥ずかしい",
+			"聞かされる",
+			"ものは"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "自分の歌を録音で 聞かされる ことほど 気恥ずかしい ものは ない: nothing is as embarrassing as being made to listen to a recording of one's own singing. This is the pattern 〜ことほど〜ものはない. 聞かされる takes 歌を, and 気恥ずかしい describes もの. The third part is 気恥ずかしい.",
+			"ja": "「聞かされる ことほど 気恥ずかしい ものは」の順になる。「〜ことほど〜ものはない」は、それが一番〜だという意味の言い方である。「聞かされる」は「自分の歌を」を受けて「こと」を修飾し、「気恥ずかしい」は「もの」を修飾する。三番目は「気恥ずかしい」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0021",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "その推理小説には、結末を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ある。",
+		"choices": [
+			"力が",
+			"読み返したいと",
+			"思わせる",
+			"知っていてもなお"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "結末を 知っていてもなお 読み返したいと 思わせる 力が ある: the detective story has the power to make you want to read it again even when you know the ending. 結末を goes with 知っていても, 思わせる takes the quotation 読み返したいと and describes 力. The third part is 思わせる.",
+			"ja": "「知っていてもなお 読み返したいと 思わせる 力が」の順になる。「結末を」は「知っていても」につながり、「思わせる」は「読み返したいと」を受けて「力」を修飾する。「力が」は最後に来て「ある」に続く。三番目は「思わせる」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0022",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "結果が良かったか ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 意味があったと思う。",
+		"choices": [
+			"こと自体に",
+			"全員で最後までやり遂げた",
+			"どうかは",
+			"別として"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "結果が良かったか どうかは 別として 全員で最後までやり遂げた こと自体に 意味があったと思う: leaving aside whether the result was good, there was meaning in the very fact that all of us saw it through to the end. 〜かどうかは別として is a set pattern, and やり遂げた describes こと. The second part is 別として.",
+			"ja": "「どうかは 別として 全員で最後までやり遂げた こと自体に」の順になる。「〜かどうかは別として」は、そのことは今は問題にしないで、という意味の決まった言い方である。「やり遂げた」は「こと」を修飾し、「こと自体に」が「意味があった」につながる。二番目は「別として」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0023",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "時代が変わっても、この町の豆腐屋は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ を守り抜いている。",
+		"choices": [
+			"昔ながらの製法",
+			"流行に",
+			"左右されることなく",
+			"先代から受け継いだ"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "流行に 左右されることなく 先代から受け継いだ 昔ながらの製法 を守り抜いている: without being swayed by fashion, the tofu maker keeps to the traditional method handed down from the previous owner. 左右される takes 流行に, and 先代から受け継いだ describes 昔ながらの製法, which has to stand before を. Put first, 先代から受け継いだ would describe 流行, which makes no sense. The third part is 先代から受け継いだ.",
+			"ja": "「流行に 左右されることなく 先代から受け継いだ 昔ながらの製法」の順になる。「左右される」は「流行に」を受け、「ことなく」は、そうしないでという意味を表す。「先代から受け継いだ」は「昔ながらの製法」を修飾し、それが「を守り抜いている」につながる。「先代から受け継いだ」を初めに置くと、「流行」を修飾することになり、意味が通らない。三番目は「先代から受け継いだ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kotonaku"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0024",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "同窓会に参加する ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ きた。",
+		"choices": [
+			"つれて気が重くなって",
+			"ものの",
+			"当日が近づくに",
+			"と返事はした"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "参加する と返事はした ものの 当日が近づくに つれて気が重くなって きた: I did reply that I would come to the reunion, but I feel less and less like it as the day draws near. と quotes 参加する, ものの (although) follows した, and につれて is split between 近づくに and つれて. The third part is 当日が近づくに.",
+			"ja": "「と返事はした ものの 当日が近づくに つれて気が重くなって」の順になる。「と」は「参加する」を受け、「ものの」は「した」に付いて、返事はしたけれどもという意味になる。「近づくに」と「つれて」がつながって「につれて」となり、「なって」が「きた」に続く。三番目は「当日が近づくに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-monono"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0025",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "子どもの頃は何とも ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ことがある。",
+		"choices": [
+			"身にしみる",
+			"祖父の小言が",
+			"思わなかった",
+			"今になって"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			1,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "何とも 思わなかった 祖父の小言が 今になって 身にしみる ことがある: my grandfather's scolding, which meant nothing to me as a child, sometimes comes home to me now. 何とも goes with 思わなかった, which describes 祖父の小言, and 今になって contrasts with 子どもの頃 and leads to 身にしみる. The third part is 今になって.",
+			"ja": "「思わなかった 祖父の小言が 今になって 身にしみる」の順になる。「何とも」は「思わなかった」と結び付き、全体で「祖父の小言」を修飾する。「今になって」は「子どもの頃は」と対比され、「身にしみる」にかかる。「思わなかった」のすぐ後に「今になって」を置くと、文がつながらない。三番目は「今になって」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0026",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いくら正しい忠告でも、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ しまう。",
+		"choices": [
+			"結果に終わって",
+			"だけの",
+			"相手を傷つける",
+			"言い方を誤れば"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "言い方を誤れば 相手を傷つける だけの 結果に終わって しまう: however right the advice, if it is put the wrong way it ends in nothing but hurting the other person. だけの follows 相手を傷つける and describes 結果, and 結果に終わる leads to しまう. The third part is だけの.",
+			"ja": "「言い方を誤れば 相手を傷つける だけの 結果に終わって」の順になる。「だけの」は「相手を傷つける」に付いて「結果」を修飾し、「結果に終わって」が「しまう」に続く。「言い方を誤れば」は条件を表し、全体の前に来る。三番目は「だけの」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0027",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "その記者は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ という信念を貫いた。",
+		"choices": [
+			"自分の足で確かめた",
+			"こと以外は書かない",
+			"命令であろうと",
+			"たとえ編集長の"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "たとえ編集長の 命令であろうと 自分の足で確かめた こと以外は書かない という信念: the belief that one writes nothing but what one has gone and checked in person, even if the chief editor orders otherwise. たとえ goes with であろうと, 編集長の describes 命令, and 自分の足で確かめた describes こと. The third part is 自分の足で確かめた.",
+			"ja": "「たとえ編集長の 命令であろうと 自分の足で確かめた こと以外は書かない」の順になる。「たとえ」は「であろうと」と呼応し、「編集長の」は「命令」を修飾する。「自分の足で確かめた」は「こと」を修飾し、「書かない」が「という信念」につながる。三番目は「自分の足で確かめた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0028",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "海外に ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 現地の言葉はほとんど話せない。",
+		"choices": [
+			"といっても",
+			"いたので",
+			"日本人ばかりの職場に",
+			"十年住んでいた"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "海外に 十年住んでいた といっても 日本人ばかりの職場に いたので 現地の言葉はほとんど話せない: although I lived abroad for ten years, I was in a workplace full of Japanese people, so I can hardly speak the local language. 海外に goes with 住んでいた, といっても corrects what one would expect from that, and 職場に goes with いたので, which gives the reason. The second part is といっても.",
+			"ja": "「十年住んでいた といっても 日本人ばかりの職場に いたので」の順になる。「海外に」は「住んでいた」に続き、「といっても」は、そこから予想されることとは実際が違うと述べる。「職場に」は「いたので」につながり、話せない理由を表す。二番目は「といっても」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-to-ittemo"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0029",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "提出された写真を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 思えない。",
+		"choices": [
+			"見るかぎり",
+			"この傷が先月の",
+			"できたものとは",
+			"事故で"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "写真を 見るかぎり この傷が先月の 事故で できたものとは 思えない: as far as one can tell from the photographs, this damage does not seem to have come from last month's accident. 写真を needs 見る, 先月の describes 事故, and ものとは leads into 思えない. The third part is 事故で.",
+			"ja": "「見るかぎり この傷が先月の 事故で できたものとは」の順になる。「写真を」は「見る」に続き、「かぎり」は判断の範囲を表す。「先月の」は「事故」を修飾し、「ものとは」は「思えない」につながる。三番目は「事故で」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kagiri"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0030",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖母に携帯電話の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ばかりだ。",
+		"choices": [
+			"毎朝送られてくるのは",
+			"からというもの",
+			"庭の花の写真",
+			"使い方を教えて"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "使い方を教えて からというもの 毎朝送られてくるのは 庭の花の写真 ばかりだ: ever since I taught my grandmother how to use a mobile phone, all that arrives every morning is pictures of the flowers in her garden. てからというもの means ever since, and のは…ばかりだ says what it is that is sent. The third part is 毎朝送られてくるのは.",
+			"ja": "「使い方を教えて からというもの 毎朝送られてくるのは 庭の花の写真」の順になる。「てからというもの」は、それ以来ずっとという意味を表す。「送られてくるのは」が主題となり、「庭の花の写真ばかりだ」がその内容を述べる。三番目は「毎朝送られてくるのは」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0031",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "人を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ あるというのか。",
+		"choices": [
+			"だましてまで",
+			"地位に",
+			"手に入れた",
+			"どれほどの価値が"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "人を だましてまで 手に入れた 地位に どれほどの価値が あるというのか: what worth can there be in a position gained even by deceiving people? てまで means going so far as to, and だましてまで modifies 手に入れた, which describes 地位; 地位に and 価値が both go with ある. The third part is 地位に.",
+			"ja": "「だましてまで 手に入れた 地位に どれほどの価値が」の順になる。「てまで」は、そのような極端なことをしてという意味で、「だましてまで」は「手に入れた」にかかり、「手に入れた」は「地位」を修飾する。「地位に」「価値が」は「あるというのか」につながる。三番目は「地位に」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0032",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いつまでも返事が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ かけてしまった。",
+		"choices": [
+			"ほかの人に声を",
+			"来ないのを",
+			"受け取って",
+			"断られたものと"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "返事が 来ないのを 断られたものと 受け取って ほかの人に声を かけてしまった: when no answer came, I took it as a refusal and asked someone else. AをBものと受け取る is to take A to mean B, and 声を goes with かける. The third part is 受け取って.",
+			"ja": "「来ないのを 断られたものと 受け取って ほかの人に声を」の順になる。「返事が」は「来ない」に続く。「AをBものと受け取る」は、AをBだと解釈するという意味で、「声を」は「かけてしまった」につながる。三番目は「受け取って」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0033",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "父は、入院する近所の人に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ようになった。",
+		"choices": [
+			"頼まれたのを",
+			"犬の散歩を",
+			"毎朝公園まで歩く",
+			"きっかけに"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "近所の人に 犬の散歩を 頼まれたのを きっかけに 毎朝公園まで歩く ようになった: being asked by a neighbour to walk the dog led to a daily walk to the park. 頼まれた takes 犬の散歩を as its object, をきっかけに follows the nominalised 頼まれたの, and ようになった needs a verb in the dictionary form, 歩く. The third part is きっかけに.",
+			"ja": "「犬の散歩を 頼まれたのを きっかけに 毎朝公園まで歩く」の順になる。「犬の散歩を」は「頼まれた」の目的語で、「頼まれたの」に「をきっかけに」が付く。「ようになった」の前には、辞書形の「歩く」が来る。三番目は「きっかけに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-o-kikkake-ni"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0034",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この券売機の画面は、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ものだ。",
+		"choices": [
+			"基づいて手直しを",
+			"利用者から",
+			"寄せられた苦情に",
+			"重ねてきた"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "利用者から 寄せられた苦情に 基づいて手直しを 重ねてきた ものだ: the screen has been reworked again and again on the basis of complaints from users. 利用者から belongs to 寄せられた, に基づいて needs a noun before it (苦情), and 手直しを is the object of 重ねてきた, which describes もの. The second part is 寄せられた苦情に.",
+			"ja": "「利用者から 寄せられた苦情に 基づいて手直しを 重ねてきた」の順になる。「利用者から」は「寄せられた」にかかり、「苦情に」が「基づいて」につながる。「手直しを」は「重ねてきた」の目的語で、「重ねてきた」が「もの」を修飾する。二番目は「寄せられた苦情に」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-sotte"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0035",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "毎日とまでは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 親心というものだ。",
+		"choices": [
+			"聞かせてほしいと",
+			"願うのが",
+			"せめて月に一度は声を",
+			"言わないが"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "毎日とまでは 言わないが せめて月に一度は声を 聞かせてほしいと 願うのが 親心というものだ: a parent does not ask for every day, but hopes to hear the child's voice at least once a month. とまでは leads to the negative 言わないが, 声を is the object of 聞かせてほしい, and 願う takes the wish with と. The third part is 聞かせてほしいと.",
+			"ja": "「言わないが せめて月に一度は声を 聞かせてほしいと 願うのが」の順になる。「〜とまでは」は「言わないが」という否定につながり、「声を」は「聞かせてほしい」の目的語である。その願いを「と」で受けて「願うのが」が続き、「親心というものだ」で結ぶ。三番目は「聞かせてほしいと」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0036",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "彼があの場で黙っていたのは、余計な ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 考えたからだろう。",
+		"choices": [
+			"誤解されたままでいるほうがいいと",
+			"こじらせる",
+			"くらいなら",
+			"ことを言って話を"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "余計な ことを言って話を こじらせる くらいなら 誤解されたままでいるほうがいいと 考えた: he thought it better to stay misunderstood than to say something needless and make matters worse. 余計な needs the noun こと, 話を goes with こじらせる, Vるくらいなら…ほうがいい is a set pattern, and と leads to 考えた. The second part is こじらせる.",
+			"ja": "「ことを言って話を こじらせる くらいなら 誤解されたままでいるほうがいいと」の順になる。「余計な」は「こと」を修飾し、「話をこじらせる」とつながる。「〜くらいなら…ほうがいい」は、〜よりは…のほうがまだよいという意味で、その考えを「と」で受けて「考えた」に続く。二番目は「こじらせる」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0037",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "優勝こそ ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 成績だ。",
+		"choices": [
+			"部員が十人に満たない",
+			"逃したが",
+			"胸を張っていい",
+			"チームとしては"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "優勝こそ 逃したが 部員が十人に満たない チームとしては 胸を張っていい 成績だ: they missed the title, but for a team with fewer than ten members it is a result to be proud of. 〜こそ…が makes a concession, 部員が十人に満たない describes チーム, and 胸を張っていい describes 成績. The third part is チームとしては.",
+			"ja": "「逃したが 部員が十人に満たない チームとしては 胸を張っていい」の順になる。「優勝こそ逃したが」は、優勝できなかったことを認めたうえで、後の評価につなげる言い方である。「部員が十人に満たない」は「チーム」を、「胸を張っていい」は「成績」を修飾する。三番目は「チームとしては」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0038",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "古いオルゴールの修理を頼んだところ、職人は傷だらけの箱を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 添えてくれた。",
+		"choices": [
+			"直してくれたばかりか",
+			"見違えるほど美しく",
+			"手紙まで",
+			"扱い方を記した"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "傷だらけの箱を 見違えるほど美しく 直してくれたばかりか 扱い方を記した 手紙まで 添えてくれた: the craftsman not only made the battered box look like new but even enclosed a letter on how to handle it. 美しく describes 直す, ばかりか leads up to まで, and 扱い方を記した describes 手紙. The third part is 扱い方を記した.",
+			"ja": "「見違えるほど美しく 直してくれたばかりか 扱い方を記した 手紙まで」の順になる。「美しく」は「直す」にかかり、「傷だらけの箱を」も「直す」が受ける。「〜ばかりか…まで」で、それだけでなくさらに、という意味になる。「扱い方を記した」は「手紙」を修飾する。三番目は「扱い方を記した」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-bakarika"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0039",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "椀の表面に残るかすかな筋は、木地師（注）が一つ一つ ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ほかならない。\n（注）木地師：木を削って椀や盆などの形を作る職人",
+		"choices": [
+			"証しに",
+			"刃物を当てて",
+			"品であることの",
+			"削り出した"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "一つ一つ 刃物を当てて 削り出した 品であることの 証しに ほかならない: the faint lines are nothing other than proof that each bowl was carved by hand. 削り出した describes 品, 品であることの describes 証し, and 証しに joins ほかならない. The second part is 削り出した.",
+			"ja": "「刃物を当てて 削り出した 品であることの 証しに」の順になる。「刃物を当てて」は「削り出した」に、「削り出した」は「品」に、「品であることの」は「証し」にかかり、「証しに」が「ほかならない」につながる。二番目は「削り出した」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-hoka-naranai"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0040",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "弟は、祖母が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ いる。",
+		"choices": [
+			"のをいいことに",
+			"居眠りしている",
+			"戸棚の菓子を",
+			"勝手に食べて"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "祖母が 居眠りしている のをいいことに 戸棚の菓子を 勝手に食べて いる: my brother takes advantage of our grandmother's nodding off and is helping himself to the sweets in the cupboard. のをいいことに follows 居眠りしている, and 戸棚の菓子を is the object of 食べる. The third part is 戸棚の菓子を.",
+			"ja": "「居眠りしている のをいいことに 戸棚の菓子を 勝手に食べて」の順になる。「〜のをいいことに」は、その状況を都合よく利用して、という意味で、「居眠りしている」に付く。「戸棚の菓子を」は「食べて」の目的語で、「食べて」は「いる」につながる。三番目は「戸棚の菓子を」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0041",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "駅前の書店の閉店は、本好きの人が ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 影を落とした。",
+		"choices": [
+			"商店街全体の活気にも",
+			"というだけに",
+			"とどまらず",
+			"残念がる"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "本好きの人が 残念がる というだけに とどまらず 商店街全体の活気にも 影を落とした: the closure did not merely sadden book lovers but cast a shadow over the life of the whole shopping street. だけにとどまらず is not limited to just that, and 〜にも goes with 影を落とす. The second part is というだけに.",
+			"ja": "「残念がる というだけに とどまらず 商店街全体の活気にも」の順になる。「〜というだけにとどまらず」で、それだけでは終わらず、という意味になり、「商店街全体の活気にも」は「影を落とした」につながる。二番目は「というだけに」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0042",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "海外の市場 ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ とは思わなかった。",
+		"choices": [
+			"値引きを迫る",
+			"人がいる",
+			"ならいざ知らず",
+			"日本のデパートで店員に"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "海外の市場 ならいざ知らず 日本のデパートで店員に 値引きを迫る 人がいる とは思わなかった: at a market abroad it might be different, but I never thought anyone would press for a discount in a Japanese department store. ならいざ知らず follows the noun 市場, 店員に goes with 迫る, and 値引きを迫る describes 人. The third part is 値引きを迫る.",
+			"ja": "「ならいざ知らず 日本のデパートで店員に 値引きを迫る 人がいる」の順になる。「Nならいざ知らず」は、Nの場合はともかくとして、という意味で、「市場」に付く。「店員に」は「迫る」に、「値引きを迫る」は「人」にかかる。三番目は「値引きを迫る」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0043",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この坂は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ので、冬の夜は遠回りをして帰る。",
+		"choices": [
+			"街灯が",
+			"路面が",
+			"少ないうえに",
+			"凍りやすい"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "街灯が 少ないうえに 路面が 凍りやすい ので: the slope has few street lamps and, on top of that, its surface freezes easily. 少ないうえに goes with 街灯が, and 凍りやすい with 路面が; the other way round, the road surface would be few and the lamps would freeze. 凍りやすい leads into ので. The third part is 路面が.",
+			"ja": "「街灯が 少ないうえに 路面が 凍りやすい」の順になる。「うえに」は、街灯が少ないという悪い点に、路面が凍りやすいという悪い点を加えている。「街灯が」と「路面が」を入れ替えると、路面が少なく、街灯が凍りやすいことになり、意味を成さない。「凍りやすい」が「ので」につながる。三番目は「路面が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ueni"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0044",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "驚いた ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 今もきちんと動いている。",
+		"choices": [
+			"ことに",
+			"作られたという",
+			"時計が",
+			"百年以上も前に"
+		],
+		"answer": 2,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "驚いた ことに 百年以上も前に 作られたという 時計が 今もきちんと動いている: to my surprise, a clock said to have been made over a hundred years ago still runs properly. 驚いたことに comments on the whole sentence, 百年以上も前に goes with 作られた, and という links that to 時計. The fourth part is 時計が.",
+			"ja": "「ことに 百年以上も前に 作られたという 時計が」の順になる。「驚いたことに」は、文全体の内容に対する話し手の気持ちを先に述べる言い方である。「百年以上も前に」は「作られた」に係り、「作られたという」が「時計」を修飾する。四番目は「時計が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kotoni"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0045",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "習ったことは、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ と言えるのではないか。",
+		"choices": [
+			"身に付いた",
+			"説明できるように",
+			"人に",
+			"なって初めて"
 		],
 		"answer": 1,
 		"order": [
@@ -40,10 +1041,883 @@
 			0
 		],
 		"explanation": {
-			"en": "遠く離れた 故郷の 発展を 願って やまない: \"never stops wishing for the growth of his faraway home town\". 〜てやまない shows a strong, lasting feeling. The second part is 故郷の."
+			"en": "人に 説明できるように なって初めて 身に付いた と言える: only once one can explain it to others can one say it has been mastered. 人に goes with 説明できる, ようになる forms one unit, and 身に付いた is what is quoted by と言える. The second part is 説明できるように.",
+			"ja": "「人に 説明できるように なって初めて 身に付いた」の順になる。「説明できるようになる」に「て初めて」が付き、その段階で「身に付いた」と言えるという意味になる。「身に付いた」は「と言える」に続くので最後に来る。二番目は「説明できるように」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0046",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この店が看板を出さないのは、客に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ だろう。",
+		"choices": [
+			"もらいたいから",
+			"来てほしくない",
+			"からではなく",
+			"静かに味わって"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "客に 来てほしくない からではなく 静かに味わって もらいたいから だろう: the shop puts up no sign probably not because it does not want customers but because it wants them to enjoy their meal in peace. からではなく follows the rejected reason, 味わって needs もらいたい after it, and から comes before だろう. The third part is 静かに味わって.",
+			"ja": "「来てほしくない からではなく 静かに味わって もらいたいから」の順になる。「からではなく」の前には否定される理由が、後には本当の理由が来る。「静かに味わって」は「もらいたい」に続き、「もらいたいから」が「だろう」につながる。三番目は「静かに味わって」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0047",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "二度と会うことも ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ とは、夢にも思わなかった。",
+		"choices": [
+			"思っていた",
+			"なろう",
+			"あるまいと",
+			"人の部下に"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "二度と会うことも あるまいと 思っていた 人の部下に なろう とは: I never dreamed that I would end up working under someone I had thought I would never meet again. あるまい completes 会うことも, 思っていた describes 人, and なろうとは goes with 夢にも思わなかった. The second part is 思っていた.",
+			"ja": "「あるまいと 思っていた 人の部下に なろう」の順になる。「会うこともあるまい」は、もう会うことはないだろうという意味で、「思っていた」がそれを受けて「人」を修飾する。「〜ようとは」は「夢にも思わなかった」と結び付き、予想外だったことを表す。二番目は「思っていた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0048",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖父が戦後の暮らしについて語り始めると、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 気がしてくる。",
+		"choices": [
+			"つい先週の",
+			"出来事を聞いているような",
+			"遠い昔の話",
+			"というより"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "遠い昔の話 というより つい先週の 出来事を聞いているような 気がしてくる: it feels less like a story of long ago than like hearing about something that happened only last week. というより follows the description being set aside, 遠い昔の話, and つい先週の describes 出来事. つい先週の cannot describe 遠い昔の話, as the two contradict each other. The third part is つい先週の.",
+			"ja": "「遠い昔の話 というより つい先週の 出来事を聞いているような」の順になる。「というより」は、退けられるほうの表現である「遠い昔の話」に付く。「つい先週の」は「出来事」を修飾し、「遠い昔の話」とは意味が矛盾するので結び付かない。「聞いているような」は「気がしてくる」につながるので最後に来る。三番目は「つい先週の」。"
 		},
 		"tests": {
-			"grammar": "ja-grammar:n1-teyamanai"
+			"grammar": "ja-grammar:n2-to-iu-yori"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0049",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "もう亡くなった作家だが、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ みたい。",
+		"choices": [
+			"ものなら",
+			"あの謎めいた結末の",
+			"会って話せる",
+			"本当の意味を尋ねて"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "会って話せる ものなら あの謎めいた結末の 本当の意味を尋ねて みたい: the writer is dead, but if only it were possible to meet and talk, I would like to ask what that puzzling ending really means. ものなら follows a verb of possibility and expresses a wish that can hardly come true. あの謎めいた結末の describes 本当の意味, and 尋ねて leads to みたい. The third part is あの謎めいた結末の.",
+			"ja": "「会って話せる ものなら あの謎めいた結末の 本当の意味を尋ねて」の順になる。「ものなら」は「話せる」のような可能を表す動詞に付き、実現の難しい願いを仮定する。「あの謎めいた結末の」は「本当の意味」を修飾し、「尋ねて」が「みたい」につながる。三番目は「あの謎めいた結末の」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-mono-nara"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0050",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "私が案を説明し終えても、部長は ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ だけだった。",
+		"choices": [
+			"浮かべている",
+			"曖昧な笑みを",
+			"賛成とも",
+			"反対ともつかない"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "賛成とも 反対ともつかない 曖昧な笑みを 浮かべている だけだった: even when I had finished, the manager only wore a vague smile that could have meant either yes or no. AともBともつかない is one unit, impossible to tell A from B, and it describes 曖昧な笑み. 笑みを浮かべる goes together and is followed by だけだった. The second part is 反対ともつかない.",
+			"ja": "「賛成とも 反対ともつかない 曖昧な笑みを 浮かべている」の順になる。「AともBともつかない」で、AなのかBなのかはっきりしないという意味になり、「曖昧な笑み」を修飾する。「笑みを浮かべる」がまとまり、「浮かべている」が「だけだった」につながる。二番目は「反対ともつかない」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0051",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "ラジオに古い電池を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 限らない。",
+		"choices": [
+			"壊れないとも",
+			"何年も放っておくと",
+			"液が漏れて",
+			"入れたまま"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "入れたまま 何年も放っておくと 液が漏れて 壊れないとも 限らない: if you leave old batteries in a radio for years, they may leak and break it. ラジオに電池を needs 入れたまま, which describes how the radio is left (放っておく). 液が漏れて is the cause of 壊れる, and ないとも限らない means it might well happen. The third part is 液が漏れて.",
+			"ja": "「入れたまま 何年も放っておくと 液が漏れて 壊れないとも」の順になる。「ラジオに古い電池を」は「入れたまま」につながり、その状態で「放っておく」。「液が漏れて」は「壊れる」原因で、「ないとも限らない」は、そうなる可能性があるという意味になる。三番目は「液が漏れて」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0052",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "雪国で育った私にとって、この程度の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ はない。",
+		"choices": [
+			"思えば",
+			"故郷の冬を",
+			"どうということ",
+			"寒さなど"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "この程度の 寒さなど 故郷の冬を 思えば どうということ はない: for me, raised in snow country, cold like this is nothing when I think of the winters at home. この程度の describes 寒さ; it cannot describe 故郷の冬, which is the harsh winter used for comparison. 故郷の冬を is the object of 思えば, and どうということはない is a set phrase, it is nothing special. The third part is 思えば.",
+			"ja": "「寒さなど 故郷の冬を 思えば どうということ」の順になる。「この程度の」は「寒さ」を修飾する。「故郷の冬」に付けると、比べる基準である厳しい冬を大したことがないと言うことになり、文意が通らない。「故郷の冬を」は「思えば」の目的語になる。「どうということはない」は、大したことではないという意味の決まった言い方なので、「どうということ」が最後に来る。三番目は「思えば」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0053",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "長い間音沙汰のなかった友人が急に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ならない。",
+		"choices": [
+			"言ってきたのには",
+			"何か深い事情が",
+			"あるように思えて",
+			"金を貸してくれと"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "金を貸してくれと 言ってきたのには 何か深い事情が あるように思えて ならない: I cannot help feeling that there is some serious reason why my friend, after a long silence, suddenly asked for money. と言ってきた quotes 金を貸してくれ, のには takes up that fact, 事情が needs ある, and 思えて joins ならない. The third part is 何か深い事情が.",
+			"ja": "「金を貸してくれと 言ってきたのには 何か深い事情が あるように思えて」の順になる。「言ってきた」は「金を貸してくれと」を受け、「事情が」は「ある」の主語になる。「思えて」は「ならない」と結び付き、どうしてもそう感じられるという意味を表す。三番目は「何か深い事情が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-te-tamaranai"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0054",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "新人の頃の私は、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ばかりいた。",
+		"choices": [
+			"質問するのは",
+			"一人で悩んで",
+			"決めてかかり",
+			"恥だと"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			3,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "質問するのは 恥だと 決めてかかり 一人で悩んで ばかりいた: as a beginner I took it for granted that asking was shameful and did nothing but worry alone. 〜と決めてかかる is to assume without question, and てばかりいる needs the て-form 悩んで before it. The second part is 恥だと.",
+			"ja": "「質問するのは 恥だと 決めてかかり 一人で悩んで」の順になる。「〜と決めてかかる」は、確かめもせずに初めからそうだと思い込むこと。「ばかりいた」の前にはテ形が必要なので、「一人で悩んで」が最後に来る。二番目は「恥だと」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0055",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この古い歌を聞くと、歌詞の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 思い出される。",
+		"choices": [
+			"得意げに口ずさんでいた",
+			"わからないまま",
+			"意味もろくに",
+			"幼い日の自分が"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "歌詞の 意味もろくに わからないまま 得意げに口ずさんでいた 幼い日の自分が 思い出される: the song brings back my younger self, proudly humming it without really understanding the words. ろくに needs the negative わからない, the まま clause belongs to 口ずさんでいた, and all of it describes 幼い日の自分. The third part is 得意げに口ずさんでいた.",
+			"ja": "「意味もろくに わからないまま 得意げに口ずさんでいた 幼い日の自分が」の順になる。「ろくに」は「わからない」という否定と結び付く。「わからないまま」は「口ずさんでいた」にかかり、その全体が「幼い日の自分」を修飾する。「自分が」は「思い出される」につながる。三番目は「得意げに口ずさんでいた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0056",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "会議のたびに、言いたいことを ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ とばかりに席を立つ人がいる。",
+		"choices": [
+			"知ったことではない",
+			"言って",
+			"言うだけ",
+			"あとは自分の"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "言うだけ 言って あとは自分の 知ったことではない とばかりに席を立つ: some people say all they want to say and then leave, as if the rest were none of their business. VるだけVて means doing it as much as one likes (and not doing what should follow), and 自分の知ったことではない is a set phrase, quoted by とばかりに. The second part is 言って.",
+			"ja": "「言うだけ 言って あとは自分の 知ったことではない」の順になる。「言うだけ言って」は、言いたいだけ言い、その後にするべきことはしないという意味。「自分の知ったことではない」は、自分には関係がないという決まった言い方で、「とばかりに」がこれを受ける。二番目は「言って」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0057",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この町の祭りは、よそから ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ほどの荒々しさで知られている。",
+		"choices": [
+			"目には大げんかが",
+			"来た人の",
+			"始まったとしか",
+			"映らない"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "よそから 来た人の 目には大げんかが 始まったとしか 映らない ほどの荒々しさ: the festival is so wild that to the eyes of outsiders it looks like nothing but a brawl breaking out. 目には〜と映る is to appear to someone, しか needs the negative 映らない, and ほど follows it. The third part is 始まったとしか.",
+			"ja": "「来た人の 目には大げんかが 始まったとしか 映らない」の順になる。「よそから来た人の目には」とまとまり、「大げんかが始まった」に「としか」が付く。「しか」は「映らない」という否定と結び付き、「ほどの荒々しさ」につながる。三番目は「始まったとしか」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0058",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この店ののれんには、主人が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ いる。",
+		"choices": [
+			"迷いに迷った",
+			"末に選んだ",
+			"白く染め抜かれて",
+			"一字だけが"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "迷いに迷った 末に選んだ 一字だけが 白く染め抜かれて いる: on the shop curtain there is just one character, dyed in white, which the owner chose after much hesitation. 末に follows the た-form 迷った, 選んだ describes 一字, and 染め抜かれて joins いる. The third part is 一字だけが.",
+			"ja": "「迷いに迷った 末に選んだ 一字だけが 白く染め抜かれて」の順になる。「末に」は「迷った」に付いて、長く迷った結果であることを表し、「選んだ」は「一字」を修飾する。「染め抜かれて」は「いる」につながるので最後に来る。三番目は「一字だけが」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-sueni"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0059",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "若い頃の数々の失敗は、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 関係がなかったのだと、今では思う。",
+		"choices": [
+			"ものであって",
+			"経験の",
+			"乏しさから来る",
+			"才能とは"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "経験の 乏しさから来る ものであって 才能とは 関係がなかった: the failures came from lack of experience and had nothing to do with talent. 経験の describes 乏しさ, から来る describes もの, and AであってBではない contrasts the two halves. 才能とは goes directly with 関係がなかった. The second part is 乏しさから来る.",
+			"ja": "「経験の 乏しさから来る ものであって 才能とは」の順になる。「経験の」は「乏しさ」を、「から来る」は「もの」を修飾する。「Aであって、Bではない」という形で二つを対比し、「才能とは」は「関係がなかった」に係るので最後に来る。二番目は「乏しさから来る」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0060",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いつも一時間は遅れてくる ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 周りだ。",
+		"choices": [
+			"周りも",
+			"何も言わずに待つ",
+			"彼も",
+			"彼なら"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "彼も 彼なら 何も言わずに待つ 周りも 周りだ: he is to blame for always coming an hour late, but so are the people who wait without a word. AもAならBもBだ criticises both sides. The first clause describes 彼, and 何も言わずに待つ describes 周り. The third part is 何も言わずに待つ.",
+			"ja": "「彼も 彼なら 何も言わずに待つ 周りも」の順になる。「AもAならBもBだ」は、どちらにも問題があると非難する言い方である。「遅れてくる」は「彼」を、「何も言わずに待つ」は「周り」を修飾する。三番目は「何も言わずに待つ」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0061",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "あの晩、祖父が誰に ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ のはなぜだろう。",
+		"choices": [
+			"つぶやいた",
+			"いまだに耳から離れない",
+			"言うともなく",
+			"一言が"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "誰に 言うともなく つぶやいた 一言が いまだに耳から離れない のは: why is it that I still cannot get out of my mind the words my grandfather muttered that evening to no one in particular? 誰に言うともなく is a set phrase and describes つぶやいた, which describes 一言. The second part is つぶやいた.",
+			"ja": "「言うともなく つぶやいた 一言が いまだに耳から離れない」の順になる。「誰に言うともなく」は、特に誰かに向けてというわけではなく、という意味で、「つぶやいた」に係る。「つぶやいた」は「一言」を修飾し、その「一言」が「耳から離れない」。二番目は「つぶやいた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0062",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "すぐ後ろの席に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ しまった。",
+		"choices": [
+			"本人が",
+			"座っている",
+			"さんざん悪口を言って",
+			"とも知らずに"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "本人が 座っている とも知らずに さんざん悪口を言って しまった: I said a lot of nasty things about someone, unaware that the person was sitting right behind me. とも知らずに follows the plain form 座っている, and 言って joins しまった. The third part is とも知らずに.",
+			"ja": "「本人が 座っている とも知らずに さんざん悪口を言って」の順になる。「とも知らずに」は普通形の「座っている」に付いて、そのことに気づかないままという意味を表す。「言って」は「しまった」につながる。三番目は「とも知らずに」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0063",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "物置を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ のでは、片付けたとは言えない。",
+		"choices": [
+			"移しただけな",
+			"半日もひっかき回した",
+			"あげく",
+			"段ボールを隣の部屋へ"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "物置を 半日もひっかき回した あげく 段ボールを隣の部屋へ 移しただけな のでは: if, after turning the storeroom upside down for half a day, one has merely moved the cardboard boxes to the next room, that cannot be called tidying up. 物置を is the object of ひっかき回した, あげく follows the た form and leads to the disappointing outcome, and 移しただけな connects to のでは. The third part is 段ボールを隣の部屋へ.",
+			"ja": "「半日もひっかき回した あげく 段ボールを隣の部屋へ 移しただけな」の順になる。「物置を」は「ひっかき回した」にかかり、「あげく」は「た」の形に付いて、後に残念な結果が来る。「段ボールを隣の部屋へ」は「移した」にかかり、「だけな」が「のでは」につながる。三番目は「段ボールを隣の部屋へ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ageku"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0064",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "百メートルを速く ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 能力だ。",
+		"choices": [
+			"泳げることと",
+			"溺れた人を",
+			"まったく別の",
+			"無事に助けられることとは"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "百メートルを速く 泳げることと 溺れた人を 無事に助けられることとは まったく別の 能力だ: being able to swim a hundred metres fast and being able to rescue a drowning person are quite different abilities. AこととBこととは is one frame, 溺れた人を is the object of 助けられる, and まったく別の describes 能力. The second part is 溺れた人を.",
+			"ja": "「泳げることと 溺れた人を 無事に助けられることとは まったく別の」の順になる。「AこととBこととは別だ」という形で、「百メートルを速く」は「泳げる」に、「溺れた人を」は「助けられる」にかかり、「まったく別の」は「能力」を修飾する。二番目は「溺れた人を」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0065",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖母は、編んでは ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 、一冬で膝掛けを仕上げた。",
+		"choices": [
+			"ことを繰り返して",
+			"編むという",
+			"ほどいてはまた",
+			"ほどき"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "編んでは ほどき ほどいてはまた 編むという ことを繰り返して: knitting and undoing, undoing and knitting again. The pattern VてはV ます-stem, repeated the other way round, shows an action done over and over, and という links it to こと. The second part is ほどいてはまた.",
+			"ja": "「ほどき ほどいてはまた 編むという ことを繰り返して」の順になる。「編んではほどき、ほどいてはまた編む」と、「〜ては」を重ねて動作の繰り返しを表し、その内容を「という」が受けて「こと」につながる。二番目は「ほどいてはまた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0066",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "庭の古い井戸は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 埋めずに残されている。",
+		"choices": [
+			"という曽祖父の",
+			"困らないように",
+			"いつ断水しても",
+			"考えで"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "いつ断水しても 困らないように という曽祖父の 考えで 埋めずに残されている: the well is kept because the great-grandfather wanted the family to manage whenever the water was cut off. いつ〜ても goes with 困らない, という takes up what he had in mind, and 曽祖父の describes 考え. The third part is という曽祖父の.",
+			"ja": "「いつ断水しても 困らないように という曽祖父の 考えで」の順になる。「いつ〜ても」は「困らない」にかかり、「という」は「困らないように」までの内容を受ける。「曽祖父の」は「考え」にかかる。三番目は「という曽祖父の」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0067",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "見習いの頃の私は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 、かえって手元が狂ってばかりいた。",
+		"choices": [
+			"また皿を",
+			"割りはしないかと",
+			"あまり",
+			"びくびくする"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "また皿を 割りはしないかと びくびくする あまり、かえって手元が狂ってばかりいた: as an apprentice I was so nervous about breaking another plate that my hands were all the less steady. 皿を is the object of 割り, はしないかと gives the content of the worry, and あまり (so much that) follows びくびくする and leads to the result. The third part is びくびくする.",
+			"ja": "「また皿を 割りはしないかと びくびくする あまり」の順になる。「皿を」は「割り」の目的語で、「はしないかと」は心配の内容を表す。「あまり」は「びくびくする」に付いて、その程度がひどいために、という理由を表し、「かえって手元が狂ってばかりいた」という結果につながる。三番目は「びくびくする」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0068",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "その改革案の採決では、言い出した本人である ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ に回った。",
+		"choices": [
+			"はじめ",
+			"社長を",
+			"反対する側",
+			"全員が"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "言い出した本人である 社長を はじめ 全員が 反対する側 に回った: in the vote on the reform plan, everybody went over to the opposing side, starting with the president, the very person who had proposed it. 言い出した本人である describes 社長, Nをはじめ names the leading example of the group that follows, here 全員, and 反対する側 goes with に回った. The third part is 全員が.",
+			"ja": "「社長を はじめ 全員が 反対する側」の順になる。「言い出した本人である」は「社長」を修飾する。「Nをはじめ」は代表的な例を挙げる言い方で、後にその全体を示す「全員」が来る。「反対する側」は「に回った」につながる。三番目は「全員が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-o-hajime"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0069",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "初対面の ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 、私はお人よしではない。",
+		"choices": [
+			"勧められた",
+			"もうけ話を",
+			"人に",
+			"真に受けるほど"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "初対面の 人に 勧められた もうけ話を 真に受けるほど、私はお人よしではない: I am not so good-natured as to take seriously a money-making scheme recommended by someone I have just met. 人に goes with 勧められた, which describes もうけ話, and 真に受ける takes を. XほどYではない says that the degree is not reached. The second part is 勧められた.",
+			"ja": "「人に 勧められた もうけ話を 真に受けるほど」の順になる。「初対面の人に勧められた」が「もうけ話」を修飾し、「もうけ話を真に受ける」とつながる。「〜ほど…ではない」は、そこまでの程度ではないという意味である。二番目は「勧められた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0070",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "骨董店の主人がもったいぶって奥から出してきたのは、三十分も ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ない掛け軸だった。",
+		"choices": [
+			"待たされた",
+			"特徴の",
+			"これといって",
+			"わりには"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			3,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "三十分も 待たされた わりには これといって 特徴の ない掛け軸だった: for all the half hour we were kept waiting, it was a scroll with nothing special about it. わりには (considering, for all that) follows 待たされた, and これといって特徴のない is one phrase, so 特徴の stands right before ない. The second part is わりには.",
+			"ja": "「待たされた わりには これといって 特徴の」の順になる。「三十分も」は「待たされた」にかかり、「わりには」は、それから予想されることに合わないという意味を表す。「これといって特徴のない」は、特に目立つ点がないという意味のまとまりで、「特徴の」が「ない」の直前に来る。二番目は「わりには」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0071",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "名前の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 買った種から、見たこともない青い花が咲いた。",
+		"choices": [
+			"理由で",
+			"響きが",
+			"というだけの",
+			"気に入った"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "名前の 響きが 気に入った というだけの 理由で 買った種: seeds bought for no other reason than that the sound of the name was pleasing. 名前の describes 響き, というだけの sums up 響きが気に入った and describes 理由, and 理由で goes with 買った. The third part is というだけの.",
+			"ja": "「響きが 気に入った というだけの 理由で」の順になる。「名前の」は「響き」にかかり、「というだけの」は「響きが気に入った」を受けて「理由」を修飾する。「理由で」が「買った」につながる。三番目は「というだけの」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0072",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖父は、周りの人に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 手まで払いのけてしまう。",
+		"choices": [
+			"見せまいと",
+			"するあまり",
+			"差し伸べられた",
+			"弱みを"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "周りの人に 弱みを 見せまいと するあまり 差し伸べられた 手まで払いのけてしまう: my grandfather is so anxious not to show weakness to those around him that he pushes away even the hands held out to help. 見せまいとする is to try not to show, Vるあまり is as a result of doing so too much, and 差し伸べられた describes 手. The third part is するあまり.",
+			"ja": "「弱みを 見せまいと するあまり 差し伸べられた」の順になる。「見せまいとする」は見せないようにするという意味で、「あまり」が付いて、その気持ちが強すぎるために、という意味になる。「差し伸べられた」は「手」を修飾するので最後に来る。三番目は「するあまり」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0073",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "町外れのその食堂は、三十年前に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ という。",
+		"choices": [
+			"一度も値段を",
+			"開業して",
+			"以来",
+			"上げていない"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "三十年前に 開業して 以来 一度も値段を 上げていない という: they say the diner on the edge of town has not once raised its prices since it opened thirty years ago. 開業して以来 (ever since opening) follows 三十年前に, and 一度も値段を goes with the negative 上げていない, which comes before という. The third part is 一度も値段を.",
+			"ja": "「開業して 以来 一度も値段を 上げていない」の順になる。「て以来」は、その時からずっとという意味で、「三十年前に開業して以来」とまとまる。「一度も値段を」は打ち消しの「上げていない」につながり、それが「という」の前に来る。三番目は「一度も値段を」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-teirai"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0074",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ とは、皮肉な話だ。",
+		"choices": [
+			"体操で",
+			"健康のためにと",
+			"腰を痛める",
+			"毎朝欠かさず続けてきた"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "健康のためにと 毎朝欠かさず続けてきた 体操で 腰を痛める とは: how ironic to hurt one's back doing the exercises one has kept up every morning for the sake of one's health. 健康のためにと gives the intention behind 続けてきた, which describes 体操, and 体操で is the cause of 腰を痛める. The second part is 毎朝欠かさず続けてきた.",
+			"ja": "「健康のためにと 毎朝欠かさず続けてきた 体操で 腰を痛める」の順になる。「健康のためにと」は「続けてきた」の目的を表し、「続けてきた」は「体操」を修飾する。「体操で」は「腰を痛める」の原因で、「とは」は驚きやあきれた気持ちを表す。二番目は「毎朝欠かさず続けてきた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0075",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "机の上が散らかっていることくらい、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 、母に言われると、ついむきになって言い返してしまう。",
+		"choices": [
+			"つもりだが",
+			"よくわかっている",
+			"人に",
+			"指摘されるまでもなく"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "人に 指摘されるまでもなく よくわかっている つもりだが: I think I know perfectly well, without having it pointed out, that my desk is a mess, but when my mother says so I snap back. 人に goes with the passive 指摘される, までもなく (without needing to) leads to わかっている, and つもりだが makes the turn to the second half. The third part is よくわかっている.",
+			"ja": "「人に 指摘されるまでもなく よくわかっている つもりだが」の順になる。「人に」は受身の「指摘される」につながる。「までもなく」は、その必要がないほど、という意味で「よくわかっている」を修飾し、それを「つもりだが」が受けて、言い返してしまうという後半へ続く。三番目は「よくわかっている」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0076",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "負けを知らないあの若い力士に ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ だろう。",
+		"choices": [
+			"あるとすれば",
+			"足りないものが",
+			"それは自分の弱さと",
+			"向き合う機会"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "足りないものが あるとすれば それは自分の弱さと 向き合う機会 だろう: if there is anything the young wrestler lacks, it is probably a chance to face his own weakness. あるとすれば takes 足りないものが and is picked up by それは; 向き合う takes と, and the noun 機会 comes before だろう. The second part is あるとすれば.",
+			"ja": "「足りないものが あるとすれば それは自分の弱さと 向き合う機会」の順になる。「あるとすれば」は「足りないものが」を受け、「それは」がその内容を示す。「向き合う」は「弱さと」を受け、「機会」が「だろう」の前に来る。二番目は「あるとすれば」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0077",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "峠の茶屋の裏には、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ひっそりと立っている。",
+		"choices": [
+			"小さな石の仏が",
+			"いつ誰が",
+			"知れない",
+			"彫ったとも"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "いつ誰が 彫ったとも 知れない 小さな石の仏が ひっそりと立っている: behind the teahouse on the pass stands a little stone Buddha that nobody can say when or by whom it was carved. 〜とも知れない after a question word means it is not known, and the whole describes 石の仏. The third part is 知れない.",
+			"ja": "「いつ誰が 彫ったとも 知れない 小さな石の仏が」の順になる。「疑問詞＋とも知れない」は、はっきりわからないという意味で、全体が「小さな石の仏」を修飾する。三番目は「知れない」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0078",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "明治の農家の暮らしを ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ しまった。",
+		"choices": [
+			"虫に食われて",
+			"欠かせない日記が",
+			"知るうえで",
+			"読めなくなって"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "知るうえで 欠かせない日記が 虫に食われて 読めなくなって しまった: a diary that is indispensable for learning how farmers lived in the Meiji era has been eaten by insects and can no longer be read. 知るうえで takes 暮らしを and leads into 欠かせない, and being eaten comes before becoming unreadable. The second part is 欠かせない日記が.",
+			"ja": "「知るうえで 欠かせない日記が 虫に食われて 読めなくなって」の順になる。「暮らしを」は「知る」が受け、「知るうえで」は「欠かせない」に係る。虫に食われた結果として読めなくなるので、「虫に食われて」が先に来る。二番目は「欠かせない日記が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-uede"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0079",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "料理を始めたばかりの私を見て、母は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 台所から出ていった。",
+		"choices": [
+			"言わんばかりの",
+			"顔をして",
+			"危なっかしくて見て",
+			"いられないと"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "危なっかしくて見て いられないと 言わんばかりの 顔をして 台所から出ていった: she left the kitchen with a look that all but said it was too dangerous to watch. 見て joins いられない (cannot bear to watch), と leads to 言わんばかりの (as if to say), and の needs the noun 顔. The third part is 言わんばかりの.",
+			"ja": "「危なっかしくて見て いられないと 言わんばかりの 顔をして」の順になる。「見て」は「いられない」に続き、「と」が「言わんばかり」につながる。「言わんばかりの」は「顔」を修飾する。「顔をして」が先に来ると、「言わんばかりの」の後に合う名詞がなくなってしまう。三番目は「言わんばかりの」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0080",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "兄が ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ カメラが、棚の奥で今も新品同様に光っている。",
+		"choices": [
+			"一度も使わなかった",
+			"初めての給料を",
+			"全部はたいて",
+			"買ったまま"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "初めての給料を 全部はたいて 買ったまま 一度も使わなかった カメラ: a camera my brother spent his whole first pay on and then never used. はたいて takes 給料を, 買ったまま (having bought it and left it at that) leads to 使わなかった, and 使わなかった describes カメラ. The second part is 全部はたいて.",
+			"ja": "「初めての給料を 全部はたいて 買ったまま 一度も使わなかった」の順になる。「はたく」は「給料を」を受け、「全部はたいて」が「買った」につながる。「買ったまま」は「使わなかった」に係り、「使わなかった」が「カメラ」を修飾する。二番目は「全部はたいて」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0081",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "友人が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ のは、気の小さい私には難しい。",
+		"choices": [
+			"なかなか返事をよこさない",
+			"決めつけずにいる",
+			"のを",
+			"嫌われたからだと"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			2,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "なかなか返事をよこさない のを 嫌われたからだと 決めつけずにいる のは難しい: it is hard for me not to decide that a friend is slow to reply because I am disliked. のを makes the first part the object of 決めつける, 〜からだと gives the reason one jumps to, and 決めつけずにいる is followed by のは. The third part is 嫌われたからだと.",
+			"ja": "「なかなか返事をよこさない のを 嫌われたからだと 決めつけずにいる」の順になる。「友人が」は「よこさない」の主語で、「のを」がその全体を受ける。「嫌われたからだと」は「決めつける」の内容を表し、「決めつけずにいる」が文の「のは」につながる。三番目は「嫌われたからだと」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0082",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "古い校舎を残すかどうかの議論は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 先へ進まない。",
+		"choices": [
+			"抜きにしては",
+			"という問題を",
+			"維持する費用を",
+			"誰が負担するのか"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "維持する費用を 誰が負担するのか という問題を 抜きにしては 先へ進まない: the debate gets nowhere if it leaves out the question of who is to pay for the upkeep. 負担する takes 費用を, という問題 sums up the question, and 抜きにしては takes 問題を. The third part is という問題を.",
+			"ja": "「維持する費用を 誰が負担するのか という問題を 抜きにしては」の順になる。「費用を」は「負担する」が受け、「誰が負担するのか」という疑問を「という問題」がまとめる。「抜きにしては」は「問題を」を受け、「先へ進まない」という打ち消しにつながる。三番目は「という問題を」。"
 		}
 	}
 ]

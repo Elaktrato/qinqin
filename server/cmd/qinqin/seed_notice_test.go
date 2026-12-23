@@ -119,6 +119,13 @@ func TestCommittedPackNotices(t *testing.T) {
 		"pt-levels":               {"not the official Camões", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
 		"pt-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
 		"pt-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
+		// Built by server/tools/malaypacks (#210): Wiktionary via kaikki.org, AI meanings, FrequencyWords, Tatoeba; ms-levels is committed.
+		"enwiktionary-ms-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Malay/)", "CC BY-SA 4.0"},
+		"ms-en-ai":                {"AI model", "CC BY-SA 4.0"},
+		"ms-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "CC BY-SA 4.0"},
+		"ms-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"ms-levels":               {"not an official list", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "agents acting as teachers of Malay", "not yet by a person"},
+		"ms-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Indonesian"},
 	}
 	// handedict, like cedict, is a whole dictionary in the same format (its LICENSE and ATTRIBUTION.md credit it).
 	noNotice := []string{"cedict", "es-demo", "handedict", "jmdict", "kanjidic2", "unihan"}

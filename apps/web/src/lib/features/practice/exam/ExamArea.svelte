@@ -19,6 +19,7 @@
 		examHistory,
 		examNoteEvent,
 		planMinutes,
+		questionsOf,
 		seenItems,
 		type ExamHistory,
 		type ExamNote,
@@ -27,6 +28,7 @@
 	import type { ExamPack, ExamPackInfo } from './pack';
 	import { scriptedExam } from './examScript';
 	import { clearRunning, examStorage, loadRunning, saveRunning, secondsLeft, type RunningExam } from './running';
+	import { missedQuestions } from './report';
 	import ExamHome from './ExamHome.svelte';
 	import ExamStart from './ExamStart.svelte';
 	import ExamRun from './ExamRun.svelte';
@@ -118,9 +120,24 @@
 	// The level the home shows (a tab per pack), the first by default.
 	let selected = $state<string | null>(null);
 	const homePack = $derived(packs?.find((p) => p.packId === selected) ?? packs?.[0] ?? null);
+	const record = $derived(
+		route.view === 'examReport' || route.view === 'examPrint'
+			? (history?.exams.find((e) => e.id === route.id) ?? null)
+			: null
+	);
 	// The pack a screen needs in full (its items): the start screen's, else the home's for its counts.
+	// A report needs it only for explanations its event has not kept (examPayload); without the pack it shows none.
 	const wanted = $derived(
-		route.view === 'examStart' ? route.pack : route.view === 'exam' ? (homePack?.packId ?? null) : null
+		route.view === 'examStart'
+			? route.pack
+			: route.view === 'exam'
+				? (homePack?.packId ?? null)
+				: record !== null && missedQuestions(record).some(({ q }) => !q.explanation[getLanguage()])
+					? record.pack
+					: null
+	);
+	const installed = $derived(
+		new Map(questionsOf((record && full.get(record.pack)?.items) ?? []).map(({ q }) => [q.id, q]))
 	);
 	// A failed fetch's error belongs to its pack only, and is retried when that pack is wanted again.
 	let packErrors = $state.raw<ReadonlyMap<string, string>>(new Map());
@@ -320,11 +337,6 @@
 		return true;
 	}
 
-	const record = $derived(
-		route.view === 'examReport' || route.view === 'examPrint'
-			? (history?.exams.find((e) => e.id === route.id) ?? null)
-			: null
-	);
 	const startPack = $derived(route.view === 'examStart' ? (full.get(route.pack) ?? null) : null);
 </script>
 
@@ -352,10 +364,16 @@
 		{/key}
 	{/if}
 {:else if record !== null && route.view === 'examPrint'}
-	<ExamPrint {record} lang={workspace.language} />
+	<ExamPrint {record} {installed} lang={workspace.language} />
 {:else if record !== null}
 	{#key record.id}
-		<ExamReport {record} note={history?.notes.get(record.id) ?? null} lang={workspace.language} onnote={saveNote} />
+		<ExamReport
+			{record}
+			{installed}
+			note={history?.notes.get(record.id) ?? null}
+			lang={workspace.language}
+			onnote={saveNote}
+		/>
 	{/key}
 {:else if route.view === 'examReports' && history !== null}
 	<ExamReports {history} />
