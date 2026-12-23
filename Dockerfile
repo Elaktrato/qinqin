@@ -215,11 +215,10 @@ COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # Japanese grammar packs zh-grammar and ja-grammar, the German grammar de-grammar-hr (Croatian) and de-grammar-en (English), the Russian grammar ru-grammar (English) and ru-grammar-de (German), the European Portuguese grammar pt-grammar (English) and pt-grammar-de (German), the Spanish grammar es-grammar (English) and es-grammar-de (German), the courses zh-course, ja-course, ru-course, de-course, pt-course and es-course,
 # the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB), the Cyrillic fonts pt-sans,
 # pt-serif and marck-script (about 740 KB, #713) and the IPA font noto-sans-ipa (about 230 KB, #739; serve installs
-# all six when absent),
-# and the demo pack es-demo), so a fresh stack installs them
-# offline: the first administrator picks the languages in Setup and the server installs their packs, the demo left
-# out (QINQIN_SEED_LANGUAGES decides without asking; QINQIN_AUTO_SEED=0 turns that off); the demo, and a refresh after
-# an image update, come from
+# all six when absent)), so a fresh stack installs them
+# offline: the first administrator picks the languages in Setup and the server installs their packs
+# (QINQIN_SEED_LANGUAGES decides without asking; QINQIN_AUTO_SEED=0 turns that off); a refresh after
+# an image update comes from
 #   docker compose exec qinqin qinqin seed
 # The samples in plugins/samples (dictionaries and level packs) are not
 # shipped. Packs on the

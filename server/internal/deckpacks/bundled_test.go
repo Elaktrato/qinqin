@@ -2,6 +2,7 @@ package deckpacks_test
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"qinqin/internal/dbtest"
@@ -143,6 +144,39 @@ func TestBundledSpanishDecksImport(t *testing.T) {
 		}
 		if d.ID == "es-latam" && len(d.Entries)%2 != 0 {
 			t.Errorf("es-latam deck: %d words, want pairs", len(d.Entries))
+		}
+	}
+}
+
+// The committed ko-decks pack (#209, K17) imports: its eight theme decks,
+// each titled and explained in English and German, every word named by its
+// ko-words key (krdict:<id>) with its written form.
+func TestBundledKoreanDecksImport(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/ko-decks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	r, err := deckpacks.Import(ctx, sqlDB, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Decks != 8 {
+		t.Fatalf("%d decks, want 8", r.Decks)
+	}
+	got, err := deckpacks.Get(ctx, sqlDB, "ko-decks")
+	if err != nil || got.File == nil || got.License != "CC-BY-4.0" || got.Language != "ko" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	for _, d := range got.File.Decks {
+		if d.Title["en"] == "" || d.Title["de"] == "" || d.Note["en"] == "" || d.Note["de"] == "" {
+			t.Errorf("deck %s: titles %v, notes %d", d.ID, d.Title, len(d.Note))
+		}
+		for _, e := range d.Entries {
+			if !strings.HasPrefix(e.Key, "krdict:") || e.Form == "" {
+				t.Errorf("deck %s: %+v has no krdict key or form", d.ID, e)
+			}
 		}
 	}
 }

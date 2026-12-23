@@ -5,13 +5,42 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## German grammar explained in English: a course lesson's own explanation language (contract 275)
+## German grammar explained in English: a course lesson's own explanation language (contract 278)
 
 - **`courses/fill.json`**: a grammar lesson of the filled course carries `explained`, the language the named lesson is
   explained in, when the lesson is installed and its pack is not explained in English (de-course names de-grammar-hr, explained in
   Croatian, and lists the English de-grammar-en in `in`); absent means English. A client reads it as the named
   lesson's language when it picks the lesson of the workspace's explanation language. New case: "grammar explained in
   another language than English"; the fill input gains `explained` (pack id → language).
+
+## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence (contract 277)
+
+- **`topics/labels.json`** (#209, Korean plan K13): a labels file may have `license` `CC-BY-SA-2.0-KR` (labels adapted
+  from the Basic Korean Dictionary keep its licence), and an agent label may have `review` `suggested` (confidence
+  0.40): the labelling agent's suggestion, which no teacher agent has reviewed yet; `by` names the labeller. A new
+  `files` case pins both. The server embeds `labels/ko.json`: the 11,613 beginner and intermediate entries of
+  `ko-words`, keyed `krdict:<id>` (homographs apart), all `suggested` until their teacher review, so a Korean course
+  fills its units by theme. No route's answer changes shape.
+
+## Lithuanian in the Reader (contract 276)
+
+- **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's
+  browse and import serve Lithuanian works to a Lithuanian workspace.
+- The suggested feeds may be Lithuanian (15min, Bernardinai.lt); the AI prompts name `lt` Lithuanian.
+
+## Learner-test choices (contract 275)
+
+- **Goal amounts** (`goals/README.md`, `goal-amounts.json`): `flashcards:studyTime` adds the time of each finished
+  course lesson: from the latest `lesson-started` of the same lesson (course, unit, lesson) after its previous finish
+  to the `lesson-finished`, at most 30 minutes, on the learner day of the finish; a finish without a start counts
+  nothing. New fixture case. Friends' goal amounts, shared week minutes, the shared goal's days (`friends/`), the
+  group board's minutes (`group-board/`), the weekly summary's study time (`weekly/`) and Stats' "studied this month"
+  (`stats/`) follow it.
+- **`DELETE /api/workspaces/{id}?ifEmpty=1`**: deletes only a workspace with no name, no settings and no row in any
+  table of its delete rules but the derived ones (search index, reminder snapshot); otherwise 409 with the new error
+  `not_empty` (`auth/errors.json`), and nothing is deleted.
+- **Workspace settings** (`settings/`): new key `setupStart` (boolean): Setup acted on where the learner starts; Home's
+  start offer then leaves out "Find my level first" and "I know some already".
 
 ## HSK practice exams (contract 274)
 

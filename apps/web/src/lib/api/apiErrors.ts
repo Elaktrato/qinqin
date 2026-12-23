@@ -209,6 +209,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	workspace_not_found: 'apiError.workspaceNotFound',
 	workspace_exists: 'apiError.workspaceExists',
 	last_workspace: 'apiError.lastWorkspace',
+	not_empty: 'apiError.notEmpty',
 	language_unknown: 'apiError.languageUnknown',
 	language_built_in: 'apiError.languageBuiltIn',
 	language_in_use: 'apiError.languageInUse',

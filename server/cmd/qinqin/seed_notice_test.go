@@ -48,6 +48,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"pt-decks":        {"CC BY 4.0", "Wiktionary", "agents acting as native-speaker teachers", "native German and English speakers", "not yet by a person"},
 		"ms-decks":        {"CC BY 4.0", "Wiktionary", "AI-written", "agents acting as native-speaker teachers", "not yet by a person"},
 		"es-decks":        {"CC BY 4.0", "Wiktionary", "AI model", "agents acting as native-speaker teachers", "not yet by a person"},
+		"ko-decks":        {"CC BY 4.0", "Basic Korean Dictionary", "CC BY-SA 2.0 KR", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ja-sentences-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC BY-SA 4.0",
 			"0d1d341", "Tatoeba id"},
 		"ja-glosses-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[tanos.co.uk](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "CC BY-SA 4.0",
@@ -121,9 +122,47 @@ func TestCommittedPackNotices(t *testing.T) {
 		"pt-levels":               {"not the official Camões", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
 		"pt-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
 		"pt-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
+		// Built by server/tools/spanishpacks (#207): Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
+		"es-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "IPA of Spain"},
+		"enwiktionary-es-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Latin American"},
+		"dewiktionary-es-de":      {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Latin American"},
+		"es-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0"},
+		"es-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"es-levels":               {"not the official levels of the Instituto Cervantes", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"es-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Latin American"},
+		"es-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Latin American"},
+		// Built by server/tools/lithuanianpacks (#206): Wiktionary via kaikki.org, AI-written packs kept apart,
+		// FrequencyWords, Tatoeba; lt-levels is committed.
+		"lt-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "accent marks"},
+		"enwiktionary-lt-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "labelled"},
+		"dewiktionary-lt-de":      {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "labelled"},
+		"lt-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0"},
+		"lt-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"lt-words-ai":             {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
+		"lt-forms-ai":             {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
+		"lt-en-ai":                {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
+		"lt-de-ai":                {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
+		"lt-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
+		"lt-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
+		// Built by server/tools/malaypacks (#210): Wiktionary via kaikki.org, AI meanings, FrequencyWords, Tatoeba; ms-levels is committed.
+		"enwiktionary-ms-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Malay/)", "CC BY-SA 4.0"},
+		"ms-en-ai":                {"AI model", "CC BY-SA 4.0"},
+		"ms-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "CC BY-SA 4.0"},
+		"ms-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"ms-levels":               {"not an official list", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "agents acting as teachers of Malay", "not yet by a person"},
+		"ms-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Indonesian"},
+		"ko-words":                {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR"},
+		"krdict-en":               {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR", "ko-words"},
+		"krdict-es":               {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR", "ko-words"},
+		"ko-levels":               {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR", "not TOPIK levels"},
+		"ko-words-wiktionary":     {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Korean/)", "CC BY-SA 4.0"},
+		"enwiktionary-ko-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Korean/)", "CC BY-SA 4.0", "ko-words-wiktionary"},
+		"ko-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"ko-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
+		"ko-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
 	}
 	// handedict, like cedict, is a whole dictionary in the same format (its LICENSE and ATTRIBUTION.md credit it).
-	noNotice := []string{"cedict", "es-demo", "handedict", "jmdict", "kanjidic2", "unihan"}
+	noNotice := []string{"cedict", "handedict", "jmdict", "kanjidic2", "unihan"}
 
 	packs, err := findPacksIn(committedPacks)
 	if err != nil {

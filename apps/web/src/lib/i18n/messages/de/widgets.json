@@ -14,7 +14,7 @@
 	"widgets.activity.title": "Aktivität",
 	"widgets.activity.today": "heute",
 	"widgets.activity.week.link": "Diese Woche – Statistik, Woche öffnen",
-	"widgets.activity.week.minutesToGo": "{count, plural, one {Heute noch # Minute mit Lernkarten} other {Heute noch # Minuten mit Lernkarten}}",
+	"widgets.activity.week.minutesToGo": "{count, plural, one {Heute noch # Minute Lernzeit} other {Heute noch # Minuten Lernzeit}}",
 	"widgets.activity.week.newCardsToGo": "{count, plural, one {Heute noch # neue Karte} other {Heute noch # neue Karten}}",
 	"widgets.activity.week.points": "{count, plural, one {# Punkt diese Woche} other {# Punkte diese Woche}}",
 	"widgets.activity.week.toGo": "Heute noch {amount}",

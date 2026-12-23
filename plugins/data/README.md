@@ -51,11 +51,10 @@ directory. A reverse proxy in front of qinqin may cap request bodies lower
 import; the import itself keeps running on the server, and the list shows
 the pack once it is done.
 
-Committed (hand-written; the demo is a CC0 sample, the grammar, lemma and course packs are project-written content under CC BY 4.0, credited "qinqin contributors, CC BY 4.0"; `ja-sentences-openjlpt` and `ja-glosses-openjlpt` in this table are generated remote packs, not in git):
+Committed (hand-written; the grammar, lemma and course packs are project-written content under CC BY 4.0, credited "qinqin contributors, CC BY 4.0"; `ja-sentences-openjlpt` and `ja-glosses-openjlpt` in this table are generated remote packs, not in git):
 
 | Pack | Type | Language | Shows |
 |------|------|----------|-------|
-| `es-demo` | dictionary | es | a runtime-added, data-only language (no code pack); install it from Settings → Data to try a data-only language |
 | `zh-grammar` | grammar | zh | HSK-aligned grammar lessons (≈ HSK 1 to 7–9), 4–8 examples per syllabus point, written for qinqin, CC BY 4.0; topic coverage follows the HSK 3.0 grammar outline (CLEC/CTI, 2025-11/2026-07) as a topic index only, no syllabus text reproduced, no reuse licence granted; not reviewed by a native speaker |
 | `ja-grammar` | grammar | ja | Japanese grammar lessons (≈ JLPT N5 to N1), 4–8 examples per grammar point with kana readings, written for qinqin, CC BY 4.0; qinqin's own selection and order of points (the JLPT publishes no grammar list); not reviewed by a native speaker |
 | `ru-grammar` | grammar | ru | Russian grammar lessons explained in English (12 sounds-and-spelling lessons tagged `pronunciation`, every example with IPA, #738; then ≈ A1 to B1, 91 points), 4–8 examples per point with stress marks (the `reading` is the text with U+0301) and English translations, written for qinqin by an AI model, CC BY 4.0; built from `authored/` by `scripts/build-grammar-pack.mjs --pack ru`; qinqin's own selection and order of points; reviewed by agents acting as native Russian teachers, not yet by a person (`REVIEW.md`) |
@@ -69,6 +68,7 @@ Committed (hand-written; the demo is a CC0 sample, the grammar, lemma and course
 | `es-decks` | decks | es | Eight theme decks for the Spanish of Spain shown under Flashcards → Ready-made decks (#207): survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first, the Latin American word to recognise), forms of address, false friends for English and for German speakers; each word named by its `es-words` entry key (`decks.json`, `decks-json`), its pronunciation and meanings shown from the installed Wiktionary packs; written for qinqin, CC BY 4.0, built from `server/tools/spanishpacks/theme-decks.json` by `go run ./tools/spanishpacks decks`; drafted by an AI model, reviewed by agents acting as native teachers of the Spanish of Spain (one German-speaking) and an adjudicator, not yet by a person (`REVIEW.md`) |
 | `ko-grammar` | grammar | ko | Korean grammar lessons explained in English (beginner to intermediate, 100 points in four levels), 4–8 examples per point with English translations and, where the sound differs from the spelling, the sentence's pronunciation in Hangul as its `reading`; every example states `noOrder`: true; written for qinqin by an AI model, CC BY 4.0; built from `authored/` by `scripts/build-grammar-pack.mjs --pack ko`; standard South Korean, examples in the 해요체; qinqin's own selection and order of points; not yet reviewed by a person, teacher review pending (`REVIEW.md`) |
 | `ko-grammar-de` | grammar | ko | The same Korean grammar points explained in German, with German translations, lesson for lesson the same as `ko-grammar` (`translationOf`, no `sameAs`); built by `--pack ko-de` after `ko-grammar`; not yet reviewed by a person, teacher review pending (`REVIEW.md`) |
+| `ko-decks` | decks | ko | Eight Korean theme decks shown under Flashcards → Ready-made decks (#209, K17): survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers; each word named by its `ko-words` entry key (`krdict:<id>`, so homographs such as 사과 apple and apology stay apart; `decks.json`, `decks-json`), its pronunciation and meanings shown from the installed Basic Korean Dictionary packs; written for qinqin, CC BY 4.0, built from `server/tools/koreanpacks/theme-decks.json` by `go run ./tools/koreanpacks decks`; drafted by an AI model, then reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) |
 | `de-grammar-hr` | grammar | de | German grammar lessons explained in Croatian (≈ A1 to B2, 109 points), 4–8 examples per point with Croatian translations, written for qinqin by an AI model and checked by AI reviewers, CC BY 4.0; built from `authored/` by `scripts/build-grammar-pack.mjs --pack de`; qinqin's own selection and order of points; not reviewed by a native speaker |
 | `de-grammar-en` | grammar | de | The same German grammar points explained in English, for English speakers, with English translations, lesson for lesson the same as `de-grammar-hr` (`translationOf`, the same German examples); written for qinqin by an AI model, CC BY 4.0; built after `de-grammar-hr` by `scripts/build-grammar-pack.mjs --pack de-en`; reviewed by agents acting as English-speaking teachers of German, not yet by a person (`REVIEW.md`) |
 | `ja-grammar-openjlpt` | grammar | ja | OpenJLPT's 526 grammar points (N5 81, N4 98, N3 101, N2 123, N1 123; https://github.com/evanclan/OpenJLPT, release 0.3.0, commit `0d1d341`): pattern, meaning, formation, notes, 2–3 examples with kana readings and translations; **CC BY-SA 4.0** (OpenJLPT contributors; `LICENSE` is the legal code), not CC BY; generated by `scripts/build-openjlpt-grammar.mjs --openjlpt <dir>` (`--check` for staleness), never edited by hand; 328 points carry `sameAs` links to the `ja-grammar` lesson teaching the same point (`scripts/openjlpt-grammar/overlaps.tsv`); no fill-the-gap answers, so practice is word order; levels are OpenJLPT's, not official |
@@ -148,8 +148,10 @@ means false. The full limits are enforced by
 
 The other hand-written samples live in `plugins/samples/`, outside the default
 seed root. The DICTIONARIES `zh-mini` (pinyin → bopomofo, traditional
-variants) and `ja-mini` (kana readings, romaji search) are keyed by written
-form, so next to CC-CEDICT and JMdict they would add a second,
+variants), `ja-mini` (kana readings, romaji search) and `es-mini` (four
+Spanish words; the former demo pack `es-demo`, retired once the Spanish
+packs were pinned, #207) are keyed by written form, so next to CC-CEDICT,
+JMdict and `es-words` they would add a second,
 part-of-speech-less card for the same words, ranked first. The LEVEL packs
 `hsk-mini` (word levels with derived character levels) and `jlpt-mini` (an N5
 sample) would add a second, duplicate badge next to the bundled HSK 3.0 and
@@ -364,3 +366,8 @@ English packs with Russian, and the German packs only when German meanings are c
 meaning language and licence; a pack under `plugins/data` or a pin row that breaks its kind, or a `ru` pack that is
 not declared, is a problem. A new Russian pack is added to `RUSSIAN_PACKS` and to `docs/sources.md`, "Russian", in
 the same change.
+
+Portuguese and Spanish follow the same rules. The Spanish packs (#207: `es-words`, `es-forms`, `es-frequency`,
+`es-levels`, `enwiktionary-es-en`, `dewiktionary-es-de`, `es-sentences-tatoeba-en`, `es-sentences-tatoeba-de`) are
+pinned from the `data-2026-12-23` release, rows with language `es` and gloss `-` or `de`; they are declared in
+`SPANISH_PACKS` and in `docs/sources.md`, "Spanish (#207)". They replace the retired demo dictionary `es-demo`.

@@ -127,6 +127,7 @@
 	"apiError.noSpeech": "Penyedia ini tiada suara AI. Pilih OpenAI atau Google Gemini.",
 	"apiError.noSubscription": "Belum ada peranti yang melanggan pemberitahuan tolak web.",
 	"apiError.noVision": "Model ini tidak boleh membaca foto. Gunakan bacaan luar talian.",
+	"apiError.notEmpty": "Ruang kerja ini sudah mengandungi sesuatu, jadi ia dikekalkan.",
 	"apiError.notEnabled": "Log masuk dua langkah dengan aplikasi pengesah tidak dihidupkan.",
 	"apiError.notFound": "Ini tidak ditemui. Ia mungkin telah dipadam.",
 	"apiError.notImplemented": "Ini tidak tersedia di sini.",

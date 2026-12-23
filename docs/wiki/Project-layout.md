@@ -17,7 +17,7 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `server/internal/ai`, `journal`, `mail`, `i18n` | AI providers, the journal's storage, photos and OCR, the mail queue and its catalogue (`mail/messages/`), the Go message formatter |
 | `server/internal/features`, `keyed`, `grammar` | The feature switches, the keyed rows store, grammar packs and the `grammar` lesson-run event |
 | `server/internal/lang` | Language code packs, the language registry and the language profiles (`profile.go`) |
-| `server/internal/deckpacks`, `lemmaforms`, `seedchoice` | Ready-made theme decks from deck packs (resolved against the installed dictionaries when asked for); the form index of inflected words (`lemma-forms` packs: Russian, Portuguese, Malay); the study and meaning languages a server installs (Setup, `QINQIN_SEED_LANGUAGES`, the image build's `DATA_LANGUAGES`) |
+| `server/internal/deckpacks`, `lemmaforms`, `seedchoice` | Ready-made theme decks from deck packs (resolved against the installed dictionaries when asked for); the form index of inflected words (`lemma-forms` packs: Russian, Portuguese, Malay, Lithuanian); the study and meaning languages a server installs (Setup, `QINQIN_SEED_LANGUAGES`, the image build's `DATA_LANGUAGES`) |
 | `server/internal/groupboard`, `socialmilestones`, `problemreports` | A group's weekly board (computed from the event log; only who is on it is stored); the days the community achievements count; problem reports, the administrators' inbox and its reader keys |
 | `server/internal/writehold` | Holds the start of a long writer's stamps so a sync round that begins meanwhile does not skip its rows |
 | `server/internal/webdist`, `httpcache` | The embedded web app (strong ETags, the build's precompressed brotli and gzip copies); the shared `If-None-Match` and `Accept-Encoding` helpers |
@@ -31,7 +31,7 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `plugins/data/` | Bundled seed packs (dictionaries, the Jiten frequency list, the level lists, the KanjiVG component index, the demos) with their licences and attribution notices; `plugins/data/README.md` documents the formats. The large ones are remote packs, not in git: `remote-packs.tsv` pins them and `make data` downloads them here (gitignored) |
 | `plugins/data-local/` | Gitignored: local-only packs with unclear or restrictive licences |
 | `plugins/data-strokes/`, `plugins/data-audio/`, `plugins/data-fonts/` | Gitignored: the built stroke pack, fetched audio packs and built font packs |
-| `plugins/samples/` | Hand-written samples, not seeded by default: dictionaries `zh-mini` and `ja-mini`, level packs `hsk-mini` and `jlpt-mini` (`qinqin seed --packs plugins/samples`) |
+| `plugins/samples/` | Hand-written samples, not seeded by default: dictionaries `zh-mini`, `ja-mini` and `es-mini`, level packs `hsk-mini` and `jlpt-mini` (`qinqin seed --packs plugins/samples`) |
 | `docs/contracts/` | The client contracts with their JSON fixtures ([API overview](API-Overview#contracts-for-client-implementers)) |
 | `docs/architecture/` | The [architecture records](https://github.com/Elaktrato/qinqin/tree/develop/docs/architecture): the rules of the code's structure and how each is enforced ([Development](Development#architecture-records)) |
 | `docs/sources.md` | The data sources and licence decisions |

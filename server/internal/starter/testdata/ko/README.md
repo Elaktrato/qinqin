@@ -11,4 +11,6 @@ each built pack, and at https://creativecommons.org/licenses/by-sa/2.0/kr/legalc
 published as a release zip), not repository content, so the tests keep this cut.
 
 Rewrite it after the set or the packs change: build the packs, then run
-`QINQIN_KO_PACKS=<build dir> go test ./internal/starter -run TestWriteKoreanFixture` from `server/` and read the diff.
+`QINQIN_KO_PACKS=<build dir> go test ./internal/starter -run TestWriteKoreanFixture` from `server/` and read the diff. Owed: the cut predates the
+meaning build's sense rules of the ko-decks review (entities decoded; placeholder, romanization-only and repeated senses
+dropped), so it still shows krdict's raw senses until the next Korean data build is at hand.

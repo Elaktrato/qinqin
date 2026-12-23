@@ -25,3 +25,33 @@ export function hasHanScript(language: string): boolean {
 export function hanScriptPatch(script: HanScript): Record<string, unknown> {
 	return { [SCRIPT_KEY]: script };
 }
+
+/** An entry's written form and its other forms (the dictionary flags a traditional one `trad`). */
+export interface ScriptedEntry {
+	written: string;
+	forms?: readonly { text: string; flags?: readonly string[] }[];
+}
+
+/**
+ * inHanScript: the entry as a learner who chose `script` sees it: with traditional, its written form is the
+ * dictionary's traditional form where it has one (the simplified one then stands among the other forms, so an answer
+ * in either still counts); otherwise the same entry. The stored form stays readable with storedWritten: a card made
+ * from the shown entry keeps it, so cloze choices and a later switch back see what the dictionary stores.
+ */
+export function inHanScript<E extends ScriptedEntry>(entry: E, script: HanScript): E {
+	if (script !== 'traditional') return entry;
+	const trad = entry.forms?.find((f) => f.text !== entry.written && (f.flags ?? []).includes('trad'));
+	if (trad === undefined) return entry;
+	const others = (entry.forms ?? []).filter((f) => f !== trad);
+	return {
+		...entry,
+		written: trad.text,
+		storedWritten: entry.written,
+		forms: [{ text: entry.written, flags: [] }, ...others]
+	} as E;
+}
+
+/** storedWritten: the written form the dictionary stores, also of an entry inHanScript converted. */
+export function storedWritten(entry: { written: string }): string {
+	return (entry as { storedWritten?: string }).storedWritten ?? entry.written;
+}

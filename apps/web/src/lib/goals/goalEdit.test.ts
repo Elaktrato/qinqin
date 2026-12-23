@@ -15,7 +15,7 @@ import {
 const OPTIONS: MetricOption[] = [
 	{ metric: 'activity:review', label: 'Flashcard reviews', unit: 'count' },
 	{ metric: 'flashcards:new', label: 'New cards', unit: 'count' },
-	{ metric: 'flashcards:studyTime', label: 'Flashcard study time', unit: 'minutes' },
+	{ metric: 'flashcards:studyTime', label: 'Study time (cards and course lessons)', unit: 'minutes' },
 	{ metric: 'activity:read', label: 'Reading', unit: 'minutes' }
 ];
 

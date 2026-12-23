@@ -130,6 +130,14 @@ jobs:
             --version "$version" --out "$RUNNER_TEMP/packs"
           mv "$RUNNER_TEMP/packs/REPORT-wiktionary.md" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT-wiktionary.md" >> "$GITHUB_STEP_SUMMARY"
+      # The committed theme decks (ko-decks, K17) name ko-words keys: a build whose words lack one, or write it otherwise,
+      # stops here, and a decks.json that differs from theme-decks.json fails too.
+      - name: Check ko-decks against ko-words
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/koreanpacks decks --words "$RUNNER_TEMP/packs/ko-words" --out "$RUNNER_TEMP/decks.json"
+          cmp "$RUNNER_TEMP/decks.json" ../plugins/data/ko-decks/decks.json
       # FrequencyWords' README states "CC-by-sa-4.0 for content"; it is read again here into the summary.
       - name: Download FrequencyWords' Korean list at the pinned commit
         run: |

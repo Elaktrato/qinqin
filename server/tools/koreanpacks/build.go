@@ -126,6 +126,8 @@ func build(c buildConfig, out io.Writer) error {
 		var ms meaningStats
 		gl := meanings(built, p.krdictName, &ms)
 		gl, applied := applyOverrides(p.id, gl, ovs)
+		pruneSenses(gl, &ms)
+		tally(gl, &ms)
 		report += meaningReport(p.id, ms, applied)
 		m := meaningManifest(p.id, p.gloss, p.language, c.version, src)
 		data, err := entriesFile(gl)
@@ -185,6 +187,7 @@ func meaningReport(id string, ms meaningStats, applied int) string {
 	fmt.Fprintf(&b, "- senses whose lemma has more than six words (review candidates): %d\n", ms.longLemma)
 	fmt.Fprintf(&b, "- meanings left out (over 300 characters or a control character): %d; cut past the limits: %d\n", ms.dropped, ms.cut)
 	fmt.Fprintf(&b, "- words over 100 characters left out: %d\n", ms.longWord)
-	fmt.Fprintf(&b, "- overrides applied: %d\n\n", applied)
+	fmt.Fprintf(&b, "- overrides applied: %d\n", applied)
+	fmt.Fprintf(&b, "- senses left out, after the overrides: only the headword's romanization %d, only \"no equivalent expression\" %d, the same as an earlier sense %d\n\n", ms.romanized, ms.noEquivalent, ms.repeated)
 	return b.String()
 }

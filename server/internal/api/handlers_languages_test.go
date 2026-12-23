@@ -46,7 +46,7 @@ func seedSpanish(t *testing.T, sqlDB *sql.DB) {
 	for _, stmt := range []string{
 		`INSERT INTO languages (code, name, updated_at) VALUES ('es', 'Spanish', 't')`,
 		`INSERT INTO dictionaries (id, pack_id, name, version, license, attribution, updated_at)
-			VALUES (903, 'es-demo', 'es', '1', 'l', 'a', 't')`,
+			VALUES (903, 'es-words', 'es', '1', 'l', 'a', 't')`,
 		`INSERT INTO entries (id, language, kind, ext_key, updated_at) VALUES (9003, 'es', 'word', 'hola', 't')`,
 		`INSERT INTO senses (entry_id, dictionary_id, ord, updated_at) VALUES (9003, 903, 0, 't')`,
 	} {

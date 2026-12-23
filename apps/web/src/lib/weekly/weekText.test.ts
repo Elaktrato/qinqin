@@ -100,7 +100,7 @@ describe('rows', () => {
 	it('labels the built-in rows and the activity sources (one the catalogue does not know by its type)', () => {
 		expect(rowLabel(row('reviews', 1), [])).toBe('Reviews');
 		expect(rowLabel(row('newCards', 1), [])).toBe('New cards');
-		expect(rowLabel(row('studyTime', 1), [])).toBe('Flashcard study time');
+		expect(rowLabel(row('studyTime', 1), [])).toBe('Study time');
 		expect(rowLabel(row('reading', 1), [])).toBe('Reading');
 		expect(rowLabel(row('journal', 1), [])).toBe('Journal entries');
 		expect(rowLabel(row('activity:drill', 1), [drill])).toBe('drill');
@@ -190,7 +190,7 @@ describe('summaryLines', () => {
 		expect(lines.map((l) => l.term)).toEqual([
 			'Reviews',
 			'New cards',
-			'Flashcard study time',
+			'Study time',
 			'Reading',
 			'Journal entries',
 			'drill',
@@ -269,7 +269,7 @@ describe('summaryLines', () => {
 			rows: summary().rows.map((r) => (r.key === 'reading' ? { ...r, value: null, previous: null } : r))
 		});
 		expect(summaryLines(offline, [], null, true)[2]).toMatchObject({
-			value: '2 min (flashcards only)',
+			value: '2 min (without reading)',
 			comparison: null,
 			trend: null
 		});

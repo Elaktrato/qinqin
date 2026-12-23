@@ -82,6 +82,7 @@
 	"courses.player.say": "Poslušaj, a zatim naglas izgovori riječ.",
 	"courses.player.sayWord": "Izgovori",
 	"courses.player.scripts": "Vježbaj znakove u vježbi „Pisma“:",
+	"courses.player.scriptsPractice": "Kratki krug vježbe prije nego što nastaviš.",
 	"courses.player.test": "Test cjeline: {unit}",
 	"courses.player.testUnavailable": "Za ovaj test nije bilo moguće učitati sve riječi i gramatiku pa nije pokrenut i ništa nije zabilježeno. Provjeri vezu i pokušaj ponovno.",
 	"courses.question.again": "Još jednom",

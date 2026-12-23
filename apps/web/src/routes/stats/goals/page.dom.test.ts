@@ -132,7 +132,7 @@ describe('Progress → Goals (#363)', () => {
 
 	it('also today lists the other goals; a target row leads to the plan', async () => {
 		await ready();
-		expect(screen.getByRole('button', { name: /20 minutes of flashcard study\s*12 of 20/ })).toBeTruthy();
+		expect(screen.getByRole('button', { name: /20 minutes of study\s*12 of 20/ })).toBeTruthy();
 		expect(screen.getByText('1 of 4 more')).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'Set an exam target' }).getAttribute('href')).toBe('/plan');
 	});
@@ -153,7 +153,7 @@ describe('Progress → Goals (#363)', () => {
 
 	it('another goal can become the main goal from its sheet', async () => {
 		await ready();
-		await fireEvent.click(screen.getByRole('button', { name: /20 minutes of flashcard study/ }));
+		await fireEvent.click(screen.getByRole('button', { name: /20 minutes of study/ }));
 		const sheet = await screen.findByRole('dialog', { name: 'Goal' });
 		await fireEvent.click(within(sheet).getByRole('button', { name: 'Make main goal' }));
 		await waitFor(() => expect(saveGoals).toHaveBeenCalledTimes(1));

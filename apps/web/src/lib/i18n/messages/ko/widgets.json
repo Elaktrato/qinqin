@@ -14,7 +14,7 @@
 	"widgets.activity.title": "활동",
 	"widgets.activity.today": "오늘",
 	"widgets.activity.week.link": "이번 주 – ‘통계 → 주간’ 열기",
-	"widgets.activity.week.minutesToGo": "{count, plural, other {오늘 플래시카드 학습 #분 남음}}",
+	"widgets.activity.week.minutesToGo": "{count, plural, other {오늘 학습 #분 남음}}",
 	"widgets.activity.week.newCardsToGo": "{count, plural, other {오늘 새 카드 #장 남음}}",
 	"widgets.activity.week.points": "{count, plural, other {이번 주 #점}}",
 	"widgets.activity.week.toGo": "오늘 남은 목표: {amount}",

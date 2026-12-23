@@ -20,6 +20,7 @@ import {
 import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 import { isInWordReading, soundsAsWritten } from '#lib/languages/profiles.ts';
 import { wordStress } from '#lib/languages/stress.ts';
+import { storedWritten } from '#lib/languages/hanScript.ts';
 
 /**
  * The person's dictionaries as a card shows them (#503): their order and names, and the dictionaries left out — those
@@ -156,10 +157,13 @@ export interface VocabFaces {
  */
 function sentenceLines(entry: Entry, sentence: Sentence | null | undefined): string[] {
 	if (sentence === null || sentence === undefined) return [];
-	if (entry.written.length === 0 || ONE_KANA.test(entry.written) || !sentence.hanzi.includes(entry.written)) {
+	// The sentence is stored as the dictionary stores the word: a word shown in traditional characters is found by its
+	// stored form (lib/languages/hanScript.ts).
+	const word = storedWritten(entry);
+	if (word.length === 0 || ONE_KANA.test(word) || !sentence.hanzi.includes(word)) {
 		return [sentence.hanzi];
 	}
-	return [sentence.hanzi.split(entry.written).join(BLANK)];
+	return [sentence.hanzi.split(word).join(BLANK)];
 }
 
 /**

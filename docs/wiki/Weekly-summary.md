@@ -16,7 +16,7 @@ The **Previous week** and **Next week** arrows step through the weeks; at the ol
 |---|---|
 | Reviews | every flashcard review you graded (the same count as the heatmap and the daily goal) |
 | New cards | cards reviewed for the first time that week |
-| Flashcard study time | time spent answering cards, at most 60 seconds per card |
+| Study time | time spent answering cards, at most 60 seconds per card, and finished course lessons, at most 30 minutes each |
 | Reading | minutes read in the Reader |
 | Journal entries | journal entries written |
 | Other activity | each further activity type the server counted this week or last week (grammar lessons, drill answers, **Course lessons**: course lessons, unit tests and section exams, each once a day) |
@@ -26,7 +26,7 @@ The **Previous week** and **Next week** arrows step through the weeks; at the ol
 | Characters learned | Chinese and Japanese workspaces only: characters whose score reached 80 of 100 that week, as on the character map. This row appears a moment after the others ("Counting characters…") |
 | Daily goal | the days on which you reached your [daily goal](Daily-goals) out of the days it counted; today counts once its goal is reached |
 
-The page opens with a headline, the days active and the study time (flashcards and reading together, "4 of 7 days · 2 h 10 min"), and how that time compares with last week ("38 minutes more than last week"). Under it, **Activity by day** draws one bar per day of the week, sized by the day's points. **Compared with last week** (**Compared with the week before** for a past week) then lists every row of the table above with its value and its change; Days active, Streak, Daily goal and your other goals have no comparison. **Reached this week** names the [milestones](Milestones) of the week shown.
+The page opens with a headline, the days active and the study time (cards, course lessons and reading together, "4 of 7 days · 2 h 10 min"), and how that time compares with last week ("38 minutes more than last week"). Under it, **Activity by day** draws one bar per day of the week, sized by the day's points. **Compared with last week** (**Compared with the week before** for a past week) then lists every row of the table above with its value and its change; Days active, Streak, Daily goal and your other goals have no comparison. **Reached this week** names the [milestones](Milestones) of the week shown.
 
 ## Compared with last week
 
@@ -72,7 +72,7 @@ leave the page.
 
 ## The home widget
 
-**This week** shows the current week so far: reviews, new cards, study time (flashcards and reading together), days active with the day strip and the streak, each compared with last week up to the same weekday. Offline its study time is the flashcard time alone, marked "(flashcards only)". New accounts have it on the home page after the daily goal; an existing home layout is not changed (add it with **Edit home page** at the end of the home page, see [Editing the home page](Finding-your-way#editing-the-home-page)).
+**This week** shows the current week so far: reviews, new cards, study time (cards, course lessons and reading together), days active with the day strip and the streak, each compared with last week up to the same weekday. Offline its study time leaves reading out, marked "(without reading)". New accounts have it on the home page after the daily goal; an existing home layout is not changed (add it with **Edit home page** at the end of the home page, see [Editing the home page](Finding-your-way#editing-the-home-page)).
 
 ## Related
 
