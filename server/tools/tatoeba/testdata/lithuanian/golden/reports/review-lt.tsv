@@ -1,0 +1,18 @@
+rank	key	word	id	text	en	de
+1	jis|pronoun	jis	9000006	Jis yra didelis.	He is big.	Er ist groß.
+1	jis|pronoun	jis	9000002	Jis skaito seną knygą.	He is reading an old book.	Er liest ein altes Buch.
+1	jis|pronoun	jis	9000008	Jis skaito Petro knygą.	He is reading Peter's book.	
+2	knyga|noun	knyga	9000001	Aš skaitau knygą.	I am reading a book.	Ich lese ein Buch.
+2	knyga|noun	knyga	9000002	Jis skaito seną knygą.	He is reading an old book.	Er liest ein altes Buch.
+2	knyga|noun	knyga	9000008	Jis skaito Petro knygą.	He is reading Peter's book.	
+3	skaityti|verb	skaityti	9000001	Aš skaitau knygą.	I am reading a book.	Ich lese ein Buch.
+3	skaityti|verb	skaityti	9000002	Jis skaito seną knygą.	He is reading an old book.	Er liest ein altes Buch.
+3	skaityti|verb	skaityti	9000008	Jis skaito Petro knygą.	He is reading Peter's book.	
+4	būti|verb	būti	9000006	Jis yra didelis.	He is big.	Er ist groß.
+4	būti|verb	būti	9000003	Mes buvome namuose.	We were at home.	
+5	aš|pronoun	aš	9000001	Aš skaitau knygą.	I am reading a book.	Ich lese ein Buch.
+6	didelis|adjective	didelis	9000006	Jis yra didelis.	He is big.	Er ist groß.
+7	mes|pronoun	mes	9000003	Mes buvome namuose.	We were at home.	
+8	namas|noun	namas	9000003	Mes buvome namuose.	We were at home.	
+9	plaukti|verb	plaukti	9000004	Antis plaukia.	The duck is swimming.	
+10	senas|adjective	senas	9000002	Jis skaito seną knygą.	He is reading an old book.	Er liest ein altes Buch.

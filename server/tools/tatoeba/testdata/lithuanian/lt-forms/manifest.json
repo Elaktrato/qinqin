@@ -1,0 +1,10 @@
+{
+  "id": "lt-forms",
+  "name": "Lithuanian word forms (test fixture)",
+  "version": "fixture",
+  "type": "lemma-forms",
+  "language": "lt",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "forms-tsv"
+}

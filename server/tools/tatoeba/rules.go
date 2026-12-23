@@ -44,6 +44,9 @@ type Rules struct {
 	// Portuguese are the rules of the European Portuguese packs (#744),
 	// built by the portuguese command the same way, with a variety filter.
 	Portuguese *FiledRules `json:"portuguese,omitempty"`
+	// Lithuanian are the rules of the Lithuanian packs (#206), built by the
+	// lithuanian command as the Russian ones.
+	Lithuanian *FiledRules `json:"lithuanian,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -447,6 +450,14 @@ func (r Rules) check() error {
 	if r.Portuguese != nil {
 		if err := r.Portuguese.checkPortuguese(); err != nil {
 			return err
+		}
+	}
+	if r.Lithuanian != nil {
+		if err := r.Lithuanian.check("lithuanian"); err != nil {
+			return err
+		}
+		if r.Lithuanian.Variety != nil || r.Lithuanian.Context != nil || len(r.Lithuanian.HeldWords) > 0 {
+			return fmt.Errorf("lithuanian: the variety filter, the context rules and heldWords are Portuguese only")
 		}
 	}
 	for _, code := range sortedKeys(r.Languages) {

@@ -448,6 +448,36 @@
       "neverMarkers": ["facto", "factos", "contacto", "contactos", "contactar", "pacto", "pactos", "impacto", "impactos", "secção", "secções", "ficção", "convicção", "convicções", "opção", "opções", "corrupção", "dicção", "intersecção", "sector", "sectores", "sectorial", "expectativa", "expectativas", "característica", "características", "característico", "característicos", "caracterizar", "subtil", "subtis", "húmido", "húmida", "humidade", "amnistia", "indemnizar", "indemnização", "connosco", "estômago", "estômagos", "fêmea", "fêmeas", "sêmola", "sêmolas", "sêmea", "sêmeas", "êmulo", "êmulos", "cômoro", "cômoros", "dêmos", "Jérôme", "trem de aterragem", "trens de aterragem", "trem de cozinha", "trens de cozinha", "abacaxi", "abacaxis", "caipirinha", "caipirinhas", "cachaça", "samba", "sambas", "favela", "favelas", "capoeira", "feijoada", "forró", "açaí", "guaraná", "maracujá", "caju", "mandioca", "tapioca", "piranha", "capivara", "carioca", "paulista", "gaúcho", "candomblé", "Rio de Janeiro", "Primeiro de Abril", "carácter", "bastantes", "periferia", "periferias", "ilha", "ilhas", "mina", "minas", "xixi", "jacaré", "jacarés", "mp", "hein", "experimento", "experimentos", "conectar", "curry", "suco gástrico", "sucos gástricos", "cachorro-quente", "cachorros-quentes"]
     }
   },
+  "lithuanian": {
+    "notes": [
+      "The Lithuanian packs (#206), built by `go run ./tools/tatoeba lithuanian` in the lithuanian-packs workflow from Tatoeba's per-language files, lemmatised through lt-forms (and the AI-written lt-forms-ai) and filed under the lt-words (and lt-words-ai) entries by their keys; a group's reading is the entry's accented form.",
+      "One pack per translation language (the one-pair rule, docs/sources.md R0.3); the shared rules above (tags, reviews, orphans, maxPerWord) apply. Sentences are filed shortest first, at most 200 characters; a word spelled like a headword is a form of it, as for Portuguese.",
+      "A word the form index leads to several lemmas, a lemma with several lt-words entries of its part of speech (antis \"duck\" and antis \"bosom\") and a name are not filed; the counts are in report-lt.txt.",
+      "skip-lt.tsv beside this file holds the sentences a teacher review leaves out; it is empty until the first review of a lithuanian-packs run's review-lt.tsv."
+    ],
+    "tatoeba": "lit",
+    "minRunes": 4,
+    "maxRunes": 200,
+    "minCoverage": 1,
+    "nameShare": 0.5,
+    "nameMinCount": 3,
+    "denyWords": [],
+    "skipWords": [],
+    "reviewWords": 1500,
+    "packs": [
+      {
+        "packId": "lt-sentences-tatoeba-en",
+        "name": "Tatoeba Lithuanian sentences with English translations",
+        "translation": "eng"
+      },
+      {
+        "packId": "lt-sentences-tatoeba-de",
+        "name": "Tatoeba Lithuanian sentences with German translations",
+        "translation": "deu",
+        "glossLanguage": "de"
+      }
+    ]
+  },
   "languages": {
     "ja": {
       "tatoeba": "jpn",

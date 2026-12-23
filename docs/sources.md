@@ -1202,10 +1202,19 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 | **Lithuanian word forms (AI-written)** (`lt-forms-ai`) | language-only (`-`) | Frequent forms that lead to their word (pamiršau: pamiršti), no grammemes | CC BY-SA 4.0 (same) | same |
 | **AI Lithuanian–English meanings** (`lt-en-ai`) | lt→en (`-`) | The English meanings of the `lt-words-ai` words | CC BY-SA 4.0 (same) | same |
 | **AI Lithuanian–German meanings** (`lt-de-ai`) | lt→de (`de`) | The German meanings of the `lt-words-ai` words and of the `lt-words` words German Wiktionary gives none, the latter written from English Wiktionary's meanings (hence CC BY-SA) | CC BY-SA 4.0 (same; English Wiktionary contributors) | `ai-gaps.jsonl.gz` and `ai-de.jsonl.gz` beside the tool |
+| **Tatoeba sentences, English** (`lt-sentences-tatoeba-en`) | sentences, en (`-`) | Lithuanian sentences with an English translation, filed under the `lt-words` (and `lt-words-ai`) entries | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`lit`, `eng`, `lit-eng_links`), the export's tags, user languages and reviews |
+| **Tatoeba sentences, German** (`lt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`lit`, `deu`, `lit-deu_links`) |
 
 The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
-and notice, so a server can leave them out. Nobody has checked their lines one by one. All nine are built by
+and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by
 `server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and are not pinned yet.
+
+The two sentence packs are built by `server/tools/tatoeba lithuanian` in the same workflow, after `lt-forms`, as the
+Russian ones are (above): the same licence check of Tatoeba's downloads page on the day of the download, the shared
+filter of `rules.json`, only sentences every word of which `lt-forms`, `lt-forms-ai` or a headword knows; each word
+filed under its entry, a group carrying the entry's accented form as its reading; a word that leads to several lemmas,
+or a lemma with several entries of its part of speech (*antis*), is not filed. `skip-lt.tsv` beside the tool holds the
+sentences a teacher review leaves out (empty until the first review of a run's `review-lt.tsv`).
 
 ## Spanish (#207)
 
