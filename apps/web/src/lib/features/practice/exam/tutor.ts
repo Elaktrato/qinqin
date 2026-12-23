@@ -23,23 +23,38 @@ export function tutorFacts(
 	const s = scoreExam(r);
 	const facts: string[] = [];
 	const parts: string[] = [];
-	if (s.knowledge.total > 0) {
-		parts.push(`language knowledge (vocabulary and grammar) ${s.knowledge.right} of ${s.knowledge.total} right`);
+	if (s.scoring === 'hsk') {
+		for (const p of s.hskParts) {
+			const what = p.section === 'writing' ? 'writing (characters from pinyin)' : p.section;
+			parts.push(`${what} ${p.right} of ${p.total} right`);
+		}
+	} else {
+		if (s.knowledge.total > 0) {
+			parts.push(
+				`language knowledge (vocabulary and grammar) ${s.knowledge.right} of ${s.knowledge.total} right`
+			);
+		}
+		if (s.reading.total > 0) parts.push(`reading ${s.reading.right} of ${s.reading.total} right`);
 	}
-	if (s.reading.total > 0) parts.push(`reading ${s.reading.right} of ${s.reading.total} right`);
 	facts.push(`Scores: ${parts.join('; ')}; ${questionsOf(r.items).length} questions in all.`);
 	for (const m of missedQuestions(r).slice(0, MAX_TUTOR_MISSED)) {
 		const what =
 			m.q.stem.trim() !== ''
 				? cut(oneLine(m.q.stem), 160)
 				: `blank ${m.item.questions.indexOf(m.q) + 1} of a text`;
-		const chose = m.chosen === null ? 'no answer' : `chose "${cut(oneLine(m.q.choices[m.chosen]), 60)}"`;
+		const chose =
+			m.chosen === null
+				? 'no answer'
+				: typeof m.chosen === 'string'
+					? `wrote "${cut(oneLine(m.chosen), 60)}"`
+					: `chose "${cut(oneLine(m.q.choices[m.chosen] ?? ''), 60)}"`;
+		const right = m.q.accept !== undefined ? m.q.accept[0] : (m.q.choices[m.q.answer] ?? '');
 		const tests = m.q.tests?.word
 			? `; tests the word ${m.q.tests.word.form}${m.q.tests.word.reading ? ` (${m.q.tests.word.reading})` : ''}`
 			: m.q.tests?.grammar
 				? `; tests the grammar point ${grammarTitle(m.q.tests.grammar)}`
 				: '';
-		const line = `Missed (${m.item.type}): ${what} — ${chose}, right "${cut(oneLine(m.q.choices[m.q.answer]), 60)}"${tests}.`;
+		const line = `Missed (${m.item.type}): ${what} — ${chose}, right "${cut(oneLine(right), 60)}"${tests}.`;
 		facts.push(cut(oneLine(line), MAX_TUTOR_FACT));
 	}
 	return facts;

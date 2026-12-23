@@ -9,6 +9,7 @@
 	import { useSession } from '#lib/context/context.ts';
 	import type { StudyEventBody, Workspace } from '#lib/api/types.ts';
 	import { loadStudyHistory } from '#lib/studycore/data.ts';
+	import { readHanScript } from '#lib/languages/hanScript.ts';
 	import { PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { practiceHref, type PracticeRoute } from '../route';
 	import { getExamPack, listExamPacks } from './api';
@@ -24,6 +25,7 @@
 		type ExamPlan
 	} from './exam';
 	import type { ExamPack, ExamPackInfo } from './pack';
+	import { scriptedExam } from './examScript';
 	import { clearRunning, examStorage, loadRunning, saveRunning, secondsLeft, type RunningExam } from './running';
 	import ExamHome from './ExamHome.svelte';
 	import ExamStart from './ExamStart.svelte';
@@ -162,11 +164,19 @@
 			// False and still running: it could not be kept (the error shows); gone: another tab handed it in.
 			if (!(await handIn(running, false)) && running !== null) return;
 		}
-		const items = drawExam(pack, plan, seenItems(history?.exams ?? [], pack.packId));
+		const { items, instructions } = await scriptedExam(
+			{
+				items: drawExam(pack, plan, seenItems(history?.exams ?? [], pack.packId)),
+				instructions: Object.fromEntries(pack.types.map((x) => [x.type, x.instruction]))
+			},
+			pack.language,
+			readHanScript(workspace.settings)
+		);
 		const exam: RunningExam = {
 			pack: pack.packId,
 			version: pack.version,
 			level: pack.level,
+			scoring: pack.scoring,
 			mode: plan.mode,
 			...(plan.part !== undefined ? { part: plan.part } : {}),
 			minutes: planMinutes(pack, plan),
@@ -175,7 +185,7 @@
 			answers: {},
 			flagged: [],
 			translated,
-			instructions: Object.fromEntries(pack.types.map((x) => [x.type, x.instruction]))
+			instructions
 		};
 		running = exam;
 		handInError = '';

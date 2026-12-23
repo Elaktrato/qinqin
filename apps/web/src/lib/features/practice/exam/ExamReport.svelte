@@ -31,8 +31,18 @@
 	import type { ExamNote, ExamRecord } from './exam';
 	import ExamPassage from './ExamPassage.svelte';
 	import ExamStem from './ExamStem.svelte';
-	import { examTitle, sectionLabel, typeLabel } from './labels';
-	import { PART_MAX, PART_MINIMUM, byType, missedGrammar, missedQuestions, missedWords, scoreExam } from './report';
+	import { choiceMark, examTitle, sectionLabel, typeLabel } from './labels';
+	import {
+		HSK_PART_MAX,
+		PART_MAX,
+		PART_MINIMUM,
+		byType,
+		missedGrammar,
+		missedQuestions,
+		missedWords,
+		scoreExam,
+		type Missed
+	} from './report';
 	import { tutorFacts } from './tutor';
 
 	let {
@@ -58,6 +68,15 @@
 	const wrong = $derived(missedQuestions(record));
 	const words = $derived(missedWords(record));
 	const grammar = $derived(missedGrammar(record));
+	const letters = $derived(record.scoring === 'hsk');
+	const mark = (i: number) => choiceMark(i, letters);
+	// The line under a missed question: what was chosen or written, and the answer.
+	function missedSub(m: Missed): string {
+		const answer = m.q.accept !== undefined ? m.q.accept[0] : mark(m.q.answer);
+		if (m.chosen === null || m.chosen === '') return t('practice.exam.report.notAnswered', { answer });
+		if (typeof m.chosen === 'string') return t('practice.exam.report.youWrote', { written: m.chosen, answer });
+		return t('practice.exam.report.youChose', { chosen: mark(m.chosen), answer });
+	}
 
 	const title = $derived(
 		t(
@@ -198,11 +217,25 @@
 		score={{ value: s.total, max: s.max, text: t('practice.exam.report.points', { score: s.total, max: s.max }) }}
 	/>
 	<p class="estimate">
-		{s.partOnly ? t('practice.exam.report.estimatePart') : t('practice.exam.report.estimate')}
+		{s.scoring === 'hsk'
+			? t('practice.exam.report.estimateHsk')
+			: s.partOnly
+				? t('practice.exam.report.estimatePart')
+				: t('practice.exam.report.estimate')}
 	</p>
 
 	<Section title={t('practice.exam.report.byPart')}>
-		{#if s.knowledge.total > 0}
+		{#each s.hskParts as p (p.section)}
+			<BarRow
+				label={sectionLabel(p.section)}
+				value={t('practice.exam.report.ofMax', { score: p.scaled, max: HSK_PART_MAX })}
+				share={p.scaled / HSK_PART_MAX}
+				sub={p.section === 'writing'
+					? t('practice.exam.report.writingSub', { right: p.right, total: p.total })
+					: t('practice.exam.report.partRight', { right: p.right, total: p.total })}
+			/>
+		{/each}
+		{#if s.scoring === 'jlpt' && s.knowledge.total > 0}
 			<BarRow
 				label={t('practice.exam.report.knowledge')}
 				value={t('practice.exam.report.ofMax', { score: s.knowledge.scaled, max: PART_MAX })}
@@ -216,7 +249,7 @@
 				})}
 			/>
 		{/if}
-		{#if s.reading.total > 0}
+		{#if s.scoring === 'jlpt' && s.reading.total > 0}
 			<BarRow
 				label={t('practice.exam.report.reading')}
 				value={t('practice.exam.report.ofMax', { score: s.reading.scaled, max: PART_MAX })}
@@ -358,9 +391,7 @@
 					<li>
 						<Row
 							label={t('practice.exam.report.missedLabel', { n: m.n, type: typeLabel(m.item.type) })}
-							sub={m.chosen === null
-								? t('practice.exam.report.notAnswered', { answer: m.q.answer + 1 })
-								: t('practice.exam.report.youChose', { chosen: m.chosen + 1, answer: m.q.answer + 1 })}
+							sub={missedSub(m)}
 							onclick={paper ? undefined : () => (openQ[m.q.id] = !openQ[m.q.id])}
 							chevron={!paper}
 							expanded={paper ? undefined : !!openQ[m.q.id]}
@@ -371,22 +402,37 @@
 									<ExamPassage texts={m.item.texts} {lang} />
 								{/if}
 								{#if m.q.stem}<ExamStem text={m.q.stem} {lang} size="m" />{/if}
-								<ol class="answers" {lang}>
-									{#each m.q.choices as c, i (i)}
-										<li
-											class:right={i === m.q.answer}
-											class:wrong={i === m.chosen && i !== m.q.answer}
-										>
-											<span class="n">{i + 1}</span>
-											<span class="c">{c}</span>
-											{#if i === m.q.answer}<Tag>
-													{t('practice.exam.report.answer')}
-												</Tag>{:else if i === m.chosen}<Tag>
-													{t('practice.exam.report.yourPick')}
-												</Tag>{/if}
+								{#if m.q.accept !== undefined}
+									<ol class="answers" {lang}>
+										<li class="right">
+											<span class="c">{m.q.accept.join(' / ')}</span>
+											<Tag>{t('practice.exam.report.answer')}</Tag>
 										</li>
-									{/each}
-								</ol>
+										{#if typeof m.chosen === 'string' && m.chosen !== ''}
+											<li class="wrong">
+												<span class="c">{m.chosen}</span>
+												<Tag>{t('practice.exam.report.yourPick')}</Tag>
+											</li>
+										{/if}
+									</ol>
+								{:else}
+									<ol class="answers" {lang}>
+										{#each m.q.choices as c, i (i)}
+											<li
+												class:right={i === m.q.answer}
+												class:wrong={i === m.chosen && i !== m.q.answer}
+											>
+												<span class="n">{mark(i)}</span>
+												<span class="c">{c}</span>
+												{#if i === m.q.answer}<Tag>
+														{t('practice.exam.report.answer')}
+													</Tag>{:else if i === m.chosen}<Tag>
+														{t('practice.exam.report.yourPick')}
+													</Tag>{/if}
+											</li>
+										{/each}
+									</ol>
+								{/if}
 								{#if m.q.explanation[getLanguage()] ?? m.q.explanation.en}
 									<p class="why">{m.q.explanation[getLanguage()] ?? m.q.explanation.en}</p>
 								{/if}
