@@ -396,6 +396,50 @@
 		]
 	},
 	{
+		"id": "n1-info-search-0013",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "ひなた野市立 つつじ保育園　一時預かりのご案内\n\n保護者の方のお仕事や通院、休養などのために、お子さんを一日または半日お預かりします。\n\n【対象】市内に住む、生後6か月から小学校入学前までのお子さん\n\n【利用料金】（お子さん一人、1回）\n| 区分 | 時間 | 3歳未満 | 3歳以上 |\n| 1日 | 8:30〜16:30 | 2,600円 | 1,600円 |\n| 午前 | 8:30〜12:30 | 1,500円 | 900円 |\n| 午後 | 12:30〜16:30 | 1,300円 | 800円 |\n・年齢は、利用する日の満年齢で数えます。\n・きょうだいを同じ日に預ける場合、二人目のお子さんの利用料金は半額です。\n\n【そのほかの費用】（お子さん一人につき。年齢にかかわらず同じで、二人目の割引はありません）\n・延長：16:30以降は、30分ごとに250円（18:00まで）\n・給食：300円（1日・午前の区分。お弁当を持参する場合は不要）\n・おやつ：100円（1日・午後の区分）\n\n【初めて利用する方】\n・利用の予約をする前に、お子さんと一緒に面談を受けてください。\n・面談は、毎週火曜日と木曜日の14時から行います。前日までに電話でお申し込みください。\n・面談で確認した内容を園内で共有するため、利用の予約は、面談の翌日から受け付けます。\n\n【予約】\n・利用日の1か月前から3日前まで、電話または窓口で受け付けます（平日9:00〜17:00）。\n・定員は1日8名で、先着順です。\n\n【キャンセル】\n・前日の17時までにご連絡ください。それ以降は、給食とおやつの費用をいただきます。\n\n【休園日】土曜日、日曜日、祝日、年末年始"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-info-search-0013-1",
+				"stem": "高田さんは、5歳の長女と、先週3歳になったばかりの長男を、同じ日の8時30分から17時まで預けるつもりである。給食とおやつは二人とも頼む。長男を二人目とすると、高田さんが払う金額は、全部でいくらになるか。",
+				"choices": [
+					"4,200円",
+					"4,500円",
+					"3,700円",
+					"3,450円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Both children count as 3 or over: 1,600 yen for the first and half of that, 800 yen, for the second, 2,400 yen in all. Lunch (300 × 2), snacks (100 × 2) and half an hour of extra time (250 × 2) add 1,300 yen: 3,700 yen. 3,450 yen counts the extra time for one child only, 4,500 yen leaves out the half price for the second child, and 4,200 yen charges the son at the rate for under-threes (1,300 yen after the reduction).",
+					"ja": "長男も3歳になっているので、二人とも3歳以上の料金である。一人目が1,600円、二人目は半額の800円で、合わせて2,400円になる。給食が300円×2人、おやつが100円×2人、30分の延長が250円×2人で合計1,300円なので、全部で3,700円である。3,450円は延長を一人分しか数えなかった金額、4,500円は二人目の半額を忘れた金額、4,200円は長男を3歳未満の料金（半額で1,300円）で計算した金額である。"
+				}
+			},
+			{
+				"id": "n1-info-search-0013-2",
+				"stem": "今日は5月10日（月）である。市内に住む小林さんは、5月21日（金）に、この保育園の一時預かりを初めて利用したい。小林さんはどうすればよいか。",
+				"choices": [
+					"電話で申し込んで18日（火）に面談を受け、その日のうちに窓口で予約の手続きをする。",
+					"電話で申し込んで13日（木）までに面談を受け、18日（火）までに予約をする。",
+					"電話で申し込んで20日（木）までに面談を受け、面談の翌日に子どもを預ける。",
+					"今日のうちに電話で21日の予約を取り、18日（火）までに面談を受ける。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Bookings close three days before, on Tuesday the 18th, and can be made only from the day after the interview. Interviews are on Tuesdays and Thursdays, so the last one in time is on Thursday the 13th. After an interview on the 18th a booking is possible only from the 19th, which is too late, and so is an interview on the 20th. A first-time user has to have the interview before booking, so the order cannot be reversed.",
+					"ja": "予約の締め切りは利用日の3日前の18日（火）で、予約ができるのは面談の翌日からである。面談は火曜日と木曜日なので、間に合う最後の面談は13日（木）になる。18日に面談を受けると、予約は19日からとなり、締め切りに間に合わない。20日の面談も同じ理由で遅すぎる。初めて利用する人は、予約の前に面談を受けなければならないので、先に予約を取ることはできない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-info-search-0014",
 		"section": "reading",
 		"type": "info-search",

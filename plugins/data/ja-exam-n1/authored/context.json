@@ -1472,6 +1472,167 @@
 		}
 	},
 	{
+		"id": "n1-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "叔父は当たり障りのない世間話を続けていたが、帰り際になってようやく、実は店を畳むつもりだと（　　）。",
+		"choices": [
+			"切り出した",
+			"打ち出した",
+			"割り出した",
+			"聞き出した"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "切り出す: to bring up something that is hard to say, here after a long stretch of small talk. 聞き出す is to get information out of someone, 割り出す to work something out by calculation or reasoning, and 打ち出す to come out publicly with a policy or line.",
+			"ja": "「切り出す」は、言いにくい話や大事な話を始めること。世間話の後でようやく本題に入ったという流れに合う。「聞き出す」は相手から情報を引き出すこと、「割り出す」は計算や推理によって答えを見つけること、「打ち出す」は方針や主張をはっきりと世に示すことで、いずれも個人的な打ち明け話を始める意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "切り出す",
+				"reading": "きりだす"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "犬の鳴き声をめぐる口げんかがもとで、隣り合う二軒の関係はすっかり（　　）、今では回覧板さえ無言で手渡されている。",
+		"choices": [
+			"くじけて",
+			"しおれて",
+			"こじれて",
+			"かすれて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "関係がこじれる: a relationship turns sour and is hard to mend. くじける is said of one's spirit or will giving way, しおれる of flowers wilting or a person losing heart, and かすれる of a voice or a line of ink becoming faint and rough.",
+			"ja": "「関係がこじれる」は、人と人との間がもつれて、元に戻りにくくなること。「くじける」は意欲や勢いが途中で弱ることで、「気持ちがくじける」のように使う。「しおれる」は草花が水分を失ってぐったりすることや、人が元気をなくすこと、「かすれる」は声がはっきり出なくなったり、文字の墨が薄く切れ切れになったりすることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "こじれる",
+				"reading": "こじれる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "精密な機械時計の内部では、目に見えないほど小さなほこりでさえ、（　　）な故障の原因になることがある。",
+		"choices": [
+			"徹底的",
+			"致命的",
+			"強制的",
+			"悲観的"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "致命的な故障: a fatal failure, one from which the watch cannot recover. 徹底的 (thorough) describes how an action is carried out, 悲観的 (pessimistic) a way of looking at things, and 強制的 (forcible) making someone do something.",
+			"ja": "「致命的」は、取り返しがつかないほど重大な様子を表し、「致命的な故障」で、動かなくなってしまうような故障をいう。「徹底的」は「徹底的に調べる」のように、行いが隅々まで行き届く様子、「悲観的」は物事を悪いほうに考える様子、「強制的」は無理にさせる様子で、いずれも故障の重大さは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "致命的",
+				"reading": "ちめいてき"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "「どうぞお気遣いなく」と言いながら、弟の目は菓子の皿に釘付けで、（　　）は隠しようもなかった。",
+		"choices": [
+			"本音",
+			"本題",
+			"本領",
+			"本筋"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "本音: what one really thinks, as opposed to what one says. 本筋 is the main line of a story or argument, 本題 the main subject of a talk, and 本領 the special ability in which someone shows their true worth.",
+			"ja": "「本音」は、口に出した言葉の裏にある本当の気持ちのこと。遠慮する言葉とは逆に、菓子を食べたいという気持ちが目に表れている。「本筋」は話や議論の中心となる筋道、「本題」は話の中心となる題目、「本領」はその人が本来持っている優れた力のことで、菓子を見つめる目に表れるものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "本音",
+				"reading": "ほんね"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "医学書の余白まで埋め尽くした母の書き込みから、息子の病を何とか治したいという思いが（　　）と伝わってくる。",
+		"choices": [
+			"いそいそ",
+			"ひそひそ",
+			"ひしひし",
+			"まじまじ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ひしひしと伝わる: to come across strongly and be keenly felt. まじまじ goes with staring at something (まじまじと見る), いそいそ with doing something in a happy, eager way, and ひそひそ with talking in whispers.",
+			"ja": "「ひしひしと」は、気持ちや厳しさなどが強く身に迫って感じられる様子で、「伝わる」「感じる」とよく一緒に使う。「まじまじと」は「まじまじと見る」のように、じっと見つめる様子、「いそいそと」はうれしそうに動く様子、「ひそひそと」は小声で話す様子を表し、思いの伝わり方を表す語ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ひしひし",
+				"reading": "ひしひし"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "二度と台所には立たないと宣言していた父だが、孫にホットケーキをせがまれると、あっさり前言を（　　）した。",
+		"choices": [
+			"撤去",
+			"返上",
+			"却下",
+			"撤回"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "前言を撤回する: to take back what one has said. 撤去 is removing an object such as a building or a bicycle, 返上 is giving back something received or doing without it (a title, a holiday, a bad name), and 却下 is turning down a request or application made by someone else.",
+			"ja": "「前言を撤回する」は、一度言ったことを取り消すこと。「撤去」は建物や放置自転車などの物を取り除くこと、「返上」は「汚名を返上する」「休日を返上する」のように、受けたものを返したり使わずに済ませたりすることを表す。「却下」は、ほかの人の申請や要求を退けることなので、自分の言葉を取り消す場合には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "撤回",
+				"reading": "てっかい"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "決まった順路をなくし、展示室の（　　）を一新したところ、来館者は思い思いに足を止めて見るようになった。",
+		"choices": [
+			"レイアウト",
+			"ジャンル",
+			"アングル",
+			"サイクル"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "レイアウト: the layout, how things are arranged in a space. アングル is the angle from which something is photographed or viewed, サイクル a cycle that repeats, and ジャンル a genre or category; none of these is something one renews in an exhibition room by doing away with the fixed route.",
+			"ja": "「レイアウト」は、限られた空間に物をどう配置するかということ。順路をなくし、展示品の置き方を新しくしたという内容に合う。「アングル」は写真などの角度、「サイクル」は繰り返される周期、「ジャンル」は作品などの種類のことで、展示室の中での物の置き方は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "レイアウト",
+				"reading": "れいあうと"
+			}
+		}
+	},
+	{
 		"id": "n1-context-0088",
 		"section": "vocab",
 		"type": "context",

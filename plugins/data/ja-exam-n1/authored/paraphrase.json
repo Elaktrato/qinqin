@@ -1242,6 +1242,144 @@
 		}
 	},
 	{
+		"id": "n1-paraphrase-0069",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "知人から譲り受けた古い踏み台を、母は今も__重宝している__。",
+		"choices": [
+			"大事にしまっている",
+			"手放せずに困っている",
+			"自慢に思っている",
+			"何かと役立てている"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "重宝する: to find something handy and use it a lot, so 何かと役立てている (puts it to use in all sorts of ways). The characters 重 and 宝 may suggest a treasure, but the word is about usefulness, not about putting something safely away (大事にしまっている) or being proud of it (自慢に思っている). 手放せずに困っている means being stuck with it, which is nearly the opposite.",
+			"ja": "「重宝する」は、便利なものとしてよく使うことで、「何かと役立てている」が近い。「重」「宝」という漢字から宝物を想像しやすいが、大切に保管したり、人に自慢したりするという意味ではない。「手放せずに困っている」は、役に立つと感じている「重宝する」とは反対に近い気持ちである。"
+		},
+		"tests": {
+			"word": {
+				"form": "重宝",
+				"reading": "ちょうほう"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0070",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "不調の選手を先発で使い続けたことで、監督への__風当たり__は一段と強くなった。",
+		"choices": [
+			"関心",
+			"同情",
+			"非難",
+			"疑念"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "風当たりが強い: to be exposed to harsh criticism, so 非難. 同情 (sympathy), 疑念 (doubt) and 関心 (interest) can all grow stronger towards a manager, but 風当たり is about the attacks and criticism from the people around.",
+			"ja": "「風当たり」は、世間や周囲から受ける非難や攻撃のこと。「同情」「疑念」「関心」も監督に向けられ、強くなるものとして文には入るが、「同情」は相手の立場を思いやること、「疑念」は疑う気持ち、「関心」は興味を持つことで、厳しく責めるという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "風当たり",
+				"reading": "かぜあたり"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0071",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この譜面台は、軽いのはいいのだが、畳んでも__かさばる__のが難点だ。",
+		"choices": [
+			"見栄えが悪い",
+			"場所を取る",
+			"ぐらぐらする",
+			"持ちづらい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "かさばる: to be bulky, to take up a lot of space for its weight, so 場所を取る. Something bulky is often 持ちづらい (awkward to carry) too, but that is a result, not the meaning. ぐらぐらする is wobbling and 見栄えが悪い is not looking good.",
+			"ja": "「かさばる」は、重さの割に体積が大きく、場所を取ること。かさばる物は持ちにくいことも多いが、「持ちづらい」はその結果として起こりうることで、語の意味そのものではない。「ぐらぐらする」は安定しないこと、「見栄えが悪い」は見た目がよくないことを表し、大きさとは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "かさばる",
+				"reading": "かさばる"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0072",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "その旅人は、宿で出された食事の様子を、日記に__つぶさに__書き残している。",
+		"choices": [
+			"細かく",
+			"ひそかに",
+			"手短に",
+			"正直に"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "つぶさに: in full detail, so 細かく. 手短に (briefly) is the opposite. ひそかに (in secret) and 正直に (honestly) are both natural ways of writing in a diary, but they say nothing about how detailed the account is.",
+			"ja": "「つぶさに」は、細かいところまで詳しくという意味。「手短に」は反対に、簡単に短くという意味である。「ひそかに」は人に知られないように、「正直に」はうそや飾りなくという意味で、日記の書き方としては自然だが、詳しさについては何も表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "具に",
+				"reading": "つぶさに"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0073",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "静まり返った前半と激しい後半との__コントラスト__が、この曲の聞きどころだ。",
+		"choices": [
+			"自然なつながり",
+			"際立った違い",
+			"見事な調和",
+			"絶妙な釣り合い"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "コントラスト: contrast, so 際立った違い (a striking difference). 見事な調和 is a splendid harmony, 自然なつながり a natural transition, and 絶妙な釣り合い a perfect balance between the two halves; each could be the attraction of a piece of music, but none stresses how different the halves are.",
+			"ja": "「コントラスト」は、性質の違うものが並んで、その違いが目立つことなので、「際立った違い」が近い。「見事な調和」はうまく溶け合っていること、「自然なつながり」は続き具合に無理がないこと、「絶妙な釣り合い」は両方のバランスが取れていることで、曲の聞きどころにはなりうるが、違いが際立つという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "コントラスト",
+				"reading": "こんとらすと"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0074",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "師匠は、弟子が初めて焼いた茶わんを__ことのほか__気に入ったようだった。",
+		"choices": [
+			"一目で",
+			"いくらか",
+			"ようやく",
+			"非常に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ことのほか: exceptionally, so 非常に. 一目で (at first sight) tells how quickly he came to like it, いくらか (somewhat) is a much lower degree, and ようやく (at last) says that it took time.",
+			"ja": "「ことのほか」は、程度が普通以上であることを表し、ここでは「非常に」に近い。「一目で」は見てすぐに、「ようやく」は時間がかかってやっとという意味で、気に入るまでの時間を述べることになる。「いくらか」は少しという意味で、程度がずっと低い。"
+		},
+		"tests": {
+			"word": {
+				"form": "殊の外",
+				"reading": "ことのほか"
+			}
+		}
+	},
+	{
 		"id": "n1-paraphrase-0075",
 		"section": "vocab",
 		"type": "paraphrase",

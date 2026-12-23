@@ -1584,6 +1584,182 @@
 		]
 	},
 	{
+		"id": "n1-medium-text-0046",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "岬の灯台が無人になったのは、私が漁を始めて間もない頃だった。職員が引き揚げる日、父は「あの灯台も終わりだな」とつぶやいたが、明かりはその晩も変わらずともった。日が暮れれば自動で明かりがつき、故障があれば遠くの事務所に知らせが届くようになったのだと聞いた。それなら、人がいたのは何のためだったのか。若かった私は、そう思ったほどである。\n\nところが何年かたった秋、妙なことが起きた。沖から戻る途中、ある方角まで来ると、灯台の光がひどく弱くなるのだ。仲間に聞くと、皆も気になっていたと言う。事務所に電話をしたが、装置はどこも正常に動いているという返事だった。それでも見に来てもらうと、原因は拍子抜けするほど単純だった。灯室（注）のガラスの片側が、白く曇っていたのだ。台風の後だったから、潮をかぶったせいかもしれないという話だった。\n\nランプは確かに光っていた。だから__機械は「異常なし」と伝え続けた__。だが、灯台の務めは、光ることではなく、船から見えることだ。人が住んでいた頃は、ガラスを磨くという地味な日課が、その二つの隔たりを埋めていたのだろう。\n\n以来、港に戻ると、光の具合を仲間と話すのが習慣になった。変だと思えば、すぐに電話をする。灯台から人はいなくなったが、灯台を見守る者までいなくなったわけではない。その役目は、知らないうちに、海にいる私たちの側へ移ってきていたのである。\n\n（注）灯室：灯台の上部にある、明かりを収めた部屋"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0046-1",
+				"stem": "__機械は「異常なし」と伝え続けた__とあるが、なぜか。",
+				"choices": [
+					"明かりが、日が暮れれば自動でつくようになっていたから",
+					"光が弱くなったことを知っても、事務所の職員が故障とは考えなかったから",
+					"白く曇ったガラスが、機械の働きにまで影響を与えていたから",
+					"光が船まで届いているかどうかは、機械にはわからなかったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The machine only knew that the lamp was lit; whether the light could be seen from the sea was outside what it checked. The reports of 異常なし came from the machine, so they had nothing to do with how the office staff judged the weak light. The light did come on by itself, but that does not explain why a weak light was not reported, and the clouded glass blocked the light without affecting the equipment.",
+					"ja": "ランプは光っていたので、機械から見れば正常だった。しかし、船から見えるかどうかは機械にはわからなかったのである。「異常なし」と伝え続けたのは機械なので、職員が光の弱さをどう判断したかは関係がない。明かりが自動でつくのは事実だが、光が弱く見えることが伝えられなかった理由にはならない。曇ったガラスは光を遮っていただけで、機械の働きには影響していない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0046-2",
+				"stem": "灯台が無人になったことについて、筆者は今どのように考えているか。",
+				"choices": [
+					"人の手を離れた灯台は、もはや船の役に立たなくなった。",
+					"人の目で確かめる仕事は、形を変えて今も続いている。",
+					"装置が改良されれば、人が見守る必要はなくなるだろう。",
+					"以前のように、職員が灯台に住み込むべきである。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The last paragraph says that the job of watching over the light has passed to the people at sea. That the lighthouse was finished was the father's remark, which did not come true. That people were not needed is what the writer thought when young, and a return of resident staff is not called for.",
+					"ja": "最後の段落で、灯台を見守る役目は、海にいる自分たちの側に移ってきたと述べている。灯台が終わりだというのは父の言葉で、実際にはそうならなかった。人は必要ないというのは、若い頃の筆者の考えに近い。職員が再び住み込むことを求めてはいない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0047",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ラジオ局で落語の録音を編集していた頃の話である。二十二分の高座（注）を、放送の枠に合わせて二十分に縮めなければならなかった。話の筋を削るのは忍びない。そこで私は、せりふとせりふの間の沈黙を、少しずつ詰めていくことにした。一か所につき一秒足らず。言葉は一つも失われないのだから、誰も気づくまいと高をくくっていた。\n\n出来上がったものを通して聞いて、血の気が引いた。まるで面白くないのだ。名人の語り口はそのままなのに、せかせかと台本を読み上げているように聞こえる。客の笑い声まで、どこか義理で笑っているようだった。\n\n元の録音を聞き直してみた。間の抜けた男が、とんでもない勘違いを口にする。それから二秒ほど、演者は何も言わない。だが耳を澄ますと、その二秒は空っぽではなかった。客席のどこかで「えっ」と小さな声が漏れ、誰かが吹き出し、それから大きな笑いが広がる。演者が休んでいたのではない。客が男の勘違いに気づき、その頭の中を思い描くための時間だったのだ。演者は、その気配に耳を傾けながら、次の一言を出す時を計っていたのだろう。\n\n私が切り捨てたのは、音のない部分ではなく、客が受け持つ場面だったことになる。結局、その回はもっと短い別の演目に差し替え、一秒も詰めずに流した。\n\n（注）高座：寄席で芸を演じる台。また、そこで演じる芸"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0047-1",
+				"stem": "筆者が、せりふの間の沈黙を詰めることにしたのはなぜか。",
+				"choices": [
+					"話の内容を損なわずに、時間を短くできると考えたから",
+					"沈黙が長く続くと、聞いている人が不安になると考えたから",
+					"筋の一部を削っても、まだ時間が余っていたから",
+					"語り口が遅く、間延びして聞こえると感じたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The recording had to lose two minutes, the writer did not want to cut the story, and no words would be lost by trimming the silences. Listeners feeling uneasy and a delivery that drags are not mentioned; the recording was simply too long for the slot. The story was not cut at all.",
+					"ja": "二分縮める必要があったが、筋は削りたくない。沈黙を詰めるだけなら言葉は一つも失われないと考えたのである。聞く人の不安や、語り口の遅さは理由として述べられておらず、放送の枠に合わせる必要があっただけである。筋は少しも削っていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0047-2",
+				"stem": "筆者は、演者の沈黙がどのようなものだと気づいたか。",
+				"choices": [
+					"客がせりふを聞き逃さないよう、演者が気を配る時間",
+					"演者が息を整え、次のせりふを思い出すための時間",
+					"客が想像を働かせ、話を完成させるための時間",
+					"これから面白い場面が来ると、客に知らせるための時間"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In those two seconds the audience notices the man's mistake and pictures what is going on in his head; the writer calls it a scene that the audience itself plays. That the performer was resting is denied. The performer does listen to the audience, but to judge when to speak next, not to make sure that nobody misses a line, and the funny remark has already been made before the silence.",
+					"ja": "二秒の沈黙は、客が男の勘違いに気づき、その頭の中を思い描く時間で、「客が受け持つ場面」だと述べている。演者が休んでいたのではないと明言している。演者が客席の気配に耳を傾けていたとはあるが、それは次の一言を出す時を計るためで、せりふを聞き逃させないためだとは述べていない。おかしな一言は沈黙の前に出ているので、これから来る場面の予告でもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0048",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "若い人は電話を嫌がる、と同年代の集まりで必ず話題になる。小さな設計事務所を営む私も、長くそれを困ったことだと思ってきた。入社二年目の木下さんは、私が外から電話をすると、決まって「メールで頂いてもいいですか」と言う。話せば二分で済むのに、とそのたびにいらだった。\n\nある日、仕方なく用件をメールに書き始めて、手が止まった。頼みたいことが、自分でもまとまっていなかったのだ。窓の位置を変えてほしいのか、それとも、部屋の暗さが気になっているだけなのか。電話なら「あの窓の件だけど」と始めて、相手の返事を聞くうちに考えが固まってくる。つまり私は、考える手間の半分を、相手に持ってもらっていたのである。\n\n__二分で済むと思っていたのは、私だけだった__。木下さんのほうは、その二分のために図面から顔を上げ、まとまらない話を整理し、電話が終われば、どこまで描いたのかを思い出さなければならない。メールで、と言うのも無理はない。\n\nもちろん、考えがまとまらないときこそ、声を交わす意味はある。今は、そういうときには「十分ほど相談に乗ってほしい」と先に断り、用件が決まっていればメールにしている。先日、その相談が思いのほか長引いた。切り際に、木下さんがぽつりと言った。「電話も、悪くないですね」。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0048-1",
+				"stem": "__二分で済むと思っていたのは、私だけだった__とあるが、どういうことか。",
+				"choices": [
+					"木下さんは、二分では用件を理解できずに困っていた。",
+					"筆者の電話は、実際にはいつも二分を大きく超えていた。",
+					"木下さんには、話している時間以外にも負担がかかっていた。",
+					"筆者は、電話よりメールのほうが早く済むことを知らなかった。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The next sentence lists what the call cost 木下さん: breaking off work, sorting out an unclear request and finding the way back into the drawing. The text does not say that the request was not understood or that the calls really ran over two minutes. The point is what the call demands of the other person, not whether mail is quicker for the writer.",
+					"ja": "直後に、仕事を中断し、まとまらない話を整理し、どこまで描いたかを思い出すという、木下さんの負担が挙げられている。用件が理解できなかったとも、通話が実際に二分を超えていたとも書かれていない。問題は、電話が相手に求める負担であり、メールのほうが早いかどうかではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0048-2",
+				"stem": "電話について、筆者は今どのように考えているか。",
+				"choices": [
+					"若い人にも、電話で話すことに少しずつ慣れてもらう必要がある。",
+					"互いに都合のよいときに読めるメールに、すべて替えたほうがよい。",
+					"考えがまとまってからでなければ、かけるべきではない。",
+					"考えを固めるために使うなら、相手の時間を借りる自覚が要る。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer still finds it worthwhile to talk when ideas are unclear, but now asks beforehand for ten minutes of the other's time. So calling only with settled ideas is not the view; settled matters go by mail. Getting the young used to the phone was never the aim, though 木下さん comes to like it, and mail has not replaced calls altogether.",
+					"ja": "考えがまとまらないときこそ声を交わす意味があると認めたうえで、「十分ほど相談に乗ってほしい」と先に断るようにしている。まとまってからかけるというのは逆で、用件が決まっていればメールにしている。木下さんは電話も悪くないと言ったが、慣れさせるために電話をしているのではない。電話をすべてメールに替えたわけでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0049",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "引っ越して二年になる町で、道を尋ねられた。市民病院から図書館まで歩いて行きたいのだという。どちらもよく行く場所なのに、言葉が出てこない。私が知っているのは、家から病院への行き方と、家から図書館への行き方だけだ。その二つの建物がどう並んでいるのか、__考えたこともなかった__。\n\n思い当たるのは、携帯電話の地図である。私はいつも、進む方向が画面の上に来るように設定している。角を曲がれば地図のほうがくるりと回り、私は常に真ん中にいて、上へ向かって進めばよい。迷うことはまずない。だが、病院へ行く日と図書館へ行く日とでは、同じ交差点が違う向きで画面に現れる。そのため、二つの道は、私の中で一度も出会わなかったのだろう。\n\n試しに、北が必ず上に来る設定に変えてみた。初めの数日はひどく疲れた。南へ歩くときは、画面の下へ向かう自分を思い描き、頭の中で左右を入れ替えなければならない。ところが、一週間ほどたった頃、病院は図書館のすぐ裏手だと、ふいにわかった。家を通らずに、町の中の二つの点が直接つながったのである。\n\n地図アプリのせいで方向感覚が衰えた、と嘆く声を聞く。私の場合は、衰えたというより、町を自分の側からしか見ていなかったのだ。道具を手放すつもりはない。ただ、地図に回ってもらうか、自分のほうが回るか。その違いは、思いのほか大きい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0049-1",
+				"stem": "__考えたこともなかった__とあるが、筆者はその原因をどのように考えているか。",
+				"choices": [
+					"病院と図書館に行くときは、いつも家の近くの決まった道を通っていた。",
+					"行き先ごとに地図の向きが変わり、二つの道が結び付かなかった。",
+					"地図の指示に従うだけで、周りの建物を見ようともしていなかった。",
+					"地図の画面が小さく、町の全体を一度に見渡すことができなかった。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With the map turning to the direction of travel, the same crossing looked different on each trip, so the two routes never met in the writer's mind. The size of the screen and paying no attention to the buildings are not mentioned. The writer did always start from home, but which streets were taken is not given as the reason.",
+					"ja": "進む方向が上に来る設定では、同じ交差点が行き先によって違う向きで現れるため、二つの道が頭の中でつながらなかったと述べている。画面の小ささや、周りの建物を見ていなかったことには触れていない。いつも家から出かけていたのは確かだが、決まった道を通っていたことを原因としているのではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0049-2",
+				"stem": "筆者が、設定を変えてみてわかったことは何か。",
+				"choices": [
+					"地図の使い方しだいで、町の捉え方も変わってくる。",
+					"地図アプリを使わないほうが、方向感覚はよくなる。",
+					"北を上にして地図を見るほうが、道に迷うことが少ない。",
+					"一度衰えた方向感覚も、努力すれば取り戻すことができる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Turning the map or turning oneself makes a big difference: with north fixed, places became linked to each other and not only to the writer's home. The writer does not intend to give up the app, and says that it was not a matter of a sense of direction growing weaker. The writer hardly ever got lost with the old setting, so fewer wrong turns is not the gain.",
+					"ja": "北を上に固定すると、家を中心にしていた町が、場所どうしのつながりとして見えてきた。つまり、使い方によって町の捉え方が変わったのである。道具を手放すつもりはないと述べており、方向感覚が衰えたというのとも違うとしている。以前の設定でも迷うことはまずなかったので、迷わなくなったことが収穫なのではない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-medium-text-0050",
 		"section": "reading",
 		"type": "medium-text",

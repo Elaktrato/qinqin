@@ -1674,6 +1674,191 @@
 		}
 	},
 	{
+		"id": "n1-grammar-form-0114",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "一枚一枚、人の手だけで磨き上げる（　　）、この工房のレンズは月に十枚ほどしか世に出ない。",
+		"choices": [
+			"そばから",
+			"からといって",
+			"にもかかわらず",
+			"がゆえに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vがゆえに: precisely because, a formal way to give a reason. Polishing by hand is why so few lenses are made. にもかかわらず (in spite of) would need an unexpected result, からといって (just because) leads to 'that does not mean', and そばから means that something is undone or repeated as soon as one does it.",
+			"ja": "「〜がゆえに」は「〜という理由で」という意味の硬い言い方で、手だけで磨くことが、数が少ない理由になっている。「にもかかわらず」の後には予想に反する結果が来るはずである。「からといって」は「〜だけの理由で…とは言えない」と続けるときに使い、「そばから」は、しても、すぐにまた同じことが繰り返される様子を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-yueni"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0115",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この作家は人物の描き方こそ見事だが、結末を急ぎすぎる（　　）。",
+		"choices": [
+			"ものがある",
+			"に越したことはない",
+			"きらいがある",
+			"だけのことはある"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vるきらいがある: to have a tendency, usually an undesirable one. だけのことはある (no wonder, as one would expect of) and ものがある (there is something about it that moves one) express praise or strong feeling, and に越したことはない means it would be best; none fits a fault introduced by こそ〜が.",
+			"ja": "「〜きらいがある」は、好ましくない傾向があることを表す。「見事だが」の後に、欠点を述べる流れに合う。「だけのことはある」は、評判や努力にふさわしいと感心する言い方、「に越したことはない」は、そのほうがよいという意味、「ものがある」は「胸に迫るものがある」のように、強く感じさせる何かがあることを表し、急ぎすぎるという欠点には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-kirai-ga-aru"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0116",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "たとえ一円のずれ（　　）、原因がわかるまでは誰も帰らせてもらえない。祖父が勤めていた頃の銀行は、そういう所だったそうだ。",
+		"choices": [
+			"とあって",
+			"であれ",
+			"にしては",
+			"ともなると"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "たとえNであれ: even if it is only N. It answers たとえ. とあって (because of the special situation that) states a fact as a reason, ともなると (once it comes to) needs a high degree or stage, which one yen is not, and にしては (considering that) is followed by something that does not match N.",
+			"ja": "「たとえ〜であれ」は「たとえ〜であっても」という意味で、わずか一円でも例外ではないことを表す。「とあって」は、特別な事情を理由として述べる言い方で、仮定の「たとえ」とは合わない。「ともなると」は程度や段階が高いことを表すので、一円には合わない。「にしては」の後には、そこから予想されることと違う内容が来る。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-deare"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0117",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（骨董品店への電話で）\n「つぼでございますか。写真では何とも申し上げられません。実物を（　　）、値段の付けようがございませんので。」",
+		"choices": [
+			"見ないまでも",
+			"見ないことには",
+			"見るにつけ",
+			"見ないばかりか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vないことには〜ない: unless one does V, something is impossible. The dealer cannot name a price without seeing the pot. ないまでも means even if not to that extent, ないばかりか means not only does one not, and 見るにつけ means every time one sees it.",
+			"ja": "「〜ないことには…ない」は、〜しなければ…できないという意味で、実物を見なければ値段が決められないことを表す。「ないまでも」は「〜という程度には達しなくても」、「ないばかりか」は「〜ないだけでなく、さらに」、「見るにつけ」は「見るたびに」という意味で、値段を決めるための条件を表すことはできない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-nai-koto-ni-wa"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0118",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "引き出しの奥で眠っていた古い鍵を、試しに納屋の錠に（　　）、何の抵抗もなく回った。",
+		"choices": [
+			"差し込んでみたところ",
+			"差し込んでみたところで",
+			"差し込むからには",
+			"差し込もうものなら"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vたところ: when one did V, one found the following. It goes with 試しに and a past result. Vてみたところで means even if one tries, it is no use, which does not fit the key actually turning. ようものなら (if one dared to) introduces a bad consequence, and からには (now that one does) leads to a resolve or duty.",
+			"ja": "「〜たところ」は、あることをした結果、どうだったかを述べる言い方で、「試しに」とも「回った」とも合う。「てみたところで」は、「試しても、どうせ無駄だ」という意味になり、実際に回ったという結果とは合わない。「ようものなら」は、もしそうしたら大変な結果になるという意味、「からには」は、そうする以上はという意味で、後には決意や義務などが続く。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-tatokoro"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0119",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この夏は覚えたばかりの釣り（　　）、庭の手入れがすっかりおろそかになってしまった。",
+		"choices": [
+			"にちなんで",
+			"に先立って",
+			"にかまけて",
+			"に即して"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nにかまけて: being so taken up with N that other things are neglected. にちなんで means in connection with something (a name or event chosen to match it), に先立って before something begins, and に即して in line with the facts or a standard.",
+			"ja": "「Nにかまけて」は、Nに気を取られて、ほかのことをおろそかにする様子を表す。「にちなんで」は、名前や行事などを、関係のある物事に結び付けること、「に先立って」は、ある事を始める前に、「に即して」は、事実や基準に合わせて、という意味で、庭の手入れをしなかった原因を表すことはできない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0120",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "「結構です」という短い返事は、（　　）、相手を冷たく突き放しているように聞こえることがある。",
+		"choices": [
+			"言わないまでも",
+			"言ったばかりに",
+			"言うにつけ",
+			"言いようによっては"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vますようによっては: depending on how one does it. The same 結構です can sound cold if it is said in a certain way. たばかりに means that just because one did something, a bad result followed; it tells of something that happened once, not of what may happen. ないまでも means even if not going so far as to say, and るにつけ every time one does it, usually with a feeling that arises.",
+			"ja": "「〜ようによっては」は、やり方しだいで、という意味で、言い方によっては冷たく聞こえることもあると述べている。「たばかりに」は、それだけが原因で実際に悪い結果になったことを悔やむ言い方で、「聞こえることがある」という可能性の話には合わない。「ないまでも」は「〜とまでは言わないとしても」、「るにつけ」は「そうするたびに、ある気持ちになる」という意味で、返事の聞こえ方が言い方で変わることは表さない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0121",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "いくら計算を間違えたからといって、（　　）、新人をあんなに大勢の前で叱ることはないじゃないか。",
+		"choices": [
+			"なにも",
+			"いっこうに",
+			"とうてい",
+			"あながち"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "なにも〜ことはない: there is no need to go as far as that. It is used to criticise something excessive. とうてい goes with impossibility (とうていできない), あながち〜ない means not necessarily, as in あながち間違いとは言えない, and いっこうに〜ない means not at all, said of something that does not change or happen as hoped (いっこうに進まない).",
+			"ja": "「なにも〜ことはない」は、そこまでする必要はないと、行き過ぎた行いを非難する言い方。「とうてい」は「とうていできない」のように、可能性がないことを表す。「あながち」は「あながち間違いとは言えない」のように、必ずしもそうではないという判断に使う。「いっこうに」は「いっこうに進まない」のように、期待に反して少しもそうならない様子を表す。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0122",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この結果だけでは、新しい薬が（　　）。薬を飲まなかった人たちにも、同じくらいの割合で回復が見られたからだ。",
+		"choices": [
+			"効いたと言わざるを得ない",
+			"効いたとは言い切れない",
+			"効いたと言っても過言ではない",
+			"効かなかったとは考えにくい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "とは言い切れない: one cannot say for certain. People who did not take the medicine recovered just as often, so the result does not prove that it worked. と言わざるを得ない (one has to say), と言っても過言ではない (it is no exaggeration to say) and 効かなかったとは考えにくい (it is hard to believe that it did not work) all say that it did work.",
+			"ja": "「とは言い切れない」は、はっきりそうだと断定できないこと。飲まなかった人も同じように回復しているので、薬の効果だとは断定できない。「言わざるを得ない」は「言わないわけにはいかない」、「言っても過言ではない」は「言っても大げさではない」、「効かなかったとは考えにくい」は「おそらく効いただろう」という意味で、いずれも薬の効果を認めることになる。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0123",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（礼状で）\n先日お送りくださった湯飲みは、大きさも手触りもちょうどよく、毎朝のお茶に（　　）。",
+		"choices": [
+			"お使いいただいております",
+			"使わせてくださっています",
+			"使わせていただいております",
+			"使っていらっしゃいます"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The writer is the one using the cup, so the humble 使わせていただいております is right. お使いいただいております means that the other person uses it for our benefit, 使わせてくださっています makes the other person the subject who lets the writer use it and does not go with 湯飲みは〜毎朝のお茶に as a report of one's own habit, and 使っていらっしゃいます raises the user, who would then be someone else.",
+			"ja": "湯飲みを使っているのは手紙の書き手なので、へりくだった「使わせていただいております」が正しい。「お使いいただいております」では、使うのが相手になる。「使わせてくださっています」は、相手を主語にして、その許しを述べる言い方で、自分が毎朝使っていることを報告する文には合わない。「使っていらっしゃいます」は使う人を高める言い方なので、自分には使えない。"
+		}
+	},
+	{
 		"id": "n1-grammar-form-0124",
 		"section": "grammar",
 		"type": "grammar-form",

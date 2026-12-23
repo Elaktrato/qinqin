@@ -441,6 +441,55 @@
 		]
 	},
 	{
+		"id": "n1-compare-texts-0013",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "住宅街で小さなコンビニを営んでいる。この春、二十四時間営業をやめ、夜は十一時に閉めることにした。深夜の売り上げは一日の一割にも満たず、電気代と人件費で消えていた。何より、夜中に一人で店に立つ従業員の負担が大きかった。反対の声がなかったわけではない。店の明かりが見えると安心して帰れる、と話してくれた人もいるし、夜道で具合の悪くなった人を店で休ませたこともあった。物を売る以外の役目を負っていたのは確かである。だが、その役目を一軒の店の無理によって支え続けるのは、やはりおかしい。街灯を増やすなり、見回りをするなり、本来は地域全体で引き受けるべきことだと思う。"
+				},
+				{
+					"label": "B",
+					"text": "病院の夜勤を終えて深夜に帰る私にとって、開いている店はありがたい。温かいものが買えるだけではない。レジに人がいて、通りが明るいというだけで、ずいぶん心強いのだ。ところが、この春、近所にある三軒の店が、次々に夜の営業をやめた。人手が足りないと聞けば、無理を言うつもりはない。気になるのは、どの店も自分の事情だけで決めているらしいことだ。三軒とも夜は閉まるようになった結果、この辺りには、夜中に駆け込める場所が一つもなくなった。曜日ごとに交代で、一軒だけ開けておくような工夫はできなかったのだろうか。営業時間を決めるのは確かに店である。だが、決める前に、近くの店どうしで相談してほしかったと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0013-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"夜に店を閉めるかどうかは、住民と話し合って決めるべきだ。",
+					"夜に開いている店は、買い物以外の面でも支えになる。",
+					"夜に店が閉まっても、困る人はそれほど多くない。",
+					"夜に店を開けておくのは、そこで働く人の負担が大きすぎる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A speaks of a lit shop that lets people walk home at ease and of someone taken ill who rested there; B finds the light and the person at the till reassuring. Only A brings up the strain on staff; B just mentions the shortage of hands. B wants the shops to talk to one another, not to the residents, and A does not ask for talks. A says night sales were small, not that few people would miss the shop, and B clearly does miss it.",
+					"ja": "Aは、店の明かりが安心につながることや、具合の悪い人を休ませたことを挙げ、Bは、人がいて通りが明るいだけで心強いと述べている。働く人の負担を取り上げているのはAで、Bは人手不足に触れているだけである。Bが求めているのは店どうしの相談であって、住民との話し合いではなく、Aは話し合いを求めていない。Aは深夜の売り上げが少ないと言っているだけで、困る人が少ないとは述べておらず、B自身は困っている。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0013-2",
+				"stem": "深夜の営業をやめることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは売り上げが減るので避けたかったと述べ、Bは夜に働く人への配慮が足りないと述べている。",
+					"Aは地域のためにもっと続けたかったと述べ、Bは人手が足りないのなら全部やめてもよいと述べている。",
+					"Aは店だけに役目を負わせるべきではないと述べ、Bは店どうしで調整してほしかったと述べている。",
+					"AもBも、街灯や見回りを増やせば、店が閉まっても問題はないと述べている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A holds that safety at night is for the whole area to take on, not for one shop at the cost of its staff; B accepts the shortage of hands but regrets that all three shops stopped opening at night without consulting each other. A closed willingly and says the night sales were eaten up by costs. B asks for one shop to stay open in turn, so it does not simply accept the closing. Street lights and patrols are mentioned only by A.",
+					"ja": "Aは、夜の安全は一軒の店の無理で支えるのではなく、地域全体で引き受けるべきだと述べ、Bは、三軒とも夜は閉めてしまったことを残念に思い、店どうしで相談してほしかったと述べている。Aは自ら進んで閉めており、続けたかったとは述べていない。深夜の売り上げは経費で消えていたので、減ることを惜しんでもいない。Bは人手不足には理解を示すが、不満は店どうしの相談がなかったことにある。街灯や見回りに触れているのはAだけである。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-compare-texts-0014",
 		"section": "reading",
 		"type": "compare-texts",

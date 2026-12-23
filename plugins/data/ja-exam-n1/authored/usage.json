@@ -1242,6 +1242,144 @@
 		}
 	},
 	{
+		"id": "n1-usage-0069",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "復旧",
+		"choices": [
+			"郷土館では、百年前の町並みを、当時の写真をもとに模型で復旧している。",
+			"一度は途絶えた村の盆踊りが、若者たちの手で三十年ぶりに復旧した。",
+			"土砂に埋まっていた用水路が復旧し、下流の田に再び水が流れ始めた。",
+			"二、三日ゆっくり休んだおかげで、落ちていた食欲もすっかり復旧した。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "復旧: a damaged system, line or facility is working again. A lost appetite coming back is 回復 or 戻る, rebuilding the appearance of an old town as a model is 復元, and a custom coming back to life after dying out is 復活.",
+			"ja": "「復旧」は、壊れたり止まったりした設備や交通などが、元のように使える状態に戻ること。落ちていた食欲が元に戻ることは「回復」、昔の町並みを元の形のとおりに再現することは「復元」、途絶えた行事が再び行われるようになることは「復活」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "復旧",
+				"reading": "ふっきゅう"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0070",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "怠る",
+		"choices": [
+			"弟は、休みの日になると、昼過ぎまで布団の中で怠っている。",
+			"昨夜はよく眠れなかったせいか、朝から体が怠って、階段を上るのもつらい。",
+			"刃物は、手入れを怠ると、みるみる切れ味が落ちていく。",
+			"失業してからというもの、部屋代の支払いが三か月も怠っている。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "怠る: to neglect something one ought to do; it normally takes an object, as in 手入れを怠る. Lazing about is 怠ける or ごろごろする, a heavy, tired body is だるい, and payments that have fallen behind are 滞っている (from 滞る, which takes が).",
+			"ja": "「怠る」は、しなければならないことをしないでおくことで、「手入れを怠る」のように、普通「〜を」とともに使う。何もせずだらだら過ごすことは「怠ける・ごろごろする」、体が重く感じられることは「だるい」と言う。支払いが予定どおりに行われずにたまっていくことは、「支払いが滞っている」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "怠る",
+				"reading": "おこたる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0071",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "満喫",
+		"choices": [
+			"今の給料に満喫しているわけではないが、会社を移るつもりもない。",
+			"山の宿では、朝採りの山菜を囲炉裏で焼いて、春の味を満喫した。",
+			"店の扉を開けると、焼きたてのパンの香りが満喫していた。",
+			"お昼に食べすぎたせいで、夕方になってもまだおなかが満喫している。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "満喫する: to enjoy something to the full, with what is enjoyed marked by を. A full stomach is いっぱい or 満腹, being content with one's pay is 満足する, and a smell filling a room is 充満する or 満ちる.",
+			"ja": "「満喫」は、十分に味わい楽しむことで、「〜を満喫する」の形で使う。おなかがいっぱいであることは「満腹」、給料に不満がないことは「満足している」、香りがその場にいっぱいになっていることは「充満している・満ちている」と言う。いずれも「満」の字の意味に引かれた誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "満喫",
+				"reading": "まんきつ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0072",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "巧み",
+		"choices": [
+			"その小柄な力士は、相手の力を巧みに利用して、大きな相手を投げ飛ばした。",
+			"雨の心配もなく、引っ越しの作業は朝から巧みに進んだ。",
+			"台風が近づいているのだから、今日の出発は見合わせるのが巧みだ。",
+			"医者に勧められた薬が巧みに効いて、高かった熱も一晩で下がった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "巧み: skilful, clever in technique. A wise decision is 賢明, a medicine that works very well does so よく or てきめんに, and work that goes ahead without trouble goes 順調に or 円滑に; none of these shows someone's skill.",
+			"ja": "「巧み」は、やり方や技が優れている様子を表す。出発を見合わせるという判断の正しさは「賢明だ」、薬の効き目がはっきり表れることは「よく効く・てきめんに効く」、作業が問題なく進むことは「順調に・円滑に進む」と言う。いずれも、人の技の上手さを述べる文ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "巧み",
+				"reading": "たくみ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0073",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "総じて",
+		"choices": [
+			"さんざん迷ったが、総じて最初に見た部屋を借りることにした。",
+			"優勝した選手たちが帰ってくると、町を総じて盛大に出迎えた。",
+			"号砲が鳴ると、三千人の走者が総じて走り出した。",
+			"この地方の古い民家は、総じて軒が深く、窓が小さい。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "総じて: on the whole, speaking of the general tendency. A whole town taking part in something is 町を挙げて, a decision reached after much hesitation is 結局, and many people starting at the same moment do so 一斉に.",
+			"ja": "「総じて」は、細かい違いはあっても、全体としてそのような傾向があることを表す。町の全員がそろって何かをすることは「町を挙げて」、迷った後で最後に決まったことは「結局」、大勢が同時に動き出すことは「一斉に」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "総じて",
+				"reading": "そうじて"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0074",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "見失う",
+		"choices": [
+			"霧が急に濃くなり、前を走る船の明かりを見失ってしまった。",
+			"相手の実力を見失って油断したことが、昨日の試合の敗因だ。",
+			"三年ぶりに会ったおいは、見失うほど背が高くなっていた。",
+			"相手の手が空く頃を見失って、もう一度電話をかけてみた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "見失う: to lose sight of something one had been seeing or following. Changing so much that one is hard to recognise is 見違える, choosing the right moment is 見計らう, and wrongly judging an opponent's strength to be low is 見くびる.",
+			"ja": "「見失う」は、それまで見えていたものや追っていたものの所在がわからなくなること。別の人かと思うほど様子が変わることは「見違える」、ちょうどよい時を選ぶことは「見計らう」、相手の力を実際より低く考えるのは「見くびる」と言う。いずれも、追っていたものがどこにあるかわからなくなったのではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見失う",
+				"reading": "みうしなう"
+			}
+		}
+	},
+	{
 		"id": "n1-usage-0075",
 		"section": "vocab",
 		"type": "usage",

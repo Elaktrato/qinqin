@@ -666,6 +666,80 @@
 		]
 	},
 	{
+		"id": "n1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、あるエッセイストが書いた文章である。\n\n眠れない夜が続いた時期がある。布団の中で時計ばかり見ていても仕方がないので、枕元のラジオを小さな音でつけておくことにした。深夜の番組は地味なものだ。古い歌が流れ、その合間に、司会者が落ち着いた声で便りを読む。夜勤の休憩中だという警備員。赤ん坊がやっと寝ついたという母親。取り立てて珍しい話では[1]、不思議と聞き入ってしまった。\n\nやがて眠れるようになると、ラジオのことは忘れていた。ところが先日、あの番組が配信され、好きな時間に聞けるようになったと知った。懐かしくなって、昼休みに公園のベンチで再生してみた。音は昔よりはるかに良く、曲も便りの雰囲気も変わっていない。[2]、どうも胸に響いてこないのである。首をかしげていると、司会者が言った。「ただいま、二時十五分です」。\n\n日の当たるベンチで聞けば、何の役にも立たない一言である。だが、布団の中にいた頃の私は、その一言を[3]。時刻なら、目の前の時計を見ればわかる。私が受け取っていたのは、時刻ではない。[4]。\n\n配信の番組は、いつ再生しても同じように始まる。便利になったものだ。しかし、昼のベンチで私が聞いた「二時十五分」は、もう誰の二時十五分とも重なっていなかった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0013-1",
+				"stem": "[1]",
+				"choices": [
+					"ないばかりに",
+					"ないのに",
+					"ないからには",
+					"ないだけに"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The letters are nothing special, and yet the writer listened closely: 不思議と (strangely) shows a contrast, so ないのに. ないだけに (all the more because), ないばかりに (just because, with a bad result) and ないからには (now that it is not) would all make the ordinary content the reason.",
+					"ja": "珍しい話でもないのに聞き入ったのだから、「不思議と」に合う逆接の「ないのに」が入る。「ないだけに」は「ないので、なおさら」、「ないばかりに」は「ないことだけが原因で悪い結果になって」、「ないからには」は「ない以上は」という意味で、いずれも珍しくないことが理由になってしまう。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0013-2",
+				"stem": "[2]",
+				"choices": [
+					"というのも",
+					"それゆえ",
+					"それどころか",
+					"それなのに"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Better sound and the same content should have pleased the writer, but it did not: それなのに. それゆえ (therefore) makes this the expected result, それどころか (far from it) would first need something to be denied or outdone, and というのも (that is because) introduces a reason.",
+					"ja": "音も内容も申し分ないのに胸に響かないという、予想に反する流れなので「それなのに」が入る。「それゆえ」では当然の結果になってしまう。「それどころか」は、前の内容を打ち消して、もっと程度の大きいことを述べる言い方、「というのも」は、前に述べたことの理由を後から説明する言い方である。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0013-3",
+				"stem": "[3]",
+				"choices": [
+					"待つはめになった",
+					"待ってはいられなかった",
+					"待っていたように思う",
+					"待つまでもなかった"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "だが sets the past against the useless remark at noon: back then the writer looked forward to it. 待つまでもなかった (no need to wait) and 待ってはいられなかった (could not afford to wait) would not form that contrast, and 待つはめになった (ended up having to wait) treats it as a nuisance, though the writer goes on to say what was gained from it.",
+					"ja": "昼に聞けば役に立たない一言が、眠れない頃の自分には意味を持っていたという対比なので、「待っていたように思う」が入る。「待つまでもなかった」は待つ必要がなかったこと、「待ってはいられなかった」は待つ余裕がなかったことを表し、「だが」による対比にならない。「待つはめになった」は迷惑な結果を表すので、その一言から何かを受け取っていたという後の内容と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0013-4",
+				"stem": "[4]",
+				"choices": [
+					"起きているのは自分だけではないという知らせだったのだ",
+					"同じように眠れずに悩む人がいるという発見だったのだ",
+					"もうすぐ長い夜が明けて、朝が来るという励ましだったのだ",
+					"昔の歌を今も愛する人がいるという喜びだったのだ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The guard and the mother were awake at the same hour, and the last line says that 'two fifteen' no longer overlapped with anyone else's. So what the writer received was the news of not being the only one awake. The coming of morning is not mentioned. The people in the letters are at work or looking after a baby, not suffering from sleeplessness, and the songs are only part of the description of the programme.",
+					"ja": "便りを寄せる警備員や母親は、同じ夜に起きている人たちである。最後の「もう誰の二時十五分とも重なっていなかった」という文からも、同じ時刻に起きている人の存在を受け取っていたことがわかる。夜明けが近いという話はない。便りの人たちは仕事や育児で起きているのであって、眠れずに悩んでいるとは書かれていない。古い歌は番組の様子として挙げられているだけである。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-text-grammar-0014",
 		"section": "grammar",
 		"type": "text-grammar",

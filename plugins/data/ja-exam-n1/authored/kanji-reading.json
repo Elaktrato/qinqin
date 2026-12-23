@@ -1242,6 +1242,144 @@
 		}
 	},
 	{
+		"id": "n1-kanji-reading-0070",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "弟は、賭け事には二度と手を出さないと、父の墓前で__誓った__。",
+		"choices": [
+			"ちかった",
+			"いのった",
+			"ちぎった",
+			"ねがった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "誓う is read ちかう: to vow, to promise firmly before a person or a god. ちぎる is written 契る (to pledge oneself to each other); the meaning is close, but the word is a different one. いのる is 祈る (to pray) and ねがう 願う (to wish); both can be done at a grave, but neither is the reading of 誓.",
+			"ja": "「誓う」は「ちかう」と読み、必ず守ると固く約束することを表す。「ちぎる」は「契る」と書き、互いに固く約束するという近い意味を持つが、別の語である。「いのる」は「祈る」、「ねがう」は「願う」で、墓前ですることとしては自然でも、「誓」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "誓う",
+				"reading": "ちかう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0071",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ラクダのこぶに__蓄えられて__いるのは、水ではなく脂肪である。",
+		"choices": [
+			"とらえられて",
+			"たくわえられて",
+			"おさえられて",
+			"くわえられて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "蓄える is read たくわえる: to store up for later. くわえる is 加える (to add), which differs from it by one sound at the start. おさえる is 抑える or 押さえる (to hold down, to keep in check) and とらえる is 捕らえる (to catch).",
+			"ja": "「蓄える」は「たくわえる」と読み、後で使うためにためておくことを表す。「くわえる」は「加える」と書き、足すことを表す。初めの「た」がないだけなので間違えやすい。「おさえる」は「抑える・押さえる」で、動きや勢いを止めること、「とらえる」は「捕らえる」で、逃げようとするものをつかまえることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "蓄える",
+				"reading": "たくわえる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0072",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "店主は、だしの材料を明かすことを、最後まで__拒んだ__。",
+		"choices": [
+			"うらんだ",
+			"おしんだ",
+			"こばんだ",
+			"はばんだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "拒む is read こばむ: to refuse. はばむ is 阻む (to block someone's way), which differs from it by one sound. おしむ is 惜しむ (to be unwilling to part with something) and うらむ is 恨む (to bear a grudge).",
+			"ja": "「拒む」は「こばむ」と読み、要求や頼みを断ることを表す。「はばむ」は「阻む」と書き、進もうとするものを妨げることで、音が似ているので注意したい。「おしむ」は「惜しむ」で出すのを嫌がること、「うらむ」は「恨む」で相手を憎く思い続けることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "拒む",
+				"reading": "こばむ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0073",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ふだんは気難しい祖父も、孫と将棋を指すときだけは__朗らか__になる。",
+		"choices": [
+			"やすらか",
+			"なめらか",
+			"おおらか",
+			"ほがらか"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "朗らか is read ほがらか: cheerful and bright. おおらか means easy-going, not fussing over details; やすらか is written 安らか and means peaceful, free from worry; なめらか is written 滑らか and means smooth. All end in らか, so the first part has to be known.",
+			"ja": "「朗らか」は「ほがらか」と読み、性格や表情が明るく、晴れやかな様子を表す。「おおらか」は細かいことにこだわらない様子、「やすらか」は「安らか」と書き、心配がなく穏やかな様子、「なめらか」は「滑らか」と書き、表面や動きに引っ掛かりがない様子を表す。終わりの形はどれも同じなので、前の部分の読みを正しく覚えておきたい。"
+		},
+		"tests": {
+			"word": {
+				"form": "朗らか",
+				"reading": "ほがらか"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0074",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "雨上がりの湖面が、__淡い__紫色に染まっている。",
+		"choices": [
+			"うすい",
+			"あわい",
+			"にぶい",
+			"あおい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "淡い is read あわい: (of a colour, light, hope) faint, pale. うすい is written 薄い and also means pale, so it would fit the scene, but 淡い is not read that way. あおい is 青い (blue) and にぶい is 鈍い (dull).",
+			"ja": "「淡い」は「あわい」と読み、色や光などがかすかで濃くない様子を表す。「うすい」は「薄い」と書く別の語で、色が濃くないという意味は近いが、「淡い」を「うすい」とは読まない。「あおい」は「青い」、「にぶい」は「鈍い」で、光や動きなどに鋭さがない様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "淡い",
+				"reading": "あわい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0075",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "編集長は、発売を遅らせることには同意したが、追加の費用を出すことは__渋った__。",
+		"choices": [
+			"ねばった",
+			"ねぎった",
+			"しぼった",
+			"しぶった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "渋る is read しぶる: to be reluctant to do something. しぼる is 絞る (to squeeze, to narrow down), ねぎる is 値切る (to beat down a price) and ねばる is 粘る (to be sticky, to persevere).",
+			"ja": "「渋る」は「しぶる」と読み、気が進まず、なかなかしようとしないことを表す。「しぼる」は「絞る」で水分を出すことや範囲を狭めること、「ねぎる」は「値切る」で値段を下げさせること、「ねばる」は「粘る」で粘り気があることや、諦めずに頑張ることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "渋る",
+				"reading": "しぶる"
+			}
+		}
+	},
+	{
 		"id": "n1-kanji-reading-0076",
 		"section": "vocab",
 		"type": "kanji-reading",

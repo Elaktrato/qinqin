@@ -1092,6 +1092,124 @@
 		}
 	},
 	{
+		"id": "n1-sentence-order-0058",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この店ののれんには、主人が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ いる。",
+		"choices": [
+			"迷いに迷った",
+			"末に選んだ",
+			"白く染め抜かれて",
+			"一字だけが"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "迷いに迷った 末に選んだ 一字だけが 白く染め抜かれて いる: on the shop curtain there is just one character, dyed in white, which the owner chose after much hesitation. 末に follows the た-form 迷った, 選んだ describes 一字, and 染め抜かれて joins いる. The third part is 一字だけが.",
+			"ja": "「迷いに迷った 末に選んだ 一字だけが 白く染め抜かれて」の順になる。「末に」は「迷った」に付いて、長く迷った結果であることを表し、「選んだ」は「一字」を修飾する。「染め抜かれて」は「いる」につながるので最後に来る。三番目は「一字だけが」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-sueni"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0059",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "若い頃の数々の失敗は、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 関係がなかったのだと、今では思う。",
+		"choices": [
+			"ものであって",
+			"経験の",
+			"乏しさから来る",
+			"才能とは"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "経験の 乏しさから来る ものであって 才能とは 関係がなかった: the failures came from lack of experience and had nothing to do with talent. 経験の describes 乏しさ, から来る describes もの, and AであってBではない contrasts the two halves. 才能とは goes directly with 関係がなかった. The second part is 乏しさから来る.",
+			"ja": "「経験の 乏しさから来る ものであって 才能とは」の順になる。「経験の」は「乏しさ」を、「から来る」は「もの」を修飾する。「Aであって、Bではない」という形で二つを対比し、「才能とは」は「関係がなかった」に係るので最後に来る。二番目は「乏しさから来る」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0060",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いつも一時間は遅れてくる ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 周りだ。",
+		"choices": [
+			"周りも",
+			"何も言わずに待つ",
+			"彼も",
+			"彼なら"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "彼も 彼なら 何も言わずに待つ 周りも 周りだ: he is to blame for always coming an hour late, but so are the people who wait without a word. AもAならBもBだ criticises both sides. The first clause describes 彼, and 何も言わずに待つ describes 周り. The third part is 何も言わずに待つ.",
+			"ja": "「彼も 彼なら 何も言わずに待つ 周りも」の順になる。「AもAならBもBだ」は、どちらにも問題があると非難する言い方である。「遅れてくる」は「彼」を、「何も言わずに待つ」は「周り」を修飾する。三番目は「何も言わずに待つ」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0061",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "あの晩、祖父が誰に ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ のはなぜだろう。",
+		"choices": [
+			"つぶやいた",
+			"いまだに耳から離れない",
+			"言うともなく",
+			"一言が"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "誰に 言うともなく つぶやいた 一言が いまだに耳から離れない のは: why is it that I still cannot get out of my mind the words my grandfather muttered that evening to no one in particular? 誰に言うともなく is a set phrase and describes つぶやいた, which describes 一言. The second part is つぶやいた.",
+			"ja": "「言うともなく つぶやいた 一言が いまだに耳から離れない」の順になる。「誰に言うともなく」は、特に誰かに向けてというわけではなく、という意味で、「つぶやいた」に係る。「つぶやいた」は「一言」を修飾し、その「一言」が「耳から離れない」。二番目は「つぶやいた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0062",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "すぐ後ろの席に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ しまった。",
+		"choices": [
+			"本人が",
+			"座っている",
+			"さんざん悪口を言って",
+			"とも知らずに"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "本人が 座っている とも知らずに さんざん悪口を言って しまった: I said a lot of nasty things about someone, unaware that the person was sitting right behind me. とも知らずに follows the plain form 座っている, and 言って joins しまった. The third part is とも知らずに.",
+			"ja": "「本人が 座っている とも知らずに さんざん悪口を言って」の順になる。「とも知らずに」は普通形の「座っている」に付いて、そのことに気づかないままという意味を表す。「言って」は「しまった」につながる。三番目は「とも知らずに」。"
+		}
+	},
+	{
 		"id": "n1-sentence-order-0063",
 		"section": "grammar",
 		"type": "sentence-order",

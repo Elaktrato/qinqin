@@ -531,6 +531,65 @@
 		]
 	},
 	{
+		"id": "n1-opinion-text-0013",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "匿名の言葉は信用できない、という人がいる。名を名乗れないようなことなら、初めから言うべきではない。誰が書いたのかがわかるようにすれば、心ない言葉も減るはずだ、と。もっともな意見である。しかし、私はどこか引っかかるものを感じてきた。\n\n以前勤めていた会社の廊下に、小さな意見箱が置かれていた。ある日、そこに無署名の紙が入っていた。「裏の階段は三段目だけ高さが違い、荷物を持っていると危ない」。長年働く私たちが、誰一人気に留めていなかったことだった。書いたのは、おそらく、入って間もない人か、立場の弱い人だったのだろう。名前を書く決まりがあったら、__あの紙__は入れられなかったに違いない。しかも、誰の意見かがわからないおかげで、私たちは余計な気を回さずに、書かれている中身だけを話し合うことができた。\n\nでは、匿名のままで何の問題もないのかといえば、そうではない。同じ箱に、「課長の態度が不愉快だ」とだけ書かれた紙が入っていたこともある。どの課長の、どんな態度なのか。確かめたくても、相手がわからない。課長たちは、弁解も反省もできないまま、しばらくの間、部下の顔色をうかがっていた。階段の紙とこの紙とを分けたものは、名前ではない。どちらにも名前はないのだ。違うのは、受け取った側に、応じるすべが残されているかどうかである。階段は直せる。だが、あの一行に対しては、何をすることもできなかった。\n\nこう考えると、__名前の有無は、思われているほど大きな分かれ目ではない__。本名で書かれていても、言い放ったきり、どんな問いかけにも応じない言葉がある。反対に、仮の名前しか知らなくても、同じ場に居続け、問われれば答え、誤りを指摘されれば改める人の言葉は、十分に信用できる。私は、古い農機具の修理について語り合うネット上の集まりに長く加わっているが、最も頼りにされている人の本名を、誰も知らない。それで困ったことは一度もない。\n\n言葉の責任とは、署名を添えることではなく、相手が応じられるようにしておくことだと私は思う。事情があって名乗れない人に、無理に名乗らせる必要はない。ただ、名乗らずに何かを言うときには、顔も知らない相手が、それを読んだ後に何をすればよいのかを、一度思い浮かべてみたい。それが少しも浮かばないのなら、その言葉は、誰かに宛てたものではなく、自分の気を晴らすためのものだったということになる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0013-1",
+				"stem": "__あの紙__について、筆者はどのように述べているか。",
+				"choices": [
+					"書いた人の立場を考えて、社員たちは名前を尋ねないことにした。",
+					"書いた人がわからなかったために、すぐには信用されなかった。",
+					"書いた人が名乗っていれば、もっと早く階段が直されたはずだ。",
+					"書いた人がわからないからこそ、中身が検討された。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A rule to sign would have kept the note from being written, and not knowing the writer let everyone discuss only what it said. That anonymous words are not trusted is the general view quoted at the start; this note was taken up. The writer says that a name would have meant no note at all, not a quicker repair, and there is no word of the staff agreeing not to ask.",
+					"ja": "名前を書く決まりがあれば入れられなかったはずで、しかも誰の意見かわからないおかげで、中身だけを話し合えたと述べている。匿名の言葉は信用できないというのは、冒頭で紹介した人の意見で、この紙は取り上げられている。名乗らせれば紙そのものが入れられなかったというのだから、早く直されたというのは逆である。名前を尋ねないことにしたとは書かれていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0013-2",
+				"stem": "__名前の有無は、思われているほど大きな分かれ目ではない__と筆者が考えるのはなぜか。",
+				"choices": [
+					"専門的な内容なら、名前がなくても誤りかどうかを判断できるから",
+					"信用できるかどうかは、問いかけに応じる姿勢で決まるから",
+					"仮の名前であっても、調べれば書いた人を知ることができるから",
+					"本名を出させても、心ない言葉を書く人の数は変わらないから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer sets those who sign and then answer nothing against those who go by a made-up name but stay, reply and correct themselves. Whether the number of cruel words would change is not examined; that it would fall is the opinion quoted at the start. Nobody knows the real name of the trusted member, and the trust comes from the way that person responds, not from the technical subject.",
+					"ja": "本名で書いても問いかけに応じない言葉がある一方、仮の名前でも、問われれば答え、誤りを改める人は信用できると述べている。心ない言葉の数が変わるかどうかは検討しておらず、減るはずだというのは冒頭の意見である。農機具の集まりでは、誰も本名を知らない。その人が信用されるのは、応じ方が誠実だからで、内容が専門的だからではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0013-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"名乗らずに言うときも、相手が応じられる言葉にするべきだ。",
+					"名乗らなければ言えないことは、初めから言わないほうがよい。",
+					"名乗れない人の声を守るために、匿名の場をもっと増やすべきだ。",
+					"名乗らない人の言葉は、書かれた中身だけで判断するべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Responsibility lies in leaving the other person a way to respond, whether or not one gives a name. That one should keep quiet if one cannot sign is the view the writer has doubts about. The writer accepts that some people cannot give their names but does not call for more anonymous places. Looking at the content alone was a good effect in the case of the stairs, not the conclusion, which is addressed to the person who speaks.",
+					"ja": "言葉の責任は署名ではなく、相手が応じられるようにしておくことにあり、名乗らないときほど、読んだ相手が何をすればよいかを考えるべきだと述べている。名乗れないなら言うなというのは、筆者が疑問を感じている意見である。名乗れない人への理解は示しているが、匿名の場を増やせとは述べていない。中身だけで話し合えたのは階段の例のよい点であり、結論は、読む側ではなく言う側に向けられている。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-opinion-text-0014",
 		"section": "reading",
 		"type": "opinion-text",

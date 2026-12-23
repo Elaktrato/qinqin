@@ -531,6 +531,65 @@
 		]
 	},
 	{
+		"id": "n1-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、登山ガイドを仕事とする人が書いた文章である。\n\nガイドの仕事でいちばんつらいのは、「引き返しましょう」と告げることでしょう、とよく言われる。確かに楽しくはない。だが、告げること自体は、実はそれほど難しくない。難しいのは、その日の夜である。\n\n十年ほど前の秋、五人の客を連れて山頂を目指していた。昼前から霧が濃くなり、風も出てきた。十二時までに山頂に着かなければ下りると、前もって決めてあった。十二時の時点で、残りは四十分ほど。私は予定どおり下山を告げた。客の一人は、この山のために三年も体を鍛えてきたという人で、何度も後ろを振り返りながら下りていった。ところが、ふもとに着く頃、霧はうそのように晴れ、夕日に染まった山頂がくっきりと見えた。「行けましたね」。その人は静かにそう言った。\n\n__その晩は眠れなかった__。あと四十分登り続けていれば、あの人に山頂を踏んでもらえたのだ。私は間違えたのだろうか。そう考えるうちに、前の年のことを思い出した。よく似た空模様の日、決めた時刻を過ぎても登り続け、全員が笑顔で下りてきたことがある。私はそれを、経験が生きた日として記憶していた。しかし、あの日の私が、この日の私よりも空をよく読めていたわけではない。ただ、霧が早く晴れただけである。\n\n考えてみれば、山は判断の良し悪しを採点してはくれない。無謀な登り方をしても、たいていの日は無事に帰ってこられるし、慎重に下りた日に空が晴れ渡ることもある。無事だったから正しかった、晴れたから間違いだった。そうやって結果から判断を採点していると、人は少しずつ、運のよかった日を手本にするようになる。__怖いのはこのことだ__。その手本が誤りだと知らせてくれるものは、事故のほかにはないのだから。\n\nそれ以来、私は下山した日の夜、結果には触れずに、決断した時点で何が見え、何が見えなかったかだけを手帳に書くことにしている。無事に終わった日ほど念入りに書く。誰も叱ってくれない日だからだ。\n\n客への話し方も変わった。以前は、下りると決めてから理由を説明していた。今は、朝、まだ誰も疲れておらず、空も明るいうちに、引き返す時刻とその理由を話し、納得してもらってから歩き出す。そうすれば、途中で下りることになっても、それは登頂の失敗ではなく、朝の約束を果たしたことになる。もっとも、そう言う私自身、晴れた山頂を背にして下りる日には、今でも胸が痛む。その痛みを、間違えた証拠だと取り違えないこと。それが、この仕事で身に付けた、いちばん大事な技術かもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0013-1",
+				"stem": "__その晩は眠れなかった__とあるが、なぜか。",
+				"choices": [
+					"決めておいた時刻を守らずに、客を危険な目に遭わせてしまったから",
+					"前の年と同じ誤りを、また繰り返してしまったと気づいたから",
+					"山頂に立てなかった客から、判断の誤りを厳しく責められたから",
+					"下山した後で空が晴れ、自分の判断に自信が持てなくなったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The peak came into view once they were down, and the writer wondered whether turning back had been a mistake. The client said quietly that they could have made it, which is not a harsh reproach. This time the writer kept to the time; the day on which it was ignored was the year before, and that day had been remembered as a success, not a mistake.",
+					"ja": "ふもとに着く頃に山頂が晴れたのを見て、引き返したのは間違いだったのだろうかと悩んだのである。客は「行けましたね」と静かに言っただけで、厳しく責めてはいない。この日は決めた時刻を守っている。時刻を過ぎても登ったのは前の年のことで、筆者はそれを誤りではなく、経験が生きた日として記憶していた。"
+				}
+			},
+			{
+				"id": "n1-long-text-0013-2",
+				"stem": "__怖いのはこのことだ__とあるが、「このこと」とは何か。",
+				"choices": [
+					"運よく無事だっただけなのに、正しい判断をしたと思い込むこと",
+					"事故を恐れるあまり、登れるはずの日にも引き返すようになること",
+					"判断が正しくても、山の天気しだいで事故に遭うことがあること",
+					"慎重に判断して下山しても、後で空が晴れ、客に不満を持たれること"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Judging a decision by its result makes one take lucky days as a model, and nothing but an accident will show that the model is wrong. A dissatisfied client belongs to the story of that autumn, not to this fear. That accidents can follow a right decision and that one may become too timid are not what the paragraph warns of.",
+					"ja": "結果から判断を採点していると、運がよかっただけの日を手本にするようになり、事故が起きるまで誤りに気づけない。それが怖いのである。客の不満はこの秋の出来事の話で、ここで怖いと言っていることではない。正しい判断をしても事故に遭うことや、慎重になりすぎることを心配しているのでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0013-3",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"引き返して胸が痛むのは、判断に誤りがあったからだと認めるべきだ。",
+					"引き返す時刻は、客の体力や空の様子を見ながら、歩き出した後で決めるべきだ。",
+					"判断は、結果ではなく、その時点で見えていたことから振り返るべきだ。",
+					"判断に迷ったときは、過去にうまくいった日の経験を手がかりにするべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notebook leaves out the result and records only what could and could not be seen when the decision was made. Relying on days that went well is the very habit the writer fears. The time for turning back is now explained in the morning before setting out, and the last paragraph says that the pain must not be taken as proof of a mistake.",
+					"ja": "筆者は、結果には触れず、決断した時点で何が見え、何が見えなかったかだけを手帳に書いている。うまくいった日を手本にすることは、筆者が最も恐れていることである。引き返す時刻は、朝、歩き出す前に決めて話している。胸の痛みについては、間違えた証拠だと取り違えてはならないと述べている。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-long-text-0014",
 		"section": "reading",
 		"type": "long-text",

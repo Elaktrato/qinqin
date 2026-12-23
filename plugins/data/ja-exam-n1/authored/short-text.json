@@ -1044,6 +1044,122 @@
 		]
 	},
 	{
+		"id": "n1-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "町の合唱団に入って三年になる。練習では全員が胸に名札を付けるので、初日から誰とでも名前で呼び合えた。ところが先日、駅で団員の一人に声をかけられ、顔も声の高さも思い出せるのに、名前だけがどうしても出てこなかった。私は三年の間、その人の名前を覚えていたのではなく、会うたびに読んでいただけだったのだ。名札は、忘れたときの助けになる。だが、忘れても困らないとなると、人は覚えようともしなくなるらしい。それ以来、名札に目をやる前に、一呼吸置くことにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0047-1",
+				"stem": "駅での経験から、筆者はどのようなことに気づいたか。",
+				"choices": [
+					"名札に頼り、名前を覚えようとしていなかった。",
+					"名前よりも顔や声のほうが、長く記憶に残るものだ。",
+					"名札がないと、三年付き合った人とも親しく話せない。",
+					"名札は、名前を忘れたときには役に立たない。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer had only been reading the names off the badges and never tried to learn them, because forgetting did no harm. The trouble at the station was the missing name, not a lack of closeness. That the face and voice were remembered is a fact of this meeting, not a general rule the writer draws, and the text says that a badge does help when one has forgotten.",
+					"ja": "名札があるので忘れても困らず、覚えようとしていなかったことに気づいたのである。駅で困ったのは名前が出てこなかったことで、親しく話せないことではない。顔や声を思い出せたのはこのときの事実で、一般にそのほうが記憶に残るとは述べていない。名札は「忘れたときの助けになる」と書かれている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "出張から戻ると、ベランダの鉢植えがからからに乾いていた。慌ててたっぷり水をやったが、水は土の表面を滑り、鉢の内側を伝って、そのまま底から抜けていく。乾き切った土は、水をはじくのだ。少しずつ、時間を置いて湿らせてやると、ようやく吸い込むようになった。職場に、前の部署で認められず、自信をなくした後輩がいる。先日、ここぞとばかりに褒めちぎったら、かえって身構えられてしまった。足りないからといって、一度に注げばよいわけではないらしい。今は、すれ違うたびに一言だけ声をかけている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0048-1",
+				"stem": "筆者が、すれ違うたびに一言だけ声をかけるようにしているのはなぜか。",
+				"choices": [
+					"褒めるよりも、こまめに注意するほうが後輩のためになると気づいたから",
+					"後輩に、褒められるのは迷惑だと言われてしまったから",
+					"褒められ慣れていない人には、少しずつ伝えるほうが届くと考えたから",
+					"一度にたくさん褒めると、後輩が努力をしなくなると思ったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Dry soil takes in water only little by little, and the writer applies this to the junior colleague, who became wary when praised all at once. The reaction was wariness; nothing is said about slacking off, and the colleague did not say that praise was unwelcome. The short remarks take the place of heavy praise; they are not warnings.",
+					"ja": "乾き切った土が少しずつしか水を吸わないように、自信をなくした後輩にも、一度に褒めるより少しずつ声をかけるほうがよいと考えたのである。後輩は身構えたのであって、努力をしなくなる心配は述べられていない。迷惑だと言われたわけでもない。短い一言は褒めちぎる代わりにかけているもので、注意に切り替えたのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0049",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "お取引先各位\n\n平素より格別のお引き立てを賜り、厚く御礼申し上げます。\n下記のとおり、春の新製品展示会を開催いたします。\n\n日時：5月20日（木）・21日（金）　10時〜17時\n会場：産業会館　2階展示室\n\nご入場には本状が必要です。本状1通につき、両日を通じて2名様までご入場いただけます。3名様以上でお越しの場合は、不足分の招待状をお送りいたしますので、5月13日（木）までに弊社の営業担当者へご連絡ください。\nなお、21日の午後は混雑が予想されますので、20日のご来場をお勧めいたします。\n\nひなた野製作所　営業部"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0049-1",
+				"stem": "この招待状を1通受け取った会社から、社員4人で展示会に行きたい場合、どうすればよいか。",
+				"choices": [
+					"招待状を1通持って、2人ずつ別の日に会場へ行く。",
+					"20日に会場へ行き、受付で招待状をもう1通受け取る。",
+					"13日までに担当者に連絡し、4人で来場する日時を予約しておく。",
+					"13日までに担当者に連絡し、招待状をもう1通送ってもらう。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "One letter admits two people, so a party of four needs one more, which is sent if the sales contact is told by the 13th. No booking of a day or time is asked for. Extra invitations are sent beforehand, not handed out at the door, and the 20th is recommended only because the afternoon of the 21st will be crowded. One letter covers two people over both days together, so splitting up over two days does not help.",
+					"ja": "招待状1通で入場できるのは2名までなので、4人ならもう1通必要である。不足分は、13日までに営業担当者に連絡すれば送ってもらえる。来場日時の予約は求められていない。追加の招待状は前もって送られるもので、受付でもらえるとは書かれていない。20日が勧められているのは、21日の午後の混雑を避けるためである。1通で入れるのは両日を通じて2名までなので、日を分けても4人は入れない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0050",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "苦情の電話を受ける仕事に就いた頃、私は相手が話し始めるやいなや、「申し訳ございません」と繰り返していた。誠意を示しているつもりだったのに、相手の怒りは収まるどころか、激しくなるばかりだった。見かねた先輩に言われた。「何に困っているのか、まだ聞いていないでしょう」。確かに、早く終わってほしいという思いが、あの言葉になっていたのかもしれない。その後は、最後まで聞き、困っている点を確かめてから、一度だけ謝るようにした。すると、「もういいですよ」と言われることが、かえって増えたのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0050-1",
+				"stem": "筆者は、以前の自分の謝り方のどこに問題があったと考えているか。",
+				"choices": [
+					"怒りの激しさに驚いて、謝る言葉がすぐに出てこなかったところ",
+					"事情を聞く前に謝ることで、話を終わらせようとしていたところ",
+					"自分たちに責任のないことまで、簡単に認めてしまっていたところ",
+					"謝るばかりで、問題を解決する方法を伝えていなかったところ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The senior colleague points out that the writer had not yet heard what the trouble was, and the writer admits that the words may have come from a wish to get it over with. Offering a solution and admitting blame too readily are not discussed. The words came at once, not too late.",
+					"ja": "先輩の指摘を受けて、筆者は、何に困っているのかを聞く前に、早く終わってほしいという思いから謝っていたのかもしれないと認めている。解決方法を伝えなかったことや、責任のないことまで認めたことは、話題になっていない。謝る言葉は、出てこなかったのではなく、早すぎたのである。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-short-text-0051",
 		"section": "reading",
 		"type": "short-text",
