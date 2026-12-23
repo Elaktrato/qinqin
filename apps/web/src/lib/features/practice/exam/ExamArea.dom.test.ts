@@ -200,6 +200,7 @@ describe('the practice exam area', () => {
 		const info = (packId: string, level: string): ExamPackInfo => ({
 			packId,
 			name: packId,
+			scoring: 'jlpt',
 			version: '1',
 			language: 'ja',
 			level,
@@ -236,6 +237,7 @@ describe('the practice exam area', () => {
 		const info = (packId: string): ExamPackInfo => ({
 			packId,
 			name: packId,
+			scoring: 'jlpt',
 			version: '1',
 			language: 'ja',
 			level: packId.slice(-2),
