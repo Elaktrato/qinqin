@@ -38,13 +38,28 @@ describe('the script data', () => {
 		expect(k.find((i) => i.roman === 'kya')!.glyph).toBe('キャ');
 	});
 
-	it('has 24 basic jamo and 16 more, each with a key', () => {
+	it('has 24 basic jamo, 16 more and the 11 double finals, each with a key', () => {
 		const g = systemById('hangul')!;
 		expect(g.items.filter((i) => i.group === 'consonant' || i.group === 'vowel')).toHaveLength(24);
-		expect(g.items).toHaveLength(40);
+		expect(g.items.filter((i) => i.group === 'cluster').map((i) => i.glyph)).toEqual([
+			'ㄳ',
+			'ㄵ',
+			'ㄶ',
+			'ㄺ',
+			'ㄻ',
+			'ㄼ',
+			'ㄽ',
+			'ㄾ',
+			'ㄿ',
+			'ㅀ',
+			'ㅄ'
+		]);
+		expect(g.items).toHaveLength(51);
 		for (const i of g.items) {
 			expect(i.key).toBeTruthy();
-			expect(decompose(i.sound)).not.toBeNull();
+			if (i.group !== 'cluster') expect(decompose(i.sound)).not.toBeNull();
+			// A double final is spoken in a word that ends a block with it (값, 앉다).
+			else expect([...i.sound].some((ch) => decompose(ch)?.final === i.glyph)).toBe(true);
 		}
 	});
 

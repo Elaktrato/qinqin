@@ -30,6 +30,7 @@
 	import type { ItemState } from './progress';
 	import type { Mode, Question, ScriptSystem } from './types';
 	import ScriptsWritePad from './ScriptsWritePad.svelte';
+	import { bundledStrokes } from './strokeSource';
 	import { writeAnswer, writeVerdict } from './write';
 	import { hidesRomaji, practiceModes, ROMAJI_ANSWER_MODES } from './romaji';
 	import { systemModes } from './types';
@@ -299,6 +300,7 @@
 					glyph={q.answer}
 					sound={promptHidden ? t('scripts.run.thisSound') : q.prompt}
 					language={system.language}
+					bundled={bundledStrokes(system.id)}
 					done={run.answered}
 					onfinish={finishWrite}
 					onskip={skipWrite}
@@ -309,7 +311,7 @@
 				label={ask}
 				choices={q.options.map((option) => ({
 					value: option,
-					lang: q.mode === 'recall' || q.mode === 'forms' ? system.language : undefined
+					lang: q.mode === 'recall' || q.mode === 'forms' || q.scriptChoices ? system.language : undefined
 				}))}
 				answered={run.answered}
 				{right}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { exampleReadingLang, glossLang, readingLang, studyLang, wordReadingLang } from './lang';
+import { exampleReadingLang, exampleReadingText, glossLang, readingLang, studyLang, wordReadingLang } from './lang';
 
 // The one source of a `lang` attribute on study text (spec "lang and dir attributes"): the workspace (or book or
 // pack) language, with the script the text is shown in; interface text never carries its own `lang`.
@@ -58,6 +58,7 @@ describe('exampleReadingLang', () => {
 		expect(exampleReadingLang('Wǒ zài xuéxiào.', 'zh')).toBeUndefined();
 		expect(exampleReadingLang('/half', 'pt')).toBeUndefined();
 		expect(exampleReadingLang('', 'pt')).toBeUndefined();
+		expect(exampleReadingLang('머거요', 'ko')).toBe('ko');
 	});
 });
 
@@ -76,5 +77,14 @@ describe('glossLang', () => {
 		expect(glossLang(undefined)).toBe('en');
 		expect(glossLang('')).toBe('en');
 		expect(glossLang('de')).toBe('de');
+	});
+});
+
+describe('exampleReadingText', () => {
+	it('puts a Korean pronunciation in brackets and leaves other readings as written', () => {
+		expect(exampleReadingText('친구가 학꾜에 가요.', 'ko')).toBe('[친구가 학꾜에 가요.]');
+		expect(exampleReadingText('', 'ko')).toBe('');
+		expect(exampleReadingText('Wǒ zài xuéxiào.', 'zh')).toBe('Wǒ zài xuéxiào.');
+		expect(exampleReadingText('[ˈhaʊ̯s]', 'de')).toBe('[ˈhaʊ̯s]');
 	});
 });

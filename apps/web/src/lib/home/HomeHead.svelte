@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Home's head (v0.11.0 design §7, §10; Main board; #358): the streak (current, best, last studied) over the last
 	// 28 learner days as water — a studied day ripples (one to three rings by how full it was), a vacation day is a
-	// dashed ring, today is the lotus — a radiogroup of days (tap or arrow keys choose one, today by default) over the
+	// dashed ring, today is the lotus, opening with the daily goal (without one: with how full the day is, #107) — a radiogroup of days (tap or arrow keys choose one, today by default) over the
 	// chosen day's date (a link to that week in Stats) and minutes; Study all with the koi in its fill and the
 	// quick icons; the level line; and "What you're studying", the study stages by area (the shared stage module).
 	// The ripples play on the first Home open of the learner's day with "Ripples and movement" on (#357,
@@ -18,6 +18,8 @@
 	import { claimRipples } from '#lib/activity/rippleDay.ts';
 	import { contextForData, onContextStale } from '#lib/studycore/currentContext.ts';
 	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { loadGoalStatus } from '#lib/goals/loadGoal.ts';
+	import { flowerStage, strengthStage, type FlowerStage } from '#lib/goals/stage.ts';
 	import { drillStates } from '#lib/studycore/drills.ts';
 	import { levelProgress, xpFromReviews } from '#lib/studycore/exp.ts';
 	import { grammarPointStates } from '#lib/studycore/grammarReview.ts';
@@ -62,6 +64,8 @@
 		minutes: Record<string, number>;
 		xp: number;
 		areas: AreaStages[];
+		/** Today's goal stage; null without a goal (or while its activity cannot be read). */
+		goalStage?: FlowerStage | null;
 	}
 
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
@@ -78,7 +82,7 @@
 		}
 		await shown.run(
 			ws,
-			async () => {
+			async (show) => {
 				const history = await loadStudyHistory(session.study, ws, { force });
 				const now = Date.now();
 				const ctx = contextForData(session.zone, history, ws, now);
@@ -93,7 +97,7 @@
 				};
 				const schedules = scheduleIndex(history.cards, history.reviews, activeWeights(history), ctx.clock);
 				const strip = stripDays(studyDayCounts(items, day.dayOf), today, ctx.vacation);
-				return {
+				const head: Head = {
 					streak: streakStats(items, now, day, ctx.vacation),
 					strip,
 					today,
@@ -115,8 +119,15 @@
 						schedule: (card) => schedules.get(card.id) ?? null,
 						drills: drillStates(items.drillAnswers, ctx.clock).values(),
 						grammar: grammarPointStates(history.grammarRuns, ctx.clock).values()
-					})
+					}),
+					goalStage: null
 				};
+				if ((history.goals ?? null) === null) return head;
+				// An activity goal asks the server: the head shows meanwhile, with the stage it already had today.
+				const before = shown.value;
+				show({ ...head, goalStage: before?.today === today ? before.goalStage : null });
+				const goal = await loadGoalStatus(session, ws, { now }).catch(() => null);
+				return { ...head, goalStage: goal === null ? null : flowerStage(goal.today) };
 			},
 			(err) => errorText(err, t('app.home.loadFailed'))
 		);
@@ -305,7 +316,7 @@
 					onclick={() => (chosen = d.day)}
 				>
 					{#if d.today}
-						<LotusMark />
+						<LotusMark stage={head.goalStage ?? strengthStage(d.strength, d.vacation)} />
 					{:else}
 						<RippleMark strength={d.strength} vacation={d.vacation} {animate} delay={delays[i] ?? 0} />
 					{/if}

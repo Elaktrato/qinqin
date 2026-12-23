@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {"written":"나","key":"krdict:fx-na","kind":"word","pos":["pronoun"],"attrs":{"level":"beginner"}},
+    {"written":"나다","key":"krdict:fx-nada","kind":"word","pos":["verb"],"attrs":{"level":"beginner"}},
+    {"written":"학교","key":"krdict:fx-hakgyo","kind":"word","pos":["noun"],"attrs":{"level":"beginner"}},
+    {"written":"가다","key":"krdict:fx-gada","kind":"word","pos":["verb"],"attrs":{"level":"beginner"}},
+    {"written":"가다","key":"krdict:fx-gada-aux","kind":"word","pos":["auxiliary verb"],"attrs":{"level":"intermediate"}},
+    {"written":"가요","key":"krdict:fx-gayo","kind":"word","pos":["noun"],"attrs":{"level":"beginner"}},
+    {"written":"사과","key":"krdict:fx-sagwa-apple","kind":"word","pos":["noun"],"attrs":{"level":"beginner"}},
+    {"written":"사과","key":"krdict:fx-sagwa-apology","kind":"word","pos":["noun"],"attrs":{"level":"intermediate"}},
+    {"written":"먹다","key":"krdict:fx-meokda","kind":"word","pos":["verb"],"attrs":{"level":"beginner"}},
+    {"written":"친구","key":"krdict:fx-chingu","kind":"word","pos":["noun"],"attrs":{"level":"beginner"}},
+    {"written":"영화","key":"krdict:fx-yeonghwa","kind":"word","pos":["noun"],"attrs":{"level":"beginner"}},
+    {"written":"보다","key":"krdict:fx-boda","kind":"word","pos":["verb"],"attrs":{"level":"beginner"}},
+    {"written":"보다","key":"krdict:fx-boda-aux","kind":"word","pos":["auxiliary verb"],"attrs":{"level":"beginner"}},
+    {"written":"있다","key":"krdict:fx-itda-v","kind":"word","pos":["verb"],"attrs":{"level":"beginner"}},
+    {"written":"있다","key":"krdict:fx-itda-a","kind":"word","pos":["adjective"],"attrs":{"level":"beginner"}},
+    {"written":"가","key":"krdict:fx-ga","kind":"word","pos":["particle"]}
+  ]
+}

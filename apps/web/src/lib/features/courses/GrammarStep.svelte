@@ -7,6 +7,7 @@
 	import { tick } from 'svelte';
 	import { useSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { exampleReadingLang, exampleReadingText } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
 	import { Button } from '#lib/ui/index.ts';
@@ -124,7 +125,12 @@
 								at + ex.focus.length
 							)}{:else}{ex.text}{/if}
 					</p>
-					{#if roman.text(ex.reading, data.view.pack.language)}<p class="reading">{ex.reading}</p>{/if}
+					{#if roman.text(ex.reading, data.view.pack.language)}<p
+							class="reading"
+							lang={exampleReadingLang(ex.reading, data.view.pack.language)}
+						>
+							{exampleReadingText(ex.reading, data.view.pack.language)}
+						</p>{/if}
 					<p class="translation">{ex.translation}</p>
 					<GrammarDiagram text={ex.text} parts={ex.diagram} lang={data.textLang} />
 				</li>

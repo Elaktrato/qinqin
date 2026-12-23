@@ -18,7 +18,7 @@ import {
 	type GlossView
 } from '#lib/workspace/dictionaryPrefs.ts';
 import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
-import { isInWordReading } from '#lib/languages/profiles.ts';
+import { isInWordReading, soundsAsWritten } from '#lib/languages/profiles.ts';
 import { wordStress } from '#lib/languages/stress.ts';
 
 /**
@@ -227,8 +227,9 @@ export function buildVocabFaces(
 ): VocabFaces {
 	void language;
 
+	// A Korean pronunciation that sounds as written (나무 [나무]) is shown on no card (plan ruling 8.4).
 	const readings = entry.readings
-		.filter(({ type }) => !isInWordReading(type))
+		.filter((r) => !isInWordReading(r.type) && !soundsAsWritten(r, entry.written))
 		.map(({ type, value }): VocabReading => ({ type, value }));
 	const stressed = wordStress(entry.written, entry.readings);
 	if (entry.kind === 'character') {

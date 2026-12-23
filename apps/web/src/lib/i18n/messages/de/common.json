@@ -36,6 +36,7 @@
 	"common.keyboard.backspace": "Rücktaste",
 	"common.keyboard.name": "Tastatur: {language}",
 	"common.keyboard.phonetic": "Phonetisch",
+	"common.keyboard.shift": "Umschalt",
 	"common.keyboard.show": "Bildschirmtastatur",
 	"common.keyboard.space": "Leertaste",
 	"common.loading": "Wird geladen…",

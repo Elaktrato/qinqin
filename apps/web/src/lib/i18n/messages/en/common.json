@@ -36,6 +36,7 @@
 	"common.keyboard.backspace": "Backspace",
 	"common.keyboard.name": "{language} keyboard",
 	"common.keyboard.phonetic": "Phonetic",
+	"common.keyboard.shift": "Shift",
 	"common.keyboard.show": "On-screen keyboard",
 	"common.keyboard.space": "Space",
 	"common.loading": "Loading…",
