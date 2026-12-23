@@ -240,7 +240,7 @@
 						"translation": "Have you done your homework yet?",
 						"focus": "padarei",
 						"distractors": [
-							"padaryti",
+							"padarytas",
 							"padarau",
 							"padarysiu"
 						],
@@ -460,7 +460,7 @@
 						"distractors": [
 							"eini",
 							"važiuoju",
-							"važiuoti"
+							"skrendi"
 						],
 						"contrast": false,
 						"noOrder": true,

@@ -140,7 +140,7 @@
 						"text": "Jei lyja, mes visada važiuojame autobusu.",
 						"translation": "If it rains, we always go by bus.",
 						"focus": "važiuojame",
-						"distractors": ["važiuojate", "važiuoja", "važiuotume"],
+						"distractors": ["važiuojate", "važiuoja", "važiuoti"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -224,7 +224,7 @@
 						"text": "Jei būtų šilčiau, mes sėdėtume lauke.",
 						"translation": "If it were warmer, we would sit outside.",
 						"focus": "būtų",
-						"distractors": ["būti", "yra", "būtume"],
+						"distractors": ["būti", "esame", "būtume"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
