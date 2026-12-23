@@ -29,6 +29,8 @@ export const fixtureRussian = resolve(here, '..', 'fixtures', 'russian');
 export const fixtureRussianStarter = resolve(here, '..', 'fixtures', 'russian-starter');
 /** Two keyed Portuguese words of the Starter set and a small images pack for them: the Portuguese Starter specs (#748). */
 export const fixturePortugueseStarter = resolve(here, '..', 'fixtures', 'portuguese-starter');
+/** Two keyed Korean words of the Starter set and a small images pack for them: the Korean Starter spec (#209). */
+export const fixtureKoreanStarter = resolve(here, '..', 'fixtures', 'korean-starter');
 /** Russian words and a form index (lemma-forms) only the Russian Reader spec installs (#716). */
 export const fixtureRussianReader = resolve(here, '..', 'fixtures', 'russian-reader');
 /** The words and levels the Russian course spec fills ru-course from (#725). */

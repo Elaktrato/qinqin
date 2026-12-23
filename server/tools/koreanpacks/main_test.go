@@ -20,15 +20,17 @@ import (
 var update = flag.Bool("update", false, "rewrite testdata/golden from the build")
 
 const (
-	samplePin    = "testdata/pin.json"
-	sampleExport = "testdata/krdict"
+	samplePin = "testdata/pin.json"
+	// sampleOverrides is the excerpt's own overrides file: none (the real overrides.tsv names entries it lacks).
+	sampleOverrides = "testdata/overrides.tsv"
+	sampleExport    = "testdata/krdict"
 )
 
 func buildSample(t *testing.T) (string, string) {
 	t.Helper()
 	out := filepath.Join(t.TempDir(), "packs")
 	var log bytes.Buffer
-	if err := run([]string{"build", "--krdict", sampleExport, "--version", "krdict@42c0d01", "--out", out, "--pin", samplePin}, &log, &log); err != nil {
+	if err := run([]string{"build", "--krdict", sampleExport, "--version", "krdict@42c0d01", "--out", out, "--pin", samplePin, "--overrides", sampleOverrides}, &log, &log); err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
 	return out, log.String()
@@ -307,7 +309,7 @@ func TestPinCheck(t *testing.T) {
 		t.Fatal(err)
 	}
 	var log bytes.Buffer
-	err = run([]string{"build", "--krdict", dir, "--version", "v", "--out", t.TempDir(), "--pin", samplePin}, &log, &log)
+	err = run([]string{"build", "--krdict", dir, "--version", "v", "--out", t.TempDir(), "--pin", samplePin, "--overrides", sampleOverrides}, &log, &log)
 	if err == nil || !strings.Contains(err.Error(), "001.xml: sha256") {
 		t.Errorf("changed file: err = %v", err)
 	}
@@ -317,7 +319,7 @@ func TestPinCheck(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "012.xml"), b, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	err = run([]string{"build", "--krdict", dir, "--version", "v", "--out", t.TempDir(), "--pin", samplePin}, &log, &log)
+	err = run([]string{"build", "--krdict", dir, "--version", "v", "--out", t.TempDir(), "--pin", samplePin, "--overrides", sampleOverrides}, &log, &log)
 	if err == nil || !strings.Contains(err.Error(), "012.xml is not in the pin") {
 		t.Errorf("extra file: err = %v", err)
 	}

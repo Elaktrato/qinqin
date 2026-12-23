@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Korean in the Reader, Korean Starter words (contract 273)
+
+- **`languages/profiles.json`, `ko`**: `wordCounts` and `translation` are true (#209, Korean plan K18): the Reader takes
+  Korean books and counts their words, each word led to its dictionary form by the `ko-lemma` rules (particles and
+  endings taken off), and the translation exercises' AI review is written for Korean.
+- **Starter stages for Korean** (`starter/stages.json`, #209, Korean plan K15): the profile `ko` with Russian's
+  thresholds `[0, 2, 4]` (the picture and the word, then the word with the picture as a hint, then the normal card).
+  The front's main text is the written word; its annotation is the entry's standard pronunciation (`pron`) in brackets
+  below the word where it differs from the spelling (`koFronts`: 학교 [학꾜]; a word that sounds as written or has no
+  pronunciation stands alone); no romanisation. `starterProfile` gives `ko` for a Korean workspace, so the Starter
+  offer, the Settings section and the Starter deck `d-starter-ko` appear there. Three Korean histories.
+- `GET /api/starter-sets` lists the new set `starter-ko` (153 words named by `ko-words` key, `krdict:<id>`); its
+  answers are unchanged.
+
 ## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 272)
 
 - **The Reader and the add-on read Spanish** (#207, Spanish plan S8): `languages/profiles.json`, `es`: `wordCounts`

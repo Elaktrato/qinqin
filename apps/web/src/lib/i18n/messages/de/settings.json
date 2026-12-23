@@ -809,7 +809,7 @@
 	"settings.starter.scope.hint": "Wörter, die du selbst hinzufügst, bleiben unverändert, es sei denn, du wählst alle Vokabelkarten.",
 	"settings.starter.scope.label": "Gilt für",
 	"settings.starter.title": "Starter-Modus",
-	"settings.starter.unsupported": "Den Starter-Modus gibt es bisher für Japanisch und Chinesisch.",
+	"settings.starter.unsupported": "Den Starter-Modus gibt es für diese Sprache noch nicht.",
 	"settings.starter.words": "Die Starter-Wörter sind eine kurze Liste häufiger Wörter, die sich gut bebildern lassen. Wenn du sie hinzufügst, landen sie in deinen eigenen Decks, wo du sie wie jedes andere Deck lernst.",
 	"settings.studyDay.change": "Zeitzone ändern",
 	"settings.studyDay.current": "Zeitzone: <strong>{zone}</strong>",

@@ -15,6 +15,9 @@ import (
 
 type buildConfig struct {
 	krdict, version, out, pin string
+	// overrides is a meaning-overrides file in the format of overrides.tsv; empty means the embedded overrides.tsv
+	// (the tests build their excerpt with overrides of its own, as the real ones name entries the excerpt lacks).
+	overrides string
 }
 
 // pinFile is pin.json: the mirror's repository, commit, the export's date and the file hashes.
@@ -82,7 +85,15 @@ func build(c buildConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	ovs, err := readOverrides(overridesTSV)
+	ovText := overridesTSV
+	if c.overrides != "" {
+		b, err := os.ReadFile(c.overrides)
+		if err != nil {
+			return err
+		}
+		ovText = string(b)
+	}
+	ovs, err := readOverrides(ovText)
 	if err != nil {
 		return err
 	}

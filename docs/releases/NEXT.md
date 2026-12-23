@@ -10,6 +10,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
+  words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
+  home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and
+  the word in Hangul, with its standard pronunciation in brackets below where the sound differs from the spelling
+  (학교 [학꾜]), then the word with the picture as a hint, then the normal card; never romanisation. Homographs are
+  told apart (사과 is the apple, 차 the tea). The words, English and German glosses and pictures were reviewed by
+  agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
+  images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
+  `krdict-en`), which arrive as remote packs with this release's data.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
@@ -53,6 +62,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **On-screen Hangul keys.** Without a Korean keyboard, the keyboard button of an answer field or of search opens the
   2-set (두벌식) layout; the jamo join into syllable blocks as a Korean input method does (ㅎ ㅏ ㄴ → 한, then ㅏ → 하나),
   Shift gives the tense consonants and ㅒ ㅖ, and Backspace takes back one jamo.
+- **Korean in the Reader** (#209): a Korean workspace now takes books, texts, pages and epubs, counts their words by
+  dictionary form in the Words tab (학교에서는 counts for 학교, 먹었어요 for 먹다), and has the translation exercises;
+  the browser add-on looks Korean words up the same way. The lookups need the Korean dictionary packs. No Korean news
+  feeds yet.
 - **Korean grammar, explained in English and in German** (#209): two new grammar packs, `ko-grammar` (English) and
   `ko-grammar-de` (German), teach the same 100 points of standard Korean in four levels, from the polite 해요체 and the
   first particles through the honorific, the irregular verbs and connectives to reported speech, each with 4–8 examples
@@ -148,6 +161,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
+  lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning
   first (the course taught 上 as shǎng and 中 as "(bound form) China"; now shàng "up" and zhōng "middle"); the
   character origins credit the Ancient Chinese characters project instead of a Wikimedia Commons placeholder sentence;
