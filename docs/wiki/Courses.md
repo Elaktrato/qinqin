@@ -1,15 +1,16 @@
 # Courses
 
 **Courses** (`/courses`) is a guided path through a language: sections that follow the levels (≈ HSK 1–4 for
-Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, plus a start section), units with a theme, and small lessons of a few minutes
+Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, beginner and intermediate for Korean,
+plus a start section), units with a theme, and small lessons of a few minutes
 each. The course of your workspace's language is the one the server has installed; a server with more than one
 course for a language lets you pick it at the top of the page (remembered on this device). A server without a course
 for your language says so.
 
 ## The bundled courses
 
-qinqin ships seven courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`, `es-course`, `ms-course`):
+qinqin ships eight courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`, `es-course`, `ms-course`, `ko-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -62,13 +63,23 @@ qinqin ships seven courses, installed with the other bundled packs (`zh-course`,
   (estimated levels, not an official list) once your server has it; the course leaves out 98 words (film words,
   alcohol, gambling and pork, insults, spelling variants and Indonesian forms). Titles, explanations and translations
   are in English. Every unit of ≈ A1–B1 has a reading text, set in Malaysia.
+- **Korean (beginner to intermediate):** standard Korean of Seoul, written in Hangul only (no romanization). A start
+  section "Before the words": Hangul in groups (the basic vowels, the basic consonants, the aspirated and tense
+  consonants, the compound vowels), each with practice in the Hangul trainer (Scripts), then syllable blocks, final
+  consonants, the main sound changes (linking, nasal sounds, tense sounds, ㅎ) and first phrases (안녕하세요,
+  감사합니다, 주세요) with a note on the polite 해요체; then beginner (20 units) and intermediate (30). The texts start in
+  해요체, add 합니다체 at work and 반말 among friends. The words come from `ko-levels` (the Basic Korean Dictionary's own
+  learner levels, not TOPIK levels) once your server has it; every one of them gets a unit, so an intermediate unit has
+  about 270 words. Titles, explanations and translations are in English and in German, and a German interface opens
+  the German grammar lessons (`ko-grammar-de`) when they are installed. Every unit of both levels has a reading text.
+  An AI model wrote it and checked it acting as Korean teachers; its review by independent agents is still to come.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
-≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese, Spanish and Malay) each end with a short reading text written for the course, with a translation; it uses the words you have met
+≈ N5–N4, ≈ A1–A2 (Russian and German), ≈ A1–B1 (Portuguese, Spanish and Malay) and beginner to intermediate (Korean) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
-were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →
+were reviewed by agents acting as native-speaker teachers (the Korean course not yet), not yet by a person. With **Traditional** chosen (Settings →
 Reading aids → Chinese characters), the Chinese course shows its characters, words and texts in traditional
 characters.
 

@@ -61,6 +61,7 @@ which the image downloads and checks when it is built):
 | Malay course (≈ A1–B1) (`ms-course`) | A beginner course for the Malay of Malaysia: a sounds-and-spelling start, then ≈ A1–B1 units with reading texts and English translations; the units' words come from `ms-levels` on your server; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Korean course (Hangul to intermediate) (`ko-course`) | The course from the first letter of Hangul to the intermediate level: a start section that opens the Hangul trainer, then 20 beginner and 30 intermediate units, each with a reading text, titles, notes and translations in English and German; its words come from the installed `ko-levels`; written by an AI model and checked by it in two passes acting as Korean teachers; not yet reviewed by agents independent of the author, nor by a person | CC BY 4.0 |
 | Korean theme decks (`ko-decks`) | Eight ready-made decks (survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers), chosen for qinqin from the Basic Korean Dictionary (`ko-words`) by entry key, so homographs stay apart; their pronunciation and meanings come from the installed krdict packs; drafted by an AI model, then reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
 | Chinese course (≈ HSK 1–4) (`zh-course`), Japanese course (≈ JLPT N5–N3) (`ja-course`) | The [courses](Courses): units, themes and reading texts written for qinqin | CC BY 4.0 |
@@ -604,6 +605,13 @@ titled and explained in English and German. Each word names its `ko-words` entry
 krdict is only a romanization (the particles, some counters) or misled get a meaning in `overrides.tsv`; the
 romanizations left beside such a meaning are dropped by the build. Drafted by an
 AI model, then **reviewed by agents acting as native-speaker teachers, not yet by a person** (`REVIEW.md`).
+
+`ko-course` (project, `course`, K16; committed in `plugins/data/ko-course`, CC BY 4.0) is the Korean
+[course](Courses): a start section "Before the words" whose script lessons open the Hangul trainer, then the beginner
+and intermediate sections filled from `ko-levels` with the Korean topic labels (every word placed, no `skip` list),
+`ko-grammar` levels 1–2 and 3–4 and a reading text in every unit (at most four new words each on the real fill), in
+Hangul only. Written by an AI model and checked by it in two passes acting as Korean teachers; **not yet reviewed by
+agents independent of the author, nor by a person** (`REVIEW.md`).
 
 `server/tools/tatoeba` (`go run ./tools/tatoeba korean`) adds the example sentences:
 

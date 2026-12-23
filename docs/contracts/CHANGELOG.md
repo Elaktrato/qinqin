@@ -5,7 +5,11 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence (contract 274)
+## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence; the Korean course (contract 274)
+
+- **A bundled `ko-course`** (#209, Korean plan K16): the course list (`GET /api/courses`) can now hold a Korean course,
+  with a start section whose script lessons open the Hangul trainer (`scripts: ["hangul"]`) and two level sections
+  filled from `ko-levels`. The course format and the answers are unchanged; a client shows it as any other course.
 
 - **`topics/labels.json`** (#209, Korean plan K13): a labels file may have `license` `CC-BY-SA-2.0-KR` (labels adapted
   from the Basic Korean Dictionary keep its licence), and an agent label may have `review` `suggested` (confidence

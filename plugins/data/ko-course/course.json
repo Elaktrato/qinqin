@@ -1,0 +1,3047 @@
+{
+ "version": 1,
+ "language": "ko",
+ "title": {
+  "en": "Korean from Hangul to intermediate",
+  "de": "Koreanisch von Hangul bis zur Mittelstufe"
+ },
+ "levels": {
+  "scheme": "ko-levels"
+ },
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 30,
+   "passPercent": 75
+  }
+ },
+ "sections": [
+  {
+   "id": "ko-start",
+   "level": null,
+   "title": {
+    "en": "Before the words",
+    "de": "Vor den Wörtern"
+   },
+   "units": [
+    {
+     "id": "ko-start-welcome",
+     "title": {
+      "en": "Welcome to Korean",
+      "de": "Willkommen im Koreanischen"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "hangul",
+       "title": {
+        "en": "Hangul, the Korean alphabet",
+        "de": "Hangul, das koreanische Alphabet"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Korean is written in Hangul (한글), an alphabet made in the fifteenth century under King Sejong. It has 14 basic consonants and 10 basic vowels; with the five double consonants and the eleven compound vowels you meet 40 letters.\n\nThe letters are not written in a row but grouped into blocks, one block for each syllable: 한 is ㅎ + ㅏ + ㄴ, and 글 is ㄱ + ㅡ + ㄹ. Hangul follows the sound closely, so you can learn to read it in a few days. This section teaches the letters in groups, each with practice in the Hangul trainer, then how the blocks are built, the final consonants, the main sound changes and your first phrases.",
+          "de": "Koreanisch wird mit Hangul (한글) geschrieben, einem Alphabet, das im 15. Jahrhundert unter König Sejong entstand. Es hat 14 Grundkonsonanten und 10 Grundvokale; mit den fünf Doppelkonsonanten und den elf zusammengesetzten Vokalen lernst du 40 Buchstaben kennen.\n\nDie Buchstaben stehen nicht in einer Reihe, sondern werden zu Blöcken zusammengefasst, ein Block für jede Silbe: 한 ist ㅎ + ㅏ + ㄴ, und 글 ist ㄱ + ㅡ + ㄹ. Hangul folgt eng der Aussprache, deshalb kannst du es in wenigen Tagen lesen lernen. Dieser Abschnitt bringt dir die Buchstaben in Gruppen bei, jede mit einer Übung im Hangul-Trainer; danach folgen der Aufbau der Blöcke, die Schlusskonsonanten, die wichtigsten Lautänderungen und deine ersten Sätze."
+         },
+         "examples": [
+          {
+           "text": "한글",
+           "translation": {
+            "en": "Hangul, the Korean alphabet",
+            "de": "Hangul, das koreanische Alphabet"
+           }
+          },
+          {
+           "text": "한국어",
+           "reading": "한구거",
+           "translation": {
+            "en": "the Korean language",
+            "de": "die koreanische Sprache"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "This course writes Korean only in Hangul, never in Latin letters: from the first unit you read the real script, and the Hangul trainer helps you while you learn the letters. Where a word is said differently from how it is spelled, the course shows its standard pronunciation in Hangul under it: 한국어 is said 한구거.\n\nThe Korean taught is the standard language of Seoul. The levels \"beginner\" and \"intermediate\" are those of the Basic Korean Dictionary of the National Institute of Korean Language, not TOPIK levels.",
+          "de": "Dieser Kurs schreibt Koreanisch nur in Hangul, nie in lateinischen Buchstaben: Von der ersten Einheit an liest du die echte Schrift, und der Hangul-Trainer hilft dir, solange du die Buchstaben lernst. Wo ein Wort anders gesprochen als geschrieben wird, zeigt der Kurs darunter seine Standardaussprache in Hangul: 한국어 spricht man 한구거.\n\nDer Kurs lehrt die Standardsprache von Seoul. Die Stufen „Anfänger“ und „Mittelstufe“ sind die des Basiswörterbuchs Koreanisch des Nationalen Instituts für koreanische Sprache, keine TOPIK-Stufen."
+         }
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is Korean written in this course?",
+          "de": "Wie wird Koreanisch in diesem Kurs geschrieben?"
+         },
+         "answer": {
+          "en": "Only in Hangul",
+          "de": "Nur in Hangul"
+         },
+         "wrong": [
+          {
+           "en": "In Latin letters",
+           "de": "In lateinischen Buchstaben"
+          },
+          {
+           "en": "In Hangul with Latin letters under it",
+           "de": "In Hangul mit lateinischen Buchstaben darunter"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the block 한 made of?",
+          "de": "Woraus besteht der Block 한?"
+         },
+         "answer": {
+          "en": "ㅎ + ㅏ + ㄴ",
+          "de": "ㅎ + ㅏ + ㄴ"
+         },
+         "wrong": [
+          {
+           "en": "ㅎ + ㅓ + ㄴ",
+           "de": "ㅎ + ㅓ + ㄴ"
+          },
+          {
+           "en": "ㅎ + ㅏ + ㄹ",
+           "de": "ㅎ + ㅏ + ㄹ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does one block stand for?",
+          "de": "Wofür steht ein Block?"
+         },
+         "answer": {
+          "en": "One syllable",
+          "de": "Eine Silbe"
+         },
+         "wrong": [
+          {
+           "en": "One word",
+           "de": "Ein Wort"
+          },
+          {
+           "en": "One letter",
+           "de": "Einen Buchstaben"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ko-start-vowels",
+     "title": {
+      "en": "The basic vowels",
+      "de": "Die Grundvokale"
+     },
+     "test": false,
+     "scripts": [
+      "hangul"
+     ],
+     "notes": [
+      {
+       "id": "vowels",
+       "title": {
+        "en": "Ten vowels from three strokes",
+        "de": "Zehn Vokale aus drei Strichen"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "The vowels are built from three strokes: a short stroke (once a dot, for heaven), a flat line ㅡ (earth) and an upright line ㅣ (people). ㅏ sounds like the a in \"father\"; ㅓ is an open sound between the o in British \"hot\" and the u in \"up\"; ㅗ is a pure o, like the o in \"go\" without the glide; ㅜ is the oo in \"food\"; ㅡ is said like ㅜ but with the lips spread, not rounded; ㅣ is the ee in \"see\".\n\nA second short stroke adds a y sound before the vowel: ㅑ, ㅕ, ㅛ, ㅠ are ㅏ, ㅓ, ㅗ, ㅜ with a y in front, as in \"yard\" and \"you\".",
+          "de": "Die Vokale bestehen aus drei Strichen: einem kurzen Strich (früher ein Punkt, für den Himmel), einer waagerechten Linie ㅡ (die Erde) und einer senkrechten Linie ㅣ (der Mensch). ㅏ klingt wie das a in „Vater“; ㅓ ist ein offener Laut, ähnlich dem o in „Sonne“, aber mit ungerundeten Lippen; ㅗ ist ein reines o wie in „Ofen“; ㅜ ist das u in „gut“; ㅡ spricht man wie ㅜ, aber mit breiten, nicht gerundeten Lippen; ㅣ ist das i in „Liebe“.\n\nEin zweiter kurzer Strich setzt ein j vor den Vokal: ㅑ, ㅕ, ㅛ, ㅠ sind ㅏ, ㅓ, ㅗ, ㅜ mit einem j davor, wie in „ja“ und „jung“."
+         }
+        },
+        {
+         "body": {
+          "en": "A vowel never stands alone in a block. When a syllable begins with a vowel sound, the silent letter ㅇ takes the consonant's place: 아, 어, 오, 우, 으, 이. Vowels with a long upright line (ㅏ ㅓ ㅣ ㅑ ㅕ) stand to the right of the consonant; vowels with a long flat line (ㅗ ㅜ ㅡ ㅛ ㅠ) stand under it.",
+          "de": "Ein Vokal steht nie allein in einem Block. Beginnt eine Silbe mit einem Vokal, nimmt der stumme Buchstabe ㅇ den Platz des Konsonanten ein: 아, 어, 오, 우, 으, 이. Vokale mit einer langen senkrechten Linie (ㅏ ㅓ ㅣ ㅑ ㅕ) stehen rechts vom Konsonanten, Vokale mit einer langen waagerechten Linie (ㅗ ㅜ ㅡ ㅛ ㅠ) darunter."
+         },
+         "examples": [
+          {
+           "text": "아이",
+           "translation": {
+            "en": "child",
+            "de": "Kind"
+           }
+          },
+          {
+           "text": "오이",
+           "translation": {
+            "en": "cucumber",
+            "de": "Gurke"
+           }
+          },
+          {
+           "text": "우유",
+           "translation": {
+            "en": "milk",
+            "de": "Milch"
+           }
+          },
+          {
+           "text": "여우",
+           "translation": {
+            "en": "fox",
+            "de": "Fuchs"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which vowel sounds like the a in \"father\"?",
+          "de": "Welcher Vokal klingt wie das a in „Vater“?"
+         },
+         "answer": {
+          "en": "ㅏ",
+          "de": "ㅏ"
+         },
+         "wrong": [
+          {
+           "en": "ㅓ",
+           "de": "ㅓ"
+          },
+          {
+           "en": "ㅗ",
+           "de": "ㅗ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does ㅇ do at the start of 아?",
+          "de": "Was macht ㅇ am Anfang von 아?"
+         },
+         "answer": {
+          "en": "It is silent: it fills the consonant's place",
+          "de": "Es ist stumm und füllt den Platz des Konsonanten"
+         },
+         "wrong": [
+          {
+           "en": "It is said ng",
+           "de": "Man spricht es ng"
+          },
+          {
+           "en": "It is said n",
+           "de": "Man spricht es n"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which vowel is said like ㅜ, but with the lips spread?",
+          "de": "Welcher Vokal klingt wie ㅜ, aber mit breiten Lippen?"
+         },
+         "answer": {
+          "en": "ㅡ",
+          "de": "ㅡ"
+         },
+         "wrong": [
+          {
+           "en": "ㅣ",
+           "de": "ㅣ"
+          },
+          {
+           "en": "ㅗ",
+           "de": "ㅗ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does the second short stroke in ㅑ add?",
+          "de": "Was fügt der zweite kurze Strich in ㅑ hinzu?"
+         },
+         "answer": {
+          "en": "A y sound before the vowel",
+          "de": "Ein j vor dem Vokal"
+         },
+         "wrong": [
+          {
+           "en": "A longer vowel",
+           "de": "Einen längeren Vokal"
+          },
+          {
+           "en": "An n at the end",
+           "de": "Ein n am Ende"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ko-start-consonants",
+     "title": {
+      "en": "The basic consonants",
+      "de": "Die Grundkonsonanten"
+     },
+     "test": false,
+     "scripts": [
+      "hangul"
+     ],
+     "notes": [
+      {
+       "id": "consonants",
+       "title": {
+        "en": "Letters drawn after the mouth",
+        "de": "Buchstaben nach der Form des Mundes"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "The basic consonants were drawn after the organs that make them: ㄱ shows the back of the tongue against the soft palate, ㄴ the tip of the tongue behind the teeth, ㅁ the closed lips, ㅅ a tooth and ㅇ the throat. Here are ten of them: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅎ.\n\nㄴ is n, ㅁ is m, ㅅ is s and ㅎ is h. ㄱ, ㄷ, ㅂ and ㅈ are soft sounds with a light breath, between k and g, t and d, p and b, and ch and j: at the start of a word they sound closer to k, t, p and ch, between vowels closer to g, d, b and j, as in 고기 and 바다.",
+          "de": "Die Grundkonsonanten zeigen die Organe, mit denen man sie bildet: ㄱ den Zungenrücken am weichen Gaumen, ㄴ die Zungenspitze hinter den Zähnen, ㅁ die geschlossenen Lippen, ㅅ einen Zahn und ㅇ die Kehle. Hier sind zehn davon: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅎ.\n\nㄴ ist n, ㅁ ist m, ㅅ ist s und ㅎ ist h. ㄱ, ㄷ, ㅂ und ㅈ sind weiche Laute mit leichtem Hauch, zwischen k und g, t und d, p und b sowie tsch und dsch: Am Wortanfang klingen sie eher wie k, t, p und tsch, zwischen Vokalen eher wie g, d, b und dsch, wie in 고기 und 바다."
+         },
+         "examples": [
+          {
+           "text": "고기",
+           "translation": {
+            "en": "meat",
+            "de": "Fleisch"
+           }
+          },
+          {
+           "text": "바다",
+           "translation": {
+            "en": "sea",
+            "de": "Meer"
+           }
+          },
+          {
+           "text": "나무",
+           "translation": {
+            "en": "tree",
+            "de": "Baum"
+           }
+          },
+          {
+           "text": "모자",
+           "translation": {
+            "en": "hat, cap",
+            "de": "Hut, Mütze"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "ㄹ is a quick sound between r and l: between vowels it is a light tap of the tongue, as in 나라; at the end of a syllable it is an l, as in 물. ㅇ is silent at the start of a block and ng at its end: 아, but 강.",
+          "de": "ㄹ ist ein schneller Laut zwischen r und l: Zwischen Vokalen tippt die Zunge kurz an, wie in 나라; am Silbenende ist es ein l, wie in 물. ㅇ ist am Blockanfang stumm und am Blockende ng: 아, aber 강."
+         },
+         "examples": [
+          {
+           "text": "나라",
+           "translation": {
+            "en": "country",
+            "de": "Land"
+           }
+          },
+          {
+           "text": "물",
+           "translation": {
+            "en": "water",
+            "de": "Wasser"
+           }
+          },
+          {
+           "text": "강",
+           "translation": {
+            "en": "river",
+            "de": "Fluss"
+           }
+          },
+          {
+           "text": "하루",
+           "translation": {
+            "en": "a day",
+            "de": "ein Tag"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which letter shows the closed lips?",
+          "de": "Welcher Buchstabe zeigt die geschlossenen Lippen?"
+         },
+         "answer": {
+          "en": "ㅁ",
+          "de": "ㅁ"
+         },
+         "wrong": [
+          {
+           "en": "ㅇ",
+           "de": "ㅇ"
+          },
+          {
+           "en": "ㄴ",
+           "de": "ㄴ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is ㄹ said between two vowels, as in 나라?",
+          "de": "Wie spricht man ㄹ zwischen zwei Vokalen, wie in 나라?"
+         },
+         "answer": {
+          "en": "As a light tap between r and l",
+          "de": "Als kurzes Antippen zwischen r und l"
+         },
+         "wrong": [
+          {
+           "en": "As a long l",
+           "de": "Als langes l"
+          },
+          {
+           "en": "It is silent",
+           "de": "Gar nicht"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is ㅇ said at the end of a block, as in 강?",
+          "de": "Wie spricht man ㅇ am Blockende, wie in 강?"
+         },
+         "answer": {
+          "en": "ng",
+          "de": "ng"
+         },
+         "wrong": [
+          {
+           "en": "It is silent",
+           "de": "Gar nicht"
+          },
+          {
+           "en": "n",
+           "de": "n"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Between vowels, as in 바다, ㄷ sounds closer to …",
+          "de": "Zwischen Vokalen, wie in 바다, klingt ㄷ eher wie …"
+         },
+         "answer": {
+          "en": "d",
+          "de": "d"
+         },
+         "wrong": [
+          {
+           "en": "t with a strong puff of air",
+           "de": "t mit starkem Hauch"
+          },
+          {
+           "en": "l",
+           "de": "l"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ko-start-strong",
+     "title": {
+      "en": "Strong consonants: ㅋ ㅌ ㅍ ㅊ and ㄲ ㄸ ㅃ ㅆ ㅉ",
+      "de": "Starke Konsonanten: ㅋ ㅌ ㅍ ㅊ und ㄲ ㄸ ㅃ ㅆ ㅉ"
+     },
+     "test": false,
+     "scripts": [
+      "hangul"
+     ],
+     "notes": [
+      {
+       "id": "three-ways",
+       "title": {
+        "en": "Plain, aspirated and tense",
+        "de": "Einfach, behaucht und gespannt"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "Korean has three kinds of k, t, p and ch, and two kinds of s. You know the plain ones: ㄱ ㄷ ㅂ ㅈ ㅅ. An extra stroke gives the aspirated ones, ㅋ ㅌ ㅍ ㅊ: they come with a strong puff of air, stronger than English k, t, p and ch. Doubling the letter gives the tense ones, ㄲ ㄸ ㅃ ㅉ ㅆ: they are said with a tight throat and no puff of air at all, a little like the p in \"spin\" or the k in \"skin\".",
+          "de": "Koreanisch hat drei Arten von k, t, p und tsch und zwei Arten von s. Die einfachen kennst du schon: ㄱ ㄷ ㅂ ㅈ ㅅ. Ein zusätzlicher Strich ergibt die behauchten, ㅋ ㅌ ㅍ ㅊ: Sie kommen mit einem starken Hauch, noch stärker als das deutsche k, t, p am Wortanfang. Verdoppelt man den Buchstaben, entstehen die gespannten, ㄲ ㄸ ㅃ ㅉ ㅆ: Man spricht sie mit angespannter Kehle und ganz ohne Hauch, ähnlich wie k, p und t im Französischen oder Italienischen."
+         }
+        },
+        {
+         "body": {
+          "en": "The difference changes the word: 불, 풀, 뿔; 달, 탈, 딸. Hold your hand in front of your mouth: you feel a strong puff with ㅍ, a weak one with ㅂ and none with ㅃ. The tense sounds are common in everyday words such as 빵 (bread), 짜다 (to be salty) and 싸다 (to be cheap).",
+          "de": "Der Unterschied verändert das Wort: 불, 풀, 뿔; 달, 탈, 딸. Halte die Hand vor den Mund: Bei ㅍ spürst du einen starken Hauch, bei ㅂ einen schwachen und bei ㅃ gar keinen. Die gespannten Laute kommen in vielen Alltagswörtern vor, etwa 빵 (Brot), 짜다 (salzig sein) und 싸다 (billig sein)."
+         },
+         "examples": [
+          {
+           "text": "불",
+           "translation": {
+            "en": "fire",
+            "de": "Feuer"
+           }
+          },
+          {
+           "text": "풀",
+           "translation": {
+            "en": "grass",
+            "de": "Gras"
+           }
+          },
+          {
+           "text": "뿔",
+           "translation": {
+            "en": "horn",
+            "de": "Horn"
+           }
+          },
+          {
+           "text": "달",
+           "translation": {
+            "en": "moon",
+            "de": "Mond"
+           }
+          },
+          {
+           "text": "탈",
+           "translation": {
+            "en": "mask",
+            "de": "Maske"
+           }
+          },
+          {
+           "text": "딸",
+           "translation": {
+            "en": "daughter",
+            "de": "Tochter"
+           }
+          },
+          {
+           "text": "빵",
+           "translation": {
+            "en": "bread",
+            "de": "Brot"
+           }
+          },
+          {
+           "text": "짜다",
+           "translation": {
+            "en": "to be salty",
+            "de": "salzig sein"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which consonant comes with a strong puff of air?",
+          "de": "Welcher Konsonant hat einen starken Hauch?"
+         },
+         "answer": {
+          "en": "ㅌ",
+          "de": "ㅌ"
+         },
+         "wrong": [
+          {
+           "en": "ㄸ",
+           "de": "ㄸ"
+          },
+          {
+           "en": "ㄷ",
+           "de": "ㄷ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which word means \"daughter\"?",
+          "de": "Welches Wort bedeutet „Tochter“?"
+         },
+         "answer": {
+          "en": "딸",
+          "de": "딸"
+         },
+         "wrong": [
+          {
+           "en": "달",
+           "de": "달"
+          },
+          {
+           "en": "탈",
+           "de": "탈"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How are the double letters ㄲ ㄸ ㅃ said?",
+          "de": "Wie spricht man die Doppelbuchstaben ㄲ ㄸ ㅃ?"
+         },
+         "answer": {
+          "en": "Tense, with no puff of air",
+          "de": "Gespannt, ganz ohne Hauch"
+         },
+         "wrong": [
+          {
+           "en": "Twice, one after the other",
+           "de": "Zweimal hintereinander"
+          },
+          {
+           "en": "With a strong puff of air",
+           "de": "Mit starkem Hauch"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ko-start-compound-vowels",
+     "title": {
+      "en": "Compound vowels",
+      "de": "Zusammengesetzte Vokale"
+     },
+     "test": false,
+     "scripts": [
+      "hangul"
+     ],
+     "notes": [
+      {
+       "id": "compound",
+       "title": {
+        "en": "ㅐ ㅔ and the w vowels",
+        "de": "ㅐ ㅔ und die w-Vokale"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "ㅐ and ㅔ were once different vowels; today most speakers in Seoul say both like the e in \"bed\", so 개 (dog) and 게 (crab) sound the same, and you learn the spelling word by word. With a y in front they are ㅒ and ㅖ, as in 얘기 (story) and 예 (yes). After a consonant other than ㅇ and ㄹ, ㅖ is usually said ㅔ: 시계 is said 시게.",
+          "de": "ㅐ und ㅔ waren früher verschiedene Vokale; heute sprechen die meisten Menschen in Seoul beide wie das ä in „Bär“, aber kurz. Deshalb klingen 개 (Hund) und 게 (Krabbe) gleich, und die Schreibung lernst du Wort für Wort. Mit einem j davor werden daraus ㅒ und ㅖ, wie in 얘기 (Geschichte) und 예 (ja). Nach einem anderen Konsonanten als ㅇ und ㄹ spricht man ㅖ meist wie ㅔ: 시계 klingt wie 시게."
+         },
+         "examples": [
+          {
+           "text": "개",
+           "translation": {
+            "en": "dog",
+            "de": "Hund"
+           }
+          },
+          {
+           "text": "게",
+           "translation": {
+            "en": "crab",
+            "de": "Krabbe"
+           }
+          },
+          {
+           "text": "얘기",
+           "translation": {
+            "en": "story, talk",
+            "de": "Geschichte, Gespräch"
+           }
+          },
+          {
+           "text": "시계",
+           "reading": "시게",
+           "translation": {
+            "en": "clock, watch",
+            "de": "Uhr"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The w vowels join ㅗ or ㅜ to another vowel. ㅘ (ㅗ + ㅏ) is \"wa\", as in 과자; ㅝ (ㅜ + ㅓ) is \"wo\", as in 뭐. ㅙ, ㅚ and ㅞ were three sounds once; today all three are said much like the \"we\" in \"wet\": 왜, 회사. ㅟ (ㅜ + ㅣ) is like the French \"oui\": 귀.",
+          "de": "Die w-Vokale verbinden ㅗ oder ㅜ mit einem anderen Vokal. ㅘ (ㅗ + ㅏ) klingt wie „wa“, wie in 과자; ㅝ (ㅜ + ㅓ) wie „wo“, wie in 뭐. ㅙ, ㅚ und ㅞ waren früher drei Laute; heute klingen alle drei etwa wie „wä“: 왜, 회사. ㅟ (ㅜ + ㅣ) klingt wie das französische „oui“: 귀."
+         },
+         "examples": [
+          {
+           "text": "과자",
+           "translation": {
+            "en": "snack, biscuit",
+            "de": "Knabberzeug, Keks"
+           }
+          },
+          {
+           "text": "뭐",
+           "translation": {
+            "en": "what",
+            "de": "was"
+           }
+          },
+          {
+           "text": "왜",
+           "translation": {
+            "en": "why",
+            "de": "warum"
+           }
+          },
+          {
+           "text": "회사",
+           "translation": {
+            "en": "company",
+            "de": "Firma"
+           }
+          },
+          {
+           "text": "귀",
+           "translation": {
+            "en": "ear",
+            "de": "Ohr"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "ㅢ is the trickiest vowel. At the start of a word it is ㅡ gliding into ㅣ, as in 의사. After a consonant it is said ㅣ: 희망 is said 히망. In the middle of a word it is often said ㅣ too: 회의 is usually said 회이. As the particle 의 (of, 's) it is usually said 에.",
+          "de": "ㅢ ist der schwierigste Vokal. Am Wortanfang gleitet ㅡ in ㅣ über, wie in 의사. Nach einem Konsonanten spricht man ㅣ: 희망 klingt wie 히망. In der Wortmitte spricht man es oft auch wie ㅣ: 회의 klingt meist wie 회이. Als Partikel 의 (von, -s) spricht man es meist wie 에."
+         },
+         "examples": [
+          {
+           "text": "의사",
+           "translation": {
+            "en": "doctor",
+            "de": "Arzt, Ärztin"
+           }
+          },
+          {
+           "text": "희망",
+           "reading": "히망",
+           "translation": {
+            "en": "hope",
+            "de": "Hoffnung"
+           }
+          },
+          {
+           "text": "회의",
+           "reading": "회이",
+           "translation": {
+            "en": "meeting",
+            "de": "Besprechung"
+           }
+          },
+          {
+           "text": "친구의 책",
+           "reading": "친구에 책",
+           "translation": {
+            "en": "a friend's book",
+            "de": "das Buch eines Freundes"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do most people in Seoul say ㅐ and ㅔ today?",
+          "de": "Wie sprechen die meisten Menschen in Seoul ㅐ und ㅔ heute?"
+         },
+         "answer": {
+          "en": "The same",
+          "de": "Gleich"
+         },
+         "wrong": [
+          {
+           "en": "ㅐ long and ㅔ short",
+           "de": "ㅐ lang und ㅔ kurz"
+          },
+          {
+           "en": "ㅔ like ㅣ",
+           "de": "ㅔ wie ㅣ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which vowel is ㅗ + ㅏ?",
+          "de": "Welcher Vokal ist ㅗ + ㅏ?"
+         },
+         "answer": {
+          "en": "ㅘ",
+          "de": "ㅘ"
+         },
+         "wrong": [
+          {
+           "en": "ㅝ",
+           "de": "ㅝ"
+          },
+          {
+           "en": "ㅚ",
+           "de": "ㅚ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is the particle 의 (of) usually said?",
+          "de": "Wie spricht man die Partikel 의 (von) meistens?"
+         },
+         "answer": {
+          "en": "Like 에",
+          "de": "Wie 에"
+         },
+         "wrong": [
+          {
+           "en": "Like 으",
+           "de": "Wie 으"
+          },
+          {
+           "en": "Like 우",
+           "de": "Wie 우"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ko-start-blocks",
+     "title": {
+      "en": "Syllable blocks",
+      "de": "Silbenblöcke"
+     },
+     "test": false,
+     "scripts": [
+      "hangul"
+     ],
+     "notes": [
+      {
+       "id": "blocks",
+       "title": {
+        "en": "How a block is built",
+        "de": "Wie ein Block aufgebaut ist"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Every block is one syllable and begins with a consonant, ㅇ if the syllable begins with a vowel sound. There are four shapes: a consonant and an upright vowel side by side (가, 너); a consonant over a flat vowel (고, 무); a w vowel that wraps around the consonant (과, 뭐); and any of these with a final consonant at the bottom (강, 문, 꽃). The final consonant is called 받침, \"support\".",
+          "de": "Jeder Block ist eine Silbe und beginnt mit einem Konsonanten, mit ㅇ, wenn die Silbe mit einem Vokal beginnt. Es gibt vier Formen: Konsonant und senkrechter Vokal nebeneinander (가, 너); Konsonant über einem waagerechten Vokal (고, 무); ein w-Vokal, der den Konsonanten umschließt (과, 뭐); und jede dieser Formen mit einem Schlusskonsonanten unten (강, 문, 꽃). Den Schlusskonsonanten nennt man 받침, „Stütze“."
+         },
+         "examples": [
+          {
+           "text": "나",
+           "translation": {
+            "en": "I, me",
+            "de": "ich"
+           }
+          },
+          {
+           "text": "코",
+           "translation": {
+            "en": "nose",
+            "de": "Nase"
+           }
+          },
+          {
+           "text": "과자",
+           "translation": {
+            "en": "snack, biscuit",
+            "de": "Knabberzeug, Keks"
+           }
+          },
+          {
+           "text": "강",
+           "translation": {
+            "en": "river",
+            "de": "Fluss"
+           }
+          },
+          {
+           "text": "꽃",
+           "reading": "꼳",
+           "translation": {
+            "en": "flower",
+            "de": "Blume"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Write each block in the order you read it: from top to bottom and from left to right, the first consonant, then the vowel, then the final consonant. Keep each block the size of an even square: in 한 the letters are smaller than ㅎ written alone. Korean puts spaces between words, not between the blocks of a word: 한국어 공부.",
+          "de": "Schreib jeden Block in der Reihenfolge, in der du ihn liest: von oben nach unten und von links nach rechts, zuerst den Anfangskonsonanten, dann den Vokal, dann den Schlusskonsonanten. Jeder Block füllt ein gleich großes Quadrat: In 한 sind die Buchstaben kleiner als ein einzeln geschriebenes ㅎ. Koreanisch setzt Leerzeichen zwischen Wörter, nicht zwischen die Blöcke eines Wortes: 한국어 공부."
+         },
+         "examples": [
+          {
+           "text": "한국어 공부",
+           "reading": "한구거 공부",
+           "translation": {
+            "en": "studying Korean",
+            "de": "Koreanisch lernen"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where does a final consonant go in a block?",
+          "de": "Wo steht ein Schlusskonsonant im Block?"
+         },
+         "answer": {
+          "en": "At the bottom",
+          "de": "Unten"
+         },
+         "wrong": [
+          {
+           "en": "On the right",
+           "de": "Rechts"
+          },
+          {
+           "en": "On top",
+           "de": "Oben"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What begins a block whose syllable begins with a vowel sound?",
+          "de": "Womit beginnt ein Block, dessen Silbe mit einem Vokal beginnt?"
+         },
+         "answer": {
+          "en": "ㅇ",
+          "de": "ㅇ"
+         },
+         "wrong": [
+          {
+           "en": "ㅎ",
+           "de": "ㅎ"
+          },
+          {
+           "en": "Nothing",
+           "de": "Mit nichts"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where does Korean put spaces?",
+          "de": "Wo setzt Koreanisch Leerzeichen?"
+         },
+         "answer": {
+          "en": "Between words",
+          "de": "Zwischen Wörter"
+         },
+         "wrong": [
+          {
+           "en": "Between blocks",
+           "de": "Zwischen Blöcke"
+          },
+          {
+           "en": "Nowhere",
+           "de": "Nirgends"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ko-start-finals",
+     "title": {
+      "en": "Final consonants",
+      "de": "Schlusskonsonanten"
+     },
+     "test": false,
+     "scripts": [
+      "hangul"
+     ],
+     "notes": [
+      {
+       "id": "batchim",
+       "title": {
+        "en": "Seven final sounds",
+        "de": "Sieben Schlusslaute"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "At the end of a syllable no consonant is released: the tongue or the lips close and stay closed. So the many final letters fall together into seven sounds: ㄱ (also ㅋ and ㄲ), ㄴ, ㄷ (also ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ), ㄹ, ㅁ, ㅂ (also ㅍ) and ㅇ. 옷, 낮 and 꽃 all end in the same ㄷ sound.",
+          "de": "Am Silbenende wird kein Konsonant gelöst: Zunge oder Lippen schließen sich und bleiben geschlossen. Deshalb fallen die vielen Schlussbuchstaben in sieben Laute zusammen: ㄱ (auch ㅋ und ㄲ), ㄴ, ㄷ (auch ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ), ㄹ, ㅁ, ㅂ (auch ㅍ) und ㅇ. 옷, 낮 und 꽃 enden alle auf denselben ㄷ-Laut."
+         },
+         "examples": [
+          {
+           "text": "부엌",
+           "reading": "부억",
+           "translation": {
+            "en": "kitchen",
+            "de": "Küche"
+           }
+          },
+          {
+           "text": "옷",
+           "reading": "옫",
+           "translation": {
+            "en": "clothes",
+            "de": "Kleidung"
+           }
+          },
+          {
+           "text": "낮",
+           "reading": "낟",
+           "translation": {
+            "en": "daytime",
+            "de": "Tag (im Gegensatz zur Nacht)"
+           }
+          },
+          {
+           "text": "앞",
+           "reading": "압",
+           "translation": {
+            "en": "front",
+            "de": "vorn"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Eleven double finals (ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ) keep only one of their two consonants at the end of a word or before a consonant: 값 is said 갑, 앉다 is said 안따, 닭 is said 닥, 여덟 is said 여덜.",
+          "de": "Elf doppelte Schlusskonsonanten (ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ) behalten am Wortende oder vor einem Konsonanten nur einen ihrer beiden Konsonanten: 값 spricht man 갑, 앉다 spricht man 안따, 닭 spricht man 닥, 여덟 spricht man 여덜."
+         },
+         "examples": [
+          {
+           "text": "값",
+           "reading": "갑",
+           "translation": {
+            "en": "price",
+            "de": "Preis"
+           }
+          },
+          {
+           "text": "앉다",
+           "reading": "안따",
+           "translation": {
+            "en": "to sit",
+            "de": "sich setzen"
+           }
+          },
+          {
+           "text": "닭",
+           "reading": "닥",
+           "translation": {
+            "en": "chicken",
+            "de": "Huhn"
+           }
+          },
+          {
+           "text": "여덟",
+           "reading": "여덜",
+           "translation": {
+            "en": "eight",
+            "de": "acht"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Before a vowel the final consonant moves to the next syllable and is said in full: 옷이 is said 오시, 앞에 is said 아페, and of a double final both consonants are heard: 값이 is said 갑씨, 닭이 is said 달기. That is why the spelling keeps the \"real\" final: it comes back as soon as a particle or an ending that begins with a vowel follows.",
+          "de": "Vor einem Vokal rückt der Schlusskonsonant in die nächste Silbe und wird voll gesprochen: 옷이 klingt wie 오시, 앞에 wie 아페, und bei einem doppelten Schlusskonsonanten hört man beide: 값이 klingt wie 갑씨, 닭이 wie 달기. Deshalb behält die Schreibung den „echten“ Schlusskonsonanten: Er kommt zurück, sobald eine Partikel oder Endung mit einem Vokal folgt."
+         },
+         "examples": [
+          {
+           "text": "옷이",
+           "reading": "오시",
+           "translation": {
+            "en": "the clothes (subject)",
+            "de": "die Kleidung (Subjekt)"
+           }
+          },
+          {
+           "text": "앞에",
+           "reading": "아페",
+           "translation": {
+            "en": "in front",
+            "de": "vorn, davor"
+           }
+          },
+          {
+           "text": "값이",
+           "reading": "갑씨",
+           "translation": {
+            "en": "the price (subject)",
+            "de": "der Preis (Subjekt)"
+           }
+          },
+          {
+           "text": "닭이",
+           "reading": "달기",
+           "translation": {
+            "en": "the chicken (subject)",
+            "de": "das Huhn (Subjekt)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How many different sounds can end a syllable?",
+          "de": "Wie viele verschiedene Laute können eine Silbe beenden?"
+         },
+         "answer": {
+          "en": "Seven",
+          "de": "Sieben"
+         },
+         "wrong": [
+          {
+           "en": "Fourteen",
+           "de": "Vierzehn"
+          },
+          {
+           "en": "Three",
+           "de": "Drei"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is 옷 said on its own?",
+          "de": "Wie spricht man 옷 allein?"
+         },
+         "answer": {
+          "en": "옫",
+          "de": "옫"
+         },
+         "wrong": [
+          {
+           "en": "옷 with a long s",
+           "de": "옷 mit langem s"
+          },
+          {
+           "en": "오",
+           "de": "오"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is 옷이 said?",
+          "de": "Wie spricht man 옷이?"
+         },
+         "answer": {
+          "en": "오시",
+          "de": "오시"
+         },
+         "wrong": [
+          {
+           "en": "옫이",
+           "de": "옫이"
+          },
+          {
+           "en": "오디",
+           "de": "오디"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is 값 said on its own?",
+          "de": "Wie spricht man 값 allein?"
+         },
+         "answer": {
+          "en": "갑",
+          "de": "갑"
+         },
+         "wrong": [
+          {
+           "en": "갓",
+           "de": "갓"
+          },
+          {
+           "en": "갑스",
+           "de": "갑스"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ko-start-sound-changes",
+     "title": {
+      "en": "Sound changes",
+      "de": "Lautänderungen"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "linking",
+       "title": {
+        "en": "Linking and nasal sounds",
+        "de": "Bindung und Nasalierung"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Korean is spelled word by word, but said in one flow, so sounds meet and change. The most common change is linking: a final consonant moves on to a following vowel, as you saw with 옷이. 한국어 is said 한구거, 음악 is said 으막, 먹어요 is said 머거요. A final ㅎ is not said before a vowel: 좋아요 is said 조아요, 많이 is said 마니.",
+          "de": "Koreanisch wird Wort für Wort geschrieben, aber in einem Fluss gesprochen; dabei treffen Laute aufeinander und verändern sich. Am häufigsten ist die Bindung: Ein Schlusskonsonant rückt zum folgenden Vokal, wie du es bei 옷이 gesehen hast. 한국어 klingt wie 한구거, 음악 wie 으막, 먹어요 wie 머거요. Ein ㅎ am Silbenende fällt vor einem Vokal weg: 좋아요 klingt wie 조아요, 많이 wie 마니."
+         },
+         "examples": [
+          {
+           "text": "음악",
+           "reading": "으막",
+           "translation": {
+            "en": "music",
+            "de": "Musik"
+           }
+          },
+          {
+           "text": "먹어요",
+           "reading": "머거요",
+           "translation": {
+            "en": "I eat",
+            "de": "ich esse"
+           }
+          },
+          {
+           "text": "좋아요",
+           "reading": "조아요",
+           "translation": {
+            "en": "it's good",
+            "de": "das ist gut"
+           }
+          },
+          {
+           "text": "많이",
+           "reading": "마니",
+           "translation": {
+            "en": "a lot",
+            "de": "viel"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Before ㄴ or ㅁ, the final sounds ㄱ, ㄷ and ㅂ become the nasal sounds of the same place: ㅇ, ㄴ and ㅁ. That is why 감사합니다 is said 감사함니다, 한국말 is said 한궁말 and 있는 is said 인는.",
+          "de": "Vor ㄴ oder ㅁ werden die Schlusslaute ㄱ, ㄷ und ㅂ zu den Nasalen derselben Stelle: ㅇ, ㄴ und ㅁ. Deshalb klingt 감사합니다 wie 감사함니다, 한국말 wie 한궁말 und 있는 wie 인는."
+         },
+         "examples": [
+          {
+           "text": "감사합니다",
+           "reading": "감사함니다",
+           "translation": {
+            "en": "thank you",
+            "de": "danke"
+           }
+          },
+          {
+           "text": "한국말",
+           "reading": "한궁말",
+           "translation": {
+            "en": "Korean (the language)",
+            "de": "Koreanisch (die Sprache)"
+           }
+          },
+          {
+           "text": "있는",
+           "reading": "인는",
+           "translation": {
+            "en": "that is there",
+            "de": "der/die/das da ist"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "ㄴ next to ㄹ becomes ㄹ: 연락 is said 열락, 설날 is said 설랄. After ㅁ or ㅇ, ㄹ is said ㄴ: 음료수 is said 음뇨수, 정류장 is said 정뉴장.",
+          "de": "ㄴ neben ㄹ wird zu ㄹ: 연락 klingt wie 열락, 설날 wie 설랄. Nach ㅁ oder ㅇ spricht man ㄹ wie ㄴ: 음료수 klingt wie 음뇨수, 정류장 wie 정뉴장."
+         },
+         "examples": [
+          {
+           "text": "연락",
+           "reading": "열락",
+           "translation": {
+            "en": "contact, news",
+            "de": "Kontakt, Nachricht"
+           }
+          },
+          {
+           "text": "설날",
+           "reading": "설랄",
+           "translation": {
+            "en": "Lunar New Year's Day",
+            "de": "Neujahrstag (Mondkalender)"
+           }
+          },
+          {
+           "text": "음료수",
+           "reading": "음뇨수",
+           "translation": {
+            "en": "drink",
+            "de": "Getränk"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 한국어 said?",
+          "de": "Wie spricht man 한국어?"
+         },
+         "answer": {
+          "en": "한구거",
+          "de": "한구거"
+         },
+         "wrong": [
+          {
+           "en": "한국어, each block apart",
+           "de": "한국어, jeder Block für sich"
+          },
+          {
+           "en": "항구거",
+           "de": "항구거"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is 감사합니다 said?",
+          "de": "Wie spricht man 감사합니다?"
+         },
+         "answer": {
+          "en": "감사함니다",
+          "de": "감사함니다"
+         },
+         "wrong": [
+          {
+           "en": "감사합니다, as written",
+           "de": "감사합니다, wie geschrieben"
+          },
+          {
+           "en": "감사한니다",
+           "de": "감사한니다"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What happens to ㅎ in 좋아요?",
+          "de": "Was passiert mit dem ㅎ in 좋아요?"
+         },
+         "answer": {
+          "en": "It is not said",
+          "de": "Es fällt weg"
+         },
+         "wrong": [
+          {
+           "en": "It becomes ㄷ",
+           "de": "Es wird zu ㄷ"
+          },
+          {
+           "en": "It moves on and is said h",
+           "de": "Es rückt weiter und wird als h gesprochen"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "tense-h",
+       "title": {
+        "en": "Tense sounds, ㅎ and 같이",
+        "de": "Gespannte Laute, ㅎ und 같이"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "After the final sounds ㄱ, ㄷ and ㅂ, a following ㄱ, ㄷ, ㅂ, ㅅ or ㅈ is said tense: 학교 is said 학꾜, 식당 is said 식땅, 학생 is said 학쌩, 맥주 is said 맥쭈.",
+          "de": "Nach den Schlusslauten ㄱ, ㄷ und ㅂ wird ein folgendes ㄱ, ㄷ, ㅂ, ㅅ oder ㅈ gespannt gesprochen: 학교 klingt wie 학꾜, 식당 wie 식땅, 학생 wie 학쌩, 맥주 wie 맥쭈."
+         },
+         "examples": [
+          {
+           "text": "학교",
+           "reading": "학꾜",
+           "translation": {
+            "en": "school",
+            "de": "Schule"
+           }
+          },
+          {
+           "text": "식당",
+           "reading": "식땅",
+           "translation": {
+            "en": "restaurant",
+            "de": "Restaurant"
+           }
+          },
+          {
+           "text": "학생",
+           "reading": "학쌩",
+           "translation": {
+            "en": "student",
+            "de": "Schüler, Student"
+           }
+          },
+          {
+           "text": "맥주",
+           "reading": "맥쭈",
+           "translation": {
+            "en": "beer",
+            "de": "Bier"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "ㅎ next to ㄱ, ㄷ, ㅂ or ㅈ joins them into the aspirated sound: 좋다 is said 조타, 축하해요 is said 추카해요, 입학 is said 이팍.",
+          "de": "ㅎ neben ㄱ, ㄷ, ㅂ oder ㅈ verschmilzt mit ihnen zum behauchten Laut: 좋다 klingt wie 조타, 축하해요 wie 추카해요, 입학 wie 이팍."
+         },
+         "examples": [
+          {
+           "text": "좋다",
+           "reading": "조타",
+           "translation": {
+            "en": "to be good",
+            "de": "gut sein"
+           }
+          },
+          {
+           "text": "축하해요",
+           "reading": "추카해요",
+           "translation": {
+            "en": "congratulations",
+            "de": "herzlichen Glückwunsch"
+           }
+          },
+          {
+           "text": "입학",
+           "reading": "이팍",
+           "translation": {
+            "en": "entering a school",
+            "de": "Schuleintritt, Studienbeginn"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A final ㄷ or ㅌ before 이 becomes ㅈ or ㅊ: 같이 is said 가치, 해돋이 is said 해도지. These changes look like many rules, but they come by themselves when you speak smoothly; the course shows the pronunciation wherever it differs from the spelling.",
+          "de": "Ein Schluss-ㄷ oder -ㅌ vor 이 wird zu ㅈ oder ㅊ: 같이 klingt wie 가치, 해돋이 wie 해도지. Das sieht nach vielen Regeln aus, aber die Änderungen ergeben sich von selbst, wenn man flüssig spricht; der Kurs zeigt die Aussprache überall dort, wo sie von der Schreibung abweicht."
+         },
+         "examples": [
+          {
+           "text": "같이",
+           "reading": "가치",
+           "translation": {
+            "en": "together",
+            "de": "zusammen"
+           }
+          },
+          {
+           "text": "해돋이",
+           "reading": "해도지",
+           "translation": {
+            "en": "sunrise",
+            "de": "Sonnenaufgang"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 학교 said?",
+          "de": "Wie spricht man 학교?"
+         },
+         "answer": {
+          "en": "학꾜",
+          "de": "학꾜"
+         },
+         "wrong": [
+          {
+           "en": "학교, as written",
+           "de": "학교, wie geschrieben"
+          },
+          {
+           "en": "하교",
+           "de": "하교"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is 축하해요 said?",
+          "de": "Wie spricht man 축하해요?"
+         },
+         "answer": {
+          "en": "추카해요",
+          "de": "추카해요"
+         },
+         "wrong": [
+          {
+           "en": "축아해요",
+           "de": "축아해요"
+          },
+          {
+           "en": "추가해요",
+           "de": "추가해요"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is 같이 said?",
+          "de": "Wie spricht man 같이?"
+         },
+         "answer": {
+          "en": "가치",
+          "de": "가치"
+         },
+         "wrong": [
+          {
+           "en": "가티",
+           "de": "가티"
+          },
+          {
+           "en": "갇이",
+           "de": "갇이"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ko-start-phrases",
+     "title": {
+      "en": "First phrases",
+      "de": "Erste Sätze"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "speech-levels",
+       "title": {
+        "en": "Speaking politely",
+        "de": "Höflich sprechen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A Korean verb changes its ending for the person you speak to. This course begins with the polite style, 해요체, used with people you don't know well, colleagues and anyone older: 가요, 먹어요, 고마워요. The formal style, 합니다체, is heard in announcements, the news, speeches and polite set phrases: 감사합니다, 반갑습니다. The casual style, 반말, is for close friends and children; the course teaches it in the intermediate section.\n\nMany set phrases are formal in any conversation: you say 감사합니다 and 죄송합니다 to a shop assistant even when the rest of the talk is in 해요체.",
+          "de": "Ein koreanisches Verb ändert seine Endung je nachdem, mit wem man spricht. Dieser Kurs beginnt mit dem höflichen Stil, 해요체, den man mit Menschen verwendet, die man nicht gut kennt, mit Kollegen und mit Älteren: 가요, 먹어요, 고마워요. Den förmlichen Stil, 합니다체, hört man in Durchsagen, Nachrichten, Reden und höflichen festen Wendungen: 감사합니다, 반갑습니다. Der vertraute Stil, 반말, ist für enge Freunde und Kinder; der Kurs bringt ihn in der Mittelstufe.\n\nViele feste Wendungen sind in jedem Gespräch förmlich: Zu einer Verkäuferin sagt man 감사합니다 und 죄송합니다, auch wenn man sonst 해요체 spricht."
+         },
+         "examples": [
+          {
+           "text": "고마워요",
+           "translation": {
+            "en": "thank you (polite)",
+            "de": "danke (höflich)"
+           }
+          },
+          {
+           "text": "감사합니다",
+           "reading": "감사함니다",
+           "translation": {
+            "en": "thank you (formal)",
+            "de": "danke (förmlich)"
+           }
+          },
+          {
+           "text": "반갑습니다",
+           "reading": "반갑씀니다",
+           "translation": {
+            "en": "nice to meet you (formal)",
+            "de": "freut mich (förmlich)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which style does this course begin with?",
+          "de": "Mit welchem Stil beginnt dieser Kurs?"
+         },
+         "answer": {
+          "en": "The polite style, 해요체",
+          "de": "Mit dem höflichen Stil, 해요체"
+         },
+         "wrong": [
+          {
+           "en": "The casual style, 반말",
+           "de": "Mit dem vertrauten Stil, 반말"
+          },
+          {
+           "en": "Only the formal style, 합니다체",
+           "de": "Nur mit dem förmlichen Stil, 합니다체"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who do you speak 반말 with?",
+          "de": "Mit wem spricht man 반말?"
+         },
+         "answer": {
+          "en": "Close friends and children",
+          "de": "Mit engen Freunden und Kindern"
+         },
+         "wrong": [
+          {
+           "en": "Your boss",
+           "de": "Mit dem Chef"
+          },
+          {
+           "en": "Strangers in a shop",
+           "de": "Mit Fremden im Geschäft"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "first-phrases",
+       "title": {
+        "en": "Hello, thank you, please",
+        "de": "Hallo, danke, bitte"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "안녕하세요 is \"hello\" at any time of day. When you part, the words depend on who leaves: to someone who is leaving you say 안녕히 가세요 (\"go in peace\"), to someone who stays, 안녕히 계세요 (\"stay in peace\"). When you meet someone for the first time, you say 반갑습니다 or 만나서 반가워요, \"nice to meet you\".",
+          "de": "안녕하세요 ist „Hallo“ zu jeder Tageszeit. Beim Abschied kommt es darauf an, wer geht: Zu jemandem, der geht, sagt man 안녕히 가세요 („geh in Frieden“), zu jemandem, der bleibt, 안녕히 계세요 („bleib in Frieden“). Wenn man jemanden zum ersten Mal trifft, sagt man 반갑습니다 oder 만나서 반가워요, „freut mich“."
+         },
+         "examples": [
+          {
+           "text": "안녕하세요?",
+           "translation": {
+            "en": "Hello!",
+            "de": "Hallo! Guten Tag!"
+           }
+          },
+          {
+           "text": "안녕히 가세요.",
+           "translation": {
+            "en": "Goodbye (to someone leaving).",
+            "de": "Auf Wiedersehen (zu jemandem, der geht)."
+           }
+          },
+          {
+           "text": "안녕히 계세요.",
+           "reading": "안녕히 게세요",
+           "translation": {
+            "en": "Goodbye (to someone staying).",
+            "de": "Auf Wiedersehen (zu jemandem, der bleibt)."
+           }
+          },
+          {
+           "text": "만나서 반가워요.",
+           "translation": {
+            "en": "Nice to meet you.",
+            "de": "Schön, dich kennenzulernen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "For \"thank you\" Koreans say 감사합니다 or 고맙습니다; 고마워요 is a little warmer and less formal. \"Sorry\" is 죄송합니다 (formal) or 미안해요. The answer to both is often 괜찮아요, \"that's all right\".",
+          "de": "Für „danke“ sagt man 감사합니다 oder 고맙습니다; 고마워요 ist etwas herzlicher und weniger förmlich. „Entschuldigung“ heißt 죄송합니다 (förmlich) oder 미안해요. Die Antwort auf beides ist oft 괜찮아요, „schon gut“."
+         },
+         "examples": [
+          {
+           "text": "고맙습니다.",
+           "reading": "고맙씀니다",
+           "translation": {
+            "en": "Thank you.",
+            "de": "Danke."
+           }
+          },
+          {
+           "text": "죄송합니다.",
+           "reading": "죄송함니다",
+           "translation": {
+            "en": "I'm sorry.",
+            "de": "Entschuldigung, es tut mir leid."
+           }
+          },
+          {
+           "text": "미안해요.",
+           "translation": {
+            "en": "Sorry.",
+            "de": "Entschuldigung."
+           }
+          },
+          {
+           "text": "괜찮아요.",
+           "reading": "괜차나요",
+           "translation": {
+            "en": "That's all right.",
+            "de": "Schon gut."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "네 (or 예) is \"yes\" and 아니요 is \"no\". To ask for something, name it and add 주세요, \"please give me\": 물 주세요, 이거 주세요. To call a waiter or a shop assistant you say 저기요, \"excuse me\".",
+          "de": "네 (oder 예) heißt „ja“, 아니요 heißt „nein“. Um etwas zu bitten, nennt man es und fügt 주세요 hinzu, „bitte geben Sie mir“: 물 주세요, 이거 주세요. Um einen Kellner oder eine Verkäuferin zu rufen, sagt man 저기요, „Entschuldigung“."
+         },
+         "examples": [
+          {
+           "text": "네. / 아니요.",
+           "translation": {
+            "en": "Yes. / No.",
+            "de": "Ja. / Nein."
+           }
+          },
+          {
+           "text": "물 주세요.",
+           "translation": {
+            "en": "Water, please.",
+            "de": "Wasser, bitte."
+           }
+          },
+          {
+           "text": "이거 주세요.",
+           "translation": {
+            "en": "This one, please.",
+            "de": "Das hier, bitte."
+           }
+          },
+          {
+           "text": "저기요!",
+           "translation": {
+            "en": "Excuse me!",
+            "de": "Entschuldigung!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You leave a shop. What do you say to the shopkeeper, who stays?",
+          "de": "Du verlässt ein Geschäft. Was sagst du zur Verkäuferin, die bleibt?"
+         },
+         "answer": {
+          "en": "안녕히 계세요",
+          "de": "안녕히 계세요"
+         },
+         "wrong": [
+          {
+           "en": "안녕히 가세요",
+           "de": "안녕히 가세요"
+          },
+          {
+           "en": "안녕하세요",
+           "de": "안녕하세요"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask for water?",
+          "de": "Wie bittest du um Wasser?"
+         },
+         "answer": {
+          "en": "물 주세요",
+          "de": "물 주세요"
+         },
+         "wrong": [
+          {
+           "en": "물 감사합니다",
+           "de": "물 감사합니다"
+          },
+          {
+           "en": "물 괜찮아요",
+           "de": "물 괜찮아요"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone apologises to you. What can you answer?",
+          "de": "Jemand entschuldigt sich bei dir. Was kannst du antworten?"
+         },
+         "answer": {
+          "en": "괜찮아요",
+          "de": "괜찮아요"
+         },
+         "wrong": [
+          {
+           "en": "죄송합니다",
+           "de": "죄송합니다"
+          },
+          {
+           "en": "주세요",
+           "de": "주세요"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which word means \"no\"?",
+          "de": "Welches Wort heißt „nein“?"
+         },
+         "answer": {
+          "en": "아니요",
+          "de": "아니요"
+         },
+         "wrong": [
+          {
+           "en": "네",
+           "de": "네"
+          },
+          {
+           "en": "예",
+           "de": "예"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beginner",
+   "level": 1,
+   "title": {
+    "en": "Beginner",
+    "de": "Anfänger"
+   },
+   "units": [
+    {
+     "id": "ko-b-hello",
+     "title": {
+      "en": "Hello, I am …",
+      "de": "Hallo, ich bin …"
+     },
+     "topics": [
+      "greetings",
+      "people"
+     ],
+     "grammar": [
+      "ko-grammar:l1-ieyo",
+      "ko-grammar:l1-topic",
+      "ko-grammar:l1-anieyo"
+     ],
+     "text": {
+      "title": "안녕하세요",
+      "body": "안녕하세요? 제 이름은 안나예요. 저는 외국인이에요. 한국 사람이 아니에요. 이분은 마크 씨예요. 마크 씨도 외국인이에요. 반가워요!",
+      "translation": {
+       "en": "Hello! My name is Anna. I'm a foreigner. I'm not Korean. This is Mark. Mark is a foreigner too. Nice to meet you!",
+       "de": "Hallo! Ich heiße Anna. Ich bin Ausländerin. Ich bin keine Koreanerin. Das ist Mark. Mark ist auch Ausländer. Freut mich!"
+      }
+     }
+    },
+    {
+     "id": "ko-b-things",
+     "title": {
+      "en": "What is this?",
+      "de": "Was ist das?"
+     },
+     "topics": [],
+     "grammar": [
+      "ko-grammar:l1-this-that",
+      "ko-grammar:l1-subject",
+      "ko-grammar:l1-itda"
+     ],
+     "text": {
+      "title": "이게 뭐예요?",
+      "body": "— 이게 뭐예요?\n— 그건 한국어 책이에요.\n— 그럼 저건 뭐예요?\n— 저것도 한국어 책이에요.\n— 와, 여기 한국어 책이 정말 많아요!\n— 네. 다 제 거예요.",
+      "translation": {
+       "en": "“What's this?”\n“That's a Korean book.”\n“And what's that over there?”\n“That's a Korean book too.”\n“Wow, there really are a lot of Korean books here!”\n“Yes. They're all mine.”",
+       "de": "„Was ist das?“\n„Das ist ein Koreanischbuch.“\n„Und was ist das da drüben?“\n„Das ist auch ein Koreanischbuch.“\n„Wow, hier sind ja wirklich viele Koreanischbücher!“\n„Ja. Die gehören alle mir.“"
+      }
+     }
+    },
+    {
+     "id": "ko-b-school",
+     "title": {
+      "en": "In class",
+      "de": "Im Unterricht"
+     },
+     "topics": [
+      "school",
+      "language"
+     ],
+     "grammar": [
+      "ko-grammar:l1-haeyo",
+      "ko-grammar:l1-object",
+      "ko-grammar:l1-do"
+     ],
+     "text": {
+      "title": "우리 교실",
+      "body": "여기는 우리 교실이에요. 학생이 많아요. 우리 선생님은 한국 사람이에요. 선생님은 한국어를 가르쳐요. 저는 한글을 배워요. 단어도 외워요. 숙제도 많아요!",
+      "translation": {
+       "en": "This is our classroom. There are many students. Our teacher is Korean. The teacher teaches Korean. I'm learning Hangul. I learn words by heart too. And there's a lot of homework!",
+       "de": "Das ist unser Klassenzimmer. Hier sind viele Schüler. Unsere Lehrerin ist Koreanerin. Sie unterrichtet Koreanisch. Ich lerne Hangul. Ich lerne auch Wörter auswendig. Und Hausaufgaben gibt es auch viele!"
+      }
+     }
+    },
+    {
+     "id": "ko-b-cafe",
+     "title": {
+      "en": "At the café",
+      "de": "Im Café"
+     },
+     "topics": [
+      "food",
+      "drink"
+     ],
+     "grammar": [
+      "ko-grammar:l1-juseyo",
+      "ko-grammar:l1-native-numbers",
+      "ko-grammar:l1-and-with"
+     ],
+     "text": {
+      "title": "카페에서",
+      "body": "— 어서 오세요.\n— 커피 두 잔하고 케이크 하나 주세요.\n— 네. 빵도 있어요. 아주 맛있어요.\n— 그럼 빵도 하나 주세요.\n— 네, 여기 있어요.\n— 감사합니다.",
+      "translation": {
+       "en": "“Welcome!”\n“Two coffees and one piece of cake, please.”\n“Certainly. We have pastries too. They're very good.”\n“Then one pastry too, please.”\n“Here you are.”\n“Thank you.”",
+       "de": "„Herzlich willkommen!“\n„Zwei Kaffee und ein Stück Kuchen, bitte.“\n„Gern. Wir haben auch Gebäck. Es ist sehr lecker.“\n„Dann bitte auch ein Gebäckstück.“\n„Bitte schön.“\n„Danke schön.“"
+      }
+     }
+    },
+    {
+     "id": "ko-b-likes",
+     "title": {
+      "en": "Likes and dislikes",
+      "de": "Was ich mag und was nicht"
+     },
+     "topics": [
+      "feelings",
+      "character"
+     ],
+     "grammar": [
+      "ko-grammar:l1-an",
+      "ko-grammar:l1-mot",
+      "ko-grammar:l1-go-sipda"
+     ],
+     "text": {
+      "title": "좋아해요",
+      "body": "저는 커피를 좋아해요. 하지만 차는 안 좋아해요. 한국 사람들은 매운 음식을 아주 좋아해요. 저는 매운 음식을 잘 못 먹어요. 너무 매워요! 오늘은 케이크를 먹고 싶어요.",
+      "translation": {
+       "en": "I like coffee. But I don't like tea. Koreans love spicy food. I can't really eat spicy food. It's too hot for me! Today I'd like to eat cake.",
+       "de": "Ich mag Kaffee. Aber Tee mag ich nicht. Koreaner mögen scharfes Essen sehr. Ich kann scharfes Essen nicht gut essen. Es ist mir zu scharf! Heute möchte ich Kuchen essen."
+      }
+     }
+    },
+    {
+     "id": "ko-b-family",
+     "title": {
+      "en": "My family",
+      "de": "Meine Familie"
+     },
+     "topics": [
+      "family",
+      "relationships"
+     ],
+     "grammar": [
+      "ko-grammar:l1-ui",
+      "ko-grammar:l1-question-words"
+     ],
+     "text": {
+      "title": "우리 가족",
+      "body": "우리 가족은 네 명이에요. 아버지, 어머니, 언니, 그리고 저예요. 아버지는 선생님이에요. 어머니는 의사예요. 언니는 대학생이에요. 저는 고등학생이에요. 이분은 누구예요? 언니의 남자 친구예요!",
+      "translation": {
+       "en": "There are four of us in my family: my father, my mother, my older sister and me. My father is a teacher. My mother is a doctor. My sister is a university student. I'm at high school. Who is this? It's my sister's boyfriend!",
+       "de": "Wir sind zu viert: mein Vater, meine Mutter, meine ältere Schwester und ich. Mein Vater ist Lehrer. Meine Mutter ist Ärztin. Meine Schwester studiert. Ich gehe auf die Oberschule. Wer ist das? Das ist der Freund meiner Schwester!"
+      }
+     }
+    },
+    {
+     "id": "ko-b-shopping",
+     "title": {
+      "en": "How much is it?",
+      "de": "Was kostet das?"
+     },
+     "topics": [
+      "money",
+      "shopping",
+      "clothing"
+     ],
+     "grammar": [
+      "ko-grammar:l1-sino-numbers",
+      "ko-grammar:l1-man"
+     ],
+     "text": {
+      "title": "시장에서",
+      "body": "— 저기요, 모자 얼마예요?\n— 이만 원이에요.\n— 너무 비싸요. 좀 깎아 주세요.\n— 그럼 만 팔천 원만 주세요.\n— 좋아요. 카드도 돼요?\n— 네, 돼요. 감사합니다.",
+      "translation": {
+       "en": "“Excuse me, how much is the cap?”\n“Twenty thousand won.”\n“That's too expensive. Could you take a little off?”\n“All right, just eighteen thousand won, then.”\n“Great. Can I pay by card?”\n“Yes, you can. Thank you.”",
+       "de": "„Entschuldigung, was kostet die Kappe?“\n„Zwanzigtausend Won.“\n„Das ist zu teuer. Geht es etwas billiger?“\n„Dann nur achtzehntausend Won.“\n„Gut. Kann ich mit Karte zahlen?“\n„Ja, natürlich. Vielen Dank.“"
+      }
+     }
+    },
+    {
+     "id": "ko-b-day",
+     "title": {
+      "en": "My day",
+      "de": "Mein Tag"
+     },
+     "topics": [
+      "time",
+      "routine",
+      "home"
+     ],
+     "grammar": [
+      "ko-grammar:l1-e-time",
+      "ko-grammar:l1-e-place",
+      "ko-grammar:l1-eseo"
+     ],
+     "text": {
+      "title": "제 하루",
+      "body": "저는 매일 아침 일찍 일어나요. 아침에 집에서 커피를 마셔요. 그리고 학교에 가요. 학교에서 한국어를 공부해요. 점심에 친구하고 밥을 먹어요. 저녁에 집에 와요. 밤에는 방에서 쉬어요. 그리고 일찍 자요.",
+      "translation": {
+       "en": "Every day I get up early in the morning. In the morning I drink coffee at home. Then I go to school. At school I study Korean. At lunchtime I eat with a friend. In the evening I come home. At night I relax in my room. And I go to bed early.",
+       "de": "Ich stehe jeden Tag früh am Morgen auf. Morgens trinke ich zu Hause Kaffee. Dann gehe ich zur Schule. In der Schule lerne ich Koreanisch. Mittags esse ich mit einem Freund. Abends komme ich nach Hause. Spätabends ruhe ich mich in meinem Zimmer aus. Und ich gehe früh schlafen."
+      }
+     }
+    },
+    {
+     "id": "ko-b-weekend",
+     "title": {
+      "en": "Last weekend",
+      "de": "Letztes Wochenende"
+     },
+     "topics": [
+      "calendar",
+      "hobbies"
+     ],
+     "grammar": [
+      "ko-grammar:l1-past"
+     ],
+     "text": {
+      "title": "주말",
+      "body": "토요일에 친구하고 공원에 갔어요. 공원에서 산책을 했어요. 사람이 아주 많았어요. 일요일에는 집에서 쉬었어요. 게임도 했어요. 그리고 일찍 잤어요. 주말이 너무 짧았어요!",
+      "translation": {
+       "en": "On Saturday I went to the park with a friend. We went for a walk in the park. There were lots of people. On Sunday I rested at home. I played games too. And I went to bed early. The weekend was far too short!",
+       "de": "Am Samstag bin ich mit einer Freundin in den Park gegangen. Wir sind im Park spazieren gegangen. Es waren sehr viele Leute da. Am Sonntag habe ich mich zu Hause ausgeruht. Ich habe auch Spiele gespielt. Und ich bin früh schlafen gegangen. Das Wochenende war viel zu kurz!"
+      }
+     }
+    },
+    {
+     "id": "ko-b-town",
+     "title": {
+      "en": "Around town",
+      "de": "In der Stadt"
+     },
+     "topics": [
+      "city",
+      "position"
+     ],
+     "grammar": [
+      "ko-grammar:l1-seyo",
+      "ko-grammar:l1-go"
+     ],
+     "text": {
+      "title": "우체국이 어디에 있어요?",
+      "body": "— 실례합니다. 우체국이 어디에 있어요?\n— 저기 큰 건물이 보이세요? 은행이에요. 우체국은 은행 옆에 있어요.\n— 아, 감사합니다. 근처에 커피숍도 있어요?\n— 네, 많아요. 우체국 앞에도 있고 뒤에도 있어요.\n— 고맙습니다. 좋은 하루 보내세요!\n— 안녕히 가세요.",
+      "translation": {
+       "en": "“Excuse me. Where is the post office?”\n“Do you see that big building over there? That's a bank. The post office is next to the bank.”\n“Ah, thank you. Is there a coffee shop nearby too?”\n“Yes, lots. There's one in front of the post office, and there's one behind it too.”\n“Thanks. Have a nice day!”\n“Goodbye.”",
+       "de": "„Entschuldigung. Wo ist die Post?“\n„Sehen Sie das große Gebäude da drüben? Das ist eine Bank. Die Post ist neben der Bank.“\n„Ah, danke. Gibt es in der Nähe auch ein Café?“\n„Ja, viele. Eins ist vor der Post, und dahinter ist auch eins.“\n„Danke. Einen schönen Tag noch!“\n„Auf Wiedersehen.“"
+      }
+     }
+    },
+    {
+     "id": "ko-b-work",
+     "title": {
+      "en": "At work",
+      "de": "Bei der Arbeit"
+     },
+     "topics": [
+      "work",
+      "business"
+     ],
+     "grammar": [
+      "ko-grammar:l2-hamnida",
+      "ko-grammar:l2-ji-anta",
+      "ko-grammar:l2-ji-mothada"
+     ],
+     "text": {
+      "title": "첫 출근",
+      "body": "여러분, 안녕하십니까? 제 이름은 토마스입니다. 독일에서 왔습니다. 오늘 처음 회사에 출근했습니다. 저는 한국어를 아직 잘하지 못합니다. 그래서 조금 긴장됩니다. 그렇지만 걱정하지 않습니다. 여러분이 모두 친절합니다. 열심히 배우고 싶습니다. 잘 부탁드립니다.",
+      "translation": {
+       "en": "Good morning, everyone. My name is Thomas. I'm from Germany. Today is my first day at the company. I can't speak Korean well yet, so I'm a little nervous. But I'm not worried: you are all so kind. I'm keen to learn. I look forward to working with you.",
+       "de": "Guten Morgen, alle zusammen. Mein Name ist Thomas. Ich komme aus Deutschland. Heute ist mein erster Arbeitstag in der Firma. Ich kann noch nicht gut Koreanisch, deshalb bin ich ein bisschen nervös. Aber ich mache mir keine Sorgen: Sie sind alle sehr freundlich. Ich möchte fleißig lernen. Auf gute Zusammenarbeit!"
+      }
+     }
+    },
+    {
+     "id": "ko-b-plans",
+     "title": {
+      "en": "Weekend plans",
+      "de": "Pläne fürs Wochenende"
+     },
+     "topics": [
+      "arts",
+      "media"
+     ],
+     "grammar": [
+      "ko-grammar:l2-geoyeyo",
+      "ko-grammar:l2-lkkayo",
+      "ko-grammar:l2-eupsida"
+     ],
+     "text": {
+      "title": "주말에 뭐 할 거예요?",
+      "body": "— 민지 씨, 이번 주말에 뭐 할 거예요?\n— 아직 몰라요. 왜요?\n— 영화 볼까요? 재미있는 영화가 나왔어요.\n— 좋아요! 어디에서 볼까요?\n— 시내 영화관에서 봐요. 토요일 오후 세 시 어때요?\n— 좋아요. 영화 보고 저녁도 같이 먹어요.",
+      "translation": {
+       "en": "“Minji, what are you going to do this weekend?”\n“I don't know yet. Why?”\n“Shall we see a film? A good one has just come out.”\n“Sure! Where shall we see it?”\n“Let's see it at the cinema in town. How about Saturday at three in the afternoon?”\n“Great. And after the film let's have dinner together.”",
+       "de": "„Minji, was machst du am Wochenende?“\n„Weiß ich noch nicht. Warum?“\n„Wollen wir ins Kino gehen? Ein guter Film ist gerade angelaufen.“\n„Gern! Wo sehen wir ihn uns an?“\n„Im Kino in der Innenstadt. Wie wäre es mit Samstag um drei Uhr nachmittags?“\n„Gut. Und nach dem Film essen wir zusammen zu Abend.“"
+      }
+     }
+    },
+    {
+     "id": "ko-b-transport",
+     "title": {
+      "en": "Getting around",
+      "de": "Unterwegs"
+     },
+     "topics": [
+      "transport",
+      "travel"
+     ],
+     "grammar": [
+      "ko-grammar:l2-buteo-kkaji",
+      "ko-grammar:l2-euro"
+     ],
+     "text": {
+      "title": "지하철",
+      "body": "저는 매일 지하철로 회사에 가요. 집에서 회사까지 한 시간 걸려요. 아침에는 지하철에 사람이 정말 많아요. 그래서 가끔 자전거로 가요. 자전거로는 시간이 더 걸려요. 하지만 운동도 되고 기분도 좋아요.",
+      "translation": {
+       "en": "Every day I go to work by subway. It takes an hour from my home to the office. In the morning the subway is really crowded. So sometimes I go by bike. By bike it takes longer. But I get some exercise and I feel good.",
+       "de": "Ich fahre jeden Tag mit der U-Bahn zur Arbeit. Von zu Hause bis zur Firma dauert es eine Stunde. Morgens ist die U-Bahn sehr voll. Deshalb fahre ich manchmal mit dem Fahrrad. Mit dem Fahrrad dauert es länger. Aber ich bewege mich dabei, und es tut mir gut."
+      }
+     }
+    },
+    {
+     "id": "ko-b-weather",
+     "title": {
+      "en": "Weather and seasons",
+      "de": "Wetter und Jahreszeiten"
+     },
+     "topics": [
+      "weather",
+      "nature",
+      "plants"
+     ],
+     "grammar": [
+      "ko-grammar:l2-boda",
+      "ko-grammar:l2-cheoreom",
+      "ko-grammar:l2-jiman"
+     ],
+     "text": {
+      "title": "한국의 사계절",
+      "body": "한국에는 사계절이 있어요. 봄에는 꽃이 많이 피어요. 여름은 봄보다 훨씬 더워요. 비도 많이 와요. 가을은 시원하고 하늘이 맑아요. 겨울은 춥지만 저는 겨울이 제일 좋아요. 겨울 산은 그림처럼 아름다워요.",
+      "translation": {
+       "en": "Korea has four seasons. In spring lots of flowers bloom. Summer is much hotter than spring, and it rains a lot. Autumn is cool and the sky is clear. Winter is cold, but I like winter best. The mountains in winter are as beautiful as a painting.",
+       "de": "In Korea gibt es vier Jahreszeiten. Im Frühling blühen viele Blumen. Der Sommer ist viel heißer als der Frühling, und es regnet viel. Der Herbst ist kühl, und der Himmel ist klar. Der Winter ist kalt, aber mir gefällt er am besten. Die Berge im Winter sind schön wie ein Gemälde."
+      }
+     }
+    },
+    {
+     "id": "ko-b-grandparents",
+     "title": {
+      "en": "Visiting grandparents",
+      "de": "Besuch bei den Großeltern"
+     },
+     "topics": [
+      "animals",
+      "festivals"
+     ],
+     "grammar": [
+      "ko-grammar:l2-honorific-si",
+      "ko-grammar:l2-honorific-words",
+      "ko-grammar:l2-ege"
+     ],
+     "text": {
+      "title": "할머니 댁",
+      "body": "주말에 할머니 댁에 갔어요. 할머니께서는 시골에 사세요. 할아버지께서는 집 앞에서 강아지하고 산책하셨어요. 할머니께서 맛있는 음식을 많이 만드셨어요. 저는 할머니께 선물을 드렸어요. 할아버지께서는 저녁을 드시고 일찍 주무셨어요.",
+      "translation": {
+       "en": "At the weekend I went to my grandmother's house. My grandmother lives in the countryside. My grandfather went for a walk with the dog in front of the house. My grandmother cooked lots of delicious food. I gave my grandmother a present. My grandfather had dinner and went to bed early.",
+       "de": "Am Wochenende war ich bei meiner Großmutter. Sie wohnt auf dem Land. Mein Großvater ist mit dem Hund vor dem Haus spazieren gegangen. Meine Großmutter hat viel leckeres Essen gekocht. Ich habe ihr ein Geschenk gegeben. Mein Großvater hat zu Abend gegessen und ist früh schlafen gegangen."
+      }
+     }
+    },
+    {
+     "id": "ko-b-health",
+     "title": {
+      "en": "At the doctor's",
+      "de": "Beim Arzt"
+     },
+     "topics": [
+      "health",
+      "body"
+     ],
+     "grammar": [
+      "ko-grammar:l2-aseo",
+      "ko-grammar:l2-nikka",
+      "ko-grammar:l2-aya-hada"
+     ],
+     "text": {
+      "title": "병원에서",
+      "body": "— 어디가 아프세요?\n— 어제부터 머리가 아프고 열이 나요.\n— 목도 아프세요?\n— 네, 목이 아파서 밥을 잘 못 먹어요.\n— 감기예요. 이 약을 하루에 세 번 드세요. 감기니까 따뜻한 물을 많이 마시세요. 그리고 오늘은 집에서 쉬어야 해요.\n— 네, 감사합니다.",
+      "translation": {
+       "en": "“What seems to be the problem?”\n“Since yesterday I've had a headache and a fever.”\n“Does your throat hurt too?”\n“Yes, my throat hurts, so I can hardly eat.”\n“It's a cold. Take this medicine three times a day. Since it's a cold, drink plenty of warm water. And today you should rest at home.”\n“All right, thank you.”",
+       "de": "„Was fehlt Ihnen?“\n„Seit gestern habe ich Kopfschmerzen und Fieber.“\n„Tut Ihnen auch der Hals weh?“\n„Ja, mein Hals tut weh, deshalb kann ich kaum essen.“\n„Das ist eine Erkältung. Nehmen Sie diese Medizin dreimal am Tag. Weil Sie erkältet sind, trinken Sie viel warmes Wasser. Und heute sollten Sie sich zu Hause ausruhen.“\n„Gut, vielen Dank.“"
+      }
+     }
+    },
+    {
+     "id": "ko-b-hobbies",
+     "title": {
+      "en": "Hobbies and skills",
+      "de": "Hobbys und Können"
+     },
+     "topics": [
+      "sports"
+     ],
+     "grammar": [
+      "ko-grammar:l2-l-su-itda",
+      "ko-grammar:l2-a-boda"
+     ],
+     "text": {
+      "title": "제 취미",
+      "body": "제 취미는 운동이에요. 저는 수영을 할 수 있어요. 테니스도 칠 수 있어요. 하지만 스키는 못 타요. 작년 겨울에 스키를 처음 타 봤어요. 너무 어려웠어요! 올해는 태권도를 배워 보고 싶어요.",
+      "translation": {
+       "en": "My hobby is sport. I can swim. I can play tennis too. But I can't ski. Last winter I tried skiing for the first time. It was so hard! This year I'd like to try learning taekwondo.",
+       "de": "Mein Hobby ist Sport. Ich kann schwimmen. Tennis spielen kann ich auch. Aber Ski fahren kann ich nicht. Letzten Winter bin ich zum ersten Mal Ski gefahren. Es war so schwer! Dieses Jahr möchte ich Taekwondo ausprobieren."
+      }
+     }
+    },
+    {
+     "id": "ko-b-now",
+     "title": {
+      "en": "What are you doing?",
+      "de": "Was machst du gerade?"
+     },
+     "topics": [
+      "technology"
+     ],
+     "grammar": [
+      "ko-grammar:l2-go-itda",
+      "ko-grammar:l2-gesseoyo"
+     ],
+     "text": {
+      "title": "지금 뭐 하고 있어요?",
+      "body": "— 여보세요? 지수 씨, 지금 뭐 하고 있어요?\n— 집에서 숙제하고 있어요. 왜요?\n— 우리 지금 노래방에 있어요. 같이 놀아요!\n— 미안해요. 숙제가 많아서 못 가요.\n— 아, 힘들겠어요. 그럼 내일 만날까요?\n— 좋아요. 내일 제가 전화하겠어요.",
+      "translation": {
+       "en": "“Hello? Jisu, what are you doing right now?”\n“I'm doing my homework at home. Why?”\n“We're at a karaoke place right now. Come and join us!”\n“Sorry. I've got a lot of homework, so I can't come.”\n“Oh, that must be tough. Shall we meet tomorrow, then?”\n“Sure. I'll call you tomorrow.”",
+       "de": "„Hallo? Jisu, was machst du gerade?“\n„Ich mache zu Hause Hausaufgaben. Warum?“\n„Wir sind gerade beim Karaoke. Komm doch mit!“\n„Tut mir leid. Ich habe viele Hausaufgaben, deshalb kann ich nicht kommen.“\n„Oh, das ist bestimmt anstrengend. Sollen wir uns dann morgen treffen?“\n„Gern. Ich rufe dich morgen an.“"
+      }
+     }
+    },
+    {
+     "id": "ko-b-cooking",
+     "title": {
+      "en": "Cooking together",
+      "de": "Zusammen kochen"
+     },
+     "topics": [
+      "measures",
+      "colours"
+     ],
+     "grammar": [
+      "ko-grammar:l2-before-after",
+      "ko-grammar:l2-reo"
+     ],
+     "text": {
+      "title": "김치찌개",
+      "body": "오늘은 친구들하고 같이 김치찌개를 만들었어요. 요리하기 전에 시장에 장을 보러 갔어요. 돼지고기하고 두부를 샀어요. 집에 와서 손을 씻고 채소를 썰었어요. 김치찌개를 끓인 후에 다 같이 먹었어요. 정말 맛있었어요!",
+      "translation": {
+       "en": "Today I made kimchi stew with my friends. Before cooking we went to the market to do the shopping. We bought pork and tofu. When we got home, we washed our hands and chopped the vegetables. Once the stew had cooked, we all ate together. It was really delicious!",
+       "de": "Heute habe ich mit Freunden Kimchi-Eintopf gekocht. Vor dem Kochen sind wir zum Einkaufen auf den Markt gegangen. Wir haben Schweinefleisch und Tofu gekauft. Zu Hause haben wir uns die Hände gewaschen und das Gemüse geschnitten. Als der Eintopf fertig war, haben wir alle zusammen gegessen. Es war wirklich lecker!"
+      }
+     }
+    },
+    {
+     "id": "ko-b-trip",
+     "title": {
+      "en": "A trip to Busan",
+      "de": "Eine Reise nach Busan"
+     },
+     "topics": [
+      "geography",
+      "culture"
+     ],
+     "grammar": [
+      "ko-grammar:l2-myeon",
+      "ko-grammar:l2-ryeogo"
+     ],
+     "text": {
+      "title": "부산 여행",
+      "body": "다음 달에 부산에 가려고 해요. 부산은 한국에서 두 번째로 큰 도시예요. 바다가 아주 아름다워요. 날씨가 좋으면 바닷가에서 수영하고 싶어요. 시장에서 생선회도 먹으려고 해요. 비가 오면 박물관에 갈 거예요.",
+      "translation": {
+       "en": "Next month I'm planning to go to Busan. Busan is the second-largest city in Korea. The sea there is very beautiful. If the weather is nice, I want to swim at the beach. I also plan to eat raw fish at the market. If it rains, I'll go to a museum.",
+       "de": "Nächsten Monat will ich nach Busan fahren. Busan ist die zweitgrößte Stadt Koreas. Das Meer ist dort sehr schön. Wenn das Wetter gut ist, möchte ich am Strand schwimmen. Auf dem Markt will ich auch rohen Fisch essen. Wenn es regnet, gehe ich ins Museum."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "intermediate",
+   "level": 2,
+   "title": {
+    "en": "Intermediate",
+    "de": "Mittelstufe"
+   },
+   "units": [
+    {
+     "id": "ko-i-walk",
+     "title": {
+      "en": "A walk in the neighbourhood",
+      "de": "Ein Spaziergang im Viertel"
+     },
+     "topics": [
+      "city",
+      "movement",
+      "nature"
+     ],
+     "grammar": [
+      "ko-grammar:l3-d-irregular",
+      "ko-grammar:l3-neun"
+     ],
+     "text": {
+      "title": "동네 산책",
+      "body": "저는 저녁마다 동네를 한 시간쯤 걸어요. 음악을 듣는 사람도 있고 강아지하고 뛰는 사람도 있어요. 저는 보통 음악을 들어요. 공원 옆에 작은 빵집이 있어요. 거기는 제가 제일 좋아하는 가게예요. 가끔 길을 모르는 관광객이 저에게 길을 물어요. 그러면 저는 친절하게 대답해요.",
+      "translation": {
+       "en": "Every evening I walk around my neighbourhood for about an hour. Some people listen to music, others run with their dogs. I usually listen to music. Next to the park there is a small bakery. It's my favourite shop. Sometimes tourists who don't know the way ask me for directions. Then I answer them kindly.",
+       "de": "Jeden Abend gehe ich etwa eine Stunde durch mein Viertel. Manche Leute hören Musik, andere laufen mit ihrem Hund. Ich höre meistens Musik. Neben dem Park gibt es eine kleine Bäckerei. Das ist mein Lieblingsladen. Manchmal fragen mich Touristen, die sich nicht auskennen, nach dem Weg. Dann antworte ich freundlich."
+      }
+     }
+    },
+    {
+     "id": "ko-i-seasons",
+     "title": {
+      "en": "Colours of the seasons",
+      "de": "Die Farben der Jahreszeiten"
+     },
+     "topics": [
+      "weather",
+      "colours",
+      "plants"
+     ],
+     "grammar": [
+      "ko-grammar:l3-b-irregular",
+      "ko-grammar:l3-h-irregular"
+     ],
+     "text": {
+      "title": "가을 산",
+      "body": "가을이 되면 한국의 산은 정말 아름다워요. 빨간 단풍과 노란 은행잎을 볼 수 있어요. 하늘은 파랗고 바람은 조금 차가워요. 지난 주말에 친구와 설악산에 갔어요. 산 위는 추웠지만 경치가 그림 같았어요. 산에서 내려와서 따뜻한 국수를 먹었어요. 여름은 너무 덥고 겨울은 너무 추워요. 그래서 저는 가을을 제일 좋아해요.",
+      "translation": {
+       "en": "In autumn the mountains of Korea are really beautiful. You can see red maple leaves and yellow ginkgo leaves. The sky is blue and the wind is a little cold. Last weekend I went to Seoraksan with a friend. At the top it was cold, but the view was like a painting. After we came down the mountain, we ate hot noodles. Summer is too hot and winter is too cold. That's why I like autumn best.",
+       "de": "Im Herbst sind die Berge Koreas wunderschön. Man sieht rote Ahornblätter und gelbe Ginkgoblätter. Der Himmel ist blau, und der Wind ist ein bisschen kalt. Letztes Wochenende war ich mit einer Freundin auf dem Seoraksan. Oben war es kalt, aber die Aussicht war wie gemalt. Als wir vom Berg herunterkamen, haben wir heiße Nudeln gegessen. Der Sommer ist zu heiß und der Winter zu kalt. Deshalb mag ich den Herbst am liebsten."
+      }
+     }
+    },
+    {
+     "id": "ko-i-cooking",
+     "title": {
+      "en": "Cooking at home",
+      "de": "Zu Hause kochen"
+     },
+     "topics": [
+      "food",
+      "home",
+      "measures"
+     ],
+     "grammar": [
+      "ko-grammar:l3-s-irregular",
+      "ko-grammar:l3-reu-irregular"
+     ],
+     "text": {
+      "title": "엄마의 된장국",
+      "body": "저는 요리를 잘 몰라요. 그래서 오늘 엄마한테 요리를 배웠어요. 먼저 쌀을 씻어서 밥을 지었어요. 그다음에 두부와 채소를 작게 잘랐어요. 냄비에 물을 넣고 된장을 풀었어요. 물이 끓은 후에 두부와 채소를 넣었어요. 엄마가 만든 된장국은 식당 된장국과 맛이 달라요. 엄마 말로는 이 국을 먹으면 감기도 빨리 나아요. 두 그릇이나 먹어서 지금 배가 불러요.",
+      "translation": {
+       "en": "I don't know much about cooking. So today my mum taught me to cook. First I washed the rice and cooked it. Then I cut tofu and vegetables into small pieces. I put water in a pot and stirred in soybean paste. When the water was boiling, I added the tofu and the vegetables. The soybean paste soup Mum makes tastes different from restaurant soup. According to Mum, if you eat this soup, even a cold gets better quickly. I ate two whole bowls, so now I'm full.",
+       "de": "Ich verstehe nicht viel vom Kochen. Deshalb hat mir meine Mutter heute das Kochen beigebracht. Zuerst habe ich den Reis gewaschen und gekocht. Dann habe ich Tofu und Gemüse klein geschnitten. Ich habe Wasser in einen Topf gegeben und die Sojabohnenpaste darin aufgelöst. Als das Wasser kochte, habe ich Tofu und Gemüse dazugegeben. Mamas Sojabohnensuppe schmeckt anders als die aus dem Restaurant. Mama sagt, mit dieser Suppe wird sogar eine Erkältung schnell besser. Ich habe gleich zwei Schüsseln gegessen und bin jetzt satt."
+      }
+     }
+    },
+    {
+     "id": "ko-i-people",
+     "title": {
+      "en": "Describing people",
+      "de": "Menschen beschreiben"
+     },
+     "topics": [
+      "character",
+      "body",
+      "clothing"
+     ],
+     "grammar": [
+      "ko-grammar:l3-eun",
+      "ko-grammar:l3-l-eu-drop"
+     ],
+     "text": {
+      "title": "제 룸메이트",
+      "body": "제 룸메이트 수진 씨는 키가 크고 머리가 긴 사람이에요. 눈이 크고 얼굴이 예뻐요. 수진 씨는 항상 밝은 색 옷을 입어요. 성격도 좋아요. 조용하지만 아주 친절한 사람이에요. 수진 씨는 단 음식을 좋아해서 케이크를 자주 만들어요. 수진 씨가 만든 케이크는 정말 맛있어요. 요즘 수진 씨는 일이 많아서 바빠요. 하지만 주말에는 가끔 같이 요리해요.",
+      "translation": {
+       "en": "My roommate Sujin is tall and has long hair. She has big eyes and a pretty face. Sujin always wears bright colours. She has a nice personality too: she is quiet, but very kind. Sujin likes sweet food, so she often bakes cakes. The cakes Sujin makes are really delicious. These days she has a lot of work, so she is busy. But at weekends we sometimes cook together.",
+       "de": "Meine Mitbewohnerin Sujin ist groß und hat lange Haare. Sie hat große Augen und ein hübsches Gesicht. Sujin trägt immer helle Farben. Sie hat auch einen guten Charakter: Sie ist ruhig, aber sehr freundlich. Sujin mag Süßes, deshalb backt sie oft Kuchen. Die Kuchen, die Sujin backt, sind wirklich lecker. Zurzeit hat sie viel Arbeit und ist sehr beschäftigt. Aber am Wochenende kochen wir manchmal zusammen."
+      }
+     }
+    },
+    {
+     "id": "ko-i-childhood",
+     "title": {
+      "en": "When I was a child",
+      "de": "Als ich ein Kind war"
+     },
+     "topics": [
+      "family",
+      "feelings",
+      "time"
+     ],
+     "grammar": [
+      "ko-grammar:l3-n-jeok",
+      "ko-grammar:l3-l-ttae"
+     ],
+     "text": {
+      "title": "어렸을 때",
+      "body": "제가 어렸을 때 우리 가족은 바닷가 마을에 살았어요. 여름에는 매일 바다에서 수영했어요. 아버지는 배를 타고 고기를 잡으셨어요. 저도 아버지와 같이 배를 탄 적이 있어요. 그때 처음 큰 물고기를 봤어요. 조금 무서웠지만 재미있었어요. 지금은 서울에 살아서 바다를 자주 못 봐요. 그래서 바다를 보면 어렸을 때가 생각나요.",
+      "translation": {
+       "en": "When I was a child, my family lived in a village by the sea. In summer I swam in the sea every day. My father went out fishing in a boat. I once went out in the boat with him too. That was the first time I saw a big fish. It was a little scary, but fun. Now I live in Seoul, so I can't see the sea often. That's why, when I see the sea, I think of my childhood.",
+       "de": "Als ich klein war, wohnte meine Familie in einem Dorf am Meer. Im Sommer bin ich jeden Tag im Meer geschwommen. Mein Vater fuhr mit dem Boot zum Fischen hinaus. Ich bin auch einmal mit ihm im Boot mitgefahren. Damals habe ich zum ersten Mal einen großen Fisch gesehen. Es war ein bisschen unheimlich, aber es hat Spaß gemacht. Jetzt wohne ich in Seoul und sehe das Meer nicht oft. Deshalb denke ich an meine Kindheit, wenn ich das Meer sehe."
+      }
+     }
+    },
+    {
+     "id": "ko-i-free-time",
+     "title": {
+      "en": "What I like doing",
+      "de": "Was ich gern mache"
+     },
+     "topics": [
+      "hobbies",
+      "arts",
+      "media"
+     ],
+     "grammar": [
+      "ko-grammar:l3-geot-gi",
+      "ko-grammar:l3-eul"
+     ],
+     "text": {
+      "title": "제가 좋아하는 것",
+      "body": "저는 책 읽는 것을 좋아해요. 주말에는 보통 카페에 가서 소설을 읽어요. 요즘은 그림 그리기도 배우고 있어요. 그림을 잘 그리는 것은 쉽지 않아요. 하지만 그림을 그리면 마음이 편해요. 다음 주에는 할 일이 많아서 바쁠 거예요. 그래도 그림 그릴 시간은 꼭 만들 거예요. 이번 여름에는 미술관에 갈 계획도 있어요.",
+      "translation": {
+       "en": "I like reading books. At weekends I usually go to a café and read a novel. These days I'm also learning to draw. Drawing well isn't easy. But when I draw, I feel calm. Next week I'll be busy because I have a lot to do. Even so, I'll definitely make time to draw. This summer I also plan to go to an art museum.",
+       "de": "Ich lese gern. Am Wochenende gehe ich meistens in ein Café und lese einen Roman. Zurzeit lerne ich auch zeichnen. Gut zu zeichnen ist nicht leicht. Aber wenn ich zeichne, werde ich ganz ruhig. Nächste Woche habe ich viel zu tun und werde beschäftigt sein. Trotzdem nehme ich mir bestimmt Zeit zum Zeichnen. Diesen Sommer habe ich auch vor, ins Kunstmuseum zu gehen."
+      }
+     }
+    },
+    {
+     "id": "ko-i-friends",
+     "title": {
+      "en": "Talking with friends",
+      "de": "Mit Freunden reden"
+     },
+     "topics": [
+      "relationships",
+      "communication",
+      "feelings"
+     ],
+     "grammar": [
+      "ko-grammar:l3-banmal",
+      "ko-grammar:l3-ja-ara"
+     ],
+     "text": {
+      "title": "한강에 가자",
+      "body": "— 민수야, 뭐 해?\n— 그냥 집에 있어. 왜?\n— 오늘 날씨 진짜 좋다. 우리 한강에 가자!\n— 좋아. 몇 시에 만날까?\n— 세 시 어때? 자전거도 타자.\n— 그래. 근데 나 자전거 없어.\n— 걱정하지 마. 거기서 빌릴 수 있어. 늦지 마!\n— 알았어. 이따 봐.",
+      "translation": {
+       "en": "“Minsu, what are you up to?”\n“Nothing, just at home. Why?”\n“The weather's great today. Let's go to the Han River!”\n“Okay. What time shall we meet?”\n“How about three? Let's ride bikes too.”\n“Sure. But I don't have a bike.”\n“Don't worry. You can rent one there. Don't be late!”\n“Got it. See you later.”",
+       "de": "„Minsu, was machst du?“\n„Nichts, bin zu Hause. Wieso?“\n„Heute ist richtig schönes Wetter. Lass uns an den Han-Fluss fahren!“\n„Okay. Um wie viel Uhr treffen wir uns?“\n„Wie wär's mit drei? Lass uns auch Fahrrad fahren.“\n„Gut. Aber ich hab kein Fahrrad.“\n„Keine Sorge. Da kann man eins leihen. Komm nicht zu spät!“\n„Alles klar. Bis später.“"
+      }
+     }
+    },
+    {
+     "id": "ko-i-market",
+     "title": {
+      "en": "At the market",
+      "de": "Auf dem Markt"
+     },
+     "topics": [
+      "shopping",
+      "food",
+      "money"
+     ],
+     "grammar": [
+      "ko-grammar:l3-neyo-gunyo",
+      "ko-grammar:l3-jiyo"
+     ],
+     "text": {
+      "title": "시장 구경",
+      "body": "— 와, 사과가 정말 크네요!\n— 네, 오늘 아침에 들어온 사과예요. 아주 달아요.\n— 한 개에 얼마예요?\n— 다섯 개에 만 원이에요.\n— 아, 그래서 사람들이 많군요. 그럼 다섯 개 주세요. 이 배도 맛있지요?\n— 그럼요. 배는 서비스예요.\n— 정말요? 감사합니다. 시장은 마트보다 정이 많네요.",
+      "translation": {
+       "en": "“Wow, these apples are really big!”\n“Yes, they came in this morning. They're very sweet.”\n“How much is one?”\n“Five for ten thousand won.”\n“Ah, so that's why there are so many people. Five, then, please. This pear is good too, isn't it?”\n“Of course. The pear's on the house.”\n“Really? Thank you. The market is so much warmer than the supermarket.”",
+       "de": "„Wow, die Äpfel sind ja riesig!“\n„Ja, die sind heute Morgen gekommen. Sie sind sehr süß.“\n„Was kostet einer?“\n„Fünf Stück für zehntausend Won.“\n„Ach, deshalb sind so viele Leute hier. Dann bitte fünf. Diese Birne ist bestimmt auch gut, oder?“\n„Aber sicher. Die Birne gibt's gratis dazu.“\n„Wirklich? Vielen Dank. Auf dem Markt geht es viel herzlicher zu als im Supermarkt.“"
+      }
+     }
+    },
+    {
+     "id": "ko-i-changes",
+     "title": {
+      "en": "Life in Korea",
+      "de": "Leben in Korea"
+     },
+     "topics": [
+      "culture",
+      "society",
+      "routine"
+     ],
+     "grammar": [
+      "ko-grammar:l3-ge-doeda",
+      "ko-grammar:l3-a-jida"
+     ],
+     "text": {
+      "title": "한국 생활",
+      "body": "저는 삼 년 전에 일 때문에 한국에 오게 되었어요. 처음에는 한국어를 거의 못해서 힘들었어요. 하지만 한국 친구를 여러 명 사귀어서 한국어 실력이 많이 좋아졌어요. 매운 음식도 잘 먹게 되었어요. 지금은 김치가 없으면 밥을 못 먹어요. 요즘은 날씨가 추워져서 감기에 걸린 사람이 많아요. 그래도 한국 생활은 점점 편해지고 있어요.",
+      "translation": {
+       "en": "Three years ago I came to Korea because of work. At first I could hardly speak any Korean, so it was hard. But I made several Korean friends, and my Korean has got much better. I've also come to enjoy spicy food. Now I can't eat a meal without kimchi. The weather has turned cold lately, and many people have caught colds. Still, life in Korea is getting easier and easier.",
+       "de": "Vor drei Jahren bin ich wegen der Arbeit nach Korea gekommen. Am Anfang konnte ich kaum Koreanisch, deshalb war es schwer. Aber ich habe einige koreanische Freunde gefunden, und mein Koreanisch ist viel besser geworden. Inzwischen esse ich auch gern scharf. Ohne Kimchi kann ich jetzt gar nicht mehr essen. Zurzeit ist es kalt geworden, und viele Leute sind erkältet. Trotzdem wird das Leben in Korea immer leichter."
+      }
+     }
+    },
+    {
+     "id": "ko-i-late",
+     "title": {
+      "en": "Sorry I'm late",
+      "de": "Entschuldige die Verspätung"
+     },
+     "topics": [
+      "transport",
+      "time",
+      "thinking"
+     ],
+     "grammar": [
+      "ko-grammar:l3-gi-ttaemune",
+      "ko-grammar:l3-neunde"
+     ],
+     "text": {
+      "title": "늦어서 미안해요",
+      "body": "— 정말 미안해요. 많이 기다렸지요?\n— 괜찮아요. 무슨 일 있었어요?\n— 출근 시간이라서 길이 많이 막혔어요. 버스를 탔는데 사고 때문에 한 시간이나 걸렸어요.\n— 아, 그랬군요.\n— 다음부터는 지하철을 타야겠어요. 지하철은 길이 막히지 않기 때문에 시간을 지킬 수 있어요.\n— 좋은 생각이에요. 그런데 배고프지요? 밥 먹으러 가요.",
+      "translation": {
+       "en": "“I'm so sorry. You've been waiting a long time, haven't you?”\n“That's all right. What happened?”\n“It was rush hour, so the roads were jammed. I took the bus, but because of an accident it took a whole hour.”\n“Oh, I see.”\n“From now on I'll take the subway. The subway doesn't get stuck in traffic, so I can be on time.”\n“Good idea. Anyway, you must be hungry. Let's go and eat.”",
+       "de": "„Entschuldige bitte. Du hast lange gewartet, oder?“\n„Kein Problem. Was ist passiert?“\n„Es war Berufsverkehr, deshalb war alles verstopft. Ich habe den Bus genommen, aber wegen eines Unfalls hat es eine ganze Stunde gedauert.“\n„Ach so.“\n„Ab jetzt nehme ich die U-Bahn. Die U-Bahn steht nicht im Stau, deshalb kann ich pünktlich sein.“\n„Gute Idee. Aber du hast bestimmt Hunger, oder? Lass uns essen gehen.“"
+      }
+     }
+    },
+    {
+     "id": "ko-i-holiday",
+     "title": {
+      "en": "Chuseok",
+      "de": "Chuseok"
+     },
+     "topics": [
+      "festivals",
+      "family",
+      "culture"
+     ],
+     "grammar": [
+      "ko-grammar:l3-neun-dongan"
+     ],
+     "text": {
+      "title": "추석",
+      "body": "추석은 한국의 큰 명절이에요. 추석 연휴 동안 많은 사람들이 고향에 가요. 그래서 고속도로가 아주 복잡해요. 우리 가족은 할머니 댁에 모여서 송편을 만들어요. 어른들이 차례를 지내는 동안 아이들은 마당에서 놀아요. 저녁에는 다 같이 보름달을 봐요. 달을 보면서 소원을 빌어요.",
+      "translation": {
+       "en": "Chuseok is one of Korea's big holidays. During the Chuseok holidays many people go back to their home towns, so the motorways are very crowded. My family gathers at my grandmother's house and we make songpyeon, rice cakes. While the adults hold the ancestral rites, the children play in the yard. In the evening we all look at the full moon together. Looking at the moon, we make a wish.",
+       "de": "Chuseok ist eines der großen Feste in Korea. Während der Chuseok-Feiertage fahren viele Menschen in ihre Heimatorte, deshalb sind die Autobahnen sehr voll. Meine Familie trifft sich bei meiner Großmutter, und wir machen Songpyeon, Reiskuchen. Während die Erwachsenen die Ahnenzeremonie abhalten, spielen die Kinder im Hof. Abends schauen wir alle zusammen den Vollmond an. Beim Blick auf den Mond wünschen wir uns etwas."
+      }
+     }
+    },
+    {
+     "id": "ko-i-parttime",
+     "title": {
+      "en": "A part-time job",
+      "de": "Ein Nebenjob"
+     },
+     "topics": [
+      "work",
+      "business",
+      "money"
+     ],
+     "grammar": [
+      "ko-grammar:l3-myeonseo"
+     ],
+     "text": {
+      "title": "편의점 아르바이트",
+      "body": "저는 대학교에 다니면서 편의점에서 아르바이트를 해요. 일주일에 세 번, 저녁 여섯 시부터 열 시까지 일해요. 손님이 없을 때는 일하면서 공부할 수 있어서 좋아요. 하지만 밤에는 가끔 힘들어요. 이번 달 월급으로 부모님께 선물을 사 드리고 싶어요. 아르바이트를 하면서 돈이 얼마나 소중한지 알게 되었어요.",
+      "translation": {
+       "en": "I work part-time at a convenience store while I'm at university. Three times a week I work from six to ten in the evening. When there are no customers, I can study while I work, which is nice. But at night it's sometimes hard. With this month's pay I want to buy my parents a present. Working part-time has taught me how precious money is.",
+       "de": "Neben dem Studium jobbe ich in einem 24-Stunden-Laden. Dreimal pro Woche arbeite ich abends von sechs bis zehn Uhr. Wenn keine Kunden da sind, kann ich nebenbei lernen, das ist praktisch. Aber nachts ist es manchmal anstrengend. Von meinem Lohn diesen Monat möchte ich meinen Eltern ein Geschenk kaufen. Durch den Job habe ich gelernt, wie wertvoll Geld ist."
+      }
+     }
+    },
+    {
+     "id": "ko-i-way-home",
+     "title": {
+      "en": "On the way home",
+      "de": "Auf dem Heimweg"
+     },
+     "topics": [
+      "city",
+      "movement",
+      "weather"
+     ],
+     "grammar": [
+      "ko-grammar:l3-daga"
+     ],
+     "text": {
+      "title": "퇴근길",
+      "body": "어제 퇴근하고 집에 걸어가다가 비가 오기 시작했어요. 우산이 없어서 편의점에 들어갔어요. 우산을 사다가 옛날 친구를 만났어요! 고등학교 때 친구였는데 십 년 동안 못 만났어요. 우리는 근처 카페에서 이야기하다가 시간 가는 줄 몰랐어요. 집에 왔을 때는 벌써 열한 시였어요.",
+      "translation": {
+       "en": "Yesterday, as I was walking home from work, it started to rain. I didn't have an umbrella, so I went into a convenience store. While I was buying an umbrella, I ran into an old friend! We were friends at high school, but we hadn't seen each other for ten years. We talked in a café nearby and lost all track of time. By the time I got home, it was already eleven o'clock.",
+       "de": "Gestern fing es an zu regnen, als ich von der Arbeit nach Hause lief. Ich hatte keinen Schirm, also bin ich in einen Laden gegangen. Beim Schirmkaufen habe ich einen alten Freund getroffen! Wir waren in der Oberschule befreundet, hatten uns aber zehn Jahre lang nicht gesehen. Wir haben uns in einem Café in der Nähe unterhalten und dabei die Zeit vergessen. Als ich nach Hause kam, war es schon elf Uhr."
+      }
+     }
+    },
+    {
+     "id": "ko-i-moving",
+     "title": {
+      "en": "Moving house",
+      "de": "Der Umzug"
+     },
+     "topics": [
+      "home",
+      "actions",
+      "relationships"
+     ],
+     "grammar": [
+      "ko-grammar:l3-a-juda"
+     ],
+     "text": {
+      "title": "이사하는 날",
+      "body": "지난 토요일에 이사를 했어요. 짐이 많아서 혼자 하기 힘들었어요. 그래서 친구 두 명이 도와주었어요. 민호 씨는 무거운 상자를 옮겨 주었고 지영 씨는 부엌을 정리해 주었어요. 이사가 끝난 후에 제가 친구들에게 짜장면을 사 주었어요. 다음 주에는 할머니를 새집에 초대해서 맛있는 음식을 만들어 드릴 거예요.",
+      "translation": {
+       "en": "Last Saturday I moved house. I had a lot of things, so it was hard to do it alone. So two friends helped me. Minho carried the heavy boxes for me, and Jiyeong tidied up the kitchen for me. When the move was over, I bought my friends jajangmyeon. Next week I'm going to invite my grandmother to my new home and cook her something delicious.",
+       "de": "Letzten Samstag bin ich umgezogen. Ich hatte viele Sachen, deshalb war es allein schwer. Also haben mir zwei Freunde geholfen. Minho hat für mich die schweren Kartons getragen, und Jiyeong hat mir die Küche eingeräumt. Nach dem Umzug habe ich meine Freunde zu Jajangmyeon eingeladen. Nächste Woche lade ich meine Großmutter in die neue Wohnung ein und koche ihr etwas Leckeres."
+      }
+     }
+    },
+    {
+     "id": "ko-i-museum",
+     "title": {
+      "en": "At the museum",
+      "de": "Im Museum"
+     },
+     "topics": [
+      "arts",
+      "culture",
+      "law"
+     ],
+     "grammar": [
+      "ko-grammar:l3-ado"
+     ],
+     "text": {
+      "title": "박물관에서",
+      "body": "— 여기에서 사진을 찍어도 돼요?\n— 네, 찍어도 돼요. 하지만 플래시는 사용하면 안 돼요.\n— 가방을 들고 들어가도 돼요?\n— 큰 가방은 저쪽에 맡기셔야 해요. 작은 가방은 괜찮아요.\n— 물을 마셔도 돼요?\n— 아니요, 전시실 안에서는 음식이나 음료수는 안 돼요.\n— 알겠어요. 그런데 비가 와도 정원에 나가도 돼요?\n— 네, 비가 와도 정원은 구경할 수 있어요.",
+      "translation": {
+       "en": "“May I take photos here?”\n“Yes, you may. But you mustn't use a flash.”\n“May I take my bag in with me?”\n“Large bags have to be left over there. Small bags are fine.”\n“May I drink some water?”\n“No, food and drinks aren't allowed in the exhibition rooms.”\n“I see. And may I go out into the garden even if it's raining?”\n“Yes, even if it rains, you can visit the garden.”",
+       "de": "„Darf ich hier fotografieren?“\n„Ja, das dürfen Sie. Aber Sie dürfen keinen Blitz benutzen.“\n„Darf ich meine Tasche mit hineinnehmen?“\n„Große Taschen müssen Sie dort drüben abgeben. Kleine Taschen sind in Ordnung.“\n„Darf ich Wasser trinken?“\n„Nein, in den Ausstellungsräumen sind Essen und Getränke nicht erlaubt.“\n„Verstehe. Und darf ich in den Garten, auch wenn es regnet?“\n„Ja, auch wenn es regnet, können Sie den Garten besichtigen.“"
+      }
+     }
+    },
+    {
+     "id": "ko-i-news",
+     "title": {
+      "en": "Did you hear?",
+      "de": "Hast du gehört?"
+     },
+     "topics": [
+      "media",
+      "society",
+      "science"
+     ],
+     "grammar": [
+      "ko-grammar:l4-dago-hada",
+      "ko-grammar:l4-nyago"
+     ],
+     "text": {
+      "title": "소식 들었어요?",
+      "body": "— 소식 들었어요? 다음 달부터 지하철 요금이 오른다고 해요.\n— 정말요? 얼마나 오른다고 했어요?\n— 뉴스에서 백오십 원 오른다고 했어요.\n— 아이고, 또 올라요? 어제 친구가 버스 요금도 오르냐고 물었는데 저는 모른다고 대답했어요.\n— 버스 요금은 내년에 오를 거라고 해요.\n— 요즘 물가가 너무 높다고 사람들이 걱정해요.",
+      "translation": {
+       "en": "“Have you heard the news? They say subway fares are going up from next month.”\n“Really? How much did they say they're going up?”\n“On the news they said a hundred and fifty won.”\n“Oh no, again? Yesterday a friend asked me whether bus fares are going up too, and I said I didn't know.”\n“They say bus fares will go up next year.”\n“People are worried that everything is too expensive these days.”",
+       "de": "„Hast du schon gehört? Ab nächstem Monat sollen die U-Bahn-Preise steigen.“\n„Wirklich? Um wie viel sollen sie steigen?“\n„In den Nachrichten hieß es, um hundertfünfzig Won.“\n„Ach je, schon wieder? Gestern hat mich eine Freundin gefragt, ob die Busfahrpreise auch steigen, und ich habe gesagt, dass ich es nicht weiß.“\n„Die Busfahrpreise sollen nächstes Jahr steigen.“\n„Die Leute machen sich Sorgen, dass zurzeit alles zu teuer ist.“"
+      }
+     }
+    },
+    {
+     "id": "ko-i-messages",
+     "title": {
+      "en": "Messages",
+      "de": "Nachrichten"
+     },
+     "topics": [
+      "communication",
+      "technology",
+      "work"
+     ],
+     "grammar": [
+      "ko-grammar:l4-rago-jago",
+      "ko-grammar:l4-daeyo"
+     ],
+     "text": {
+      "title": "팀장님의 메시지",
+      "body": "팀장님이 내일 회의는 아홉 시에 시작하니까 늦지 말라고 하셨어요. 그리고 회의 자료를 미리 읽어 오라고 하셨어요. 민수 씨는 회의가 끝나고 다 같이 점심을 먹자고 했어요. 그런데 지영 씨는 몸이 안 좋아서 내일 회사에 못 온대요. 지영 씨가 팀장님께 전해 달라고 했어요. 팀장님이 지영 씨한테 푹 쉬래요.",
+      "translation": {
+       "en": "The team leader said not to be late, because tomorrow's meeting starts at nine. She also said to read the meeting papers beforehand. Minsu suggested we all have lunch together after the meeting. But Jiyeong says she can't come to work tomorrow because she isn't feeling well. Jiyeong asked me to pass it on to the team leader. The team leader says Jiyeong should get a good rest.",
+       "de": "Die Teamleiterin hat gesagt, wir sollen nicht zu spät kommen, weil die Besprechung morgen um neun anfängt. Außerdem sollen wir die Unterlagen vorher lesen. Minsu hat vorgeschlagen, nach der Besprechung alle zusammen zu Mittag zu essen. Aber Jiyeong sagt, sie kann morgen nicht zur Arbeit kommen, weil es ihr nicht gut geht. Jiyeong hat mich gebeten, das der Teamleiterin auszurichten. Die Teamleiterin sagt, Jiyeong soll sich gut ausruhen."
+      }
+     }
+    },
+    {
+     "id": "ko-i-guessing",
+     "title": {
+      "en": "It seems that …",
+      "de": "Es scheint, dass …"
+     },
+     "topics": [
+      "thinking",
+      "feelings",
+      "character"
+     ],
+     "grammar": [
+      "ko-grammar:l4-geot-gatda",
+      "ko-grammar:l4-na-boda"
+     ],
+     "text": {
+      "title": "새 이웃",
+      "body": "옆집에 새 이웃이 이사 온 것 같아요. 아침부터 큰 트럭이 집 앞에 있었어요. 아이들 목소리가 들리는 걸 보니까 아이가 있나 봐요. 저녁에는 피아노 소리도 들렸어요. 누가 피아노를 잘 치나 봐요. 내일 떡을 가지고 인사하러 가야 할 것 같아요. 좋은 사람들이었으면 좋겠어요.",
+      "translation": {
+       "en": "It looks as if new neighbours have moved in next door. Since this morning there's been a big lorry in front of the house. I can hear children's voices, so they must have children. In the evening I heard a piano too. Someone there must play the piano well. I think I should go round tomorrow with some rice cakes to say hello. I hope they're nice people.",
+       "de": "Nebenan sind wohl neue Nachbarn eingezogen. Seit heute Morgen steht ein großer Lastwagen vor dem Haus. Ich höre Kinderstimmen, sie haben also anscheinend Kinder. Abends habe ich auch Klavier gehört. Jemand dort spielt wohl gut Klavier. Ich glaube, ich sollte morgen mit Reiskuchen hingehen und mich vorstellen. Hoffentlich sind es nette Leute."
+      }
+     }
+    },
+    {
+     "id": "ko-i-new-year",
+     "title": {
+      "en": "New Year's resolutions",
+      "de": "Gute Vorsätze"
+     },
+     "topics": [
+      "calendar",
+      "health",
+      "sports"
+     ],
+     "grammar": [
+      "ko-grammar:l4-giro-hada"
+     ],
+     "text": {
+      "title": "새해 계획",
+      "body": "새해가 되면 많은 사람들이 새로운 계획을 세워요. 저는 올해 건강을 위해서 매일 삼십 분씩 운동하기로 했어요. 그리고 담배도 끊기로 했어요. 제 동생은 영어 공부를 열심히 하기로 했어요. 우리 가족은 한 달에 한 번 같이 등산하기로 약속했어요. 작년에는 계획을 잘 못 지켰어요. 올해는 꼭 지키고 싶어요.",
+      "translation": {
+       "en": "When the new year comes, many people make new plans. For my health, I've decided to exercise for thirty minutes every day this year. I've also decided to give up smoking. My younger brother has decided to study English hard. My family has agreed to go hiking together once a month. Last year I didn't keep my resolutions very well. This year I really want to keep them.",
+       "de": "Zum neuen Jahr machen viele Menschen neue Pläne. Ich habe beschlossen, dieses Jahr meiner Gesundheit zuliebe jeden Tag dreißig Minuten Sport zu treiben. Außerdem habe ich beschlossen, mit dem Rauchen aufzuhören. Mein jüngerer Bruder hat sich vorgenommen, fleißig Englisch zu lernen. Meine Familie hat abgemacht, einmal im Monat zusammen wandern zu gehen. Letztes Jahr habe ich meine Vorsätze nicht gut eingehalten. Dieses Jahr möchte ich sie unbedingt einhalten."
+      }
+     }
+    },
+    {
+     "id": "ko-i-after-work",
+     "title": {
+      "en": "After work",
+      "de": "Nach der Arbeit"
+     },
+     "topics": [
+      "work",
+      "routine",
+      "drink"
+     ],
+     "grammar": [
+      "ko-grammar:l4-go-naseo",
+      "ko-grammar:l4-neun-gire"
+     ],
+     "text": {
+      "title": "회식",
+      "body": "저는 보통 일을 끝내고 나서 바로 집에 가요. 그런데 오늘은 동료들과 회식이 있었어요. 고기를 먹고 나서 노래방에도 갔어요. 집에 오는 길에 편의점에 들러서 내일 아침에 먹을 우유를 샀어요. 집에 도착하니까 벌써 열두 시였어요. 샤워를 하고 나서 바로 잤어요.",
+      "translation": {
+       "en": "Usually I go straight home after finishing work. But today I had a staff dinner with my colleagues. After the barbecue we went to a karaoke place too. On my way home I stopped at a convenience store and bought milk for tomorrow's breakfast. When I got home, it was already midnight. After a shower I went straight to bed.",
+       "de": "Normalerweise gehe ich nach der Arbeit direkt nach Hause. Aber heute hatte ich mit den Kollegen ein Firmenessen. Nach dem Grillfleisch sind wir auch noch zum Karaoke gegangen. Auf dem Heimweg bin ich bei einem Laden vorbeigegangen und habe Milch fürs Frühstück morgen gekauft. Als ich zu Hause ankam, war es schon Mitternacht. Nach dem Duschen bin ich gleich schlafen gegangen."
+      }
+     }
+    },
+    {
+     "id": "ko-i-jeju",
+     "title": {
+      "en": "A trip to Jeju",
+      "de": "Eine Reise nach Jeju"
+     },
+     "topics": [
+      "travel",
+      "geography",
+      "nature"
+     ],
+     "grammar": [
+      "ko-grammar:l4-deoragoyo",
+      "ko-grammar:l4-deon"
+     ],
+     "text": {
+      "title": "제주도 여행",
+      "body": "지난달에 제주도에 다녀왔어요. 제주도는 생각보다 훨씬 크더라고요. 바다 색깔이 정말 파랗더라고요. 우리가 묵었던 호텔은 바닷가 바로 앞에 있었어요. 아침마다 창문으로 바다가 보였어요. 어렸을 때 자주 먹던 귤도 많이 먹었어요. 제주도 귤은 정말 달더라고요. 또 가고 싶어요.",
+      "translation": {
+       "en": "Last month I went to Jeju Island. Jeju was much bigger than I'd thought. The sea was such a deep blue. The hotel we stayed at was right on the beach. Every morning I could see the sea from the window. I also ate lots of the tangerines I often used to eat as a child. Jeju tangerines are really sweet, I found. I'd love to go again.",
+       "de": "Letzten Monat war ich auf Jeju. Jeju war viel größer, als ich gedacht hatte. Das Meer war wirklich tiefblau. Unser Hotel lag direkt am Strand. Jeden Morgen konnte ich vom Fenster aus das Meer sehen. Ich habe auch viele Mandarinen gegessen, die ich als Kind oft gegessen habe. Die Mandarinen auf Jeju sind wirklich süß. Ich möchte gern wieder hin."
+      }
+     }
+    },
+    {
+     "id": "ko-i-mistakes",
+     "title": {
+      "en": "Oops!",
+      "de": "Hoppla!"
+     },
+     "topics": [
+      "actions",
+      "feelings",
+      "home"
+     ],
+     "grammar": [
+      "ko-grammar:l4-a-beorida"
+     ],
+     "text": {
+      "title": "운이 없는 날",
+      "body": "오늘은 정말 운이 없는 날이었어요. 아침에 늦게 일어나서 버스를 놓쳐 버렸어요. 회사에 도착해서 보니까 휴대폰을 집에 두고 와 버렸어요. 점심에는 커피를 옷에 쏟아 버렸어요. 퇴근할 때는 비가 왔는데 우산을 지하철에 놓고 내려 버렸어요. 내일은 좋은 일만 있으면 좋겠어요.",
+      "translation": {
+       "en": "Today was a really unlucky day. I got up late in the morning and missed the bus. When I got to the office, I realised I'd left my mobile at home. At lunchtime I spilled coffee all over my clothes. When I left work, it was raining, and I left my umbrella behind on the subway. I hope tomorrow brings only good things.",
+       "de": "Heute war wirklich ein Pechtag. Ich bin morgens zu spät aufgestanden und habe den Bus verpasst. Im Büro habe ich gemerkt, dass ich mein Handy zu Hause liegen gelassen hatte. Mittags habe ich mir Kaffee über die Kleidung geschüttet. Als ich Feierabend machte, regnete es, und ich habe meinen Schirm in der U-Bahn liegen lassen. Hoffentlich passiert morgen nur Gutes."
+      }
+     }
+    },
+    {
+     "id": "ko-i-party",
+     "title": {
+      "en": "Getting ready for a party",
+      "de": "Eine Feier vorbereiten"
+     },
+     "topics": [
+      "festivals",
+      "food",
+      "shopping"
+     ],
+     "grammar": [
+      "ko-grammar:l4-a-duda"
+     ],
+     "text": {
+      "title": "생일 파티 준비",
+      "body": "내일은 제 생일 파티가 있어요. 친구들이 열 명쯤 올 거예요. 그래서 오늘 미리 준비해 두었어요. 시장에서 과일과 고기를 사 두었고, 케이크도 주문해 놓았어요. 음료수는 냉장고에 넣어 두었어요. 방도 깨끗하게 청소해 놓았어요. 이제 내일 아침에 음식만 만들면 돼요.",
+      "translation": {
+       "en": "Tomorrow is my birthday party. About ten friends are coming. So today I got things ready in advance. I bought fruit and meat at the market, and I've ordered the cake too. I've put the drinks in the fridge. I've cleaned the room as well. Now all I have to do is cook the food tomorrow morning.",
+       "de": "Morgen ist meine Geburtstagsfeier. Etwa zehn Freunde kommen. Deshalb habe ich heute schon alles vorbereitet. Auf dem Markt habe ich Obst und Fleisch gekauft, und den Kuchen habe ich auch schon bestellt. Die Getränke habe ich in den Kühlschrank gestellt. Das Zimmer habe ich auch geputzt. Jetzt muss ich morgen früh nur noch das Essen kochen."
+      }
+     }
+    },
+    {
+     "id": "ko-i-things-happen",
+     "title": {
+      "en": "Things that happen",
+      "de": "Was so passiert"
+     },
+     "topics": [
+      "actions",
+      "law",
+      "society"
+     ],
+     "grammar": [
+      "ko-grammar:l4-passive"
+     ],
+     "text": {
+      "title": "새 빵집",
+      "body": "우리 동네에 새 빵집이 생겼어요. 아침마다 문이 열리면 빵 냄새가 길까지 퍼져요. 창문으로 맛있는 빵이 보여요. 이 빵집 크루아상은 인기가 많아서 오전에 다 팔려요. 어제 저녁에 갔는데 문이 벌써 닫혀 있었어요. 문에 \"오늘 빵이 다 팔렸습니다\"라고 쓰여 있었어요. 오늘은 일찍 가 봐야겠어요.",
+      "translation": {
+       "en": "A new bakery has opened in our neighbourhood. Every morning when the door opens, the smell of bread spreads all the way to the street. You can see delicious bread through the window. This bakery's croissants are so popular that they're sold out by late morning. I went yesterday evening, but the door was already closed. A sign on the door said: \"All our bread is sold out today.\" Today I'll try going early.",
+       "de": "In unserem Viertel hat eine neue Bäckerei aufgemacht. Jeden Morgen, wenn die Tür aufgeht, zieht der Brotduft bis auf die Straße. Durchs Fenster sieht man leckeres Brot. Die Croissants dieser Bäckerei sind so beliebt, dass sie vormittags ausverkauft sind. Gestern Abend bin ich hingegangen, aber die Tür war schon zu. An der Tür stand: „Heute ist alles Brot ausverkauft.“ Heute versuche ich es früh."
+      }
+     }
+    },
+    {
+     "id": "ko-i-children",
+     "title": {
+      "en": "Raising children",
+      "de": "Kinder erziehen"
+     },
+     "topics": [
+      "family",
+      "school",
+      "health"
+     ],
+     "grammar": [
+      "ko-grammar:l4-causative",
+      "ko-grammar:l4-dorok"
+     ],
+     "text": {
+      "title": "언니의 하루",
+      "body": "제 언니는 아들이 둘 있어요. 언니는 아침마다 아이들을 깨우고 밥을 먹여요. 그리고 아이들에게 옷을 입혀서 유치원에 보내요. 저녁에는 아이들을 씻기고 아홉 시에 재워요. 언니는 아이들이 건강하게 자라도록 채소를 많이 먹게 해요. 또 아이들이 책을 좋아하도록 매일 밤 책을 읽어 줘요. 언니를 보면 엄마들은 정말 대단한 것 같아요.",
+      "translation": {
+       "en": "My older sister has two sons. Every morning she wakes the children up and feeds them. Then she dresses them and sends them to kindergarten. In the evening she washes the children and puts them to bed at nine. She makes the children eat lots of vegetables so that they grow up healthy. And so that they come to love books, she reads to them every night. When I look at my sister, I think mothers are truly amazing.",
+       "de": "Meine ältere Schwester hat zwei Söhne. Jeden Morgen weckt sie die Kinder und gibt ihnen zu essen. Dann zieht sie sie an und schickt sie in den Kindergarten. Abends wäscht sie die Kinder und bringt sie um neun ins Bett. Damit die Kinder gesund aufwachsen, lässt sie sie viel Gemüse essen. Und damit sie Bücher lieben lernen, liest sie ihnen jeden Abend vor. Wenn ich meine Schwester sehe, finde ich, dass Mütter wirklich großartig sind."
+      }
+     }
+    },
+    {
+     "id": "ko-i-busy",
+     "title": {
+      "en": "Too busy",
+      "de": "Zu beschäftigt"
+     },
+     "topics": [
+      "work",
+      "thinking",
+      "communication"
+     ],
+     "grammar": [
+      "ko-grammar:l4-neurago",
+      "ko-grammar:l4-geodeunyo"
+     ],
+     "text": {
+      "title": "너무 바빠요",
+      "body": "— 어제 왜 전화 안 받았어요?\n— 미안해요. 보고서를 쓰느라고 전화를 못 받았어요. 오늘까지 내야 하거든요.\n— 아, 그랬군요. 그럼 점심도 못 먹었어요?\n— 네, 일하느라고 점심도 못 먹었어요. 요즘 회사에 일이 너무 많거든요.\n— 그럼 이따가 저녁 같이 먹어요. 오늘은 제가 사요.\n— 고마워요. 그런데 오늘도 늦게까지 일해야 하거든요. 주말에 먹어요.",
+      "translation": {
+       "en": "“Why didn't you answer the phone yesterday?”\n“Sorry. I was writing a report, so I couldn't answer. I have to hand it in by today, you see.”\n“Oh, I see. So you couldn't have lunch either?”\n“No, I was so busy working that I missed lunch too. There's just so much work at the office these days.”\n“Then let's have dinner together later. Today it's my treat.”\n“Thanks. But I have to work late today too, you see. Let's eat at the weekend.”",
+       "de": "„Warum bist du gestern nicht ans Telefon gegangen?“\n„Tut mir leid. Ich habe an einem Bericht geschrieben und konnte nicht rangehen. Ich muss ihn nämlich bis heute abgeben.“\n„Ach so. Dann hast du auch nicht zu Mittag gegessen?“\n„Nein, vor lauter Arbeit bin ich nicht zum Mittagessen gekommen. In der Firma ist zurzeit nämlich sehr viel zu tun.“\n„Dann lass uns nachher zusammen zu Abend essen. Heute lade ich dich ein.“\n„Danke. Aber ich muss heute auch lange arbeiten. Lass uns am Wochenende essen.“"
+      }
+     }
+    },
+    {
+     "id": "ko-i-neighbourhood",
+     "title": {
+      "en": "A good place to live",
+      "de": "Ein guter Wohnort"
+     },
+     "topics": [
+      "city",
+      "home",
+      "qualities"
+     ],
+     "grammar": [
+      "ko-grammar:l4-ppunman",
+      "ko-grammar:l4-pyeonida"
+     ],
+     "text": {
+      "title": "우리 동네",
+      "body": "제가 사는 동네는 살기 좋은 편이에요. 지하철역이 가까울 뿐만 아니라 큰 공원도 있어요. 집값은 조금 비싼 편이지만 조용하고 안전해요. 동네에 병원과 도서관이 있을 뿐만 아니라 시장도 가까워서 편리해요. 저는 아침에 공원에서 산책하는 편이에요. 이웃들도 친절한 편이라서 이 동네가 정말 마음에 들어요.",
+      "translation": {
+       "en": "The neighbourhood where I live is quite a nice place to live. Not only is the subway station close by, there's also a big park. Housing is rather expensive, but it's quiet and safe. Not only are there a hospital and a library in the neighbourhood, the market is close too, so it's convenient. In the morning I usually take a walk in the park. The neighbours are fairly friendly too, so I really like this neighbourhood.",
+       "de": "In meinem Viertel lässt es sich ziemlich gut leben. Die U-Bahn-Station ist nicht nur in der Nähe, es gibt auch einen großen Park. Wohnen ist eher teuer, aber es ist ruhig und sicher. Im Viertel gibt es nicht nur ein Krankenhaus und eine Bibliothek, auch der Markt ist nah, deshalb ist es praktisch. Morgens gehe ich meistens im Park spazieren. Die Nachbarn sind auch recht freundlich, deshalb gefällt mir dieses Viertel sehr."
+      }
+     }
+    },
+    {
+     "id": "ko-i-maybe",
+     "title": {
+      "en": "Plans may change",
+      "de": "Pläne können sich ändern"
+     },
+     "topics": [
+      "weather",
+      "travel",
+      "time"
+     ],
+     "grammar": [
+      "ko-grammar:l4-ljido",
+      "ko-grammar:l4-l-tenikka"
+     ],
+     "text": {
+      "title": "내일 등산",
+      "body": "— 내일 등산 갈 거예요?\n— 글쎄요. 내일 비가 올지도 몰라요.\n— 일기 예보를 봤는데 오후에 비가 온대요.\n— 그럼 아침 일찍 출발해요. 제가 김밥을 준비할 테니까 민수 씨는 물을 가져오세요.\n— 좋아요. 그런데 산 위는 추울지도 모르니까 따뜻한 옷도 가져가세요.\n— 네. 비가 많이 오면 등산은 다음에 가요.",
+      "translation": {
+       "en": "“Are you going hiking tomorrow?”\n“Hmm, I'm not sure. It might rain tomorrow.”\n“I checked the weather forecast, and they say it'll rain in the afternoon.”\n“Then let's set off early in the morning. I'll make gimbap, so you bring water, Minsu.”\n“Okay. But it might be cold at the top, so take warm clothes too.”\n“Will do. If it rains a lot, let's go hiking another time.”",
+       "de": "„Gehst du morgen wandern?“\n„Hm, mal sehen. Morgen könnte es regnen.“\n„Ich habe den Wetterbericht gesehen, am Nachmittag soll es regnen.“\n„Dann brechen wir früh am Morgen auf. Ich mache Gimbap, also bring du das Wasser mit, Minsu.“\n„Gut. Aber oben könnte es kalt sein, also nimm auch warme Sachen mit.“\n„Mach ich. Wenn es stark regnet, gehen wir ein andermal wandern.“"
+      }
+     }
+    },
+    {
+     "id": "ko-i-errands",
+     "title": {
+      "en": "Errands",
+      "de": "Besorgungen"
+     },
+     "topics": [
+      "shopping",
+      "city",
+      "money"
+     ],
+     "grammar": [
+      "ko-grammar:l4-neun-daero",
+      "ko-grammar:l4-bakke"
+     ],
+     "text": {
+      "title": "할 일이 많은 날",
+      "body": "오늘은 할 일이 많아요. 일어나는 대로 은행에 가서 돈을 찾아야 해요. 그다음에 우체국에서 소포를 보내야 해요. 지갑에 천 원밖에 없어서 은행에 먼저 가야 해요. 일이 끝나는 대로 마트에 가서 장을 볼 거예요. 냉장고에 우유하고 계란밖에 없거든요. 시간이 한 시간밖에 없으니까 서둘러야겠어요.",
+      "translation": {
+       "en": "I have a lot to do today. As soon as I get up, I need to go to the bank and take out some money. Then I have to send a parcel at the post office. I only have a thousand won in my wallet, so I have to go to the bank first. As soon as I'm done, I'll go to the supermarket and do the shopping. There's nothing in the fridge but milk and eggs, you see. I only have an hour, so I'd better hurry.",
+       "de": "Heute habe ich viel zu erledigen. Sobald ich aufstehe, muss ich zur Bank und Geld abheben. Danach muss ich auf der Post ein Paket verschicken. Ich habe nur tausend Won im Portemonnaie, deshalb muss ich zuerst zur Bank. Sobald ich damit fertig bin, gehe ich in den Supermarkt einkaufen. Im Kühlschrank sind nämlich nur Milch und Eier. Ich habe nur eine Stunde Zeit, also muss ich mich beeilen."
+      }
+     }
+    },
+    {
+     "id": "ko-i-goodbye",
+     "title": {
+      "en": "See you again",
+      "de": "Auf Wiedersehen"
+     },
+     "topics": [
+      "relationships",
+      "feelings"
+     ],
+     "grammar": [
+      "ko-grammar:l4-llaeyo"
+     ],
+     "text": {
+      "title": "다시 만나요",
+      "body": "— 다음 주에 독일로 돌아가요. 한국에서 일 년 동안 정말 즐거웠어요.\n— 벌써요? 시간이 정말 빨리 가네요. 떠나기 전에 같이 저녁 먹을래요?\n— 좋아요. 뭐 먹을래요?\n— 마지막이니까 삼겹살 어때요?\n— 좋아요! 그리고 사진도 같이 찍을래요?\n— 물론이죠. 독일에 가도 꼭 연락해요.\n— 꼭 연락할 거예요. 나중에 독일에 놀러 오세요!",
+      "translation": {
+       "en": "“I'm going back to Germany next week. My year in Korea has been really wonderful.”\n“Already? Time really flies. Do you want to have dinner together before you leave?”\n“I'd love to. What do you want to eat?”\n“Since it's the last time, how about samgyeopsal?”\n“Great! And shall we take a photo together too?”\n“Of course. Be sure to keep in touch when you're back in Germany.”\n“I definitely will. Come and visit me in Germany some time!”",
+       "de": "„Nächste Woche gehe ich nach Deutschland zurück. Das Jahr in Korea war wirklich schön.“\n„Schon? Die Zeit vergeht wirklich schnell. Wollen wir vor deiner Abreise zusammen zu Abend essen?“\n„Gern. Was möchtest du essen?“\n„Weil es das letzte Mal ist: Wie wäre es mit Samgyeopsal?“\n„Super! Und wollen wir auch ein Foto zusammen machen?“\n„Na klar. Melde dich auf jeden Fall, wenn du in Deutschland bist.“\n„Mache ich bestimmt. Besuch mich doch mal in Deutschland!“"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "grammarLanguages": {
+  "ko-grammar": {
+   "de": "ko-grammar-de"
+  }
+ }
+}
