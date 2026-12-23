@@ -1792,5 +1792,143 @@
 				"reading": "おっくう"
 			}
 		}
+	},
+	{
+		"id": "n1-paraphrase-0081",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "まだ無名だった彼女の芝居を、商店街の人々は何年も__バックアップ__してきた。",
+		"choices": [
+			"後押し",
+			"宣伝",
+			"高く評価",
+			"手本に"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "バックアップする: to back someone up, to support from behind, so 後押しする. 手本にする is to take as a model, 宣伝する to advertise, and 高く評価する to think highly of; advertising may be one form of help, but the word itself means support in general.",
+			"ja": "「バックアップする」は、陰から支えて助けること、つまり「後押しする」こと。「手本にする」はまねるべきものとすること、「宣伝する」は広く知らせること、「高く評価する」は値打ちを認めることである。宣伝は支援の一つの方法になりうるが、この語が表すのは支えること全般である。"
+		},
+		"tests": {
+			"word": {
+				"form": "バックアップ",
+				"reading": "ばっくあっぷ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0082",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "開演が一時間近く遅れたことについて、観客から__クレーム__が相次いだ。",
+		"choices": [
+			"冷やかしの声",
+			"事情の問い合わせ",
+			"体調を気遣う声",
+			"不満の訴え"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "クレーム: a complaint made to the party responsible, so 不満の訴え. 冷やかしの声 is teasing, 事情の問い合わせ is asking what has happened, and 体調を気遣う声 is concern for someone's health; the delay could lead to each of them, but none is a complaint.",
+			"ja": "「クレーム」は、相手側に対する苦情、つまり「不満の訴え」のこと。「冷やかしの声」はからかう言葉、「事情の問い合わせ」はなぜ遅れているのかを尋ねること、「体調を気遣う声」は出演者などを心配する言葉である。開演が遅れたときにありうることだが、苦情という意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "クレーム",
+				"reading": "くれーむ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0083",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "大雪で峠の道がふさがり、向こう側の集落に薬を届ける__手立てがなかった__。",
+		"choices": [
+			"余裕がなかった",
+			"人手が足りなかった",
+			"すべがなかった",
+			"許可が下りなかった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "手立てがない: there is no way or means of doing it, so すべがない. 人手が足りない is a shortage of people, 許可が下りない is not getting permission, and 余裕がない is having no time or money to spare; each could keep the medicine from arriving, but none means that no method exists.",
+			"ja": "「手立て」は、目的を果たすための方法や手段のことで、「手立てがない」は「すべがない」と言い換えられる。「人手が足りない」は働く人の不足、「許可が下りない」は認めてもらえないこと、「余裕がない」は時間や金などにゆとりがないこと。いずれも薬を届けられない理由にはなるが、方法がないという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手立て",
+				"reading": "てだて"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0084",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "冷たい波を頭からかぶっても、少女は__ひるまずに__沖の岩を目指して泳ぎ続けた。",
+		"choices": [
+			"おじけづかずに",
+			"文句を言わずに",
+			"慌てずに",
+			"休まずに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ひるむ: to flinch, to lose one's nerve, so おじけづかずに. 慌てずに is without getting flustered; one can stay calm or panic without its being a matter of courage failing. 休まずに is without resting and 文句を言わずに is without complaining.",
+			"ja": "「ひるむ」は、相手の勢いや困難に押されて気力がくじけることで、「ひるまずに」は「おじけづかずに」に近い。「慌てずに」は落ち着きを失わないこと、「休まずに」は動きを止めないこと、「文句を言わずに」は不平を口にしないことで、いずれも、怖さや勢いに負けて弱気になるという意味を含まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ひるむ",
+				"reading": "ひるむ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0085",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "倉庫を改装した事務所は、花を一輪飾ってみても、どこか__殺風景だった__。",
+		"choices": [
+			"古めかしかった",
+			"薄暗かった",
+			"窮屈だった",
+			"味気なかった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "殺風景: bare and lacking anything that pleases the eye or warms the heart, so 味気ない. 薄暗い is dim, 窮屈 cramped and 古めかしい old-fashioned; a converted warehouse may be all of these, but none is what the word means.",
+			"ja": "「殺風景」は、飾りや潤いがなく、趣に欠ける様子で、「味気ない」に近い。「薄暗かった」は明かりが足りない様子、「窮屈だった」は狭くて自由に動けない様子、「古めかしい」はいかにも古く見える様子。倉庫を改装した部屋にはどれもありうるが、趣がないという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "殺風景",
+				"reading": "さっぷうけい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0086",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この推理小説に出てくる鉄道の路線は、すべて__架空の__ものだ。",
+		"choices": [
+			"名前を変えてある",
+			"今はもうない",
+			"現実にはない",
+			"あまり知られていない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "架空の: made up, existing only in the imagination, so 現実にはない. 今はもうない says that the lines once existed, あまり知られていない that they exist but few know them, and 名前を変えてある that real lines appear under other names.",
+			"ja": "「架空」は、想像で作り出されたもので、実在しないこと。つまり「現実にはない」ということである。「今はもうない」では以前は存在したことに、「あまり知られていない」では実在するが有名でないことに、「名前を変えてある」では実在の路線を別の名で書いたことになる。"
+		},
+		"tests": {
+			"word": {
+				"form": "架空",
+				"reading": "かくう"
+			}
+		}
 	}
 ]

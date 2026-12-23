@@ -765,5 +765,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、地方のラジオ局で天気を伝えている気象予報士が書いた文章である。\n\n「で、傘は要るんですか、要らないんですか」。番組に届いたはがきには、それだけが書いてあった。何日か前、私は「所により一時雨、降水確率は四十パーセント」と伝えていた。「一時」と「時々」の使い分けにも、きちんとした決まりがある。どこを突かれても困らない予報だったはずだ。だが、はがきの主が知りたかったのは、空のことではなく、自分の荷物のことだったのである。\n\n反省した私は、言い切ることにした。少しでも降る見込みがあれば、「傘をお持ちください」。親切になったと褒められもした。ところが、半年もたつと、今度は別のはがきが来た。「あなたの言うとおりにしていたら、晴れの日まで傘を持って歩くことになります」。ぬれた人に叱られるのが怖くて、私は迷うたびに傘を勧めていたのだ。わかりやすくなったのは私の言葉だけで、空のわかりにくさは少しも減っていない。それを隠していた分、__前よりも不正確になっていた__とさえ言える。\n\n考え方を変えてくれたのは、朝市で花を売る女性である。雑談の折に、四十パーセントと聞いたらどうするかと尋ねてみた。すると彼女は、「鉢植えを売る日なら店を出す。紙で包む切り花の日なら休む」と即座に答えた。同じ人が、同じ数字を聞いて、日によって反対の決断をする。降られたときに失うものが違うからだ。傘にしても同じことだろう。ぬれても着替えれば済む人と、借り物の着物で出かける人とでは、四十の重みが違う。そしてその違いは、いくら空を眺めても、私には見えない。\n\n以来、私は数字を隠さず、その代わりに、考える手がかりを添えるようにしている。「降らない見込みのほうが少し高い日です。ただ、降るとすれば夕方、急に強く来ます。ぬれて困るものをお持ちの方は、ご用心ください」。前より長くなったし、言い切ってもいない。それでも、傘は要るのかというはがきは、ぱたりと来なくなった。\n\n予報は当たるか外れるかだ、と思われている。むろん、当てるための努力を怠るつもりはない。だが、どれほど技術が進んでも、明日について言えることには、わからない部分が残る。それを黙ってこちらで片付けてしまえば、聞く人は考える材料を失う。わからないことをわからないまま、しかし使える形にして手渡すこと。それが私の仕事なのだと思う。決めるのは、いつも、傘の柄を握る人のほうなのだから。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0015-1",
+				"stem": "__前よりも不正確になっていた__とあるが、どういうことか。",
+				"choices": [
+					"「一時」や「時々」といった用語を、決まりどおりに使わなくなっていたということ",
+					"雨の降る確率を慎重に計算しなくなり、予報が外れる日が増えていたということ",
+					"傘を勧めることに気を取られて、雨の強さや時間帯を伝え忘れていたということ",
+					"降るかどうかわからない日にも、降るかのように言い切っていたということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer had said 傘をお持ちください whenever there was any doubt, hiding how uncertain the sky was (空のわかりにくさ). That is why the plain words were less exact than the old forecast. The calculation itself is not said to have become careless, the rules for 一時 and 時々 belong to the earlier forecast, and forgetting the strength or time of rain is not mentioned.",
+					"ja": "迷うたびに「傘をお持ちください」と言い切り、空のわかりにくさ、つまり降るかどうかはっきりしないことを隠していたという意味である。確率の計算がおろそかになったとは述べていない。「一時」「時々」の決まりは、言い切るようになる前の予報について述べたものである。雨の強さや時間帯を伝え忘れたという話もない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0015-2",
+				"stem": "朝市で花を売る女性の話から、筆者はどのようなことを理解したか。",
+				"choices": [
+					"外で商売をする人にとっては、雨の確率よりも雨の強さのほうが重要だ。",
+					"同じ予報を聞いても、どう行動するのがよいかは聞く人の事情で変わる。",
+					"聞く人の仕事や予定を調べたうえで、それぞれに合う行動を勧めるべきだ。",
+					"確率の数字は、天気に慣れた人でなければ判断に生かすことができない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The woman decides differently on the same 40 per cent depending on what she sells, because what she stands to lose differs; the writer applies this to everyone with an umbrella. She shows that a number can be used, not that it takes special experience. The strength of the rain does not come up in her answer, and the writer says that such differences cannot be seen from the forecaster's side.",
+					"ja": "女性は、同じ四十パーセントでも、売る花によって店を出すかどうかを変える。失うものが違えば適切な行動も違うということを、筆者は傘を持つ人にも当てはめている。慣れた人でなければ数字を使えないとは述べていない。女性の答えに雨の強さの話は出てこない。人によって違う事情は自分には見えないとしているので、それを調べて行動を勧めるという考えでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0015-3",
+				"stem": "天気の伝え方について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"伝え方を工夫するよりも、予報を当てる技術を高めることに力を注ぐべきだ。",
+					"数字や専門の用語を避けて、日常の言葉だけで短く伝えるべきだ。",
+					"わからない部分も隠さず、聞く人が自分で判断できるように伝えるべきだ。",
+					"聞く人が迷わずに済むように、するべきことをはっきり言い切るべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer hands over what is uncertain in a form people can use, since they are the ones who decide. Telling people firmly what to do is what the writer tried and gave up. The number is kept, not hidden, and the message has become longer. The effort to be right goes on, but it is said that uncertainty remains however far technology advances.",
+					"ja": "わからないことをわからないまま、使える形にして手渡すべきで、決めるのは聞く人だと述べている。言い切るのは、筆者が一度試して改めたやり方である。数字は隠さずに伝え、言葉は前より長くなったとあるので、数字を避けて短く伝えるのでもない。当てる努力は怠らないとしながらも、技術が進んでもわからない部分は残ると述べている。"
+				}
+			}
+		]
 	}
 ]

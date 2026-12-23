@@ -1792,5 +1792,143 @@
 				"reading": "みこむ"
 			}
 		}
+	},
+	{
+		"id": "n1-usage-0081",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "滅びる",
+		"choices": [
+			"祖母は、三年前に滅びた祖父の写真に、毎朝欠かさずお茶を供えている。",
+			"演じ手が三人にまで減っても、島に伝わる人形芝居は滅びなかった。",
+			"昨夜の強い風で、庭に建てたばかりの小さな物置が滅びてしまった。",
+			"目覚まし時計の電池が滅びて、今朝は一時間も寝坊してしまった。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "滅びる: (of a people, a country, a culture, a species) to die out, to perish. A battery running out is 切れる, a shed brought down by the wind 倒れる or 壊れる, and the death of one person 亡くなる or 死ぬ.",
+			"ja": "「滅びる」は、国や民族、文化、生物の種などが、衰えて絶えてしまうこと。電池は「切れる」、風で物置がだめになるのは「倒れる・壊れる」と言う。祖父一人については「亡くなる・死ぬ」と言い、「滅びる」は普通、集団や種の全体が絶える場合に使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "滅びる",
+				"reading": "ほろびる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0082",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "拍車",
+		"choices": [
+			"人気の店らしく、開店の一時間も前から、大勢の客が拍車をなしていた。",
+			"もともと凝り性だった父の写真熱に、孫の誕生がいっそう拍車をかけた。",
+			"熱くなりすぎた議論に、司会者が「今日はここまで」と拍車をかけて止めた。",
+			"終盤の独奏には聴く者を圧倒する拍車があり、客席は静まり返った。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "拍車をかける: to spur something on, to make a tendency even stronger. Holding back an argument is ブレーキをかける or 歯止めをかける, a performance that overwhelms has 迫力, and customers waiting in line 列をなす.",
+			"ja": "「拍車をかける」は、物事の進み方や勢いを一段と強めること。議論の行き過ぎを抑えるのは「ブレーキをかける・歯止めをかける」、聴く者を圧倒する力は「迫力」、客が並んでいることは「列をなす」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "拍車",
+				"reading": "はくしゃ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0083",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "とっくに",
+		"choices": [
+			"隣の席の彼女が会社を辞めるつもりでいることに、私はとっくに気づいていた。",
+			"あの食堂は来月で閉まるらしいから、とっくに一度食べに行っておこう。",
+			"駅に着いたら、とっくに電話しますから、もう少し待っていてください。",
+			"兄とは、とっくに駅前ですれ違ったばかりだから、まだ近くにいるはずだ。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "とっくに: long since, a good while ago already. Doing something while there is still time is 今のうちに, calling as soon as one arrives is すぐに, and having passed someone a moment ago is ついさっき.",
+			"ja": "「とっくに」は、ある時点よりもかなり前に、すでにそうなっている様子を表す。まだ間に合ううちに食べに行くのは「今のうちに」、着いて間もなく電話するのは「すぐに」、少し前にすれ違ったのは「ついさっき」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "とっくに",
+				"reading": "とっくに"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0084",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "耐えがたい",
+		"choices": [
+			"祖母が編んでくれた手袋は、穴が開いても捨てるには耐えがたくて、箱にしまってある。",
+			"苦しいときに支えてくれた仲間は、私にとって何物にも代えられない、耐えがたい財産だ。",
+			"物置で見つけた皿が江戸時代の名品だったとは、にわかには耐えがたい話だ。",
+			"三時間に及ぶ来賓の祝辞は、幼い弟にとって耐えがたい退屈だったに違いない。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "耐えがたい: hard to bear, said of pain, heat, boredom and the like. Not having the heart to throw something away is 捨てるに忍びない, a story one can hardly believe is 信じがたい, and friends that are hard to come by are 得がたい.",
+			"ja": "「耐えがたい」は、苦痛や退屈などを我慢するのが難しいこと。思い出の品を捨てる気になれないのは「捨てるに忍びない」、簡単には本当だと思えない話は「信じがたい」、めったに得られない大切なものは「得がたい」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "耐えがたい",
+				"reading": "たえがたい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0085",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "赴任",
+		"choices": [
+			"兄は今年の春に大学を出て、地元の食品会社に赴任したばかりだ。",
+			"娘は、英語を勉強するため、夏休みの間、カナダの家庭に赴任する予定だ。",
+			"新しい署長は、赴任した翌日から自転車に乗って町を回り始めた。",
+			"約束の書類を渡し忘れたので、午後、もう一度取引先に赴任した。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "赴任する: to go to the place where one has been posted. Joining a company after graduating is 就職する, going to a client on an errand is 出向く, and staying with a family to study is 滞在する or ホームステイをする, as nobody has posted the daughter there to work.",
+			"ja": "「赴任」は、任命されて勤務地へ行くこと。学校を出て会社に入るのは「就職」、用事で取引先へ行くのは「出向く」と言う。勉強のためによその家庭で暮らすのは、勤務ではないので「滞在する・ホームステイをする」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "赴任",
+				"reading": "ふにん"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0086",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "無性に",
+		"choices": [
+			"山で見つけた知らないきのこを、無性に口に入れてはいけない。",
+			"この鍋は、特別な手入れをしなくても無性に長持ちすると評判だ。",
+			"試験の前の晩になると、無性に机の引き出しを片付けたくなる。",
+			"考え事をしていて、かばんを棚に載せたまま無性に電車を降りてしまった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "無性に: with an urge one cannot explain or hold back; it goes with wishes and feelings such as 〜たい, 恋しい or 腹が立つ. Doing something without thinking is むやみに, by oversight うっかり, and lasting surprisingly long is 驚くほど長持ちする.",
+			"ja": "「無性に」は、理由もなく、ある気持ちが抑えられないほど強く起こる様子を表し、「〜たい」「恋しい」「腹が立つ」などと一緒に使う。よく考えずに口に入れるのは「むやみに」、不注意で荷物を忘れて降りるのは「うっかり」、長持ちの程度を強めるなら「驚くほど」などと言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "無性に",
+				"reading": "むしょうに"
+			}
+		}
 	}
 ]

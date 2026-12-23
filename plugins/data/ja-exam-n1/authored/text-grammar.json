@@ -960,5 +960,79 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\n祖母の家を片付けていたら、菓子の空き缶から古い写真が三十枚ほど出てきた。どれも白黒で、知らない顔ばかりが並んでいる。祖母も、祖母をよく知る人たちも、もうこの世にいない。今となっては、写っているのが誰なのかを[1]。\n\n諦めて缶に戻しかけたとき、一枚の裏に、鉛筆で書いた祖母の字を見つけた。若い女の人が五人、海辺で肩を寄せ合って笑っている写真である。裏にはこうあった。「この後、大雨。みんなで駅まで走った」。それだけで、日付も名前もない。記録としては、何の役にも立たない一行だ。[2]、もう一度表に返してみると、写真はさっきとは違って見えた。五人の頭の上に広がる空が、急に重くなった気がしたのである。\n\n私の携帯電話には、一万枚を超える写真が入っている。撮った日時も場所も、頼みもしないのに一枚ずつ記録されている。祖母の写真に欠けていた日付や場所の情報が、そこには[3]。ところが、シャッターを切った後に何があったのかを知る手がかりは、どの写真にも付いていない。\n\n考えてみれば、いつどこで撮ったのかは、写真をよく見て調べれば、後からわかることもある。だが、あの笑顔のすぐ後に、五人が雨の中を走ったことは、[4]。祖母が裏に書き留めておいたのは、写真が写し損ねたものだったのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0015-1",
+				"stem": "[1]",
+				"choices": [
+					"尋ねずには済まされない",
+					"尋ねてみるまでもない",
+					"尋ねれば済むことだ",
+					"尋ねようにも相手がいない"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Everyone who could have known is dead, so 尋ねようにも相手がいない: even if one wants to ask, there is nobody to ask. 尋ねてみるまでもない would mean the answer is clear without asking, 尋ねずには済まされない that one is obliged to ask, and 尋ねれば済むことだ that asking would settle it. The next paragraph begins with 諦めて, so there must be no way to find out.",
+					"ja": "事情を知っていそうな人はみな亡くなっているので、尋ねたくても尋ねられないという「尋ねようにも相手がいない」が入る。「尋ねてみるまでもない」は、尋ねなくてもわかること、「尋ねずには済まされない」は、必ず尋ねなければならないこと、「尋ねれば済むことだ」は、尋ねれば解決することを表す。いずれも、次の段落の「諦めて」につながらない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0015-2",
+				"stem": "[2]",
+				"choices": [
+					"それなのに",
+					"そのため",
+					"あるいは",
+					"ましてや"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The line is useless as a record, and yet it changed how the photo looked: a contrast, so それなのに. そのため would make the uselessness the cause of the change, ましてや (still less) builds on an earlier example, and あるいは offers an alternative.",
+					"ja": "記録としては役に立たない一行なのに、それを読んだ後では写真が違って見えた、という食い違いを表すので「それなのに」が入る。「そのため」では、役に立たないことが原因で見え方が変わったことになる。「ましてや」はなおさらという意味、「あるいは」は別の可能性を示すもので、どちらも前後の関係に合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0015-3",
+				"stem": "[3]",
+				"choices": [
+					"そろえておくべきだった",
+					"やはり欠けているわけだ",
+					"残らずそろっているわけだ",
+					"そろっているとは限らない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The phone records date and place for every photo, so the date and place missing on the grandmother's photo are all there: 残らずそろっているわけだ. やはり欠けているわけだ and そろっているとは限らない contradict 一枚ずつ記録されている, and そろえておくべきだった regrets not having collected them. ところが then turns to what is still missing.",
+					"ja": "撮った日時も場所も一枚ずつ記録されているのだから、祖母の写真になかった日付や場所の情報は「残らずそろっているわけだ」となる。「やはり欠けているわけだ」「そろっているとは限らない」は、記録されているという前の文と合わない。「そろえておくべきだった」は、そろえなかったことを悔やむ言い方である。次の「ところが」以下で、それでも足りないものへと話が移る。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0015-4",
+				"stem": "[4]",
+				"choices": [
+					"書いた本人も覚えていなかった",
+					"その場にいた人にしか書けない",
+					"調べればいずれ明らかになる",
+					"写真を見た人になら想像がつく"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sentence is set against what can be found out later by looking at the photo and searching. What happened next can be told by those who were there: その場にいた人にしか書けない. 想像がつく and いずれ明らかになる go against this contrast, as neither the photo nor a search shows the rain. That the grandmother had forgotten is not in the text; she wrote it down.",
+					"ja": "「だが」によって、後から調べてわかることと対比されているので、写真を見ても調べてもわからない、「その場にいた人にしか書けない」が入る。「写真を見た人になら想像がつく」「調べればいずれ明らかになる」では、前の文との対比が成り立たない。「書いた本人も覚えていなかった」ということは文章からは読み取れず、祖母はそのことを書き留めている。"
+				}
+			}
+		]
 	}
 ]

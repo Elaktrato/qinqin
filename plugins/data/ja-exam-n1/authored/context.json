@@ -2114,5 +2114,166 @@
 				"reading": "ふしめ"
 			}
 		}
+	},
+	{
+		"id": "n1-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "海が荒れて何日も漁に出られなくても店を開けられるのは、冷凍した魚の（　　）がまだ残っているからだ。",
+		"choices": [
+			"ロス",
+			"ノルマ",
+			"シェア",
+			"ストック"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ストック: a stock, a supply put by for later use, here frozen fish. シェア is a share of a market, ノルマ a quota of work one has to meet, and ロス loss or waste; none of these is something that would let a shop open when no fresh fish comes in.",
+			"ja": "「ストック」は、後で使うために蓄えてある物のこと。漁に出られない間は、蓄えておいた冷凍の魚を使うのである。「シェア」は市場に占める割合、「ノルマ」は割り当てられた仕事の量、「ロス」は損失や無駄を表し、いずれも、残っていれば店を開けられるという物ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ストック",
+				"reading": "すとっく"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "孫の焼いた菓子は何でも褒める祖母だが、材料費の計算となると、一円の無駄も見逃さないほど（　　）だ。",
+		"choices": [
+			"シビア",
+			"ルーズ",
+			"ハード",
+			"オープン"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "シビア: severe, strict in judging, which fits 一円の無駄も見逃さない. ルーズ (slack) is the opposite. ハード describes work or a schedule that is tough, not a person's strict eye for money, and オープン is open, hiding nothing.",
+			"ja": "「シビア」は、判断や評価が厳しい様子を表し、「一円の無駄も見逃さない」という内容と合う。「ルーズ」はだらしがないという意味で、反対になる。「ハード」は仕事や日程などがきつい様子を言い、金に対する人の厳しさは普通表さない。「オープン」は隠し立てがない様子である。"
+		},
+		"tests": {
+			"word": {
+				"form": "シビア",
+				"reading": "しびあ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0097",
+		"section": "vocab",
+		"type": "context",
+		"stem": "カレーは、木べらで鍋の底に引いた線がすぐには消えなくなるのを（　　）に、火を止めてください。",
+		"choices": [
+			"目盛り",
+			"目先",
+			"目安",
+			"目玉"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜を目安に: taking something as a rough standard, here for when to turn off the heat. 目先 is what is right in front of one, the immediate present, 目盛り the marks on a scale or ruler, and 目玉 the main attraction (目玉商品); none of them is a rough standard by which to judge the moment.",
+			"ja": "「目安」は、おおよその基準のこと。「〜を目安に」で、ここでは火を止める時を判断する基準を示している。「目先」はすぐ目の前のことや当面のこと、「目盛り」は、はかりや定規などに付けた、量や長さを示すしるし、「目玉」は「目玉商品」のように人の関心を集める中心のもので、いずれも時を判断する基準という意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "目安",
+				"reading": "めやす"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0098",
+		"section": "vocab",
+		"type": "context",
+		"stem": "三十年ぶりに会った先生は、髪こそ真っ白だったが、教室中を黙らせたあの鋭い皮肉は（　　）だった。",
+		"choices": [
+			"旺盛",
+			"健在",
+			"頑丈",
+			"健全"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "健在: still alive and well; it is also used of an ability or a manner that is still as strong as before. 健全 means wholesome or sound, 頑丈 describes things or bodies that are solidly built, and 旺盛 goes with appetite, curiosity or energy, not with 皮肉 (sarcasm).",
+			"ja": "「健在」は、元気で暮らしていること。また、能力や持ち味などが衰えずに以前のままであることも表す。「健全」は心身や状態が正常で好ましいこと、「頑丈」は物や体がしっかりしていて壊れにくいことを言う。「旺盛」は「食欲旺盛」のように、意欲や活力が盛んな様子で、「皮肉」には普通使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "健在",
+				"reading": "けんざい"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0099",
+		"section": "vocab",
+		"type": "context",
+		"stem": "子どもたちが寝入った頃を（　　）、夫婦は隠しておいたケーキを冷蔵庫から取り出した。",
+		"choices": [
+			"見計らって",
+			"見渡して",
+			"見過ごして",
+			"見届けて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "頃を見計らう: to judge when the right moment has come. 見渡す is to look out over a wide area, and 見過ごす is to overlook or let pass. 見届ける is to watch something through to the end; one can say 寝入ったのを見届けて, but it does not take 頃を.",
+			"ja": "「頃を見計らう」は、ちょうどよい時だと見当をつけること。「見渡して」の「見渡す」は広い範囲を遠くまで見ること、「見過ごす」は気づかずにいたり、そのままにしたりすることを表す。「見届ける」は最後まで見て確かめることで、「寝入ったのを見届けて」なら言えるが、「頃を」とは結び付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見計らう",
+				"reading": "みはからう"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0100",
+		"section": "vocab",
+		"type": "context",
+		"stem": "日記の間に挟まっていた一枚の切符が、曽祖父の若い頃の足取りをたどる（　　）となった。",
+		"choices": [
+			"手口",
+			"窓口",
+			"筋道",
+			"糸口"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "糸口: a clue, the end of the thread from which one can start to unravel something. 手口 is a way of committing a crime or trick, 窓口 is a counter or contact point, and 筋道 is the logic or proper order of a matter; a ticket cannot become any of these for someone tracing a life.",
+			"ja": "「糸口」は、物事を解き明かしたり始めたりするきっかけのこと。切符を手掛かりにして、曽祖父の行動を調べ始めたのである。「手口」は犯罪などのやり方、「窓口」は受付や外部との連絡を受け持つ所、「筋道」は物事の道理や順序を表し、一枚の切符が足取りを調べるきっかけになったことは表せない。"
+		},
+		"tests": {
+			"word": {
+				"form": "糸口",
+				"reading": "いとぐち"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0101",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この豆は見た目よりずっと（　　）で、煮ている途中でかき混ぜると、すぐに皮が破れてしまう。",
+		"choices": [
+			"タフ",
+			"デリケート",
+			"コンパクト",
+			"シンプル"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "デリケート: delicate, easily damaged, so that one has to handle it with care. タフ (tough) is the opposite of what the torn skin shows. シンプル (simple) and コンパクト (small and handy) do not explain why the skin breaks when the beans are stirred.",
+			"ja": "「デリケート」は、傷つきやすく、慎重な扱いが必要な様子を表し、すぐに皮が破れるという内容と合う。「タフ」は丈夫で粘り強い様子で、反対になる。「シンプル」は単純な様子、「コンパクト」は小さくまとまっている様子で、皮が破れやすいことの説明にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "デリケート",
+				"reading": "でりけーと"
+			}
+		}
 	}
 ]

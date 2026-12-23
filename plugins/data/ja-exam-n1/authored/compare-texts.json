@@ -635,5 +635,54 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-compare-texts-0015",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "わが家の前の公園で、球技が禁止された。心の狭い大人だと思われるかもしれないが、私は賛成した一人である。遊具が二つあるだけの小さな公園で、低い柵のすぐ外は車道だ。ボールを追って飛び出した子が、車にはねられそうになるのを二度も見た。砂場の幼い子やベンチのお年寄りに、硬い球が当たってからでは遅い。広さに見合わない遊びは、どれほど気をつけていても事故を招く。とはいえ、子どもには思い切りボールを追える場所が要る。市は、禁止しただけで役目を終えたと考えず、放課後の校庭を開放するなどして、安全に球技のできる場所を別に用意しなければならない。"
+				},
+				{
+					"label": "B",
+					"text": "「ここはボール禁止だよ」と、公園で子どもに注意する人がいる。だが、禁止の公園が一つ増えるたびに、子どもの遊べる場所は一つ減る。校庭は下校の時刻を過ぎれば閉められ、広い運動場は大人のチームの予約で埋まっていて、子どもがふらりと行って使えるものではない。近所の公園まで使えないとなれば、ボールで遊ぶなと言うのと同じだ。危ないというのなら、幼い子の少ない夕方に限る、柔らかいボールを使うなど、手の打ちようはいくらでもある。私の町の公園ではそうして三年になるが、大きなけがは一件もない。一律の禁止は、どうすれば安全に遊べるかを考える手間を省いた、いちばん手軽な方法に見える。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0015-1",
+				"stem": "AとBが共通して述べていることは何か。",
+				"choices": [
+					"子どもがボールを使って遊べる場所を確保する必要がある。",
+					"住宅地の公園は、球技をするには狭すぎて危険である。",
+					"放課後の校庭は、地域の子どもにもっと開放するべきである。",
+					"時間やボールの種類を限れば、公園でも安全に球技ができる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A says that children need a place where they can chase a ball and asks the city to provide one; B objects that each new ban takes away one more such place. The danger of a small park is A's reason, limits on time and type of ball are B's proposal, and opening the school grounds is asked for by A; B only notes that they are closed.",
+					"ja": "Aは「子どもには思い切りボールを追える場所が要る」と述べ、Bは禁止のために子どもの遊べる場所が減っていくことを問題にしている。公園が狭くて危険だというのはA、時間やボールを限れば安全だというのはBだけの意見である。校庭の開放を求めているのはAで、Bは校庭が閉められるという現状を述べているだけである。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0015-2",
+				"stem": "公園での球技を禁止することについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは事故が起きた公園に限るべきだと述べ、Bは利用者の多い公園に限るべきだと述べている。",
+					"Aは公園の条件からみてやむを得ないと述べ、Bは安易なやり方だと述べている。",
+					"Aは市が別の場所を用意するまでは反対だと述べ、Bは夕方だけなら賛成だと述べている。",
+					"AもBも、球技を禁止するだけでは、子どもの事故を減らすことはできないと述べている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A agreed to the ban because the park is small and next to a road; B calls a blanket ban the easiest way out, which spares people the trouble of thinking how children could play safely. A speaks of near misses in one park and draws no such line, and B does not accept a ban for parks with many users. A supports the ban already and asks for another place in addition. In B the evening is when play would be allowed. A says the city's duty does not end with the ban, not that the ban fails to prevent accidents.",
+					"ja": "Aは、狭くて車道に近い公園なので禁止に賛成したと述べ、Bは、手の打ちようがあるのに一律に禁止するのは、考える手間を省いた手軽な方法だと見ている。Aは事故の起きた公園に限るとは言わず、Bも利用者の多い公園なら禁止してよいとは述べていない。Aはすでに禁止に賛成しており、別の場所の用意はそれに加えて求めていることである。Bの「夕方」は、球技を認める時間の例である。Aは、禁止では事故を減らせないとは述べていない。"
+				}
+			}
+		]
 	}
 ]

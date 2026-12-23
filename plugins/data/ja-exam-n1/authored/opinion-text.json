@@ -765,5 +765,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-opinion-text-0015",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "都会に暮らす友人が、持ち物をほとんど手放した。車も自転車も工具も、必要になれば携帯電話で借りられる。部屋は広くなり、修理の心配も置き場の悩みも消えたという。年に数回しか使わない物を、一軒に一つずつ抱え込むのは、確かに無駄が多い。所有から共有へ、という流れは理にかなっている。私も初めはそう考え、さっそく駅前の貸し自転車を使い始めた。\n\nある朝、借りた自転車のペダルから、こつこつと妙な音がした。気にはなったが、駅に着けば返すだけだ。翌朝は別の一台を選び、それきり忘れてしまった。あの音は、私の前に乗った人も、後に乗った人も聞いたはずである。おそらく皆、私と同じように、黙って次の人へ回したのだろう。自分の自転車なら、その日のうちにしゃがみ込んで、音の出どころを探していたに違いない。\n\n私が手放したのは、自転車だけではなかったのだ。物の調子に耳を澄まし、具合が悪ければ手当てをする。そういう持ち主の役目も、一緒に手放していた。業者が見回っているのだから構わない、と言う人もいるだろう。しかし、何百台もある中の一台の小さな異変に真っ先に気づけるのは、そのとき乗っている人である。\n\nでは、所有に戻ればよいのか。そうとも思わない。私の生まれた集落には、もちつきの臼（注）が一つあり、十数軒で使い回していた。臼のそばの木箱には帳面が入っていて、「縁にささくれ。削っておいた」「雨の日は乾きが悪い。急いで片付けないこと」などと、使った家の者が書き付けてある。誰の物でもないはずの臼に対して、借りた人が皆、持ち主の顔をしていたのである。\n\n今の共有の多くは、面倒を引き受けずに済むことを売り物にしている。使う便利さだけを取り出し、世話は料金に含めてしまう。だが、世話をするのがいつも自分以外の誰かであるなら、それは持ち主が大勢になったのではない。一人もいなくなったのである。あのペダルがいつまでも直らなかったとしても、不思議はない。\n\n共有とは、所有をやめることではなく、持ち主の役目を分け持つことだ。私は今も貸し自転車に乗っている。ただ、おかしな音がしたら、返すときに一言、故障の欄に書き込むことにした。三十秒もかからない。その三十秒の分だけは、あの自転車も私の物なのだと思っている。\n\n（注）臼：もちをつくときに、蒸した米を入れる道具"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0015-1",
+				"stem": "貸し自転車の妙な音の話で、筆者が言おうとしていることは何か。",
+				"choices": [
+					"業者の見回りが行き届かず、危険な自転車がそのまま貸し出されている。",
+					"毎日違う自転車に乗っていると、小さな異変には気づきにくくなる。",
+					"大勢の人が使う物は、個人が所有する物に比べて、どうしても傷むのが早い。",
+					"借りて使う物だと、具合が悪くても自分で何とかしようとしなくなる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer heard the noise, returned the bicycle and forgot about it, but would have looked into it at once on a bicycle of their own: with a borrowed thing the owner's part is dropped. Whether shared things wear out sooner is not discussed. The company's rounds are mentioned only as what others would say, and the riders are supposed to have noticed the noise and passed the bicycle on.",
+					"ja": "筆者は音に気づきながらそのまま返し、忘れてしまった。自分の自転車ならすぐに調べたはずで、借りた物では持ち主の役目を手放してしまうことを示している。早く傷むかどうかは述べていない。業者の見回りは、構わないと言う人の考えとして挙げただけで、不十分だと批判してはいない。乗った人たちは、異変に気づかなかったのではなく、気づいても黙って次の人へ回したのだろうと述べている。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0015-2",
+				"stem": "集落の臼は、どのような例として挙げられているか。",
+				"choices": [
+					"共有の物でも、使う人が皆、持ち主のように世話をしていた例",
+					"少人数で共有したので、誰が管理するかを決めずに済んだ例",
+					"皆で共有していたはずの物が、いつの間にか一軒の物になっていた例",
+					"決まりを細かく書いておいたので、共有する物が長持ちした例"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Everyone who borrowed the mortar mended it and left notes for the next user: they behaved like owners (持ち主の顔をしていた). The notebook held remarks by the users, not rules laid down in advance. The writer does not put it down to the small number of houses, and 持ち主の顔 means that all took care of it, not that one house took it over.",
+					"ja": "使った家の者が縁を削ったり、次の人のために書き付けを残したりしており、借りた人が皆「持ち主の顔をしていた」例である。帳面にあるのは使った人の書き込みで、前もって定めた決まりではない。軒数が少ないからうまくいったとも述べていない。「持ち主の顔」とは、皆が世話をしていたということで、一軒の物になったという意味ではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0015-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"共有を広げるために、使う人の手間をさらに減らすべきだ。",
+					"きちんと世話を続けられる数にまで、所有する物を減らすべきだ。",
+					"物を共有するなら、世話をする役目も使う人が分け合うべきだ。",
+					"共有は物への愛着を失わせるので、所有する暮らしに戻るべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "共有とは…持ち主の役目を分け持つことだ is the conclusion, and the writer acts on it by reporting faults. Owning fewer things is what the friend did, not the writer's advice. Going back to owning is put as a question and turned down. Sparing users all trouble is what today's services sell and what the writer criticises.",
+					"ja": "「共有とは、所有をやめることではなく、持ち主の役目を分け持つことだ」というのが結論で、筆者自身も故障の欄に書き込むことで実行している。持ち物を減らしたのは友人で、筆者がそれを勧めているのではない。所有に戻ればよいのかという問いには、そうとも思わないと答えている。使う人の手間を省くことは、筆者が批判している今の共有の売り物である。"
+				}
+			}
+		]
 	}
 ]

@@ -570,5 +570,49 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-info-search-0015",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "ゆきしろ大学 施設の一般開放のご案内\n\n【利用できる方】市内にお住まいか、市内にお勤めの18歳以上の方\n\n【利用証】\n・ご利用には利用証が必要です。発行料は1,000円、有効期間は発行日から次の3月31日までです（10月1日以降に申し込む方は半額）。\n・申し込みは総合窓口（平日 9:00〜17:00）で受け付けます。本人確認の書類をお持ちください。市外にお住まいで市内にお勤めの方は、勤務先の証明書も必要です。\n・利用証は、申し込みの3日後（土・日・祝日は数えません）から、総合窓口でお渡しします。\n\n【施設と料金】\n| 施設 | 開放日 | 時間 | 料金 |\n| 図書館 | 月〜土 | 9:00〜20:00 | 無料 |\n| プール | 火・木・土 | 18:00〜20:30 | 1回 400円 |\n| トレーニング室 | 月〜金 | 18:00〜21:00 | 1回 300円 |\n| テニスコート | 土・日 | 9:00〜17:00 | 1面1時間 1,200円 |\n・65歳以上の方は、プールとトレーニング室の料金が半額になります（土曜日を除く）。\n・図書館とトレーニング室は、1月20日から2月10日まで、試験のため一般の方は利用できません。\n\n【テニスコートの予約】\n・利用日の2週間前から5日前までに、総合窓口か電話（平日 9:00〜17:00）でお申し込みください。その際、利用証の番号が必要です。\n・ほかの施設は予約の必要がありません。\n\n【ご注意】\n・利用証をなくした場合は、再発行に500円かかります。\n・駐車場はありません。バスか自転車でお越しください。\n\nゆきしろ大学 総合窓口"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-info-search-0015-1",
+				"stem": "市内に住む66歳の内田さんは、11月に利用証を申し込み、12月までの間にプールを8回利用した。そのうち2回は土曜日で、図書館にも何度か通った。内田さんが払った金額は、発行料を含めて全部でいくらか。",
+				"choices": [
+					"3,700円",
+					"2,100円",
+					"2,500円",
+					"3,000円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The card costs half, 500 yen, from October on. Six visits to the pool on weekdays are half price for those aged 65 and over (6 × 200 = 1,200 yen), the two on Saturdays cost the full 400 yen (800 yen), and the library is free: 2,500 yen in all. 3,000 yen charges the full 1,000 yen for the card, 2,100 yen applies the half price to the Saturdays too, and 3,700 yen overlooks the reduction for people of 65 and over.",
+					"ja": "10月1日以降の申し込みなので、発行料は半額の500円である。プールは、平日の6回が65歳以上の半額で200円ずつ、計1,200円、土曜日の2回は割引がなく、計800円になる。図書館は無料なので、合計2,500円である。3,000円は発行料を1,000円とした金額、2,100円は土曜日も半額にした金額、3,700円は65歳以上の割引を忘れた金額である。"
+				}
+			},
+			{
+				"id": "n1-info-search-0015-2",
+				"stem": "隣の市に住み、市内の会社に勤める平田さんは、11月14日（土）にテニスコートを使いたい。利用証はまだ持っていない。今日は11月4日（水）で、今週と来週に祝日はもうない。平田さんはどうすればよいか。",
+				"choices": [
+					"本人確認の書類だけを持って今日のうちに申し込み、9日に利用証を受け取って、その日に予約する。",
+					"本人確認の書類と勤務先の証明書を持って今日のうちに申し込み、9日に利用証を受け取って、その日に予約する。",
+					"本人確認の書類と勤務先の証明書を持って今日のうちに利用証を申し込み、コートの予約も同時に窓口で済ませて帰る。",
+					"本人確認の書類と勤務先の証明書を持って明日申し込み、10日に利用証を受け取って、その日に予約する。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The court has to be booked at least 5 days ahead, by Monday the 9th, and the booking needs the number of the card. Applying today, the 4th, and leaving out the weekend, the card is ready on the 9th, just in time. Applying tomorrow means the 10th, one day too late. The court cannot be booked together with the application, as there is no number yet. As 平田さん lives outside the city, proof of employment is needed too.",
+					"ja": "コートの予約は5日前、つまり9日（月）までで、利用証の番号が要る。今日申し込めば、土・日を除いて3日後の9日に利用証を受け取れるので、その日のうちに予約すれば間に合う。明日申し込むと受け取りは10日になり、予約の期限を過ぎてしまう。申し込みの時点では番号がないので、同時に予約することはできない。市外に住んでいるため、本人確認の書類だけでは足りず、勤務先の証明書も必要である。"
+				}
+			}
+		]
 	}
 ]

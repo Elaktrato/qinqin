@@ -2286,5 +2286,181 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-medium-text-0054",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "「これ、本物ですか」。恐竜の骨格の前で、来館者からいちばんよく受ける質問である。複製です、と答えると、たいていの人の顔から熱が引いていく。なんだ、偽物か。そうつぶやいて、さっさと次の部屋へ行ってしまう親子もいる。\n\n実は、本物もすぐ横にある。ガラスケースの中の、茶色い石の塊のような骨だ。重くてもろいので、組み立てて立たせるのには向かない。それに、天井近くまで組み上げてしまえば、研究者が手に取って調べることも難しくなる。ただし、このケースの前で足を止める人は少ない。\n\n案内役の私が話したいのは、__複製だからこそできる仕事__のことだ。この骨格は、五十年前に作られたときには、尾を地面に引きずって立っていた。その後、恐竜は尾を水平に伸ばして歩いていたという見方が広く受け入れられ、三十年前に姿勢を組み直した。軽くて、穴を開けても構わない複製だったから、ためらわずに手を入れられたのである。\n\n本物の骨が示すのは、確かにこの生き物がいたという事実だ。それに対し、複製の骨格が示しているのは、その事実をもとに、人間が今どこまで考えを進めたかである。だから、いつかまた姿が変わるかもしれない。そう話すと、さっき熱の引いた顔が、もう一度骨格を見上げることがある。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0054-1",
+				"stem": "__複製だからこそできる仕事__とは、どのようなことか。",
+				"choices": [
+					"研究が進んで見方が変わったとき、姿を改められること",
+					"傷みの進んだ本物の骨を、研究者に代わって補い、元に戻すこと",
+					"壊れやすい本物の代わりに、来館者に手で触れて学んでもらうこと",
+					"本物の骨を見ずに帰る来館者を、ガラスケースの前に導くこと"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The example is the skeleton whose posture was rebuilt when the view of the tail changed; as a light copy that may be drilled, it could be altered freely. Touching is mentioned only for researchers and the real bone. Few people stop at the case, but the copy is not said to lead them there, and nobody repairs the real bones with it.",
+					"ja": "尾についての見方が変わったのに合わせて、姿勢を組み直した例が挙げられている。軽くて穴も開けられる複製だから、手を入れられたのである。手に取るという話は、研究者が本物の骨を調べることについてのもので、来館者が触れるとは述べていない。ケースの前で足を止める人は少ないとあるが、そこへ導くのが複製の仕事だとは述べていない。本物の骨を補って直すという話もない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0054-2",
+				"stem": "複製の骨格について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"本物とは違うことを、来館者が尋ねる前に知らせておくべきである。",
+					"本物の骨から何が考えられてきたか、その現在の到達点を表している。",
+					"本物の骨に比べて迫力があるので、来館者の関心を集めるのに役立つ。",
+					"本物の骨に近づけて作れば作るほど、展示する価値が高まっていく。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The last paragraph says that the copy shows how far people's thinking has come so far on the basis of the facts. Visitors do prefer to look at the skeleton, but the writer's point is not that it draws a crowd; they even lose interest on hearing it is a copy. The writer does not ask for a notice in advance and does not measure its worth by its likeness to the real bone.",
+					"ja": "最後の段落で、複製の骨格は「人間が今どこまで考えを進めたか」を示すと述べている。来館者は複製と聞いて興味を失うことが多く、関心を集めることを価値として挙げてはいない。前もって複製だと知らせるべきだという主張もない。価値は、本物にどれだけ似ているかではなく、考えの進み具合を示すところにあるとしている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0055",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の住む地区では、毎月第一日曜日の朝七時から、住民総出で側溝（注）を掃除する。春に越してきたベトナム人の一家が三度続けて顔を見せなかったので、班長の私が話をしに行くことになった。決まりを説明すれば済む。そう思っていた。\n\nところが、ご主人は、決まりのことなら知っていた。その時刻は夜勤明けで、眠っているのだという。そして、責めるふうでもなく、こう尋ねた。「毎月でないと、いけませんか」。私は答えようとして、__言葉に詰まった__。以前からそうだから、としか言えないのである。\n\n古い記録を調べてみると、掃除は、側溝の水を田に引いていた頃に始まったものだった。田はとうになくなり、今では泥もさほどたまらない。次の集まりでそう報告すると、思いがけない声が次々に上がった。小さい子がいて、朝は大変だった。腰が痛いのに、休むと言えなかった。どれも、何十年も前からここに住んでいる人の声である。結局、掃除は年に四回とし、夕方に行う回も設けることになった。\n\n外国人が増えると地域の決まりが乱れる、と心配する人がいる。確かに、この地区の決まりは一つ変わった。だが、あの問いが本当に乱したのは、誰もが不便に思いながら口をつぐんできた、その沈黙のほうだったと私は思う。\n\n（注）側溝：道路の脇に設けた、水を流すための溝"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0055-1",
+				"stem": "__言葉に詰まった__とあるが、なぜか。",
+				"choices": [
+					"夜勤明けの人に参加を求めたことを、申し訳なく思ったから",
+					"掃除が不要なことを隠していたのを、相手に見抜かれたから",
+					"毎月行う理由を、自分も知らずにいたことに気づいたから",
+					"知りながら決まりを破っていたと聞いて、あきれてしまったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "All the writer could say was that it had always been so; the reason came out later, from the old records. Feeling sorry about the night shift is not mentioned. The husband did know the rule, but the writer is stopped by his question, not by dismay. The writer learned afterwards that little mud collects now and had not been hiding it.",
+					"ja": "「以前からそうだから、としか言えない」とあり、筆者自身も毎月行う理由を知らなかったことがわかる。夜勤明けだと聞いて申し訳なく思ったとは書かれていない。ご主人が決まりを知っていたのは事実だが、言葉に詰まったのは、その後の問いに答えられなかったからである。泥があまりたまらないことなどは後で調べてわかったことで、隠していたのではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0055-2",
+				"stem": "この出来事について、筆者はどのように考えているか。",
+				"choices": [
+					"古い記録を調べたことで、掃除を始めた人々の苦労が見直された。",
+					"外国人の住民が増えたことで、地域の大切な決まりが守られなくなった。",
+					"新しい住民の問いが、その一家だけに決まりの例外を認めさせた。",
+					"新しい住民の問いが、前からの住民の言えなかった不満を引き出した。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "What the question disturbed was the silence of people who had long found the cleaning a burden. No exception was made for the family; the rule was changed for everyone. That rules break down is the worry of others, which the writer answers. The records showed why the cleaning began, not how hard those people had it.",
+					"ja": "あの問いが乱したのは「誰もが不便に思いながら口をつぐんできた、その沈黙」だったと述べている。一家のために例外を設けたのではなく、全員の決まりを改めたのである。決まりが守られなくなるというのは、心配する人の考えで、筆者はそれに反論している。古い記録からわかったのは掃除が始まった理由で、始めた人々の苦労ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0056",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "娘が五歳だった頃、絵本を読んでやると、よく途中で止められた。「ねえ、またネズミがいるよ」。言われて探すと、確かに部屋の隅に、文には一度も出てこないネズミが描かれている。三ページ前にもいた、と娘は得意げだ。何十回も読んでいながら、私はまったく気づいていなかった。\n\n大人の目は、ページを開けばまず文字へ向かう。絵は、文の内容を確かめるために、ちらりと見る程度だ。一方、文字の読めない娘に見えるのは、絵だけである。話は耳から入ってくるので、その間、目は絵の隅々まで自由に歩き回ることができる。\n\n小学校に上がった娘は、自分で読むと言い出した。一字一字指で追い、最後まで読み通して胸を張る。その成長は、親としてもちろんうれしかった。ところが、新しく買った絵本を娘が読み終えたとき、私が「この鳥、最初からずっとついてきていたね」と言うと、__娘はきょとんとした__。文字を手に入れた娘の目は、あの散歩をやめていたのである。\n\n自分で読めるようになったら読み聞かせは卒業だ、とよく言われる。だが、文字を引き受けてくれる人がいれば、字の読める子の目も、また自由に絵の中へ出かけていける。今夜も私は、娘が自分で読めるようになった本を、隣で声に出して読んでいる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0056-1",
+				"stem": "__娘はきょとんとした__とあるが、なぜか。",
+				"choices": [
+					"成長するにつれて、絵本の絵には興味を持てなくなっていたから",
+					"最後まで読み通したことを、まず褒めてもらえると思っていたから",
+					"文に書かれていない鳥のことを、親が作った冗談だと思ったから",
+					"文字を追うのに気を取られ、絵の中の鳥を見ていなかったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Now that she reads the letters, her eyes no longer wander over the picture (あの散歩をやめていた), so she had not noticed the bird. That she wanted praise or took the bird for a joke is not said. She has not lost interest in pictures: the text says that she could look at them again if someone else read the words.",
+					"ja": "文字を読むようになった娘の目は、絵の隅々まで見る「散歩」をやめていたので、鳥に気づいていなかったのである。褒めてもらえなかったことや、鳥の話を冗談だと思ったことは書かれていない。絵に興味を失ったのではなく、文字を読んでくれる人がいれば、また絵の中へ出かけていけると述べている。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0056-2",
+				"stem": "読み聞かせについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"字が読める子にも、絵を隅々まで味わわせるという意味がある。",
+					"子どもが絵の細部を見落とさないように、読みながら教えるとよい。",
+					"字を早く覚えさせると、絵を見る力が育たなくなるおそれがある。",
+					"一人で読み通す喜びを味わわせるために、早く終えるほうがよい。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "If someone else takes on the words, a child who can read is free to look at the pictures again; that is why the writer goes on reading aloud. Learning to read is welcomed as growth, and nothing is said about learning too early. The child finds things on her own, without being taught. Ending the reading once a child can read is the common view that the writer turns down.",
+					"ja": "文字を引き受ける人がいれば、字の読める子の目もまた絵の中へ出かけていけるとして、今も読み聞かせを続けている。字を読めるようになったことは成長として喜んでおり、早く覚えさせることの害は述べていない。五歳の娘は、教えられなくても自分でネズミを見つけていた。自分で読めたら終えるというのは一般に言われていることで、筆者はそれに従っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0057",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "町の西側を走っていた路線バスが、昨年の春に廃止された。一便の乗客は、平均で三人に満たなかった。役場でその仕事に関わった私は、代わりに予約制の乗り合いタクシーを用意した。電話一本で家の前まで迎えに来る。停留所まで歩かずに済むし、運賃もバスと変わらない。不便になるはずがないと思っていた。\n\n一年後、かつてバスをよく使っていた人たちに話を聞いて回った。呼べば来てくれると、車の評判は悪くない。ところが、外へ出る回数は減ったと言う人が多かった。どこか具合でも悪いのかと尋ねると、八十代の女性が笑って首を振った。「だって、電話をするほどの用がないもの」。\n\nよく聞けば、バスがあった頃も、用があって出かけていたわけではないらしい。十時になれば、バスが来る。来るから、乗る。駅前を一回りし、顔見知りと二言三言話して、昼の便で帰る。電話で用件を聞かれるわけではないが、自分一人のために車を呼びつけるとなると、それに見合う理由を探してしまうのだという。\n\n私は、人を目的地まで運ぶことばかり考えていた。だが、あのバスは、これといった目的のない外出をも運んでいたのだ。廃止を決めるときに私が作った、便ごとの乗客の数を並べた表には、__その欄がなかった__。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0057-1",
+				"stem": "バスをよく使っていた人たちの外出が減ったのは、なぜか。",
+				"choices": [
+					"停留所まで歩かなくなって、体力が落ちたから",
+					"わざわざ車を呼ぶほどの用事はないと感じるから",
+					"駅前で顔を合わせる知り合いが減ってしまったから",
+					"電話で用件を尋ねられるのが煩わしいから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The woman says that she has nothing worth a phone call; having a car come just for oneself makes one look for a reason good enough. The text says that people are not asked their business on the phone. The acquaintances at the station belong to the days of the bus, with no word about their number, and she laughs off the idea that she is unwell.",
+					"ja": "「電話をするほどの用がない」という言葉のとおり、自分のために車を呼ぶとなると、それに見合う理由が必要だと感じてしまうからである。電話で用件を聞かれるわけではないと書かれている。駅前の顔見知りが減ったという話はない。具合が悪いのかという問いには首を振っており、体力の衰えが理由ではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0057-2",
+				"stem": "__その欄がなかった__という表現で、筆者は何を言おうとしているか。",
+				"choices": [
+					"廃止を決める前に、利用者の意見を聞く場を設けていなかった。",
+					"代わりの車のほうが便利だということを、十分に説明していなかった。",
+					"乗客の数には表れない、目的のない外出のことを見落としていた。",
+					"乗客の数え方が正しくなかったので、利用者を少なく見積もっていた。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The table listed only how many people rode. That the bus also made outings without a purpose possible did not appear in it, and so was not considered. The figures are not said to be wrong. Whether residents were consulted beforehand is not mentioned, and the point is what the writer failed to see, not what was poorly explained to them.",
+					"ja": "「その欄」とは、目的のない外出のことである。乗客の数だけを並べた表には、用がなくても出かけられるというバスの働きが表れておらず、筆者もそれを考えに入れていなかった。数え方が間違っていたとは述べていない。事前に意見を聞いたかどうかには触れていない。問題にしているのは筆者自身の見落としで、住民への説明の不足ではない。"
+				}
+			}
+		]
 	}
 ]

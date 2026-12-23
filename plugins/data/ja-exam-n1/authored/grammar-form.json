@@ -2412,5 +2412,190 @@
 			"en": "Vたかに見えた: it looked as if V had happened, but it had not really; が and 再燃した (flared up again) follow naturally. までもない is there is no need to. かねない is said of a bad outcome that might happen, and settling is a good one. に越したことはない is it would be best if, which says nothing about how things looked after the wedding.",
 			"ja": "「Vたかに見えた」は、そうなったように見えたが実際は違ったという意味で、「が、再燃した」に自然につながる。「までもない」はその必要がないという意味である。「かねない」は悪い結果になるおそれがあることを表すので、争いが収まるという望ましいことには合わない。「に越したことはない」はそれが一番よいという意味で、結婚の後にどうなったのかを述べたことにならない。"
 		}
+	},
+	{
+		"id": "n1-grammar-form-0134",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "止まってしまったあの時計台を直せる人といったら、引退した時計職人の秋山さん（　　）誰がいるだろう。",
+		"choices": [
+			"をもって",
+			"をおいて",
+			"をよそに",
+			"はおろか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nをおいて (誰がいるだろう): apart from N there is nobody. The question means that nobody but Akiyama could do it. をよそに is ignoring or unconcerned by, はおろか is let alone N, and をもって is by means of or as of (a time); none of them sets one person apart from everybody else.",
+			"ja": "「Nをおいて」は、後に「ほかにない」や「誰がいるだろう」のような表現を伴って、N以外には適切なものがないことを表す。「をよそに」は、気にかけないで、「はおろか」は、言うまでもなく、「をもって」は、それを手段として、またはその時点で、という意味で、いずれも「この人以外にはいない」という内容にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-wooite"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0135",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "去年の台風で幹が折れ、もう枯れてしまった（　　）、この春、梅の古木は根元から新しい芽を出した。",
+		"choices": [
+			"と思いきや",
+			"とあって",
+			"とばかりに",
+			"からには"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "と思いきや: one would have thought so, but in fact. The tree seemed dead and yet put out new shoots. とばかりに is as if to say, とあって gives a special situation as the reason, and からには (now that) leads to a resolve or a duty; none of them introduces something unexpected.",
+			"ja": "「〜と思いきや」は、そう思ったのに意外にも、という意味で、枯れたと思った木が芽を出したことを表す。「とばかりに」は、いかにもそう言いたそうな様子で、「とあって」は、そういう特別な状況なので、という意味になる。「からには」の後には決意や義務などが来る。いずれも、予想に反する結果を導く言い方ではない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-toomoikiya"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0136",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "酔った叔父の昔話は、初恋の失敗談（　　）、無一文での一人旅、家賃をためた末の夜逃げと、夜更けまで続いた。",
+		"choices": [
+			"をめぐって",
+			"を限りに",
+			"を踏まえて",
+			"を皮切りに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nを皮切りに: starting with N, with one thing after another following. を限りに is with N as the last time, which contradicts the stories that come after it. をめぐって is concerning N, over which people argue or talk, and を踏まえて is on the basis of N.",
+			"ja": "「Nを皮切りに」は、Nを始まりとして、同じような事柄が次々に続くことを表す。「を限りに」は、それを最後にして、という意味で、後に別の話が続くことと合わない。「をめぐって」は、それを中心にして議論などが起こること、「を踏まえて」は、それを根拠や前提にすることを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-wokawakirini"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0137",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（手紙で）\n突然の便りに驚かれたことと存じます。祖父の遺品の中から、お父様のお名前が書かれた手帳が見つかり、失礼を承知で筆を執った（　　）です。",
+		"choices": [
+			"あげく",
+			"始末",
+			"限り",
+			"次第"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "V-た次第です: that is how it came about that, a formal way to explain the background of an action. 始末だ is a bad outcome after a series of troubles. 限り follows words of feeling, as in うれしい限り, and あげく is an unwelcome result after a long struggle.",
+			"ja": "「〜た次第です」は、そういう事情でそうした、と経緯を改まって説明する言い方である。「始末だ」は、よくないことを重ねた末の悪い結果を表す。「限りだ」は「うれしい限りだ」のように、感情を表す語に付いて程度の強さを表す。「あげく」は、いろいろした末の残念な結果を表すので、いずれも手紙を書いた経緯の説明にはならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-shidaida"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0138",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "もっとよく切れる包丁が欲しいって？　買い替えを考える前に、まずは今あるのを自分で研いでみる（　　）。",
+		"choices": [
+			"ことだ",
+			"はずだ",
+			"ほどだ",
+			"一方だ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vることだ: a piece of advice, the best thing is to. はずだ says that something is expected to be so, 一方だ that a tendency keeps going further, and ほどだ gives a degree; none of them tells the other person what to do first.",
+			"ja": "「Vることだ」は、そうするのがいちばんよいと、相手に助言や忠告をする言い方で、「まずは」という前置きと合う。「はずだ」は、当然そうなるという見込み、「一方だ」は、その傾向がますます進むこと、「ほどだ」は程度を表すので、いずれも相手への忠告にはならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kotoda"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0139",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（旅館の玄関で、係員が客に）\n「お連れ様でしたら、先ほどこちらから大浴場のほうへ（　　）。」",
+		"choices": [
+			"参りました",
+			"いらっしゃいました",
+			"伺いました",
+			"お見えになりました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The clerk speaks of what a guest did, so the respectful いらっしゃいました is needed; it can mean 行きました. 参りました and 伺いました are humble and lower the guest. お見えになりました is respectful, but it means 来ました, coming to where the speaker is, and does not fit someone who has gone off from the entrance (こちらから) to the bath.",
+			"ja": "客の動作なので、尊敬語の「いらっしゃいました」が適切で、ここでは「行きました」の意味になる。「参りました」「伺いました」は謙譲語で、客の動作に使うと失礼になる。「お見えになりました」は尊敬語だが、「来ました」の意味なので、係員のいる玄関から大浴場のほうへ行ったことを伝えるこの文には合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0140",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "留守番の犬が（　　）ので、チョコレートは棚のいちばん上に隠してから出かけた。",
+		"choices": [
+			"食べようにも食べられない",
+			"食べるに越したことはない",
+			"食べないとも限らない",
+			"食べるまでもない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "V-ないとも限らない: it is not certain that it will not happen, so it may well happen, and one takes care. 食べるまでもない is there is no need to eat it, 食べようにも食べられない is it cannot eat it even if it wants to, which would make hiding pointless, and 食べるに越したことはない is it had best eat it.",
+			"ja": "「〜ないとも限らない」は、絶対にないとは言えない、もしかするとあるかもしれない、という意味で、用心する理由になる。「食べるまでもない」は、食べる必要がないこと、「食べようにも食べられない」は、食べたくても食べられないことで、隠す理由にならない。「食べるに越したことはない」は、食べるのがいちばんよいという意味で、隠すことと矛盾する。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0141",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟の旅支度はあっという間に終わる。（　　）、何日の旅であろうと、歯ブラシと文庫本しか持っていかないのだから。",
+		"choices": [
+			"なにしろ",
+			"それでいて",
+			"ましてや",
+			"にもかかわらず"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "なにしろ…のだから: after all, the fact is that, giving a strong reason for what was just said. ましてや is still more or still less, それでいて (and yet) and にもかかわらず (nevertheless) introduce something that goes against what came before; here the second sentence explains the first.",
+			"ja": "「なにしろ」は、「〜のだから」などと一緒に使い、前に述べたことの理由を強調して示す。「ましてや」は、前の例からすればなおさらだ、という意味を表す。「それでいて」「にもかかわらず」は、前の内容と食い違う事柄を続けるときに使う。ここでは、後の文が、支度がすぐに終わる理由になっている。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0142",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今ここで、誰が戸を閉め忘れたかで（　　）。そんな暇があったら、逃げた鶏をみんなで捕まえよう。",
+		"choices": [
+			"もめずには済まない",
+			"もめていても始まらない",
+			"もめるだけのことはある",
+			"もめていても差し支えない"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "V-ても始まらない: it is no use doing it, nothing will be gained. もめるだけのことはある means that the quarrel is worth it, もめずには済まない that a quarrel cannot be avoided, and もめていても差し支えない that there is no harm in quarrelling; none leads to telling people to use the time to catch the hens instead.",
+			"ja": "「〜ても始まらない」は、そうしても何にもならない、無駄だという意味で、その時間で鶏を捕まえようという呼びかけにつながる。「もめるだけのことはある」は、もめる価値があること、「もめずには済まない」は、もめることが避けられないこと、「もめていても差し支えない」は、もめていても構わないことを表し、いずれも後の文とつながらない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0143",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "その夜、橋の向こうで何が起きていたのか、ぐっすり眠っていた私たちは（　　）。",
+		"choices": [
+			"知らずには済まなかった",
+			"知って余りあった",
+			"知る由もなかった",
+			"知るよりほかなかった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "知る由もない: to have no way of knowing. 由 means a means or way. 知るよりほかなかった is had no choice but to know, 知らずには済まなかった is could not go without knowing; both say in the end that one knew. 余りある follows verbs such as 察する or 補う and means more than enough.",
+			"ja": "「知る由もない」の「由」は手段や方法のことで、知る方法がまったくないという意味になる。眠っていたという内容と合う。「知るよりほかなかった」は、知る以外に道がなかったこと、「知らずには済まなかった」は、知らないままではいられなかったことを表し、どちらも知ったことになってしまう。「余りある」は「察するに余りある」「補って余りある」のように使い、「知って余りある」とは普通言わない。"
+		}
 	}
 ]

@@ -1792,5 +1792,143 @@
 				"reading": "じゅんたく"
 			}
 		}
+	},
+	{
+		"id": "n1-kanji-reading-0082",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "保護した子猫の引き取り手を募ったところ、町役場に電話が__殺到__した。",
+		"choices": [
+			"せっとう",
+			"さいとう",
+			"さっとう",
+			"しゅっとう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "殺到 is read さっとう: a great many people or things pouring in at once. 殺 is さつ here, shortened to さっ before 到; in 相殺 (そうさい) it is さい, which makes さいとう tempting, but not in this word. せっとう is 窃盗 (theft) and しゅっとう is 出頭 (reporting to the authorities).",
+			"ja": "「殺到」は「さっとう」と読み、多くの人や物が一度に押し寄せることを表す。「殺」の「さつ」が「到」の前で「さっ」と詰まる。「相殺（そうさい）」では「殺」を「さい」と読むが、この語では「さいとう」とはならない。「せっとう」は「窃盗」、「しゅっとう」は「出頭」で、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "殺到",
+				"reading": "さっとう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0083",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "講演の最後に、教授は自らの研究の失敗にも率直に__言及__した。",
+		"choices": [
+			"げんきょう",
+			"げんきゅう",
+			"げんじゅう",
+			"ごんきゅう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "言及 is read げんきゅう: to touch on or refer to a matter. 言 is ごん in 伝言 (でんごん), but げん in this word. げんじゅう is 厳重 (strict) and げんきょう is 現況 (the present state) or 元凶 (the main culprit).",
+			"ja": "「言及」は「げんきゅう」と読み、話や文章の中で、ある事柄に触れることを表す。「言」は「伝言（でんごん）」では「ごん」と読むが、この語では「げん」である。「げんじゅう」は「厳重」、「げんきょう」は「現況」や「元凶」で、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "言及",
+				"reading": "げんきゅう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0084",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この随筆は、田舎暮らしに対する都会人の__偏見__を、ユーモアを交えて描いている。",
+		"choices": [
+			"へんかん",
+			"へんげん",
+			"ひんけん",
+			"へんけん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "偏見 is read へんけん: a biased view. 見 is けん here, without voicing. へんげん is 変幻 (constant transformation), へんかん is 変換 (conversion) or 返還 (return), and ひんけん mistakes 偏 for a character read ひん.",
+			"ja": "「偏見」は「へんけん」と読み、公平でない、偏った見方を表す。「見」は濁らずに「けん」と読む。「へんげん」は「変幻」、「へんかん」は「変換」や「返還」で、別の語である。「ひんけん」は、「偏」の読みを「ひん」と取り違えたものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "偏見",
+				"reading": "へんけん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0085",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "本堂の修理のためのご寄付は、門の脇の受付で__承ります__。",
+		"choices": [
+			"うけたまわります",
+			"たてまつります",
+			"うけとります",
+			"たまわります"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "承る is read うけたまわる: a humble word for 受ける, 引き受ける or 聞く. うけとります is 受け取ります, close in meaning but not a reading of 承. たまわります is 賜ります (to be granted something by a superior), and たてまつります is 奉ります (to offer up respectfully).",
+			"ja": "「承る」は「うけたまわる」と読み、「受ける」「引き受ける」「聞く」などの謙譲語である。「うけとります」は「受け取ります」で、意味は近いが「承」の読みではない。「たまわります」は「賜ります」で、目上の人から物をいただくこと、「たてまつります」は「奉ります」で、差し上げることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "承る",
+				"reading": "うけたまわる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0086",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "庭の柿を取ってこようと兄たちを__唆した__のは、いつもおとなしい末の弟だった。",
+		"choices": [
+			"まどわした",
+			"そそのかした",
+			"うながした",
+			"おびやかした"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "唆す is read そそのかす: to egg someone on to do something wrong. うながした is 促した (urged), まどわした is 惑わした (led astray, confused) and おびやかした is 脅かした (threatened). The first two are close in meaning, but they are written with other characters.",
+			"ja": "「唆す」は「そそのかす」と読み、おだてたり誘ったりして、よくないことをさせることを表す。「うながした」は「促した」、「まどわした」は「惑わした」、「おびやかした」は「脅かした」と書く。「促す」「惑わす」は意味に近いところがあるが、別の漢字を使う語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "唆す",
+				"reading": "そそのかす"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0087",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "先祖の墓の管理料を、そうとは知らずに何年も__滞納__していた。",
+		"choices": [
+			"たいとう",
+			"しゅうのう",
+			"たいのう",
+			"えんのう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "滞納 is read たいのう: failing to pay by the due date. えんのう is 延納 (paying later, with the date put off) and しゅうのう is 収納 (storage, or receiving payment); both also end in 納, but begin with a different character. たいとう is 対等 (equal); 納 is read とう in 出納 (すいとう), but not in this word.",
+			"ja": "「滞納」は「たいのう」と読み、納めるべき金を期限が過ぎても納めないことを表す。「えんのう」は「延納」で、期限を延ばして納めること、「しゅうのう」は「収納」で、どちらも「納」の字を含むが別の語である。「納」は「出納（すいとう）」では「とう」と読むが、この語では「のう」である。「たいとう」は「対等」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "滞納",
+				"reading": "たいのう"
+			}
+		}
 	}
 ]

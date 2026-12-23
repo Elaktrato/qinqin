@@ -1506,5 +1506,121 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-short-text-0055",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "隣の席の沢田さんが出張している間に、書類や本で埋まった机を片付けてあげた。戻ってきた沢田さんは、丁寧に礼を言ってくれた。ところが翌月、私が休暇から戻ると、今度は私の机が片付いていた。湯飲みは洗われ、鉛筆まで長さの順に並んでいる。礼を言うべきところだが、留守の間に部屋へ上がられたようで、どうにも居心地が悪い。あのときの沢田さんの礼が妙に丁寧だったわけが、ようやくわかった気がした。頼んでいない親切に、人は文句を言いにくい。だから、した側は、喜ばれたと思い込んだままでいられるのだ。以来、私は、手を出す前に一言尋ねることにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0055-1",
+				"stem": "この文章で筆者が言いたいことは何か。",
+				"choices": [
+					"親切にされたら、気に入らない点があっても、丁寧に礼を言っておくべきだ。",
+					"頼まれずにした親切は、相手が困っていても、した側にはそれが伝わりにくい。",
+					"職場の机は、留守の間に人に触られることのないように、整えておくべきだ。",
+					"人に親切にしておけば、いつか同じような親切が自分にも返ってくるものだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "People find it hard to complain about a kindness they did not ask for, so the one who did it goes on believing that it was welcome; that is why the writer now asks first. The writer's own desk was indeed tidied in return, but it felt uncomfortable, and the point is not that kindness comes back. Polite thanks are what hid 沢田さん's feelings, not something the writer recommends. The writer changes how to treat others' desks and gives no advice on keeping one's own tidy.",
+					"ja": "頼んでいない親切には文句を言いにくいので、した側は喜ばれたと思い込んだままになる、というのが筆者の気づきで、だから先に尋ねることにしたのである。筆者の机も片付けられていたが、居心地が悪かったのであり、親切が返ってくることを説いているのではない。丁寧な礼は、沢田さんの本当の気持ちを見えにくくしたもので、そうするように勧めてはいない。改めたのは人の机に手を出すときの態度で、自分の机を整えておくべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0056",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "旅館の廊下に、「恐れ入りますが、ここから先へのお立ち入りはご遠慮ください」という札があった。その下の英語は、「NO ENTRY」の二語だけである。回りくどい日本語より、よほどわかりやすい。そう言うと、日本語を習って三年になる友人は首を振った。「初めて日本語のほうを読めたとき、驚きました。ずっと命令されていると思っていたのに、本当は謝られていたんですね」。用件なら二語で足りる。だが、二語に縮めたとき、断る側の申し訳なさは抜け落ちていたのだ。両方を読んだ友人に言われるまで、私はそれに気づかなかった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0056-1",
+				"stem": "友人の言葉を聞いて、筆者が気づいたことは何か。",
+				"choices": [
+					"英語の表示は、日本人が思うよりも礼儀正しい表現だった。",
+					"日本語の丁寧な表現は、三年習っても理解するのが難しい。",
+					"短い英語では、相手を気遣う気持ちまでは伝わっていなかった。",
+					"回りくどい日本語は、外国人に用件を誤解されるおそれがある。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The two words carried the message, but the apologetic tone (断る側の申し訳なさ) had dropped out. The friend did not misunderstand the message in either language. The friend had taken the English as an order, so it did not seem polite, and could read the Japanese well enough to notice the apology.",
+					"ja": "用件は二語で伝わるが、「断る側の申し訳なさ」は抜け落ちていた、というのが気づいたことである。用件が誤解されたという話ではない。友人は英語を命令だと受け取っていたのだから、英語のほうが礼儀正しいというのも合わない。友人は日本語の札を読んで、謝られていることを理解している。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0057",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "小説をあとがきから読むと言うと、たいてい顔をしかめられる。結末がわかってしまってはつまらないだろう、というわけだ。だが、私が知りたいのは筋ではない。書いたのがどんな声で話す人なのかを、先に聞いておきたいのである。初対面の人に長々と話されれば退屈もするが、人柄を知っている相手なら、話が回り道をしても、何か考えがあるのだろうと待っていられる。どんな小説にも、読むのをやめたくなるところが一度はある。あとがきを先に読むのは、そのときに備えて、作者と顔見知りになっておくためなのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0057-1",
+				"stem": "筆者があとがきを先に読むのはなぜか。",
+				"choices": [
+					"結末を知っておけば、話が回り道をしても安心して楽しめるから",
+					"作者の考えを前もって理解し、内容を正しく読み取りたいから",
+					"途中で退屈しそうな小説かどうかを、読む前に見分けたいから",
+					"作者の人柄に触れておけば、退屈な箇所も読み続けられるから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer wants to get to know the author, as one waits patiently when someone one knows takes a detour. Knowing the ending is what other people suppose; the writer says the plot is not the point. Nothing is said about grasping the content correctly, and every novel is said to have its dull stretch, so it is not a way of sorting novels.",
+					"ja": "人柄を知っている相手の話なら、回り道をしても待っていられるように、作者と「顔見知り」になっておけば、やめたくなるところでも読み続けられるからである。結末については、「知りたいのは筋ではない」と述べている。内容を正しく読み取るためだとは述べていない。退屈なところはどんな小説にもあるとしており、小説を選び分けるためでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0058",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "林 様\n\nこのたびは、木の器の店「とちの実工房」にご注文いただき、ありがとうございます。\n\nご注文の「丸盆・茶」は、塗料の入荷が遅れ、予定の5月14日に発送できなくなりました。誠に申し訳ございません。次のいずれかをお選びのうえ、12日までにこのメールにご返信ください。\n\n1 6月上旬の発送までお待ちいただく（代金の1割を返金）\n2 色違いの「丸盆・黒」に替える（14日に発送、代金は同額）\n3 丸盆の注文を取り消す（丸盆の代金を全額返金）\n\nご返信がない場合は、1として承ります。同時にご注文の箸は、いずれの場合も14日に発送いたします。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0058-1",
+				"stem": "このメールの内容に合うものはどれか。",
+				"choices": [
+					"盆を5月中に発送してもらうには、12日までに返信して色を替えることを伝える必要がある。",
+					"12日までに返信をしないと、丸盆の注文は取り消され、代金は全額戻ってくることになる。",
+					"茶色の丸盆の発送を待つことにした場合は、箸も丸盆と一緒に6月上旬に発送される。",
+					"丸盆を黒に替えると14日に発送されるが、迷惑をかけたおわびとして代金の1割が戻ってくる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Only the black tray can be sent in May (on the 14th), and without a reply the shop will assume that the customer waits until June. So a customer who wants a tray in May has to answer by the 12th and choose the black one. No reply means waiting, not cancelling. The 10 per cent refund is for those who wait, and the chopsticks go out on the 14th in every case.",
+					"ja": "5月中に発送できるのは黒の丸盆だけで、返信をしなければ6月上旬まで待つことになる。したがって、5月中に盆を送ってもらうには、12日までに色を替えると返信しなければならない。返信がない場合は取り消しではなく、待つものとして扱われる。1割の返金は待つ場合のもので、黒に替えると代金は同額である。箸は「いずれの場合も14日に」発送される。"
+				}
+			}
+		]
 	}
 ]

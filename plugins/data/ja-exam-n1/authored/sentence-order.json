@@ -1565,5 +1565,123 @@
 			"en": "また皿を 割りはしないかと びくびくする あまり、かえって手元が狂ってばかりいた: as an apprentice I was so nervous about breaking another plate that my hands were all the less steady. 皿を is the object of 割り, はしないかと gives the content of the worry, and あまり (so much that) follows びくびくする and leads to the result. The third part is びくびくする.",
 			"ja": "「また皿を 割りはしないかと びくびくする あまり」の順になる。「皿を」は「割り」の目的語で、「はしないかと」は心配の内容を表す。「あまり」は「びくびくする」に付いて、その程度がひどいために、という理由を表し、「かえって手元が狂ってばかりいた」という結果につながる。三番目は「びくびくする」。"
 		}
+	},
+	{
+		"id": "n1-sentence-order-0068",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "その改革案の採決では、言い出した本人である ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ に回った。",
+		"choices": [
+			"はじめ",
+			"社長を",
+			"反対する側",
+			"全員が"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "言い出した本人である 社長を はじめ 全員が 反対する側 に回った: in the vote on the reform plan, everybody went over to the opposing side, starting with the president, the very person who had proposed it. 言い出した本人である describes 社長, Nをはじめ names the leading example of the group that follows, here 全員, and 反対する側 goes with に回った. The third part is 全員が.",
+			"ja": "「社長を はじめ 全員が 反対する側」の順になる。「言い出した本人である」は「社長」を修飾する。「Nをはじめ」は代表的な例を挙げる言い方で、後にその全体を示す「全員」が来る。「反対する側」は「に回った」につながる。三番目は「全員が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-o-hajime"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0069",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "初対面の ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 、私はお人よしではない。",
+		"choices": [
+			"勧められた",
+			"もうけ話を",
+			"人に",
+			"真に受けるほど"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "初対面の 人に 勧められた もうけ話を 真に受けるほど、私はお人よしではない: I am not so good-natured as to take seriously a money-making scheme recommended by someone I have just met. 人に goes with 勧められた, which describes もうけ話, and 真に受ける takes を. XほどYではない says that the degree is not reached. The second part is 勧められた.",
+			"ja": "「人に 勧められた もうけ話を 真に受けるほど」の順になる。「初対面の人に勧められた」が「もうけ話」を修飾し、「もうけ話を真に受ける」とつながる。「〜ほど…ではない」は、そこまでの程度ではないという意味である。二番目は「勧められた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0070",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "骨董店の主人がもったいぶって奥から出してきたのは、三十分も ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ない掛け軸だった。",
+		"choices": [
+			"待たされた",
+			"特徴の",
+			"これといって",
+			"わりには"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			3,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "三十分も 待たされた わりには これといって 特徴の ない掛け軸だった: for all the half hour we were kept waiting, it was a scroll with nothing special about it. わりには (considering, for all that) follows 待たされた, and これといって特徴のない is one phrase, so 特徴の stands right before ない. The second part is わりには.",
+			"ja": "「待たされた わりには これといって 特徴の」の順になる。「三十分も」は「待たされた」にかかり、「わりには」は、それから予想されることに合わないという意味を表す。「これといって特徴のない」は、特に目立つ点がないという意味のまとまりで、「特徴の」が「ない」の直前に来る。二番目は「わりには」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0071",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "名前の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 買った種から、見たこともない青い花が咲いた。",
+		"choices": [
+			"理由で",
+			"響きが",
+			"というだけの",
+			"気に入った"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "名前の 響きが 気に入った というだけの 理由で 買った種: seeds bought for no other reason than that the sound of the name was pleasing. 名前の describes 響き, というだけの sums up 響きが気に入った and describes 理由, and 理由で goes with 買った. The third part is というだけの.",
+			"ja": "「響きが 気に入った というだけの 理由で」の順になる。「名前の」は「響き」にかかり、「というだけの」は「響きが気に入った」を受けて「理由」を修飾する。「理由で」が「買った」につながる。三番目は「というだけの」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0072",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖父は、周りの人に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 手まで払いのけてしまう。",
+		"choices": [
+			"見せまいと",
+			"するあまり",
+			"差し伸べられた",
+			"弱みを"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "周りの人に 弱みを 見せまいと するあまり 差し伸べられた 手まで払いのけてしまう: my grandfather is so anxious not to show weakness to those around him that he pushes away even the hands held out to help. 見せまいとする is to try not to show, Vるあまり is as a result of doing so too much, and 差し伸べられた describes 手. The third part is するあまり.",
+			"ja": "「弱みを 見せまいと するあまり 差し伸べられた」の順になる。「見せまいとする」は見せないようにするという意味で、「あまり」が付いて、その気持ちが強すぎるために、という意味になる。「差し伸べられた」は「手」を修飾するので最後に来る。三番目は「するあまり」。"
+		}
 	}
 ]
