@@ -16,6 +16,7 @@ func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 	for language, want := range map[string][]string{
 		"ru": {"ru-grammar", "ru-grammar-de"},
 		"pt": {"pt-grammar", "pt-grammar-de"},
+		"es": {"es-grammar", "es-grammar-de"},
 		"de": {"de-grammar-hr"},
 	} {
 		found, err := bundledPacks([]string{root}, seedchoice.Choice{Languages: []string{language}}, "", nil)

@@ -123,6 +123,8 @@ type Provider interface {
 	Comprehension(ctx context.Context, c Credentials, r ComprehensionRequest) (ComprehensionReply, error)
 	JudgeAnswer(ctx context.Context, c Credentials, r JudgeRequest) (JudgeReply, error)
 	Coach(ctx context.Context, c Credentials, r CoachRequest) (CoachReply, error)
+	// ExamTutor writes a practice exam's tutor note (#659, examtutor.go).
+	ExamTutor(ctx context.Context, c Credentials, r ExamTutorRequest) (ExamTutorReply, error)
 	Mnemonic(ctx context.Context, c Credentials, r MnemonicRequest) (MnemonicReply, error)
 	Story(ctx context.Context, c Credentials, r StoryRequest) (StoryReply, error)
 }

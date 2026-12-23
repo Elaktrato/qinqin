@@ -16,8 +16,11 @@ import (
 // the lookups use, so a form counts for the verb a learner is shown. A quarter of the list's lines (2% of its running
 // words, deixa-me alone 52,829) are such forms.
 
-// readRules reads the pt-lemma rule table.
+// readRules reads the pt-lemma rule table; none for no path (Spanish: es-forms indexes the forms with pronouns).
 func readRules(path string) (*lemma.Table, error) {
+	if path == "" {
+		return nil, nil
+	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
@@ -26,8 +29,8 @@ func readRules(path string) (*lemma.Table, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
-	if tb.Language != "pt" {
-		return nil, fmt.Errorf("%s: a rule table of %q, not of Portuguese", path, tb.Language)
+	if tb.Language != lg.code {
+		return nil, fmt.Errorf("%s: a rule table of %q, not of %s", path, tb.Language, lg.name)
 	}
 	return tb, nil
 }

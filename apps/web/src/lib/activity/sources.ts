@@ -19,6 +19,8 @@ export const ACTIVITY_SOURCES: readonly ActivitySource[] = [
 	{ type: 'grammar', feature: 'grammar', unit: 'count' },
 	// A course step (#225, docs/contracts/courses/counting.json): one point per step per day.
 	{ type: 'course', feature: 'courses', unit: 'count' },
+	// A practice exam handed in (#659, docs/contracts/exam-packs/README.md): one point per exam.
+	{ type: 'exam', feature: 'practice', unit: 'count' },
 	// One count rule per registered drill (docs/contracts/drills/, counting.json).
 	...DRILL_IDS.map((id): ActivitySource => ({ type: drillEventType(id), feature: DRILL_FEATURE, unit: 'count' }))
 ];
@@ -70,6 +72,7 @@ const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> 
 	script: { label: 'activity.source.script.label', count: 'activity.source.script.count' },
 	grammar: { label: 'activity.source.grammar.label', count: 'activity.source.grammar.count' },
 	course: { label: 'activity.source.course.label', count: 'activity.source.course.count' },
+	exam: { label: 'activity.source.exam.label', count: 'activity.source.exam.count' },
 	...Object.fromEntries(
 		DRILL_IDS.filter((id) => Object.hasOwn(DRILL_WORDS, id)).map((id) => [drillEventType(id), DRILL_WORDS[id]])
 	)

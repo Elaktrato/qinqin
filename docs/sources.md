@@ -179,6 +179,20 @@ unverified facts marked unverified) must stay the same in both places.
   Every lesson was **reviewed by agents acting as native European Portuguese teachers** (and the German pack also by
   agents acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors
   are possible.
+- **Spanish grammar (Spain, ≈ A1–B1)** (`es-grammar`, type `grammar`; bundled) and **Spanische Grammatik auf Deutsch
+  (Spanien, ≈ A1–B1)** (`es-grammar-de`, type `grammar`; bundled; #207): 11 sounds-and-spelling lessons (tagged
+  `pronunciation`: the sounds of the Spanish of Spain, how they are written and the IPA symbols the app uses) and the
+  same 91 grammar points in three levels (≈ A1 33, A2 30, B1 28), explained in English and in German (one explanation
+  language per pack), each taught with 4–8 example sentences, translations and exercise answers, and a broad IPA
+  transcription of Madrid Spanish where the sound teaches something, **written for qinqin by an AI model (Claude,
+  Anthropic) and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/es-grammar` and `plugins/data/es-grammar-de`, each with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The Spanish is Spain's (Castilian: vosotros, the pretérito perfecto as
+  Spain uses it, distinción), in today's RAE spelling; Latin American forms appear only in the explanations, labelled.
+  The CEFR publishes no grammar list and the Instituto Cervantes *Plan curricular* is copyrighted and was not used:
+  the choice and order of points are qinqin's own and the levels are estimates. Every lesson was **reviewed by agents
+  acting as native Spanish teachers from Spain** (and the German pack also by agents acting as native German
+  speakers) in rounds until no blocking point was left; **not yet by a person**; errors are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
@@ -1296,11 +1310,28 @@ is pinned. The hand-written `es-demo` pack (CC0 1.0) is retired once the packs b
 
 | Source | Use | Licence (as read; read again at pin time) | Notes |
 |---|---|---|---|
-| English Wiktionary via kaikki.org (`kaikki.org/dictionary/Spanish/`) | `es-words`, `enwiktionary-es-en`, `es-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 814,137 lines, 124,625 entries that are no form-of page; senses labelled `Spain` and `Latin-America` (and countries); verb tables with the combined clitic forms (*háblame*); IPA lines tagged Spain or Latin America where they differ |
+| English Wiktionary via kaikki.org (`kaikki.org/dictionary/Spanish/`) | `es-words`, `enwiktionary-es-en`, `es-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 814,137 lines, 124,625 entries that are no form-of page; senses labelled `Spain` and `Latin-America` (and countries); verb tables with the combined clitic forms (*háblame*); IPA lines carry no accent name in the extract, but `{{es-IPA}}` lists Spain's (distinción, yeísmo) first |
 | German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Spanisch/`) | `dewiktionary-es-de` | CC BY-SA 4.0 / GFDL | 6,961 entries: German meanings are filled from the translation tables of German Wiktionary's German entries, as for Portuguese |
 | FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/es/es_full.txt`) | `es-frequency`, `es-levels` | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018, Spain and Latin American subtitles mixed |
 | Tatoeba (`spa`, `eng`, `deu`, links) | sentence packs | CC BY 2.0 FR (some CC0 1.0) | both varieties: filtered for Spain's |
 | Instituto Cervantes, *Plan curricular* / *Niveles de referencia* | not used | copyrighted, no open licence | levels are estimates, labelled "≈ A1" and so on, never official |
+
+**Packs** (`SPANISH_PACKS` in `scripts/check-sources.mjs`, rule p: one meaning language per pack, the source's licence
+kept)
+
+| Pack | Kind | Licence | Built by |
+|---|---|---|---|
+| `es-words` | words, IPA of Spain, grammar, conjugation tables, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` (the `spanish-packs` workflow) |
+| `es-forms` | form index: conjugated forms, forms with pronouns joined, plurals and feminines, contraction parts | CC BY-SA 4.0 | `server/tools/spanishpacks` |
+| `enwiktionary-es-en` | English meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` |
+| `dewiktionary-es-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/spanishpacks` |
+| `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
+| `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
+| `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
+| `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
+| `es-demo` | the hand-written demo dictionary, retired once the packs above are pinned | CC0 1.0 | hand-written |
+| `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
+| `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
 
 ## Pitch accent (#182)
 

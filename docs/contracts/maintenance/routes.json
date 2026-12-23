@@ -710,6 +710,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/exam-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/exam-packs/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/export/cards/{ticket}",
 			"class": "read"
 		},
@@ -1691,6 +1699,14 @@
 		},
 		{
 			"pattern": "POST /api/events/batch",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/exam-packs/words",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/exams/tutor",
 			"class": "write"
 		},
 		{

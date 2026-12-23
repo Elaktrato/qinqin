@@ -259,6 +259,27 @@ The articles, person cues and word lists are in `apps/web/src/lib/features/pract
 reviewed by agents acting as native European Portuguese teachers, not yet by a person; the words, their forms and
 meanings come from your Portuguese dictionary (`pt-words`).
 
+## Practice exams (Japanese)
+
+**Practice → Practice exams** offers an exam in the style of the JLPT when the server has an exam pack for the
+workspace's language (bundled: N1, `ja-exam-n1`). Pick a **full exam** (vocabulary, grammar and reading, 110 minutes),
+a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
+
+- Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
+  reading text keeps all its questions on one screen with it.
+- The timer runs from **Start**. Answers are not shown during the exam; change any answer, flag a question to come
+  back to it, and see what is open in the question list and on the check page before you **hand in**. When the time
+  ends, the exam is handed in as it stands. If you leave, the exam waits, but the clock keeps going; if the time runs out while you are away, it is handed in the next time you open Practice exams.
+  **Show the instructions in my language** translates the exam's Japanese instructions where the pack has them.
+- The **report** shows language knowledge and reading on the JLPT's 0–60 scale, an estimate of passing (67 of 120,
+  at least 19 in each part; one part alone: 34 of 60), the results by question type, every missed question with its
+  explanation, the **words to add** as cards (to your general deck) and the **grammar to repeat** with links to its
+  lessons. With an AI key, **Ask the tutor** writes a short note on what to work on next. **Print or save as PDF**
+  opens a printable report. Earlier reports and a score trend are under **All reports**.
+
+A handed-in exam is a study event (`exam`) that keeps a copy of its questions, so its report stays the same when the
+pack changes; it counts one point on the heatmap. For developers: `docs/contracts/exam-packs/README.md`.
+
 ## What a drill answer counts for
 
 Each answer is saved as a study event (`drill.<drill>`), like a review: it is sent at once, or later when you are

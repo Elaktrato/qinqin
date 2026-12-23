@@ -1,0 +1,11 @@
+{
+  "id": "es-words",
+  "name": "Spanish words (Wiktionary)",
+  "version": "kaikki-sample",
+  "type": "dictionary",
+  "language": "es",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "Spanish words with their part of speech, gender, plural and feminine forms, conjugation tables, the IPA of Spain and labels for words of Spain or Latin America only and for other spellings, from [English Wiktionary](https://en.wiktionary.org) (and, for words it lacks, [German Wiktionary](https://de.wiktionary.org)) via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This pack holds no meanings: the meaning packs of one language each (enwiktionary-es-en, dewiktionary-es-de) add them. qinqin chose the pronunciation of Spain, left voseo's forms out of the tables and linked other spellings to their headword; this was done automatically and may contain errors.",
+  "format": "json"
+}

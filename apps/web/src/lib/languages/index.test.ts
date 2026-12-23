@@ -64,6 +64,7 @@ describe('flagFor', () => {
 
 	it('gives Portuguese the flag of Portugal, the variety taught (#735, Portuguese plan ruling 8.8)', () => {
 		expect([flagFor('pt'), flagFor('pt-PT'), flagFor('PT_br')]).toEqual(['pt', 'pt', 'pt']);
+		expect([flagFor('lt'), flagFor('lt-LT')]).toEqual(['lt', 'lt']);
 	});
 
 	it('shows a globe for anything else', () => {

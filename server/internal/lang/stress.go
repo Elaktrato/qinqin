@@ -108,8 +108,12 @@ func StripStress(s string) string {
 // app shows come from the dictionaries and the form index (R7), never from a
 // model. Any other language is unchanged.
 func WithoutWrittenReading(language, s string) string {
-	if !ProfileOf(language).StressReading() {
+	p := ProfileOf(language)
+	if !p.StressReading() {
 		return s
+	}
+	if p.Folds(FoldAccents) {
+		s = StripAccents(s)
 	}
 	return StripStress(s)
 }
@@ -125,12 +129,16 @@ var yoReplacer = strings.NewReplacer("ё", "е", "Ё", "Е")
 func foldYo(s string) string { return yoReplacer.Replace(s) }
 
 // FoldPlain folds s as language's profile says (Profile.Folding): stress
-// marks stripped (FoldStress), ё as е (FoldYo). A language without them
+// marks stripped (FoldStress), Lithuanian accents too (FoldAccents), ё as е
+// (FoldYo). A language without them
 // (German: its umlauts are other spellings, WrittenSpellings) is unchanged.
 func FoldPlain(language, s string) string {
 	p := ProfileOf(language)
 	if p.Folds(FoldStress) {
 		s = StripStress(s)
+	}
+	if p.Folds(FoldAccents) {
+		s = StripAccents(s)
 	}
 	if p.Folds(FoldYo) {
 		s = foldYo(s)
@@ -139,14 +147,16 @@ func FoldPlain(language, s string) string {
 }
 
 // ApplyStress writes the stress marks of stressed into text, which spells
-// the same word or words without them (docs/contracts/languages/stress.json,
-// apply; #719): the letters must be equal rune by rune once stressed's marks
-// are stripped and both are lower-cased, so the case of text stays (Стали
-// takes ста́ли's mark as Ста́ли), but ё and е differ. Only U+0301 marks are
-// written (a grave, or a composed ѐ, is secondary stress). It reports false
-// when they do not spell the same, or text has stress marks of its own.
+// the same word or words without them (docs/contracts/languages/stress.json
+// and accents.json, apply; #719): the letters must be equal rune by rune once
+// stressed's marks are stripped (StripInWord) and both are lower-cased, so
+// the case of text stays (Стали takes ста́ли's mark as Ста́ли), but ё and е
+// differ. Russian: only U+0301 marks are written (a grave, or a composed ѐ,
+// is secondary stress). Lithuanian: each accent mark as stressed writes it
+// (vaikas takes vaĩkas's tilde). It reports false when they do not spell the
+// same, or text has marks of its own.
 func ApplyStress(text, stressed string) (string, bool) {
-	vowels, ok := StressedVowels(text, stressed)
+	marks, ok := StressMarks(text, stressed)
 	if !ok {
 		return "", false
 	}
@@ -155,8 +165,8 @@ func ApplyStress(text, stressed string) (string, bool) {
 	k := 0
 	for i, r := range runes {
 		b.WriteRune(r)
-		if k < len(vowels) && vowels[k] == i {
-			b.WriteRune(acute)
+		if k < len(marks) && marks[k].Index == i {
+			b.WriteRune(marks[k].Mark)
 			k++
 		}
 	}
@@ -166,38 +176,13 @@ func ApplyStress(text, stressed string) (string, bool) {
 // StressedVowels is ApplyStress's answer as the code-point indices in text
 // (NFC) of the letters stressed marks, in order.
 func StressedVowels(text, stressed string) ([]int, bool) {
-	t := []rune(norm.NFC.String(text))
-	if StripStress(text) != string(t) {
+	marks, ok := StressMarks(text, stressed)
+	if !ok {
 		return nil, false
 	}
-	plain := []rune(StripStress(stressed))
-	if len(plain) != len(t) {
-		return nil, false
+	out := make([]int, len(marks))
+	for i, m := range marks {
+		out[i] = m.Index
 	}
-	for i := range t {
-		if unicode.ToLower(t[i]) != unicode.ToLower(plain[i]) {
-			return nil, false
-		}
-	}
-	vowels := []int{}
-	i := -1           // the index in plain of the last rune kept
-	cyrillic := false // whether the last letter (not a mark) is Cyrillic
-	for _, r := range norm.NFC.String(stressed) {
-		switch {
-		case (r == acute || r == grave) && cyrillic:
-			// a stress mark: StripStress drops it
-			if r == acute && i >= 0 && (len(vowels) == 0 || vowels[len(vowels)-1] != i) {
-				vowels = append(vowels, i)
-			}
-		default:
-			i++
-			if !unicode.Is(unicode.Mn, r) {
-				cyrillic = unicode.Is(unicode.Cyrillic, r)
-			}
-		}
-	}
-	if i != len(plain)-1 {
-		return nil, false
-	}
-	return vowels, true
+	return out, true
 }

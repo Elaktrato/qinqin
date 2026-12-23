@@ -1,0 +1,9 @@
+es 500
+fui 300
+hablamos 200
+casas 120
+computadora 90
+zebra 60
+ordenador 40
+vale 30
+muy 20

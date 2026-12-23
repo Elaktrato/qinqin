@@ -1,0 +1,10 @@
+{
+  "note": "A made-up list in FrequencyWords' format for the Spanish tests.",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/es/es_full.txt",
+  "bytes": 90,
+  "sha256": "e1ba61ce371f587516b5ca0550701f5734b2f03ec644f60606ab68cfe97f16d1",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-23"
+}

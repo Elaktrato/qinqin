@@ -6,6 +6,7 @@
 import { spelledOut } from '#lib/languages/typedSpelling.ts';
 import { folds } from '#lib/languages/profiles.ts';
 import { foldYo } from '#lib/languages/stress.ts';
+import { stripAccents } from '#lib/languages/accents.ts';
 import type { SegmentMatch } from '#lib/api/types.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 
@@ -78,6 +79,7 @@ function typedKey(text: string, language: string): string {
 			.normalize('NFD')
 			.replace(/[\u0300\u0301]/gu, '')
 			.normalize('NFC');
+	if (folds(language, 'accents')) out = stripAccents(out);
 	if (folds(language, 'yo')) out = foldYo(out);
 	return out;
 }

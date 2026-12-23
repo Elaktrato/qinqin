@@ -1,0 +1,144 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+
+	"qinqin/internal/lang"
+)
+
+// language is what the tool knows of the language it ranks: Portuguese (#737, #743) or Spanish (#207, Spanish plan
+// S3). The count, the evidence rules and the levels are the same; the packs, the varieties not taught, the files that
+// steer the count and the packs' texts are the language's.
+type language struct {
+	code, name, builder                                   string // pt, Portuguese, portuguesepacks
+	wordsPack, formsPack, glossPack, freqPack, levelsPack string
+	// other and old are the variety values never taught: a word or spelling of the other country (BR; LatAm) and an
+	// older spelling (pre1990; old).
+	other, old string
+	// otherWords and oldWords name them in the reports ("Brazilian", "spellings from before 1990").
+	otherWords, oldWords string
+	// personalInfinitive: the verbs' tables lack the personal infinitive, which the count adds (Portuguese).
+	personalInfinitive bool
+	// respell: a listed form may be a spelling from before the 1990 agreement (lang.CurrentSpellings, Portuguese).
+	respell bool
+	// apocopesAreWords: a short form before the noun keeps its own count (Spanish muy, gran, primer, algún, mi: words
+	// a learner meets as such, with no table that leads to mucho, grande, primero, alguno, mío).
+	apocopesAreWords bool
+	// The default paths of the files that steer the count (from server/); "" for none.
+	rules, stoplist, spellings, otherList, listPin, placements string
+	freqName, levelsName                                       string
+	freqNotice, levelsNotice                                   string // the packs' notices, before the counts
+	// overridesHint and unmappedHint are the report's advice on a word of the other variety's list the words pack does
+	// not mark, and on the forms with no word.
+	overridesHint, unmappedHint string
+	// untaughtWord is a word never taught, in a report line ("a Brazilian word or a spelling from before 1990").
+	untaughtWord string
+	// notTaught names the words never taught, briefly ("Brazilian or pre-1990").
+	notTaught string
+}
+
+var portuguese = language{
+	code: "pt", name: "Portuguese", builder: "portuguesepacks",
+	wordsPack: "pt-words", formsPack: "pt-forms", glossPack: "enwiktionary-pt-en", freqPack: "pt-frequency", levelsPack: "pt-levels",
+	other: "BR", old: "pre1990", otherWords: "Brazilian", oldWords: "spellings from before 1990",
+	personalInfinitive: true, respell: true,
+	rules: "../plugins/data/pt-lemma/rules.json", stoplist: "tools/ptfrequency/stoplist.tsv", spellings: "tools/ptfrequency/spellings.tsv",
+	otherList: "tools/ptfrequency/brazilian.tsv", listPin: "tools/ptfrequency/pin.json", placements: "tools/ptfrequency/levels-placements.tsv",
+	untaughtWord:  "a Brazilian word or a spelling from before 1990",
+	notTaught:     "Brazilian or pre-1990",
+	overridesHint: "label them in P2's variety overrides",
+	unmappedHint:  "pt-forms, P3, will lead many of them to their words; names and noise belong in stoplist.tsv",
+	freqName:      "Portuguese word frequency (subtitles)",
+	levelsName:    "Portuguese levels, estimated (not official Camões levels)",
+	freqNotice: "How often European Portuguese words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](" + freqURL + ") list for " +
+		"Portuguese (OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + ")). qinqin added the counts of every form of a word to its " +
+		"dictionary form, using the words and tables of the pt-words pack (Wiktionary, CC BY-SA 4.0); a spelling from before the 1990 " +
+		"agreement counts for today's spelling, a verb with clitic pronouns for the verb, and a form that may belong to several words " +
+		"counts for each. A short list of names, subtitle noise and vulgar words takes no count. Words marked as Brazilian keep their " +
+		"rank but never enter the Top decks. The word lists that steer the count were reviewed by agents acting as native-speaker " +
+		"teachers of European Portuguese, not yet by a person.",
+	levelsNotice: "Estimated A1–B2 word levels for European Portuguese, not the official Camões / CAPLE levels: qinqin's own estimate, " +
+		"made without the Camões or QuaREPE lists. The A1 and A2 words, and some B1 and B2 words, were placed by hand, theme by theme " +
+		"(numbers, family, food and so on), from a list of words ranked by how often they occur in film and TV subtitles " +
+		"([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + "), the pt-frequency pack); the other " +
+		"B1 and B2 words are the next most frequent words of that list. Only European Portuguese words in the spelling Portugal uses " +
+		"since the 1990 agreement get a level: Brazilian words and older spellings never do. The pack holds %d words, %d of them " +
+		"placed by hand. A word can be a level off. The placements were made and reviewed by agents acting as native-speaker teachers " +
+		"of European Portuguese, not yet by a person.",
+}
+
+var spanish = language{
+	code: "es", name: "Spanish", builder: "spanishpacks",
+	wordsPack: "es-words", formsPack: "es-forms", glossPack: "enwiktionary-es-en", freqPack: "es-frequency", levelsPack: "es-levels",
+	other: "LatAm", old: "old", otherWords: "Latin American", oldWords: "spellings no longer used",
+	apocopesAreWords: true,
+	stoplist:         "tools/ptfrequency/es/stoplist.tsv", otherList: "tools/ptfrequency/es/latam.tsv", listPin: "tools/ptfrequency/es/pin.json",
+	placements:    "tools/ptfrequency/es/levels-placements.tsv",
+	untaughtWord:  "a Latin American word or a spelling no longer used",
+	notTaught:     "Latin American or old",
+	overridesHint: "label them in the variety of es-words",
+	unmappedHint:  "names and noise belong in es/stoplist.tsv",
+	freqName:      "Spanish word frequency (subtitles)",
+	levelsName:    "Spanish levels, estimated (not official Instituto Cervantes levels)",
+	freqNotice: "How often Spanish words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](" + freqURL + ") list for " +
+		"Spanish (OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + "); subtitles from Spain and Latin America together). qinqin added " +
+		"the counts of every form of a word to its dictionary form, using the words, tables and form index of the es-words and es-forms " +
+		"packs (Wiktionary, CC BY-SA 4.0), so a verb with pronouns joined counts for the verb, and a form that may belong to several " +
+		"words counts for each. A short list of names, subtitle noise and vulgar words takes no count. Words marked as Latin American " +
+		"keep their rank but never enter the Top decks: the Spanish of Spain is taught. The word lists that steer the count were " +
+		"reviewed by agents acting as native-speaker teachers of Spanish, not yet by a person.",
+	levelsNotice: "Estimated A1–B2 word levels for the Spanish of Spain, not the official levels of the Instituto Cervantes (its Plan " +
+		"curricular) or of the DELE: qinqin's own estimate, made without those lists. The A1 and A2 words, and some B1 and B2 words, " +
+		"were placed by hand, theme by theme (numbers, family, food and so on), from a list of words ranked by how often they occur " +
+		"in film and TV subtitles ([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + "), the " +
+		"es-frequency pack); the other B1 and B2 words are the next most frequent words of that list. Only words used in Spain get " +
+		"a level: Latin American words and spellings no longer used never do. The pack holds %d words, %d of them placed by hand. A " +
+		"word can be a level off. The placements were made and reviewed by agents acting as native-speaker teachers of Spanish, not " +
+		"yet by a person.",
+}
+
+// languages are the languages --language names.
+var languages = map[string]language{"pt": portuguese, "es": spanish}
+
+// lg is the language of this run (--language; Portuguese unless named).
+var lg = portuguese
+
+// pathFlag is a path flag whose default is the language's: its names (an alias too) and where it is stored.
+type pathFlag struct {
+	names []string
+	p     *string
+	def   func(language) string
+}
+
+// pickLanguage sets lg from a flag's value and fills every path flag left unset with the language's default.
+func pickLanguage(fs *flag.FlagSet, code string, paths []pathFlag) error {
+	l, ok := languages[code]
+	if !ok {
+		return fmt.Errorf("--language %q: want pt or es", code)
+	}
+	lg = l
+	set := map[string]bool{}
+	fs.Visit(func(f *flag.Flag) { set[f.Name] = true })
+	for _, pf := range paths {
+		given := false
+		for _, n := range pf.names {
+			given = given || set[n]
+		}
+		if !given {
+			*pf.p = pf.def(lg)
+		}
+	}
+	return nil
+}
+
+// respellings are today's spellings of a listed form written before the 1990 agreement (Portuguese only).
+func respellings(form string) []string {
+	if !lg.respell {
+		return nil
+	}
+	return lang.CurrentSpellings(lg.code, form)
+}
+
+// taughtTag names the taught variety in a report line ("pt-PT", "es-ES").
+func taughtTag() string { return map[string]string{"pt": "pt-PT", "es": "es-ES"}[lg.code] }

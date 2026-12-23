@@ -21,6 +21,7 @@ import { courseStepsOf } from './courseCounting';
 import { drillAnswersOf } from './drills';
 import { grammarRunsOf } from './grammarRuns';
 import { COURSE_EVENT } from './courseProgress';
+import { examEventsOf } from './examEvents';
 import { notebookMarksOf } from './notebook';
 import { practiceOf } from './practice';
 import { liveReviews } from './replaced';
@@ -508,7 +509,7 @@ export function withQueued(events: readonly StudyEvent[], queued: readonly Study
  * before card ids were deterministic) merged by `canonicalCards` and their
  * reviews re-pointed to the surviving card; the grammar lesson runs (#277), the drill answers, the practice answers
  * (#303, on their stored card ids: nothing that reads them needs the merge), the course steps (#225),
- * the course events (#222) and the mistake-notebook marks (#227).
+ * the course events (#222), the mistake-notebook marks (#227) and the practice exams' events (#659).
  */
 export function historyOf(workspaceId: number, data: StudyData, events: readonly StudyEvent[]): StudyHistory {
 	const canonical = canonicalCards(data.cards, reviewsOf(workspaceId, events));
@@ -526,6 +527,7 @@ export function historyOf(workspaceId: number, data: StudyData, events: readonly
 		practice: practiceOf(workspaceId, events),
 		courseSteps: courseStepsOf(workspaceId, events),
 		courseEvents,
-		notebookMarks: notebookMarksOf(workspaceId, events)
+		notebookMarks: notebookMarksOf(workspaceId, events),
+		examEvents: examEventsOf(workspaceId, events)
 	};
 }
