@@ -193,7 +193,7 @@ const STAGE_KEYS: Record<FlowerStage, MessageKey> = {
 	resting: 'widgets.activity.stage.resting'
 };
 
-/** stageName: the flower stage in words ("Bud"); the drawings come later (#107). */
+/** stageName: the flower stage in words ("Bud"). */
 export function stageName(stage: FlowerStage): string {
 	return t(STAGE_KEYS[stage]);
 }
