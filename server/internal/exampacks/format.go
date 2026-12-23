@@ -300,6 +300,42 @@ func questionIDs(it Item) []string {
 	return ids
 }
 
+// refuseNull refuses an object with a member that is null: only an absent member means none (the Node build agrees).
+func refuseNull(b []byte, what string) error {
+	var members map[string]json.RawMessage
+	if err := json.Unmarshal(b, &members); err != nil {
+		return err
+	}
+	for k, v := range members {
+		if string(bytes.TrimSpace(v)) == "null" {
+			return fmt.Errorf("%s member %q is null; leave it out", what, k)
+		}
+	}
+	return nil
+}
+
+// UnmarshalJSON reads an item as the decoder would, unknown members refused, and refuses a null member.
+func (it *Item) UnmarshalJSON(b []byte) error {
+	if err := refuseNull(b, "item"); err != nil {
+		return err
+	}
+	type plain Item
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.DisallowUnknownFields()
+	return dec.Decode((*plain)(it))
+}
+
+// UnmarshalJSON reads a question as the decoder would, unknown members refused, and refuses a null member.
+func (q *Question) UnmarshalJSON(b []byte) error {
+	if err := refuseNull(b, "question"); err != nil {
+		return err
+	}
+	type plain Question
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.DisallowUnknownFields()
+	return dec.Decode((*plain)(q))
+}
+
 // paperMembers are the members a paper may have, spelled exactly so (the decoder alone would match any letter case).
 var paperMembers = map[string]bool{"scoring": true, "choices": true, "minutes": true, "shortMinutes": true, "types": true}
 

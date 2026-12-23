@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { examPayload, parseExamEvent, type ExamRecord } from './exam';
 import { scriptedExam, scriptedItems } from './examScript';
-import { choiceMark, levelLabel } from './labels';
+import { choiceMark, instructionOf, levelLabel, speaksPackLanguage } from './labels';
 import { isRightAnswer, parseItem, parsePackInfo, type ExamItem } from './pack';
 import { scoreExam, wholeExam } from './report';
 import { parseRunning } from './running';
@@ -174,6 +174,15 @@ describe('HSK labels', () => {
 		expect(levelLabel('hsk3')).toBe('HSK 3');
 		expect(levelLabel('n1')).toBe('N1');
 		expect([choiceMark(0, true), choiceMark(2, true), choiceMark(2, false)]).toEqual(['A', 'C', '3']);
+	});
+});
+
+describe('instructions for a Chinese interface', () => {
+	it('shows a zh pack’s own instructions to a zh-Hans interface, translated ones to others', () => {
+		const ins = { zh: '根据拼音写汉字。', en: 'Write the character.' };
+		expect(speaksPackLanguage('zh-Hans', 'zh')).toBe(true);
+		expect(instructionOf(ins, 'zh', 'zh-Hans', true)).toEqual({ text: ins.zh, lang: 'zh' });
+		expect(instructionOf(ins, 'zh', 'de', true)).toEqual({ text: ins.en, lang: 'en' });
 	});
 });
 

@@ -5,7 +5,7 @@
 	import { Button, ConfirmSheet, PageHead, Row, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { practiceHref, type ExamPlanId } from '../route';
 	import { planMinutes, planQuestions, planSectionQuestions, type ExamPlan } from './exam';
-	import { examTitle, sectionLabel, typeLabel } from './labels';
+	import { examTitle, sectionLabel, speaksPackLanguage, typeLabel } from './labels';
 	import { sectionsOf, type ExamPack } from './pack';
 	import type { RunningExam } from './running';
 
@@ -37,7 +37,7 @@
 	// The switch shows only when the pack has instructions in a language the learner may read better.
 	const ui = getLanguage();
 	const canTranslate = $derived(
-		ui !== pack.language && pack.types.some((x) => Boolean(x.instruction[ui] || x.instruction.en))
+		!speaksPackLanguage(ui, pack.language) && pack.types.some((x) => Boolean(x.instruction[ui] || x.instruction.en))
 	);
 	let translated = $state(true);
 	let confirmOpen = $state(false);

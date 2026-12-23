@@ -13,11 +13,14 @@
 // per question type, how many items and questions there are and how many one full exam draws.
 //
 // The rules (the same as Go's exampacks.CheckItem; docs/contracts/exam-packs/items.json holds cases both run):
-// every item's id is <level>-<type>-NNNN, unique; four different choices; answer 0–3; an English explanation; at
-// most one of tests.word {form, reading?} and tests.grammar "<pack>:<lesson>" (the lesson must exist in
-// plugins/data/<pack>/lessons.json). Per question type, the stem underlines one part (__…__), holds one gap
-// （　）, or four blanks ＿＿＿ with one ＿★＿ and the parts' order; text items have a passage and their questions,
-// numbered <item id>-1, -2, …; text-grammar texts mark their blanks [1], [2], … in the questions' order.
+// every item's id is <level>-<type>-NNNN, unique; as many different choices as the paper's `choices` (4, or 3;
+// sentence-order always 4) and the right one's index; an English explanation; at most one of tests.word {form,
+// reading?} and tests.grammar "<pack>:<lesson>" (the lesson must exist in plugins/data/<pack>/lessons.json). Per
+// question type, the stem underlines one part (__…__), holds one gap （　）, a pinyin gap （yě）, or four blanks ＿＿＿
+// with one ＿★＿ and the parts' order; text items have a passage and their questions, numbered <item id>-1, -2, …;
+// text-grammar texts mark their blanks [1], [2], … in the questions' order; bank items have 3 to 7 options and
+// questions answering with a different option each; write-character questions have `accept` instead of choices.
+// No member may be null. The full rules: docs/contracts/exam-packs/README.md.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

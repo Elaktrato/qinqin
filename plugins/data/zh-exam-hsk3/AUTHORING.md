@@ -44,3 +44,5 @@ node scripts/build-exam-pack.mjs --pack plugins/data/zh-exam-hsk3   # also write
 - `short-text`, `medium-text`: a `passage` with one text and its questions (`medium-text` two to four).
 - `write-character`: a sentence with one pinyin gap, `咱们（yě）走吧。`, and `accept`, the character (several only
   when more than one character is right there).
+  The app adds each accepted character's traditional form, converted on its own; pick a character whose traditional
+  form does not depend on the word (not 发, 干, 里, 面, 只 and the like), or list both forms in `accept` yourself.

@@ -50,6 +50,11 @@ export function examTitle(level: string, mode: ExamMode, part?: Section): string
 	return t(mode === 'short' ? 'practice.exam.name.short' : 'practice.exam.name.full', { level: l });
 }
 
+/** The interface speaks the pack's language (zh-Hans for a zh pack): its own instructions need no translation. */
+export function speaksPackLanguage(uiLanguage: string, packLanguage: string): boolean {
+	return uiLanguage.split('-')[0] === packLanguage;
+}
+
 /** The instruction of a type in the interface language when the pack has it and the learner asked, else the pack's. */
 export function instructionOf(
 	instruction: Readonly<Record<string, string>>,
@@ -57,6 +62,7 @@ export function instructionOf(
 	uiLanguage: string,
 	translated: boolean
 ): { text: string; lang: string } {
+	if (speaksPackLanguage(uiLanguage, packLanguage)) translated = false;
 	if (translated && instruction[uiLanguage]) return { text: instruction[uiLanguage], lang: uiLanguage };
 	if (translated && instruction.en) return { text: instruction.en, lang: 'en' };
 	const own = instruction[packLanguage] ?? Object.values(instruction)[0] ?? '';
