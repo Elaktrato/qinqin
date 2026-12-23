@@ -386,7 +386,7 @@
 	"reader.import.tab.paste": "Tampal",
 	"reader.import.tab.url": "Alamat web",
 	"reader.import.tabs": "Sumber teks",
-	"reader.import.textHint": "Tajuk bab seperti 第一章 pada barisnya sendiri memulakan bab baharu.",
+	"reader.import.textHint": "Tajuk pada barisnya sendiri, seperti “Bab 1”, “# Tajuk” atau 第一章, memulakan bab baharu.",
 	"reader.import.textLabel": "Teks",
 	"reader.import.titleLabel": "Tajuk",
 	"reader.import.urlHint": "Pelayan mengambil halaman itu dan hanya menyimpan teks artikelnya.",

@@ -16,7 +16,7 @@ export interface LanguageInfo {
  * gets Portugal's flag (`pt`, #735, Portuguese plan ruling 8.8): the variety taught is the country's. Lithuanian gets
  * Lithuania's (`lt`, #206).
  */
-export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'lt' | 'globe';
+export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'lt' | 'my' | 'globe';
 
 /** primarySubtag returns the lowercased language part of a code (`zh` of `zh-TW`). */
 function primarySubtag(code: string): string {
@@ -53,6 +53,8 @@ export function flagFor(code: string): FlagKind {
 			return 'pt';
 		case 'lt':
 			return 'lt';
+		case 'ms':
+			return 'my';
 		default:
 			return 'globe';
 	}

@@ -376,7 +376,7 @@
 	"reader.import.tab.paste": "粘贴",
 	"reader.import.tab.url": "网址",
 	"reader.import.tabs": "文本来源",
-	"reader.import.textHint": "单独一行的章节标题（如“第一章”）会开始新的一章。",
+	"reader.import.textHint": "单独一行的标题（如“第一章”“Chapter 1”或“# 标题”）会开始新的一章。",
 	"reader.import.textLabel": "文本",
 	"reader.import.titleLabel": "标题",
 	"reader.import.urlHint": "服务器会抓取该网页，只保留文章正文。",

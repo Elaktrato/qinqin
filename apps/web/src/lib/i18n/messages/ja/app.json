@@ -70,7 +70,7 @@
 	"app.home.level.toNext": "レベル{level}まであと{xp} XP",
 	"app.home.levelCheckAction": "実力チェックを開く",
 	"app.home.levelCheckLater": "あとで",
-	"app.home.levelCheckText": "HSKやJLPTのどの級に近いか気になりませんか？学習している単語から少数を選んで自己評価すると、おおよその級を推定します。目安であり、試験の結果ではありません。",
+	"app.home.levelCheckText": "今どのレベルにいるか気になりませんか？学習している単語から少数を選んで自己評価すると、おおよそのレベルを推定します。目安であり、試験の結果ではありません。",
 	"app.home.levelCheckTitle": "実力をチェック",
 	"app.home.loadFailed": "学習履歴を読み込めませんでした。",
 	"app.home.loading": "学習履歴を読み込み中…",

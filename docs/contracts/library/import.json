@@ -168,6 +168,50 @@
    ]
   },
   {
+   "name": "Chapter n in the study languages",
+   "input": "Bab 1\nSaya makan.\nKapitel II\nIch esse.\nГлава 3\nЯ ем.\nCapítulo 4\nComo.\n5 skyrius\nValgau.\n제6장\n먹어요.\nBabak baru\nTidak.",
+   "want": [
+    {
+     "title": "Bab 1",
+     "paragraphs": [
+      "Saya makan."
+     ]
+    },
+    {
+     "title": "Kapitel II",
+     "paragraphs": [
+      "Ich esse."
+     ]
+    },
+    {
+     "title": "Глава 3",
+     "paragraphs": [
+      "Я ем."
+     ]
+    },
+    {
+     "title": "Capítulo 4",
+     "paragraphs": [
+      "Como."
+     ]
+    },
+    {
+     "title": "5 skyrius",
+     "paragraphs": [
+      "Valgau."
+     ]
+    },
+    {
+     "title": "제6장",
+     "paragraphs": [
+      "먹어요.",
+      "Babak baru",
+      "Tidak."
+     ]
+    }
+   ]
+  },
+  {
    "name": "control characters go, a tab is a space",
    "input": "水\u0007を\t飲む。",
    "want": [
