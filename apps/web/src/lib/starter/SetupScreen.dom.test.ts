@@ -287,6 +287,18 @@ describe('Setup', () => {
 		});
 	});
 
+	it('step 4: each goal says what it turns on for the languages being set up', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(14, 'de')], current: ws(14, 'de') }));
+		setUrl('/setup?step=4&ws=14');
+		show();
+		const words = screen.getByRole('checkbox', { name: /^Learn words/ });
+		const listening = screen.getByRole('checkbox', { name: /^Listen and speak/ });
+		const text = (el: HTMLElement) => el.closest('label')?.textContent ?? '';
+		expect(text(words)).toContain('Der, die or das');
+		expect(text(words)).not.toMatch(/Measure words|counters/i);
+		expect(text(listening)).not.toMatch(/tone|pitch/i);
+	});
+
 	it('step 4: "Use AI features" switched off writes the AI switch off', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
 		setUrl('/setup?step=4&ws=12');
