@@ -7,23 +7,25 @@
 	import { minutesOf, reportDate } from './dates';
 	import type { ExamHistory } from './exam';
 	import { examTitle, levelLabel } from './labels';
-	import { PASS_BOTH, scoreExam } from './report';
+	import { scoreExam, wholeExam } from './report';
 
 	let { history }: { history: ExamHistory } = $props();
 
 	const scored = $derived(history.exams.map((r) => ({ r, s: scoreExam(r) })));
-	// The trend counts full and short exams (both parts, out of 120), oldest first, per level.
+	// The trend counts exams of every scored part (a JLPT exam out of 120, an HSK one out of 100 per section), oldest
+	// first, per level, against the pass mark of the level's latest such exam.
 	const levels = $derived([...new Set(history.exams.map((r) => r.level))]);
+	const wholeOf = (level: string) => scored.filter(({ r, s }) => r.level === level && wholeExam(r, s));
 	const trendOf = (level: string) =>
-		scored
-			.filter(({ r, s }) => r.level === level && !s.partOnly)
+		wholeOf(level)
+			.slice()
 			.reverse()
 			.map(({ r, s }) => ({
 				value: s.total,
 				tip: t('practice.exam.reports.tip', { date: reportDate(r.ts), score: s.total, max: s.max })
 			}));
-	const best = $derived(scored.filter(({ s }) => !s.partOnly).reduce((m, { s }) => Math.max(m, s.total), 0));
-	const both = $derived(scored.filter(({ s }) => !s.partOnly));
+	const best = $derived(scored.filter(({ r, s }) => wholeExam(r, s)).reduce((m, { s }) => Math.max(m, s.total), 0));
+	const both = $derived(scored.filter(({ r, s }) => wholeExam(r, s)));
 	const latest = $derived(both[0]?.s.total ?? null);
 	const first = $derived(both[both.length - 1]?.s.total ?? null);
 </script>
@@ -63,14 +65,20 @@
 
 		{#each levels as level (level)}
 			{@const points = trendOf(level)}
-			{#if points.length > 1}
+			{@const latestWhole = wholeOf(level)[0]?.s}
+			{#if points.length > 1 && latestWhole !== undefined}
 				<Section title={t('practice.exam.reports.trend', { level: levelLabel(level) })}>
 					<TrendLine
 						{points}
-						label={t('practice.exam.reports.trendLabel', { level: levelLabel(level) })}
-						average={PASS_BOTH}
+						label={t('practice.exam.reports.trendLabel', {
+							level: levelLabel(level),
+							max: latestWhole.max
+						})}
+						average={latestWhole.passMark}
 					/>
-					<p class="note">{t('practice.exam.reports.trendNote', { mark: PASS_BOTH })}</p>
+					<p class="note">
+						{t('practice.exam.reports.trendNote', { mark: latestWhole.passMark, max: latestWhole.max })}
+					</p>
 				</Section>
 			{/if}
 		{/each}

@@ -1,0 +1,56 @@
+[
+	{
+		"id": "hsk3-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这个周末我不能和你们去公园了。我妈妈下午从上海过来，我得去火车站接她，晚上还要和她一起吃饭。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0001-1", "stem": "他这个周末要：", "choices": ["和朋友去玩儿", "去车站接人", "去上海看妈妈"], "answer": 1, "explanation": {"en": "He has to meet his mother at the station (去火车站接她), so he can't go to the park."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们学校的图书馆每天早上八点开门，晚上十点关门。周六和周日下午五点就关门了。借书的时候，请带上你的学生卡。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0002-1", "stem": "根据这段话，周六的图书馆：", "choices": ["一天都不开门", "比平时关门早", "晚上十点关门"], "answer": 1, "explanation": {"en": "At weekends it closes at five instead of ten, earlier than usual (周六和周日下午五点就关门了)."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "小张，会议不在今天下午开了，换到了明天上午九点，地点还是三楼的会议室。你别忘了带上你的电脑。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0003-1", "stem": "关于会议，可以知道：", "choices": ["时间和以前不一样了", "要换一个会议室", "不用带电脑了"], "answer": 0, "explanation": {"en": "The meeting was moved (换到) to nine tomorrow; the room stays the same (地点还是…)."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我弟弟以前不爱吃水果，只喜欢吃肉。后来医生告诉他，多吃水果对身体好，他才开始每天吃一点儿。现在他每天都要吃两三个苹果。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0004-1", "stem": "弟弟现在：", "choices": ["还是不吃水果", "很喜欢吃水果", "只吃肉"], "answer": 1, "explanation": {"en": "He now eats two or three apples every day, so he likes fruit a lot."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这件衬衫的颜色我很喜欢，可是我穿上以后觉得有点儿小。服务员说，大一点儿的已经卖完了，下个星期才会有。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0005-1", "stem": "说话人为什么没买那件衬衫？", "choices": ["不喜欢那个颜色", "太贵了", "现在没有大一点儿的"], "answer": 2, "explanation": {"en": "The shirt was a bit small and the bigger size is sold out (大一点儿的已经卖完了)."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "学习一门外语，每天学一点儿比一个星期学一次好。每天只学二十分钟也没关系，只要一直坚持下去，你的水平就会慢慢提高。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0006-1", "stem": "这段话主要想告诉我们：", "choices": ["学外语时间短也要天天学", "学外语每天要学很久", "一个星期学一次比较好"], "answer": 0, "explanation": {"en": "The point is to keep going every day (每天学一点儿…一直坚持下去), even for only twenty minutes."}}
+		]
+	}
+]

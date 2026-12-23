@@ -110,10 +110,11 @@ func TestPaperRules(t *testing.T) {
 		"no ja instruction": strings.Replace(smallExam, `{"ja":"選んでください。"}`, `{"en":"Choose."}`, 1),
 		"level with a dash": strings.Replace(smallExam, `"level":"n1"`, `"level":"n-1"`, 1),
 		"duplicate id":      strings.Replace(smallExam, `"items":[{`, `"items":[`+firstItem+`,{`, 1),
-		"types out of order": strings.Replace(smallExam, `{"type":"context","items":1,"short":1,"instruction":{"ja":"選んでください。"}},`+
-			`{"type":"short-text","items":1,"short":0,"instruction":{"ja":"読んでください。"}}`,
-			`{"type":"short-text","items":1,"short":0,"instruction":{"ja":"読んでください。"}},`+
-				`{"type":"context","items":1,"short":1,"instruction":{"ja":"選んでください。"}}`, 1),
+		"type twice": strings.Replace(smallExam, `{"type":"context","items":1,"short":1,"instruction":{"ja":"選んでください。"}},`,
+			`{"type":"context","items":1,"short":1,"instruction":{"ja":"選んでください。"}},`+
+				`{"type":"context","items":1,"short":1,"instruction":{"ja":"選んでください。"}},`, 1),
+		"unknown scoring": strings.Replace(smallExam, `"minutes":110`, `"scoring":"toefl","minutes":110`, 1),
+		"five choices":    strings.Replace(smallExam, `"minutes":110`, `"choices":5,"minutes":110`, 1),
 	} {
 		if _, err := exampacks.Parse([]byte(exam)); err == nil {
 			t.Errorf("%s: accepted", name)

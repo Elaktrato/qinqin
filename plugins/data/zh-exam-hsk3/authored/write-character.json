@@ -1,0 +1,7 @@
+[
+	{"id": "hsk3-write-character-0001", "section": "writing", "type": "write-character", "stem": "她们已经出发了，咱们（yě）走吧。", "accept": ["也"], "explanation": {"en": "也 \"also\": they have left, let's go too."}},
+	{"id": "hsk3-write-character-0002", "section": "writing", "type": "write-character", "stem": "我已经（xí）惯这里的生活了。", "accept": ["习"], "explanation": {"en": "习 in 习惯 \"to be used to\"."}},
+	{"id": "hsk3-write-character-0003", "section": "writing", "type": "write-character", "stem": "这个问题有点儿难，你能（bāng）我一下吗？", "accept": ["帮"], "explanation": {"en": "帮 \"to help\": 帮我一下 \"give me a hand\"."}},
+	{"id": "hsk3-write-character-0004", "section": "writing", "type": "write-character", "stem": "上课的时候，请把手机（guān）上。", "accept": ["关"], "explanation": {"en": "关 \"to switch off\": 关上手机."}},
+	{"id": "hsk3-write-character-0005", "section": "writing", "type": "write-character", "stem": "外面下雪了，你多（chuān）一件衣服吧。", "accept": ["穿"], "explanation": {"en": "穿 \"to wear\": 穿衣服 \"put on clothes\"."}}
+]

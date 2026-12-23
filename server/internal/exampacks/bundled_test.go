@@ -33,12 +33,42 @@ func TestBundledJapaneseN1Import(t *testing.T) {
 	for _, it := range got.File.Items {
 		count[it.Type]++
 	}
-	if len(got.File.Paper.Types) != len(exampacks.Types) {
-		t.Errorf("paper has %d question types, want all %d", len(got.File.Paper.Types), len(exampacks.Types))
+	if len(got.File.Paper.Types) != 13 {
+		t.Errorf("paper has %d question types, want the 13 of the JLPT", len(got.File.Paper.Types))
 	}
 	for _, pt := range got.File.Paper.Types {
 		if count[pt.Type] == 0 {
 			t.Errorf("%s: no items", pt.Type)
+		}
+	}
+}
+
+// The committed zh-exam-hsk3 pack imports: an HSK-scored, three-choice paper whose every question type has items,
+// with bank items and typed-character questions.
+func TestBundledChineseHSK3Import(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/zh-exam-hsk3")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	if _, err := exampacks.Import(ctx, sqlDB, p); err != nil {
+		t.Fatal(err)
+	}
+	got, err := exampacks.Get(ctx, sqlDB, "zh-exam-hsk3")
+	if err != nil || got.File == nil || got.Level != "hsk3" || got.Language != "zh" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	if got.File.Paper.Scoring != exampacks.ScoringHSK || got.File.Paper.Choices != 3 {
+		t.Errorf("paper scoring %q, choices %d", got.File.Paper.Scoring, got.File.Paper.Choices)
+	}
+	count := map[string]int{}
+	for _, it := range got.File.Items {
+		count[it.Type]++
+	}
+	for _, pt := range got.File.Paper.Types {
+		if count[pt.Type] < pt.Items {
+			t.Errorf("%s: %d items, a full exam draws %d", pt.Type, count[pt.Type], pt.Items)
 		}
 	}
 }

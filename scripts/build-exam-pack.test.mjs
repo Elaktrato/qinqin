@@ -17,7 +17,7 @@ test('items contract', () => {
 	for (const c of cases) {
 		let err = null;
 		try {
-			checkItem(structuredClone(c.item), c.level);
+			checkItem(structuredClone(c.item), c.level, null, c.choices ?? 4);
 		} catch (e) {
 			if (!(e instanceof PackError)) throw e;
 			err = e;

@@ -19,10 +19,11 @@ func TestItemsContract(t *testing.T) {
 	}
 	var f struct {
 		Cases []struct {
-			Name  string
-			Valid bool
-			Level string
-			Item  json.RawMessage
+			Name    string
+			Valid   bool
+			Level   string
+			Choices int
+			Item    json.RawMessage
 		}
 	}
 	if err := json.Unmarshal(b, &f); err != nil {
@@ -37,7 +38,7 @@ func TestItemsContract(t *testing.T) {
 		var it exampacks.Item
 		err := dec.Decode(&it)
 		if err == nil {
-			err = exampacks.CheckItem(it, c.Level)
+			err = exampacks.CheckItem(it, c.Level, c.Choices)
 		}
 		if c.Valid && err != nil {
 			t.Errorf("%s: refused: %v", c.Name, err)

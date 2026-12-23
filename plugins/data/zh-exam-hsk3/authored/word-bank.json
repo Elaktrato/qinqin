@@ -1,0 +1,28 @@
+[
+	{
+		"id": "hsk3-word-bank-0001",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["健康", "突然", "习惯", "满意", "安静", "经过"],
+		"questions": [
+			{"id": "hsk3-word-bank-0001-1", "stem": "图书馆里很（　　），大家都在看书。", "answer": 4, "explanation": {"en": "安静 \"quiet\": a library where everyone is reading."}, "tests": {"word": {"form": "安静", "reading": "ānjìng"}}},
+			{"id": "hsk3-word-bank-0001-2", "stem": "他每天早上都去跑步，所以身体很（　　）。", "answer": 0, "explanation": {"en": "健康 \"healthy\": running every morning keeps him fit."}, "tests": {"word": {"form": "健康", "reading": "jiànkāng"}}},
+			{"id": "hsk3-word-bank-0001-3", "stem": "我来这儿才一个月，还不太（　　）这里的天气。", "answer": 2, "explanation": {"en": "习惯 as a verb, \"to be used to\": 不习惯这里的天气."}, "tests": {"word": {"form": "习惯", "reading": "xíguàn"}}},
+			{"id": "hsk3-word-bank-0001-4", "stem": "刚才还是晴天，（　　）就下起雨来了。", "answer": 1, "explanation": {"en": "突然 \"suddenly\": a sunny sky turns to rain without warning."}, "tests": {"word": {"form": "突然", "reading": "tūrán"}}},
+			{"id": "hsk3-word-bank-0001-5", "stem": "老师对他的回答很（　　），让他坐下了。", "answer": 3, "explanation": {"en": "对……很满意 \"to be satisfied with\"."}, "tests": {"word": {"form": "满意", "reading": "mǎnyì"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0002",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["检查", "打算", "附近", "可能", "地方", "一般"],
+		"questions": [
+			{"id": "hsk3-word-bank-0002-1", "stem": "A：放假了，你有什么（　　）？\nB：我想去北京看看。", "answer": 1, "explanation": {"en": "打算 as a noun, \"plan\": 有什么打算 \"what are your plans?\""}, "tests": {"word": {"form": "打算", "reading": "dǎsuan"}}},
+			{"id": "hsk3-word-bank-0002-2", "stem": "A：你家（　　）有超市吗？\nB：有，走五分钟就到了。", "answer": 2, "explanation": {"en": "附近 \"nearby\": 你家附近 \"near your home\"."}, "tests": {"word": {"form": "附近", "reading": "fùjìn"}}},
+			{"id": "hsk3-word-bank-0002-3", "stem": "A：这家饭馆的菜怎么样？\nB：很（　　），没有你说的那么好吃。", "answer": 5, "explanation": {"en": "一般 here means \"ordinary, so-so\": not as good as you said."}, "tests": {"word": {"form": "一般", "reading": "yìbān"}}},
+			{"id": "hsk3-word-bank-0002-4", "stem": "A：医生，我的病没什么问题吧？\nB：别担心，再（　　）一下就知道了。", "answer": 0, "explanation": {"en": "检查 \"to examine\": the doctor needs to check once more."}, "tests": {"word": {"form": "检查", "reading": "jiǎnchá"}}},
+			{"id": "hsk3-word-bank-0002-5", "stem": "A：他怎么还没到？\nB：（　　）是路上车太多了，我们再等等吧。", "answer": 3, "explanation": {"en": "可能 \"maybe\": B guesses the reason for the delay."}, "tests": {"word": {"form": "可能", "reading": "kěnéng"}}}
+		]
+	}
+]

@@ -8,7 +8,8 @@ import type { ExamMode } from './exam';
 const SECTION_KEYS: Readonly<Record<Section, MessageKey>> = {
 	vocab: 'practice.exam.section.vocab',
 	grammar: 'practice.exam.section.grammar',
-	reading: 'practice.exam.section.reading'
+	reading: 'practice.exam.section.reading',
+	writing: 'practice.exam.section.writing'
 };
 
 const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
@@ -24,15 +25,22 @@ const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
 	'long-text': 'practice.exam.type.longText',
 	'compare-texts': 'practice.exam.type.compareTexts',
 	'opinion-text': 'practice.exam.type.opinionText',
-	'info-search': 'practice.exam.type.infoSearch'
+	'info-search': 'practice.exam.type.infoSearch',
+	'match-reply': 'practice.exam.type.matchReply',
+	'word-bank': 'practice.exam.type.wordBank',
+	'write-character': 'practice.exam.type.writeCharacter'
 };
 
 export const sectionLabel = (s: Section): string => t(SECTION_KEYS[s]);
 
 export const typeLabel = (type: string): string => (Object.hasOwn(TYPE_KEYS, type) ? t(TYPE_KEYS[type]) : type);
 
-/** The level as the paper names it: "n1" is N1. */
-export const levelLabel = (level: string): string => level.toUpperCase();
+/** The level as the paper names it: "n1" is N1, "hsk3" is HSK 3. */
+export const levelLabel = (level: string): string => level.toUpperCase().replace(/^HSK(\d)/, 'HSK $1');
+
+/** The choice marks of a paper: 1–4 as on the JLPT, A–F as on the HSK. */
+export const choiceMark = (i: number, letters: boolean): string =>
+	letters ? String.fromCharCode(65 + i) : String(i + 1);
 
 /** "N1 full exam", "N1 short exam", "N1 reading". */
 export function examTitle(level: string, mode: ExamMode, part?: Section): string {

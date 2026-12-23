@@ -1,26 +1,36 @@
-// What a report shows of a handed-in exam (#659, docs/contracts/exam-packs/README.md, "Scores"): the two scored
-// parts as on the JLPT (language knowledge = vocabulary and grammar, and reading), each scaled to 0–60, an estimate
-// of passing, the results by question type, the missed questions and what they tested.
+// What a report shows of a handed-in exam (#659, docs/contracts/exam-packs/README.md, "Scores"): the scored parts
+// (as on the JLPT: language knowledge = vocabulary and grammar, and reading, each scaled to 0–60; as on the HSK:
+// reading and writing, each scaled to 0–100), an estimate of passing, the results by question type, the missed
+// questions and what they tested.
 
 import { questionsOf, type ExamRecord } from './exam';
-import type { ExamItem, ExamQuestion, ExamTests, Section } from './pack';
+import { isRightAnswer, type ExamAnswer, type ExamItem, type ExamQuestion, type ExamTests, type Section } from './pack';
 
 export interface Tally {
 	right: number;
 	total: number;
 }
 
+/** An HSK section's score: right out of total on the 0–100 scale. */
+export interface HskPart extends Tally {
+	section: Section;
+	scaled: number;
+}
+
 export interface ExamScore {
+	scoring: ExamRecord['scoring'];
+	/** HSK scoring: the sections taken, in exam order, each 0–100. */
+	hskParts: HskPart[];
 	knowledge: Tally & { scaled: number };
 	reading: Tally & { scaled: number };
 	sections: Record<Section, Tally>;
-	/** The scaled score and its maximum (120 with both parts, 60 with one). */
+	/** The scaled score and its maximum (JLPT: 120 with both parts, 60 with one; HSK: 100 per section taken). */
 	total: number;
 	max: number;
-	/** The pass mark on that scale, and whether the exam reaches it (both parts: each needs PART_MINIMUM too). */
+	/** The pass mark on that scale, and whether the exam reaches it (JLPT, both parts: each needs PART_MINIMUM too). */
 	passMark: number;
 	passed: boolean;
-	/** Only one of the two scored parts was in the exam. */
+	/** JLPT: only one of the two scored parts was in the exam. */
 	partOnly: boolean;
 	right: number;
 	questions: number;
@@ -32,7 +42,11 @@ export const PASS_ONE = 34;
 export const PART_MINIMUM = 19;
 export const PART_MAX = 60;
 
-const isRight = (r: ExamRecord, q: ExamQuestion) => r.answers[q.id] === q.answer;
+/** HSK: each section is out of 100; the pass mark is 60% of the sections taken (180 of 300, 120 of 200). */
+export const HSK_PART_MAX = 100;
+export const HSK_PASS_SHARE = 0.6;
+
+const isRight = (r: ExamRecord, q: ExamQuestion) => isRightAnswer(q, r.answers[q.id]);
 
 function tally(r: ExamRecord, keep: (item: ExamItem) => boolean): Tally {
 	const qs = questionsOf(r.items).filter(({ item }) => keep(item));
@@ -49,7 +63,8 @@ export function scoreExam(r: ExamRecord): ExamScore {
 	const sections = {
 		vocab: tally(r, (it) => it.section === 'vocab'),
 		grammar: tally(r, (it) => it.section === 'grammar'),
-		reading: tally(r, (it) => it.section === 'reading')
+		reading: tally(r, (it) => it.section === 'reading'),
+		writing: tally(r, (it) => it.section === 'writing')
 	};
 	const k: Tally = {
 		right: sections.vocab.right + sections.grammar.right,
@@ -57,9 +72,39 @@ export function scoreExam(r: ExamRecord): ExamScore {
 	};
 	const knowledge = { ...k, scaled: scaled(k) };
 	const reading = { ...sections.reading, scaled: scaled(sections.reading) };
+	const right = knowledge.right + reading.right + sections.writing.right;
+	const questions = knowledge.total + reading.total + sections.writing.total;
+	if (r.scoring === 'hsk') {
+		const hskParts = (['reading', 'writing'] as const)
+			.filter((s) => sections[s].total > 0)
+			.map((s) => ({
+				section: s,
+				...sections[s],
+				scaled: Math.round((sections[s].right / sections[s].total) * HSK_PART_MAX)
+			}));
+		const max = hskParts.length * HSK_PART_MAX;
+		const passMark = Math.ceil(max * HSK_PASS_SHARE);
+		const total = hskParts.reduce((n, p) => n + p.scaled, 0);
+		return {
+			scoring: 'hsk',
+			hskParts,
+			knowledge,
+			reading,
+			sections,
+			total,
+			max,
+			passMark,
+			passed: max > 0 && total >= passMark,
+			partOnly: false,
+			right,
+			questions
+		};
+	}
 	const both = knowledge.total > 0 && reading.total > 0;
 	const total = knowledge.scaled + reading.scaled;
 	return {
+		scoring: 'jlpt',
+		hskParts: [],
 		knowledge,
 		reading,
 		sections,
@@ -70,9 +115,14 @@ export function scoreExam(r: ExamRecord): ExamScore {
 			? total >= PASS_BOTH && knowledge.scaled >= PART_MINIMUM && reading.scaled >= PART_MINIMUM
 			: total >= PASS_ONE,
 		partOnly: !both,
-		right: knowledge.right + reading.right,
-		questions: knowledge.total + reading.total
+		right,
+		questions
 	};
+}
+
+/** wholeExam: the exam took every scored part (JLPT: both parts; HSK: a full or short exam), so totals compare. */
+export function wholeExam(r: ExamRecord, s: ExamScore): boolean {
+	return r.scoring === 'hsk' ? r.mode !== 'part' : !s.partOnly;
 }
 
 /** The results per question type, in the order the exam had them. */
@@ -95,8 +145,8 @@ export interface Missed {
 	q: ExamQuestion;
 	/** The number of the question in the exam, from 1. */
 	n: number;
-	/** The chosen choice, or null for no answer. */
-	chosen: number | null;
+	/** The chosen choice (or the typed answer), or null for no answer. */
+	chosen: ExamAnswer | null;
 }
 
 /** The questions answered wrong or not at all, in exam order. */
