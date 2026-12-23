@@ -194,5 +194,54 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-compare-texts-0007",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "市の体育館が、地元の食品会社の名前で呼ばれるようになって三年になる。その命名権（注）の収入で、長年雨漏りのしていた屋根が直り、暗かった照明も取り替えられた。税金だけに頼っていたら、どちらもまだ先送りにされていただろう。公共の施設に企業の名を付けることに抵抗を感じる人もいるが、使う側にとって大切なのは、名前よりも、安心して使える状態が保たれていることだ。ただ、契約は五年で切れる。そのたびに名前が変わるようでは、道案内もままならない。長く続けてくれる企業を選ぶこと、元の名称も案内板に残しておくことは、契約の条件にしておくべきだと思う。\n\n（注）命名権：施設などに名前を付ける権利"
+				},
+				{
+					"label": "B",
+					"text": "「市民会館の向かいで会おう」と若い同僚に言ったら、通じなかった。この十年で、会館の名は二度変わっている。命名権を売ることが、市の財政の助けになるのは確かだろう。だが、施設の名は、そこで成人式を迎えたり、合唱の発表をしたりした人々が、思い出を語り合うときの目印でもある。市は、空いた壁を広告に貸すくらいのつもりかもしれないが、壁と名前とは違う。数年ごとに呼び名が入れ替われば、世代を超えて同じ場所を語ることができなくなってしまう。収入が必要なら、館内に広告を出してもらう、寄付を募って協力者の名を掲示するなど、名前に手をつけない方法を先に試みるべきだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0007-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"命名権を売って収入を得なければ、古い施設を直すことは難しい。",
+					"施設の名前が、数年ごとに変わってしまうのは好ましくない。",
+					"施設の名前は、市民の思い出と深く結び付いている。",
+					"施設の名前よりも、使いやすさのほうが大切である。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A says that giving directions becomes hard if the name changes with each contract; B says that a name replaced every few years stops generations from talking about the same place. That repairs depend on this money is A's view. The link with memories is made by B only. Putting the state of the building before its name is A's view, while B holds the name dear.",
+					"ja": "Aは契約のたびに名前が変わると道案内もままならないと述べ、Bは数年ごとに呼び名が入れ替われば世代を超えて同じ場所を語れなくなると述べている。命名権の収入がなければ修理が先送りになるというのはAだけの考えである。思い出との結び付きに触れているのはBだけである。名前よりも使える状態が大切だとしているのはAだけで、Bは名前を重く見ている。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0007-2",
+				"stem": "公共施設の命名権を売ることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは施設の改善につながると述べ、Bは市の収入は増えないと述べている。",
+					"Aは条件を付けたうえで認め、Bはほかの方法を優先すべきだと述べている。",
+					"AもBも、元の名称を残しておくのであれば問題はないと述べている。",
+					"Aは契約を長くすべきだと述べ、Bは契約を短くすべきだと述べている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A values the repairs and asks for conditions: a company that will stay and the old name kept on signs. B wants advertising inside or donations tried first. B admits that the sale helps the city's finances. B says nothing in favour of shorter contracts; names changing often is what troubles B. Keeping the old name on signs is A's condition only.",
+					"ja": "Aは屋根や照明が直ったことを評価し、長く続ける企業を選ぶことや元の名称を残すことを条件に認めている。Bは館内の広告や寄付など、名前に手をつけない方法を先に試みるべきだとしている。Bも財政の助けになることは認めているので、収入が増えないとは述べていない。Bは名前が何度も変わることを問題にしており、契約を短くすべきだとは述べていない。元の名称を残すという条件を挙げているのはAだけである。"
+				}
+			}
+		]
 	}
 ]

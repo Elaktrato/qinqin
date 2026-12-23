@@ -462,5 +462,121 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "方言が消えていくのは、若い人が使わなくなったからだとよく言われる。だが、夏に帰省したとき、私は別のことに気づいた。隣の人と威勢のいい土地の言葉でしゃべっていた祖母が、私のほうへ向き直ったとたん、よそ行きの言葉に切り替えたのである。わからないと困るだろう、という気遣いなのだ。ありがたいことだが、聞かされたことのない言葉を、使えるようになるはずもない。方言は、話す人がいなくなるより先に、若い世代に向けられなくなるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0023-1",
+				"stem": "方言が消えていくことについて、筆者はどのように考えているか。",
+				"choices": [
+					"年配の人が若い人に方言で話さなくなることから始まっている。",
+					"相手に通じる言葉を選んだ結果なので、受け入れるべきである。",
+					"若い人が方言に関心を失い、使おうとしなくなったことが原因である。",
+					"年配の人どうしでも、方言で話すことが少なくなってきている。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last sentence says that before its speakers are gone, dialect stops being addressed to the young, and the grandmother's switch is the example. That the young stopped using it is the common view that the writer sets against this. The grandmother does speak dialect with her neighbour. The writer is grateful for the consideration, but does not say that the loss should be accepted.",
+					"ja": "最後の文で、話す人がいなくなるより先に、方言が若い世代に向けられなくなると述べている。祖母が「私」に対して言葉を切り替えたことがその例である。若い人が使わなくなったからだというのは、よく言われる説明として挙げ、別の見方を示している。祖母は隣の人とは方言で話しているので、年配の人どうしで減っているとは言えない。気遣いを「ありがたい」とは言うが、方言が消えることを受け入れるべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "『町の水路をたどる』講演会にお申し込みの皆様\n\n11月8日（土）の講演会は、お申し込みが予定の人数を超えたため、会場を中央公民館から市民文化ホールに変更いたします。開演は予定どおり午後2時です。\nお手元の受講票は、会場名が変更前のままですが、そのままお使いいただけます。\n市民文化ホールには駐車場がございません。お車の方は、中央公民館の駐車場をご利用のうえ、午後1時15分に同館の正面玄関を出る送迎バス（無料、予約不要）にお乗りください。\nご都合が悪くなった方は、11月5日（水）までにお電話でお知らせください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0024-1",
+				"stem": "この講演会に車で行く人は、どうすればよいか。",
+				"choices": [
+					"市民文化ホールに車を止めて、2時までに受付を済ませる。",
+					"11月5日までに電話をして、送迎バスの席を予約しておく。",
+					"中央公民館で新しい受講票を受け取り、送迎バスに乗る。",
+					"中央公民館に車を止め、1時15分のバスで会場へ行く。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The new hall has no car park, so drivers park at 中央公民館 and take the 1.15 shuttle bus from there. The old ticket can be used as it is, so no new one is handed out. Parking at 市民文化ホール is not possible. The bus needs no booking; the call by 5 November is for people who can no longer come.",
+					"ja": "市民文化ホールには駐車場がないので、中央公民館に車を止め、そこから出る午後1時15分の送迎バスに乗る。受講票はそのまま使えるので、新しいものを受け取る必要はない。市民文化ホールに車を止めることはできない。送迎バスは予約が要らず、11月5日までの電話は、都合が悪くなった人がするものである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "引っ越した先の町で、いつものようにプラスチックの容器を洗って資源の袋に入れたところ、収集されずに残されていた。ここでは燃えるごみなのだという。ずいぶん遅れた町だ、と初めは思った。ところが聞いてみると、この町ではごみを燃やした熱で温水プールを温めており、容器を遠くの工場まで運んで再生するよりも無駄が少ないのだそうだ。同じ物でも、その先に何が待っているかによって、正しい捨て方は変わる。分別の表に書かれているのは、物の性質というより、町の事情なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0025-1",
+				"stem": "ごみの分別について、筆者が言いたいことは何か。",
+				"choices": [
+					"容器の汚れ具合によって、資源になるかどうかが変わる。",
+					"町ごとに分け方が違うと住民が混乱するので、統一するべきである。",
+					"正しい分け方は、集めた後にどう処理されるかによって決まる。",
+					"容器は再生するよりも、燃やして熱を利用するほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The same item is rightly thrown away in different ways depending on what comes next (その先に何が待っているか), so the sorting table shows the town's circumstances. The writer was surprised by the difference but does not ask for one rule for all. Burning being less wasteful is a fact about this town, not a general claim. The container was washed, and dirt is not what decided the matter.",
+					"ja": "「その先に何が待っているか」、つまり集めた後の処理のしかたによって正しい捨て方は変わり、分別の表はその町の事情を表していると述べている。町による違いに驚いてはいるが、統一するべきだとは述べていない。燃やすほうが無駄が少ないのはこの町の場合で、どこでもそうだとは言っていない。容器は洗ってあり、汚れ具合で扱いが変わったのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "字が汚いと言われ続けてきた私は、一念発起して、通信講座で練習したことがある。おかげで、仕事の打ち合わせの記録も見違えるほど整った。ところが、後で読み返すと、どの行も同じ顔をしていて、どこが肝心だったのかが伝わってこない。以前の記録では、慌てて書き殴った箇所こそ、話が大きく動いたところだったのだ。人に渡す書類なら、丁寧に書くに越したことはない。だが、自分のための覚え書きでは、字の乱れもまた、書き留めた内容の一部なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0026-1",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"人に渡す書類でも、重要な箇所は勢いのある字で書くほうがよい。",
+					"自分用の記録では、字の乱れが大事な箇所を知る手がかりになる。",
+					"字を整えることに気を取られると、話の内容を聞き逃してしまう。",
+					"丁寧な字で書いた記録ほど、後で読み返したときに理解しやすい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In the old notes the scrawled parts were where the talk took a turn, so in notes for oneself the untidiness is part of the content. The neat notes were the ones that did not show what mattered. For papers given to others the writer recommends careful writing. Missing what is said because of attention to one's hand is not mentioned; the trouble appeared only on rereading.",
+					"ja": "以前の記録では、書き殴った箇所が、話の大きく動いたところだったので、自分のための覚え書きでは字の乱れも内容の一部だと述べている。整った字の記録は、読み返しても肝心なところが伝わらなかったので、理解しやすいというのは逆である。人に渡す書類は丁寧に書くのがよいとしている。問題は読み返したときのことで、話を聞き逃したとは述べていない。"
+				}
+			}
+		]
 	}
 ]

@@ -665,5 +665,166 @@
 				"reading": "かみつ"
 			}
 		}
+	},
+	{
+		"id": "n1-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "島々への物資の輸送は、港のそばの廃校を（　　）にして進められた。",
+		"choices": [
+			"観点",
+			"焦点",
+			"拠点",
+			"要点"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "拠点: a base from which activities are carried out, here the former school from which supplies are sent out. 焦点 is the focus of attention or of a lens, 観点 is a point of view, and 要点 is the main point of a talk or text; none of them is a place one works from.",
+			"ja": "「拠点」は活動の足場となる場所のことで、物資を送り出す場所として使われた廃校に合う。「焦点」は関心や議論が集まるところ、「観点」は物事を見るときの立場、「要点」は話や文章の大切なところを表し、いずれも活動の足場となる場所は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "拠点",
+				"reading": "きょてん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "当社では、長年にわたって蓄積してきた在庫管理の（　　）を、ほかの小売店にも有料で提供している。",
+		"choices": [
+			"ノウハウ",
+			"ポリシー",
+			"キャパシティー",
+			"モチベーション"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ノウハウ: practical know-how, which is built up over years and can be sold to others. ポリシー is a policy or principle one follows, モチベーション is motivation, and キャパシティー is capacity; these are not practical knowledge that one builds up and then provides to other shops for a fee.",
+			"ja": "「ノウハウ」は、経験を通じて身に付けた実際的な知識や技術のことで、「蓄積する」「提供する」と結び付く。「ポリシー」は守っている方針、「モチベーション」は物事に取り組む意欲、「キャパシティー」は受け入れられる量や能力の大きさを表し、長年蓄積してほかの店に有料で提供するものとしては合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ノウハウ",
+				"reading": "のうはう"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎日同じ献立では飽きられてしまうので、盛り付けや器で（　　）を変えるようにしている。",
+		"choices": [
+			"手先",
+			"目先",
+			"先々",
+			"口先"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "目先を変える: to give something a fresh look so that people do not get bored, here by serving the same dishes differently. 目先 is what is right before one's eyes, hence also how things look at the moment. 口先 is mere words, as in 口先だけの約束, 手先 is the fingertips, or someone used as a tool by others, and 先々 is the distant future.",
+			"ja": "「目先を変える」は、飽きられないように、見た目や趣向を変えて新鮮な感じを出すこと。「目先」は目の前のことを表し、そこからその場の見た感じも表す。「口先」は「口先だけの約束」のように本心の伴わない言葉、「手先」は指先や、人に使われて働く者、「先々」はずっと後のことを表し、「〜を変える」の形で献立の見た目を新しくするという意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "目先",
+				"reading": "めさき"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "作品を（　　）なしに見てもらうため、この展覧会では作者の名前も受賞歴も伏せてある。",
+		"choices": [
+			"先入観",
+			"人生観",
+			"優越感",
+			"義務感"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "先入観: a preconceived idea, here the one a visitor would form on learning who made the work and what it has won. 人生観 is one's view of life, 優越感 is a feeling of superiority, and 義務感 is a sense of duty; hiding the name and the prizes would not keep any of these away.",
+			"ja": "「先入観」は、実際に見聞きする前に作られた思い込みのこと。作者の名前や受賞歴を知ると、作品を見る前から評価が決まってしまうおそれがあるので、伏せてあるのである。「人生観」は人生についての考え方、「優越感」は自分が他人より優れているという気持ち、「義務感」はしなければならないという気持ちを表し、いずれも名前や受賞歴を伏せることで防げるものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "先入観",
+				"reading": "せんにゅうかん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彫刻家は一本の丸太を半年かけて彫り、今にも飛び立ちそうな鳥の像に（　　）。",
+		"choices": [
+			"切り上げた",
+			"取り上げた",
+			"繰り上げた",
+			"仕上げた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "NをXに仕上げる: to finish N off as X, here to turn the log into the finished figure of a bird. 切り上げる is to stop something earlier than planned or to round up, 繰り上げる is to move up a date or rank, and 取り上げる is to pick up, to take away, or to take up as a topic.",
+			"ja": "「仕上げる」は、最後まで手を加えて完成させること。「丸太を鳥の像に仕上げる」は、丸太を彫って像として完成させたという意味になる。「切り上げる」は途中で終わりにすることや端数を一つ上の位に加えること、「繰り上げる」は日時や順位を早めたり上げたりすること、「取り上げる」は手に取ること、奪うこと、話題や問題として扱うことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "仕上げる",
+				"reading": "しあげる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "トンネルの工事は、調査では見つからなかった地下水という難題に（　　）した。",
+		"choices": [
+			"対面",
+			"密着",
+			"直面",
+			"直結"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "難題に直面する: to be faced with a hard problem. 対面 is meeting a person face to face, 直結 is being directly linked to something, and 密着 is sticking close to something or someone; none of them expresses coming up against a problem.",
+			"ja": "「直面」は、困難な事態や問題にじかに向き合うこと。「対面」は人と顔を合わせること、「直結」は「生活に直結する問題」のように直接結び付くこと、「密着」は「地域に密着した店」のようにぴったりとくっついて離れないことで、いずれも困難な問題にぶつかることは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "直面",
+				"reading": "ちょくめん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "対談で話を十分に引き出すには、相手の経歴や著書について（　　）をしておくことが欠かせない。",
+		"choices": [
+			"下敷き",
+			"下積み",
+			"下書き",
+			"下調べ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "下調べ: looking something up beforehand, here the other person's career and books. 下書き is a rough draft written before the final version, 下積み is the years spent in a low position before one is recognised, and 下敷き is a sheet laid underneath, or a work on which another is modelled.",
+			"ja": "「下調べ」は、必要なことを前もって調べておくこと。「下書き」は清書の前に試しに書くこと、「下積み」は人の下で働き、まだ力を認められていない状態やその期間を表す。「下敷き」は物の下に敷くもの、または作品などの手本にしたもののことで、いずれも前もって調べるという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "下調べ",
+				"reading": "したしらべ"
+			}
+		}
 	}
 ]

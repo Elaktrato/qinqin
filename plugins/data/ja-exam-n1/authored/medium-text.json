@@ -702,5 +702,181 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-medium-text-0022",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "看護師になって最初に教わったことの一つに、痛みの尋ね方がある。「まったく痛まない状態を0、考えられる最もひどい痛みを10とすると、今はいくつですか」。痛みは外から見えない。数字で答えてもらえば、昨日より増したか減ったかを記録でき、医師にも伝えやすい。合理的な方法だと、私は信じて疑わなかった。\n\n手術を終えた七十代の男性は、何度尋ねても「3くらいかな」と答えた。記録の上では順調そのものである。ところがある朝、病室のカーテンが閉まったままなのに気づいた。庭を眺めるのが何よりの楽しみだと聞いていたのに、である。開けないんですかと声をかけると、男性は少し間を置いて、「あそこまで手を伸ばすのが、ちょっとね」と笑った。\n\n3という数字は、うそではなかったのだろう。若い頃に大けがをしたというその人にとって、10の痛みは私の想像も及ばないところにあり、それに比べれば今は3だったのだ。数字は、同じ人の昨日と今日を比べるのには役に立つ。しかし、その3が毎日の暮らしから何を奪っているのかまでは、教えてくれない。\n\n今も私は、まず数字を尋ねる。ただ、その後に必ず、「それで、できなくて困っていることはありませんか」と付け加える。返ってくるのはたいてい、カーテンのような、小さな話である。だが、そこから治療の見直しが始まることも、決して珍しくない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0022-1",
+				"stem": "男性が「3くらいかな」と答えたのはなぜだと、筆者は考えているか。",
+				"choices": [
+					"手術の後の回復が順調で、普段の動作に困ることがなかったから",
+					"過去に経験した激しい痛みと比べて、今の痛みを捉えていたから",
+					"看護師に心配をかけまいとして、実際より痛みを軽く見せようとしたから",
+					"痛みを数字で表すのが苦手で、いつも同じ数字を答えていたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Paragraph 3: the man had once been badly injured, and compared with that extreme the present pain was a 3. The writer thinks the number was not a lie, so he was not playing it down. He could not reach the curtain, so he did have trouble with everyday movements; things were going well only on paper. That he found it hard to use numbers is not said.",
+					"ja": "第三段落で、若い頃に大けがをした男性にとって、その経験を基準にすれば今の痛みは3だったのだと推測している。「うそではなかったのだろう」とあるので、心配をかけないように軽く見せたとは考えていない。カーテンに手を伸ばせなかったのだから、動作に困っていなかったわけではなく、順調なのは「記録の上で」のことである。数字で表すのが苦手だったとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0022-2",
+				"stem": "患者の痛みについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"人によって基準が違うので、数字を記録しても治療の役には立たない。",
+					"患者は本当の痛みを隠すので、数字を信用してはならない。",
+					"数字とは別に、生活にどんな支障があるかを聞く必要がある。",
+					"患者の様子をよく見れば、痛みの強さは数字よりよくわかる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer still asks for the number, then asks what the patient cannot do, because the number does not show what the pain takes away. It is said to be useful for comparing one person's yesterday and today. The man was not hiding anything by saying 3. The curtain was noticed by looking, but it was a clue to his difficulties, and judging the strength of pain by eye is not recommended.",
+					"ja": "数字は毎日の暮らしから何が奪われているかを教えてくれないので、数字を尋ねた後に、困っていることを聞いている。同じ人の昨日と今日を比べるには役に立つと述べており、記録が無駄だとは考えていない。男性の答えもうそではなかったとしているので、信用してはならないというのも合わない。カーテンの様子は困っていることを知るきっかけになったのであって、見れば痛みの強さがわかるとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0023",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "城下町で観光案内のボランティアを始めて八年になる。初めの頃は、史料で調べたことを順に並べては、客のあくびを誘っていた。そこで、反応を見ながら話し方を磨いた。笑いの起きた言い回しは残し、退屈そうな顔をされた年号は省く。やがて私の案内は評判になり、指名まで入るようになった。\n\nことに好評だったのが、門の柱に残る刀傷の話である。主君を逃がすため、若い家来がたった一人で敵を食い止めたという。ある日、その話を聞き終えた年配の客が、遠慮がちに口を開いた。「私はその家の者ですが、うちでは、仲間と三人だったと聞いております」。\n\n慌てて昔のノートを開くと、確かに「三人」と書いてある。いつ一人になったのか、どうしても思い出せない。うそをついた覚えはない。ただ、一人と言ったほうが、客は身を乗り出してくれた。その顔に応えているうちに、話が少しずつ形を変えていたのだ。__話を育てたのは私だが、水をやったのは客だった__。\n\n以来、客の少ない冬になると、私は自分の案内を録音し、ノートと突き合わせている。面白く話すことを諦めたわけではない。だが、話というものは、放っておけば聞き手の喜ぶほうへ枝を伸ばしていく。しかも、伸びたことに、話している本人がいちばん気づかないのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0023-1",
+				"stem": "__話を育てたのは私だが、水をやったのは客だった__とは、どういうことか。",
+				"choices": [
+					"客の反応に合わせて話すうちに、内容が事実から離れたということ",
+					"客を喜ばせるために、うそと知りながら話を作ったということ",
+					"客の質問に答えようと調べるうちに、話が詳しくなったということ",
+					"客から教わった事実を加えるうちに、話がより正確になったということ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Three men became one because listeners leaned forward at \"one\"; the writer changed the story, and the audience's reactions drove the change. The visitor's correction came later and showed how far the story had drifted. The writer has no memory of lying (うそをついた覚えはない), and nothing is said about looking things up to answer questions.",
+					"ja": "客が身を乗り出す顔に応えているうちに、「三人」が「一人」に変わっていた。話を変えたのは「私」だが、そうさせたのは客の反応だという意味である。客の指摘は、話が変わった後に受けたもので、それで話が育ったのではない。「うそをついた覚えはない」とあるので、うそと知りながら作ったのでもない。質問に答えるために調べたという話はない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0023-2",
+				"stem": "筆者が録音とノートを突き合わせるのは、何のためか。",
+				"choices": [
+					"客に受けた言い回しを書き留めて、話し方をさらに磨くため",
+					"客に誤りを指摘されたとき、すぐに根拠を示せるようにするため",
+					"面白さは求めず、史料に書いてあることだけを話すようにするため",
+					"自分でも気づかないうちに話が変わっていないか、確かめるため"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The last paragraph: a story grows towards what listeners like, and the teller is the last to notice, so the writer checks it against the notes. Keeping lines that went down well is what the writer did in the early years. Having evidence ready for visitors is not mentioned, and the writer has not given up on being entertaining.",
+					"ja": "話は聞き手の喜ぶほうへ変わっていき、話している本人がそれに最も気づかないので、元のノートと比べて確かめている。受けた言い回しを残して話し方を磨いたのは、以前にしていたことである。客に根拠を示すためとは述べていない。「面白く話すことを諦めたわけではない」とあるので、史料の内容だけを話そうとしているのでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0024",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "職場のコーヒーメーカーが新しくなった。一杯に三分かかった古い機械と違い、今度のはボタンを押せば二十秒で済む。誰もが喜んだ。ところが半年ほどたつと、隣の部署の動きがさっぱり耳に入ってこないことに気づいた。以前は、あちらで何に困っているのか、誰に聞いたというわけでもなく、いつの間にか知っていたはずなのに。\n\n思い当たるのは、あの三分間である。前の人のコーヒーが入るまで、次の人は待つしかない。並んで黙っているのも気詰まりで、どちらからともなく口を開く。天気の話で終わることもあれば、「実は今、困っていて」と続くこともあった。\n\n会社も問題に気づいたらしく、金曜の午後に三十分の「雑談の時間」が設けられた。しかし、さあ話してくださいと言われると、不思議なほど話すことがない。当たり障りのない話題を順番に出し合い、時計を気にしながら終わる。これでは会議と変わらない。\n\n雑談には、雑談以外の名目が要るのだと思う。コーヒーを待っているだけだから、話は途中で終わってもかまわないし、無理に始める必要もない。中身を期待されていないからこそ、かえって大事なことが口をついて出る。無駄を省いたつもりで、私たちは、話すともなく話せる場所まで省いてしまったのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0024-1",
+				"stem": "「雑談の時間」がうまくいかなかったのはなぜだと、筆者は考えているか。",
+				"choices": [
+					"仕事の話を避けようとして、話題が限られてしまったから",
+					"話すこと自体が目的になり、気軽に話せなくなったから",
+					"ほかの部署の人とは、共通の話題が見つからなかったから",
+					"時間が三十分では短く、話が途中で終わってしまうから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The last paragraph says small talk needs some other pretext; when people are told to talk, something is expected of them and nothing comes. That talk may break off halfway is an advantage of waiting for coffee, not a fault, and since people had nothing to say and kept an eye on the clock, the half hour was not too short. The bland topics came from having to say something, and avoiding work talk or lacking common topics with other departments is not mentioned.",
+					"ja": "雑談には雑談以外の名目が必要で、中身を期待されないからこそ話が出てくると述べている。話すために集められると、それが失われるのである。話が途中で終わってもかまわないというのは、コーヒーを待つ間の雑談のよい点として挙げられている。また、話すことがなく、時計を気にしながら終わったのだから、時間が短かったのでもない。当たり障りのない話題になったのは話すように求められたからで、仕事の話を避けたとも、ほかの部署と共通の話題がなかったとも述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0024-2",
+				"stem": "筆者がこの文章で最も言いたいことは何か。",
+				"choices": [
+					"仕事の効率を上げるには、待ち時間をなくすことが欠かせない。",
+					"職場の雑談を増やすには、会社が機会を用意しなければならない。",
+					"大事なことは雑談に頼らず、会議の場で伝え合うべきである。",
+					"無駄に見えた待ち時間が、職場で情報が伝わる場になっていた。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Cutting the three-minute wait also cut the place where people learned what was going on next door. The company did provide an occasion, and it failed. The writer does not want talk moved into meetings; being like a meeting is the criticism. Removing waiting time is what brought the loss about.",
+					"ja": "三分の待ち時間を省いたことで、隣の部署の様子が自然に伝わる場所まで失われた、というのが筆者の主張である。会社が用意した「雑談の時間」はうまくいかなかった。「これでは会議と変わらない」と批判しているので、会議で伝え合うべきだという考えではない。待ち時間をなくしたことは、問題の原因として述べられている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0025",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "裁判員の候補になったという通知が届いたとき、正直に言えば、迷惑だと思った。仕事を休まなければならないし、人を裁くことなど、素人にできるはずがない。それでも結局選ばれて、数日間、法廷に通うことになった。評議（注）の中身は口外できないが、その間に私自身に起きたことなら、話してもよいだろう。\n\n初日、起訴状が読み上げられるのを聞いて、私は早くも結論を出していた。新聞で事件の記事を読むときと同じで、ひどい話だと思っただけである。ところが、証人の話を聞くたびに、それが揺らぐ。「見た」という一言にも、どこから、どのくらいの明るさで、という問いがついて回る。わかったつもりでいたことが、一つ、また一つと、確かめなければならないことに変わっていった。判決の日よりも、__その変化__のほうが、今も強く心に残っている。\n\n元の暮らしに戻って、変わったことといえば、事件の報道に触れても、以前のようにすぐには腹を立てられなくなったことくらいだ。歯切れが悪くなった、と妻は笑う。そのとおりだと思う。だが、わからないと感じるのは、知らないからだとは限らない。何を確かめるべきかを知った人間は、知らなかった頃よりも、かえって簡単にはわからなくなるのである。\n\n（注）評議：判決の内容を決めるために、裁判官と裁判員が話し合うこと"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0025-1",
+				"stem": "__その変化__とは、どのようなことか。",
+				"choices": [
+					"素人には無理だという思いが、裁く自信に変わったこと",
+					"被告人に対する怒りが、証人の話を聞くうちに同情に変わったこと",
+					"明らかだと思っていたことに、確認すべき点が見えてきたこと",
+					"証人の話を、初めからうそだと疑うようになったこと"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It refers to the sentence before: what the writer thought was understood turned, one thing after another, into something to be checked. No sympathy for the accused is mentioned. The doubts about laypeople judging come from before the trial, and no confidence is said to replace them. Asking from where and in what light is checking a statement, not assuming that it is a lie.",
+					"ja": "直前の「わかったつもりでいたことが…確かめなければならないことに変わっていった」を指している。被告人に同情したとは述べていない。素人にはできないという思いは裁判の前のもので、それが自信に変わったとも書かれていない。どこから、どのくらいの明るさで見たのかと問うのは、証言を確かめることであって、初めからうそだと決めつけることではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0025-2",
+				"stem": "この経験を通して、筆者はどのように考えるようになったか。",
+				"choices": [
+					"確かめるべき点を知るほど、物事を簡単には判断できなくなる。",
+					"専門的な知識を持たない人は、事件について判断するべきではない。",
+					"事件の報道には誤りが多いので、すぐに信じてはならない。",
+					"人を裁く責任は重いので、感情を表に出さないほうがよい。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last sentence: someone who has learned what has to be checked no longer understands things so easily. That laypeople cannot judge was the feeling at the start. The reports are not called wrong; it is the writer's own way of taking them in that changed. The writer no longer gets angry at once because judging has become harder, not in order to hide feelings.",
+					"ja": "最後の文で、何を確かめるべきかを知った人間は、かえって簡単にはわからなくなると述べている。素人にはできないというのは、通知を受けたときの気持ちである。報道に誤りが多いとは述べておらず、変わったのは筆者自身の受け止め方である。すぐに腹を立てられなくなったのは、簡単に判断できなくなったからで、感情を隠すべきだと考えたからではない。"
+				}
+			}
+		]
 	}
 ]

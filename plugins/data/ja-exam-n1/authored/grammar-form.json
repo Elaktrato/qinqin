@@ -747,5 +747,190 @@
 			"en": "〜ば、それに越したことはない: if so, nothing could be better. The speaker admits that staying away from doctors is best and then adds a reservation. 限ったことではない is it is not limited to that, ほかならない is it is nothing other than, and 相違ない is it is without doubt that; none of them judges something as the best case.",
 			"ja": "「〜ば、それに越したことはない」は、そうであればそれが一番よいという意味である。医者にかからないのが最善だと認めたうえで、検診は勧めている。「それに限ったことではない」はそれだけの話ではない、「それにほかならない」はまさにそれである、「それに相違ない」は間違いなくそれであるという意味で、最も望ましいという評価は表さない。"
 		}
+	},
+	{
+		"id": "n1-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "初舞台で、せりふを丸ごと忘れてしまったときの恥ずかしさ（　　）。今でも夢に見るほどだ。",
+		"choices": [
+			"といったらなかった",
+			"とは限らなかった",
+			"に越したことはなかった",
+			"といったところだった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nといったらない: N is beyond words, extreme; the scene still comes back in dreams. とは限らなかった is it was not necessarily so, に越したことはなかった is it would have been best, and といったところだった puts something at about a certain level, usually not a high one.",
+			"ja": "「Nといったらない」は、Nの程度が言葉で表せないほど激しいことを表し、今でも夢に見るという内容と合う。「とは限らない」は必ずそうだとは言えない、「に越したことはない」はそのほうがよいという意味である。「といったところだ」は、だいたいその程度だという見積もりを表し、普通、程度が非常に高いことを強調する言い方ではない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-toittaranai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "父に高い自転車を買ってもらった（　　）、今さら電車通学に戻るわけにもいかない。",
+		"choices": [
+			"とたんに",
+			"手前",
+			"拍子に",
+			"きり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vた手前: having done V, one has to keep up appearances towards someone and cannot easily act otherwise; here the bicycle was the father's present. とたんに is the moment something happened, 拍子に is at the moment of doing something, by accident, and きり is that after doing it, what one would expect next never happened.",
+			"ja": "「Vた手前」は、そうした以上、相手に対する体面があって別の行動は取りにくいという意味で、「戻るわけにもいかない」と合う。「とたんに」はその直後に別のことが起こったこと、「拍子に」はその動作の弾みで思いがけないことが起こったこと、「きり」はその後、当然あるはずのことがないままであることを表し、父への体面のためにできないという内容につながらない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "彼女の講演は、話の中身（　　）、聞き手を引き込む間の取り方が見事だった。",
+		"choices": [
+			"にかまけて",
+			"をよそに",
+			"といえども",
+			"もさることながら"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nもさることながら: N is of course good or important, but what follows even more so. The content was good, and the timing was splendid. をよそに is paying no heed to N, にかまけて is being so taken up with N that one neglects other things, and といえども is even N, which would lead to something contrary to what one expects of N.",
+			"ja": "「Nもさることながら」は、Nももちろんそうだが、後に述べることはそれ以上だという意味で、中身の良さに加えて間の取り方をほめている。「をよそに」は「周囲の心配をよそに」のように、Nを気にかけずにという意味、「にかまけて」はNに気を取られてほかのことをおろそかにするという意味で、どちらも褒める内容につながらない。「といえども」はNであってもという意味で、後にはNから予想されることに反する内容が来る。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-mosarukotonagara"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（図書館で、係員が利用者に）\n「ご請求の資料は、担当の者が後ほどお席まで（　　）ので、少々お待ちください。」",
+		"choices": [
+			"お持ち願います",
+			"お持ちいたします",
+			"お持ちいただきます",
+			"お持ちになります"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The library's own staff will bring the material to the reader, so the humble お持ちいたします is right. お持ちになります is respectful and would raise the speaker's own colleague. お持ちいただきます and お持ち願います are for having the other person carry something, but here 担当の者 is the one who brings it.",
+			"ja": "資料を運ぶのは図書館側の「担当の者」なので、へりくだった言い方の「お持ちいたします」を使う。「お持ちになります」は尊敬の言い方で、利用者の前で身内の者を高めることになる。「お持ちいただきます」「お持ち願います」は、相手に持ってもらうときの言い方で、「担当の者が」運ぶというこの文には合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "叔母は小さな菓子屋を切り盛りする（　　）、町から消えた地名を調べて本にまとめた。",
+		"choices": [
+			"ともなく",
+			"からには",
+			"が早いか",
+			"かたわら"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vるかたわら: alongside one's main work, here running a small sweet shop. が早いか is the moment one thing happens, another follows, ともなく is without really meaning to do so (見るともなく見る), and からには is now that, so one must.",
+			"ja": "「Vるかたわら」は、主な仕事をしながら、その合間に別の活動も続けているという意味。「が早いか」は「ベルが鳴るが早いか教室を飛び出す」のように、すぐ次のことが起こること、「ともなく」は「見るともなく見る」のように、はっきりした意図なしにすること、「からには」はそうする以上は当然という意味で、二つの活動を並行して続けることは表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-katawara"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "冗談のつもりの一言でも、言われた本人（　　）、忘れられない傷になることがある。",
+		"choices": [
+			"にあたっては",
+			"にしては",
+			"にしてみれば",
+			"にかけては"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nにしてみれば: from N's point of view, here that of the person the remark was made to, not the one who made it. にしては is for (considering that it is N), にかけては is when it comes to (a skill or field), and にあたっては is on the occasion of; none of them takes up someone's viewpoint.",
+			"ja": "「Nにしてみれば」は、Nの立場から見ればという意味で、言った側と言われた側の受け止め方の違いを述べている。「にしては」はNという基準から考えると意外だということ、「にかけては」はその分野の能力が優れていることなど、「にあたっては」は物事を行う機会を表し、人の立場から見た感じ方を述べることはできない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（取材に答えて）\n「何分、四十年も前の（　　）、細かい経緯までは覚えておりませんが、それでもよろしければお話しします。」",
+		"choices": [
+			"こととて",
+			"おかげで",
+			"わりに",
+			"くせに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nのこととて: since it is N, a formal way to give a reason, often when asking for understanding; forty years have passed, so the speaker no longer knows the details. わりに is considering, for, and would lead to something unexpected, but forgetting details after forty years is what one would expect. くせに is a reproachful though, and おかげで is thanks to, normally for a good result.",
+			"ja": "「Nのこととて」は、Nなのでという理由を述べる改まった言い方で、事情を述べて相手に理解を求めるときなどに使う。「わりに」はNから予想される程度と合わないことを表すが、四十年も前のことなら、細かい経緯を忘れているのは予想どおりである。「くせに」は非難の気持ちを込めた逆接、「おかげで」は普通、よい結果の原因を表し、いずれも覚えていない理由を述べるこの文に合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-kototote"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（修理店で）\n「この古い機械も、部品さえ手に入れば（　　）が、新しく買うほうが安く済みますよ。」",
+		"choices": [
+			"直すにはあたらない",
+			"直すまでもない",
+			"直せないでもない",
+			"直すに直せない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vないでもない: it is not that one can't, so it may be possible in some way; a hesitant yes, fitting the condition 部品さえ手に入れば. 直すまでもない is there is no need to go so far as to repair it, 直すに直せない is wanting to repair it but being unable to, and 直すにはあたらない is it is not worth repairing; none of these would follow from having the parts.",
+			"ja": "「Vないでもない」は、まったくVないというわけではないという消極的な肯定を表す。部品があれば直すことも不可能ではないという意味になり、「部品さえ手に入れば」という条件と合う。「直すまでもない」はわざわざ直す必要がないこと、「直すに直せない」は直したくても直せないこと、「直すにはあたらない」は直すほどのことではないことを表し、いずれも部品が手に入った場合の結果としてはつながらない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "火事で焼けた寺の本堂が、宮大工たちの手で、少しずつ元の姿を取り戻し（　　）。",
+		"choices": [
+			"ようがない",
+			"がちである",
+			"かねない",
+			"つつある"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vつつある: a change is under way; it matches 少しずつ. かねない is there is a danger that something bad will happen, がちである is it tends to happen often (usually something undesirable), and ようがない is there is no way to do it, which contradicts the work the carpenters are doing.",
+			"ja": "「Vつつある」は、変化が今まさに進んでいる途中であることを表し、「少しずつ」と合う。「かねない」は悪い結果になるおそれがあること、「がちである」は好ましくないことが起こりやすいことを表すので、本堂が元の姿に戻るという好ましい変化には合わない。「ようがない」はそうする方法がないことを表し、大工たちの手で再建が進んでいるという内容と矛盾する。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-tsutsu"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この山道は、緩やかな下りがしばらく続く（　　）、いきなり岩をよじ登るような所に出たりと、実に変化に富んでいる。",
+		"choices": [
+			"からこそ",
+			"かと思えば",
+			"からといって",
+			"かのように"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜かと思えば: just when you think one thing, the contrary comes; the easy stretches and the steep rocks alternate. からといって is just because, and leads to a denial, かのように is as if, and からこそ is precisely because, which would make the gentle slope the reason for the rocks.",
+			"ja": "「〜かと思えば」は、対照的な二つの様子が入れ替わるように現れることを表し、緩やかな下りと険しい岩場が続くという内容に合う。「からといって」は、それだけの理由でという意味で、後には「とは限らない」のような否定的な判断が来ることが多い。「かのように」は実際とは違うことにたとえる言い方、「からこそ」は理由を強調する言い方で、下りが緩やかなことが岩場に出る理由になってしまう。"
+		}
 	}
 ]

@@ -234,5 +234,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、映画の字幕翻訳を仕事とする人が書いた文章である。\n\n字幕は、一秒につき四文字が目安だと言われる。五秒の台詞なら二十文字。俳優がどれほど早口でまくし立てても、観客が読める量は変わらない。だから、この仕事では、訳すことよりも捨てることのほうに頭を使う。そう説明すると、たいていの人は気の毒そうな顔をする。本当は全部伝えたいのでしょう、と。\n\n私も初めの数年はそう思っていた。駅で父と娘が別れる場面を訳したときのことだ。発車を待つホームで、父親は娘に向かってひっきりなしにしゃべる。向こうは雨らしい、傘は持ったか、昼は早めに食べろ、隣の席の人にはあいさつをしろ。私は一つでも多く詰め込もうと、削りに削って「雨だぞ　傘は？　昼は早めに　隣にあいさつ」という字幕を作った。情報の量でいえば、上出来のつもりだった。\n\n試写を見た先輩は、首をかしげて言った。「それで、__この人は何をしているの__」。質問の意味がわからず、傘や昼食の心配をしています、と私は答えた。先輩は黙ってもう一度その場面を映した。音を消して、である。父親は、娘の顔を見ていなかった。見ていたのは、ホームの時計だった。\n\nこの人は、別れの時を言葉で埋めて、少しでも先へ延ばそうとしているのだ。話の中身は、雨でも傘でも、実は何でもよかったのである。一晩考えた末に、私は「まだ三分ある」と書いた。原文のどこにもない台詞だった。\n\n原文にない言葉を作るのは、翻訳ではなく創作だ、と言う人もいる。__その批判はもっともだと思う__。父親は本当に娘の旅を案じていたのだ、と受け取る余地を、私は観客から奪ったのかもしれない。字数の制限さえなければ、私はすべてを訳し、判断は観客に任せていただろう。\n\nだが、すべてを訳せば判断せずに済むというのも、思い違いではないか。長い小説を訳す人も、一語ごとに何かを選び、何かを捨てている。ただ、言葉の量に紛れて、それが目立たないだけだ。二十文字の枠は、その選択を人目から隠すことを許さない。この人物は今、何をしているのか。それを自分で決めてからでなければ、一文字も書けないのである。\n\n制限に感謝している、などと言うつもりはない。あと五文字あれば、と思わない日はないのだ。それでも、捨てる言葉の前で立ち止まった時間の分だけ、私はあの父親のことをよく知っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0007-1",
+				"stem": "__この人は何をしているの__という問いで、先輩が伝えようとしたことは何か。",
+				"choices": [
+					"父親が話すことで何をしようとしているのかを、考えるべきだ。",
+					"父親の話した内容を、もっと短くわかりやすくまとめるべきだ。",
+					"父親が娘をどれほど心配しているかを、もっとはっきり表すべきだ。",
+					"父親が時計を見ていることを、字幕でも説明するべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Shown the scene without sound, the writer saw that the father was filling the time to put off the parting; the point is what he is doing by talking. The writer had already taken the talk as worry, and that is what the senior colleague did not accept. The clock is the clue to his aim, not something to be described in the subtitle, and making the contents shorter still would leave the same misunderstanding.",
+					"ja": "音を消した場面を見て、筆者は、父親が話し続けることで別れを先に延ばそうとしていることに気づいた。話の内容ではなく、話すことで何をしているのかを考えよ、という問いだったのである。心配だと受け取るのは筆者の初めの答えで、先輩はそれに納得しなかった。時計は父親の気持ちを知る手がかりで、字幕で説明せよというのではない。内容をさらに短くまとめても、父親の意図を捉えていないことに変わりはない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0007-2",
+				"stem": "__その批判はもっともだと思う__とあるが、なぜか。",
+				"choices": [
+					"先輩の意見に従っただけで、自分では判断していなかったから",
+					"字数が足りないために、観客に必要な情報をいくつも落としてしまったから",
+					"観客が別の受け取り方をする可能性を、なくしたかもしれないから",
+					"父親が娘を心配していたことに、後になって気づいたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The next sentence gives the reason: by choosing one reading, the writer may have taken from the audience the room to believe that the father was really worried. The contents were dropped on purpose, as they could have been anything. That he was worried is only another possible reading (余地), not something found out later. The writer thought about it all night and decided alone.",
+					"ja": "直後で、父親は本当に娘の旅を案じていたのだと受け取る余地を、観客から奪ったのかもしれないと述べている。話の中身は何でもよかったと考えて捨てたので、必要な情報を落としたことを認めているのではない。父親が心配していたというのは、ありうる受け取り方の一つで、後で気づいた事実ではない。字幕は一晩考えて自分で決めたものである。"
+				}
+			},
+			{
+				"id": "n1-long-text-0007-3",
+				"stem": "字数の制限について、筆者はどのように考えているか。",
+				"choices": [
+					"大切な情報を捨てさせるだけなので、できるだけ緩めるべきである。",
+					"観客が読む量を減らし、俳優の表情に集中できるようにする。",
+					"なくなれば、訳者は自分で判断をせずに訳せるようになる。",
+					"場面をどう捉えるかという判断から、訳者が逃げられないようにする。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The narrow frame does not let the translator hide the choice; nothing can be written before deciding what the character is doing. That without limits no judgement would be needed is called a mistake (思い違い), since every translator chooses. The effect on the audience's attention is not discussed. The writer does wish for five more characters, but does not say that the limit only takes away or should be loosened.",
+					"ja": "字数の枠は選択を隠すことを許さず、人物が何をしているのかを決めなければ一文字も書けないと述べている。制限がなければ判断せずに済むというのは「思い違い」だとしており、長い文章を訳す人も常に選んでいる。観客が俳優の表情に集中できるという効果には触れていない。「あと五文字あれば」とは思うが、制限が情報を捨てさせるだけのものだとも、緩めるべきだとも述べていない。"
+				}
+			}
+		]
 	}
 ]

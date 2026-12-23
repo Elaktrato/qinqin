@@ -278,5 +278,75 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、雑誌に載ったエッセイである。\n\n祖父が腰を痛めて入院し、その間、私が畑を預かることになった。家族の食べる分を作るだけの小さな畑である。久しぶりに足を踏み入れて、まず目についたのは、うね（注）が曲がっていることだった。どのうねも、真ん中のあたりで川のようにゆるく蛇行している。年を取って、まっすぐに土を盛ることも[1]。そう思うと、少し胸が痛んだ。\n\n種をまく前に、私はすべてのうねを作り直した。端から端までひもを張り、それに沿って土を寄せていく。二日がかりの作業だったが、定規で引いたような列が並ぶと、我ながら見事な出来栄えだった。退院したら祖父に[2]つもりで、写真まで撮っておいた。\n\nところが、梅雨に入って最初の大雨が降った翌朝、畑は半分が水につかっていた。[3]。水は、私の作ったまっすぐなうねにせき止められ、行き場を失っていたのだ。祖父のうねは、目ではわからないほどのわずかな傾きに沿って、水を外へ逃がすように曲げられていたのである。\n\n病室でそのことを打ち明けると、祖父は怒りもせず、「おれも最初の年にやった」と笑った。六十年前、祖父もやはりまっすぐなうねを自慢に思い、水につかった畑の前で立ち尽くしたのだという。私が年のせいだと思い込んでいたあの曲線は、[4]。\n\n（注）うね：作物を植えるために、畑の土を細長く盛り上げた所"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0007-1",
+				"choices": [
+					"できなくなったのだろう",
+					"できなくてもかまわない",
+					"できないはずがない",
+					"できなかったわけではない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer sees the crooked ridges, puts them down to age and feels a pang: できなくなったのだろう, a guess that something once possible no longer is. できないはずがない (there is no way he can't) and できなかったわけではない (it is not that he couldn't) say that he could do it, which would not hurt, and できなくてもかまわない (it doesn't matter if he can't) does not fit 胸が痛んだ either.",
+					"ja": "曲がったうねを見て、年を取ったせいだと推測し、胸を痛めている場面なので、以前はできたことが今はできないと推し量る「できなくなったのだろう」が入る。「できないはずがない」は「できる」、「できなかったわけではない」は「できた」と述べることになり、どちらも胸が痛む理由にならない。「できなくてもかまわない」は問題にしない態度を表し、「胸が痛んだ」と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0007-2",
+				"choices": [
+					"感心させられる",
+					"感心してもらう",
+					"感心してくれる",
+					"感心してあげる"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer (私) hopes to have the grandfather admire the ridges: 祖父に感心してもらう. With くれる the grandfather would have to be the subject (祖父が), and it does not go with the writer's own intention, つもり. あげる would make the writer the one who admires, and 感心させられる would mean that the writer is impressed by the grandfather.",
+					"ja": "「つもり」の主語は「私」で、「祖父に」に続くので、祖父に見て褒めてほしいという意味の「感心してもらう」が入る。「感心してくれる」は「祖父が」を主語にする言い方で、「私」の意図を表す「つもり」とは合わない。「感心してあげる」では「私」が感心することになり、「感心させられる」では「私」が祖父の行いに感心することになる。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0007-3",
+				"choices": [
+					"それならそれでよい",
+					"それはさておくとしよう",
+					"それに越したことはない",
+					"それもそのはずである"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The next sentence explains why the field was flooded: the straight ridges held the water back. それもそのはずである (and no wonder) leads into such an explanation. それに越したことはない is nothing could be better, それならそれでよい is that is fine too, and それはさておくとしよう (let us leave that aside) would drop the subject, which the text goes on to discuss.",
+					"ja": "すぐ後で、水がまっすぐなうねにせき止められたという、畑が水につかった理由が説明されている。当然の結果だと述べて理由の説明につなげる「それもそのはずである」が入る。「それに越したことはない」はそれが最もよいこと、「それならそれでよい」はそうなっても構わないことを表し、水につかった畑には合わない。「それはさておくとしよう」は話題を変える言い方だが、後もこの話が続いている。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0007-4",
+				"choices": [
+					"私の失敗を見越して作られたものだったのである",
+					"まっすぐなうねに飽きて試したものだったのである",
+					"若い日の失敗から生まれたものだったのである",
+					"体への負担を減らすためのものだったのである"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The grandfather had made straight ridges in his first year, seen the field flooded and learned from it, so the curve is what came out of that failure and not a sign of age. He did not foresee the writer's mistake. The curve was for draining water, not for sparing his body, and he gave up straight ridges because of the flood, not because he was tired of them.",
+					"ja": "祖父も最初の年にまっすぐなうねを作り、畑を水につからせた。その経験から曲がったうねが生まれたのであり、年のせいではなかったとまとめるのが、文章の流れに合う。「私」の失敗を予想していたという話はない。曲げたのは水を逃がすためで、体の負担を減らすためではない。まっすぐなうねをやめたのも、飽きたからではなく、失敗したからである。"
+				}
+			}
+		]
 	}
 ]

@@ -550,5 +550,143 @@
 				"reading": "ちんれつ"
 			}
 		}
+	},
+	{
+		"id": "n1-kanji-reading-0034",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "情報の流出による損害をどう__償う__のか、会社からの説明はまだない。",
+		"choices": [
+			"つぐなう",
+			"まかなう",
+			"おぎなう",
+			"ともなう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "償う is read つぐなう: to make up for a wrong or a loss one has caused. おぎなう is written 補う (to supply what is missing); it is close in meaning, but it is not a reading of 償. まかなう is 賄う (to cover costs, to provide meals) and ともなう is 伴う (to go along with).",
+			"ja": "「償う」は「つぐなう」と読み、自分が与えた損害や犯した罪の埋め合わせをすることを表す。「おぎなう」は「補う」と書き、足りないものを足すことで、意味に近いところはあるが「償」の読み方ではない。「まかなう」は「賄う」で費用や食事を用意すること、「ともなう」は「伴う」で一緒に生じることや連れて行くことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "償う",
+				"reading": "つぐなう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0035",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "判定をめぐって審判の意見が割れ、大会本部の判断を__仰いだ__。",
+		"choices": [
+			"あえいだ",
+			"あおいだ",
+			"しのいだ",
+			"かついだ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "仰ぐ is read あおぐ: here, to ask someone in authority for a decision; it also means to look up at something. あえぐ is 喘ぐ (to gasp for breath), しのぐ is 凌ぐ (to get through a hardship, to surpass) and かつぐ is 担ぐ (to carry on the shoulder).",
+			"ja": "「仰ぐ」は「あおぐ」と読み、ここでは目上の人や上の機関に、教えや判断を求めることを表す。「空を仰ぐ」のように、上を見るという意味もある。「あえぐ」は「喘ぐ」で苦しそうに息をすること、「しのぐ」は「凌ぐ」で困難に耐えることや相手を上回ること、「かつぐ」は「担ぐ」で肩に載せることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "仰ぐ",
+				"reading": "あおぐ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0036",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "廃線が決まった路線を走る木の床の車両は、乗り合わせた人々の__郷愁__を誘った。",
+		"choices": [
+			"きょうしゅ",
+			"ごうしゅう",
+			"こうしゅう",
+			"きょうしゅう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "郷愁 is read きょうしゅう: longing for one's home or for the past. 郷 is きょう here, as in 故郷 (こきょう); ごう is its reading in words such as 近郷 (きんごう), but not in this word, so ごうしゅう is out. 愁 has a long vowel, しゅう, as in 哀愁 (あいしゅう), so きょうしゅ is too short, and こうしゅう has こう where 郷 is read きょう in this word.",
+			"ja": "「郷愁」は「きょうしゅう」と読み、故郷や過ぎた昔を懐かしむ気持ちを表す。「郷」は「故郷（こきょう）」と同じく「きょう」と読む。「近郷（きんごう）」のように「ごう」と読む語もあるが、この語では使わない。「愁」は「哀愁（あいしゅう）」と同じく「しゅう」と伸ばすので、「きょうしゅ」は誤り。「こうしゅう」は「郷」の「きょう」を「こう」と取り違えたものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "郷愁",
+				"reading": "きょうしゅう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0037",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この年表には、江戸時代以降に町で起きた火事が__網羅__されている。",
+		"choices": [
+			"もうろ",
+			"こうろ",
+			"もうら",
+			"こうら"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "網羅 is read もうら: to cover everything without omission. 網 is もう, as in 通信網 (つうしんもう); こう is the reading of the similar-looking 綱, as in 要綱 (ようこう), so こうら and こうろ are out. 羅 is ら, as in 羅列 (られつ), not ろ, so もうろ is wrong too.",
+			"ja": "「網羅」は「もうら」と読み、残らず集めて収めることを表す。「網」は「通信網（つうしんもう）」と同じく「もう」と読む。「こう」は、形の似た「綱」の読み方で、「要綱（ようこう）」などに使うため、「こうら」「こうろ」は誤り。「羅」は「羅列（られつ）」と同じく「ら」と読み、「ろ」ではないので、「もうろ」も誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "網羅",
+				"reading": "もうら"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0038",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "夜学を開いて若者を教えたことが、のちの町の発展の__礎__となった。",
+		"choices": [
+			"みなもと",
+			"いしぶみ",
+			"いしがき",
+			"いしずえ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "礎 is read いしずえ: a foundation stone, and from that the foundation of something. いしぶみ is 碑 (a stone monument), いしがき is 石垣 (a stone wall) and みなもと is 源 (a source). みなもと would make sense in the sentence, but it is not a reading of 礎.",
+			"ja": "「礎」は「いしずえ」と読み、建物の土台の石、そこから物事の基礎を表す。「いしぶみ」は「碑」で、文字を刻んで記念に建てた石、「いしがき」は「石垣」で、石を積み上げた壁を表す。「みなもと」は「源」で、文の意味には合うが「礎」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "礎",
+				"reading": "いしずえ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0039",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "二枚の写真を__巧妙__に合成した絵はがきが、本物の風景として出回っていた。",
+		"choices": [
+			"きゅうみょう",
+			"こうみょう",
+			"こうしょう",
+			"こうびょう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "巧妙 is read こうみょう: clever and skilful, here of the way two photographs were combined. 巧 is こう, as in 技巧 (ぎこう); きゅう belongs to the similar-looking 朽, as in 不朽 (ふきゅう). 妙 is みょう, as in 微妙 (びみょう); しょう and びょう come from other characters containing 少, such as 抄 (しょう) and 秒 (びょう).",
+			"ja": "「巧妙」は「こうみょう」と読み、やり方が非常にうまいことを表す。「巧」は「技巧（ぎこう）」と同じく「こう」と読む。「きゅう」は形の似た「朽」の読み方で、「不朽（ふきゅう）」などに使う。「妙」は「微妙（びみょう）」と同じく「みょう」と読む。「しょう」は「抄」、「びょう」は「秒」のように、同じ「少」を含む別の漢字の読み方である。"
+		},
+		"tests": {
+			"word": {
+				"form": "巧妙",
+				"reading": "こうみょう"
+			}
+		}
 	}
 ]

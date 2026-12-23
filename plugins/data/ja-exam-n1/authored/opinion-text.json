@@ -234,5 +234,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-opinion-text-0007",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "学生時代の友人と、昔の旅行の話で言い合いになった。電車に乗り遅れたのはどちらのせいだったか、という他愛のない話である。以前なら、互いに相手のせいだと言い張り、笑って終わったはずだ。ところが、友人は携帯電話を取り出し、十年前のやり取りを画面に呼び出した。「ほら、寝坊したのは君だ」。確かにそう書いてある。私は謝り、話はそこで終わった。もう二度と話題に上ることもないだろう。\n\n誤りが正されたのだから、喜ぶべきことのはずだ。それなのに、__何かを取り上げられたような気がした__。考えてみれば、あの言い合いは、事実を決めるためのものではなかった。会うたびに少しずつ大げさになっていく話を、二人で作り直しては楽しんでいたのだ。記憶は、思い出すたびに今の自分たちに合うように編み直される。記録はそれをしない。十年前の言葉を、十年前のまま差し出してくるだけである。\n\nでは、何でも忘れるに任せるほうがよいのか。そう言い切れないのは、忘れてほしがる人が、しばしば、忘れられると得をする側にいるからだ。役所が会議の記録を残していなかったとき、「もう昔のことですから」と言うのは、決めた側であって、その決定のために立ち退いた側ではない。個人のけんかでも、「そんな昔のこと」と先に言い出すのは、たいてい傷つけたほうである。時がたてば水に流すのが大人の知恵だ、とよく言う。だが、その言葉も、誰の口から出たかによって、まるで意味が変わってしまう。\n\nつまり、記録か忘却かという問いの立て方が、そもそも間違っているのだろう。問うべきは、忘れてよいと決められるのは誰か、ということだ。電車の一件なら、忘れて困る人はいない。あいまいなまま、二人の間に置いておき、会うたびに好きなように語り直せばよい。だが、誰かが傷ついた出来事となると、話は別である。記録は残されなければならない。いつまでも相手を責め続けるためではない。もう忘れようと言えるのは傷ついた側であり、その人が自分からそう言える日が来るまで、代わりに覚えていてくれるものが要るからだ。\n\n記録は、忘れることの敵だと思われている。しかし、どこかに確かに残っているとわかっているからこそ、手放せる記憶もある。忘れるまいと固く握りしめた手を、そっと緩めさせる。それもまた、記録の働きなのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0007-1",
+				"stem": "__何かを取り上げられたような気がした__とあるが、なぜか。",
+				"choices": [
+					"楽しかったはずの旅行が、失敗の思い出に変わってしまったから",
+					"友人が昔のやり取りを残していたことを、知らされていなかったから",
+					"二人で昔の話を作り変えて楽しむことが、もうできなくなったから",
+					"自分のほうが間違っていたことを、友人にはっきり示されたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The quarrel was never about settling the facts: each time the two remade the story and enjoyed it, and the record put an end to that. The writer was shown to be wrong, but calls that something to be glad about. The trip is not said to have turned into a bad memory, and the writer does not complain about the friend having kept the messages.",
+					"ja": "あの言い合いは事実を決めるためのものではなく、二人で話を作り直して楽しむものだったのに、記録が出てきたことでそれが終わってしまったからである。間違いを示されたことは事実だが、筆者はそれを「喜ぶべきことのはず」だとしており、取り上げられたと感じた理由ではない。旅行が失敗の思い出に変わったとも、やり取りが残っていたことを知らされず不満だったとも述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0007-2",
+				"stem": "何でも忘れるに任せるほうがよいと、筆者が言い切れないのはなぜか。",
+				"choices": [
+					"記録が残っていなければ、同じ過ちが何度でも繰り返されてしまうから",
+					"忘れようと努めても、傷つけられた側はいつまでも忘れられないから",
+					"時がたつと、どちらが正しかったのかを誰も確かめられなくなるから",
+					"忘れようと言うのは、忘れられると都合のよい側であることが多いから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Paragraph 3: those who want things forgotten are often the ones who gain by it, such as the office that made the decision or the person who did the hurting. Finding out who was right is what the record did in the story of the train, but it is not the reason given here. The writer expects a day when the hurt person can say \"let us forget it\", so it is not that they never can. Repeated mistakes are not mentioned.",
+					"ja": "第三段落で、忘れてほしがる人は、しばしば「忘れられると得をする側」にいると述べ、決定をした役所や、けんかで傷つけたほうの例を挙げている。どちらが正しいかを記録で確かめたのは電車の話で、ここで挙げている理由ではない。傷ついた人が自分から忘れようと言える日が来ることを考えているので、いつまでも忘れられないと述べているのではない。同じ過ちが繰り返されるという話はない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0007-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"記録が残っていることで、傷ついた人は自分の意志で忘れられるようになる。",
+					"記憶は時とともに変わってしまうので、大切なことは記録で確かめるべきである。",
+					"記録は人との関係を壊すおそれがあるので、必要以上に残すべきではない。",
+					"過去の過ちを責め続けるために、どんな出来事も記録しておくべきである。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last two paragraphs say that the record remembers in the hurt person's place until they can let go, so it helps forgetting instead of standing against it. The loss of a pleasant quarrel is only the starting point, and the writer goes on to insist on records. That memory changes is described as a pleasure in harmless matters. Blaming for ever is denied as a purpose, and harmless matters may stay vague.",
+					"ja": "最後の二つの段落で、記録は、傷ついた人が自分から忘れようと言える日まで代わりに覚えておくもので、残っているからこそ手放せる記憶もあると述べている。友人との話は出発点にすぎず、筆者は傷ついた人がいる場合には記録を残さなければならないとしている。記憶が変わることは、害のない話では楽しみとして描かれている。「いつまでも相手を責め続けるためではない」とあり、誰も困らないことはあいまいなままでよいとも述べている。"
+				}
+			}
+		]
 	}
 ]

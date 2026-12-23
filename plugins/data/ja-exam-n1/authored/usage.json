@@ -550,5 +550,143 @@
 				"reading": "ゆうぼう"
 			}
 		}
+	},
+	{
+		"id": "n1-usage-0033",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "割り切る",
+		"choices": [
+			"彼は会議の途中で部長の話を割り切って、自分の意見を述べた。",
+			"これも生活のためだと割り切って、彼は気の進まない仕事を続けている。",
+			"二十年続いた友人との付き合いを、ささいなけんかで割り切ってしまった。",
+			"彼女は最後の力を割り切って、四十二キロを走り終えた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "割り切る: to take a clear-cut, practical view and stop worrying about one's feelings on the matter. Breaking off a friendship is 断ち切る, using one's last strength is 振り絞る, and cutting into someone's talk is 遮る.",
+			"ja": "「割り切る」は、感情やためらいを脇に置き、物事をはっきりと一つの考え方で片付けること。友人との付き合いを終わらせるのは「断ち切る」、最後の力を出すのは「振り絞る」、人の話を途中で止めるのは「遮る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "割り切る",
+				"reading": "わりきる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0034",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "まばら",
+		"choices": [
+			"小雨が降り出したせいか、朝の公園は人影もまばらだった。",
+			"弟は勉強への集中力がまばらで、一時間続く日もあれば、五分で飽きる日もある。",
+			"三人の兄弟は性格がまばらで、慎重な兄もいれば、大胆な弟もいる。",
+			"棚から落ちた花瓶は、床に当たってまばらに割れてしまった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "まばら: sparse, thinly scattered over a space. Characters that differ from one brother to another are ばらばら or まちまち, a vase breaks 粉々に, and concentration that varies from day to day has むら (むらがある).",
+			"ja": "「まばら」は、人や物の間が空いていて、数が少ない様子を表す。兄弟の性格がそれぞれ違うことは「ばらばら」や「まちまち」、花瓶が細かく割れる様子は「粉々に」と言う。集中力が日によって続いたり続かなかったりすることは「むらがある」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "疎ら",
+				"reading": "まばら"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0035",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "所定",
+		"choices": [
+			"今度の日曜日は、午後から友人と食事をする所定がある。",
+			"この部屋の温度は、一年を通じて所定に保たれている。",
+			"この薬は、所定の人にだけ強い副作用が出ることがあるという。",
+			"出場停止となった選手も、所定の手続きを経れば、次の大会から復帰できる。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "所定の: fixed or prescribed beforehand, here the procedure laid down in the rules (所定の手続き). A temperature that does not change is kept 一定に, an effect that shows in particular people is in 特定の人, and an arrangement for Sunday is a 予定.",
+			"ja": "「所定」は、前もって決められていることで、「所定の手続き」「所定の場所」のように「の」を付けて使うことが多い。温度が変わらないことは「一定に保たれている」、限られた人だけを指すときは「特定の人」、これからすることとして決めた事柄は「予定」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "所定",
+				"reading": "しょてい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0036",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "裏腹",
+		"choices": [
+			"彼は長年の親友を裏腹にして、秘密を競争相手に漏らした。",
+			"この封筒の裏腹に、差出人の住所と名前を書いてください。",
+			"華やかな店構えとは裏腹に、その店の経営は長く赤字が続いていた。",
+			"新しい道路の建設をめぐり、町の意見は裏腹に割れた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "裏腹: the opposite of what is said or appears, typically in 〜とは裏腹に. The back of an envelope is its 裏側 or 裏, a town split into two camps is 真っ二つに割れた, and betraying a friend is 裏切る.",
+			"ja": "「裏腹」は、言葉や見かけと実際とが反対であることで、「〜とは裏腹に」の形でよく使う。封筒の裏の面は「裏側」や「裏」、意見が大きく二つに分かれることは「真っ二つに割れる」、信頼に背くことは「裏切る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "裏腹",
+				"reading": "うらはら"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0037",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "重複",
+		"choices": [
+			"雨の日が三日も重複したので、洗濯物がまったく乾かない。",
+			"受けたい二つの授業の時間が重複していたので、片方を諦めるしかなかった。",
+			"山の頂には、春になっても雪が厚く重複している。",
+			"今朝は冷え込んだので、セーターの上にコートを重複して出かけた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "重複: the same thing being present twice, or two things overlapping, as with two classes held at the same time. Rain on several days in a row 続く, putting a coat on over a sweater is 重ねて着る or 重ね着する, and snow lying deep is 積もっている.",
+			"ja": "「重複」は、同じ物事が二つ以上重なること。二つの授業が同じ時間に行われるときにも使う。雨の日が何日もつながることは「続く」、服の上に服を着ることは「重ねて着る・重ね着する」、雪が降って高くたまっていることは「積もっている」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "重複",
+				"reading": "ちょうふく"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0038",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "実費",
+		"choices": [
+			"税金や保険料が引かれるので、給料の実費は二十万円に届かない。",
+			"この古い切手は、集めている人にとっては大変な実費があるそうだ。",
+			"冊子は無料で差し上げますが、郵送をご希望の方には送料の実費をご負担いただきます。",
+			"彼は売れない頃に書いた詩を集め、実費で出版した。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "実費: the actual cost incurred, with no profit added. Pay after deductions is 手取り, publishing at one's own expense is 自費で出版する, and what a stamp is worth is its 値打ち or 価値.",
+			"ja": "「実費」は、実際にかかった費用のことで、もうけを加えずに請求するときなどに使う。税金などを引いた後の給料は「手取り」、自分で費用を出すことは「自費」で、本の場合は「自費で出版する」と言う。切手などの物がどれほど貴重かは「値打ち・価値」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "実費",
+				"reading": "じっぴ"
+			}
+		}
 	}
 ]

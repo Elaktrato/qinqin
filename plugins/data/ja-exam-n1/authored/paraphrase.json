@@ -550,5 +550,143 @@
 				"reading": "てわけ"
 			}
 		}
+	},
+	{
+		"id": "n1-paraphrase-0033",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "その学校は、名の知れた画家を__破格の__条件で講師に迎えた。",
+		"choices": [
+			"かなり厳しい",
+			"多少あいまいな",
+			"並外れてよい",
+			"ごく標準的な"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "破格の: far beyond what is usual, here terms far better than teachers normally get, so 並外れてよい. かなり厳しい is rather strict, 多少あいまいな is somewhat vague, and ごく標準的な is quite standard, the opposite of going beyond the norm. All can describe terms, but none means exceptionally good.",
+			"ja": "「破格」は、普通の基準や慣例を大きく外れていること。有名な画家を講師に迎えるための「破格の条件」は、普通では考えられないほどよい条件なので、「並外れてよい」が最も近い。「かなり厳しい」「多少あいまいな」も条件について言えるが、例外的によいという意味はない。「ごく標準的な」は普通の基準どおりであることで、反対の意味になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "破格",
+				"reading": "はかく"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0034",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "彼は、失敗した人をわざと褒めてみせるような、__いやみな__話し方をする。",
+		"choices": [
+			"意地の悪い",
+			"なれなれしい",
+			"遠慮のない",
+			"もったいぶった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "いやみな: meant to make the other person feel bad, often indirectly, as when one praises somebody who has just failed; so 意地の悪い (spiteful). 遠慮のない is blunt, saying things straight out, もったいぶった is putting on airs or making something seem important, and なれなれしい is overfamiliar.",
+			"ja": "「いやみな」は、相手を不快にさせるようなことをわざと言ったりしたりする様子を表す。失敗した人をわざと褒めるのは相手を傷つけるためなので、「意地の悪い」が最も近い。「遠慮のない」は思ったことを率直に言う様子、「もったいぶった」は大事なことのように重々しく振る舞う様子、「なれなれしい」は親しくもないのに親しそうにする様子で、いずれも相手を不快にさせようという意図は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "いやみ",
+				"reading": "いやみ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0035",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "契約書には、__まぎらわしい__表現がいくつか使われていた。",
+		"choices": [
+			"古めかしい",
+			"取り違えやすい",
+			"堅苦しい",
+			"回りくどい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "まぎらわしい: easily confused with something else, so 取り違えやすい (easy to mistake). 堅苦しい is stiff and formal, 古めかしい is old-fashioned, and 回りくどい is roundabout. All can be said of the wording of a contract, but none means that one thing is easily taken for another.",
+			"ja": "「まぎらわしい」は、よく似ていて、ほかのものと間違えやすいこと。したがって「取り違えやすい」が最も近い。「堅苦しい」は形式張っていること、「古めかしい」はいかにも古い感じがすること、「回りくどい」は遠回しですぐに要点に入らないことを表す。契約書の表現についてはどれも言えるが、別の意味に間違えやすいということではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "紛らわしい",
+				"reading": "まぎらわしい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0036",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "年が明けてから、両社の合併をめぐる動きが__にわかに__活発になってきた。",
+		"choices": [
+			"急に",
+			"目に見えて",
+			"再び",
+			"少しずつ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "にわかに: suddenly, so 急に. 再び is again, 少しずつ is little by little, which is the opposite kind of change, and 目に見えて is noticeably: it says that the change is plain to see, not that it came suddenly.",
+			"ja": "「にわかに」は、物事が突然起こったり変わったりする様子で、「急に」が最も近い。「再び」はもう一度という意味、「少しずつ」は変化がゆっくり進む様子で、反対の内容になる。「目に見えて」は変化がはっきりわかる様子を表し、突然であるかどうかは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "俄に",
+				"reading": "にわかに"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0037",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "責任を問われても、彼女は一言も__弁解しなかった__。",
+		"choices": [
+			"本音を明かさなかった",
+			"不満を漏らさなかった",
+			"自分を正当化しなかった",
+			"相手を責め返さなかった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "弁解する: to explain oneself so as to escape blame, so she did not try to justify herself (自分を正当化しなかった). 相手を責め返さなかった is she did not blame the other side in return, 不満を漏らさなかった is she did not complain, and 本音を明かさなかった is she did not say what she really thought; each fits the scene, but none is about defending oneself.",
+			"ja": "「弁解する」は、自分の失敗や行いについて、責められないように事情を説明すること。したがって「自分を正当化しなかった」が最も近い。「責め返す」は相手のほうにも非があると責めること、「不満を漏らす」は納得できない気持ちを口にすること、「本音を明かす」は本当の気持ちを言うことを表す。どれもこの場面に合うが、自分の行いを正しいものとして説明するという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "弁解",
+				"reading": "べんかい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0038",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "今年の梅干しは、去年よりも塩の量を__若干__減らしてある。",
+		"choices": [
+			"意図的に",
+			"大幅に",
+			"やむなく",
+			"いくらか"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "若干: a little, to some extent, so いくらか. 大幅に is by a large margin, the opposite degree. 意図的に is on purpose and やむなく is reluctantly, because there is no other way; they fit the sentence, but do not express an amount.",
+			"ja": "「若干」は、それほど多くない程度や量を表し、「いくらか」が最も近い。「大幅に」は程度が大きいことを表し、反対の意味になる。「意図的に」はわざと、「やむなく」は仕方なくという意味で、文には入るが、どのくらい減らしたのかという程度は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "若干",
+				"reading": "じゃっかん"
+			}
+		}
 	}
 ]

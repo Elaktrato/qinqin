@@ -485,5 +485,126 @@
 			"en": "結果が良かったか どうかは 別として 全員で最後までやり遂げた こと自体に 意味があったと思う: leaving aside whether the result was good, there was meaning in the very fact that all of us saw it through to the end. 〜かどうかは別として is a set pattern, and やり遂げた describes こと. The second part is 別として.",
 			"ja": "「どうかは 別として 全員で最後までやり遂げた こと自体に」の順になる。「〜かどうかは別として」は、そのことは今は問題にしないで、という意味の決まった言い方である。「やり遂げた」は「こと」を修飾し、「こと自体に」が「意味があった」につながる。二番目は「別として」。"
 		}
+	},
+	{
+		"id": "n1-sentence-order-0028",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "海外に ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 現地の言葉はほとんど話せない。",
+		"choices": [
+			"といっても",
+			"いたので",
+			"日本人ばかりの職場に",
+			"十年住んでいた"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "海外に 十年住んでいた といっても 日本人ばかりの職場に いたので 現地の言葉はほとんど話せない: although I lived abroad for ten years, I was in a workplace full of Japanese people, so I can hardly speak the local language. 海外に goes with 住んでいた, といっても corrects what one would expect from that, and 職場に goes with いたので, which gives the reason. The second part is といっても.",
+			"ja": "「十年住んでいた といっても 日本人ばかりの職場に いたので」の順になる。「海外に」は「住んでいた」に続き、「といっても」は、そこから予想されることとは実際が違うと述べる。「職場に」は「いたので」につながり、話せない理由を表す。二番目は「といっても」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-to-ittemo"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0029",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "提出された写真を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 思えない。",
+		"choices": [
+			"見るかぎり",
+			"この傷が先月の",
+			"できたものとは",
+			"事故で"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "写真を 見るかぎり この傷が先月の 事故で できたものとは 思えない: as far as one can tell from the photographs, this damage does not seem to have come from last month's accident. 写真を needs 見る, 先月の describes 事故, and ものとは leads into 思えない. The third part is 事故で.",
+			"ja": "「見るかぎり この傷が先月の 事故で できたものとは」の順になる。「写真を」は「見る」に続き、「かぎり」は判断の範囲を表す。「先月の」は「事故」を修飾し、「ものとは」は「思えない」につながる。三番目は「事故で」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kagiri"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0030",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖母に携帯電話の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ばかりだ。",
+		"choices": [
+			"毎朝送られてくるのは",
+			"からというもの",
+			"庭の花の写真",
+			"使い方を教えて"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "使い方を教えて からというもの 毎朝送られてくるのは 庭の花の写真 ばかりだ: ever since I taught my grandmother how to use a mobile phone, all that arrives every morning is pictures of the flowers in her garden. てからというもの means ever since, and のは…ばかりだ says what it is that is sent. The third part is 毎朝送られてくるのは.",
+			"ja": "「使い方を教えて からというもの 毎朝送られてくるのは 庭の花の写真」の順になる。「てからというもの」は、それ以来ずっとという意味を表す。「送られてくるのは」が主題となり、「庭の花の写真ばかりだ」がその内容を述べる。三番目は「毎朝送られてくるのは」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0031",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "人を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ あるというのか。",
+		"choices": [
+			"だましてまで",
+			"地位に",
+			"手に入れた",
+			"どれほどの価値が"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "人を だましてまで 手に入れた 地位に どれほどの価値が あるというのか: what worth can there be in a position gained even by deceiving people? てまで means going so far as to, and だましてまで modifies 手に入れた, which describes 地位; 地位に and 価値が both go with ある. The third part is 地位に.",
+			"ja": "「だましてまで 手に入れた 地位に どれほどの価値が」の順になる。「てまで」は、そのような極端なことをしてという意味で、「だましてまで」は「手に入れた」にかかり、「手に入れた」は「地位」を修飾する。「地位に」「価値が」は「あるというのか」につながる。三番目は「地位に」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0032",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いつまでも返事が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ かけてしまった。",
+		"choices": [
+			"ほかの人に声を",
+			"来ないのを",
+			"受け取って",
+			"断られたものと"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "返事が 来ないのを 断られたものと 受け取って ほかの人に声を かけてしまった: when no answer came, I took it as a refusal and asked someone else. AをBものと受け取る is to take A to mean B, and 声を goes with かける. The third part is 受け取って.",
+			"ja": "「来ないのを 断られたものと 受け取って ほかの人に声を」の順になる。「返事が」は「来ない」に続く。「AをBものと受け取る」は、AをBだと解釈するという意味で、「声を」は「かけてしまった」につながる。三番目は「受け取って」。"
+		}
 	}
 ]
