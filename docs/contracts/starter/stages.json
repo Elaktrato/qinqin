@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "starter/stages",
- "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Malay (`ms`, #210) has Russian's stages too; its reading is the written word (Malay has no readings or articles).",
+ "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front.",
  "minGapMinutes": 720,
  "successGrades": [3, 4],
  "pauseGrades": [2],
@@ -18,15 +18,13 @@
   "ja": [0, 1, 2, 3, 5, 7],
   "zh": [0, 1, 2, 4, 6],
   "ru": [0, 2, 4],
-  "pt": [0, 2, 4],
-  "ms": [0, 2, 4]
+  "pt": [0, 2, 4]
  },
  "finalStage": {
   "ja": { "normal": 6, "usuallyKana": 4 },
   "zh": { "normal": 5 },
   "ru": { "normal": 3 },
-  "pt": { "normal": 3 },
-  "ms": { "normal": 3 }
+  "pt": { "normal": 3 }
  },
  "stages": {
   "ja": [
@@ -50,11 +48,6 @@
    { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
   ],
   "pt": [
-   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
-   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
-   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
-  ],
-  "ms": [
    { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
    { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
    { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
@@ -270,18 +263,6 @@
    "expect": { "stage": 3, "points": 4, "justAdvanced": true }
   },
   { "name": "pt: no reviews", "profile": "pt", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
-  { "name": "ms: no reviews", "profile": "ms", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
-  {
-   "name": "ms: four spaced Goods reach the normal card",
-   "profile": "ms",
-   "reviews": [
-    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
-    { "at": "2026-03-02T09:00:00Z", "grade": 3 },
-    { "at": "2026-03-04T09:00:00Z", "grade": 3 },
-    { "at": "2026-03-08T09:00:00Z", "grade": 3 }
-   ],
-   "expect": { "stage": 3, "points": 4, "justAdvanced": true }
-  },
   {
    "name": "pt: two spaced Goods make the picture a hint",
    "profile": "pt",

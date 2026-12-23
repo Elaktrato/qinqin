@@ -143,16 +143,16 @@ Asking for a hint costs a little: the suggested grade goes down one step (Easy t
 
 ## Starter mode
 
-For people who are new to a language (Japanese, Chinese, Russian, European Portuguese and Malay so far). You get a short set of common, picturable words, the **Starter words**, in your own decks, and each word starts as a picture with its pronunciation. The more you get to know **that word**, the more of the real script it shows. It is a display rule only: the cards, their history and their schedules are the same with Starter mode on or off.
+For people who are new to a language (Japanese, Chinese, Russian and European Portuguese so far). You get a short set of common, picturable words, the **Starter words**, in your own decks, and each word starts as a picture with its pronunciation. The more you get to know **that word**, the more of the real script it shows. It is a display rule only: the cards, their history and their schedules are the same with Starter mode on or off.
 
-| Stage | Japanese front | Chinese front | Russian front | Portuguese front | Malay front |
-|---|---|---|---|---|---|
-| 1 | picture and romaji | picture and pinyin | picture and the word with its stress mark (ко́шка) | picture and the word with its article (o gato) | picture and the word (kucing) |
-| 2 | picture and hiragana with romaji | picture and hanzi with pinyin | the word with its stress mark, picture as a hint | the word with its article, picture as a hint | the word, picture as a hint |
-| 3 | picture and hiragana | hanzi with pinyin, picture as a hint | the normal card | the normal card | the normal card |
-| 4 | hiragana, picture as a hint | hanzi, picture as a hint | | | |
-| 5 | kanji with hiragana above (furigana), picture as a hint | the normal card | | | |
-| 6 | the normal card | | | | |
+| Stage | Japanese front | Chinese front | Russian front | Portuguese front |
+|---|---|---|---|---|
+| 1 | picture and romaji | picture and pinyin | picture and the word with its stress mark (ко́шка) | picture and the word with its article (o gato) |
+| 2 | picture and hiragana with romaji | picture and hanzi with pinyin | the word with its stress mark, picture as a hint | the word with its article, picture as a hint |
+| 3 | picture and hiragana | hanzi with pinyin, picture as a hint | the normal card | the normal card |
+| 4 | hiragana, picture as a hint | hanzi, picture as a hint | | |
+| 5 | kanji with hiragana above (furigana), picture as a hint | the normal card | | |
+| 6 | the normal card | | | |
 
 Loanwords show katakana where hiragana is used above. Words that are normally written in kana stop at stage 4, which is their normal card. "Picture as a hint" means the picture is hidden until you press **Hint** (or H), the same control and the same grading rule as every other hint. The meaning is always on the back, and the play button is on the front at every stage.
 

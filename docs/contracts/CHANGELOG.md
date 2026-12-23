@@ -5,13 +5,6 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Malay Starter words (contract 267)
-
-- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `ms` (Malay, #210) with Russian's three
-  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
-  written word. Two new histories cover it. The server's Starter sets gain `starter-ms` (158 words, each naming its
-  `enwiktionary-ms-en` or `ms-en-ai` entry by key).
-
 ## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 266)
 
 - **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
