@@ -54,8 +54,19 @@ under the noun, not *ser*; *la* and *los* always the article; *trabajo*, *mira*,
 `preferPos` put adjectives before nouns (*padre*, *pueblo*, *señor* under rare adjectives). So the Spanish rules now
 use the Portuguese context rule (context.go): a verb form spelled like another word is told by the word before it
 (*ellos son*, *mi trabajo*, *he ido*); *lo*, *la*, *los*, *las* by the word after them (`articleOrPronoun`: *la veo*,
-*la casa*); `preferReadings` names the reading of 66 frequent words when nothing tells (*son*: *ser*; *más*: the
-adverb; *vale*: the interjection), and nouns come before adjectives in `preferPos`. The skip lines whose sentence is
+*la casa*); `preferReadings` names the reading of frequent words when nothing tells (*son*: *ser*; *más*: the
+adverb; *vale*: the interjection; *padre*, *pueblo*: the noun). The skip lines whose sentence is
 no longer filed under their key match nothing and are dropped after the next build.
 
-Still to do: the second half of the sample, and the sentences the new filing puts under the reviewed words.
+## Sentence round 2 (2026-12-23): run 51319191074, the rest of the sample
+
+Eight agents read the 8,402 lines of review-es.tsv that round 1 had not seen (the second half, and what the new filing
+put under the reviewed words). 1,002 more lines went into `skip-es.tsv`; the 767 round 1 lines whose sentence was no
+longer filed under their key were dropped. The new filing had fixed *son*, *la*, *lo*, *trabajo*, but putting nouns
+before adjectives had moved ordinary adjectives under rare noun entries (*grande*, *joven*, *azul*, *real*), and
+adverbs before adjectives put *normal*, *bonito*, *caro* under adverbs. `preferPos` now has adjectives before adverbs
+and nouns, and `preferReadings` names the noun for the nouns with a rare adjective entry (*padre*, *pueblo*, *señor*,
+*amigo*, 85 words in all). The skip lines filed under a key the next build no longer uses match nothing there.
+
+Left for a later round (not blocking): voseo and Latin American words the variety filter does not know yet (*auto*,
+*manejar*, *lentes* are now skip lines; a later rules round can turn them into `brazilianWords`).

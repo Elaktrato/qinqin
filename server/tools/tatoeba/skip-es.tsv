@@ -7,18 +7,10 @@
 3324316	*	*	the Spanish sentence: "Está OK" is an unnatural anglicism; Spain says "Está bien"
 939398	*	de	the German translation: means "I'm not in/here" (Ich bin nicht da)
 3837406	*	*	the Spanish sentence: "¿A poco?" is Mexican usage
-7859473	la|article	*	as an example of la: here la is an object pronoun, not an article
 776952	la|article	*	as an example of la: here la is an object pronoun, not an article
-2002181	la|article	*	as an example of la: here la is an object pronoun, not an article
-2863652	la|article	*	as an example of la: here la is an object pronoun, not an article
-4543945	la|article	*	as an example of la: here la is an object pronoun, not an article
 1444433	la|article	*	as an example of la: here la is an object pronoun, not an article
-1672056	la|article	*	as an example of la: here la is an object pronoun, not an article
 1289320	la|article	*	as an example of la: here la is an object pronoun, not an article
 1431391	*	de	the German translation: oís is plural (Hört ihr mich?)
-1807865	una|pronoun	*	as an example of una: here una is an indefinite article, not a pronoun
-14019041	una|pronoun	*	as an example of una: here una is an indefinite article, not a pronoun
-1249511	una|pronoun	*	as an example of una: here una is an indefinite article, not a pronoun
 531463	lo|article	*	as an example of lo: here lo is an object pronoun, not an article
 435153	lo|article	*	as an example of lo: here lo is an object pronoun, not an article
 2947451	lo|article	*	as an example of lo: here lo is an object pronoun, not an article
@@ -32,14 +24,8 @@
 1834120	*	*	the Spanish sentence: "Soy mi vida" is nonsensical as a model
 13896765	*	de	the German translation: reverses the roles (Sie ist bei ihm)
 1564980	*	de	the German translation: harán is ellos/ustedes, not ihr (Werden sie das machen?)
-7859492	las|article	*	as an example of las: here las is an object pronoun, not an article
-6690690	las|article	*	as an example of las: here las is an object pronoun, not an article
 10088968	las|article	*	as an example of las: here las is an object pronoun, not an article
-4513137	las|article	*	as an example of las: here las is an object pronoun, not an article
 2216642	las|article	*	as an example of las: here las is an object pronoun, not an article
-4621449	las|article	*	as an example of las: here las is an object pronoun, not an article
-5707896	las|article	*	as an example of las: here las is an object pronoun, not an article
-12017907	las|article	*	as an example of las: here las is an object pronoun, not an article
 8258857	*	en	the English translation: "Qué va" means "No way / not at all"
 10724117	*	*	the Spanish sentence: unnatural; the idiom is "¿Qué sé yo?"
 7166832	para|preposition	*	as an example of para: here para is the verb parar (stop)
@@ -57,24 +43,12 @@
 1309930	*	de	the German translation: grave means serious (ernst), not important
 10724148	*	*	the Spanish sentence: "Soy eso" is meaningless out of context
 6701972	como|conjunction	*	as an example of como: here como is the verb comer (I eat)
-2353292	como|conjunction	*	as an example of como: here como is the verb comer (I eat)
-3967123	como|conjunction	*	as an example of como: here como is the verb comer (I eat)
 1794846	como|conjunction	*	as an example of como: here como is the verb comer (I eat)
 618647	como|conjunction	*	as an example of como: here como is the verb comer (I eat)
 1546442	como|conjunction	*	as an example of como: here como is the verb comer (I eat)
 7160136	como|conjunction	*	as an example of como: here como is the verb comer (I eat)
 7666587	como|conjunction	*	as an example of como: here como is the verb comer (I eat)
 5021723	*	*	the Spanish sentence: voseo (sabés); Spain uses "sabes"
-8258863	son|noun	*	as an example of son: here son is the verb ser (they are)
-2008139	son|noun	*	as an example of son: here son is the verb ser (they are)
-2151886	son|noun	*	as an example of son: here son is the verb ser (they are)
-6763093	son|noun	*	as an example of son: here son is the verb ser (they are)
-2443489	son|noun	*	as an example of son: here son is the verb ser (they are)
-1201485	son|noun	*	as an example of son: here son is the verb ser (they are)
-2443654	son|noun	*	as an example of son: here son is the verb ser (they are)
-1010171	son|noun	*	as an example of son: here son is the verb ser (they are)
-1010172	son|noun	*	as an example of son: here son is the verb ser (they are)
-1284283	son|noun	*	as an example of son: here son is the verb ser (they are)
 9073593	*	*	the Spanish sentence: voseo (¡Hablá!); Spain uses "¡Habla!"
 5101827	*	*	the Spanish sentence: lugar for room is Latin American; Spain says "Hay sitio"
 1156301	*	*	the Spanish sentence: apuro for hurry is Latin American; Spain says prisa
@@ -84,31 +58,12 @@
 855785	*	*	the Spanish sentence: "Dé té" is an unnatural fragment
 855394	*	*	the Spanish sentence: "¡Buen día!" is Latin American; Spain says "¡Buenos días!"
 5147493	*	*	the Spanish sentence: "Toma tiempo" is a calque; Spain says "Lleva tiempo"
-9462539	puede|interjection	*	as an example of puede: here puede is the verb poder, not the interjection
-1003489	puede|interjection	*	as an example of puede: here puede is the verb poder, not the interjection
-2120369	puede|interjection	*	as an example of puede: here puede is the verb poder, not the interjection
-6063812	puede|interjection	*	as an example of puede: here puede is the verb poder, not the interjection
 1559868	*	en	the English translation: tan means "so", not "too"
 6022043	nada|pronoun	*	as an example of nada: here nada is the verb nadar (swims)
 5752518	nada|pronoun	*	as an example of nada: here nada is the verb nadar (swims)
 1731823	*	de	the German translation: "Alles nichts Neues" is wrong; should be "Nichts Neues"
 2344246	*	*	the Spanish sentence: unnatural word order; Spanish says "No falta nada"
 4506107	*	*	the Spanish sentence: misspelt; "smell this" is "Huele esto"
-591718	he|adverb	*	as an example of he: here he is the auxiliary verb haber
-5165791	he|adverb	*	as an example of he: here he is the auxiliary verb haber
-1336445	he|adverb	*	as an example of he: here he is the auxiliary verb haber
-1757165	he|adverb	*	as an example of he: here he is the auxiliary verb haber
-3684741	he|adverb	*	as an example of he: here he is the auxiliary verb haber
-1061042	he|adverb	*	as an example of he: here he is the auxiliary verb haber
-1466309	he|adverb	*	as an example of he: here he is the auxiliary verb haber
-4554435	era|noun	*	as an example of era: here era is the verb ser (was)
-4997812	era|noun	*	as an example of era: here era is the verb ser (was)
-5058487	era|noun	*	as an example of era: here era is the verb ser (was)
-1408499	era|noun	*	as an example of era: here era is the verb ser (was)
-4526216	era|noun	*	as an example of era: here era is the verb ser (was)
-5130091	era|noun	*	as an example of era: here era is the verb ser (was)
-5058488	era|noun	*	as an example of era: here era is the verb ser (was)
-8844766	era|noun	*	as an example of era: here era is the verb ser (was)
 788023	*	*	the Spanish sentence: unnatural possessive and ustedes; Spain says "Abrid los ojos"
 10055004	*	*	the Spanish sentence: "Nos odio" (I hate us) is nonsensical
 2973528	*	*	the Spanish sentence: voseo (Comé); Spain uses "Come bien"
@@ -122,24 +77,9 @@
 1431397	*	de	the German translation: "Hasta siempre" is a farewell forever, not "Bis dann"
 3269036	*	de	the German translation: feminine referent needs "unsere", not "unserer"
 7936808	*	*	the Spanish sentence: voseo (¡Comprá!); Spain uses "¡Compra!"
-2926	hace|preposition	*	as an example of hace: here hace is the verb hacer, not "ago"
-754040	hace|preposition	*	as an example of hace: here hace is the verb hacer, not "ago"
-11796193	hace|preposition	*	as an example of hace: here hace is the verb hacer, not "ago"
-456142	hace|preposition	*	as an example of hace: here hace is the verb hacer, not "ago"
-2353315	hace|preposition	*	as an example of hace: here hace is the verb hacer, not "ago"
-571877	hace|preposition	*	as an example of hace: here hace is the verb hacer, not "ago"
 1825555	*	*	the Spanish sentence: voseo (sos); Spain uses "¿Quién eres?"
-333597	trabajo|noun	*	as an example of trabajo: here trabajo is the verb trabajar
-556227	trabajo|noun	*	as an example of trabajo: here trabajo is the verb trabajar
-825569	trabajo|noun	*	as an example of trabajo: here trabajo is the verb trabajar
 4656434	*	*	the Spanish sentence: "¡Qué padre!" is Mexican slang
 3787368	*	*	the Spanish sentence: "Estuvo padre" is Mexican slang
-1891219	padre|adjective	*	as an example of padre: here padre is the noun "father"
-9452691	padre|adjective	*	as an example of padre: here padre is the noun "father"
-357244	padre|adjective	*	as an example of padre: here padre is the noun "father"
-12582716	padre|adjective	*	as an example of padre: here padre is the noun "father"
-521900	padre|adjective	*	as an example of padre: here padre is the noun "father"
-1032754	padre|adjective	*	as an example of padre: here padre is the noun "father"
 6690717	*	*	the Spanish sentence: unnatural; Spanish says "Viene alguien"
 6690718	*	*	the Spanish sentence: unnatural; Spanish says "Viene alguien"
 1508986	*	*	the Spanish sentence: needs the article; Spain says "Ponte el pijama"
@@ -151,30 +91,11 @@
 7591186	*	*	the Spanish sentence: ungrammatical and does not match "Someone's talking"
 431909	*	*	the Spanish sentence: torta for cake is Latin American; Spain says tarta
 4554442	*	en	the English translation: hora is "time/hour", not "turn"
-7860092	va|interjection	*	as an example of va: here va is the verb ir, not an interjection
-1734234	va|interjection	*	as an example of va: here va is the verb ir, not an interjection
-4524016	va|interjection	*	as an example of va: here va is the verb ir, not an interjection
-7860114	va|interjection	*	as an example of va: here va is the verb ir, not an interjection
-1369733	va|interjection	*	as an example of va: here va is the verb ir, not an interjection
-637023	va|interjection	*	as an example of va: here va is the verb ir, not an interjection
-6682434	va|interjection	*	as an example of va: here va is the verb ir, not an interjection
 2536609	*	en	the English translation: trabajar means to labour; "it will work" is funcionar
-1712511	sobre|preposition	*	as an example of sobre: here sobre is the noun "envelope"
-1359821	sobre|preposition	*	as an example of sobre: here sobre is the noun "envelope"
-8324038	sobre|preposition	*	as an example of sobre: here sobre is the noun "envelope"
-721392	sobre|preposition	*	as an example of sobre: here sobre is the noun "envelope"
 4506037	*	*	the Spanish sentence: voseo (Tomá); Spain uses "Toma esto"
 7263718	*	de	the German translation: tómalo is singular (Nimm es)
 1555788	*	*	the Spanish sentence: voseo/missing accent; Spain uses "Llámame"
 7936242	*	*	the Spanish sentence: voseo (Leé); Spain uses "Lee"
-1502203	perro|adjective	*	as an example of perro: here perro is the noun "dog"
-2002481	perro|adjective	*	as an example of perro: here perro is the noun "dog"
-2059365	perro|adjective	*	as an example of perro: here perro is the noun "dog"
-1766399	perro|adjective	*	as an example of perro: here perro is the noun "dog"
-5227203	perro|adjective	*	as an example of perro: here perro is the noun "dog"
-1445045	perro|adjective	*	as an example of perro: here perro is the noun "dog"
-1667390	perro|adjective	*	as an example of perro: here perro is the noun "dog"
-1908647	perro|adjective	*	as an example of perro: here perro is the noun "dog"
 6488548	*	de	the German translation: means "That's how it is" (So ist es)
 4980255	*	*	the Spanish sentence: Latin American; Spain says "¿Juegas al golf?"
 6764857	*	de	the German translation: present tense needed (Sie schlafen)
@@ -182,19 +103,6 @@
 14138659	*	*	the Spanish sentence: ungrammatical; needs "Vas a vivir"
 5133031	Tomás|name	*	as an example of Tomás: here tomás is the voseo verb tomar (you drink)
 1215304	Tomás|name	*	as an example of Tomás: here tomás is the voseo verb tomar (you drink)
-4603198	coser|verb	*	as an example of coser: the word is cosas (noun cosa), not coser
-2607342	coser|verb	*	as an example of coser: the word is cosas (noun cosa), not coser
-7256740	coser|verb	*	as an example of coser: the word is cosas (noun cosa), not coser
-4557273	coser|verb	*	as an example of coser: the word is cosas (noun cosa), not coser
-5115309	coser|verb	*	as an example of coser: the word is cosas (noun cosa), not coser
-1402287	coser|verb	*	as an example of coser: the word is cosas (noun cosa), not coser
-1509628	coser|verb	*	as an example of coser: the word is cosas (noun cosa), not coser
-2516581	hecho|adjective	*	as an example of hecho: here hecho is the participle of hacer in a perfect tense
-919492	hecho|adjective	*	as an example of hecho: here hecho is the participle of hacer in a perfect tense
-2231242	hecho|adjective	*	as an example of hecho: here hecho is the participle of hacer in a perfect tense
-973009	hecho|adjective	*	as an example of hecho: here hecho is the participle of hacer in a perfect tense
-2024498	hecho|adjective	*	as an example of hecho: here hecho is the participle of hacer in a perfect tense
-4472888	hecho|adjective	*	as an example of hecho: here hecho is the noun in "de hecho"
 3839260	*	*	the Spanish sentence: voseo (querés); Spain uses "quieres"
 4508608	*	*	the Spanish sentence: cuál before a noun is Latin American; Spain says "¿En qué calle?"
 10093454	*	*	the Spanish sentence: voseo (sos); Spain uses "¿Eres mi madre?"
@@ -208,58 +116,20 @@
 3605419	*	*	the Spanish sentence: Mexican telephone greeting, not Spain usage
 6682507	*	en	the English translation: means "It's good", not "I'm glad to hear that"
 4656445	bueno|adjective	*	as an example of bueno: discourse marker "okay", not the adjective
-3015611	estado|noun	*	as an example of estado: participle of estar, not the noun
-5664437	estado|noun	*	as an example of estado: participle of estar, not the noun
-9519644	estado|noun	*	as an example of estado: participle of estar, not the noun
-562398	estado|noun	*	as an example of estado: participle of estar, not the noun
-562399	estado|noun	*	as an example of estado: participle of estar, not the noun
-2710997	estado|noun	*	as an example of estado: participle of estar, not the noun
-757863	estado|noun	*	as an example of estado: participle of estar, not the noun
-968834	estado|noun	*	as an example of estado: participle of estar, not the noun
-10622744	mano|noun	*	as an example of mano: Latin American slang for "bro", not hand
-6763158	pasado|adjective	*	as an example of pasado: participle of pasar, not the adjective
-477219	pasado|adjective	*	as an example of pasado: participle of pasar, not the adjective
-1457195	pasado|adjective	*	as an example of pasado: participle of pasar, not the adjective
-632358	pasado|adjective	*	as an example of pasado: participle of pasar, not the adjective
-1203456	pasado|adjective	*	as an example of pasado: participle of pasar, not the adjective
-2994723	pasado|adjective	*	as an example of pasado: noun "the past", not the adjective
-3116946	pasado|adjective	*	as an example of pasado: noun "the past", not the adjective
 12249113	sólo|adverb	*	as an example of sólo: adjective solo (alone), wrongly accented
 2228366	*	*	the Spanish sentence: Rioplatense voseo (sos), not Spain usage
 12316229	*	*	the Spanish sentence: extrañar for "miss" is Latin American; Spain says echar de menos
 9432204	*	*	the Spanish sentence: tocar la puerta is Latin American; Spain says llamar a la puerta
 5018490	*	*	the Spanish sentence: voseo imperative abrí, reads as past tense in Spain
 7936263	*	*	the Spanish sentence: not a Spanish expression, calque of "Timber!"
-754014	fuera|adverb	*	as an example of fuera: subjunctive of ser, not the adverb
-723202	fuera|adverb	*	as an example of fuera: subjunctive of ser, not the adverb
-723204	fuera|adverb	*	as an example of fuera: subjunctive of ser, not the adverb
 5024610	*	*	the Spanish sentence: voseo apurate and apurarse are Latin American
 5024612	*	*	the Spanish sentence: apurarse for hurry is Latin American; Spain says date prisa
-844325	sabes|interjection	*	as an example of sabes: verb saber with object, not the filler interjection
-5198599	sabes|interjection	*	as an example of sabes: verb saber with object, not the filler interjection
-2005651	sabes|interjection	*	as an example of sabes: verb saber with object, not the filler interjection
-3929914	sabes|interjection	*	as an example of sabes: verb saber with object, not the filler interjection
-5017135	sabes|interjection	*	as an example of sabes: verb saber with object, not the filler interjection
-1338685	sabes|interjection	*	as an example of sabes: verb saber with object, not the filler interjection
-1419050	sabes|interjection	*	as an example of sabes: verb saber with object, not the filler interjection
-493029	sabes|interjection	*	as an example of sabes: verb saber with object, not the filler interjection
 5016850	*	*	the Spanish sentence: Rioplatense voseo imperative (mirá)
-1476288	habla|noun	*	as an example of habla: verb hablar, not the noun
-10700991	habla|noun	*	as an example of habla: verb hablar, not the noun
-1618137	habla|noun	*	as an example of habla: verb hablar, not the noun
-1037650	habla|noun	*	as an example of habla: verb hablar, not the noun
-2034274	habla|noun	*	as an example of habla: verb hablar, not the noun
-5041400	habla|noun	*	as an example of habla: verb hablar, not the noun
-2222990	habla|noun	*	as an example of habla: verb hablar, not the noun
-5086515	habla|noun	*	as an example of habla: verb hablar, not the noun
-10801850	habla|noun	*	as an example of habla: verb hablar, not the noun
-2631315	habla|noun	*	as an example of habla: verb hablar, not the noun
 5140959	*	*	the Spanish sentence: Rioplatense voseo imperative (escuchá)
 1617980	*	*	the Spanish sentence: voseo imperative escuchame; Spain says escúchame
 1501220	entre|preposition	*	as an example of entre: subjunctive of entrar, not the preposition
 3439064	entre|preposition	*	as an example of entre: subjunctive of entrar, not the preposition
 1123848	entre|preposition	*	as an example of entre: subjunctive of entrar, not the preposition
-6614125	entre|preposition	*	as an example of entre: subjunctive of entrar, not the preposition
 6865856	entre|preposition	*	as an example of entre: subjunctive of entrar, not the preposition
 1282994	entre|preposition	*	as an example of entre: subjunctive of entrar, not the preposition
 615966	entre|preposition	*	as an example of entre: subjunctive of entrar, not the preposition
@@ -267,74 +137,23 @@
 1869273	*	en	the English translation: muy means very, not too
 630822	*	en	the English translation: lo is him or it, not her
 2511731	*	*	the Spanish sentence: extrañar for "miss" is Latin American; Spain says echar de menos
-1617997	sí|pronoun	*	as an example of sí: affirmative adverb yes, not the pronoun
-4964965	sí|pronoun	*	as an example of sí: affirmative adverb yes, not the pronoun
-13272154	sí|pronoun	*	as an example of sí: affirmative adverb yes, not the pronoun
-1604984	sí|pronoun	*	as an example of sí: affirmative adverb yes, not the pronoun
-8258838	sí|pronoun	*	as an example of sí: affirmative adverb yes, not the pronoun
-4058376	sí|pronoun	*	as an example of sí: affirmative adverb yes, not the pronoun
-564505	sí|pronoun	*	as an example of sí: affirmative adverb yes, not the pronoun
-577791	sí|pronoun	*	as an example of sí: affirmative adverb yes, not the pronoun
-1281228	sí|pronoun	*	as an example of sí: affirmative adverb yes, not the pronoun
-3805345	seguro|adverb	*	as an example of seguro: adjective, not the adverb
-895223	seguro|adverb	*	as an example of seguro: adjective, not the adverb
-436434	seguro|adverb	*	as an example of seguro: adjective, not the adverb
-2532	seguro|adverb	*	as an example of seguro: adjective, not the adverb
-771900	seguro|adverb	*	as an example of seguro: adjective, not the adverb
-9706870	seguro|adverb	*	as an example of seguro: noun insurance, not the adverb
 6131558	*	*	the Spanish sentence: voseo and wrong verb; should be estás seguro
 4508613	*	*	the Spanish sentence: Rioplatense voseo imperative (entrá)
 10181462	*	*	the Spanish sentence: Italian telephone greeting, not Spanish; missing ¿
 9974265	*	en	the English translation: in Spain llegó pronto means he arrived early
 1448150	*	*	the Spanish sentence: missing accent, should be Tráelo
-1280013	visto|adjective	*	as an example of visto: participle of ver in perfect tense, not adjective
-5364172	visto|adjective	*	as an example of visto: participle of ver in perfect tense, not adjective
-1280010	visto|adjective	*	as an example of visto: participle of ver in perfect tense, not adjective
-1457855	visto|adjective	*	as an example of visto: participle of ver in perfect tense, not adjective
-712873	visto|adjective	*	as an example of visto: participle of ver in perfect tense, not adjective
-1061042	visto|adjective	*	as an example of visto: participle of ver in perfect tense, not adjective
-1193002	visto|adjective	*	as an example of visto: participle of ver in perfect tense, not adjective
-712880	visto|adjective	*	as an example of visto: participle of ver in perfect tense, not adjective
-1086782	visto|adjective	*	as an example of visto: participle of ver in perfect tense, not adjective
-853498	vino|noun	*	as an example of vino: past tense of venir, not wine
-4527891	vino|noun	*	as an example of vino: past tense of venir, not wine
-1497027	vino|noun	*	as an example of vino: past tense of venir, not wine
-2859	vino|noun	*	as an example of vino: past tense of venir, not wine
 3628895	*	*	the Spanish sentence: missing opening exclamation mark
 1403639	*	*	the Spanish sentence: extrañar for "miss" is Latin American; Spain says echar de menos
-10308436	cuenta|noun	*	as an example of cuenta: verb contar, not the noun
-10472149	cuenta|noun	*	as an example of cuenta: verb contar, not the noun
-1399904	cuenta|noun	*	as an example of cuenta: verb contar, not the noun
-4940624	cuenta|noun	*	as an example of cuenta: verb contar, not the noun
-7263715	cuenta|noun	*	as an example of cuenta: verb contar, not the noun
-4004518	cuenta|noun	*	as an example of cuenta: verb contar, not the noun
 1444433	ayuda|noun	*	as an example of ayuda: verb ayudar, not the noun
-4512986	ayuda|noun	*	as an example of ayuda: verb ayudar, not the noun
-6764941	ayuda|noun	*	as an example of ayuda: verb ayudar, not the noun
-3583384	ayuda|noun	*	as an example of ayuda: verb ayudar, not the noun
 1279983	*	*	the Spanish sentence: Latin American; Spain says No tengo ni idea
 4996068	*	en	the English translation: ustedes tosían means you coughed, not they
 1222327	*	*	the Spanish sentence: ustedes for children is Latin American; Spain uses vosotros
 1258044	*	*	the Spanish sentence: Rioplatense voseo imperative (vení)
 1068599	*	*	the Spanish sentence: Rioplatense voseo imperative (vení)
-3214755	parte|noun	*	as an example of parte: verb partir, not the noun
 1292137	*	en	the English translation: means "it is from me", not "it is on me"
 567765	*	*	the Spanish sentence: unnatural; Spanish says cuento hasta diez
 5124665	*	*	the Spanish sentence: Rioplatense slang and voseo (rajá)
-1778435	vamos|interjection	*	as an example of vamos: verb ir or irse, not the interjection
-957706	vamos|interjection	*	as an example of vamos: verb ir or irse, not the interjection
-6811042	vamos|interjection	*	as an example of vamos: verb ir or irse, not the interjection
-8814124	vamos|interjection	*	as an example of vamos: verb ir or irse, not the interjection
-2216894	vamos|interjection	*	as an example of vamos: verb ir or irse, not the interjection
 1357504	*	*	the Spanish sentence: calque of "here we go"; Spain says allá vamos
-1072515	chico|adjective	*	as an example of chico: noun boy, not the adjective small
-6600044	chico|adjective	*	as an example of chico: noun boy, not the adjective small
-13626947	chico|adjective	*	as an example of chico: noun boy, not the adjective small
-5093015	chico|adjective	*	as an example of chico: noun boy, not the adjective small
-9730545	chico|adjective	*	as an example of chico: noun boy, not the adjective small
-380894	chico|adjective	*	as an example of chico: noun boy, not the adjective small
-1649226	chico|adjective	*	as an example of chico: noun boy, not the adjective small
-1258388	chico|adjective	*	as an example of chico: noun boy, not the adjective small
 3098761	*	*	the Spanish sentence: tratar needs de plus infinitive; incomplete
 10487957	*	*	the Spanish sentence: missing accent, should be dónde
 8688929	*	*	the Spanish sentence: missing accent, should be ¿Dónde
@@ -364,38 +183,14 @@
 3674778	NO|noun	*	as an example of NO: negation no, not the abbreviation
 5032487	NO|noun	*	as an example of NO: negation no, not the abbreviation
 12457018	*	*	the Spanish sentence: bare context-free fragment without punctuation
-7160131	sueño|noun	*	as an example of sueño: verb soñar, not the noun
-2940541	sueño|noun	*	as an example of sueño: verb soñar, not the noun
-3204975	sueño|noun	*	as an example of sueño: verb soñar, not the noun
-1079783	dicho|determiner	*	as an example of dicho: participle of decir, not the determiner
-4493495	dicho|determiner	*	as an example of dicho: participle of decir, not the determiner
-375895	dicho|determiner	*	as an example of dicho: participle of decir, not the determiner
-1285600	dicho|determiner	*	as an example of dicho: participle of decir, not the determiner
-347385	dicho|determiner	*	as an example of dicho: participle of decir, not the determiner
-638640	dicho|determiner	*	as an example of dicho: participle of decir, not the determiner
-1742912	dicho|determiner	*	as an example of dicho: participle of decir, not the determiner
 1237218	*	en	the English translation: means did you add salt, not threw salt
 4477384	*	*	the Spanish sentence: unnatural; the idiom is échame una mano
 1215321	*	*	the Spanish sentence: missing accent (Tráeme) or voseo form
 5026050	*	*	the Spanish sentence: missing accent (Tráeme) or voseo form
 5026049	*	de	the German translation: plural imperative; Spanish is singular tú (bring mir)
-995130	menudo|adjective	*	as an example of menudo: adverbial phrase a menudo (often), not the adjective
-6681462	menudo|adjective	*	as an example of menudo: adverbial phrase a menudo (often), not the adjective
-8333969	menudo|adjective	*	as an example of menudo: adverbial phrase a menudo (often), not the adjective
-710115	menudo|adjective	*	as an example of menudo: adverbial phrase a menudo (often), not the adjective
-1057287	menudo|adjective	*	as an example of menudo: adverbial phrase a menudo (often), not the adjective
-1539841	menudo|adjective	*	as an example of menudo: adverbial phrase a menudo (often), not the adjective
 2077764	*	*	the Spanish sentence: vulgar insult, not a good model
 11681143	*	*	the Spanish sentence: insult as a model; German Arschloch far stronger
 2973538	*	*	the Spanish sentence: Rioplatense voseo imperative (sentate)
-4526805	acuerdo|noun	*	as an example of acuerdo: verb acordarse (remember), not the noun
-550492	acuerdo|noun	*	as an example of acuerdo: verb acordarse (remember), not the noun
-4526806	acuerdo|noun	*	as an example of acuerdo: verb acordarse (remember), not the noun
-1020471	acuerdo|noun	*	as an example of acuerdo: verb acordarse (remember), not the noun
-1261946	acuerdo|noun	*	as an example of acuerdo: verb acordarse (remember), not the noun
-1172220	camino|noun	*	as an example of camino: verb caminar, not the noun
-10006657	camino|noun	*	as an example of camino: verb caminar, not the noun
-1490427	camino|noun	*	as an example of camino: verb caminar, not the noun
 4518331	*	*	the Spanish sentence: unnatural calque of soul-searching
 7936823	*	*	the Spanish sentence: Rioplatense voseo imperative (cantá)
 5769260	*	*	the Spanish sentence: unnatural, incomplete calque of sit tight
@@ -404,10 +199,6 @@
 2333161	*	*	the Spanish sentence: voseo sos and missing accent on quién
 797536	*	*	the Spanish sentence: extrañar for "miss" is Latin American; Spain says os echo de menos
 9387231	*	*	the Spanish sentence: soda for soft drink is Latin American; Spain says refresco
-4557851	pregunta|noun	*	as an example of pregunta: verb preguntar, not the noun
-4557852	pregunta|noun	*	as an example of pregunta: verb preguntar, not the noun
-6031395	pregunta|noun	*	as an example of pregunta: verb preguntar, not the noun
-4557534	pregunta|noun	*	as an example of pregunta: verb preguntar, not the noun
 8680706	*	*	the Spanish sentence: missing ¿, de and accent; should be ¿De qué bando estás?
 13088048	*	*	the Spanish sentence: missing accent, should be ¿Estás de bajón?
 1283128	*	*	the Spanish sentence: unnatural possessive with body part; say sacudí la cabeza
@@ -418,55 +209,13 @@
 1915058	*	*	the Spanish sentence: Rioplatense voseo imperative (cerrá)
 2405238	*	*	the Spanish sentence: voseo imperative abrí, reads as past tense in Spain
 12025220	*	*	the Spanish sentence: Rioplatense voseo imperative (contame)
-2926	frío|adjective	*	as an example of frío: noun (hacer/tener frío), not the adjective
-7977502	frío|adjective	*	as an example of frío: noun (hacer/tener frío), not the adjective
-4557844	frío|adjective	*	as an example of frío: noun (hacer/tener frío), not the adjective
-9019478	frío|adjective	*	as an example of frío: noun (hacer/tener frío), not the adjective
-436326	frío|adjective	*	as an example of frío: noun (hacer/tener frío), not the adjective
-6198590	frío|adjective	*	as an example of frío: noun (hacer/tener frío), not the adjective
 4527563	*	*	the Spanish sentence: recibirse for graduate is Latin American
 8410507	*	en	the English translation: means I worry, not I care
 4557600	*	en	the English translation: means Tom worried, not Tom cared
 1885724	*	en	the English translation: means anyway, not by all means
 9542362	*	de	the German translation: revista is a magazine (Zeitschrift), not Zeitung
-5707804	fuerte|adverb	*	as an example of fuerte: adjective strong, not the adverb
-2469160	fuerte|adverb	*	as an example of fuerte: adjective strong, not the adverb
-10202983	fuerte|adverb	*	as an example of fuerte: adjective strong, not the adverb
-5707812	fuerte|adverb	*	as an example of fuerte: adjective strong, not the adverb
-341358	fuerte|adverb	*	as an example of fuerte: adjective strong, not the adverb
-2652503	fuerte|adverb	*	as an example of fuerte: adjective strong, not the adverb
-2968532	fuerte|adverb	*	as an example of fuerte: adjective strong, not the adverb
-1611176	juego|noun	*	as an example of juego: verb jugar, not the noun
-1562190	juego|noun	*	as an example of juego: verb jugar, not the noun
-795848	juego|noun	*	as an example of juego: verb jugar, not the noun
-455047	vivo|adjective	*	as an example of vivo: verb vivir, not the adjective alive
-9288829	vivo|adjective	*	as an example of vivo: verb vivir, not the adjective alive
-11160801	vivo|adjective	*	as an example of vivo: verb vivir, not the adjective alive
-10064790	vivo|adjective	*	as an example of vivo: verb vivir, not the adjective alive
-1171149	vivo|adjective	*	as an example of vivo: verb vivir, not the adjective alive
-1903497	vivo|adjective	*	as an example of vivo: verb vivir, not the adjective alive
-6076364	forma|noun	*	as an example of forma: verb formar, not the noun
-4347072	cierto|determiner	*	as an example of cierto: adjective true (or por cierto), not the determiner
-850004	cierto|determiner	*	as an example of cierto: adjective true (or por cierto), not the determiner
-4438212	cierto|determiner	*	as an example of cierto: adjective true (or por cierto), not the determiner
-8668619	cierto|determiner	*	as an example of cierto: adjective true (or por cierto), not the determiner
-618801	cierto|determiner	*	as an example of cierto: adjective true (or por cierto), not the determiner
-776396	cierto|determiner	*	as an example of cierto: adjective true (or por cierto), not the determiner
-1810000	cierto|determiner	*	as an example of cierto: adjective true (or por cierto), not the determiner
-1284272	cierto|determiner	*	as an example of cierto: adjective true (or por cierto), not the determiner
-1205683	cierto|determiner	*	as an example of cierto: adjective true (or por cierto), not the determiner
 5057075	*	de	the German translation: present tense; Spanish is past (du bist früh gekommen)
 2331513	*	*	the Spanish sentence: Rioplatense voseo imperative (levantate)
-9998558	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
-10669969	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
-745629	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
-6600567	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
-7724280	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
-5026914	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
-1461701	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
-1248504	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
-1446875	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
-2019427	dije|adjective	*	as an example of dije: past tense of decir, not dije (pendant)
 702663	*	*	the Spanish sentence: Latin American cuál + noun; Spain uses qué estación
 12400136	*	en	the English translation: Buen punto means good point, not good catch
 2998459	*	*	the Spanish sentence: calque of that's the point; Spain says esa es la cuestión
@@ -524,297 +273,17 @@
 2351575	*	en	the English translation: bebé means baby, not doll
 9713674	*	*	the Spanish sentence: calque of consider the source; unnatural in Spanish
 709352	*	*	the Spanish sentence: Latin American cuál + noun; Spain uses qué equipo
-1518438	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
-8005619	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
-1084558	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
-10728897	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
-4410088	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
-13491654	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
-12534382	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
-6764975	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
-6764977	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
-7794689	ve|noun	*	as an example of ve: verb form of ir or ver, not the letter v
 2314594	alto|adverb	*	as an example of alto: adjective tall, not the adverb
 436276	alto|adverb	*	as an example of alto: adjective tall, not the adverb
 1419080	alto|adverb	*	as an example of alto: adjective tall, not the adverb
 1306045	alto|adverb	*	as an example of alto: adjective tall, not the adverb
-9468	extranjero|adjective	*	as an example of extranjero: noun el extranjero (abroad), not the adjective
-10106237	falta|noun	*	as an example of falta: verb form of faltar, not the noun
-10106148	falta|noun	*	as an example of falta: verb form of faltar, not the noun
-519499	falta|noun	*	as an example of falta: verb form of faltar, not the noun
-3873686	falta|noun	*	as an example of falta: verb form of faltar, not the noun
-7778559	falta|noun	*	as an example of falta: verb form of faltar, not the noun
-2344246	falta|noun	*	as an example of falta: verb form of faltar, not the noun
-5048592	falta|noun	*	as an example of falta: verb form of faltar, not the noun
-9969910	falta|noun	*	as an example of falta: verb form of faltar, not the noun
-9017834	médico|adjective	*	as an example of médico: noun doctor, not the adjective
-1006320	médico|adjective	*	as an example of médico: noun doctor, not the adjective
-5067933	médico|adjective	*	as an example of médico: noun doctor, not the adjective
-864419	médico|adjective	*	as an example of médico: noun doctor, not the adjective
-742184	médico|adjective	*	as an example of médico: noun doctor, not the adjective
-1198554	médico|adjective	*	as an example of médico: noun doctor, not the adjective
-2224826	médico|adjective	*	as an example of médico: noun doctor, not the adjective
-8075954	acerca|adverb	*	as an example of acerca: verb form of acercarse, not acerca de
-6690709	acerca|adverb	*	as an example of acerca: verb form of acercarse, not acerca de
-6690719	acerca|adverb	*	as an example of acerca: verb form of acercarse, not acerca de
-817659	acerca|adverb	*	as an example of acerca: verb form of acercarse, not acerca de
-1545451	acerca|adverb	*	as an example of acerca: verb form of acercarse, not acerca de
-1737450	acerca|adverb	*	as an example of acerca: verb form of acercarse, not acerca de
-9841468	acerca|adverb	*	as an example of acerca: verb form of acercarse, not acerca de
-8617303	queda|noun	*	as an example of queda: verb form of quedar, not the noun
-8617305	queda|noun	*	as an example of queda: verb form of quedar, not the noun
-627048	queda|noun	*	as an example of queda: verb form of quedar, not the noun
-7305856	queda|noun	*	as an example of queda: verb form of quedar, not the noun
-599366	queda|noun	*	as an example of queda: verb form of quedar, not the noun
-5733350	queda|noun	*	as an example of queda: verb form of quedar, not the noun
-974441	queda|noun	*	as an example of queda: verb form of quedar, not the noun
-1449077	queda|noun	*	as an example of queda: verb form of quedar, not the noun
-1248016	queda|noun	*	as an example of queda: verb form of quedar, not the noun
-724949	bajo|preposition	*	as an example of bajo: adjective short, not the preposition
-13861317	bajo|preposition	*	as an example of bajo: adjective short, not the preposition
-2137823	bajo|preposition	*	as an example of bajo: adjective short, not the preposition
-3562816	bajo|preposition	*	as an example of bajo: adjective short, not the preposition
-1659732	bajo|preposition	*	as an example of bajo: adjective short, not the preposition
-4554080	bajo|preposition	*	as an example of bajo: adverb (más bajo, quieter), not the preposition
-3777315	bajo|preposition	*	as an example of bajo: adverb (más bajo, quieter), not the preposition
-2908529	bajo|preposition	*	as an example of bajo: verb form of bajar, not the preposition
-4917573	bajo|preposition	*	as an example of bajo: verb form of bajar, not the preposition
-10515753	calle|noun	*	as an example of calle: verb form of callar, not the noun
-7160132	río|noun	*	as an example of río: verb form of reír, not the noun
-1726183	río|noun	*	as an example of río: verb form of reír, not the noun
-4557159	deja|noun	*	as an example of deja: verb form of dejar, not the noun
-4557162	deja|noun	*	as an example of deja: verb form of dejar, not the noun
-4505713	deja|noun	*	as an example of deja: verb form of dejar, not the noun
-3326148	deja|noun	*	as an example of deja: verb form of dejar, not the noun
-4554317	deja|noun	*	as an example of deja: verb form of dejar, not the noun
-5048408	deja|noun	*	as an example of deja: verb form of dejar, not the noun
-4557338	deja|noun	*	as an example of deja: verb form of dejar, not the noun
-1399726	deja|noun	*	as an example of deja: verb form of dejar, not the noun
-6990061	japonés|adjective	*	as an example of japonés: noun (the Japanese language), not the adjective
-10801846	japonés|adjective	*	as an example of japonés: noun (the Japanese language), not the adjective
-12890759	japonés|adjective	*	as an example of japonés: noun (the Japanese language), not the adjective
-9739299	llama|noun	*	as an example of llama: verb form of llamar, not the noun
-3402078	llama|noun	*	as an example of llama: verb form of llamar, not the noun
-7985049	llama|noun	*	as an example of llama: verb form of llamar, not the noun
-1731012	llama|noun	*	as an example of llama: verb form of llamar, not the noun
-461028	llama|noun	*	as an example of llama: verb form of llamar, not the noun
-1441010	llama|noun	*	as an example of llama: verb form of llamar, not the noun
-5027596	llama|noun	*	as an example of llama: verb form of llamar, not the noun
 13931579	amar|verb	*	as an example of amar: amén the interjection, not a form of amar
-2196770	animar|verb	*	as an example of animar: noun animales, not the verb animar
-9452959	animar|verb	*	as an example of animar: noun animales, not the verb animar
-506010	pienso|noun	*	as an example of pienso: verb form of pensar, not the noun (animal feed)
-1923336	pienso|noun	*	as an example of pienso: verb form of pensar, not the noun (animal feed)
-988317	pienso|noun	*	as an example of pienso: verb form of pensar, not the noun (animal feed)
-1930950	pienso|noun	*	as an example of pienso: verb form of pensar, not the noun (animal feed)
-7778527	pienso|noun	*	as an example of pienso: verb form of pensar, not the noun (animal feed)
-10617950	pienso|noun	*	as an example of pienso: verb form of pensar, not the noun (animal feed)
-569312	pienso|noun	*	as an example of pienso: verb form of pensar, not the noun (animal feed)
-5012251	despertar|verb	*	as an example of despertar: adjective despierto, not the verb
-6600123	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-9988098	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-1757165	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-6599036	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-9794723	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-8863493	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-1068532	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-3416446	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-1869770	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-670251	ido|adjective	*	as an example of ido: participle of ir or the language Ido, not the adjective
-2011085	español|adjective	*	as an example of español: noun (the Spanish language), not the adjective
-826675	español|adjective	*	as an example of español: noun (the Spanish language), not the adjective
-1550980	español|adjective	*	as an example of español: noun (the Spanish language), not the adjective
-2034274	alemán|adjective	*	as an example of alemán: noun (the German language), not the adjective
-9832349	alemán|adjective	*	as an example of alemán: noun (the German language), not the adjective
-2425621	alemán|adjective	*	as an example of alemán: noun (the German language), not the adjective
-1134116	alemán|adjective	*	as an example of alemán: noun (the German language), not the adjective
-863563	alemán|adjective	*	as an example of alemán: noun (the German language), not the adjective
-434551	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-798718	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-1236918	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-1509029	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-764275	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-3001345	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-5029046	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-1321806	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-2097851	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-13425774	cuarto|adjective	*	as an example of cuarto: noun room, not the adjective fourth
-4557564	pasa|noun	*	as an example of pasa: verb form of pasar, not the noun (raisin)
-461060	pasa|noun	*	as an example of pasa: verb form of pasar, not the noun (raisin)
-10065204	pasa|noun	*	as an example of pasa: verb form of pasar, not the noun (raisin)
-13142794	pasa|noun	*	as an example of pasa: verb form of pasar, not the noun (raisin)
-545542	pasa|noun	*	as an example of pasa: verb form of pasar, not the noun (raisin)
-6816469	pasa|noun	*	as an example of pasa: verb form of pasar, not the noun (raisin)
-687363	pasa|noun	*	as an example of pasa: verb form of pasar, not the noun (raisin)
-1881190	pasa|noun	*	as an example of pasa: verb form of pasar, not the noun (raisin)
-3425826	pasa|noun	*	as an example of pasa: verb form of pasar, not the noun (raisin)
-1753489	HA|noun	*	as an example of HA: auxiliary verb haber, not the noun
-1292140	HA|noun	*	as an example of HA: auxiliary verb haber, not the noun
-1683458	HA|noun	*	as an example of HA: auxiliary verb haber, not the noun
-9469252	HA|noun	*	as an example of HA: auxiliary verb haber, not the noun
-858776	HA|noun	*	as an example of HA: auxiliary verb haber, not the noun
-790370	HA|noun	*	as an example of HA: auxiliary verb haber, not the noun
-2231242	HA|noun	*	as an example of HA: auxiliary verb haber, not the noun
-1829229	HA|noun	*	as an example of HA: auxiliary verb haber, not the noun
-2314668	HA|noun	*	as an example of HA: auxiliary verb haber, not the noun
-1130418	perdido|adjective	*	as an example of perdido: participle in a perfect tense of perder, not the adjective
-7937016	perdido|adjective	*	as an example of perdido: participle in a perfect tense of perder, not the adjective
-2465691	perdido|adjective	*	as an example of perdido: participle in a perfect tense of perder, not the adjective
-8326728	perdido|adjective	*	as an example of perdido: participle in a perfect tense of perder, not the adjective
-738769	perdido|adjective	*	as an example of perdido: participle in a perfect tense of perder, not the adjective
-497564	perdido|adjective	*	as an example of perdido: participle in a perfect tense of perder, not the adjective
-4052595	perdido|adjective	*	as an example of perdido: participle in a perfect tense of perder, not the adjective
-1256332	perdido|adjective	*	as an example of perdido: participle in a perfect tense of perder, not the adjective
-738772	perdido|adjective	*	as an example of perdido: participle in a perfect tense of perder, not the adjective
-1385964	blanco|adjective	*	as an example of blanco: noun target, not the adjective
-6600039	van|noun	*	as an example of van: verb form of ir, not the noun
-1535164	van|noun	*	as an example of van: verb form of ir, not the noun
-1248571	van|noun	*	as an example of van: verb form of ir, not the noun
-1546403	van|noun	*	as an example of van: verb form of ir, not the noun
-3793090	van|noun	*	as an example of van: verb form of ir, not the noun
-2719993	van|noun	*	as an example of van: verb form of ir, not the noun
-5057238	van|noun	*	as an example of van: verb form of ir, not the noun
-5115307	van|noun	*	as an example of van: verb form of ir, not the noun
-8323947	van|noun	*	as an example of van: verb form of ir, not the noun
-5057241	van|noun	*	as an example of van: verb form of ir, not the noun
-1013624	caso|noun	*	as an example of caso: verb form of casarse, not the noun
-9820724	caso|noun	*	as an example of caso: verb form of casarse, not the noun
-10695350	haya|noun	*	as an example of haya: subjunctive of haber, not the noun (beech)
-2750028	haya|noun	*	as an example of haya: subjunctive of haber, not the noun (beech)
-1662849	haya|noun	*	as an example of haya: subjunctive of haber, not the noun (beech)
-12935717	haya|noun	*	as an example of haya: subjunctive of haber, not the noun (beech)
-11052843	haya|noun	*	as an example of haya: subjunctive of haber, not the noun (beech)
-1264067	haya|noun	*	as an example of haya: subjunctive of haber, not the noun (beech)
-7589413	haya|noun	*	as an example of haya: subjunctive of haber, not the noun (beech)
-9011137	haya|noun	*	as an example of haya: subjunctive of haber, not the noun (beech)
-1688051	ganas|noun	*	as an example of ganas: verb form of ganar, not the noun
-11784887	ganas|noun	*	as an example of ganas: verb form of ganar, not the noun
-5769231	cuidado|adjective	*	as an example of cuidado: noun (tener cuidado, ¡cuidado!), not the adjective
-4557122	cuidado|adjective	*	as an example of cuidado: noun (tener cuidado, ¡cuidado!), not the adjective
-5782816	cuidado|adjective	*	as an example of cuidado: noun (tener cuidado, ¡cuidado!), not the adjective
-5259205	cuidado|adjective	*	as an example of cuidado: noun (tener cuidado, ¡cuidado!), not the adjective
-7263727	cuidado|adjective	*	as an example of cuidado: noun (tener cuidado, ¡cuidado!), not the adjective
-375830	cuidado|adjective	*	as an example of cuidado: noun (tener cuidado, ¡cuidado!), not the adjective
-1929710	cuidado|adjective	*	as an example of cuidado: noun (tener cuidado, ¡cuidado!), not the adjective
-7263725	cuidado|adjective	*	as an example of cuidado: noun (tener cuidado, ¡cuidado!), not the adjective
-12018254	cuidado|adjective	*	as an example of cuidado: noun (tener cuidado, ¡cuidado!), not the adjective
-3876781	odio|noun	*	as an example of odio: verb form of odiar, not the noun
-6813264	odio|noun	*	as an example of odio: verb form of odiar, not the noun
-1745814	odio|noun	*	as an example of odio: verb form of odiar, not the noun
-2433392	odio|noun	*	as an example of odio: verb form of odiar, not the noun
-10055004	odio|noun	*	as an example of odio: verb form of odiar, not the noun
-1707894	odio|noun	*	as an example of odio: verb form of odiar, not the noun
-3465271	odio|noun	*	as an example of odio: verb form of odiar, not the noun
-3675408	odio|noun	*	as an example of odio: verb form of odiar, not the noun
-8828755	odio|noun	*	as an example of odio: verb form of odiar, not the noun
-11695354	resultar|verb	*	as an example of resultar: noun resultados, not the verb
-9769798	media|noun	*	as an example of media: adjective half, not the noun
-10742786	media|noun	*	as an example of media: adjective half, not the noun
-3562772	media|noun	*	as an example of media: adjective half, not the noun
-2711854	media|noun	*	as an example of media: adjective half, not the noun
-1132751	final|adjective	*	as an example of final: noun (al final, el final, la final), not the adjective
-7305839	final|adjective	*	as an example of final: noun (al final, el final, la final), not the adjective
-338921	final|adjective	*	as an example of final: noun (al final, el final, la final), not the adjective
-962790	final|adjective	*	as an example of final: noun (al final, el final, la final), not the adjective
-1319321	final|adjective	*	as an example of final: noun (al final, el final, la final), not the adjective
-3335672	final|adjective	*	as an example of final: noun (al final, el final, la final), not the adjective
-3521767	final|adjective	*	as an example of final: noun (al final, el final, la final), not the adjective
-5026954	final|adjective	*	as an example of final: noun (al final, el final, la final), not the adjective
-13889638	final|adjective	*	as an example of final: noun (al final, el final, la final), not the adjective
-9990288	sentido|adjective	*	as an example of sentido: noun sense, not the adjective
-12885983	sentido|adjective	*	as an example of sentido: noun sense, not the adjective
-3544921	sentido|adjective	*	as an example of sentido: noun sense, not the adjective
-831338	sentido|adjective	*	as an example of sentido: noun sense, not the adjective
-678860	sentido|adjective	*	as an example of sentido: noun sense, not the adjective
-1873437	sentido|adjective	*	as an example of sentido: noun sense, not the adjective
-1065230	sentido|adjective	*	as an example of sentido: noun sense, not the adjective
-940060	sentido|adjective	*	as an example of sentido: noun sense, not the adjective
-10244350	cocina|noun	*	as an example of cocina: verb form of cocinar, not the noun
-1143679	cocina|noun	*	as an example of cocina: verb form of cocinar, not the noun
-3785214	cocina|noun	*	as an example of cocina: verb form of cocinar, not the noun
-4384082	cocina|noun	*	as an example of cocina: verb form of cocinar, not the noun
-855425	cocina|noun	*	as an example of cocina: verb form of cocinar, not the noun
-2353290	oído|noun	*	as an example of oído: participle of oír, not the noun ear
-3684741	oído|noun	*	as an example of oído: participle of oír, not the noun ear
-1466309	oído|noun	*	as an example of oído: participle of oír, not the noun ear
-1984686	oído|noun	*	as an example of oído: participle of oír, not the noun ear
-2212444	oído|noun	*	as an example of oído: participle of oír, not the noun ear
-1342971	oído|noun	*	as an example of oído: participle of oír, not the noun ear
-580825	duro|adjective	*	as an example of duro: adverb hard, not the adjective
-2258237	duro|adjective	*	as an example of duro: adverb hard, not the adjective
-1490450	duro|adjective	*	as an example of duro: adverb hard, not the adjective
-605372	duro|adjective	*	as an example of duro: adverb hard, not the adjective
-497619	duro|adjective	*	as an example of duro: adverb hard, not the adjective
-554812	nieve|noun	*	as an example of nieve: verb form of nevar, not the noun
-554814	nieve|noun	*	as an example of nieve: verb form of nevar, not the noun
-1077218	extraño|adjective	*	as an example of extraño: verb form of extrañar, not the adjective
-436802	extraño|adjective	*	as an example of extraño: verb form of extrañar, not the adjective
-797536	extraño|adjective	*	as an example of extraño: verb form of extrañar, not the adjective
-635832	secreto|adjective	*	as an example of secreto: noun secret, not the adjective
-4880124	secreto|adjective	*	as an example of secreto: noun secret, not the adjective
-2478474	secreto|adjective	*	as an example of secreto: noun secret, not the adjective
-2478480	secreto|adjective	*	as an example of secreto: noun secret, not the adjective
-2489904	secreto|adjective	*	as an example of secreto: noun secret, not the adjective
-2590589	secreto|adjective	*	as an example of secreto: noun secret, not the adjective
-12827676	secreto|adjective	*	as an example of secreto: noun secret, not the adjective
-2177477	vacacionar|verb	*	as an example of vacacionar: noun vacaciones, not the verb vacacionar
-1256538	vacacionar|verb	*	as an example of vacacionar: noun vacaciones, not the verb vacacionar
-4712957	vacacionar|verb	*	as an example of vacacionar: noun vacaciones, not the verb vacacionar
-4948465	vacacionar|verb	*	as an example of vacacionar: noun vacaciones, not the verb vacacionar
-434251	vacacionar|verb	*	as an example of vacacionar: noun vacaciones, not the verb vacacionar
-1364441	vacacionar|verb	*	as an example of vacacionar: noun vacaciones, not the verb vacacionar
-5015687	vacacionar|verb	*	as an example of vacacionar: noun vacaciones, not the verb vacacionar
-853431	vacacionar|verb	*	as an example of vacacionar: noun vacaciones, not the verb vacacionar
-4948536	vacacionar|verb	*	as an example of vacacionar: noun vacaciones, not the verb vacacionar
-4398446	limpiar|verb	*	as an example of limpiar: adjective limpio, not the verb
-1296936	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-4398396	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-4552951	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-10239120	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-12456439	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-6589486	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-1693018	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-1306146	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-1866626	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-1666558	capaz|adverb	*	as an example of capaz: adjective capable, not the adverb
-7299888	siquiera|conjunction	*	as an example of siquiera: adverb (ni siquiera, even), not the conjunction
-1827700	siquiera|conjunction	*	as an example of siquiera: adverb (ni siquiera, even), not the conjunction
-2484651	siquiera|conjunction	*	as an example of siquiera: adverb (ni siquiera, even), not the conjunction
-10505022	siquiera|conjunction	*	as an example of siquiera: adverb (ni siquiera, even), not the conjunction
-10790144	siquiera|conjunction	*	as an example of siquiera: adverb (ni siquiera, even), not the conjunction
-8239765	siquiera|conjunction	*	as an example of siquiera: adverb (ni siquiera, even), not the conjunction
-1745735	siquiera|conjunction	*	as an example of siquiera: adverb (ni siquiera, even), not the conjunction
-3681895	siquiera|conjunction	*	as an example of siquiera: adverb (ni siquiera, even), not the conjunction
-6157064	siquiera|conjunction	*	as an example of siquiera: adverb (ni siquiera, even), not the conjunction
 1320996	*	*	the Spanish sentence: Rioplatense voseo imperative (mirá), not Spain usage
 1230910	*	*	the Spanish sentence: missing accent, should be Cuídate
 1372252	*	de	the German translation: means "watch out" (singular), not "take care of yourselves"
-8005622	vaya|noun	*	as an example of vaya: here vaya is a form of the verb ir
-1705563	vaya|noun	*	as an example of vaya: here vaya is a form of the verb ir
-2353313	vaya|noun	*	as an example of vaya: here vaya is a form of the verb ir
-9685150	medio|adverb	*	as an example of medio: here medio is a noun (the middle)
-11686929	medio|adverb	*	as an example of medio: here medio is a noun (the middle)
-5611873	medio|adverb	*	as an example of medio: here medio is an adjective (half-brother)
-464251	pueblo|adjective	*	as an example of pueblo: pueblo is a noun here
-1345246	pueblo|adjective	*	as an example of pueblo: pueblo is a noun here
-2259530	pueblo|adjective	*	as an example of pueblo: pueblo is a noun here
-3104329	pueblo|adjective	*	as an example of pueblo: pueblo is a noun here
-7966015	pueblo|adjective	*	as an example of pueblo: pueblo is a noun here
-6061371	pueblo|adjective	*	as an example of pueblo: pueblo is a noun here
-3010075	pueblo|adjective	*	as an example of pueblo: pueblo is a noun here
-9008245	pueblo|adjective	*	as an example of pueblo: pueblo is a noun here
 3773709	*	*	the Spanish sentence: Mexican slang (andar hule), unclear for Spain learners
 2353258	*	de	the German translation: singular du, but podéis is plural
 2101768	*	*	the Spanish sentence: enojado is Latin American; Spain says enfadado
-2230303	vestido|adjective	*	as an example of vestido: vestido is the noun dress here
-4548433	vestido|adjective	*	as an example of vestido: vestido is the noun dress here
-909258	vestido|adjective	*	as an example of vestido: vestido is the noun dress here
-1794860	vestido|adjective	*	as an example of vestido: vestido is the noun dress here
-761965	vestido|adjective	*	as an example of vestido: vestido is the noun dress here
-1946450	vestido|adjective	*	as an example of vestido: vestido is the noun dress here
-5097974	vestido|adjective	*	as an example of vestido: vestido is the noun dress here
-1017636	vestido|adjective	*	as an example of vestido: vestido is the noun dress here
-456456	vestido|adjective	*	as an example of vestido: vestido is the noun dress here
 3784698	*	*	the Spanish sentence: nonsensical insult, poor model
 5133029	*	*	the Spanish sentence: Rioplatense voseo imperative (tomá), not Spain usage
 5172743	*	*	the Spanish sentence: should be "Dentro está oscuro"
@@ -836,53 +305,7 @@
 2285812	aquel|pronoun	*	as an example of aquel: here aquel is a determiner before a noun
 1260758	aquel|pronoun	*	as an example of aquel: here aquel is a determiner before a noun
 562145	aquel|pronoun	*	as an example of aquel: here aquel is a determiner before a noun
-5246098	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-5246533	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-7921770	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-9510637	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-5246544	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-439829	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-5961442	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-717092	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-7317870	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-832417	recuerdo|noun	*	as an example of recuerdo: here recuerdo is the verb recordar
-4554319	señor|adjective	*	as an example of señor: señor is a noun here
-4986910	señor|adjective	*	as an example of señor: señor is a noun here
-1115783	señor|adjective	*	as an example of señor: señor is a noun here
-2138434	señor|adjective	*	as an example of señor: señor is a noun here
-4531521	señor|adjective	*	as an example of señor: señor is a noun here
-11989157	señor|adjective	*	as an example of señor: señor is a noun here
-855516	señor|adjective	*	as an example of señor: señor is a noun here
-1879413	señor|adjective	*	as an example of señor: señor is a noun here
-2372495	señor|adjective	*	as an example of señor: señor is a noun here
-520789	llenar|verb	*	as an example of llenar: llena is the adjective lleno here
-462669	llenar|verb	*	as an example of llenar: llena is the adjective lleno here
-2121234	llenar|verb	*	as an example of llenar: llena is the adjective lleno here
-3081157	mira|noun	*	as an example of mira: here mira is the verb mirar
-6688836	mira|noun	*	as an example of mira: here mira is the verb mirar
-6688847	mira|noun	*	as an example of mira: here mira is the verb mirar
-2075098	mira|noun	*	as an example of mira: here mira is the verb mirar
-4506082	mira|noun	*	as an example of mira: here mira is the verb mirar
-1625477	mira|noun	*	as an example of mira: here mira is the verb mirar
-1976871	mira|noun	*	as an example of mira: here mira is the verb mirar
-3628565	mira|noun	*	as an example of mira: here mira is the verb mirar
-5048156	mira|noun	*	as an example of mira: here mira is the verb mirar
-5058094	lista|noun	*	as an example of lista: here lista is the adjective listo
-7758315	lista|noun	*	as an example of lista: here lista is the adjective listo
-685494	lista|noun	*	as an example of lista: here lista is the adjective listo
-2750394	lista|noun	*	as an example of lista: here lista is the adjective listo
-1292130	lista|noun	*	as an example of lista: here lista is the adjective listo
-574161	lista|noun	*	as an example of lista: here lista is the adjective listo
-5648795	pesar|verb	*	as an example of pesar: here it is the locution a pesar de
-5648799	pesar|verb	*	as an example of pesar: here it is the locution a pesar de
-5649108	pesar|verb	*	as an example of pesar: here it is the locution a pesar de
-1588915	pesar|verb	*	as an example of pesar: the words are pesa/pesado, not the verb
-2051869	pesar|verb	*	as an example of pesar: the words are pesa/pesado, not the verb
-435107	pesar|verb	*	as an example of pesar: the words are pesa/pesado, not the verb
-7883670	pesar|verb	*	as an example of pesar: pesar is the noun sorrow here
 871000	pesar|verb	*	as an example of pesar: here it is the locution pese a
-1182316	largar|verb	*	as an example of largar: larga is the adjective largo here
-890063	largar|verb	*	as an example of largar: larga is the adjective largo here
 2068290	mala|noun	*	as an example of mala: mala is an adjective here
 1641734	mala|noun	*	as an example of mala: mala is an adjective here
 1871345	mala|noun	*	as an example of mala: mala is an adjective here
@@ -891,14 +314,6 @@
 2148211	mala|noun	*	as an example of mala: mala is an adjective here
 7317850	mala|noun	*	as an example of mala: mala is an adjective here
 7420208	mala|noun	*	as an example of mala: mala is an adjective here
-1202423	puesto|adjective	*	as an example of puesto: here puesto is the participle of ponerse
-1332380	puesto|adjective	*	as an example of puesto: here puesto is the participle of ponerse
-1393389	puesto|adjective	*	as an example of puesto: here puesto is the participle of ponerse
-3373712	puesto|adjective	*	as an example of puesto: puesto is a noun here
-7305742	puesto|adjective	*	as an example of puesto: puesto is a noun here
-7666441	puesto|adjective	*	as an example of puesto: puesto is a noun here
-2833492	puesto|adjective	*	as an example of puesto: puesto is a noun here
-1196075	puesto|adjective	*	as an example of puesto: puesto is a noun here
 4487663	esos|pronoun	*	as an example of esos: here esos is a determiner before a noun
 2372690	esos|pronoun	*	as an example of esos: here esos is a determiner before a noun
 2372495	*	*	the Spanish sentence: should be "Ese es el señor Pedro"
@@ -913,54 +328,6 @@
 340289	*	de	the German translation: Football means American football; should be Fußball
 10705352	*	*	the Spanish sentence: "Mala mía" is Latin American, not Spain usage
 2474085	esos|pronoun	*	as an example of esos: here esos is a determiner before a noun
-1067511	suelo|noun	*	as an example of suelo: here suelo is the verb soler
-7916814	suelo|noun	*	as an example of suelo: here suelo is the verb soler
-1067510	suelo|noun	*	as an example of suelo: here suelo is the verb soler
-437008	suelo|noun	*	as an example of suelo: here suelo is the verb soler
-6686457	vale|noun	*	as an example of vale: here vale is the verb valer
-6600136	vale|noun	*	as an example of vale: here vale is the verb valer
-6861145	vale|noun	*	as an example of vale: here vale is the verb valer
-2845867	vale|noun	*	as an example of vale: here vale is the verb valer
-575546	vale|noun	*	as an example of vale: here vale is the verb valer
-6764888	vale|noun	*	as an example of vale: here vale is the verb valer
-1322368	vale|noun	*	as an example of vale: here vale is the verb valer
-380198	amo|noun	*	as an example of amo: here amo is the verb amar
-2947451	amo|noun	*	as an example of amo: here amo is the verb amar
-4648379	amo|noun	*	as an example of amo: here amo is the verb amar
-776952	amo|noun	*	as an example of amo: here amo is the verb amar
-1210069	amo|noun	*	as an example of amo: here amo is the verb amar
-1289320	amo|noun	*	as an example of amo: here amo is the verb amar
-1457674	amo|noun	*	as an example of amo: here amo is the verb amar
-1736967	amo|noun	*	as an example of amo: here amo is the verb amar
-12659824	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-10458820	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-1662487	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-4714496	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-10053945	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-552511	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-7410781	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-623542	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-8326813	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-434927	mesar|verb	*	as an example of mesar: the word is meses, plural of the noun mes
-1829303	cansar|verb	*	as an example of cansar: cansada is the adjective here
-455960	cansar|verb	*	as an example of cansar: cansada is the adjective here
-1413581	cansar|verb	*	as an example of cansar: cansada is the adjective here
-623863	cansar|verb	*	as an example of cansar: cansada is the adjective here
-3273993	espera|noun	*	as an example of espera: here espera is the verb esperar
-2464581	espera|noun	*	as an example of espera: here espera is the verb esperar
-1101448	espera|noun	*	as an example of espera: here espera is the verb esperar
-1946392	espera|noun	*	as an example of espera: here espera is the verb esperar
-4279794	espera|noun	*	as an example of espera: here espera is the verb esperar
-3866817	espera|noun	*	as an example of espera: here espera is the verb esperar
-1237074	espera|noun	*	as an example of espera: here espera is the verb esperar
-7778561	espera|noun	*	as an example of espera: here espera is the verb esperar
-5707785	justo|adverb	*	as an example of justo: here justo is the adjective fair
-9943342	justo|adverb	*	as an example of justo: here justo is the adjective fair
-5769246	justo|adverb	*	as an example of justo: here justo is the adjective fair
-9976043	justo|adverb	*	as an example of justo: here justo is the adjective fair
-13577337	justo|adverb	*	as an example of justo: here justo is the adjective fair
-591199	justo|adverb	*	as an example of justo: here justo is the adjective fair
-2412477	justo|adverb	*	as an example of justo: here justo is the adjective fair
 5015743	*	*	the Spanish sentence: wrong opening mark, should be ¡Qué estúpido!
 570813	*	*	the Spanish sentence: unnatural; should be "Eso es asunto mío"
 1873482	*	de	the German translation: Geschäft means a business/shop, not concern
@@ -970,40 +337,6 @@
 12033858	*	*	the Spanish sentence: nonsensical (the ship flew)
 8324011	*	de	the German translation: Fähre means ferry, not any boat
 8324012	*	de	the German translation: Fähre means ferry, not any boat
-482071	par|adjective	*	as an example of par: par is the noun pair here
-5138242	par|adjective	*	as an example of par: par is the noun pair here
-1334842	par|adjective	*	as an example of par: par is the noun pair here
-10051377	par|adjective	*	as an example of par: par is the noun pair here
-1734374	par|adjective	*	as an example of par: par is the noun pair here
-2313777	par|adjective	*	as an example of par: par is the noun pair here
-5029957	par|adjective	*	as an example of par: par is the noun pair here
-549185	cometer|verb	*	as an example of cometer: cometas is the noun cometa (kite)
-548939	cometer|verb	*	as an example of cometer: cometas is the noun cometa (kite)
-2353267	muerto|adjective	*	as an example of muerto: here muerto is the participle of morir
-1656330	cuesta|noun	*	as an example of cuesta: here cuesta is the verb costar
-5118496	cuesta|noun	*	as an example of cuesta: here cuesta is the verb costar
-436194	cuesta|noun	*	as an example of cuesta: here cuesta is the verb costar
-566129	cuesta|noun	*	as an example of cuesta: here cuesta is the verb costar
-2868155	cuesta|noun	*	as an example of cuesta: here cuesta is the verb costar
-7410597	cuesta|noun	*	as an example of cuesta: here cuesta is the verb costar
-1906505	cuesta|noun	*	as an example of cuesta: here cuesta is the verb costar
-1116374	futuro|adjective	*	as an example of futuro: futuro is the noun future here
-1836354	futuro|adjective	*	as an example of futuro: futuro is the noun future here
-3692897	futuro|adjective	*	as an example of futuro: futuro is the noun future here
-5243376	futuro|adjective	*	as an example of futuro: futuro is the noun future here
-8297420	futuro|adjective	*	as an example of futuro: futuro is the noun future here
-3380406	futuro|adjective	*	as an example of futuro: futuro is the noun future here
-1683615	futuro|adjective	*	as an example of futuro: futuro is the noun future here
-2058914	acabo|noun	*	as an example of acabo: here acabo is the verb acabar
-2815728	acabo|noun	*	as an example of acabo: here acabo is the verb acabar
-1555948	acabo|noun	*	as an example of acabo: here acabo is the verb acabar
-449692	acabo|noun	*	as an example of acabo: here acabo is the verb acabar
-1214371	acabo|noun	*	as an example of acabo: here acabo is the verb acabar
-1393518	acabo|noun	*	as an example of acabo: here acabo is the verb acabar
-1173126	acabo|noun	*	as an example of acabo: here acabo is the verb acabar
-631048	durar|verb	*	as an example of durar: dura is the adjective duro here
-1173076	durar|verb	*	as an example of durar: dura is the adjective duro here
-5098335	durar|verb	*	as an example of durar: dura is the adjective duro here
 1648097	*	*	the Spanish sentence: apenas meaning "just" is Latin American; Spain: acaba de
 506003	*	*	the Spanish sentence: apenas meaning "just" is Latin American; Spain: acaban de
 6022050	*	*	the Spanish sentence: Rioplatense voseo imperative (volá), not Spain usage
@@ -1012,31 +345,9 @@
 1490463	*	*	the Spanish sentence: missing accent, should be "tú solo"
 4123343	*	de	the German translation: incomplete; "wirklich" needs "echt" here
 10042696	*	*	the Spanish sentence: Rioplatense voseo (sos), not Spain usage
-1281296	verde|adjective	*	as an example of verde: here verde is a noun (the colour green)
-1244569	cambio|noun	*	as an example of cambio: here cambio is the verb cambiar (radio)
-1467783	cambio|noun	*	as an example of cambio: here cambio is the verb cambiar (radio)
-10183541	cena|noun	*	as an example of cena: here cena is the verb cenar
-7936890	luego|conjunction	*	as an example of luego: here luego is an adverb (later, then)
-663859	luego|conjunction	*	as an example of luego: here luego is an adverb (later, then)
-2267734	luego|conjunction	*	as an example of luego: here luego is an adverb (later, then)
-877691	luego|conjunction	*	as an example of luego: here luego is an adverb (later, then)
-4459729	luego|conjunction	*	as an example of luego: here luego is an adverb (later, then)
-1165945	luego|conjunction	*	as an example of luego: here luego is an adverb (later, then)
-445691	luego|conjunction	*	as an example of luego: here luego is an adverb (later, then)
-853297	luego|conjunction	*	as an example of luego: here luego is an adverb (later, then)
-4637891	terminado|adjective	*	as an example of terminado: here it is the verb terminar in a perfect tense
-1959249	terminado|adjective	*	as an example of terminado: here it is the verb terminar in a perfect tense
-3270721	terminado|adjective	*	as an example of terminado: here it is the verb terminar in a perfect tense
-533220	terminado|adjective	*	as an example of terminado: here it is the verb terminar in a perfect tense
-434833	terminado|adjective	*	as an example of terminado: here it is the verb terminar in a perfect tense
-1258394	terminado|adjective	*	as an example of terminado: here it is the verb terminar in a perfect tense
-1592947	terminado|adjective	*	as an example of terminado: here it is the verb terminar in a perfect tense
-459236	terminado|adjective	*	as an example of terminado: here it is the verb terminar in a perfect tense
 7932308	buenas|interjection	*	as an example of buenas: here buenas is the adjective bueno
 7932313	buenas|interjection	*	as an example of buenas: here buenas is the adjective bueno
 1513249	buenas|interjection	*	as an example of buenas: here buenas is the adjective bueno
-12018402	dudar|verb	*	as an example of dudar: dudas is the noun duda here
-2105985	dudar|verb	*	as an example of dudar: dudas is the noun duda here
 1538185	esas|pronoun	*	as an example of esas: here esas is a determiner before a noun
 2455613	esas|pronoun	*	as an example of esas: here esas is a determiner before a noun
 5015712	*	*	the Spanish sentence: typo, "Toma" should be "Tom"
@@ -1050,91 +361,13 @@
 2590918	esas|pronoun	*	as an example of esas: here esas is a determiner before a noun
 1509628	esas|pronoun	*	as an example of esas: here esas is a determiner before a noun
 1804179	esas|pronoun	*	as an example of esas: here esas is a determiner before a noun
-9423117	ocupar|verb	*	as an example of ocupar: ocupado is the adjective busy here
-2979932	ocupar|verb	*	as an example of ocupar: ocupado is the adjective busy here
-3807624	ocupar|verb	*	as an example of ocupar: ocupado is the adjective busy here
-1250879	ocupar|verb	*	as an example of ocupar: ocupado is the adjective busy here
-9843638	ocupar|verb	*	as an example of ocupar: ocupado is the adjective busy here
-2729632	ocupar|verb	*	as an example of ocupar: ocupado is the adjective busy here
-5012117	alta|noun	*	as an example of alta: alta is the adjective alto here
-718757	alta|noun	*	as an example of alta: alta is the adjective alto here
-755928	alta|noun	*	as an example of alta: alta is the adjective alto here
-5024783	alta|noun	*	as an example of alta: alta is the adjective alto here
-9051311	alta|noun	*	as an example of alta: alta is the adjective alto here
-2002682	alta|noun	*	as an example of alta: alta is the adjective alto here
-13264874	alta|noun	*	as an example of alta: alta is the adjective alto here
-979185	alta|noun	*	as an example of alta: alta is the adjective alto here
-3843008	enemigo|adjective	*	as an example of enemigo: enemigo is a noun here
-3843015	enemigo|adjective	*	as an example of enemigo: enemigo is a noun here
-9443830	enemigo|adjective	*	as an example of enemigo: enemigo is a noun here
-3842996	enemigo|adjective	*	as an example of enemigo: enemigo is a noun here
-9706937	enemigo|adjective	*	as an example of enemigo: enemigo is a noun here
-3843012	enemigo|adjective	*	as an example of enemigo: enemigo is a noun here
-12142431	enemigo|adjective	*	as an example of enemigo: enemigo is a noun here
-2222990	chino|adjective	*	as an example of chino: chino is the noun (the language) here
-436978	chino|adjective	*	as an example of chino: chino is the noun (the language) here
-2074799	escrito|adjective	*	as an example of escrito: here it is the verb escribir in a perfect tense
-11249865	escrito|adjective	*	as an example of escrito: here it is the verb escribir in a perfect tense
-1605451	escrito|adjective	*	as an example of escrito: here it is the verb escribir in a perfect tense
-507256	escrito|adjective	*	as an example of escrito: here it is the verb escribir in a perfect tense
-866951	escrito|adjective	*	as an example of escrito: here it is the verb escribir in a perfect tense
-1016836	escrito|adjective	*	as an example of escrito: here it is the verb escribir in a perfect tense
-1495106	escrito|adjective	*	as an example of escrito: here it is the verb escribir in a perfect tense
-6694257	toma|noun	*	as an example of toma: here toma is the verb tomar
-5259211	toma|noun	*	as an example of toma: here toma is the verb tomar
-4506034	toma|noun	*	as an example of toma: here toma is the verb tomar
-5048251	toma|noun	*	as an example of toma: here toma is the verb tomar
-5048252	toma|noun	*	as an example of toma: here toma is the verb tomar
-3718077	toma|noun	*	as an example of toma: here toma is the verb tomar
-5025882	toma|noun	*	as an example of toma: here toma is the verb tomar
-5147493	toma|noun	*	as an example of toma: here toma is the verb tomar
 2717903	derecho|adverb	*	as an example of derecho: derecho is the noun right here
 1764508	derecho|adverb	*	as an example of derecho: derecho is the noun right here
 481810	derecho|adverb	*	as an example of derecho: derecho is the adjective right here
-722753	paso|adjective	*	as an example of paso: paso is a noun or the verb pasar here
-434775	paso|adjective	*	as an example of paso: paso is a noun or the verb pasar here
-3566748	paso|adjective	*	as an example of paso: paso is a noun or the verb pasar here
-5566663	paso|adjective	*	as an example of paso: paso is a noun or the verb pasar here
-1508257	paso|adjective	*	as an example of paso: paso is a noun or the verb pasar here
-6764796	paso|adjective	*	as an example of paso: paso is a noun or the verb pasar here
-8195111	paso|adjective	*	as an example of paso: paso is a noun or the verb pasar here
-2432021	paso|adjective	*	as an example of paso: paso is a noun or the verb pasar here
 5569504	claro|adverb	*	as an example of claro: claro is an adjective here
 1726608	claro|adverb	*	as an example of claro: claro is an adjective here
 456040	claro|adverb	*	as an example of claro: claro is an adjective here
 589010	claro|adverb	*	as an example of claro: claro is an adjective here
-4439019	vecino|adjective	*	as an example of vecino: vecino is a noun here
-5364099	vecino|adjective	*	as an example of vecino: vecino is a noun here
-658335	vecino|adjective	*	as an example of vecino: vecino is a noun here
-5309735	vecino|adjective	*	as an example of vecino: vecino is a noun here
-13909289	vecino|adjective	*	as an example of vecino: vecino is a noun here
-784550	vecino|adjective	*	as an example of vecino: vecino is a noun here
-726725	vecino|adjective	*	as an example of vecino: vecino is a noun here
-1550969	vecino|adjective	*	as an example of vecino: vecino is a noun here
-452064	vecino|adjective	*	as an example of vecino: vecino is a noun here
-5048488	periódico|adjective	*	as an example of periódico: periódico is the noun newspaper here
-10788771	periódico|adjective	*	as an example of periódico: periódico is the noun newspaper here
-580882	periódico|adjective	*	as an example of periódico: periódico is the noun newspaper here
-3578402	periódico|adjective	*	as an example of periódico: periódico is the noun newspaper here
-10115204	periódico|adjective	*	as an example of periódico: periódico is the noun newspaper here
-13115184	periódico|adjective	*	as an example of periódico: periódico is the noun newspaper here
-5027712	periódico|adjective	*	as an example of periódico: periódico is the noun newspaper here
-10299386	partido|adjective	*	as an example of partido: partido is a noun here
-712042	partido|adjective	*	as an example of partido: partido is a noun here
-12400138	partido|adjective	*	as an example of partido: partido is a noun here
-746463	partido|adjective	*	as an example of partido: partido is a noun here
-9961422	partido|adjective	*	as an example of partido: partido is a noun here
-8326811	partido|adjective	*	as an example of partido: partido is a noun here
-862340	partido|adjective	*	as an example of partido: partido is a noun here
-862059	partido|adjective	*	as an example of partido: partido is a noun here
-343886	partido|adjective	*	as an example of partido: partido is a noun here
-866566	dentar|verb	*	as an example of dentar: dientes is the noun diente, not the verb
-1090993	dentar|verb	*	as an example of dentar: dientes is the noun diente, not the verb
-1286275	dentar|verb	*	as an example of dentar: dientes is the noun diente, not the verb
-4583361	dentar|verb	*	as an example of dentar: dientes is the noun diente, not the verb
-1090994	dentar|verb	*	as an example of dentar: dientes is the noun diente, not the verb
-1089708	dentar|verb	*	as an example of dentar: dientes is the noun diente, not the verb
-1766972	dentar|verb	*	as an example of dentar: dientes is the noun diente, not the verb
 2403682	*	*	the Spanish sentence: Rioplatense voseo imperative (lavá), not Spain usage
 12018521	*	*	the Spanish sentence: Latin American; Spain says platillo volante
 3843015	*	*	the Spanish sentence: Rioplatense voseo (sos), not Spain usage
@@ -1162,3 +395,1005 @@
 5688733	*	en	the English translation: means "I mean it / it's serious", not "We're serious"
 2973537	*	*	the Spanish sentence: Rioplatense voseo imperative (acordate), not Spain usage
 2940962	*	*	the Spanish sentence: voseo and ungrammatical; should be acuérdate de todo
+10088964	el|article	*	as an example of el: los here is an object pronoun, not the article
+9685033	el|article	*	as an example of el: los here is an object pronoun, not the article
+699452	la|article	*	as an example of la: la here is an object pronoun, not the article
+4554638	un|article	*	as an example of un: una here is the pronoun uno, not the article
+5820421	un|article	*	as an example of un: una here is the pronoun uno, not the article
+3039147	un|article	*	as an example of un: una here is the pronoun uno, not the article
+4986660	haber|verb	*	as an example of haber: he in he aquí is a presentative adverb, not haber
+1692347	lo|article	*	as an example of lo: lo here is an object pronoun, not the neuter article
+2011216	lo|article	*	as an example of lo: lo here is an object pronoun, not the neuter article
+3876781	lo|article	*	as an example of lo: lo here is an object pronoun, not the neuter article
+3949483	lo|article	*	as an example of lo: lo here is an object pronoun, not the neuter article
+6682413	lo|article	*	as an example of lo: lo here is an object pronoun, not the neuter article
+5032776	lo|article	*	as an example of lo: lo here is an object pronoun, not the neuter article
+2757	lo|article	*	as an example of lo: lo here is an object pronoun, not the neuter article
+803406	lo|article	*	as an example of lo: lo here is an object pronoun, not the neuter article
+1023537	lo|article	*	as an example of lo: lo here is an object pronoun, not the neuter article
+1946070	para|preposition	*	as an example of para: para here is the imperative of parar
+5468782	como|conjunction	*	as an example of como: como here is the verb comer (I eat)
+8323913	como|conjunction	*	as an example of como: como here is the verb comer (I eat)
+4824889	como|conjunction	*	as an example of como: como here is the verb comer (I eat)
+3127611	como|conjunction	*	as an example of como: como here is the verb comer (I eat)
+8324044	como|conjunction	*	as an example of como: como here is the verb comer (I eat)
+13200853	como|conjunction	*	as an example of como: como here is the verb comer (I eat)
+1676410	solo|adverb	*	as an example of solo: solo here is the adjective alone, not the adverb only
+2217485	solo|adverb	*	as an example of solo: solo here is the adjective alone, not the adverb only
+3777990	solo|adverb	*	as an example of solo: solo here is the adjective alone, not the adverb only
+2210126	solo|adverb	*	as an example of solo: solo here is the adjective alone, not the adverb only
+2386679	solo|adverb	*	as an example of solo: solo here is the adjective alone, not the adverb only
+457508	solo|adverb	*	as an example of solo: solo here is the adjective alone, not the adverb only
+770905	solo|adverb	*	as an example of solo: solo here is the adjective alone, not the adverb only
+1897647	solo|adverb	*	as an example of solo: solo here is the adjective alone, not the adverb only
+9285941	grande|noun	*	as an example of grande: grande is used as an adjective here, not a noun
+1248459	grande|noun	*	as an example of grande: grande is used as an adjective here, not a noun
+2075057	grande|noun	*	as an example of grande: grande is used as an adjective here, not a noun
+2189671	grande|noun	*	as an example of grande: grande is used as an adjective here, not a noun
+456204	grande|noun	*	as an example of grande: grande is used as an adjective here, not a noun
+2319181	grande|noun	*	as an example of grande: grande is used as an adjective here, not a noun
+5752542	grande|noun	*	as an example of grande: grande is used as an adjective here, not a noun
+528873	grande|noun	*	as an example of grande: grande is used as an adjective here, not a noun
+1766769	joven|noun	*	as an example of joven: joven is used as an adjective here, not a noun
+520003	joven|noun	*	as an example of joven: joven is used as an adjective here, not a noun
+4874642	joven|noun	*	as an example of joven: joven is used as an adjective here, not a noun
+2075090	joven|noun	*	as an example of joven: joven is used as an adjective here, not a noun
+9443918	joven|noun	*	as an example of joven: joven is used as an adjective here, not a noun
+990738	joven|noun	*	as an example of joven: joven is used as an adjective here, not a noun
+2219426	joven|noun	*	as an example of joven: joven is used as an adjective here, not a noun
+6763079	mayor|noun	*	as an example of mayor: mayor is used as an adjective here, not a noun
+9855953	mayor|noun	*	as an example of mayor: mayor is used as an adjective here, not a noun
+6763082	mayor|noun	*	as an example of mayor: mayor is used as an adjective here, not a noun
+1950211	mayor|noun	*	as an example of mayor: mayor is used as an adjective here, not a noun
+3613638	mayor|noun	*	as an example of mayor: mayor is used as an adjective here, not a noun
+401617	mayor|noun	*	as an example of mayor: mayor is used as an adjective here, not a noun
+2353306	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+5769226	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+6763077	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+1249857	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+1705592	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+2248539	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+549317	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+2094551	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+1698586	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+3072	viejo|noun	*	as an example of viejo: viejo is used as an adjective here, not a noun
+9452912	alto|adverb	*	as an example of alto: alto is the adjective tall here, not an adverb
+3562832	alto|adverb	*	as an example of alto: alto is the adjective tall here, not an adverb
+1242533	alto|adverb	*	as an example of alto: alto is the adjective tall here, not an adverb
+857207	alto|adverb	*	as an example of alto: alto is the adjective tall here, not an adverb
+536511	alto|adverb	*	as an example of alto: alto is the adjective tall here, not an adverb
+1197683	alto|adverb	*	as an example of alto: alto is the adjective tall here, not an adverb
+8031383	menudo|noun	*	as an example of menudo: menudo is an exclamative adjective here, not a noun
+8031382	menudo|noun	*	as an example of menudo: menudo is an exclamative adjective here, not a noun
+995130	menudo|noun	*	as an example of menudo: a menudo is an adverbial phrase; menudo is not a noun
+6681462	menudo|noun	*	as an example of menudo: a menudo is an adverbial phrase; menudo is not a noun
+9033436	menudo|noun	*	as an example of menudo: a menudo is an adverbial phrase; menudo is not a noun
+8333969	menudo|noun	*	as an example of menudo: a menudo is an adverbial phrase; menudo is not a noun
+710115	menudo|noun	*	as an example of menudo: a menudo is an adverbial phrase; menudo is not a noun
+1057287	menudo|noun	*	as an example of menudo: a menudo is an adverbial phrase; menudo is not a noun
+1539841	menudo|noun	*	as an example of menudo: a menudo is an adverbial phrase; menudo is not a noun
+1283123	menudo|noun	*	as an example of menudo: a menudo is an adverbial phrase; menudo is not a noun
+9008466	fuerte|adjective	*	as an example of fuerte: fuerte is an adverb (hard) here, not an adjective
+4717400	fuerte|adjective	*	as an example of fuerte: fuerte is an adverb (hard) here, not an adjective
+2109105	frío|noun	*	as an example of frío: frío is an adjective here, not the noun
+878755	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+1210219	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+4183810	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+9972304	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+10923906	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+2763	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+2264770	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+3301619	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+1474039	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+330019	NO|noun	*	as an example of NO: the word is the negation adverb no, not a noun
+9706870	seguro|adjective	*	as an example of seguro: seguro here is the noun insurance, not the adjective
+1879967	entre|preposition	*	as an example of entre: entre here is the subjunctive of entrar
+2127187	ayuda|noun	*	as an example of ayuda: ayuda here is the verb ayudar, not the noun
+1280109	malo|noun	*	as an example of malo: malo is used as an adjective here, not a noun
+5769248	malo|noun	*	as an example of malo: malo is used as an adjective here, not a noun
+6199183	malo|noun	*	as an example of malo: malo is used as an adjective here, not a noun
+6763087	malo|noun	*	as an example of malo: malo is used as an adjective here, not a noun
+430909	malo|noun	*	as an example of malo: malo is used as an adjective here, not a noun
+1468359	malo|noun	*	as an example of malo: malo is used as an adjective here, not a noun
+1561589	malo|noun	*	as an example of malo: malo is used as an adjective here, not a noun
+2362336	malo|noun	*	as an example of malo: malo is used as an adjective here, not a noun
+10289322	mala|noun	*	as an example of mala: mala is used as an adjective here, not a noun
+13645773	mala|noun	*	as an example of mala: mala is used as an adjective here, not a noun
+13671978	mala|noun	*	as an example of mala: mala is used as an adjective here, not a noun
+2205610	mala|noun	*	as an example of mala: mala is used as an adjective here, not a noun
+10220963	mala|noun	*	as an example of mala: mala is used as an adjective here, not a noun
+2368792	mala|noun	*	as an example of mala: mala is used as an adjective here, not a noun
+5070265	mala|noun	*	as an example of mala: mala is used as an adjective here, not a noun
+5070275	mala|noun	*	as an example of mala: mala is used as an adjective here, not a noun
+1402291	blanco|noun	*	as an example of blanco: blanco is used as an adjective here, not a noun
+767153	blanco|noun	*	as an example of blanco: blanco is used as an adjective here, not a noun
+12531827	blanco|noun	*	as an example of blanco: blanco is used as an adjective here, not a noun
+13685842	blanco|noun	*	as an example of blanco: blanco is used as an adjective here, not a noun
+8298334	blanco|noun	*	as an example of blanco: blanco is used as an adjective here, not a noun
+5568060	negro|noun	*	as an example of negro: negro is used as an adjective here, not a noun
+10179326	negro|noun	*	as an example of negro: negro is used as an adjective here, not a noun
+1237276	negro|noun	*	as an example of negro: negro is used as an adjective here, not a noun
+6864195	negro|noun	*	as an example of negro: negro is used as an adjective here, not a noun
+10658900	negro|noun	*	as an example of negro: negro is used as an adjective here, not a noun
+1107288	negro|noun	*	as an example of negro: negro is used as an adjective here, not a noun
+2075063	loco|noun	*	as an example of loco: loco is used as an adjective here, not a noun
+589639	loco|noun	*	as an example of loco: loco is used as an adjective here, not a noun
+4469091	loco|noun	*	as an example of loco: loco is used as an adjective here, not a noun
+2580792	loco|noun	*	as an example of loco: loco is used as an adjective here, not a noun
+9442538	loco|noun	*	as an example of loco: loco is used as an adjective here, not a noun
+1017588	loco|noun	*	as an example of loco: loco is used as an adjective here, not a noun
+3111339	loco|noun	*	as an example of loco: loco is used as an adjective here, not a noun
+5769257	rojo|noun	*	as an example of rojo: rojo is used as an adjective here, not a noun
+9462460	rojo|noun	*	as an example of rojo: rojo is used as an adjective here, not a noun
+1006269	rojo|noun	*	as an example of rojo: rojo is used as an adjective here, not a noun
+1170929	rojo|noun	*	as an example of rojo: rojo is used as an adjective here, not a noun
+4522127	rojo|noun	*	as an example of rojo: rojo is used as an adjective here, not a noun
+3148902	rojo|noun	*	as an example of rojo: rojo is used as an adjective here, not a noun
+11110821	rojo|noun	*	as an example of rojo: rojo is used as an adjective here, not a noun
+2191998	verde|noun	*	as an example of verde: verde is used as an adjective here, not a noun
+6682485	verde|noun	*	as an example of verde: verde is used as an adjective here, not a noun
+6682518	verde|noun	*	as an example of verde: verde is used as an adjective here, not a noun
+4484443	verde|noun	*	as an example of verde: verde is used as an adjective here, not a noun
+6682486	verde|noun	*	as an example of verde: verde is used as an adjective here, not a noun
+2100123	verde|noun	*	as an example of verde: verde is used as an adjective here, not a noun
+1355604	verde|noun	*	as an example of verde: verde is used as an adjective here, not a noun
+3523743	verde|noun	*	as an example of verde: verde is used as an adjective here, not a noun
+1160417	verde|noun	*	as an example of verde: verde is used as an adjective here, not a noun
+7451885	par|noun	*	as an example of par: par here is the adjective even, not the noun pair
+495084	par|noun	*	as an example of par: par here is the adjective even, not the noun pair
+9045435	unir|verb	*	as an example of unir: una is the indefinite article, not a form of unir
+607081	unir|verb	*	as an example of unir: una is the indefinite article, not a form of unir
+3867257	unir|verb	*	as an example of unir: una is the indefinite article, not a form of unir
+1237125	unir|verb	*	as an example of unir: una is the indefinite article, not a form of unir
+2914132	*	*	the Spanish sentence: Rioplatense voseo, not Spain usage
+5024745	*	*	the Spanish sentence: Rioplatense voseo, not Spain usage
+1901514	*	*	the Spanish sentence: Rioplatense voseo, not Spain usage
+1544158	*	*	the Spanish sentence: Rioplatense voseo, not Spain usage
+2375634	*	*	the Spanish sentence: Rioplatense voseo, not Spain usage
+4508589	*	*	the Spanish sentence: pásenle is Mexican usage
+2863652	*	*	the Spanish sentence: retar meaning scold is Latin American; in Spain it means challenge
+4980257	*	*	the Spanish sentence: jugar golf without al is Latin American; Spain says jugar al golf
+578582	*	*	the Spanish sentence: jugar tenis without al is Latin American; Spain says jugar al tenis
+2864017	*	*	the Spanish sentence: jugar fútbol without al is Latin American; Spain says jugar al fútbol
+5124593	*	*	the Spanish sentence: ni en pedo is vulgar Argentine slang
+1835997	*	*	the Spanish sentence: le should be les with ustedes; Latin American usage
+6694190	*	*	the Spanish sentence: auto for car is Latin American; Spain says coche
+4576690	*	*	the Spanish sentence: auto for car is Latin American; Spain says coche
+1550648	*	*	the Spanish sentence: auto for car is Latin American; Spain says coche
+2348416	*	*	the Spanish sentence: auto for car is Latin American; Spain says coche
+3564791	*	*	the Spanish sentence: auto for car is Latin American; Spain says coche
+625549	*	*	the Spanish sentence: auto for car is Latin American; Spain says coche
+8348453	*	*	the Spanish sentence: auto for car is Latin American; Spain says coche
+1357119	*	*	the Spanish sentence: auto for car is Latin American; Spain says coche
+566503	*	*	the Spanish sentence: échame la mano is not Spain usage; Spain says échame una mano
+1704633	*	*	the Spanish sentence: sacarla barata is Latin American idiom
+3104114	*	*	the Spanish sentence: pararse for stand up is Latin American usage
+4943613	*	*	the Spanish sentence: remera is Rioplatense; Spain says camiseta
+2117866	*	*	the Spanish sentence: misspelt: preparame should be prepararme
+13578117	*	*	the Spanish sentence: la agua is wrong; must be el agua
+13889638	*	*	the Spanish sentence: unnatural, context-free sentence
+3837457	*	*	the Spanish sentence: te cuidas as farewell is Latin American; Spain says cuídate
+5228849	*	*	the Spanish sentence: nieve for ice cream is Mexican usage
+8814124	*	de	the German translation: endlich means finally; the Spanish means now
+4633249	*	en	the English translation: negative question does not match the Spanish (Is anyone listening?)
+4557602	*	en	the English translation: preocuparse means to worry, not to care
+4314573	*	en	the English translation: prefiero means I prefer, not I had better
+1618102	*	de	the German translation: konnte means could; supe means knew
+4438212	*	en	the English translation: por cierto means by the way, not anyway
+4482228	*	en	the English translation: in Spain nieve is snow, not ice cream
+6764889	*	*	the Spanish sentence: 'alcanzar con' for 'be enough' is Latin American; Spain says 'bastar'
+3238037	*	*	the Spanish sentence: 'alcanzar a hacer' for managing in time is Latin American usage
+4483934	*	*	the Spanish sentence: transitive verb without object; context-free conjugation fragment
+4483924	*	*	the Spanish sentence: transitive verb without object; context-free conjugation fragment
+4483925	*	*	the Spanish sentence: transitive verb without object; context-free conjugation fragment
+4483932	*	*	the Spanish sentence: 'Tú arregla' is ungrammatical
+6694339	buenas|interjection	*	as an example of buenas: adjective 'good', not the greeting interjection
+2101801	buenas|interjection	*	as an example of buenas: adjective in 'buenas noticias', not an interjection
+5129247	esas|pronoun	*	as an example of esas: determiner before a noun, not a pronoun
+1807813	esas|pronoun	*	as an example of esas: determiner before a noun, not a pronoun
+587349	esas|pronoun	*	as an example of esas: determiner before a noun, not a pronoun
+630815	esas|pronoun	*	as an example of esas: determiner before a noun, not a pronoun
+12018687	*	*	the Spanish sentence: Rioplatense voseo form 'mirás'
+4752732	derecho|adverb	*	as an example of derecho: noun 'right', not the adverb 'straight'
+3563917	derecho|adverb	*	as an example of derecho: noun 'right', not the adverb 'straight'
+1356985	derecho|adverb	*	as an example of derecho: noun 'right', not the adverb 'straight'
+10521317	favorito|noun	*	as an example of favorito: adjective modifying a noun, not a noun
+1323495	favorito|noun	*	as an example of favorito: adjective modifying a noun, not a noun
+1310798	favorito|noun	*	as an example of favorito: adjective modifying a noun, not a noun
+1214307	favorito|noun	*	as an example of favorito: adjective modifying a noun, not a noun
+1805405	favorito|noun	*	as an example of favorito: adjective modifying a noun, not a noun
+1834103	favorito|noun	*	as an example of favorito: adjective modifying a noun, not a noun
+10346658	azul|noun	*	as an example of azul: predicative adjective, not the noun
+2721405	azul|noun	*	as an example of azul: predicative adjective, not the noun
+8031695	azul|noun	*	as an example of azul: predicative adjective, not the noun
+10124573	azul|noun	*	as an example of azul: predicative adjective, not the noun
+3667145	azul|noun	*	as an example of azul: predicative adjective, not the noun
+10059958	azul|noun	*	as an example of azul: predicative adjective, not the noun
+853779	azul|noun	*	as an example of azul: predicative adjective, not the noun
+11995721	azul|noun	*	as an example of azul: predicative adjective, not the noun
+539388	azul|noun	*	as an example of azul: predicative adjective, not the noun
+1707634	azul|noun	*	as an example of azul: predicative adjective, not the noun
+1767649	*	*	the Spanish sentence: 'plata' for money is Latin American
+1573774	capital|noun	*	as an example of capital: adjective in 'pena capital', not the noun
+12019421	*	*	the Spanish sentence: Rioplatense voseo imperative 'mandame'
+7724290	*	en	the English translation: means 'Both of you come', not 'Come together'
+918799	Tierra|name	*	as an example of Tierra: means 'land' (land ho), not the planet Earth
+3451897	*	de	the German translation: 'vorgeschlagen' means proposed; nombrado means appointed
+11168720	*	*	the Spanish sentence: missing vocative comma makes it 'let's eat grandma'
+1501344	paciente|noun	*	as an example of paciente: adjective 'patient', not the noun 'a patient'
+1673589	paciente|noun	*	as an example of paciente: adjective 'patient', not the noun 'a patient'
+5139163	paciente|noun	*	as an example of paciente: adjective 'patient', not the noun 'a patient'
+2817656	paciente|noun	*	as an example of paciente: adjective 'patient', not the noun 'a patient'
+5140789	paciente|noun	*	as an example of paciente: adjective 'patient', not the noun 'a patient'
+7842057	paciente|noun	*	as an example of paciente: adjective 'patient', not the noun 'a patient'
+1276028	paciente|noun	*	as an example of paciente: adjective 'patient', not the noun 'a patient'
+1501245	paciente|noun	*	as an example of paciente: adjective 'patient', not the noun 'a patient'
+342332	*	en	the English translation: 'Está' is he/she is, not 'I'm'
+5018405	*	*	the Spanish sentence: 'detrás tuyo' is nonstandard; use 'detrás de ti'
+3610788	*	*	the Spanish sentence: unnatural; Spain says 'miró atrás'
+9462489	dulce|noun	*	as an example of dulce: adjective 'sweet', not the noun 'a sweet'
+1402293	dulce|noun	*	as an example of dulce: adjective 'sweet', not the noun 'a sweet'
+2043405	dulce|noun	*	as an example of dulce: adjective 'sweet', not the noun 'a sweet'
+456526	dulce|noun	*	as an example of dulce: adjective 'sweet', not the noun 'a sweet'
+10158396	dulce|noun	*	as an example of dulce: adjective 'sweet', not the noun 'a sweet'
+5057127	dulce|noun	*	as an example of dulce: adjective 'sweet', not the noun 'a sweet'
+12442172	dulce|noun	*	as an example of dulce: adjective 'sweet', not the noun 'a sweet'
+2698651	dulce|noun	*	as an example of dulce: adjective 'sweet', not the noun 'a sweet'
+5684978	*	*	the Spanish sentence: 'al ratito' for 'later' is Latin American
+1481721	*	*	the Spanish sentence: Rioplatense voseo imperative 'esperá'
+5157399	*	*	the Spanish sentence: Rioplatense voseo imperative 'cruzá'
+6686457	vale|interjection	*	as an example of vale: verb valer, not the interjection 'okay'
+6600136	vale|interjection	*	as an example of vale: verb valer, not the interjection 'okay'
+6861145	vale|interjection	*	as an example of vale: verb valer, not the interjection 'okay'
+2845867	vale|interjection	*	as an example of vale: verb valer, not the interjection 'okay'
+6764888	vale|interjection	*	as an example of vale: verb valer, not the interjection 'okay'
+857315	vale|interjection	*	as an example of vale: verb valer, not the interjection 'okay'
+1922563	vale|interjection	*	as an example of vale: verb valer, not the interjection 'okay'
+2045217	*	*	the Spanish sentence: 'jugar ajedrez' without 'al' is Latin American; Spain: jugar al ajedrez
+1624982	*	*	the Spanish sentence: 'jugar ajedrez' without 'al' is Latin American; Spain: jugar al ajedrez
+10141020	famoso|noun	*	as an example of famoso: adjective 'famous', not the noun 'celebrity'
+2736061	famoso|noun	*	as an example of famoso: adjective 'famous', not the noun 'celebrity'
+2230022	famoso|noun	*	as an example of famoso: adjective 'famous', not the noun 'celebrity'
+3562778	famoso|noun	*	as an example of famoso: adjective 'famous', not the noun 'celebrity'
+2592880	famoso|noun	*	as an example of famoso: adjective 'famous', not the noun 'celebrity'
+9685145	famoso|noun	*	as an example of famoso: adjective 'famous', not the noun 'celebrity'
+1229954	famoso|noun	*	as an example of famoso: adjective 'famous', not the noun 'celebrity'
+3481786	famoso|noun	*	as an example of famoso: adjective 'famous', not the noun 'celebrity'
+2341406	famoso|noun	*	as an example of famoso: adjective 'famous', not the noun 'celebrity'
+8774538	*	*	the Spanish sentence: religious and sexual-orientation question, unsuitable as a model sentence
+1289511	*	*	the Spanish sentence: anglicism calque of 'I see your point'; unnatural in Spain
+3602900	*	en	the English translation: 'No me convence' means it doesn't convince me
+7151558	*	de	the German translation: means 'we talked him out of it'; should be 'überzeugt'
+1427351	*	*	the Spanish sentence: 'pieza' for bedroom/room is Latin American; Spain says habitación
+2138589	*	*	the Spanish sentence: 'pieza' for bedroom/room is Latin American; Spain says habitación
+3275908	*	*	the Spanish sentence: 'pieza' for bedroom/room is Latin American; Spain says habitación
+1807499	*	*	the Spanish sentence: 'pieza' for bedroom/room is Latin American; Spain says habitación
+1876151	*	*	the Spanish sentence: 'pieza' for bedroom/room is Latin American; Spain says habitación
+2141525	*	*	the Spanish sentence: 'pieza' for bedroom/room is Latin American; Spain says habitación
+3048260	*	*	the Spanish sentence: Rioplatense voseo 'pará' and Latin American 'acá'
+1214073	*	*	the Spanish sentence: static 'acá' for 'here' is Latin American; Spain uses aquí
+2406608	*	*	the Spanish sentence: static 'acá' for 'here' is Latin American; Spain uses aquí
+5017758	*	*	the Spanish sentence: static 'acá' for 'here' is Latin American; Spain uses aquí
+2252885	*	*	the Spanish sentence: static 'acá' for 'here' is Latin American; Spain uses aquí
+2372671	*	*	the Spanish sentence: static 'acá' for 'here' is Latin American; Spain uses aquí
+4557301	*	*	the Spanish sentence: engañar without object; context-free fragment
+6879629	*	*	the Spanish sentence: engañar without object; context-free fragment
+6764906	*	*	the Spanish sentence: engañar without object; context-free fragment
+5032352	*	*	the Spanish sentence: Rioplatense voseo form 'olés'
+2002274	*	*	the Spanish sentence: Rioplatense voseo imperative 'guardame'
+434797	*	*	the Spanish sentence: 'anda a' for 'go to' is Latin American; Spain says 've a'
+1608840	*	*	the Spanish sentence: ustedes to classmates and 'sala' for classroom are Latin American
+8005622	vaya|interjection	*	as an example of vaya: verb ir (subjunctive), not the interjection
+1705563	vaya|interjection	*	as an example of vaya: verb ir (imperative), not the interjection
+1943726	*	*	the Spanish sentence: 'según yo' is nonstandard; Spain says 'en mi opinión'
+3390062	*	*	the Spanish sentence: 'según yo' is nonstandard; Spain says 'en mi opinión'
+1602681	común|noun	*	as an example of común: adjective 'common', not a noun
+3566295	común|noun	*	as an example of común: adjective 'common', not a noun
+11067638	común|noun	*	as an example of común: adjective 'common', not a noun
+1192259	común|noun	*	as an example of común: adjective 'common', not a noun
+2267404	común|noun	*	as an example of común: adjective 'common', not a noun
+9430351	común|noun	*	as an example of común: adjective 'common', not a noun
+3100805	*	*	the Spanish sentence: wrong preposition; should be 'desde el principio' or 'por el principio'
+4463344	*	*	the Spanish sentence: 'Ni soy' for 'not even' is Latin American; use 'ni siquiera'
+950650	tierra|noun	*	as an example of tierra: refers to the planet (la Tierra), not earth/land
+1513103	*	*	the Spanish sentence: '¿Cuál metro?' with noun is Latin American; Spain: ¿Qué línea?
+4819458	*	*	the Spanish sentence: laísmo: agradecer takes indirect object, 'agradezcámosle'
+5113176	*	de	the German translation: tense differs: 'Debí' is past, should be 'hätte danken müssen'
+2184997	*	*	the Spanish sentence: 'chofer' unaccented and 'bus' are Latin American; Spain: chófer de autobús
+1451330	*	*	the Spanish sentence: 'atrasarse' for a late bus is Latin American; Spain: se retrasó
+7715916	*	en	the English translation: means 'They can't stand each other'
+9443921	caro|adverb	*	as an example of caro: adjective 'expensive', not the adverb
+767235	caro|adverb	*	as an example of caro: adjective 'expensive', not the adverb
+9462540	caro|adverb	*	as an example of caro: adjective 'expensive', not the adverb
+345740	caro|adverb	*	as an example of caro: adjective 'expensive', not the adverb
+934949	caro|adverb	*	as an example of caro: adjective 'expensive', not the adverb
+456136	caro|adverb	*	as an example of caro: adjective 'expensive', not the adverb
+576673	caro|adverb	*	as an example of caro: adjective 'expensive', not the adverb
+969977	caro|adverb	*	as an example of caro: adjective 'expensive', not the adverb
+1672209	*	*	the Spanish sentence: 'pieza' for room is Latin American; Spain says habitación
+3191715	*	*	the Spanish sentence: 'está pesada' is wrong for an inherent property; should be 'es pesada'
+1676607	*	de	the German translation: 'schweben' means hover; float is 'schwimmen'
+1745903	*	*	the Spanish sentence: 'me tomó horas' is a Latin American calque; Spain: me llevó
+1718410	*	de	the German translation: 'auf das Radio hören' means heed; should be 'Hör Radio'
+1618038	*	*	the Spanish sentence: Rioplatense voseo form 'aconsejás'
+1751380	*	*	the Spanish sentence: missing personal 'a': aconsejar a las personas
+1896132	diferente|adverb	*	as an example of diferente: diferente is an adjective here, not an adverb
+7724261	diferente|adverb	*	as an example of diferente: diferente is an adjective here, not an adverb
+2434511	diferente|adverb	*	as an example of diferente: diferente is an adjective here, not an adverb
+2571422	diferente|adverb	*	as an example of diferente: diferente is an adjective here, not an adverb
+2413950	diferente|adverb	*	as an example of diferente: diferente is an adjective here, not an adverb
+831401	diferente|adverb	*	as an example of diferente: diferente is an adjective here, not an adverb
+1535466	diferente|adverb	*	as an example of diferente: diferente is an adjective here, not an adverb
+1898742	diferente|adverb	*	as an example of diferente: diferente is an adjective here, not an adverb
+1898741	diferente|adverb	*	as an example of diferente: diferente is an adjective here, not an adverb
+7305900	*	de	the German translation: means "there is no hurry", not "don't run so fast"
+1446530	*	*	the Spanish sentence: clima for weather is Latin American; Spain says tiempo
+1420244	*	*	the Spanish sentence: Latin American; Spain asks ¿Qué tiempo hace?
+995330	*	*	the Spanish sentence: clima for weather is Latin American; odd punctuation
+12194617	*	*	the Spanish sentence: unnatural and confusing statement
+2112139	menor|noun	*	as an example of menor: menor is an adjective here, not a noun
+7464472	menor|noun	*	as an example of menor: menor is an adjective here, not a noun
+7464474	menor|noun	*	as an example of menor: menor is an adjective here, not a noun
+989465	menor|noun	*	as an example of menor: menor is an adjective here, not a noun
+5017307	menor|noun	*	as an example of menor: menor is an adjective here, not a noun
+12443480	menor|noun	*	as an example of menor: menor is an adjective here, not a noun
+6067499	*	en	the English translation: grupo means group or band, not outfit
+7794694	*	*	the Spanish sentence: ungrammatical; needs ¿A quién tenéis en mente?
+10794428	*	*	the Spanish sentence: missing article; natural is Tiene la mente sucia
+11557387	*	*	the Spanish sentence: Rioplatense voseo (sos); Spain uses eres
+1247708	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+9432128	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+2349272	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+9452839	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+9706588	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+1110056	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+1690672	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+5018044	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+2772467	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+1066898	popular|noun	*	as an example of popular: popular is an adjective here, not a noun
+4531700	*	*	the Spanish sentence: unnatural calque of English "I got it"
+4592915	*	*	the Spanish sentence: bono for a work bonus is Latin American; Spain says prima
+4484436	*	*	the Spanish sentence: manejar for driving is Latin American; Spain uses conducir
+4484439	*	*	the Spanish sentence: manejar for driving is Latin American; Spain uses conducir
+2333162	*	*	the Spanish sentence: manejar for driving is Latin American; Spain uses conducir
+9564645	*	*	the Spanish sentence: manejar for driving is Latin American; Spain uses conducir
+5530197	*	*	the Spanish sentence: manejar for driving is Latin American; Spain uses conducir
+8348440	*	*	the Spanish sentence: manejar for driving is Latin American; Spain uses conducir
+5114877	*	*	the Spanish sentence: manejar for driving is Latin American; Spain uses conducir
+8348438	*	*	the Spanish sentence: manejar for driving is Latin American; Spain uses conducir
+8348439	*	*	the Spanish sentence: manejar for driving is Latin American; Spain uses conducir
+473672	*	*	the Spanish sentence: uses English New York; Spanish is Nueva York
+6763080	anciano|noun	*	as an example of anciano: anciano is a predicative adjective here, not a noun
+1249858	anciano|noun	*	as an example of anciano: anciano is a predicative adjective here, not a noun
+1075452	anciano|noun	*	as an example of anciano: anciano is a predicative adjective here, not a noun
+4073217	tonto|noun	*	as an example of tonto: tonto is an adjective here, not a noun
+524088	tonto|noun	*	as an example of tonto: tonto is an adjective here, not a noun
+1288067	tonto|noun	*	as an example of tonto: tonto is an adjective here, not a noun
+3265728	tonto|noun	*	as an example of tonto: tonto is an adjective here, not a noun
+590879	tonto|noun	*	as an example of tonto: tonto is an adjective here, not a noun
+1684331	tonto|noun	*	as an example of tonto: tonto is an adjective here, not a noun
+1110829	tonto|noun	*	as an example of tonto: tonto is an adjective here, not a noun
+6764964	tonto|noun	*	as an example of tonto: tonto is an adjective here, not a noun
+1702308	*	*	the Spanish sentence: odd, potentially offensive as a model sentence
+7936887	*	*	the Spanish sentence: Rioplatense voseo imperative; Spain uses dispara
+2716905	*	*	the Spanish sentence: ramo for school subject is Chilean; Spain says asignatura
+2970023	*	*	the Spanish sentence: Rioplatense voseo imperative; Spain uses ponlo
+2061033	*	*	the Spanish sentence: parado for standing is Latin American; Spain says de pie
+1827538	*	*	the Spanish sentence: jugar béisbol without al is Latin American; Spain says jugar al
+1944003	*	*	the Spanish sentence: accent error: creé means I created; should be Cree
+1615444	*	*	the Spanish sentence: Latin American; Spain says pasa la página
+2828794	*	*	the Spanish sentence: meterse a una página is Latin American; Spain says entré en
+2353307	vieja|noun	*	as an example of vieja: vieja is an adjective here, not a noun
+2248537	vieja|noun	*	as an example of vieja: vieja is an adjective here, not a noun
+7966012	vieja|noun	*	as an example of vieja: vieja is an adjective here, not a noun
+11096563	vieja|noun	*	as an example of vieja: vieja is an adjective here, not a noun
+1179169	vieja|noun	*	as an example of vieja: vieja is an adjective here, not a noun
+942494	vieja|noun	*	as an example of vieja: vieja is an adjective here, not a noun
+2782006	vieja|noun	*	as an example of vieja: vieja is an adjective here, not a noun
+8859797	vieja|noun	*	as an example of vieja: vieja is an adjective here, not a noun
+1686721	*	en	the English translation: adds "very" and "to me"; Spanish just says Tom is nice
+4505597	*	*	the Spanish sentence: missing article; should be Venus es un planeta
+2365620	verdadero|noun	*	as an example of verdadero: verdadero is an adjective here, not a noun
+2068341	verdadero|noun	*	as an example of verdadero: verdadero is an adjective here, not a noun
+4123343	verdadero|noun	*	as an example of verdadero: verdadero is an adjective here, not a noun
+453631	verdadero|noun	*	as an example of verdadero: verdadero is an adjective here, not a noun
+5127725	verdadero|noun	*	as an example of verdadero: verdadero is an adjective here, not a noun
+2457467	verdadero|noun	*	as an example of verdadero: verdadero is an adjective here, not a noun
+11554842	*	de	the German translation: la poeta is female; should be Die Dichterin
+11963170	*	*	the Spanish sentence: ungrammatical; should be Ni siquiera soy miembro
+1491450	*	*	the Spanish sentence: ocupar for use is Latin American; Spain says usar
+347003	*	de	the German translation: frühstücken means breakfast; almorzar here means lunch
+7936827	*	*	the Spanish sentence: Rioplatense voseo imperative; Spain uses descansa
+1748264	*	de	the German translation: means sleep a bit; Spanish says rest a bit
+9628419	político|noun	*	as an example of político: político is an adjective here, not a noun
+2002097	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+576571	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+2120623	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+670923	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+802910	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+13004438	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+11835897	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+1289115	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+1835153	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+2409174	bonito|adverb	*	as an example of bonito: bonito is an adjective here, not an adverb
+4586344	*	en	the English translation: means "Did I pass?", not "Am I approved?"
+1211599	borracho|noun	*	as an example of borracho: borracho is an adjective here, not a noun
+4644309	borracho|noun	*	as an example of borracho: borracho is an adjective here, not a noun
+4371730	borracho|noun	*	as an example of borracho: borracho is an adjective here, not a noun
+6608068	borracho|noun	*	as an example of borracho: borracho is an adjective here, not a noun
+338531	borracho|noun	*	as an example of borracho: borracho is an adjective here, not a noun
+1600597	borracho|noun	*	as an example of borracho: borracho is an adjective here, not a noun
+3579063	borracho|noun	*	as an example of borracho: borracho is an adjective here, not a noun
+3389883	*	*	the Spanish sentence: pararse en línea is Latin American; Spain says poneos en fila
+13378551	blanca|noun	*	as an example of blanca: blanca is the adjective white here, not the noun
+13243319	blanca|noun	*	as an example of blanca: blanca is the adjective white here, not the noun
+8297757	blanca|noun	*	as an example of blanca: blanca is the adjective white here, not the noun
+5257400	blanca|noun	*	as an example of blanca: blanca is the adjective white here, not the noun
+10274601	blanca|noun	*	as an example of blanca: blanca is the adjective white here, not the noun
+2443063	blanca|noun	*	as an example of blanca: blanca is the adjective white here, not the noun
+2709179	blanca|noun	*	as an example of blanca: blanca is the adjective white here, not the noun
+4977245	*	*	the Spanish sentence: context-free literary fragment that teaches little
+12018294	*	*	the Spanish sentence: Rioplatense voseo (usás); Spain uses usas
+2667058	*	*	the Spanish sentence: wrong idiom: entrar en vigor, not en rigor
+8583588	*	*	the Spanish sentence: missing accent: Está, not Esta
+6149284	*	en	the English translation: name misspelt as Huan; should be Juan
+4553861	favorita|noun	*	as an example of favorita: here favorita is an adjective, not a noun
+1037190	favorita|noun	*	as an example of favorita: here favorita is an adjective, not a noun
+499922	favorita|noun	*	as an example of favorita: here favorita is an adjective, not a noun
+495331	favorita|noun	*	as an example of favorita: here favorita is an adjective, not a noun
+1852176	favorita|noun	*	as an example of favorita: here favorita is an adjective, not a noun
+1249086	favorita|noun	*	as an example of favorita: here favorita is an adjective, not a noun
+2151077	*	*	the Spanish sentence: voseo imperative decí; Spain uses di
+5057216	*	*	the Spanish sentence: voseo sos; Spain uses eres
+1210120	*	*	the Spanish sentence: unnatural possessive; Spain says súbete la manga
+750168	izquierda|noun	*	as an example of izquierda: here izquierda is an adjective (mano izquierda), not a noun
+1288921	derecha|noun	*	as an example of derecha: here derecha is an adjective (mano/pierna derecha), not a noun
+4428630	derecha|noun	*	as an example of derecha: here derecha is an adjective (mano/pierna derecha), not a noun
+2084477	derecha|noun	*	as an example of derecha: here derecha is an adjective (mano/pierna derecha), not a noun
+2840491	*	de	the German translation: Wer means who; the Spanish asks what
+7936252	*	*	the Spanish sentence: voseo imperative repetí; Spain uses repite
+591728	*	en	the English translation: correo here means an email, not a letter
+10048031	*	en	the English translation: se enamoró means fell in love, not felt loved
+1105712	*	*	the Spanish sentence: computadora is Latin American; Spain uses ordenador
+1773978	*	*	the Spanish sentence: computadora is Latin American; Spain uses ordenador
+1244523	*	*	the Spanish sentence: computadora is Latin American; Spain uses ordenador
+3769361	*	*	the Spanish sentence: computadora is Latin American; Spain uses ordenador
+5097786	*	*	the Spanish sentence: computadora is Latin American; Spain uses ordenador
+5170476	*	*	the Spanish sentence: computadora is Latin American; Spain uses ordenador
+1318173	*	*	the Spanish sentence: computadora is Latin American; Spain uses ordenador
+1396113	*	*	the Spanish sentence: computadora is Latin American; Spain uses ordenador
+8037603	*	*	the Spanish sentence: computadora is Latin American; Spain uses ordenador
+1120606	*	en	the English translation: catch the telephone is not meaningful; means I'll answer
+4631609	*	en	the English translation: answered back means replied rudely; contestó is just answered
+11633618	*	*	the Spanish sentence: ungrammatical; should be No carezco de valor or No soy inútil
+2857840	ME|noun	*	as an example of me: me is the object pronoun, not a noun ME
+10060845	ME|noun	*	as an example of me: me is the object pronoun, not a noun ME
+946598	ME|noun	*	as an example of me: me is the object pronoun, not a noun ME
+1456218	ME|noun	*	as an example of me: me is the object pronoun, not a noun ME
+459160	ME|noun	*	as an example of me: me is the object pronoun, not a noun ME
+4998423	ME|noun	*	as an example of me: me is the object pronoun, not a noun ME
+1390606	ME|noun	*	as an example of me: me is the object pronoun, not a noun ME
+1750180	ME|noun	*	as an example of me: me is the object pronoun, not a noun ME
+6563534	ME|noun	*	as an example of me: me is the object pronoun, not a noun ME
+1702269	*	*	the Spanish sentence: ordenar comida is Latin American; Spain uses pedir
+1598156	*	en	the English translation: wrong meaning; should be I ignored him
+2150091	*	*	the Spanish sentence: missing accent: Ignóralos
+5107757	*	de	the German translation: tense differs: Spanish is present, German is perfect
+4394642	*	*	the Spanish sentence: calque of take a seat; Spain says toma asiento
+724011	*	*	the Spanish sentence: anglicism; Spanish says perdió la memoria
+552554	*	*	the Spanish sentence: anteojos is Latin American; Spain uses gafas
+3783507	*	*	the Spanish sentence: voseo imperative traducí; Spain uses traduce
+1811619	*	*	the Spanish sentence: voseo sos; Spain uses eres
+5668344	*	en	the English translation: means I made a mistake / I was wrong, not a bad choice
+1691506	*	*	the Spanish sentence: ampolleta is Chilean; Spain uses bombilla
+2466976	real|noun	*	as an example of real: here real is an adjective (real/true), not a noun
+4049174	real|noun	*	as an example of real: here real is an adjective (real/true), not a noun
+1619700	real|noun	*	as an example of real: here real is an adjective (real/true), not a noun
+1619736	real|noun	*	as an example of real: here real is an adjective (real/true), not a noun
+2466885	real|noun	*	as an example of real: here real is an adjective (real/true), not a noun
+5130091	real|noun	*	as an example of real: here real is an adjective (real/true), not a noun
+776398	real|noun	*	as an example of real: here real is an adjective (real/true), not a noun
+4123340	real|noun	*	as an example of real: here real is an adjective (real/true), not a noun
+2217194	real|noun	*	as an example of real: here real is an adjective (real/true), not a noun
+3494014	*	de	the German translation: Auf jeden Fall means definitely; en absoluto means not at all
+636810	*	*	the Spanish sentence: no tengo un peso is Latin American (peso currency)
+4986954	roja|noun	*	as an example of roja: here roja is an adjective (red), not a noun
+3453540	roja|noun	*	as an example of roja: here roja is an adjective (red), not a noun
+12531850	roja|noun	*	as an example of roja: here roja is an adjective (red), not a noun
+6155283	roja|noun	*	as an example of roja: here roja is an adjective (red), not a noun
+8309203	roja|noun	*	as an example of roja: here roja is an adjective (red), not a noun
+7838536	roja|noun	*	as an example of roja: here roja is an adjective (red), not a noun
+9443860	roja|noun	*	as an example of roja: here roja is an adjective (red), not a noun
+4557256	general|noun	*	as an example of general: here general is an adjective, not a noun
+4557258	general|noun	*	as an example of general: here general is an adjective, not a noun
+7151600	general|noun	*	as an example of general: here general is an adjective, not a noun
+1453650	*	*	the Spanish sentence: acá for static location is Latin American; Spain uses aquí
+12854487	*	*	the Spanish sentence: unnatural word order; Spanish says Se ha producido un error
+2084447	*	*	the Spanish sentence: unnatural; Spanish says ¿Qué se entiende por servicio?
+1444064	delante|conjunction	*	as an example of delante: delante is an adverb, not a conjunction
+11713203	delante|conjunction	*	as an example of delante: delante is an adverb, not a conjunction
+674832	delante|conjunction	*	as an example of delante: delante is an adverb, not a conjunction
+11225380	delante|conjunction	*	as an example of delante: delante is an adverb, not a conjunction
+6626923	delante|conjunction	*	as an example of delante: delante is an adverb, not a conjunction
+6764975	delante|conjunction	*	as an example of delante: delante is an adverb, not a conjunction
+6764976	delante|conjunction	*	as an example of delante: delante is an adverb, not a conjunction
+6797833	delante|conjunction	*	as an example of delante: delante is an adverb, not a conjunction
+962287	delante|conjunction	*	as an example of delante: delante is an adverb, not a conjunction
+5027714	*	*	the Spanish sentence: missing accent: Tráeme
+5701851	*	*	the Spanish sentence: nonsensical sentence; teaches nothing
+4557178	*	en	the English translation: en silencio means quietly, not still
+2088946	*	*	the Spanish sentence: computador is Latin American; Spain uses ordenador
+12158942	*	*	the Spanish sentence: computador is Latin American; Spain uses ordenador
+1457828	*	*	the Spanish sentence: computador is Latin American; Spain uses ordenador
+2346863	*	*	the Spanish sentence: computador is Latin American; Spain uses ordenador
+2412326	*	*	the Spanish sentence: computador is Latin American; Spain uses ordenador
+4620976	nativo|noun	*	as an example of nativo: here nativo is an adjective, not a noun
+10131583	nativo|noun	*	as an example of nativo: here nativo is an adjective, not a noun
+11853746	nativo|noun	*	as an example of nativo: here nativo is an adjective, not a noun
+9145828	nativo|noun	*	as an example of nativo: here nativo is an adjective, not a noun
+10019164	nativo|noun	*	as an example of nativo: here nativo is an adjective, not a noun
+1306114	nativo|noun	*	as an example of nativo: here nativo is an adjective, not a noun
+1743469	nativo|noun	*	as an example of nativo: here nativo is an adjective, not a noun
+12031381	nativo|noun	*	as an example of nativo: here nativo is an adjective, not a noun
+14060846	rara|noun	*	as an example of rara: here rara is an adjective (raro), not a noun
+4505503	rara|noun	*	as an example of rara: here rara is an adjective (raro), not a noun
+11067646	rara|noun	*	as an example of rara: here rara is an adjective (raro), not a noun
+4986104	rara|noun	*	as an example of rara: here rara is an adjective (raro), not a noun
+11067630	rara|noun	*	as an example of rara: here rara is an adjective (raro), not a noun
+3104500	rara|noun	*	as an example of rara: here rara is an adjective (raro), not a noun
+1445034	rara|noun	*	as an example of rara: here rara is an adjective (raro), not a noun
+1540038	rara|noun	*	as an example of rara: here rara is an adjective (raro), not a noun
+3037421	*	*	the Spanish sentence: linda is Latin American; Spain says bonita
+1606185	*	de	the German translation: object swapped: lo means him, German says sie (her)
+5580942	*	*	the Spanish sentence: calque of carpe diem; Spain says aprovecha el día
+1503503	*	*	the Spanish sentence: se ve bien is Latin American; Spain says te queda bien
+4554436	cual|pronoun	*	as an example of cual: in tal cual, cual is adverbial, not a pronoun
+1317771	cual|pronoun	*	as an example of cual: here cual means like (comparison), not a pronoun
+11495673	cual|pronoun	*	as an example of cual: in tal cual, cual is adverbial, not a pronoun
+5408657	*	*	the Spanish sentence: missing accent: interrogative cuál
+856481	*	*	the Spanish sentence: missing accent: ¿Cuál
+1704772	*	*	the Spanish sentence: ilesos is for people; goods arrive intactos
+1167478	*	*	the Spanish sentence: calque of see through someone; literally means physically through her
+1403191	*	*	the Spanish sentence: unnatural; Spanish says Lo tengo claro
+5129237	*	*	the Spanish sentence: missing accent: ¡Qué belleza!
+2389684	*	*	the Spanish sentence: ordenar for ordering food is Latin American; Spain uses pedir
+1661663	*	*	the Spanish sentence: ordenar for ordering food is Latin American; Spain uses pedir
+1278084	*	*	the Spanish sentence: ordenar for ordering food is Latin American; Spain uses pedir
+4309015	*	en	the English translation: le di un paseo means took him for a walk, not a ride
+2914133	rica|noun	*	as an example of rica: adjective rico (rich), not the noun
+533374	rica|noun	*	as an example of rica: adjective rico (rich), not the noun
+2443654	rica|noun	*	as an example of rica: adjective rico (rich), not the noun
+6682525	rica|noun	*	as an example of rica: adjective rico (rich), not the noun
+11955293	rica|noun	*	as an example of rica: adjective rico (rich), not the noun
+6712749	*	*	the Spanish sentence: unnatural fragment; teaches nothing
+1715822	*	*	the Spanish sentence: unnatural calqued word order
+2151025	normal|adverb	*	as an example of normal: adjective, not an adverb
+3028123	normal|adverb	*	as an example of normal: adjective, not an adverb
+10159918	normal|adverb	*	as an example of normal: adjective, not an adverb
+2152534	normal|adverb	*	as an example of normal: adjective, not an adverb
+2182853	normal|adverb	*	as an example of normal: adjective, not an adverb
+2734843	normal|adverb	*	as an example of normal: adjective, not an adverb
+2094504	normal|adverb	*	as an example of normal: adjective, not an adverb
+2183923	normal|adverb	*	as an example of normal: adjective, not an adverb
+3084217	normal|adverb	*	as an example of normal: adjective, not an adverb
+1503352	normal|adverb	*	as an example of normal: adjective, not an adverb
+1617966	*	*	the Spanish sentence: Rioplatense voseo; Spain says ¡Agárrate!
+2161794	*	*	the Spanish sentence: odd, unnatural use of recatarse
+4612873	*	*	the Spanish sentence: rechazar left without object; unnatural
+7551144	*	en	the English translation: means 'How do I get it back?'
+3767681	*	en	the English translation: adds 'So what if I am gay', not in Spanish
+1248561	simple|noun	*	as an example of simple: adjective, not the noun
+1771531	simple|noun	*	as an example of simple: adjective, not the noun
+4554469	simple|noun	*	as an example of simple: adjective, not the noun
+5165686	simple|noun	*	as an example of simple: adjective, not the noun
+4752621	simple|noun	*	as an example of simple: adjective, not the noun
+5025207	simple|noun	*	as an example of simple: adjective, not the noun
+5628702	simple|noun	*	as an example of simple: adjective, not the noun
+1508841	simple|noun	*	as an example of simple: adjective, not the noun
+1705573	simple|noun	*	as an example of simple: adjective, not the noun
+1446515	*	de	the German translation: credit card, not bank card
+2756823	*	de	the German translation: 'they have no proof', not 'there is no proof'
+555485	*	*	the Spanish sentence: ungrammatical; should be 'A cien años se le llama un siglo'
+1918032	*	*	the Spanish sentence: torta for cake is Latin American; Spain says tarta
+1324087	*	*	the Spanish sentence: torta for cake is Latin American; Spain says tarta
+5046996	*	*	the Spanish sentence: torta for cake is Latin American; Spain says tarta
+1322970	*	*	the Spanish sentence: torta for cake is Latin American; Spain says tarta
+432131	*	*	the Spanish sentence: torta for cake is Latin American; Spain says tarta
+1324096	*	*	the Spanish sentence: torta for cake is Latin American; Spain says tarta
+12441777	*	*	the Spanish sentence: ungrammatical plural haber; should be 'Había dos tortas'
+6682489	*	en	the English translation: enormes means huge, not great
+9064877	*	*	the Spanish sentence: misspelt: 'a menudos' should be 'a menudo'
+6600055	tuya|noun	*	as an example of tuya: possessive tuyo, not the noun tuya (thuja)
+1901101	tuya|noun	*	as an example of tuya: possessive tuyo, not the noun tuya (thuja)
+6599026	tuya|noun	*	as an example of tuya: possessive tuyo, not the noun tuya (thuja)
+2149710	tuya|noun	*	as an example of tuya: possessive tuyo, not the noun tuya (thuja)
+11671285	tuya|noun	*	as an example of tuya: possessive tuyo, not the noun tuya (thuja)
+2079574	tuya|noun	*	as an example of tuya: possessive tuyo, not the noun tuya (thuja)
+3421808	tuya|noun	*	as an example of tuya: possessive tuyo, not the noun tuya (thuja)
+1391556	tuya|noun	*	as an example of tuya: possessive tuyo, not the noun tuya (thuja)
+1433823	tuya|noun	*	as an example of tuya: possessive tuyo, not the noun tuya (thuja)
+3217158	*	de	the German translation: Weltkarte adds 'world'; just a map
+12443028	*	*	the Spanish sentence: Rioplatense voseo; Spain says ¡Suénate la nariz!
+743302	A|noun	*	as an example of A: L.A. abbreviation, not the letter A
+863684	A|noun	*	as an example of A: L.A. abbreviation, not the letter A
+6139602	A|noun	*	as an example of A: preposition a, not the letter A
+9178817	A|noun	*	as an example of A: preposition a, not the letter A
+1966132	A|noun	*	as an example of A: preposition a, not the letter A
+1392685	A|noun	*	as an example of A: preposition a, not the letter A
+2006316	trabajador|noun	*	as an example of trabajador: adjective (hardworking), not the noun
+7918155	trabajador|noun	*	as an example of trabajador: adjective (hardworking), not the noun
+1235203	trabajador|noun	*	as an example of trabajador: adjective (hardworking), not the noun
+8380982	trabajador|noun	*	as an example of trabajador: adjective (hardworking), not the noun
+8820531	trabajador|noun	*	as an example of trabajador: adjective (hardworking), not the noun
+1214086	trabajador|noun	*	as an example of trabajador: adjective (hardworking), not the noun
+1239077	*	*	the Spanish sentence: partir for 'start' is Chilean; Spain says empieza
+462823	*	*	the Spanish sentence: unnatural; Spain says 'La leche está mala'
+4506041	*	*	the Spanish sentence: Rioplatense voseo; Spain says Firma esto
+1492055	*	de	the German translation: should be 'ihn gesehen zu haben' (past)
+6031393	*	*	the Spanish sentence: unnatural article; 'Pido perdón'
+11031771	*	*	the Spanish sentence: unnatural without pronoun; '¿Qué pierna te duele?'
+4797541	*	*	the Spanish sentence: piso for floor is Latin American; Spain says suelo
+1270788	*	*	the Spanish sentence: piso for floor is Latin American; Spain says suelo
+4392194	*	*	the Spanish sentence: piso for floor is Latin American; Spain says suelo
+2235493	*	*	the Spanish sentence: piso for floor is Latin American; Spain says suelo
+12442128	*	*	the Spanish sentence: piso for floor is Latin American; Spain says suelo
+12442134	*	*	the Spanish sentence: piso for floor is Latin American; Spain says suelo
+5567651	responsable|noun	*	as an example of responsable: adjective, not the noun
+2228302	responsable|noun	*	as an example of responsable: adjective, not the noun
+11058436	responsable|noun	*	as an example of responsable: adjective, not the noun
+11967709	responsable|noun	*	as an example of responsable: adjective, not the noun
+11967727	responsable|noun	*	as an example of responsable: adjective, not the noun
+8371095	responsable|noun	*	as an example of responsable: adjective, not the noun
+5886493	responsable|noun	*	as an example of responsable: adjective, not the noun
+10184603	responsable|noun	*	as an example of responsable: adjective, not the noun
+1690837	inocente|noun	*	as an example of inocente: adjective, not the noun
+1633769	inocente|noun	*	as an example of inocente: adjective, not the noun
+5132816	inocente|noun	*	as an example of inocente: adjective, not the noun
+5132823	inocente|noun	*	as an example of inocente: adjective, not the noun
+8298161	inocente|noun	*	as an example of inocente: adjective, not the noun
+336290	*	*	the Spanish sentence: wrong preposition; 'rebosa energía' or 'rebosa de energía'
+5153347	*	*	the Spanish sentence: unnatural calque of 'leap of faith'
+1841763	*	*	the Spanish sentence: Rioplatense voseo; Spain says ¿Eres un fantasma?
+384893	*	*	the Spanish sentence: Rioplatense voseo; Spain says ¿Crees en fantasmas?
+7932365	*	*	the Spanish sentence: Rioplatense voseo; Spain says Vístete
+1939308	embargo|noun	*	as an example of embargo: part of the connector 'sin embargo', not the noun embargo
+1784442	embargo|noun	*	as an example of embargo: part of the connector 'sin embargo', not the noun embargo
+13917859	embargo|noun	*	as an example of embargo: part of the connector 'sin embargo', not the noun embargo
+13917860	embargo|noun	*	as an example of embargo: part of the connector 'sin embargo', not the noun embargo
+672903	embargo|noun	*	as an example of embargo: part of the connector 'sin embargo', not the noun embargo
+3523686	embargo|noun	*	as an example of embargo: part of the connector 'sin embargo', not the noun embargo
+683373	embargo|noun	*	as an example of embargo: part of the connector 'sin embargo', not the noun embargo
+2084445	embargo|noun	*	as an example of embargo: part of the connector 'sin embargo', not the noun embargo
+2110173	embargo|noun	*	as an example of embargo: part of the connector 'sin embargo', not the noun embargo
+10009203	*	en	the English translation: means 'I recommend it'
+1426320	*	de	the German translation: überraschen is surprise; should be erschrecken
+1323150	bañar|verb	*	as an example of bañar: the noun baño, not the verb bañar
+3138174	*	*	the Spanish sentence: 'de casualidad' and fósforos are Latin American; Spain: por casualidad, cerillas
+3010079	*	*	the Spanish sentence: 'de casualidad' is Latin American; Spain says por casualidad
+5632554	aquellos|pronoun	*	as an example of aquellos: determiner before a noun, not a pronoun
+745683	aquellos|pronoun	*	as an example of aquellos: determiner before a noun, not a pronoun
+2432086	aquellos|pronoun	*	as an example of aquellos: determiner before a noun, not a pronoun
+1237587	aquellos|pronoun	*	as an example of aquellos: determiner before a noun, not a pronoun
+9463875	especial|noun	*	as an example of especial: adjective, not the noun
+1808083	especial|noun	*	as an example of especial: adjective, not the noun
+2228301	especial|noun	*	as an example of especial: adjective, not the noun
+5253076	especial|noun	*	as an example of especial: adjective, not the noun
+1937760	especial|noun	*	as an example of especial: adjective, not the noun
+3463191	especial|noun	*	as an example of especial: adjective, not the noun
+7181510	especial|noun	*	as an example of especial: adjective, not the noun
+7415232	especial|noun	*	as an example of especial: adjective, not the noun
+1625472	especial|noun	*	as an example of especial: adjective, not the noun
+4753182	*	*	the Spanish sentence: manejar for driving is Latin American; Spain says conducir
+1617890	*	*	the Spanish sentence: Rioplatense voseo; Spain says ¿Tienes cambio?
+1181021	*	*	the Spanish sentence: unnatural; 'Hay cincuenta estrellas'
+3562739	*	*	the Spanish sentence: unnatural calque of 'lead the way'
+739437	japonesa|noun	*	as an example of japonesa: adjective (Japanese food), not the noun
+942421	*	*	the Spanish sentence: 'jugar golf' without 'al' is Latin American; Spain says 'jugar al golf'
+4980256	*	*	the Spanish sentence: 'jugar golf' without 'al' is Latin American; Spain says 'jugar al golf'
+6682468	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+13460763	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+13460765	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+1617929	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+3177384	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+9035917	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+2246896	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+2079768	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+2525422	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+2704338	nueva|noun	*	as an example of nueva: here nuevas is the adjective 'new', not the noun 'news'
+553820	*	en	the English translation: means 'he required more help', not holding out his hand
+5959127	*	*	the Spanish sentence: 'cuido' is non-standard; use 'cuidado'
+13372407	*	*	the Spanish sentence: unnatural word order; should be 'Haz brillar esto'
+13580326	ciento|noun	*	as an example of ciento: here ciento is the numeral in 'ciento veinte', not a noun
+1431507	ciento|noun	*	as an example of ciento: here ciento is the numeral in 'ciento veinte', not a noun
+10022305	culpable|noun	*	as an example of culpable: here culpable is an adjective (guilty), not a noun
+1633771	culpable|noun	*	as an example of culpable: here culpable is an adjective (guilty), not a noun
+2569616	culpable|noun	*	as an example of culpable: here culpable is an adjective (guilty), not a noun
+812488	culpable|noun	*	as an example of culpable: here culpable is an adjective (guilty), not a noun
+9836499	culpable|noun	*	as an example of culpable: here culpable is an adjective (guilty), not a noun
+455660	culpable|noun	*	as an example of culpable: here culpable is an adjective (guilty), not a noun
+2228308	*	*	the Spanish sentence: voseo 'sos' is Latin American; Spain uses 'eres'
+1754720	*	de	the German translation: 'würde niemals schaden wollen' is conditional; Spanish is past 'never wanted to hurt'
+777273	*	de	the German translation: imperative 'pretend to be me' is wrong; Spanish means 'he claims to be me'
+5048447	*	*	the Spanish sentence: unnatural clitic doubling; 'Describe a Tomás' or reads as 'describe it to Tomás'
+5048450	*	*	the Spanish sentence: unnatural clitic doubling; 'Describe a Tomás' or reads as 'describe it to Tomás'
+656207	*	*	the Spanish sentence: 'menos quince' is Latin American; Spain says 'las tres menos cuarto'
+4049568	*	*	the Spanish sentence: needs subjunctive 'hieda' after 'no hay nadie cuya'
+3890488	*	de	the German translation: lowercase 'sie' means 'they'; should be formal 'Sie'
+10707334	*	*	the Spanish sentence: should be 'un ave' (feminine noun with stressed a- takes 'un')
+3248031	cierto|determiner	*	as an example of cierto: here cierto is the adjective 'true/certain', not a determiner
+771899	cierto|determiner	*	as an example of cierto: here cierto is the adjective 'true/certain', not a determiner
+2082280	cierto|determiner	*	as an example of cierto: here cierto is the adjective 'true/certain', not a determiner
+1918194	cierto|determiner	*	as an example of cierto: here cierto is the adjective 'true/certain', not a determiner
+1330623	cierto|determiner	*	as an example of cierto: here cierto is the adjective 'true/certain', not a determiner
+5130431	*	*	the Spanish sentence: voseo 'tenés' is Latin American; Spain uses 'tienes'
+8816694	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+1023335	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+3602954	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+3602955	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+6374403	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+743166	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+745703	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+2738880	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+1569038	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+957221	*	*	the Spanish sentence: 'lentes' for glasses is Latin American; Spain says 'gafas'
+1274605	*	*	the Spanish sentence: context-free gerund fragment
+455882	*	en	the English translation: 'Me aburro' is present: 'I'm bored / I get bored'
+10571523	*	en	the English translation: means 'confuse him/it', not the exclamation 'Confound it'
+12400266	*	*	the Spanish sentence: unnatural; 'dar conocimiento' is not idiomatic here
+554894	*	*	the Spanish sentence: needs the article: 'El conocimiento es poder'
+4527526	*	*	the Spanish sentence: voseo imperative 'avisale' is Latin American; Spain uses 'avísale'
+4155453	*	*	the Spanish sentence: calque of 'belongs in jail'; unnatural in Spanish
+1817717	*	*	the Spanish sentence: missing accent: 'Él murió'
+780575	*	*	the Spanish sentence: nonsensical; 'de primera necesidad' does not mean 'by all means'
+780578	*	*	the Spanish sentence: nonsensical; 'de primera necesidad' does not mean 'by all means'
+780580	*	*	the Spanish sentence: nonsensical; 'de primera necesidad' does not mean 'by all means'
+2750145	*	*	the Spanish sentence: unnatural; 'trote' for jogging is not Spain usage
+2132484	*	*	the Spanish sentence: voseo imperative 'mirate' is Latin American; Spain uses 'mírate'
+9726531	*	*	the Spanish sentence: unnatural; Spanish says '¿Está cerca o lejos de ti?'
+1399955	*	*	the Spanish sentence: unnatural calque; 'un amigo cercano mío' should be 'un amigo íntimo mío'
+18744	*	*	the Spanish sentence: unnatural; 'mantente cercano' is not idiomatic Spanish
+8312623	*	de	the German translation: poblaciones here means towns, not 8,000 people
+590277	SI|name	*	as an example of SI: here si is the conjunction 'if' (or misspelt sí), not a name
+13177412	SI|name	*	as an example of SI: here si is the conjunction 'if' (or misspelt sí), not a name
+5040831	SI|name	*	as an example of SI: here si is the conjunction 'if' (or misspelt sí), not a name
+5040834	SI|name	*	as an example of SI: here si is the conjunction 'if' (or misspelt sí), not a name
+3476603	SI|name	*	as an example of SI: here si is the conjunction 'if' (or misspelt sí), not a name
+1783246	SI|name	*	as an example of SI: here si is the conjunction 'if' (or misspelt sí), not a name
+1630850	SI|name	*	as an example of SI: here si is the conjunction 'if' (or misspelt sí), not a name
+2661	SI|name	*	as an example of SI: here si is the conjunction 'if' (or misspelt sí), not a name
+13307710	*	en	the English translation: 'le' (leísmo) means him; 'her' would be 'la'
+9524689	*	*	the Spanish sentence: 'Al cabo que' is Mexican colloquial usage
+2259604	*	*	the Spanish sentence: 'dar cabo a' is archaic; use 'pusieron fin a la conversación'
+1483220	*	*	the Spanish sentence: unnatural; Spain says 'Entablamos una conversación seria'
+514303	*	en	the English translation: garbled proverb; means 'the habit does not make the monk'
+855787	*	*	the Spanish sentence: unnatural and ambiguous 'Sé a sal'
+729985	*	*	the Spanish sentence: missing accent: 'Él tuvo'
+735665	*	en	the English translation: 'Huelo a gas' means 'I smell of gas'
+4275429	inútil|noun	*	as an example of inútil: here inútil is an adjective (useless), not a noun
+9432086	inútil|noun	*	as an example of inútil: here inútil is an adjective (useless), not a noun
+2476824	inútil|noun	*	as an example of inútil: here inútil is an adjective (useless), not a noun
+1256468	inútil|noun	*	as an example of inútil: here inútil is an adjective (useless), not a noun
+2998462	inútil|noun	*	as an example of inútil: here inútil is an adjective (useless), not a noun
+2067336	inútil|noun	*	as an example of inútil: here inútil is an adjective (useless), not a noun
+803578	inútil|noun	*	as an example of inútil: here inútil is an adjective (useless), not a noun
+1674456	inútil|noun	*	as an example of inútil: here inútil is an adjective (useless), not a noun
+5896431	*	en	the English translation: 'mistress' is wrong; 'Yes, ma'am'
+1502177	*	*	the Spanish sentence: 'halar' is Latin American; Spain says 'tiró de la cuerda'
+10044261	*	en	the English translation: means 'That's not the point', not 'the deal'
+2228362	*	*	the Spanish sentence: voseo 'sos' is Latin American; Spain uses 'eres'
+1935046	*	*	the Spanish sentence: "participar de" here is Latin American; Spain uses "participar en"
+5115216	*	*	the Spanish sentence: voseo (hablás), Rioplatense; Spain uses "hablas"
+2228364	*	*	the Spanish sentence: voseo (sos), Rioplatense; Spain uses "eres"
+4557906	*	en	the English translation: means "be a gentleman", not "please be gentle"
+2443849	*	de	the German translation: "Er" should be "Sie" (ella)
+5935441	*	*	the Spanish sentence: missing accent, should be "Continúa"
+9173342	*	de	the German translation: "Gewimmer" (whimpering) should be "Gewimmel" (crowd)
+580933	verme|noun	*	as an example of verme: this is ver + me, not the noun verme (worm)
+576600	verme|noun	*	as an example of verme: this is ver + me, not the noun verme (worm)
+580934	verme|noun	*	as an example of verme: this is ver + me, not the noun verme (worm)
+6683693	verme|noun	*	as an example of verme: this is ver + me, not the noun verme (worm)
+1343305	verme|noun	*	as an example of verme: this is ver + me, not the noun verme (worm)
+1451073	verme|noun	*	as an example of verme: this is ver + me, not the noun verme (worm)
+1637887	verme|noun	*	as an example of verme: this is ver + me, not the noun verme (worm)
+723537	verme|noun	*	as an example of verme: this is ver + me, not the noun verme (worm)
+13683275	*	*	the Spanish sentence: missing opening question mark ¿
+1503360	*	*	the Spanish sentence: adverbial "extraño" is Latin American; Spain says "de forma extraña"
+6171032	*	*	the Spanish sentence: "tina" is Latin American; Spain uses "bañera"
+5022302	*	*	the Spanish sentence: "heladera" is Rioplatense; Spain uses "nevera" or "frigorífico"
+1828850	*	*	the Spanish sentence: bizarre, harmful imperative (infect the area with cholera)
+2478575	*	*	the Spanish sentence: unnatural, "mostrar efecto" is not idiomatic
+2736063	famosa|noun	*	as an example of famosa: adjective famoso, not a noun
+3371693	famosa|noun	*	as an example of famosa: adjective famoso, not a noun
+9462435	famosa|noun	*	as an example of famosa: adjective famoso, not a noun
+619620	famosa|noun	*	as an example of famosa: adjective famoso, not a noun
+638660	famosa|noun	*	as an example of famosa: adjective famoso, not a noun
+9462665	famosa|noun	*	as an example of famosa: adjective famoso, not a noun
+1859743	famosa|noun	*	as an example of famosa: adjective famoso, not a noun
+618543	famosa|noun	*	as an example of famosa: adjective famoso, not a noun
+2924405	fresco|noun	*	as an example of fresco: adjective (está fresco), not the noun
+1276858	fresco|noun	*	as an example of fresco: adjective (pan fresco), not the noun
+2429745	fresco|noun	*	as an example of fresco: adjective (está fresco), not the noun
+2305876	fresco|noun	*	as an example of fresco: adjective (aire fresco), not the noun
+540286	*	de	the German translation: "nicht einfach" is wrong, should be "nicht leicht"
+2151108	personal|noun	*	as an example of personal: adjective, not the noun (staff)
+1705081	personal|noun	*	as an example of personal: adjective, not the noun (staff)
+6115505	personal|noun	*	as an example of personal: adjective, not the noun (staff)
+1370052	personal|noun	*	as an example of personal: adjective, not the noun (staff)
+10926484	personal|noun	*	as an example of personal: nominalised adjective (lo personal), not the noun staff
+843413	personal|noun	*	as an example of personal: adjective, not the noun (staff)
+1898701	personal|noun	*	as an example of personal: adjective, not the noun (staff)
+1457870	personal|noun	*	as an example of personal: adjective, not the noun (staff)
+816720	personal|noun	*	as an example of personal: adjective, not the noun (staff)
+5920829	*	de	the German translation: "merken" (remember) is wrong; means find out about it
+5048458	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain uses "parecer/estar"
+2055630	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain uses "estar/verse"
+4557773	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain uses "tener buena pinta"
+1284318	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain uses "parecer"
+1258423	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain uses "parecer"
+1295056	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain uses "parecer"
+1402282	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain uses "estar"
+1785113	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain uses "parecer"
+642267	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain uses "parecer"
+4613191	*	*	the Spanish sentence: "no miro más" is Latin American; Spain says "ya no veo"
+1906320	*	*	the Spanish sentence: voseo imperative "aprovechalo"; Spain uses "aprovéchalo"
+1642907	*	*	the Spanish sentence: voseo (atrevés), Rioplatense; Spain uses "atreves"
+1355623	*	*	the Spanish sentence: missing personal a, should be "Conocimos a un escritor"
+1170633	*	*	the Spanish sentence: "partir" for an engine starting is Chilean; Spain uses "arrancar"
+1716015	*	*	the Spanish sentence: "auto" is Latin American; Spain uses "coche"
+12441612	*	*	the Spanish sentence: voseo (tenés), Rioplatense; Spain uses "tienes"
+1438542	*	*	the Spanish sentence: Tatoeba meta sentence, meaningless for learners
+5057991	sabio|noun	*	as an example of sabio: adjective (muy sabio), not the noun
+11512529	sabio|noun	*	as an example of sabio: adjective (muy sabio), not the noun
+699138	sabio|noun	*	as an example of sabio: adjective (muy sabios), not the noun
+779896	sabio|noun	*	as an example of sabio: adjective, not the noun
+449311	sabio|noun	*	as an example of sabio: adjective (parecía sabio), not the noun
+1776974	sabio|noun	*	as an example of sabio: adjective, not the noun
+618619	sabio|noun	*	as an example of sabio: adjective, not the noun
+3655018	*	de	the German translation: misspelt "weis", should be "weiß"
+1243164	hablante|noun	*	as an example of hablante: adjective (animal hablante), not the noun
+1361199	*	de	the German translation: misspelt "Hühnerfleich", should be "Hühnerfleisch"
+10093316	principal|noun	*	as an example of principal: nominalised adjective (lo principal), not the noun
+1264439	principal|noun	*	as an example of principal: adjective (puerta principal), not the noun
+13366314	principal|noun	*	as an example of principal: adjective (puerta principal), not the noun
+726973	principal|noun	*	as an example of principal: adjective (portón principal), not the noun
+10093286	principal|noun	*	as an example of principal: nominalised adjective (lo principal), not the noun
+12991580	principal|noun	*	as an example of principal: adjective (puerta principal), not the noun
+1493329	principal|noun	*	as an example of principal: adjective (entrada principal), not the noun
+2266739	principal|noun	*	as an example of principal: adjective (rol principal), not the noun
+639404	principal|noun	*	as an example of principal: adjective (principal objetivo), not the noun
+1706085	*	*	the Spanish sentence: "Animé" misspelt, should be "anime"
+10837156	*	*	the Spanish sentence: odd context-free fragment ("free children")
+1661840	gratis|adverb	*	as an example of gratis: adjective modifying entrada, not an adverb
+5454187	*	*	the Spanish sentence: missing accent, "El" should be "Él"
+8877102	*	*	the Spanish sentence: "Varia" lacks accent; "de... para" unidiomatic, say "de una a otra"
+12962059	electrónico|adjective	*	as an example of electrónico: used as a noun (los electrónicos)
+12018561	*	de	the German translation: wrong tense and "from nobody" instead of "no email"
+434793	*	*	the Spanish sentence: bare infinitive fragment that teaches nothing
+10031518	*	*	the Spanish sentence: "cabilio" is not standard Spanish (cabileño)
+5048469	*	*	the Spanish sentence: "extrañar" is Latin American; Spain uses "echar de menos"
+1515848	*	*	the Spanish sentence: "extrañar" is Latin American; Spain uses "echar de menos"
+12018028	*	*	the Spanish sentence: voseo (tenés), Rioplatense; Spain uses "tienes"
+2395657	natural|noun	*	as an example of natural: adjective, not the noun
+5163939	natural|noun	*	as an example of natural: adjective, not the noun
+2395659	natural|noun	*	as an example of natural: adjective, not the noun
+13974038	natural|noun	*	as an example of natural: adjective, not the noun
+2562203	natural|noun	*	as an example of natural: adjective (zumo natural), not the noun
+1369365	natural|noun	*	as an example of natural: adjective (muerte natural), not the noun
+1386381	natural|noun	*	as an example of natural: adjective, not the noun
+13974580	natural|noun	*	as an example of natural: adjective, not the noun
+2123646	natural|noun	*	as an example of natural: adjective (fenómeno natural), not the noun
+3562157	natural|noun	*	as an example of natural: adjective, not the noun
+736673	*	*	the Spanish sentence: "saludable" for a person is Latin American; Spain says "sano"
+1178615	*	*	the Spanish sentence: "saludable" for a person is Latin American; Spain says "sano"
+602198	*	*	the Spanish sentence: ungrammatical "ser loco"; should be "estar loco"
+734251	*	*	the Spanish sentence: wrong reflexive, should be "tiende a exagerar"
+5117003	*	*	the Spanish sentence: "tender la cama" is Latin American; Spain says "hacer la cama"
+4426484	*	*	the Spanish sentence: unnatural; "haragán" and "estar de" are Latin American
+1239059	*	*	the Spanish sentence: "quebrar el cuello" is Latin American; Spain uses "romperse"
+1239058	*	*	the Spanish sentence: "quebrar el cuello" is Latin American; Spain uses "romperse"
+6103861	*	*	the Spanish sentence: nonsensical (barefoot up to the neck)
+627360	poca|noun	*	as an example of poca: determiner/adjective poco, not a noun
+12100492	poca|noun	*	as an example of poca: determiner/adjective poco, not a noun
+1296956	poca|noun	*	as an example of poca: determiner/adjective poco, not a noun
+1666553	poca|noun	*	as an example of poca: determiner/adjective poco, not a noun
+629060	poca|noun	*	as an example of poca: determiner/adjective poco, not a noun
+5047055	poca|noun	*	as an example of poca: determiner/adjective poco, not a noun
+7305873	poca|noun	*	as an example of poca: determiner/adjective poco, not a noun
+571957	poca|noun	*	as an example of poca: determiner/adjective poco, not a noun
+1914586	poca|noun	*	as an example of poca: determiner/adjective poco, not a noun
+3256009	*	en	the English translation: means "that isn't yellow chalk", not "that chalk isn't yellow"
+3256009	*	de	the German translation: means "das ist keine gelbe Kreide", not the chalk isn't yellow
+5046030	*	de	the German translation: "nicht einfach" means "not simply"; should be "nicht leicht"
+5047231	*	*	the Spanish sentence: ungrammatical; needs "¿De qué color...?"
+5140940	naranja|noun	*	as an example of naranja: colour adjective here, not the noun
+456484	naranja|noun	*	as an example of naranja: colour adjective here, not the noun
+436256	*	en	the English translation: means "How about some potatoes?"
+5752561	*	en	the English translation: "flaky" is wrong; means Tom is exhausted
+2707584	*	*	the Spanish sentence: unnatural word order; Spain says "Solo para uso externo"
+5781441	*	*	the Spanish sentence: calque of "just go"; unnatural Spanish
+1392536	*	*	the Spanish sentence: "temerle a" is Latin American; Spain uses "tener miedo a"
+1306086	*	*	the Spanish sentence: "temerle a" is Latin American; Spain uses "tener miedo a"
+2228348	*	*	the Spanish sentence: Rioplatense voseo (sos)
+2228311	*	*	the Spanish sentence: Rioplatense voseo (sos)
+3165735	*	*	the Spanish sentence: "arrojar" for vomiting, without object, is unnatural in Spain
+5054248	cantidad|adverb	*	as an example of cantidad: used as a noun, not adverb
+532793	cantidad|adverb	*	as an example of cantidad: used as a noun, not adverb
+2267428	cantidad|adverb	*	as an example of cantidad: used as a noun, not adverb
+2258861	cantidad|adverb	*	as an example of cantidad: used as a noun, not adverb
+2267706	cantidad|adverb	*	as an example of cantidad: used as a noun, not adverb
+346302	cantidad|adverb	*	as an example of cantidad: used as a noun, not adverb
+10956475	cantidad|adverb	*	as an example of cantidad: used as a noun, not adverb
+658717	cantidad|adverb	*	as an example of cantidad: used as a noun, not adverb
+346302	*	*	the Spanish sentence: unnatural "demasiada cantidad de cerveza"
+658717	*	*	the Spanish sentence: "cualidad" should be "calidad"; missing articles
+1540054	*	*	the Spanish sentence: Spain says "dividido entre/por dos"
+4454816	*	*	the Spanish sentence: Spain says "dividido entre/por cinco"
+1143590	gordo|noun	*	as an example of gordo: adjective here, not the noun
+5879821	gordo|noun	*	as an example of gordo: adjective here, not the noun
+9452869	gordo|noun	*	as an example of gordo: adjective here, not the noun
+2228311	gordo|noun	*	as an example of gordo: adjective here, not the noun
+4762553	gordo|noun	*	as an example of gordo: adjective here, not the noun
+2945622	gordo|noun	*	as an example of gordo: adjective here, not the noun
+2545	gordo|noun	*	as an example of gordo: adjective here, not the noun
+1491457	gordo|noun	*	as an example of gordo: adjective here, not the noun
+13200943	gordo|noun	*	as an example of gordo: adjective here, not the noun
+5879821	*	en	the English translation: "gross" is wrong; means "You're fat"
+1129983	*	*	the Spanish sentence: context-free fragment with four dots
+2486798	*	*	the Spanish sentence: "se los" for plural indirect object is Latin American
+2928021	*	*	the Spanish sentence: "auto" is Latin American; Spain says "coche"
+6128968	*	en	the English translation: "Es un gusto" means "It's a pleasure", not "You're welcome"
+987169	*	de	the German translation: "Vornamen" is first name; apellido is surname
+12441838	*	de	the German translation: "will" means "want"; Spanish says "I am going to"
+5019926	*	*	the Spanish sentence: "estampillas" is Latin American; Spain says "sellos"
+3185708	*	*	the Spanish sentence: "a la distancia" is Latin American; Spain says "a lo lejos"
+1167655	*	*	the Spanish sentence: "a la distancia" is Latin American; Spain says "a lo lejos"
+1214168	*	*	the Spanish sentence: "a la distancia" is Latin American; Spain says "a lo lejos"
+6703420	*	*	the Spanish sentence: unnatural; Spain says "campeón nacional"
+4554101	*	en	the English translation: "¡Pues claro!" means "Of course!"
+1878996	*	en	the English translation: wrong tense and "meal"; means "What kind of food do you eat?"
+2446814	*	*	the Spanish sentence: typo: "enfrentado" should be "enfrentando"
+9432088	fuerte|noun	*	as an example of fuerte: adjective here, not the noun
+10327512	fuerte|noun	*	as an example of fuerte: adjective here, not the noun
+2169506	fuerte|noun	*	as an example of fuerte: adjective here, not the noun
+5360774	fuerte|noun	*	as an example of fuerte: adjective here, not the noun
+13472078	fuerte|noun	*	as an example of fuerte: adjective here, not the noun
+5707819	fuerte|noun	*	as an example of fuerte: adjective here, not the noun
+3687362	fuerte|noun	*	as an example of fuerte: adjective here, not the noun
+1194217	fuerte|noun	*	as an example of fuerte: adjective here, not the noun
+3302484	fuerte|noun	*	as an example of fuerte: adjective here, not the noun
+878624	*	*	the Spanish sentence: "esposar" means to handcuff; should be "casarse con"
+1706314	*	*	the Spanish sentence: "harto rato" is Chilean usage
+1546439	*	*	the Spanish sentence: meaningless sentence that teaches nothing
+1107860	*	*	the Spanish sentence: "suceso" for success is a false friend; should be "éxito"
+1457994	*	*	the Spanish sentence: needs article: "El esperanto"
+6607890	*	en	the English translation: "upstate" is wrong; means "I live in the north"
+6607891	*	en	the English translation: "upstate" is wrong; means "I live up north"
+2188175	*	*	the Spanish sentence: "control remoto" is Latin American; Spain says "mando a distancia"
+6712747	*	*	the Spanish sentence: calque; Spain says "Cúbreme las espaldas"
+6859751	*	*	the Spanish sentence: "cubrir" for filling in a form is not standard; use "rellenar"
+12018078	*	*	the Spanish sentence: typo: "La estrellas" should be "Las estrellas"
+13812123	*	*	the Spanish sentence: stray quotation mark
+13376031	*	*	the Spanish sentence: calque of "take a break"; Spain says "tómese un descanso"
+13376032	*	*	the Spanish sentence: calque of "take a break"; Spain says "tómate un descanso"
+7536665	*	de	the German translation: imperative is wrong; means "he will be right back"
+11394339	*	*	the Spanish sentence: Rioplatense voseo imperative (obligame)
+4371509	*	*	the Spanish sentence: "dañarse" for broken is Latin American; Spain says "se estropeó"
+2828795	*	*	the Spanish sentence: "entrar a" is Latin American; Spain says "entrar en"
+8668735	*	*	the Spanish sentence: calque; Spain says "leer la buenaventura"
+13466858	pasajero|noun	*	as an example of pasajero: adjective "transient" here, not the noun
+1197611	*	*	the Spanish sentence: "levantar" for picking up passengers is Latin American
+5045637	sospechoso|noun	*	as an example of sospechoso: adjective "suspicious" here, not the noun "suspect"
+1207651	sospechoso|noun	*	as an example of sospechoso: adjective "suspicious" here, not the noun "suspect"
+1806335	sospechoso|noun	*	as an example of sospechoso: adjective "suspicious" here, not the noun "suspect"
+1697977	sospechoso|noun	*	as an example of sospechoso: adjective "suspicious" here, not the noun "suspect"
+2429184	sospechoso|noun	*	as an example of sospechoso: adjective "suspicious" here, not the noun "suspect"
+1694698	sospechoso|noun	*	as an example of sospechoso: adjective "suspicious" here, not the noun "suspect"
+1207651	*	*	the Spanish sentence: "lucir" for "look" is Latin American; Spain says "parece"
+1248599	guapo|noun	*	as an example of guapo: adjective here, not the noun
+5400453	guapo|noun	*	as an example of guapo: adjective here, not the noun
+436128	guapo|noun	*	as an example of guapo: adjective here, not the noun
+6633365	guapo|noun	*	as an example of guapo: adjective here, not the noun
+1287177	guapo|noun	*	as an example of guapo: adjective here, not the noun
+752254	guapo|noun	*	as an example of guapo: adjective here, not the noun
+1674123	guapo|noun	*	as an example of guapo: adjective here, not the noun
+574439	guapo|noun	*	as an example of guapo: adjective here, not the noun

@@ -472,7 +472,7 @@
       "@change hidden characters"
     ],
     "skipWords": [],
-    "preferPos": ["conjunction", "preposition", "article", "pronoun", "determiner", "verb", "adverb", "noun", "adjective", "numeral", "interjection"],
+    "preferPos": ["conjunction", "preposition", "article", "pronoun", "determiner", "verb", "adjective", "adverb", "noun", "numeral", "interjection"],
     "preferReadings": {
       "para": "preposition",
       "como": "conjunction",
@@ -537,7 +537,28 @@
       "la": "article",
       "los": "article",
       "las": "article",
-      "lo": "pronoun"
+      "lo": "pronoun",
+      "futuro": "noun",
+      "enemigo": "noun",
+      "vecino": "noun",
+      "periódico": "noun",
+      "partido": "noun",
+      "paso": "noun",
+      "cuarto": "noun",
+      "sentido": "noun",
+      "final": "noun",
+      "cuidado": "noun",
+      "secreto": "noun",
+      "cantidad": "noun",
+      "mal": "adverb",
+      "temprano": "adverb",
+      "delante": "adverb",
+      "mía": "pronoun",
+      "tuya": "pronoun",
+      "suya": "pronoun",
+      "tuyo": "pronoun",
+      "mío": "pronoun",
+      "suyo": "pronoun"
     },
     "firstHomograph": true,
     "context": {
