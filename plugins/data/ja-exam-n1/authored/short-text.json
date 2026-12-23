@@ -928,6 +928,122 @@
 		]
 	},
 	{
+		"id": "n1-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "職場の空調をめぐる苦情が絶えないので、試しに、設定温度の表示を紙で覆ってみた。温度は変えていない。すると、暑いと言う人も寒いと言う人も、目に見えて減ったのである。どうやら私たちは、肌で感じる前に数字を読んでいたらしい。二十八度と見れば汗ばみ、二十五度と見れば上着を探す。もちろん、暑さ寒さの感じ方は人によって違うから、扇風機や膝掛けは今も欠かせない。だが、苦情のかなりの部分は、部屋の空気ではなく、壁の数字に向けられていたのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0035-1",
+				"stem": "苦情が減ったのはなぜだと筆者は考えているか。",
+				"choices": [
+					"扇風機や膝掛けを使って、各自で調節するようになったから",
+					"空調の温度が、多くの人に合うものに改められたから",
+					"温度がわからず、苦情を言っても無駄だと思われたから",
+					"数字を見て、暑い、寒いと思い込むことがなくなったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "People had been reading the number before feeling the air, so covering it removed the cause of many complaints. The temperature was not changed (温度は変えていない). Fans and blankets are still needed because people differ, but they are not given as the reason for the drop. Nothing suggests that people gave up complaining.",
+					"ja": "「肌で感じる前に数字を読んでいた」とあり、数字が見えなくなったために苦情が減ったと考えている。「温度は変えていない」とあるので、温度が改められたのではない。扇風機や膝掛けは、感じ方の違いのために今も必要だと述べているだけで、苦情が減った理由ではない。言っても無駄だと思われたという話はない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "手帳に「例の件、先方に確認」とある。三か月前の私の字だ。だが、例の件とは何か、先方とは誰か、いくら眺めても思い出せない。わかりきったことだったから、書かなかったのだろう。メモをすれば安心して忘れられると言うが、そのとおり、私は見事に忘れていた。困るのは、忘れてしまいそうなことは書き留めるのに、忘れるはずがないと思うことは省いてしまう点である。本当に抜け落ちるのは後者のほうなのだ。メモを読むのは、書いたときの自分ではない。事情を何も知らない、赤の他人だと思ったほうがいい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0036-1",
+				"stem": "メモについて、筆者が言いたいことは何か。",
+				"choices": [
+					"忘れてしまいそうなことだけを選んで、簡潔に書き留めるべきだ。",
+					"わかりきったことでも、省かずに書いておくべきだ。",
+					"書くと安心して忘れてしまうので、大切なことは頭で覚えておくべきだ。",
+					"他人に読まれても困らないように、名前や用件は伏せておくべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "What seemed too obvious to write down is what got lost, and the later reader is like a stranger. The writer agrees that a note lets one forget, but does not say to rely on memory instead. The stranger is a comparison for one's later self, not a real person to hide things from, and noting only what one is likely to forget is the habit that caused the trouble.",
+					"ja": "わかりきっていると思って省いたことが思い出せなくなったのだから、後の自分を「赤の他人」と考えて書くべきだということになる。安心して忘れるとは述べているが、頭で覚えておけとは言っていない。「赤の他人」は後の自分のたとえで、実際に他人に読まれる心配をしているのではない。忘れてしまいそうなことだけを書くのは、失敗のもとになった習慣である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "株式会社こもれび文具\n購買部　森田様\n\n平素より大変お世話になっております。あけび紙工の中村でございます。\nこのたび社内の異動に伴い、10月1日付で、貴社の担当が私から小島に代わることとなりました。\n10月以降の新規のご注文やお見積もりのご依頼は、小島までお願いいたします。なお、9月末までに承ったご注文につきましては、納品が済むまで、引き続き私が対応いたします。\n近く、小島とともにご挨拶に伺いたく存じます。10月5日からの週でご都合のよい日時を、今月25日までに私宛てにお知らせいただけますと幸いです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0037-1",
+				"stem": "このメールの内容に合うのはどれか。",
+				"choices": [
+					"9月に注文した品が10月になっても届かなければ、中村さんに問い合わせればよい。",
+					"10月になったら、すべての注文に関する連絡を小島さんにしなければならない。",
+					"中村さんは異動するので、10月の挨拶には小島さんが一人で来ることになっている。",
+					"森田さんは、挨拶を受ける日時を決めて、今月25日までに小島さんに知らせる必要がある。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Orders taken by the end of September stay with 中村さん until delivery, even after 1 October. For that reason not everything goes to 小島さん from October, only new orders and requests for quotes. The date for the visit is to be sent to 中村さん (私宛てに), and the two will come together (小島とともに).",
+					"ja": "9月末までに受けた注文は、納品が済むまで中村さんが対応する。したがって、10月になっても、すべての連絡を小島さんにするわけではない。小島さんに頼むのは、10月以降の新しい注文や見積もりである。挨拶の日時は「私宛てに」とあるので、中村さんに知らせる。また、「小島とともに」とあるので、小島さんが一人で来るのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "畳職人だった祖父は、昼食を済ませると、どんなに仕事が立て込んでいても、二十分だけ横になった。眠くない日でも目を閉じる。暇な日にすればいいのにと私が言うと、祖父は、「疲れてから寝るのは後始末だ。__俺のは段取りだ__」と答えた。午後には、厚い畳を刃物で断つ仕事が待っている。手元が狂ってから休んだのでは、切り損ねた畳は元に戻らないのだ。私は机に向かう仕事に就いたが、忙しい日ほど、昼に一度席を離れることにしている。惜しんで浮かせた二十分は、たいてい午後のやり直しに消えるからである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0038-1",
+				"stem": "__俺のは段取りだ__とは、どういうことか。",
+				"choices": [
+					"仕事のない時間を無駄にせず、うまく休みに充てるということ",
+					"疲れがたまった分を、その日のうちに取り除くということ",
+					"失敗を防ぐために、疲れが出る前に休んでおくということ",
+					"休む時間を決めておけば、仕事が早く終わるということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "段取り is preparation. The grandfather rests before he gets tired, so that his hand will not slip in the afternoon, when a wrong cut cannot be undone. Getting rid of tiredness afterwards is what he calls 後始末. He lies down however busy he is, so it is not about using idle time, and he is guarding against a slip, not trying to finish early.",
+					"ja": "「段取り」は前もってする準備のことである。祖父は、午後に手元が狂って畳を切り損ねることのないように、疲れる前に休んでいた。たまった疲れを取るために寝ることは、祖父が「後始末」と呼んでいるものである。どんなに忙しくても横になるのだから、仕事のない時間の使い方の話ではない。仕事が早く終わるとも述べていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-short-text-0039",
 		"section": "reading",
 		"type": "short-text",

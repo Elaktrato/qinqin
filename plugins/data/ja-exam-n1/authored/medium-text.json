@@ -1408,6 +1408,182 @@
 		]
 	},
 	{
+		"id": "n1-medium-text-0034",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "役所で河川を担当していたころ、コンクリートで固められた小さな川を、自然の姿に戻す事業に加わった。護岸をはがし、図面の上で流れを緩やかに曲げ、岸には土地の草を植え、川底に大小の石を配した。完成した日、集まった住民は、昔の川が帰ってきたと喜んでくれた。\n\nところが翌年の大水で、川は私たちの引いた曲線をあっさりと無視した。植えたばかりの岸は削られ、石は下流へ押しやられ、思いもよらない所に砂がたまった。__失敗だ__、と私は思った。すぐに、石を元の位置に戻すための見積もりを作り始めた。\n\n止めたのは、助言役の生物学者だった。一緒に見に行くと、削られた岸の土の壁に、カワセミが巣穴を掘っている。新しくできた浅瀬には、小さな魚が群れていた。「やっと川が仕事を始めましたね」と彼女は言った。\n\n私が造ろうとしていたのは、自然な川ではなく、自然らしく見える川だったのだろう。形を決め、それを保とうとする点では、コンクリートで固めるのと大差がない。岸を削り、砂を運ぶのは、川が壊れているからではなく、生きているからだ。もちろん、家のすぐ裏で同じことが起きては困る。だから今、私が図面に最初に描くのは、流れの線ではない。川がここまでなら動いてもよいという、幅である。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0034-1",
+				"stem": "__失敗だ__とあるが、筆者はなぜそう思ったのか。",
+				"choices": [
+					"川底に置いた石のために、水の流れが悪くなったから",
+					"川に戻ってくると思っていた生き物が、現れなかったから",
+					"川の水があふれ、岸の近くの住民に被害が出たから",
+					"川の形が、自分たちの設計と違ってしまったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The flood ignored the curve they had drawn, cut into the bank and moved the stones, so the river no longer matched the design. No damage to residents is mentioned. The stones were carried away; they are not said to have blocked the water. The kingfisher and the fish did appear, and the writer saw them only later.",
+					"ja": "川が「私たちの引いた曲線」を無視し、岸も石も設計と違う状態になったので、失敗だと思ったのである。住民に被害が出たとは書かれていない。石は下流へ流されたのであって、流れを悪くしたとは述べていない。生き物は、その後で見に行くと実際に現れていた。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0034-2",
+				"stem": "川を自然に戻すことについて、筆者は今どのように考えているか。",
+				"choices": [
+					"昔の姿を正確に調べ、それに近い形に造り直すことが大切だ。",
+					"形を整えて保つより、川が自ら変化できる余地を残すことが大切だ。",
+					"人が手を加えれば自然は損なわれるので、初めから何もしないほうがよい。",
+					"住民の安全のためには、やはり護岸で流れを固定しておくほうがよい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer now draws a width within which the river may move, because a fixed shape, however natural it looks, is not much different from concrete. Reproducing an old shape is what pleased the residents at first, not what the writer now aims at. The writer still makes plans, so doing nothing is not the idea, and the worry about houses leads to setting a limit, not back to concrete walls.",
+					"ja": "形を決めて保つのはコンクリートで固めるのと大差がないと述べ、今は、川が動いてよい「幅」を最初に描いている。「昔の川が帰ってきた」というのは初めに住民が喜んだ点で、筆者が今目指していることではない。筆者は今も図面を描いているので、何もしないほうがよいとは考えていない。家の裏では困るという心配は、動いてよい範囲を決めることにつながっており、護岸で固定するという結論にはなっていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0035",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "右手を骨折し、二か月ほど左手だけで暮らした。駅の改札では体をひねり、急須を持てば注ぎ口があらぬ方を向き、缶切りには早々に降参した。世の中は、これほど右利きに合わせて作られていたのか。私は左利きの同僚に、「毎日こんな苦労をしていたんだね」と声をかけた。ねぎらったつもりだった。\n\nところが彼は、きょとんとしている。急須なら湯飲みの置き場所を変えれば済むし、改札は腕を伸ばすだけだ、子どものころからそうしてきた、と言う。「君は左利きの暮らしをしたんじゃない。右利きのまま、右手が使えなかっただけだよ」。\n\n__返す言葉がなかった__。私が味わったのは利き手を奪われた不自由であって、彼の日常ではない。それを取り違えて、勝手に気の毒がっていたのである。\n\nもっとも、彼が何も感じずに生きてきたわけではない。初めて使う道具は、まず裏返し、持ち方を二、三通り試してみるのだという。私は、道具とは手に取ればそのまま使えるものだと信じて疑わなかった。彼にとっては、こちらから付き合い方を探るものなのだ。職場に新しい機械が入ると、いつも彼が真っ先に使いこなす。__その理由__が、ようやくわかった。\n\n少しまねをしたくらいで、人の立場がわかるものではない。わかるのはせいぜい、自分が何を見ずに済ませてきたかである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0035-1",
+				"stem": "__返す言葉がなかった__とあるが、なぜか。",
+				"choices": [
+					"左利きの同僚に、右利きの人の身勝手さを責められたから",
+					"左利きの人の苦労が、自分の想像をはるかに超えていたから",
+					"自分の不自由を、左利きの人の日常と取り違えていたから",
+					"けがをした自分のつらさを、同僚が少しも理解してくれなかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The colleague pointed out that the writer had been a right-hander without a right hand, not a left-hander, and the writer admits having mixed up the two. The colleague does not describe great hardship; he finds his own ways easily. Whether he understands the pain of the injury is not the issue, and he corrects a misunderstanding rather than accusing right-handers.",
+					"ja": "同僚の言葉で、利き手を奪われた不自由と左利きの人の日常とを取り違えていたことに気づいたからである。同僚は、工夫すれば済むと答えているので、想像を超える苦労を知ったのではない。けがのつらさを理解してもらえなかったという話でもない。同僚は筆者の思い違いを指摘したのであって、右利きの人の身勝手さを責めたのではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0035-2",
+				"stem": "__その理由__とは、どのようなことか。",
+				"choices": [
+					"道具の扱い方を自分で探ることに慣れていること",
+					"右利き用の道具でも、不便だと感じないこと",
+					"職場の誰よりも、機械に強い関心を持っていること",
+					"左手だけでなく、右手も同じように使えること"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He turns a new tool over and tries several ways of holding it, because for him a tool is something whose use has to be found out. That habit helps him with a new machine. The writer says he has not lived without feeling anything, so it is not that he feels no inconvenience. Using both hands equally well and a special interest in machines are not mentioned.",
+					"ja": "同僚は、初めての道具の持ち方をいろいろと試し、付き合い方を自分から探ってきた。その習慣があるから、新しい機械もすぐに使いこなせるのである。「何も感じずに生きてきたわけではない」とあるので、不便を感じないことが理由ではない。両手を同じように使えることや、機械への特別な関心については述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0036",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "娘にせがまれて、お手玉を覚えることになった。三つの玉を順に投げ上げる、あれである。休日に二時間練習したが、とうとう一度も十回と続かなかった。むしろ、終わり際のほうが下手になっていた。ところが翌朝、何気なく手に取ると、あっさり二十回続いたのである。\n\n調べてみると、昼間に練習したことは、眠っている間に脳の中で整理され、身に付いていくのだという。寝ているうちにうまくなるのなら、こんなありがたい話はない。私はさっそく練習を五分で切り上げ、早めに布団に入ることにした。\n\n__結果は言うまでもない__。一週間たっても、二十回が二十一回になることはなかった。眠りは、昼間に持ち込まれたものを片づけてはくれるが、持ち込まれなかったものまでこしらえてはくれないのだろう。\n\nそれでも、変わったことが一つある。以前の私は、一日の終わりの出来を見て、その日の練習の値打ちを決めていた。うまくいかなければ無駄だったと落ち込み、それきりやめてしまった習い事もいくつかある。だが、練習を終えた時点の出来は、成績表というより、まだ作業中の机の上を写した写真のようなものだ。散らかって見えても、片づけはこれから始まる。下手になったまま玉を置く晩も、今はさほど気にならない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0036-1",
+				"stem": "__結果は言うまでもない__とあるが、結果はどうだったのか。",
+				"choices": [
+					"よく眠ったため、苦労せずに上達した。",
+					"早く寝ても眠れず、かえって下手になった。",
+					"練習を減らしたため、上達しなかった。",
+					"練習をやめてしまい、何もできなくなった。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer cut practice to five minutes, trusting in sleep, and after a week was still at twenty throws. Improving without effort was what the writer had hoped for. Nothing is said about lying awake or getting worse after the writer began going to bed early, and practice was shortened, not given up.",
+					"ja": "眠りに頼って練習を五分に減らしたところ、一週間たっても二十回から進歩しなかった。苦労せずに上達するというのは、筆者が期待していたことである。早く寝るようにしてから、眠れなかったとも、下手になったとも書かれていない。練習は短くしただけで、やめてはいないし、二十回は続けられている。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0036-2",
+				"stem": "練習について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"その日の出来を記録しておくと、次の練習に役立てやすい。",
+					"短い練習でも、終えてすぐに眠れば十分な効果が得られる。",
+					"うまくできるようになるまで、その日の練習を終えないほうがよい。",
+					"終えたときの出来が悪くても、練習が無駄だったとは限らない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The state at the end of practice is like a photograph of a desk still in use: the tidying up comes later, during sleep. So a bad finish does not make the practice worthless. The writer now stops even on nights when things went badly, so the advice is not to keep practising that day until it works. Short practice plus sleep is what failed, and the photograph is a comparison, not a record to be kept.",
+					"ja": "練習を終えた時点の出来は「まだ作業中の机の上を写した写真」のようなもので、整理はその後の眠りの中で行われるのだから、出来が悪くても無駄とは決められない。筆者は下手なまま終える晩も気にしていないので、できるまでその日の練習を終えるなとは言っていない。短い練習と睡眠に頼る方法は失敗している。写真はたとえであって、記録を勧めているのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0037",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "古美術を商う知人の店で、桃山時代の名工の作だという茶碗を見せてもらったことがある。大きくゆがんだ縁に、整った形を捨てた者の強さを感じ、しばらく見とれた。それが昭和に入ってから作られた贋作（注）だとわかったのは、半年後のことである。改めて手に取ると、同じゆがみが、今度はひどくわざとらしく見えた。\n\n茶碗は何一つ変わっていない。変わったのは私のほうだ。名前に踊らされていただけだと笑われても仕方がない。専門家さえ欺くほどの出来なら、本物と同じ値打ちを認めてもよいはずだ、という理屈も成り立つだろう。\n\nだが、__私はそうは思わない__。あのとき私は、形だけに見とれていたのではない。整った器が尊ばれた中で、あえてゆがんだ器を世に出した人の決断に打たれたのだ。贋作者の前には、初めから手本があり、それが称賛されることもわかっていた。彼が恐れたのは見破られることであって、誰にも認められないことではない。形は写せても、その形を初めて選ぶという行為だけは、写しようがないのである。\n\n知人は今、その茶碗を、値札を付けずに店の棚に置いている。よくできていますね、と私が言うと、彼は笑って、「ええ、__腕だけは本物ですから__」と答えた。\n\n（注）贋作：本物に見せかけて作った作品"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0037-1",
+				"stem": "__私はそうは思わない__とあるが、筆者がそう考えるのはなぜか。",
+				"choices": [
+					"贋作に感動するのは、作者の名前だけを見ていた証拠になってしまうから",
+					"贋作には、手本のない新しい形を選び取った決断がないから",
+					"贋作の値打ちを認めれば、人をだますことを許すことになってしまうから",
+					"贋作は、どれほど巧みに作られていても、よく見れば形に違いがあるから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "What moved the writer was the decision to put a warped bowl into the world at a time when regular shapes were prized; the forger had a model that was already praised. The writer accepts that the shape can be copied, so the reason is not a visible difference. Permitting deceit is not discussed. That the writer was only fooled by a name is what others might say, and the writer goes on to give a different reason for having been moved.",
+					"ja": "筆者が打たれたのは、整った器が尊ばれた中でゆがんだ器を世に出した人の決断であり、手本のある贋作者にはそれがない。「形は写せても」とあるので、形の違いが理由ではない。人をだますことの是非は論じていない。名前に踊らされていただけだというのは、人から言われそうなことで、筆者は「形だけに見とれていたのではない」と、自分が感動した理由を別に述べている。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0037-2",
+				"stem": "__腕だけは本物ですから__とあるが、知人は贋作者のことをどのように言っているのか。",
+				"choices": [
+					"技術は確かだが、新しいものを生み出したわけではない。",
+					"贋作者とはいえ、その技術は本物の作家として認められるべきだ。",
+					"技術が優れているからこそ、店に置くわけにはいかない。",
+					"技術は優れているが、桃山時代の名工にはわずかに及ばない。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "だけは limits the praise: the skill is real, but the bowl is not, which matches the writer's point that a form can be copied but not the act of first choosing it. No comparison of skill with the old master is made. By saying だけは he limits what is genuine to the skill, so he is not asking for the maker to be recognised as a true artist; and the bowl does stand on the shelf in the shop.",
+					"ja": "「だけは」という言い方で、技術は認めるが、ほかの点では本物ではないと言っている。形は写せても初めて選ぶことは写せないという、筆者の考えと重なる。技術が名工に及ばないとは述べていない。「だけは」と限っているのだから、本物の作家として認めるべきだと言っているのではない。茶碗は実際に店の棚に置かれている。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-medium-text-0038",
 		"section": "reading",
 		"type": "medium-text",

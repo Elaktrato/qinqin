@@ -472,6 +472,65 @@
 		]
 	},
 	{
+		"id": "n1-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、花を追って移動しながら蜜蜂を飼う養蜂家が書いた文章である。\n\n雨が降れば、蜂は巣箱から出ない。気温が低くても飛ばない。だから私は、一年中、空ばかり見上げている。収入の大半は、アカシアの花が咲くわずかな間の空模様で決まってしまうのだ。\n\n先代の父も、天候を読むことに心血を注いだ人だった。残された三十冊の手帳には、花の咲いた日、雨の降った日、採れた蜜の量が細かく記されている。山の雪の消え方から花の時期を見積もる方法も、父が自分で見つけたものだ。私はそれに気象の資料を加え、開花の日をほぼ言い当てられるようになった。若い同業者が教えを請いに来ると、少々得意でもあった。\n\nその自信が崩れたのは、六年前の春である。予想した日に巣箱を運び込むと、花は確かにその日に咲いた。ところが翌日から雨になり、九日間、ほとんどやまなかった。ようやく晴れた朝、地面は散った花で白く覆われていた。__完璧に読み切ったうえで、負けたのである__。\n\nさらにこたえたのは、巣箱を開けたときだった。蜂が飢えかけていたのだ。その前の採蜜で、私は巣に蓄えられていた蜜を、いつもより多く搾り取っていた。花が咲けば、すぐにまた入ってくる。そう見込んでのことである。慌てて砂糖水を与えたが、弱った群れは、夏になっても元の勢いを取り戻さなかった。\n\n隣の谷に、花の時期をよく外す老人がいる。勘の鈍い人だと、私は内心思っていた。その年も彼は三日遅れて山に入り、蜜はやはりほとんど採れなかった。だが、__彼の蜂は元気だった__。訳を尋ねると、「俺は当たらないから、置いておくんだ」と言う。どれだけ雨が続いても困らないだけの蜜を、どの巣箱にも必ず残しているというのである。空が味方をしてくれる年なら、私のほうが多く採る。しかし、空は毎年味方をしてくれるわけではない。\n\n今も私は手帳をつけ、開花の日を予想している。読む努力をやめるつもりはない。ただ、以前は、読みに自信が持てるようになるほど、残す蜜を減らしていた。今は、どれほど確かだと思っても、残す量だけは変えない。巣の中の蜜は、私には「まだ採っていない分」に見えるが、本来は、花のない日々を生き延びるために、蜂が自分で用意したものだ。空を読むのは私の仕事である。読み違えたときの代償まで、蜂に払わせてはならない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0010-1",
+				"stem": "__完璧に読み切ったうえで、負けたのである__とは、どういうことか。",
+				"choices": [
+					"雨が降ることまで予想していながら、何も手を打たなかったこと",
+					"父の方法に従ったのに、開花の日が予想とずれてしまったこと",
+					"開花の日を正確に予想したのに、ほかの養蜂家に先を越されたこと",
+					"開花の日は当てたが、雨が続いて蜜が採れなかったこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The flowers opened on the very day predicted, but nine days of rain followed and they fell before the bees could work. The rain was not foreseen. Nobody got there first: the old man in the next valley came three days later. The flowering date was not off; that is why the writer says 完璧に読み切った.",
+					"ja": "花は予想した日に咲いたが、翌日から九日間雨が続き、蜜を集められないまま散ってしまった。雨まで予想していたとは書かれていない。ほかの養蜂家に負けたのでもなく、隣の谷の老人は三日遅れて山に入っている。開花の日は予想どおりだったので、ずれてしまったというのも合わない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0010-2",
+				"stem": "__彼の蜂は元気だった__とあるが、なぜか。",
+				"choices": [
+					"蜂が弱る前に、砂糖水を与えて回復させていたから",
+					"花の時期が外れても蜜を集められる、丈夫な蜂を飼っていたから",
+					"蜜が採れないときに備えて、十分な蜜が巣に残してあったから",
+					"三日遅れて山に入ったので、雨の影響をあまり受けなかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The old man knows his guesses often fail, so he always leaves enough honey in every hive to last through long rain. Coming three days late did not help: he got almost no honey either. Sugar water was the writer's own emergency measure, and nothing is said about a hardier kind of bee.",
+					"ja": "老人は、自分の予想は当たらないと考え、雨が続いても困らないだけの蜜をどの巣箱にも残していた。三日遅れても蜜はほとんど採れなかったのだから、雨の影響を受けなかったわけではない。砂糖水を与えたのは筆者である。蜂の種類や丈夫さについては述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0010-3",
+				"stem": "筆者がこの経験から得た考えはどれか。",
+				"choices": [
+					"予想に自信があっても、外れたときの備えを削ってはならない。",
+					"資料や記録よりも、経験を積んだ人の勘を信じるほうが確実だ。",
+					"天候は人の力では読めないので、予想に頼るのはやめるべきだ。",
+					"予想の精度をさらに上げていけば、蜂を飢えさせることはなくなるはずだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer goes on predicting but no longer leaves less honey when feeling sure, so that the bees do not pay for a wrong forecast. Giving up on prediction is explicitly rejected (やめるつもりはない). The old man is often wrong; it was his reserve, not his intuition, that saved the bees. Growing confidence in the forecasts is exactly what had led the writer to leave less.",
+					"ja": "今は「どれほど確かだと思っても、残す量だけは変えない」と述べている。「読む努力をやめるつもりはない」とあるので、予想をやめるべきだとは考えていない。老人は花の時期をよく外す人で、蜂を救ったのは勘ではなく、残しておいた蜜である。以前は予想に自信がつくほど残す蜜を減らし、それが蜂を飢えさせることにつながったのだから、精度を上げれば解決するとは言えない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-long-text-0011",
 		"section": "reading",
 		"type": "long-text",

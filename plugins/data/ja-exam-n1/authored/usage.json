@@ -1104,6 +1104,144 @@
 		}
 	},
 	{
+		"id": "n1-usage-0051",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "配布",
+		"choices": [
+			"混雑が予想されるので、会場の入り口に警備員を三人配布した。",
+			"限られた予算を、仕事の量に応じて各部署に配布した。",
+			"いとこの結婚祝いに、そろいの湯飲みを配布した。",
+			"断水に備えて、町内の全世帯に給水用の袋が配布された。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "配布: handing out printed matter or goods to many people. Giving a present to one particular person is 贈る, dividing a budget into shares is 配分, and stationing guards at an entrance is 配置.",
+			"ja": "「配布」は、印刷物や品物などを多くの人に配ること。特定の人に祝いの品をあげるのは「贈る」、予算を割り振るのは「配分する」、人を必要な場所に置くのは「配置する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "配布",
+				"reading": "はいふ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0052",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "秘める",
+		"choices": [
+			"妹は、割ってしまった花瓶のかけらを新聞紙に秘めて捨てた。",
+			"試験の間、携帯電話は電源を切ってかばんに秘めておいてください。",
+			"草むらに秘めていた猫が、足音に驚いて飛び出してきた。",
+			"これまで捨てられていたこの海藻は、新しい燃料の原料となる可能性を秘めている。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "秘める: to hold something inside that does not show on the outside, such as a feeling, a power or a possibility. It is not normally used of putting an object into something: wrapping broken pieces in newspaper is 包む, a cat hiding in the grass is 潜む, and putting a phone away in a bag is しまう.",
+			"ja": "「秘める」は、思いや力、可能性などを、外からは見えない形で内に持っていること。普通、具体的な物を何かの中に入れることには使わない。かけらを新聞紙でくるむのは「包む」、猫が草むらで身を隠しているのは「潜む」、携帯電話をかばんに入れておくのは「しまう」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "秘める",
+				"reading": "ひめる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0053",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "照合",
+		"choices": [
+			"返却された鍵の番号を、貸し出しの記録と一つずつ照合した。",
+			"詳しい手順については、説明書の十ページを照合してください。",
+			"この家は、白い壁と黒い柱の照合が美しい。",
+			"兄と私は、食べ物の好みが驚くほど照合している。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "照合: checking one thing against another to see whether they match, here key numbers against the lending record. Two people having the same tastes is 一致する, the contrast of white and black is 対照, and looking at a page for information is 参照.",
+			"ja": "「照合」は、二つのものを照らし合わせて、一致しているかどうかを確かめること。好みが同じであることは「一致する」、白と黒の違いが際立っていることは「対照」、説明書を見て参考にするのは「参照」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "照合",
+				"reading": "しょうごう"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0054",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "無造作",
+		"choices": [
+			"寒い夜には、熱い汁粉が無造作に食べたくなることがある。",
+			"結果が偏らないように、名簿から無造作に千人を選んで調査を行った。",
+			"巨匠の描いた絵が、台所の壁に画びょうで無造作に留めてあった。",
+			"弟には、緊張すると無造作に爪をかんでしまう癖がある。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "無造作: casually, without taking any special care, here a master's picture simply pinned to a kitchen wall. Biting one's nails without noticing is 無意識に, choosing people at random for a survey is 無作為に, and craving something for no particular reason is 無性に.",
+			"ja": "「無造作」は、慎重に扱うことなく、気軽に物事をする様子。貴重な絵が大切に扱われていないことを表している。自分で気づかずに爪をかむのは「無意識に」、調査の対象を偏りなく選ぶのは「無作為に」、訳もなく何かが食べたくなるのは「無性に」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "無造作",
+				"reading": "むぞうさ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0055",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "帯びる",
+		"choices": [
+			"階段から落ちて足に大けがを帯び、半年も入院した。",
+			"説明会が進むにつれて、住民の質問は非難の調子を帯びていった。",
+			"この果物は、体によいとされる成分を豊富に帯びている。",
+			"新作を発表した若い作家が、世間の注目を帯びている。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "帯びる: to take on a certain quality, colour or tone, here a tone of blame. Attention is something one receives: 注目を浴びる. Being injured is けがを負う, and a fruit having a nutrient in it is 含む.",
+			"ja": "「帯びる」は、ある性質や色、調子などを持つようになること。ここでは、質問がだんだん相手を責めるような口ぶりになってきたことを表す。注目は「浴びる」、けがは「負う」、成分は「含む」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "帯びる",
+				"reading": "おびる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0056",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "目覚ましい",
+		"choices": [
+			"初めて対戦した二人だったが、実力には目覚ましい差があった。",
+			"カーテンを開けると、朝の光が目覚ましくて、思わず目を閉じた。",
+			"過疎に悩んでいた島は、魚の加工品の輸出によって目覚ましい発展を遂げた。",
+			"母は、私が指輪を外していることに目覚ましく気づいた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "目覚ましい: remarkable, used in praise of progress, achievements or the like. Light that hurts the eyes is まぶしい, being quick to spot something is 目ざとい, and a great difference in ability is 著しい; 目覚ましい is not normally used for a mere gap.",
+			"ja": "「目覚ましい」は、進歩や発展、活躍などが驚くほど素晴らしい様子。光が強くて見ていられないのは「まぶしい」、見つけるのが早いことは「目ざとい」、差がはっきりと大きいことは「著しい」と言う。「目覚ましい」は、普通、単なる差の大きさには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "目覚ましい",
+				"reading": "めざましい"
+			}
+		}
+	},
+	{
 		"id": "n1-usage-0057",
 		"section": "vocab",
 		"type": "usage",

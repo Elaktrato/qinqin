@@ -592,6 +592,80 @@
 		]
 	},
 	{
+		"id": "n1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、古い団地に住む人が書いた文章である。\n\n四階建ての団地の四階に住んでいる。エレベーターはない。越してきたころは、買い物袋を提げて帰るたびに、階段が恨めしかった。踊り場に至っては、上りもしなければ下りもしない、無駄な空間[1]。\n\nある夕方、三階の手前の踊り場で、三階に住む老婦人が窓の外を眺めていた。「ここから川が見えるのよ」と言う。なるほど、屋根と屋根の間に、水面が細く光っている。二年も上り下りしていながら、私は少しも気づかなかった。毎日ご覧になるんですかと尋ねると、彼女は声を潜めた。「本当はね、膝が痛むから休んでいるだけ。でも、ただ立っていると、年寄りが困っているみたいでしょう」。川は、[2]足を止めるための口実だったのである。\n\n考えてみれば、踊り場は、とどまるための場所ではない。何もせずに立っている人は、周りから、どうかしたのかと[3]。だが、窓が一つあれば、休んでいる人は、景色を眺めている人になれる。\n\nそれからは、私も同じ窓の前で荷物を下ろすようになった。老婦人と一緒になることもある。そんなとき、私たちは膝のことにも息切れのことにも触れず、今日は水が多いですね、などと言い合う。設計した人は、階段の向きを変えるためにここを作ったのだろう。けれども、私たちにとって、ここは[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0010-1",
+				"stem": "[1]",
+				"choices": [
+					"とは言い切れなかった",
+					"のはずがなかった",
+					"であってほしかった",
+					"にしか見えなかった"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer resented the stairs, and 踊り場に至っては adds the landing as the worst case, so it looked like nothing but wasted space: にしか見えなかった. とは言い切れなかった (could not say for sure that it was) and のはずがなかった (could not possibly be) would defend the landing, and であってほしかった (wanted it to be) makes it a wish.",
+					"ja": "階段を恨めしく思っていた筆者が、「踊り場に至っては」と、さらに不満な例を挙げているので、「無駄な空間にしか見えなかった」となる。「とは言い切れなかった」「のはずがなかった」では、踊り場の価値を認めることになり、不満を述べる流れに合わない。「であってほしかった」では、無駄であることを望んでいたことになる。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0010-2",
+				"stem": "[2]",
+				"choices": [
+					"とかく",
+					"いわば",
+					"あいにく",
+					"せめて"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "いわば (so to speak) introduces a fitting way of putting it: the river was, as it were, an excuse for stopping. あいにく is unfortunately, せめて at least (a minimum one hopes for), and とかく is used of what tends to happen; none of them leads into such a rewording.",
+					"ja": "老婦人の話を受けて、川を「口実」という言葉で言い表しているので、たとえて言えばという意味の「いわば」が合う。「あいにく」は都合の悪いことに、「せめて」は少なくともそれだけはという願い、「とかく」はそうなりがちなことを表し、言い表し方を示すことはできない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0010-3",
+				"stem": "[3]",
+				"choices": [
+					"思われかねない",
+					"思われるはずもない",
+					"思うまでもない",
+					"思わずにはいられない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "周りから (by those around) calls for a passive: the person standing there may well be thought to have some trouble (思われかねない). This is what the old lady worried about. 思うまでもない (no need to think) and 思わずにはいられない (cannot help thinking) are not passive and do not follow 周りから, and 思われるはずもない (could not be thought) contradicts her worry.",
+					"ja": "「周りから」とあるので、受け身の形が必要である。周りの人に心配されるおそれがあるという意味で、「思われかねない」が合う。「困っているみたいでしょう」という老婦人の言葉とも合う。受け身でない「思うまでもない」「思わずにはいられない」は、「周りから」に続かない。「思われるはずもない」は、老婦人の心配と矛盾する。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0010-4",
+				"stem": "[4]",
+				"choices": [
+					"川を眺めるためだけに、わざわざ通う場所なのだ",
+					"悩みを打ち明け合い、互いに励まし合える場所なのだ",
+					"疲れたと口に出さずに、体を休められる場所なのだ",
+					"できることなら、立ち止まらずに通り過ぎたい場所なのだ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The two rest there while talking about the river and never mention knees or being out of breath, so it is a place to rest without having to say one is tired. They do not confide in each other, the river is an excuse rather than the purpose, and the writer now puts the bags down there on purpose instead of wanting to pass by.",
+					"ja": "二人は、膝や息切れのことには触れず、川の話をしながら休んでいる。つまり、疲れたと言わずに休める場所なのである。悩みを打ち明け合ってはいない。川は休むための口実であって、それを見ることだけが目的ではない。筆者は自分から荷物を下ろすようになったので、通り過ぎたい場所というのも合わない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-text-grammar-0011",
 		"section": "grammar",
 		"type": "text-grammar",

@@ -1489,6 +1489,191 @@
 		}
 	},
 	{
+		"id": "n1-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "賞をもらったこと（　　）彼女を喜ばせたのは、故郷の恩師から届いた一枚のはがきだった。",
+		"choices": [
+			"にもまして",
+			"にひきかえ",
+			"にかまけて",
+			"をものともせず"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nにもまして: even more than N. The prize pleased her, but the postcard pleased her more. にひきかえ (in contrast to) sets two opposite things against each other, but both were good news. をものともせず is undaunted by N, some difficulty, and にかまけて is being so taken up with N that other things are neglected.",
+			"ja": "「Nにもまして」は、N以上にという意味で、受賞もうれしかったが、はがきのほうがさらにうれしかったことを表す。「にひきかえ」は二つの正反対のことを比べる言い方だが、ここではどちらもうれしいことである。「をものともせず」は困難などを少しも恐れずに、「にかまけて」はそのことに気を取られてほかのことをおろそかにして、という意味になる。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-nimomashite"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "長く封印されていたこの日記の公開は、文豪の人物像をめぐって新たな論争を（　　）。",
+		"choices": [
+			"呼ぶには及ばないだろう",
+			"呼ばずにはおかないだろう",
+			"呼ぶに呼べないだろう",
+			"呼びかねるだろう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vずにはおかない: is bound to V, will certainly bring it about. A diary kept sealed for so long is sure to start a debate about the writer. 呼ぶに呼べない is wanting to but not being able to, 呼びかねる is finding it hard to do so (unlike 呼びかねない, might well do so), and 呼ぶには及ばない is there is no need to; these speak of someone's wishes, feelings or needs, which does not fit the publication of a diary as the subject.",
+			"ja": "「Vずにはおかない」は、必ずそうなる、そうしないでは済まないという意味で、日記の公開が論争を引き起こすことは避けられないと述べている。「呼ぶに呼べない」は、したくてもできないこと、「呼びかねる」は、そうすることが難しいことを表す。「呼びかねない」なら、そうなるおそれがあるという意味になるが、「かねる」では逆になる。「呼ぶには及ばない」は、その必要がないことを表す。いずれも人の気持ちや必要について言う形で、「日記の公開」が主語のこの文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-zuniha-okanai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "深夜に一人で働く人々への共感（　　）、この短編集は生まれなかっただろう。",
+		"choices": [
+			"ともなれば",
+			"にもまして",
+			"をよそに",
+			"なくしては"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nなくしては〜ない: without N, it would not be possible. The stories exist because the author felt for these people. をよそに is ignoring N, ともなれば is once it comes to N, and にもまして is even more than N; none of them gives the condition without which the book would not exist.",
+			"ja": "「Nなくしては〜ない」は、Nがなければ実現しないという意味で、共感があったからこそ短編集が生まれたことを表す。「をよそに」はNを気にかけずに、「ともなれば」はNという段階や立場になれば、「にもまして」はN以上にという意味で、欠くことのできない条件を表すことはできない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-kotonashini"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この駐輪場は、買い物をしたかどうか（　　）、最初の二時間は無料で使える。",
+		"choices": [
+			"に先立って",
+			"にかかわらず",
+			"にひきかえ",
+			"をめぐって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜かどうかにかかわらず: regardless of whether. The first two hours are free for shoppers and others alike. にひきかえ is in contrast to, をめぐって is over (a subject of dispute), and に先立って is ahead of (an event); a rule about free parking does not follow from any of them.",
+			"ja": "「〜かどうかにかかわらず」は、どちらの場合でも同じだという意味で、買い物をしなかった人も二時間は無料だということになる。「にひきかえ」はそれとは反対に、「をめぐって」は議論や争いの対象として、「に先立って」はその前にという意味で、無料で使えるという決まりにはつながらない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-kakawarazu"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "県は、古くなった水族館の建て替え（　　）、魚にあまり関心のない人からも意見を集めた。",
+		"choices": [
+			"にしては",
+			"をおいて",
+			"に際して",
+			"にかけては"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nに際して: on the occasion of N, when starting on N. にかけては says that someone excels in N, をおいて is used as 〜をおいてほかにない (there is none other than), and にしては means for N, unlike what one would expect of it; none of them gives the occasion on which opinions were collected.",
+			"ja": "「Nに際して」は、Nという特別なことをする時に当たってという意味で、建て替えをするに当たり意見を集めたことを表す。「にかけては」は、その分野では特に優れていると述べる言い方、「をおいて」は「〜をおいてほかにない」の形で、それ以外にはないと述べる言い方、「にしては」は、そこから予想されることと違うという意味で、意見を集めた時や機会は表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-sai-nisaishite"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "取って食われる（　　）、社長室に呼ばれたくらいで、そう青くなることはない。",
+		"choices": [
+			"わけじゃあるまいし",
+			"とあっては",
+			"となると",
+			"からには"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜わけじゃあるまいし: it is not as if. Nobody is going to eat you alive, so there is no need to turn pale just because you have been called to the president's office. とあっては (given such a situation), からには (now that) and となると (if it turns out that) all take being eaten alive as real or possible, which would be a good reason to be afraid.",
+			"ja": "「〜わけじゃあるまいし」は、〜ということでもないのだからという意味で、ひどい目に遭うはずはないのだから怖がらなくてよいと言っている。「とあっては」はそういう事情では、「からには」はそうなる以上は、「となると」はそうなる場合にはという意味で、いずれも「取って食われる」ことを前提とするため、怖がって当然だということになり、「青くなることはない」と合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（工場見学の終わりに、工場長が見学者に）\n「本日は、このような山奥の工場まで足を（　　）、本当にありがとうございました。」",
+		"choices": [
+			"運ばせていただき",
+			"お運びいたし",
+			"運んで差し上げ",
+			"お運びいただき"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "The visitors came, and the factory manager thanks them for it: お運びいただき (having had you come). お運びいたし and 運ばせていただき are humble forms that make the speaker the one who came, and 運んで差し上げ describes the speaker doing it as a favour for someone.",
+			"ja": "来たのは見学者で、工場長はそれに感謝しているのだから、相手の行為を受けることを表す「お運びいただき」が正しい。「お運びいたし」「運ばせていただき」は自分の行為をへりくだって言う形で、話し手が足を運んだことになる。「運んで差し上げ」では、話し手が相手のためにしてあげることになる。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この予算では、壁を塗り替えるのが（　　）、間取りまで変えるなど夢のまた夢だ。",
+		"choices": [
+			"筋合いで",
+			"始末で",
+			"関の山で",
+			"やまやまで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜のが関の山だ: that is the most one can manage. The money covers painting the walls, and nothing more ambitious. やまやま is used as 〜たいのはやまやまだが (I would love to, but), 筋合い in 〜筋合いはない (one has no right to), and 始末だ closes a story of things going from bad to worse.",
+			"ja": "「〜のが関の山だ」は、どんなに頑張ってもそれが限度だという意味で、壁の塗り替えまでしかできないことを表す。「やまやま」は「〜たいのはやまやまだが」の形で、したい気持ちは強いのにできないことを、「筋合い」は「〜筋合いはない」の形で、そうする理由や権利がないことを表す。「始末だ」は、いろいろあった末に悪い結果になったことを述べる言い方である。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "二人の顔は、似ていると（　　）が、親子だと言われなければ、まず気づかないだろう。",
+		"choices": [
+			"言いようがない",
+			"言わずにはいられない",
+			"言わんばかりだ",
+			"言えなくもない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "言えなくもない: one could say so, a hedged admission. There is some likeness, but too little to notice without being told. 言わずにはいられない (one cannot help saying so) would mean a striking likeness, which contradicts まず気づかない. 言いようがない without しか means there is no way to say it, and 言わんばかりだ (as if to say) describes someone's manner, but nobody here is hinting at anything.",
+			"ja": "「言えなくもない」は、そう言おうと思えば言えるという控えめな認め方で、少しは似ているが、言われなければ気づかない程度だと述べている。「言わずにはいられない」は、どうしても言いたくなるという意味で、よほど似ていることになり、「まず気づかない」と矛盾する。「言いようがない」は、「としか言いようがない」なら「そう言うほかない」となるが、「しか」がなければ言う方法がないという意味になる。「言わんばかりだ」は、いかにもそう言いたそうな態度を表すが、ここにはそのような態度を見せている人がいない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "庭付きの家だと聞いて見に行ったが、庭（　　）、植木鉢を三つも並べればいっぱいになってしまう。",
+		"choices": [
+			"とは名ばかりで",
+			"もさることながら",
+			"とはいかないまでも",
+			"と相まって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nとは名ばかりで: N in name only. It is called a garden but holds no more than three pots. とはいかないまでも (even if not quite N) leads to something that at least comes close and is acceptable, もさることながら (N of course, but even more so) and と相まって (combined with N) take N as something of real worth.",
+			"ja": "「Nとは名ばかりで」は、名前だけで実質が伴わないという意味で、庭と呼べないほど狭いことを表す。「とはいかないまでも」は、Nほどではないが、せめてそれに近いという意味で、後にはある程度評価できる内容が来る。「もさることながら」はNはもちろんだがそれ以上に、「と相まって」はNと一緒になって効果を高めるという意味で、どちらも狭さを嘆く内容に合わない。"
+		}
+	},
+	{
 		"id": "n1-grammar-form-0094",
 		"section": "grammar",
 		"type": "grammar-form",

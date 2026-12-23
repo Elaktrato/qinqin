@@ -1104,6 +1104,144 @@
 		}
 	},
 	{
+		"id": "n1-kanji-reading-0052",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "相手の話を最後まで聞こうともしないのは、自信の表れではなく、ただ__傲慢__なだけだ。",
+		"choices": [
+			"ごうまん",
+			"じまん",
+			"ごまん",
+			"こうまん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "傲慢 is read ごうまん: arrogant, looking down on others. こうまん is 高慢 (haughty), a different word with a very similar meaning. 傲 has a long vowel, so ごまん is wrong; ごまん is the word in ごまんとある (there are plenty). じまん is 自慢 (boasting), which shares only the 慢.",
+			"ja": "「傲慢」は「ごうまん」と読み、おごり高ぶって人を見下す様子を表す。「こうまん」は「高慢」で、意味はよく似ているが別の語である。「傲」は「ごう」と伸ばして読むので、「ごまん」は誤り。「ごまん」は「ごまんとある」のように、非常に多いことを表す語である。「じまん」は「自慢」で、「慢」の字が共通するだけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "傲慢",
+				"reading": "ごうまん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0053",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "電話に出た姉の声は、いつになく__弾んで__いた。",
+		"choices": [
+			"しずんで",
+			"きしんで",
+			"はずんで",
+			"ひずんで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "弾む is read はずむ: to bounce, and of a voice, to be lively with joy. しずむ is 沈む (to sink, to be gloomy); a voice can sound like that too, but it is the opposite mood. ひずむ is 歪む (to be distorted) and きしむ is 軋む (to creak).",
+			"ja": "「弾む」は「はずむ」と読み、ここでは喜びで声が生き生きしていることを表す。「しずむ」は「沈む」で、「沈んだ声」とも言うが、気持ちは反対である。「ひずむ」は「歪む」と書いて形や音がゆがむこと、「きしむ」は「軋む」と書いて物がこすれ合って音を立てることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "弾む",
+				"reading": "はずむ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0054",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この薬は、病気を治すためというより、痛みを__緩和__するために使われる。",
+		"choices": [
+			"だんわ",
+			"えんわ",
+			"おんわ",
+			"かんわ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "緩和 is read かんわ: easing, making something less severe. 緩 is かん, as in 緩急 (かんきゅう). だん is the reading of 暖 and えん that of 援, two characters that look like 緩. おんわ is 温和 (mild, gentle), and だんわ also exists as 談話 (a talk).",
+			"ja": "「緩和」は「かんわ」と読み、程度を和らげることを表す。「緩」は「緩急（かんきゅう）」と同じく「かん」と読む。「だん」は「暖」、「えん」は「援」の読み方で、形の似た字と取り違えたものである。「おんわ」は「温和」で穏やかな様子を表す別の語、「だんわ」は「談話」という別の語になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "緩和",
+				"reading": "かんわ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0055",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "犬の散歩で毎朝すれ違う人と、いつからか__会釈__を交わすようになった。",
+		"choices": [
+			"かいやく",
+			"えしゃく",
+			"かいしゃく",
+			"えやく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "会釈 is read えしゃく: a slight bow of greeting. 会 is え here, as in 会得 (えとく), not the usual かい; かいしゃく is 解釈 (interpretation). やく is the reading of 訳, which has the same right-hand part as 釈; かいやく is 解約 (cancelling a contract).",
+			"ja": "「会釈」は「えしゃく」と読み、軽く頭を下げて挨拶することを表す。「会」は、この語では「会得（えとく）」と同じく「え」と読む。「かいしゃく」は「解釈」で、意味を理解することを表す別の語である。「やく」は、右側の形が同じ「訳」の読み方で、「かいやく」は「解約」という別の語になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "会釈",
+				"reading": "えしゃく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0056",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "祖母は、庭の隅に生えた名も知らぬ草まで__慈しんで__いた。",
+		"choices": [
+			"いつくしんで",
+			"いとおしんで",
+			"なつかしんで",
+			"かなしんで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "慈しむ is read いつくしむ: to love and care for tenderly. いとおしむ is close in meaning but is a different word, written 愛おしむ. なつかしむ is 懐かしむ (to think back on fondly) and かなしむ is 悲しむ (to grieve).",
+			"ja": "「慈しむ」は「いつくしむ」と読み、愛情をもって大切にすることを表す。「いとおしむ」は意味が近いが、「愛おしむ」と書く別の語である。「なつかしむ」は「懐かしむ」で昔を思って慕うこと、「かなしむ」は「悲しむ」でつらく思って嘆くことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "慈しむ",
+				"reading": "いつくしむ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0057",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "調べれば調べるほど、何を信じてよいのかわからない状態に__陥って__しまった。",
+		"choices": [
+			"きわまって",
+			"とどまって",
+			"おちいって",
+			"たちいって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "陥る is read おちいる: to fall into a bad state. たちいる is 立ち入る (to enter, to meddle), きわまる is 極まる or 窮まる (to reach an extreme, to be stuck), and とどまる is 留まる (to stay).",
+			"ja": "「陥る」は「おちいる」と読み、悪い状態にはまり込むことを表す。「たちいる」は「立ち入る」で、中に入ることや深く関わること、「きわまる」は「極まる・窮まる」で、限界に達することや行き詰まること、「とどまる」は「留まる」で、同じ所や状態から動かないことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "陥る",
+				"reading": "おちいる"
+			}
+		}
+	},
+	{
 		"id": "n1-kanji-reading-0058",
 		"section": "vocab",
 		"type": "kanji-reading",

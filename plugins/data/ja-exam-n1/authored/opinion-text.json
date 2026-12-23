@@ -472,6 +472,65 @@
 		]
 	},
 	{
+		"id": "n1-opinion-text-0010",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "母の介護をめぐって、姉と電話で話した。「できるだけ家で見てあげたい」と私が言うと、姉も「私もそう思う」と言った。同じ考えだと安心して、私は電話を切った。二か月後、私が施設の案内を取り寄せていると知って、姉は声を荒らげた。姉の「できるだけ」は、どんなに大変でも最後まで、という意味だった。私のそれは、無理のない範囲で、という意味だった。同じ言葉にうなずき合ったせいで、私たちは、すれ違っていることにさえ気づかなかったのである。\n\n誤解は、普通、対話の失敗だとされる。だから、もっと正確に話し、もっと注意深く聞け、と言われる。薬の量や集合の時刻のことなら、それでよい。だが、「できるだけ」や「大切にする」や「自由」となると、そう単純ではない。私たちはこうした言葉の意味を、辞書からではなく、それぞれの暮らしの中で覚えてきた。違っていて当たり前のものを、言い方の工夫だけでそろえようとしても、無理がある。\n\nそう考えると、恐ろしいのは、誤解そのものよりも、わかり合えたと思い込んでいることのほうだ。誤解が表に出れば、「そんなつもりで言ったのではない」という言葉が出る。では、どんなつもりだったのかと、相手は尋ねる。__相手を深く知るきっかけは、実はそこにあるのだ__。姉の怒った声を聞いた後で、私は初めて、姉が祖母の最期に間に合わなかったことを今も悔やんでいると知った。二か月前の穏やかな電話では、どちらからも出なかった話である。\n\nだからといって、誤解を歓迎せよと言うつもりはない。誤解されるのは不愉快だし、それきり関係が切れてしまうこともある。それを防ぐのは、話のうまさよりも、自分の理解をいつでも書き直せる下書きのように扱う態度だろう。「わかった」と言いたくなったら、その前に一つ、具体的なことを尋ねてみる。あなたの言う「できるだけ」とは、例えばどんな場合のことか、と。予想と違う答えが返ってきたなら、それは話がこじれたのではなく、ようやく本題に入ったしるしである。\n\n姉との話し合いは、今も続いている。意見が一致したわけではない。それでも、「私もそう思う」と言い合って電話を切ったあの日より、私は姉のことをよほどよく知っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0010-1",
+				"stem": "姉との電話の例で、筆者が言おうとしていることは何か。",
+				"choices": [
+					"大切な話は、電話ではなく直接会ってするほうがよい。",
+					"家族の間では、遠慮があってかえって本音を言いにくいことが多い。",
+					"あいまいな言葉を使う人は、相手を怒らせやすい。",
+					"同じ言葉に同意しても、考えが一致しているとは限らない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer and the sister both agreed to できるだけ but understood it differently, and because they had agreed they did not notice the gap. The telephone is only the setting, not the cause. The text does not say that either held back an opinion; the writer believed they thought the same. The anger came from the difference that surfaced, and the writer does not blame the use of vague words.",
+					"ja": "二人とも「できるだけ」という言葉に同意したが、その意味は違っており、同意したためにかえって違いに気づかなかった。電話は話をした場面にすぎず、会って話せばよかったとは述べていない。遠慮して本音を隠したとは書かれておらず、同じ考えだと思い込んでいたのである。姉が怒ったのは考えの違いが表れたからで、あいまいな言葉を使う人が悪いとは言っていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0010-2",
+				"stem": "__相手を深く知るきっかけは、実はそこにあるのだ__とあるが、なぜそう言えるのか。",
+				"choices": [
+					"誤解が表に出て初めて、相手の真意や事情を尋ねることになるから",
+					"誤解が解けることによって、互いの意見が一つにまとまるから",
+					"誤解した側が謝ることによって、互いに冷静に話せるようになるから",
+					"誤解されないように、互いに言葉を正確に選んで話すようになるから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "When a misunderstanding surfaces, people ask what the other really meant, and that is how the writer learned of the sister's regret about the grandmother. An apology is not mentioned. Choosing words more exactly is the common advice whose limits the writer points out, and the two still do not agree, so it is not about reaching one opinion.",
+					"ja": "誤解が表に出ると、どんなつもりだったのかと尋ねることになり、筆者も姉が抱えていた後悔を初めて知った。謝ることについては述べていない。言葉を正確に選ぶというのは、一般に言われる対策で、筆者はその限界を指摘している。姉との意見は今も一致していないので、意見がまとまるからというのも合わない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0010-3",
+				"stem": "人と話すときの姿勢について、筆者が最も言いたいことは何か。",
+				"choices": [
+					"誤解が起きないように、意味のはっきりした言葉だけを使うことが大切だ。",
+					"わかったつもりにならず、言葉の意味を具体的に確かめることが大切だ。",
+					"意見が違うとわかったら、早めに話を打ち切って関係を守ることが大切だ。",
+					"誤解されることを恐れず、自分の考えを相手に強く伝えることが大切だ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer advises treating one's understanding as a draft and asking for something concrete before saying わかった. Stating one's own view forcefully is not discussed. Words such as 自由 differ from person to person, so using only clear words is not a solution. An unexpected answer is a sign that the real subject has been reached, which is the opposite of a reason to stop.",
+					"ja": "自分の理解を「下書き」のように扱い、「わかった」と言う前に具体的なことを尋ねるよう勧めている。自分の考えを強く伝えることは論じていない。「自由」のような言葉の意味は人によって違って当たり前なので、言い方の工夫だけでは解決しないとしている。予想と違う答えは「ようやく本題に入ったしるし」だと述べているので、話を打ち切るのは反対の態度である。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-opinion-text-0011",
 		"section": "reading",
 		"type": "opinion-text",

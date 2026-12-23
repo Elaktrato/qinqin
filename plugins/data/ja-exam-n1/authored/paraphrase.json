@@ -1104,6 +1104,144 @@
 		}
 	},
 	{
+		"id": "n1-paraphrase-0051",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "今年の__抱負__を聞かれた妹は、少し考えてから、「物を増やさないことかな」と答えた。",
+		"choices": [
+			"予定",
+			"心配事",
+			"目標",
+			"楽しみ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "抱負: what one is resolved to achieve, so 目標 (goal) is closest. 予定 (plans, schedule), 楽しみ (what one looks forward to) and 心配事 (worries) can all be asked about at the start of a year, but none of them expresses the resolve to achieve something.",
+			"ja": "「抱負」は、これから成し遂げようと心に決めていることで、「目標」が最も近い。「予定」はこれからすることの計画、「楽しみ」は待ち望んでいること、「心配事」は気がかりなことで、いずれも年の初めなどに尋ねられることはあるが、成し遂げようという決意は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "抱負",
+				"reading": "ほうふ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0052",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この盆踊りの歌の__ルーツ__は、船乗りたちが港から港へ伝えた舟歌にあるらしい。",
+		"choices": [
+			"魅力",
+			"主題",
+			"手本",
+			"起源"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ルーツ: roots, where something originally came from, so 起源. 魅力 (charm), 主題 (theme) and 手本 (a model to copy) can also be talked about in connection with a song, but they do not say where it came from.",
+			"ja": "「ルーツ」は、物事の始まり、つまり「起源」のこと。「魅力」は人を引き付ける力、「主題」は作品の中心となる題材、「手本」はまねるべきもののことで、歌についての文にはなるが、もともとどこから生まれたのかという意味は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ルーツ",
+				"reading": "るーつ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0053",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "閉店を一時間早めるという案は、常連客の__猛反発__を招いた。",
+		"choices": [
+			"強い不信感",
+			"激しい反対",
+			"大きな誤解",
+			"深い失望"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "猛反発: a fierce backlash, so 激しい反対. A misunderstanding (大きな誤解), distrust (強い不信感) and disappointment (深い失望) can also be caused by such a plan and go with 招く, but they do not mean openly and strongly opposing it.",
+			"ja": "「猛反発」は、強い勢いで反対すること、つまり「激しい反対」のこと。「大きな誤解」「強い不信感」「深い失望」も、このような案が招きうるもので「招いた」につながるが、内容を取り違えること、信用できないと思うこと、がっかりすることであり、強く反対するという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "猛反発",
+				"reading": "もうはんぱつ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0054",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "救助隊には、積もった雪の状態を見分ける__エキスパート__が一人加わっている。",
+		"choices": [
+			"熟練者",
+			"担当者",
+			"支援者",
+			"志願者"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "エキスパート: an expert, someone highly skilled in a field, so 熟練者 (a person of long practice and great skill). 担当者 is the person assigned to a task, 志願者 someone who has volunteered or applied, and 支援者 someone who gives support; each could be part of the team, but none of them means having outstanding skill.",
+			"ja": "「エキスパート」は、ある分野で特に優れた知識や技術を持つ人のことで、「熟練者」が最も近い。「担当者」はその仕事を受け持つ人、「志願者」は自分から望んで申し出た人、「支援者」は活動を助ける人で、隊に加わることはあるが、技術が特に優れているという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "エキスパート",
+				"reading": "えきすぱーと"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0055",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "着任した日、新しい工場長は作業場を__くまなく__見て回った。",
+		"choices": [
+			"足早に",
+			"物珍しそうに",
+			"隅々まで",
+			"何度も"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "くまなく: everywhere, leaving no corner out, so 隅々まで. 足早に (at a brisk pace), 何度も (many times) and 物珍しそうに (with curious eyes) all describe ways of looking round a workplace, but none says that every part of it was covered.",
+			"ja": "「くまなく」は、残す所なくすべてにわたってという意味で、「隅々まで」が最も近い。「足早に」は速く歩いて、「何度も」は回数を重ねて、「物珍しそうに」は珍しがってという意味で、どれも見て回る様子として文には入るが、残らず見たという意味は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "くまなく",
+				"reading": "くまなく"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0056",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この村では、移住を希望する家族に空き家を__無償で__譲っている。",
+		"choices": [
+			"期限を区切って",
+			"代金を取らずに",
+			"修繕を済ませてから",
+			"値段を大幅に下げて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "無償で: without payment, so 代金を取らずに. 値段を大幅に下げて is at a much lower price, but something is still paid. 期限を区切って (setting a time limit) and 修繕を済ませてから (after finishing the repairs) are arrangements a village might well set, but they say nothing about there being no charge.",
+			"ja": "「無償」は、代金や報酬を求めないことで、「代金を取らずに」が最も近い。「値段を大幅に下げて」は、安くはなるが代金は払うことになる。「期限を区切って」は期間を限ること、「修繕を済ませてから」は先に直しておくことで、どちらも村がしそうなことではあるが、代金が要らないことは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "無償",
+				"reading": "むしょう"
+			}
+		}
+	},
+	{
 		"id": "n1-paraphrase-0057",
 		"section": "vocab",
 		"type": "paraphrase",

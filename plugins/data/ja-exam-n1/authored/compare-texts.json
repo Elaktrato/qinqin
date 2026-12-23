@@ -392,6 +392,55 @@
 		]
 	},
 	{
+		"id": "n1-compare-texts-0010",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "市立図書館の一階にカフェができると聞いたときは、正直、眉をひそめた。食べ物の匂いや話し声が、読書の邪魔になると思ったのだ。だが、開店して一年、考えが変わった。学校帰りの高校生や、赤ん坊を連れた親が、お茶を飲みに来たついでに、棚の本に手を伸ばしている。図書館は静かに勉強する人のための場所だと思い込み、敷居を高くしていたのは、私たち常連のほうだったのかもしれない。静けさは、階を分けることで十分に保てている。もちろん、席が埋まれば成功だというものではない。コーヒーを飲んで帰るだけの人ばかりなら、図書館である必要はない。初めて来た人を本の世界へどう案内するか、職員の腕が問われるのは、これからだろう。"
+				},
+				{
+					"label": "B",
+					"text": "長年、図書館に勤めてきた。近ごろ、カフェを併設したら来館者が倍になった、といった話をよく耳にする。にぎわうのは結構だが、入り口を通った人の数は、図書館が役目を果たしているかどうかを教えてはくれない。私の知る館では、カフェの場所を作るために、郷土の資料が離れた倉庫へ移された。見たい人は、前の週までに申し込まなければならない。利用者の少ない資料ほど、ほかでは手に入らないものなのに、である。それに、図書館は、一円も使わずに一日中いられる数少ない場所でもある。飲み物を買った人だけが座れる席が、窓際のいちばん明るい所を占めているのを見ると、誰のための施設なのかと問いたくなる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0010-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"カフェを設けると、館内の静けさを保つことが難しくなる。",
+					"人が多く集まるだけでは、図書館の成功とは言えない。",
+					"図書館は、これまで利用しなかった人にこそ目を向けるべきだ。",
+					"カフェの場所を確保するために、資料を移すのはやむを得ない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A says that full seats do not make it a success, and B that the number of people coming in does not show whether a library does its job. Quiet is discussed only by A, who finds it well kept. Drawing in new users matters to A, while B is concerned with rare materials and people who spend nothing. B objects to moving the materials, and A does not mention it.",
+					"ja": "Aは「席が埋まれば成功だというものではない」、Bは「入り口を通った人の数」は役目を果たしているかどうかを教えてくれない、と述べている。静けさに触れているのはAだけで、それも保てていると言っている。新しい利用者を重く見ているのはAで、Bが気にかけているのは貴重な資料や、お金を使わずに過ごす人である。資料を移したことをBは問題にしており、Aはその話をしていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0010-2",
+				"stem": "図書館にカフェを併設することについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは常連の利用者に不便をかけていると述べ、Bは飲み物を買わない人への配慮が必要だと述べている。",
+					"Aは初めから期待していたとおりの効果があったと述べ、Bは期待したほどの効果はなかったと述べている。",
+					"Aは本に触れる人が増えうると述べ、Bは図書館本来の役割が損なわれかねないと述べている。",
+					"Aは職員の負担が増えるのが問題だと述べ、Bは来館者が増えるのでおおむね望ましいと述べている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A sees students and parents picking up books when they come for tea; B points to local materials sent to a warehouse and to seats for paying customers only. A says the staff's skill will be tested, not that their burden is a problem, and B is critical. A was against the café at first. A says the quiet has been kept, so regulars are not said to suffer, although B does care about people who buy nothing.",
+					"ja": "Aは、お茶を飲みに来た人が本に手を伸ばしていると述べ、Bは、資料が倉庫へ移され、明るい席が飲み物を買った人だけのものになっていることを挙げている。Aは職員の腕が問われると述べているが、負担が増えるとは言っておらず、Bは来館者の増加をそのまま評価してはいない。Aは初めは反対の気持ちだった。飲み物を買わない人への配慮はBの考えに近いが、Aは静けさは保てているとしており、常連に不便をかけているとは述べていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-compare-texts-0011",
 		"section": "reading",
 		"type": "compare-texts",

@@ -1311,6 +1311,167 @@
 		}
 	},
 	{
+		"id": "n1-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "会議に出た三人のメモを突き合わせると、決まったはずの納期に（　　）があることがわかった。",
+		"choices": [
+			"行き詰まり",
+			"食い違い",
+			"言いがかり",
+			"折り合い"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "食い違い: a discrepancy, things that should agree but do not, here the delivery date in three people's notes. 折り合い is a compromise or how people get along, 行き詰まり a deadlock with no way forward, and 言いがかり a false accusation made to pick a quarrel; none of these is something one finds by comparing notes.",
+			"ja": "「食い違い」は、一致するはずのものが一致していないこと。三人のメモを比べて、納期が合っていないとわかったのである。「折り合い」は互いに譲って意見をまとめることや人との仲、「行き詰まり」は先へ進めなくなること、「言いがかり」は根拠のないことで人を責めることを表し、メモを比べて納期に見つかるものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "食い違い",
+				"reading": "くいちがい"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "廃業を考えていた酒蔵に、隣町の菓子店が、酒かすを使った新商品の開発を（　　）。",
+		"choices": [
+			"見せかけた",
+			"押しかけた",
+			"投げかけた",
+			"持ちかけた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "持ちかける: to approach someone with a proposal. 投げかける is used with a question, a doubt or a glance, 見せかける means to make something look like what it is not, and 押しかける is to turn up uninvited and takes no object such as 開発を.",
+			"ja": "「持ちかける」は、相談や提案などを相手に切り出して、働きかけること。「投げかける」は「疑問を投げかける」のように、問いや視線などを相手に向けること、「見せかける」は実際とは違うように見せること、「押しかける」は招かれないのに強引に訪ねることで、「開発を」とは結び付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "持ちかける",
+				"reading": "もちかける"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "避難訓練をしてみると、計画には、車いすの人をどう誘導するかが書かれていないという（　　）が見つかった。",
+		"choices": [
+			"不服",
+			"不振",
+			"不備",
+			"不評"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "不備: something missing or incomplete in a plan, document or system. Here the plan says nothing about guiding wheelchair users. 不服 is dissatisfaction with a decision, 不振 poor performance (of business, appetite and so on), and 不評 a bad reputation; none of them means a gap in a plan.",
+			"ja": "「不備」は、必要なものが十分に整っていないこと。ここでは、計画に必要な内容が抜けていることを表す。「不服」は決定などに納得できないこと、「不振」は成績や売れ行きなどがよくないこと、「不評」は評判が悪いことで、計画に抜けがあるという意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不備",
+				"reading": "ふび"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "編集長は、荒っぽさこそ彼女の文章の（　　）だと言って、あえて手を入れなかった。",
+		"choices": [
+			"後味",
+			"持ち場",
+			"持ち分",
+			"持ち味"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "持ち味: the distinctive quality that makes someone or something good. The editor left the rough style alone because it is what makes her writing hers. 持ち分 is one's share, 持ち場 one's post or assigned area, and 後味 the feeling left after something is over.",
+			"ja": "「持ち味」は、その人や作品に備わっている独特のよさのこと。それを消さないために、編集長は文章を直さなかったのである。「持ち分」は全体の中で各自が持つ割合、「持ち場」は受け持ちの場所、「後味」は物事が済んだ後に残る感じを表し、文章の特長という意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "持ち味",
+				"reading": "もちあじ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "無名の彼女が大舞台に立てたのは、名高い演出家である伯父という（　　）があったからだと、陰口をたたく者もいた。",
+		"choices": [
+			"後ろ盾",
+			"受け皿",
+			"後釜",
+			"見返り"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "後ろ盾: a backer, someone whose power supports you from behind, here the famous uncle. 後釜 is a successor to someone's position, 受け皿 a body or place that takes people or things in, and 見返り something given in return.",
+			"ja": "「後ろ盾」は、陰で支えてくれる力のある人のこと。有名な演出家である伯父が支えたから舞台に立てたのだ、と言われているのである。「後釜」は前の人に代わってその地位に就く人、「受け皿」は人や物事を引き受ける所、「見返り」は何かをしたお返しとして与えられるものを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "後ろ盾",
+				"reading": "うしろだて"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "冗談ばかり言っている叔父だが、改まった席では実に（　　）正しく、年下の者にも丁寧に頭を下げる。",
+		"choices": [
+			"規則",
+			"折り目",
+			"節目",
+			"境目"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "折り目正しい: well-mannered and proper in conduct; the image is that of a neat crease. 規則正しい exists too, but it describes regular habits or a regular rhythm, not courtesy. 節目 is a turning point and 境目 a borderline; neither normally forms a phrase with 正しい.",
+			"ja": "「折り目正しい」は、礼儀作法をきちんと守っている様子を表す。「規則正しい」という言い方もあるが、「規則正しい生活」のように、一定の決まりやリズムに従っていることを表し、礼儀のよさのことではない。「節目」は物事の区切り、「境目」は二つのものの分かれる所で、普通「正しい」とは結び付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "折り目",
+				"reading": "おりめ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "厳しい減量を終えて計量に現れたボクサーは、頬の肉がそげ、（　　）としていた。",
+		"choices": [
+			"げっそり",
+			"すんなり",
+			"べっとり",
+			"ずっしり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "げっそり: thin and drawn from hunger, tiredness or illness, here a boxer after hard dieting to make the weight. すんなり can describe slim, supple limbs or something going smoothly, but not an unhealthy loss of flesh. ずっしり is heavy to hold, and べっとり thickly sticky.",
+			"ja": "「げっそり」は、空腹や疲れ、病気などで急にやせ衰えた様子を表し、厳しい減量で頬の肉が落ちたボクサーの様子に合う。「すんなり」は、手足などがほっそりしてしなやかな様子や、物事が順調に進む様子で、やつれた様子は表さない。「ずっしり」は重く手応えのある様子、「べっとり」は粘り気のあるものが一面に付く様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "げっそり",
+				"reading": "げっそり"
+			}
+		}
+	},
+	{
 		"id": "n1-context-0067",
 		"section": "vocab",
 		"type": "context",
