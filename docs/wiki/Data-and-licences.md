@@ -185,6 +185,26 @@ go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses tools/germanpacks/ai
 
 `ai-glosses.jsonl.gz` holds one `{"word": "machen", "senses": [["raditi", "činiti"], ["praviti"]]}` per line, the senses in the order of the German meanings `gaps.tsv` lists. A meaning Wiktionary marks as colloquial, slang, humorous, vulgar or derogatory comes with its Croatian register note in square brackets (`5) [žargon, pogrdno] uncool`); the answer then writes the note after the Croatian word (`bezveze (žargon, pogrdno)`). A word with an answer stays in `gaps.tsv` even when a new frequency list ranks it past the first 20,000 (`build --answered`, which the workflow passes), so a new build never drops an AI meaning it had.
 
+## Malay
+
+Malay (`ms`) is a study language with English meanings: Standard Malay of Malaysia in Latin (Rumi) script, kept apart from Indonesian (Tatoeba's Indonesian sentences are never read, and Wiktionary's Indonesian-only meanings keep their "(Indonesia)" label). Open Malay dictionary data is thinner than for the other languages, so an AI fills the gaps of the most frequent words. `server/tools/malaypacks` writes:
+
+- `enwiktionary-ms-en`: English Wiktionary's Malay words with their English meanings and IPA (kaikki.org's extract, CC BY-SA 4.0); Jawi spellings are left out, and a form or spelling page points to its word ("passive of makan – to eat").
+- `ms-forms`: the form index that leads an affixed or doubled word to its root (mengatakan, dimakan, rumahnya, buku-buku), from Wiktionary's forms and qinqin's affix rules (meN-, di-, ber-, ter-, peN-, ke-...-an, -kan, -i, -an, -nya, -lah, doubling). The server's rule tables only rewrite suffixes, so the rules run at build time over the frequency list's and the sentences' words, each led to the nearest word the dictionaries have (memberikan to memberi). A passive (di-), an active (meN-) and a doubled noun are named as such in a lookup.
+- `ms-frequency`: FrequencyWords' Malay list (OpenSubtitles 2018, CC BY-SA 4.0, pinned in `server/tools/malaypacks/pin.json`), each word's count added to the word it is or comes from; Indonesian-only words take none.
+- `ms-en-ai`: English meanings for the frequent words no dictionary has, written by an AI model with the root's meaning and Wordnet Bahasa's English words as hints, then reviewed by agents acting as Malay teachers. The answers are committed as `server/tools/malaypacks/ai-glosses.jsonl.gz` (`{"word", "pos", "senses": [...]}`, or `{"word", "skip": true, "why"}` for a name, an English word or a plain clitic form), and the workflow builds the pack from them.
+- `ms-sentences-tatoeba-en` (`go run ./tools/tatoeba malay`): Tatoeba's Standard Malay sentences with English translations, filed through `ms-forms`.
+- `ms-levels` (`go run ./tools/malaypacks levels`, bundled once the dictionary packs are pinned): estimated A1–B2 word levels ("not an official list"; no official Malay CEFR word list exists), about 5,800 words placed by agents acting as teachers of Malay (`server/tools/malaypacks/levels-placements.tsv`, method in `REVIEW-levels.md`), each level in `ms-frequency` order; CC BY-SA 4.0. A Malay workspace gets the level decks ≈ A1 to ≈ B2 under Ready-made decks.
+
+**Building them** (maintainers): label a pull request `malay-packs` (or run the `malay-packs` workflow by hand once it is on the default branch). It reads English Wiktionary's licence page, downloads the extract named on `https://kaikki.org/dictionary/Malay/`, the pinned FrequencyWords list, Wordnet Bahasa and WordNet 3.0 (hints only) and Tatoeba's exports, records each file's URL, size and SHA-256 in its summary with the report, uploads the packs as `malay-packs`, `gaps.tsv` and the reports as `malay-packs-report` and the zips as `malay-packs-release`, and prints the `remote-packs.tsv` lines that pin them. Locally, from `server/`, with the inputs downloaded:
+
+```sh
+go run ./tools/malaypacks build --extract kaikki.org-dictionary-Malay.jsonl --freq ms_full.txt --version test --out /tmp/ms \
+  --wordnet wn-data-zsm.tab --wordnet-en wordnet --answered tools/malaypacks/ai-glosses.jsonl.gz
+go run ./tools/malaypacks aipack --gaps /tmp/ms/gaps.tsv --glosses tools/malaypacks/ai-glosses.jsonl.gz --version test --out /tmp/ms/ms-en-ai
+go run ./tools/malaypacks levels --frequency /tmp/ms/ms-frequency --dict /tmp/ms/enwiktionary-ms-en --dict /tmp/ms/ms-en-ai --version YYYY-MM-DD --out ../plugins/data
+```
+
 ## Russian
 
 Russian is a study language with English or German meanings (#705). Every dictionary pack covers one language pair, and

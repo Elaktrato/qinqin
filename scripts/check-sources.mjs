@@ -58,7 +58,8 @@
 //      keeps the source's licence, and a local-only pack is never pinned.
 //   m. the Portuguese packs (#732, PORTUGUESE_PACKS): rule l for "language": "pt" (docs/sources.md, "Portuguese
 //      (European)").
-//   n. the Korean packs (#209, KOREAN_PACKS): rule l for "language": "ko" (docs/sources.md, "Korean").
+//   n. the Malay packs (#210, MALAY_PACKS): rule l for "language": "ms" (docs/sources.md, "Malay (#210)").
+//   o. the Korean packs (#209, KOREAN_PACKS): rule l for "language": "ko" (docs/sources.md, "Korean").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -460,7 +461,17 @@ export const PORTUGUESE_PACKS = {
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-// ---- Rule n: the Korean packs (#209, Korean plan K0) ----
+/** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
+export const MALAY_PACKS = {
+	'enwiktionary-ms-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
+};
+
+// ---- Rule o: the Korean packs (#209, Korean plan K0) ----
 
 /**
  * The Korean packs the plan names (docs/superpowers/plans/2026-12-22-korean-plan.md, §5; owner answers Q1 a, Q2 b,
@@ -488,7 +499,7 @@ export const KOREAN_PACKS = {
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l, m and n). */
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n and o). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -498,11 +509,12 @@ const ONE_PAIR_LANGUAGES = [
 		tableName: 'PORTUGUESE_PACKS',
 		section: 'Portuguese (European)'
 	},
+	{ lang: 'ms', name: 'Malay', table: MALAY_PACKS, tableName: 'MALAY_PACKS', section: 'Malay (#210)' },
 	{ lang: 'ko', name: 'Korean', table: KOREAN_PACKS, tableName: 'KOREAN_PACKS', section: 'Korean' }
 ];
 
 /**
- * russianProblems checks rule l, and the same rule for Portuguese (rule m) and Korean (rule n). manifests maps the id of each pack under
+ * russianProblems checks rule l, and the same rule for Portuguese (rule m) Malay (rule n) and Korean (rule o). manifests maps the id of each pack under
  * plugins/data to [dir, manifest].
  */
 function russianProblems(root, manifests) {
@@ -844,6 +856,7 @@ export function checkSources(root) {
 		...GENERATED_PACKS,
 		...Object.keys(RUSSIAN_PACKS),
 		...Object.keys(PORTUGUESE_PACKS),
+		...Object.keys(MALAY_PACKS),
 		...Object.keys(KOREAN_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l

@@ -12,6 +12,7 @@ import {
 	GENERATED_PACKS,
 	LOCAL_ONLY_PACKS,
 	PORTUGUESE_PACKS,
+	MALAY_PACKS,
 	KOREAN_PACKS,
 	RUSSIAN_PACKS,
 	checkSources,
@@ -936,6 +937,14 @@ test('rule m: remote-packs.tsv pins Portuguese packs with language pt and gloss 
 	assert.match(out, /remote-packs\.tsv: pt-oops: a Portuguese pack .* not in PORTUGUESE_PACKS/);
 });
 
+test('rule n: the planned Malay packs declare a kind, English meanings and a licence', () => {
+	for (const [id, p] of Object.entries(MALAY_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences'].includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.equal(p.gloss, 'en', `${id}: gloss ${p.gloss}`);
+	}
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(MALAY_PACKS)))), []);
+});
+
 const koManifest = (id, extra = {}) => ({
 	id,
 	language: 'ko',
@@ -944,7 +953,7 @@ const koManifest = (id, extra = {}) => ({
 	...extra
 });
 
-test('rule n: the planned Korean packs declare a kind, one meaning language and a licence', () => {
+test('rule o: the planned Korean packs declare a kind, one meaning language and a licence', () => {
 	for (const [id, p] of Object.entries(KOREAN_PACKS)) {
 		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
 		assert.ok(['en', 'de', 'es'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
@@ -956,7 +965,7 @@ test('rule n: the planned Korean packs declare a kind, one meaning language and 
 	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(KOREAN_PACKS)))), []);
 });
 
-test('rule n: the real docs/sources.md names every planned Korean pack in its Korean section, with its licence', () => {
+test('rule o: the real docs/sources.md names every planned Korean pack in its Korean section, with its licence', () => {
 	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
 	const start = doc.search(/^## Korean/m);
 	assert.ok(start >= 0, 'docs/sources.md has a "## Korean" section');
@@ -970,7 +979,7 @@ test('rule n: the real docs/sources.md names every planned Korean pack in its Ko
 	}
 });
 
-test('rule n: Korean packs follow their kind under plugins/data and in remote-packs.tsv', () => {
+test('rule o: Korean packs follow their kind under plugins/data and in remote-packs.tsv', () => {
 	const p = okPacks();
 	p['plugins/data/ko-words'] = koManifest('ko-words');
 	p['plugins/data/krdict-es'] = koManifest('krdict-es', { glossLanguage: 'de' });

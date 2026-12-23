@@ -1,0 +1,360 @@
+# Sentences of ms-sentences-tatoeba-en left out after the teacher review (#210): <Tatoeba id>\t<the
+# enwiktionary-ms-en entry key it is filed under, or * for every word>\t<en or *>\t<why>. Written from the review of
+# the sentences shown for the most frequent words (review-ms.tsv of a malay-packs run); a line may also be added by
+# hand, with its reason. The report lists the lines that matched no sentence.
+342100	*	*	translation: Malay singular 'perempuan itu', English 'the girls'
+342101	*	*	Malay: "mesyuarat hari sukan" wrong for athletic meet
+634176	*	*	translation: Malay says "for the first time", English "for the last time"
+634192	*	*	Malay: wrong classifier "sebuah kesilapan"
+661219	*	*	Malay: "bertanya jika" calques English "if"; standard "sama ada"
+661220	*	*	Malay: "bertanya jika" calques English "if"; standard "sama ada"
+661227	*	*	Malay: wrong classifier, "sebuah nasihat"
+720037	*	*	Malay: inclusive "kita" with "anda" (kami bimbang)
+720042	*	*	Indonesian: "pesta ulang tahun"; Malaysian "majlis hari jadi"
+720048	*	*	Malay: typo "muda memutus asa" for "mudah berputus asa"
+720080	*	*	Malay: nonstandard "membohong" (berbohong)
+720096	*	*	Malay: "menghabiskan makan" is unnatural ("habis makan")
+720311	*	*	Malay: "hilang berat badan" calques "lose weight"; natural "turun berat badan"
+723283	*	*	Malay: 'selanjutnya' for next and word order unnatural
+723294	*	*	Malay: "membohong" for "berbohong"
+751383	*	*	Indonesian: "sepertinya ... berkata bohong" is Indonesian phrasing; Malaysian "Nampaknya dia berbohong"
+751548	*	*	Malay: "ke anaknya" for a person (kepada anaknya)
+751603	*	*	Indonesian: "besok" for "tomorrow"; Malaysian "esok"
+941561	*	*	translation: baju kemeja is a shirt, not a T-shirt
+960791	*	*	Malay: typo "menaikan" (menaikkan)
+960814	*	*	Malay: "sangat melampau-lampau" unnatural reduplication
+960836	*	*	Malay: 'kesemua tuduhan-tuduhan' double plural
+960853	*	*	Malay: unnatural 'rasa tegang', no full stop
+960957	*	*	Malay: unnatural word-for-word sentence
+960962	*	*	Malay: "saya rasa sebuah gempa bumi" is unnatural (terasa gempa bumi)
+960974	*	*	Indonesian: "luar negeri"; Malaysian "luar negara"
+960986	*	*	Malay: "sudah terlalu lama" means "too long", awkward word order
+961024	*	*	translation: "dipasang" is installed/switched on, not "fixed" (dibaiki)
+961195	*	*	Malay: typo "terhadap" for "terdapat"
+961227	*	*	Malay: calque 'perlu untuk melihat semula pada cara'
+971982	*	*	Malay: English word order calque ("Apa yang anda ingin menjadi?"); natural "Anda ingin menjadi apa?"
+972091	*	*	Malay: ungrammatical "Nampaknya bahawa"
+972106	*	*	Malay: 'Iaitu' means 'namely', wrong for 'That's'
+972115	*	*	Malay: calque "nama akhir" (nama keluarga)
+972119	*	*	Malay: "menjadi seorang pintar" lacks a noun (seorang yang pintar)
+972153	*	*	Malay: garbled proverb; English is not a translation
+972171	*	*	Malay: ungrammatical "Ialah sebuah peraturan" without a subject
+974205	*	*	Indonesian: "luar negeri" for Malaysian "luar negara"
+974224	*	*	Malay: word-for-word "terbaik dari semua"
+984744	*	*	Malay: "adalah" before an adjective is non-standard
+984782	*	*	Malay: calque "semata-mata untuk mendapati dia cuti"
+992025	*	*	Malay: calque "tinggi di dalam langit" (tinggi di langit)
+992032	*	*	translation: Malay "for him", English "from him"
+1216846	*	*	Malay: "adalah" before an adjective
+1230122	*	*	Malay: wrong affix, "membukai"
+1230198	*	*	Malay: "merenang" for "berenang"
+1230408	*	*	translation: 'educated by her grandfather' should be 'his'
+1230473	*	*	Malay: "adalah" before an adjective phrase
+1230526	*	*	Malay: typo "merenang" (berenang)
+1269572	*	*	Malay: sentence starts lowercase
+1403345	*	*	Malay: word-for-word "yang mana ... jika saya sihat"
+1838968	*	*	Malay: literal calque of "you want to stay away from"
+1838986	*	*	Malay: "kehidupan" used for "biography"
+2285984	*	*	Malay: fragment, ungrammatical "bukan hanya sekadar daripada"; English has "Tatoeba:" prefix
+2391836	*	*	translation: "Cepatlah bersiap" is "hurry and get ready", not "finish it quickly"
+2826720	*	*	offensive: sweeping claim that Malaysia's leaders like bribes
+2883748	*	*	Malay: place of origin needs "dari", not "daripada"
+2883775	*	*	Malay: calque "akan jadi enam belas tahun" (berumur)
+2912775	*	*	Malay: calque "sebuah panggilan untuk bangun"
+2928360	*	*	Malay: word-for-word calque of "seldom, if ever"
+3306907	*	*	Malay: misspelling "berkerja" (bekerja)
+3351686	*	*	Malay: misspelling "berkerja" (bekerja)
+3351698	*	*	Malay: "mengetahui" used for knowing a person (kenal)
+3351699	*	*	Malay: "mengetahui" used for knowing a person (kenal)
+3351705	*	*	Malay: "bukan begitu muda" calques "not that young"; unnatural
+3351706	*	*	Malay: "bukan begitu tua" calques "not that old"; unnatural
+3351710	*	*	Malay: unnatural "tolong kamikah"
+3351711	*	*	Malay: unnatural ("seluruh malamkah"; natural "sepanjang malam")
+3351713	*	*	Malay: unnatural "tengok inikah"
+3351719	*	*	Malay: unnatural "untuk andakah"
+3351769	*	*	Malay: "hayat" means lifespan; "hidup" is the natural word
+3351772	*	*	Malay: "Pen ada." is unnatural for "There is a pen" ("Ada pen.")
+3351827	*	*	Malay: "-kah" attached after the clitic ("menggunakannyakah") is unnatural
+3351828	*	*	Malay: unnatural "benar mahu menolongkah"
+3923706	*	*	Malay: "hari minggu yang terakhir" reads as "the last Sunday"; misleading
+3935515	*	*	Malay: "Negara Greek ... negara yang lama" unnatural calque
+3936655	*	*	Malay: fragment without subject, lowercase start
+3936691	alang	*	filing: uses alangkah, not alang
+3942274	*	*	Malay: "adalah" before an adjective is non-standard ("Maklumat ini sulit")
+4553250	*	*	translation: "mungkin" (maybe) rendered as "of course"; clumsy word order
+4556704	*	*	Malay: calque "kehilangan hidupnya"
+4556871	*	*	Malay: 'Dimulakan!' is not a natural 'Begin!'
+4558163	*	*	Malay: "pada kali ini sehari" is a word-for-word calque
+4558215	*	*	Malay: nonsensical 'takkan menenangkan beban'; English unrelated
+4558227	*	*	Malay: calque 'nama yang ramai orang memberi kepada'
+4558280	*	*	Malay: "Dia besar dipanggil" is ungrammatical
+4561306	*	*	translation: Malay says "get better ones in France", not "better at French"
+4571825	buru	*	filing: terburu-buru 'hurry', not buru 'hunt'
+4579230	*	*	Malay: nonsense sentence ("kelihatan sisa demikian"), English too
+4587791	*	*	Malay: "Saya sepatutnya diminta Tom kebenaran" is ungrammatical (meminta)
+4589945	*	*	translation: Malay is 'my time is up', English 'You lost time'
+4593698	*	*	Malay: word-for-word "bunyi belalang ini buat"
+4617312	*	*	Malay: person mismatch 'kita ... kamu'
+4700211	*	*	Malay: word order "itu wayang" (wayang itu)
+4839590	*	*	Malay: "sedang" with an adjective ("sedang keliru") is unnatural
+5002084	*	*	translation: "Seorang tidak cukup" is "One person is not enough", not "There is one less"
+5102841	*	*	Malay: ungrammatical "mereka dinikmati bermain kad"
+5112718	*	*	Malay: calque "lebih daripada sebelum itu"
+5113151	*	*	Malay: word-for-word "yang terbaik dari semua"
+5117588	*	*	Malay: garbled word-for-word rendering of nobody/somebody wordplay
+5123236	*	*	Malay: 'bumiputera Boston' misuses a Malaysia-specific term
+5123257	*	*	Malay: clumsy "merasa saya hilang peluang yang terbesar ini"
+5126005	*	*	Malay: garbled word order 'melainkan saya tersilap pun'
+5137389	*	*	Malay: "tidak membuka" should be "tidak dibuka/buka"
+5138173	*	*	Malay: wrong affix, "ditutupkan" should be "ditutup"
+5142613	*	*	Malay: ungrammatical 'yang saya dijangka lihat'
+5144126	*	*	Malay: calque, ungrammatical ("walaupun niat baik saya")
+5145102	*	*	Malay: ungrammatical "memeriksa memastikan"
+5145810	*	*	Malay: ungrammatical 'Saya dimaklumkan kepada dia'
+5200309	*	*	translation: Malay "who else loves me more than you", English reverses it
+5491925	*	*	offensive: sexual topic, not a classroom example
+5680820	*	*	Malay: English idiom calqued, 'katak di dalam tekak' is not Malay
+5680821	*	*	translation: "Saya" is "I", not "We"
+5680826	*	*	Malay: machine-like form text
+5680832	*	*	Malay: question lacks its question mark
+5894462	*	*	offensive: sexual content
+5900135	*	*	Malay: 'Itali' is the country; the language is 'bahasa Itali'
+5900233	*	*	offensive: "pondan" is a derogatory slur
+5901283	pasangan	*	filing: uses pemasangan 'assembly', not pasangan
+5907898	*	*	Malay: word-for-word, ungrammatical ("minum lagu")
+5931125	*	*	translation: Malay drops "little" ("has to do with luck"), English "little to do with luck"
+6311066	*	*	Malay: redundant "macam seperti"
+6311068	*	*	Malay: "Penyakit nya" spacing, redundant "pergi hadir"
+6314619	*	*	translation: Malay "your employee", English "your former employer"; "masa waktu" redundant
+6371324	*	*	translation: Malay says 'otherwise they will be late', English says the opposite
+6380106	*	*	Malay: typo 'Sebap' (Sebab)
+6383087	*	*	Malay: typos "penyelasaian", "ubankanlah"; "berterimalah" for "terimalah"
+6387845	*	*	Malay: word-for-word, ungrammatical ("bahawa untuk fakta")
+6387866	*	*	Malay: garbled 'Memberanikan diri untuk kesan'
+6404437	*	*	Malay: ungrammatical "apa yang kita telah dikatakan"
+6457072	*	*	Malay: "ia" for the shops; unclear subject (mereka / kedai)
+6457953	*	*	Malay: machine-like, "melibatkan diri gear rendah" is nonsense
+6461910	*	*	Malay: calque "Sebagai bulan naik" for "As the moon rises"
+6461954	*	*	Malay: ungrammatical word-for-word
+6461987	*	*	Malay: "berjalan tepat pada masanya" means "walk on time"; object "myself" missing
+6465596	*	*	Malay: "adalah kemungkinan jika awak dipercayai" is ungrammatical and says "if you are trusted"
+6465635	*	*	Malay: unnatural 'dengan melakukan dan kejatuhan'
+6470984	*	*	Malay: "lagu-lagu di Esperanto" should be "dalam bahasa Esperanto"
+6473343	*	*	Malay: "Disinilah di hatiku" is garbled (spelling "di sini") and does not mean "Here is my heart"
+6481420	*	*	Malay: calque "janji ... tak dapat teruskan" (tepati)
+6481610	*	*	Malay: "Adakah kehidupan cerdas" lacks a verb (terdapat) and is unnatural
+6482024	*	*	Malay: unnatural word order "membayar kepadanya wang"
+6532775	*	*	Malay: "membuat jodoh kecil" is a word-for-word calque
+6539812	*	*	Malay: calque "perkara lain untuk melakukan jam berikutnya"
+6550191	*	*	Malay: "habiskan menulis" for "habis menulis"
+6568056	*	*	Malay: calque "menulis anda" (menulis kepada anda)
+6569232	*	*	translation: Malay "In that case", English "If I were you"
+6569991	*	*	Malay: stranded preposition "yang kamu bimbang tentang"
+6570019	*	*	Malay: calque "yang memberikan ... kepada semua penciptaan"
+6933376	*	*	Malay: "permainan" for a stage play (drama)
+7776173	*	*	Malay: 'Menyiram' is not an imperative (Siramlah)
+7776215	*	*	Malay: spelling, Malay name is "Itali", not "Italy"
+7776218	*	*	Malay: "Akankah kamu mati?" is stilted/unnatural ("Adakah kamu akan mati?")
+7776220	*	*	Malay: unnatural 'tidak ikhlas dahulu'
+7846829	*	*	Malay: "Ia" for a person is unnatural in modern Malay (Dia)
+8223126	*	*	Malay: "memilih orang" (a person) where a book is meant
+8247109	*	*	Malay: "membohongi padanya" is ungrammatical
+8248519	*	*	Malay: garbled 'semua tetiba', 'jawapan secara kebetulan' vs 'serious question'
+8251338	*	*	Malay: garbled "pahala kamu akan dimakan"
+8251351	*	*	Malay: ungrammatical "pada berusia"; English differs
+8368630	*	*	Malay: "tunggal" is wrong for marital "single" (bujang)
+8496461	*	*	translation: Malay says "hopes he does not spend", not "wished he hadn't spent"
+8517091	*	*	Malay: word-for-word calque of "get anything done"
+8578369	*	*	Malay: calque "Ini semua yang saya dapat mengharapkan"
+8610707	*	*	translation: Malay says jobs they offered, English jobs they had been offered
+8652796	*	*	Indonesian: spelling "menerjemahkan" (Malaysian "menterjemahkan")
+8652804	*	*	Indonesian: "menerjemahkan" is Indonesian; Malay "menterjemahkan"
+8652812	*	*	Indonesian: spelling 'menerjemahkan' (Malaysian: menterjemahkan)
+8662770	*	*	Malay: spelling, "Dimanakah" should be "Di manakah"
+8663915	*	*	Malay: spelling, 'disebalik' should be 'di sebalik'
+8749355	*	*	Malay: "berapa saiz yang dia memakai" is ungrammatical (yang dia pakai)
+8802741	*	*	Malay: verbless creed fragment, "tiga orang" for the Trinity's persons
+8802745	*	*	Malay: garbled creed translation, Indonesian "Perawan Maria"
+8825169	*	*	Malay: "memanggil" calque for phoning (menelefon)
+8907576	*	*	translation: berjodoh is 'meant for each other', not 'married'
+8908438	*	*	Malay: garbled, typo "bermakan angin"
+8908662	*	*	Malay: garbled verse, "tangannya" for arms (weapons), "jika hanya nasib yang diizinkan"
+8937906	*	*	Malay: word-for-word calque of "what do you expect her to do"
+8937908	*	*	Malay: word-for-word, 'daftar' does not mean rota (jadual giliran)
+8938312	*	*	Malay: clumsy double negative ("tidak akan tiba tidak lama lagi")
+8938622	*	*	Malay: 'bagaimana dapatkan Pusat Lincoln' wrong for 'get to'
+8941328	*	*	Malay: "bukan dijual" should be "tidak dijual"
+8941367	*	*	translation: English proverb unrelated to the Malay sentence
+8964593	*	*	Malay: calque 'peluang seseorang' (one's opportunities)
+8964609	*	*	Malay: "penyokong syaitan" is a word-for-word calque of "devil's advocate"
+8964682	*	*	translation: Malay "You're late", English "You're up late"
+8964727	*	*	translation: "Kau terlalu lemah dibuatnya" does not say "too weak to do that"; Malay unclear
+8964800	*	*	Malay: word-for-word, "sama ada pergi" lacks a subject/verb ("sama ada awak akan pergi")
+8968058	*	*	translation: English is an unrelated sentence
+8968062	*	*	Malay: calque "sebelum ia menjadi gelap" (sebelum hari gelap)
+8998288	*	*	Malay: 'Jika awak mahu saya' means 'if you want me'
+9002317	*	*	Malay: word-for-word "tentang saat dia melakukan itu"
+9028658	*	*	Malay: "dewa dewi" missing hyphen (dewa-dewi)
+9029365	*	*	Malay: calque 'merendam tulang' (soaked to the bone)
+9049931	*	*	translation: "mengganti" is replace, not "represent"
+9090816	*	*	Malay: word-for-word verse ("timah", "Orang-orang" for "a people")
+9113037	*	*	translation: Malay "he arrived soon after because he fell ill", English "no sooner arrived than fell sick"
+9127670	*	*	Malay: garbled, does not say "any student ... as fast as you"
+9130241	*	*	Indonesian: 'pesta' for party (Malaysian: majlis/parti)
+9152943	*	*	Malay: word-for-word, "tetapi juga saya tahu" is ungrammatical
+9155588	*	*	translation: "bandar terbesar" is "the biggest city", not "a big city"
+9167463	*	*	Malay: redundant "menjadikannya menjadi"
+9172970	*	*	Malay: calque "Tebu gula-gula" for candy cane
+9172975	*	*	Malay: "kapel" is not a Malay word for lip balm
+9176115	*	*	Malay: spelling, "dimana" should be "di mana"
+9176165	*	*	Malay: spelling, "dimana" should be "di mana"
+9186352	*	*	Malay: "dirosak" means damaged, does not express "We were broke"; unnatural
+9186353	*	*	translation: "tidak setuju" is "don't agree", not "never agree"
+9186368	*	*	translation: berjuang is struggle for a cause, not 'fight' (quarrel)
+9190232	*	*	Indonesian: "sepertinya" for Malaysian "nampaknya"
+9190239	*	*	Indonesian: "mendengarkannya" is an Indonesian form
+9193265	*	*	Malay: "menguruskan dengan budak-budak" is ungrammatical
+9502146	*	*	Malay: "tukang suara" is not the term for dub actors (pengisi suara)
+9547494	*	*	translation: "tersentak" is startled/jolted, not "gasping"
+9682975	*	*	Malay: redundant "pun ... juga"
+9683032	*	*	translation: Malay names Tim, English Tom
+9684650	*	*	Malay: word-for-word "mempercayainya dengan pekerjaan apa pun"
+9684678	*	*	translation: "bersabar" is "be patient", not "take it easy"
+9684682	*	*	Malay: ungrammatical ("kena terpaksa si Tom")
+9689124	*	*	Malay: clumsy "tidak berkeinginan membuat satu apa pun"
+9689137	*	*	Malay: reduplicated plural after "banyak" (banyak bunga-bunga)
+9689238	*	*	translation: Malay "force you", English "ask you"
+9695805	*	*	Malay: "selain jika" for "unless" is unnatural (kecuali jika)
+9695827	*	*	Malay: redundant "Masih ... masih"
+9700519	*	*	offensive: sexist generalisation about women
+9700589	*	*	translation: 'laluan' is a passage, not a doorway
+9700706	*	*	Malay: spelling "suratkhabar" (surat khabar)
+9703418	*	*	Malay: "seperti yang dilihatnya" means "as she sees it", not "as she looks"
+9708965	*	*	translation: "berjanji" (promised) rendered as "said"
+9708980	*	*	Malay: calqued word order ("Bagus kerja yang awak telah lakukan")
+9709159	*	*	Malay: typo, double full stop
+9713956	*	*	translation: 'melakukannya ke atas Tom' is 'do it to Tom', not 'for Tom'
+9713965	*	*	translation: Malay says "decided to do anything", not "what to do"
+9714032	*	*	Malay: reduplicated plural after "banyak" (banyak istana-istana)
+9714056	*	*	Malay: calque "Akan terdapat kesulitan untuk menentukan"
+9724775	*	*	Malay: calque "sepertimana yang didengari" for "as it sounds"
+9724801	*	*	Malay: "yang kita sedang kejari" is ungrammatical (yang sedang kita kejar)
+9736522	*	*	translation: means "Tom will surely like this film", not "would have liked"
+9736654	*	*	translation: "mengganggu wanita" means "harass women", English "interrupt"
+9736668	*	*	translation: Malay "describe foreigners", English "draw the foreign"
+9779307	*	*	translation: "keganasan" is violence/terrorism, not "terror" (fear)
+9779316	*	*	Malay: calque "Sebagai bantuan bagi anda" (as a favor)
+9779329	*	*	Malay: "di bawah beku" calque, should be "di bawah takat beku"
+9888991	*	*	Malay: nonstandard "memelukkan" (memeluk)
+9889484	*	*	translation: "tersedar" (aware) does not mean "torn up"
+9889490	*	*	Malay: calque "Diperlukan Tom setiap keberaniannya"
+9943578	*	*	Malay: ungrammatical "awak ada keberatan, saya datang sekarang juga tak" and "yang saya perlu membincangkan"
+9943592	*	*	Malay: ambiguous 'dia ... dia', unnatural 'nasihat yang dia ada'
+9943598	*	*	Malay: 'jantan' for man is crude, 'di maya ini' wrong for 'in the world'
+9945784	*	*	Malay: spelling, "disini" should be "di sini"
+9947255	*	*	translation: standard Malay "kelmarin" is the day before yesterday, not "yesterday"
+9948670	*	*	Indonesian: 'apakah dia dapat', 'orang tuanya' for parents
+9950037	*	*	Malay: calque "melihat jika ada yang saya boleh membantu", Indonesian-leaning "sepertinya"
+9962693	*	*	Malay: calque "baru saja belajar" for "have just (simply) learned"
+9973508	*	*	Malay: unnatural "sentuh di bahagian rekod"
+10027646	*	*	Malay: calque "lelaki biasa anda"
+10031038	*	*	Indonesian: structure 'untuk melihat apakah ada' (sama ada)
+10031141	*	*	translation: wordplay lost, Malay does not say what the English says
+10076374	*	*	Malay: calque "mengacukan pistol di sekitar" for "waving a gun around"
+10085383	*	*	Malay: machine-like word-for-word verse translation
+10099047	*	*	Malay: wrong affix, "mendorongkannya" should be "mendorongnya"
+10115669	*	*	translation: Malay means "I think (I) won't be back soon", not "I didn't think I'd be back so soon"
+10126069	*	*	translation: "pasti" (certainly) rendered as "could"
+10126098	*	*	Malay: 'adalah' before an adjective ('adalah cerah')
+10139304	*	*	Malay: redundant subject "Tom nampaknya dia"
+10139314	*	*	Malay: "topi berbulu lebar" means furry hat, not wide-brimmed ("bertepi lebar")
+10139316	*	*	Malay: calque "satu-satunya dengan kamera" (satu-satunya orang yang ada kamera)
+10145749	*	*	Malay: ambiguous calque "di sebelah kiri anda" for lying on one's side (mengiring ke kiri)
+10152739	*	*	Malay: spelling, "Dimanakah" should be "Di manakah"
+10161865	*	*	translation: means "Tom was able to take the money", not "could've taken"
+10161867	*	*	Malay: non-standard "menghalangkannya"
+10167100	*	*	translation: "dihukum" is punished, not judged
+10181668	*	*	translation: "berjalan" is walking, not running
+10200823	*	*	Malay: "digandakan" (doubled) for "cloned" (diklon)
+10302216	*	*	translation: 'dengan sepenuh hati' is wholeheartedly, not at the top of one's lungs
+10313016	*	*	translation: Malay is "cannot speak like that", not "cannot have said"
+10313183	*	*	Malay: nonstandard "menguncikan" (mengunci)
+10345747	*	*	translation: Malay says "He is the one who can do it. He is the one who can't teach", not the proverb
+10349726	*	*	Indonesian: "besok" for "tomorrow"; Malaysian "esok"
+10500921	*	*	translation: Malay "The proposal hasn't been fully agreed", English about a sentence lacking agreement
+10503334	*	*	Malay: spelling, "sudahpun" should be "sudah pun"
+10506533	*	*	Indonesian: 'rumah sakit' for hospital
+10508972	*	*	Malay: typo, 'arab' should be capitalised
+10509836	*	*	Malay: "Kena nisbah" is a meaningless calque of internet slang
+10509846	*	*	Indonesian: "layar" for a screen (Malaysian: skrin)
+10509863	*	*	Malay: typo "Bolehkah boleh"
+10509919	*	*	translation: Malay is a noun phrase 'warriors' match', not 'Warriors fight.'
+10509921	*	*	translation: Malay is a noun phrase 'warriors' feud', not 'Warriors fight.'
+10510065	*	*	translation: idiom "udang di sebalik batu" (hidden motive) translated literally
+10512600	*	*	Malay: "adalah" before an adjective is non-standard ("Bola bulat")
+10564515	*	*	Malay: spelling 'adik beradik' should be 'adik-beradik'
+10572077	*	*	Malay: ungrammatical "Kamu adakah ruang"
+10574387	*	*	Malay: ungrammatical 'telah terbunuh orang'; English contradictory
+10574399	*	*	Malay: 'arak' for beer, 'araknya dulu' does not render 'her first'; unnatural
+10580069	*	*	Malay: calque, and "ke empat puluh" for "keempat puluh"
+10580261	*	*	Malay: calque "pukul berapa untuk mengharapkannya"
+10583661	*	*	Malay: spelling "disini" (di sini)
+10584019	*	*	Malay: calque 'jangan pernah' (jangan sesekali)
+10599459	*	*	Malay: "penyamaran" means disguise; camouflage clothing is "celoreng"
+10599474	*	*	Malay: "penyamaran" means disguise; camouflage clothing is "celoreng"
+10599481	*	*	Malay: "penyamaran" means disguise; camouflage uniform is "celoreng"
+10653078	*	*	Malay: "Sejak" (since, time) used for "because"
+10655139	*	*	Malay: non-standard "memperolehi" (memperoleh)
+10655354	*	*	translation: 'nenek moyang' means ancestors, not great-grandparents
+10656061	*	*	Malay: word order, natural "Awak bekerja terlalu keras"
+10657641	*	*	Malay: "sebuah lagi cermin mata" wrong classifier (sepasang)
+10657708	*	*	Malay: "baharu" means new; "just/recently" is "baru"
+10657782	*	*	Malay: "semua" with a reduplicated plural is redundant
+10657795	*	*	translation: "Ia kelihatan seronok" is "It looks fun", not "You look like you're having a good time"
+10663697	*	*	translation: "menyebutnya semula" means "say it again", not "rephrase"
+10663730	*	*	Malay: "memaklumkan ... supaya tidak merokok" unnatural for "told me not to"
+10674918	*	*	translation: "pulang" is go home, not "go out"
+10677703	*	*	Malay: statement ends with a question mark
+10681083	*	*	translation: standard Malay "kelmarin" is the day before yesterday, not "yesterday"
+10681086	*	*	translation: standard Malay "kelmarin" is the day before yesterday, not "yesterday"
+10681091	*	*	translation: standard Malay "kelmarin" is the day before yesterday, not "yesterday"
+10681117	*	*	translation: standard Malay "pagi kelmarin" is the morning of the day before yesterday, not "yesterday morning"
+10688612	*	*	Malay: typo 'Siapakan' (Siapakah)
+10700833	*	*	translation: English error 'the all mistakes'
+10707071	*	*	Malay: "bar" for prison bars (jeriji)
+10707082	*	*	Malay: "selalu ke dalam kereta" calques "into cars"; does not mean that
+10707087	*	*	Malay: word-for-word idiom "Mereka semua adalah telinga"
+10726234	*	*	Malay: "memperolehi" is non-standard and unnatural for "get his name"
+10727765	*	*	Malay: non-standard "memperolehi" (memperoleh)
+10727777	*	*	Malay: redundant "sejahat seperti"
+10729079	*	*	Malay: "Berapa lamakah" for an object's age
+10729593	*	*	offensive: attempted rape
+10729702	*	*	Malay: "adalah" before an adjective is non-standard
+10730581	*	*	Malay: "masih ketiadaan seseorang" is unnatural
+10731256	*	*	Malay: ungrammatical 'kereta sendirinya' (keretanya sendiri)
+10732580	*	*	Malay: "para" with a reduplicated plural is redundant
+10732618	*	*	Indonesian: "berpacaran" (Malaysian: bercinta / keluar dengan)
+10784323	*	*	Malay: "sedang" with an adjective ("sedang begitu bimbang") is unnatural
+10846651	*	*	Malay: "Sudah empat tahun bila kita berjumpa" is a calque (sejak kita berjumpa)
+10873409	*	*	Malay: "Awak dengarkah berbunyi klik?" is garbled
+10995001	*	*	Malay: nonsense calque "mengalami masa hidup kamu"
+10995010	*	*	translation: without "tak" the Malay means "Surely you're not good at English?", not "Can't you speak English?"
+11016038	*	*	translation: standard Malay "kelmarin" is the day before yesterday, not "yesterday"
+11029311	*	*	Indonesian: "berpacaran" (Malaysian: bercinta / keluar dengan)
+11029382	*	*	offensive: suicide, not a classroom example
+11029417	*	*	Malay: comparison needs "daripada", not "dari"
+11089670	*	*	Malay: structure puts 'listen' under 'jangan'; unnatural
+11091123	*	*	offensive: political accusation, unsuitable as a classroom example
+11094693	*	*	offensive: national stereotype about Singaporeans
+11141464	*	*	Indonesian: "berpacaran" (Malaysian: bercinta / keluar dengan)
+11220426	*	*	Malay: redundant "juga akan turut"
+11220429	bar	*	filing: has "baran" (panas baran), not "bar"
+11392957	*	*	Malay: spelling "dimana" for "di mana"
+11971111	*	*	Malay: "memanggil" calque for phoning (menelefon)
+12381068	*	*	Malay: calque "ribut salji yang betul"
+12577956	*	*	offensive: vulgar "pantat"
+12622384	*	*	Malay: "Dia dipercayai musang tidak boleh menyalak" is ungrammatical (Dia percaya)
+12640764	*	*	Malay: machine-like 'menjejaki zaman kanak-kanak' for 'traces back to'
+12674867	*	*	Malay: calque 'perlawanan jeritan' for shouting match
+12756597	*	*	translation: means "I hope I'm not late", not "I wish I hadn't been late"
+13706261	*	*	Malay: calque "Cikgu kepada Sam"; name differs from English (Sami)
