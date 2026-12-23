@@ -52,6 +52,10 @@
 		packs = null;
 		history = null;
 		error = '';
+		// A hand-in still saving for the last workspace neither blocks nor answers for this one's.
+		pending = null;
+		handingIn = false;
+		handInError = '';
 		// A local, so the effect depends on the workspace only (reading `running` back would loop).
 		const kept = loadRunning(storage, ws.id);
 		running = kept;
@@ -139,6 +143,7 @@
 			instructions: Object.fromEntries(pack.types.map((x) => [x.type, x.instruction]))
 		};
 		running = exam;
+		handInError = '';
 		// The replaced exam goes from storage first, so a failed write cannot leave it behind.
 		clearRunning(storage, workspace.id);
 		persisted = saveRunning(storage, workspace.id, exam);
@@ -177,10 +182,18 @@
 
 	let handingIn = $state(false);
 	let handInError = $state('');
+	// The hand-in in flight: a second call (button, clock, Start, Discard) waits for its answer instead of starting one.
+	let pending: Promise<boolean> | null = null;
 	/** handIn writes the exam's event and opens its report when `open`; false when it could not be kept or was gone. */
-	async function handIn(exam: RunningExam, open = true): Promise<boolean> {
-		if (handingIn) return false;
-		if (gone(exam)) return false;
+	function handIn(exam: RunningExam, open = true): Promise<boolean> {
+		if (pending !== null) return pending;
+		if (gone(exam)) return Promise.resolve(false);
+		const me = save(exam, open);
+		pending = me;
+		return me;
+	}
+
+	async function save(exam: RunningExam, open: boolean): Promise<boolean> {
 		handingIn = true;
 		handInError = '';
 		// The exam's own workspace: a switch while it saves must not touch the next workspace's exam or history.
@@ -200,7 +213,11 @@
 		try {
 			return await keep(event, exam, wsId, mine, open);
 		} finally {
-			handingIn = false;
+			// Not after a workspace switch: the load effect already reset both for the next workspace.
+			if (mine === seq) {
+				pending = null;
+				handingIn = false;
+			}
 		}
 	}
 
