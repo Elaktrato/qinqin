@@ -412,7 +412,7 @@
 	"reader.library.retry": "再試行",
 	"reader.library.switch": "このワークスペースに切り替える",
 	"reader.library.unknownAuthor": "著者不明",
-	"reader.library.unsupported": "リーダーは中国語、日本語、ドイツ語、ロシア語、ポルトガル語、スペイン語、マレー語の本に対応しています。本を追加するには、これらの言語のワークスペースに切り替えてください。",
+	"reader.library.unsupported": "リーダーは中国語、日本語、韓国語、ドイツ語、ロシア語、ポルトガル語、スペイン語、リトアニア語、マレー語の本に対応しています。本を追加するには、これらの言語のワークスペースに切り替えてください。",
 	"reader.library.videoSub": "動画・{name}",
 	"reader.lookup.offlineMatch": "オフラインの一致",
 	"reader.lookup.offlineMatchText": "この端末で照合しました。ここから始まる最も長い単語です。サーバーの照合と異なることがあります。",
@@ -705,7 +705,7 @@
 	"reader.words.undo": "元に戻す",
 	"reader.words.undone": "元に戻しました。これらの単語の既知マークを外しました",
 	"reader.words.unmatched": "{count, plural, other {#か所が辞書にありません}}",
-	"reader.words.unsupported": "単語の集計は中国語、日本語、ドイツ語、ロシア語、ポルトガル語、スペイン語、マレー語の本で利用できます",
+	"reader.words.unsupported": "単語の集計は中国語、日本語、韓国語、ドイツ語、ロシア語、ポルトガル語、スペイン語、リトアニア語、マレー語の本で利用できます",
 	"reader.words.wholeBook": "本全体",
 	"reader.words.wordsOf": "対象"
 }

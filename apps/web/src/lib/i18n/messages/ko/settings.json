@@ -809,7 +809,7 @@
 	"settings.starter.scope.hint": "직접 추가한 단어는 ‘내 모든 어휘 카드’를 고르지 않는 한 그대로 표시돼요.",
 	"settings.starter.scope.label": "적용 대상",
 	"settings.starter.title": "스타터 모드",
-	"settings.starter.unsupported": "스타터 모드는 지금은 일본어와 중국어에서만 사용할 수 있어요.",
+	"settings.starter.unsupported": "이 언어에서는 아직 스타터 모드를 사용할 수 없어요.",
 	"settings.starter.words": "스타터 단어는 그림으로 나타낼 수 있는 자주 쓰는 단어의 짧은 목록이에요. 추가하면 내 덱에 들어가고, 다른 덱처럼 학습할 수 있어요.",
 	"settings.studyDay.change": "시간대 변경",
 	"settings.studyDay.current": "시간대: <strong>{zone}</strong>",

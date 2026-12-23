@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "starter/stages",
- "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Malay (`ms`, #210) has Russian's stages too; its reading is the written word (Malay has no readings or articles).",
+ "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Malay (`ms`, #210) has Russian's stages too; its reading is the written word (Malay has no readings or articles). Korean (`ko`, #209) has Russian's thresholds; its front is the written word with its standard pronunciation (`pron`) in brackets below it where the sound differs from the spelling (`koFronts`: 학교 [학꾜]; 나무 and a word without a pronunciation alone), and no romanisation.",
  "minGapMinutes": 720,
  "successGrades": [3, 4],
  "pauseGrades": [2],
@@ -19,14 +19,16 @@
   "zh": [0, 1, 2, 4, 6],
   "ru": [0, 2, 4],
   "pt": [0, 2, 4],
-  "ms": [0, 2, 4]
+  "ms": [0, 2, 4],
+  "ko": [0, 2, 4]
  },
  "finalStage": {
   "ja": { "normal": 6, "usuallyKana": 4 },
   "zh": { "normal": 5 },
   "ru": { "normal": 3 },
   "pt": { "normal": 3 },
-  "ms": { "normal": 3 }
+  "ms": { "normal": 3 },
+  "ko": { "normal": 3 }
  },
  "stages": {
   "ja": [
@@ -58,6 +60,11 @@
    { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
    { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
    { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "ko": [
+   { "stage": 1, "picture": "shown", "main": "written", "annotation": "reading", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "written", "annotation": "reading", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
   ]
  },
  "ptArticles": [
@@ -69,6 +76,12 @@
   { "name": "a noun whose gender changes with its meaning stays bare", "written": "capital", "grammar": "{\"pos\":\"noun\"}", "reading": "capital" },
   { "name": "a verb stays bare", "written": "beber", "grammar": "{\"pos\":\"verb\"}", "reading": "beber" },
   { "name": "a word without grammar stays bare", "written": "dois", "reading": "dois" }
+ ],
+ "koFronts": [
+  { "name": "a word whose sound differs from its spelling", "written": "학교", "pron": "학꾜", "main": "학교", "annotation": "[학꾜]", "placement": "below" },
+  { "name": "a word with a linked consonant", "written": "음악", "pron": "으막", "main": "음악", "annotation": "[으막]", "placement": "below" },
+  { "name": "a word that sounds as written shows alone", "written": "나무", "pron": "나무", "main": "나무", "annotation": null, "placement": null },
+  { "name": "a loanword without a pronunciation shows alone", "written": "버스", "main": "버스", "annotation": null, "placement": null }
  ],
  "usuallyKanaLastStage": { "stage": 4, "picture": "normal", "main": "reading", "annotation": "none", "forced": {} },
  "histories": [
@@ -294,6 +307,27 @@
   {
    "name": "pt: four spaced Goods reach the normal card",
    "profile": "pt",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-04T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-08T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 3, "points": 4, "justAdvanced": true }
+  },
+  { "name": "ko: no reviews", "profile": "ko", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  {
+   "name": "ko: two spaced Goods make the picture a hint",
+   "profile": "ko",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 2, "points": 2, "justAdvanced": true }
+  },
+  {
+   "name": "ko: four spaced Goods reach the normal card",
+   "profile": "ko",
    "reviews": [
     { "at": "2026-03-01T09:00:00Z", "grade": 3 },
     { "at": "2026-03-02T09:00:00Z", "grade": 3 },
