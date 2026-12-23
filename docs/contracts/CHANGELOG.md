@@ -16,6 +16,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   Lithuanian; `interfaceLanguages` gains `lt`, the new interface catalogue (`i18n/README.md`: the supported list is now
   `["en", "de", "es", "hr", "ja", "ko", "lt", "ms", "zh-Hans"]`). A browser asking for `lt-LT` gets Lithuanian.
 
+## Malay grammar drills (contract 285)
+
+- **Drills** (`drills/README.md`, "Grammar drills"): two new drill ids, `affixes` (a Malay verb's prefixed form in a
+  sentence) and `classifiers` (a Malay noun's counting word), in `registry` (`drills.json`), Go `drills.IDs` and the
+  web's `DRILL_IDS`; their `drill.<id>` activity rules (`events/activity.json`) and notebook groups (`affixes`
+  grammar, `classifiers` words, `notebook/notebook.json`).
+- **Profiles** (`languages/profiles.json`): `ms` lists `grammarDrills` `affixes` and `classifiers`.
+
 ## Lithuanian in the Reader (contract 276)
 
 - **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's

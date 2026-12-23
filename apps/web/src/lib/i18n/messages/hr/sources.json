@@ -30,6 +30,7 @@
 	"sources.credit.counters": "Tablica japanskih klasifikatora i ispravci kineskih klasifikatora u vježbama s klasifikatorima napisani su za qinqin. Pregledali su ih agenti u ulozi nastavnika, a čovjek još nije. Kineski klasifikatori potječu iz napomena CC-CEDICT-a (CC BY-SA 4.0).",
 	"sources.credit.esGrammarDrills": "Članovi, oznake osoba i popisi riječi španjolskih vježbi (rod imenica, množina, glagolski oblici) odabrani su i napisani za qinqin; riječi, njihovi oblici i značenja dolaze iz instaliranog rječnika. Još ih nije pregledala osoba.",
 	"sources.credit.lookAlikes": "Skupovi sličnih znakova u vježbi (kineski i japanski: skupovi, čitanja, značenja, primjeri riječi i napomene) napisani su za qinqin. Pregledali su ih agenti u ulozi nastavnika, a čovjek još nije.",
+	"sources.credit.msGrammarDrills": "Rečenice vježbe malajskih glagolskih prefiksa i brojidbene riječi s imenicama koje broje napisane su za qinqin. Pregledali su ih agenti u ulozi nastavnika malezijskog malajskog, još ne čovjek.",
 	"sources.dictionaries.hint": "Pokreni <code>qinqin seed</code> ili instaliraj paket rječnika da bi se dodala značenja i podaci o znakovima.",
 	"sources.dictionaries.loading": "Učitavanje podataka o autorima rječnika…",
 	"sources.dictionaries.none": "Nije instaliran nijedan rječnik.",

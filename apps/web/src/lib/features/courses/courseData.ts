@@ -121,14 +121,18 @@ export function pickCourse(session: Held, workspaceId: number, courseId: string)
 	write(session, 'picks', next);
 }
 
-/** chosenCourse: the course of a workspace among the installed ones: the pick on this device, else the first by id. */
+/**
+ * chosenCourse: the course of a workspace among the installed ones: the pick on this device, else the first base course
+ * by id (a specialised course is never the default), else the first by id.
+ */
 export function chosenCourse(session: Held, workspaceId: number, list: readonly CourseInfo[]): CourseInfo | null {
 	const picks = read(session, 'picks');
 	const picked =
 		typeof picks === 'object' && picks !== null
 			? (picks as Record<string, unknown>)[String(workspaceId)]
 			: undefined;
-	return list.find((c) => c.id === picked) ?? byId(list)[0] ?? null;
+	const sorted = byId(list);
+	return list.find((c) => c.id === picked) ?? sorted.find((c) => c.kind === 'base') ?? sorted[0] ?? null;
 }
 
 /** behind refreshes a held list or course once a session, without waiting; a failure lets a later answer try again. */

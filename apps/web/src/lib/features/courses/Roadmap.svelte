@@ -4,7 +4,6 @@
 	// rows, and Continue as the one primary at the bottom. The course roadmap (#222): the path of sections and units, the next step one tap away, the unit tests and
 	// section exams to skip ahead, placement for a learner who knows some already (#224), the words of skipped units to add as cards, and the word marks along the way. The
 	// model is roadmap.ts; loading is CourseView.
-	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
@@ -18,7 +17,6 @@
 		PageHead,
 		Row,
 		SectionHeading,
-		Select,
 		Skeleton,
 		StateNote,
 		StreamStep
@@ -157,11 +155,11 @@
 		}
 	}
 
-	function choose(id: string): void {
-		if (!view || id === view.course?.id) return;
-		pickCourse(session, view.workspaceId, id);
-		void goto(courseHref({ view: 'roadmap', course: id }));
-	}
+	// The course opened last is the workspace's course on this device: Home's "Continue course" follows it.
+	$effect(() => {
+		const id = view?.course?.id;
+		if (view && id !== undefined) pickCourse(session, view.workspaceId, id);
+	});
 </script>
 
 <svelte:head>
@@ -169,7 +167,10 @@
 </svelte:head>
 
 <div class="page-body roadmap">
-	<PageHead title={view?.course ? titleText(view.course.title, language) : t('features.courses.title')} back="/study">
+	<PageHead
+		title={view?.course ? titleText(view.course.title, language) : t('features.courses.title')}
+		back={courseHref({ view: 'overview' })}
+	>
 		{#snippet actions()}
 			{#if map}<span class="met">
 					{t('courses.roadmap.words', { met: formatNumber(map.met), total: formatNumber(map.total) })}
@@ -188,7 +189,7 @@
 		<StateNote
 			kind="not-found"
 			text={t('courses.roadmap.missing')}
-			action={{ label: t('courses.roadmap.backToCourse'), href: courseHref({ view: 'roadmap', course: null }) }}
+			action={{ label: t('courses.roadmap.allCourses'), href: courseHref({ view: 'overview' }) }}
 		/>
 	{:else}
 		{@const course = view.course}
@@ -305,17 +306,6 @@
 			</section>
 		{/each}
 
-		{#if view.list.length > 1}
-			<div class="pick">
-				<Select
-					label={t('courses.roadmap.pick')}
-					value={course.id}
-					options={view.list.map((c) => ({ value: c.id, label: titleText(c.title, language) }))}
-					onchange={(e: Event) => choose((e.currentTarget as HTMLSelectElement).value)}
-				/>
-			</div>
-		{/if}
-
 		<footer class="credits">
 			<p>{course.name} · {course.license}{course.attribution ? ` · ${course.attribution}` : ''}</p>
 		</footer>
@@ -418,10 +408,6 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-	}
-	.pick {
-		max-width: 20rem;
-		margin-top: var(--space-4);
 	}
 	.credits {
 		margin-top: var(--space-5);

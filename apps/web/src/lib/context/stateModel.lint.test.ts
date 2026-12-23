@@ -22,6 +22,8 @@ const LIB = join(SRC, 'lib');
 
 /** file (relative to src/) + name -> why it is not per-user state. */
 const ALLOWED: Record<string, string> = {
+	'lib/features/courses/overview.ts:COURSE_PICTURES':
+		'a fixed list of the course ids with a picture in static/course-art, written by hand and never filled at run time',
 	'lib/i18n/index.ts:language':
 		'the interface language of the page: installed before mount, a change reloads the page',
 	'lib/i18n/index.ts:messages': 'the interface catalogue of that language, the same way',

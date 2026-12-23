@@ -10,6 +10,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Specialised courses and a courses overview.** **Courses** now opens an overview with one card per course of your
+  workspace's language: the base course (the course you had) first, then specialised courses for one situation or
+  use, which mix words, grammar, notes and dialogues. Your progress in the base course stays as it was. Cards have room
+  for a picture; until a course has one, the card shows a word for it. The course you open last is the one **Continue
+  course** on Home follows. The roadmap's course picker is gone.
 - **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
   words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
   home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and
@@ -147,6 +152,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.
+- **Malay practice drills without AI.** A Malay workspace gets two Practice drills built from the words you study:
+  **Verb prefixes** (choose membaca, dibaca or berjalan for the gap in a short sentence, with meN-'s sound changes:
+  menulis, menyapu, mengambil) and **Counting words** (tiga ___ kucing: orang, ekor, buah, biji, helai …). Written for
+  qinqin and reviewed by agents acting as teachers of Malaysian Malay.
+- **Better Malay meanings and IPA.** The Malay dictionary shows the everyday meaning first for 85 more frequent words
+  (perlu "to need to", kata "to say", jawab "to answer"), keeps the English word of a grouped meaning (apa: "What: used
+  as an interrogative pronoun"), leaves out dated meanings of words that have an everyday one, drops Malay phrases
+  listed as meanings, and gives IPA with stress marks (/səˈlamat ˈpaɡi/), also for words Wiktionary only writes
+  phonetically (maaf [ˈma.ʔaf]). Needs the refreshed Malay data packs.
 - **Ready-made Malay decks.** A Malay workspace gets seven theme decks under Flashcards → Ready-made decks: survival
   words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words
   that differ from Indonesian, words from English, and counting words, each with a short note in English or Malay.

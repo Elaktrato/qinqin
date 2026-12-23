@@ -212,7 +212,7 @@
    "wordCounts": true,
    "translation": true,
    "compounds": false,
-   "grammarDrills": [],
+   "grammarDrills": ["affixes", "classifiers"],
    "clitics": {},
    "ipa": false,
    "hanja": false,

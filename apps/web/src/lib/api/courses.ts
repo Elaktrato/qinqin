@@ -17,6 +17,12 @@ export interface CourseInfo {
 	attribution: string;
 	notice: string;
 	title: CourseTitle;
+	/** 'base': the language's course along its levels; 'special': a specialised course for one scenario beside it. */
+	kind: 'base' | 'special';
+	/** One line on what the course is for, for its card; {} when it has none. */
+	about: CourseTitle;
+	/** A short word in the course's language its card shows while it has no picture; '' when it has none. */
+	mark: string;
 }
 
 /**
@@ -150,7 +156,7 @@ export interface Course {
 	fill: string;
 	language: string;
 	title: CourseTitle;
-	source: { kind: 'levels' | 'frequency' | 'none'; pack: string | null };
+	source: { kind: 'levels' | 'frequency' | 'listed' | 'none'; pack: string | null };
 	checkpoints: {
 		lesson: Checkpoint;
 		unit: Checkpoint & { passPercent: number };
@@ -398,7 +404,7 @@ export function decodeCourse(body: unknown): Course | null {
 		);
 		const src = b.source;
 		need(
-			(src.kind === 'levels' || src.kind === 'frequency' || src.kind === 'none') &&
+			(src.kind === 'levels' || src.kind === 'frequency' || src.kind === 'listed' || src.kind === 'none') &&
 				(src.pack === null || isStr(src.pack))
 		);
 		const cp = b.checkpoints;
@@ -447,7 +453,23 @@ export function decodeCourseList(body: unknown): CourseInfo[] {
 		if (!isObj(c) || !isTitle(c.title)) continue;
 		const { id, name, version, language, license, attribution, notice } = c;
 		if (![id, name, version, language, license, attribution, notice].every(isStr)) continue;
-		out.push({ id, name, version, language, license, attribution, notice, title: { ...c.title } } as CourseInfo);
+		// A kind this client does not know (a later server's) is shown as a specialised course.
+		const kind = c.kind === 'base' || c.kind === undefined ? 'base' : 'special';
+		const about = isTitle(c.about) ? { ...c.about } : {};
+		const mark = isStr(c.mark) ? c.mark : '';
+		out.push({
+			id,
+			name,
+			version,
+			language,
+			license,
+			attribution,
+			notice,
+			title: { ...c.title },
+			kind,
+			about,
+			mark
+		} as CourseInfo);
 	}
 	return out;
 }

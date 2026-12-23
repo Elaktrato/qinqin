@@ -18,13 +18,15 @@ type kEntry struct {
 	LangCode string   `json:"lang_code"`
 	Pos      string   `json:"pos"`
 	Senses   []kSense `json:"senses"`
-	Sounds   []struct {
-		IPA string `json:"ipa"`
-	} `json:"sounds"`
-	Forms []struct {
+	Sounds   []kSound `json:"sounds"`
+	Forms    []struct {
 		Form string   `json:"form"`
 		Tags []string `json:"tags"`
 	} `json:"forms"`
+}
+
+type kSound struct {
+	IPA string `json:"ipa"`
 }
 
 type kSense struct {
@@ -72,6 +74,10 @@ var (
 	// indonesiaTags are the labels of the Malay of Indonesia (and its
 	// regions) that Wiktionary gives a sense: such a sense is not Standard
 	// Malay of Malaysia unless it is also labelled for Malaysia (malaysiaTags).
+	// oldTags are the labels of a meaning no longer in everyday use: such a
+	// meaning is left out of a word that has an everyday one (ayah, a father,
+	// is not shown as "(dated) a nursemaid").
+	oldTags       = []string{"obsolete", "archaic", "dated"}
 	indonesiaTags = []string{"Indonesia", "Riau", "Jakarta", "Medan", "Java"}
 	malaysiaTags  = []string{"Malaysia", "Singapore", "Brunei"}
 )
@@ -79,9 +85,11 @@ var (
 // sense is one meaning of a word.
 type sense struct {
 	pos, gloss  string
+	plain       string // the gloss without its heading (glosses)
 	formOf      string // the word this meaning is a form or a spelling of
 	formTag     string // the form's grammeme (formGrammemes) when it is a form of formOf
 	minor, indo bool
+	old         bool // obsolete, archaic or dated (oldTags)
 }
 
 // word is a Malay headword with its meanings in extract order, its parts
@@ -111,7 +119,7 @@ func (w *word) malaysian() bool {
 type lexicon struct {
 	words map[string]*word
 	order []string
-	st    struct{ lines, bad, entries, jawi, skipped int }
+	st    struct{ lines, bad, entries, jawi, skipped, phrases int }
 }
 
 // formGrammemes are the form index grammemes of the forms and form-of
@@ -147,12 +155,18 @@ func rumi(s string) bool {
 	return letter
 }
 
-// gloss is a sense's meaning as Wiktionary writes it, its labels in front:
+// glosses is a sense's meaning as Wiktionary writes it, its labels in front:
 // the last raw gloss, else the last gloss. A meaning that is only its
-// labels is none.
-func gloss(s kSense) string {
+// labels is none. Wiktionary groups some meanings under a heading gloss
+// ("What:" over "Used as an interrogative pronoun."; "A bank:" over "An
+// institution that offers various financial services."): the heading is
+// the translation, so it leads the meaning ("(interrogative) What: used as
+// an interrogative pronoun."). The second answer is the meaning without its
+// heading ("(interrogative) Used as an interrogative pronoun."):
+// sense-first.tsv may name either.
+func glosses(s kSense) (string, string) {
 	if slices.Contains(s.Tags, "no-gloss") {
-		return ""
+		return "", ""
 	}
 	for _, gs := range [][]string{s.RawGlosses, s.Glosses} {
 		if n := len(gs); n > 0 {
@@ -160,10 +174,76 @@ func gloss(s kSense) string {
 			if g == "" || len(g) > maxGlossBytes || (strings.HasPrefix(g, "(") && strings.HasSuffix(g, ")") && !strings.Contains(g, ") ")) {
 				continue
 			}
-			return g
+			plain := g
+			if head := heading(gs[:n-1]); head != "" {
+				labels, rest := splitLabels(g)
+				if !strings.HasPrefix(strings.ToLower(rest), strings.ToLower(head)) {
+					if g2 := labels + head + ": " + lowerFirst(rest); len(g2) <= maxGlossBytes {
+						g = g2
+					}
+				}
+			}
+			return g, plain
 		}
 	}
-	return ""
+	return "", ""
+}
+
+// heading is the heading gloss of a grouped meaning: the glosses before the
+// last that end in a colon, without their labels and colons, joined.
+func heading(gs []string) string {
+	var hs []string
+	for _, h := range gs {
+		h = packkit.CleanText(h)
+		if !strings.HasSuffix(h, ":") {
+			return ""
+		}
+		_, h = splitLabels(strings.TrimSpace(strings.TrimSuffix(h, ":")))
+		if h != "" {
+			hs = append(hs, h)
+		}
+	}
+	return strings.Join(hs, ": ")
+}
+
+// splitLabels splits the labels in front of a meaning from it: "(formal)
+// A father." is "(formal) " and "A father.".
+func splitLabels(g string) (string, string) {
+	rest := g
+	for strings.HasPrefix(rest, "(") {
+		i := strings.Index(rest, ") ")
+		if i < 0 {
+			break
+		}
+		rest = rest[i+2:]
+	}
+	return g[:len(g)-len(rest)], rest
+}
+
+// lowerFirst lower-cases the first letter of a meaning that follows a
+// heading, unless the word it starts is all capitals (SI, DNA) or a name
+// the heading cannot tell.
+func lowerFirst(s string) string {
+	r, n := utf8.DecodeRuneInString(s)
+	if n == 0 || !unicode.IsUpper(r) {
+		return s
+	}
+	if n < len(s) {
+		if r2, _ := utf8.DecodeRuneInString(s[n:]); unicode.IsUpper(r2) {
+			return s
+		}
+	}
+	return string(unicode.ToLower(r)) + s[n:]
+}
+
+// malayPhrase reports whether a phrase sense's gloss is a Malay phrase with
+// the headword in it rather than an English meaning ("maaf zahir dan
+// batin" under maaf): Wiktionary lists the phrase as if it were a meaning.
+func malayPhrase(pos, word, g string) bool {
+	if pos != "phrase" || strings.ContainsAny(g, ".;:()") {
+		return false
+	}
+	return slices.Contains(strings.Fields(strings.ToLower(g)), strings.ToLower(word))
 }
 
 func hasAny(tags, of []string) bool {
@@ -202,11 +282,14 @@ func (lx *lexicon) add(e kEntry) {
 	pos := posName(e.Pos)
 	var senses []sense
 	for _, s := range e.Senses {
-		g := gloss(s)
-		if g == "" {
+		g, plain := glosses(s)
+		if g == "" || malayPhrase(e.Pos, e.Word, g) {
+			if g != "" {
+				lx.st.phrases++
+			}
 			continue
 		}
-		sn := sense{pos: pos, gloss: g, minor: hasAny(s.Tags, minorTags)}
+		sn := sense{pos: pos, gloss: g, plain: plain, minor: hasAny(s.Tags, minorTags), old: hasAny(s.Tags, oldTags)}
 		sn.indo = hasAny(s.Tags, indonesiaTags) && !hasAny(s.Tags, malaysiaTags)
 		ref := s.FormOf
 		if len(ref) == 0 {
@@ -237,12 +320,7 @@ func (lx *lexicon) add(e kEntry) {
 	}
 	w.senses = append(w.senses, senses...)
 	if w.ipa == "" {
-		for _, s := range e.Sounds {
-			if ipa := packkit.CleanText(s.IPA); strings.HasPrefix(ipa, "/") {
-				w.ipa = ipa
-				break
-			}
-		}
+		w.ipa = pickIPA(e.Sounds)
 	}
 	for _, f := range e.Forms {
 		form := packkit.CleanText(f.Form)
