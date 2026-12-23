@@ -133,8 +133,9 @@ learner's studied verbs from `POST /api/entries/bases` and their `conjugation` a
 **family** is a tense, its **forms** the tense's persons (the Russian past's genders and plural), and the item key is
 `<entryId>:<tense>` (`5678:preterite`). The workspace-settings key `conjugation.families` names tenses there, with its
 own defaults per language (`tables.json` `families`); a workspace has one language, so the Japanese family ids never
-mix with them. European Portuguese vós (`2p`) is never asked; a Portuguese or Spanish verb the verb-form drill leaves out
-(`grammarData/<language>.json`, `verb-forms`) is not asked either. Left out entirely: the Portuguese simple pluperfect
+mix with them. European Portuguese vós (`2p`) is never asked; a Portuguese or Spanish verb on the verb-form drill's skip lists
+(`grammarData/<language>.json`, `all` and `verb-forms`) is not asked either (a verb with a space or hyphen is, from its
+own table). Left out entirely: the Portuguese simple pluperfect
 and personal infinitive, the Spanish future subjunctive (literary or archaic).
 
 A question asks one person, the next in table order with each answer of the item. It is **recognised** (the form shown,
