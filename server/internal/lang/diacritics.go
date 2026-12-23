@@ -23,17 +23,19 @@ import (
 const maxCurrentSpellings = 8
 
 // strippedMark reports whether r is one of the marks StripDiacritics removes
-// from a Latin letter: acute, grave, circumflex, tilde, diaeresis, cedilla.
+// from a Latin letter: acute, grave, circumflex, tilde, diaeresis, cedilla,
+// and Lithuanian's ogonek, caron, dot above and macron (ą č ė ū, #206: a
+// learner without a Lithuanian keyboard types zmogus for žmogus).
 func strippedMark(r rune) bool {
 	switch r {
-	case '\u0301', '\u0300', '\u0302', '\u0303', '\u0308', '\u0327':
+	case '\u0301', '\u0300', '\u0302', '\u0303', '\u0308', '\u0327', '\u0328', '\u030C', '\u0307', '\u0304':
 		return true
 	}
 	return false
 }
 
-// StripDiacritics removes the acute, grave, circumflex, tilde, diaeresis
-// and cedilla of every Latin letter, composed or written after it (café,
+// StripDiacritics removes the acute, grave, circumflex, tilde, diaeresis,
+// cedilla, ogonek, caron, dot above and macron of every Latin letter, composed or written after it (café,
 // cafe + U+0301 and ç all lose them); case is kept, marks on other scripts
 // stay (ё, й). The result is NFC.
 func StripDiacritics(s string) string {
@@ -53,8 +55,8 @@ func StripDiacritics(s string) string {
 }
 
 // FormFold is the key a written form is searched by in a language whose
-// profile folds diacritics (Portuguese): lower case without marks (Café is
-// cafe, ação acao). Empty in any other language: its forms have no key.
+// profile folds diacritics (Portuguese, Lithuanian): lower case without
+// marks (Café is cafe, ação acao, žmogùs zmogus). Empty in any other language: its forms have no key.
 func FormFold(language, text string) string {
 	if !ProfileOf(language).Folds(FoldDiacritics) {
 		return ""

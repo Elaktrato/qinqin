@@ -9,8 +9,22 @@ import { folds } from './profiles';
 
 /** The current spellings of one query at most (the Go side's maxCurrentSpellings). */
 const MAX_CURRENT_SPELLINGS = 8;
-/** The marks stripDiacritics removes from a Latin letter: acute, grave, circumflex, tilde, diaeresis, cedilla. */
-const STRIPPED = new Set(['\u0301', '\u0300', '\u0302', '\u0303', '\u0308', '\u0327']);
+/**
+ * The marks stripDiacritics removes from a Latin letter: acute, grave, circumflex, tilde, diaeresis, cedilla, and
+ * Lithuanian's ogonek, caron, dot above and macron (ą č ė ū, #206: zmogus finds žmogus).
+ */
+const STRIPPED = new Set([
+	'\u0301',
+	'\u0300',
+	'\u0302',
+	'\u0303',
+	'\u0308',
+	'\u0327',
+	'\u0328',
+	'\u030C',
+	'\u0307',
+	'\u0304'
+]);
 const MARK = /^\p{Mn}$/u;
 const LATIN = /^\p{Script=Latin}$/u;
 
@@ -25,7 +39,8 @@ export function goLower(s: string): string {
 }
 
 /**
- * stripDiacritics: the acute, grave, circumflex, tilde, diaeresis and cedilla of every Latin letter removed, composed
+ * stripDiacritics: the acute, grave, circumflex, tilde, diaeresis, cedilla, ogonek, caron, dot above and macron of
+ * every Latin letter removed, composed
  * or written after it (café, cafe + U+0301 and ç lose them); case kept, marks on other scripts stay (ё, й). NFC.
  */
 export function stripDiacritics(s: string): string {
@@ -43,7 +58,7 @@ export function stripDiacritics(s: string): string {
 }
 
 /**
- * formFold: the key a written form is searched by in a language whose profile folds diacritics (Portuguese): lower
+ * formFold: the key a written form is searched by in a language whose profile folds diacritics (Portuguese, Lithuanian): lower
  * case without marks (Café is cafe). Empty in any other language: its forms have no key.
  */
 export function formFold(language: string | null | undefined, text: string): string {

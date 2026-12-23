@@ -388,6 +388,17 @@ button.link:disabled {
 	content: '\301';
 	content: '\301' / '';
 }
+/* Lithuanian accents (#206): a grave (rankà) or a tilde (vaĩkas) in place of the acute. */
+.stress-mark.accent-grave:not(.concealed)::after,
+.show-all .stress-mark.accent-grave.concealed::after {
+	content: '\300';
+	content: '\300' / '';
+}
+.stress-mark.accent-tilde:not(.concealed)::after,
+.show-all .stress-mark.accent-tilde.concealed::after {
+	content: '\303';
+	content: '\303' / '';
+}
 
 /* Restyle base elements (#106): shared, token-only rules every page may rely on. */
 b,

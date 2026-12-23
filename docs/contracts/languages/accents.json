@@ -1,0 +1,197 @@
+{
+ "version": 1,
+ "rule": "languages/accents",
+ "note": "Lithuanian accent marks (#206; Lithuanian plan §2). Go: server/internal/lang/accents.go (accents_test.go); web: apps/web/src/lib/languages/accents.ts (accents.test.ts). Dictionaries mark a Lithuanian word's stress and tone with an acute (výras), a grave (rankà) or a tilde (vaĩkas; on l, m, n, r in a mixed diphthong too: vil̃kas); ordinary text never writes them. strip: the acute, grave and tilde (U+0301, U+0300, U+0303) of every Latin letter removed, composed or written after it, and the dot above (U+0307) a lower-case i or j keeps under such a mark in some sources (i̇̃ is i); the letters' own marks stay (ą č ę ė į š ų ū ž: ogonek, caron, the dot of ė, macron), as do marks on other scripts (молоко́); case kept; the output is NFC. fold: what search and typed answers compare in a language whose profile folds accents (profiles.json folding: lt): strip (FoldPlain). apply: the marks of `accented` written into `text`, which spells the same word or words without them (lang.ApplyStress, the same rule as stress.json's apply: equal letter by letter after stripping both, case aside); `out` is `text` with each mark written after its letter as `accented` writes it (acute, grave or tilde; the dot of i̇ is dropped), NFC; `marks` the code-point indices of the marked letters in `text`; null when they do not spell the same, or `text` has accent marks of its own.",
+ "strip": [
+  {
+   "in": "vaĩkas",
+   "out": "vaikas"
+  },
+  {
+   "in": "rankà",
+   "out": "ranka"
+  },
+  {
+   "in": "výras",
+   "out": "vyras"
+  },
+  {
+   "in": "vil̃kas",
+   "out": "vilkas"
+  },
+  {
+   "in": "kiauši̇̀nis",
+   "out": "kiaušinis"
+  },
+  {
+   "in": "į̇̃",
+   "out": "į"
+  },
+  {
+   "in": "gyvū̃nas",
+   "out": "gyvūnas"
+  },
+  {
+   "in": "katė̃",
+   "out": "katė"
+  },
+  {
+   "in": "Ãfrika",
+   "out": "Afrika"
+  },
+  {
+   "in": "Žẽmė",
+   "out": "Žemė"
+  },
+  {
+   "in": "ąžuolas",
+   "out": "ąžuolas"
+  },
+  {
+   "in": "jis",
+   "out": "jis"
+  },
+  {
+   "in": "molokó",
+   "out": "moloko"
+  },
+  {
+   "in": "молоко́",
+   "out": "молоко́"
+  },
+  {
+   "in": "vaĩkas",
+   "out": "vaikas"
+  },
+  {
+   "in": "",
+   "out": ""
+  }
+ ],
+ "fold": [
+  {
+   "lang": "lt",
+   "in": "vaĩkas",
+   "out": "vaikas"
+  },
+  {
+   "lang": "lt",
+   "in": "Lietuvà",
+   "out": "Lietuva"
+  },
+  {
+   "lang": "lt",
+   "in": "žmogùs",
+   "out": "žmogus"
+  },
+  {
+   "lang": "pt",
+   "in": "café",
+   "out": "café"
+  },
+  {
+   "lang": "ru",
+   "in": "моло́ко",
+   "out": "молоко"
+  }
+ ],
+ "apply": [
+  {
+   "text": "vaikas",
+   "accented": "vaĩkas",
+   "out": "vaĩkas",
+   "marks": [
+    2
+   ]
+  },
+  {
+   "text": "Vaikas",
+   "accented": "vaĩkas",
+   "out": "Vaĩkas",
+   "marks": [
+    2
+   ]
+  },
+  {
+   "text": "VILKAS",
+   "accented": "vil̃kas",
+   "out": "VIL̃KAS",
+   "marks": [
+    2
+   ]
+  },
+  {
+   "text": "kiaušinis",
+   "accented": "kiauši̇̀nis",
+   "out": "kiaušìnis",
+   "marks": [
+    5
+   ]
+  },
+  {
+   "text": "katė",
+   "accented": "katė̃",
+   "out": "katė̃",
+   "marks": [
+    3
+   ]
+  },
+  {
+   "text": "gyvūnas",
+   "accented": "gyvū̃nas",
+   "out": "gyvū̃nas",
+   "marks": [
+    3
+   ]
+  },
+  {
+   "text": "ranka",
+   "accented": "rankà",
+   "out": "rankà",
+   "marks": [
+    4
+   ]
+  },
+  {
+   "text": "ranką",
+   "accented": "rankà",
+   "out": null,
+   "marks": null
+  },
+  {
+   "text": "vaĩkas",
+   "accented": "vaĩkas",
+   "out": null,
+   "marks": null
+  },
+  {
+   "text": "ir",
+   "accented": "ir̃",
+   "out": "ir̃",
+   "marks": [
+    1
+   ]
+  },
+  {
+   "text": "Labas rytas",
+   "accented": "lãbas rýtas",
+   "out": "Lãbas rýtas",
+   "marks": [
+    1,
+    7
+   ]
+  },
+  {
+   "text": "jis",
+   "accented": "jis",
+   "out": "jis",
+   "marks": []
+  },
+  {
+   "text": "",
+   "accented": "",
+   "out": "",
+   "marks": []
+  }
+ ]
+}

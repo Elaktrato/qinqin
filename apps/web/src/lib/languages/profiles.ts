@@ -18,7 +18,7 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
  * agreement is taken as the current one: acção is ação); Russian: `pre1918` (a word printed before the 1918 reform is
  * looked up as today's spelling by the server, and searched as one: хлѣбъ is хлеб; offline/pre1918.ts).
  */
-export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918';
+export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918' | 'accents';
 /**
  * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
  * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
@@ -385,6 +385,29 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: ['genders', 'plurals', 'verb-forms'],
 		clitics: PT_CLITICS,
 		ipa: true,
+		separableParticles: []
+	},
+	{
+		code: 'lt',
+		script: 'latin',
+		readings: ['stress'],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['accents', 'diacritics'],
+		genderAid: 'grammar',
+		wordCounts: true,
+		translation: true,
+		compounds: false,
+		grammarDrills: [],
+		clitics: {},
+		ipa: false,
 		separableParticles: []
 	},
 	{

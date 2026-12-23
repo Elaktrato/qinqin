@@ -331,7 +331,7 @@ func stressReading(results []lookup.Result, surface string) *Reading {
 			}
 		}
 	}
-	if len(found) != 1 || lang.StripStress(found[0]) == found[0] {
+	if len(found) != 1 || lang.StripInWord(found[0]) == found[0] {
 		return nil
 	}
 	return &Reading{Type: lang.ReadingStress, Value: found[0]}

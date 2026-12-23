@@ -191,7 +191,7 @@ func parseLine(language string, text []byte) (Row, error) {
 			return Row{}, fmt.Errorf("stressed form longer than %d code points", MaxStressedRunes)
 		case !norm.NFC.IsNormalString(r.Stressed):
 			return Row{}, errors.New("stressed form not in NFC")
-		case lang.StripStress(r.Stressed) != r.Form:
+		case lang.StripInWord(r.Stressed) != r.Form:
 			return Row{}, fmt.Errorf("stressed form %q is not the form %q with stress marks", r.Stressed, r.Form)
 		}
 	}
@@ -217,7 +217,7 @@ func checkWord(language, what, s string) error {
 			return fmt.Errorf("%s %q: only letters, combining marks and a hyphen between two letters", what, s)
 		}
 	}
-	if lang.ProfileOf(language).Folds(lang.FoldStress) && lang.StripStress(s) != s {
+	if p := lang.ProfileOf(language); (p.Folds(lang.FoldStress) && lang.StripStress(s) != s) || (p.Folds(lang.FoldAccents) && lang.StripAccents(s) != s) {
 		return fmt.Errorf("%s %q: a stress mark (the fifth field holds the stressed form)", what, s)
 	}
 	return nil

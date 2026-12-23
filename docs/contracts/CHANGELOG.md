@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Lithuanian: profile and accent marks (contract 262)
+
+- **`languages/profiles.json`** gains the `lt` profile (#206): Latin script, `readings: ["stress"]` (the accented
+  spelling written in the word), `folding: ["accents", "diacritics"]`, gender from the `grammar` attr, word counts.
+- **New fixture `languages/accents.json`**: the Lithuanian acute, grave and tilde (and the dot an accented i keeps)
+  are stripped for search and typed answers (`accents` folding); an accented spelling's marks are written into the
+  word as `stress.json`'s apply does, now with the mark the spelling writes (acute, grave or tilde), not only U+0301.
+- **`languages/diacritics.json`**: `strip` also removes the ogonek, caron, dot above and macron (ą č ė ū), so a
+  Lithuanian form's search key folds them (zmogus finds žmogus); Portuguese keys are unchanged.
+
 ## A word before an entry that only points at another (contract 261)
 
 - **`GET /api/search` and the lookup** (`lemma/README.md`, "Variant yields"; `lemma/pt-forms.json` gains *acabo*):

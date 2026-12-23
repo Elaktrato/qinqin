@@ -6,3 +6,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## Upgrading
 
 (nothing yet)
+
+## New
+
+- **Lithuanian, first step** (#206): the language itself. A Lithuanian word's accented spelling (vaĩkas, rankà) is
+  drawn in the word, search and typed answers ignore the accents, and search finds a word typed without the Lithuanian
+  letters (zmogus finds žmogus). Lithuania's flag marks Lithuanian workspaces. The dictionaries follow.
