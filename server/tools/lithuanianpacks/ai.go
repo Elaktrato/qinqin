@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"qinqin/internal/lemmaforms"
@@ -69,6 +70,9 @@ type aiWord struct {
 	fromForm               bool // its meanings came from a line for another form of it
 }
 
+// quantifierPOS are the parts of speech the AI and Wiktionary give the same word in turn (keli).
+var quantifierPOS = []string{"numeral", "pronoun", "determiner"}
+
 // byWord is the first AI word of that spelling, nil if none.
 func (ap *aiPacks) byWord(word string) *aiWord {
 	for _, w := range ap.words {
@@ -129,12 +133,13 @@ func readAI(lx *lexicon, gapsPath, dePath string) (*aiPacks, error) {
 			ap.st.badLemma++
 			return nil
 		}
-		// A lemma Wiktionary or an earlier line already has under another part of speech is that word (the rounds
-		// called keli a numeral, a pronoun and a determiner).
-		if lx.find(lemma, pos) == nil {
-			if ls := lx.byWord[lemma]; len(ls) > 0 {
+		// A numeral, pronoun or determiner Wiktionary or an earlier line already has as another of the three is that
+		// word (the rounds called keli each); other parts of speech are other words (stotis "stand up" is no
+		// stotis "station").
+		if lx.find(lemma, pos) == nil && slices.Contains(quantifierPOS, pos) {
+			if ls := lx.byWord[lemma]; len(ls) > 0 && slices.Contains(quantifierPOS, ls[0].pos) {
 				pos = ls[0].pos
-			} else if w := ap.byWord(lemma); w != nil {
+			} else if w := ap.byWord(lemma); w != nil && slices.Contains(quantifierPOS, w.pos) {
 				pos = w.pos
 			}
 		}

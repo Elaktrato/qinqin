@@ -290,6 +290,13 @@ func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 			evidence[ws[0]] += float64(n)
 		} else {
 			st.shared++
+			// The words whose headword this is count it as their evidence (dovana "gift" against dovanas "free",
+			// whose feminine forms are all of dovana's: dovana's own spelling is evidence for dovana).
+			if hs := ix.heads[k]; len(hs) > 0 {
+				for _, i := range hs {
+					evidence[i] += float64(n) / float64(len(hs))
+				}
+			}
 		}
 		rows = append(rows, listed{ws, n})
 	}
