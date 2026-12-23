@@ -137,7 +137,8 @@ unverified facts marked unverified) must stay the same in both places.
   `plugins/data/ja-exam-n1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
   of the JLPT N1 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
-  scores are estimates. Version 0.1 holds sample questions only. It **has not been reviewed by a native speaker**.
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
   and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
@@ -458,9 +459,10 @@ native teachers of the Spanish of Spain, and not yet reviewed by a person** (not
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json` and `ms.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json` and `ko.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
-The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
+The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0; the Korean
+ones under CC BY-SA 2.0 KR, below): they
 are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict, OpenRussian, German Wiktionary and
 English Wiktionary words, all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the
 CC-CEDICT community), JMdict (EDRDG), OpenRussian (OpenRussian.org and its contributors), German Wiktionary or English
@@ -523,10 +525,27 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   differently). The agents read the packs' English meanings; the batches keep only the words and the answers. No
   picture hints. Reviewers: `ms-labeller`, two Malaysian teacher agents and an adjudicator
   (`scripts/topics/reviewers.json`; `scripts/topics/ms/REVIEW.md`).
+- **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
+  Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
+  entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and
+  labelled as a whole word. Most topics come from krdict's own semantic category of the entry (on 10,634 of them)
+  through the project's table `scripts/topics/ko-categories.tsv` (category, optionally part of speech or a list of
+  words → topics; a category too mixed for one answer gives none), and for a word without one from its krdict topic
+  through `scripts/topics/ko-krdict-topics.tsv`; an agent (`ko-labeller`, reading the `krdict-en` meanings) labelled
+  the 1,992 words the tables leave bare (affixes, auxiliaries, phrases and the mixed categories such as 사회 활동) and
+  overrode the tables on 1,300 words (krdict gives one category per entry, so a word with many senses can take that of
+  a minor one: 듣다 "hear" has the weather's). Two sample reviews by independent agents acting as Korean teachers
+  (rounds 1 and 2, 2026-12-23; 9.0 % of round 2's 300 labels off) led to these table rows and corrections. The
+  batches keep the words, krdict's category and topic of each, and the labeller's answers. **Suggested labels, checked in samples
+  by agents acting as Korean teachers, not yet by a person**: every label has review state `suggested`
+  (`scripts/topics/ko/REVIEW.md`). Because
+  they are adapted from krdict, the Korean labels, their batches and the two tables are under **CC BY-SA 2.0 KR**, the
+  dictionary's licence, not CC BY-SA 4.0 (LICENSING.md, "Korean data"). `ko-words` and `krdict-en` are not in git;
+  `topic-agents.mjs` and `topic-coverage.mjs` read them from `--ko <dir>`.
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under
-"Built into the app".
+"Built into the app" (the Korean ones apart, as "qinqin Korean topic labels", with their own licence).
 
 ## Example sentences (Tatoeba)
 
@@ -848,7 +867,7 @@ Licences read on 2026-12-23 from each source's own pages and files.
 | **Malay word frequency (subtitles)** (`ms-frequency`) | Frequency ranks of Malay dictionary words: each listed word's count added to the word it is, else to the root `ms-forms` gives it; Indonesian-only words, names and words no dictionary has take no count | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/ms/ms_full.txt` at the commit `server/tools/malaypacks/pin.json` names; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba Malay sentences with English translations** (`ms-sentences-tatoeba-en`) | Tatoeba's Standard Malay sentences with an English translation, filed under the words through `ms-forms` (at most five a word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | https://downloads.tatoeba.org/exports/per_language/ (`zsm`, `eng`, `zsm-eng_links`) |
 | **AI Malay–English meanings** (`ms-en-ai`) | English meanings for frequent Malay words Wiktionary has no entry for (mostly affixed words with a meaning of their own), written by an AI model (Claude, Anthropic) and reviewed by agents acting as Malay teachers, not yet by a person | CC BY-SA 4.0 (made with Wiktionary's text as a hint, so under its licence) | the AI's answers, committed as `server/tools/malaypacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
-| **Malay levels, estimated** (`ms-levels`, bundled with the pins) | Estimated A1–B2 word levels for Malay, labelled "not an official list" (no official Malay CEFR word list exists): about 5,800 dictionary words placed by agents acting as teachers of Malay in four levels, each level in `ms-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `ms-frequency`; the placements qinqin's own) | the placements `server/tools/malaypacks/levels-placements.tsv` (`server/tools/malaypacks/REVIEW-levels.md`), `ms-frequency` |
+| **Malay levels, estimated** (`ms-levels`, committed in `plugins/data/ms-levels`) | Estimated A1–B2 word levels for Malay, labelled "not an official list" (no official Malay CEFR word list exists): about 5,800 dictionary words placed by agents acting as teachers of Malay in four levels, each level in `ms-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `ms-frequency`; the placements qinqin's own) | the placements `server/tools/malaypacks/levels-placements.tsv` (`server/tools/malaypacks/REVIEW-levels.md`), `ms-frequency` |
 | **Malay theme decks** (`ms-decks`, committed in `plugins/data/ms-decks`) | Seven ready-made decks of dictionary words by key (the word itself): survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words; titles and notes in English and Malay; pronunciation and meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai`. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `go run ./tools/malaypacks decks` checks every word against the dictionary packs |
 | **Malay grammar** (`ms-grammar`, committed in `plugins/data/ms-grammar`) | 82 grammar lessons explained in English: six sounds-and-spelling lessons with IPA, then ≈ A1–B1 (levels are estimates, qinqin's own selection; no Dewan Bahasa dan Pustaka text reproduced). Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
 | **Malay course** (`ms-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English; no level-list words (the server fills units from `ms-levels`) | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | #210 (bundled) |
@@ -1315,7 +1334,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3) and the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above) are bundled so far**: the rows below are the planned
+standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above) and the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) are bundled so far**: the rows below are the planned
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
@@ -1334,11 +1353,17 @@ in the builder), cleaned of stray control characters but never edited (fixes go 
 
 `server/tools/koreanpacks` builds `ko-words`, `krdict-en` and `krdict-es` from the export (K2; every file checked
 against its SHA-256 in `server/tools/koreanpacks/pin.json`); the packs become remote packs once their release zips are
-uploaded. Teacher-review corrections of the short meanings go into `server/tools/koreanpacks/overrides.tsv`. The test
+uploaded. Teacher-review corrections of the short meanings go into `server/tools/koreanpacks/overrides.tsv`. The
+meaning packs decode the HTML entities the export keeps inside its XML (`&apos;`) before splitting an equivalent into
+short meanings, and after the overrides leave out a later sense that is only the headword's romanization and any sense
+that is only "(no equivalent expression)" (when another sense of the word is a meaning; a first sense that is only the
+romanization stays and counts as one, 씨름 "ssireum") and a sense repeating an earlier one (ko-decks review round 2); nothing else of krdict's text is changed. The test
 data `server/tools/koreanpacks/testdata/krdict/` is an excerpt of 31 entries of the same export (CC BY-SA 2.0 KR), its
 examples, media links and unused languages removed. The Starter tests' cut `server/internal/starter/testdata/ko/` (the
 `ko-words` entries of the 153 Starter forms and their `krdict-en` meanings, 245 entries, built by the same tool) is
-under the same licence and credit.
+under the same licence and credit. The topic labels of the beginner and intermediate words
+(`server/internal/topics/labels/ko.json`, K13), made from krdict's semantic categories and so under CC BY-SA 2.0 KR
+too, are recorded under "Topic labels (courses, #220)" above.
 
 The same tool builds the fill-ins and the order (K4, K5a, K5b; the `korean-packs` workflow builds them all as release
 zips): `ko-words-wiktionary` and `enwiktionary-ko-en` from kaikki.org's extract of English Wiktionary's Korean entries
@@ -1381,7 +1406,7 @@ pinned.
 | Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
 |---|---|---|---|---|---|
 | **Korean words** (`ko-words`) | language-only (`-`) | One entry per krdict entry, keyed `krdict:<id>` (homonyms apart): headword, part of speech, standard pronunciation (reading type `pron`), Hanja or loanword origin, learner level, semantic category, sample forms, related words, grammar expressions | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
-| **Basic Korean Dictionary, English** (`krdict-en`) | ko→en (`-`) | krdict's English equivalent of every sense, split into short meanings (the translated definitions wait for a long-definition field in `glosses-json`) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
+| **Basic Korean Dictionary, English** (`krdict-en`) | ko→en (`-`) | krdict's English equivalent of every sense, split into short meanings (later senses that are only a romanization, "no equivalent expression" senses and repeats left out; the translated definitions wait for a long-definition field in `glosses-json`) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **Basic Korean Dictionary, Spanish** (`krdict-es`) | ko→es (`es`) | krdict's Spanish equivalents (owner answer Q4) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **AI Korean–German meanings** (`ko-de-ai`) | ko→de (`de`) | German meanings of the ≈ 11,300 beginner and intermediate words, written by an AI model from krdict's English and Korean definitions, labelled AI, a sample teacher-reviewed (owner answer Q2) | CC BY-SA 2.0 KR (made from krdict's text, so under its licence) | the AI's answers, committed with the builder | after K2 |
 | **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels in a scheme named "Korean levels (Basic Korean Dictionary, not TOPIK)": Beginner, Intermediate, and Advanced split into its 2,000 words most frequent in subtitles (the frequency pack below) and the rest | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |
@@ -1396,7 +1421,7 @@ pinned.
 | **Korean grammar** (`ko-grammar`) | project, English | Grammar lessons ≈ beginner to intermediate, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
 | **Korean grammar in German** (`ko-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
 | **Korean course** (`ko-course`) | project | The course from Hangul to ≈ intermediate, in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | K16 |
-| **Ready-made Korean decks** (`ko-decks`) | project | ≈ 8 lists (survival phrases, numbers and counters, family terms, irregular verbs, loanwords, false friends) chosen from `ko-words` | CC BY 4.0 (qinqin contributors) | written for qinqin | K17 |
+| **Korean theme decks** (`ko-decks`, committed in `plugins/data/ko-decks`) | project | Eight ready-made decks of `ko-words` entries by key (`krdict:<id>`, so homographs stay apart): survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers (404 words); titles and notes in English and German; pronunciation and meanings come from the installed krdict packs (the deck words whose English equivalent is only a romanization, or misled, get a meaning in `server/tools/koreanpacks/overrides.tsv`). Drafted by an AI model, then **reviewed by agents acting as native-speaker teachers, not yet by a person** (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin from `server/tools/koreanpacks/theme-decks.json`; `go run ./tools/koreanpacks decks --words <build>/ko-words` checks every key | K17 |
 | **Korean recordings** (`commons-audio-ko`) | local-only | Recordings of Korean words | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release | — |
 
 **Considered and not used**
@@ -1442,7 +1467,8 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 
 The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
 and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by
-`server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and are not pinned yet.
+`server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and pinned in `plugins/data/remote-packs.tsv`
+(release `data-2026-12-23`), like the two sentence packs.
 
 The two sentence packs are built by `server/tools/tatoeba lithuanian` in the same workflow, after `lt-forms`, as the
 Russian ones are (above): the same licence check of Tatoeba's downloads page on the day of the download, the shared
@@ -2410,8 +2436,8 @@ credits (`apps/web/src/lib/sources/coreCredits.ts`).
   copyright flag must both say no copyright, and a row that does not is skipped
   (fail closed). The catalog is used under CC BY 4.0, as stated on aozora.gr.jp,
   and each book keeps its 底本 (source edition) credit.
-- **Project Gutenberg** (<https://www.gutenberg.org/>) — Chinese and Japanese text
-  ebooks from the catalog. The catalog CSV has no rights column, so each imported
+- **Project Gutenberg** (<https://www.gutenberg.org/>) — text ebooks from the
+  catalog. The catalog CSV has no rights column, so each imported
   book carries the note "Distributed by Project Gutenberg as public domain in the
   USA; copyright status elsewhere may differ." A book is fetched only when a user
   imports it, one book per request, with requests rate limited and cached.

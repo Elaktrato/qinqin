@@ -1,67 +1,2209 @@
 [
 	{
-		"id": "n1-kanji-reading-0001",
+		"id": "n1-kanji-reading-0004",
 		"section": "vocab",
 		"type": "kanji-reading",
-		"stem": "彼の発言は、事態を収めるどころか、かえって混乱を__助長__した。",
+		"stem": "連絡が取れないまま三日が過ぎ、家族の不安は__募る__ばかりだった。",
 		"choices": [
-			"じょちょう",
-			"じょうちょう",
-			"じょじょう",
-			"ぞうちょう"
-		],
-		"answer": 0,
-		"explanation": {
-			"en": "助長 is read じょちょう: 助 is じょ with a short vowel. It means encouraging something, usually something bad."
-		},
-		"tests": {
-			"word": {
-				"form": "助長",
-				"reading": "じょちょう"
-			}
-		}
-	},
-	{
-		"id": "n1-kanji-reading-0002",
-		"section": "vocab",
-		"type": "kanji-reading",
-		"stem": "長年の努力が__報われ__、ようやく新製品の開発に成功した。",
-		"choices": [
-			"あらわれ",
-			"むくわれ",
-			"つぐなわれ",
-			"おぎなわれ"
-		],
-		"answer": 1,
-		"explanation": {
-			"en": "報われる (むくわれる): to be rewarded, to pay off. 償う (つぐなう, to make up for) and 補う (おぎなう, to supply) are other verbs."
-		},
-		"tests": {
-			"word": {
-				"form": "報われる",
-				"reading": "むくわれる"
-			}
-		}
-	},
-	{
-		"id": "n1-kanji-reading-0003",
-		"section": "vocab",
-		"type": "kanji-reading",
-		"stem": "交渉は__円滑__に進み、予定より早く契約がまとまった。",
-		"choices": [
-			"えんこつ",
-			"えんがつ",
-			"えんかち",
-			"えんかつ"
+			"せまる",
+			"つもる",
+			"まさる",
+			"つのる"
 		],
 		"answer": 3,
 		"explanation": {
-			"en": "円滑 is read えんかつ: smooth, without trouble. 滑 is かつ here (as in 潤滑, じゅんかつ)."
+			"en": "募る is read つのる: (of a feeling) to grow stronger and stronger. It can also mean to invite applications. まさる is written 勝る (to surpass), せまる 迫る (to draw near) and つもる 積もる (to pile up); 積もる is close in meaning, but it is not a reading of 募.",
+			"ja": "「募る」は「つのる」と読み、ここでは気持ちがますます強くなることを表す。「参加者を募る」のように、広く集めるという意味もある。「まさる」は「勝る」、「せまる」は「迫る」と書く。「つもる」は「積もる」で、「不安が積もる」のように意味は近いが、「募」の読み方ではない。"
 		},
 		"tests": {
 			"word": {
-				"form": "円滑",
-				"reading": "えんかつ"
+				"form": "募る",
+				"reading": "つのる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0005",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "引っ越しをきっかけに、幼なじみとはすっかり__疎遠__になってしまった。",
+		"choices": [
+			"とえん",
+			"そえん",
+			"そおん",
+			"とおん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "疎遠 is read そえん: drifting apart, no longer in close touch. 疎 is そ (as in 過疎, かそ), never と, and 遠 is えん here; its reading おん is limited to a few words such as 久遠 (くおん).",
+			"ja": "「疎遠」は「そえん」と読み、付き合いが減って親しくなくなることを表す。「疎」は「過疎（かそ）」と同じく「そ」で、「と」とは読まない。「遠」を「おん」と読むのは「久遠（くおん）」など一部の語に限られる。"
+		},
+		"tests": {
+			"word": {
+				"form": "疎遠",
+				"reading": "そえん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0006",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "雪に包まれた古い町並みには、何とも言えない__風情__がある。",
+		"choices": [
+			"ふうせい",
+			"ふうぜい",
+			"ふぜい",
+			"ふじょう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "風情 is read ふぜい: a tasteful, evocative charm. 風 is ふ here, not the usual ふう, and 情 is ぜい, not the usual じょう. ふじょう keeps the usual じょう and ふうぜい the usual ふう; ふうせい also leaves the second character unvoiced.",
+			"ja": "「風情」は「ふぜい」と読み、しみじみとした味わいや趣を表す。「風」は「ふう」、「情」は「じょう」と読むことが多いが、この語では「ふ」「ぜい」という特別な読み方をする。「ふうぜい」は「風」を、「ふじょう」は「情」を一般的な読み方で読んだ誤りである。「ふうせい」は「風」の読みが違ううえ、「情」も濁っていない。"
+		},
+		"tests": {
+			"word": {
+				"form": "風情",
+				"reading": "ふぜい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0007",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "会場では、活動を紹介する冊子が無料で__頒布__された。",
+		"choices": [
+			"はんぷ",
+			"ぶんぷ",
+			"はんぽ",
+			"ぶんぽ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "頒布 is read はんぷ: handing something out widely. ぶんぷ is 分布 (distribution over an area), a different word. 布 is ふ or ぷ here, never ぽ, so はんぽ and ぶんぽ are out.",
+			"ja": "「頒布」は「はんぷ」と読み、広く配ることを表す。「ぶんぷ」は「分布」で、ある範囲に散らばって存在することを表す別の語である。「布」を「ぽ」と読むことはないため、「はんぽ」「ぶんぽ」は誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "頒布",
+				"reading": "はんぷ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0008",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "調査団は、被害の状況を確かめるため、直ちに現地へ__赴いた__。",
+		"choices": [
+			"しりぞいた",
+			"でむいた",
+			"おもむいた",
+			"みちびいた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "赴く is read おもむく: to go to a place, usually with a duty or purpose. 出向く (でむく) means nearly the same, but it is a different word and not a reading of 赴. しりぞく is 退く (to withdraw) and みちびく is 導く (to lead).",
+			"ja": "「赴く」は「おもむく」と読み、任務や目的のためにある場所へ行くことを表す。「出向く（でむく）」は意味が近いが別の語で、「赴」の読み方ではない。「しりぞく」は「退く」で後ろへ下がること、「みちびく」は「導く」で人を案内することを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "赴く",
+				"reading": "おもむく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0009",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "資金が集まらず、駅前の再開発計画は途中で__頓挫__した。",
+		"choices": [
+			"とんせつ",
+			"どんざ",
+			"とんさ",
+			"とんざ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "頓挫 is read とんざ: (of a plan) to break down partway. 頓 is とん without voicing (as in 整頓, せいとん) and 挫 is ざ (as in 挫折, ざせつ), so どんざ and とんさ are out. とんせつ gives 挫 the reading of 折, its partner in 挫折.",
+			"ja": "「頓挫」は「とんざ」と読み、計画などが途中で行き詰まることを表す。「頓」は「整頓（せいとん）」と同じく「とん」で濁らず、「挫」は「挫折（ざせつ）」と同じく「ざ」と読む。「とんせつ」は、「挫折」の「折」の読み方と取り違えたものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "頓挫",
+				"reading": "とんざ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0010",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この地方に伝わる踊りの起源は、三百年以上前にまで__遡る__と言われている。",
+		"choices": [
+			"よみがえる",
+			"へだたる",
+			"たちのぼる",
+			"さかのぼる"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "遡る is read さかのぼる: to go back in time to an origin, or to go upstream. たちのぼる is 立ち上る (of smoke or steam, to rise), よみがえる is 蘇る (to come back to life, to come back to mind) and へだたる is 隔たる (to be distant from). たちのぼる shares the ending のぼる, and the other two can also be used about the past, but none is a reading of 遡.",
+			"ja": "「遡る」は「さかのぼる」と読み、時間をたどって昔に戻ることや、川の流れと反対の方向に進むことを表す。「たちのぼる」は「立ち上る」で、煙や湯気が上へ昇ること、「よみがえる」は「蘇る」で、生き返ることや記憶などが再び現れること、「へだたる」は「隔たる」で、距離や時間が離れていることを表す。形や意味に近いところはあっても、「遡」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "遡る",
+				"reading": "さかのぼる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0011",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "石畳の坂道に、港町として栄えたころの__名残__が感じられる。",
+		"choices": [
+			"おもかげ",
+			"なのこり",
+			"なごり",
+			"なざん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "名残 is read なごり: a trace that remains after something has passed. The word has a special reading, so simply joining the usual readings of the two characters, なのこり or なざん, does not work. おもかげ is 面影, a word close in meaning (a look that calls the past to mind), but it is not a reading of 名残.",
+			"ja": "「名残」は「なごり」と読み、物事が過ぎ去った後に残っている跡や気配を表す。特別な読み方をする語で、「なのこり」や「なざん」のように、それぞれの漢字の普通の読み方をつなげても正しい読みにはならない。「おもかげ」は「面影」で、昔を思い起こさせる様子という近い意味を持つが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "名残",
+				"reading": "なごり"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0012",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "再三の要請にもかかわらず、期限までに回答がなかったことは誠に__遺憾__だ。",
+		"choices": [
+			"ゆいがん",
+			"いかん",
+			"いがん",
+			"ゆいかん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "遺憾 is read いかん: regrettable, often used in formal statements. 遺 is い here, as in 遺産 (いさん); the reading ゆい is found in 遺言 (ゆいごん), which is where ゆいかん and ゆいがん come from. 憾 is かん, like 感, and is not voiced in this word, so いがん is wrong as well.",
+			"ja": "「遺憾」は「いかん」と読み、期待どおりにならず残念に思うことを表す。改まった場で使われることが多い。「遺」は「遺産（いさん）」と同じく「い」と読む。「ゆいかん」「ゆいがん」は、「遺言（ゆいごん）」の「ゆい」につられた誤りである。「憾」は「感」と同じ「かん」で、この語では濁らないため、「いがん」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "遺憾",
+				"reading": "いかん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0013",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "どんなに鍛えていても、年を取れば筋力は少しずつ__衰える__ものだ。",
+		"choices": [
+			"おとろえる",
+			"おびえる",
+			"ととのえる",
+			"とだえる"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "衰える is read おとろえる: to become weak, to decline. ととのえる is 整える (to put in order), とだえる is 途絶える (to stop coming, to break off) and おびえる is 怯える (to be frightened). とだえる is about something being cut off, not about its strength going down.",
+			"ja": "「衰える」は「おとろえる」と読み、力や勢いが弱くなることを表す。「ととのえる」は「整える」で、きちんとした状態にすること、「とだえる」は「途絶える」で、続いていたものが途中で切れること、「おびえる」は「怯える」で、怖がることを表す。いずれも「衰」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "衰える",
+				"reading": "おとろえる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0014",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "閉館後は、警備員が一時間おきに館内を__巡回__している。",
+		"choices": [
+			"しゅうかい",
+			"じゅんかい",
+			"じゅんかん",
+			"しゅんかい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "巡回 is read じゅんかい: going round a set area in turn, as on patrol. 巡 is じゅん, not しゅん. じゅんかん is 循環 (circulation, as of blood or air) and しゅうかい is 周回 (going round in laps) or 集会 (a meeting); they sound similar but are different words.",
+			"ja": "「巡回」は「じゅんかい」と読み、決まった場所を順に見て回ることを表す。「巡」は「じゅん」と読み、「しゅん」とは読まない。「じゅんかん」は「循環」で、血液や空気などが回って元に戻ることを繰り返すこと、「しゅうかい」は「周回」や「集会」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "巡回",
+				"reading": "じゅんかい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0015",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この小説は実際の事件を基にしているが、結末には大胆な__脚色__が加えられている。",
+		"choices": [
+			"きゃしょく",
+			"かくしょく",
+			"きゃくしょく",
+			"じゅんしょく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "脚色 is read きゃくしょく: adding changes to a true story to make it more interesting, or turning a story into a script. 脚 is きゃ in 脚立 (きゃたつ) and かっ in 脚気 (かっけ), but it is きゃく in this word, so neither きゃしょく nor かくしょく is right. じゅんしょく is 潤色, which also means embellishing a story, but it is a different word.",
+			"ja": "「脚色」は「きゃくしょく」と読み、事実に手を加えて話を面白くすることや、物語を劇や映画の脚本にすることを表す。「脚」は「脚立（きゃたつ）」では「きゃ」、「脚気（かっけ）」では「かっ」と読むが、この語では「きゃく」と読むので、「きゃしょく」「かくしょく」は合わない。「じゅんしょく」は「潤色」で、話を飾って面白くするという近い意味を持つが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "脚色",
+				"reading": "きゃくしょく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0016",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "激しい揺れで壁にひびが入ったが、建物は倒壊だけは__免れた__。",
+		"choices": [
+			"まぬがれた",
+			"はずれた",
+			"のがれた",
+			"まぎれた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "免れる is read まぬがれる (also まぬかれる): to escape something bad such as damage or responsibility. のがれる, written 逃れる, is very close in meaning, but it is a different word and not the reading of 免れる. まぎれる is 紛れる (to get mixed in, to be distracted) and はずれる is 外れる (to come off, to miss).",
+			"ja": "「免れる」は「まぬがれる」（「まぬかれる」とも）と読み、災いや責任など好ましくないことに遭わずに済むことを表す。「のがれる」は「逃れる」と書き、「難を逃れる」のように意味はとても近いが、別の語であり、「免れる」の読み方ではない。「まぎれる」は「紛れる」、「はずれる」は「外れる」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "免れる",
+				"reading": "まぬがれる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0017",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "久しぶりに着た礼服は、肩の辺りが__窮屈__でたまらなかった。",
+		"choices": [
+			"きょうしゅつ",
+			"きゅうしゅつ",
+			"きゅうくつ",
+			"きょうくつ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "窮屈 is read きゅうくつ: too tight, cramped. 窮 is きゅう, as in 困窮 (こんきゅう), not きょう, and 屈 is くつ, as in 退屈 (たいくつ). しゅつ is the reading of the similar-looking 出: きゅうしゅつ is 救出 (rescue) and きょうしゅつ is 供出 (handing over goods to the authorities).",
+			"ja": "「窮屈」は「きゅうくつ」と読み、狭かったり小さかったりして、体を自由に動かせないことを表す。「窮」は「困窮（こんきゅう）」と同じく「きゅう」で、「きょう」とは読まない。「屈」は「退屈（たいくつ）」と同じく「くつ」である。「しゅつ」は形の似た「出」の読み方で、「きゅうしゅつ」は「救出」、「きょうしゅつ」は「供出」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "窮屈",
+				"reading": "きゅうくつ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0018",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "打球は、美しい__軌跡__を描いてスタンドに飛び込んだ。",
+		"choices": [
+			"ついせき",
+			"きせき",
+			"けいせき",
+			"きてき"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "軌跡 is read きせき: the path that something moving traces, here a ball in flight; it is also used for the course of a person's life or work. けいせき is 形跡 (signs that something happened), ついせき is 追跡 (pursuit) and きてき is 汽笛 (a steam whistle). 軌 is き, as in 軌道 (きどう), and 跡 is せき in this word.",
+			"ja": "「軌跡」は「きせき」と読み、動く物が通った道筋を表す。人や組織がたどってきた歩みについても使う。「軌」は「軌道（きどう）」と同じく「き」、「跡」はこの語では「せき」と読む。「けいせき」は「形跡」で何かがあったことを示す跡、「ついせき」は「追跡」で後を追うこと、「きてき」は「汽笛」で汽車や船が鳴らす笛のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "軌跡",
+				"reading": "きせき"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0019",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "山あいの寺は、時折聞こえる鳥の声のほかは、深い__静寂__に包まれていた。",
+		"choices": [
+			"せいしゃく",
+			"せいしゅく",
+			"せいじゅく",
+			"せいじゃく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "静寂 is read せいじゃく: stillness. 寂 is じゃく here. せいしゅく is 静粛 (keeping quiet, as in 静粛に願います) and せいじゅく is 成熟 (maturity). せいしゃく leaves 寂 unvoiced, but it is always じゃく in this word.",
+			"ja": "「静寂」は「せいじゃく」と読み、物音がせず、ひっそりとしていることを表す。「寂」はここでは「じゃく」と読む。「せいしゅく」は「静粛」で、声や音を立てずに慎むこと、「せいじゅく」は「成熟」で、十分に成長することである。この語の「寂」は必ず濁って「じゃく」と読むので、「せいしゃく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "静寂",
+				"reading": "せいじゃく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0020",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "両者の主張は平行線のままで、歩み寄りの__兆し__はいまだに見られない。",
+		"choices": [
+			"きざし",
+			"まなざし",
+			"ひざし",
+			"こころざし"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "兆し is read きざし: a sign that something is about to happen. まなざし is 眼差し (the look in someone's eyes), ひざし is 日差し (sunlight) and こころざし is 志 (an aim one has set one's heart on). They end in the same sounds but are different words.",
+			"ja": "「兆し」は「きざし」と読み、物事が起ころうとしていることを感じさせるしるしを表す。「まなざし」は「眼差し」で物を見るときの目の様子、「ひざし」は「日差し」で差してくる日の光、「こころざし」は「志」で心に決めた目標のことである。終わりの音は同じだが、いずれも別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "兆し",
+				"reading": "きざし"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0021",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "卒業生の一人から、学校に__匿名__で多額の寄付があった。",
+		"choices": [
+			"かくめい",
+			"しょめい",
+			"とくめい",
+			"じゃくめい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "匿名 is read とくめい: without giving one's name. 匿 is とく; it contains the shape of 若, which is read じゃく in 若年 (じゃくねん), hence the mistake じゃくめい. しょめい is 署名 (a signature), close to the opposite in meaning, and かくめい is 革命 (a revolution).",
+			"ja": "「匿名」は「とくめい」と読み、自分の名前を明かさないことを表す。「匿」は「とく」と読む。中に「若」の形があるため、「若年（じゃくねん）」の「じゃく」につられて「じゃくめい」と読み誤りやすい。「しょめい」は「署名」で、自分の名前を書くこと、「かくめい」は「革命」で、社会の仕組みなどが根本から変わることである。"
+		},
+		"tests": {
+			"word": {
+				"form": "匿名",
+				"reading": "とくめい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0022",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "賃金をめぐる労使の主張には、いまだに大きな__隔たり__がある。",
+		"choices": [
+			"ひだたり",
+			"へたたり",
+			"へだたり",
+			"しきたり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "隔たり is read へだたり: a gap or distance, here between two positions. It comes from 隔たる (へだたる, to be apart); the た before the last り belongs to the okurigana, so 隔 itself is へだ, with a voiced だ. へたたり misses that voicing and ひだたり changes the first vowel; neither is a word. しきたり is a real word, but it means a custom and is written 仕来り or in kana.",
+			"ja": "「隔たり」は「へだたり」と読み、ここでは主張の間の開き、差を表す。動詞「隔たる（へだたる）」からできた語で、「隔」は「へだ」と濁って読む。「へたたり」は濁音を落とした誤り、「ひだたり」は最初の音を取り違えた誤りで、どちらもそのような語はない。「しきたり」は昔からの習慣を表す別の語で、「仕来り」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "隔たり",
+				"reading": "へだたり"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0023",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "埋もれていた__逸材__を見いだしたのは、地方の小さな劇団だった。",
+		"choices": [
+			"いつさい",
+			"いっさい",
+			"めんざい",
+			"いつざい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "逸材 is read いつざい: a person of outstanding talent. 逸 is いつ (as in 逸話, いつわ) and 材 is ざい (as in 人材, じんざい). いっさい is 一切 (everything; at all) and めんざい is 免罪 (acquittal), which comes from mistaking 逸 for 免, a part of it. いつさい leaves out the voicing of 材.",
+			"ja": "「逸材」は「いつざい」と読み、人並み外れて優れた才能を持つ人を表す。「逸」は「逸話（いつわ）」の「いつ」、「材」は「人材（じんざい）」の「ざい」である。「いっさい」は「一切」、「めんざい」は「免罪」と書く別の語で、「めんざい」は「逸」の中にある「免」につられた誤りである。「いつさい」は「材」を濁らずに読んだ誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "逸材",
+				"reading": "いつざい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0024",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "列車の窓の外を、茶畑に覆われた__丘陵__がゆっくりと流れていった。",
+		"choices": [
+			"きゅうりょう",
+			"きょうりょう",
+			"きょうりゅう",
+			"きゅうりゅう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "丘陵 is read きゅうりょう: hills, hilly land. 丘 is きゅう (as in 砂丘, さきゅう) and 陵 is りょう. きゅうりゅう is 急流 (a rapid stream), きょうりょう is for example 橋梁 (a bridge) or 狭量 (narrow-minded), and きょうりゅう is 恐竜 (a dinosaur). 陵 is easily confused with 隆 (りゅう), which looks similar.",
+			"ja": "「丘陵」は「きゅうりょう」と読み、なだらかな低い山が続く地形を表す。「丘」は「砂丘（さきゅう）」と同じく「きゅう」、「陵」は「りょう」と読む。「きゅうりゅう」は「急流」、「きょうりょう」は「橋梁」や「狭量」、「きょうりゅう」は「恐竜」と書く別の語である。「陵」は、形の似た「隆（りゅう）」と間違えやすい。"
+		},
+		"tests": {
+			"word": {
+				"form": "丘陵",
+				"reading": "きゅうりょう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0025",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "検査結果の改ざんを何年も見過ごしてきた経営陣に、強い__憤り__を覚える。",
+		"choices": [
+			"ののしり",
+			"いきどおり",
+			"とどこおり",
+			"あなどり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "憤り is read いきどおり: strong anger, above all at an injustice. とどこおり is 滞り (a delay, something left undone), ののしり is 罵り (abuse, insulting words) and あなどり is 侮り (contempt). とどこおり sounds alike at the end, but it is a different word with a different kanji.",
+			"ja": "「憤り」は「いきどおり」と読み、不正などに対する激しい怒りを表す。「とどこおり」は「滞り」と書き、物事がうまく進まずにたまることで、終わりの音が似ているだけの別の語である。「ののしり」は「罵り」で、大声でひどく悪口を言うこと、「あなどり」は「侮り」で、相手を軽く見ることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "憤り",
+				"reading": "いきどおり"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0026",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "不透明な支出について十分な__釈明__もないまま、総会は終わった。",
+		"choices": [
+			"べんめい",
+			"しゃくみょう",
+			"せきめい",
+			"しゃくめい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "釈明 is read しゃくめい: explaining oneself in order to answer criticism. 釈 is しゃく (as in 解釈, かいしゃく) and 明 is めい. べんめい is written 弁明, a word of nearly the same meaning. せきめい is not a word; in ordinary modern words 釈 is read しゃく. 明 can be みょう, as in 明日 (みょうにち), but not in this word.",
+			"ja": "「釈明」は「しゃくめい」と読み、批判や誤解に対して事情を説明し、理解を求めることを表す。「釈」は「解釈（かいしゃく）」と同じく「しゃく」と読む。「べんめい」は意味がよく似ているが、「弁明」と書く。「せきめい」という語はなく、現代の普通の言葉では「釈」は「しゃく」と読む。「明」は「明日（みょうにち）」のように「みょう」とも読むが、この語では「めい」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "釈明",
+				"reading": "しゃくめい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0027",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "店の奥の棚には、職人が一つずつ焼いた器が__陳列__されている。",
+		"choices": [
+			"じんれつ",
+			"じんれい",
+			"ちんれつ",
+			"ちんれい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "陳列 is read ちんれつ: setting goods or works out for people to see. 陳 is ちん (as in 陳述, ちんじゅつ); じん is the reading of 陣, which looks almost the same. 列 is れつ (as in 行列, ぎょうれつ); れい is the reading of 例, which contains 列.",
+			"ja": "「陳列」は「ちんれつ」と読み、人に見せるために品物を並べることを表す。「陳」は「陳述（ちんじゅつ）」と同じく「ちん」と読み、「じん」と読むのは形の似た「陣」である。「列」は「行列（ぎょうれつ）」と同じく「れつ」と読み、「れい」と読むのは、「列」を含む「例」である。「じんれつ」「ちんれい」「じんれい」は、これらを取り違えた誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "陳列",
+				"reading": "ちんれつ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0028",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "家賃の支払いが三か月遅れ、とうとう管理会社から__督促__を受けた。",
+		"choices": [
+			"とくそく",
+			"しゅくそく",
+			"とくそう",
+			"さいそく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "督促 is read とくそく: a demand to pay or to do something that is overdue. 督 is とく, as in 監督 (かんとく), and 促 is そく. さいそく is 催促, a near synonym written with a different first character. とくそう gives 促 a wrong reading, and しゅくそく comes from the part 叔 (しゅく) inside 督.",
+			"ja": "「督促」は「とくそく」と読み、支払いなどを早くするように促すことを表す。「督」は「監督（かんとく）」と同じく「とく」、「促」は「そく」と読む。「さいそく」は「催促」で、意味は近いが別の語である。「とくそう」は「促」の読み方が違う。「しゅくそく」は、「督」の中にある「叔（しゅく）」につられた誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "督促",
+				"reading": "とくそく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0029",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "保護者たちが集めた三千人の署名が、小学校を閉じるという町の決定を__覆した__。",
+		"choices": [
+			"ひるがえした",
+			"くりかえした",
+			"うらがえした",
+			"くつがえした"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "覆す is read くつがえす: to overturn (a decision, a result, a theory). ひるがえす is 翻す (to change one's stated position, to flutter), くりかえす is 繰り返す (to repeat) and うらがえす is 裏返す (to turn inside out or over).",
+			"ja": "「覆す」は「くつがえす」と読み、それまでの状況や決定、説などを根本からひっくり返すことを表す。「ひるがえす」は「翻す」で、言ったことや態度を急に変えること、「くりかえす」は「繰り返す」で、同じことを何度もすること、「うらがえす」は「裏返す」で、表と裏を逆にすることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "覆す",
+				"reading": "くつがえす"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0030",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "拾った指輪に付いていた石は、__鑑定__の結果、ただのガラスだとわかった。",
+		"choices": [
+			"かんべつ",
+			"しんてい",
+			"かんてい",
+			"けんてい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "鑑定 is read かんてい: an expert's judgement of whether something is genuine and what it is worth. けんてい is 検定 (an official test), and かんべつ is 鑑別 (telling kinds apart), whose second character is different. しんてい is 進呈 (presenting something as a gift). 鑑 is かん, as in 図鑑 (ずかん).",
+			"ja": "「鑑定」は「かんてい」と読み、専門家が本物かどうかや価値を見極めることを表す。「けんてい」は「検定」で、基準に合うかどうかを調べる試験など、「かんべつ」は「鑑別」で、種類や真偽を見分けることを表し、どちらも別の語である。「しんてい」は「進呈」で、物を差し上げること。「鑑」は「図鑑（ずかん）」と同じく「かん」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "鑑定",
+				"reading": "かんてい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0031",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "霧が晴れると、__麓__の集落が驚くほど近くに見えた。",
+		"choices": [
+			"すその",
+			"ふもと",
+			"ほとり",
+			"とうげ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "麓 is read ふもと: the foot of a mountain. すその is 裾野, the wide gentle slope at the foot of a mountain, close in meaning but written differently. ほとり is 畔, the edge of a lake or river, and とうげ is 峠, a mountain pass.",
+			"ja": "「麓」は「ふもと」と読み、山の下のほうの部分を表す。「すその」は「裾野」で、山の下に緩やかに広がる土地を表し、意味は近いが別の語である。「ほとり」は「畔」で池や川のそば、「とうげ」は「峠」で山道を登り切った所を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "麓",
+				"reading": "ふもと"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0032",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "連勝に浮かれる選手たちを、監督は厳しい口調で__戒めた__。",
+		"choices": [
+			"いましめた",
+			"こらしめた",
+			"とがめた",
+			"たしなめた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "戒める is read いましめる: to warn someone sternly not to do wrong or be careless. The others are all near in meaning but are different words: とがめる is 咎める (to blame), たしなめる is 窘める (to scold mildly) and こらしめる is 懲らしめる (to punish so that someone learns a lesson).",
+			"ja": "「戒める」は「いましめる」と読み、過ちや油断のないように厳しく注意することを表す。「とがめる」は「咎める」で過ちを責めること、「たしなめる」は「窘める」で穏やかに注意すること、「こらしめる」は「懲らしめる」で罰などを与えて懲りさせることを表す。どれも意味は近いが、「戒める」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "戒める",
+				"reading": "いましめる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0033",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ただの染みだと思っていたものは、目を__凝らす__と、小さな文字の列だった。",
+		"choices": [
+			"てらす",
+			"そらす",
+			"こらす",
+			"さらす"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "凝らす is read こらす; 目を凝らす is to strain one's eyes, to look hard. 目をそらす (逸らす) is to look away, the opposite. さらす is 晒す (to expose), and てらす is 照らす (to light up).",
+			"ja": "「凝らす」は「こらす」と読み、「目を凝らす」は、よく見ようとしてじっと見つめることを表す。「目をそらす（逸らす）」は視線を外すことで、反対の動作になる。「さらす」は「晒す」で日光や危険などに当たる状態に置くこと、「てらす」は「照らす」で光を当てることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "凝らす",
+				"reading": "こらす"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0034",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "情報の流出による損害をどう__償う__のか、会社からの説明はまだない。",
+		"choices": [
+			"つぐなう",
+			"まかなう",
+			"おぎなう",
+			"ともなう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "償う is read つぐなう: to make up for a wrong or a loss one has caused. おぎなう is written 補う (to supply what is missing); it is close in meaning, but it is not a reading of 償. まかなう is 賄う (to cover costs, to provide meals) and ともなう is 伴う (to go along with).",
+			"ja": "「償う」は「つぐなう」と読み、自分が与えた損害や犯した罪の埋め合わせをすることを表す。「おぎなう」は「補う」と書き、足りないものを足すことで、意味に近いところはあるが「償」の読み方ではない。「まかなう」は「賄う」で費用や食事を用意すること、「ともなう」は「伴う」で一緒に生じることや連れて行くことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "償う",
+				"reading": "つぐなう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0035",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "判定をめぐって審判の意見が割れ、大会本部の判断を__仰いだ__。",
+		"choices": [
+			"あえいだ",
+			"あおいだ",
+			"しのいだ",
+			"かついだ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "仰ぐ is read あおぐ: here, to ask someone in authority for a decision; it also means to look up at something. あえぐ is 喘ぐ (to gasp for breath), しのぐ is 凌ぐ (to get through a hardship, to surpass) and かつぐ is 担ぐ (to carry on the shoulder).",
+			"ja": "「仰ぐ」は「あおぐ」と読み、ここでは目上の人や上の機関に、教えや判断を求めることを表す。「空を仰ぐ」のように、上を見るという意味もある。「あえぐ」は「喘ぐ」で苦しそうに息をすること、「しのぐ」は「凌ぐ」で困難に耐えることや相手を上回ること、「かつぐ」は「担ぐ」で肩に載せることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "仰ぐ",
+				"reading": "あおぐ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0036",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "廃線が決まった路線を走る木の床の車両は、乗り合わせた人々の__郷愁__を誘った。",
+		"choices": [
+			"きょうしゅ",
+			"ごうしゅう",
+			"こうしゅう",
+			"きょうしゅう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "郷愁 is read きょうしゅう: longing for one's home or for the past. 郷 is きょう here, as in 故郷 (こきょう); ごう is its reading in words such as 近郷 (きんごう), but not in this word, so ごうしゅう is out. 愁 has a long vowel, しゅう, as in 哀愁 (あいしゅう), so きょうしゅ is too short, and こうしゅう has こう where 郷 is read きょう in this word.",
+			"ja": "「郷愁」は「きょうしゅう」と読み、故郷や過ぎた昔を懐かしむ気持ちを表す。「郷」は「故郷（こきょう）」と同じく「きょう」と読む。「近郷（きんごう）」のように「ごう」と読む語もあるが、この語では使わない。「愁」は「哀愁（あいしゅう）」と同じく「しゅう」と伸ばすので、「きょうしゅ」は誤り。「こうしゅう」は「郷」の「きょう」を「こう」と取り違えたものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "郷愁",
+				"reading": "きょうしゅう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0037",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この年表には、江戸時代以降に町で起きた火事が__網羅__されている。",
+		"choices": [
+			"もうろ",
+			"こうろ",
+			"もうら",
+			"こうら"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "網羅 is read もうら: to cover everything without omission. 網 is もう, as in 通信網 (つうしんもう); こう is the reading of the similar-looking 綱, as in 要綱 (ようこう), so こうら and こうろ are out. 羅 is ら, as in 羅列 (られつ), not ろ, so もうろ is wrong too.",
+			"ja": "「網羅」は「もうら」と読み、残らず集めて収めることを表す。「網」は「通信網（つうしんもう）」と同じく「もう」と読む。「こう」は、形の似た「綱」の読み方で、「要綱（ようこう）」などに使うため、「こうら」「こうろ」は誤り。「羅」は「羅列（られつ）」と同じく「ら」と読み、「ろ」ではないので、「もうろ」も誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "網羅",
+				"reading": "もうら"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0038",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "夜学を開いて若者を教えたことが、のちの町の発展の__礎__となった。",
+		"choices": [
+			"みなもと",
+			"いしぶみ",
+			"いしがき",
+			"いしずえ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "礎 is read いしずえ: a foundation stone, and from that the foundation of something. いしぶみ is 碑 (a stone monument), いしがき is 石垣 (a stone wall) and みなもと is 源 (a source). みなもと would make sense in the sentence, but it is not a reading of 礎.",
+			"ja": "「礎」は「いしずえ」と読み、建物の土台の石、そこから物事の基礎を表す。「いしぶみ」は「碑」で、文字を刻んで記念に建てた石、「いしがき」は「石垣」で、石を積み上げた壁を表す。「みなもと」は「源」で、文の意味には合うが「礎」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "礎",
+				"reading": "いしずえ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0039",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "二枚の写真を__巧妙__に合成した絵はがきが、本物の風景として出回っていた。",
+		"choices": [
+			"きゅうみょう",
+			"こうみょう",
+			"こうしょう",
+			"こうびょう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "巧妙 is read こうみょう: clever and skilful, here of the way two photographs were combined. 巧 is こう, as in 技巧 (ぎこう); きゅう belongs to the similar-looking 朽, as in 不朽 (ふきゅう). 妙 is みょう, as in 微妙 (びみょう); しょう and びょう come from other characters containing 少, such as 抄 (しょう) and 秒 (びょう).",
+			"ja": "「巧妙」は「こうみょう」と読み、やり方が非常にうまいことを表す。「巧」は「技巧（ぎこう）」と同じく「こう」と読む。「きゅう」は形の似た「朽」の読み方で、「不朽（ふきゅう）」などに使う。「妙」は「微妙（びみょう）」と同じく「みょう」と読む。「しょう」は「抄」、「びょう」は「秒」のように、同じ「少」を含む別の漢字の読み方である。"
+		},
+		"tests": {
+			"word": {
+				"form": "巧妙",
+				"reading": "こうみょう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0040",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "大きなくしゃみをした__拍子__に、眼鏡が外れて床に落ちた。",
+		"choices": [
+			"はくじ",
+			"ひょうじ",
+			"はくしゅ",
+			"ひょうし"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "拍子 is read ひょうし. It means a beat in music, and in the form 〜た拍子に 'just as, at the moment of doing'. 拍 is はく in 拍手 (はくしゅ, applause), which is where はくじ and はくしゅ come from, but it is ひょう in 拍子. ひょうじ is 表示 (display); 子 is not voiced in this word.",
+			"ja": "「拍子」は「ひょうし」と読む。音楽のリズムのほか、「〜た拍子に」の形で「〜したはずみに」という意味を表す。「拍」は「拍手（はくしゅ）」では「はく」と読むが、この語では「ひょう」となるので、「はくじ」「はくしゅ」は合わない。「ひょうじ」は「表示」である。この語の「子」は「し」と読み、濁らない。"
+		},
+		"tests": {
+			"word": {
+				"form": "拍子",
+				"reading": "ひょうし"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0041",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "干したしいたけには、うま味が__凝縮__されている。",
+		"choices": [
+			"ぎしゅく",
+			"あっしゅく",
+			"ぎょうしゅく",
+			"きょうしゅく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "凝縮 is read ぎょうしゅく: being condensed, concentrated into something small. きょうしゅく is 恐縮 (feeling obliged or embarrassed). ぎしゅく gives 凝 the reading of its right-hand part 疑 (ぎ). あっしゅく is 圧縮 (compression), close in meaning but written with 圧.",
+			"ja": "「凝縮」は「ぎょうしゅく」と読み、散らばっていたものや成分が一か所に縮まって濃くなることを表す。「きょうしゅく」は「恐縮」で、申し訳なく思うこと。「ぎしゅく」は、「凝」の右側の「疑」につられた読み方である。「あっしゅく」は「圧縮」で、意味は近いが、「凝」ではなく「圧」を使う別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "凝縮",
+				"reading": "ぎょうしゅく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0042",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "展示室には、明治から現代に至る看板の__変遷__を示す写真が並んでいる。",
+		"choices": [
+			"へんてん",
+			"へんせん",
+			"へんかん",
+			"へんぜん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "変遷 is read へんせん: the changes something goes through over the years. へんかん is 変換 (conversion) or 返還 (return); 遷 looks like 還, which is read かん. へんてん is 変転 (constant change), close in meaning but a different word. 遷 is せん, as in 遷都 (せんと), and is not voiced in this word, so へんぜん is wrong.",
+			"ja": "「変遷」は「へんせん」と読み、時とともに移り変わることを表す。「へんかん」は「変換」や「返還」の読み方で、「遷」と形の似た「還」と取り違えたもの。「へんてん」は「変転」で、意味は近いが別の語である。「遷」は「遷都（せんと）」と同じく「せん」で、この語では濁らないので、「へんぜん」も誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "変遷",
+				"reading": "へんせん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0043",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "縁側で茶を飲む夕方のひとときが、祖父にとって何よりの__憩い__だった。",
+		"choices": [
+			"いこい",
+			"つどい",
+			"さいわい",
+			"うれい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "憩い is read いこい: rest and relaxation. つどい is 集い (a gathering); 憩いの場 and 集いの場 are both common, so the two are easily mixed up. さいわい is 幸い (good fortune) and うれい is 憂い (sorrow, anxiety), written with a character that looks rather like 憩.",
+			"ja": "「憩い」は「いこい」と読み、ゆったりとくつろいで休むことを表す。「つどい」は「集い」で、人々が集まること。「憩いの場」「集いの場」のように似た使い方をするので混同しやすいが、別の語である。「さいわい」は「幸い」で、幸せなこと、「うれい」は、字の形がやや似ている「憂い」で、悲しみや心配を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "憩い",
+				"reading": "いこい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0044",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "輸入に頼るこの工場の利益は、__為替__の変動に大きく左右される。",
+		"choices": [
+			"りょうがえ",
+			"かわせ",
+			"いたい",
+			"ためがえ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "為替 is read かわせ, a special reading of the word as a whole: money exchange, here the exchange rate between currencies. りょうがえ is 両替 (changing money), related in meaning but another word. ためがえ and いたい read the characters one by one (為 ため or い as in 行為, 替 かえ or たい as in 代替), which does not work for this word.",
+			"ja": "「為替」は語全体で「かわせ」と読む特別な読み方で、ここでは異なる通貨を交換するときの相場を指す。「りょうがえ」は「両替」で、意味は関係するが別の語である。「ためがえ」は訓読み、「いたい」は「行為」の「い」と「代替」の「たい」を並べたものだが、この語は一字ずつの読み方では読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "為替",
+				"reading": "かわせ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0045",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この資料室の古文書は、事前に申請すれば誰でも__閲覧__できる。",
+		"choices": [
+			"かんらん",
+			"かいらん",
+			"せつらん",
+			"えつらん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "閲覧 is read えつらん: looking at books or documents, for example in a library. かんらん is 観覧 (watching a show or viewing exhibits), かいらん is 回覧 (passing a document round). せつらん takes 閲 for 説 (せつ), which shares a component with it.",
+			"ja": "「閲覧」は「えつらん」と読み、図書や書類などを調べたり読んだりすることを表す。「かんらん」は「観覧」で、催し物などを見ること、「かいらん」は「回覧」で、文書などを順に回して見ることを表す。「せつらん」は、「閲」を、同じ部分を持つ「説（せつ）」と取り違えた読み方である。"
+		},
+		"tests": {
+			"word": {
+				"form": "閲覧",
+				"reading": "えつらん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0046",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "隣に住む年老いた画家を__慕って__、少女は毎日のようにアトリエに通った。",
+		"choices": [
+			"いつくしんで",
+			"さそって",
+			"したって",
+			"ねぎらって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "慕う is read したう: to feel warm affection for someone and want to be near them. いつくしむ is written 慈しむ (to love and cherish someone small or weak), ねぎらう 労う (to thank someone for their trouble) and さそう 誘う (to invite). The first two are also kind feelings towards a person, but they are different words.",
+			"ja": "「慕う」は「したう」と読み、親しみや尊敬を感じて心を寄せることを表す。「いつくしむ」は「慈しむ」と書き、弱いものや幼いものをかわいがって大切にすること、「ねぎらう」は「労う」で、苦労に感謝して優しい言葉などをかけること、「さそう」は「誘う」で、一緒にするように勧めることを表す。前の二つは人を思う気持ちという点では近いが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "慕う",
+				"reading": "したう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0047",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "客席の笑い声に__紛れて__、電話の鳴る音は誰の耳にも届かなかった。",
+		"choices": [
+			"みだれて",
+			"まぎれて",
+			"かくれて",
+			"うもれて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "紛れる is read まぎれる: to be mixed in with something so that it cannot be told apart, here a ring lost in the laughter. うもれる is written 埋もれる (to be buried), かくれる 隠れる (to hide) and みだれる 乱れる (to be disordered). The first two are also about not being noticed, but they are different words.",
+			"ja": "「紛れる」は「まぎれる」と読み、ほかのものに入り交じって区別がつかなくなることを表す。「うもれる」は「埋もれる」、「かくれる」は「隠れる」、「みだれる」は「乱れる」と書く。「埋もれる」「隠れる」も見えにくくなる点では近いが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "紛れる",
+				"reading": "まぎれる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0048",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "若い住職は、長年のしきたりに__背いて__、寺の庭を誰にでも開放した。",
+		"choices": [
+			"そむいて",
+			"あざむいて",
+			"しりぞいて",
+			"うつむいて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "背く is read そむく: to go against a custom, an order or an expectation. あざむく is written 欺く (to deceive), しりぞく 退く (to step back, to retire) and うつむく 俯く (to look down).",
+			"ja": "「背く」は「そむく」と読み、しきたりや命令、期待などに反する行動を取ることを表す。「あざむく」は「欺く」でだますこと、「しりぞく」は「退く」で後ろへ下がることや地位を離れること、「うつむく」は「俯く」で下を向くことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "背く",
+				"reading": "そむく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0049",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "採点に偏りがあると指摘され、大会の事務局はただちに__是正__に乗り出した。",
+		"choices": [
+			"ていしょう",
+			"ぜしょう",
+			"ていせい",
+			"ぜせい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "是正 is read ぜせい: to put right something unfair or wrong. ていせい is 訂正 (correcting a mistake in words or figures), close in meaning but a different word. ぜしょう gives 正 its other reading, しょう, as in 正直 (しょうじき), which is not used in this word. ていしょう is 提唱 (to advocate).",
+			"ja": "「是正」は「ぜせい」と読み、不公平や誤った状態を正しく改めることを表す。「ていせい」は「訂正」で、言葉や数字の誤りを直すことを表し、意味は近いが別の語である。「正」には「正直（しょうじき）」のように「しょう」という読み方もあるが、この語では「せい」と読む。「ていしょう」は「提唱」で、意見などを唱えることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "是正",
+				"reading": "ぜせい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0050",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "早朝の__境内__には、落ち葉を掃くほうきの音だけが響いていた。",
+		"choices": [
+			"けいない",
+			"けいがい",
+			"きょうだい",
+			"けいだい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "境内 is read けいだい: the grounds of a shrine or temple. 内 is usually ない, as in 国内 (こくない), but だい in this word, so けいない is wrong. 境 is often きょう, as in 境界 (きょうかい), but in this word it is けい, so きょうだい is wrong too. けいがい would be 境外, the area outside the grounds, with 外 in place of 内.",
+			"ja": "「境内」は「けいだい」と読み、神社や寺の敷地の中を表す。「内」は「国内（こくない）」のように「ない」と読むことが多いが、この語では「だい」と読むので、「けいない」は誤り。「境」は「境界（きょうかい）」のように「きょう」と読むことが多いが、この語では「けい」と読むので、「きょうだい」も誤り。「けいがい」は「境外」で、「内」ではなく「外」の付く、敷地の外を表す語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "境内",
+				"reading": "けいだい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0051",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "遊歩道の照明を増やす案は、自治会の総会に__諮って__決めることになった。",
+		"choices": [
+			"かたって",
+			"はかって",
+			"さぐって",
+			"うかがって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "諮る is read はかる: to put a matter before a group and ask for its opinion. うかがう is written 伺う (humble: to ask, to visit), かたる 語る (to tell) and さぐる 探る (to probe). 伺う is also about asking, but it is a different word.",
+			"ja": "「諮る」は「はかる」と読み、案などを会議に出して意見を求めることを表す。「うかがう」は「伺う」で、尋ねることや訪問することをへりくだって言う語であり、意味に近いところはあるが別の語である。「かたる」は「語る」、「さぐる」は「探る」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "諮る",
+				"reading": "はかる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0052",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "相手の話を最後まで聞こうともしないのは、自信の表れではなく、ただ__傲慢__なだけだ。",
+		"choices": [
+			"ごうまん",
+			"じまん",
+			"ごまん",
+			"こうまん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "傲慢 is read ごうまん: arrogant, looking down on others. こうまん is 高慢 (haughty), a different word with a very similar meaning. 傲 has a long vowel, so ごまん is wrong; ごまん is the word in ごまんとある (there are plenty). じまん is 自慢 (boasting), which shares only the 慢.",
+			"ja": "「傲慢」は「ごうまん」と読み、おごり高ぶって人を見下す様子を表す。「こうまん」は「高慢」で、意味はよく似ているが別の語である。「傲」は「ごう」と伸ばして読むので、「ごまん」は誤り。「ごまん」は「ごまんとある」のように、非常に多いことを表す語である。「じまん」は「自慢」で、「慢」の字が共通するだけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "傲慢",
+				"reading": "ごうまん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0053",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "電話に出た姉の声は、いつになく__弾んで__いた。",
+		"choices": [
+			"しずんで",
+			"きしんで",
+			"はずんで",
+			"ひずんで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "弾む is read はずむ: to bounce, and of a voice, to be lively with joy. しずむ is 沈む (to sink, to be gloomy); a voice can sound like that too, but it is the opposite mood. ひずむ is 歪む (to be distorted) and きしむ is 軋む (to creak).",
+			"ja": "「弾む」は「はずむ」と読み、ここでは喜びで声が生き生きしていることを表す。「しずむ」は「沈む」で、「沈んだ声」とも言うが、気持ちは反対である。「ひずむ」は「歪む」と書いて形や音がゆがむこと、「きしむ」は「軋む」と書いて物がこすれ合って音を立てることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "弾む",
+				"reading": "はずむ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0054",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この薬は、病気を治すためというより、痛みを__緩和__するために使われる。",
+		"choices": [
+			"だんわ",
+			"えんわ",
+			"おんわ",
+			"かんわ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "緩和 is read かんわ: easing, making something less severe. 緩 is かん, as in 緩急 (かんきゅう). だん is the reading of 暖 and えん that of 援, two characters that look like 緩. おんわ is 温和 (mild, gentle), and だんわ also exists as 談話 (a talk).",
+			"ja": "「緩和」は「かんわ」と読み、程度を和らげることを表す。「緩」は「緩急（かんきゅう）」と同じく「かん」と読む。「だん」は「暖」、「えん」は「援」の読み方で、形の似た字と取り違えたものである。「おんわ」は「温和」で穏やかな様子を表す別の語、「だんわ」は「談話」という別の語になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "緩和",
+				"reading": "かんわ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0055",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "犬の散歩で毎朝すれ違う人と、いつからか__会釈__を交わすようになった。",
+		"choices": [
+			"かいやく",
+			"えしゃく",
+			"かいしゃく",
+			"えやく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "会釈 is read えしゃく: a slight bow of greeting. 会 is え here, as in 会得 (えとく), not the usual かい; かいしゃく is 解釈 (interpretation). やく is the reading of 訳, which has the same right-hand part as 釈; かいやく is 解約 (cancelling a contract).",
+			"ja": "「会釈」は「えしゃく」と読み、軽く頭を下げて挨拶することを表す。「会」は、この語では「会得（えとく）」と同じく「え」と読む。「かいしゃく」は「解釈」で、意味を理解することを表す別の語である。「やく」は、右側の形が同じ「訳」の読み方で、「かいやく」は「解約」という別の語になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "会釈",
+				"reading": "えしゃく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0056",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "祖母は、庭の隅に生えた名も知らぬ草まで__慈しんで__いた。",
+		"choices": [
+			"いつくしんで",
+			"いとおしんで",
+			"なつかしんで",
+			"かなしんで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "慈しむ is read いつくしむ: to love and care for tenderly. いとおしむ is close in meaning but is a different word, written 愛おしむ. なつかしむ is 懐かしむ (to think back on fondly) and かなしむ is 悲しむ (to grieve).",
+			"ja": "「慈しむ」は「いつくしむ」と読み、愛情をもって大切にすることを表す。「いとおしむ」は意味が近いが、「愛おしむ」と書く別の語である。「なつかしむ」は「懐かしむ」で昔を思って慕うこと、「かなしむ」は「悲しむ」でつらく思って嘆くことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "慈しむ",
+				"reading": "いつくしむ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0057",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "調べれば調べるほど、何を信じてよいのかわからない状態に__陥って__しまった。",
+		"choices": [
+			"きわまって",
+			"とどまって",
+			"おちいって",
+			"たちいって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "陥る is read おちいる: to fall into a bad state. たちいる is 立ち入る (to enter, to meddle), きわまる is 極まる or 窮まる (to reach an extreme, to be stuck), and とどまる is 留まる (to stay).",
+			"ja": "「陥る」は「おちいる」と読み、悪い状態にはまり込むことを表す。「たちいる」は「立ち入る」で、中に入ることや深く関わること、「きわまる」は「極まる・窮まる」で、限界に達することや行き詰まること、「とどまる」は「留まる」で、同じ所や状態から動かないことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "陥る",
+				"reading": "おちいる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0058",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "海で命を落とした仲間を__弔う__ため、漁師たちは毎年この日に沖へ舟を出す。",
+		"choices": [
+			"つぐなう",
+			"ねぎらう",
+			"とむらう",
+			"うやまう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "弔う is read とむらう: to mourn the dead and pray for them. うやまう is 敬う (to respect), ねぎらう is 労う (to thank someone for their efforts) and つぐなう is 償う (to make up for a wrong). They too are things one does out of feeling for another person, but they are different words with different characters.",
+			"ja": "「弔う」は「とむらう」と読み、人の死を悼み、死者の冥福を祈ることを表す。「うやまう」は「敬う」で尊敬すること、「ねぎらう」は「労う」で苦労に感謝していたわること、「つぐなう」は「償う」で罪や損害の埋め合わせをすることを表す。いずれも相手を思ってする行為だが、「弔」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "弔う",
+				"reading": "とむらう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0059",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "夜明け前の森の奥から、笛と太鼓の音が__厳か__に響いてきた。",
+		"choices": [
+			"しめやか",
+			"ひそか",
+			"おろそか",
+			"おごそか"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "厳か is read おごそか: solemn and dignified. おろそか looks similar in kana but is 疎か (neglectful). ひそか is 密か (secret). しめやか is close in mood, but it is a different word, used of quiet, sorrowful occasions such as funerals.",
+			"ja": "「厳か」は「おごそか」と読み、重々しく、気持ちが引き締まる様子を表す。「おろそか」は音が似ているが「疎か」で、いいかげんにすること。「ひそか」は「密か」で、人に知られないようにすること。「しめやか」は雰囲気が近いが、葬儀などがしんみりと行われる様子を表す別の語で、「厳」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "厳か",
+				"reading": "おごそか"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0060",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この会社では、午後の仕事の能率を上げるため、短い昼寝を__奨励__している。",
+		"choices": [
+			"しょうれい",
+			"そうれい",
+			"しょうらい",
+			"げきれい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "奨励 is read しょうれい: to encourage a practice as a good thing. げきれい is 激励 (to cheer someone on), which shares 励 and is close in meaning but is a different word. そうれい is, for example, 壮麗 (grand and beautiful), and しょうらい is 将来 (the future); 励 is れい here, as in 激励.",
+			"ja": "「奨励」は「しょうれい」と読み、よいこととして人に勧めることを表す。「げきれい」は「激励」で、励まして元気づけること。「励」の字が共通し、意味も近いが、別の語である。「そうれい」は「壮麗」などの読み方、「しょうらい」は「将来」などの読み方である。「奨」は「奨学金」と同じく「しょう」、「励」は「激励」と同じく「れい」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "奨励",
+				"reading": "しょうれい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0061",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "教習所の指導員が、狭い場所に車を入れるときの__模範__を見せてくれた。",
+		"choices": [
+			"きはん",
+			"もはん",
+			"もほう",
+			"ぼはん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "模範 is read もはん: a model to be copied. きはん is 規範 (a norm), which shares 範, and もほう is 模倣 (imitation), which shares 模. ぼはん uses the reading ぼ that 模 has in 規模 (きぼ), but in this word 模 is read も.",
+			"ja": "「模範」は「もはん」と読み、見習うべき手本のこと。「きはん」は「規範」で、判断や行動の基準。「もほう」は「模倣」で、まねること。どちらも同じ字を一つ含む別の語である。「模」は「規模（きぼ）」では「ぼ」と読むが、「模範」では「も」と読むので、「ぼはん」は誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "模範",
+				"reading": "もはん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0062",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "地上との通信が途絶えた後も、無人探査機は予定された観測を黙々と__遂行__していた。",
+		"choices": [
+			"すいしん",
+			"ちくこう",
+			"すいこう",
+			"ついこう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "遂行 is read すいこう: to carry a task through. すいしん is 推進 (to push something forward), a different word that is close in meaning. ついこう probably comes from 遂に (ついに), the kun reading of the same character, or from 追 (つい), which looks similar, and ちくこう from 逐 (ちく), which differs from 遂 by only a few strokes.",
+			"ja": "「遂行」は「すいこう」と読み、任務などを最後までやり通すことを表す。「すいしん」は「推進」で、物事を前へ進めること。意味は近いが別の語である。「ついこう」は、「遂に（ついに）」の訓や、形の似た「追（つい）」の読みと混同したもの、「ちくこう」は「逐（ちく）」の読みと混同したものと考えられる。「遂」は「未遂（みすい）」と同じく「すい」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "遂行",
+				"reading": "すいこう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0063",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この狭い作業場のどこに新しい窯を__据える__か、父は朝から頭を悩ませている。",
+		"choices": [
+			"そえる",
+			"すえる",
+			"そなえる",
+			"かまえる"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "据える is read すえる: to set something heavy firmly in place. そえる is 添える (to attach, to add), かまえる is 構える (to set up a house or shop, to take a stance), and そなえる is 備える (to equip, to prepare) or 供える (to offer). かまえる and そなえる are also about setting things up, but they are not readings of 据.",
+			"ja": "「据える」は「すえる」と読み、重い物などを動かないように置くことを表す。「そえる」は「添える」で、主なものに付け加えること。「かまえる」は「構える」で、店や家を持つことや、ある姿勢をとること。「そなえる」は「備える」「供える」と書く。「構える」「備える」は設けるという点で意味が近いが、「据」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "据える",
+				"reading": "すえる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0064",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "長年の航海で__培った__勘を頼りに、船長は霧の中を慎重に進んだ。",
+		"choices": [
+			"おぎなった",
+			"つちかった",
+			"やしなった",
+			"まかなった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "培う is read つちかう: to build up an ability or quality over a long time. やしなう is written 養う; 勘を養う is close in meaning, but it is a different word and not the reading of 培う. まかなう is 賄う (to cover costs or needs) and おぎなう is 補う (to make up for what is missing).",
+			"ja": "「培う」は「つちかう」と読み、長い時間をかけて能力や性質を育てることを表す。「やしなう」は「養う」と書く。「勘を養う」とも言えるので意味は近いが、「培う」の読み方ではない。「まかなう」は「賄う」で、費用や必要なものを用意すること、「おぎなう」は「補う」で、足りない分を付け足すことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "培う",
+				"reading": "つちかう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0065",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "見習いという名目で、若者の労働力を__搾取__する工房が後を絶たない。",
+		"choices": [
+			"さしゅ",
+			"さくしゅう",
+			"せっしゅ",
+			"さくしゅ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "搾取 is read さくしゅ: exploitation, taking the profit of someone's labour. さしゅ is 詐取 (obtaining something by fraud) and せっしゅ is 摂取 (taking in nutrition); both end in 取 but begin with another character. さくしゅう lengthens the vowel, but 取 is しゅ here, with a short vowel.",
+			"ja": "「搾取」は「さくしゅ」と読み、働く人に正当な報酬を払わず、利益を取り上げることを表す。「さしゅ」は「詐取」で、だまして金品を取ること、「せっしゅ」は「摂取」で、栄養などを取り入れることを表し、いずれも一字目が違う別の語である。「さくしゅう」は「しゅ」を延ばしているが、この語の「取」は短く「しゅ」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "搾取",
+				"reading": "さくしゅ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0066",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "地方の小さな酒蔵が__躍進__を遂げた陰には、一人の若い職人の工夫があった。",
+		"choices": [
+			"やくしん",
+			"はくしん",
+			"とっしん",
+			"ちょうしん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "躍進 is read やくしん: making rapid progress. 躍 is やく, as in 活躍 (かつやく). はくしん is 迫真 (true to life, as in 迫真の演技) and とっしん is 突進 (rushing forward). ちょうしん mixes 躍 up with 跳 (ちょう), its partner in 跳躍 (ちょうやく).",
+			"ja": "「躍進」は「やくしん」と読み、目立って進歩、発展することを表す。「躍」は「活躍（かつやく）」と同じく「やく」と読む。「はくしん」は「迫真」で、「迫真の演技」のように、本物のように真に迫っていること、「とっしん」は「突進」で、勢いよく突き進むことを表す別の語である。「ちょうしん」は、「跳躍（ちょうやく）」の「跳」と取り違えたものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "躍進",
+				"reading": "やくしん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0067",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "雨の日になると、祖父は納屋にこもって破れた網を__繕って__いた。",
+		"choices": [
+			"おおって",
+			"ぬって",
+			"つくろって",
+			"よそおって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "繕う is read つくろう: to mend something torn. ぬう is 縫う (to sew); it looks similar and is close in meaning, but it is a different character. おおう is 覆う (to cover) and よそおう is 装う (to dress up; to pretend).",
+			"ja": "「繕う」は「つくろう」と読み、破れたり壊れたりした所を直すことを表す。「ぬう」は「縫う」と書き、字の形も意味も近いが別の語である。「おおう」は「覆う」で、かぶせて隠すこと、「よそおう」は「装う」で、身なりを整えることや、ふりをすることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "繕う",
+				"reading": "つくろう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0068",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "裁判長は、傍聴に来た生徒にもわかるように、判決の__趣旨__をかみ砕いて説明した。",
+		"choices": [
+			"しゅこう",
+			"しゅし",
+			"ようし",
+			"しゅい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "趣旨 is read しゅし: the main point or purpose of something. ようし is 要旨 (a summary of the main points), しゅい 趣意 (the intention behind something) and しゅこう 趣向 (an inventive idea or design); each shares one character with 趣旨, but the other one differs. 趣意 is close in meaning, yet it is a different word.",
+			"ja": "「趣旨」は「しゅし」と読み、物事の中心となる考えやねらいを表す。「ようし」は「要旨」で、文章や話の主な内容を短くまとめたもの、「しゅい」は「趣意」で、物事をしようとする考えや目的、「しゅこう」は「趣向」で、おもしろくするための工夫を表す。いずれも一字が同じで、特に「趣意」は意味も近いが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "趣旨",
+				"reading": "しゅし"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0069",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "大口の注文が続き、町外れの小さな印刷所の懐は久しぶりに__潤った__。",
+		"choices": [
+			"ただよった",
+			"にぎわった",
+			"ととのった",
+			"うるおった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "潤う is read うるおう: to be moistened, and by extension to profit; 懐が潤う is to have more money in one's pocket. にぎわう is 賑わう (to be crowded and lively), ただよう is 漂う (to drift), which shares the water radical with 潤, and ととのう is 整う (to be in order).",
+			"ja": "「潤う」は「うるおう」と読み、水分を含むことのほか、「懐が潤う」のように、利益を得て豊かになることも表す。「にぎわう」は「賑わう」と書き、人が集まって活気があることを表す。「ただよう」は「漂う」で、浮かんで揺れ動くこと、「ととのう」は「整う」で、きちんとそろうことを表す。「漂」は「潤」と同じ部首だが、別の字である。"
+		},
+		"tests": {
+			"word": {
+				"form": "潤う",
+				"reading": "うるおう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0070",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "弟は、賭け事には二度と手を出さないと、父の墓前で__誓った__。",
+		"choices": [
+			"ちかった",
+			"いのった",
+			"ちぎった",
+			"ねがった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "誓う is read ちかう: to vow, to promise firmly before a person or a god. ちぎる is written 契る (to pledge oneself to each other); the meaning is close, but the word is a different one. いのる is 祈る (to pray) and ねがう 願う (to wish); both can be done at a grave, but neither is the reading of 誓.",
+			"ja": "「誓う」は「ちかう」と読み、必ず守ると固く約束することを表す。「ちぎる」は「契る」と書き、互いに固く約束するという近い意味を持つが、別の語である。「いのる」は「祈る」、「ねがう」は「願う」で、墓前ですることとしては自然でも、「誓」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "誓う",
+				"reading": "ちかう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0071",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ラクダのこぶに__蓄えられて__いるのは、水ではなく脂肪である。",
+		"choices": [
+			"とらえられて",
+			"たくわえられて",
+			"おさえられて",
+			"くわえられて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "蓄える is read たくわえる: to store up for later. くわえる is 加える (to add), which differs from it by one sound at the start. おさえる is 抑える or 押さえる (to hold down, to keep in check) and とらえる is 捕らえる (to catch).",
+			"ja": "「蓄える」は「たくわえる」と読み、後で使うためにためておくことを表す。「くわえる」は「加える」と書き、足すことを表す。初めの「た」がないだけなので間違えやすい。「おさえる」は「抑える・押さえる」で、動きや勢いを止めること、「とらえる」は「捕らえる」で、逃げようとするものをつかまえることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "蓄える",
+				"reading": "たくわえる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0072",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "店主は、だしの材料を明かすことを、最後まで__拒んだ__。",
+		"choices": [
+			"うらんだ",
+			"おしんだ",
+			"こばんだ",
+			"はばんだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "拒む is read こばむ: to refuse. はばむ is 阻む (to block someone's way), which differs from it by one sound. おしむ is 惜しむ (to be unwilling to part with something) and うらむ is 恨む (to bear a grudge).",
+			"ja": "「拒む」は「こばむ」と読み、要求や頼みを断ることを表す。「はばむ」は「阻む」と書き、進もうとするものを妨げることで、音が似ているので注意したい。「おしむ」は「惜しむ」で出すのを嫌がること、「うらむ」は「恨む」で相手を憎く思い続けることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "拒む",
+				"reading": "こばむ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0073",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "ふだんは気難しい祖父も、孫と将棋を指すときだけは__朗らか__になる。",
+		"choices": [
+			"やすらか",
+			"なめらか",
+			"おおらか",
+			"ほがらか"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "朗らか is read ほがらか: cheerful and bright. おおらか means easy-going, not fussing over details; やすらか is written 安らか and means peaceful, free from worry; なめらか is written 滑らか and means smooth. All end in らか, so the first part has to be known.",
+			"ja": "「朗らか」は「ほがらか」と読み、性格や表情が明るく、晴れやかな様子を表す。「おおらか」は細かいことにこだわらない様子、「やすらか」は「安らか」と書き、心配がなく穏やかな様子、「なめらか」は「滑らか」と書き、表面や動きに引っ掛かりがない様子を表す。終わりの形はどれも同じなので、前の部分の読みを正しく覚えておきたい。"
+		},
+		"tests": {
+			"word": {
+				"form": "朗らか",
+				"reading": "ほがらか"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0074",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "雨上がりの湖面が、__淡い__紫色に染まっている。",
+		"choices": [
+			"うすい",
+			"あわい",
+			"にぶい",
+			"あおい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "淡い is read あわい: (of a colour, light, hope) faint, pale. うすい is written 薄い and also means pale, so it would fit the scene, but 淡い is not read that way. あおい is 青い (blue) and にぶい is 鈍い (dull).",
+			"ja": "「淡い」は「あわい」と読み、色や光などがかすかで濃くない様子を表す。「うすい」は「薄い」と書く別の語で、色が濃くないという意味は近いが、「淡い」を「うすい」とは読まない。「あおい」は「青い」、「にぶい」は「鈍い」で、光や動きなどに鋭さがない様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "淡い",
+				"reading": "あわい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0075",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "編集長は、発売を遅らせることには同意したが、追加の費用を出すことは__渋った__。",
+		"choices": [
+			"ねばった",
+			"ねぎった",
+			"しぼった",
+			"しぶった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "渋る is read しぶる: to be reluctant to do something. しぼる is 絞る (to squeeze, to narrow down), ねぎる is 値切る (to beat down a price) and ねばる is 粘る (to be sticky, to persevere).",
+			"ja": "「渋る」は「しぶる」と読み、気が進まず、なかなかしようとしないことを表す。「しぼる」は「絞る」で水分を出すことや範囲を狭めること、「ねぎる」は「値切る」で値段を下げさせること、「ねばる」は「粘る」で粘り気があることや、諦めずに頑張ることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "渋る",
+				"reading": "しぶる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0076",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この店では、現金の__出納__は必ず二人で行うことになっている。",
+		"choices": [
+			"しゅつどう",
+			"すいどう",
+			"すいとう",
+			"しゅっとう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "出納 is read すいとう: taking in and paying out money. 出 is すい and 納 is とう in this word, although しゅつ and のう are far more common readings of the two characters. しゅっとう is 出頭 (appearing before an authority), すいどう 水道 (water supply), and しゅつどう 出動 (being sent out, as of fire engines).",
+			"ja": "「出納」は「すいとう」と読み、金銭の出し入れを表す。「出」は「しゅつ」、「納」は「のう」と読むことが多いが、この語では「すい」「とう」と読む。「しゅっとう」は「出頭」で役所などに出向くこと、「すいどう」は「水道」、「しゅつどう」は「出動」で消防隊などが現場へ出ていくことを表し、いずれも別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "出納",
+				"reading": "すいとう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0077",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "三年に及ぶ裁判の__発端__は、塀の高さをめぐる隣人同士の口論だった。",
+		"choices": [
+			"ほっそく",
+			"ほっさ",
+			"ほつだん",
+			"ほったん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "発端 is read ほったん: how something began. 発 is ほっ in this word, not the more common はつ, and 端 is たん without voicing, so ほつだん is out. ほっそく is 発足 (the launch of an organisation) and ほっさ is 発作 (a fit or attack); both begin with ほっ as well, but they are other words.",
+			"ja": "「発端」は「ほったん」と読み、物事の始まりを表す。「発」はこの語では「ほっ」とつまり、「端」は「たん」と濁らずに読むので、「ほつだん」は誤りである。「ほっそく」は「発足」で組織などが活動を始めること、「ほっさ」は「発作」で症状が急に起こることを表す。同じ「ほっ」で始まるが別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "発端",
+				"reading": "ほったん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0078",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "クモは葉の陰に身を潜め、__獲物__が網にかかるのをじっと待っている。",
+		"choices": [
+			"えもの",
+			"けもの",
+			"くせもの",
+			"しろもの"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "獲物 is read えもの: something caught in hunting or fishing, prey. けもの is written 獣 (a beast), しろもの 代物 (a thing, often with a judgement about it), and くせもの 曲者 (a suspicious or crafty person). けもの is tempting because hunting is about beasts, but it is not a reading of 獲物.",
+			"ja": "「獲物」は「えもの」と読み、狩りや漁で捕らえるもの、捕らえたものを表す。「けもの」は「獣」で、狩りの対象になることはあるが、「獲物」の読み方ではない。「しろもの」は「代物」で評価の対象となる物や人、「くせもの」は「曲者」で怪しい者や油断できない者のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "獲物",
+				"reading": "えもの"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0079",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "祭りの__余韻__がまだ漂う早朝の広場で、屋台の片付けが始まった。",
+		"choices": [
+			"ようおん",
+			"よいん",
+			"よういん",
+			"よおん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "余韻 is read よいん: the feeling or resonance that lingers after something has ended. 韻 is いん; おん is the reading of 音, which is part of the character. 余 is a short よ, so よういん (要因, a factor) and ようおん (拗音, sounds such as きゃ) are out.",
+			"ja": "「余韻」は「よいん」と読み、物事が終わった後に残る味わいや響きを表す。「韻」は「いん」と読む。「おん」は、この字の一部である「音」の読み方である。「余」は短く「よ」と読むので、「よういん（要因）」や「ようおん（拗音）」とは違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "余韻",
+				"reading": "よいん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0080",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "土器の底の焦げ跡は、当時の人々が木の実を煮ていたことを__示唆__している。",
+		"choices": [
+			"しじ",
+			"じさん",
+			"しさん",
+			"しさ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "示唆 is read しさ: suggesting or hinting at something. 示 is し here and 唆 is a short さ. しじ is 指示 (instructions), which shares the character 示, しさん is 試算 (a trial calculation) or 資産 (assets), and じさん is 持参 (bringing something along).",
+			"ja": "「示唆」は「しさ」と読み、それとなく示すことを表す。この語の「示」は「し」、「唆」は短く「さ」と読み、「ん」は付かない。「しじ」は同じ「示」を使う「指示」で、人にするべきことを伝えることを表す。「しさん」は「試算」や「資産」、「じさん」は「持参」で、いずれも別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "示唆",
+				"reading": "しさ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0081",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この盆地は雪解け水が__潤沢__で、昔から酒造りが盛んに行われてきた。",
+		"choices": [
+			"じゅんたく",
+			"かんたく",
+			"じゅうたく",
+			"じゅんだく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "潤沢 is read じゅんたく: abundant, in ample supply. 潤 is じゅん, as in 利潤 (りじゅん), and 沢 is たく without voicing, so じゅんだく is out. じゅうたく is 住宅 (housing). かんたく is 干拓 (draining land from the sea); it is tempting because 間 (かん) looks like the right-hand part of 潤.",
+			"ja": "「潤沢」は「じゅんたく」と読み、物が豊富にあることを表す。「潤」は「利潤（りじゅん）」と同じく「じゅん」と読み、「沢」は濁らずに「たく」と読むので、「じゅんだく」は誤りである。「じゅうたく」は「住宅」、「かんたく」は「干拓」で別の語である。「潤」の右側の部分は「間（かん）」と形が似ているので注意したい。"
+		},
+		"tests": {
+			"word": {
+				"form": "潤沢",
+				"reading": "じゅんたく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0082",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "保護した子猫の引き取り手を募ったところ、町役場に電話が__殺到__した。",
+		"choices": [
+			"せっとう",
+			"さいとう",
+			"さっとう",
+			"しゅっとう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "殺到 is read さっとう: a great many people or things pouring in at once. 殺 is さつ here, shortened to さっ before 到; in 相殺 (そうさい) it is さい, which makes さいとう tempting, but not in this word. せっとう is 窃盗 (theft) and しゅっとう is 出頭 (reporting to the authorities).",
+			"ja": "「殺到」は「さっとう」と読み、多くの人や物が一度に押し寄せることを表す。「殺」の「さつ」が「到」の前で「さっ」と詰まる。「相殺（そうさい）」では「殺」を「さい」と読むが、この語では「さいとう」とはならない。「せっとう」は「窃盗」、「しゅっとう」は「出頭」で、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "殺到",
+				"reading": "さっとう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0083",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "講演の最後に、教授は自らの研究の失敗にも率直に__言及__した。",
+		"choices": [
+			"げんきょう",
+			"げんきゅう",
+			"げんじゅう",
+			"ごんきゅう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "言及 is read げんきゅう: to touch on or refer to a matter. 言 is ごん in 伝言 (でんごん), but げん in this word. げんじゅう is 厳重 (strict) and げんきょう is 現況 (the present state) or 元凶 (the main culprit).",
+			"ja": "「言及」は「げんきゅう」と読み、話や文章の中で、ある事柄に触れることを表す。「言」は「伝言（でんごん）」では「ごん」と読むが、この語では「げん」である。「げんじゅう」は「厳重」、「げんきょう」は「現況」や「元凶」で、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "言及",
+				"reading": "げんきゅう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0084",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この随筆は、田舎暮らしに対する都会人の__偏見__を、ユーモアを交えて描いている。",
+		"choices": [
+			"へんかん",
+			"へんげん",
+			"ひんけん",
+			"へんけん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "偏見 is read へんけん: a biased view. 見 is けん here, without voicing. へんげん is 変幻 (constant transformation), へんかん is 変換 (conversion) or 返還 (return), and ひんけん mistakes 偏 for a character read ひん.",
+			"ja": "「偏見」は「へんけん」と読み、公平でない、偏った見方を表す。「見」は濁らずに「けん」と読む。「へんげん」は「変幻」、「へんかん」は「変換」や「返還」で、別の語である。「ひんけん」は、「偏」の読みを「ひん」と取り違えたものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "偏見",
+				"reading": "へんけん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0085",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "本堂の修理のためのご寄付は、門の脇の受付で__承ります__。",
+		"choices": [
+			"うけたまわります",
+			"たてまつります",
+			"うけとります",
+			"たまわります"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "承る is read うけたまわる: a humble word for 受ける, 引き受ける or 聞く. うけとります is 受け取ります, close in meaning but not a reading of 承. たまわります is 賜ります (to be granted something by a superior), and たてまつります is 奉ります (to offer up respectfully).",
+			"ja": "「承る」は「うけたまわる」と読み、「受ける」「引き受ける」「聞く」などの謙譲語である。「うけとります」は「受け取ります」で、意味は近いが「承」の読みではない。「たまわります」は「賜ります」で、目上の人から物をいただくこと、「たてまつります」は「奉ります」で、差し上げることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "承る",
+				"reading": "うけたまわる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0086",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "庭の柿を取ってこようと兄たちを__唆した__のは、いつもおとなしい末の弟だった。",
+		"choices": [
+			"まどわした",
+			"そそのかした",
+			"うながした",
+			"おびやかした"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "唆す is read そそのかす: to egg someone on to do something wrong. うながした is 促した (urged), まどわした is 惑わした (led astray, confused) and おびやかした is 脅かした (threatened). The first two are close in meaning, but they are written with other characters.",
+			"ja": "「唆す」は「そそのかす」と読み、おだてたり誘ったりして、よくないことをさせることを表す。「うながした」は「促した」、「まどわした」は「惑わした」、「おびやかした」は「脅かした」と書く。「促す」「惑わす」は意味に近いところがあるが、別の漢字を使う語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "唆す",
+				"reading": "そそのかす"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0087",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "先祖の墓の管理料を、そうとは知らずに何年も__滞納__していた。",
+		"choices": [
+			"たいとう",
+			"しゅうのう",
+			"たいのう",
+			"えんのう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "滞納 is read たいのう: failing to pay by the due date. えんのう is 延納 (paying later, with the date put off) and しゅうのう is 収納 (storage, or receiving payment); both also end in 納, but begin with a different character. たいとう is 対等 (equal); 納 is read とう in 出納 (すいとう), but not in this word.",
+			"ja": "「滞納」は「たいのう」と読み、納めるべき金を期限が過ぎても納めないことを表す。「えんのう」は「延納」で、期限を延ばして納めること、「しゅうのう」は「収納」で、どちらも「納」の字を含むが別の語である。「納」は「出納（すいとう）」では「とう」と読むが、この語では「のう」である。「たいとう」は「対等」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "滞納",
+				"reading": "たいのう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0088",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "父は会長という肩書に少しも__執着__せず、あっさりと後進に道を譲った。",
+		"choices": [
+			"しゅうちゃく",
+			"せっちゃく",
+			"ていちゃく",
+			"しゅうしん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "執着 is read しゅうちゃく: clinging to something and being unable to let it go. 執 is しゅう here, not しつ as in 執筆 (しっぴつ, from しつ). しゅうしん is written 執心, a word close in meaning but not a reading of 執着. ていちゃく is 定着 (taking root, becoming established) and せっちゃく is 接着 (gluing things together).",
+			"ja": "「執着」は「しゅうちゃく」と読み、物事に強く心がとらわれて離れられないことを表す。「執」は「執筆（しっぴつ）」では「しつ」の系統の読み方だが、この語では「しゅう」と読む。「しゅうしん」は「執心」と書き、意味は近いが別の語である。「ていちゃく」は「定着」で、しっかりと根づくこと、「せっちゃく」は「接着」で、物と物をくっつけることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "執着",
+				"reading": "しゅうちゃく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0089",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "隣の工房とは、足りない材料を__融通__し合う間柄だ。",
+		"choices": [
+			"りゅうつう",
+			"ゆうずう",
+			"ゆうつう",
+			"りゅうずう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "融通 is read ゆうずう: letting someone have money or goods they need. It also means flexibility, as in 融通が利く. 融 is ゆう, as in 金融 (きんゆう), and 通 is ずう in this word, not the usual つう. りゅうつう is 流通 (circulation of goods), and りゅうずう mixes the two words up.",
+			"ja": "「融通」は「ゆうずう」と読み、ここでは必要な物や金を互いに都合することを表す。「融通が利く」のように、その場に応じて対処できるという意味もある。「融」は「金融（きんゆう）」と同じく「ゆう」で、「通」はこの語では「つう」ではなく「ずう」と読む。「りゅうつう」は「流通」で、商品などが広く行き渡ることを表す別の語である。「りゅうずう」は、その二語の読み方を混同したものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "融通",
+				"reading": "ゆうずう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0090",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "古い宿帳を順に見ていくと、この町を訪れる人の数の__推移__が手に取るようにわかる。",
+		"choices": [
+			"ついい",
+			"へんい",
+			"すいい",
+			"てんい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "推移 is read すいい: change over the course of time. 推 is すい, as in 推測 (すいそく); ついい gives it the reading of 追, which has a different left part. てんい is 転移 (spreading to another place) and へんい is 変異 or 変移 (variation, change); these share 移 or an idea of change with 推移 but are different words.",
+			"ja": "「推移」は「すいい」と読み、時間とともに状態が移り変わることを表す。「推」は「推測（すいそく）」と同じく「すい」で、「ついい」は形の似た「追」などの読み方と取り違えたものである。「てんい」は「転移」で、場所が他へ移ること、「へんい」は「変異」「変移」で、変わることを表すが、いずれも「推移」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "推移",
+				"reading": "すいい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0091",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "港まで見送りに来た妹の顔を見て、島を出る決心が__鈍り__そうになった。",
+		"choices": [
+			"おとり",
+			"くもり",
+			"しぶり",
+			"にぶり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "鈍る is read にぶる here: to grow weaker or less sharp; 決心が鈍る is to waver in one's resolve. くもる is 曇る (to cloud over), しぶる is 渋る (to be reluctant to do something) and おとる is 劣る (to be inferior). しぶる is near in mood, but it is written with a different character.",
+			"ja": "「鈍る」はここでは「にぶる」と読み、勢いや鋭さが弱まることを表す。「決心が鈍る」は、決めたことに迷いが出ること。「くもる」は「曇る」で光や表情が明るさを失うこと、「しぶる」は「渋る」で気が進まずぐずぐずすること、「おとる」は「劣る」で他より下であることを表す。「しぶる」は気持ちの面で似ているが、使う漢字が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "鈍る",
+				"reading": "にぶる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0092",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "橋の設計に__携わった__人々の名が、欄干の裏側に小さく刻まれている。",
+		"choices": [
+			"そなわった",
+			"まじわった",
+			"かかわった",
+			"たずさわった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "携わる is read たずさわる: to take part in some work. かかわる, written 関わる, is close in meaning, but it is not a reading of 携. まじわる is 交わる (to cross, to associate with) and そなわる is 備わる (to be provided with, to possess by nature).",
+			"ja": "「携わる」は「たずさわる」と読み、ある仕事や事業に関係して働くことを表す。「かかわる」は「関わる」と書き、意味は近いが「携」の読み方ではない。「まじわる」は「交わる」で、交差することや付き合うこと、「そなわる」は「備わる」で、設備や才能などが身についていることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "携わる",
+				"reading": "たずさわる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0093",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "発掘の進み具合は、現場の入り口の掲示板で__随時__お知らせしています。",
+		"choices": [
+			"てきじ",
+			"じょうじ",
+			"ずいじ",
+			"ちくじ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "随時 is read ずいじ: at any time, whenever there is a need. 随 is ずい, as in 随筆 (ずいひつ). ちくじ is 逐次 (one after another, in order), てきじ is 適時 (at the right moment) and じょうじ is 常時 (at all times); all are about time, but they are different words.",
+			"ja": "「随時」は「ずいじ」と読み、必要に応じていつでも、という意味を表す。「随」は「随筆（ずいひつ）」と同じく「ずい」と読む。「ちくじ」は「逐次」で順を追って次々に、「てきじ」は「適時」でちょうどよい時に、「じょうじ」は「常時」でいつも絶えず、という意味の別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "随時",
+				"reading": "ずいじ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0094",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この離島では、必要な電気の大半を風力発電で__賄って__いる。",
+		"choices": [
+			"おぎなって",
+			"まかなって",
+			"うしなって",
+			"つぐなって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "賄う is read まかなう: to meet a need out of what one has available. おぎなう is written 補う (to make up for a shortage), つぐなう 償う (to make amends) and うしなう 失う (to lose). 補う is close in meaning, but it is not a reading of 賄.",
+			"ja": "「賄う」は「まかなう」と読み、必要な費用や物を、限られた手段の中で用意して間に合わせることを表す。「おぎなう」は「補う」と書き、足りない分を満たすことで、意味は近いが「賄」の読み方ではない。「つぐなう」は「償う」、「うしなう」は「失う」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "賄う",
+				"reading": "まかなう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0095",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "長年日の当たる窓辺に置かれていた本は、背表紙の色あせが__甚だしい__。",
+		"choices": [
+			"おびただしい",
+			"はなばだしい",
+			"あわただしい",
+			"はなはだしい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "甚だしい is read はなはだしい: extreme, usually of something bad. はなばだしい, with ば, is a common slip and not a word. おびただしい is an enormous number or amount and is usually written in kana, and あわただしい is written 慌ただしい (hurried, busy).",
+			"ja": "「甚だしい」は「はなはだしい」と読み、程度が普通をはるかに超えていることを、多くは好ましくない事柄について言う。「はなばだしい」は濁る音を間違えた形で、このような語はない。「おびただしい」は数や量が非常に多いことを表す語で、ふつう平仮名で書く。「あわただしい」は「慌ただしい」と書き、落ち着かず忙しい様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "甚だしい",
+				"reading": "はなはだしい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0096",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "始発列車が止まったのは、線路脇の斜面で__雪崩__が起きたためだった。",
+		"choices": [
+			"しぐれ",
+			"ふぶき",
+			"なだれ",
+			"つらら"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "雪崩 is read なだれ: a mass of snow sliding down a slope. It is a special reading given to the two characters together. ふぶき is written 吹雪 (snowstorm), しぐれ 時雨 (passing rain in late autumn and early winter) and つらら 氷柱 (icicle); these too are special readings of whole words.",
+			"ja": "「雪崩」は「なだれ」と読み、斜面に積もった雪が崩れ落ちることを表す。二字全体に当てられた特別な読み方である。「ふぶき」は「吹雪」、「しぐれ」は「時雨」、「つらら」は「氷柱」と書く。いずれも同じように、二字全体に当てられた読み方をする別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "雪崩",
+				"reading": "なだれ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0097",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この陶芸家は、製法の伝わっていない幻の青色に、三十年前から__挑んで__いる。",
+		"choices": [
+			"いどんで",
+			"のぞんで",
+			"からんで",
+			"はげんで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "挑む is read いどむ: to take on something difficult. はげむ is written 励む (to work hard at), のぞむ 臨む (to face, to attend) or 望む (to wish for), and からむ 絡む (to get entangled). 臨む and 励む are used in similar situations, but they are different words.",
+			"ja": "「挑む」は「いどむ」と読み、困難なことに立ち向かうことを表す。「はげむ」は「励む」、「のぞむ」は「臨む」や「望む」、「からむ」は「絡む」と書く。「試合に臨む」「練習に励む」のように似た場面で使う語もあるが、「挑」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "挑む",
+				"reading": "いどむ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0098",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "町を南北に__貫く__大通りは、昔の運河を埋め立てて造られたものだ。",
+		"choices": [
+			"つらぬく",
+			"みちびく",
+			"かたむく",
+			"あざむく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "貫く is read つらぬく: to run right through something, or to carry a belief through to the end. みちびく is written 導く (to guide), あざむく 欺く (to deceive) and かたむく 傾く (to lean).",
+			"ja": "「貫く」は「つらぬく」と読み、ここでは端から端まで通り抜けていることを表す。「信念を貫く」のように、最後まで変えずに保つという意味もある。「みちびく」は「導く」、「あざむく」は「欺く」、「かたむく」は「傾く」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "貫く",
+				"reading": "つらぬく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0099",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "電気代の値上がり分は、空調を新しくしたことによる節電の効果でほぼ__相殺__された。",
+		"choices": [
+			"しょうさい",
+			"そうさい",
+			"そうさく",
+			"しょうさつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "相殺 is read そうさい: two things cancelling each other out. 相 is そう here, not しょう as in 首相 (しゅしょう), and 殺 is さい here, not the usual さつ. しょうさい is 詳細 (details) and そうさく is 捜索 (a search) or 創作 (creative work); しょうさつ wrongly combines other readings of the two characters. The reading そうさつ also exists, originally for killing each other; in this sense そうさい is standard.",
+			"ja": "「相殺」は「そうさい」と読み、プラスとマイナスが互いに打ち消し合うことを表す。「相」はここでは「首相（しゅしょう）」のような「しょう」ではなく「そう」、「殺」は一般的な「さつ」ではなく「さい」と読む。「しょうさい」は「詳細」など、「そうさく」は「捜索」「創作」などの別の語である。「しょうさつ」は「相」「殺」の別の音を組み合わせた誤りである。なお、「そうさつ」という読みもあるが、もとは殺し合うことを表す語で、この意味では「そうさい」が標準である。"
+		},
+		"tests": {
+			"word": {
+				"form": "相殺",
+				"reading": "そうさい"
 			}
 		}
 	}

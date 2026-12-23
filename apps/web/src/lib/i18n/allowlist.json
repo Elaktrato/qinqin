@@ -86,6 +86,11 @@
 	},
 	{
 		"file": "lib/sources/coreCredits.ts",
+		"text": "CC BY-SA 2.0 KR",
+		"reason": "A licence name (data), not prose: the Korean topic labels' licence (#209)."
+	},
+	{
+		"file": "lib/sources/coreCredits.ts",
 		"text": "Aozora Bunko",
 		"reason": "A credited source's proper name (data)."
 	},

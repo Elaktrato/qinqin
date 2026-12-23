@@ -17,7 +17,7 @@ const READER_V030_SOURCES: SourceCredit[] = [
 		name: 'Project Gutenberg',
 		url: 'https://www.gutenberg.org/',
 		license: 'Public domain in the USA',
-		notice: 'Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a Chinese or Japanese text ebook from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”'
+		notice: "Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a text ebook in the workspace's language from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”"
 	},
 	{
 		name: 'opencc-js',
@@ -255,6 +255,16 @@ describe('featureCredits', () => {
 		expect(starter.license).toBe('CC BY 4.0');
 		expect(starter.attribution).toBe('qinqin contributors, CC BY 4.0');
 		expect(starter.notice).toMatch(/reviewed by agents acting as native-speaker teachers/);
+	});
+
+	it('credits the Korean topic labels under the Basic Korean Dictionary licence and says only agents reviewed them (#209)', () => {
+		const ko = coreCredits.find((credit) => credit.name === 'qinqin Korean topic labels')!;
+		expect(ko).toBeDefined();
+		expect(ko.license).toBe('CC BY-SA 2.0 KR');
+		expect(ko.attribution).toMatch(/Basic Korean Dictionary/);
+		expect(ko.notice).toMatch(
+			/suggested labels, checked in samples by agents acting as Korean teachers, not yet by a person/
+		);
 	});
 
 	it('credits the feature sources from the real features', () => {

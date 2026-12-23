@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Korean topic labels: the `suggested` review state and the CC BY-SA 2.0 KR licence (contract 277)
+
+- **`topics/labels.json`** (#209, Korean plan K13): a labels file may have `license` `CC-BY-SA-2.0-KR` (labels adapted
+  from the Basic Korean Dictionary keep its licence), and an agent label may have `review` `suggested` (confidence
+  0.40): the labelling agent's suggestion, which no teacher agent has reviewed yet; `by` names the labeller. A new
+  `files` case pins both. The server embeds `labels/ko.json`: the 11,613 beginner and intermediate entries of
+  `ko-words`, keyed `krdict:<id>` (homographs apart), all `suggested` until their teacher review, so a Korean course
+  fills its units by theme. No route's answer changes shape.
+
+## Lithuanian in the Reader (contract 276)
+
+- **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's
+  browse and import serve Lithuanian works to a Lithuanian workspace.
+- The suggested feeds may be Lithuanian (15min, Bernardinai.lt); the AI prompts name `lt` Lithuanian.
+
 ## Learner-test choices (contract 275)
 
 - **Goal amounts** (`goals/README.md`, `goal-amounts.json`): `flashcards:studyTime` adds the time of each finished

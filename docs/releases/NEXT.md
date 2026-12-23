@@ -19,6 +19,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
   images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
   `krdict-en`), which arrive as remote packs with this release's data.
+- **Topics for Korean words (#209).** The 11,613 beginner and intermediate words of the Basic Korean Dictionary now
+  have topics (food, family, transport …), so a Korean course can fill its units by theme; homographs are told apart
+  (사과 the apple is food, the apology greetings). Most topics come from the dictionary's own semantic categories through
+  a table written for qinqin, the rest were suggested by an agent; they are **suggested labels, checked in samples by agents acting as
+  Korean teachers, not yet by a person**. They keep the dictionary's licence, CC BY-SA 2.0 KR, and are credited apart on the Sources page.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
@@ -45,9 +50,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with English and German meanings and German meanings for 5,600 Wiktionary words (lt-words-ai, lt-forms-ai, lt-en-ai,
   lt-de-ai), and Tatoeba's Lithuanian example sentences with English or German translations, filed under the words
   (lt-sentences-tatoeba-en, lt-sentences-tatoeba-de). A word page shows the Lithuanian tables: seven cases (the locative and the vocative
-  are new rows), an adjective's genders in the singular and the plural, and the past frequentative (eidavau). The zips
-  are uploaded and pinned in a later step. Estimated levels (#203, lt-levels, "not official") give a Lithuanian
+  are new rows), an adjective's genders in the singular and the plural, and the past frequentative (eidavau). `make data`
+  and a new server's first start install them. Estimated levels (#203, lt-levels, "not official") give a Lithuanian
   workspace ≈ A1 to ≈ B2 level decks: 4,728 words placed by agents acting as teachers of Lithuanian.
+- **Lithuanian in the Reader** (#206): a Lithuanian workspace reads books, pages, Project Gutenberg works and feeds.
+  Pointing at a case form or a conjugated verb opens its word (vaikai: vaikas, skaitė: skaityti) through the form index
+  (lt-forms), each word is drawn with its accent (vaikaĩ, knygàs), and the Words tab counts words by their dictionary
+  form. Two Lithuanian news feeds are suggested: 15min and Bernardinai.lt. The browser add-on looks Lithuanian words up too.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for
@@ -136,6 +145,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words
   that differ from Indonesian, words from English, and counting words, each with a short note in English or Malay.
   Chosen for qinqin and reviewed by an agent acting as a teacher of Malaysian Malay.
+- **Ready-made Korean decks** (#209): a Korean workspace gets eight theme decks under Flashcards → Ready-made decks:
+  survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular
+  verbs, particles, loanwords and Konglish, and false friends for English and German speakers, each with a short note
+  in English or German. Every card is the exact dictionary word (사과 the apple, not the apology), and particles and
+  counters now show an English meaning instead of a romanization. The Korean meanings no longer list a sense that is
+  only a romanization, "(no equivalent expression)" or a repeat of an earlier sense, and words with an apostrophe
+  read whole again (어머니 "ma'am", not "ma&apos, am"). Drafted by an AI model, then reviewed by agents
+  acting as native-speaker teachers, not yet by a person. The words and meanings come from the Korean dictionary packs.
 - **Malay grammar lessons.** A Malay workspace gets 82 grammar lessons explained in English: six on sounds and
   spelling (with IPA), then ≈ A1 to B1, from word order, pronouns and the meN- and ber- verbs to the passive, -kan and
   -i, and formal writing, each with fill-the-gap and word-order practice. The Malay of Malaysia is taught; Indonesian
@@ -169,6 +186,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
   tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
   Administrators can upload exam packs like other packs. Once Practice exams has been opened online, every level also starts offline.
+  The pack holds 1,057 questions of all 13 types, enough for 16 full exams without a repeat, each with an explanation
+  in Japanese and English that says why the other choices are wrong. They were written by an AI model and checked by AI
+  agents acting as test takers and teachers; no native speaker has reviewed them yet. A report shows the explanations in
+  your interface language where the pack has it, otherwise in English.
 - **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
   languages you didn't pick leave the switcher (only their untouched default workspaces; the server keeps any workspace
   that holds something). Accounts made by an administrator, by invitation or through single sign-on get Setup at
