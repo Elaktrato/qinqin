@@ -663,4 +663,18 @@ describe('the Entry and Character boards (#361)', () => {
 		expect(within(words).getByRole('link', { name: /^故乡/ }).getAttribute('href')).toBe('/entry/9');
 		expect(vi.mocked(search)).toHaveBeenCalledWith('zh', '故', expect.objectContaining({ kind: 'word' }));
 	});
+	it('a Korean Hanja lists the words written with it, found by their origin (#209 K9)', async () => {
+		vi.mocked(fetchComponents).mockResolvedValue({ chars: {} } as never);
+		vi.mocked(fetchCharacters).mockResolvedValue({ chars: [] } as never);
+		vi.mocked(search).mockResolvedValue([
+			{ id: 11, written: '학교', kind: 'word', language: 'ko', source: 'origin', readings: [], senses: [] },
+			{ id: 12, written: '학생', kind: 'word', language: 'ko', source: 'origin', readings: [], senses: [] }
+		] as never);
+		getEntryMock.mockResolvedValue(entry({ kind: 'character', written: '學', language: 'ko' }));
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const words = await screen.findByRole('list', { name: 'Words written with 學 in Hanja' });
+		expect(within(words).getByRole('link', { name: /^학교/ }).getAttribute('href')).toBe('/entry/11');
+		expect(within(words).getByRole('link', { name: /^학생/ }).getAttribute('href')).toBe('/entry/12');
+		expect(vi.mocked(search)).toHaveBeenCalledWith('ko', '學', expect.objectContaining({ kind: 'word' }));
+	});
 });

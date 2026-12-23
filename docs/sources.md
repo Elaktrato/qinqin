@@ -179,6 +179,17 @@ unverified facts marked unverified) must stay the same in both places.
   Every lesson was **reviewed by agents acting as native European Portuguese teachers** (and the German pack also by
   agents acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors
   are possible.
+- **Korean grammar (beginner–intermediate)** (`ko-grammar`, type `grammar`; bundled) and **Koreanische Grammatik auf
+  Deutsch (Anfänger bis Mittelstufe)** (`ko-grammar-de`, type `grammar`; bundled; #209, K14): the same 100 grammar
+  points of standard South Korean in four levels of 25, explained in English and in German (one explanation language
+  per pack; the German pack is a translation of the English one, `translationOf`), each taught with 4–8 example
+  sentences, translations and exercise answers, and the sentence's pronunciation in Hangul where it differs from the
+  spelling, **written for qinqin by an AI model (Claude, Anthropic) and released under CC BY 4.0** (credit: "qinqin
+  contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ko-grammar` and
+  `plugins/data/ko-grammar-de`, each with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). No TOPIK material, textbook or
+  published grammar list was used: the choice and order of points are qinqin's own and the levels are estimates. Key
+  words name Basic Korean Dictionary headwords by their written form only. **Reviewed in two rounds by agents acting as native Korean
+  teachers, not yet by a person**; errors are possible.
 - **Spanish grammar (Spain, ≈ A1–B1)** (`es-grammar`, type `grammar`; bundled) and **Spanische Grammatik auf Deutsch
   (Spanien, ≈ A1–B1)** (`es-grammar-de`, type `grammar`; bundled; #207): 11 sounds-and-spelling lessons (tagged
   `pronunciation`: the sounds of the Spanish of Spain, how they are written and the IPA symbols the app uses) and the
@@ -284,7 +295,12 @@ Cyrillic transliteration), the example words are common words with an English gl
 layout facts (Korean 2-set, Russian ЙЦУКЕН and the phonetic ЯВЕРТЫ layout). The Sources page lists them under the
 feature (`FeatureDef.sources`). The Russian part (#711: stressed words with English and German glosses, hard and
 soft syllables, reading rules, italic-form notes) is likewise the project's own text, reviewed by agents acting as
-native Russian teachers, not yet by a person (`scripts/data/REVIEW.md`). The italic and handwritten letters are drawn
+native Russian teachers, not yet by a person (`scripts/data/REVIEW.md`). The Korean part (Korean plan K10: the eleven double final
+consonants, about 60 words with English and German glosses and Revised Romanization, the standard pronunciations in
+Hangul brackets and the five sound-change rules) is the project's own text too, not yet reviewed by a person
+(`scripts/data/REVIEW.md`). `hangul-strokes.json`, the stroke order and shape of the Hangul jamo for the Write mode,
+was drawn for qinqin (centre lines in a unit square, following the stroke order taught in Korean primary school and
+textbooks: top to bottom, left to right) and is CC BY 4.0 too; no stroke data was copied. The italic and handwritten letters are drawn
 with the Cyrillic font packs of #713 (PT Serif Italic, Marck Script; see "Cyrillic faces").
 
 Licence checks done at the time of writing (2026-11-26), for sources that were looked at and **not bundled**:
@@ -316,7 +332,7 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json` and `starter-pt.json` (embedded in
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json` and `starter-ms.json` (embedded in
 the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
@@ -324,15 +340,18 @@ gloss beside the English one; its 150 words come from the A1–A2 words of `ru-l
 of the installed meaning pack (`openrussian-en` or `openrussian-de`), not the list's gloss. The European Portuguese list
 (#748) names each word's `pt-words` entry by its key the same way, with an English and a German gloss; its 151 words
 are pt-PT words of `pt-levels` (A1–A2 but one), never a Brazilian word, and the card shows the meaning of
-`enwiktionary-pt-en` or `dewiktionary-pt-de` and the article the noun's `pt-words` grammar gives. The **project wrote them**: the choice and order of words, the
+`enwiktionary-pt-en` or `dewiktionary-pt-de` and the article the noun's `pt-words` grammar gives. The Malay list (#210) names each word's `enwiktionary-ms-en`
+entry by its key (the word itself), with an English gloss only (no Malay pack has German meanings); its 158 words are
+everyday Malaysian words, with local ones (masjid, kelapa, nanas, tembikai, orang utan), and
+the card shows the meaning of `enwiktionary-ms-en` (four words, matahari, sup, tiket and sofa, of `ms-en-ai`). The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724) and 151 (European Portuguese, #748) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748) and 158 (Malay, #210) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
-and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, and two German
+and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, and two German
 reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so.
 Licence confirmed by the owner on 2026-11-26.
@@ -1239,7 +1258,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` is bundled so far** (`plugins/data/ko-lemma`, K3): the rows below are the planned
+standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3) and the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above) are bundled so far**: the rows below are the planned
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
@@ -1262,7 +1281,37 @@ uploaded. Teacher-review corrections of the short meanings go into `server/tools
 data `server/tools/koreanpacks/testdata/krdict/` is an excerpt of 31 entries of the same export (CC BY-SA 2.0 KR), its
 examples, media links and unused languages removed.
 
-`node scripts/check-sources.mjs` holds the packs to this (rule n, `KOREAN_PACKS`): the docs may name them before they
+The same tool builds the fill-ins and the order (K4, K5a, K5b; the `korean-packs` workflow builds them all as release
+zips): `ko-words-wiktionary` and `enwiktionary-ko-en` from kaikki.org's extract of English Wiktionary's Korean entries
+(`https://kaikki.org/dictionary/Korean/`, the JSONL the page links; English Wiktionary's text is CC BY-SA 4.0, read
+2026-12-23 from its copyright page and kaikki.org's page, and read again into the workflow summary at every build;
+the words `ko-words` already has are not repeated); `ko-frequency` from FrequencyWords
+(`github.com/hermitdave/FrequencyWords` at commit `525f9b560de45753a5ea01069454e72e9aa541c6`, the commit the Russian
+and Portuguese lists use; `content/2018/ko/ko_full.txt`, 10,946,004 bytes, SHA-256
+`a6495622eb095d1d4cf6e934199a5cb674fbba7d8179525e273e9fcd0d4ac325`, pinned in
+`server/tools/koreanpacks/frequency-pin.json`; its README says "MIT License for code. CC-by-sa-4.0 for content", read
+2026-12-23), each eojeol's count added to the lemmas the `ko-lemma` rules give it (the rule for an ambiguous form is in
+the pack's report); and `ko-levels` from krdict's own `vocabularyLevel` (CC BY-SA 2.0 KR, so a krdict pack; only the
+order and the split of the advanced level come from `ko-frequency`, which is not copied into it). Its levels are
+labelled as the dictionary's own, not TOPIK (plan ruling 8.6). The fixtures under
+`server/tools/koreanpacks/testdata/frequency/` and `testdata/wiktionary/` are written for the tests (a list of 19 lines
+and 12 extract lines in the shape of the real files).
+
+The sentence packs `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de` (K6) are built by `go run ./tools/tatoeba
+korean` in the same `korean-packs` workflow: Tatoeba's Korean (`kor`), English and German per-language files, their
+links, tags, user languages and reviews, downloaded on the day (their URLs, sizes and SHA-256 in the run's summary) with
+Tatoeba's downloads page as read then, which must state CC BY 2.0 FR (the build stops otherwise; the statement goes into
+each pack's `ATTRIBUTION.md`). The shared Tatoeba rules apply (orphans, flagged and negatively reviewed sentences and
+deny-listed topics dropped; one pack per translation language). Korean has no form index: each space-separated word,
+punctuation stripped, is led to the `ko-words` headwords by the `ko-lemma` rules, and a sentence is filed under the
+entries of its words (so the filing derives from krdict, CC BY-SA 2.0 KR) only when every word leads to one; a word read
+several ways goes to the entry of the most basic krdict level, then the fewest rules, then a main word before an
+auxiliary, then a noun before a verb, and is not filed when that does not decide (`server/tools/tatoeba/korean_link.go`,
+the `korean` section of its `rules.json`). The teacher review's leave-outs go into `server/tools/tatoeba/skip-ko.tsv`
+(`REVIEW-ko.md`). The test files under `server/tools/tatoeba/testdata/korean/` are written for the tests (six Korean
+sentences, a 16-entry dictionary in the shape of `ko-words`).
+
+`node scripts/check-sources.mjs` holds the packs to this (rule o, `KOREAN_PACKS`): the docs may name them before they
 exist; once a pack with `"language": "ko"` is under `plugins/data` or pinned in `remote-packs.tsv`, it must be declared
 there with its kind, its manifest has no `glossLanguage` (language-only and English packs) or exactly `de` or `es`, its
 pin row says language `ko` and gloss `-`, `de` or `es`, its licence keeps the one below, and a local-only pack is never
@@ -1276,13 +1325,14 @@ pinned.
 | **Basic Korean Dictionary, English** (`krdict-en`) | ko→en (`-`) | krdict's English equivalent of every sense, split into short meanings (the translated definitions wait for a long-definition field in `glosses-json`) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **Basic Korean Dictionary, Spanish** (`krdict-es`) | ko→es (`es`) | krdict's Spanish equivalents (owner answer Q4) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **AI Korean–German meanings** (`ko-de-ai`) | ko→de (`de`) | German meanings of the ≈ 11,300 beginner and intermediate words, written by an AI model from krdict's English and Korean definitions, labelled AI, a sample teacher-reviewed (owner answer Q2) | CC BY-SA 2.0 KR (made from krdict's text, so under its licence) | the AI's answers, committed with the builder | after K2 |
-| **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels, labelled "Basic Korean Dictionary level: beginner / intermediate / advanced (not TOPIK)" | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |
-| **Korean words from Wiktionary** (`ko-words-wiktionary`) | language-only (`-`) | Words krdict lacks, with part of speech and Hanja | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org, English Wiktionary (`kaikki.org/dictionary/Korean/`) | K4 |
+| **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels in a scheme named "Korean levels (Basic Korean Dictionary, not TOPIK)": Beginner, Intermediate, and Advanced split into its 2,000 words most frequent in subtitles (the frequency pack below) and the rest | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |
+| **Korean words from Wiktionary** (`ko-words-wiktionary`) | language-only (`-`) | Words krdict lacks, with part of speech, pronunciation and Hanja | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org, English Wiktionary (`kaikki.org/dictionary/Korean/`) | K4 |
 | **Wiktionary, English meanings** (`enwiktionary-ko-en`) | ko→en (`-`) | The English meanings of `ko-words-wiktionary` | CC BY-SA 4.0 (Wiktionary contributors) | same | K4 |
-| **Korean word frequency (subtitles)** (`ko-frequency`) | language-only (`-`) | Frequency ranks of dictionary words, the space-separated words of the list summed onto their lemmas | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ko/ko_full.txt` | K5a |
-| **Education Hanja** (`ko-hanja`) | language-only (`-`) | The 1,800 Hanja of Korean education (middle school 900 / high school 900) as a levels pack, their Hangul readings | Unicode License v3 (Unihan `kKoreanEducationHanja`, `kHangul`); the split CC BY-SA 4.0 if it comes from Korean Wiktionary | the pinned `unihan` pack; Korean Wiktionary's "한문 교육용 기초 한자 1800" | K9 |
-| **Tatoeba sentences, English** (`ko-sentences-tatoeba-en`) | sentences, en (`-`) | Korean sentences with an English translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`kor`, `eng`) | K6 |
-| **Tatoeba sentences, German** (`ko-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`kor`, `deu`) | K6 |
+| **Korean word frequency (subtitles)** (`ko-frequency`) | language-only (`-`) | Frequency ranks of dictionary words, the space-separated words of the list summed onto their lemmas and particles (pinned in `frequency-pin.json`) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ko/ko_full.txt` | K5a |
+| **Tatoeba sentences, English** (`ko-sentences-tatoeba-en`) | sentences, en (`-`) | Korean sentences with an English translation, at most five under each `ko-words` entry, shortest first | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 2.0 KR (from `ko-words`) | `downloads.tatoeba.org/exports/per_language/` (`kor`, `eng`) | K6 |
+| **Tatoeba sentences, German** (`ko-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 2.0 KR (from `ko-words`) | same (`kor`, `deu`) | K6 |
+| **Education Hanja** (`ko-hanja`) | language-only (`-`) | The 1,800 Hanja of Korean education (교육용 기초 한자, 2007) as a levels pack of one level, fewest strokes first; a ready-made deck, never the default study path. Unihan gives no middle school 900 / high school 900 split (every `kKoreanEducationHanja` value is `2007`), so the split waits for a source with a clear licence | Unicode License v3 (Unihan `kKoreanEducationHanja`, `kTotalStrokes`) | the pinned `unihan` pack, built by `go run ./tools/koreanpacks hanja`; bundled | K9 |
+| **Korean Hanja readings** (`ko-hanja-chars`) | language-only (`-`) | A Korean character entry for each of the 8,525 Hanja Unihan gives a Hangul reading: the readings (음, type `pron`, the education list's first), the English definition, the stroke count, an `education` attr on the 1,800; no Korean meaning (훈: Unihan has none, and Wiktionary's is CC BY-SA 4.0, one source per pack) | Unicode License v3 (Unihan `kHangul`, `kDefinition`, `kTotalStrokes`, `kKoreanEducationHanja`) | same; bundled | K9 |
 | **Korean word forms and particles** (`ko-lemma`) | project (`-`) | The rule table that takes particles and endings off a word (갔어요 → 가다); bundled, generated by `go run ./tools/koreanpacks lemma-rules` and checked against krdict's sample forms | CC BY 4.0 (qinqin contributors) | written for qinqin | K3 |
 | **Korean grammar** (`ko-grammar`) | project, English | Grammar lessons ≈ beginner to intermediate, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
 | **Korean grammar in German** (`ko-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
@@ -2575,8 +2625,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,353 (zh 1,935, ja 1,230, ru 88, pt 100) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,428 (zh 514, ja 1,801, ru 62, pt 51) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,464 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,475 (zh 514, ja 1,801, ru 62, pt 51, ms 47) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -2605,7 +2655,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   **Russian** (#724) has only hand-made rows: the 150 Starter words, each mapped by its `ru-words` key
   (`ко́шка|noun`) in `manual.tsv` (88 OpenMoji, 62 Mulberry), every picture looked at and reviewed with the set by
   teacher agents; the matcher does not run for Russian (`ru-words` is a remote pack, not repository data). **European Portuguese**
-  (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows.
+  (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows. **Malay** (#210) likewise: the 158 Starter words by their
+  `enwiktionary-ms-en` key (`kucing`), 111 OpenMoji and 47 Mulberry rows.
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are

@@ -2,13 +2,14 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDay, formatNumber, formatWeekday } from '#lib/i18n/format.ts';
 	import { addDays } from '#lib/time/studyDay.ts';
-	import IconButton from '#lib/ui/IconButton.svelte';
+	import { IconButton, LotusMark } from '#lib/ui/index.ts';
 	import { monthGrid, weekdayIndex, type Month } from './calendar';
 	import type { HeatCell } from './cells';
 	import HeatmapDayList from './HeatmapDayList.svelte';
 
 	// Month calendar: one month, Monday first, with date numbers on bigger
-	// tiles, paged month by month (design §9 "Home"). The grid is decorative;
+	// tiles, paged month by month (design §9 "Home"). A day with a goal shows its
+	// lotus (#107) on an untinted tile, any other day the tint. The grid is decorative;
 	// the month name is announced when it changes and the list is the
 	// accessible form.
 	interface Props {
@@ -61,12 +62,15 @@
 		{:else}
 			{@const cell = byDay.get(slot.day)}
 			<span
-				class="tile level-{cell?.level ?? 0}"
-				class:vacation={cell?.vacation}
+				class="tile level-{cell?.stage ? 0 : (cell?.level ?? 0)}"
+				class:vacation={cell?.vacation && !cell.stage}
 				class:today={slot.day === today}
 				data-day={slot.day}
 				title={cell?.label}
 			>
+				{#if cell?.stage}
+					<span class="lotus"><LotusMark stage={cell.stage.stage} size="100%" plain /></span>
+				{/if}
 				<span class="dn">{formatNumber(Number(slot.day.slice(8)))}</span>
 			</span>
 		{/if}
@@ -122,6 +126,12 @@
 	.month-grid .tile {
 		display: block;
 		border-radius: calc(var(--radius) * 0.6);
+	}
+
+	/* The flower floats low in its tile, clear of the day number. */
+	.lotus {
+		position: absolute;
+		inset: 16% 4% -8%;
 	}
 
 	/* Day numbers sit on a small --panel chip, so they read on every tint

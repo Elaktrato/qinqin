@@ -55,6 +55,9 @@ type Rules struct {
 	// Lithuanian are the rules of the Lithuanian packs (#206), built by the
 	// lithuanian command as the Russian ones.
 	Lithuanian *FiledRules `json:"lithuanian,omitempty"`
+	// Korean are the rules of the Korean packs (#209), built by the korean
+	// command the same way, its words led by the ko-lemma rules.
+	Korean *FiledRules `json:"korean,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -547,6 +550,17 @@ func (r Rules) check() error {
 		}
 		if r.Lithuanian.Variety != nil || r.Lithuanian.Context != nil || len(r.Lithuanian.HeldWords) > 0 {
 			return fmt.Errorf("lithuanian: the variety filter, the context rules and heldWords are Portuguese only")
+		}
+	}
+	if r.Korean != nil {
+		if err := r.Korean.check("korean"); err != nil {
+			return err
+		}
+		if r.Korean.Tatoeba != "kor" {
+			return fmt.Errorf("korean: tatoeba must be kor")
+		}
+		if r.Korean.Variety != nil || r.Korean.Context != nil || len(r.Korean.HeldWords) > 0 {
+			return fmt.Errorf("korean: the variety filter, the context rules and heldWords are Portuguese only")
 		}
 	}
 	for _, code := range sortedKeys(r.Languages) {

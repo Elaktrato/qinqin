@@ -16,6 +16,27 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   key, tried first, as a deck pack's entry does (`deck-packs/README.md`); without a live word of that key the form and
   reading resolve as before. `lt-levels` gives keys: Lithuanian words spelt alike fold to one plain reading.
 
+## Malay Starter words (contract 270)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `ms` (Malay, #210) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  written word. Two new histories cover it. The server's Starter sets gain `starter-ms` (158 words, each naming its
+  `enwiktionary-ms-en` or `ms-en-ai` entry by key).
+
+## Korean Hanja, the Hangul keyboard: the profile's `hanja`, search by a word's Hanja, clusters in initial queries (contract 269)
+
+- **`languages/profiles.json`**: every profile gains `hanja` (true for `ko` only, #209, Korean plan K9): the language
+  keeps the Han characters of its words of Chinese origin in the word entry's `origin` attr.
+- **`GET /api/search`**: in a language whose profile has `hanja`, a query of Han characters only also finds the words
+  whose `origin` holds it, with the new source `origin` (學 finds 학교 and 학생, 學校 finds 학교 and 대학교), after the
+  written forms: the origins that begin with the query first, then by rank, then the shortest. The answer's shape is
+  unchanged. The device's offline search does not search origins.
+- A Korean character page (a Hanja of the bundled `ko-hanja-chars`) lists the words found that way instead of the
+  words that start with the character.
+- **`languages/hangul.json` `initialQuery`**: a final cluster in an initial-consonant query stands for its two
+  consonants (ㅄ finds 버스, as a desktop input method joins two lone consonants), at most 32 initials once split. New
+  **`languages/hangul-input.json`**: the on-screen 2-set keyboard (web only).
+
 ## Practice exams (contract 268)
 
 - **Exam routes** (`exam-packs/README.md`, Routes): `GET /api/exam-packs` (public) lists the installed exam packs with

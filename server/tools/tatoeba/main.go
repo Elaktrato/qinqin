@@ -18,6 +18,8 @@
 // workflow downloads, with the same filter (russian.go); portuguese the two
 // European Portuguese packs (#744) from files the portuguese-packs workflow
 // downloads, with a variety filter on top (portuguese.go, variety.go);
+// malay the Malay pack (#210, malay.go); korean the two Korean packs (#209,
+// korean.go), whose words are led to ko-words by the ko-lemma rules.
 // lithuanian the two Lithuanian packs (#206) from files the lithuanian-packs
 // workflow downloads, as russian does (lithuanian.go).
 package main
@@ -49,6 +51,7 @@ const usage = `usage (from server/):
 ` + spanishUsage + `
 ` + malayUsage + `
 ` + lithuanianUsage + `
+` + koreanUsage + `
 common flags: --root (repository root, default ..), --pin, --export, --rules, --out, --reports`
 
 func run(ctx context.Context, args []string, log io.Writer) error {
@@ -67,6 +70,8 @@ func run(ctx context.Context, args []string, log io.Writer) error {
 		return runMalay(rest, log)
 	case "lithuanian":
 		return runLithuanian(rest, log)
+	case "korean":
+		return runKorean(rest, log)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(log)

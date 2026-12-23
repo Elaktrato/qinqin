@@ -23,8 +23,9 @@ const bundledPacks = "../../../plugins/data"
 // scripts/prepare-kanken-levels.mjs (kanken-kanji),
 // scripts/prepare-jlpt-words.mjs (jlpt-words) and
 // scripts/prepare-hsk-syllabus.mjs (hsk-words, hsk-chars) and
-// server/tools/germanpacks levels (de-levels) and server/tools/lithuanianpacks
-// levels (lt-levels) load as valid levels packs
+// server/tools/germanpacks levels (de-levels), server/tools/koreanpacks hanja
+// (ko-hanja) and server/tools/lithuanianpacks levels (lt-levels) load as
+// valid levels packs
 // with their scheme names, units and levels in easy-to-hard order, carry
 // a licence statement and attribution (with the licence file, or for the
 // HSK syllabus, which grants no reuse licence, the CTI Legal Notice terms
@@ -79,6 +80,11 @@ func TestBundledLevelPacks(t *testing.T) {
 		{"hsk-words", "HSK 3.0 (words)", "zh", "word", hsk, 10959,
 			"See CTI Legal Notice; no reuse licence granted", []string{"ATTRIBUTION.md"},
 			[]string{"official word list (HSK 词汇大纲)", "[Legal Notice](https://www.chinesetest.cn/legal-notice)", "has not been verified"}},
+		// Unihan's kKoreanEducationHanja: the 1,800 education Hanja, one
+		// level (Unihan gives no middle/high school split; koreanpacks hanja).
+		{"ko-hanja", "Korean education Hanja (1,800)", "ko", "character", []string{"Education Hanja (1,800)"}, 1800,
+			"Unicode License v3", []string{"ATTRIBUTION.md", "LICENSE"},
+			[]string{"[Unihan database](https://www.unicode.org/reports/tr38/)", "kKoreanEducationHanja", "which 900 are taught in middle school", "ko-hanja-chars"}},
 		// The syllabus's 认读字 lists: 246, 125, 284, 441, 431, 413, 1,148.
 		{"hsk-chars", "HSK 3.0 (characters)", "zh", "character", hsk, 3088,
 			"See CTI Legal Notice; no reuse licence granted", []string{"ATTRIBUTION.md"},
