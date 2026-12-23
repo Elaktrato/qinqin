@@ -1,0 +1,133 @@
+{
+	"entries": [
+		{
+			"written": "casa",
+			"key": "casa|noun",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/ˈkasa/"
+				}
+			],
+			"attrs": {
+				"grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"casas\"]}"
+			}
+		},
+		{
+			"written": "agua",
+			"key": "agua|noun",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/ˈaɣwa/"
+				}
+			],
+			"attrs": {
+				"grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"aguas\"]}"
+			}
+		},
+		{
+			"written": "luz",
+			"key": "luz|noun",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/ˈluθ/"
+				}
+			],
+			"attrs": {
+				"grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"luces\"]}"
+			}
+		},
+		{
+			"written": "ordenador",
+			"key": "ordenador|noun",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/oɾðenaˈðoɾ/"
+				}
+			],
+			"attrs": {
+				"grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"ordenadores\"]}",
+				"variety": "ES"
+			}
+		},
+		{
+			"written": "computadora",
+			"key": "computadora|noun",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"attrs": {
+				"grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"computadoras\"]}",
+				"variety": "LatAm"
+			}
+		},
+		{
+			"written": "vídeo",
+			"key": "vídeo|noun",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/ˈbideo/"
+				}
+			],
+			"attrs": {
+				"grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"vídeos\"]}"
+			}
+		},
+		{
+			"written": "video",
+			"key": "video|noun",
+			"kind": "word",
+			"pos": [
+				"noun"
+			],
+			"attrs": {
+				"grammar": "{\"pos\":\"noun\"}",
+				"spelling": "vídeo",
+				"variety": "LatAm"
+			}
+		},
+		{
+			"written": "hablar",
+			"key": "hablar|verb",
+			"kind": "word",
+			"pos": [
+				"verb"
+			],
+			"readings": [
+				{
+					"type": "ipa",
+					"value": "/aˈβlaɾ/"
+				}
+			],
+			"attrs": {
+				"conjugation": "{\"conditional\":{\"1p\":[\"hablaríamos\"],\"1s\":[\"hablaría\"],\"2p\":[\"hablaríais\"],\"2s\":[\"hablarías\"],\"3p\":[\"hablarían\"],\"3s\":[\"hablaría\"]},\"future\":{\"1p\":[\"hablaremos\"],\"1s\":[\"hablaré\"],\"2p\":[\"hablaréis\"],\"2s\":[\"hablarás\"],\"3p\":[\"hablarán\"],\"3s\":[\"hablará\"]},\"future-subjunctive\":{\"1p\":[\"habláremos\"],\"1s\":[\"hablare\"],\"2p\":[\"hablareis\"],\"2s\":[\"hablares\"],\"3p\":[\"hablaren\"],\"3s\":[\"hablare\"]},\"gerund\":[\"hablando\"],\"imperative\":{\"1p\":[\"hablemos\"],\"2p\":[\"hablad\"],\"2s\":[\"habla\"],\"3p\":[\"hablen\"],\"3s\":[\"hable\"]},\"imperfect\":{\"1p\":[\"hablábamos\"],\"1s\":[\"hablaba\"],\"2p\":[\"hablabais\"],\"2s\":[\"hablabas\"],\"3p\":[\"hablaban\"],\"3s\":[\"hablaba\"]},\"imperfect-subjunctive\":{\"1p\":[\"habláramos\",\"hablásemos\"],\"1s\":[\"hablara\",\"hablase\"],\"2p\":[\"hablarais\",\"hablaseis\"],\"2s\":[\"hablaras\",\"hablases\"],\"3p\":[\"hablaran\",\"hablasen\"],\"3s\":[\"hablara\",\"hablase\"]},\"participle\":[\"hablado\"],\"present\":{\"1p\":[\"hablamos\"],\"1s\":[\"hablo\"],\"2p\":[\"habláis\"],\"2s\":[\"hablas\"],\"3p\":[\"hablan\"],\"3s\":[\"habla\"]},\"present-subjunctive\":{\"1p\":[\"hablemos\"],\"1s\":[\"hable\"],\"2p\":[\"habléis\"],\"2s\":[\"hables\"],\"3p\":[\"hablen\"],\"3s\":[\"hable\"]},\"preterite\":{\"1p\":[\"hablamos\"],\"1s\":[\"hablé\"],\"2p\":[\"hablasteis\"],\"2s\":[\"hablaste\"],\"3p\":[\"hablaron\"],\"3s\":[\"habló\"]}}",
+				"grammar": "{\"pos\":\"verb\"}"
+			}
+		}
+	]
+}
