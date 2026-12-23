@@ -1,7 +1,7 @@
 # lt-levels: how the levels were placed
 
-`levels-placements.tsv` gives 4,729 Lithuanian words an estimated level, A1 to B2, in 4,739 entries (10 words are
-placed under two entries). It is qinqin's own estimate, not official levels: no openly licensed Lithuanian CEFR word list exists (`docs/sources.md`, "Lithuanian (#206)"), and the
+`levels-placements.tsv` gives 4,728 Lithuanian words an estimated level, A1 to B2, in 4,738 entries (10 words are
+placed under two entries; a spelling with two accents, áukštas and aũkštas, counts as two words). It is qinqin's own estimate, not official levels: no openly licensed Lithuanian CEFR word list exists (`docs/sources.md`, "Lithuanian (#206)"), and the
 VDU learner corpus, its CEFR database and the course books' word lists were not consulted or reproduced. The placements
 were made and reviewed by agents acting as native-speaker teachers of Lithuanian as a foreign language (2026-12-23),
 not yet by a person.
@@ -51,15 +51,16 @@ word under several parts of speech with the same meaning (*kur* adverb and prono
 since each entry is a card of its own; ten words whose entries mean different things are placed under both (*ir* "and"
 and "even", *tai* "that" and "then", *ar*, *nors*, *už* "for" and "behind", *iki* "until" and "bye", *vienas*,
 *žiedas* "blossom" and "ring", *artimas*, *gesti*). *liū́tas* "rainy", placed by mistake beside the lion *liū̃tas*,
-was dropped.
+was dropped, and so was *šukuotis*: the dictionary has only a noun of that spelling, not the verb "to comb one's hair"
+the teachers meant.
 
-Final: A1 659, A2 861, B1 1,399, B2 1,820 entries.
+Final: A1 659, A2 860, B1 1,399, B2 1,820 entries.
 
 ## Known gaps
 
-The teachers noted meanings in `enwiktionary-lt-en` that mislead a learner (sumuštinis, liūtas, lietus) and words with
-no English meaning; those are fixed in the meaning packs, not here. A basic word that neither `lt-words` nor
-`lt-words-ai` has cannot be placed.
+The teachers noted meanings in `enwiktionary-lt-en` that mislead a learner (sumuštinis, liūtas, lietus), and 66 placed
+words have no English meaning in either English pack (berniukas, truputį, ponia, aplankyti); those are fixed in the
+meaning packs, not here. A basic word that neither `lt-words` nor `lt-words-ai` has cannot be placed.
 
 The round files (batches, answers, moves) are kept outside git; changing a level is an edit of
 `levels-placements.tsv` and a rebuild (`docs/wiki/Data-and-licences.md`, "Lithuanian").

@@ -278,8 +278,8 @@ func levelsManifest(version string, freq packkit.Manifest, entries, words int) p
 			"examination's word list. Every word was placed by hand, from a list of the words of the Lithuanian dictionary ranked " +
 			"by how often they occur in film and TV subtitles ([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" +
 			packkit.BySA4URI + "), the lt-frequency pack), and each level lists its words in that order. The pack holds " +
-			strconv.Itoa(entries) + " entries of " + strconv.Itoa(words) + " words (a word spelt alike under two parts of speech " +
-			"with different meanings, such as ir, conjunction and particle, is listed under each). A word can be a level off, and a basic word the Lithuanian dictionary has no entry for " +
+			strconv.Itoa(entries) + " entries of " + strconv.Itoa(words) + " words (a word spelt and stressed alike with two " +
+			"different meanings, such as ir \"and\" and \"even\", is listed under each). A word can be a level off, and a basic word the Lithuanian dictionary has no entry for " +
 			"has no level. The placements were made and reviewed by agents acting as native-speaker teachers of Lithuanian, not " +
 			"yet by a person.",
 	}

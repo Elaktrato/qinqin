@@ -71,7 +71,7 @@ func TestBundledLevelPacks(t *testing.T) {
 			[]string{"not the official Goethe-Institut levels", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
 		// qinqin's own estimate (server/tools/lithuanianpacks levels): every
 		// word placed by hand with its accent marks, ordered by lt-frequency.
-		{"lt-levels", "Lithuanian levels, estimated (not official)", "lt", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 4739,
+		{"lt-levels", "Lithuanian levels, estimated (not official)", "lt", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 4738,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE"},
 			[]string{"not official levels", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
 		// 11,000 syllabus rows less 41 homographs with the reading of an
