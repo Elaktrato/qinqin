@@ -15,6 +15,13 @@ describe('chooseLanguage', () => {
 	it('reads a Croatian device language by its primary subtag', () => {
 		expect(chooseLanguage(['hr-HR', 'de'], ['en', 'de', 'es', 'hr', 'ja', 'zh-Hans'])).toBe('hr');
 	});
+	it('reads a Korean device language by its primary subtag', () => {
+		expect(chooseLanguage(['ko-KR', 'en'], ['en', 'de', 'es', 'hr', 'ja', 'ko', 'ms', 'zh-Hans'])).toBe('ko');
+	});
+	it('reads a Malay device language by its primary subtag, and never gives it to Indonesian', () => {
+		expect(chooseLanguage(['ms-MY', 'en'], ['en', 'de', 'es', 'hr', 'ja', 'ms', 'zh-Hans'])).toBe('ms');
+		expect(chooseLanguage(['id-ID', 'en'], ['en', 'de', 'es', 'hr', 'ja', 'ms', 'zh-Hans'])).toBe('en');
+	});
 	it('reads a Chinese device language by its script (#146)', () => {
 		const available = ['en', 'de', 'ja', 'zh-Hans'];
 		expect(chooseLanguage(['zh-CN'], available)).toBe('zh-Hans');

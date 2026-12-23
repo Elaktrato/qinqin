@@ -1,0 +1,6 @@
+# Meaning overrides for the krdict meaning packs (K2). The export's text is never edited; the teacher review's
+# corrections go here and build applies them. Columns, tab-separated:
+#   pack	key	sense	glosses
+# pack: krdict-en or krdict-es; key: the ko-words key (krdict:<id>); sense: the 1-based sense of that pack's line;
+# glosses: the replacement short meanings joined by " | ", or "-" to drop the sense.
+# The 300-word sample review of the English short meanings of beginner and intermediate words is still to come.

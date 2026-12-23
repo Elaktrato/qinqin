@@ -14,7 +14,7 @@ func TestFitsScript(t *testing.T) {
 		{"zh", "去了", true}, {"zh", "went", false}, {"zh", "2026年", true},
 		{"ja", "行きました", true}, {"ja", "ikimashita", false},
 		{"es", "fuimos", true}, {"es", "去了", false},
-		{"ko", "갔어요", true}, {"ko", "went", false},
+		{"ko", "갔어요", true}, {"ko", "went", false}, {"ko", "學校", true}, {"ko", "학교(學校)", true},
 		{"ru", "пошли", true}, {"ru", "went", false}, {"ru-RU", "poshli", false}, {"ru", "пошли в кафе Starbucks", true}, {"uk", "пішли", true},
 		{"zh", "", true}, {"zh", "。", true}, {"en", ";", true}, {"en", "", true}, {"ja", "、", true},
 		{"zh", "了 !", true}, {"zh", "A。", false}, {"en", "去了,", false},

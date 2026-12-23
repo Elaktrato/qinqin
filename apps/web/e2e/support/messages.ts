@@ -1,5 +1,5 @@
 // The interface text a spec looks for, in the language of the project that runs it (playwright.config.ts: the
-// chromium project is English; chromium-de/-es/-hr/-ja/-zh run some specs in a translated interface, #144/#145/#146). A spec that
+// chromium project is English; chromium-de/-es/-hr/-ja/-ko/-ms/-zh run some specs in a translated interface, #144/#145/#146). A spec that
 // finds elements by their visible text calls msg(key) instead of writing the English, so it runs in every language.
 
 import { test } from '@playwright/test';

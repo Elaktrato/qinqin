@@ -52,6 +52,7 @@ which the image downloads and checks when it is built):
 | European Portuguese grammar (≈ A1–B1) (`pt-grammar`) | Grammar lessons for the Portuguese of Portugal ≈ A1 to B1 explained in English, with IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
+| Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
 | Chinese course (≈ HSK 1–4) (`zh-course`), Japanese course (≈ JLPT N5–N3) (`ja-course`) | The [courses](Courses): units, themes and reading texts written for qinqin | CC BY 4.0 |
 | Historical character forms (`glyph-forms`) | Oracle bone, bronze, seal and clerical script drawings from Wikimedia Commons (see "Historical character forms" below) | Each drawing its own: public domain, CC0, CC BY or CC BY-SA 2.0–4.0, credited per drawing |
@@ -184,6 +185,28 @@ go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses tools/germanpacks/ai
 ```
 
 `ai-glosses.jsonl.gz` holds one `{"word": "machen", "senses": [["raditi", "činiti"], ["praviti"]]}` per line, the senses in the order of the German meanings `gaps.tsv` lists. A meaning Wiktionary marks as colloquial, slang, humorous, vulgar or derogatory comes with its Croatian register note in square brackets (`5) [žargon, pogrdno] uncool`); the answer then writes the note after the Croatian word (`bezveze (žargon, pogrdno)`). A word with an answer stays in `gaps.tsv` even when a new frequency list ranks it past the first 20,000 (`build --answered`, which the workflow passes), so a new build never drops an AI meaning it had.
+
+## Malay
+
+Malay (`ms`) is a study language with English meanings: Standard Malay of Malaysia in Latin (Rumi) script, kept apart from Indonesian (Tatoeba's Indonesian sentences are never read, and Wiktionary's Indonesian-only meanings keep their "(Indonesia)" label). Open Malay dictionary data is thinner than for the other languages, so an AI fills the gaps of the most frequent words. `server/tools/malaypacks` writes:
+
+- `enwiktionary-ms-en`: English Wiktionary's Malay words with their English meanings and IPA (kaikki.org's extract, CC BY-SA 4.0); Jawi spellings are left out, and a form or spelling page points to its word ("passive of makan – to eat"). For 287 frequent words whose first Wiktionary meaning is a rare one, a reviewed list (`sense-first.tsv`, `REVIEW-senses.md`) puts the everyday meaning first (buku: book before "a lumpy joint").
+- `ms-forms`: the form index that leads an affixed or doubled word to its root (mengatakan, dimakan, rumahnya, buku-buku), from Wiktionary's forms and qinqin's affix rules (meN-, di-, ber-, ter-, peN-, ke-...-an, -kan, -i, -an, -nya, -lah, doubling). The server's rule tables only rewrite suffixes, so the rules run at build time over the frequency list's and the sentences' words, each led to the nearest word the dictionaries have (memberikan to memberi). A passive (di-), an active (meN-) and a doubled noun are named as such in a lookup.
+- `ms-frequency`: FrequencyWords' Malay list (OpenSubtitles 2018, CC BY-SA 4.0, pinned in `server/tools/malaypacks/pin.json`), each word's count added to the word it is or comes from; Indonesian-only words take none.
+- `ms-en-ai`: English meanings for the frequent words no dictionary has, written by an AI model with the root's meaning and Wordnet Bahasa's English words as hints, then reviewed by agents acting as Malay teachers. The answers are committed as `server/tools/malaypacks/ai-glosses.jsonl.gz` (`{"word", "pos", "senses": [...]}`, or `{"word", "skip": true, "why"}` for a name, an English word or a plain clitic form), and the workflow builds the pack from them.
+- `ms-sentences-tatoeba-en` (`go run ./tools/tatoeba malay`): Tatoeba's Standard Malay sentences with English translations, filed through `ms-forms`.
+- `ms-levels` (`go run ./tools/malaypacks levels`, bundled once the dictionary packs are pinned): estimated A1–B2 word levels ("not an official list"; no official Malay CEFR word list exists), about 5,800 words placed by agents acting as teachers of Malay (`server/tools/malaypacks/levels-placements.tsv`, method in `REVIEW-levels.md`), each level in `ms-frequency` order; CC BY-SA 4.0. A Malay workspace gets the level decks ≈ A1 to ≈ B2 under Ready-made decks.
+- `ms-decks` (project, `decks`, #210; committed in `plugins/data/ms-decks`, CC BY 4.0): seven theme decks under Ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), titled and explained in English and Malay, each word a dictionary key; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`). `go run ./tools/malaypacks decks` fails on a deck word no dictionary pack has, and the workflow runs it on every build.
+
+**Building them** (maintainers): label a pull request `malay-packs` (or run the `malay-packs` workflow by hand once it is on the default branch). It reads English Wiktionary's licence page, downloads the extract named on `https://kaikki.org/dictionary/Malay/`, the pinned FrequencyWords list, Wordnet Bahasa and WordNet 3.0 (hints only) and Tatoeba's exports, records each file's URL, size and SHA-256 in its summary with the report, uploads the packs as `malay-packs`, `gaps.tsv` and the reports as `malay-packs-report` and the zips as `malay-packs-release`, and prints the `remote-packs.tsv` lines that pin them. Locally, from `server/`, with the inputs downloaded:
+
+```sh
+go run ./tools/malaypacks build --extract kaikki.org-dictionary-Malay.jsonl --freq ms_full.txt --version test --out /tmp/ms \
+  --wordnet wn-data-zsm.tab --wordnet-en wordnet --answered tools/malaypacks/ai-glosses.jsonl.gz
+go run ./tools/malaypacks aipack --gaps /tmp/ms/gaps.tsv --glosses tools/malaypacks/ai-glosses.jsonl.gz --version test --out /tmp/ms/ms-en-ai
+go run ./tools/malaypacks levels --frequency /tmp/ms/ms-frequency --dict /tmp/ms/enwiktionary-ms-en --dict /tmp/ms/ms-en-ai --version YYYY-MM-DD --out ../plugins/data
+go run ./tools/malaypacks decks --dict /tmp/ms/enwiktionary-ms-en --dict /tmp/ms/ms-en-ai
+```
 
 ## Russian
 
@@ -508,6 +531,33 @@ pre-release and their lines are committed to `plugins/data/remote-packs.tsv`; un
 fetch none of them, and an administrator who wants Portuguese builds them with the workflow or the commands above and
 installs them (an upload in Server admin → Packs, or `qinqin seed --packs <folder>`). The course fills its units' words
 from `pt-levels`: before it is installed, its units have their grammar lessons and reading texts but no word lessons.
+
+## Korean
+
+Korean is a study language with English or Spanish meanings (#209; German follows as an AI-written pack). The backbone
+is the Basic Korean Dictionary (한국어기초사전, krdict) of the National Institute of Korean Language, whose text is under
+CC BY-SA 2.0 KR; its packs stay under that licence and ship its Korean legal code as `LICENSE`. krdict's audio, pictures
+and video are not open: the builder never reads them into a pack. `server/tools/koreanpacks` builds, from the full XML
+export as mirrored at `github.com/spellcheck-ko/korean-dict-nikl` (the commit and file hashes in
+`server/tools/koreanpacks/pin.json`):
+
+- `ko-words` (language-only, no meanings): one entry per krdict entry, keyed `krdict:<id>` so homonyms stay apart (배
+  belly, ship, pear, times, glass); idioms and proverbs, which the export lists under their head word's id, are keyed
+  `krdict:<id>/<headword>`. Each has its part of speech, its standard pronunciation as readings of type `pron` (vowel
+  length marks dropped), and attrs: `unit` (phrase, idiom, proverb or grammar), `homonym`, `level` (krdict's own
+  beginner, intermediate or advanced, not TOPIK), `category`, `topic`, `usage` (krdict's note on what the word follows),
+  `origin` and `originKind` (Hanja, Hanja with Hangul, or a loanword's source), `forms` (krdict's sample conjugated
+  forms with their pronunciation) and `related` (derivatives, synonyms, antonyms, honorific and short forms). Grammar
+  expressions such as -게 되다 are entries of part of speech `grammar`.
+- `krdict-en` and `krdict-es`: each sense's English or Spanish equivalent, split into short meanings at its commas and
+  semicolons, one pack per language pair (`glosses-json` with `senses`), keyed to the `ko-words` entries. Corrections
+  go into `server/tools/koreanpacks/overrides.tsv`.
+
+```sh
+git clone https://github.com/spellcheck-ko/korean-dict-nikl && git -C korean-dict-nikl checkout 42c0d01889f3
+go run ./tools/koreanpacks build --krdict korean-dict-nikl/krdict --version krdict@42c0d01 --out /tmp/ko-packs
+QINQIN_KRDICT=$PWD/korean-dict-nikl/krdict go test ./tools/koreanpacks -run TestRealExport   # builds and imports the whole export
+```
 
 ## Local-only packs
 

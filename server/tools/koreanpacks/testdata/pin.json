@@ -1,0 +1,10 @@
+{
+  "note": "The test excerpt (testdata/krdict/001.xml), pinned like the real export.",
+  "repository": "https://github.com/spellcheck-ko/korean-dict-nikl",
+  "commit": "42c0d01889f34536e9cf94fe57f62bd2055b1bde",
+  "exportDate": "2026-06-19",
+  "licence": "CC BY-SA 2.0 KR",
+  "files": {
+    "001.xml": "39d622609f2c5c7df0e2d420c741a798429b81eb56212e8f33af0a35197b9d06"
+  }
+}

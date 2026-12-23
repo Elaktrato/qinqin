@@ -22,8 +22,9 @@ import (
 
 // Format is the newest table format this engine implements; it reads
 // every format from 1 up to it. It changes when a rule field, hint, match
-// mode or stem predicate is added (2: hints keepWhole, rule chainOnly).
-const Format = 2
+// mode or stem predicate is added (2: hints keepWhole, rule chainOnly; 3:
+// jamo).
+const Format = 3
 
 // Limits of a table (docs/contracts/lemma/README.md, "Limits"): Parse
 // rejects a table over any of them, so no table — built in or installed
@@ -114,6 +115,14 @@ type Table struct {
 	Compounds []Compound       `json:"compounds,omitempty"`
 	Hints     Hints            `json:"hints"`
 	Rules     []Rule           `json:"rules"`
+	// Jamo (format 3): the rules run on Hangul decomposed into conjoining
+	// jamo (Korean, #209): the surface, every rule's From and To and the
+	// notSuffix entries of the rules' stem predicates are read with each
+	// precomposed syllable taken apart (갔 is ᄀ ᅡ ᆻ), and each candidate
+	// is composed again before it is returned, so a rule can take the
+	// final consonant ᆻ of 갔어요 off with 어요 (docs/contracts/lemma/
+	// README.md, "Jamo tables").
+	Jamo bool `json:"jamo,omitempty"`
 
 	// byLast lists the rules by the last code point of From, in table
 	// order (Parse): the only rules a form ending in it can match.
@@ -228,6 +237,9 @@ type Pred struct {
 	MinRunes int `json:"minRunes,omitempty"`
 	// NotOnly: the stem has a code point outside this script.
 	NotOnly string `json:"notOnly,omitempty"`
+	// LastIn (format 3): the stem's last code point is in this script (a
+	// jamo table's jamo-vowel: the stem ends in a vowel, 가 of 가는).
+	LastIn string `json:"lastIn,omitempty"`
 	// NotSuffix: the stem ends in none of these.
 	NotSuffix []string `json:"notSuffix,omitempty"`
 	AllOf     []Pred   `json:"allOf,omitempty"`
@@ -251,6 +263,25 @@ var scripts = map[string]func(rune) bool{
 	"katakana": func(r rune) bool { return r == 'ー' || unicode.Is(unicode.Katakana, r) },
 	"han":      func(r rune) bool { return unicode.Is(unicode.Han, r) },
 	"latin":    func(r rune) bool { return unicode.Is(unicode.Latin, r) },
+	// Format 3: the conjoining jamo a jamo table's decomposed text holds,
+	// the vowels (ᅡ … ᅵ) and the final consonants (ᆨ … ᇂ).
+	"jamo-vowel": func(r rune) bool { return r >= 0x1161 && r <= 0x1175 },
+	"jamo-final": func(r rune) bool { return r >= 0x11A8 && r <= 0x11C2 },
+}
+
+// format3Scripts are the scripts only a format-3 table may name.
+var format3Scripts = map[string]bool{"jamo-vowel": true, "jamo-final": true}
+
+// newer reports whether p or a predicate in it uses what format 3 added.
+func (p *Pred) newer() bool {
+	if p == nil {
+		return false
+	}
+	if p.LastIn != "" || format3Scripts[p.NotOnly] {
+		return true
+	}
+	return slices.ContainsFunc(p.AllOf, func(q Pred) bool { return q.newer() }) ||
+		slices.ContainsFunc(p.AnyOf, func(q Pred) bool { return q.newer() })
 }
 
 // Parse decodes and validates a table. Unknown keys, classes, match
@@ -334,6 +365,9 @@ func (t *Table) validate() error {
 		return errors.New("hints: empty keepWhole entry")
 	case t.Format < 2 && (len(t.Hints.KeepWhole) > 0 || slices.ContainsFunc(t.Rules, func(r Rule) bool { return r.ChainOnly })):
 		return errors.New("keepWhole and chainOnly need format 2")
+	case t.Format < 3 && (t.Jamo || slices.ContainsFunc(t.Rules, func(r Rule) bool { return r.Stem.newer() }) ||
+		slices.ContainsFunc(t.Compounds, func(c Compound) bool { return c.Stem.newer() })):
+		return errors.New("jamo, lastIn and the jamo scripts need format 3")
 	case t.Language == "":
 		return errors.New("no language")
 	case !languageCode.MatchString(t.Language):
@@ -365,18 +399,6 @@ func (t *Table) validate() error {
 			}
 		}
 	}
-	t.byLast = map[rune][]int{}
-	for i := range t.Rules {
-		r := &t.Rules[i]
-		r.in = map[string]bool{}
-		for _, c := range r.In {
-			r.in[c] = true
-		}
-		r.fromRunes, r.toRunes = utf8.RuneCountInString(r.From), utf8.RuneCountInString(r.To)
-		if last, _ := utf8.DecodeLastRuneInString(r.From); r.From != "" {
-			t.byLast[last] = append(t.byLast[last], i)
-		}
-	}
 	for i, r := range t.Rules {
 		if r.From == "" || r.Reason == "" {
 			return fmt.Errorf("rule %d: empty from or reason", i)
@@ -400,7 +422,32 @@ func (t *Table) validate() error {
 			}
 		}
 	}
+	t.index()
 	return nil
+}
+
+// index decomposes a jamo table's rules (after every limit was checked on
+// them as written) and lists the rules by the last code point of From.
+func (t *Table) index() {
+	if t.Jamo {
+		for i := range t.Rules {
+			r := &t.Rules[i]
+			r.From, r.To = Decompose(r.From), Decompose(r.To)
+			r.Stem = r.Stem.decomposed()
+		}
+	}
+	t.byLast = map[rune][]int{}
+	for i := range t.Rules {
+		r := &t.Rules[i]
+		r.in = map[string]bool{}
+		for _, c := range r.In {
+			r.in[c] = true
+		}
+		r.fromRunes, r.toRunes = utf8.RuneCountInString(r.From), utf8.RuneCountInString(r.To)
+		if last, _ := utf8.DecodeLastRuneInString(r.From); r.From != "" {
+			t.byLast[last] = append(t.byLast[last], i)
+		}
+	}
 }
 
 func (p Pred) validate() error { return p.validateAt(1) }
@@ -421,11 +468,14 @@ func (p Pred) validateAt(depth int) error {
 			return fmt.Errorf("stem predicate notSuffix entry longer than %d code points", MaxAffixRunes)
 		}
 	}
-	if p.MinRunes == 0 && p.NotOnly == "" && len(p.NotSuffix) == 0 && len(p.AllOf) == 0 && len(p.AnyOf) == 0 {
+	if p.MinRunes == 0 && p.NotOnly == "" && p.LastIn == "" && len(p.NotSuffix) == 0 && len(p.AllOf) == 0 && len(p.AnyOf) == 0 {
 		return errors.New("empty stem predicate")
 	}
 	if p.NotOnly != "" && scripts[p.NotOnly] == nil {
 		return fmt.Errorf("unknown script %q", p.NotOnly)
+	}
+	if p.LastIn != "" && scripts[p.LastIn] == nil {
+		return fmt.Errorf("unknown script %q", p.LastIn)
 	}
 	for _, q := range append(slices.Clone(p.AllOf), p.AnyOf...) {
 		if err := q.validateAt(depth + 1); err != nil {
@@ -531,7 +581,7 @@ func (t *Table) checkLimits() error {
 }
 
 // holds reports whether stem satisfies p, spending one unit of b per leaf
-// test in this order: minRunes, notOnly, each notSuffix entry, then the
+// test in this order: minRunes, notOnly, lastIn, each notSuffix entry, then the
 // allOf children (stopping at the first false), then the anyOf children
 // (stopping at the first true). A spent budget makes it false.
 func (p Pred) holds(stem string, b *budget) bool {
@@ -557,6 +607,12 @@ func (p Pred) holds(stem string, b *budget) bool {
 			}
 		}
 		if !b.spend(1+scanCost(n)) || !outside {
+			return false
+		}
+	}
+	if p.LastIn != "" {
+		last, size := utf8.DecodeLastRuneInString(stem)
+		if !b.spend(1+scanCost(min(size, 1))) || size == 0 || !scripts[p.LastIn](last) {
 			return false
 		}
 	}
@@ -598,7 +654,15 @@ func (t *Table) Deinflect(surface string) []Candidate {
 // returns the units spent (docs/contracts/lemma/budget.json).
 func (t *Table) DeinflectBudget(surface string, max int) ([]Candidate, int) {
 	b := budget{max: max}
-	out := t.deinflect(surface, &b)
+	if !t.Jamo {
+		out := t.deinflect(surface, &b)
+		workDone.Add(int64(b.used))
+		return out, b.used
+	}
+	out := t.deinflect(Decompose(surface), &b)
+	for i := range out {
+		out[i].Form = Compose(out[i].Form)
+	}
 	workDone.Add(int64(b.used))
 	return out, b.used
 }

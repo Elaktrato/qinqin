@@ -28,7 +28,7 @@
  "limits": {"idPattern": "^[0-9A-Za-z_-]{1,64}$", "titleCodePoints": 200, "textCodePoints": 50000, "guidanceCodePoints": 2000},
  "settings": {
   "defaults": {"guidance": "", "explanationLanguage": "en"},
-  "explanationLanguages": ["en", "de", "fr", "es", "hr", "it", "pt", "nl", "ru", "ja", "zh-Hans", "zh-Hant", "ko"],
+  "explanationLanguages": ["en", "de", "fr", "es", "hr", "it", "ms", "pt", "nl", "ru", "ja", "zh-Hans", "zh-Hant", "ko"],
   "puts": [
    {"name": "German explanations", "body": {"guidance": "Be strict about particles.", "explanationLanguage": "de"}, "ok": true},
    {"name": "an unknown language", "body": {"guidance": "", "explanationLanguage": "klingon"}, "ok": false},
@@ -39,7 +39,7 @@
    {"name": "anything but an object reads as the defaults", "stored": 42, "expect": {"guidance": "", "explanationLanguage": "en"}}
   ],
   "defaultLanguageNote": "GET with nothing stored: the defaults, but explanationLanguage is the interface language (the workspace's own interfaceLanguage setting, else the account's, else Accept-Language, negotiated against interfaceLanguages) when explanationLanguages lists it, else en.",
-  "interfaceLanguages": ["de", "en", "es", "hr", "ja", "zh-Hans"],
+  "interfaceLanguages": ["de", "en", "es", "hr", "ja", "ko", "ms", "zh-Hans"],
   "defaultLanguages": [
    {"name": "no setting anywhere: the browser's language", "workspace": "", "account": "", "acceptLanguage": "de-DE,de;q=0.9,en;q=0.8", "expect": "de"},
    {"name": "the account's language wins over the browser", "workspace": "", "account": "ja", "acceptLanguage": "de-DE", "expect": "ja"},

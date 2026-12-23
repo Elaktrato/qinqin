@@ -2,7 +2,7 @@
 // server is known, so its colours and words are copied in at build time instead of declared by hand.
 //   tokensCss      the CSS variables of the web's compiled-in qinqin Day and Night (lib/theme/fallback.ts) with
 //                  their derived tokens (lib/theme/derive.ts): one rule for the web, the server and this screen;
-//   pickMessages   the first-run messages (lib/native/firstRunKeys.ts) of the web catalogue in en, de, ja, zh-Hans, es and hr;
+//   pickMessages   the first-run messages (lib/native/firstRunKeys.ts) of the web catalogue in en, de, ja, zh-Hans, es, hr, ko and ms;
 //   inlineMessages the page with those messages in its JSON block (main.ts reads them without a request);
 //   inlineLogo     the web app's logo outline (lib/assets/qinqin-logo.svg) in the text colour, as the web draws it.
 import { cssVariables, derive } from '../../../web/src/lib/theme/derive';
@@ -10,7 +10,7 @@ import { fallbackTheme } from '../../../web/src/lib/theme/fallback';
 import { FIRST_RUN_KEYS } from '../../../web/src/lib/native/firstRunKeys';
 
 /** The languages the screen speaks: the web catalogues it is built from, English first (the fallback). */
-export const FIRST_RUN_LANGUAGES = ['en', 'de', 'ja', 'zh-Hans', 'es', 'hr'] as const;
+export const FIRST_RUN_LANGUAGES = ['en', 'de', 'ja', 'zh-Hans', 'es', 'hr', 'ko', 'ms'] as const;
 export type Messages = Record<string, Record<string, string>>;
 
 function block(slot: 'light' | 'dark'): string {

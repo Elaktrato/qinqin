@@ -1,0 +1,22 @@
+{
+	"features.ai.switchedOff": "AI 기능이 꺼져 있어요",
+	"features.ai.title": "AI 기능",
+	"features.courses.switchedOff": "코스가 꺼져 있어요",
+	"features.courses.title": "코스",
+	"features.flashcards.switchedOff": "플래시카드가 꺼져 있어요",
+	"features.flashcards.title": "덱",
+	"features.grammar.switchedOff": "문법이 꺼져 있어요",
+	"features.grammar.title": "문법",
+	"features.journal.switchedOff": "일기가 꺼져 있어요",
+	"features.journal.title": "일기",
+	"features.practice.switchedOff": "연습이 꺼져 있어요",
+	"features.practice.title": "연습",
+	"features.reader.switchedOff": "리더가 꺼져 있어요",
+	"features.reader.title": "리더",
+	"features.scripts.switchedOff": "문자 연습이 꺼져 있어요",
+	"features.scripts.title": "문자",
+	"features.stats.switchedOff": "통계가 꺼져 있어요",
+	"features.stats.title": "통계",
+	"features.switchedOff.loadFailed": "설정을 불러올 수 없어요. 페이지를 새로고침해서 다시 시도해 주세요.",
+	"features.switchedOff.text": "직접 이 기능을 껐어요. <link>‘설정 → 기능’</link>에서 다시 켤 수 있어요."
+}

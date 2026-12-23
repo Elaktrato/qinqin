@@ -2,6 +2,7 @@
 /data/
 /server/data/
 /server/qinqin
+/server/tatoeba
 /server/cmd/qinqin/qinqin
 
 # local-only seed packs (unclear licences; never committed)

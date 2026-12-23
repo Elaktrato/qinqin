@@ -12,7 +12,9 @@ import {
 	type SenseRecord,
 	type StrokeRecord
 } from './db';
-import { formFold } from '#lib/languages/diacritics.ts';
+import { formKey } from '#lib/languages/diacritics.ts';
+import { hangulInitials } from '#lib/languages/hangul.ts';
+import { folds } from '#lib/languages/profiles.ts';
 
 export const KNOWN_FORMATS: readonly number[] = [1];
 
@@ -178,7 +180,7 @@ export interface Target {
 	/** The dictionary id, or the stroke file's language. */
 	id: number | string;
 	rev: number;
-	/** A dictionary's language: in Portuguese its forms are also found by their key (formFold, #735). */
+	/** A dictionary's language: in Portuguese its forms are also found by their key (formKey, #735; Korean #209). */
 	language?: string;
 }
 
@@ -232,11 +234,15 @@ export async function writeLines(
 					attrs: l.attrs,
 					forms: l.forms,
 					readings: l.readings,
-					// The forms, and in Portuguese their keys (café also as cafe: formFold, #735).
+					// The forms, and their keys: in Portuguese café also as cafe (formKey, #735), in Korean 사람 also
+					// as saram and as its initials ㅅㄹ (#209: the initial-consonant tier scans them).
 					formTexts: [
 						...new Set([
 							...l.forms.map((f) => f.text),
-							...l.forms.map((f) => formFold(target.language, f.text)).filter((k) => k !== '')
+							...l.forms.map((f) => formKey(target.language, f.text)).filter((k) => k !== ''),
+							...(folds(target.language, 'hangul')
+								? l.forms.map((f) => hangulInitials(f.text)).filter((k) => k !== '')
+								: [])
 						])
 					],
 					plains: [...new Set(l.readings.map((r) => r.plain).filter((p) => p !== ''))],
