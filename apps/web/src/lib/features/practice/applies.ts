@@ -43,6 +43,9 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	// or an accent and its verb forms with vosotros (#207).
 	plurals: (language: string) => profileOf(language).grammarDrills.includes('plurals'),
 	'verb-forms': (language: string) => profileOf(language).grammarDrills.includes('verb-forms'),
+	// Malay's verb prefixes (meN-, di-, ber-) in a sentence and its counting words (orang, ekor, buah …).
+	affixes: (language: string) => profileOf(language).grammarDrills.includes('affixes'),
+	classifiers: (language: string) => profileOf(language).grammarDrills.includes('classifiers'),
 	[SAMPLE_DRILL]: () => true
 });
 

@@ -27,7 +27,8 @@ export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'p
  */
 export type GenderAid = 'article' | 'grammar' | '';
 /** A grammar drill a profile can name (#722). */
-export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings' | 'plurals' | 'verb-forms';
+export type GrammarDrill =
+	'genders' | 'aspect-pairs' | 'case-endings' | 'plurals' | 'verb-forms' | 'affixes' | 'classifiers';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -459,7 +460,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: true,
 		translation: true,
 		compounds: false,
-		grammarDrills: [],
+		grammarDrills: ['affixes', 'classifiers'],
 		clitics: {},
 		ipa: false,
 		hanja: false,

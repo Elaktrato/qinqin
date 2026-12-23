@@ -39,7 +39,9 @@ export const DRILL_IDS: readonly string[] = Object.freeze<string[]>([
 	'aspect-pairs', // a Russian verb's aspect partner (#722)
 	'case-endings', // a Russian noun's case in a short sentence (#722)
 	'plurals', // a Portuguese or Spanish noun's plural (#746, #207)
-	'verb-forms' // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
+	'verb-forms', // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
+	'affixes', // a Malay verb's prefix (meN-, di-, ber-) in a sentence
+	'classifiers' // a Malay noun's counting word (orang, ekor, buah …)
 ]);
 
 export const MAX_DRILL_ID_LENGTH = 32;

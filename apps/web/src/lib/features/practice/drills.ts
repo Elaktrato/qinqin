@@ -5,9 +5,11 @@
 // registered), and it shows the whole path in a real browser before the first drill exists.
 
 import type { DrillDef } from './types';
+import { affixesDrill } from './affixes/affixesDrill';
 import { articlesDrill } from './articles/articlesDrill';
 import { aspectPairsDrill } from './aspectPairs/aspectPairsDrill';
 import { caseEndingsDrill } from './caseEndings/caseEndingsDrill';
+import { classifiersDrill } from './classifiers/classifiersDrill';
 import { gendersDrill } from './genders/gendersDrill';
 import { pluralsDrill } from './plurals/pluralsDrill';
 import { verbFormsDrill } from './verbForms/verbFormsDrill';
@@ -39,7 +41,9 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	aspectPairsDrill, // a Russian verb's aspect partner (#722)
 	caseEndingsDrill, // a Russian noun's case in a short sentence (#722)
 	pluralsDrill, // a Portuguese or Spanish noun's plural (#746, #207)
-	verbFormsDrill // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
+	verbFormsDrill, // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
+	affixesDrill, // a Malay verb's prefix (meN-, di-, ber-) in a sentence
+	classifiersDrill // a Malay noun's counting word (orang, ekor, buah …)
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

@@ -465,6 +465,16 @@ packs (Wiktionary via kaikki.org, CC BY-SA 4.0), which keep their own licence. *
 native teachers of the Spanish of Spain, and not yet reviewed by a person** (notes: `grammarData/REVIEW-es.md`);
 `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Malay grammar drills
+
+`apps/web/src/lib/features/practice/grammarData/ms.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the two Malay drills: per verb root, short sentences with a gap, the prefixed form that fills it (meN-, di-,
+ber-) and three forms that do not, with an English translation; the counting words (penjodoh bilangan) with what each
+counts; and everyday nouns with every counting word accepted for them. The **project wrote it** (CC BY 4.0, credit
+"qinqin contributors, CC BY 4.0"); it takes nothing from a dictionary: the drills match it against the words of the
+learner's cards. **Reviewed by agents acting as teachers of Malaysian Malay, not yet by a person** (notes:
+`grammarData/REVIEW-ms.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json` and `ms.json` (embedded in the server) give words their **topics** (49
