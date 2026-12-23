@@ -46,3 +46,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   default (Indonesian keeps English); anyone can choose it in Settings → Account (Interface language) or per
   workspace. Malay is also an explanation language for the journal's AI. Translated and reviewed by AI agents acting as
   Malaysian localisers and teachers; no person has reviewed it yet (`docs/i18n/ms/`).
+- **Japanese practice exams (#659).** Practice → Practice exams draws a timed N1 exam in the style of the JLPT (full,
+  short or one part; no listening) from a new question pack, `ja-exam-n1`. A reading text keeps all its questions on
+  one screen. The report estimates the scaled scores and a pass, breaks the results down by question type, explains
+  every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
+  tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
+  Administrators can upload exam packs like other packs.

@@ -708,6 +708,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/exam-packs",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/exam-packs/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/export/cards/{ticket}",
 		"access": "public"
 	},
@@ -1689,6 +1697,14 @@
 	},
 	{
 		"pattern": "POST /api/events/batch",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/exam-packs/words",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/exams/tutor",
 		"access": "user"
 	},
 	{

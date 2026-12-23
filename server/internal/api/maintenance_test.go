@@ -37,6 +37,7 @@ var queryPOSTs = map[string]bool{
 	"POST /api/admin/users/bulk/preview":       true,
 	"POST /api/admin/inactivity/preview":       true, // #341: the dry run reads only (inactivity.PreviewOf)
 	"POST /api/shared-decks/file":              true, // #142: reads a deck file and resolves its words; stores nothing
+	"POST /api/exam-packs/words":               true, // #659: resolves a report's words against the dictionaries; stores nothing
 	"POST /api/import/anki/preview":            true, // #60: reads an Anki file and matches its notes; stores nothing (its temp files go)
 	"POST /api/account/dictionaries/check":     true, // #366: reads a Yomitan file back; stores nothing (its temp files go)
 	"POST /api/groups/{id}/dictionaries/check": true, // #366: the same for a group

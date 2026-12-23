@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Practice exams (contract 268)
+
+- **Exam routes** (`exam-packs/README.md`, Routes): `GET /api/exam-packs` (public) lists the installed exam packs with
+  their paper, `GET /api/exam-packs/{id}` serves a pack's items with their answers, `POST /api/exam-packs/words`
+  resolves a report's words against the dictionaries, and `POST /api/exams/tutor` writes the AI tutor's note.
+- **Two new study events** (`events/README.md`): `exam`, a handed-in practice exam with a copy of its questions and
+  the answers (`exam-packs/README.md`, Exams), which counts one point under `practice` in activity
+  (`events/activity.json`); and `exam.note`, the tutor's note on one exam, which counts nothing.
+
 ## Lithuanian: profile and accent marks (contract 267)
 
 - **`languages/profiles.json`** gains the `lt` profile (#206): Latin script, `readings: ["stress"]` (the accented

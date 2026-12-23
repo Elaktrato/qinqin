@@ -308,5 +308,15 @@
 		"file": "lib/maintenance/state.svelte.ts",
 		"text": "An update did not finish. Changes stay paused until an administrator has checked the server and ends maintenance.",
 		"reason": "The fixed English message the server stores after a failed update (server/internal/update HeldMessage), matched to show app.maintenance.updateHeld instead; never shown itself (a test holds it equal to the Go string and the English catalogue)."
+	},
+	{
+		"file": "lib/features/practice/exam/tutor.ts",
+		"text": "Scores: {…}; {…} questions in all.",
+		"reason": "Facts for the AI exam tutor's prompt (POST /api/exams/tutor), English by design like the server's own prompts; never shown in the interface."
+	},
+	{
+		"file": "lib/features/practice/exam/tutor.ts",
+		"text": "Missed ({…}): {…} — {…}, right \"{…}\"{…}.",
+		"reason": "Facts for the AI exam tutor's prompt (POST /api/exams/tutor), English by design like the server's own prompts; never shown in the interface."
 	}
 ]
