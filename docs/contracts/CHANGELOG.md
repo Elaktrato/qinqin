@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## A Malay language profile (contract 262)
+
+- **`languages/profiles.json` gains `ms`** (#210): Standard Malay of Malaysia in Latin script, read word by word
+  (`wordCounts`), with translation exercises and no compounds. `ms`, `ms-MY` and `ms_BN` resolve to it; Indonesian
+  (`id`) keeps the fallback profile. Clients that copy the table add the profile; nothing else changes.
+
 ## A word before an entry that only points at another (contract 261)
 
 - **`GET /api/search` and the lookup** (`lemma/README.md`, "Variant yields"; `lemma/pt-forms.json` gains *acabo*):

@@ -35,6 +35,9 @@ public class SpeechLangsTest {
         assertArrayEquals(new String[] {"pt-PT", "pt-BR", "pt"}, SpeechLangs.candidates("pt"));
         assertArrayEquals(new String[] {"pt-PT", "pt-BR", "pt"}, SpeechLangs.candidates("pt-PT"));
         assertArrayEquals(new String[] {"pt-BR", "pt-PT", "pt"}, SpeechLangs.candidates("pt_BR"));
+        // Malay (#210): Malaysia first, then any Malay voice; a region asked for comes before both.
+        assertArrayEquals(new String[] {"ms-MY", "ms"}, SpeechLangs.candidates("ms"));
+        assertArrayEquals(new String[] {"ms-BN", "ms-MY", "ms"}, SpeechLangs.candidates("ms-BN"));
     }
 
     @Test

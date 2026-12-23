@@ -15,7 +15,7 @@ func LatinLanguage(code string) bool { return latinLanguages[code] }
 // correction).
 var cyrillicLanguages = map[string]bool{"ru": true, "uk": true, "be": true, "bg": true, "mk": true}
 
-var latinLanguages = map[string]bool{"en": true, "de": true, "fr": true, "es": true, "it": true, "pt": true, "nl": true, "vi": true, "id": true, "tr": true, "pl": true}
+var latinLanguages = map[string]bool{"en": true, "de": true, "fr": true, "es": true, "it": true, "pt": true, "nl": true, "vi": true, "id": true, "ms": true, "tr": true, "pl": true}
 
 // The script checks of AI output (moved from the journal for #186, where the
 // AI examples use them too).
