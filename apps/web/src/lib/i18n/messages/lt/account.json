@@ -7,7 +7,7 @@
 	"account.backup.countWorkspaces": "{count, plural, one {# darbo sritis} few {# darbo sritys} many {# darbo srities} other {# darbo sričių}}",
 	"account.backup.entryCards": "{count, plural, one {# kortelė} few {# kortelės} many {# kortelės} other {# kortelių}}",
 	"account.backup.entryEdits": "{count, plural, one {# pakeitimas} few {# pakeitimai} many {# pakeitimo} other {# pakeitimų}}",
-	"account.backup.entryNotes": "{count, plural, one {# įrašas} few {# įrašai} many {# įrašo} other {# įrašų}}",
+	"account.backup.entryNotes": "{count, plural, one {# pastaba} few {# pastabos} many {# pastabos} other {# pastabų}}",
 	"account.backup.error.backupInvalid": "Šis failas nėra tinkama qinqin atsarginė kopija.",
 	"account.backup.error.backupTooLarge": "Ši atsarginė kopija viršija leidžiamą dydį.",
 	"account.backup.error.backupVersionUnsupported": "Šios atsarginės kopijos formato šis serveris negali nuskaityti.",
