@@ -660,7 +660,7 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   acting as native-speaker teachers until a round found nothing blocking, not yet by a person (`REVIEW.md`).
 - `lt-decks` (project, `decks`, #206; committed in `plugins/data/lt-decks`, CC BY 4.0): seven theme decks under Ready-made
   decks (survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs), titled and explained in English and German, each word an `lt-words` or `lt-words-ai`
-  entry key with its accented spelling as the reading (13 words are AI-written, so a server without `lt-words-ai` shows the decks without them); reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`). The source is
+  entry key with its accented spelling as the reading (13 words are AI-written, so the decks need `lt-words-ai` to show all of them); reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`). The source is
   `server/tools/lithuanianpacks/theme-decks.json`: `go run ./tools/lithuanianpacks decks --packs <dir>` writes `decks.json`
   from it and a build, and with `--check` (run by the workflow on every build) fails when a deck word is gone or its
   accents changed.

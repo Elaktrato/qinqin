@@ -48,16 +48,20 @@ func TestThemeDecksFile(t *testing.T) {
 	}
 }
 
-// TestDecksCheck: --check passes on the file the command wrote and fails once
-// it differs.
+// TestDecksCheck: the command reads lt-words and lt-words-ai, and --check
+// passes on the file it wrote and fails once it differs.
 func TestDecksCheck(t *testing.T) {
 	packs := levelsFixture(t)
 	saved := themeDecksJSON
 	t.Cleanup(func() { themeDecksJSON = saved })
-	themeDecksJSON = []byte(`{"decks":[{"id":"a","title":{"en":"A"},"words":["vaikas|noun","eiti|verb"]}]}`)
+	themeDecksJSON = []byte(`{"decks":[{"id":"a","title":{"en":"A"},"words":["vaikas|noun","eiti|verb","pamiršti|verb"]}]}`)
 	out := filepath.Join(t.TempDir(), "decks.json")
 	if err := run([]string{"decks", "--packs", packs, "--out", out}, io.Discard); err != nil {
 		t.Fatal(err)
+	}
+	// pamiršti is a word of lt-words-ai, which has no accent marks.
+	if b, err := os.ReadFile(out); err != nil || !strings.Contains(string(b), `{"key":"pamiršti|verb","form":"pamiršti"}`) {
+		t.Fatalf("decks.json without the lt-words-ai word: %s, %v", b, err)
 	}
 	if err := run([]string{"decks", "--packs", packs, "--out", out, "--check"}, io.Discard); err != nil {
 		t.Fatalf("--check on the written file: %v", err)
@@ -67,6 +71,13 @@ func TestDecksCheck(t *testing.T) {
 	}
 	if err := run([]string{"decks", "--packs", packs, "--out", out, "--check"}, io.Discard); err == nil {
 		t.Fatal("--check passed on a changed file")
+	}
+	// Without lt-words-ai its word does not resolve.
+	if err := os.RemoveAll(filepath.Join(packs, "lt-words-ai")); err != nil {
+		t.Fatal(err)
+	}
+	if err := run([]string{"decks", "--packs", packs, "--out", out}, io.Discard); err == nil || !strings.Contains(err.Error(), "pamiršti|verb is no word") {
+		t.Fatalf("without lt-words-ai: %v", err)
 	}
 	if err := run([]string{"decks"}, io.Discard); err == nil {
 		t.Fatal("decks without --packs passed")
