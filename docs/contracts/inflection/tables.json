@@ -1,7 +1,7 @@
 {
- "version": 3,
+ "version": 4,
  "rule": "inflection/tables",
- "note": "The inflection tables of a dictionary entry, kept as entry attrs (declension, conjugation, comparison), each a JSON object written by server/tools/germanpacks (tables.go) for German and server/tools/russianpacks (tables.go) for Russian and server/tools/portuguesepacks (tables.go) for European Portuguese. The cases with a German word are the attrs germanpacks writes for its test sample (Go: tools/germanpacks tables_test.go); the cases with a key are the attrs russianpacks writes for its sample, the ru-words entry of that key (Go: tools/russianpacks tables_test.go); the cases with a ptKey are the attrs portuguesepacks writes for its sample, the pt-words entry of that key (Go: tools/portuguesepacks tables_test.go); every case's expect is what the web reads from the attrs (lib/entry/inflection.ts). null: no table.",
+ "note": "The inflection tables of a dictionary entry, kept as entry attrs (declension, conjugation, comparison), each a JSON object written by server/tools/germanpacks (tables.go) for German and server/tools/russianpacks (tables.go) for Russian and server/tools/portuguesepacks (tables.go) for European Portuguese and server/tools/lithuanianpacks (tables.go) for Lithuanian. The cases with a German word are the attrs germanpacks writes for its test sample (Go: tools/germanpacks tables_test.go); the cases with a key are the attrs russianpacks writes for its sample, the ru-words entry of that key (Go: tools/russianpacks tables_test.go); the cases with a ptKey are the attrs portuguesepacks writes for its sample, the pt-words entry of that key (Go: tools/portuguesepacks tables_test.go); the cases with an ltKey are the attrs lithuanianpacks writes for its test extract, the lt-words entry of that key (Go: tools/lithuanianpacks main_test.go); every case's expect is what the web reads from the attrs (lib/entry/inflection.ts). null: no table.",
  "cases": [
   {
    "name": "a noun's declension (both dative forms, in order)",
@@ -798,7 +798,7 @@
    "name": "an empty cell list and an unknown case or person are skipped",
    "word": "x",
    "attrs": {
-    "declension": "{\"singular\":{\"nominative\":[\"der Mann\"],\"vocative\":[\"o Mann\"],\"dative\":[]}}",
+    "declension": "{\"singular\":{\"nominative\":[\"der Mann\"],\"ablative\":[\"o Mann\"],\"dative\":[]}}",
     "conjugation": "{\"present\":{\"1s\":[\"bin\"],\"4s\":[\"x\"]},\"participle\":[\"gewesen\", 3]}"
    },
    "expect": {
@@ -846,7 +846,7 @@
    "name": "columns, cases and slots in table order whatever the key order; an unknown slot or case is skipped",
    "word": "x",
    "attrs": {
-    "declension": "{\"plural\":{\"short\":[\"x\"]},\"neuter\":{\"nominative\":[\"n\"]},\"singular\":{\"instrumental\":[\"i\"],\"vocative\":[\"v\"]}}",
+    "declension": "{\"plural\":{\"short\":[\"x\"]},\"neuter\":{\"nominative\":[\"n\"]},\"singular\":{\"instrumental\":[\"i\"],\"ablative\":[\"v\"]}}",
     "conjugation": "{\"past\":{\"plural\":[\"p\"],\"masculine\":[\"m\"],\"4s\":[\"?\"]},\"future\":{\"1s\":[\"f\"]}}"
    },
    "expect": {
@@ -2187,6 +2187,518 @@
       "boníssimo"
      ]
     }
+   }
+  },
+  {
+   "name": "a Lithuanian noun's seven cases (locative and vocative, accent marks in the forms)",
+   "word": "namas",
+   "ltKey": "namas|noun",
+   "attrs": {
+    "declension": "{\"plural\":{\"accusative\":[\"namùs\"],\"dative\":[\"namáms\"],\"genitive\":[\"namų̃\"],\"instrumental\":[\"namaĩs\"],\"locative\":[\"namuosè\"],\"nominative\":[\"namaĩ\"],\"vocative\":[\"namaĩ\"]},\"singular\":{\"accusative\":[\"nãmą\"],\"dative\":[\"nãmui\"],\"genitive\":[\"nãmo\"],\"instrumental\":[\"namù\"],\"locative\":[\"namè\"],\"nominative\":[\"nãmas\"],\"vocative\":[\"nãme\"]}}"
+   },
+   "expect": {
+    "declension": {
+     "numbers": [
+      "singular",
+      "plural"
+     ],
+     "rows": [
+      {
+       "case": "nominative",
+       "cells": [
+        [
+         "nãmas"
+        ],
+        [
+         "namaĩ"
+        ]
+       ]
+      },
+      {
+       "case": "genitive",
+       "cells": [
+        [
+         "nãmo"
+        ],
+        [
+         "namų̃"
+        ]
+       ]
+      },
+      {
+       "case": "dative",
+       "cells": [
+        [
+         "nãmui"
+        ],
+        [
+         "namáms"
+        ]
+       ]
+      },
+      {
+       "case": "accusative",
+       "cells": [
+        [
+         "nãmą"
+        ],
+        [
+         "namùs"
+        ]
+       ]
+      },
+      {
+       "case": "instrumental",
+       "cells": [
+        [
+         "namù"
+        ],
+        [
+         "namaĩs"
+        ]
+       ]
+      },
+      {
+       "case": "locative",
+       "cells": [
+        [
+         "namè"
+        ],
+        [
+         "namuosè"
+        ]
+       ]
+      },
+      {
+       "case": "vocative",
+       "cells": [
+        [
+         "nãme"
+        ],
+        [
+         "namaĩ"
+        ]
+       ]
+      }
+     ]
+    },
+    "conjugation": null,
+    "comparison": null
+   }
+  },
+  {
+   "name": "a Lithuanian adjective: masculine and feminine columns in the singular, then in the plural",
+   "word": "geras",
+   "ltKey": "geras|adjective",
+   "attrs": {
+    "declension": "{\"feminine\":{\"accusative\":[\"gẽrą\"],\"dative\":[\"gẽrai\"],\"genitive\":[\"gerõs\"],\"instrumental\":[\"gerà\"],\"locative\":[\"gerojè\"],\"nominative\":[\"gerà\"],\"vocative\":[\"gerà\"]},\"feminine-plural\":{\"accusative\":[\"geràs\"],\"dative\":[\"geróms\"],\"genitive\":[\"gerų̃\"],\"instrumental\":[\"geromìs\"],\"locative\":[\"gerosè\"],\"nominative\":[\"gẽros\"],\"vocative\":[\"gẽros\"]},\"masculine\":{\"accusative\":[\"gẽrą\"],\"dative\":[\"gerám\"],\"genitive\":[\"gẽro\"],\"instrumental\":[\"gerù\"],\"locative\":[\"geramè\"],\"nominative\":[\"gẽras\"],\"vocative\":[\"gẽras\"]},\"masculine-plural\":{\"accusative\":[\"gerùs\"],\"dative\":[\"geríems\"],\"genitive\":[\"gerų̃\"],\"instrumental\":[\"geraĩs\"],\"locative\":[\"geruosè\"],\"nominative\":[\"gerì\"],\"vocative\":[\"gerì\"]}}"
+   },
+   "expect": {
+    "declension": {
+     "numbers": [
+      "masculine",
+      "feminine",
+      "masculine-plural",
+      "feminine-plural"
+     ],
+     "rows": [
+      {
+       "case": "nominative",
+       "cells": [
+        [
+         "gẽras"
+        ],
+        [
+         "gerà"
+        ],
+        [
+         "gerì"
+        ],
+        [
+         "gẽros"
+        ]
+       ]
+      },
+      {
+       "case": "genitive",
+       "cells": [
+        [
+         "gẽro"
+        ],
+        [
+         "gerõs"
+        ],
+        [
+         "gerų̃"
+        ],
+        [
+         "gerų̃"
+        ]
+       ]
+      },
+      {
+       "case": "dative",
+       "cells": [
+        [
+         "gerám"
+        ],
+        [
+         "gẽrai"
+        ],
+        [
+         "geríems"
+        ],
+        [
+         "geróms"
+        ]
+       ]
+      },
+      {
+       "case": "accusative",
+       "cells": [
+        [
+         "gẽrą"
+        ],
+        [
+         "gẽrą"
+        ],
+        [
+         "gerùs"
+        ],
+        [
+         "geràs"
+        ]
+       ]
+      },
+      {
+       "case": "instrumental",
+       "cells": [
+        [
+         "gerù"
+        ],
+        [
+         "gerà"
+        ],
+        [
+         "geraĩs"
+        ],
+        [
+         "geromìs"
+        ]
+       ]
+      },
+      {
+       "case": "locative",
+       "cells": [
+        [
+         "geramè"
+        ],
+        [
+         "gerojè"
+        ],
+        [
+         "geruosè"
+        ],
+        [
+         "gerosè"
+        ]
+       ]
+      },
+      {
+       "case": "vocative",
+       "cells": [
+        [
+         "gẽras"
+        ],
+        [
+         "gerà"
+        ],
+        [
+         "gerì"
+        ],
+        [
+         "gẽros"
+        ]
+       ]
+      }
+     ]
+    },
+    "conjugation": null,
+    "comparison": null
+   }
+  },
+  {
+   "name": "a Lithuanian verb: present, future, conditional, past, past frequentative (table order), imperative with the te- form",
+   "word": "eiti",
+   "ltKey": "eiti|verb",
+   "attrs": {
+    "conjugation": "{\"conditional\":{\"1p\":[\"eĩtumėme\",\"eĩtumėm\",\"eĩtume\"],\"1s\":[\"eĩčiau\"],\"2p\":[\"eĩtumėte\",\"eĩtumėt\"],\"2s\":[\"eĩtum\",\"eĩtumei\"],\"3p\":[\"eĩtų\"],\"3s\":[\"eĩtų\"]},\"future\":{\"1p\":[\"eĩsime\",\"eĩsim\"],\"1s\":[\"eĩsiu\"],\"2p\":[\"eĩsite\",\"eĩsit\"],\"2s\":[\"eĩsi\"],\"3p\":[\"eĩs\"],\"3s\":[\"eĩs\"]},\"imperative\":{\"1p\":[\"eĩkime\",\"eĩkim\"],\"2p\":[\"eĩkite\",\"eĩkit\"],\"2s\":[\"eĩk\",\"eĩki\"],\"3p\":[\"teeĩna\",\"teeĩnie\"],\"3s\":[\"teeĩna\",\"teeĩnie\"]},\"past\":{\"1p\":[\"ė̃jome\",\"ė̃jom\"],\"1s\":[\"ėjaũ\"],\"2p\":[\"ė̃jote\",\"ė̃jot\"],\"2s\":[\"ėjaĩ\"],\"3p\":[\"ė̃jo\"],\"3s\":[\"ė̃jo\"]},\"past-frequentative\":{\"1p\":[\"eĩdavome\",\"eĩdavom\"],\"1s\":[\"eĩdavau\"],\"2p\":[\"eĩdavote\",\"eĩdavot\"],\"2s\":[\"eĩdavai\"],\"3p\":[\"eĩdavo\"],\"3s\":[\"eĩdavo\"]},\"present\":{\"1p\":[\"eĩname\",\"eĩnam\"],\"1s\":[\"einù\"],\"2p\":[\"eĩnate\",\"eĩnat\"],\"2s\":[\"einì\"],\"3p\":[\"eĩna\"],\"3s\":[\"eĩna\"]}}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "einù"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "einì"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "eĩna"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "eĩname",
+          "eĩnam"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "eĩnate",
+          "eĩnat"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "eĩna"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "future",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "eĩsiu"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "eĩsi"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "eĩs"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "eĩsime",
+          "eĩsim"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "eĩsite",
+          "eĩsit"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "eĩs"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "conditional",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "eĩčiau"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "eĩtum",
+          "eĩtumei"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "eĩtų"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "eĩtumėme",
+          "eĩtumėm",
+          "eĩtume"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "eĩtumėte",
+          "eĩtumėt"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "eĩtų"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "past",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "ėjaũ"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "ėjaĩ"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "ė̃jo"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "ė̃jome",
+          "ė̃jom"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "ė̃jote",
+          "ė̃jot"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "ė̃jo"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "past-frequentative",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "eĩdavau"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "eĩdavai"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "eĩdavo"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "eĩdavome",
+          "eĩdavom"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "eĩdavote",
+          "eĩdavot"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "eĩdavo"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [
+      {
+       "person": "2s",
+       "forms": [
+        "eĩk",
+        "eĩki"
+       ]
+      },
+      {
+       "person": "3s",
+       "forms": [
+        "teeĩna",
+        "teeĩnie"
+       ]
+      },
+      {
+       "person": "1p",
+       "forms": [
+        "eĩkime",
+        "eĩkim"
+       ]
+      },
+      {
+       "person": "2p",
+       "forms": [
+        "eĩkite",
+        "eĩkit"
+       ]
+      },
+      {
+       "person": "3p",
+       "forms": [
+        "teeĩna",
+        "teeĩnie"
+       ]
+      }
+     ],
+     "negativeImperative": [],
+     "gerund": [],
+     "participle": [],
+     "auxiliary": []
+    },
+    "comparison": null
    }
   }
  ]

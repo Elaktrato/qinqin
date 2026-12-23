@@ -809,7 +809,7 @@
 	"settings.starter.scope.hint": "Words you add yourself stay as they are unless you choose all.",
 	"settings.starter.scope.label": "Applies to",
 	"settings.starter.title": "Starter mode",
-	"settings.starter.unsupported": "Starter mode is available for Japanese and Chinese so far.",
+	"settings.starter.unsupported": "Starter mode isn't available for this language yet.",
 	"settings.starter.words": "The Starter words are a short list of common words that can be drawn. Adding them puts them in your own decks, where you study them like any other deck.",
 	"settings.studyDay.change": "Change time zone",
 	"settings.studyDay.current": "Time zone: <strong>{zone}</strong>",

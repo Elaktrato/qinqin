@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"testing"
 
 	. "qinqin/internal/lang"
@@ -101,6 +102,21 @@ func TestPortugueseWordPageProfile(t *testing.T) {
 	}
 	if !pt.IPA || de.IPA || ProfileOf("ru").IPA {
 		t.Errorf("ipa: pt %v, de %v", pt.IPA, de.IPA)
+	}
+}
+
+// The Spanish word page, cards and drills (#207, Spanish plan S6): as
+// Portuguese, the gender from es-words' grammar attr, IPA readings that
+// follow the Show IPA on cards setting and the three grammar drills; the
+// Reader reads whole words through es-forms and the pronouns joined to a
+// verb (S8).
+func TestSpanishWordPageProfile(t *testing.T) {
+	es := ProfileOf("es-ES")
+	if es.GenderAid != GenderGrammar || !es.IPA || !es.WordCounts || !es.Translation || es.Clitics["lo"] != "pronoun" {
+		t.Errorf("es profile: %+v", es)
+	}
+	if !slices.Equal(es.GrammarDrills, []string{"genders", "plurals", "verb-forms"}) {
+		t.Errorf("es grammar drills = %v", es.GrammarDrills)
 	}
 }
 

@@ -29,6 +29,8 @@ export const fixtureRussian = resolve(here, '..', 'fixtures', 'russian');
 export const fixtureRussianStarter = resolve(here, '..', 'fixtures', 'russian-starter');
 /** Two keyed Portuguese words of the Starter set and a small images pack for them: the Portuguese Starter specs (#748). */
 export const fixturePortugueseStarter = resolve(here, '..', 'fixtures', 'portuguese-starter');
+/** Two keyed Korean words of the Starter set and a small images pack for them: the Korean Starter spec (#209). */
+export const fixtureKoreanStarter = resolve(here, '..', 'fixtures', 'korean-starter');
 /** Russian words and a form index (lemma-forms) only the Russian Reader spec installs (#716). */
 export const fixtureRussianReader = resolve(here, '..', 'fixtures', 'russian-reader');
 /** The words and levels the Russian course spec fills ru-course from (#725). */
@@ -53,6 +55,17 @@ export const fixturePortuguese = resolve(here, '..', 'fixtures', 'portuguese');
 export const fixturePortugueseCourse = resolve(here, '..', 'fixtures', 'portuguese-course');
 /** Portuguese words and a form index (lemma-forms) only the Portuguese Reader spec installs (#741). */
 export const fixturePortugueseReader = resolve(here, '..', 'fixtures', 'portuguese-reader');
+/** Two small Spanish packs, one meaning language each (English, German): the Spanish workspace spec (#207). */
+export const fixtureSpanish = resolve(here, '..', 'fixtures', 'spanish');
+/**
+ * Spanish words in the shape of es-words (grammar, variety, IPA and tables, no meanings), their English and German
+ * meanings as one meaning pack each and an English example: the Spanish word page, cards and drills specs (#207).
+ */
+export const fixtureSpanishWords = resolve(here, '..', 'fixtures', 'spanish-words');
+/** The words and levels the Spanish path and course screenshot specs fill es-course from (#207). */
+export const fixtureSpanishCourse = resolve(here, '..', 'fixtures', 'spanish-course');
+/** Spanish words, a meaning pack and a form index (lemma-forms) the Spanish Reader and path specs install (#207). */
+export const fixtureSpanishReader = resolve(here, '..', 'fixtures', 'spanish-reader');
 /** Malay words and a form index (lemma-forms) only the Malay Reader spec installs (#210). */
 export const fixtureMalayReader = resolve(here, '..', 'fixtures', 'malay-reader');
 /** The repository's bundled packs (plugins/data): the Portuguese Reader spec installs the real clitic rules, pt-lemma. */

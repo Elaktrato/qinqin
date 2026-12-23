@@ -293,6 +293,109 @@ pt	sanita|noun	0	1F6BD	#748 Starter: toilet
 pt	bebé|noun	0	1F476	#748 Starter: baby
 pt	guarda-chuva|noun	0	2602	#748 Starter: umbrella
 pt	comer|verb	0	1F37D	#748 Starter: to eat
+es	sol|noun	0	2600	#207 Starter: sun
+es	gato|noun	0	1F408	#207 Starter: cat
+es	pan|noun	0	1F35E	#207 Starter: bread
+es	agua|noun	0	1F4A7	#207 Starter: water
+es	casa|noun	0	1F3E0	#207 Starter: house
+es	mano|noun	0	270B	#207 Starter: hand
+es	mar|noun	0	1F30A	#207 Starter: sea
+es	perro|noun	0	1F415	#207 Starter: dog
+es	pie|noun	0	1F9B6	#207 Starter: foot
+es	pelota|noun	0	1F3BE	#207 Starter: ball (a small ball; a football is a balón)
+es	manzana|noun	0	1F34E	#207 Starter: apple
+es	puerta|noun	0	1F6AA	#207 Starter: door
+es	coche|noun	0	1F697	#207 Starter: car
+es	flor|noun	0	1F33C	#207 Starter: flower
+es	ojo|noun	0	1F441	#207 Starter: eye
+es	libro|noun	0	1F4D6	#207 Starter: book
+es	pez|noun	0	1F41F	#207 Starter: fish
+es	avión|noun	0	2708	#207 Starter: plane
+es	cuchara|noun	0	1F944	#207 Starter: spoon
+es	cama|noun	0	1F6CF	#207 Starter: bed
+es	boca|noun	0	1F444	#207 Starter: mouth
+es	arroz|noun	0	1F35A	#207 Starter: rice
+es	hombre|noun	0	1F468	#207 Starter: man
+es	lluvia|noun	0	1F327	#207 Starter: rain
+es	barco|noun	0	1F6A2	#207 Starter: ship, boat (a sailing boat is a velero)
+es	llave|noun	0	1F511	#207 Starter: key
+es	huevo|noun	0	1F95A	#207 Starter: egg
+es	dormir|verb	0	1F634	#207 Starter: to sleep
+es	escuela|noun	0	1F3EB	#207 Starter: school
+es	vaca|noun	0	1F404	#207 Starter: cow
+es	sombrero|noun	0	1F452	#207 Starter: hat
+es	estrella|noun	0	2B50	#207 Starter: star
+es	tomate|noun	0	1F345	#207 Starter: tomato
+es	nariz|noun	0	1F443	#207 Starter: nose
+es	carta|noun	0	2709	#207 Starter: letter
+es	silla|noun	0	1FA91	#207 Starter: chair
+es	tren|noun	0	1F684	#207 Starter: train
+es	mujer|noun	0	1F469	#207 Starter: woman
+es	nieve|noun	0	2744	#207 Starter: snow
+es	diente|noun	0	1F9B7	#207 Starter: tooth
+es	oso|noun	0	1F43B	#207 Starter: bear
+es	comer|verb	0	1F37D	#207 Starter: to eat
+es	ventana|noun	0	1FA9F	#207 Starter: window
+es	zapato|noun	0	1F45E	#207 Starter: shoe
+es	queso|noun	0	1F9C0	#207 Starter: cheese
+es	bicicleta|noun	0	1F6B2	#207 Starter: bicycle
+es	oreja|noun	0	1F442	#207 Starter: ear
+es	árbol|noun	0	1F333	#207 Starter: tree
+es	cerdo|noun	0	1F416	#207 Starter: pig
+es	hotel|noun	0	1F3E8	#207 Starter: hotel
+es	bolígrafo|noun	0	1F58A	#207 Starter: pen
+es	uva|noun	0	1F347	#207 Starter: grape
+es	luna|noun	0	1F319	#207 Starter: moon
+es	niño|noun	0	1F9D2	#207 Starter: child
+es	vestido|noun	0	1F457	#207 Starter: dress
+es	autobús|noun	0	1F68C	#207 Starter: bus
+es	helado|noun	0	1F368	#207 Starter: ice cream
+es	móvil|noun	0	1F4F1	#207 Starter: mobile phone
+es	caballo|noun	0	1F40E	#207 Starter: horse
+es	calcetín|noun	0	1F9E6	#207 Starter: sock
+es	playa|noun	0	1F3D6	#207 Starter: beach
+es	música|noun	0	1F3B5	#207 Starter: music
+es	pierna|noun	0	1F9B5	#207 Starter: leg
+es	fresa|noun	0	1F353	#207 Starter: strawberry
+es	reloj|noun	0	231A	#207 Starter: watch
+es	montaña|noun	0	26F0	#207 Starter: mountain
+es	tarta|noun	0	1F382	#207 Starter: cake
+es	iglesia|noun	0	26EA	#207 Starter: church
+es	pájaro|noun	0	1F426	#207 Starter: bird
+es	escribir|verb	0	270D	#207 Starter: to write
+es	ciudad|noun	0	1F3D9	#207 Starter: city
+es	chico|noun	0	1F466	#207 Starter: boy
+es	elefante|noun	0	1F418	#207 Starter: elephant
+es	gallina|noun	0	1F414	#207 Starter: hen
+es	cine|noun	0	1F3A6	#207 Starter: cinema
+es	maleta|noun	0	1F9F3	#207 Starter: suitcase
+es	televisión|noun	0	1F4FA	#207 Starter: television
+es	carne|noun	0	1F969	#207 Starter: meat
+es	ratón|noun	0	1F401	#207 Starter: mouse
+es	familia|noun	0	1F46A	#207 Starter: family
+es	patata|noun	0	1F954	#207 Starter: potato
+es	limón|noun	0	1F34B	#207 Starter: lemon
+es	profesor|noun	0	1F9D1-200D-1F3EB	#207 Starter: teacher
+es	regalo|noun	0	1F381	#207 Starter: present
+es	camión|noun	0	1F69A	#207 Starter: lorry
+es	sandía|noun	0	1F349	#207 Starter: watermelon
+es	sofá|noun	0	1F6CB	#207 Starter: sofa
+es	hospital|noun	0	1F3E5	#207 Starter: hospital
+es	zanahoria|noun	0	1F955	#207 Starter: carrot
+es	tranvía|noun	0	1F68A	#207 Starter: tram
+es	mantequilla|noun	0	1F9C8	#207 Starter: butter
+es	ordenador|noun	0	1F4BB	#207 Starter: computer
+es	galleta|noun	0	1F36A	#207 Starter: biscuit
+es	gafas|noun	0	1F453	#207 Starter: glasses
+es	zumo|noun	0	1F9C3	#207 Starter: juice
+es	moto|noun	0	1F3CD	#207 Starter: motorbike
+es	chocolate|noun	0	1F36B	#207 Starter: chocolate
+es	banco|noun	0	1F3E6	#207 Starter: bank
+es	cuchillo|noun	0	1F52A	#207 Starter: knife
+es	guitarra|noun	0	1F3B8	#207 Starter: guitar
+es	león|noun	0	1F981	#207 Starter: lion
+es	bebé|noun	0	1F476	#207 Starter: baby
+es	paraguas|noun	0	2602	#207 Starter: umbrella
 ms	matahari	0	2600	#210 Starter: sun
 ms	kucing	0	1F408	#210 Starter: cat
 ms	roti	0	1F35E	#210 Starter: bread
@@ -404,3 +507,108 @@ ms	mi	0	1F35C	#210 Starter: noodles
 ms	penyu	0	1F422	#210 Starter: sea turtle
 ms	kampung	0	1F3D8	#210 Starter: village
 ms	orang utan	0	1F9A7	#210 Starter: orangutan
+ko	krdict:71358	0	1F3E0	#209 Starter: house
+ko	krdict:18779	0	1F408	#209 Starter: cat
+ko	krdict:17596	0	1F4A7	#209 Starter: water
+ko	krdict:64115	0	1F415	#209 Starter: dog
+ko	krdict:62683	0	1F35A	#209 Starter: cooked rice
+ko	krdict:66371	0	1F34E	#209 Starter: apple
+ko	krdict:71468	0	1F4D6	#209 Starter: book
+ko	krdict:72704	0	1F441	#209 Starter: eye
+ko	krdict:26890	0	1F95B	#209 Starter: milk
+ko	krdict:23402	0	1F35E	#209 Starter: bread
+ko	krdict:61117	0	1F375	#209 Starter: tea
+ko	krdict:70799	0	1F697	#209 Starter: car
+ko	krdict:36678	0	1F68C	#209 Starter: bus
+ko	krdict:18772	0	1F695	#209 Starter: taxi
+ko	krdict:73276	0	1F3EB	#209 Starter: school
+ko	krdict:62271	0	1F3E5	#209 Starter: hospital
+ko	krdict:17608	0	270B	#209 Starter: hand
+ko	krdict:67886	0	1F9B6	#209 Starter: foot
+ko	krdict:46814	0	1F443	#209 Starter: nose
+ko	krdict:62276	0	1F444	#209 Starter: mouth
+ko	krdict:60201	0	1F442	#209 Starter: ear
+ko	krdict:20235	0	1F476	#209 Starter: baby
+ko	krdict:44487	0	1F46A	#209 Starter: family
+ko	krdict:71109	0	1F3E6	#209 Starter: bank
+ko	krdict:72468	0	2600	#209 Starter: sun
+ko	krdict:62266	0	1F319	#209 Starter: moon
+ko	krdict:58366	0	2B50	#209 Starter: star
+ko	krdict:36681	0	1F327	#209 Starter: rain
+ko	krdict:64487	0	2601	#209 Starter: cloud
+ko	krdict:62838	0	1F33C	#209 Starter: flower
+ko	krdict:32750	0	1F333	#209 Starter: tree
+ko	krdict:26497	0	1F30A	#209 Starter: sea
+ko	krdict:20954	0	26F0	#209 Starter: mountain
+ko	krdict:15679	0	2708	#209 Starter: plane
+ko	krdict:60632	0	1F684	#209 Starter: train
+ko	krdict:71490	0	1F687	#209 Starter: subway
+ko	krdict:62517	0	1F6B2	#209 Starter: bicycle
+ko	krdict:29729	0	1F6A2	#209 Starter: ship
+ko	krdict:60865	0	1F468	#209 Starter: man
+ko	krdict:27369	0	1F469	#209 Starter: woman
+ko	krdict:62843	0	1F9D2	#209 Starter: child
+ko	krdict:62818	0	1F9D1-200D-1F3EB	#209 Starter: teacher
+ko	krdict:25949	0	1F46E	#209 Starter: police
+ko	krdict:66320	0	1F9D1-200D-1F393	#209 Starter: university student
+ko	krdict:43832	0	1F6AA	#209 Starter: door
+ko	krdict:71809	0	1FA9F	#209 Starter: window
+ko	krdict:36702	0	1F6CF	#209 Starter: bed
+ko	krdict:71121	0	1FA91	#209 Starter: chair
+ko	krdict:30211	0	1F6BD	#209 Starter: toilet
+ko	krdict:26888	0	1F511	#209 Starter: key
+ko	krdict:30190	0	23F0	#209 Starter: clock
+ko	krdict:27373	0	1F4FA	#209 Starter: television
+ko	krdict:72167	0	1F4BB	#209 Starter: computer
+ko	krdict:58170	0	1F4F1	#209 Starter: mobile phone
+ko	krdict:71103	0	2602	#209 Starter: umbrella
+ko	krdict:18259	0	1F45C	#209 Starter: bag
+ko	krdict:15252	0	1F4D3	#209 Starter: notebook
+ko	krdict:67785	0	270F	#209 Starter: pencil
+ko	krdict:59469	0	1F58A	#209 Starter: ballpoint pen
+ko	krdict:36685	0	1F381	#209 Starter: gift
+ko	krdict:31484	0	1F453	#209 Starter: glasses
+ko	krdict:82674	0	1F455	#209 Starter: T-shirt
+ko	krdict:69297	0	1F9E2	#209 Starter: hat
+ko	krdict:26805	0	1F45E	#209 Starter: leather shoes
+ko	krdict:22460	0	1F45F	#209 Starter: trainers
+ko	krdict:62513	0	1F9E6	#209 Starter: socks
+ko	krdict:31451	0	1F34C	#209 Starter: banana
+ko	krdict:70787	0	1F353	#209 Starter: strawberry
+ko	krdict:62808	0	1F347	#209 Starter: grapes
+ko	krdict:29555	0	1F349	#209 Starter: watermelon
+ko	krdict:37057	0	1F34A	#209 Starter: tangerine
+ko	krdict:89390	0	1F345	#209 Starter: tomato
+ko	krdict:85863	0	1F954	#209 Starter: potato
+ko	krdict:49463	0	1F955	#209 Starter: carrot
+ko	krdict:15355	0	1F95A	#209 Starter: egg
+ko	krdict:31685	0	1F969	#209 Starter: meat
+ko	krdict:56181	0	1F41F	#209 Starter: fish
+ko	krdict:62270	0	1F35C	#209 Starter: instant noodles
+ko	krdict:83235	0	1F382	#209 Starter: cake
+ko	krdict:26886	0	1F368	#209 Starter: ice cream
+ko	krdict:72128	0	1F36B	#209 Starter: chocolate
+ko	krdict:77501	0	1F962	#209 Starter: chopsticks
+ko	krdict:65154	0	1F944	#209 Starter: spoon
+ko	krdict:53068	0	1F40E	#209 Starter: horse
+ko	krdict:64289	0	1F404	#209 Starter: cow
+ko	krdict:62269	0	1F416	#209 Starter: pig
+ko	krdict:30202	0	1F414	#209 Starter: chicken
+ko	krdict:89388	0	1F407	#209 Starter: rabbit
+ko	krdict:74128	0	1F405	#209 Starter: tiger
+ko	krdict:28148	0	1F418	#209 Starter: elephant
+ko	krdict:30197	0	1F426	#209 Starter: bird
+ko	krdict:69529	0	1F9B7	#209 Starter: tooth
+ko	krdict:62840	0	1F9B5	#209 Starter: leg
+ko	krdict:17183	0	1F642	#209 Starter: face
+ko	krdict:58272	0	1F37D	#209 Starter: to eat
+ko	krdict:69511	0	1F634	#209 Starter: to sleep
+ko	krdict:65172	0	270D	#209 Starter: to write
+ko	krdict:69523	0	1F622	#209 Starter: to cry
+ko	krdict:19496	0	26BD	#209 Starter: ball
+ko	krdict:38467	0	1F3B8	#209 Starter: guitar
+ko	krdict:30215	0	1F3E8	#209 Starter: hotel
+ko	krdict:82055	0	1F3EA	#209 Starter: convenience store
+ko	krdict:14113	0	1F3A6	#209 Starter: cinema
+ko	krdict:70724	0	1F689	#209 Starter: station
+ko	krdict:61154	0	1F525	#209 Starter: fire

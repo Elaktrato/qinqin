@@ -809,7 +809,7 @@
 	"settings.starter.scope.hint": "「すべて」を選ばない限り、自分で追加した単語はそのまま表示されます。",
 	"settings.starter.scope.label": "対象",
 	"settings.starter.title": "スターターモード",
-	"settings.starter.unsupported": "スターターモードは、今のところ日本語と中国語で使えます。",
+	"settings.starter.unsupported": "この言語では、スターターモードはまだ使えません。",
 	"settings.starter.words": "スターター単語は、絵で表せるよく使う単語の短いリストです。追加すると自分のデッキに入り、ほかのデッキと同じように学習できます。",
 	"settings.studyDay.change": "タイムゾーンを変更",
 	"settings.studyDay.current": "タイムゾーン：<strong>{zone}</strong>",

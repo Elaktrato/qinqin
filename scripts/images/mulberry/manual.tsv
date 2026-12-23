@@ -112,6 +112,54 @@ pt	verão|noun	0	summer	#748 Starter: summer
 pt	frigorífico|noun	0	fridge	#748 Starter: fridge
 pt	pequeno-almoço|noun	0	breakfast_1	#748 Starter: breakfast
 pt	laranja|noun	0	orange	#748 Starter: orange
+es	madre|noun	0	mum_parent	#207 Starter: mother
+es	cero|numeral	0	Zero	#207 Starter: zero
+es	uno|numeral	0	one	#207 Starter: one
+es	dos|numeral	0	two	#207 Starter: two
+es	tres|numeral	0	three	#207 Starter: three
+es	cuatro|numeral	0	four	#207 Starter: four
+es	cinco|numeral	0	five	#207 Starter: five
+es	té|noun	0	teapot	#207 Starter: tea
+es	padre|noun	0	dad_parent	#207 Starter: father
+es	leche|noun	0	milk_bottle	#207 Starter: milk
+es	mesa|noun	0	table	#207 Starter: table
+es	hijo|noun	0	son	#207 Starter: son
+es	rojo|adjective	0	red	#207 Starter: red
+es	azul|adjective	0	blue_dark	#207 Starter: blue
+es	verde|adjective	0	green	#207 Starter: green
+es	amarillo|adjective	0	yellow	#207 Starter: yellow
+es	hija|noun	0	daughter	#207 Starter: daughter
+es	café|noun	0	coffee	#207 Starter: coffee
+es	beber|verb	0	drink_to	#207 Starter: to drink
+es	seis|numeral	0	six	#207 Starter: six
+es	siete|numeral	0	seven	#207 Starter: seven
+es	ocho|numeral	0	eight	#207 Starter: eight
+es	nueve|numeral	0	nine	#207 Starter: nine
+es	diez|numeral	0	ten	#207 Starter: ten
+es	dinero|noun	0	money	#207 Starter: money
+es	hermano|noun	0	brother	#207 Starter: brother
+es	sopa|noun	0	soup	#207 Starter: soup
+es	cabeza|noun	0	head	#207 Starter: head
+es	hermana|noun	0	sister	#207 Starter: sister
+es	nadar|verb	0	swim_to	#207 Starter: to swim
+es	oír|verb	0	hear_to	#207 Starter: to hear
+es	pantalón|noun	0	trousers	#207 Starter: trousers
+es	abuela|noun	0	grandmother	#207 Starter: grandmother
+es	camisa|noun	0	shirt	#207 Starter: shirt
+es	cocinar|verb	0	cook_to	#207 Starter: to cook
+es	vaso|noun	0	glass_drinking	#207 Starter: glass
+es	negro|adjective	0	black	#207 Starter: black
+es	blanco|adjective	0	white	#207 Starter: white
+es	marrón|adjective	0	brown	#207 Starter: brown
+es	rosa|adjective	0	pink	#207 Starter: pink
+es	invierno|noun	0	winter	#207 Starter: winter
+es	correr|verb	0	run_to	#207 Starter: to run
+es	médico|noun	0	doctor_1a	#207 Starter: doctor
+es	naranja|noun	0	orange	#207 Starter: orange
+es	abuelo|noun	0	grandfather	#207 Starter: grandfather
+es	verano|noun	0	summer	#207 Starter: summer
+es	nevera|noun	0	fridge	#207 Starter: fridge
+es	desayuno|noun	0	breakfast_1	#207 Starter: breakfast
 ms	ibu	0	mum_parent	#210 Starter: mother
 ms	sifar	0	Zero	#210 Starter: zero
 ms	satu	0	one	#210 Starter: one
@@ -159,3 +207,51 @@ ms	garpu	0	fork	#210 Starter: fork
 ms	datuk	0	grandfather	#210 Starter: grandfather
 ms	peti sejuk	0	fridge	#210 Starter: fridge
 ms	sarapan	0	breakfast_1	#210 Starter: breakfast
+ko	krdict:67098	0	mum_parent	#209 Starter: mum
+ko	krdict:26148	0	dad_parent	#209 Starter: dad
+ko	krdict:20279	0	one	#209 Starter: one
+ko	krdict:34869	0	two	#209 Starter: two
+ko	krdict:29602	0	three	#209 Starter: three
+ko	krdict:34873	0	four	#209 Starter: four
+ko	krdict:58111	0	five	#209 Starter: five
+ko	krdict:27372	0	coffee	#209 Starter: coffee
+ko	krdict:29614	0	six	#209 Starter: six
+ko	krdict:70778	0	seven	#209 Starter: seven
+ko	krdict:17284	0	eight	#209 Starter: eight
+ko	krdict:29609	0	nine	#209 Starter: nine
+ko	krdict:67805	0	ten	#209 Starter: ten
+ko	krdict:27375	0	grandmother	#209 Starter: grandmother
+ko	krdict:74121	0	grandfather	#209 Starter: grandfather
+ko	krdict:20240	0	son	#209 Starter: son
+ko	krdict:30210	0	daughter	#209 Starter: daughter
+ko	krdict:31919	0	husband	#209 Starter: husband
+ko	krdict:30196	0	wife	#209 Starter: wife
+ko	krdict:20256	0	doctor_1a	#209 Starter: doctor
+ko	krdict:72039	0	desk	#209 Starter: desk
+ko	krdict:17204	0	money	#209 Starter: money
+ko	krdict:31502	0	wallet	#209 Starter: wallet
+ko	krdict:31524	0	fridge	#209 Starter: fridge
+ko	krdict:57331	0	skirt	#209 Starter: skirt
+ko	krdict:66249	0	trousers	#209 Starter: trousers
+ko	krdict:26849	0	red	#209 Starter: red
+ko	krdict:71305	0	blue	#209 Starter: blue
+ko	krdict:17234	0	yellow	#209 Starter: yellow
+ko	krdict:25389	0	green	#209 Starter: green
+ko	krdict:31663	0	black	#209 Starter: black
+ko	krdict:62883	0	white	#209 Starter: white
+ko	krdict:21130	0	pink	#209 Starter: pink
+ko	krdict:84716	0	fork	#209 Starter: fork
+ko	krdict:70874	0	plate	#209 Starter: plate
+ko	krdict:66234	0	head	#209 Starter: head
+ko	krdict:20219	0	spring	#209 Starter: spring
+ko	krdict:67701	0	summer	#209 Starter: summer
+ko	krdict:32204	0	autumn	#209 Starter: autumn
+ko	krdict:64367	0	winter	#209 Starter: winter
+ko	krdict:27368	0	morning	#209 Starter: morning
+ko	krdict:74178	0	night	#209 Starter: night
+ko	krdict:64682	0	drink_to	#209 Starter: to drink
+ko	krdict:66321	0	run_to	#209 Starter: to run
+ko	krdict:74104	0	hear_to	#209 Starter: to listen
+ko	krdict:9471	0	cook_to	#209 Starter: to cook
+ko	krdict:31505	0	piano	#209 Starter: piano
+ko	krdict:17287	0	shop	#209 Starter: shop

@@ -1,0 +1,6 @@
+{
+  "entries": [
+    {"written": "고양이", "key": "krdict:18779", "kind": "word", "pos": ["noun"], "readings": [{"type": "pron", "value": "고양이"}], "glosses": ["cat"]},
+    {"written": "학교", "key": "krdict:73276", "kind": "word", "pos": ["noun"], "readings": [{"type": "pron", "value": "학꾜"}], "glosses": ["school"]}
+  ]
+}

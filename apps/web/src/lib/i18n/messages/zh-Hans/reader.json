@@ -402,7 +402,7 @@
 	"reader.library.retry": "重试",
 	"reader.library.switch": "切换到此工作区",
 	"reader.library.unknownAuthor": "未知作者",
-	"reader.library.unsupported": "阅读器支持中文、日语、德语、俄语、葡萄牙语和马来语书籍。切换到使用这些语言之一的工作区即可添加书籍。",
+	"reader.library.unsupported": "阅读器支持中文、日语、韩语、德语、俄语、葡萄牙语、西班牙语、立陶宛语和马来语书籍。切换到使用这些语言之一的工作区即可添加书籍。",
 	"reader.library.videoSub": "视频 · {name}",
 	"reader.lookup.offlineMatch": "离线匹配",
 	"reader.lookup.offlineMatchText": "在本设备上匹配：从此处开始的最长词语。结果可能与服务器的匹配不同。",
@@ -693,7 +693,7 @@
 	"reader.words.undo": "撤销",
 	"reader.words.undone": "已撤销：这些词不再标记为熟词",
 	"reader.words.unmatched": "{count, plural, other {# 段不在词典中}}",
-	"reader.words.unsupported": "词数统计仅支持中文、日语、德语、俄语、葡萄牙语和马来语书籍",
+	"reader.words.unsupported": "词数统计仅支持中文、日语、韩语、德语、俄语、葡萄牙语、西班牙语、立陶宛语和马来语书籍",
 	"reader.words.wholeBook": "整本书",
 	"reader.words.wordsOf": "统计范围"
 }

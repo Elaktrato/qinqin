@@ -1,0 +1,28 @@
+[
+	{
+		"id": "hsk3-match-reply-0001",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["没关系，我也刚到。", "不是，那是我哥哥的。", "好的，我下午给他打电话。", "太好了！我们几点出发？", "不用了，我自己能拿。", "我觉得有点儿冷，你把门关上吧。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0001-1", "stem": "对不起，路上车太多，我来晚了。", "answer": 0, "explanation": {"en": "An apology for being late is answered with 没关系 (\"no problem\")."}},
+			{"id": "hsk3-match-reply-0001-2", "stem": "这辆自行车是你的吗？", "answer": 1, "explanation": {"en": "A yes/no question about whose bike it is: \"No, it's my older brother's.\""}},
+			{"id": "hsk3-match-reply-0001-3", "stem": "明天天气不错，我们去爬山吧。", "answer": 3, "explanation": {"en": "A suggestion to go hiking is welcomed with \"Great! What time do we leave?\""}},
+			{"id": "hsk3-match-reply-0001-4", "stem": "你的东西太多了，我帮你拿吧。", "answer": 4, "explanation": {"en": "An offer to help carry things is turned down politely: \"No need, I can carry them myself.\""}},
+			{"id": "hsk3-match-reply-0001-5", "stem": "王经理让你给他回个电话。", "answer": 2, "explanation": {"en": "A message to call the manager back is answered with \"OK, I'll call him this afternoon.\""}}
+		]
+	},
+	{
+		"id": "hsk3-match-reply-0002",
+		"section": "reading",
+		"type": "match-reply",
+		"bank": ["我已经吃过了，你们去吧。", "在桌子上，你自己找一下。", "他病了，今天在家休息。", "还没有，我打算周末去买。", "坐地铁吧，比打车快多了。", "一共八十五块。"],
+		"questions": [
+			{"id": "hsk3-match-reply-0002-1", "stem": "你看见我的手机了吗？", "answer": 1, "explanation": {"en": "\"Have you seen my phone?\" is answered with where it is: \"On the table.\""}},
+			{"id": "hsk3-match-reply-0002-2", "stem": "小李今天怎么没来上班？", "answer": 2, "explanation": {"en": "怎么没来 asks why he didn't come; the reason is that he is ill."}},
+			{"id": "hsk3-match-reply-0002-3", "stem": "我们怎么去机场？", "answer": 4, "explanation": {"en": "怎么去 asks how to get there: \"Take the underground, it's much faster than a taxi.\""}},
+			{"id": "hsk3-match-reply-0002-4", "stem": "你的新电脑买了吗？", "answer": 3, "explanation": {"en": "\"Have you bought the new computer?\" — \"Not yet, I plan to buy it at the weekend.\""}},
+			{"id": "hsk3-match-reply-0002-5", "stem": "我们去吃饭，你一起来吗？", "answer": 0, "explanation": {"en": "An invitation to eat together is declined because the speaker has already eaten."}}
+		]
+	}
+]

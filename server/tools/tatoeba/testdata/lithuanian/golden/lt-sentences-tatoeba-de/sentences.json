@@ -1,0 +1,9 @@
+{"entries":[
+{"word":"aš","reading":"àš","key":"aš|pronoun","sentences":[{"id":9000001,"hanzi":"Aš skaitau knygą.","translation":"Ich lese ein Buch.","by":"anya","tid":9200001,"tby":"max"}]},
+{"word":"būti","reading":"bū́ti","key":"būti|verb","sentences":[{"id":9000006,"hanzi":"Jis yra didelis.","translation":"Er ist groß.","by":"anya","tid":9200006,"tby":"max"}]},
+{"word":"didelis","reading":"dìdelis","key":"didelis|adjective","sentences":[{"id":9000006,"hanzi":"Jis yra didelis.","translation":"Er ist groß.","by":"anya","tid":9200006,"tby":"max"}]},
+{"word":"jis","reading":"jìs","key":"jis|pronoun","sentences":[{"id":9000006,"hanzi":"Jis yra didelis.","translation":"Er ist groß.","by":"anya","tid":9200006,"tby":"max"},{"id":9000002,"hanzi":"Jis skaito seną knygą.","translation":"Er liest ein altes Buch.","by":"boris","tid":9200002,"tby":"max"}]},
+{"word":"knyga","reading":"knygà","key":"knyga|noun","sentences":[{"id":9000001,"hanzi":"Aš skaitau knygą.","translation":"Ich lese ein Buch.","by":"anya","tid":9200001,"tby":"max"},{"id":9000002,"hanzi":"Jis skaito seną knygą.","translation":"Er liest ein altes Buch.","by":"boris","tid":9200002,"tby":"max"}]},
+{"word":"senas","reading":"sẽnas","key":"senas|adjective","sentences":[{"id":9000002,"hanzi":"Jis skaito seną knygą.","translation":"Er liest ein altes Buch.","by":"boris","tid":9200002,"tby":"max"}]},
+{"word":"skaityti","reading":"skaitýti","key":"skaityti|verb","sentences":[{"id":9000001,"hanzi":"Aš skaitau knygą.","translation":"Ich lese ein Buch.","by":"anya","tid":9200001,"tby":"max"},{"id":9000002,"hanzi":"Jis skaito seną knygą.","translation":"Er liest ein altes Buch.","by":"boris","tid":9200002,"tby":"max"}]}
+]}

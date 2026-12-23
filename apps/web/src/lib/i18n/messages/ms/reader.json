@@ -412,7 +412,7 @@
 	"reader.library.retry": "Cuba lagi",
 	"reader.library.switch": "Tukar ke ruang kerja ini",
 	"reader.library.unknownAuthor": "Pengarang tidak diketahui",
-	"reader.library.unsupported": "Pembaca menyokong buku bahasa Cina, Jepun, Jerman, Rusia, Portugis dan Melayu. Tukar ke ruang kerja dalam salah satu bahasa ini untuk menambah buku.",
+	"reader.library.unsupported": "Pembaca menyokong buku bahasa Cina, Jepun, Korea, Jerman, Rusia, Portugis, Sepanyol, Lithuania dan Melayu. Tukar ke ruang kerja dalam salah satu bahasa ini untuk menambah buku.",
 	"reader.library.videoSub": "Video · {name}",
 	"reader.lookup.offlineMatch": "Padanan luar talian",
 	"reader.lookup.offlineMatchText": "Dipadankan pada peranti ini: perkataan terpanjang yang bermula di sini. Ia mungkin berbeza daripada padanan pelayan.",
@@ -705,7 +705,7 @@
 	"reader.words.undo": "Buat asal",
 	"reader.words.undone": "Dibuat asal: perkataan tidak lagi ditandakan sebagai diketahui",
 	"reader.words.unmatched": "{count, plural, other {# petikan tiada dalam kamus}}",
-	"reader.words.unsupported": "Kiraan perkataan tersedia untuk buku bahasa Cina, Jepun, Jerman, Rusia, Portugis dan Melayu",
+	"reader.words.unsupported": "Kiraan perkataan tersedia untuk buku bahasa Cina, Jepun, Korea, Jerman, Rusia, Portugis, Sepanyol, Lithuania dan Melayu",
 	"reader.words.wholeBook": "Seluruh buku",
 	"reader.words.wordsOf": "Perkataan bagi"
 }

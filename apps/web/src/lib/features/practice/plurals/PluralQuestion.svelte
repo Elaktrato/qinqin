@@ -1,5 +1,5 @@
 <script lang="ts">
-	// One question of the plural drill (#746): the Portuguese noun with its article and meaning, the plural article and a
+	// One question of the plural drill (#746): the Portuguese or Spanish (#207) noun with its article and meaning, the plural article and a
 	// gap (os ___), and three or four plurals to choose from. After the answer the plural is shown in the gap. The
 	// component stays mounted across items; a pick counts only for its own item.
 	import { t } from '#lib/i18n/index.ts';
@@ -11,7 +11,7 @@
 	let { item, answered, onAnswer }: DrillQuestionProps = $props();
 
 	const data = $derived(item.data as PluralItemData);
-	const lang = studyLang('pt');
+	const lang = $derived(studyLang(data.language));
 	let chosen = $state<{ key: string; choice: string } | null>(null);
 	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
 

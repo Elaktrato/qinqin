@@ -1,0 +1,1790 @@
+{
+ "version": 1,
+ "language": "ms",
+ "title": {
+  "en": "Malay from the first sounds to ≈ B1"
+ },
+ "levels": {
+  "scheme": "ms-levels"
+ },
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 30,
+   "passPercent": 75
+  }
+ },
+ "sections": [
+  {
+   "id": "ms-start",
+   "level": null,
+   "title": {
+    "en": "Sounds and spelling"
+   },
+   "units": [
+    {
+     "id": "ms-start-welcome",
+     "title": {
+      "en": "Welcome to Malay"
+     },
+     "test": false,
+     "grammar": [
+      "ms-grammar:sounds-letters"
+     ],
+     "notes": [
+      {
+       "id": "malaysia",
+       "title": {
+        "en": "Malay and where it is spoken"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Malay (Bahasa Melayu) is the national language of Malaysia, where it is also called Bahasa Malaysia. It is the language of government, schools, road signs and the news, and it is the common language between Malaysians whose home language may be Chinese, Tamil or another language.\n\nMalay is also the official language of Brunei and the national language of Singapore, where the national anthem, Majulah Singapura, is sung in Malay. Smaller Malay-speaking communities live in southern Thailand and elsewhere in the region.\n\nAll over Malaysia people speak with regional accents and use local words, and everyday speech is more relaxed than the written language. This course teaches standard Malaysian Malay, which is understood everywhere."
+         },
+         "examples": [
+          {
+           "text": "Bahasa Melayu",
+           "reading": "",
+           "translation": {
+            "en": "the Malay language"
+           }
+          },
+          {
+           "text": "Saya belajar bahasa Melayu.",
+           "reading": "",
+           "translation": {
+            "en": "I am learning Malay."
+           }
+          },
+          {
+           "text": "Selamat datang ke Malaysia!",
+           "reading": "",
+           "translation": {
+            "en": "Welcome to Malaysia!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Today Malay is written in Rumi, the Latin alphabet, and that is what you will learn here. Malay also has an older script, Jawi, based on Arabic letters. You will see Jawi on some signs, in religious texts and especially in Brunei, but you do not need it for this course.\n\nIndonesian (Bahasa Indonesia) grew out of Malay, and speakers of the two can usually understand each other. But they are not the same: many everyday words differ, and so does some spelling. Malaysians say lapan (eight) where Indonesians say delapan, and write khabar (news) where Indonesians write kabar. Some words even mean something else: kereta is a car in Malaysia but a train in Indonesia.\n\nSo be careful with Indonesian dictionaries and apps. This course teaches the Malay of Malaysia."
+         },
+         "examples": [
+          {
+           "text": "Kereta saya di luar.",
+           "reading": "",
+           "translation": {
+            "en": "My car is outside."
+           }
+          },
+          {
+           "text": "Apa khabar?",
+           "reading": "",
+           "translation": {
+            "en": "How are you?"
+           }
+          },
+          {
+           "text": "lapan",
+           "reading": "",
+           "translation": {
+            "en": "eight"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which script does this course use for Malay?"
+         },
+         "answer": {
+          "en": "Rumi, the Latin alphabet"
+         },
+         "wrong": [
+          {
+           "en": "Jawi, based on Arabic letters"
+          },
+          {
+           "en": "Both Rumi and Jawi"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where is Malay a national or official language?"
+         },
+         "answer": {
+          "en": "Malaysia, Brunei and Singapore"
+         },
+         "wrong": [
+          {
+           "en": "Only Malaysia"
+          },
+          {
+           "en": "Malaysia and the Philippines"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does kereta mean in Malaysian Malay?"
+         },
+         "answer": {
+          "en": "car"
+         },
+         "wrong": [
+          {
+           "en": "train"
+          },
+          {
+           "en": "bicycle"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ms-start-vowels",
+     "title": {
+      "en": "Vowels, the two e sounds and stress"
+     },
+     "test": false,
+     "grammar": [
+      "ms-grammar:sounds-two-e",
+      "ms-grammar:sounds-stress"
+     ]
+    },
+    {
+     "id": "ms-start-consonants",
+     "title": {
+      "en": "ng, ny and the final k"
+     },
+     "test": false,
+     "grammar": [
+      "ms-grammar:sounds-ng-ny",
+      "ms-grammar:sounds-final-k"
+     ]
+    },
+    {
+     "id": "ms-start-spelling",
+     "title": {
+      "en": "Spelling and loanwords"
+     },
+     "test": false,
+     "grammar": [
+      "ms-grammar:sounds-spelling"
+     ]
+    },
+    {
+     "id": "ms-start-greetings",
+     "title": {
+      "en": "First words: hello and thank you"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "hello",
+       "title": {
+        "en": "Hello and goodbye"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Malay greetings follow the time of day. Selamat pagi is for the morning, until about noon. Selamat tengah hari covers midday and the early afternoon. Selamat petang is for the rest of the afternoon until dusk, and selamat malam for the evening and night; selamat malam is also what you say before bed.\n\nThe usual question is Apa khabar? (How are you?, literally \"what news?\"). The usual answer is Khabar baik (I'm fine), often with terima kasih (thank you). Among friends a simple Hai! is fine too.\n\nWatch out if you know some Indonesian: Malaysians do not say selamat siang or selamat sore, and they spell khabar with kh."
+         },
+         "examples": [
+          {
+           "text": "Selamat pagi!",
+           "reading": "",
+           "translation": {
+            "en": "Good morning!"
+           }
+          },
+          {
+           "text": "Selamat tengah hari!",
+           "reading": "",
+           "translation": {
+            "en": "Good afternoon! (around midday)"
+           }
+          },
+          {
+           "text": "Selamat petang!",
+           "reading": "",
+           "translation": {
+            "en": "Good afternoon! (later afternoon)"
+           }
+          },
+          {
+           "text": "Selamat malam!",
+           "reading": "",
+           "translation": {
+            "en": "Good evening! / Good night!"
+           }
+          },
+          {
+           "text": "Apa khabar?",
+           "reading": "",
+           "translation": {
+            "en": "How are you?"
+           }
+          },
+          {
+           "text": "Khabar baik, terima kasih.",
+           "reading": "",
+           "translation": {
+            "en": "I'm fine, thank you."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Many Malaysians are Muslim, and you will often hear the Islamic greeting Assalamualaikum (peace be upon you). The reply is Waalaikumussalam. It is warm and respectful, and it is the normal greeting between Muslims; as a non-Muslim, answering it politely is always fine. Shortened to Salam!, it works as a quick hello.\n\nGoodbye depends on who is leaving. The person who leaves says selamat tinggal (literally \"safe staying\") to those who stay. The person who stays says selamat jalan (\"safe journey\") to the one who leaves. Both sound a little formal or final.\n\nIn everyday life people simply say Jumpa lagi! (See you again!) or Jumpa esok! (See you tomorrow!), and bye is common in casual speech."
+         },
+         "examples": [
+          {
+           "text": "Assalamualaikum!",
+           "reading": "",
+           "translation": {
+            "en": "Peace be upon you! (Islamic greeting)"
+           }
+          },
+          {
+           "text": "Waalaikumussalam!",
+           "reading": "",
+           "translation": {
+            "en": "And upon you be peace! (reply)"
+           }
+          },
+          {
+           "text": "Selamat tinggal!",
+           "reading": "",
+           "translation": {
+            "en": "Goodbye! (said by the one leaving)"
+           }
+          },
+          {
+           "text": "Selamat jalan!",
+           "reading": "",
+           "translation": {
+            "en": "Goodbye! Have a safe trip! (said by the one staying)"
+           }
+          },
+          {
+           "text": "Jumpa lagi!",
+           "reading": "",
+           "translation": {
+            "en": "See you again!"
+           }
+          },
+          {
+           "text": "Jumpa esok!",
+           "reading": "",
+           "translation": {
+            "en": "See you tomorrow!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "It is 4 p.m. Which greeting fits best?"
+         },
+         "answer": {
+          "en": "Selamat petang!"
+         },
+         "wrong": [
+          {
+           "en": "Selamat pagi!"
+          },
+          {
+           "en": "Selamat siang!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You are leaving a friend's house. What do you say?"
+         },
+         "answer": {
+          "en": "Selamat tinggal!"
+         },
+         "wrong": [
+          {
+           "en": "Selamat jalan!"
+          },
+          {
+           "en": "Selamat pagi!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone asks Apa khabar? What is a natural answer?"
+         },
+         "answer": {
+          "en": "Khabar baik, terima kasih."
+         },
+         "wrong": [
+          {
+           "en": "Sama-sama."
+          },
+          {
+           "en": "Selamat jalan."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "please-thanks",
+       "title": {
+        "en": "Please, thank you and sorry"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Terima kasih is thank you (literally \"receive love\"). Terima kasih banyak or banyak-banyak terima kasih is thank you very much. The answer is sama-sama (you're welcome, literally \"together, same\"). Indonesians often answer kembali; in Malaysia say sama-sama.\n\nMalay has several words where English uses please. Tolong (literally \"help\") asks someone to do something for you. Sila invites someone to do something that is good for them, such as come in or sit down; you see it on signs and hear it from staff. A host welcoming you into a home more often says jemput (literally \"invite\"): Jemput masuk (please come in). Minta (ask for) is used when you ask for a thing, as when ordering."
+         },
+         "examples": [
+          {
+           "text": "Terima kasih!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you!"
+           }
+          },
+          {
+           "text": "Terima kasih banyak.",
+           "reading": "",
+           "translation": {
+            "en": "Thank you very much."
+           }
+          },
+          {
+           "text": "Sama-sama.",
+           "reading": "",
+           "translation": {
+            "en": "You're welcome."
+           }
+          },
+          {
+           "text": "Tolong tutup pintu.",
+           "reading": "",
+           "translation": {
+            "en": "Please close the door."
+           }
+          },
+          {
+           "text": "Sila masuk.",
+           "reading": "",
+           "translation": {
+            "en": "Please come in."
+           }
+          },
+          {
+           "text": "Sila duduk.",
+           "reading": "",
+           "translation": {
+            "en": "Please sit down."
+           }
+          },
+          {
+           "text": "Minta teh satu.",
+           "reading": "",
+           "translation": {
+            "en": "One tea, please."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Maaf on its own means sorry or excuse me, for small things such as interrupting or not hearing. Minta maaf (literally \"ask for forgiveness\") is a fuller apology when you have done something wrong; saya minta maaf is more formal still.\n\nTo stop a stranger and ask something, for example the way, start with tumpang tanya (literally \"may I share a question\"). It is polite and very Malaysian. Maaf, tumpang tanya is even softer."
+         },
+         "examples": [
+          {
+           "text": "Maaf!",
+           "reading": "",
+           "translation": {
+            "en": "Sorry! / Excuse me!"
+           }
+          },
+          {
+           "text": "Saya minta maaf.",
+           "reading": "",
+           "translation": {
+            "en": "I am sorry. / I apologise."
+           }
+          },
+          {
+           "text": "Tumpang tanya, tandas di mana?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, where is the toilet?"
+           }
+          },
+          {
+           "text": "Maaf, tumpang tanya.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, may I ask something?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Someone thanks you. What do you answer?"
+         },
+         "answer": {
+          "en": "Sama-sama."
+         },
+         "wrong": [
+          {
+           "en": "Terima kasih."
+          },
+          {
+           "en": "Tumpang tanya."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "At a clinic, the receptionist asks you to sit down. Which word for please does she use?"
+         },
+         "answer": {
+          "en": "sila"
+         },
+         "wrong": [
+          {
+           "en": "tolong"
+          },
+          {
+           "en": "maaf"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You want to ask a stranger the way. How do you start?"
+         },
+         "answer": {
+          "en": "Tumpang tanya, ..."
+         },
+         "wrong": [
+          {
+           "en": "Selamat tinggal, ..."
+          },
+          {
+           "en": "Sama-sama, ..."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "you-and-me",
+       "title": {
+        "en": "I and you"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Saya is I or me, and it is always safe: polite, neutral and used with everyone. Aku is the informal I, used with close friends and family; with strangers it sounds rude.\n\nYou is trickier. Awak is the everyday you between equals, friends and colleagues. Anda is formal and impersonal: you see it in adverts, forms and announcements, but rarely hear it in conversation. Kamu is used to children or between close friends and can sound talking-down to an adult. Kau (from engkau) is the informal partner of aku.\n\nMalaysians often avoid a word for you altogether and use a title or the person's name instead."
+         },
+         "examples": [
+          {
+           "text": "Saya Aminah.",
+           "reading": "",
+           "translation": {
+            "en": "I'm Aminah."
+           }
+          },
+          {
+           "text": "Awak dari mana?",
+           "reading": "",
+           "translation": {
+            "en": "Where are you from? (to a peer)"
+           }
+          },
+          {
+           "text": "Sila masukkan nama anda.",
+           "reading": "",
+           "translation": {
+            "en": "Please enter your name. (formal, e.g. on a form)"
+           }
+          },
+          {
+           "text": "Aku lapar.",
+           "reading": "",
+           "translation": {
+            "en": "I'm hungry. (informal)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Encik (Mr, sir) is for men, puan (Mrs, madam) for married or older women, and cik (Miss) for young or unmarried women. They work with a name, as in Encik Ahmad or Puan Siti, and alone in place of you.\n\nFamily words are used the same way. Abang (older brother) addresses a man a bit older than you, kakak or kak (older sister) a woman a bit older; you will hear them at food stalls and in shops. Adik (younger sibling) is for someone younger."
+         },
+         "examples": [
+          {
+           "text": "Encik dari mana?",
+           "reading": "",
+           "translation": {
+            "en": "Where are you from, sir?"
+           }
+          },
+          {
+           "text": "Terima kasih, puan.",
+           "reading": "",
+           "translation": {
+            "en": "Thank you, madam."
+           }
+          },
+          {
+           "text": "Selamat pagi, Cik Lim.",
+           "reading": "",
+           "translation": {
+            "en": "Good morning, Miss Lim."
+           }
+          },
+          {
+           "text": "Abang, berapa harga ini?",
+           "reading": "",
+           "translation": {
+            "en": "How much is this? (to an older man, e.g. a stallholder)"
+           }
+          },
+          {
+           "text": "Terima kasih, kak!",
+           "reading": "",
+           "translation": {
+            "en": "Thanks! (to an older woman)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word for I is safe with everyone?"
+         },
+         "answer": {
+          "en": "saya"
+         },
+         "wrong": [
+          {
+           "en": "aku"
+          },
+          {
+           "en": "kau"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you politely address a man you don't know?"
+         },
+         "answer": {
+          "en": "encik"
+         },
+         "wrong": [
+          {
+           "en": "kamu"
+          },
+          {
+           "en": "adik"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where would you usually meet anda?"
+         },
+         "answer": {
+          "en": "in adverts, forms and announcements"
+         },
+         "wrong": [
+          {
+           "en": "between close friends"
+          },
+          {
+           "en": "when talking to children"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ms-start-numbers",
+     "title": {
+      "en": "Numbers to ten"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "to-ten",
+       "title": {
+        "en": "Numbers 0 to 10"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The numbers from one to ten are satu, dua, tiga, empat, lima, enam, tujuh, lapan, sembilan and sepuluh. Zero is kosong (literally \"empty\"); in maths and formal use you also meet sifar.\n\nSepuluh is se- (one) plus puluh (ten): \"one ten\". You will meet se- for one again and again.\n\nPhone numbers are read digit by digit, with kosong for 0. Remember lapan for eight: Indonesian has delapan and nol, which you won't hear in Malaysia."
+         },
+         "examples": [
+          {
+           "text": "satu, dua, tiga",
+           "reading": "",
+           "translation": {
+            "en": "one, two, three"
+           }
+          },
+          {
+           "text": "empat, lima, enam",
+           "reading": "",
+           "translation": {
+            "en": "four, five, six"
+           }
+          },
+          {
+           "text": "tujuh, lapan, sembilan, sepuluh",
+           "reading": "",
+           "translation": {
+            "en": "seven, eight, nine, ten"
+           }
+          },
+          {
+           "text": "kosong",
+           "reading": "",
+           "translation": {
+            "en": "zero"
+           }
+          },
+          {
+           "text": "Saya ada dua orang adik.",
+           "reading": "",
+           "translation": {
+            "en": "I have two younger siblings."
+           }
+          },
+          {
+           "text": "Kosong satu dua, tiga empat lima.",
+           "reading": "",
+           "translation": {
+            "en": "Zero one two, three four five."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is eight in Malaysian Malay?"
+         },
+         "answer": {
+          "en": "lapan"
+         },
+         "wrong": [
+          {
+           "en": "delapan"
+          },
+          {
+           "en": "enam"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say 0 in a phone number?"
+         },
+         "answer": {
+          "en": "kosong"
+         },
+         "wrong": [
+          {
+           "en": "satu"
+          },
+          {
+           "en": "nol"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does sepuluh mean?"
+         },
+         "answer": {
+          "en": "ten"
+         },
+         "wrong": [
+          {
+           "en": "seven"
+          },
+          {
+           "en": "nine"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "to-twenty",
+       "title": {
+        "en": "Numbers 11 to 20"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The teens are made with belas. Eleven is sebelas (se- + belas, \"one teen\"), never satu belas. After that you put the digit before belas: dua belas (12), tiga belas (13), empat belas, lima belas, enam belas, tujuh belas, lapan belas, sembilan belas (19). Belas is written as a separate word, except in sebelas.\n\nTens are made with puluh. Sepuluh is ten, and dua puluh (\"two tens\") is twenty. The same pattern continues: tiga puluh is 30, empat puluh is 40.\n\nSo se- always stands for one: sepuluh (10), sebelas (11)."
+         },
+         "examples": [
+          {
+           "text": "sebelas",
+           "reading": "",
+           "translation": {
+            "en": "eleven"
+           }
+          },
+          {
+           "text": "dua belas",
+           "reading": "",
+           "translation": {
+            "en": "twelve"
+           }
+          },
+          {
+           "text": "lima belas",
+           "reading": "",
+           "translation": {
+            "en": "fifteen"
+           }
+          },
+          {
+           "text": "lapan belas",
+           "reading": "",
+           "translation": {
+            "en": "eighteen"
+           }
+          },
+          {
+           "text": "sembilan belas",
+           "reading": "",
+           "translation": {
+            "en": "nineteen"
+           }
+          },
+          {
+           "text": "dua puluh",
+           "reading": "",
+           "translation": {
+            "en": "twenty"
+           }
+          },
+          {
+           "text": "Umur saya dua puluh tahun.",
+           "reading": "",
+           "translation": {
+            "en": "I am twenty years old."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say 11?"
+         },
+         "answer": {
+          "en": "sebelas"
+         },
+         "wrong": [
+          {
+           "en": "satu belas"
+          },
+          {
+           "en": "sepuluh satu"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is dua puluh?"
+         },
+         "answer": {
+          "en": "20"
+         },
+         "wrong": [
+          {
+           "en": "12"
+          },
+          {
+           "en": "2"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say 17?"
+         },
+         "answer": {
+          "en": "tujuh belas"
+         },
+         "wrong": [
+          {
+           "en": "tujuh puluh"
+          },
+          {
+           "en": "sebelas tujuh"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "level": 1,
+   "title": {
+    "en": "≈ A1"
+   },
+   "units": [
+    {
+     "id": "a1-hello",
+     "title": {
+      "en": "Hello!"
+     },
+     "topics": [
+      "greetings",
+      "people"
+     ],
+     "grammar": [
+      "ms-grammar:a1-greetings",
+      "ms-grammar:a1-pronouns"
+     ],
+     "text": {
+      "title": "Apa khabar?",
+      "body": "— Assalamualaikum, encik. Apa khabar?\n— Waalaikumussalam. Khabar baik. Awak apa khabar?\n— Saya okey. Ini bayi kami.\n— Hai! Maaf, saya nak pergi.\n— Baiklah. Selamat jalan!",
+      "translation": {
+       "en": "— Assalamualaikum, sir. How are you?\n— Waalaikumussalam. I'm well. How are you?\n— I'm OK. This is our baby.\n— Hi! Sorry, I have to go.\n— All right. Goodbye!"
+      }
+     }
+    },
+    {
+     "id": "a1-who",
+     "title": {
+      "en": "Who is it?"
+     },
+     "topics": [
+      "people",
+      "geography",
+      "language"
+     ],
+     "grammar": [
+      "ms-grammar:a1-word-order",
+      "ms-grammar:a1-address"
+     ],
+     "text": {
+      "title": "Siapa budak itu?",
+      "body": "— Puan, siapa budak lelaki itu?\n— Itu Ali. Dia orang Melayu.\n— Dan budak perempuan itu?\n— Nama dia Mei Ling. Dia orang Cina, tapi dia tahu bahasa Melayu dan bahasa Inggeris.\n— Puan juga tahu bahasa Cina?\n— Tidak. Saya hanya tahu bahasa Melayu.",
+      "translation": {
+       "en": "— Madam, who is that boy?\n— That's Ali. He's Malay.\n— And that girl?\n— Her name is Mei Ling. She's Chinese, but she speaks Malay and English.\n— Do you speak Chinese too, madam?\n— No. I only speak Malay."
+      }
+     }
+    },
+    {
+     "id": "a1-not",
+     "title": {
+      "en": "Yes or no?"
+     },
+     "topics": [
+      "people",
+      "qualities"
+     ],
+     "grammar": [
+      "ms-grammar:a1-negation",
+      "ms-grammar:a1-yes-no"
+     ],
+     "text": {
+      "title": "Bukan orang Inggeris",
+      "body": "— Puan, adakah puan sibuk?\n— Tidak, saya tidak sibuk. Kenapa?\n— Ini Mei Ling. Dia orang baru.\n— Dia orang Inggeris?\n— Bukan, dia bukan orang Inggeris. Dia orang Cina.\n— Bahasa Melayu dia bagus!\n— Ya, betul!",
+      "translation": {
+       "en": "— Madam, are you busy?\n— No, I'm not busy. Why?\n— This is Mei Ling. She's new.\n— Is she English?\n— No, she isn't English. She's Chinese.\n— Her Malay is good!\n— Yes, it really is!"
+      }
+     }
+    },
+    {
+     "id": "a1-questions",
+     "title": {
+      "en": "Asking questions"
+     },
+     "topics": [
+      "communication",
+      "people"
+     ],
+     "grammar": [
+      "ms-grammar:a1-question-words",
+      "ms-grammar:a1-ialah-adalah"
+     ],
+     "text": {
+      "title": "Boleh saya bertanya?",
+      "body": "— Maaf, encik. Boleh saya bertanya?\n— Boleh. Apa soalan awak?\n— Budak itu orang Cina. Kenapa dia bercakap bahasa Melayu?\n— Bahasa Melayu ialah bahasa kami semua. Dia belajar di sekolah.\n— Bagaimana dengan bahasa Inggeris?\n— Dia belajar bahasa itu juga.",
+      "translation": {
+       "en": "— Excuse me, sir. May I ask something?\n— Yes. What's your question?\n— That kid is Chinese. Why is she speaking Malay?\n— Malay is the language of all of us. She learns it at school.\n— What about English?\n— She learns that too."
+      }
+     }
+    },
+    {
+     "id": "a1-home",
+     "title": {
+      "en": "At home"
+     },
+     "topics": [
+      "home",
+      "position"
+     ],
+     "grammar": [
+      "ms-grammar:a1-ini-itu",
+      "ms-grammar:a1-place",
+      "ms-grammar:a1-ada",
+      "ms-grammar:a1-where"
+     ],
+     "text": {
+      "title": "Di mana buku saya?",
+      "body": "— Di mana buku saya?\n— Ada di atas meja, di bilik awak.\n— Tidak ada. Di atas meja itu hanya ada lampu.\n— Di bawah katil?\n— Bukan di situ. Ah, ini dia! Di sini, di bawah kerusi!",
+      "translation": {
+       "en": "— Where's my book?\n— It's on the table, in your room.\n— It isn't. There's only a lamp on that table.\n— Under the bed?\n— Not there. Ah, here it is! Here, under the chair!"
+      }
+     }
+    },
+    {
+     "id": "a1-numbers",
+     "title": {
+      "en": "How many? How much?"
+     },
+     "topics": [
+      "numbers",
+      "money",
+      "shopping"
+     ],
+     "grammar": [
+      "ms-grammar:a1-numbers",
+      "ms-grammar:a1-classifiers",
+      "ms-grammar:a1-plural"
+     ],
+     "text": {
+      "title": "Berapa harga buku ini?",
+      "body": "— Encik, berapa harga buku ini?\n— Lima ringgit. Semua buku di sini murah.\n— Saya nak beli tiga buah.\n— Tiga buah buku, lima belas ringgit.\n— Boleh dua belas ringgit?\n— Okey, boleh.",
+      "translation": {
+       "en": "— Sir, how much is this book?\n— Five ringgit. All the books here are cheap.\n— I'd like to buy three.\n— Three books, fifteen ringgit.\n— Can it be twelve ringgit?\n— OK, it can."
+      }
+     }
+    },
+    {
+     "id": "a1-family",
+     "title": {
+      "en": "My family"
+     },
+     "topics": [
+      "family",
+      "relationships"
+     ],
+     "grammar": [
+      "ms-grammar:a1-possession",
+      "ms-grammar:a1-adjectives"
+     ],
+     "text": {
+      "title": "Keluarga saya",
+      "body": "Ini keluarga saya. Ayah saya tinggi dan ibu saya cantik. Abang saya sangat pandai. Adik saya kecil, tapi dia kuat! Rumah nenek saya kecil, tapi bunganya cantik. Saya sayang keluarga saya.",
+      "translation": {
+       "en": "This is my family. My father is tall and my mother is pretty. My older brother is very clever. My little brother is small, but he's strong! My grandmother's house is small, but her flowers are beautiful. I love my family."
+      }
+     }
+    },
+    {
+     "id": "a1-food",
+     "title": {
+      "en": "At the food stall"
+     },
+     "topics": [
+      "food",
+      "drink"
+     ],
+     "grammar": [
+      "ms-grammar:a1-base-verbs",
+      "ms-grammar:a1-modals",
+      "ms-grammar:a1-requests"
+     ],
+     "text": {
+      "title": "Di gerai makan",
+      "body": "— Selamat datang! Encik nak makan apa?\n— Saya mahu nasi goreng ayam. Boleh?\n— Boleh. Nak minum apa?\n— Teh ais, tapi jangan manis sangat, ya.\n— Baiklah. Encik perlu bayar di sana, ya.\n— Okey, terima kasih!",
+      "translation": {
+       "en": "— Welcome! What would you like to eat, sir?\n— I'd like chicken fried rice. Is that OK?\n— Sure. What would you like to drink?\n— Iced tea, but not too sweet, please.\n— All right. You need to pay over there, OK?\n— OK, thank you!"
+      }
+     }
+    },
+    {
+     "id": "a1-day",
+     "title": {
+      "en": "My day"
+     },
+     "topics": [
+      "routine",
+      "actions",
+      "work"
+     ],
+     "grammar": [
+      "ms-grammar:a1-ber",
+      "ms-grammar:a1-men"
+     ],
+     "text": {
+      "title": "Hari saya",
+      "body": "Saya seorang guru. Setiap hari saya bangun, mandi dan memakai baju kerja. Saya membawa buku dan berjalan ke sekolah. Di sekolah, saya mengajar dan membantu pelajar. Saya pulang, membuka pintu rumah dan tidur.",
+      "translation": {
+       "en": "I'm a teacher. Every day I get up, have a shower and put on my work clothes. I take my books and walk to school. At school I teach and help the pupils. I go home, open the front door and sleep."
+      }
+     }
+    },
+    {
+     "id": "a1-time",
+     "title": {
+      "en": "Time and weather"
+     },
+     "topics": [
+      "time",
+      "calendar",
+      "weather"
+     ],
+     "grammar": [
+      "ms-grammar:a1-time",
+      "ms-grammar:a1-aspect"
+     ],
+     "text": {
+      "title": "Pukul berapa sekarang?",
+      "body": "— Pukul berapa sekarang?\n— Sudah pukul tujuh malam.\n— Abang awak belum sampai?\n— Belum. Dia masih di pejabat, dan di luar sedang hujan.\n— Bila dia akan sampai?\n— Mungkin pukul lapan. Esok dia tidak bekerja.",
+      "translation": {
+       "en": "— What time is it now?\n— It's already seven in the evening.\n— Hasn't your brother arrived yet?\n— Not yet. He's still at the office, and it's raining outside.\n— When will he get here?\n— Maybe at eight. Tomorrow he isn't working."
+      }
+     }
+    },
+    {
+     "id": "a1-likes",
+     "title": {
+      "en": "What I like"
+     },
+     "topics": [
+      "hobbies",
+      "sports",
+      "feelings"
+     ],
+     "grammar": [
+      "ms-grammar:a1-conjunctions",
+      "ms-grammar:a1-very-too"
+     ],
+     "text": {
+      "title": "Apa yang saya suka",
+      "body": "Saya suka bermain bola dan berenang, tetapi saya takut berenang di laut. Adik saya tidak suka bola kerana dia cepat penat. Dia suka bernyanyi atau bermain dengan kucing kami. Kucing itu sangat gemuk!",
+      "translation": {
+       "en": "I like playing football and swimming, but I'm afraid of swimming in the sea. My little sister doesn't like football because she gets tired quickly. She likes singing or playing with our cat. That cat is very fat!"
+      }
+     }
+    },
+    {
+     "id": "a1-town",
+     "title": {
+      "en": "In town"
+     },
+     "topics": [
+      "city",
+      "transport",
+      "travel"
+     ],
+     "grammar": [
+      "ms-grammar:a1-comparison",
+      "ms-grammar:a1-ordinals"
+     ],
+     "text": {
+      "title": "Ke Kuala Lumpur",
+      "body": "Hari ini kali pertama mak cik saya pergi ke Kuala Lumpur. Bandar itu lebih besar daripada kampungnya. Dia tidak naik teksi kerana teksi paling mahal. Dia naik bas. Bas lebih lambat, tetapi lebih murah. Hotelnya dekat pasar.",
+      "translation": {
+       "en": "Today my aunt is going to Kuala Lumpur for the first time. The city is bigger than her village. She isn't taking a taxi because taxis are the most expensive. She's taking the bus. The bus is slower, but cheaper. Her hotel is near the market."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "level": 2,
+   "title": {
+    "en": "≈ A2"
+   },
+   "units": [
+    {
+     "id": "a2-family",
+     "title": {
+      "en": "Family and neighbours"
+     },
+     "topics": [
+      "family",
+      "relationships",
+      "people"
+     ],
+     "grammar": [
+      "ms-grammar:a2-yang",
+      "ms-grammar:a2-nya"
+     ],
+     "text": {
+      "title": "Jiran kami, Encik Lim",
+      "body": "Jiran kami, Encik Lim, tinggal di rumah yang besar dekat rumah kami. Isterinya seorang guru. Mereka ada dua orang anak kembar. Setiap Hari Raya, keluarga Encik Lim datang ke rumah kami. Ibu saya masak kari ayam yang sangat sedap. Encik Lim kata, \"Kari ini memang terbaik!\" Pada Tahun Baru Cina, kami pergi ke rumahnya.",
+      "translation": {
+       "en": "Our neighbour, Mr Lim, lives in the big house near our house. His wife is a teacher. They have twin children. Every Hari Raya, Mr Lim's family comes to our house. My mother cooks a chicken curry that is really delicious. Mr Lim says, \"This curry really is the best!\" At Chinese New Year, we go to his house."
+      }
+     }
+    },
+    {
+     "id": "a2-home",
+     "title": {
+      "en": "Jobs at home"
+     },
+     "topics": [
+      "home"
+     ],
+     "grammar": [
+      "ms-grammar:a2-di-passive",
+      "ms-grammar:a2-object-focus"
+     ],
+     "text": {
+      "title": "Hari Sabtu di rumah",
+      "body": "Hari ini hari Sabtu. Kami membersihkan rumah. Lantai disapu oleh adik. Baju dibasuh oleh ibu, kemudian dijemur di luar. Paip di dapur bocor, jadi ayah membaikinya. Bilik saya pula saya sapu sendiri. Tingkap sudah saya lap dan selimut saya jemur di balkoni. Petang ini, rumah kami sudah bersih dan kami semua penat.",
+      "translation": {
+       "en": "Today is Saturday. We are cleaning the house. The floor is swept by my little brother. The clothes are washed by my mother, then hung out to dry outside. The pipe in the kitchen is leaking, so my father is fixing it. My own room I sweep myself. I have wiped the windows, and my blanket I hang out to dry on the balcony. By this afternoon, our house is clean and we are all tired."
+      }
+     }
+    },
+    {
+     "id": "a2-cooking",
+     "title": {
+      "en": "Cooking"
+     },
+     "topics": [
+      "food",
+      "measures",
+      "home"
+     ],
+     "grammar": [
+      "ms-grammar:a2-kan",
+      "ms-grammar:a2-i",
+      "ms-grammar:a2-kan-or-i"
+     ],
+     "text": {
+      "title": "Kari ayam nenek",
+      "body": "Hari ini nenek mengajar saya memasak kari ayam. Saya membersihkan ayam, kemudian nenek mencampurkan rempah, halia dan secawan air di dalam kuali. Nenek menyukai kari yang pedas, jadi dia mencampurkan banyak lada. Selepas makan, nenek menghadiahi saya buku resipinya. Esok saya mahu memasakkan ibu kari ini.",
+      "translation": {
+       "en": "Today Grandma taught me to cook chicken curry. I cleaned the chicken, then Grandma mixed spices, ginger and a cup of water in the wok. Grandma likes her curry hot, so she mixed in a lot of chilli. After we ate, Grandma gave me her recipe book. Tomorrow I want to cook this curry for my mother."
+      }
+     }
+    },
+    {
+     "id": "a2-weekend",
+     "title": {
+      "en": "Last weekend"
+     },
+     "topics": [
+      "routine",
+      "time",
+      "hobbies"
+     ],
+     "grammar": [
+      "ms-grammar:a2-experience",
+      "ms-grammar:a2-duration"
+     ],
+     "text": {
+      "title": "Berkhemah di hutan",
+      "body": "Sabtu lepas, saya pergi berkhemah di hutan dengan Ali. Saya belum pernah berkhemah sebelum ini. Kami berjalan selama dua jam sebelum sampai. Malam itu kami melihat bintang. Ali sudah sepuluh tahun berkhemah, jadi dia tahu banyak. Pagi Ahad, saya tidur lagi selepas subuh. Sekarang saya sudah di rumah, tetapi kaki saya masih sakit.",
+      "translation": {
+       "en": "Last Saturday, I went camping in the forest with Ali. I had never been camping before. We walked for two hours before we got there. That night we looked at the stars. Ali has been camping for ten years, so he knows a lot. On Sunday morning, I went back to sleep after the dawn prayer. Now I'm back home, but my legs still hurt."
+      }
+     }
+    },
+    {
+     "id": "a2-shopping",
+     "title": {
+      "en": "Shopping"
+     },
+     "topics": [
+      "shopping",
+      "clothing",
+      "money"
+     ],
+     "grammar": [
+      "ms-grammar:a2-quantity",
+      "ms-grammar:a2-se"
+     ],
+     "text": {
+      "title": "Baju baru Siti",
+      "body": "Siti pergi ke plaza untuk membeli baju. Dia ada seratus ringgit. Di kedai pertama, semua baju mahal. Kedai kedua ada promosi: semua barang separuh harga! Siti membeli sehelai gaun dan sepasang selipar. Setiap barang lebih kurang tiga puluh ringgit. Gaun itu secantik gaun di kedai pertama, tetapi lebih murah. Dengan bakinya, dia membeli aiskrim.",
+      "translation": {
+       "en": "Siti went to the shopping centre to buy some clothes. She had a hundred ringgit. At the first shop, all the clothes were expensive. The second shop had a promotion: everything half price! Siti bought a dress and a pair of flip-flops. Each item was about thirty ringgit. The dress was as pretty as the dresses in the first shop, but cheaper. With the rest of her money, she bought an ice cream."
+      }
+     }
+    },
+    {
+     "id": "a2-market",
+     "title": {
+      "en": "At the market"
+     },
+     "topics": [
+      "food",
+      "shopping"
+     ],
+     "grammar": [
+      "ms-grammar:a2-an",
+      "ms-grammar:a2-doubling"
+     ],
+     "text": {
+      "title": "Pasar malam hari Rabu",
+      "body": "Setiap Rabu, ada pasar malam dekat rumah kami. Ada banyak gerai makanan dan minuman. Ibu suka membeli sayur-sayuran dan buah-buahan yang segar. Saya pula suka kuih. Ada penjual yang menjual ayam panggang dan sotong bakar. Sedapnya! Kami berjalan-jalan dan melihat jualan baju. Kami pulang dengan dua beg plastik yang penuh dengan makanan.",
+      "translation": {
+       "en": "Every Wednesday, there is a night market near our house. There are lots of food and drink stalls. My mother likes to buy fresh vegetables and fruit of all kinds. I like kuih. There are sellers who sell roast chicken and grilled squid. So tasty! We stroll around and look at the clothes for sale. We go home with two plastic bags full of food."
+      }
+     }
+    },
+    {
+     "id": "a2-transport",
+     "title": {
+      "en": "Getting around"
+     },
+     "topics": [
+      "transport",
+      "travel"
+     ],
+     "grammar": [
+      "ms-grammar:a2-when",
+      "ms-grammar:a2-reason-result"
+     ],
+     "text": {
+      "title": "Naik tren ke rumah kakak",
+      "body": "Semalam saya pergi melawat kakak di bandar. Saya naik tren kerana jalan sangat sesak. Ketika saya sampai di stesen, tren sudah bertolak. Jadi, saya menunggu sepuluh minit. Semasa di dalam tren, saya membaca buku. Selepas turun, saya tersesat sebab saya tidak membawa peta. Akhirnya kakak datang mengambil saya dengan motosikalnya.",
+      "translation": {
+       "en": "Yesterday I went to visit my older sister in town. I took the train because the roads were very congested. When I got to the station, the train had already left. So I waited ten minutes. While I was on the train, I read a book. After I got off, I got lost because I hadn't brought a map. In the end my sister came to pick me up on her motorbike."
+      }
+     }
+    },
+    {
+     "id": "a2-health",
+     "title": {
+      "en": "At the clinic"
+     },
+     "topics": [
+      "body",
+      "health"
+     ],
+     "grammar": [
+      "ms-grammar:a2-ter",
+      "ms-grammar:a2-ke-an"
+     ],
+     "text": {
+      "title": "Ali demam",
+      "body": "Semalam Ali kehujanan dan kesejukan ketika pulang dari sekolah. Pagi ini dia demam dan batuk. Ibu membawanya ke klinik. Doktor memeriksa badannya dan kata, \"Rehat di rumah dan minum banyak air.\" Doktor memberi ubat batuk dan ubat demam. Di rumah, Ali tertidur di sofa. Petang itu ibu ternampak dia tidur dan tersenyum.",
+      "translation": {
+       "en": "Yesterday Ali got caught in the rain and was cold on the way home from school. This morning he has a fever and a cough. His mother takes him to the clinic. The doctor examines him and says, \"Rest at home and drink lots of water.\" The doctor gives him cough medicine and fever medicine. At home, Ali falls asleep on the sofa. That afternoon his mother sees him sleeping and smiling."
+      }
+     }
+    },
+    {
+     "id": "a2-work",
+     "title": {
+      "en": "Work"
+     },
+     "topics": [
+      "work",
+      "business",
+      "people"
+     ],
+     "grammar": [
+      "ms-grammar:a2-pen",
+      "ms-grammar:a2-per-an"
+     ],
+     "text": {
+      "title": "Encik Lim, pemandu bas",
+      "body": "Encik Lim seorang pemandu bas. Dia sudah dua puluh tahun bekerja di syarikat yang sama. Setiap pagi, dia membawa pelajar dan pekerja kilang ke bandar. Perjalanannya kira-kira sejam. Pengurusnya baik dan selalu bertanya tentang kesihatannya. Encik Lim kata, \"Pekerjaan ini memenatkan, tetapi saya suka berjumpa orang setiap hari.\"",
+      "translation": {
+       "en": "Mr Lim is a bus driver. He has worked for the same company for twenty years. Every morning, he takes students and factory workers into town. His journey takes about an hour. His manager is kind and always asks about his health. Mr Lim says, \"This job is tiring, but I like meeting people every day.\""
+      }
+     }
+    },
+    {
+     "id": "a2-friends",
+     "title": {
+      "en": "Friends"
+     },
+     "topics": [
+      "relationships",
+      "communication"
+     ],
+     "grammar": [
+      "ms-grammar:a2-reciprocal",
+      "ms-grammar:a2-want-to-do"
+     ],
+     "text": {
+      "title": "Kawan lama",
+      "body": "— Siti! Jemput masuk. Lama kita tidak berjumpa.\n— Ya, saya rindu awak. Kita berkenalan di sekolah dulu, kan?\n— Betul. Dulu kita selalu tolong-menolong.\n— Dan kita saling meminjam buku!\n— Apa kata kita minum teh dulu?\n— Boleh. Awak nak tak tengok gambar kita masa sekolah?\n— Nak!",
+      "translation": {
+       "en": "— Siti! Come in. We haven't seen each other for ages.\n— Yes, I've missed you. We got to know each other at school, didn't we?\n— That's right. Back then we always helped each other.\n— And we borrowed each other's books!\n— How about we have some tea first?\n— Sure. Do you want to see our photos from school?\n— Yes!"
+      }
+     }
+    },
+    {
+     "id": "a2-chat",
+     "title": {
+      "en": "How people really talk"
+     },
+     "topics": [
+      "communication",
+      "language"
+     ],
+     "grammar": [
+      "ms-grammar:a2-colloquial",
+      "ms-grammar:a2-particles"
+     ],
+     "text": {
+      "title": "Jom makan!",
+      "body": "— Ali, kau kat mana ni?\n— Aku kat kampus lagi. Ada kelas sampai pukul lima. Kenapa?\n— Jom makan lepas kelas. Aku dah lapar ni.\n— Boleh je. Tapi hujan, aku tak bawa payung.\n— Tak apa, aku ambil kau. Tunggulah kat depan perpustakaan.\n— Okey. Betul ke? Kau belanja?\n— Bolehlah!",
+      "translation": {
+       "en": "— Ali, where are you?\n— I'm still on campus. I've got class until five. Why?\n— Let's eat after class. I'm hungry already.\n— Sure. But it's raining, and I didn't bring an umbrella.\n— No problem, I'll pick you up. Wait in front of the library.\n— OK. Really? You're paying?\n— All right then!"
+      }
+     }
+    },
+    {
+     "id": "a2-plans",
+     "title": {
+      "en": "Plans"
+     },
+     "topics": [
+      "calendar",
+      "thinking"
+     ],
+     "grammar": [
+      "ms-grammar:a2-if",
+      "ms-grammar:a2-juga-pun"
+     ],
+     "text": {
+      "title": "Rancangan cuti sekolah",
+      "body": "Bulan depan cuti sekolah. Kami ada rancangan untuk pergi ke kampung nenek selama seminggu. Kalau cuaca baik, kami akan mandi di sungai. Jika hujan, kami hanya akan duduk di rumah dan bermain kad. Ayah juga ingin melawat masjid lama di kampung itu. Kakak pun teringin ikut, tetapi dia ada ujian di universiti. Semoga ujiannya cepat selesai!",
+      "translation": {
+       "en": "Next month is the school holidays. We plan to go to Grandma's village for a week. If the weather is good, we'll swim in the river. If it rains, we'll just stay at home and play cards. Dad also wants to visit the old mosque in the village. My older sister would love to come too, but she has exams at university. Hopefully her exams will be over soon!"
+      }
+     }
+    },
+    {
+     "id": "a2-sport",
+     "title": {
+      "en": "Sport"
+     },
+     "topics": [
+      "sports",
+      "hobbies"
+     ],
+     "grammar": [
+      "ms-grammar:a2-adverbs"
+     ],
+     "text": {
+      "title": "Pertandingan tenis",
+      "body": "Setiap petang, Aminah belajar tenis secara percuma di kelab sekolah. Jurulatihnya berkata dia bermain dengan baik, tetapi dia mesti berlari dengan lebih cepat. Minggu lepas ada pertandingan di sekolah. Mula-mula Aminah ketinggalan, tetapi dia tidak berhenti mencuba. Akhirnya dia menang! Ibunya bertepuk tangan dengan gembira.",
+      "translation": {
+       "en": "Every afternoon, Aminah learns tennis for free at the school club. Her coach says she plays well, but she must run faster. Last week there was a competition at school. At first Aminah was behind, but she didn't stop trying. In the end she won! Her mother clapped happily."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "level": 3,
+   "title": {
+    "en": "≈ B1"
+   },
+   "units": [
+    {
+     "id": "b1-news",
+     "title": {
+      "en": "In the news"
+     },
+     "topics": [
+      "media",
+      "society"
+     ],
+     "grammar": [
+      "ms-grammar:b1-oleh-passive",
+      "ms-grammar:b1-reported"
+     ],
+     "text": {
+      "title": "Budak yang hilang dijumpai selamat",
+      "body": "Seorang budak lelaki berumur tujuh tahun yang hilang sejak hari Isnin telah dijumpai semalam oleh dua orang tentera di sebuah kampung. Menurut polis, budak itu lapar tetapi tidak cedera. Dia segera dibawa ke hospital oleh tentera tersebut. Ibunya memberitahu media bahawa dia sendiri tidak dapat tidur selama tiga hari. \"Saya sangat gembira,\" kata ibunya. Pihak polis berkata bahawa mereka masih belum tahu bagaimana budak itu hilang. Rakaman video budak itu bersama dua orang tentera tersebut kini tular.",
+      "translation": {
+       "en": "A seven-year-old boy who had been missing since Monday was found yesterday by two soldiers in a village. According to the police, the boy was hungry but unhurt. He was taken straight to hospital by the soldiers. His mother told the media that she herself had not been able to sleep for three days. \"I am so happy,\" his mother said. The police said that they still do not know how the boy went missing. A video of the boy with the two soldiers has now gone viral."
+      }
+     }
+    },
+    {
+     "id": "b1-festivals",
+     "title": {
+      "en": "Festivals and visits"
+     },
+     "topics": [
+      "festivals",
+      "culture"
+     ],
+     "grammar": [
+      "ms-grammar:b1-honorifics",
+      "ms-grammar:b1-ia-beliau"
+     ],
+     "text": {
+      "title": "Rumah terbuka Tuan Haji",
+      "body": "Pada hari kedua Hari Raya, keluarga kami pergi ke rumah terbuka Tuan Haji di kampung. Beliau bekas guru besar sekolah ayah saya, dan orang kampung masih memanggilnya Cikgu. Isterinya, Puan Hajah, menyambut kami di pintu. Rumah itu penuh dengan tetamu dan hiasan lampu. Ada banyak makanan Hari Raya yang sedap. Selepas makan, Tuan Haji bercerita tentang Hari Raya pada masa dahulu. Kata beliau, ia lebih sederhana tetapi sangat meriah. Sebelum pulang, kami bersalaman dengan beliau, dan beliau memberikan duit raya kepada adik saya.",
+      "translation": {
+       "en": "On the second day of Hari Raya, our family went to Tuan Haji's open house in the village. He is the former headmaster of my father's school, and the villagers still call him Cikgu. His wife, Puan Hajah, welcomed us at the door. The house was full of guests and decorative lights. There was lots of delicious Hari Raya food. After the meal, Tuan Haji talked about Hari Raya in the old days. He said it was simpler but very lively. Before we went home, we shook hands with him, and he gave my little brother some Raya money."
+      }
+     }
+    },
+    {
+     "id": "b1-improve",
+     "title": {
+      "en": "Doing better"
+     },
+     "topics": [
+      "work",
+      "school"
+     ],
+     "grammar": [
+      "ms-grammar:b1-memper",
+      "ms-grammar:b1-purpose"
+     ],
+     "text": {
+      "title": "Kakak mahu naik pangkat",
+      "body": "Kakak saya bekerja sebagai kerani di sebuah syarikat di bandar. Tahun ini dia mahu memperbaiki kemahirannya supaya boleh naik pangkat. Setiap Sabtu dia pergi ke kelas komputer. Di sana dia mempelajari cara menulis surat dan mengurus fail. Pengarahnya menyokong usahanya, dan syarikat membayar yuran kelas itu. \"Kami mahu memperbesar pasukan kami, jadi kami perlu orang yang rajin,\" kata pengarah itu. Kakak juga berlatih bercakap bahasa Inggeris dengan kawannya supaya lebih berani semasa mesyuarat. Dia penat, tetapi dia gembira.",
+      "translation": {
+       "en": "My older sister works as a clerk at a company in town. This year she wants to improve her skills so that she can be promoted. Every Saturday she goes to a computer class. There she learns how to write letters and manage files. Her director supports her efforts, and the company pays the class fees. \"We want to expand our team, so we need hardworking people,\" the director said. My sister also practises speaking English with her friend so that she is braver in meetings. She is tired, but she is happy."
+      }
+     }
+    },
+    {
+     "id": "b1-accidents",
+     "title": {
+      "en": "Mishaps"
+     },
+     "topics": [
+      "transport",
+      "health"
+     ],
+     "grammar": [
+      "ms-grammar:b1-ter-passive",
+      "ms-grammar:b1-sequence"
+     ],
+     "text": {
+      "title": "Hari yang malang",
+      "body": "Pagi semalam abang saya bangun lewat. Mula-mula dia tertinggal telefon di rumah. Kemudian dia berlari ke stesen, tetapi dia terlepas kereta api. Lalu dia menunggang motosikal ke pejabat. Hujan sangat lebat. Di sebuah selekoh, motosikalnya tergelincir dan dia terjatuh ke tepi jalan. Tiba-tiba sebuah kereta berhenti. Pemandunya keluar lalu membantu abang bangun. Kakinya terluka dan bengkak. Akhirnya dia dibawa ke klinik. Doktor berkata kakinya tidak patah. \"Nasib baik awak memakai topi keledar,\" kata doktor itu.",
+      "translation": {
+       "en": "Yesterday morning my older brother woke up late. First he left his phone at home by mistake. Then he ran to the station, but he missed the train. So he rode his motorbike to the office. The rain was very heavy. On a bend, his motorbike skidded and he fell by the side of the road. Suddenly a car stopped. The driver got out and helped my brother up. His leg was hurt and swollen. In the end he was taken to a clinic. The doctor said his leg was not broken. \"Luckily you were wearing a helmet,\" the doctor said."
+      }
+     }
+    },
+    {
+     "id": "b1-environment",
+     "title": {
+      "en": "The environment"
+     },
+     "topics": [
+      "nature",
+      "society"
+     ],
+     "grammar": [
+      "ms-grammar:b1-abstract-nouns",
+      "ms-grammar:b1-ber-kan-an"
+     ],
+     "text": {
+      "title": "Pantai kita, tanggungjawab kita",
+      "body": "Setiap bulan, orang kampung kami datang beramai-ramai untuk membersihkan pantai. Kebersihan pantai penting untuk kesihatan kita dan untuk ikan di laut. Sampah plastik dan sisa makanan sering dibuang di pantai oleh pelancong. Minggu lalu, anak-anak sekolah datang berlarian membawa beg sampah. Mereka bekerja sambil bernyanyi. Seorang guru berkata bahawa pendidikan tentang alam perlu bermula di rumah. Pembangunan memang penting, tetapi kita juga mesti menjaga persekitaran demi kebahagiaan anak cucu kita.",
+      "translation": {
+       "en": "Every month, the people of our village come in large numbers to clean the beach. A clean beach matters for our health and for the fish in the sea. Plastic rubbish and food waste are often thrown away on the beach by tourists. Last week, schoolchildren came running in with rubbish bags. They worked and sang at the same time. A teacher said that education about nature has to begin at home. Development is important, of course, but we must also look after our surroundings for the happiness of our children and grandchildren."
+      }
+     }
+    },
+    {
+     "id": "b1-opinions",
+     "title": {
+      "en": "Opinions"
+     },
+     "topics": [
+      "thinking",
+      "society"
+     ],
+     "grammar": [
+      "ms-grammar:b1-although",
+      "ms-grammar:b1-connectors"
+     ],
+     "text": {
+      "title": "Kereta atau kereta api?",
+      "body": "Ramai orang masih memandu ke tempat kerja walaupun jalan raya sentiasa sesak. Pada pendapat saya, kita patut menggunakan pengangkutan awam. Kereta api bukan sahaja lebih murah, malah lebih cepat. Selain itu, kita boleh membaca atau berehat di dalam kereta api. Kawan saya tidak bersetuju. Dia kata stesen jauh dari rumahnya dan bas jarang datang. Sebaliknya, keretanya selesa dan sejuk. Walau bagaimanapun, jika lebih ramai orang menaiki kereta api, udara kita akan menjadi lebih bersih. Oleh itu, kerajaan perlu membina lebih banyak stesen.",
+      "translation": {
+       "en": "Many people still drive to work although the roads are always jammed. In my opinion, we should use public transport. The train is not only cheaper but also faster. Besides that, we can read or rest on the train. My friend disagrees. He says the station is far from his house and buses rarely come. His car, on the other hand, is comfortable and cool. However, if more people took the train, our air would become cleaner. So the government needs to build more stations."
+      }
+     }
+    },
+    {
+     "id": "b1-letters",
+     "title": {
+      "en": "Letters and emails"
+     },
+     "topics": [
+      "communication",
+      "work"
+     ],
+     "grammar": [
+      "ms-grammar:b1-register",
+      "ms-grammar:b1-formal-questions"
+     ],
+     "text": {
+      "title": "Pertanyaan tentang jawatan kerani",
+      "body": "Tuan/Puan,\nDengan hormatnya, saya ingin bertanya tentang jawatan kerani di syarikat tuan/puan. Saya telah membaca tentang jawatan itu dalam surat khabar semalam. Saya mempunyai pengalaman bekerja selama tiga tahun di sebuah pejabat di bandar.\nBilakah saya boleh datang untuk berjumpa dengan tuan/puan? Adakah saya perlu membawa sijil saya? Saya boleh dihubungi melalui telefon pada waktu pejabat.\nSekian, terima kasih.\nYang benar,\nSiti",
+      "translation": {
+       "en": "Dear Sir/Madam,\nI am writing to ask about the clerk's post at your company. I read about the post in yesterday's newspaper. I have three years' experience working in an office in town.\nWhen may I come to meet you? Do I need to bring my certificates? I can be reached by phone during office hours.\nThank you.\nYours faithfully,\nSiti"
+      }
+     }
+    },
+    {
+     "id": "b1-stories",
+     "title": {
+      "en": "Stories and sayings"
+     },
+     "topics": [
+      "arts",
+      "culture"
+     ],
+     "grammar": [
+      "ms-grammar:b1-peribahasa",
+      "ms-grammar:b1-affixed-doubling"
+     ],
+     "text": {
+      "title": "Katak di bawah tempurung",
+      "body": "Nenek saya suka bercerita. Pada suatu malam, dia bercerita tentang seekor katak yang hidup di bawah tempurung. Katak itu tidak pernah keluar, jadi dia fikir dunianya hanya tempurung itu dan dialah yang paling pandai. \"Jangan jadi seperti katak di bawah tempurung,\" pesan nenek. \"Pergilah berjalan-jalan, berkenalan dengan orang lain dan belajarlah sebanyak-banyaknya.\" Kemudian dia ketawa lalu menambah, \"Tetapi jangan pula jadi besar kepala!\" Kami pun ketawa. Malam itu kami tidur sambil memikirkan kisah katak kecil itu.",
+      "translation": {
+       "en": "My grandmother loves telling stories. One night she told us about a frog that lived under a coconut shell. The frog never went out, so it thought the shell was its whole world and that it was the cleverest of all. \"Don't be like the frog under the coconut shell,\" Grandma told us. \"Go out and about, get to know other people and learn as much as you can.\" Then she laughed and added, \"But don't get big-headed either!\" We all laughed. That night we fell asleep thinking about the story of the little frog."
+      }
+     }
+    },
+    {
+     "id": "b1-economy",
+     "title": {
+      "en": "Money and numbers"
+     },
+     "topics": [
+      "business",
+      "money",
+      "numbers"
+     ],
+     "grammar": [
+      "ms-grammar:b1-big-numbers"
+     ],
+     "text": {
+      "title": "Gerai nasi lemak mak cik",
+      "body": "Mak cik saya membuka gerai nasi lemak lima tahun lalu dengan dua ribu ringgit sahaja. Kini dia menjual tiga ratus bungkus sehari. Sebungkus berharga tiga ringgit lima puluh sen. Jualannya hampir tiga puluh ribu ringgit sebulan, tetapi kosnya juga tinggi. Tahun ini harga beras dan minyak naik sepuluh peratus. Separuh daripada jualannya habis untuk barang, dan suku lagi untuk upah tiga pekerja. Di negara kita ada satu perpuluhan dua juta peniaga kecil, dan jualan mereka berbilion ringgit setahun. \"Kami kecil, tetapi kami ramai,\" kata mak cik.",
+      "translation": {
+       "en": "My aunt opened a nasi lemak stall five years ago with just two thousand ringgit. Now she sells three hundred packets a day. A packet costs three ringgit fifty sen. Her sales come to almost thirty thousand ringgit a month, but her costs are high too. This year the price of rice and oil went up by ten per cent. Half of her takings go on supplies, and another quarter on wages for her three workers. There are 1.2 million small traders in our country, and their sales come to billions of ringgit a year. \"We are small, but there are many of us,\" says my aunt."
+      }
+     }
+    },
+    {
+     "id": "b1-people",
+     "title": {
+      "en": "People we admire"
+     },
+     "topics": [
+      "character",
+      "people"
+     ],
+     "grammar": [
+      "ms-grammar:b1-yang-more",
+      "ms-grammar:b1-nya-nominal",
+      "ms-grammar:b1-fronting"
+     ],
+     "text": {
+      "title": "Guru yang saya kagumi",
+      "body": "Orang yang paling saya kagumi ialah Puan Siti, guru bahasa Melayu saya di sekolah menengah. Dialah yang membuat saya suka membaca. Tegas betul dia dalam kelas, tetapi dia juga mesra dan sangat sabar. Murid yang keluarganya miskin selalu dibantunya. Dia membeli buku untuk mereka dengan wangnya sendiri. Baiknya hati Puan Siti! Pernah sekali saya gagal dalam peperiksaan, tetapi dia tidak marah. \"Yang penting, awak terus berusaha,\" katanya. Kini saya sendiri seorang guru. Setiap kali saya penat, saya teringat kata-katanya. Terima kasih, Puan Siti!",
+      "translation": {
+       "en": "The person I admire most is Puan Siti, my Malay teacher at secondary school. She is the one who made me love reading. She was really strict in class, but she was also warm and very patient. She always helped pupils whose families were poor. She bought books for them with her own money. What a kind heart Puan Siti has! Once I failed an exam, but she did not get angry. \"What matters is that you keep trying,\" she said. Now I am a teacher myself. Every time I feel tired, I remember her words. Thank you, Puan Siti!"
+      }
+     }
+    },
+    {
+     "id": "b1-neighbours",
+     "title": {
+      "en": "Malay across the border"
+     },
+     "topics": [
+      "geography",
+      "language",
+      "travel"
+     ],
+     "grammar": [
+      "ms-grammar:b1-ms-id"
+     ],
+     "text": {
+      "title": "Bercuti di Indonesia",
+      "body": "Bulan lalu saya mengembara ke Indonesia bersama seorang kawan. Bahasa Indonesia mirip bahasa Melayu, tetapi ada juga perbezaannya. Di sebuah kedai makan, pelayan bertanya, \"Mau pesan apa?\" Kawan saya ketawa kerana di negara kita orang kata \"Nak pesan apa?\" Orang Indonesia kata \"bisa\", kita kata \"boleh\". Mereka kata \"lagi makan\", kita kata \"tengah makan\". Mereka menulis \"surat dari ibu\", tetapi kita menulis \"surat daripada ibu\". Walaupun begitu, kami faham hampir semua yang mereka katakan, dan mereka pula suka mendengar loghat kami.",
+      "translation": {
+       "en": "Last month I travelled to Indonesia with a friend. Indonesian is like Malay, but there are differences too. At a restaurant, the waiter asked, \"Mau pesan apa?\" My friend laughed, because in our country people say \"Nak pesan apa?\" Indonesians say \"bisa\"; we say \"boleh\". They say \"lagi makan\"; we say \"tengah makan\". They write \"surat dari ibu\", but we write \"surat daripada ibu\". Even so, we understood almost everything they said, and they, for their part, loved hearing our accent."
+      }
+     }
+    },
+    {
+     "id": "b1-nature",
+     "title": {
+      "en": "Rainforest and sea"
+     },
+     "topics": [
+      "nature",
+      "animals",
+      "plants"
+     ],
+     "grammar": [
+      "ms-grammar:b1-infixes"
+     ],
+     "text": {
+      "title": "Di hutan hujan",
+      "body": "Semasa cuti sekolah, kami bermalam di sebuah kem di tepi hutan. Hutan itu sangat tua dan penuh dengan makhluk liar. Pada waktu pagi kami mendengar burung dan beruk di atas pokok. Pemandu kami menunjukkan seekor tupai dengan jari telunjuknya. Petang itu langit mendung, lalu kami dengar bunyi guruh yang gemuruh. Hujan turun dengan lebat. Keesokan harinya kami pergi ke pantai. Di laut, kami nampak seekor penyu besar berenang. Pemandu itu berkata bahawa penyu datang ke pantai itu untuk bertelur. Kami berjanji akan menjaga alam yang indah ini.",
+      "translation": {
+       "en": "During the school holidays we spent the night at a camp at the edge of the forest. The forest is very old and full of wild creatures. In the morning we heard birds and macaques in the trees. Our guide pointed out a squirrel with his index finger. That afternoon the sky clouded over, and then we heard the rumble of thunder. The rain came down heavily. The next day we went to the beach. In the sea we saw a big turtle swimming. The guide said that turtles come to that beach to lay their eggs. We promised to look after this beautiful natural world."
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "skip": [
+  "aje",
+  "ambulan",
+  "arak",
+  "babi",
+  "bar",
+  "berdosa",
+  "berjudi",
+  "berlayar",
+  "bertaruh",
+  "berteriak",
+  "biadap",
+  "bir",
+  "biri",
+  "bogel",
+  "bom",
+  "bomoh",
+  "can",
+  "dadah",
+  "depa",
+  "detektif",
+  "dikit",
+  "dosa",
+  "ejen",
+  "gari",
+  "gay",
+  "gendut",
+  "geng",
+  "gi",
+  "hang",
+  "hantu",
+  "inspektor",
+  "iya",
+  "judi",
+  "jugak",
+  "kalian",
+  "kanak",
+  "kapten",
+  "kasino",
+  "kencing",
+  "keranda",
+  "kesah",
+  "ko",
+  "ku",
+  "la",
+  "lanun",
+  "lu",
+  "mafia",
+  "mamat",
+  "markas",
+  "mat",
+  "mee",
+  "meletupkan",
+  "membelasah",
+  "membunuh",
+  "mencekik",
+  "menculik",
+  "menembak",
+  "menemukan",
+  "menggoda",
+  "menghantui",
+  "menikam",
+  "menyeksa",
+  "merayakan",
+  "merindukan",
+  "mu",
+  "nafsu",
+  "natal",
+  "neraka",
+  "nya",
+  "pemabuk",
+  "pembunuh",
+  "penculik",
+  "penembak",
+  "pengintip",
+  "penjahat",
+  "penjenayah",
+  "pistol",
+  "pontianak",
+  "pulak",
+  "samseng",
+  "sapa",
+  "seharusnya",
+  "seksi",
+  "senjata",
+  "sumpahan",
+  "syurga",
+  "tampaknya",
+  "tamu",
+  "taruhan",
+  "tau",
+  "telanjang",
+  "terserah",
+  "tertembak",
+  "tolol",
+  "u",
+  "upahan",
+  "wain",
+  "weh"
+ ]
+}

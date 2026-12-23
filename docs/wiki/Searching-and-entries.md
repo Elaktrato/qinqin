@@ -105,14 +105,18 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Japanese inflected forms**: looking up an inflected or contracted form finds the dictionary form and shows the inflection chain: 食べちゃった, 飲んでしまいました and 開けておいてください find 食べる, 飲む and 開ける. A word normally written in kanji is ranked below a common kana word when only its kana reading matched (しよう finds する before 使用), and a dictionary phrase that is just a verb's inflection (すれば) comes after the verb.
 - **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card browser until you add it again.
 - **Characters** show readings, radicals, variants and stroke counts. Chinese character entries add animated stroke order. A radical entry lists the characters classified under it. A word entry lists its Han characters in order with each character's reading, gloss, radical, stroke count and level, linked to the character entry; a Chinese word lets you pick which character the stroke player shows.
-- **Grammar line** (Russian, Portuguese): under the headword, a noun's gender (in its colour with **Gender colours** on), whether
+- **Grammar line** (Russian, Portuguese, Spanish): under the headword, a noun's gender (in its colour with **Gender colours** on), whether
   it is animate, singular or plural only, or indeclinable; a verb's aspect, imperfective or perfective, with its
   aspect partner as a link to its page, where the dictionary pairs the two both ways. Portuguese: a noun's gender (in
   its colour), its plural and feminine; an adjective's feminine and plurals, or "one form for both genders". A word or
   spelling of Brazil is labelled **Brazil** or **Brazilian spelling**, an old spelling **spelling before the 1990 agreement**, with
   the word of Portugal as a link (*econômico*: "in Portugal: económico"; *acção*: "today: ação"). A meaning used only
   in Brazil has a **Brazil** label. The pronunciation of Portugal in IPA is under the headword and in the reader's
-  popup; on cards it shows with the answer ([Settings › Reading aids](Settings-tour#reading-aids)).
+  popup; on cards it shows with the answer ([Settings › Reading aids](Settings-tour#reading-aids)). Spanish (the
+  Spanish of Spain): a noun's gender, plural and feminine as in Portuguese; a word or spelling of Latin America is
+  labelled **Latin America** or **Latin American spelling**, with the word of Spain as a link (*cacahuate*: "in Spain:
+  cacahuete"), and a spelling the Real Academia no longer uses **old spelling** (*zebra*: "today: cebra"); its IPA
+  shows as Portuguese's does.
 - **Korean word page** (`ko-words`, the Basic Korean Dictionary): the standard pronunciation is shown in brackets
   only where the sound differs from the spelling (학교 [학꾜], 값 [갑]; nothing for 나무), on the word page, in search
   results, in the Reader's popup and on cards; the Reader and the course texts never draw it over the text, since a
@@ -124,7 +128,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   level. Below the meanings, the dictionary's sample forms with their pronunciation (가객이 [가개기]) are folded under
   **Forms**, and its related words (synonyms, antonyms, short and full forms, sound variants, honorific and humble
   words, derived words, see also) are search links. Hanja are never shown in the Reader.
-- **Forms** (German, Russian, Portuguese) shows a word's inflection tables under its meanings, folded until you press
+- **Forms** (German, Russian, Portuguese, Spanish) shows a word's inflection tables under its meanings, folded until you press
   **Show forms**. For German, where the German dictionary has them: a
   noun's declension (nominative, genitive, dative and accusative, singular and plural, each with its article), a
   verb's conjugation (present, Präteritum, Perfekt and Konjunktiv II with ich … sie/Sie, where German Wiktionary has
@@ -135,7 +139,10 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   past by gender, its imperative, and an adjective's comparison, every form with its stress; a note under the past says
   it agrees with the subject (я сказа́л, я сказа́ла), and an imperfective verb's page says its future is бу́ду with the
   infinitive. For Portuguese (`pt-words`): every tense with its persons, the personal infinitive, both imperatives,
-  the gerund and the participle; the *vós* rows are folded as archaic or regional until you press **Show vós**. With **Case colours** on ([visual aids](Settings-tour#reading-aids)) each case row has its own colour.
+  the gerund and the participle; the *vós* rows are folded as archaic or regional until you press **Show vós**. For
+  Spanish (`es-words`): every tense with yo … ellos/ellas/ustedes, named as Spain's grammar names them (pretérito
+  indefinido, pretérito imperfecto …; the future subjunctive is marked archaic), both imperatives (usted, ustedes),
+  the gerund and the participle; *vosotros* is shown, since it is the plural you of Spain. With **Case colours** on ([visual aids](Settings-tour#reading-aids)) each case row has its own colour.
 - **Character origin** (on a character's page, where the server has the origins pack): how the character's shape came about, from Wiktionary's "Glyph origin" sections: its kind (pictogram, phono-semantic compound …), its parts with their roles (meaning, sound), linked to their own entries, and the explanation, with the Wiktionary credit. Under it the character's historical forms in **Oracle bone script**, **Bronze script**, **Seal script** and **Clerical script**, as far as Wikimedia Commons' Ancient Chinese characters project has drawn them, each with its period, author and licence, drawn in the theme's text colour (the `glyph-forms` pack, #312; Sources lists the credits). Nothing shows when there is no data or no connection.
 - **Related** lists the dictionaries' cross-references to other words, linked to search.
 - **Grammar** lists the grammar lessons that name the word among their key words, each a link to the lesson (while Grammar is switched on). Once you pass one, the word gets no new Build the sentence or Fill the gap card of its own ([Grammar lessons](Grammar-lessons#review)).
