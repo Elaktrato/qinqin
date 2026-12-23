@@ -174,5 +174,181 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "実験がうまくいかなかったとき、研究者の多くはそれを論文にしない。期待した効果が出なかったという報告は目を引かないし、載せてくれる雑誌も限られている。その結果、世に出るのは成功の記録ばかりになり、同じ失敗が、あちこちの研究室で人知れず繰り返される。失敗も公表すべきだという声が高まっているのは、当然のことだろう。\n\n私も趣旨には賛成である。ただ、恥をかく勇気さえあれば公表できると思われているとしたら、__それは少し違う__。成功した実験では、結果そのものが、やり方の正しさをある程度まで保証してくれる。だが、失敗には二通りある。考えが間違っていたのか、考えは正しいのにやり方がまずかったのか。温度計が狂っていただけかもしれないのだ。どちらなのかを示さない報告は、読む人を助けるどころか、見込みのある道を閉ざしてしまいかねない。\n\nつまり、失敗を役に立つ形で世に出すには、何をどう行ったかを成功のとき以上に細かく記し、考えられる手違いを一つずつ調べて除いておかなければならない。手間は倍かかり、称賛は半分も得られない。公表が進まないのを研究者の心の狭さのせいにしたところで、事態は変わらないだろう。割に合わないその手間を、研究の成果としてきちんと評価する仕組みこそが必要なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0014-1",
+				"stem": "__それは少し違う__とあるが、筆者がそう考えるのはなぜか。",
+				"choices": [
+					"失敗の原因を見極めて示すという、手間のかかる作業が必要だから",
+					"失敗を恥ずかしいことだと考える研究者は、実際には少ないから",
+					"失敗の報告を載せてくれる雑誌が少なく、公表する場がないから",
+					"失敗を公表すると、見込みのある研究を人に先取りされてしまうから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Courage is not enough, because a useful report has to show whether the idea or the method was at fault, which means careful recording and checking. The shortage of journals is mentioned in paragraph 1, but it is not the reason given here. How many researchers feel ashamed is not discussed, and closing off a promising path (見込みのある道を閉ざす) is about misleading readers, not about being overtaken.",
+					"ja": "失敗を公表するには、考えとやり方のどちらに問題があったのかを示す必要があり、そのためには詳しい記録や手違いの確認が欠かせない。勇気だけでは足りないのである。雑誌が限られていることは第一段落で述べているが、ここで挙げている理由ではない。恥ずかしいと考える研究者が多いか少ないかは述べていない。「見込みのある道を閉ざす」とは、読む人に誤った判断をさせることで、研究を先取りされることではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0014-2",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"同じ失敗が繰り返されないように、失敗した実験は直ちに公表すべきだ。",
+					"失敗を減らすために、実験の手順を成功のとき以上に細かく決めておくべきだ。",
+					"失敗を役立つ形で報告するための労力が、正当に認められるようにすべきだ。",
+					"研究者は称賛を求めずに、自分の失敗を進んで認めるべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last sentence calls for a system that values this thankless work as a research result. Publishing at once would leave out the checking that makes a report useful. Asking researchers for a better attitude is what the writer says will change nothing, and the detail asked for concerns the record of what was done, not planning to avoid failure.",
+					"ja": "最後の文で、割に合わない手間を成果として評価する仕組みが必要だと述べている。直ちに公表するのでは、手違いを調べて除くという作業が抜けてしまう。研究者の心構えの問題にしても事態は変わらない、というのが筆者の考えである。細かくすべきだと述べているのは、行ったことの記録であり、失敗を減らすための手順ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "庭の草取りをしていると、きりがないという思いに襲われる。先週抜いたばかりの場所に、もう新しい芽が並んでいるのだ。抜き残した根からまた生えてきたのだろうと、私は長い間思っていた。\n\nところが、植物に詳しい知人によれば、必ずしもそうではないという。雑草の種には、土の中で何年も眠っていられるものが多い。そして、光が当たることを目覚めの合図にするものが少なくない。地表に光が届くのは、上を覆っていた植物がなくなったしるしだからだ。私が草を抜き、土を掘り返すたびに、__出番を待っていた種に合図を送っていた__ことになる。\n\nそれほどたくましいのなら、放っておけば庭は雑草の天下になりそうなものだ。だが、知人は首を横に振った。手入れをやめた土地では、初めこそ雑草が茂るものの、やがて背の高い草や木が育ち、日陰に弱い小さな草は姿を消していくのだという。道端や畑のように、踏まれ、抜かれ、耕される場所は、大きな植物にとって暮らしにくい。雑草は、競争に強いからそこにいるのではない。強い相手が入ってこられない場所で生きているのである。\n\nそう聞いてから、草取りの手を止めて考えることがある。私は雑草と戦っているつもりで、実は、彼らの居場所をせっせと守ってやっているのかもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0015-1",
+				"stem": "__出番を待っていた種に合図を送っていた__とは、どういうことか。",
+				"choices": [
+					"草を取るときに根が残り、そこから新しい芽が出ていたということ",
+					"草を取ることで日当たりがよくなり、残った草が前よりよく育っていたということ",
+					"草を取るときに種が落ち、土の中の種の数を増やしていたということ",
+					"草を取ることで種に光が当たり、芽を出すきっかけになっていたということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The signal is light: weeding and turning the soil exposes sleeping seeds, which then sprout. New shoots from roots left behind is what the writer used to believe. The seeds were already in the ground, so their number does not rise, and it is seeds that wake up, not plants left standing that grow better.",
+					"ja": "合図とは光のことである。草を抜いて土を掘り返すと、土の中で眠っていた種に光が当たり、芽を出すことになる。残った根から芽が出るというのは、筆者が以前思い込んでいたことである。種は前から土の中にあったもので、草取りで増えたのではない。また、目を覚ますのは眠っていた種であり、残った草がよく育つという話ではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0015-2",
+				"stem": "筆者が、雑草の居場所を守っているのかもしれないと考えるのはなぜか。",
+				"choices": [
+					"手入れをやめたとしても、雑草はほかの植物に負けずに茂り続けるから",
+					"手入れを続けることで、雑草を追いやる大きな植物が育たなくなるから",
+					"いくら抜いても、雑草は前よりも強くなって生えてくるから",
+					"雑草にも役割があり、すべてを抜く必要はないと思うようになったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On untended land taller plants take over and small weeds disappear; weeding keeps those rivals out. Weeds coming back stronger is not claimed. That weeds would go on thriving on untended land is the expectation the acquaintance denies, and a useful role for weeds is not mentioned.",
+					"ja": "手入れをやめると背の高い草や木が育ち、雑草は姿を消していく。つまり、草取りを続けることは、雑草にとっての強い相手を遠ざけることになる。抜くたびに強くなるとは述べていない。手入れをやめれば雑草が茂り続けるというのは、知人が否定した考えである。雑草の役割については触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "古い農家を宿に改修したいという相談を受けた。築百二十年、太い梁（注）の残る立派な家である。依頼主の希望は明快だった。五十年ほど前に取り付けられたアルミの窓枠や、台所に張られたビニールの床材をすべて取り払い、昔ながらの姿にしてほしいというのだ。設計の仕事をしている私も、初めは当然そうするつもりだった。\n\n__考えが揺らいだ__のは、この家で生まれ育った八十代の女性に話を聞いてからである。窓枠を替えた年の冬のことを、彼女は実によく覚えていた。「朝起きて、布団に雪がかかっていないのがうれしくてねえ」。私の目には味気なく映る窓枠が、すきま風に耐えてきた家族にとっては、待ちに待った贈り物だったのだ。\n\n調べてみると、土間を板の間に変えた跡も、かまどを移した跡もあった。どの代の住人も、少しでも暮らしやすくしようと手を加えてきたのである。近所には、不便なまま住む人を失い、とうに崩れてしまった家も多い。この家が百二十年ももったのは、変えられなかったからではなく、変えられてきたからなのだ。\n\n依頼主と話し合い、窓枠を一か所だけ残すことにした。泊まり客は決まって、なぜここだけ新しいのかと尋ねるそうだ。すると依頼主は、うれしそうに雪の話を始めるという。\n\n（注）梁：屋根などを支えるために、柱の上に横に渡した木材"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0016-1",
+				"stem": "__考えが揺らいだ__とあるが、なぜか。",
+				"choices": [
+					"味気なく見えた窓枠が、住んでいた家族には喜びだったと知ったから",
+					"この家で生まれ育った女性に、窓枠を残しておいてほしいと頼まれたから",
+					"窓枠を替えた後も、家の中の寒さは変わらなかったと聞いたから",
+					"家の昔の姿を詳しく覚えている人が、ほかにいないとわかったから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The woman's memory of a morning without snow on the bedding showed what the frames had meant to the family. They did keep the cold and snow out, so the change made a difference. She tells of her memory but asks for nothing, and whether other people remember the house is not mentioned.",
+					"ja": "女性の話から、味気なく見えた窓枠が、家族にとっては「待ちに待った贈り物」だったとわかったからである。布団に雪がかからなくなったのだから、窓枠を替えた効果はあった。女性は思い出を語っただけで、残してほしいと頼んではいない。ほかに昔の姿を覚えている人がいるかどうかは、述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0016-2",
+				"stem": "古い家について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"手を加えずに住み続けることが、家を長く残すためには望ましい。",
+					"宿として使うのなら、見た目よりも客の快適さを優先するのがよい。",
+					"暮らしに合わせて手を加えてきたことが、家を長く残す力になった。",
+					"後から加えられたものは取り除き、建てられた頃の姿に戻すのがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Paragraph 3: the house has lasted because it was changed by those who lived in it. Houses left inconvenient lost their residents and fell down, so leaving things alone is not better. Taking out later additions was the client's wish and the writer's first plan. The comfort of guests is not discussed; the one frame is kept for the story it tells.",
+					"ja": "第三段落で、この家が百二十年もったのは「変えられてきたから」だと述べている。不便なままの家は住む人を失って崩れたとあり、手を加えないほうがよいとは言えない。後から加えられたものを取り除くのは、依頼主の希望であり、筆者が初めに考えていた案である。客の快適さについては論じておらず、窓枠を残したのも快適さのためではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0017",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "五十を過ぎてから、習字の教室に通い始めた。月に二度、公民館の和室で、二文字か三文字を繰り返し書くだけの地味な集まりである。\n\n最初の半年、私は線のことしか考えていなかった。はねが弱い、払いが震える。手本と見比べては、墨の部分の出来の悪さにため息をついていた。ある日、先生は私の書いた「山川」を手に取ると、線を直す代わりに、線と線の間の白いところを指でなぞって、「あなたの山は、__ここが息苦しい__」と言った。見れば、三本の縦線の間が狭く、白い部分がつぶれかけている。線そのものは手本とさほど違わないのに、字が縮こまって見えたのは、そのせいだった。\n\nそれからは、手本の白い形を見るようになった。すると不思議なことに、線のほうも落ち着いてきた。気をよくした私は、次の回、どこをどれだけ白く空けるかをあらかじめ決め、その形を守るように筆を運んだ。今度こそ褒められると思ったのである。\n\nところが、先生は首をかしげた。「白を残そうとしていますね」。残そうとすると、筆がおびえて線の勢いが死ぬ。白は残すものではなく、思い切って引いた線の両側に生まれるものだという。では見るなということかと尋ねると、先生は笑った。「書く前と、書いた後によく見るんです。書いている間は忘れなさい」。いまだにうまく忘れられないでいる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0017-1",
+				"stem": "__ここが息苦しい__とは、どういうことか。",
+				"choices": [
+					"線の形が手本と違い、字の釣り合いが悪いということ",
+					"線が震えていて、書いた人の緊張が伝わるということ",
+					"線が太すぎて、字が重々しく見えるということ",
+					"線と線の間が狭すぎて、字が窮屈に見えるということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The teacher traces the white between the lines, which is almost squeezed shut and makes the character look cramped. Shaky strokes were the writer's own worry. Thickness is not mentioned; the trouble is the spacing. The lines themselves are said to be not very different from the model.",
+					"ja": "先生がなぞったのは線と線の間の白い部分で、そこがつぶれかけているために、字が縮こまって見えたのである。線の震えは、筆者が自分で気にしていたことである。線が太いとは述べておらず、問題は間の狭さである。また、線そのものは「手本とさほど違わない」とある。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0017-2",
+				"stem": "字の中の白い部分について、先生の考えに合うのはどれか。",
+				"choices": [
+					"書きながら絶えず確かめ、つぶれないように線を加減するのがよい。",
+					"書いている間は意識せず、勢いのある線を引けば自然に生まれる。",
+					"線を正しく書けば自然に残るので、書く前も後も気にしなくてよい。",
+					"書く前に空ける形を決めておき、それを守って書けばきれいに整う。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "White is born on both sides of a boldly drawn line, and it should be forgotten while writing. Fixing the shape beforehand is what the writer tried and the teacher found fault with. The teacher does want it looked at carefully before and after, so it is not something to ignore, and checking it while writing is just what is to be avoided.",
+					"ja": "白は「思い切って引いた線の両側に生まれるもの」で、書いている間は忘れるようにと述べている。空ける形を決めてそれを守るのは、筆者が試みて、先生に問題を指摘されたやり方である。書く前と後にはよく見るように言っているので、気にしなくてよいわけではない。書きながら確かめるのは、「書いている間は忘れなさい」という教えに反する。"
+				}
+			}
+		]
 	}
 ]

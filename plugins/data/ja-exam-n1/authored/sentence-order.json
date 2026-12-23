@@ -122,5 +122,126 @@
 			"en": "司会者に 来られない と言われ どうしたものかと 頭を抱えて しまった: told by the host just before the ceremony that they could not come, I was at my wits' end over what to do. と言われ quotes 来られない, and どうしたものかと is the thought behind 頭を抱える. The third part is どうしたものかと.",
 			"ja": "「来られない と言われ どうしたものかと 頭を抱えて」の順になる。「と言われ」は「来られない」を受け、「どうしたものかと」は「頭を抱える」ときの気持ちを表す。三番目は「どうしたものかと」。"
 		}
+	},
+	{
+		"id": "n1-sentence-order-0018",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "たった一人の判断の誤りが、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ を忘れてはならない。",
+		"choices": [
+			"ということ",
+			"発展し得る",
+			"揺るがす事態に",
+			"会社全体を"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "会社全体を 揺るがす事態に 発展し得る ということ を忘れてはならない: one must not forget that one person's error of judgement can grow into a situation that shakes the whole company. 揺るがす takes 会社全体を, 発展する takes に, and only the noun phrase ということ can stand before を. The third part is 発展し得る.",
+			"ja": "「会社全体を 揺るがす事態に 発展し得る ということ」の順になる。「揺るがす」は「会社全体を」を受け、「発展する」は「事態に」を受ける。「し得る」は、そうなる可能性があるという意味である。「を忘れてはならない」の前には名詞が必要なので、「ということ」が最後に来る。三番目は「発展し得る」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-uru"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0019",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この保育園では、子どもの ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ を伸ばそうとしている。",
+		"choices": [
+			"応じた遊びを",
+			"発達の段階に",
+			"取り入れることで",
+			"考える力"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "子どもの 発達の段階に 応じた遊びを 取り入れることで 考える力 を伸ばそうとしている: the nursery tries to develop children's ability to think by bringing in games suited to their stage of development. 応じた needs に before it, 取り入れる takes 遊びを, and 考える力 has to stand directly before を. The second part is 応じた遊びを.",
+			"ja": "「発達の段階に 応じた遊びを 取り入れることで 考える力」の順になる。「応じた」は「段階に」を受け、「取り入れる」は「遊びを」を受ける。「を伸ばそう」の直前には、助詞の付いていない名詞「考える力」が来る。二番目は「応じた遊びを」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-ojite"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0020",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "自分の歌を録音で ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ない。",
+		"choices": [
+			"ことほど",
+			"気恥ずかしい",
+			"聞かされる",
+			"ものは"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "自分の歌を録音で 聞かされる ことほど 気恥ずかしい ものは ない: nothing is as embarrassing as being made to listen to a recording of one's own singing. This is the pattern 〜ことほど〜ものはない. 聞かされる takes 歌を, and 気恥ずかしい describes もの. The third part is 気恥ずかしい.",
+			"ja": "「聞かされる ことほど 気恥ずかしい ものは」の順になる。「〜ことほど〜ものはない」は、それが一番〜だという意味の言い方である。「聞かされる」は「自分の歌を」を受けて「こと」を修飾し、「気恥ずかしい」は「もの」を修飾する。三番目は「気恥ずかしい」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0021",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "その推理小説には、結末を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ある。",
+		"choices": [
+			"力が",
+			"読み返したいと",
+			"思わせる",
+			"知っていてもなお"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "結末を 知っていてもなお 読み返したいと 思わせる 力が ある: the detective story has the power to make you want to read it again even when you know the ending. 結末を goes with 知っていても, 思わせる takes the quotation 読み返したいと and describes 力. The third part is 思わせる.",
+			"ja": "「知っていてもなお 読み返したいと 思わせる 力が」の順になる。「結末を」は「知っていても」につながり、「思わせる」は「読み返したいと」を受けて「力」を修飾する。「力が」は最後に来て「ある」に続く。三番目は「思わせる」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0022",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "結果が良かったか ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 意味があったと思う。",
+		"choices": [
+			"こと自体に",
+			"全員で最後までやり遂げた",
+			"どうかは",
+			"別として"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "結果が良かったか どうかは 別として 全員で最後までやり遂げた こと自体に 意味があったと思う: leaving aside whether the result was good, there was meaning in the very fact that all of us saw it through to the end. 〜かどうかは別として is a set pattern, and やり遂げた describes こと. The second part is 別として.",
+			"ja": "「どうかは 別として 全員で最後までやり遂げた こと自体に」の順になる。「〜かどうかは別として」は、そのことは今は問題にしないで、という意味の決まった言い方である。「やり遂げた」は「こと」を修飾し、「こと自体に」が「意味があった」につながる。二番目は「別として」。"
+		}
 	}
 ]

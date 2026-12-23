@@ -114,5 +114,121 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "用事のある日に限って、寄り道がしたくなる。郵便局へ急ぐ途中で古道具屋の店先をのぞき、知らない路地に入り込んでしまう。それなら時間のある休日にゆっくり歩けばよさそうなものだが、改めて同じ路地を訪ねてみると、これが案外つまらない。寄り道には、本来向かうべき場所が要るのだ。そこから少しだけ外れているという後ろめたさが、何でもない店先を輝かせる。予定のない暮らしに憧れる人は多いが、予定がすっかり消えてしまえば、寄り道の楽しみもまた消えるのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0015-1",
+				"stem": "寄り道について、筆者はどのように考えているか。",
+				"choices": [
+					"用事を後回しにするので、後ろめたさで楽しめなくなる。",
+					"予定に縛られない暮らしをすれば、もっと楽しめるようになる。",
+					"行くべきところが別にあるからこそ、楽しく感じられる。",
+					"時間を気にせずに済む休日にしてこそ、よさが味わえる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A detour needs a place one ought to be going to; being slightly off course is what makes it shine. On a free day the same alley was dull, so holidays are not better. The feeling of guilt (後ろめたさ) adds to the pleasure instead of spoiling it, and a life without plans would make the pleasure vanish.",
+					"ja": "「寄り道には、本来向かうべき場所が要る」とあり、そこから外れていることが楽しさを生むと述べている。休日に訪ねた路地はつまらなかったのだから、休日のほうがよいというのは逆である。後ろめたさは楽しみを奪うのではなく、店先を輝かせるものとして書かれている。予定のない暮らしでは、寄り道の楽しみも消えると述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "催しの記録係をしていた頃、来場者数の報告には「約二千人」と書くことにしていた。手元の計数器が千九百八十七を示していても、である。上司には手抜きだと言われた。確かに、一の位まで書いてあるほうが、きちんと数えたという印象を与える。だが、出入り自由の会場では、一度外に出て戻ってきた人を二度数えてしまうし、裏口から入った人は数に入らない。端数まで示せば、知りもしないことを知っているかのように見せることになる。おおよその数で書くのは、私なりの正直さだった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0016-1",
+				"stem": "筆者が来場者数を「約二千人」と書いていたのはなぜか。",
+				"choices": [
+					"おおよその数字を示すほうが、きちんと数えたと信じてもらえるから",
+					"出入りの多い会場では、来場者を計数器で数えること自体ができないから",
+					"細かい数字よりも、切りのよい数字のほうが読む人の印象に残るから",
+					"細かい数字を示すと、実際以上に正確だという印象を与えてしまうから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The counter gave an exact figure, but some people were counted twice and others not at all, so showing the last digit would claim knowledge the writer did not have. It is the exact figure, not the round one, that looks carefully counted. The writer did have a reading from the counter, and how memorable a number is does not come up.",
+					"ja": "二度数えた人や数えられなかった人がいるのに端数まで示せば、「知りもしないことを知っているかのように見せる」ことになる、と述べている。きちんと数えたという印象を与えるのは、おおよその数ではなく細かい数字のほうである。計数器は実際に使っており、その数字が正確とは限らないことが問題なのである。読む人の印象に残りやすいかどうかには触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "お客様各位\n\n当社製品をご愛用いただき、誠にありがとうございます。\nこのたび、折りたたみ式踏み台「ステップ・ミニ」の一部に、脚の留め具が外れるおそれのあることが判明いたしました。つきましては、裏面の製造番号がKで始まる製品を回収し、代金をお返しいたします。\n該当する製品をお持ちの方は、直ちにご使用を中止し、当社のお客様相談窓口までお電話ください。返送用の箱をお送りいたします。販売店では回収を行っておりません。なお、領収書は不要です。Kで始まらない製品は、引き続き安心してお使いいただけます。\nご迷惑をおかけし、誠に申し訳ございません。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0017-1",
+				"stem": "「ステップ・ミニ」を持っている人は、どうすればよいか。",
+				"choices": [
+					"製造番号にかかわらず、すぐに使うのをやめて、窓口に電話をする。",
+					"製造番号を確かめ、Kで始まっていれば、使うのをやめて窓口に電話をする。",
+					"製造番号を確かめ、Kで始まっていれば、買った店に持って行って代金を受け取る。",
+					"製造番号を確かめ、Kで始まっていれば、領収書を添えて箱に入れ、窓口に送る。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only products whose number starts with K are being recalled, and their owners are to stop using them and phone. Others may go on using theirs, so the number does matter. Shops do not take the product back. A box is sent after the phone call, and no receipt is needed.",
+					"ja": "回収の対象は製造番号がKで始まる製品だけで、持っている人は使用を中止して電話をするよう求められている。それ以外の製品はそのまま使えるので、番号にかかわらず使用をやめる必要はない。販売店では回収を行っていない。返送用の箱は電話の後に送られてくるもので、領収書も不要だとある。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "外国の市場で、三百七十の値がついた品に五百の札を出したときのことだ。店主は品物を私の手に載せて「三百七十」と言い、硬貨を一枚ずつ足しながら、「三百八十、四百、五百」と数え上げた。暗算が苦手なのだろうかと、初めは思った。だが、差額だけを黙って渡されれば、客はそれが正しいかどうか、自分で計算し直さなければならない。足していく数え方なら、目の前で一緒に数えるだけで済む。あれは計算の仕方である前に、相手に疑う手間をかけさせないための作法だったのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0018-1",
+				"stem": "店主の数え方を、筆者はどのように捉えているか。",
+				"choices": [
+					"釣り銭が正しいことを、客が楽に確かめられるようにする心遣い",
+					"計算の苦手な店主が、釣り銭を間違えないようにするための工夫",
+					"客にも差額を計算させて、間違いを防ごうとする用心深い習慣",
+					"釣り銭をごまかしているのではないかと、客に疑わせてしまうやり方"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Counting up lets the customer check simply by counting along, so the writer sees it as good manners towards the customer. That the owner was bad at sums is the writer's first guess, which is dropped. Having to work out the difference is the burden when the change is handed over in silence, and the method removes the need for suspicion; it does not cause it.",
+					"ja": "一緒に数えるだけで正しいとわかるので、「相手に疑う手間をかけさせないための作法」だと述べている。暗算が苦手だというのは最初に思ったことで、後で考えを改めている。客が差額を計算しなければならないのは、黙って釣り銭を渡される場合である。疑わせるのではなく、疑わずに済むようにするやり方である。"
+				}
+			}
+		]
 	}
 ]

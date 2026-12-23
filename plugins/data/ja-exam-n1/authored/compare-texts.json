@@ -47,5 +47,54 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-compare-texts-0005",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "現金お断りの店が増えてきた。客としては戸惑うこともあるが、店の側の事情を知ると見方が変わる。知人の営むパン屋では、閉店後に売り上げを数え、釣り銭を用意する作業に、毎日一時間近くかかっていたそうだ。支払いを電子決済だけにしてからは、その時間を翌日の仕込みに充てられるようになり、レジの列も短くなったという。人手の足りない小さな店にとって、これは切実な問題である。もちろん、操作に不慣れな人が買い物を諦めるようなことがあってはならない。だが、それは店員がその場で手を貸したり、簡単に使えるカードを用意したりすれば、おおかた解決できるはずだ。現金を残すかどうかで争うより、慣れない人をどう支えるかに知恵を絞りたい。"
+				},
+				{
+					"label": "B",
+					"text": "私もふだんは電子決済を使っている。小銭を探さずに済み、後ろの人を待たせることもない。それでも、現金を受け付けない店が当たり前になることには反対だ。電子決済が使えるのは、電気と通信が途切れず、機器が正しく動いている間だけである。災害で停電が続けば、水一本買えなくなるおそれがある。また、口座やカードを持てない事情を抱えた人もいれば、買い物の記録を残したくない人もいる。慣れれば済むという話ではないのだ。現金は時代遅れに見えるかもしれないが、何の登録もせずに、誰もがその場で使える。そうした手段を一つは残しておくことが、日々の暮らしを支える店の務めだろう。効率と引き換えに手放してしまうには、あまりに惜しい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0005-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"電子決済に慣れない人の問題は、店の手助けによって解決できる。",
+					"電子決済は、災害が起きたときに使えなくなるおそれがある。",
+					"電子決済には、支払いにかかる手間や時間を減らす利点がある。",
+					"現金を扱うための作業は、小さな店にとって重い負担になっている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A mentions shorter queues and nearly an hour saved each day; B says there is no hunting for coins and nobody is kept waiting. Failure in a disaster is raised by B alone, and the shop's burden of handling cash by A alone. A thinks help from the shop will mostly solve the problem, while B says that it is not a matter of getting used to it.",
+					"ja": "Aはレジの列が短くなり、作業の時間も減ったと述べ、Bは小銭を探さずに済み、人を待たせないと述べている。災害のときに使えなくなるおそれを挙げているのはBだけ、現金を扱う店の負担を述べているのはAだけである。店の手助けで解決できるというのはAの考えで、Bは「慣れれば済むという話ではない」としている。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0005-2",
+				"stem": "現金を受け付けない店について、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、口座やカードを持てない人に配慮すれば、増えても構わないと述べている。",
+					"Aは人手不足の解消に役立つと述べ、Bは慣れない人への手助けが足りないと述べている。",
+					"Aは客を戸惑わせるので減らすべきだと述べ、Bは災害への備えがあればよいと述べている。",
+					"Aは店の事情に理解を示し、Bは誰でも使える支払い方法を残すべきだと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A sees why short-handed shops do it and asks only for support for those not used to it; B wants shops to keep one means that anyone can use. More help for beginners is A's proposal, not B's complaint. A mentions being puzzled as a customer but goes on to change that view, and B names disasters as a reason to keep cash. People without an account or card appear in B only, as a reason against such shops.",
+					"ja": "Aは人手の足りない店にとって切実な問題だと理解を示し、Bは誰もが使える手段を一つは残すべきだと述べている。慣れない人への手助けを求めているのはAで、Bはそれでは済まない事情があると述べている。Aは戸惑うこともあるとしながら、事情を知ると見方が変わると続けており、減らすべきだとは言っていない。Bにとって災害は、現金を残すべき理由の一つである。口座やカードを持てない人に触れているのはBだけで、現金を受け付けない店に反対する理由として挙げている。"
+				}
+			}
+		]
 	}
 ]

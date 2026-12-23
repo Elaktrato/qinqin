@@ -136,5 +136,143 @@
 				"reading": "とんざ"
 			}
 		}
+	},
+	{
+		"id": "n1-kanji-reading-0022",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "賃金をめぐる労使の主張には、いまだに大きな__隔たり__がある。",
+		"choices": [
+			"ひだたり",
+			"へたたり",
+			"へだたり",
+			"しきたり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "隔たり is read へだたり: a gap or distance, here between two positions. It comes from 隔たる (へだたる, to be apart); the た before the last り belongs to the okurigana, so 隔 itself is へだ, with a voiced だ. へたたり misses that voicing and ひだたり changes the first vowel; neither is a word. しきたり is a real word, but it means a custom and is written 仕来り or in kana.",
+			"ja": "「隔たり」は「へだたり」と読み、ここでは主張の間の開き、差を表す。動詞「隔たる（へだたる）」からできた語で、「隔」は「へだ」と濁って読む。「へたたり」は濁音を落とした誤り、「ひだたり」は最初の音を取り違えた誤りで、どちらもそのような語はない。「しきたり」は昔からの習慣を表す別の語で、「仕来り」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "隔たり",
+				"reading": "へだたり"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0023",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "埋もれていた__逸材__を見いだしたのは、地方の小さな劇団だった。",
+		"choices": [
+			"いつさい",
+			"いっさい",
+			"めんざい",
+			"いつざい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "逸材 is read いつざい: a person of outstanding talent. 逸 is いつ (as in 逸話, いつわ) and 材 is ざい (as in 人材, じんざい). いっさい is 一切 (everything; at all) and めんざい is 免罪 (acquittal), which comes from mistaking 逸 for 免, a part of it. いつさい leaves out the voicing of 材.",
+			"ja": "「逸材」は「いつざい」と読み、人並み外れて優れた才能を持つ人を表す。「逸」は「逸話（いつわ）」の「いつ」、「材」は「人材（じんざい）」の「ざい」である。「いっさい」は「一切」、「めんざい」は「免罪」と書く別の語で、「めんざい」は「逸」の中にある「免」につられた誤りである。「いつさい」は「材」を濁らずに読んだ誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "逸材",
+				"reading": "いつざい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0024",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "列車の窓の外を、茶畑に覆われた__丘陵__がゆっくりと流れていった。",
+		"choices": [
+			"きゅうりょう",
+			"きょうりょう",
+			"きょうりゅう",
+			"きゅうりゅう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "丘陵 is read きゅうりょう: hills, hilly land. 丘 is きゅう (as in 砂丘, さきゅう) and 陵 is りょう. きゅうりゅう is 急流 (a rapid stream), きょうりょう is for example 橋梁 (a bridge) or 狭量 (narrow-minded), and きょうりゅう is 恐竜 (a dinosaur). 陵 is easily confused with 隆 (りゅう), which looks similar.",
+			"ja": "「丘陵」は「きゅうりょう」と読み、なだらかな低い山が続く地形を表す。「丘」は「砂丘（さきゅう）」と同じく「きゅう」、「陵」は「りょう」と読む。「きゅうりゅう」は「急流」、「きょうりょう」は「橋梁」や「狭量」、「きょうりゅう」は「恐竜」と書く別の語である。「陵」は、形の似た「隆（りゅう）」と間違えやすい。"
+		},
+		"tests": {
+			"word": {
+				"form": "丘陵",
+				"reading": "きゅうりょう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0025",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "検査結果の改ざんを何年も見過ごしてきた経営陣に、強い__憤り__を覚える。",
+		"choices": [
+			"ののしり",
+			"いきどおり",
+			"とどこおり",
+			"あなどり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "憤り is read いきどおり: strong anger, above all at an injustice. とどこおり is 滞り (a delay, something left undone), ののしり is 罵り (abuse, insulting words) and あなどり is 侮り (contempt). とどこおり sounds alike at the end, but it is a different word with a different kanji.",
+			"ja": "「憤り」は「いきどおり」と読み、不正などに対する激しい怒りを表す。「とどこおり」は「滞り」と書き、物事がうまく進まずにたまることで、終わりの音が似ているだけの別の語である。「ののしり」は「罵り」で、大声でひどく悪口を言うこと、「あなどり」は「侮り」で、相手を軽く見ることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "憤り",
+				"reading": "いきどおり"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0026",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "不透明な支出について十分な__釈明__もないまま、総会は終わった。",
+		"choices": [
+			"べんめい",
+			"しゃくみょう",
+			"せきめい",
+			"しゃくめい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "釈明 is read しゃくめい: explaining oneself in order to answer criticism. 釈 is しゃく (as in 解釈, かいしゃく) and 明 is めい. べんめい is written 弁明, a word of nearly the same meaning. せきめい is not a word; in ordinary modern words 釈 is read しゃく. 明 can be みょう, as in 明日 (みょうにち), but not in this word.",
+			"ja": "「釈明」は「しゃくめい」と読み、批判や誤解に対して事情を説明し、理解を求めることを表す。「釈」は「解釈（かいしゃく）」と同じく「しゃく」と読む。「べんめい」は意味がよく似ているが、「弁明」と書く。「せきめい」という語はなく、現代の普通の言葉では「釈」は「しゃく」と読む。「明」は「明日（みょうにち）」のように「みょう」とも読むが、この語では「めい」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "釈明",
+				"reading": "しゃくめい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0027",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "店の奥の棚には、職人が一つずつ焼いた器が__陳列__されている。",
+		"choices": [
+			"じんれつ",
+			"じんれい",
+			"ちんれつ",
+			"ちんれい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "陳列 is read ちんれつ: setting goods or works out for people to see. 陳 is ちん (as in 陳述, ちんじゅつ); じん is the reading of 陣, which looks almost the same. 列 is れつ (as in 行列, ぎょうれつ); れい is the reading of 例, which contains 列.",
+			"ja": "「陳列」は「ちんれつ」と読み、人に見せるために品物を並べることを表す。「陳」は「陳述（ちんじゅつ）」と同じく「ちん」と読み、「じん」と読むのは形の似た「陣」である。「列」は「行列（ぎょうれつ）」と同じく「れつ」と読み、「れい」と読むのは、「列」を含む「例」である。「じんれつ」「ちんれい」「じんれい」は、これらを取り違えた誤りである。"
+		},
+		"tests": {
+			"word": {
+				"form": "陳列",
+				"reading": "ちんれつ"
+			}
+		}
 	}
 ]

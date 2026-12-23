@@ -192,5 +192,190 @@
 		"tests": {
 			"grammar": "ja-grammar:n1-niatte"
 		}
+	},
+	{
+		"id": "n1-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "避難計画は、机上の想定ではなく、過去の災害の記録（　　）見直されるべきだ。",
+		"choices": [
+			"をよそに",
+			"にもまして",
+			"とは裏腹に",
+			"に即して"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nに即して: in line with N, fitting it closely, here the records of past disasters rather than assumptions made at a desk. をよそに is paying no attention to N, にもまして is even more than N, and とは裏腹に is contrary to N; をよそに and とは裏腹に would mean ignoring or going against the records, and a comparison makes no sense here.",
+			"ja": "「Nに即して」は、事実や経験などのNにぴったり合わせてという意味で、想定ではなく記録を基準にすべきだと述べている。「をよそに」はNを気にかけずに、「とは裏腹に」はNとは反対にという意味で、記録を無視したり、それに逆らったりすることになってしまう。「にもまして」はN以上にという比較を表し、見直しの基準は表せない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-nisokushite"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "天気に恵まれ、客足も予想以上に伸びて、開店初日はいいこと（　　）の一日だった。",
+		"choices": [
+			"ばり",
+			"ずくめ",
+			"ぐるみ",
+			"まみれ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nずくめ: nothing but N, as in ごちそうずくめ or 黒ずくめ. まみれ is covered in something such as mud or blood, or deep in something bad such as debt, ぐるみ is including the whole of a group (家族ぐるみ, with the whole family), and ばり is in the style of a well-known person or thing (プロばり).",
+			"ja": "「Nずくめ」は、何から何までNばかりであることを表し、「ごちそうずくめ」「黒ずくめ」のように使う。「まみれ」は泥や血などが一面に付いていることや、借金などの好ましくないものが多いこと、「ぐるみ」は「家族ぐるみ」のようにその全体を含めること、「ばり」は「プロばり」のようにそれによく似ていることを表し、「いいこと」には付かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-zukume"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "こちらが値段の交渉を始めると、店主は、もう話すことはない（　　）、読みかけの新聞を広げた。",
+		"choices": [
+			"とはいうものの",
+			"といえども",
+			"とばかりに",
+			"というより"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜とばかりに: as if to say 〜. The shop owner does not say it, but opening the newspaper shows it. といえども is even though, というより is rather than, and とはいうものの is although that is so; with any of these the newspaper would have to stand in contrast to having nothing more to say.",
+			"ja": "「〜とばかりに」は、口には出さないが、いかにもそう言いたそうな態度で、という意味である。新聞を広げることで、話す気がないことを示している。「といえども」「とはいうものの」は逆接で、後には前の内容と食い違うことが来るはずである。「というより」は、別の言い方のほうが適切だと言い直すときに使うので、新聞を広げたという動作には続かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-tobakarini"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ろくに見直しもせずに出版されたのか、その翻訳書は誤訳だらけで、読む（　　）ものだった。",
+		"choices": [
+			"べくもない",
+			"にたえない",
+			"に難くない",
+			"に足る"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vるにたえない: too awful to read, look at or listen to. に足る is worth doing, which would praise a book full of mistakes. に難くない is not hard to, used mainly with 想像する and 察する, and べくもない is there is no way one could, as in 望むべくもない, but this book could be read; it was just very bad.",
+			"ja": "「Vるにたえない」は、ひどすぎて、見たり聞いたり読んだりするのが我慢できないという意味である。「に足る」はそうする価値が十分にあるという意味で、誤訳だらけの本を褒めることになってしまう。「に難くない」は「想像に難くない」のように、簡単にそうできることを表す。「べくもない」は「望むべくもない」のように、そうすることがとてもできないという意味で、ひどい出来でも読むこと自体はできる本には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-nitaenai"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（電話で）\n申し訳ありませんが、担当者の個人的な連絡先は、お教え（　　）。",
+		"choices": [
+			"せざるを得ません",
+			"いたしかねません",
+			"いたしかねます",
+			"するまでもありません"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "お教えいたしかねます: a polite refusal, literally we find it hard to tell you. いたしかねません is the opposite: there is a danger that we will. せざるを得ません is we have no choice but to tell you, and するまでもありません is there is no need to go as far as telling you. After 申し訳ありませんが and 個人的な連絡先 a refusal is expected.",
+			"ja": "「Vかねる」は、そうすることができない、難しいという意味で、「お教えいたしかねます」は丁寧な断りになる。「いたしかねません」は「かねない」の形で、そうしてしまうおそれがあるという意味になる。「せざるを得ません」は、不本意でも教えるしかないという意味、「するまでもありません」は、わざわざそうする必要はないという意味で、「申し訳ありませんが」に続く断りにはならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kaneru"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "一度断られた（　　）、そう簡単に引き下がる彼女ではない。",
+		"choices": [
+			"ばかりに",
+			"手前",
+			"あげく",
+			"くらいで"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vたくらいで: just because of something as slight as that; it is followed by a statement that this is not enough to have the effect. ばかりに is just because, leading to a bad result, あげく is after much 〜, ending badly, and 手前 is having done 〜 in front of others, one cannot back out. None of these plays down a single refusal.",
+			"ja": "「〜たくらいで」は、その程度のことでという意味で、一度断られたことを軽く見て、それでは諦めないと述べている。「ばかりに」はそれだけが原因で悪い結果になったこと、「あげく」はいろいろした末に残念な結果になったことを表す。「手前」は「約束した手前」のように、人に対する体面があるのでという意味で、いずれも程度が軽いという意味を表さない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（会議で）\n次回は、海洋工学がご専門の先生に、ご自身の研究について（　　）予定です。",
+		"choices": [
+			"お話しいただく",
+			"お話しくださる",
+			"お話しになる",
+			"お話しする"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The speaker's side will have the expert talk: 先生に + お話しいただく. With お話しくださる or お話しになる the expert is the subject and would be marked with が, not に. お話しする is humble, so the speaker's side would be telling the expert about the expert's own research.",
+			"ja": "話すのは先生で、話してもらうのは会議を開く側である。「先生に」に続くのは、「〜に…てもらう」の謙譲語である「お話しいただく」。「お話しくださる」「お話しになる」は話す人が主語になるので、「先生が」でなければならない。「お話しする」では、こちらが先生に向かって先生自身の研究の話をすることになってしまう。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "専門家の間でさえ見方が分かれている問題だ。素人の私に、すぐに答えが（　　）。",
+		"choices": [
+			"出せないはずがない",
+			"出せないものでもない",
+			"出せようはずがない",
+			"出せないとも限らない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜ようはずがない: there is no way that one could, an emphatic form of はずがない. The other three all leave the answer possible: 出せないはずがない is I must surely be able to, 出せないとも限らない is it might turn out that I cannot, and 出せないものでもない is it is not impossible for me to. If even experts disagree, a layperson cannot simply answer.",
+			"ja": "「〜ようはずがない」は「〜はずがない」を強めた言い方で、「出せようはずがない」は、出せるわけがないという意味になる。専門家でさえ意見が分かれるという前の文と合う。「出せないはずがない」は必ず出せるという意味、「出せないとも限らない」は出せない可能性もあるという意味で、出せるほうを普通と見る言い方である。「出せないものでもない」は、出せる可能性があるという意味で、いずれも前の文から導かれる内容と合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "国語辞典の編集者（　　）者が、基本的な敬語を間違えるとは情けない。",
+		"choices": [
+			"ともあろう",
+			"ならではの",
+			"さながらの",
+			"あっての"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nともあろう者が: someone in the position of N, of all people. It is followed by criticism of conduct unworthy of N. ならではの is that only N can offer, さながらの is just like N, and あっての is that exists thanks to N. The person is an editor, so just like an editor does not fit, and the other two do not describe a person's position.",
+			"ja": "「Nともあろう者が」は、Nのような立派な立場にある人が、という意味で、後にその立場にふさわしくない行動への批判や驚きが来る。「ならではの」はNでなければできないという評価、「さながらの」はまるでNのようなという例え、「あっての」はNがあるからこそ成り立つという意味を表し、その立場にある人を批判する言い方にはならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "医者にかからずに済めばそれに（　　）が、年に一度の検診だけは受けておいたほうがいい。",
+		"choices": [
+			"限ったことではない",
+			"相違ない",
+			"ほかならない",
+			"越したことはない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜ば、それに越したことはない: if so, nothing could be better. The speaker admits that staying away from doctors is best and then adds a reservation. 限ったことではない is it is not limited to that, ほかならない is it is nothing other than, and 相違ない is it is without doubt that; none of them judges something as the best case.",
+			"ja": "「〜ば、それに越したことはない」は、そうであればそれが一番よいという意味である。医者にかからないのが最善だと認めたうえで、検診は勧めている。「それに限ったことではない」はそれだけの話ではない、「それにほかならない」はまさにそれである、「それに相違ない」は間違いなくそれであるという意味で、最も望ましいという評価は表さない。"
+		}
 	}
 ]

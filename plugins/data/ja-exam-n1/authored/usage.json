@@ -136,5 +136,143 @@
 				"reading": "とりえ"
 			}
 		}
+	},
+	{
+		"id": "n1-usage-0021",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "経緯",
+		"choices": [
+			"手術後の経緯は良好で、来週には退院できるそうだ。",
+			"山頂へ向かう経緯は二つあるが、東側のほうが歩きやすい。",
+			"彼女は銀行に十年勤めた経緯を買われ、会計の責任者になった。",
+			"祖父がこの町に移り住んだ経緯は、家族の誰も詳しくは知らなかった。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "経緯: how something came about, the course of events that led to it. The state of a patient after an operation is 経過, a way up a mountain is 経路 or ルート, and what someone has done in their working life is 経歴 or 経験.",
+			"ja": "「経緯」は、物事がそうなるまでの詳しい事情やいきさつのこと。手術後の状態の移り変わりは「経過」、山頂への道筋は「経路」、銀行に勤めてきたことは「経歴」や「経験」と言うのが適切である。"
+		},
+		"tests": {
+			"word": {
+				"form": "経緯",
+				"reading": "けいい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0022",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ほぐれる",
+		"choices": [
+			"走っている途中で靴のひもがほぐれて、転びそうになった。",
+			"上着のボタンが一つほぐれて、どこかに落としてしまった。",
+			"春になり、湖に張っていた厚い氷がほぐれ始めた。",
+			"司会者の冗談で、張り詰めていた会場の空気がほぐれた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ほぐれる: (of something tense, stiff or tangled) to loosen, as in 緊張がほぐれる. A tied shoelace comes undone with ほどける, ice melts with 解ける, and a button comes off with 取れる.",
+			"ja": "「ほぐれる」は、緊張やこり、もつれなどが緩んで柔らかくなること。結んであった靴のひもには「ほどける」、氷には「解ける」、ボタンには「取れる」を使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ほぐれる",
+				"reading": "ほぐれる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0023",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "解明",
+		"choices": [
+			"探査機が持ち帰った砂の分析によって、地球の水の起源の解明が進むと期待されている。",
+			"暗証番号を入力すると、画面のロックが解明される。",
+			"先生は、難しい問題の解き方を黒板に書いて、わかりやすく解明してくれた。",
+			"料金の安い会社に乗り換えるため、今の携帯電話の契約を解明した。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "解明: finding out something unknown, such as a mechanism, an origin or the truth of a matter. Explaining how to solve a problem is 解説 or 説明, releasing a lock is 解除, and ending a phone contract is 解約.",
+			"ja": "「解明」は、わからなかった仕組みや原因などを調べて明らかにすること。解き方をわかりやすく教えることは「解説」、ロックを外すことは「解除」、契約を途中でやめることは「解約」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "解明",
+				"reading": "かいめい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0024",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "言い張る",
+		"choices": [
+			"母は私に、暗くなる前に洗濯物を取り込むよう言い張って出かけた。",
+			"弟は、花瓶には触っていないと最後まで言い張った。",
+			"議長は、よく通る声で会議の開会を言い張った。",
+			"その詩人は、冬の海の寂しさを短い言葉で見事に言い張っている。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "言い張る: to insist on a claim and not back down, whatever others say. Opening a meeting formally is 宣言する, telling a child to do a job is 言いつける, and putting a scene or a feeling into words is 言い表す.",
+			"ja": "「言い張る」は、人が何と言おうと、自分の主張を押し通すこと。会議の開会は「宣言する」、用事をするように命じることは「言いつける」、情景や気持ちを言葉にすることは「言い表す」と言うのが適切である。"
+		},
+		"tests": {
+			"word": {
+				"form": "言い張る",
+				"reading": "いいはる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0025",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "腹いせ",
+		"choices": [
+			"引っ越しを手伝ってもらった腹いせに、友人に夕食をごちそうした。",
+			"先週の練習を休んだ腹いせに、今日は二時間長く練習した。",
+			"先生に叱られた腹いせに、少年は校門の看板を蹴った。",
+			"仕事続きだったので、週末は腹いせに海まで車を走らせた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "腹いせ: taking one's anger out on someone or something to relieve one's feelings. A meal for a friend who helped is お礼, extra practice for a missed session is 埋め合わせ, and a drive after a long stretch of work is 気晴らし or 息抜き.",
+			"ja": "「腹いせ」は、怒りや恨みを、相手やほかのものにぶつけて晴らすこと。手伝ってもらって食事をごちそうするのは「お礼」、休んだ分を補うのは「埋め合わせ」、仕事の疲れを忘れるために出かけるのは「気晴らし」や「息抜き」である。"
+		},
+		"tests": {
+			"word": {
+				"form": "腹いせ",
+				"reading": "はらいせ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0026",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "有望",
+		"choices": [
+			"海藻を原料とする新しい素材は、プラスチックに代わるものとして有望だ。",
+			"この通りには、創業二百年を超える有望な老舗が軒を並べている。",
+			"講演では、子育てに役立つ有望な話をたくさん聞くことができた。",
+			"この割引券は、発行された日から三か月間有望だ。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "有望: promising, likely to do well in the future. A long-established shop that everybody knows is 有名, a coupon that can still be used is 有効, and talk that is useful to the listener is 有益.",
+			"ja": "「有望」は、将来うまくいく見込みがあること。すでに広く知られている老舗は「有名な」、割引券が使える状態にあることは「有効だ」、聞く人の役に立つ話は「有益な」と言うのが適切である。"
+		},
+		"tests": {
+			"word": {
+				"form": "有望",
+				"reading": "ゆうぼう"
+			}
+		}
 	}
 ]

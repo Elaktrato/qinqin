@@ -57,5 +57,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-opinion-text-0005",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "結婚して間もない頃、タオルの畳み方をめぐって妻と言い争いになった。私は三つ折り、妻は四つ折り。「普通は四つだよ」と妻が言い、「普通は三つだろう」と私が返した。今思えば笑い話だが、二人が口にした「普通」という言葉には、案外やっかいな働きが潜んでいる。\n\n「普通はそうする」と言うとき、私たちは、多くの人がそうしているという事実を述べているように見える。だが、あのとき私は、世間のタオルの畳み方を調べたことなどなかった。知っていたのは、自分の育った家のやり方だけである。それなのに「私はこうしたい」とは言わず、「普通は」と言った。そう言えば、理由を説明しなくて済むからだ。__説明する役目は、普通でないとされた側に回される__。なぜ酒を飲まないのか、なぜ結婚しないのか。そう尋ねる人が、なぜ自分は酒を飲み、結婚したのかと問い返されることは、めったにない。\n\nもっとも、この言葉を使うのをやめようと言うつもりはない。知らない者どうしが一列に並んで電車を待てるのは、互いに当てにできる「普通」があるからだ。何もかも一から話し合って決めていたら、朝の駅はたちまち大混乱になるだろう。目安としての「普通」は、社会を滑らかに動かしてくれる。困るのは、それが人を測る物差しとして使われるときである。\n\nしかも、__この物差しは見かけよりずっと厳しい__。仕事、健康、家族、収入、住まい。仮に、そのどれについても、八割の人が「普通」に当てはまるとしよう。一つ一つは、ごくありふれた条件である。ところが、五つが互いに無関係だとすれば、すべてを満たす人は、計算上、三人に一人ほどしかいない。「普通の暮らしでいい」という願いは控えめに聞こえるが、実は、少数派に入ることを望んでいるのに等しいのだ。どこか一つは「普通」から外れている人のほうが、数の上ではよほどありふれている。\n\nタオルの一件が片づいたのは、妻がふと「うちの母は四つだった」と言い直したときだった。「普通は」が「うちの母は」に替わっただけで、押しつけは思い出話になり、私も自分の家の話をした。それなら棚の奥行きに合わせて決めようということになり、結局、今は丸めて棚に入れている。「普通は」と言いたくなったら、それは誰のことなのかを自分に尋ねてみる。それだけのことで、説明の重荷は、もう少し公平に分け合えるようになるはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0005-1",
+				"stem": "__説明する役目は、普通でないとされた側に回される__とは、どういうことか。",
+				"choices": [
+					"「普通」に合わない人ほど、自分の考えを人に話したがるということ",
+					"「普通」だと主張する人が、その根拠を示さなければならないということ",
+					"「普通」に合わない人だけが、そうする理由を求められるということ",
+					"「普通」とされることの理由は、誰にも説明できないということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Someone who does not drink or marry is asked why, while the person asking is hardly ever asked in return. The explanation is demanded of them; they are not said to be keen to give it. Whoever says 普通は gets out of giving reasons, so having to prove it is the reverse, and the text says that they do not have to explain, not that nobody could.",
+					"ja": "酒を飲まない人や結婚しない人は理由を尋ねられるのに、尋ねる側が問い返されることはめったにない、という例が続いている。理由を求められるのであって、自分から話したがるのではない。「普通は」と言う側は「理由を説明しなくて済む」のだから、根拠を示さなければならないというのは逆である。また、説明しなくて済むと述べているのであって、誰にも説明できないとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0005-2",
+				"stem": "__この物差しは見かけよりずっと厳しい__とあるが、なぜか。",
+				"choices": [
+					"何を「普通」と考えるかは人によって違い、条件が定まらないから",
+					"一つ一つの条件は満たせても、すべてを満たせる人は多くないから",
+					"一つでも条件を満たせないと、周りの人から冷たく扱われるから",
+					"八割の人が満たしている条件でも、満たすには大変な努力が要るから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Each condition is met by eight people in ten, but all five together by only about one in three. The conditions are called quite ordinary (ごくありふれた), not hard to meet. That people differ over what is normal belongs to the towel story and is not the reason given here, and while the text says that those who are not 普通 are asked to explain themselves, it does not say that they are treated coldly.",
+					"ja": "一つ一つは八割の人が当てはまる条件でも、五つすべてを満たす人は三人に一人ほどになるからである。一つ一つの条件は「ごくありふれた」ものだとあり、努力が要るとは述べていない。「普通」が人によって違うことは、タオルの話からわかることだが、ここで厳しいと言う理由ではない。普通でないとされた人が理由を尋ねられることは述べているが、冷たく扱われるとは述べておらず、ここで厳しいと言う理由でもない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0005-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"「普通」は目安としては役立つが、理由も示さず人に押しつけるべきではない。",
+					"「普通」という基準を皆で共有できるように、何事も話し合って決めるべきだ。",
+					"「普通」が何を指すかは人によって違うのだから、この言葉は使わないほうがよい。",
+					"「普通」の暮らしを望むのをやめて、自分らしい生き方を探すべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer accepts 普通 as a guide that keeps society running, but objects to its use as a yardstick that spares the speaker from giving reasons, and suggests asking whom the word refers to. Giving up the word is expressly rejected. Talking over everything would throw the morning station into chaos. The writer points out how demanding the wish for a normal life is, but does not tell people to look for a way of life of their own.",
+					"ja": "筆者は、目安としての「普通」の働きを認めたうえで、理由の説明を避けて人を測ることに使うのを問題にし、誰のことなのかを自分に尋ねるよう勧めている。この言葉を使うのをやめようと言うつもりはないと明言している。何もかも話し合って決めていたら、朝の駅は大混乱になると述べている。「普通の暮らし」を望むことが実は控えめな願いではないと指摘しているが、自分らしい生き方を探すように勧めてはいない。"
+				}
+			}
+		]
 	}
 ]

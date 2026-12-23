@@ -182,5 +182,166 @@
 				"reading": "しんちゅう"
 			}
 		}
+	},
+	{
+		"id": "n1-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "図書館の個室を借りたおかげで、論文の執筆が思いのほか（　　）。",
+		"choices": [
+			"はかどった",
+			"ひらけた",
+			"みのった",
+			"はずんだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "はかどる: (of work) to get on well, to make good progress. はずむ is said of a conversation or of one's spirits, みのる of efforts or crops that bear fruit, and ひらける of a view, a road or a future that opens up; none of them is said of writing a paper.",
+			"ja": "「はかどる」は、仕事や作業が順調に進むこと。「はずむ」は会話や気持ちが活気づくこと、「みのる」は努力などが良い結果になること、「ひらける」は視界や道、将来などが開けることを表し、いずれも「論文の執筆が」には続かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "はかどる",
+				"reading": "はかどる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "審査に通ると、一週間ほどで市の窓口から正式な営業許可証が（　　）される。",
+		"choices": [
+			"給付",
+			"交付",
+			"配給",
+			"納付"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "交付: the issuing of a document or money by a public office, as in 許可証を交付する. 給付 is the paying out of benefits, usually money, 配給 is handing out rations or distributing goods such as films, and 納付 is the paying in of taxes or fees to an office, which is the opposite direction.",
+			"ja": "「交付」は、役所などが書類や資金を渡すことで、「許可証を交付する」のように使う。「給付」は保険金や手当などを支給すること、「配給」は食料などの物資を割り当てて配ること。「納付」は税金や料金を役所などに納めることで、渡す方向が逆になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "交付",
+				"reading": "こうふ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この見積もりは、今後の材料費の値上がりも（　　）したうえで出されているので、追加の請求はないはずだ。",
+		"choices": [
+			"加入",
+			"加味",
+			"添加",
+			"加担"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "加味する: to take something into account in addition to the main factor, here a future rise in the cost of materials. 加担 is siding with or taking part in something, often something bad, 添加 is adding a substance (as in 食品添加物), and 加入 is joining a group or an insurance scheme.",
+			"ja": "「加味」は、ある事柄に別の要素も加えて考えること。ここでは、今の材料費に加えて、これからの値上がりも計算に入れるという意味になる。「加担」は悪い企てなどに力を貸すこと、「添加」は食品などに別の物質を加えること、「加入」は団体や保険などに入ることを表し、考えに入れるという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "加味",
+				"reading": "かみ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "谷間にあるこの集落は晴れた日でも（　　）していて、洗濯物がなかなか乾かない。",
+		"choices": [
+			"じめじめ",
+			"じわじわ",
+			"しとしと",
+			"ぬるぬる"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "じめじめする: to be unpleasantly damp, which is why the washing hardly dries. しとしと describes quiet, steady rain, ぬるぬる a slimy, slippery surface, and じわじわ something that advances slowly but steadily; none of them describes a damp place.",
+			"ja": "「じめじめ」は、湿気が多くて不快な様子を表し、洗濯物が乾かないことと合う。「しとしと」は雨が静かに降る様子、「ぬるぬる」は表面が粘液などで滑る様子、「じわじわ」は物事がゆっくりと確実に進む様子で、いずれも辺りに湿気が多い状態は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "じめじめ",
+				"reading": "じめじめ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "父は、割に合わない仕事だと（　　）ながらも、定年まで一日も休まずに働き続けた。",
+		"choices": [
+			"ねだり",
+			"とぼけ",
+			"ぼやき",
+			"おだて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ぼやく: to grumble, to complain half to oneself, here about work that is not worth the effort. とぼける is to play dumb, おだてる is to flatter someone so that they do something, and ねだる is to pester someone for something.",
+			"ja": "「ぼやく」は、不平や不満を独り言のようにぶつぶつ言うこと。「割に合わない仕事だ」という不満の内容と合う。「とぼける」は知らないふりをすること、「おだてる」は相手を褒めていい気にさせること、「ねだる」は物などを欲しいと甘えて求めることで、不満を言うという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぼやく",
+				"reading": "ぼやく"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "山のような注文を次々にさばいていく新人の（　　）のよさに、厨房の誰もが目を見張った。",
+		"choices": [
+			"手元",
+			"手数",
+			"手口",
+			"手際"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "手際のよさ: skill and efficiency in getting a job done. 手口 is the method of a crime or trick, 手元 is what is at hand or the movement of one's hands (手元が狂う), and 手数 is trouble or effort (手数をかける); these are not normally combined with のよさ to praise someone's work.",
+			"ja": "「手際」は物事を処理する腕前ややり方のことで、「手際がよい」は無駄なくうまく片づけることを表す。「手口」は犯罪や悪事のやり方、「手元」は手の届く辺りや手の動き、「手数」は手間や面倒を表し、仕事ぶりを褒めて「手口のよさ」「手元のよさ」「手数のよさ」とは普通言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手際",
+				"reading": "てぎわ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "列車が二、三分おきに発着する（　　）なダイヤのため、一本の遅れがたちまち路線全体に響く。",
+		"choices": [
+			"過密",
+			"過剰",
+			"緊密",
+			"過大"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "過密なダイヤ: an overcrowded timetable, with trains so close together that one delay affects them all. 過剰 is an excess over what is needed (過剰な包装), 過大 is too large, said of a burden or an estimate (過大な評価), and 緊密 is close, said of ties or contact (緊密な連携). None of them is normally used of a timetable that is packed too full.",
+			"ja": "「過密」は、一定の範囲に物事が詰まりすぎていることで、「過密なダイヤ」は列車の間隔に余裕がない運行予定を表す。「過剰」は必要な程度を超えて多いこと、「過大」は評価や負担などが大きすぎること、「緊密」は関係や連絡が密接なことを表し、運行予定が詰まりすぎていることには普通使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "過密",
+				"reading": "かみつ"
+			}
+		}
 	}
 ]

@@ -136,5 +136,143 @@
 				"reading": "こんせんさす"
 			}
 		}
+	},
+	{
+		"id": "n1-paraphrase-0021",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "当時は絶交だと騒いだものだが、今にして思えば__ちっぽけな__争いだった。",
+		"choices": [
+			"後味の悪い",
+			"どこにでもある",
+			"わけのわからない",
+			"取るに足りない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ちっぽけな: tiny, too small to matter, so 取るに足りない (not worth mentioning). わけのわからない is hard to make sense of, どこにでもある is commonplace, and 後味の悪い is leaving a bad feeling behind. A quarrel can be any of these, but they do not say that it was small.",
+			"ja": "「ちっぽけな」は、小さくて問題にするほどの価値もないという意味で、「取るに足りない」が最も近い。「わけのわからない」は理由や内容が理解できないこと、「どこにでもある」は珍しくないこと、「後味の悪い」は終わった後に嫌な気持ちが残ることで、いずれも争いを説明できるが、小さいという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ちっぽけ",
+				"reading": "ちっぽけ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0022",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "昼食の時間になると、参加者は__めいめい__弁当を広げ、海を眺めながら食べた。",
+		"choices": [
+			"そろって",
+			"のんびり",
+			"それぞれ",
+			"さっそく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "めいめい: each one, each person for themselves, so それぞれ. そろって is all together, さっそく at once, and のんびり at leisure. All of them fit the scene, but none means each person separately.",
+			"ja": "「めいめい」は、一人一人が別々にという意味で、「それぞれ」に言い換えられる。「そろって」は全員が一緒に、「さっそく」はすぐに、「のんびり」は急がずにゆったりとという意味で、文には入るが、一人一人という意味は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "めいめい",
+				"reading": "めいめい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0023",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "編集長の__ストレートな__批評に、かえって救われた気がした。",
+		"choices": [
+			"手厳しい",
+			"率直な",
+			"思いがけない",
+			"的確な"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ストレートな here means direct, saying things without wrapping them up, so 率直な. 的確な is accurate and to the point, 手厳しい is harsh, and 思いがけない is unexpected. A direct comment can also be accurate or harsh, but it need not be.",
+			"ja": "「ストレートな」は、ここでは遠回しにせず、思ったことをそのまま言う様子で、「率直な」と同じ意味になる。「的確な」は要点を正しく捉えている様子、「手厳しい」は容赦がなく大変厳しい様子、「思いがけない」は予想外である様子を表す。率直な批評が的確だったり手厳しかったりすることはあるが、意味は同じではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ストレート",
+				"reading": "すとれーと"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0024",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "ろくに練習もせずに本番に臨んだところ、__案の定__、最初の曲でつまずいた。",
+		"choices": [
+			"思ったとおり",
+			"いきなり",
+			"情けないことに",
+			"またしても"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "案の定: just as one had expected, usually of something bad, so 思ったとおり. 情けないことに is to one's shame, またしても yet again, and いきなり all of a sudden; each fits the sentence, but none says that it had been foreseen.",
+			"ja": "「案の定」は、前から予想していたとおりにという意味で、悪い結果について使うことが多い。「思ったとおり」が最も近い。「情けないことに」は恥ずかしく残念だという気持ち、「またしても」は同じことが繰り返されること、「いきなり」は突然であることを表し、予想していたという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "案の定",
+				"reading": "あんのじょう"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0025",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "勤続年数にかかわらず、社員には__一律に__五日間の休暇が与えられた。",
+		"choices": [
+			"段階的に",
+			"同じように",
+			"一時的に",
+			"強制的に"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "一律に: uniformly, applying the same rule to all, so 同じように. 強制的に is by force, 一時的に temporarily, and 段階的に in stages. Leave can be given in any of these ways, but the word says that every employee is treated the same.",
+			"ja": "「一律に」は、どれも同じ扱いにする様子で、「同じように」が最も近い。「強制的に」は相手の意思にかかわらず無理に、「一時的に」はしばらくの間だけ、「段階的に」は少しずつ順を追ってという意味で、休暇の与え方としては成り立つが、全部を同じ扱いにするという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "一律",
+				"reading": "いちりつ"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0026",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "停電の後、社員五人で__手分けして__、近所の高齢者の家を見て回った。",
+		"choices": [
+			"連れ立って",
+			"交代して",
+			"受け持ちを分けて",
+			"時間をかけて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "手分けする: to split a job up between several people, so 受け持ちを分けて (dividing up who does which part). 交代して is taking turns, 連れ立って is going together as a group, the opposite of splitting up, and 時間をかけて is taking one's time.",
+			"ja": "「手分けする」は、一つの仕事を何人かで分けて行うことで、「受け持ちを分ける」が最も近い。「交代する」は順番に入れ替わること、「連れ立つ」は一緒に行くことで、分かれて回ることとは逆である。「時間をかけて」は急がずに丁寧にという意味で、仕事を分けるという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手分け",
+				"reading": "てわけ"
+			}
+		}
 	}
 ]

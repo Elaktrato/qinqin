@@ -57,5 +57,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、金属部品の町工場を営む人が書いた文章である。\n\nうちの工場は、試作を専門にしている。大量に作り始める前の、世の中にまだ一つもない部品を、図面をもとに一個だけ作る仕事だ。一個で済むなら気楽だろうと言われるが、その一個を作るのに必要なことが、すべて図面に書いてあるとは限らない。\n\n跡を継いだばかりの頃、私の誇りは寸法の正確さだけだった。図面に示された寸法は、どれも百分の一ミリの狂いもなく仕上げる。ある機械メーカーに頼まれた部品も、そうやって丸三日かけて削り上げた。相手は出来栄えに感心してくれたが、請求書を見て顔を曇らせ、それきり注文は来なかった。落ち込む私に、父は慰めの言葉をかけるどころか、こう言った。「__全部を大事にするのは、何も聞いていないのと同じだ__」\n\n父のやり方は違っていた。図面を受け取ると、父は必ず相手に尋ねる。「どこなら狂ってもいいですか」。たいていの設計者は嫌な顔をする。狂ってよいところなどない、と言い返す人もいる。「どこが大事ですか」と聞けば角も立たないのに、と私は思っていた。だが父に言わせれば、それでは「全部です」という答えが返ってくるだけだ。狂ってもよいところを聞かれて初めて、人は自分の引いた線を一本ずつ疑い始めるのだという。\n\nその意味が腑に落ちたのは、昨年のことである。介護用の器具を開発している若い技術者が、厳しい寸法で埋め尽くされた図面を持ってきた。私が父の質問をそのまま口にすると、彼女は黙り込み、図面を抱えて帰ってしまった。怒らせたかと心配したが、四日後に届いた新しい図面では、厳しい寸法は、軸を通す穴の一か所だけになっていた。お年寄りが握る取っ手は、少し遊び（注）があるほうが手になじむと気づいた、と手紙が添えてあった。費用は、初めの図面どおりに作る場合の半分で済んだが、私にはそれ以上にうれしいことがあった。その部品が何のためにあるのかを、彼女と私が同じ言葉で語れるようになっていたのだ。\n\n試作とは、頭の中にあるものを形にして確かめる作業だと、一般には考えられている。間違いではない。しかし、その頭の中が初めからはっきりしていることは、まずない。何なら譲れて、何が譲れないのか。それを問い、問われるうちに、作ろうとしているものの輪郭が、設計した本人にもようやく見えてくる。\n\n図面どおりに削るだけなら、うちより速くて安い機械がいずれ現れるだろう。それでも、図面を挟んで嫌な顔をされる仕事は、当分なくならないと思っている。\n\n（注）遊び：ここでは、部品などに持たせたわずかなゆとり"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0005-1",
+				"stem": "__全部を大事にするのは、何も聞いていないのと同じだ__とは、どういうことか。",
+				"choices": [
+					"どの部分も丁寧に仕上げなければ、相手の期待に応えたことにはならない。",
+					"どこに正確さが必要かを確かめないのでは、相手の求めを理解したことにならない。",
+					"費用がいくらかかるかを先に伝えなければ、相手に信用してもらえない。",
+					"図面の指示どおりに作るだけでは、自分の技術を高めることはできない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The father blames the writer for treating every dimension alike without finding out which ones mattered to the client. Finishing every part with care is exactly what the writer had done, and the client was lost. The writer's skill was not in doubt (the client admired the work), and the bill was the result of treating everything as essential; the father's advice is to ask about the part, not to announce the price.",
+					"ja": "どの寸法も同じように厳しく仕上げたのは、どこが本当に大切かを相手に確かめなかったからだ、と父は言っているのである。どの部分も丁寧に仕上げるのは、筆者がしたことそのもので、父はそれを批判している。相手は出来栄えに感心しており、技術を高められるかどうかは問題になっていない。高い請求額はすべてを厳しく仕上げた結果で、父は費用の伝え方を注意しているのではない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0005-2",
+				"stem": "父が「どこなら狂ってもいいですか」と尋ねるのは、何のためか。",
+				"choices": [
+					"設計者に、本当に必要な条件は何かを考え直させるため",
+					"設計者が、図面に誤った寸法を書いていないか確かめるため",
+					"設計者に、加工には狂いが付き物だと理解させるため",
+					"設計者の機嫌を損ねずに、大事な部分を聞き出すため"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Asked this way, people begin to doubt each line they have drawn, and so find out what is really needed. The workshop can work to a hundredth of a millimetre, so the question is not a plea to accept errors in machining. 疑い始める is about whether a tight dimension is needed, not about mistakes in the drawing. The question does annoy designers; the one that would not is どこが大事ですか.",
+					"ja": "そう聞かれて初めて、設計者は自分の引いた線を一本ずつ疑い、どの寸法が本当に必要かを考え始めるからである。筆者の工場は百分の一ミリの狂いもなく仕上げられるのだから、加工に狂いは付き物だと理解させるためではない。「疑い始める」とは、その厳しさが必要かどうかを考えることで、書き誤りを探すことではない。また、この質問に設計者はたいてい嫌な顔をする。角が立たないのは「どこが大事ですか」と聞くほうである。"
+				}
+			},
+			{
+				"id": "n1-long-text-0005-3",
+				"stem": "試作という仕事について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"機械にはまねのできない精密さで、部品を仕上げていく仕事だ。",
+					"設計者の頭の中に完成しているものを、忠実に形にしていく仕事だ。",
+					"設計者に代わって図面の無駄を見つけ出し、費用を安く抑えていく仕事だ。",
+					"設計者とのやり取りを通して、作るべきものを明らかにしていく仕事だ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "By asking and being asked what can be given up, even the designer comes to see what is being made. The writer says that what is in the designer's head is hardly ever clear at the start. The lower cost was welcome but mattered less than the shared understanding, and it was the designer who found what could be loosened. The writer expects machines to take over exact cutting; it is the talking over the drawing that will remain.",
+					"ja": "何を譲れるかを問い、問われるうちに、作ろうとしているものの輪郭が設計した本人にも見えてくる、と述べている。設計者の頭の中が初めからはっきりしていることはまずないとあるので、完成しているものを形にするというのは合わない。費用が下がったことより、同じ言葉で語れるようになったことのほうがうれしかったとあり、緩めてよいところを見つけたのも設計者自身である。図面どおりに削ることは、いずれ機械のほうが優れるだろうと述べている。"
+				}
+			}
+		]
 	}
 ]
