@@ -56,10 +56,11 @@ export function addJamo(last: string | null, key: string): string {
 	const isVowel = VOWELS.has(key);
 	const p = decomposeSyllable(last);
 	if (p === null) {
-		// A lone jamo: a consonant takes a vowel (ㅎ + ㅏ = 하), two vowels or two consonants may join.
+		// A lone jamo: a consonant takes a vowel (ㅎ + ㅏ = 하) and two vowels may join. Two lone consonants stay apart,
+		// also when they could make a final cluster: a cluster is only ever a final, and lone consonants are an
+		// initial-consonant search (ㅂㅅ finds 버스, ㄱㅅ 가수; ㅄ would find nothing).
 		if (CONSONANTS.has(last) && isVowel) return composeSyllable(last, key) ?? last + key;
 		if (VOWELS.has(last) && isVowel) return VOWEL_PAIRS[last + key] ?? last + key;
-		if (CONSONANTS.has(last) && !isVowel) return FINAL_PAIRS[last + key] ?? last + key;
 		if (FINAL_PARTS[last] !== undefined && isVowel) {
 			const [first, second] = FINAL_PARTS[last];
 			return first + (composeSyllable(second, key) ?? second + key);

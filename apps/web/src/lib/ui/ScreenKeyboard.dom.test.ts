@@ -145,6 +145,20 @@ describe('ScreenKeyboard', () => {
 		expect(value()).toBe('xxy');
 	});
 
+	it('a block the field no longer holds is finished (the value changed under the caret)', async () => {
+		// A composer that marks every join: a key added to a block wraps it.
+		const compose = {
+			add: (last: string | null, k: string) => (k !== 'x' ? null : last === null ? 'x' : `[${last}]`),
+			back: () => ''
+		};
+		render(ScreenKeyboardHarness, { rows: [['x']], compose });
+		await fireEvent.click(key('x'));
+		field().value = 'y';
+		field().setSelectionRange(1, 1);
+		await fireEvent.click(key('x'));
+		expect(value()).toBe('yx');
+	});
+
 	it('Enter finishes the block being written (ㅎ ㅏ ㄴ, Enter, ㅏ is 한ㅏ, not 하나)', async () => {
 		const compose = {
 			add: (last: string | null, k: string) => (k !== 'x' ? null : last === 'x' ? 'X' : (last ?? '') + 'x'),

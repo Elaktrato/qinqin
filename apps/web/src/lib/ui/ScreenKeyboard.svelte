@@ -54,7 +54,7 @@
 	} = $props();
 
 	// The block being written (compose): the field and the caret right after it. Any other caret ends it.
-	let writing: { field: HTMLInputElement | HTMLTextAreaElement; end: number } | null = null;
+	let writing: { field: HTMLInputElement | HTMLTextAreaElement; end: number; block: string } | null = null;
 
 	const grid = $derived<Key[][]>([
 		...rows.map((row) => row.map((text): Key => ({ kind: 'char', text, name: text, label: text }))),
@@ -79,7 +79,10 @@
 	function writtenBlock(field: HTMLInputElement | HTMLTextAreaElement, start: number, end: number): string | null {
 		if (writing === null || writing.field !== field || start !== end || start !== writing.end || start === 0)
 			return null;
-		return [...field.value.slice(0, start)].at(-1) ?? null;
+		// The field may have changed under the caret (a value set by code, typing on another keyboard): the block is
+		// only still being written while the character before the caret is the one the keys wrote.
+		const last = [...field.value.slice(0, start)].at(-1) ?? null;
+		return last === writing.block ? last : null;
 	}
 
 	/** composeEdit types or deletes through the composer; false when the composer does not take the key. */
@@ -92,13 +95,14 @@
 			if (last === null) return false;
 			const left = compose.back(last);
 			field.setRangeText(left, start - last.length, start, 'end');
-			writing = left === '' ? null : { field, end: start - last.length + left.length };
+			writing =
+				left === '' ? null : { field, end: start - last.length + left.length, block: [...left].at(-1) ?? '' };
 		} else {
 			const out = compose.add(last, insert);
 			if (out === null) return false;
 			const from = last === null ? start : start - last.length;
 			field.setRangeText(out, from, last === null ? end : start, 'end');
-			writing = { field, end: from + out.length };
+			writing = { field, end: from + out.length, block: [...out].at(-1) ?? '' };
 		}
 		field.dispatchEvent(new Event('input', { bubbles: true }));
 		return true;
