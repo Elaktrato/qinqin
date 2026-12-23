@@ -916,16 +916,16 @@
         "id": "a1-negation",
         "level": "a1",
         "title": "Saying no: ne joined to the verb, nėra",
-        "summary": "To negate a verb, join ne to its front as one word: dirbu, nedirbu; esu, nesu. Ne and yra merge into nėra. Before any other word, ne is written separately: ne aš, ne čia, ne mano.",
+        "summary": "To negate a verb, join ne to its front as one word: dirbu, nedirbu; esu, nesu. Ne and yra merge into nėra. Before pronouns and words like mano and čia, and in contrasts, ne is written separately: ne aš, ne čia, ne mano. Most adjectives and adverbs take it joined: nealkanas, netoli.",
         "pattern": [
           "ne + verb, written as one word: nedirbu, nežinau, nesu",
           "ne + yra = nėra: Jis nėra gydytojas.",
-          "ne before other words, written apart: ne aš, ne mano"
+          "ne apart before pronouns and in contrasts: ne aš, ne mano; joined to adjectives: nealkanas"
         ],
         "body": [
           "In Lithuanian, ne (not, no) is joined to the verb and written with it as one word: dirbu (I work) becomes nedirbu (I do not work), žinau (I know) becomes nežinau (I do not know), kalbame (we speak) becomes nekalbame (we do not speak). There is no helper verb like English do: the negative verb is simply the positive one with ne- in front, and the ending stays the same. This works the same way in every tense you will learn.",
           "Būti follows the rule too: nesu (I am not), nesi (you are not), nesame (we are not), nesate (you are not). The one special form is the third person, where ne and yra merge into nėra (is not, are not): Jis nėra gydytojas (he is not a doctor). Ne yra is never written. Nėra also negates the there is meaning of yra: Čia nėra kavinės (there is no café here). In that use the missing thing goes into another case, the genitive, which has a lesson of its own.",
-          "When ne negates any word other than a verb, it is written separately: ne aš (not I), ne čia (not here), ne mano (not my), ne šiandien (not today). This is how you correct a detail: Kaune gyvena ne aš, o mano brolis (it is not me who lives in Kaunas, but my brother). On its own, ne is the answer no: Ar tu dirbi? Ne, nedirbu (do you work? No, I don't). Notice the comma after the ne that means no. Lithuanian also keeps ne- on the verb after words like niekas (nobody): Niekas nežino (nobody knows), where English has only one negative."
+          "Before pronouns, possessives and words like čia (here) and šiandien (today), ne is written separately: ne aš (not I), ne čia (not here), ne mano (not my), ne šiandien (not today). Adjectives and adverbs are different: when ne simply turns them into their opposite, it is joined to them as one word, as with a verb: nealkanas (not hungry), negerai (badly, not well), netoli (not far). They take a separate ne only in a contrast: ne geras, o puikus (not good but excellent). This is how you correct a detail: Kaune gyvena ne aš, o mano brolis (it is not me who lives in Kaunas, but my brother). On its own, ne is the answer no: Ar tu dirbi? Ne, nedirbu (do you work? No, I don't). Notice the comma after the ne that means no. Lithuanian also keeps ne- on the verb after words like niekas (nobody): Niekas nežino (nobody knows), where English has only one negative."
         ],
         "examples": [
           {
@@ -1081,7 +1081,7 @@
         ],
         "body": [
           "The nominative plural is the form a plural subject takes. Each singular ending has its own plural ending, so learn them in pairs. Masculine nouns in -as take -ai: vaikas (child), vaikai; namas (house), namai. Nouns in -is and -ys take -iai, where the i only softens the consonant before it: brolis (brother), broliai; arklys (horse), arkliai. Nouns in -us take a long -ūs: sūnus (son), sūnūs; turgus (market), turgūs.",
-          "Feminine nouns in -a take -os: knyga (book), knygos; mama (mum), mamos. Nouns in -ė take -ės: upė (river), upės; gatvė (street), gatvės. The feminine nouns in -is that you met in the lesson on gender take -ys: naktis (night), naktys; akis (eye), akys.",
+          "Feminine nouns in -a take -os: knyga (book), knygos; mama (mum), mamos. Nouns in -ė take -ės: upė (river), upės; gatvė (street), gatvės. The feminine nouns in -is that you met in the lesson on gender take -ys: naktis (night), naktys; akis (eye), akys. A few masculine nouns in -is take -ys as well, such as dantis (tooth), dantys.",
           "Two spelling changes come with the -iai ending: t becomes č and d becomes dž, because in endings like this Lithuanian does not write ti or di before a, o or u. So medis (tree) has the plural medžiai, and paukštis (bird) has paukščiai. A few common nouns are irregular. Žmogus (person) has the plural žmonės (people), and the nouns in -uo grow a longer stem: šuo (dog), šunys; sesuo (sister), seserys.",
           "Remember that the third person of a verb is the same for one and for many, so in Vaikai žaidžia (the children are playing) only the noun shows that there are several. Adjectives and pronouns, on the other hand, have plural forms that must match: Mano vaikai jau dideli (my children are already big). Lithuanian also has words that exist only in the plural, such as durys (door) and marškiniai (shirt); learn them as you meet them."
         ],

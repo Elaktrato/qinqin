@@ -90,7 +90,7 @@
 						"focus": "Priėjau",
 						"distractors": [
 							"Įėjau",
-							"Perėjau",
+							"Priėjo",
 							"Išėjau"
 						],
 						"contrast": false,
@@ -206,7 +206,7 @@
 						"translation": "I've already written the letter; you can read it.",
 						"focus": "parašiau",
 						"distractors": [
-							"rašiau",
+							"rašysiu",
 							"rašau",
 							"parašyti"
 						],
@@ -408,7 +408,7 @@
 						"focus": "skrendu",
 						"distractors": [
 							"skridau",
-							"skrendi",
+							"skrido",
 							"skristi"
 						],
 						"contrast": false,
@@ -459,7 +459,7 @@
 						"focus": "važiuoji",
 						"distractors": [
 							"eini",
-							"važiuoja",
+							"važiuoju",
 							"važiuoti"
 						],
 						"contrast": false,
@@ -816,7 +816,7 @@
 						"focus": "naujų batų",
 						"distractors": [
 							"nauji batai",
-							"naujus batus"
+							"naujiems batams"
 						],
 						"contrast": true,
 						"noOrder": true,
@@ -1012,10 +1012,10 @@
 					"greičiausiai"
 				],
 				"body": [
-					"The superlative, the best or the most beautiful, adds -iausias (masculine) or -iausia (feminine) to the stem: geras (good) gives geriausias, geriausia (the best); gražus (beautiful) gives gražiausias; jaunas (young) gives jauniausias; brangus (expensive) gives brangiausias. As before any i, t becomes č and d becomes dž: aukštas (tall, high) gives aukščiausias, didelis (big) gives didžiausias (it also drops -el-), saldus (sweet) gives saldžiausias. The superlative agrees like geras: plural geriausi (masculine), geriausios (feminine), and in the cases geriausio, geriausią, geriausioje. Lithuanian needs no word for the: Vilnius yra didžiausias Lietuvos miestas (Vilnius is the biggest city in Lithuania).",
+					"The superlative, the best or the most beautiful, adds -iausias (masculine) or -iausia (feminine) to the stem: geras (good) gives geriausias, geriausia (the best); gražus (beautiful) gives gražiausias; jaunas (young) gives jauniausias; brangus (expensive) gives brangiausias. Before this ending, t becomes č and d becomes dž, as in the comparative adverbs: aukštas (tall, high) gives aukščiausias, didelis (big) gives didžiausias (it also drops -el-), saldus (sweet) gives saldžiausias. The superlative agrees like geras: plural geriausi (masculine), geriausios (feminine), and in the cases geriausio, geriausią, geriausioje. Lithuanian needs no word for the: Vilnius yra didžiausias Lietuvos miestas (Vilnius is the biggest city in Lithuania).",
 					"The group you compare with can be given in three ways: with the genitive, as in didžiausias Lietuvos miestas (the biggest city of Lithuania); with iš (out of) and the genitive plural, as in geriausias iš visų (the best of all), Kas iš jūsų? (which of you?); or with a place in the locative, as in geriausias restoranas mieste (the best restaurant in town).",
 					"In speech the superlative is often made even stronger with pats (himself, the very), which agrees with the noun: pats geriausias (the very best, masculine), pati gražiausia (feminine), patys (masculine plural), pačios (feminine plural): Tai buvo pati karščiausia vasaros diena (that was the very hottest day of the summer), Šie obuoliai patys saldžiausi (these apples are the very sweetest). Pats adds emphasis only; the meaning is the same without it.",
-					"Adverbs have a superlative in -iausiai: gerai (well) gives geriausiai (best), greitai (fast) gives greičiausiai (fastest), daug gives daugiausiai or daugiausia (the most). Ji geriausiai iš visų kalba angliškai means she speaks English best of all. Do not mix up the adverb and the adjective: kalba geriausiai (speaks best), but geriausias mokinys (the best pupil). Note one very common word: greičiausiai, standing alone at the start of a sentence, also means most likely or probably: Greičiausiai rytoj lis (it will most likely rain tomorrow)."
+					"Adverbs have a superlative in -iausiai: gerai (well) gives geriausiai (best), greitai (fast) gives greičiausiai (fastest), daug gives daugiausiai or daugiausia (the most). Ji geriausiai iš visų kalba angliškai means she speaks English best of all. Do not mix up the adverb and the adjective: kalba geriausiai (speaks best), but geriausias mokinys (the best pupil). Note one very common word: greičiausiai, used as a comment on the whole sentence, often at its start, also means most likely or probably: Greičiausiai rytoj lis (it will most likely rain tomorrow)."
 				],
 				"examples": [
 					{
@@ -1335,7 +1335,7 @@
 					"on a date: gegužės penktąją · in a year: du tūkstančiai dešimtaisiais metais"
 				],
 				"body": [
-					"Ordinal numbers say which one in a row: pirmas (first), antras (second), trečias (third), ketvirtas (fourth), penktas (fifth), šeštas, septintas, aštuntas, devintas, dešimtas (tenth); then vienuoliktas (eleventh), dvyliktas (twelfth), and so on to dvidešimtas (twentieth). In compound numbers only the last word is an ordinal: dvidešimt pirmas (twenty-first), šimtas trečias (hundred and third). Ordinals are adjectives, so they agree with their noun in gender, number and case: pirmas aukštas (the first floor), pirma pamoka (the first lesson), Gyvenu trečiame aukšte (I live on the third floor). The question word is kelintas, kelinta (which one in order), as in Kelinta valanda? (what time is it?).",
+					"Ordinal numbers say which one in a row: pirmas (first), antras (second), trečias (third), ketvirtas (fourth), penktas (fifth), šeštas, septintas, aštuntas, devintas, dešimtas (tenth); then vienuoliktas (eleventh), dvyliktas (twelfth), and so on to dvidešimtas (twentieth). In compound numbers only the last word is an ordinal: dvidešimt pirmas (twenty-first), šimtas trečias (hundred and third). Ordinals are adjectives, so they agree with their noun in gender, number and case: pirmas aukštas (the first floor, which in Lithuania is the one at street level, the British ground floor), pirma pamoka (the first lesson), Gyvenu trečiame aukšte (I live on the third floor). The question word is kelintas, kelinta (which one in order), as in Kelinta valanda? (what time is it?).",
 					"Ordinals also have a long form, ending in -asis (masculine) and -oji (feminine): pirmasis, pirmoji; trečiasis, trečioji. It works like the in English, pointing to one particular item, and it is the form used in dates. A date names the month in the genitive and the day as a feminine ordinal, because the word diena (day) is understood: gruodžio dvidešimt trečioji (diena), the 23rd of December. The months in the genitive are sausio, vasario, kovo, balandžio, gegužės, birželio, liepos, rugpjūčio, rugsėjo, spalio, lapkričio, gruodžio, written with a small letter. To ask the date, say Kelinta šiandien? or Kelinta šiandien diena? (what's the date today?), and answer Šiandien gruodžio dvidešimt trečioji.",
 					"To say on a date, put the day in the accusative: Gimiau gegužės penktąją (I was born on the fifth of May), Atostogos prasideda liepos pirmąją (the holidays begin on the first of July). You can also say gegužės penktą dieną with the short form; both are correct. In writing, dates look like 2026 m. gruodžio 23 d. (m. for metai, year, and d. for diena, day), or 2026-12-23.",
 					"Years are ordinals too: 2026 is read du tūkstančiai dvidešimt šeštieji metai, literally the two thousand twenty-sixth year, with metai (year), a plural-only noun. Only the last word changes. To say in a year, use the instrumental plural of the long form: du tūkstančiai dešimtaisiais metais (in 2010), tūkstantis devyni šimtai devyniasdešimt penktaisiais metais (in 1995). In writing you will see 2010 m. or 2010-aisiais."
@@ -1672,7 +1672,7 @@
 					"Most Lithuanian nouns keep the same stem in every case, but a small group of very common ones adds something after the nominative singular. Two are feminine family words. Sesuo (sister) has the stem seser-: sesers (of a sister), seseriai, seserį, seserimi, seseryje, plural seserys, seserų. Duktė (daughter) has the stem dukter-: dukters, dukteriai, dukterį, dukterimi, dukteryje, plural dukterys, dukterų. So Tai mano sesers vyras means that's my sister's husband. In everyday speech you will also hear dukra, a regular -a noun with the same meaning (dukros, dukrai, dukrą); both words are standard.",
 					"The masculine nouns in -uo add -en-: akmuo (stone) gives akmens, akmeniui, akmenį, akmeniu, akmenyje, plural akmenys, akmenų. Three everyday words follow the same pattern: vanduo (water) with vandens, vandenį; ruduo (autumn) with rudens, rudenį (also in autumn); and šuo (dog), shorter, with šuns, šuniui, šunį, šunimi, plural šunys, šunų. Mėnuo (month) is different again: its other forms come from mėnes-, and it declines like brolis: mėnesio, mėnesiui, mėnesį, mėnesiu, mėnesyje, plural mėnesiai, mėnesių. Do not confuse it with mėnulis (the moon).",
 					"Žmogus (person, human being, man) is regular in the singular, like sūnus: žmogaus, žmogui, žmogų, žmogumi, žmoguje. Its plural, however, is a different word, žmonės (people), which declines like a feminine -ė noun but stays masculine: žmonių, žmonėms, žmones, žmonėmis, žmonėse. Gatvėje buvo daug žmonių means there were many people in the street, and Šie žmonės man padėjo means these people helped me. Be careful not to say žmonų: that is the genitive plural of žmona (wife).",
-					"The good news is that the endings themselves are ones you know: the cases of these nouns look like those of nouns in -is, such as brolis or naktis. Once you remember the long stem, from the genitive in the dictionary, the rest follows. Dictionaries list it right after the headword: sesuo, sesers; akmuo, akmens."
+					"The good news is that most endings after the long stem are ones you know: sesuo, duktė, akmuo, vanduo and šuo mostly take the endings of naktis (night), so seserį and akmenį go like naktį, and seserų and akmenų like naktų, while mėnuo takes those of brolis. Only the genitive singular in -s, as in sesers and akmens, is their own. Once you remember the long stem, from the genitive in the dictionary, the rest follows. Dictionaries list it right after the headword: sesuo, sesers; akmuo, akmens."
 				],
 				"examples": [
 					{
@@ -1840,7 +1840,7 @@
 				"body": [
 					"English has trousers and scissors, which are plural even for one item. Lithuanian has more of these nouns, and some of them surprise English speakers: durys (door), marškiniai (shirt), kelnės (trousers), akiniai (glasses), žirklės (scissors), metai (year, years), pinigai (money), vestuvės (wedding), atostogos (holidays), lubos (ceiling), and the meals pietūs (lunch) and pusryčiai (breakfast). There is no singular form at all: one door is still durys, and close the door is Uždaryk duris, in the accusative plural.",
 					"Everything that goes with these nouns is plural. Feminine ones take feminine plural forms: Mano naujos kelnės per ilgos (my new trousers are too long), Šios durys visada uždarytos (this door is always closed). Masculine ones take masculine plural forms: Šie marškiniai man patinka (I like this shirt), Kur mano akiniai? Negaliu jų rasti (where are my glasses? I can't find them). Notice jų (them), the genitive plural pronoun after a negative verb, even though we mean one pair of glasses.",
-					"Counting them needs special numbers, called collective numerals, from one to nine: vieneri, dveji, treji, ketveri, penkeri and so on for masculine nouns, and vienerios, dvejos, trejos for feminine ones. So you say dveji metai (two years), treji marškiniai (three shirts), dvejos durys (two doors). They change for case like adjectives: Lietuvoje gyvenu jau dvejus metus (I've been living in Lithuania for two years now), in the accusative. Age often uses them too: Jai treji metai (she's three).",
+					"Counting them needs special numbers, called collective numerals, from one to nine: vieneri, dveji, treji, ketveri, penkeri and so on for masculine nouns, and vienerios, dvejos, trejos for feminine ones. So you say dveji metai (two years), treji marškiniai (three shirts), dvejos durys (two doors). They change for case like adjectives: Lietuvoje gyvenu jau dvejus metus (I've been living in Lithuania for two years now), in the accusative. Age often uses them too: Jai treji metai (she's three). With metai, and only with this noun, the ordinary numbers are also used and accepted, as in prieš tris metus (three years ago), but the collective forms are always correct.",
 					"With dešimt (ten), the numbers from eleven to nineteen and the round tens, the noun takes the genitive plural as usual: dešimt metų (ten years), Mūsų sūnui jau dešimt metų (our son is already ten). In compounds ending in one to nine, the last word is again collective: dvidešimt penkeri metai (twenty-five years). The word metai is worth learning well, because it is both a year and years: šie metai (this year), kiti metai (next year), daug metų (many years)."
 				],
 				"examples": [
@@ -2100,7 +2100,7 @@
 					{
 						"id": "a2-diminutives-6",
 						"text": "Onutė šiandien švenčia gimtadienį.",
-						"translation": "Little Ona is celebrating her birthday today.",
+						"translation": "Onutė is celebrating her birthday today.",
 						"focus": "Onutė",
 						"distractors": [
 							"Onutis",

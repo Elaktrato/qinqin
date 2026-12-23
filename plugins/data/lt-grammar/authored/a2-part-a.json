@@ -29,7 +29,7 @@
 						"translation": "This is my friend.",
 						"focus": "draugas",
 						"distractors": [
-							"draugo",
+							"drauge",
 							"draugą",
 							"draugu"
 						],
@@ -48,7 +48,7 @@
 						"distractors": [
 							"draugas",
 							"draugą",
-							"draugui"
+							"draugu"
 						],
 						"noOrder": false,
 						"contrast": false,
@@ -65,7 +65,7 @@
 						"distractors": [
 							"draugas",
 							"draugą",
-							"drauge"
+							"draugu"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -190,7 +190,7 @@
 						"distractors": [
 							"brolis",
 							"brolį",
-							"broliui"
+							"broliu"
 						],
 						"noOrder": false,
 						"contrast": false,
@@ -241,7 +241,7 @@
 						"distractors": [
 							"mama",
 							"mamą",
-							"mamai"
+							"mamoje"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -258,7 +258,7 @@
 						"distractors": [
 							"sūnus",
 							"sūnų",
-							"sūnui"
+							"sūnumi"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -292,7 +292,7 @@
 						"distractors": [
 							"kambarys",
 							"kambarį",
-							"kambaryje"
+							"kambariu"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -309,7 +309,7 @@
 						"distractors": [
 							"Petras",
 							"Petrą",
-							"Petrui"
+							"Petru"
 						],
 						"noOrder": false,
 						"contrast": true,
@@ -989,7 +989,7 @@
 					"English says I am cold, but Lithuanian says, literally, to me it is cold: Man šalta. The person is in the dative (man, to me; tau, to you; jam, to him; jai, to her; broliui, to my brother) and there is no esu and no subject. The word for the feeling is a special neuter form of an adjective with no noun to agree with. For adjectives in -as it ends in -a: šalta (cold), karšta (hot), šilta (warm), liūdna (sad), linksma (cheerful), gera (good, nice). For adjectives in -us it ends in -u: smagu (fun, pleasant), nuobodu (boring), baisu (frightening). Man šilta (I'm warm), Jai liūdna (She is sad), Broliui nuobodu (My brother is bored). Man bloga means I feel sick, and Man gaila means I'm sorry.",
 					"Without a person the same forms describe the weather or a situation: Šiandien šalta (It's cold today), Čia smagu (It's fun here). For the past and the future add buvo or bus: Man buvo šalta (I was cold), Rytoj bus karšta (It will be hot tomorrow). Saying Aš šalta or Aš esu šaltas is wrong in this sense; aš esu šaltas describes a cold person, not someone feeling cold. Note that the neuter šalta looks just like the feminine adjective šalta, as in Sriuba šalta (The soup is cold), where it agrees with sriuba (soup). In speech they differ in stress; in writing, the sentence tells you which is meant.",
 					"Age uses the same pattern with metai (years), a noun that has only a plural. Ask Kiek tau metų? (How old are you, literally how many years to you?) or politely Kiek Jums metų? and answer Man dvidešimt metų (I'm twenty), Seneliui aštuoniasdešimt metų (Grandad is eighty). After 10 to 20 and the round tens, metų is in the genitive plural, as with any noun.",
-					"For one to nine, plural-only nouns like metai take special collective numbers: vieneri, dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri. So you say Dukrai septyneri metai (My daughter is seven), Jam dveji metai (He is two), and in compounds Man dvidešimt penkeri metai (I'm twenty-five). The ordinary numbers septyni or du are wrong here, because metai has no singular."
+					"For one to nine, plural-only nouns like metai take special collective numbers: vieneri, dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri. So you say Dukrai septyneri metai (My daughter is seven), Jam dveji metai (He is two), and in compounds Man dvidešimt penkeri metai (I'm twenty-five). With metai, and only with this noun, you will also hear and read the ordinary numbers, as in prieš tris metus (three years ago), and usage guides accept them, but the collective forms are always correct, so make them your habit."
 				],
 				"examples": [
 					{
@@ -1065,8 +1065,9 @@
 						"translation": "My daughter is seven.",
 						"focus": "septyneri",
 						"distractors": [
-							"septyni",
-							"septynių"
+							"septynerius",
+							"septynių",
+							"septynios"
 						],
 						"noOrder": true,
 						"contrast": true,
@@ -2060,7 +2061,7 @@
 					},
 					{
 						"id": "a2-locative-plural-7",
-						"text": "Pirkau gėles mokytojoms.",
+						"text": "Nupirkau gėlių mokytojoms.",
 						"translation": "I bought flowers for the teachers.",
 						"focus": "mokytojoms",
 						"distractors": [
@@ -2301,7 +2302,7 @@
 						"focus": "Eik",
 						"distractors": [
 							"Ėjai",
-							"Eina",
+							"Ėjote",
 							"Ėjo"
 						],
 						"noOrder": true,
@@ -2351,7 +2352,7 @@
 						"translation": "Let's go to the cinema!",
 						"focus": "Eikime",
 						"distractors": [
-							"Ėjome",
+							"Eitkime",
 							"Eitų",
 							"Eis"
 						],

@@ -80,7 +80,7 @@
 						"translation": "One day I will go to Japan.",
 						"focus": "Kada nors",
 						"distractors": [
-							"Bet kada",
+							"Bet kas",
 							"Niekada",
 							"Kada"
 						],
@@ -656,7 +656,7 @@
 				"body": [
 					"Some nouns exist only in the plural: durys (door), metai (year), marškiniai (shirt), akiniai (glasses), kelnės (trousers), žirklės (scissors). They are not counted with du, dvi, trys, keturi, but with collective numbers: masculine dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri; feminine dvejos, trejos, ketverios, penkerios and so on. The noun's gender decides: metai and marškiniai are masculine, so dveji metai (two years), treji marškiniai (three shirts); durys and kelnės are feminine, so dvejos durys (two doors), trejos kelnės (three pairs of trousers). For one you use the plural of vienas, vieni metai, vienos durys, or the collective vieneri, vienerios.",
 					"Collective numbers decline like plural adjectives and agree with the noun in case: Gyvenau Kaune trejus metus (I lived in Kaunas for three years, accusative of time), Po penkerių metų jis grįžo (after five years he came back, genitive after po), Mūsų name yra dvejos durys (our house has two doors). They stop at nine. With dešimt (ten), the numbers eleven to nineteen and the round tens, the ordinary number with the genitive plural is used for every noun: dešimt metų (ten years), vienuolika durų (eleven doors), dvidešimt metų (twenty years). In a compound number that ends in one to nine, the last word is again collective: dvidešimt penkeri metai (twenty-five years).",
-					"Age is counted in metai, so ages from two to nine take the collective form: Mano dukrai jau ketveri metai (my daughter is four now), Sūnui treji (my son is three). In everyday speech you will also hear du metai, trys metai, but the collective forms are the standard ones and always correct, so learn dveji metai. With a noun that has a singular, a collective number counts pairs or sets: dvejos pirštinės (two pairs of gloves), next to dvi pirštinės (two gloves).",
+					"Age is counted in metai, so ages from two to nine take the collective form: Mano dukrai jau ketveri metai (my daughter is four now), Sūnui treji (my son is three). In everyday speech you will also hear du metai, trys metai, and with metai many speakers accept them, but the collective forms are always correct and are what you should learn: dveji metai. With a noun that has a singular, a collective number counts pairs or sets: dvejos pirštinės (two pairs of gloves), next to dvi pirštinės (two gloves).",
 					"The nouns dvejetas, trejetas, ketvertas, penketas (a group of two, three, four, five) behave like other nouns of quantity and take the genitive plural: Prie stalo sėdėjo penketas vaikų (five children were sitting at the table), Atėjo trejetas draugų (three friends came, a group of three). dvejetas also means a pair, and at school a two, a poor mark."
 				],
 				"examples": [
@@ -807,7 +807,7 @@
 					"kai (when) joins a time clause to the main clause, with a comma between them: Kai buvau mažas, gyvenau kaime (when I was little, I lived in the country). When the action is still to come, Lithuanian puts the future in both clauses, where English uses the present after when: Kai grįšiu namo, tau paskambinsiu (when I get home, I will call you), Kai baigsi darbą, pasakyk (tell me when you finish work). Kai grįžtu, paskambinu with the present means something else: whenever I come home, I call, as a habit. The question word is kada (when?), but the joining word in a statement is kai: Kada grįši? Kai baigsiu darbą.",
 					"kol has two meanings. For something going on at the same time it means while, as long as: Kol tu ilsiesi, aš paruošiu vakarienę (while you rest, I will make dinner), Kol esu jaunas, noriu keliauti (while I am young, I want to travel). With an end point it means until: Palauk, kol ateisiu (wait until I come), Sėdėsime čia, kol baigsis lietus (we will sit here until the rain stops). In the until meaning you will also hear ne- on the verb, especially after a negative main clause: Neišeisiu, kol nebaigsiu (I won't leave until I have finished). This ne- does not turn the meaning round; both Palauk, kol ateisiu and Palauk, kol neateisiu are Lithuanian, and the form without ne- is the simpler one to use.",
 					"kai tik (as soon as) says that the second action follows at once: Kai tik sužinosiu, tau parašysiu (as soon as I find out, I will write to you). po to, kai (after) and prieš tai, kai (before) put the two events in order: Po to, kai baigė universitetą, jis išvažiavo į Londoną (after he finished university, he moved to London), Prieš tai, kai atvažiavau į Lietuvą, nemokėjau lietuviškai (before I came to Lithuania, I did not speak Lithuanian). The comma may also stand before the whole group, po to kai, prieš tai kai, when the two words are not stressed; both ways are correct.",
-					"For past events the time clause takes the past: Kai atėjau, jis jau miegojo (when I arrived, he was already asleep). The time clause may stand first or second, with the comma either way: Paskambinsiu, kai grįšiu. Remember the future after kai and kai tik, and after kol in its until meaning, whenever the event is still ahead; kol in its while meaning often keeps the present, as in Kol tu ilsiesi; this is the most common mistake English speakers make here."
+					"For past events the time clause takes the past: Kai atėjau, jis jau miegojo (when I arrived, he was already asleep). The time clause may stand first or second, with the comma either way: Paskambinsiu, kai grįšiu. Remember the future after kai and kai tik, and after kol in its until meaning, whenever the event is still ahead: using the present there, as English does, is the most common mistake English speakers make here. Only kol in its while meaning often keeps the present, as in Kol tu ilsiesi."
 				],
 				"examples": [
 					{
@@ -1145,7 +1145,7 @@
 						"focus": "tuo",
 						"distractors": [
 							"kuo",
-							"tai",
+							"to",
 							"tas"
 						],
 						"noOrder": false,

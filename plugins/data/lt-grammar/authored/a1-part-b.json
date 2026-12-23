@@ -159,7 +159,7 @@
         "body": [
           "Lithuanian has a rule that English lacks: when you negate a verb, its direct object changes case. In a positive sentence the object is in the accusative, as in Matau knygą (I see the book) or Geriu kavą (I drink coffee). Put ne in front of the verb and the object goes into the genitive: Nematau knygos (I do not see the book), Negeriu kavos (I do not drink coffee). This is not a matter of style: Nematau knygą is simply wrong in Standard Lithuanian.",
           "You need the genitive singular endings for this, and they are regular. Masculine nouns in -as take -o: laikas (time) gives laiko, pienas (milk) gives pieno. Most nouns in -is, and nouns in -ys, take -io: brolis (brother) gives brolio, kambarys (room) gives kambario. Nouns in -us take -aus: sūnus (son) gives sūnaus. Feminine nouns in -a take -os: knyga (book) gives knygos, kava (coffee) gives kavos. Nouns in -ė take -ės: katė (cat) gives katės. Plural nouns take -ų: Neturiu pinigų (I have no money), Nematau vaikų (I do not see any children).",
-          "Nėra (there is not, is not here), which is ne joined to yra, works the same way. Čia yra kava means there is coffee here, but the negative is Čia nėra kavos (there is no coffee here). Even a person who is simply absent goes into the genitive after nėra: Mamos nėra namie (Mum is not at home), Jono šiandien nėra (Jonas is not here today). The same happens in the past and the future: Nebuvo laiko (there was no time), Nebus pamokos (there will be no lesson).",
+          "Nėra (there is not, is not here), which is ne joined to yra, works the same way. Čia yra kava means there is coffee here, but the negative is Čia nėra kavos (there is no coffee here). Even a person who is simply absent goes into the genitive after nėra: Mamos nėra namie (Mum is not at home), Jono šiandien nėra (Jonas is not here today). You may hear Mama nėra namie in casual speech, but the genitive is the standard form and the one to use. The same happens in the past and the future: Nebuvo laiko (there was no time), Nebus pamokos (there will be no lesson).",
           "Some things keep their case. The subject stays in the nominative after a negative verb: Brolis nedirba (my brother does not work). When nesu or nėra links a person to a description, the description stays in the nominative too: Aš nesu studentas (I am not a student), Jis nėra gydytojas (he is not a doctor). Prepositions keep their own cases as well: Neinu į mokyklą (I am not going to school) still has į with the accusative. Only a direct object, and the thing that is missing after nėra, goes into the genitive."
         ],
         "examples": [
@@ -249,7 +249,7 @@
             "translation": "Mum isn't at home.",
             "focus": "Mamos",
             "distractors": [
-              "Mama",
+              "Mamai",
               "Mamą"
             ],
             "noOrder": true,
@@ -423,7 +423,7 @@
             "translation": "The book is on the table.",
             "focus": "ant stalo",
             "distractors": [
-              "stale",
+              "ant stale",
               "ant stalas",
               "ant stalą"
             ],
@@ -480,7 +480,7 @@
             "translation": "Tomorrow I'm going to Vilnius.",
             "focus": "Vilnių",
             "distractors": [
-              "Vilniuje",
+              "Vilniui",
               "Vilnius",
               "Vilniaus"
             ],
@@ -514,7 +514,7 @@
             "translation": "Are you going to Kaunas?",
             "focus": "Kauną",
             "distractors": [
-              "Kaune",
+              "Kaunui",
               "Kaunas",
               "Kauno"
             ],
@@ -547,7 +547,7 @@
             "translation": "The children are running to the park.",
             "focus": "parką",
             "distractors": [
-              "parke",
+              "parkui",
               "parkas",
               "parko"
             ],
@@ -1539,7 +1539,7 @@
         ],
         "body": [
           "Reikia means it is necessary, one needs. It never changes for a person, because in Lithuanian the sentence has no subject. The person who needs something goes into the dative, the case of to or for: Man reikia eiti (I need to go, literally to me it is necessary to go), Tau reikia pailsėti (you need to rest), Mums reikia pasikalbėti (we need to talk). The dative forms of the personal pronouns are man (me), tau (you), jam (him), jai (her), mums (us), jums (you, plural and polite), jiems (them, masculine) and joms (them, feminine). Nouns have dative endings too, such as broliui (to the brother) and mamai (to Mum); the dative has its own lesson at the next level.",
-          "Reikia can take an infinitive, as above, or a noun for what is needed. That noun goes into the genitive: Man reikia laiko (I need time), Jai reikia pagalbos (she needs help), Ko tau reikia? (what do you need?). In the past reikia becomes reikėjo, and in the future reikės: Vakar man reikėjo dirbti (yesterday I had to work), Rytoj mums reikės automobilio (tomorrow we will need a car). Without a person it states a general rule: Reikia gerti daug vandens (you should drink a lot of water).",
+          "Reikia can take an infinitive, as above, or a noun for what is needed. That noun goes into the genitive: Man reikia laiko (I need time), Jai reikia pagalbos (she needs help), Ko tau reikia? (what do you need?). In casual speech you will also hear the accusative, as in Man reikia pagalbą, but the standard form is the genitive. In the past reikia becomes reikėjo, and in the future reikės: Vakar man reikėjo dirbti (yesterday I had to work), Rytoj mums reikės automobilio (tomorrow we will need a car). Without a person it states a general rule: Reikia gerti daug vandens (you should drink a lot of water).",
           "Galima means it is allowed, one may, and negalima means it is not allowed, one must not. They are typical of signs and rules: Čia negalima rūkyti (no smoking here), Čia galima statyti automobilį (you can park here). Ar galima? (may I?) is a polite way to ask permission, before sitting down or coming in, for example, and the short answer is Galima or Negalima. A person can be added in the dative: Ar vaikams čia galima žaisti? (are children allowed to play here?).",
           "The typical mistake is to use the nominative, as in English I need: Aš reikia is wrong, and so is Aš galima. Keep the person in the dative and the verb in its one fixed form. Do not confuse galima with galiu and gali from galėti (to be able), which have a subject in the nominative: Aš galiu ateiti (I can come)."
         ],
@@ -1651,7 +1651,7 @@
             "focus": "pagalbos",
             "distractors": [
               "pagalba",
-              "pagalbą"
+              "pagalbai"
             ],
             "noOrder": true,
             "contrast": true,
@@ -1700,7 +1700,7 @@
         ],
         "body": [
           "Many Lithuanian verbs have a reflexive form that ends in -tis instead of -ti. The reflexive ending often means oneself: prausti (to wash someone) and praustis (to wash oneself), rengti (to dress someone) and rengtis (to get dressed). Many everyday verbs exist only or mainly in this form, and English has no oneself in them: mokytis (to learn, to study), keltis (to get up), juoktis (to laugh), jaustis (to feel), vadintis (to be called).",
-          "In the present the reflexive ending is added after the normal ending. Take praustis, present prausia: aš prausiuosi (I wash), tu prausiesi (you wash), jis prausiasi (he washes), mes prausiamės (we wash), jūs prausiatės (you wash), jie prausiasi (they wash). The rule is: -iu becomes -iuosi, -i becomes -iesi, the third person adds -si, and -me and -te become -mės and -tės. After -au and -ai only -si is added, so mokytis, present mokosi, gives mokausi, mokaisi, mokosi, mokomės, mokotės, mokosi, and keltis gives keliuosi, keliesi, keliasi.",
+          "In the present the reflexive ending is added after the normal ending. Take praustis, whose plain verb prausti has the present prausia: aš prausiuosi (I wash), tu prausiesi (you wash), jis prausiasi (he washes), mes prausiamės (we wash), jūs prausiatės (you wash), jie prausiasi (they wash). The rule is: -iu becomes -iuosi, -i becomes -iesi, the third person adds -si, and -me and -te become -mės and -tės. After -au and -ai only -si is added, so mokytis, present mokosi, gives mokausi, mokaisi, mokosi, mokomės, mokotės, mokosi, and keltis gives keliuosi, keliesi, keliasi.",
           "The reflexive particle moves when something comes before the verb. With ne, si goes between ne and the verb, and the end of the verb loses it: mokosi (studies) but nesimoko (does not study), keliuosi (I get up) but nesikeliu (I do not get up). The same happens with a prefix: rengiasi (gets dressed) but apsirengia (gets dressed, gets ready), from apsirengti. So si stands either after the prefix or at the very end, never in both places.",
           "Some reflexive verbs take something other than an accusative object. Mokytis takes the genitive for what you learn: Mokausi lietuvių kalbos (I am learning Lithuanian). Vadintis takes the name in the nominative: Kaip vadinasi ši gatvė? (what is this street called?). Praustis already contains the oneself, so when you wash someone else you use the plain verb with an accusative object: Mama prausia vaiką (Mum is washing the child). Learn reflexive verbs with their three main forms, as dictionaries list them: mokytis, mokosi, mokėsi."
         ],
@@ -2080,7 +2080,7 @@
             "focus": "angliškai",
             "distractors": [
               "angliškas",
-              "anglų",
+              "angliškų",
               "angliška"
             ],
             "noOrder": true,
@@ -2191,7 +2191,7 @@
             "focus": "bet",
             "distractors": [
               "kodėl",
-              "todėl"
+              "nei"
             ],
             "noOrder": false,
             "contrast": false,
@@ -2287,7 +2287,7 @@
             "translation": "It's raining and the wind is blowing.",
             "focus": "ir",
             "distractors": [
-              "nes",
+              "kodėl",
               "todėl"
             ],
             "noOrder": true,

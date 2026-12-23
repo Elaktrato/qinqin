@@ -16,7 +16,7 @@
 				],
 				"body": [
 					"The conditional mood is the Lithuanian 'would'. It is one of the easiest forms to build, because it comes straight from the infinitive: take off -ti and add the personal endings. From dirbti (to work): aš dirbčiau (I would work), tu dirbtum, jis, ji, jie and jos dirbtų, mes dirbtume, jūs dirbtumėte. The same works for every verb, whatever its present tense looks like: norėti (to want) gives norėčiau, galėti (to be able) gives galėčiau, būti (to be) gives būčiau, važiuoti (to go by vehicle) gives važiuotume, skaityti (to read) gives skaitytų. As in the other tenses, the third person is one form for he, she and they. For 'we' the grammars also give a longer form, dirbtumėme; it is correct, but dirbtume is what you will hear most. Negation is joined as usual: nedirbčiau (I wouldn't work).",
-					"The first everyday use is politeness. Noriu (I want) is fine with friends, but in a shop, a café or with strangers Lithuanians soften it to norėčiau (I would like): Norėčiau kavos (I'd like some coffee). Note the genitive kavos: 'some' of something takes the genitive. Questions become polite in the same way: Ar galėtumėte man padėti? (Could you help me?) Ar galėtum atidaryti langą? (Could you open the window?) Ką jūs man patartumėte? (What would you advise me?) The jūs form with -tumėte is the polite way to address one person you do not know well.",
+					"The first everyday use is politeness. Noriu (I want) is fine with friends, but in a shop, a café or with strangers Lithuanians soften it to norėčiau (I would like): Norėčiau kavos (I'd like some coffee). Note the genitive kavos: norėti (to want) takes the genitive of the thing wanted, as you saw with Noriu kavos. Questions become polite in the same way: Ar galėtumėte man padėti? (Could you help me?) Ar galėtum atidaryti langą? (Could you open the window?) Ką jūs man patartumėte? (What would you advise me?) The jūs form with -tumėte is the polite way to address one person you do not know well.",
 					"The conditional of turėti (to have) means 'should, ought to': Tu turėtum daugiau ilsėtis (You should rest more). Reikėtų (it would be necessary) works the same way with the dative: Tau reikėtų pailsėti (You ought to have a rest). These are softer than turi (you must) and reikia (it is necessary). The conditional also stands alone for things that would happen in other circumstances: Jie niekada taip nepasakytų (They would never say that). Būtų gerai (It would be good) is a phrase you will use all the time. Conditions with jei (if) have lessons of their own.",
 					"One trap for English speakers: English also uses 'would' for past habits, as in 'When I was small, I would play outside'. Lithuanian never uses the conditional for that. A repeated past action takes the frequentative past in -davo, which has its own lesson: Kai buvau mažas, dažnai žaisdavau kieme (When I was little, I often played in the yard)."
 				],
@@ -110,7 +110,7 @@
 				],
 				"body": [
 					"Jei and jeigu both mean 'if', and they are interchangeable: jei is shorter and slightly more common in writing, jeigu is just as good in speech. They introduce a real condition, one that may well come true. The jei clause can come first or second, and a comma always separates it from the main clause: Jei lis, liksime namie (If it rains, we'll stay at home), or Liksime namie, jei lis.",
-					"The big difference from English is the tense. English says 'If it rains tomorrow', with the present, although the rain is in the future. Lithuanian is logical: a future condition takes the future after jei, and the result is usually in the future too. Jei rytoj lis, liksime namie (If it rains tomorrow, we'll stay at home): lis is the future of lyti (to rain), liksime the future of likti (to stay). Jeigu tu vakare turėsi laiko, paskambink man (If you have time this evening, call me): turėsi is 'you will have'. Learners who copy English and say Jei rytoj lyja are understood, but it sounds wrong.",
+					"The big difference from English is the tense. English says 'If it rains tomorrow', with the present, although the rain is in the future. Lithuanian is logical: a future condition takes the future after jei, and the result is usually in the future too. Jei rytoj lis, liksime namie (If it rains tomorrow, we'll stay at home): lis is the future of lyti (to rain), liksime the future of likti (to stay). Jeigu tu vakare turėsi laiko, paskambink man (If you have time this evening, call me): turėsi is 'you will have'. Learners who copy English and say Jei rytoj lyja are understood, and you may hear the present in relaxed speech, but the future is the standard form and the one to use.",
 					"The present is used when the condition is about now or about what happens in general. For a habit or a general truth, both clauses take the present: Jei lyja, mes visada važiuojame autobusu (If it rains, we always go by bus). For something true at this moment, the result is often an imperative or a suggestion: Jei nori, galime eiti kartu (If you want, we can go together). The past works too when the condition is about something that may already have happened: Jei pavargai, pailsėk (If you are tired, have a rest; literally 'if you got tired'). In speech the main clause sometimes starts with tai (then): Jei nenori, tai neik (If you don't want to, then don't go).",
 					"Keep jei apart from the 'if' that means 'whether'. English uses 'if' for both, Lithuanian does not: an indirect yes-no question takes ar, never jei. Nežinau, ar jis ateis (I don't know if he will come) asks whether he will come; Jei jis ateis, pasakyk man (If he comes, tell me) sets a condition. Indirect questions have a lesson of their own, and so do unreal conditions with the conditional."
 				],
@@ -120,7 +120,7 @@
 						"text": "Jei rytoj lis, liksime namie.",
 						"translation": "If it rains tomorrow, we'll stay at home.",
 						"focus": "lis",
-						"distractors": ["lyja", "lijo", "lytų"],
+						"distractors": ["lyti", "lijo", "lytų"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -284,7 +284,7 @@
 						"text": "Jei rytoj turėsiu laiko, užeisiu pas tave.",
 						"translation": "If I have time tomorrow, I'll drop by.",
 						"focus": "turėsiu",
-						"distractors": ["turėčiau", "turėjau", "turėsi"],
+						"distractors": ["turėčiau", "turėjau", "turėjo"],
 						"contrast": true,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -412,7 +412,7 @@
 						"text": "Jonas sakė, kad serga.",
 						"translation": "Jonas said he was ill.",
 						"focus": "serga",
-						"distractors": ["sergu", "sirgtų", "sergi"],
+						"distractors": ["sirgti", "sirgtų", "sergant"],
 						"contrast": false,
 						"noOrder": false,
 						"kinds": ["similar", "clearly-wrong"]
@@ -422,7 +422,7 @@
 						"text": "Ji parašė, kad atvažiuos rytoj.",
 						"translation": "She wrote that she would come tomorrow.",
 						"focus": "atvažiuos",
-						"distractors": ["atvažiuosiu", "atvažiavo", "atvažiuosi"],
+						"distractors": ["atvažiuoti", "atvažiavo", "atvažiuodama"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -442,7 +442,7 @@
 						"text": "Jis man atsakė, kad nieko nežino.",
 						"translation": "He answered that he didn't know anything.",
 						"focus": "nežino",
-						"distractors": ["žino", "nežinau", "nežinotų"],
+						"distractors": ["žino", "nežinoti", "nežinotų"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -462,7 +462,7 @@
 						"text": "Jis pasakė, jog vėluos dešimt minučių.",
 						"translation": "He said he would be ten minutes late.",
 						"focus": "vėluos",
-						"distractors": ["vėluosiu", "vėluoti", "vėluotum"],
+						"distractors": ["vėluodamas", "vėluoti", "vėluotum"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -472,7 +472,7 @@
 						"text": "Jis sakė, kad gyvena Kaune.",
 						"translation": "He said he lived in Kaunas.",
 						"focus": "gyvena",
-						"distractors": ["gyvenu", "gyventų", "gyvensiu"],
+						"distractors": ["gyventi", "gyvenant", "gyvendamas"],
 						"contrast": true,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -536,7 +536,7 @@
 						"text": "Nesuprantu, ką tu nori pasakyti.",
 						"translation": "I don't understand what you mean.",
 						"focus": "ką",
-						"distractors": ["kas", "kam", "kuo"],
+						"distractors": ["kas", "kieno", "kuo"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -592,7 +592,7 @@
 					"Lithuanian has no article, but adjectives have a second, longer set of forms, called definite or pronominal, because an old pronoun is fused onto the ending. In the nominative: naujas (new) becomes naujasis, nauja becomes naujoji, and in the plural naujieji and naujosios. Geras (good) gives gerasis and geroji; gražus (beautiful) gives gražusis and gražioji. The long forms decline through all the cases, and the pronoun part changes too: naujojo, naujajam, naująjį, naujuoju, naujajame in the masculine, naujosios, naujajai, naująją, naująja, naujojoje in the feminine; Naujųjų metų is the genitive plural.",
 					"The plain form is the normal one: Nusipirkau naują telefoną (I bought a new phone). The definite form names a fixed kind or category, where English often uses a set phrase: baltasis vynas (white wine, as a type of wine), juodoji duona (black rye bread, the Lithuanian kind), Naujieji metai (New Year, the holiday). It is part of many names: Didžioji Britanija (Great Britain), Juodoji jūra (the Black Sea), the book Mažasis princas (The Little Prince). In these names the long form is not optional: Laimingų Naujųjų metų! (Happy New Year!) needs the genitive plural of naujieji.",
 					"The definite form also points to one particular item that both speakers know about, often to pick it out from others, much like 'the' or 'the ... one' in English: Kurią suknelę pirksi, mėlynąją ar raudonąją? (Which dress will you buy, the blue one or the red one?) Here the adjectives stand alone and the noun is understood. The same happens with groups of people: jaunieji (the young, the newlyweds). Ordinal numbers use the long form in dates and titles: pirmasis (the first), gruodžio dvidešimt trečioji (the twenty-third of December).",
-					"Two limits. After būti (to be), as a predicate, only the plain form is possible: Šis namas labai senas (This house is very old), never senasis. And do not use the long form just because English has 'the': most of the time Lithuanian uses the plain adjective, and the long form adds the idea of a fixed kind or a known contrast."
+					"Two limits. After būti (to be), when you say what something is like, only the plain form is used: Šis namas labai senas (This house is very old), never senasis. And do not use the long form just because English has 'the': most of the time Lithuanian uses the plain adjective, and the long form adds the idea of a fixed kind or a known contrast."
 				],
 				"examples": [
 					{
@@ -1155,7 +1155,7 @@
 						"text": "Mačiau jį ateinant.",
 						"translation": "I saw him coming.",
 						"focus": "ateinant",
-						"distractors": ["ateina", "ateidamas", "ateiti"],
+						"distractors": ["ateina", "ateinančio", "ateiti"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -1278,7 +1278,7 @@
 				"pattern": [
 					"infinitive -ti → -te, before the same verb: bėgti → bėgte bėgo",
 					"lyte lijo, verkte verkė, laukte laukė, tylėte tylėjo",
-					"no prefix on the -te form: lėkte nulėkė"
+					"the -te form usually without the prefix: lėkte nulėkė"
 				],
 				"body": [
 					"Lithuanian has a rare verb form called the būdinys. It is made by replacing the -ti of the infinitive with -te: bėgti (to run) → bėgte, lyti (to rain) → lyte, verkti (to cry) → verkte, laukti (to wait) → laukte, tylėti (to be silent) → tylėte. It never changes, and it is used almost only in one construction: before a form of the same verb, to make the action more intense, longer or more complete. Vaikai bėgte bėgo namo means 'The children ran home as fast as they could'. Visą dieną lyte lijo (It poured all day).",
@@ -1342,7 +1342,7 @@
 						"text": "Šuo lėkte nulėkė į mišką.",
 						"translation": "The dog shot off into the forest.",
 						"focus": "lėkte",
-						"distractors": ["nulėkte", "lėkti", "lekia"],
+						"distractors": ["nulėkti", "lėkti", "lekia"],
 						"contrast": true,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
