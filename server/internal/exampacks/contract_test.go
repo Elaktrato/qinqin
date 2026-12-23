@@ -1,7 +1,6 @@
 package exampacks_test
 
 import (
-	"bytes"
 	"encoding/json"
 	"os"
 	"testing"
@@ -19,10 +18,11 @@ func TestItemsContract(t *testing.T) {
 	}
 	var f struct {
 		Cases []struct {
-			Name  string
-			Valid bool
-			Level string
-			Item  json.RawMessage
+			Name    string
+			Valid   bool
+			Level   string
+			Choices int
+			Item    json.RawMessage
 		}
 	}
 	if err := json.Unmarshal(b, &f); err != nil {
@@ -32,12 +32,9 @@ func TestItemsContract(t *testing.T) {
 		t.Fatal("no cases")
 	}
 	for _, c := range f.Cases {
-		dec := json.NewDecoder(bytes.NewReader(c.Item))
-		dec.DisallowUnknownFields()
-		var it exampacks.Item
-		err := dec.Decode(&it)
+		it, err := exampacks.DecodeItem(c.Item)
 		if err == nil {
-			err = exampacks.CheckItem(it, c.Level)
+			err = exampacks.CheckItem(it, c.Level, c.Choices)
 		}
 		if c.Valid && err != nil {
 			t.Errorf("%s: refused: %v", c.Name, err)

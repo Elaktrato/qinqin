@@ -1,5 +1,5 @@
 // Package exampacks stores exam packs (#659): a collection of practice-exam questions for one level of one
-// language (ja-exam-n1: JLPT N1), each tagged with its section, question type and the word or grammar lesson it
+// language (ja-exam-n1: JLPT N1, zh-exam-hsk3: HSK 3), each tagged with its section, question type and the word or grammar lesson it
 // tests, and the paper the level's exam follows (minutes, items per question type). The pack's exam.json is stored
 // as imported, like a deck pack; an exam is drawn from it when one is started. A reading text and its questions are
 // one item, so they are always drawn together. Format: docs/contracts/exam-packs/README.md.
@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
@@ -26,7 +27,11 @@ const (
 	// MaxQuestions caps the questions of one text item.
 	MaxQuestions = 10
 	// MaxTexts caps the texts of one passage.
-	MaxTexts            = 4
+	MaxTexts = 4
+	// MinBank and MaxBank bound the options of a bank item.
+	MinBank             = 3
+	MaxBank             = 7
+	maxAccept           = 4
 	maxStemBytes        = 2000
 	maxChoiceBytes      = 1000
 	maxExplanationBytes = 4000
@@ -41,6 +46,13 @@ const (
 	SectionVocab   = "vocab"
 	SectionGrammar = "grammar"
 	SectionReading = "reading"
+	SectionWriting = "writing"
+)
+
+// Scorings: how a report scores an exam of the paper (docs/contracts/exam-packs/README.md, "Scores").
+const (
+	ScoringJLPT = "jlpt"
+	ScoringHSK  = "hsk"
 )
 
 // Shape is how a question type's items are written.
@@ -59,6 +71,13 @@ const (
 	ShapeBlanks
 	// ShapeText: a text (or several) with its questions.
 	ShapeText
+	// ShapeBank: a bank of options and questions that each choose one of them, each option at most once.
+	ShapeBank
+	// ShapeBankGap: ShapeBank whose stems each hold one gap （　）.
+	ShapeBankGap
+	// ShapePinyin: one question whose stem holds one gap with the pinyin of the character to write, （yě）; the
+	// answer is typed and right when it is one of accept.
+	ShapePinyin
 )
 
 // QuestionType is one question type: its section and shape.
@@ -85,6 +104,9 @@ var Types = []QuestionType{
 	{ID: "compare-texts", Section: SectionReading, Shape: ShapeText, MinTexts: 2},
 	{ID: "opinion-text", Section: SectionReading, Shape: ShapeText, MinTexts: 1},
 	{ID: "info-search", Section: SectionReading, Shape: ShapeText, MinTexts: 1},
+	{ID: "match-reply", Section: SectionReading, Shape: ShapeBank},
+	{ID: "word-bank", Section: SectionReading, Shape: ShapeBankGap},
+	{ID: "write-character", Section: SectionWriting, Shape: ShapePinyin},
 }
 
 // TypeOf returns the question type id.
@@ -100,6 +122,9 @@ func TypeOf(id string) (QuestionType, bool) {
 // IsText reports whether items of the shape are text items (a passage with questions).
 func (s Shape) IsText() bool { return s == ShapeBlanks || s == ShapeText }
 
+// IsBank reports whether items of the shape are bank items (options and the questions that choose from them).
+func (s Shape) IsBank() bool { return s == ShapeBank || s == ShapeBankGap }
+
 var (
 	languageRe = regexp.MustCompile(`^[a-z]{2,3}$`)
 	levelRe    = regexp.MustCompile(`^[a-z0-9]{1,8}$`)
@@ -109,6 +134,7 @@ var (
 	gapRe      = regexp.MustCompile(`（[ 　]*）`)
 	blankRe    = regexp.MustCompile(`＿＿＿|＿★＿`)
 	numberedRe = regexp.MustCompile(`\[(\d+)\]`)
+	pinyinGap  = regexp.MustCompile(`（[A-Za-zÜüĀāÁáǍǎÀàĒēÉéĚěÈèĪīÍíǏǐÌìŌōÓóǑǒÒòŪūÚúǓǔÙùǕǖǗǘǙǚǛǜ ]+）`)
 )
 
 // Text is one text of a passage; Label names it when the passage holds several ("A", "B").
@@ -134,20 +160,23 @@ type Tests struct {
 	Grammar string `json:"grammar,omitempty"`
 }
 
-// Question is one question: its stem, four choices, the answer (0–3), an explanation per language ("en"
-// required) and what it tests. Order is a sentence-order question's parts in their right order.
+// Question is one question: its stem, three or four choices, the answer (the right choice's index), an explanation
+// per language ("en" required) and what it tests. Order is a sentence-order question's parts in their right order.
+// A bank item's question has no choices (it chooses from the bank); a write-character question has none and no
+// answer, but the typed answers it accepts.
 type Question struct {
 	ID          string            `json:"id"`
 	Stem        string            `json:"stem"`
-	Choices     []string          `json:"choices"`
-	Answer      *int              `json:"answer"`
+	Choices     []string          `json:"choices,omitempty"`
+	Answer      *int              `json:"answer,omitempty"`
 	Order       []int             `json:"order,omitempty"`
+	Accept      []string          `json:"accept,omitempty"`
 	Explanation map[string]string `json:"explanation"`
 	Tests       *Tests            `json:"tests,omitempty"`
 }
 
-// Item is one unit an exam draws: a single question (Question's fields at the top) or a text item (Passage with
-// its Questions).
+// Item is one unit an exam draws: a single question (Question's fields at the top), a text item (Passage with
+// its Questions) or a bank item (Bank with its Questions).
 type Item struct {
 	ID      string `json:"id"`
 	Section string `json:"section"`
@@ -157,20 +186,23 @@ type Item struct {
 	Choices     []string          `json:"choices,omitempty"`
 	Answer      *int              `json:"answer,omitempty"`
 	Order       []int             `json:"order,omitempty"`
+	Accept      []string          `json:"accept,omitempty"`
 	Explanation map[string]string `json:"explanation,omitempty"`
 	Tests       *Tests            `json:"tests,omitempty"`
 	// A text item's fields.
-	Passage   *Passage   `json:"passage,omitempty"`
+	Passage *Passage `json:"passage,omitempty"`
+	// A bank item's options.
+	Bank      []string   `json:"bank,omitempty"`
 	Questions []Question `json:"questions,omitempty"`
 }
 
 // QuestionsOf returns the questions of an item: itself as one question, or its text's questions.
 func (it Item) QuestionsOf() []Question {
-	if it.Passage != nil {
+	if it.Passage != nil || it.Bank != nil {
 		return it.Questions
 	}
 	return []Question{{ID: it.ID, Stem: it.Stem, Choices: it.Choices, Answer: it.Answer, Order: it.Order,
-		Explanation: it.Explanation, Tests: it.Tests}}
+		Accept: it.Accept, Explanation: it.Explanation, Tests: it.Tests}}
 }
 
 // PaperType is one question type of the paper: how many items a full and a short exam draw, and the instruction
@@ -182,8 +214,12 @@ type PaperType struct {
 	Instruction map[string]string `json:"instruction"`
 }
 
-// Paper is the exam a level follows: the full exam's and the short exam's minutes and its question types in order.
+// Paper is the exam a level follows: the full exam's and the short exam's minutes, its question types in order, how
+// it is scored ("jlpt", the default when absent, or "hsk") and how many choices its questions offer (4, the default
+// when absent, or 3; a sentence-order question always has 4). Absent and empty differ: an empty value is refused.
 type Paper struct {
+	Scoring      *string     `json:"scoring,omitempty"`
+	Choices      *int        `json:"choices,omitempty"`
 	Minutes      int         `json:"minutes"`
 	ShortMinutes int         `json:"shortMinutes"`
 	Types        []PaperType `json:"types"`
@@ -199,7 +235,7 @@ type File struct {
 }
 
 // Parse reads and checks exam.json (docs/contracts/exam-packs/README.md): version 1, the paper, and every item
-// by the rules of its question type; unknown members are refused.
+// by the rules of its question type; unknown members, members in another letter case and null members are refused.
 func Parse(raw []byte) (*File, error) {
 	if len(raw) > MaxFileBytes {
 		return nil, errors.New("exam: exam.json is larger than 16 MiB")
@@ -215,6 +251,9 @@ func Parse(raw []byte) (*File, error) {
 	}
 	if _, err := dec.Token(); !errors.Is(err, io.EOF) {
 		return nil, errors.New("exam: data after the exam")
+	}
+	if err := strictMembers(raw, reflect.TypeFor[File]()); err != nil {
+		return nil, fmt.Errorf("exam: %w", err)
 	}
 	if err := f.check(); err != nil {
 		return nil, fmt.Errorf("exam: %w", err)
@@ -241,7 +280,7 @@ func (f *File) check() error {
 	seen := map[string]bool{}
 	for i := range f.Items {
 		it := &f.Items[i]
-		if err := CheckItem(*it, f.Level); err != nil {
+		if err := CheckItem(*it, f.Level, f.Paper.ChoicesOf()); err != nil {
 			return fmt.Errorf("item %d (%s): %w", i+1, it.ID, err)
 		}
 		for _, id := range append([]string{it.ID}, questionIDs(*it)...) {
@@ -255,7 +294,7 @@ func (f *File) check() error {
 }
 
 func questionIDs(it Item) []string {
-	if it.Passage == nil {
+	if it.Passage == nil && it.Bank == nil {
 		return nil
 	}
 	ids := make([]string, len(it.Questions))
@@ -265,29 +304,58 @@ func questionIDs(it Item) []string {
 	return ids
 }
 
+// sectionOrder is the order of the sections on a paper; a paper keeps each section's types together in this order.
+var sectionOrder = map[string]int{SectionVocab: 0, SectionGrammar: 1, SectionReading: 2, SectionWriting: 3}
+
+// ScoringOf is how the paper is scored: ScoringJLPT unless it says otherwise.
+func (p Paper) ScoringOf() string {
+	if p.Scoring == nil {
+		return ScoringJLPT
+	}
+	return *p.Scoring
+}
+
+// ChoicesOf is how many choices the paper's choice questions offer: 4 unless it says otherwise.
+func (p Paper) ChoicesOf() int {
+	if p.Choices == nil {
+		return 4
+	}
+	return *p.Choices
+}
+
 func (p Paper) check(language string) error {
 	if p.Minutes < 1 || p.Minutes > 300 || p.ShortMinutes < 1 || p.ShortMinutes > p.Minutes {
 		return fmt.Errorf("minutes %d and short %d: want 1 to 300, the short exam no longer", p.Minutes, p.ShortMinutes)
+	}
+	if s := p.ScoringOf(); s != ScoringJLPT && s != ScoringHSK {
+		return fmt.Errorf("scoring %q, want jlpt or hsk", s)
+	}
+	if c := p.ChoicesOf(); c != 3 && c != 4 {
+		return fmt.Errorf("choices %d, want 3 or 4", c)
 	}
 	if len(p.Types) == 0 {
 		return errors.New("no question types")
 	}
 	seen := map[string]bool{}
-	last := -1
+	last := 0
 	for _, pt := range p.Types {
-		at := -1
-		for i, t := range Types {
-			if t.ID == pt.Type {
-				at = i
-			}
-		}
-		if at < 0 {
+		t, ok := TypeOf(pt.Type)
+		if !ok {
 			return fmt.Errorf("unknown question type %q", pt.Type)
 		}
-		if seen[pt.Type] || at < last {
-			return fmt.Errorf("%s: twice or out of exam order", pt.Type)
+		// The HSK scores reading and writing, the JLPT language knowledge and reading: no other section is scored.
+		hskSection := t.Section == SectionReading || t.Section == SectionWriting
+		if p.ScoringOf() == ScoringHSK && !hskSection || p.ScoringOf() == ScoringJLPT && t.Section == SectionWriting {
+			return fmt.Errorf("%s: a %s paper has no %s section", pt.Type, p.ScoringOf(), t.Section)
 		}
-		seen[pt.Type], last = true, at
+		if sectionOrder[t.Section] < last {
+			return fmt.Errorf("%s: the %s section comes before the ones above it", pt.Type, t.Section)
+		}
+		last = sectionOrder[t.Section]
+		if seen[pt.Type] {
+			return fmt.Errorf("%s: twice", pt.Type)
+		}
+		seen[pt.Type] = true
 		if pt.Items < 1 || pt.Items > 100 || pt.Short < 0 || pt.Short > pt.Items {
 			return fmt.Errorf("%s: %d items and %d in the short exam: want 1 to 100, the short exam no more", pt.Type, pt.Items, pt.Short)
 		}
@@ -301,8 +369,12 @@ func (p Paper) check(language string) error {
 	return nil
 }
 
-// CheckItem checks one item of a pack of the level by the rules of its question type.
-func CheckItem(it Item, level string) error {
+// CheckItem checks one item of a pack of the level by the rules of its question type; choices is how many choices
+// the paper's questions offer (0: 4).
+func CheckItem(it Item, level string, choices int) error {
+	if choices == 0 {
+		choices = 4
+	}
 	t, ok := TypeOf(it.Type)
 	if !ok {
 		return fmt.Errorf("unknown type %q", it.Type)
@@ -313,14 +385,21 @@ func CheckItem(it Item, level string) error {
 	if !itemID(level, t.ID).MatchString(it.ID) {
 		return fmt.Errorf("id %q, want %s-%s-0001 and on", it.ID, level, t.ID)
 	}
-	if !t.Shape.IsText() {
-		if it.Passage != nil || it.Questions != nil {
-			return fmt.Errorf("a %s item is one question: no passage or questions", t.ID)
+	if !t.Shape.IsText() && !t.Shape.IsBank() {
+		if it.Passage != nil || it.Bank != nil || it.Questions != nil {
+			return fmt.Errorf("a %s item is one question: no passage, bank or questions", t.ID)
 		}
-		return checkQuestion(it.QuestionsOf()[0], t, nil)
+		return checkQuestion(it.QuestionsOf()[0], t, nil, choices)
 	}
-	if it.Stem != "" || it.Choices != nil || it.Answer != nil || it.Order != nil || it.Explanation != nil || it.Tests != nil {
-		return fmt.Errorf("a %s item is a text with questions: its question fields go in questions", t.ID)
+	if it.Stem != "" || it.Choices != nil || it.Answer != nil || it.Order != nil || it.Accept != nil ||
+		it.Explanation != nil || it.Tests != nil {
+		return fmt.Errorf("a %s item holds questions: its question fields go in questions", t.ID)
+	}
+	if t.Shape.IsBank() {
+		return checkBankItem(it, t, choices)
+	}
+	if it.Bank != nil {
+		return fmt.Errorf("a %s item has no bank", t.ID)
 	}
 	if it.Passage == nil {
 		return errors.New("no passage")
@@ -352,9 +431,55 @@ func CheckItem(it Item, level string) error {
 		if q.ID != it.ID+"-"+strconv.Itoa(i+1) {
 			return fmt.Errorf("question %d: id %q, want %s-%d", i+1, q.ID, it.ID, i+1)
 		}
-		if err := checkQuestion(q, t, &it); err != nil {
+		if err := checkQuestion(q, t, &it, choices); err != nil {
 			return fmt.Errorf("question %s: %w", q.ID, err)
 		}
+	}
+	return nil
+}
+
+// checkBankItem checks a bank item: 3 to 7 different options, and 1 to 10 questions (no more than options), each
+// choosing a different option.
+func checkBankItem(it Item, t QuestionType, choices int) error {
+	if it.Passage != nil {
+		return fmt.Errorf("a %s item has no passage", t.ID)
+	}
+	if len(it.Bank) < MinBank || len(it.Bank) > MaxBank {
+		return fmt.Errorf("%d bank options, want %d to %d", len(it.Bank), MinBank, MaxBank)
+	}
+	if err := checkOptions(it.Bank, "bank option"); err != nil {
+		return err
+	}
+	if len(it.Questions) == 0 || len(it.Questions) > MaxQuestions || len(it.Questions) > len(it.Bank) {
+		return fmt.Errorf("%d questions, want 1 to %d and no more than the bank's options", len(it.Questions), MaxQuestions)
+	}
+	used := map[int]bool{}
+	for i, q := range it.Questions {
+		if q.ID != it.ID+"-"+strconv.Itoa(i+1) {
+			return fmt.Errorf("question %d: id %q, want %s-%d", i+1, q.ID, it.ID, i+1)
+		}
+		if err := checkQuestion(q, t, &it, choices); err != nil {
+			return fmt.Errorf("question %s: %w", q.ID, err)
+		}
+		if used[*q.Answer] {
+			return fmt.Errorf("question %s: bank option %d is the answer of two questions", q.ID, *q.Answer+1)
+		}
+		used[*q.Answer] = true
+	}
+	return nil
+}
+
+func checkOptions(options []string, what string) error {
+	seen := map[string]bool{}
+	for i, c := range options {
+		c = strings.TrimSpace(c)
+		if c == "" || len(c) > maxChoiceBytes {
+			return fmt.Errorf("%s %d is empty or longer than %d bytes", what, i+1, maxChoiceBytes)
+		}
+		if seen[c] {
+			return fmt.Errorf("%s %q twice", what, c)
+		}
+		seen[c] = true
 	}
 	return nil
 }
@@ -363,7 +488,7 @@ func itemID(level, typ string) *regexp.Regexp {
 	return regexp.MustCompile(`^` + regexp.QuoteMeta(level) + `-` + regexp.QuoteMeta(typ) + `-[0-9]{4,6}$`)
 }
 
-func checkQuestion(q Question, t QuestionType, parent *Item) error {
+func checkQuestion(q Question, t QuestionType, parent *Item, choices int) error {
 	if len(q.Stem) > maxStemBytes {
 		return fmt.Errorf("stem longer than %d bytes", maxStemBytes)
 	}
@@ -372,6 +497,14 @@ func checkQuestion(q Question, t QuestionType, parent *Item) error {
 		return errors.New("no stem")
 	}
 	switch t.Shape {
+	case ShapeBankGap:
+		if n := len(gapRe.FindAllString(stem, -1)); n != 1 {
+			return fmt.Errorf("the stem holds %d gaps （　）, want 1", n)
+		}
+	case ShapePinyin:
+		if n := len(pinyinGap.FindAllString(stem, -1)); n != 1 {
+			return fmt.Errorf("the stem holds %d gaps with pinyin （…）, want 1", n)
+		}
 	case ShapeUnderline:
 		if n := len(underline.FindAllString(stem, -1)); n != 1 {
 			return fmt.Errorf("the stem underlines %d parts with __…__, want 1", n)
@@ -404,22 +537,43 @@ func checkQuestion(q Question, t QuestionType, parent *Item) error {
 	if t.Shape != ShapeOrder && q.Order != nil {
 		return errors.New("order belongs to sentence-order questions only")
 	}
-	if len(q.Choices) != 4 {
-		return fmt.Errorf("%d choices, want 4", len(q.Choices))
+	if t.Shape != ShapePinyin && q.Accept != nil {
+		return errors.New("accept belongs to write-character questions only")
 	}
-	seen := map[string]bool{}
-	for i, c := range q.Choices {
-		c = strings.TrimSpace(c)
-		if c == "" || len(c) > maxChoiceBytes {
-			return fmt.Errorf("choice %d is empty or longer than %d bytes", i+1, maxChoiceBytes)
+	switch {
+	case t.Shape == ShapePinyin:
+		if q.Choices != nil || q.Answer != nil {
+			return errors.New("a write-character question has no choices or answer, but accept")
 		}
-		if seen[c] {
-			return fmt.Errorf("choice %q twice", c)
+		if len(q.Accept) == 0 || len(q.Accept) > maxAccept {
+			return fmt.Errorf("%d accepted answers, want 1 to %d", len(q.Accept), maxAccept)
 		}
-		seen[c] = true
-	}
-	if q.Answer == nil || *q.Answer < 0 || *q.Answer > 3 {
-		return errors.New("answer is not 0 to 3")
+		for i, a := range q.Accept {
+			if strings.TrimSpace(a) != a || a == "" || len(a) > maxFieldBytes {
+				return fmt.Errorf("accepted answer %d is empty, has spaces around it or is longer than %d bytes", i+1, maxFieldBytes)
+			}
+		}
+	case t.Shape.IsBank():
+		if q.Choices != nil {
+			return errors.New("a bank question has no choices: it chooses from the bank")
+		}
+		if q.Answer == nil || *q.Answer < 0 || *q.Answer >= len(parent.Bank) {
+			return fmt.Errorf("answer is not a bank option, 0 to %d", len(parent.Bank)-1)
+		}
+	default:
+		want := choices
+		if t.Shape == ShapeOrder {
+			want = 4
+		}
+		if len(q.Choices) != want {
+			return fmt.Errorf("%d choices, want %d", len(q.Choices), want)
+		}
+		if err := checkOptions(q.Choices, "choice"); err != nil {
+			return err
+		}
+		if q.Answer == nil || *q.Answer < 0 || *q.Answer >= len(q.Choices) {
+			return fmt.Errorf("answer is not a choice, 0 to %d", len(q.Choices)-1)
+		}
 	}
 	if q.Explanation["en"] == "" {
 		return errors.New("no explanation in en")

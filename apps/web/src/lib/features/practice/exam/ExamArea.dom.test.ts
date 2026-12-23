@@ -36,6 +36,7 @@ const exam = (startedAt: number): RunningExam => ({
 	pack: 'ja-exam-n1',
 	version: '1',
 	level: 'n1',
+	scoring: 'jlpt',
 	mode: 'part',
 	part: 'vocab',
 	minutes: 10,
@@ -199,6 +200,7 @@ describe('the practice exam area', () => {
 		const info = (packId: string, level: string): ExamPackInfo => ({
 			packId,
 			name: packId,
+			scoring: 'jlpt',
 			version: '1',
 			language: 'ja',
 			level,
@@ -235,6 +237,7 @@ describe('the practice exam area', () => {
 		const info = (packId: string): ExamPackInfo => ({
 			packId,
 			name: packId,
+			scoring: 'jlpt',
 			version: '1',
 			language: 'ja',
 			level: packId.slice(-2),

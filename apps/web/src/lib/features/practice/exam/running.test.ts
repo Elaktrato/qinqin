@@ -32,6 +32,7 @@ const exam: RunningExam = {
 	pack: 'ja-exam-n1',
 	version: '1',
 	level: 'n1',
+	scoring: 'jlpt',
 	mode: 'part',
 	part: 'reading',
 	minutes: 30,

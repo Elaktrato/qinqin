@@ -8,6 +8,7 @@ const r: ExamRecord = {
 	pack: 'ja-exam-n1',
 	version: '1',
 	level: 'n1',
+	scoring: 'jlpt',
 	mode: 'full',
 	minutes: 110,
 	seconds: 100,
