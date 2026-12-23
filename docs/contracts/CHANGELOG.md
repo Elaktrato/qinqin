@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Korean Hanja: the profile's `hanja`, search by a word's Hanja (contract 267)
+## Korean Hanja, the Hangul keyboard: the profile's `hanja`, search by a word's Hanja, clusters in initial queries (contract 267)
 
 - **`languages/profiles.json`**: every profile gains `hanja` (true for `ko` only, #209, Korean plan K9): the language
   keeps the Han characters of its words of Chinese origin in the word entry's `origin` attr.
@@ -15,6 +15,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   unchanged. The device's offline search does not search origins.
 - A Korean character page (a Hanja of the bundled `ko-hanja-chars`) lists the words found that way instead of the
   words that start with the character.
+- **`languages/hangul.json` `initialQuery`**: a final cluster in an initial-consonant query stands for its two
+  consonants (ㅄ finds 버스, as a desktop input method joins two lone consonants), at most 32 initials once split. New
+  **`languages/hangul-input.json`**: the on-screen 2-set keyboard (web only).
 
 ## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 266)
 
