@@ -78,12 +78,12 @@ describe('words panel texts', () => {
 		expect(markResultText(5)).toBe('Marked 5 words as known');
 		expect(markResultText(0)).toBe('These words were already marked as known');
 	});
-	it('only zh and ja are counted', () => {
+	it('the languages whose profile reads whole words are counted', () => {
 		expect(wordCountsSupported('zh')).toBe(true);
 		expect(wordCountsSupported('ja')).toBe(true);
 		expect(wordCountsSupported('de')).toBe(true);
 		expect(wordCountsSupported('pt-PT')).toBe(true);
-		expect(wordCountsSupported('ko')).toBe(false);
+		expect(wordCountsSupported('ko')).toBe(true);
 		// From the language profile's segmentation (#199): regional tags count, spaced languages do not.
 		expect(wordCountsSupported('zh-TW')).toBe(true);
 		expect(wordCountsSupported('es')).toBe(false);

@@ -42,6 +42,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **On-screen Hangul keys.** Without a Korean keyboard, the keyboard button of an answer field or of search opens the
   2-set (두벌식) layout; the jamo join into syllable blocks as a Korean input method does (ㅎ ㅏ ㄴ → 한, then ㅏ → 하나),
   Shift gives the tense consonants and ㅒ ㅖ, and Backspace takes back one jamo.
+- **Korean in the Reader** (#209): a Korean workspace now takes books, texts, pages and epubs, counts their words by
+  dictionary form in the Words tab (학교에서는 counts for 학교, 먹었어요 for 먹다), and has the translation exercises;
+  the browser add-on looks Korean words up the same way. No Korean news feeds yet.
 - **Korean grammar, explained in English and in German** (#209): two new grammar packs, `ko-grammar` (English) and
   `ko-grammar-de` (German), teach the same 100 points of standard Korean in four levels, from the polite 해요체 and the
   first particles through the honorific, the irregular verbs and connectives to reported speech, each with 4–8 examples
