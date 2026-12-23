@@ -274,7 +274,7 @@
 						"text": "Būtų gerai, jei visi ateitų laiku.",
 						"translation": "It would be good if everyone came on time.",
 						"focus": "ateitų",
-						"distractors": ["atėjo", "ateiti", "ateitum"],
+						"distractors": ["ateidami", "ateiti", "ateitum"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -652,7 +652,7 @@
 						"focus": "raudonąją",
 						"distractors": ["raudonąjį", "raudonoji", "raudonosios"],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
 					},
 					{
@@ -889,7 +889,7 @@
 						"text": "Ši knyga parašyta žinomo rašytojo.",
 						"translation": "This book was written by a famous writer.",
 						"focus": "žinomo rašytojo",
-						"distractors": ["žinomas rašytojas", "žinomam rašytojui", "žinomą rašytoją"],
+						"distractors": ["žinomas rašytojas", "žinomame rašytojuje", "žinomą rašytoją"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -959,7 +959,7 @@
 						"text": "Šią knygą parašė žinomas rašytojas.",
 						"translation": "A famous writer wrote this book.",
 						"focus": "žinomas rašytojas",
-						"distractors": ["žinomo rašytojo", "žinomą rašytoją", "žinomam rašytojui"],
+						"distractors": ["žinomo rašytojo", "žinomą rašytoją", "žinomame rašytojuje"],
 						"contrast": true,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
