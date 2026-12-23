@@ -28,6 +28,12 @@ type firstSeeder struct {
 	on       bool                               // QINQIN_AUTO_SEED is not off
 	chosen   bool                               // QINQIN_SEED_LANGUAGES names the languages: Setup never asks
 	onChange func(typ, packID, language string) // the running builder's PackChanged; nil: none
+	// rebuild queues one reconcile of the data packages (the running
+	// builder's KickReconcile; nil: none) once a Setup install, a language's
+	// install or its removal ends. A package kicked while a long import holds
+	// the write lock fails with SQLITE_BUSY and is dropped from the queue, so
+	// without it the packages of such a run stay unbuilt until the next start.
+	rebuild func()
 
 	mu     sync.Mutex
 	loaded bool
@@ -184,6 +190,7 @@ func (f *firstSeeder) Offer(ctx context.Context) (api.SeedOffer, error) {
 // too) leaves it running: the next start finishes the seed, and Setup offers
 // the choice again meanwhile; the packs installed before it stay.
 func (f *firstSeeder) Run(ctx context.Context, choice seedchoice.Choice, progress func(done, total int)) error {
+	defer f.kickRebuild()
 	found, err := bundledPacks(f.roots, choice, "setup: ", log.Printf)
 	if err != nil {
 		return err
@@ -209,4 +216,11 @@ func (f *firstSeeder) Run(ctx context.Context, choice seedchoice.Choice, progres
 		progress(i+1, len(found))
 	}
 	return markAutoSeedDone(ctx, f.db)
+}
+
+// kickRebuild queues the data packages' reconcile when a builder runs.
+func (f *firstSeeder) kickRebuild() {
+	if f.rebuild != nil {
+		f.rebuild()
+	}
 }
