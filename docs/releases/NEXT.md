@@ -20,6 +20,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Korean word forms** (#209): the Reader and the lookup take Korean particles and endings off a word (학교에서는 →
   학교, 먹었어요 → 먹다, 공부했습니다 → 공부하다), irregular verbs included, and say which endings they took off. A rule
   table of the bundled `ko-lemma` pack; its labels were reviewed by AI agents acting as Korean teachers.
+- **The Korean word page** (#209): the standard pronunciation in brackets wherever it differs from the spelling
+  (학교 [학꾜], 값 [갑]; not for 나무), on the word page, in the popup, in search and on cards; a Sino-Korean word's Hanja
+  (學校) and a loanword's source form under the headword; the Basic Korean Dictionary's own learner level as a tag (not
+  TOPIK); the dictionary's sample forms folded under Forms, its related words as links, and grammar expressions
+  (-거든요) marked as such.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for

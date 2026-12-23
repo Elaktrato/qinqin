@@ -467,11 +467,32 @@ export function isInWordReading(type: string): boolean {
 }
 
 /**
+ * The pronunciation readings written beside the word in brackets, never over the text: Korean `pron`, the standard
+ * pronunciation in Hangul (plan K7, ruling 8.4). The Reader does not draw them: a Reader match is the lemma's entry,
+ * and the lemma's sound is not the sound of the inflected form on the page.
+ */
+const BRACKET_READINGS: ReadonlySet<string> = new Set(['pron']);
+
+/** isBracketReading: a reading of this type is shown as `[학꾜]` beside the word, never as ruby over it. */
+export function isBracketReading(type: string): boolean {
+	return BRACKET_READINGS.has(type.trim().toLowerCase());
+}
+
+/**
+ * soundsAsWritten: a bracket reading (Korean `pron`) that is the written form itself, spaces aside. It is shown
+ * nowhere: the standard pronunciation matters only where the sound differs from the spelling (plan ruling 8.4:
+ * 학교 [학꾜], 값 [갑]; not 나무 [나무]).
+ */
+export function soundsAsWritten(reading: { type: string; value: string }, written: string): boolean {
+	return isBracketReading(reading.type) && reading.value.replace(/\s+/g, '') === written.replace(/\s+/g, '');
+}
+
+/**
  * hasReadings: entries carry a reading system drawn over the text (pinyin, kana), so the reader's Display tab
- * applies: `readings`, without the readings written in the word (stress).
+ * applies: `readings`, without the readings written in the word (stress) or beside it (Korean `pron`).
  */
 export function hasReadings(code: string): boolean {
-	return profileOf(code).readings.some((r) => !IN_WORD_READINGS.has(r));
+	return profileOf(code).readings.some((r) => !IN_WORD_READINGS.has(r) && !BRACKET_READINGS.has(r));
 }
 
 /**

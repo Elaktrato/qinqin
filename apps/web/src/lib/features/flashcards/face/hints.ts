@@ -9,7 +9,7 @@
 // `romanisation` kind, revealed last and never stored (its mode follows the reading kind's: `never` stays `never`,
 // `always` and `hint` become `hint`, so asking for it always counts as a hint).
 
-import { isInWordReading } from '#lib/languages/profiles.ts';
+import { isBracketReading, isInWordReading, soundsAsWritten } from '#lib/languages/profiles.ts';
 import { IPA_CARDS_DEFAULT, cardReadings } from '#lib/languages/ipaCards.ts';
 import { CARD_KINDS, type ReviewGrade, type ReviewMeta, type StudyCardKind } from '#lib/studycore/types.ts';
 import {
@@ -206,8 +206,13 @@ export function hintsForEntry(
 ): HintEntry {
 	const prefs = opts.romanisation ?? ROMANISATION_DEFAULTS;
 	// A reading written in the word (Russian stress, #719) is the word itself: never a hint (it would be the answer).
+	// A Korean pronunciation that sounds as written (나무 [나무]) is shown nowhere (plan ruling 8.4).
 	const readings = cardReadings(
-		entry.readings.filter((r) => !isInWordReading(r.type)),
+		entry.readings.filter(
+			(r) =>
+				!isInWordReading(r.type) &&
+				!soundsAsWritten({ type: r.type, value: r.value ?? '' }, entry.written ?? '')
+		),
 		entry.language,
 		IPA_CARDS_DEFAULT,
 		'front'
@@ -222,13 +227,18 @@ export function hintsForEntry(
 
 /**
  * writtenHint: whether the written form is a hint of its own: not blank and not one of the readings (a kana word); a
- * reading written in the word (Russian stress: дом reads дом) does not count.
+ * reading written in the word (Russian stress: дом reads дом) or beside it (Korean pron: 나무 [나무]) does not count.
  */
 function writtenHint(entry: { readings: readonly { type?: string; value?: string }[]; written?: string }): boolean {
 	const written = entry.written?.trim() ?? '';
 	return (
 		written !== '' &&
-		!entry.readings.some((reading) => reading.value === written && !isInWordReading(reading.type ?? ''))
+		!entry.readings.some(
+			(reading) =>
+				reading.value === written &&
+				!isInWordReading(reading.type ?? '') &&
+				!isBracketReading(reading.type ?? '')
+		)
 	);
 }
 
