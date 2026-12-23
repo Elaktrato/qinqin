@@ -386,8 +386,9 @@ func PromoteSession(ctx context.Context, sqlDB *sql.DB, userID, sessionID int64)
 }
 
 // RevokeAllExcept deletes every session of every user except one (the
-// acting administrator's current session) and every access token of every
-// user (the administrator's too), and audits it.
+// acting administrator's current session), every access token of every
+// user (the administrator's too) and every problem-report reader key, and
+// audits it.
 func RevokeAllExcept(ctx context.Context, sqlDB *sql.DB, actorID, exceptSessionID int64) (int64, error) {
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -408,6 +409,10 @@ func RevokeAllExcept(ctx context.Context, sqlDB *sql.DB, actorID, exceptSessionI
 		return 0, fmt.Errorf("revoke all access tokens: %w", err)
 	}
 	tokens, _ := res.RowsAffected()
+	// The problem reports' reader keys outlive sessions too, so they go with the tokens (#685).
+	if _, err := tx.ExecContext(ctx, `DELETE FROM problem_report_keys`); err != nil {
+		return 0, fmt.Errorf("revoke all reader keys: %w", err)
+	}
 	// Every pending sign-in and reset link goes too (#316), and the
 	// in-memory passkey state of every user (the actor keeps their session's).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM auth_challenges WHERE kind IN (?, ?)`, ChallengeMFA, ChallengeEmailLogin); err != nil {

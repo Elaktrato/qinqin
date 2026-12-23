@@ -235,6 +235,20 @@ unverified facts marked unverified) must stay the same in both places.
   Croatian speakers"), the German topic labels and `de-frequency`. The content was **reviewed by agents acting as
   Croatian-speaking teachers of German, native German teachers and a Croatian copy editor, not yet by a person**
   (`REVIEW.md`); errors are possible.
+- **European Portuguese course (≈ A1–B1)** (`pt-course`, type `course`; bundled, #749): the course skeleton (a start
+  section "Sounds and spelling" that opens the `pt-grammar` pronunciation lessons, with first phrases and numbers;
+  sections ≈ A1–B1, units, themes, the placement of the `pt-grammar` lessons, checkpoints), the start section's notes
+  and checks and the reading texts of ≈ A1–A2 with their English and German translations, **written for qinqin by
+  the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/pt-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
+  The selection and order are qinqin's own, not taken from a textbook, a CAPLE syllabus or a published list. The pack
+  contains **no level-list words** for its units: each server fills them from its installed `pt-levels` (estimated
+  levels, CC BY-SA 4.0, below), the Portuguese topic labels and `pt-frequency`. Its `skip` list names the written
+  forms of about 100 words the fill leaves out (inflected and contracted forms, false lemmas, names, Brazilian-only, vulgar and
+  genre words of a band that is partly the next most frequent subtitle words); that is the project's choice, not a
+  copy of the list. The grammar points name `pt-grammar` and, for a German interface, `pt-grammar-de`. The content
+  was **reviewed by agents acting as native-speaker teachers of European Portuguese, and its German by agents acting
+  as native German editors, not yet by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -386,10 +400,10 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
   `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
   local `russianpacks` build (`--ru <dir>`).
-- **German** (2026-12-22): the 2,944 words of ≈ A1–B1 of `de-levels` (used only to choose the words; ≈ B2 is not
-  labelled yet and fills by order), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
+- **German** (2026-12-22): the 5,017 words of ≈ A1–B2 of `de-levels` (used only to choose the words), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
   German Wiktionary, CC BY-SA 4.0; `de-hr-ai`) and labelled as whole words (the two packs number their senses
-  differently). The agents read the packs' Croatian meanings; the batches keep only the words and the answers.
+  differently). The agents read the packs' Croatian meanings (for ≈ B2 also the English ones of
+  `enwiktionary-de-en`); the batches keep only the words and the answers.
   Reviewers: `de-labeller`, two teacher agents (a Croatian teacher of German, a native German teacher in Croatia) and
   an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/de/REVIEW.md`).
 - **European Portuguese** (#747, read 2026-12-22): the words of ≈ A1–≈ B1 of `pt-levels` (the teachers' placements and
@@ -675,6 +689,7 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
 | **Wiktionary German–Croatian** (`dewiktionary-hr`) | German words with the Croatian translations German Wiktionary lists, the article and plural of nouns, IPA, short Croatian entries for irregular forms (ging, gegangen, Häuser, besser), and the inflection tables (declension, conjugation, comparison) of German Wiktionary | CC BY-SA 4.0 (German Wiktionary contributors) | https://kaikki.org/dewiktionary/Deutsch/ (wiktextract extract of https://de.wiktionary.org) |
+| **Wiktionary German–English** (`enwiktionary-de-en`) | German words with their English meanings from English Wiktionary (qualifiers such as "(colloquial)" or "(vulgar)" kept in front, rude meanings never first), the article and plural of nouns, IPA, and English entries for irregular forms (ging, wurde, Häuser) the rule table does not lead back to; the first meaning of 33 frequent words (ja "yes", bitte "please") moved to the front by `server/tools/germanpacks/english-first.tsv`, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (English Wiktionary contributors; Wiktionary's text is also under the GFDL, qinqin uses CC BY-SA 4.0 as for `enwiktionary-pt-en`) | https://kaikki.org/dictionary/German/ (wiktextract extract of https://en.wiktionary.org, `kaikki.org-dictionary-German.jsonl.gz`) |
 | **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
 | **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 5,017 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
@@ -1021,7 +1036,7 @@ the one below, and a local-only pack is never pinned.
 | **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`, `por-deu_links`) | P6 #744 (built, see below) |
 | **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
 | **Portuguese grammar in German** (`pt-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
-| **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start | CC BY 4.0 (qinqin contributors) | written for qinqin | P16 #749 |
+| **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German editors, not yet by a person | P16 #749 (bundled) |
 | **Portuguese theme decks** (`pt-decks`) | project | Eight decks of `pt-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil (61 pairs), forms of address, false friends for English and for German speakers; their pronunciation and meanings come from the installed Wiktionary packs, with these words' meanings corrected in `server/tools/portuguesepacks/gloss-overrides.tsv` | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin | P17 #750 (bundled: `plugins/data/pt-decks`; reviewed by agents acting as native European Portuguese teachers and native German and English speakers, `REVIEW.md`) |
 | **Lingua Libre recordings** (`commons-audio-pt`) | local-only | Word recordings by speakers from Portugal, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | P18 #751 |
 

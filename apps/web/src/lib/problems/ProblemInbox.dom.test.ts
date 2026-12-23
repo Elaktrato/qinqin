@@ -11,9 +11,11 @@ vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 
 import { api } from '#lib/api/client.ts';
 import ProblemInbox from './ProblemInbox.svelte';
+import { confirmWithPassword } from '#lib/admin/testing/confirm.ts';
 
 let ctx: TestContext = testContext();
 let patches: { url: string; body: Record<string, unknown> }[] = [];
+let keyBodies: Record<string, unknown>[] = [];
 const FAKE_KEY = 'qq_prk_' + 'cd'.repeat(32);
 
 const item = (status: string) => ({
@@ -45,6 +47,7 @@ const item = (status: string) => ({
 beforeEach(() => {
 	ctx = testContext();
 	patches = [];
+	keyBodies = [];
 	vi.mocked(api).mockImplementation((async (
 		url: string,
 		opts?: { method?: string; body?: Record<string, unknown> }
@@ -55,6 +58,7 @@ beforeEach(() => {
 			return { report: item(String(opts.body?.status ?? 'seen')) };
 		}
 		if (url === '/api/admin/problem-reports/keys' && opts?.method === 'POST') {
+			keyBodies.push(opts.body ?? {});
 			return {
 				key: FAKE_KEY,
 				info: {
@@ -100,11 +104,14 @@ describe('ProblemInbox', () => {
 		expect(patches[1].body).toEqual({ status: 'filed', issueUrl: 'https://github.com/o/r/issues/7', note: '' });
 	});
 
-	it('shows a new reader key once', async () => {
+	it('shows a new reader key once, after the administrator confirms', async () => {
 		render(ProblemInbox, { context: ctx.context });
 		await fireEvent.input(await screen.findByLabelText('Name of a new key'), { target: { value: 'Issue bot' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Make a key' }));
+		expect(keyBodies).toEqual([]);
+		await confirmWithPassword('Make the reader key “Issue bot”?', 'Make a key');
 		expect(((await screen.findByLabelText('Key')) as HTMLInputElement).value).toBe(FAKE_KEY);
 		expect(screen.getByText('Issue bot')).toBeTruthy();
+		expect(keyBodies).toEqual([{ name: 'Issue bot', currentPassword: 'own-pw' }]);
 	});
 });

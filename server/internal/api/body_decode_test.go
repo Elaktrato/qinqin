@@ -434,8 +434,12 @@ func TestEveryRouteDecodesItsBodyAlike(t *testing.T) {
 	}
 	replacer := strings.NewReplacer(pairs...)
 	tokens := map[string]string{"": w.bob, "bob": w.bob, "alice": w.alice, "admin": w.admin, "anon": ""}
-	// The problem reports' reader routes take a reader key (docs/contracts/problem-reports/).
-	readerKey, _, err := (&problemreports.Store{DB: w.db}).CreateKey(context.Background(), 0, "body cases")
+	// The problem reports' reader routes take a reader key (docs/contracts/problem-reports/), made by an administrator.
+	var rootID int64
+	if err := w.db.QueryRow(`SELECT id FROM users WHERE username = 'root'`).Scan(&rootID); err != nil {
+		t.Fatal(err)
+	}
+	readerKey, _, err := (&problemreports.Store{DB: w.db}).CreateKey(context.Background(), rootID, "body cases")
 	if err != nil {
 		t.Fatal(err)
 	}

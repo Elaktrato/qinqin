@@ -6,6 +6,7 @@ import { offlineDbWith } from '#lib/testing/offlineDb.ts';
 import { offlineSearch, offlineSearchIds } from './search';
 import { searchPlain } from './searchPlain';
 import { writtenPrefixes, writtenSpellings } from './spellings';
+import { preReformSearchSpellings } from './pre1918';
 
 describe("docs/contracts/offline/search.json plain (searchPlain = the Go packs' SearchPlain)", () => {
 	for (const c of fixture.plain) {
@@ -20,6 +21,14 @@ describe('docs/contracts/offline/search.json spellings (= lang.WrittenSpellings,
 		it(`${c.lang}: ${JSON.stringify(c.query)}`, () => {
 			expect(writtenSpellings(c.lang, c.query)).toEqual(c.spellings);
 			expect(writtenPrefixes(c.lang, c.query)).toEqual(c.prefixes);
+		});
+	}
+});
+
+describe('docs/contracts/offline/search.json preReform (= lang.PreReformSearchSpellings)', () => {
+	for (const c of fixture.preReform) {
+		it(`${c.lang}: ${JSON.stringify(c.query)}`, () => {
+			expect(preReformSearchSpellings(c.lang, c.query)).toEqual(c.spellings);
 		});
 	}
 });

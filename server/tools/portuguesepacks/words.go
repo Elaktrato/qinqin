@@ -101,6 +101,7 @@ type wordStats struct {
 	formsCopied                                        int      // European forms given the Brazilian form's meanings
 	ptFormsOwn                                         int      // "(Portugal) alternative form" pages of another word, kept with their line
 	formSpellings                                      []string // obsolete spellings left out as forms of another word
+	ownForms                                           []string // form pages read as words of their own (ownforms.go)
 	pointers                                           int      // senses read as a spelling link from their gloss alone
 	variantPages                                       int      // pages of variant forms, read as words of their own
 	overrides, overrideMissing, overrideAmbiguous      int
@@ -122,6 +123,8 @@ type lexicon struct {
 	// formPages are English Wiktionary's pages of an inflected form (minha: feminine singular of meu; casinha:
 	// diminutive of casa), which make no entry: pt-forms indexes them (#741).
 	formPages []formPage
+	// detForms are the form pages of determiners, read as words of their own once every page is in (addOwnDeterminers).
+	detForms []kEntry
 }
 
 // deGuess is a German page joined to the first of several homographs (addGerman): its word, part of speech, entry
@@ -148,6 +151,13 @@ func (lx *lexicon) addEnglish(e kEntry) {
 	if isFormPage(e) {
 		lx.st.formPages++
 		lx.formPages = append(lx.formPages, newFormPage(e))
+		switch {
+		case isComparativePage(e):
+			lx.st.ownForms = append(lx.st.ownForms, e.Word+"|"+posName(e.Pos))
+			lx.addLemma(e)
+		case e.Pos == "det":
+			lx.detForms = append(lx.detForms, e)
+		}
 		return
 	}
 	l := &lemma{word: e.Word, pos: posName(e.Pos), etym: int(e.EtymologyNumber), entry: e}
@@ -168,6 +178,12 @@ func (lx *lexicon) addEnglish(e kEntry) {
 		lx.push(l)
 		return
 	}
+	lx.addLemma(e)
+}
+
+// addLemma makes an entry of an English page with its English senses.
+func (lx *lexicon) addLemma(e kEntry) {
+	l := &lemma{word: e.Word, pos: posName(e.Pos), etym: int(e.EtymologyNumber), entry: e}
 	if len(e.Senses) > 0 && !slices.ContainsFunc(e.Senses, func(s kSense) bool { return !pointsElsewhere(s) }) {
 		lx.st.variantPages++ // every sense points at another word, and one is a variant form (tar, SE, ao)
 	}

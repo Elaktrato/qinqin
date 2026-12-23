@@ -55,6 +55,7 @@
 	"problems.keys.copyExample": "Beispiel kopieren",
 	"problems.keys.copyKey": "Schlüssel kopieren",
 	"problems.keys.create": "Schlüssel erstellen",
+	"problems.keys.createConfirm": "Leseschlüssel „{name}“ erstellen?",
 	"problems.keys.createError": "Der Schlüssel konnte nicht erstellt werden.",
 	"problems.keys.example": "Beispielanfrage",
 	"problems.keys.full": "Es gibt {max} Schlüssel, mehr hält ein Server nicht. Widerrufe einen, um einen neuen zu erstellen.",

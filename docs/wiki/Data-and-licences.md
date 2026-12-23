@@ -167,16 +167,17 @@ go run ./tools/glosspacks handedict --src handedict.u8.gz --version YYYY-MM-DD -
 
 ## German for Croatian speakers
 
-German is a study language with Croatian meanings, built from open data plus AI-written meanings where the open data has none. `server/tools/germanpacks` writes four dictionary-side packs, the bundled level pack `de-levels` and the bundled rule table `de-lemma`:
+German is a study language with Croatian or English meanings, built from open data plus AI-written Croatian meanings where the open data has none. `server/tools/germanpacks` writes five dictionary-side packs, the bundled level pack `de-levels` and the bundled rule table `de-lemma`:
 
 - `dewiktionary-hr`: every German word German Wiktionary lists a Croatian translation for (kaikki.org's extract of the German edition, CC BY-SA 4.0), one sense per translated meaning (a slang or rude one with a Croatian note: žargon, nepristojno, vulgarno, pogrdno), with the article and plural of nouns as a reading (`das Haus, die Häuser`) and the IPA. Irregular forms (ging, gegangen, Häuser, besser) that the rule table does not lead back to their word get a short Croatian entry of their own ("preterit glagola „gehen“ – ići").
+- `enwiktionary-de-en`: German words with English meanings from English Wiktionary (kaikki.org's extract of German entries, CC BY-SA 4.0): Wiktionary's qualifiers kept in front ("(colloquial, mildly vulgar) great"), the article and plural of nouns and the IPA, as in `dewiktionary-hr`. A word's parts of speech are ordered by weight (articles first, then an entry with more meanings, or a form of a word with more; participles after the word's own meanings: bekannt "known" before "past participle of bekennen"); obsolete, archaic, dialectal, dated, rare and nonstandard meanings go last. A form's own line names its word and that word's meaning ("first/third-person singular preterite of gehen – to go, to walk"), except for pronouns, whose line says it already ("dative of ich: me, to me"). `server/tools/germanpacks/english-first.tsv` moves a reviewed meaning first for frequent words whose extract order misleads (ja "yes", bitte "please", wie "how"); the build fails if a listed word or meaning is gone, so a new extract shows what to review again.
 - `de-frequency`: Hermit Dave's FrequencyWords list for German (OpenSubtitles 2018, CC BY-SA 4.0), each form's count added to the words it is a form of, so starter decks and lookups have an order. The list writes every word in lower case, so a word that is also a capitalised noun (abendessen, klasse, ansage) shares its count with the noun by how Wiktionary's example sentences write it inside a sentence (Abendessen gets most, das Es nothing).
 - `de-sentences-tatoeba-hr`: Tatoeba's German sentences with a Croatian translation (CC BY 2.0 FR), at most five per word, shortest first, each with its owners.
 - `de-hr-ai`: Croatian meanings for the most frequent words that have no Croatian translation on Wiktionary, written by an AI model from Wiktionary's German definitions. Its notice says they are AI-written and unchecked; it carries Wiktionary's licence. The AI's answers are committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, and the workflow builds the pack from them.
 - `de-levels` (committed): estimated A1–B2 word levels ("not the official Goethe-Institut levels"), 5,017 words placed by agents acting as native-speaker teachers of German, each level in `de-frequency` order; CC BY-SA 4.0. A German workspace gets the level decks ≈ A1 to ≈ B2 under Ready-made decks. Rebuild it after changing `server/tools/germanpacks/levels-placements.tsv` (with the remote packs from `make data`; remove `../plugins/data/de-levels` first): `go run ./tools/germanpacks levels --frequency ../plugins/data/de-frequency --dict ../plugins/data/dewiktionary-hr --dict ../plugins/data/de-hr-ai --version YYYY-MM-DD --out ../plugins/data`.
 - `de-lemma` (committed): suffix rules for regular German inflection (Kindern, machte, sammelst), CC BY 4.0.
 
-**Building them** (maintainers): label a pull request `german-packs` (or run the `german-packs` workflow by hand once it is on the default branch). It downloads the extract named on `https://kaikki.org/dewiktionary/Deutsch/`, the FrequencyWords list and Tatoeba's per-language exports, records each file's URL, size and SHA-256 in its summary with the build report, builds `de-hr-ai` from the committed answers, uploads the packs as `german-packs`, `gaps.tsv` as `german-packs-gaps` and the zips as `german-packs-release`, and prints the `remote-packs.tsv` lines that pin them. To add AI meanings for new gaps (after a new extract), give the AI the lines of `gaps.tsv` that `ai-glosses.jsonl.gz` has no answer for, add its answers to that file (sorted by word), and check the result locally, from `server/`:
+**Building them** (maintainers): label a pull request `german-packs` (or run the `german-packs` workflow by hand once it is on the default branch). It downloads the extract named on `https://kaikki.org/dewiktionary/Deutsch/`, English Wiktionary's German extract (`https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz`), the FrequencyWords list and Tatoeba's per-language exports, records each file's URL, size and SHA-256 in its summary with the build report, builds `de-hr-ai` from the committed answers, uploads the packs as `german-packs`, `gaps.tsv` as `german-packs-gaps` and the zips as `german-packs-release`, and prints the `remote-packs.tsv` lines that pin them. To add AI meanings for new gaps (after a new extract), give the AI the lines of `gaps.tsv` that `ai-glosses.jsonl.gz` has no answer for, add its answers to that file (sorted by word), and check the result locally, from `server/`:
 
 ```sh
 go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses tools/germanpacks/ai-glosses.jsonl.gz --version YYYY-MM-DD --out /tmp/de-hr-ai
@@ -485,6 +486,22 @@ go run ./tools/tatoeba portuguese --sentences por_sentences_detailed.tsv.bz2 --s
   --licence-page downloads.html --export-date <download day> --version tatoeba@<download day> \
   --out /tmp/pt-packs --reports /tmp/pt-report
 ```
+
+**What comes with the server.** The Portuguese content written or chosen for qinqin is committed and installed with
+the other bundled packs, each reviewed by agents acting as native European Portuguese teachers (not yet by a person,
+`humanReviewed` false, notes in the `REVIEW.md` beside it): the course `pt-course` ([Courses](Courses), CC BY 4.0),
+the grammar lessons with the sounds-and-spelling lessons the course's start section opens, `pt-grammar` and
+`pt-grammar-de` ([Grammar lessons](Grammar-lessons)), the theme decks `pt-decks` (above), the clitic rules `pt-lemma`
+and the drills' articles and person cues (`docs/sources.md`, "Practice: the Portuguese grammar drills"). IPA is set in
+the committed IPA face `noto-sans-ipa` (Noto Sans, SIL Open Font License 1.1, `docs/sources.md`, "IPA font"). The
+words all of these use come from the remote packs above.
+
+**Publishing.** The remote Portuguese packs (`pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de`, `pt-forms`,
+`pt-frequency`, `pt-levels` and the two sentence packs) reach a server only once their zips are uploaded to a `data-*`
+pre-release and their lines are committed to `plugins/data/remote-packs.tsv`; until then `make data` and the image
+fetch none of them, and an administrator who wants Portuguese builds them with the workflow or the commands above and
+installs them (an upload in Server admin → Packs, or `qinqin seed --packs <folder>`). The course fills its units' words
+from `pt-levels`: before it is installed, its units have their grammar lessons and reading texts but no word lessons.
 
 ## Local-only packs
 

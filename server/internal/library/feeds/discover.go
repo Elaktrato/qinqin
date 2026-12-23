@@ -8,6 +8,8 @@ import (
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
+
+	"qinqin/internal/library/textimport"
 )
 
 // feedTypes are the link types a page announces its feeds with.
@@ -31,41 +33,51 @@ func IsHTML(data []byte, ctype string) bool {
 }
 
 // Discover returns the first feed a web page announces (<link rel="alternate" type="application/rss+xml" href>),
-// made absolute against base, or "" when it announces none.
+// made absolute against base, or "" when it announces none. It reads the page as a stream of tokens, keeping none
+// of them, and stops at a tag or text run over textimport.PageMaxToken, an element of more than
+// textimport.PageMaxAttrs attributes or more than textimport.PageMaxElements elements before the link (that page
+// announces no feed).
 func Discover(data []byte, base string) string {
-	doc, err := html.Parse(bytes.NewReader(data))
-	if err != nil {
-		return ""
-	}
+	z := html.NewTokenizer(bytes.NewReader(data))
+	z.SetMaxBuf(textimport.PageMaxToken)
 	baseURL, _ := url.Parse(base)
-	var found string
-	var walk func(*html.Node)
-	walk = func(n *html.Node) {
-		if found != "" {
-			return
-		}
-		if n.Type == html.ElementNode && n.DataAtom == atom.Link {
+	elements := 0
+	for {
+		switch z.Next() {
+		case html.ErrorToken:
+			return ""
+		case html.StartTagToken, html.SelfClosingTagToken:
+			if elements++; elements > textimport.PageMaxElements {
+				return ""
+			}
+			name, more := z.TagName()
+			isLink := atom.Lookup(name) == atom.Link
 			var rel, typ, href string
-			for _, a := range n.Attr {
-				switch a.Key {
+			for n := 0; more; n++ {
+				if n == textimport.PageMaxAttrs {
+					return ""
+				}
+				var k, v []byte
+				k, v, more = z.TagAttr()
+				if !isLink {
+					continue
+				}
+				switch string(k) {
 				case "rel":
-					rel = strings.ToLower(a.Val)
+					rel = strings.ToLower(string(v))
 				case "type":
-					typ = strings.ToLower(strings.TrimSpace(a.Val))
+					typ = strings.ToLower(strings.TrimSpace(string(v)))
 				case "href":
-					href = a.Val
+					href = string(v)
 				}
 			}
-			if feedTypes[typ] && hasWord(rel, "alternate") {
-				found = resolve(baseURL, href)
+			if isLink && feedTypes[typ] && hasWord(rel, "alternate") {
+				if found := resolve(baseURL, href); found != "" {
+					return found
+				}
 			}
 		}
-		for c := n.FirstChild; c != nil; c = c.NextSibling {
-			walk(c)
-		}
 	}
-	walk(doc)
-	return found
 }
 
 func hasWord(list, word string) bool {

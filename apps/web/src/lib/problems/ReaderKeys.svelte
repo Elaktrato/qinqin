@@ -3,7 +3,12 @@
 	// program of their choice, such as an AI agent that turns reports into GitHub issues. A key lists the reports
 	// (without the senders) and sets their status, issue address and note; nothing else. The list shows each key's name, its first
 	// characters and when it was last used, with Revoke. A new key is shown once, with the address the program reads
-	// and an example request, ready to copy.
+	// and an example request, ready to copy. Making a key re-authenticates the administrator (admin-reauth.json): a key
+	// outlives sessions. The name is typed on the page, so the linked-account way (which leaves it) is not offered.
+	import AdminConfirmSheet from '#lib/admin/AdminConfirmSheet.svelte';
+	import { AdminConfirm, type AdminAction } from '#lib/admin/adminConfirm.svelte.ts';
+	import { adminSectionHref } from '#lib/admin/sections.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { createReaderKey, readerKeys, revokeReaderKey, type ReaderKey } from '#lib/api/problems.ts';
 	import { serverOrigin } from '#lib/api/origin.ts';
@@ -14,6 +19,9 @@
 	/** The server's limit (reports.json): five keys. */
 	const MAX_KEYS = 5;
 	const MAX_NAME = 60;
+
+	const app = useApp();
+	const confirm = new AdminConfirm({ here: () => adminSectionHref('problems'), mfa: () => app.auth.user?.mfa });
 
 	let keys = $state<ReaderKey[]>([]);
 	let loaded = $state(false);
@@ -37,23 +45,27 @@
 	}
 	void load();
 
-	async function create(event: SubmitEvent): Promise<void> {
+	function create(event: SubmitEvent): void {
 		event.preventDefault();
 		const n = name.trim();
-		if (busy || n === '') return;
-		busy = true;
+		if (busy || confirm.busy || n === '') return;
 		error = '';
 		copied = '';
-		try {
-			const made = await createReaderKey(n);
-			created = made.key;
-			keys = [...keys, made.info];
-			name = '';
-		} catch (err) {
-			error = errorText(err, t('problems.keys.createError'));
-		} finally {
-			busy = false;
-		}
+		const action: AdminAction = {
+			id: 'reader-key',
+			title: t('problems.keys.createConfirm', { name: n }),
+			confirmLabel: t('problems.keys.create'),
+			reauth: true,
+			staysOnPage: true,
+			failed: t('problems.keys.createError'),
+			run: async (proof) => {
+				const made = await createReaderKey(n, proof ?? { currentPassword: '' });
+				created = made.key;
+				keys = [...keys, made.info];
+				name = '';
+			}
+		};
+		confirm.ask(action);
 	}
 
 	async function revoke(key: ReaderKey): Promise<void> {
@@ -163,7 +175,7 @@
 				maxlength={MAX_NAME}
 				bind:value={name}
 			/>
-			<Button type="submit" variant="plain" disabled={busy || name.trim() === ''}>
+			<Button type="submit" variant="plain" disabled={busy || confirm.busy || name.trim() === ''}>
 				{t('problems.keys.create')}
 			</Button>
 		</form>
@@ -172,6 +184,8 @@
 	{/if}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 </Section>
+
+<AdminConfirmSheet {confirm} />
 
 <style>
 	.muted,

@@ -47,6 +47,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ja-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
 		"ru-course":          {"CC BY 4.0", "no level-list words", "ru-levels", "not the official ТРКИ", "agents acting as native-speaker teachers", "not yet by a person"},
 		"de-course":          {"CC BY 4.0", "no level-list words", "de-levels", "not the official Goethe", "agents acting as Croatian-speaking teachers", "not yet by a person"},
+		"pt-course":          {"CC BY 4.0", "no level-list words", "pt-levels", "not the official Camões", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ja-lemma":           {"CC BY 4.0", "built into the server", "data package"},
 		"de-lemma":           {"CC BY 4.0", "Irregular forms"},
 		"pt-lemma":           {"CC BY 4.0", "pt-forms", "agents acting as native-speaker teachers", "not yet by a person"},
@@ -81,6 +82,27 @@ func TestCommittedPackNotices(t *testing.T) {
 		"de-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
 		"de-sentences-tatoeba-hr": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
 		"de-hr-ai":                {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
+		// Built by server/tools/russianpacks (#705): OpenRussian's export, Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
+		"ru-words":                {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0", "may contain errors"},
+		"ru-words-wiktionary":     {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "may contain errors"},
+		"openrussian-en":          {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
+		"openrussian-de":          {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
+		"enwiktionary-ru-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "labelled"},
+		"dewiktionary-ru-de":      {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "labelled"},
+		"ru-forms":                {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0"},
+		"ru-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"ru-levels":               {"not the official ТРКИ", "[OpenRussian](https://openrussian.org)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
+		"ru-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
+		"ru-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
+		// Built by server/tools/portuguesepacks (#732): Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
+		"pt-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0"},
+		"enwiktionary-pt-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Brazilian"},
+		"dewiktionary-pt-de":      {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Brazilian"},
+		"pt-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0"},
+		"pt-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"pt-levels":               {"not the official Camões", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"pt-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
+		"pt-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
 	}
 	// handedict, like cedict, is a whole dictionary in the same format (its LICENSE and ATTRIBUTION.md credit it).
 	noNotice := []string{"cedict", "es-demo", "handedict", "jmdict", "kanjidic2", "unihan"}

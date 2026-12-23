@@ -1,7 +1,6 @@
 package epub
 
 import (
-	"bytes"
 	"strings"
 
 	"golang.org/x/net/html"
@@ -19,12 +18,12 @@ import (
 // already read) sets vertical-rl on its root. Stylesheets are read once per
 // book (seen caches their answer) and count towards the archive's limits.
 func (a *archive) declaresVertical(name string, content []byte, seen map[string]bool) (bool, error) {
-	z := html.NewTokenizer(bytes.NewReader(content))
+	z := tokenizer(content)
 	inStyle := false
 	for {
 		switch z.Next() {
 		case html.ErrorToken:
-			return false, nil
+			return false, tokenErr(z)
 		case html.TextToken:
 			if inStyle && cssDeclaresRoot(string(z.Text())) {
 				return true, nil

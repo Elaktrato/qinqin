@@ -1,0 +1,8 @@
+{
+  "unit": "word",
+  "levels": [
+    {"name": "A1", "entries": ["olá", "obrigado", "sim", "não", "adeus", "desculpe"]},
+    {"name": "A2", "entries": []},
+    {"name": "B1", "entries": []}
+  ]
+}

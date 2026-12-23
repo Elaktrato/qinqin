@@ -75,3 +75,37 @@ and the example sentences are data packs an administrator installs ([Data and li
 Without them a Russian workspace has the letters, the course's notes and the grammar lessons, but no words to look up
 or study. The Russian content written for qinqin was reviewed by agents acting as native Russian teachers, not yet by
 a person.
+
+## Learning European Portuguese
+
+Portuguese here is European Portuguese, the Portuguese of Portugal, with its meanings in English or German; everything
+below works with either. A first path through it:
+
+1. **Make the workspace.** Pick Portuguese in Setup (offered once the server has a Portuguese dictionary), or under
+   Settings → Workspaces → **New workspace**. Its emblem in the top bar is the flag of Portugal, and the device voice
+   prefers a voice of Portugal ([Workspaces and languages](Workspaces-and-languages#language-specific-features)).
+2. **Learn the sounds.** **Courses** opens the Portuguese course with its start section "Sounds and spelling": a note
+   on the Portuguese of Portugal, how to read the IPA the app writes words in (café /kɐˈfɛ/), then stress and the
+   written accents, the weak vowels, open and closed vowels, nasal vowels and the special consonants, each a short
+   lesson with examples in IPA and fill-the-gap questions, then first phrases and numbers ([Courses](Courses)). The
+   same lessons are on the Grammar page ([Grammar lessons](Grammar-lessons)).
+3. **Follow the course.** Units from ≈ A1 to ≈ B1 whose word lessons put their words into the course's deck, with a
+   short reading text set in Portugal in each unit of ≈ A1 and ≈ A2. **Already know some? Find your place** skips what
+   you know.
+4. **Read.** Import a text, an epub or a Project Gutenberg book into the [Reader](Reader). Pointing at a conjugated or
+   inflected word opens its dictionary form with the form named (fui: ir and ser), and a verb with its pronouns joined
+   by hyphens opens the verb and the pronoun (chama-se: chamar and se; dar-lhe-ei: dar, future 1st person singular, and
+   lhe); **Deck** adds it to a deck of your choice.
+5. **Study.** **Study this deck** on a deck's page, or **Study all**, goes through your cards; a card shows a noun's
+   gender as a small mark and the IPA with the answer, and a typed answer forgives a slip of the accents unless the
+   accent makes another word (avô, avó) ([Flashcards: study sessions](Flashcards-study-sessions)). Decks → Ready-made
+   decks adds the Top 500/1000/2000 words, the estimated ≈ A1–≈ B2 level decks and eight theme decks (Portugal and
+   Brazil among them) in one click ([Decks](Flashcards-decks-limits-vacation)). Practice adds the noun gender, plural
+   and verb form drills ([Practice and drills](Practice-and-drills#portuguese-grammar-drills)).
+
+The course, the grammar and sounds lessons, the theme decks, the clitic rules and the IPA font come with the server;
+the words they use, the form index the Reader looks inflected words up through, the frequency list and levels behind
+the ready-made decks and the course's units, and the example sentences are data packs an administrator installs
+([Data and licences](Data-and-licences#portuguese)). Without them a Portuguese workspace has the course's notes and the
+sounds and grammar lessons, but no words to look up or study. The Portuguese content written for qinqin was reviewed by
+agents acting as native European Portuguese teachers, not yet by a person.

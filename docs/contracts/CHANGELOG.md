@@ -5,6 +5,39 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Reader keys re-authenticate; import limits (contract 260)
+
+- **`POST /api/admin/problem-reports/keys` re-authenticates the administrator** (`auth/admin-reauth.json`): the body
+  carries the proof beside `{name}`, as every re-authenticated route. **Sign everyone else out now** deletes every reader
+  key, and a key is deleted once its maker is no longer an active administrator (`problem-reports/README.md`).
+- **Every import takes the per-user import slot**: `POST /api/library/upload` and `POST /api/library/import` of any
+  kind (not only `url`) answer 429 `import_busy` while another import of the user runs (`auth/errors.json`). A book, web page,
+  feed or text over the parser limits (`library/README.md`) is refused as too large or invalid; the answers' shapes are unchanged.
+
+## Set phrases count as reached in a course text (contract 259)
+
+- **The reading lesson** (`courses/README.md`, `text`): a course word of several words (a set phrase, Portuguese *bom
+  dia*, *faz favor*) that the learner has reached counts as reached where it stands whole in the unit's text: every
+  word the segmenter finds in it gets no reading. `pt-course`'s greeting and café texts now use *Bom dia*, *por
+  favor* and *tosta mista*. The answers are unchanged.
+## Russian search reads the spelling from before 1918 (contract 259)
+
+- **`GET /api/search` in Russian** (`offline/search.json`, new member `preReform`): when no tier before it found a
+  word, a last written tier finds the forms written as a spelling of today of the query read as one printed before
+  the 1918 reform (`lang.PreReformSearchSpellings`: `хлѣбъ` finds хлеб, `разсказъ` рассказ, `онѣ` они), before the
+  reading and gloss tiers. The answer's shape is unchanged; a device search ports the tier (`offline/pre1918.ts`).
+## Feed articles carried whole in words (contract 259)
+
+- **`library/feeds.json` gains `fullTextWordsMin` (80)**: an item's own text is whole, and `full` true, from
+  `fullTextMin` Han and kana or from `fullTextWordsMin` words of other letters (German, Russian, Portuguese). Words
+  count only in `content:encoded` or Atom `content`, not in a description standing in for it, and a text that ends
+  cut off (an ellipsis, a "Read more" link) is never whole, in any language; a new case pins these. `POST /api/library/feeds/import` reads such an item from the feed instead of its
+  page. The answer's shape is unchanged; a client keeps showing **Full text** from `full`.
+## European Portuguese course (contract 258)
+
+- **A bundled `pt-course`** (#749): the course list (`GET /api/courses`) can now hold a Portuguese course, with a start
+  section whose units open `pt-grammar`'s sounds lessons and level sections filled from `pt-levels`. The course format
+  and the answers are unchanged; a client shows it as any other course.
 ## Typed answers read pt-frequency (contract 257)
 
 - **`GET /api/lemma-forms/others` reads `pt-frequency`** (#812, `cards/typed-answers.json`): the pack now counts a form

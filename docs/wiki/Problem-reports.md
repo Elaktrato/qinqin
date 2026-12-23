@@ -38,9 +38,11 @@ AI chat and ask it to draft issues.
 
 An AI agent with access to GitHub (Claude Code with `gh`, for example) can work through the inbox by itself:
 
-1. **Server admin → Problem reports → Reader keys → New key**. Copy the key (`qq_prk_…`); it is shown once.
+1. **Server admin → Problem reports → Reader keys → New key**, and confirm with your password or passkey. Copy the key (`qq_prk_…`); it is shown once.
 2. Give the agent the key, your server's address and the instructions below.
-3. Revoke the key there when you no longer want the agent to read the reports.
+3. Revoke the key there when you no longer want the agent to read the reports. A key is also deleted by **Sign everyone else
+   out now** (Server admin → Sign-in, with required two-step sign-in), and when the administrator who made it is no
+   longer one (demoted, disabled or deleted). Signing one account out everywhere leaves the keys.
 
 A reader key can only list reports and set their status, issue address and note
 ([API](API-Reference#administration), `docs/contracts/problem-reports/`). It is not an account: it cannot sign in, see

@@ -81,6 +81,7 @@ export const PROJECT_PACKS = [
 	'ja-course',
 	'ru-course',
 	'de-course',
+	'pt-course',
 	'qinqin',
 	'qinqin-extras'
 ];
@@ -261,10 +262,16 @@ function imagesProblems(root, doc) {
  */
 export const GLOSS_PACKS = ['jmdict-es', 'jmdict-de', 'handedict'];
 /**
- * The German packs for Croatian speakers that server/tools/germanpacks builds in the german-packs workflow; like the
+ * The German packs (Croatian and English meanings) that server/tools/germanpacks builds in the german-packs workflow; like the
  * gloss packs, documented before their zips are pinned.
  */
-export const GERMAN_PACKS = ['dewiktionary-hr', 'de-frequency', 'de-sentences-tatoeba-hr', 'de-hr-ai'];
+export const GERMAN_PACKS = [
+	'dewiktionary-hr',
+	'de-frequency',
+	'de-sentences-tatoeba-hr',
+	'de-hr-ai',
+	'enwiktionary-de-en'
+];
 /**
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a
@@ -454,7 +461,13 @@ export const PORTUGUESE_PACKS = {
 /** The languages whose packs follow the one-pair rule, each with its table (rules l and m). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
-	{ lang: 'pt', name: 'Portuguese', table: PORTUGUESE_PACKS, tableName: 'PORTUGUESE_PACKS', section: 'Portuguese (European)' }
+	{
+		lang: 'pt',
+		name: 'Portuguese',
+		table: PORTUGUESE_PACKS,
+		tableName: 'PORTUGUESE_PACKS',
+		section: 'Portuguese (European)'
+	}
 ];
 
 /**

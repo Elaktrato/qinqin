@@ -49,6 +49,8 @@ export const fixtureRussianWords = resolve(here, '..', 'fixtures', 'russian-word
 export const fixturePortugueseWords = resolve(here, '..', 'fixtures', 'portuguese-words');
 /** Two small European Portuguese packs, one meaning language each (English, German): the Portuguese workspace spec (#735). */
 export const fixturePortuguese = resolve(here, '..', 'fixtures', 'portuguese');
+/** The words and levels the Portuguese path and course screenshot specs fill pt-course from (#753). */
+export const fixturePortugueseCourse = resolve(here, '..', 'fixtures', 'portuguese-course');
 /** Portuguese words and a form index (lemma-forms) only the Portuguese Reader spec installs (#741). */
 export const fixturePortugueseReader = resolve(here, '..', 'fixtures', 'portuguese-reader');
 /** The repository's bundled packs (plugins/data): the Portuguese Reader spec installs the real clitic rules, pt-lemma. */
