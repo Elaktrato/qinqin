@@ -153,14 +153,14 @@ func (lx *lexicon) addEnglish(e kEntry) {
 		lx.formPages = append(lx.formPages, newFormPage(e))
 		switch {
 		case isComparativePage(e):
-			lx.st.ownForms = append(lx.st.ownForms, e.Word+"|"+posName(e.Pos))
+			lx.st.ownForms = append(lx.st.ownForms, e.Word+"|"+packkit.PosName(e.Pos))
 			lx.addLemma(e)
 		case e.Pos == "det":
 			lx.detForms = append(lx.detForms, e)
 		}
 		return
 	}
-	l := &lemma{word: e.Word, pos: posName(e.Pos), etym: int(e.EtymologyNumber), entry: e}
+	l := &lemma{word: e.Word, pos: packkit.PosName(e.Pos), etym: int(e.EtymologyNumber), entry: e}
 	if isAltPage(e) {
 		lx.st.altPages++
 		s := e.Senses[0]
@@ -183,7 +183,7 @@ func (lx *lexicon) addEnglish(e kEntry) {
 
 // addLemma makes an entry of an English page with its English senses.
 func (lx *lexicon) addLemma(e kEntry) {
-	l := &lemma{word: e.Word, pos: posName(e.Pos), etym: int(e.EtymologyNumber), entry: e}
+	l := &lemma{word: e.Word, pos: packkit.PosName(e.Pos), etym: int(e.EtymologyNumber), entry: e}
 	if len(e.Senses) > 0 && !slices.ContainsFunc(e.Senses, func(s kSense) bool { return !pointsElsewhere(s) }) {
 		lx.st.variantPages++ // every sense points at another word, and one is a variant form (tar, SE, ao)
 	}
@@ -445,7 +445,7 @@ func (lx *lexicon) addGerman(e kEntry) {
 		lx.st.deDropped++
 		return
 	}
-	pos := posName(e.Pos)
+	pos := packkit.PosName(e.Pos)
 	var target *lemma
 	var cands []*lemma
 	for _, l := range lx.byWord[e.Word] {

@@ -92,33 +92,10 @@ type readStats struct {
 	badLines                                   []string
 }
 
-// maxBadLines is how many unreadable lines REPORT.md names.
-const maxBadLines = 5
-
 // noteBad counts a line that does not decode and keeps the first few.
 func (st *readStats) noteBad(b []byte, n int, err error) {
 	st.bad++
-	keepBadLine(&st.badLines, b, n, err)
-}
-
-// keepBadLine adds "line n (word): error" to the list while it has fewer than maxBadLines lines.
-func keepBadLine(list *[]string, b []byte, n int, err error) {
-	if len(*list) >= maxBadLines {
-		return
-	}
-	var w struct {
-		Word string `json:"word"`
-	}
-	_ = json.Unmarshal(b, &w)
-	word := packkit.CleanText(w.Word)
-	if r := []rune(word); len(r) > 40 {
-		word = string(r[:40]) + "…"
-	}
-	msg := err.Error()
-	if r := []rune(msg); len(r) > 200 {
-		msg = string(r[:200]) + "…"
-	}
-	*list = append(*list, fmt.Sprintf("line %d (%s): %s", n, word, msg))
+	packkit.KeepBadLine(&st.badLines, b, n, err)
 }
 
 // readExtract calls fn for every Portuguese entry (lang_code pt) of a JSONL extract whose part of speech is a word's;
@@ -136,7 +113,7 @@ func readExtract(r io.Reader, fn func(kEntry), st *readStats) error {
 			return nil
 		}
 		e.Word = packkit.CleanText(e.Word)
-		if e.Word == "" || len(e.Word) > maxWordBytes || slices.Contains(skippedPos, e.Pos) {
+		if e.Word == "" || len(e.Word) > maxWordBytes || slices.Contains(packkit.SkippedPos, e.Pos) {
 			st.skippedPos++
 			return nil
 		}
@@ -146,25 +123,6 @@ func readExtract(r io.Reader, fn func(kEntry), st *readStats) error {
 	})
 	st.lines = lines
 	return err
-}
-
-// skippedPos are the parts of speech that never become entries: letters, affixes, symbols and redirects.
-var skippedPos = []string{"character", "symbol", "punct", "affix", "prefix", "suffix", "infix", "interfix", "circumfix", "soft-redirect", "romanization"}
-
-// posNames are the extracts' part-of-speech codes as the packs write them; a code not listed is written as given.
-var posNames = map[string]string{
-	"adj": "adjective", "adv": "adverb", "pron": "pronoun", "prep": "preposition", "conj": "conjunction",
-	"det": "determiner", "num": "numeral", "intj": "interjection", "prep_phrase": "phrase", "abbrev": "abbreviation",
-}
-
-func posName(code string) string {
-	if n, ok := posNames[code]; ok {
-		return n
-	}
-	if code == "" {
-		return "other"
-	}
-	return code
 }
 
 // hasAny reports whether a tag list holds one of the tags, or a raw tag containing one of the words (any case).
@@ -205,12 +163,4 @@ func senseVariety(tags, raw []string) string {
 		return varietyPT
 	}
 	return ""
-}
-
-// badLinesLine is REPORT.md's line naming the first unreadable lines of an extract, "" when every line read.
-func badLinesLine(what string, lines []string) string {
-	if len(lines) == 0 {
-		return ""
-	}
-	return "- first unreadable lines of " + what + ": " + strings.Join(lines, "; ") + "\n"
 }

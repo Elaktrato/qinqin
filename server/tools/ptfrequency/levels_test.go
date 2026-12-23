@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	sampleFrequency  = "testdata/golden/" + idFrequency
+	sampleFrequency  = "testdata/golden/pt-frequency"
 	samplePlacements = "testdata/levels-placements.tsv"
 	levelsGold       = "testdata/golden-levels"
 )
@@ -42,7 +42,7 @@ func buildLevelsSample(t *testing.T, placements string, extra ...string) (string
 // for file (LICENSE apart), and its manifest says the levels are estimated.
 func TestLevelsGolden(t *testing.T) {
 	out, _ := buildLevelsSample(t, samplePlacements)
-	for _, rel := range []string{"REPORT-levels.md", idLevels + "/manifest.json", idLevels + "/levels.json", idLevels + "/ATTRIBUTION.md"} {
+	for _, rel := range []string{"REPORT-levels.md", portuguese.levelsPack + "/manifest.json", portuguese.levelsPack + "/levels.json", portuguese.levelsPack + "/ATTRIBUTION.md"} {
 		got, err := os.ReadFile(filepath.Join(out, rel))
 		if err != nil {
 			t.Fatal(err)
@@ -66,11 +66,11 @@ func TestLevelsGolden(t *testing.T) {
 			t.Errorf("%s differs from the golden file (go test ./tools/ptfrequency -update after a deliberate change):\n%s", rel, got)
 		}
 	}
-	b, err := os.ReadFile(filepath.Join(out, idLevels, "LICENSE"))
+	b, err := os.ReadFile(filepath.Join(out, portuguese.levelsPack, "LICENSE"))
 	if err != nil || !strings.Contains(string(b), "Attribution-ShareAlike 4.0 International") {
 		t.Errorf("LICENSE: %v", err)
 	}
-	p, err := pack.LoadPack(filepath.Join(out, idLevels))
+	p, err := pack.LoadPack(filepath.Join(out, portuguese.levelsPack))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -86,7 +86,7 @@ func TestLevelsGolden(t *testing.T) {
 // levelWords reads the built levels.json as level name -> forms, in order.
 func levelWords(t *testing.T, dir string) map[string][]string {
 	t.Helper()
-	f, err := os.ReadFile(filepath.Join(dir, idLevels, "levels.json"))
+	f, err := os.ReadFile(filepath.Join(dir, portuguese.levelsPack, "levels.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -192,7 +192,7 @@ func TestLevelsImport(t *testing.T) {
 	if _, err := dict.ImportLexicon(ctx, sqlDB, &p); err != nil {
 		t.Fatal(err)
 	}
-	lp, err := pack.LoadPack(filepath.Join(out, idLevels))
+	lp, err := pack.LoadPack(filepath.Join(out, portuguese.levelsPack))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -207,7 +207,7 @@ func TestLevelsImport(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(schemes) != 1 || schemes[0].Language != "pt" || schemes[0].Name != levelsName || schemes[0].Unit != "word" {
+	if len(schemes) != 1 || schemes[0].Language != "pt" || schemes[0].Name != portuguese.levelsName || schemes[0].Unit != "word" {
 		t.Fatalf("schemes %+v", schemes)
 	}
 	lx := lexicon.Store{DB: sqlDB}

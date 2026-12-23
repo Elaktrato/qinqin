@@ -7,6 +7,8 @@ import (
 	"os"
 	"slices"
 	"strings"
+
+	"qinqin/tools/internal/packkit"
 )
 
 // override is one line of variety-overrides.tsv: the fix of a word's variety or spelling link that Wiktionary's
@@ -164,7 +166,7 @@ func knownPos(pos string) bool { return slices.Contains(allPos(), pos) }
 // allPos is the parts of speech the build writes for the extracts' common codes.
 func allPos() []string {
 	out := []string{"noun", "verb", "name", "contraction", "phrase", "article", "particle", "proverb", "other"}
-	for _, v := range posNames {
+	for _, v := range packkit.PosNames() {
 		if !slices.Contains(out, v) {
 			out = append(out, v)
 		}

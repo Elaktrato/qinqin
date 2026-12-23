@@ -19,7 +19,6 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
 )
 
@@ -62,21 +61,17 @@ func checkListPin(path, list string) (listPin, error) {
 	return p, nil
 }
 
-// Varieties of the pt-words attr variety (Portuguese plan §4): BR, a word or
-// spelling of Brazil only; pre1990, a spelling from before the 1990
-// agreement; PT (Portugal only) and none are taught.
-const (
-	varietyBR      = "BR"
-	varietyPre1990 = "pre1990"
-)
-
 // word is one pt-words entry a count can go to. noCount says why it takes no count of its own (formentries.go): it is
 // a form of another word, whose count the form gives.
 type word struct {
 	key, written, variety, pos, noCount string
+	// spelling is the word's spelling of today when it is an older or other spelling (es-words' attribute spelling).
+	spelling string
 }
 
-func (w word) taught() bool { return w.variety != varietyBR && w.variety != varietyPre1990 }
+// taught: not a word of the other variety, nor an older spelling (lg.other, lg.old: BR and pre1990 in pt-words, LatAm
+// and old in es-words); the rest is taught.
+func (w word) taught() bool { return w.variety != lg.other && w.variety != lg.old }
 
 // isLower: a word written in lower case (not a name or an abbreviation).
 func (w word) isLower() bool { return strings.ToLower(w.written) == w.written }
@@ -155,7 +150,7 @@ func (ix *index) addWords(dir string) error {
 	}
 	for _, l := range d.Entries {
 		if strings.TrimSpace(l.Written) == "" {
-			return fmt.Errorf("%s: an entry with no written form: not a pt-words pack", path)
+			return fmt.Errorf("%s: an entry with no written form: not a %s pack", path, lg.wordsPack)
 		}
 		key := l.Key
 		if key == "" {
@@ -169,7 +164,7 @@ func (ix *index) addWords(dir string) error {
 		if len(l.POS) > 0 {
 			pos = l.POS[0]
 		}
-		ix.words = append(ix.words, word{key: key, written: l.Written, variety: l.Attrs["variety"], pos: pos})
+		ix.words = append(ix.words, word{key: key, written: l.Written, variety: l.Attrs["variety"], pos: pos, spelling: l.Attrs["spelling"]})
 		ix.byKey[key] = i
 		ix.byWritten[formKey(l.Written)] = append(ix.byWritten[formKey(l.Written)], i)
 		ix.add(l.Written, i)
@@ -185,7 +180,7 @@ func (ix *index) addWords(dir string) error {
 			}
 			eachString(t, func(s string) { ix.add(s, i) })
 		}
-		if len(l.POS) > 0 && l.POS[0] == "verb" && l.Attrs["conjugation"] != "" {
+		if lg.personalInfinitive && len(l.POS) > 0 && l.POS[0] == "verb" && l.Attrs["conjugation"] != "" {
 			for _, f := range personalInfinitive(l.Written) {
 				ix.add(f, i)
 			}
@@ -262,10 +257,25 @@ func (ix *index) taughtOf(ws []int) []int {
 	return out
 }
 
+// spellingsOf is the spellings of today of the older-spelling entries whose headword is form, for a language whose
+// words pack names them (lg.respell off: es-words' attribute spelling); none for Portuguese, which respells by rule.
+func (ix *index) spellingsOf(form string) []string {
+	if lg.respell {
+		return nil
+	}
+	var out []string
+	for _, i := range ix.forms[form] {
+		if w := ix.words[i]; w.variety == lg.old && w.spelling != "" && formKey(w.written) == form && !slices.Contains(out, w.spelling) {
+			out = append(out, w.spelling)
+		}
+	}
+	return out
+}
+
 // onlyPre1990 reports whether every word of ws is a spelling from before 1990.
 func (ix *index) onlyPre1990(ws []int) bool {
 	for _, i := range ws {
-		if ix.words[i].variety != varietyPre1990 {
+		if ix.words[i].variety != lg.old {
 			return false
 		}
 	}
@@ -440,7 +450,13 @@ func (ix *index) resolve(form string, sp spellings) ([]int, string) {
 	}
 	// A spelling from before 1990 that is no word, or only the old spelling
 	// of one: today's spelling (P1.5: never when the form is a word).
-	for _, c := range lang.CurrentSpellings("pt", form) {
+	for _, c := range respellings(form) {
+		if t := ix.taughtOf(ix.wordsOf(c)); len(t) > 0 {
+			return t, "respelled"
+		}
+	}
+	// A headword es-words calls an older spelling (sólo, "superseded spelling of solo"): its spelling of today.
+	for _, c := range ix.spellingsOf(form) {
 		if t := ix.taughtOf(ix.wordsOf(c)); len(t) > 0 {
 			return t, "respelled"
 		}
@@ -577,8 +593,8 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			st.stopped = append(st.stopped, fmt.Sprintf("%s (%d)", w.key, counts[i]))
 			continue
 		}
-		if instead, ok := br[w.written]; ok && w.variety != varietyBR {
-			st.brazilianUnmarked = append(st.brazilianUnmarked, fmt.Sprintf("%s (%d; pt-PT %s)", w.key, counts[i], instead))
+		if instead, ok := br[w.written]; ok && w.variety != lg.other {
+			st.brazilianUnmarked = append(st.brazilianUnmarked, fmt.Sprintf("%s (%d; %s %s)", w.key, counts[i], taughtTag(), instead))
 			continue
 		}
 		st.words++
@@ -587,9 +603,9 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 		a.taught = a.taught || w.taught()
 		best[w.written] = a
 		switch w.variety {
-		case varietyBR:
+		case lg.other:
 			brs = append(brs, untaught{w.written, counts[i]})
-		case varietyPre1990:
+		case lg.old:
 			olds = append(olds, untaught{w.written, counts[i]})
 		}
 	}
@@ -695,13 +711,13 @@ func build(c config, out io.Writer) error {
 		return err
 	}
 	m := frequencyManifest(c.version, pin)
-	inputs := fmt.Sprintf("Input: %s at commit %s, %s (%d bytes, SHA-256 %s; server/tools/ptfrequency/pin.json), and pt-words",
-		pin.Repository, pin.Commit, pin.Path, pin.Bytes, pin.SHA256)
-	if err := writePack(filepath.Join(c.out, idFrequency), m, map[string][]byte{
+	inputs := fmt.Sprintf("Input: %s at commit %s, %s (%d bytes, SHA-256 %s; server/%s), and %s",
+		pin.Repository, pin.Commit, pin.Path, pin.Bytes, pin.SHA256, lg.listPin, lg.wordsPack)
+	if err := writePack(filepath.Join(c.out, lg.freqPack), m, map[string][]byte{
 		"freq.csv": data,
 		"LICENSE": []byte(bySALicence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL +
-			"), grouped by the words and tables of the pt-words pack (English and German Wiktionary).")),
-		"ATTRIBUTION.md": []byte(attribution(m, inputs, fmt.Sprintf("%d words ranked; words kept out by server/tools/ptfrequency/stoplist.tsv: %d", st.rows, len(st.stopped)))),
+			"), grouped by the words and tables of the " + lg.wordsPack + " pack (English and German Wiktionary).")),
+		"ATTRIBUTION.md": []byte(attribution(m, inputs, fmt.Sprintf("%d words ranked; words kept out by server/%s: %d", st.rows, lg.stoplist, len(st.stopped)))),
 	}); err != nil {
 		return err
 	}
@@ -721,12 +737,12 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 		return strconv.FormatFloat(100*float64(n)/float64(st.all), 'f', 1, 64)
 	}
 	first := func(xs []string, n int) string { return strings.Join(xs[:min(n, len(xs))], ", ") }
-	fmt.Fprintf(&b, "# pt-frequency %s\n\n", c.version)
-	fmt.Fprintf(&b, "FrequencyWords %s at %s, %s; %d pt-words entries with %d forms.\n\n", pin.Repository, short(pin.Commit), pin.Path, len(ix.words), len(ix.forms))
+	fmt.Fprintf(&b, "# %s %s\n\n", lg.freqPack, c.version)
+	fmt.Fprintf(&b, "FrequencyWords %s at %s, %s; %d %s entries with %d forms.\n\n", pin.Repository, short(pin.Commit), pin.Path, len(ix.words), lg.wordsPack, len(ix.forms))
 	b.WriteString("## The list\n\n")
 	fmt.Fprintf(&b, "- lines: %d (malformed: %d)\n", st.lines, st.bad)
 	fmt.Fprintf(&b, "- forms of a word: %d (%s%% of the running words)\n", st.exact, pct(st.exactCount))
-	fmt.Fprintf(&b, "- spellings from before 1990 counted for today's word: %d (%s%%): %s\n", st.respelled, pct(st.respelledCount), strings.Join(st.respelledExamples, ", "))
+	fmt.Fprintf(&b, "- %s counted for today's word: %d (%s%%): %s\n", lg.oldWords, st.respelled, pct(st.respelledCount), strings.Join(st.respelledExamples, ", "))
 	fmt.Fprintf(&b, "- forms spellings.tsv leads to a word: %d (%s%%)\n", st.listed, pct(st.listedCount))
 	fmt.Fprintf(&b, "- verbs with clitic pronouns counted for the verb: %d (%s%%): %s\n", st.clitic, pct(st.cliticCount), strings.Join(st.cliticExamples, ", "))
 	fmt.Fprintf(&b, "- listed forms kept out by the stoplist: %d (%s)\n", len(st.stoppedForms), strings.Join(st.stoppedForms, ", "))
@@ -737,11 +753,11 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	fmt.Fprintf(&b, "- no word: %d (%s%%)\n", st.unmapped, pct(st.unmappedCount))
 	fmt.Fprintf(&b, "- counts not given to a word of the form that is not established (under half the best one's evidence): %d\n", st.notEstablished)
 	fmt.Fprintf(&b, "- spellings.tsv lines that matched no listed form or no word: %d %s\n", len(st.unusedSpellings), strings.Join(st.unusedSpellings, ", "))
-	b.WriteString("\n## pt-frequency\n\n")
+	b.WriteString("\n## " + lg.freqPack + "\n\n")
 	fmt.Fprintf(&b, "- words with a count: %d, in %d rows (words of one headword share a row)\n", st.words, st.rows)
-	fmt.Fprintf(&b, "- Brazilian words with a count (variety BR; ranked, never in the Top decks): %d; the most frequent: %s\n", len(st.brazilian), first(st.brazilian, 40))
-	fmt.Fprintf(&b, "- spellings from before 1990 that kept a count (variety pre1990; no spelling of today found, never in the Top decks; spellings.tsv may lead them): %d; the most frequent: %s\n", len(st.pre1990), first(st.pre1990, 40))
-	fmt.Fprintf(&b, "- Brazilian by brazilian.tsv but not marked BR in pt-words (no count; label them in P2's variety overrides): %d: %s\n", len(st.brazilianUnmarked), strings.Join(st.brazilianUnmarked, ", "))
+	fmt.Fprintf(&b, "- %s words with a count (variety %s; ranked, never in the Top decks): %d; the most frequent: %s\n", lg.otherWords, lg.other, len(st.brazilian), first(st.brazilian, 40))
+	fmt.Fprintf(&b, "- %s that kept a count (variety %s; no spelling of today found, never in the Top decks; spellings.tsv may lead them): %d; the most frequent: %s\n", lg.oldWords, lg.old, len(st.pre1990), first(st.pre1990, 40))
+	fmt.Fprintf(&b, "- %s by %s but not marked %s in %s (no count; %s): %d: %s\n", lg.otherWords, filepath.Base(c.brazilian), lg.other, lg.wordsPack, lg.overridesHint, len(st.brazilianUnmarked), strings.Join(st.brazilianUnmarked, ", "))
 	fmt.Fprintf(&b, "- kept out by the stoplist: %d: %s\n", len(st.stopped), strings.Join(st.stopped, ", "))
 	var unused []string
 	for _, e := range slices.Sorted(maps.Keys(stop.words)) {
@@ -770,7 +786,7 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	}
 	fmt.Fprintf(&b, "\n## The Top %d as the decks take it\n\nThe first %d rows of a taught word, for the teacher review of REVIEW.md:\n\n%s\n", topShown, len(top), strings.Join(top, ", "))
 	b.WriteString("\n## The most frequent forms with no word\n\n")
-	b.WriteString("Forms pt-words has no word or table form for (pt-forms, P3, will lead many of them to their words; names and noise belong in stoplist.tsv):\n\n")
+	b.WriteString("Forms " + lg.wordsPack + " has no word or table form for (" + lg.unmappedHint + "):\n\n")
 	var un []string
 	for _, u := range st.topUnmapped {
 		un = append(un, fmt.Sprintf("%s %d", u.form, u.count))

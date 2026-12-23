@@ -18,9 +18,8 @@ import (
 var ccBySA4 string
 
 const (
-	idFrequency = "pt-frequency"
-	freqURL     = "https://github.com/hermitdave/FrequencyWords"
-	bySA4URI    = "https://creativecommons.org/licenses/by-sa/4.0/"
+	freqURL  = "https://github.com/hermitdave/FrequencyWords"
+	bySA4URI = "https://creativecommons.org/licenses/by-sa/4.0/"
 )
 
 // manifest is a pack's manifest.json.
@@ -65,17 +64,11 @@ func short(commit string) string {
 
 func frequencyManifest(version string, pin listPin) manifest {
 	return manifest{
-		ID: idFrequency, Name: "Portuguese word frequency (subtitles)", Version: version, Type: "frequency",
-		Language: "pt", License: "CC BY-SA 4.0", Format: "freq-csv",
+		ID: lg.freqPack, Name: lg.freqName, Version: version, Type: "frequency",
+		Language: lg.code, License: "CC BY-SA 4.0", Format: "freq-csv",
 		Attribution: "FrequencyWords by Hermit Dave (" + freqURL + ", commit " + short(pin.Commit) + "), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); " +
-			"word forms grouped by the words and tables of English and German Wiktionary (the pt-words pack)",
-		Notice: "How often European Portuguese words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](" + freqURL + ") list for " +
-			"Portuguese (OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + ")). qinqin added the counts of every form of a word to its " +
-			"dictionary form, using the words and tables of the pt-words pack (Wiktionary, CC BY-SA 4.0); a spelling from before the 1990 " +
-			"agreement counts for today's spelling, a verb with clitic pronouns for the verb, and a form that may belong to several words " +
-			"counts for each. A short list of names, subtitle noise and vulgar words takes no count. Words marked as Brazilian keep their " +
-			"rank but never enter the Top decks. The word lists that steer the count were reviewed by agents acting as native-speaker " +
-			"teachers of European Portuguese, not yet by a person.",
+			"word forms grouped by the words and tables of English and German Wiktionary (the " + lg.wordsPack + " pack)",
+		Notice: lg.freqNotice,
 	}
 }
 
