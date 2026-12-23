@@ -30,8 +30,8 @@ A type's `section` is fixed; the paper sets the order. The JLPT types:
 | Type | Section | Item | Stem |
 |---|---|---|---|
 | `kanji-reading` | `vocab` | one question | the sentence, the asked word underlined once as `__…__` |
-| `orthography` | `vocab` | one question | the sentence, the asked word underlined once in kana as `__…__`; the choices are spellings in kanji (N2–N5) |
-| `word-formation` | `vocab` | one question | the sentence with one gap `（　　）` for a prefix, suffix or part of a compound (N2) |
+| `orthography` | `vocab` | one question | the sentence, the asked word underlined once as `__…__` (written for qinqin in kana, with spellings in kanji as the choices; the check enforces only the underline) |
+| `word-formation` | `vocab` | one question | the sentence with one gap `（　　）` (written for qinqin for a prefix, suffix or part of a compound) |
 | `context` | `vocab` | one question | the sentence with one gap `（　　）` |
 | `paraphrase` | `vocab` | one question | the sentence, the word to paraphrase underlined once as `__…__` |
 | `usage` | `vocab` | one question | the word whose use is asked; the choices are sentences using it |

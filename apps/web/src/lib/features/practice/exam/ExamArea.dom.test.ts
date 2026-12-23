@@ -308,6 +308,59 @@ describe('the practice exam area', () => {
 			expect(screen.queryByText(/of 60/)).toBeNull();
 		});
 
+		const twoParts = (level: string, answers: Record<string, number>) =>
+			saved(
+				{},
+				{
+					pack: `ja-exam-${level}`,
+					level,
+					mode: 'full',
+					part: undefined,
+					answers,
+					items: [
+						...exam(NOW).items.map((it) => ({
+							...it,
+							questions: it.questions.map((q) => ({ ...q, explanation: { en: 'Kept.' } }))
+						})),
+						{
+							id: 'r-1',
+							section: 'reading',
+							type: 'short-text',
+							texts: [{ text: '本文。' }],
+							questions: [
+								{
+									id: 'r-1',
+									stem: '問い',
+									choices: ['a', 'b', 'c', 'd'],
+									answer: 1,
+									explanation: { en: 'R.' }
+								}
+							]
+						}
+					]
+				}
+			);
+		const openReport = () =>
+			render(ExamArea, { props: { workspace, route: { view: 'examReport', id: 'R1' } }, context: ctx.context });
+
+		it('scores N4 with both parts as one section, without the minimum per part', async () => {
+			// knowledge right, reading wrong: 1 of 2 → 60 of 120, the N4 pass mark; reading alone would be under 19
+			twoParts('n4', { 'n1-context-0001': 0, 'r-1': 0 });
+			openReport();
+			expect(await screen.findByText('Language knowledge and reading')).toBeTruthy();
+			expect(screen.getByText('60 of 120')).toBeTruthy();
+			expect(screen.getByText(/scaled to the language knowledge and reading section/)).toBeTruthy();
+			expect(screen.queryByText(/under its minimum/)).toBeNull();
+			expect(screen.queryByText(/of 60$/)).toBeNull();
+		});
+
+		it("shows an N2 exam against N2's pass mark", async () => {
+			twoParts('n2', { 'n1-context-0001': 0, 'r-1': 1 });
+			openReport();
+			expect(await screen.findByText(/Pass mark about 60 ·/)).toBeTruthy();
+			expect(screen.getAllByText('60 of 60')).toHaveLength(2);
+		});
+
 		it('still opens when the pack cannot be loaded', async () => {
 			saved({});
 			vi.mocked(getExamPack).mockRejectedValue(new Error('offline'));
