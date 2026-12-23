@@ -252,10 +252,12 @@ model}` (`words` and `grammar` as the missed questions name them). A report show
 
 ## Reports
 
-A report is read from the `exam` event alone: the scores, the results by question type, the missed questions with
+A report is read from the `exam` event: the scores, the results by question type, the missed questions with
 the choice made, the right one and the explanation, the words the missed vocabulary questions test (resolved through
 `POST /api/exam-packs/words` to be added as cards) and the grammar lessons they test, most missed first. Reports are
-listed newest first; a printable view opens every missed question.
+listed newest first; a printable view opens every missed question. An explanation the event does not hold in the
+interface language (a full exam's event has no room for them) comes from the installed pack's question with the same
+id, while its stem, choices and answer are still the event's; else the event's English one shows, or none.
 
 ## Limits
 
