@@ -29,7 +29,7 @@
 	"practice.dictation.sooner": "After a check: the cards of the missed words are now due, so they come up in the next flashcard reviews.",
 	"practice.dictation.title": "Title of the sentence dictation drill on the Practice list and its rounds: the learner hears a sentence they saved and types it.",
 	"practice.dictation.typeFirst": "Shown under the answer field when Check is pressed with nothing typed.",
-	"practice.exam.home.fullLine": "Line under the full exam button. {parts} lists the exam's parts, such as \"Vocabulary, grammar and reading\" or \"Reading and writing\".",
+	"practice.exam.home.fullLine": "Line under the full exam button. {parts} is the exam's section names joined with \" · \", such as \"Reading · Writing\" (each name translated on its own).",
 	"practice.exam.home.later": "Tag on an exam level or part that is not available yet.",
 	"practice.exam.home.partSub": "Row for an exam of one part. {types} is a comma-separated list of question type names.",
 	"practice.exam.listSub": "Practice list row under Practice exams. {levels} is a list of exam levels such as \"N1, N2\".",

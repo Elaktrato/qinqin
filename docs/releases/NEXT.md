@@ -52,3 +52,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
   tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
   Administrators can upload exam packs like other packs.
+- **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
+  one sample HSK 3 exam (`zh-exam-hsk3`): matching replies, words for the gaps, short texts with three choices, and
+  characters typed from pinyin. The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
+  checked by a reviewer who solved them blind; not yet reviewed by a native speaker.

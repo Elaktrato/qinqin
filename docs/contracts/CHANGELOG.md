@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## HSK practice exams (contract 269)
+
+- **Exam packs** (`exam-packs/README.md`): a paper may set `scoring` (`jlpt`, the default, or `hsk`) and `choices`
+  (3 or 4, the default; `sentence-order` keeps 4) and lists its types in its own order. New section `writing` and
+  question types `match-reply` and `word-bank` (bank items: a `bank` of 3 to 7 options, questions answering with a
+  bank index, each option at most once) and `write-character` (a pinyin gap `（yě）` and `accept`, no choices or
+  answer). `items.json` gains their valid and refused cases. `GET /api/exam-packs` adds `scoring`.
+- **`exam` event** (`events/README.md`): `scoring` after `level` when `hsk`; a bank item's copy keeps `bank` and its
+  questions drop `choices`; a typed question keeps `accept`, drops `choices` and `answer`, and its answer is a string.
+- **HSK scores** (`exam-packs/README.md`, Scores): each section taken out of 100, passing at 60% of their total.
+
 ## Practice exams (contract 268)
 
 - **Exam routes** (`exam-packs/README.md`, Routes): `GET /api/exam-packs` (public) lists the installed exam packs with
