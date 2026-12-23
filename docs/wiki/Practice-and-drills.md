@@ -6,7 +6,8 @@ and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
+[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, Spanish, with
+[noun gender, plurals and verb forms](#spanish-grammar-drills) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -258,6 +259,26 @@ own schedule; a right answer is Good, a wrong one Again, and missed items go int
 The articles, person cues and word lists are in `apps/web/src/lib/features/practice/grammarData/pt.json` (CC BY 4.0),
 reviewed by agents acting as native European Portuguese teachers, not yet by a person; the words, their forms and
 meanings come from your Portuguese dictionary (`pt-words`).
+
+## Spanish grammar drills
+
+The same three drills for a Spanish workspace (the Spanish of Spain), built from the words of your cards.
+
+- **Noun gender** shows a noun you study and two buttons, **el** and **la**; after the answer the noun is shown with
+  its article (la casa). A feminine noun that begins with a stressed a takes el in the singular (el agua, el hacha) and
+  is never asked, so the drill never teaches la agua; nouns used only in the plural (gafas), numerals, letters and
+  words the dictionary also lists as nouns (el comer) are not asked either.
+- **Plurals** shows a noun you study that ends in a consonant and whose plural changes a letter or an accent, with its
+  article (la luz), and asks its plural (las ___) among three or four forms: the right one and the ones made by adding
+  -es or -s with and without the word's accents (luces, luzes, luzs; canciones, canciónes; exámenes, examenes;
+  árboles, arboles). A noun whose plural is just -es (ciudades) or -s (casas) is not asked.
+- **Verb forms** shows a verb you study, a tense (present, preterite, imperfect, with its Spanish name: the preterite
+  is the pretérito indefinido) and a person (yo ___, tú ___, él ___, nosotros ___, vosotros ___, ellos ___), and you
+  choose the form among the tense's six forms. Vosotros is asked: it is the plural you of Spain. Verbs said of no
+  person (llover), verbs like gustar and verbs used only with a pronoun (quejarse) are left out.
+
+The articles, person cues and word lists are in `apps/web/src/lib/features/practice/grammarData/es.json` (CC BY 4.0),
+not yet reviewed by a person; the words, their forms and meanings come from your Spanish dictionary (`es-words`).
 
 ## What a drill answer counts for
 

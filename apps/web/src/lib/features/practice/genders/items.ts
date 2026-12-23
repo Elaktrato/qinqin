@@ -5,7 +5,8 @@
 // noun drills or for this one (numerals, приве́т, глава́) are not asked. The item is the noun's entry id.
 //
 // Portuguese (#746, plan P9) asks the same of its two genders through the definite article: o or a, from pt-words'
-// `grammar` attr; the choices are the articles of its drill data and its skip lists leave words out.
+// `grammar` attr; the choices are the articles of its drill data and its skip lists leave words out. Spanish (#207,
+// plan S6) asks el or la the same way, from es-words.
 
 import type { EntryBaseRow } from '#lib/api/types.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
@@ -25,11 +26,11 @@ export interface GenderItemData {
 	gender: Gender;
 	/** Its first meaning, or ''. */
 	gloss: string;
-	/** The study language's primary subtag (ru, pt): the question's lang and the gender names. */
+	/** The study language's primary subtag (ru, pt, es): the question's lang and the gender names. */
 	language: string;
-	/** The genders offered, in order (Russian's three, Portuguese's two). */
+	/** The genders offered, in order (Russian's three, Portuguese's and Spanish's two). */
 	genders: Gender[];
-	/** Each offered gender's definite article (Portuguese o, a), shown as its choice; empty: the gender's name. */
+	/** Each offered gender's definite article (Portuguese o, a; Spanish el, la), shown as its choice; empty: the gender's name. */
 	articles: Partial<Record<Gender, string>>;
 }
 
@@ -38,8 +39,8 @@ export interface GenderOptions {
 	language: string;
 	genders: readonly Gender[];
 	articles: Partial<Record<Gender, string>>;
-	/** Whether the word, or its entry of this gender, is left out. */
-	skipped: (written: string, gender: Gender) => boolean;
+	/** Whether the word, or its entry of this gender, is left out (the entry: Spanish el agua by its IPA). */
+	skipped: (written: string, gender: Gender, base: EntryBaseRow) => boolean;
 }
 
 /** russianGenders: Russian's options from its drill data (or none): three genders by name. */
@@ -66,7 +67,7 @@ export function genderItems(
 		if (g === null || g.pos !== 'noun' || g.number === 'plural-only') continue;
 		const gender = g.gender;
 		if (gender !== 'm' && gender !== 'f' && gender !== 'n') continue;
-		if (!opts.genders.includes(gender) || opts.skipped(base.written, gender)) continue;
+		if (!opts.genders.includes(gender) || opts.skipped(base.written, gender, base)) continue;
 		const stressed = stressOf(base);
 		out.push({
 			key: String(id),

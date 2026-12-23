@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Spanish: the word page, IPA on cards and the gender, plural and verb-form drills (contract 268)
+
+- **`languages/profiles.json`, `es`**: `genderAid` `grammar` (a noun's gender from es-words' `grammar` attr), `ipa`
+  true (its IPA readings follow Show IPA on cards, `settings/ipa-cards.json` gains Spanish cases) and `grammarDrills`
+  `["genders", "plurals", "verb-forms"]`; `wordCounts` stays false (#207, Spanish plan S6).
+- **`drills/README.md`, "Grammar drills"**: Spanish's drill data (`grammarData/es.json`: el, los; la, las; the
+  present, preterite and imperfect with a frame for each of the six persons, vosotros included) read by the parser it
+  shares with Portuguese; `genders` asks el or la and never a feminine noun whose IPA begins with a stressed a (el
+  agua); `plurals` asks a noun ending in a consonant whose plural changes a letter or an accent, with the -es and -s
+  forms of the word with and without its accents (and -ces for -z) as the other choices; `verb-forms` asks six persons.
+  The drill ids and events are unchanged.
+
 ## Lithuanian: profile and accent marks (contract 267)
 
 - **`languages/profiles.json`** gains the `lt` profile (#206): Latin script, `readings: ["stress"]` (the accented

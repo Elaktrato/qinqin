@@ -1,0 +1,220 @@
+// The data of the Romance-language grammar drills, European Portuguese (#746, Portuguese plan P9) and the Spanish of
+// Spain (#207, Spanish plan S6; docs/contracts/drills/README.md, "Grammar drills"): the definite articles of each
+// gender (the gender drill's choices, o and a or el and la, and the plural drill's os and as or los and las), the tenses
+// the verb drill asks and one cue per tense and person (`___` the gap), and the words the drills leave out (in all of
+// them or in one). One parser reads both files; a language's spec says which persons its verb drill teaches (Portuguese
+// leaves out vós, Spain's Spanish teaches vosotros). Written for the project (CC BY 4.0) and reviewed by agents acting as
+// native teachers (REVIEW-pt.md, REVIEW-es.md). A file with a problem is never used: the drills then have no items. The
+// words, genders, plurals and tables come from the installed pt-words or es-words at run time.
+
+import type { EntryBaseRow } from '#lib/api/types.ts';
+import type { Tense } from '#lib/entry/inflection.ts';
+import { GAP } from './drillData';
+
+/** The drills a skip list names. */
+export type RomanceDrill = 'genders' | 'plurals' | 'verb-forms';
+const DRILLS: readonly RomanceDrill[] = ['genders', 'plurals', 'verb-forms'];
+
+/** The two genders, in the order the gender drill offers them. */
+export const ROMANCE_GENDERS = ['m', 'f'] as const;
+export type RomanceGender = (typeof ROMANCE_GENDERS)[number];
+
+/** The persons of a conjugation table a verb drill may teach. */
+export type RomancePerson = '1s' | '2s' | '3s' | '1p' | '2p' | '3p';
+
+/** The tenses a verb drill file may name (teacher review: the A1–B1 tenses). */
+const VERB_TENSES = ['present', 'preterite', 'imperfect'] as const;
+export type RomanceTense = (typeof VERB_TENSES)[number] & Tense;
+
+/** What a language's file must hold. */
+export interface RomanceSpec {
+	/** The primary subtag the file is written for (its `language`). */
+	language: string;
+	/** The persons the verb drill teaches, in table order: one frame each per tense. */
+	persons: readonly RomancePerson[];
+	/**
+	 * Whether a feminine noun that begins with a stressed a takes the masculine singular article (Spanish el agua, el
+	 * hacha): such a noun is not asked by its article or plural, since the gender drill's la would be wrong.
+	 */
+	stressedAArticle: boolean;
+}
+
+/** Portuguese: eu, tu, ele, nós, eles (vós is not taught, #745). */
+export const PT_SPEC: RomanceSpec = {
+	language: 'pt',
+	persons: ['1s', '2s', '3s', '1p', '3p'],
+	stressedAArticle: false
+};
+/** The Spanish of Spain: yo, tú, él, nosotros, vosotros, ellos (#207: vosotros is taught). */
+export const ES_SPEC: RomanceSpec = {
+	language: 'es',
+	persons: ['1s', '2s', '3s', '1p', '2p', '3p'],
+	stressedAArticle: true
+};
+
+export interface RomanceDrillData {
+	language: string;
+	/** The persons the verb drill asks (the spec's). */
+	persons: readonly RomancePerson[];
+	/** Whether a feminine noun with a stressed initial a is left out (the spec's). */
+	stressedAArticle: boolean;
+	/**
+	 * The words left out, by their letters (lowercased, accents kept): `all`, or per drill. In the gender and plural drills
+	 * an entry `word:detail` leaves out only the entries of the word with that gender (`cor:m`) or that plural (`cão:cãos`):
+	 * a homograph entry with a wrong article or plural, beside the right one (entry ids differ between servers).
+	 */
+	skip: { all: Set<string> } & Record<RomanceDrill, Set<string>>;
+	/** Each gender's definite article, singular and plural (o, os; a, as / el, los; la, las). */
+	articles: Record<RomanceGender, { singular: string; plural: string }>;
+	/** The tenses the verb drill asks, in the order of the file. */
+	verbTenses: RomanceTense[];
+	/** Per tense and person (the spec's persons), one cue with one gap. */
+	verbFrames: Record<RomanceTense, Partial<Record<RomancePerson, string>>>;
+}
+
+const MAX_TEXT = 200;
+const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && v.length <= MAX_TEXT;
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** romanceKey: a word's key in the lists, lowercased with its accents kept (pôr is not por, sí is not si). */
+export const romanceKey = (s: string): string => s.normalize('NFC').toLowerCase();
+
+function wordSet(v: unknown, details: boolean): Set<string> | null {
+	if (!Array.isArray(v) || !v.every(isText)) return null;
+	if (v.some((w) => w.split(':').length > (details ? 2 : 1) || w.split(':').some((part) => part.trim() === '')))
+		return null;
+	return new Set(v.map(romanceKey));
+}
+
+/** The drills whose skip entries may name a detail (a gender, a plural). */
+const DETAILED: ReadonlySet<RomanceDrill> = new Set(['genders', 'plurals']);
+
+function parseSkip(raw: unknown): RomanceDrillData['skip'] | null {
+	if (!isObject(raw) || !Object.keys(raw).every((k) => k === 'all' || DRILLS.includes(k as RomanceDrill)))
+		return null;
+	const all = wordSet(raw.all ?? [], false);
+	if (all === null) return null;
+	const out = { all } as RomanceDrillData['skip'];
+	for (const d of DRILLS) {
+		const set = wordSet(raw[d] ?? [], DETAILED.has(d));
+		if (set === null) return null;
+		out[d] = set;
+	}
+	return out;
+}
+
+function parseArticles(raw: unknown): RomanceDrillData['articles'] | null {
+	if (!isObject(raw) || Object.keys(raw).length !== ROMANCE_GENDERS.length) return null;
+	const out = {} as RomanceDrillData['articles'];
+	for (const g of ROMANCE_GENDERS) {
+		const pair = raw[g];
+		if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(isText)) return null;
+		out[g] = { singular: pair[0], plural: pair[1] };
+	}
+	return out;
+}
+
+function parseFrames(
+	rawTenses: unknown,
+	rawFrames: unknown,
+	persons: readonly RomancePerson[]
+): Pick<RomanceDrillData, 'verbTenses' | 'verbFrames'> | null {
+	if (!Array.isArray(rawTenses) || rawTenses.length === 0 || !isObject(rawFrames)) return null;
+	if (new Set(rawTenses).size !== rawTenses.length) return null;
+	if (!rawTenses.every((t) => VERB_TENSES.includes(t))) return null;
+	const tenses = rawTenses as RomanceTense[];
+	if (Object.keys(rawFrames).length !== tenses.length) return null;
+	const frames = {} as RomanceDrillData['verbFrames'];
+	for (const tense of tenses) {
+		const rows = rawFrames[tense];
+		if (!isObject(rows) || Object.keys(rows).length !== persons.length) return null;
+		const out: Partial<Record<RomancePerson, string>> = {};
+		for (const p of persons) {
+			const f = rows[p];
+			if (!isText(f) || f.split(GAP).length !== 2) return null;
+			out[p] = f;
+		}
+		frames[tense] = out;
+	}
+	return { verbTenses: tenses, verbFrames: frames };
+}
+
+/** parseRomanceDrillData: a language's drill data file, or null when anything in it is wrong. */
+export function parseRomanceDrillData(raw: unknown, spec: RomanceSpec): RomanceDrillData | null {
+	if (!isObject(raw) || raw.version !== 1 || raw.humanReviewed !== false) return null;
+	if (!isText(raw.language) || !isText(raw.license) || typeof raw.attribution !== 'string' || raw.attribution === '')
+		return null;
+	if (raw.language !== spec.language) return null;
+	const skip = parseSkip(raw.skip);
+	const articles = parseArticles(raw.articles);
+	const verbs = parseFrames(raw.verbTenses, raw.verbFrames, spec.persons);
+	if (skip === null || articles === null || verbs === null) return null;
+	return {
+		language: raw.language,
+		persons: spec.persons,
+		stressedAArticle: spec.stressedAArticle,
+		skip,
+		articles,
+		...verbs
+	};
+}
+
+/**
+ * romanceSkipped: whether a drill leaves out a word (its dictionary form, by its letters), or the entry of the word
+ * with this `detail` (its gender in the gender drill, its plural in the plural drill).
+ */
+export function romanceSkipped(
+	data: Pick<RomanceDrillData, 'skip'>,
+	drill: RomanceDrill,
+	written: string,
+	detail?: string
+): boolean {
+	const key = romanceKey(written);
+	if (data.skip.all.has(key) || data.skip[drill].has(key)) return true;
+	return detail !== undefined && data.skip[drill].has(`${key}:${romanceKey(detail)}`);
+}
+
+/**
+ * startsWithStressedA: whether a word begins with a stressed a sound (agua, hacha, águila, aula): its IPA reading
+ * begins with ˈa (the h is silent), or, without one, its letters begin with á or há.
+ */
+export function startsWithStressedA(base: Pick<EntryBaseRow, 'written' | 'readings'>): boolean {
+	const ipa = base.readings.find((r) => r.type.trim().toLowerCase() === 'ipa')?.value;
+	if (ipa !== undefined) {
+		const sound = ipa.trim().replace(/^[/[]/u, '');
+		return sound.startsWith('ˈa') || (sound.startsWith('a') && !sound.includes('ˈ'));
+	}
+	return /^h?á/u.test(base.written.normalize('NFC').toLowerCase());
+}
+
+/**
+ * takesMasculineArticle: a feminine noun of a language whose spec says so that begins with a stressed a (el agua): the
+ * drills leave it out, never teaching la agua.
+ */
+export function takesMasculineArticle(
+	data: Pick<RomanceDrillData, 'stressedAArticle'>,
+	gender: string,
+	base: Pick<EntryBaseRow, 'written' | 'readings'>
+): boolean {
+	return data.stressedAArticle && gender === 'f' && startsWithStressedA(base);
+}
+
+const primary = (language: string): string => language.trim().toLowerCase().split(/[-_]/)[0];
+
+/** isRomanceDrillLanguage: whether a workspace language has a file of these drills (Portuguese, Spanish). */
+export function isRomanceDrillLanguage(language: string): boolean {
+	const p = primary(language);
+	return p === 'pt' || p === 'es';
+}
+
+/** loadRomanceDrillData: the grammar drills' data for a workspace language, or null for another language. */
+export async function loadRomanceDrillData(language: string): Promise<RomanceDrillData | null> {
+	switch (primary(language)) {
+		case 'pt':
+			return parseRomanceDrillData((await import('./pt.json')).default, PT_SPEC);
+		case 'es':
+			return parseRomanceDrillData((await import('./es.json')).default, ES_SPEC);
+		default:
+			return null;
+	}
+}

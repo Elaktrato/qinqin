@@ -63,8 +63,8 @@ answer and counts nowhere.
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
 `lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
-`case-endings` (Russian, #722, "Grammar drills" below), `plurals` and `verb-forms` (Portuguese, #746, "Grammar
-drills"). Go `drills.IDs` and the web's `DRILL_IDS`
+`case-endings` (Russian, #722, "Grammar drills" below), `plurals` and `verb-forms` (Portuguese, #746, and Spanish,
+#207, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill
@@ -132,6 +132,23 @@ gender's definite articles (`m`: o, os; `f`: a, as), the tenses the verb drill a
   falamos), never one of the cell's own forms, at least three, in an order fixed by the item. The items come verb by
   verb in passes, each verb one slot (tense × person, in that order) further on in the next pass. `given` is the form
   picked.
+
+**Spanish (#207, the Spanish of Spain)** lists the same three, read by the same parser
+(`grammarData/romance.ts`, one spec per language). Its drill data (`grammarData/es.json`) holds `m`: el, los; `f`: la,
+las, the same three tenses (the preterite being Spain's pretérito indefinido) with a frame for each of six persons
+(`1s` … `3p`, `vosotros ___` included: Spain teaches vosotros) and the same skip lists. A file whose `language` is not
+the spec's, or whose frames do not name exactly the spec's persons, is not used.
+
+- **`genders`** (Spanish): as Portuguese, with the choices el and la; a feminine noun whose IPA reading begins with a
+  stressed a (`ˈa`, the h being silent; without IPA, a written á or há) is never asked, since it takes el (el agua,
+  el hacha), and the skip list names the common ones too.
+- **`plurals`** (Spanish): a noun with gender `m` or `f`, exactly one plural, no space or hyphen, ending in a
+  consonant other than -s and -x, not a feminine noun that takes el. The choices are the plural and the forms made by
+  adding -es and -s to the word as written and with its acute accents dropped (-z also as -ces: luz: luces, luzes,
+  luzs; canción: canciones, canciónes, cancións; examen: exámenes, examenes, examens; árbol: árboles, arboles, árbols),
+  never one of the entry's own forms, at most four and at least three, so a noun whose plural is just -es (ciudad,
+  tren) is not asked.
+- **`verb-forms`** (Spanish): as Portuguese, with the six persons; the choices are up to six forms.
 
 ## Schedule (`schedule.json`)
 

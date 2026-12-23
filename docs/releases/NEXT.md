@@ -34,6 +34,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   28 at ≈ B1, each with example sentences, gap and word-order exercises. Latin American forms are named as such, never
   taught as the norm; the levels are estimates. Written by an AI model and reviewed by AI agents acting as native
   teachers; no person has reviewed them yet.
+- **Spanish word page and drills (#207).** A Spanish word's page names its gender, plural and feminine, labels words
+  and spellings of Latin America and old spellings with the word of Spain linked, and shows verb tables with
+  vosotros and Spain's names of the tenses; its IPA shows on cards with the answer (Settings → Reading aids → IPA on
+  cards). Practice gains three Spanish drills: noun gender (el or la, never la agua), plurals that change a letter or
+  an accent (luz, luces; examen, exámenes) and verb forms in the present, preterite and imperfect for all six persons.
+  The drills' word lists await review by AI agents acting as native teachers; no person has reviewed them yet.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

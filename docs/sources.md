@@ -389,6 +389,19 @@ kaikki.org, CC BY-SA 4.0), which keep their own licence. **Reviewed by agents ac
 teachers, not yet by a person** (two teachers and an adjudicator; notes: `grammarData/REVIEW-pt.md`); `humanReviewed`
 stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Spanish grammar drills (#207)
+
+`apps/web/src/lib/features/practice/grammarData/es.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the Spanish grammar drills (the Spanish of Spain): the definite articles of the gender and plural drills (el,
+los; la, las), the tenses and person cues of the verb drill (yo ___, tú ___ … vosotros ___) and the words the drills
+leave out (plural forms and nominalised infinitives the dictionary lists as nouns, letters, numerals, function words,
+feminine nouns that take el, loanword plurals, verbs said of no person, verbs like gustar and verbs used only with a
+pronoun). The **project chose and wrote it** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"); it holds no meaning,
+gender, plural or table of any dictionary: the drills read those at run time from the installed `es-words` and meaning
+packs (Wiktionary via kaikki.org, CC BY-SA 4.0), which keep their own licence. **Awaiting review by agents acting as
+native teachers of the Spanish of Spain, and not yet reviewed by a person** (notes: `grammarData/REVIEW-es.md`);
+`humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json` and `pt.json` (embedded in the server) give words their **topics** (49

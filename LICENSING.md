@@ -142,6 +142,14 @@ gender, plural or table of Wiktionary or any other dictionary: the drills read t
 packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as native European Portuguese teachers,
 not yet by a person (`REVIEW-pt.md` beside it).
 
+### The Spanish grammar drills' data: CC BY 4.0
+
+The data of the Spanish grammar drills (`apps/web/src/lib/features/practice/grammarData/es.json`, #207: the articles,
+the tenses and person cues of the verb drill and the words the drills leave out) is chosen and written by the project
+and is under CC BY 4.0, with the `NOTICE` beside it and the credit in the file (rule i). It copies no meaning, gender,
+plural or table of Wiktionary or any other dictionary: the drills read those at run time from the installed packs,
+which keep their own licence (CC BY-SA 4.0). Not yet reviewed by a person (`REVIEW-es.md` beside it).
+
 ### The topic labels: CC BY-SA 4.0
 
 The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json` and `pt.json` (#747)) are written for the project
