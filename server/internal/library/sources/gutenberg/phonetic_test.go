@@ -210,8 +210,12 @@ func TestGutenbergBrowseLithuanian(t *testing.T) {
 			t.Errorf("language of %s = %q", r.SourceID, r.Language)
 		}
 	}
-	if !slices.Contains(Languages(), "lt") {
-		t.Errorf("Languages() = %v", Languages())
+	if r, err := f.ad.Describe(context.Background(), "3001"); err != nil || r.Language != "lt" {
+		t.Errorf("describe 3001 = %+v, %v", r, err)
+	}
+	// A catalog value naming two served languages files the work under the first.
+	if got := languageOf("de; lt"); got != "de" {
+		t.Errorf(`languageOf("de; lt") = %q`, got)
 	}
 }
 

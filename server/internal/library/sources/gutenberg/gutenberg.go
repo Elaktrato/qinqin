@@ -138,19 +138,9 @@ func languageOf(field string) string {
 	return ""
 }
 
-// languages are the catalog languages the Gutenberg source serves, in the order the sources list shows them.
-var languages = []string{"zh", "ja", "de", "ru", "pt", "es", "lt"}
-
-var browseLanguages = func() map[string]bool {
-	m := map[string]bool{}
-	for _, l := range languages {
-		m[l] = true
-	}
-	return m
-}()
-
-// Languages returns the catalog languages the Gutenberg source serves (a copy).
-func Languages() []string { return slices.Clone(languages) }
+// browseLanguages are the catalog languages the Gutenberg source serves. The sources list
+// (internal/api sourceInfo) shows those a workspace's Reader takes; Spanish is not one yet (#207).
+var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "es": true, "lt": true}
 
 var requiredColumns = []string{"Text#", "Type", "Title", "Language", "Authors"}
 
@@ -371,7 +361,7 @@ func (a *adapter) Browse(ctx context.Context, language, seed string, limit int) 
 	return out, nil
 }
 
-// work returns the catalog's Chinese, Japanese, German, Russian or Portuguese text sourceID, or
+// work returns the catalog's text sourceID in one of browseLanguages, or
 // ErrNotFound; it downloads nothing but the (cached) catalog.
 func (a *adapter) work(ctx context.Context, sourceID string) (*work, error) {
 	if !idPattern.MatchString(sourceID) {
@@ -383,7 +373,7 @@ func (a *adapter) work(ctx context.Context, sourceID string) (*work, error) {
 	}
 	w := cat.byID[sourceID]
 	if w == nil {
-		return nil, fmt.Errorf("gutenberg: #%s is not a Chinese, Japanese, German, Russian or Portuguese text: %w", sourceID, sources.ErrNotFound)
+		return nil, fmt.Errorf("gutenberg: #%s is not a text in a language this source serves: %w", sourceID, sources.ErrNotFound)
 	}
 	return w, nil
 }

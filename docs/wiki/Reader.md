@@ -135,7 +135,7 @@ Next to **Add to deck** every popup entry has an **I know this** toggle (a check
 
 ## Display settings
 
-The **Display** tab of the side rail holds the reading display (for Chinese, Japanese and Russian books, and books with ruby). The settings are saved per workspace, so they follow you across devices. For Chinese books it also holds the **Script** choice (original, simplified or traditional), kept in this browser.
+The **Display** tab of the side rail holds the reading display (for Chinese, Japanese, Russian and Lithuanian books, and books with ruby). The settings are saved per workspace, so they follow you across devices. For Chinese books it also holds the **Script** choice (original, simplified or traditional), kept in this browser.
 
 - **Book ruby** (only for books that have ruby): the reading marks printed in the book.
 - **Readings over words**: Never (default), Always or Smart. Chinese words get pinyin; Japanese words with kanji get furigana over the kanji only. A reading is left out when the app cannot align it with certainty; it never guesses. Your own edited readings are used. With pinyin (or bopomofo, or romaji) hidden in Settings → Reading aids → **Romanisation**, no reading of that kind is drawn, the book's own ruby included, and the lookup popup and phone sheet leave it out too; furigana keeps this setting.
