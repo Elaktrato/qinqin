@@ -10,14 +10,14 @@ import (
 // TestBundledPacksKeepEveryGrammarPackOfALanguage (#766): a grammar pack's
 // explanation language does not narrow seeding: a Russian server without
 // German meanings still gets ru-grammar-de, and a German one without Croatian
-// meanings de-grammar-hr.
+// meanings de-grammar-hr (and de-grammar-en, which translates it).
 func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 	root := filepath.Join("..", "..", "..", "plugins", "data")
 	for language, want := range map[string][]string{
 		"ru": {"ru-grammar", "ru-grammar-de"},
 		"pt": {"pt-grammar", "pt-grammar-de"},
 		"es": {"es-grammar", "es-grammar-de"},
-		"de": {"de-grammar-hr"},
+		"de": {"de-grammar-hr", "de-grammar-en"},
 	} {
 		found, err := bundledPacks([]string{root}, seedchoice.Choice{Languages: []string{language}}, "", nil)
 		if err != nil {

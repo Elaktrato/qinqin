@@ -1,0 +1,1441 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "The state passive with sein (Die Tür ist geöffnet.) vs. the process passive with werden",
+      "lesson": {
+        "id": "b2-zustandspassiv",
+        "level": "b2",
+        "title": "The state passive: Die Tür ist geöffnet",
+        "summary": "The state passive (Zustandspassiv) is built with sein and the past participle and describes the result of an action. The process passive with werden describes the action itself.",
+        "pattern": [
+          "Subjekt + sein + ... + Partizip II",
+          "Die Tür ist geöffnet. / Die Tür wird geöffnet."
+        ],
+        "body": [
+          "German has two kinds of passive. The process passive (Vorgangspassiv) is built with werden and describes something happening: Die Tür wird geöffnet means someone is opening the door right now. The state passive (Zustandspassiv) is built with sein and the past participle (Partizip II): Die Tür ist geöffnet means the door is open, as the result of something done earlier. The form of sein stands in second position and the participle goes to the end, as in any German sentence with a two-part verb.",
+          "The state passive is used mainly in two tenses: the present (ist geöffnet) and the simple past (war geöffnet). Words like schon, noch or seit acht Uhr are typical, because they describe a state. It only works with verbs whose action leaves a lasting result: öffnen, schließen, reparieren, reservieren, putzen, kochen. The participle takes no ending here, because it is part of the predicate, just like the adjective in Die Tür ist offen.",
+          "English uses \"is\" + participle for both ideas, so \"The door is opened\" can mean either a state or a process. German keeps them apart, so ask yourself: am I describing a process or a result? If something is happening right now, use werden. The doer with von almost always goes with the werden passive, as in the contrast example Die Straße wird von einer Baufirma repariert: the work is still going on.",
+          "In the second contrast example, Das Auto ist gestern repariert worden, you see the werden passive in the Perfekt (the German past tense formed with haben or sein): ist ... repariert worden. Here ist belongs to the Perfekt, and worden shows that this is an action that happened yesterday. Without worden the sentence would only describe a state. Watch out: in the passive you write worden, not geworden."
+        ],
+        "examples": [
+          {
+            "id": "b2-zustandspassiv-1",
+            "text": "Das Geschäft ist seit acht Uhr geöffnet.",
+            "translation": "The shop has been open since eight o'clock.",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "werden",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-2",
+            "text": "Die Fenster sind schon geputzt.",
+            "translation": "The windows have already been cleaned.",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-3",
+            "text": "Der Tisch ist für zwei Personen reserviert.",
+            "translation": "The table is reserved for two people.",
+            "focus": "reserviert",
+            "distractors": [
+              "reservieren",
+              "reservierte",
+              "reservierst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-4",
+            "text": "Die Straße wird von einer Baufirma repariert.",
+            "translation": "The road is being repaired by a construction company.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "hat",
+              "wirst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-5",
+            "text": "Als wir ankamen, war das Essen schon gekocht.",
+            "translation": "When we arrived, the food was already cooked.",
+            "focus": "war",
+            "distractors": [
+              "hatte",
+              "waren",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-zustandspassiv-6",
+            "text": "Das Auto ist gestern repariert worden.",
+            "translation": "The car was repaired yesterday.",
+            "focus": "worden",
+            "distractors": [
+              "geworden",
+              "wurde",
+              "werden"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Alternatives to the passive: man, sich lassen, -bar, sein + zu",
+      "lesson": {
+        "id": "b2-passive-alternatives",
+        "level": "b2",
+        "title": "Alternatives to the passive: man, sich lassen, -bar, sein + zu",
+        "summary": "Instead of the passive with werden, German often uses man, sich lassen + infinitive, adjectives ending in -bar, or sein + zu + infinitive.",
+        "pattern": [
+          "man + Verb (3rd person singular)",
+          "Subjekt + lässt sich + ... + Infinitiv",
+          "Subjekt + ist + ... + zu + Infinitiv"
+        ],
+        "body": [
+          "The passive with werden often sounds formal, so German uses alternatives in both speech and writing. The simplest is man with an active verb: Hier spricht man Deutsch, German is spoken here. Man is like English \"one\" or the general \"you\" or \"they\", but much more common. It is always nominative, and the verb is in the third person singular.",
+          "When you want to say that something can be done, you have three options. Sich lassen + infinitive: Das Fenster lässt sich leicht öffnen, the window opens easily. An adjective ending in -bar, formed from transitive verbs (verbs with an accusative object): lesbar, trinkbar, machbar (Diese Schrift ist kaum lesbar). It works much like English -able: readable, drinkable, doable. Sein + zu + infinitive: Das Problem ist leicht zu lösen, the problem is easy to solve. All three mean roughly kann ... werden.",
+          "Sein + zu + infinitive has a second meaning: something must or has to be done. Der Antrag ist bis Freitag abzugeben means the application has to be handed in by Friday. Context tells you which meaning is meant; instructions, rules and notices usually express an obligation. English has the same pattern in \"The form is to be returned by Friday\". With separable verbs, zu goes between the prefix and the stem and is written as one word: abzugeben, anzumelden. A common mistake is zu abgeben.",
+          "In the contrast example Ich lasse das Fahrrad reparieren there is no sich. Here lassen means to have something done by someone else: I am having my bike repaired, I am not fixing it myself. Lässt sich, where nobody is getting someone else to do the job, only says that something is possible: Das Fahrrad lässt sich reparieren, the bike can be repaired."
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-alternatives-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "German is spoken here.",
+            "focus": "man",
+            "distractors": [
+              "es",
+              "sich",
+              "wird"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-2",
+            "text": "Das Fenster lässt sich leicht öffnen.",
+            "translation": "The window opens easily.",
+            "focus": "lässt sich",
+            "distractors": [
+              "lässt es",
+              "wird sich",
+              "ist sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-3",
+            "text": "Diese Schrift ist kaum lesbar.",
+            "translation": "This handwriting is barely legible.",
+            "focus": "lesbar",
+            "distractors": [
+              "lesend",
+              "lesbaren",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-4",
+            "text": "Der Antrag ist bis Freitag abzugeben.",
+            "translation": "The application must be submitted by Friday.",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-5",
+            "text": "Die Rechnung ist sofort zu bezahlen.",
+            "translation": "The bill is to be paid immediately.",
+            "focus": "zu bezahlen",
+            "distractors": [
+              "bezahlen",
+              "zu bezahlt",
+              "bezahlt zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-6",
+            "text": "Ich lasse das Fahrrad reparieren.",
+            "translation": "I'm having my bike repaired.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "lasst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man",
+          "lassen",
+          "sich",
+          "sein",
+          "zu"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Konjunktiv I in reported speech (Er sagt, er sei krank / habe keine Zeit)",
+      "lesson": {
+        "id": "b2-konjunktiv-i",
+        "level": "b2",
+        "title": "Konjunktiv I in reported speech: er sei, er habe",
+        "summary": "With Konjunktiv I you report what someone else said without vouching for it. It is typical of the news and official texts: Er sagt, er sei krank.",
+        "pattern": [
+          "Er sagt, er sei / habe / komme ...",
+          "Er sagt, dass er krank sei.",
+          "Sie sagen, sie hätten ... (when Konjunktiv I = indicative)"
+        ],
+        "body": [
+          "Konjunktiv I is used in reported speech (indirekte Rede): it lets you pass on what someone else said without claiming that it is true. You meet it in the news, in newspapers and in official texts. Er sagt, er sei krank means he says he is ill, but the person reporting it does not guarantee it. English has no special verb form for this; it uses words like \"allegedly\" or \"according to him\", or simply shifts the tense (he said he was ill).",
+          "Konjunktiv I is formed from the infinitive stem plus the endings -e, -est, -e, -en, -et, -en. In practice the third person singular is by far the most common: er habe, er komme, er könne, er werde. Sein is irregular: ich sei, du seist, er sei, wir seien, ihr seiet, sie seien. The conjunction dass can be left out; then the verb stands in second position (Er sagt, er sei krank). With dass it goes to the end (Er sagt, dass er krank sei).",
+          "When the Konjunktiv I form looks the same as the normal present tense, which often happens in the plural (sie haben, wir kommen), Konjunktiv II is used instead: Die Nachbarn behaupten, sie hätten nichts gehört. For the past you use sei or habe with the past participle: Der Fahrer sei zu schnell gefahren. Verbs that form their Perfekt with sein keep sei, not habe. For the future you use werde: Die Firma werde neue Stellen schaffen. Note that German does not shift the tense back the way English does: he said he was ill is er sagte, er sei krank, not er war.",
+          "The contrast example shows direct speech: Er sagte: „Ich bin heute krank.“ The words are quoted exactly, in quotation marks, so the normal form bin is used. Konjunktiv I only comes in when you report the sentence: Er sagte, er sei heute krank. In everyday conversation Germans often use the normal indicative or Konjunktiv II in reported speech, but in writing and in the news Konjunktiv I is expected."
+        ],
+        "examples": [
+          {
+            "id": "b2-konjunktiv-i-1",
+            "text": "Er sagt, er sei krank.",
+            "translation": "He says he is ill.",
+            "focus": "sei",
+            "distractors": [
+              "seie",
+              "sein",
+              "seist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-2",
+            "text": "Die Ministerin erklärte, sie habe keine Zeit für Interviews.",
+            "translation": "The minister stated that she had no time for interviews.",
+            "focus": "habe",
+            "distractors": [
+              "habest",
+              "habt",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-3",
+            "text": "Der Sprecher sagte, die Firma werde bald neue Stellen schaffen.",
+            "translation": "The spokesman said the company would soon create new jobs.",
+            "focus": "werde",
+            "distractors": [
+              "werden",
+              "wirst",
+              "würden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-4",
+            "text": "Die Nachbarn behaupten, sie hätten nichts gehört.",
+            "translation": "The neighbours claim they didn't hear anything.",
+            "focus": "hätten",
+            "distractors": [
+              "hättest",
+              "hättet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-5",
+            "text": "Marko meint, er könne morgen nicht kommen.",
+            "translation": "Marko says he won't be able to come tomorrow.",
+            "focus": "könne",
+            "distractors": [
+              "können",
+              "könnest",
+              "konnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-6",
+            "text": "Die Polizei teilte mit, der Fahrer sei zu schnell gefahren.",
+            "translation": "The police announced that the driver had been going too fast.",
+            "focus": "sei",
+            "distractors": [
+              "habe",
+              "seien",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-7",
+            "text": "Er sagte: „Ich bin heute krank.“",
+            "translation": "He said, \"I'm ill today.\"",
+            "focus": "bin",
+            "distractors": [
+              "sei",
+              "ist",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben",
+          "werden",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Participles as adjectives (das schlafende Kind, das gekochte Ei)",
+      "lesson": {
+        "id": "b2-participle-adjectives",
+        "level": "b2",
+        "title": "Participles as adjectives: das schlafende Kind, das gekochte Ei",
+        "summary": "The present participle (schlafend) has an active meaning; the past participle (gekocht) usually a passive one. In front of a noun, both take adjective endings.",
+        "pattern": [
+          "Artikel + Infinitiv + d + Endung + Nomen (das schlafende Kind)",
+          "Artikel + Partizip II + Endung + Nomen (das gekochte Ei)"
+        ],
+        "body": [
+          "The present participle (Partizip I) is the infinitive plus -d: schlafen, schlafend; lachen, lachend. It corresponds to the English -ing form used as an adjective and has an active meaning, describing something going on at the same time: das schlafende Kind is the sleeping child. In German it is an ordinary adjective and takes the usual endings.",
+          "The past participle (Partizip II) used as an adjective usually has a passive, completed meaning: das gekochte Ei is the boiled egg, das gestohlene Fahrrad the stolen bike. This works just like English \"boiled\" or \"stolen\". With verbs that form their Perfekt with sein and describe a change of state or a completed movement, the past participle has an active meaning: der angekommene Zug is the train that has arrived.",
+          "When a participle stands in front of a noun, it takes endings like any adjective: das schlafende Kind, ein schlafendes Kind, mit dem schlafenden Kind, die steigenden Preise. English adjectives never change, so the most common mistake is leaving out the ending or choosing the wrong one. Also remember that the present participle always has a d: schlafende, not schlafene.",
+          "In the contrast example Das Ei ist schon gekocht, the participle comes after sein as part of the predicate. Then it has no ending, just like the adjective in Das Ei ist weich. Only a participle in front of a noun takes an ending: das gekochte Ei."
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-adjectives-1",
+            "text": "Weck das schlafende Kind nicht auf!",
+            "translation": "Don't wake the sleeping child!",
+            "focus": "schlafende",
+            "distractors": [
+              "geschlafene",
+              "schlafenden",
+              "schlafend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-2",
+            "text": "Zum Frühstück esse ich gern ein gekochtes Ei.",
+            "translation": "For breakfast I like to have a boiled egg.",
+            "focus": "gekochtes",
+            "distractors": [
+              "gekochte",
+              "gekochten",
+              "kochen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-3",
+            "text": "Die steigenden Preise machen vielen Familien Sorgen.",
+            "translation": "Rising prices are worrying many families.",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-4",
+            "text": "Das gestohlene Fahrrad wurde im Park gefunden.",
+            "translation": "The stolen bike was found in the park.",
+            "focus": "gestohlene",
+            "distractors": [
+              "stehlende",
+              "gestohlenen",
+              "gestohlen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-5",
+            "text": "Das Ei ist schon gekocht.",
+            "translation": "The egg is already boiled.",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochte",
+              "gekochtes",
+              "gekochten"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-6",
+            "text": "Wir sprachen mit den streikenden Arbeitern.",
+            "translation": "We talked to the striking workers.",
+            "focus": "streikenden",
+            "distractors": [
+              "gestreikten",
+              "streikende",
+              "streikend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Extended participle phrases (der seit Jahren geplante Bau)",
+      "lesson": {
+        "id": "b2-extended-attribute",
+        "level": "b2",
+        "title": "Extended participle phrases: der seit Jahren geplante Bau",
+        "summary": "In written German a whole group of words ending in a participle can stand in front of a noun. It is easiest to read it as a shortened relative clause.",
+        "pattern": [
+          "Artikel + (Ergänzungen) + Partizip + Endung + Nomen",
+          "der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"
+        ],
+        "body": [
+          "In written German, especially in newspapers and specialist texts, a whole group of words describing a noun can stand in front of it: der seit Jahren geplante Bau. This is an extended participle phrase (erweitertes Partizipialattribut). Between the article and the noun come the extra details, and at the end, just before the noun, the participle with an adjective ending. English can do this only on a small scale (\"the long-planned project\"); German can pack in much more.",
+          "The easiest way to understand such a phrase is to turn it into a relative clause: der seit Jahren geplante Bau means der Bau, der seit Jahren geplant ist, the construction work that has been planned for years. A past participle gives a passive meaning (die von der Regierung beschlossenen Maßnahmen, the measures decided by the government), a present participle an active one (der seit einer Stunde wartende Kunde, the customer who has been waiting for an hour). A useful reading rule: if the article is not followed directly by a noun, look further along for the participle and the noun, and link them to the article first.",
+          "English usually puts this kind of information after the noun (\"the measures decided by the government\"), so when you translate, a relative clause or a phrase after the noun normally works best. Watch the participle's ending: it depends on the article, case and number, exactly as with adjectives: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
+          "The contrast example says the same thing with a relative clause: Der Bau, der seit Jahren geplant ist, beginnt im Mai. In the relative clause the participle stands with sein as part of the predicate and has no ending. In speech the relative clause is far more common; the extended participle phrase is typical of written German."
+        ],
+        "examples": [
+          {
+            "id": "b2-extended-attribute-1",
+            "text": "Der seit Jahren geplante Bau beginnt im Mai.",
+            "translation": "The construction work planned for years starts in May.",
+            "focus": "geplante",
+            "distractors": [
+              "planende",
+              "geplanten",
+              "geplant"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-2",
+            "text": "Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.",
+            "translation": "The measures decided by the government apply from Monday.",
+            "focus": "beschlossenen",
+            "distractors": [
+              "beschlossene",
+              "beschließenden",
+              "beschlossen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-3",
+            "text": "Wir sprechen mit dem seit einer Stunde wartenden Kunden.",
+            "translation": "We're talking to the customer who has been waiting for an hour.",
+            "focus": "wartenden",
+            "distractors": [
+              "gewarteten",
+              "wartende",
+              "wartend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-4",
+            "text": "Das gestern im Bundestag diskutierte Gesetz ist umstritten.",
+            "translation": "The law debated in the Bundestag yesterday is controversial.",
+            "focus": "diskutierte",
+            "distractors": [
+              "diskutierende",
+              "diskutierten",
+              "diskutiert"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-5",
+            "text": "Die immer stärker steigenden Mieten sind ein großes Problem.",
+            "translation": "Rents that keep rising ever more steeply are a big problem.",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-6",
+            "text": "Der Bau, der seit Jahren geplant ist, beginnt im Mai.",
+            "translation": "The construction work, which has been planned for years, starts in May.",
+            "focus": "geplant",
+            "distractors": [
+              "geplante",
+              "geplanten",
+              "planende"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Nominal style: turning verbs into nouns (bei der Ankunft = als wir ankamen)",
+      "lesson": {
+        "id": "b2-nominalisation",
+        "level": "b2",
+        "title": "Nominal style: bei der Ankunft instead of als wir ankamen",
+        "summary": "In formal and written German a subordinate clause often becomes a noun with a preposition: als wir ankamen becomes bei der Ankunft.",
+        "pattern": [
+          "als / wenn ... → bei + Dativ",
+          "nachdem ... → nach + Dativ, während ... → während + Genitiv",
+          "Verb + Subjekt → Nomen + Genitiv (die Ankunft des Zuges)"
+        ],
+        "body": [
+          "In formal and written German, a noun with a preposition often replaces a subordinate clause. This is called nominal style (Nominalstil): Als wir ankamen, war es dunkel becomes Bei der Ankunft war es dunkel. The sentence is shorter but denser, so it is typical of the news, official letters and specialist texts. English does something similar (\"on arrival\" instead of \"when we arrived\"), but German uses it much more.",
+          "Nouns are made from verbs in several ways. An infinitive used as a noun is always neuter and written with a capital letter: das Essen, das Lesen. The ending -ung gives feminine nouns: erhöhen, die Erhöhung; entscheiden, die Entscheidung. Others are formed in other ways and simply have to be learnt: ankommen, die Ankunft; abfahren, die Abfahrt; beginnen, der Beginn. The subject or object of the verb usually goes into the genitive: der Zug kommt an becomes die Ankunft des Zuges, like English \"the arrival of the train\".",
+          "Conjunctions are replaced by prepositions: als and wenn become bei, nachdem becomes nach, bevor becomes vor, während stays während but takes the genitive, and weil becomes wegen. Pay attention to the case each preposition needs: nach dem Essen (dative), während des Studiums (genitive; während dem Studium is heard in speech but is not standard).",
+          "The contrast example Als wir ankamen, war es schon dunkel shows verbal style with a subordinate clause. Als is a conjunction and sends the verb to the end of the clause, while bei is a preposition followed only by a noun. Don't mix them up: neither als der Ankunft nor bei wir ankamen is possible."
+        ],
+        "examples": [
+          {
+            "id": "b2-nominalisation-1",
+            "text": "Bei der Ankunft des Zuges war es schon dunkel.",
+            "translation": "When the train arrived, it was already dark.",
+            "focus": "der Ankunft",
+            "distractors": [
+              "die Ankunft",
+              "dem Ankunft",
+              "der Ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-2",
+            "text": "Nach dem Essen machen wir einen Spaziergang.",
+            "translation": "After the meal we'll go for a walk.",
+            "focus": "dem Essen",
+            "distractors": [
+              "der Essen",
+              "das Essen",
+              "den Essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-3",
+            "text": "Wegen der Erhöhung der Preise kaufen viele Leute weniger.",
+            "translation": "Because of the price increase, many people are buying less.",
+            "focus": "Erhöhung",
+            "distractors": [
+              "Erhöhen",
+              "Erhöhte",
+              "Erhöhheit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-4",
+            "text": "Die Entscheidung des Gerichts wird morgen erwartet.",
+            "translation": "The court's decision is expected tomorrow.",
+            "focus": "Entscheidung",
+            "distractors": [
+              "Entscheiden",
+              "Entschied",
+              "Entscheidungen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-5",
+            "text": "Während des Studiums arbeitete Ivana in einem Café.",
+            "translation": "During her studies, Ivana worked in a café.",
+            "focus": "des Studiums",
+            "distractors": [
+              "der Studium",
+              "das Studium",
+              "des Studium"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-nominalisation-6",
+            "text": "Als wir ankamen, war es schon dunkel.",
+            "translation": "When we arrived, it was already dark.",
+            "focus": "Als",
+            "distractors": [
+              "Wann",
+              "Bei",
+              "Nach"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bei",
+          "nach",
+          "Ankunft",
+          "Entscheidung",
+          "Erhöhung"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Futur II and werden for assumptions (Er wird schon angekommen sein.)",
+      "lesson": {
+        "id": "b2-futur-ii",
+        "level": "b2",
+        "title": "Futur II and werden for assumptions: Er wird schon angekommen sein",
+        "summary": "Futur II (werden + past participle + haben/sein) usually expresses an assumption about the past, and less often an action that will be finished by a point in the future.",
+        "pattern": [
+          "werden (2nd position) + ... + Partizip II + haben/sein",
+          "Er wird schon angekommen sein.",
+          "Sie wird wohl zu Hause sein. (Futur I)"
+        ],
+        "body": [
+          "Futur II is built from a form of werden, the past participle and the infinitive haben or sein: Er wird angekommen sein, Ich werde den Bericht geschrieben haben. Werden stands in second position; the participle and haben or sein go to the end. You choose haben or sein just as in the Perfekt: angekommen sein, geschrieben haben.",
+          "In practice Futur II is most often used for an assumption about the past: Er wird schon angekommen sein means he must have arrived by now, or he has probably arrived. It often comes with wohl, schon, sicher or bestimmt. English does the same with \"will\" in \"He'll have arrived by now\". Less often, Futur II describes an action that will be finished by a certain point in the future: Bis Freitag werde ich den Bericht geschrieben haben, I will have written the report by Friday. In speech Germans often prefer the simpler Bis Freitag habe ich den Bericht geschrieben.",
+          "A common mistake is the wrong helper verb at the end: angekommen haben instead of angekommen sein. Check the Perfekt: ist angekommen, so angekommen sein; hat gelesen, so gelesen haben. English always says \"will have\", so this choice is new.",
+          "The contrast example Sie wird jetzt wohl zu Hause sein shows Futur I with the same meaning of assumption, but about the present: she's probably at home now. Futur I has just the infinitive (sein); Futur II has the participle plus an infinitive (gewesen sein, gelesen haben). Ask yourself: am I guessing about the present, or about something that has already happened?"
+        ],
+        "examples": [
+          {
+            "id": "b2-futur-ii-1",
+            "text": "Er wird schon angekommen sein.",
+            "translation": "He'll have arrived by now.",
+            "focus": "angekommen sein",
+            "distractors": [
+              "angekommen haben",
+              "ankommen sein",
+              "angekommen werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-2",
+            "text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+            "translation": "By Friday I will have written the report.",
+            "focus": "geschrieben haben",
+            "distractors": [
+              "geschrieben sein",
+              "schreiben haben",
+              "geschrieben werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-3",
+            "text": "Ana wird den Zug verpasst haben.",
+            "translation": "Ana has probably missed the train.",
+            "focus": "haben",
+            "distractors": [
+              "sein",
+              "werden",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-4",
+            "text": "In zwei Jahren werden wir das Haus abbezahlt haben.",
+            "translation": "In two years we will have paid off the house.",
+            "focus": "werden",
+            "distractors": [
+              "werde",
+              "wird",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-5",
+            "text": "Sie wird jetzt wohl zu Hause sein.",
+            "translation": "She's probably at home now.",
+            "focus": "sein",
+            "distractors": [
+              "ist",
+              "seien",
+              "sind"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-futur-ii-6",
+            "text": "Der Chef wird die E-Mail wohl schon gelesen haben.",
+            "translation": "The boss has probably read the email already.",
+            "focus": "gelesen haben",
+            "distractors": [
+              "gelesen sein",
+              "lesen haben",
+              "gelesen hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "wohl"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Modal verbs for assumptions and claims (Er muss krank sein. Sie soll reich sein.)",
+      "lesson": {
+        "id": "b2-subjective-modals",
+        "level": "b2",
+        "title": "Modal verbs for assumptions and claims: Er muss krank sein",
+        "summary": "With modal verbs a speaker can show how sure they are (muss, dürfte, kann) or pass on someone else's claim (soll, will).",
+        "pattern": [
+          "muss / dürfte / kann / könnte + ... + Infinitiv",
+          "soll / will + ... + Infinitiv (claim)",
+          "muss + ... + Partizip II + haben/sein (past)"
+        ],
+        "body": [
+          "Besides their basic meaning, modal verbs have a second, subjective use: the speaker shows how sure they are about something, or passes on someone else's claim. Er muss krank sein does not mean he is obliged to be ill but he must be ill, just like English \"must\" in \"He must be ill\". The structure is the usual one: the modal verb in second position, the infinitive at the end.",
+          "The degrees of certainty are: muss (I'm almost sure), dürfte (probably; a Konjunktiv II form), kann (it's possible), kann nicht (it's impossible: Das kann nicht stimmen, that can't be right) and könnte (maybe). Sollen and wollen report claims: Sie soll reich sein means she is said to be rich, and Der Minister will nichts gewusst haben means the minister claims he knew nothing, but the speaker doesn't fully believe him. With wollen the subject makes the claim; with sollen someone else does. Careful: will here has nothing to do with English \"will\".",
+          "For an assumption about the past, the modal verb is followed by the past infinitive, that is the past participle plus haben or sein: Petra muss den Schlüssel verloren haben, Petra must have lost the key. English works the same way (\"must have lost\"). The modal verb stays in the present because the guess is being made now; the past is expressed by the infinitive.",
+          "In the contrast example Ich muss heute länger arbeiten, müssen has its basic meaning: it is an obligation, not an assumption. Context tells you which is meant. The subjective meaning often comes with sein or with a past infinitive; the basic meaning with actions that someone has to, may or wants to do."
+        ],
+        "examples": [
+          {
+            "id": "b2-subjective-modals-1",
+            "text": "Er muss krank sein, er hustet die ganze Zeit.",
+            "translation": "He must be ill, he's coughing all the time.",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-2",
+            "text": "Sie soll sehr reich sein.",
+            "translation": "She is said to be very rich.",
+            "focus": "soll",
+            "distractors": [
+              "sollt",
+              "sollst",
+              "solltest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-3",
+            "text": "Das kann nicht stimmen.",
+            "translation": "That can't be right.",
+            "focus": "kann",
+            "distractors": [
+              "könnt",
+              "können",
+              "kannst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-4",
+            "text": "Er dürfte etwa vierzig Jahre alt sein.",
+            "translation": "He's probably about forty.",
+            "focus": "dürfte",
+            "distractors": [
+              "dürftet",
+              "dürften",
+              "durfte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-5",
+            "text": "Der Minister will vom Skandal nichts gewusst haben.",
+            "translation": "The minister claims he knew nothing about the scandal.",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollen",
+              "wollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-subjective-modals-6",
+            "text": "Petra muss den Schlüssel verloren haben.",
+            "translation": "Petra must have lost the key.",
+            "focus": "verloren haben",
+            "distractors": [
+              "verloren sein",
+              "verlieren haben",
+              "verloren hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-7",
+            "text": "Ich muss heute länger arbeiten.",
+            "translation": "I have to work late today.",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "müssen",
+          "sollen",
+          "können",
+          "dürfen",
+          "wollen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "als ob / als wenn with Konjunktiv II",
+      "lesson": {
+        "id": "b2-als-ob",
+        "level": "b2",
+        "title": "als ob and als wenn with Konjunktiv II: as if",
+        "summary": "Als ob and als wenn introduce an unreal comparison, with Konjunktiv II and the verb at the end; the short form als puts the verb straight after als.",
+        "pattern": [
+          "..., als ob / als wenn + ... + Verb (Konjunktiv II, at the end)",
+          "..., als + Verb (Konjunktiv II) + Subjekt + ..."
+        ],
+        "body": [
+          "Als ob and als wenn mean \"as if\" or \"as though\" and introduce an unreal comparison: something looks that way but isn't, or the speaker doesn't know whether it is. Er tut so, als ob er nichts wüsste means he is pretending not to know anything. The verb goes to the end, as in every subordinate clause, and is usually in Konjunktiv II: wüsste, wäre, hätte, ginge or würde + infinitive.",
+          "There is also a shorter form with just als: the verb then comes straight after als, followed by the subject. Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen means the same as als ob sie in Berlin aufgewachsen wäre. For something that happened earlier, use the past form of Konjunktiv II: als hättest du nicht geschlafen. Typical verbs in the main clause are so tun, aussehen, sich fühlen, klingen and es scheint.",
+          "English also uses a past form after \"as if\" (\"as if he knew nothing\", \"as if she were\"), so the idea is familiar. In casual German you sometimes hear the indicative, but standard German expects Konjunktiv II. Watch the word order: with als ob the verb is at the end, with als alone it comes straight after als. In writing, Konjunktiv I is also possible (als ob er nichts wisse).",
+          "In the contrast example Er arbeitet so schnell wie sein Kollege, the comparison is real: both of them really do work fast. Then you use wie, with no subordinate clause and no Konjunktiv. Use als ob only when the comparison is imagined or unreal."
+        ],
+        "examples": [
+          {
+            "id": "b2-als-ob-1",
+            "text": "Er tut so, als ob er nichts wüsste.",
+            "translation": "He's acting as if he didn't know anything.",
+            "focus": "wüsste",
+            "distractors": [
+              "wüsstest",
+              "wissen",
+              "weißt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-2",
+            "text": "Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen.",
+            "translation": "She speaks German as if she had grown up in Berlin.",
+            "focus": "wäre",
+            "distractors": [
+              "hätte",
+              "würde",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-3",
+            "text": "Du siehst aus, als hättest du nicht geschlafen.",
+            "translation": "You look as if you hadn't slept.",
+            "focus": "hättest",
+            "distractors": [
+              "hast",
+              "wärst",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-4",
+            "text": "Marko lief, als ob es um sein Leben ginge.",
+            "translation": "Marko ran as if his life depended on it.",
+            "focus": "ginge",
+            "distractors": [
+              "gingen",
+              "gingest",
+              "gegangen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-5",
+            "text": "Es sieht so aus, als würde es gleich regnen.",
+            "translation": "It looks as if it's about to rain.",
+            "focus": "würde",
+            "distractors": [
+              "wird",
+              "würden",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-6",
+            "text": "Lena tut so, als wenn sie krank wäre.",
+            "translation": "Lena is pretending to be ill.",
+            "focus": "als wenn",
+            "distractors": [
+              "als dass",
+              "ob als",
+              "als wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-7",
+            "text": "Er arbeitet so schnell wie sein Kollege.",
+            "translation": "He works as fast as his colleague.",
+            "focus": "wie",
+            "distractors": [
+              "als ob",
+              "wenn",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "als",
+          "ob",
+          "wenn"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "More genitive prepositions (aufgrund, innerhalb, außerhalb, statt, anhand, bezüglich)",
+      "lesson": {
+        "id": "b2-genitive-prepositions",
+        "level": "b2",
+        "title": "More genitive prepositions: aufgrund, innerhalb, außerhalb, statt",
+        "summary": "Aufgrund, innerhalb, außerhalb, statt, anhand and bezüglich take the genitive and are typical of written and formal German.",
+        "pattern": [
+          "aufgrund / innerhalb / außerhalb + Genitiv",
+          "statt / anhand / bezüglich + Genitiv",
+          "außer + Dativ"
+        ],
+        "body": [
+          "Besides wegen, trotz and während, there are several more prepositions that take the genitive, typical of written and formal German. Aufgrund means because of, on the basis of (aufgrund des Regens). Innerhalb and außerhalb mean within and outside, for both place and time (innerhalb einer Woche, außerhalb der Stadt). Statt or anstatt means instead of, anhand means by means of, on the basis of (anhand der Daten), and bezüglich means regarding, with reference to (bezüglich Ihrer Anfrage).",
+          "After these prepositions the article and any adjective are in the genitive: des starken Regens, einer Woche, der Stadt, eines Autos. Masculine and neuter nouns in the singular add -s or -es: des Regens, eines Autos. English shows the genitive only with 's or \"of\", so these endings are the part you need to learn.",
+          "In everyday speech Germans sometimes use the dative after some of these prepositions, especially statt and wegen, but in writing the genitive is correct. If the genitive cannot be seen in the plural because there is no article or adjective, use von with the dative: innerhalb von zwei Wochen.",
+          "The contrast example Außer meinem Bruder waren alle da shows the preposition außer. It means except, apart from, and takes the dative, even though it looks similar to außerhalb. Außerhalb (outside) takes the genitive: außerhalb der Stadt; außer takes the dative: außer meinem Bruder."
+        ],
+        "examples": [
+          {
+            "id": "b2-genitive-prepositions-1",
+            "text": "Aufgrund des starken Regens wurde das Spiel abgesagt.",
+            "translation": "Because of the heavy rain, the match was called off.",
+            "focus": "des starken Regens",
+            "distractors": [
+              "dem starken Regen",
+              "der starke Regen",
+              "des starken Regen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-2",
+            "text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
+            "translation": "Please pay the bill within a week.",
+            "focus": "einer Woche",
+            "distractors": [
+              "eine Woche",
+              "einem Woche",
+              "einen Woche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-3",
+            "text": "Außerhalb der Stadt sind die Mieten niedriger.",
+            "translation": "Rents are lower outside the city.",
+            "focus": "der Stadt",
+            "distractors": [
+              "die Stadt",
+              "den Stadt",
+              "dem Stadt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-4",
+            "text": "Statt eines Autos kaufte Luka ein Fahrrad.",
+            "translation": "Instead of a car, Luka bought a bike.",
+            "focus": "eines Autos",
+            "distractors": [
+              "eines Auto",
+              "einen Autos",
+              "ein Autos"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-5",
+            "text": "Anhand der Daten kann man den Trend gut erkennen.",
+            "translation": "The trend is easy to see from the data.",
+            "focus": "der Daten",
+            "distractors": [
+              "den Daten",
+              "die Daten",
+              "dem Daten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-6",
+            "text": "Bezüglich Ihrer Anfrage melden wir uns morgen.",
+            "translation": "We will get back to you tomorrow regarding your enquiry.",
+            "focus": "Ihrer Anfrage",
+            "distractors": [
+              "Ihre Anfrage",
+              "Ihren Anfrage",
+              "Ihrem Anfrage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-7",
+            "text": "Außer meinem Bruder waren alle da.",
+            "translation": "Everyone was there except my brother.",
+            "focus": "meinem Bruder",
+            "distractors": [
+              "meines Bruders",
+              "meinen Bruder",
+              "meines Bruder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aufgrund",
+          "innerhalb",
+          "außerhalb",
+          "statt",
+          "anhand",
+          "bezüglich",
+          "außer"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Conditional and time connectors: falls, sofern, solange, sobald, sooft",
+      "lesson": {
+        "id": "b2-falls-sobald",
+        "level": "b2",
+        "title": "Conditional and time connectors: falls, sofern, solange, sobald, sooft",
+        "summary": "Falls and sofern introduce a condition; sobald (as soon as), solange (as long as) and sooft (whenever) introduce time. All are subordinating conjunctions with the verb at the end.",
+        "pattern": [
+          "falls / sofern / sobald / solange / sooft + ... + Verb (at the end)",
+          "Falls es regnet, bleiben wir zu Hause."
+        ],
+        "body": [
+          "Falls and sofern introduce a condition, much like wenn. Falls stresses that the condition is only a possibility, like English \"in case\" or \"if\": Falls es regnet, bleiben wir zu Hause, if it rains, we'll stay at home. Sofern is more formal and means provided that: Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+          "Sobald, solange and sooft are time conjunctions. Sobald means as soon as: Ruf mich an, sobald du in Zagreb bist. Solange means as long as: Solange du Fieber hast, solltest du nicht arbeiten. Sooft means whenever, every time: Sooft ich in Wien bin, besuche ich meine Tante. All of them are subordinating conjunctions, so the verb goes to the end of the clause, and separable verbs stay joined: sofern das Wetter mitspielt.",
+          "When the subordinate clause comes first, it takes up the first position, so the main clause starts with the verb: Falls es regnet, bleiben wir zu Hause. English keeps subject before verb here (\"if it rains, we stay\"), so English speakers often write wir bleiben by mistake. Remember: subordinate clause, comma, verb, subject.",
+          "The contrast example Ich rufe dich sofort an uses the adverb sofort (immediately), not the conjunction sobald. Sofort does not introduce a clause and does not change the word order, while sobald introduces a subordinate clause with the verb at the end. It is similar with so oft written as two words: that is an adverb (so often), while sooft as one word is a conjunction."
+        ],
+        "examples": [
+          {
+            "id": "b2-falls-sobald-1",
+            "text": "Falls es regnet, bleiben wir zu Hause.",
+            "translation": "If it rains, we'll stay at home.",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleiben uns",
+              "wir bleibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-2",
+            "text": "Ruf mich an, sobald du in Zagreb bist.",
+            "translation": "Call me as soon as you're in Zagreb.",
+            "focus": "du in Zagreb bist",
+            "distractors": [
+              "bist du in Zagreb",
+              "du bist in Zagreb",
+              "in Zagreb du bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-3",
+            "text": "Solange du Fieber hast, solltest du nicht arbeiten.",
+            "translation": "As long as you have a temperature, you shouldn't work.",
+            "focus": "solltest du",
+            "distractors": [
+              "du solltest",
+              "du sollst",
+              "sollt du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-4",
+            "text": "Sooft ich in Wien bin, besuche ich meine Tante.",
+            "translation": "Whenever I'm in Vienna, I visit my aunt.",
+            "focus": "Sooft",
+            "distractors": [
+              "Sofort",
+              "Wie oft",
+              "Oft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-5",
+            "text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+            "translation": "Weather permitting, the concert will take place outdoors.",
+            "focus": "mitspielt",
+            "distractors": [
+              "spielt mit",
+              "mitspielen",
+              "mit spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-falls-sobald-6",
+            "text": "Ich rufe dich sofort an.",
+            "translation": "I'll call you right away.",
+            "focus": "sofort",
+            "distractors": [
+              "sobald",
+              "sofern",
+              "falls"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "falls",
+          "sofern",
+          "solange",
+          "sobald",
+          "sooft"
+        ]
+      }
+    }
+  ]
+}

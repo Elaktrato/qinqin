@@ -237,6 +237,12 @@ func gather(ctx context.Context, sqlDB *sql.DB, p Pack, c *Course) (gathered, er
 	}
 	g.in.Grammar = map[string]bool{}
 	for _, gp := range gps {
+		if gl := gp.GlossLanguage; gl != "" && gl != "en" {
+			if g.in.Explained == nil {
+				g.in.Explained = map[string]string{}
+			}
+			g.in.Explained[gp.PackID] = gl
+		}
 		for _, l := range gp.Lessons {
 			g.in.Grammar[gp.PackID+":"+l.ID] = true
 		}

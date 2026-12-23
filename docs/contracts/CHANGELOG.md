@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## German grammar explained in English: a course lesson's own explanation language (contract 269)
+
+- **`courses/fill.json`**: a grammar lesson of the filled course carries `explained`, the language the named lesson is
+  explained in, when its pack is installed and not explained in English (de-course names de-grammar-hr, explained in
+  Croatian, and lists the English de-grammar-en in `in`); absent means English. A client reads it as the named
+  lesson's language when it picks the lesson of the workspace's explanation language. New case: "grammar explained in
+  another language than English"; the fill input gains `explained` (pack id → language).
+
 ## Practice exams (contract 268)
 
 - **Exam routes** (`exam-packs/README.md`, Routes): `GET /api/exam-packs` (public) lists the installed exam packs with

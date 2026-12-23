@@ -230,8 +230,7 @@
             "focus": "bin",
             "distractors": ["sei", "ist", "bist"],
             "contrast": true,
-            "kinds": ["similar", "clearly-wrong"],
-            "noOrder": true
+            "kinds": ["similar", "clearly-wrong"]
           }
         ],
         "words": ["sein", "haben", "werden", "können"]
@@ -269,8 +268,7 @@
             "focus": "gekochtes",
             "distractors": ["gekochte", "gekochten", "kochen"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"],
-            "noOrder": true
+            "kinds": ["similar", "clearly-wrong"]
           },
           {
             "id": "b2-participle-adjectives-3",
@@ -614,8 +612,7 @@
             "focus": "muss",
             "distractors": ["müsst", "müssen", "musst"],
             "contrast": true,
-            "kinds": ["similar", "clearly-wrong"],
-            "noOrder": true
+            "kinds": ["similar", "clearly-wrong"]
           }
         ],
         "words": ["müssen", "sollen", "können", "dürfen", "wollen"]
@@ -736,8 +733,7 @@
             "focus": "einer Woche",
             "distractors": ["eine Woche", "einem Woche", "einen Woche"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"],
-            "noOrder": true
+            "kinds": ["similar", "clearly-wrong"]
           },
           {
             "id": "b2-genitive-prepositions-3",
@@ -781,7 +777,7 @@
             "text": "Außer meinem Bruder waren alle da.",
             "translation": "Osim mog brata, svi su bili tu.",
             "focus": "meinem Bruder",
-            "distractors": ["meines Bruders", "meinen Bruder", "mein Bruder"],
+            "distractors": ["meines Bruders", "meinen Bruder", "meines Bruder"],
             "contrast": true,
             "kinds": ["similar", "clearly-wrong"]
           }

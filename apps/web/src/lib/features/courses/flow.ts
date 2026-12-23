@@ -210,12 +210,13 @@ function infos(keys: readonly string[], info: ReadonlyMap<string, WordInfo>): Wo
 /**
  * grammarIn: the grammar lesson to show in the first of `languages` that has it (#725; the workspace's explanation
  * languages in order, #766): the same lesson of that language's pack when the course names one (`in`) and it is
- * installed, else the lesson as the course names it.
+ * installed, else the lesson as the course names it. `own` is the named lesson's language: the server's `explained`
+ * (de-course names de-grammar-hr, explained in Croatian, and lists the English lessons in `in`), else English.
  */
 export function grammarIn(
 	lesson: { point: string; available: boolean; in?: Readonly<Record<string, { point: string; available: boolean }>> },
 	languages: string | readonly string[],
-	/** The language the lesson as named is explained in (the course's own grammar packs are English). */
+	/** The language the lesson as named is explained in (English unless the server says otherwise). */
 	own: string = 'en'
 ): { point: string; available: boolean } {
 	for (const language of typeof languages === 'string' ? [languages] : languages) {
@@ -266,7 +267,12 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 		case 'grammar':
 			return {
 				...none,
-				steps: [{ kind: 'grammar', ...grammarIn(lesson, input.grammarLanguages ?? input.uiLanguage ?? 'en') }]
+				steps: [
+					{
+						kind: 'grammar',
+						...grammarIn(lesson, input.grammarLanguages ?? input.uiLanguage ?? 'en', lesson.explained)
+					}
+				]
 			};
 		case 'note': {
 			// The pages, the set-up choice, then the quick checks (in the learner's script; `say` is only spoken, as

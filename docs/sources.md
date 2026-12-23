@@ -154,6 +154,13 @@ unverified facts marked unverified) must stay the same in both places.
   publishes no grammar list; the choice and order of points per level are qinqin's own, nothing is taken from a
   textbook or a published list, and the levels are estimates. A second AI pass checked every lesson; it **has not
   been reviewed by a native speaker or a teacher**; errors are possible.
+- **German grammar (≈ A1–B2)** (`de-grammar-en`, type `grammar`; bundled): the same 109 German grammar points as
+  `de-grammar-hr`, under the same lesson ids and with the same German examples, explained in English for English
+  speakers (`translationOf: de-grammar-hr`), **written for qinqin by an AI model (Claude, Anthropic) and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-grammar-en`, with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The choice and order of points are
+  qinqin's own and the levels are estimates. Every lesson was **reviewed by agents acting as English-speaking teachers
+  of German** in rounds until no blocking point was left; **not yet by a person**; errors are possible.
 - **Russian grammar (≈ A1–B1)** (`ru-grammar`, type `grammar`; bundled) and **Russische Grammatik auf Deutsch
   (≈ A1–B1)** (`ru-grammar-de`, type `grammar`; bundled; #714): the same 91 Russian grammar points in three levels
   (≈ A1, A2, B1), explained in English and in German (one explanation language per pack), each taught with 4–8 example
@@ -246,9 +253,10 @@ unverified facts marked unverified) must stay the same in both places.
   points name `ru-grammar` and, for a German interface, `ru-grammar-de`. The content was **reviewed by agents acting
   as native-speaker teachers of Russian, and its German by agents acting as native German editors, not yet by a
   person** (`REVIEW.md`); errors are possible.
-- **German course (≈ A1–B2)** (`de-course`, type `course`; bundled): the course skeleton for Croatian speakers (a start
+- **German course (≈ A1–B2)** (`de-course`, type `course`; bundled): the course skeleton for Croatian and English speakers (a start
   section on German sounds, spelling, regional words, greetings, numbers and the clock; sections ≈ A1–B2, units,
-  themes, the placement of every `de-grammar-hr` lesson, checkpoints), the start section's notes and checks and the
+  themes, the placement of every `de-grammar-hr` lesson, shown from `de-grammar-en` for English explanations,
+  checkpoints), the start section's notes and checks (in Croatian, and in English written for English speakers) and the
   reading texts of ≈ A1–A2 with their English and Croatian translations, **written for qinqin by the project and
   released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/de-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's

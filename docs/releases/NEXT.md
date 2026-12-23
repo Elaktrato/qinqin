@@ -9,6 +9,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **German grammar explained in English.** The 109 German grammar lessons (≈ A1–B2), until now explained only in
+  Croatian, have an English edition (`de-grammar-en`) written for English speakers: it compares German with English
+  (cases through he/him, verb-second against do-questions, seit against the English present perfect, false friends)
+  instead of Croatian. A workspace shows the lessons in its explanation language (Settings, else the meaning
+  language, else the interface language), progress is shared, and the German course's grammar steps follow it. The
+  course's start section on German sounds and spelling is now written for English speakers in English. Reviewed by
+  AI agents acting as English-speaking teachers of German, not yet by a person; their review also fixed a few German
+  exercises in the Croatian lessons.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as

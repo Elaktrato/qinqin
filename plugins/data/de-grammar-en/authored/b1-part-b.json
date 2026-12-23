@@ -1,0 +1,1672 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 14,
+      "label": "Konjunktiv II in the past (hätte gemacht, wäre gegangen)",
+      "lesson": {
+        "id": "b1-konjunktiv-past",
+        "level": "b1",
+        "title": "Konjunktiv II in the past: hätte gemacht, wäre gegangen",
+        "summary": "The past Konjunktiv II (hätte or wäre + past participle) talks about things that were possible but did not happen: regrets, missed chances and unreal conditions in the past. It matches English \"would have done\".",
+        "pattern": [
+          "hätte + ... + Partizip II: Ich hätte das gemacht.",
+          "wäre + ... + Partizip II: Ich wäre gegangen.",
+          "Wenn ... Partizip II + wäre/hätte, hätte/wäre ... Partizip II"
+        ],
+        "body": [
+          "The past form of Konjunktiv II (the German subjunctive) is for actions that were possible but never happened. English uses \"would have\" + past participle: I would have helped you. German says Ich hätte dir gern geholfen, and the meaning is the same: the help never came, although the speaker wanted to give it. Typical situations are regrets, missed chances, advice looking back (Was hättest du an meiner Stelle gemacht? – What would you have done in my place?) and unreal conditions in the past.",
+          "You build it like the Perfekt (haben or sein + past participle), but the auxiliary is in Konjunktiv II: hätte instead of habe or hat, wäre instead of bin or ist. The choice between haben and sein is the same as in the Perfekt: verbs of movement and change of state (gehen, kommen, fahren, einschlafen), as well as bleiben, sein and werden, take wäre; most others take hätte. The forms are ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten and ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären. The past participle goes to the end of the clause, just as in the Perfekt. You don't need würde here. English learners often reach for it because of \"would\", but Ich würde geholfen haben is rare and clumsy; everyday German says Ich hätte geholfen.",
+          "In an unreal condition about the past, both halves use this form: Wenn du früher gekommen wärst, hättest du ihn gesehen (If you had come earlier, you would have seen him). English uses two different forms here (had come … would have seen); German uses Konjunktiv II in both. In the wenn clause the auxiliary goes to the very end, after the participle. Wishes and regrets often start with the verb and contain doch: Wärst du doch mitgekommen! means If only you had come with us!",
+          "The contrast example is in the ordinary Perfekt: Leider habe ich den Zug verpasst (Unfortunately I missed the train). That really happened, so there is no Konjunktiv. Compare Ich habe den Zug verpasst (I missed the train – a fact) with Ich hätte den Zug fast verpasst (I almost missed the train – but I didn't). Remember: habe and bin describe what happened, hätte and wäre what didn't."
+        ],
+        "examples": [
+          {
+            "id": "b1-konjunktiv-past-1",
+            "text": "Ich hätte dir gern geholfen.",
+            "translation": "I would have liked to help you.",
+            "focus": "hätte",
+            "distractors": [
+              "wäre",
+              "würde",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-2",
+            "text": "Wenn du früher gekommen wärst, hättest du ihn gesehen.",
+            "translation": "If you had come earlier, you would have seen him.",
+            "focus": "wärst",
+            "distractors": [
+              "hättest",
+              "warst",
+              "würdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-3",
+            "text": "Wir wären gern länger am Meer geblieben.",
+            "translation": "We would have liked to stay at the seaside longer.",
+            "focus": "wären",
+            "distractors": [
+              "hätten",
+              "würden",
+              "wärt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-4",
+            "text": "Wärst du doch mitgekommen!",
+            "translation": "If only you had come with us!",
+            "focus": "Wärst",
+            "distractors": [
+              "Hättest",
+              "Würdest",
+              "Wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-5",
+            "text": "Was hättest du an meiner Stelle gemacht?",
+            "translation": "What would you have done in my place?",
+            "focus": "hättest",
+            "distractors": [
+              "wärst",
+              "würdest",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-6",
+            "text": "Leider habe ich den Zug verpasst.",
+            "translation": "Unfortunately I missed the train.",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "haben"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Unreal conditions: Wenn ich Zeit hätte, würde ich ...",
+      "lesson": {
+        "id": "b1-irreal-condition",
+        "level": "b1",
+        "title": "Unreal conditions: Wenn ich Zeit hätte, würde ich ...",
+        "summary": "An unreal condition in the present uses Konjunktiv II: wenn + hätte, wäre or könnte, and würde + infinitive in the main clause. It matches English \"If I had time, I would read\".",
+        "pattern": [
+          "Wenn + Subjekt + ... + hätte/wäre, würde + Subjekt + ... + Infinitiv",
+          "Hätte ich ..., würde ich ... (without wenn)",
+          "Ich würde ..., wenn ich ... hätte."
+        ],
+        "body": [
+          "An unreal condition talks about a situation that isn't true right now: Wenn ich mehr Zeit hätte, würde ich öfter lesen means I don't have the time. English does something similar with a past form plus \"would\": If I had more time, I would read more often. German uses Konjunktiv II in both halves. Haben, sein, the modal verbs and a few common verbs have their own forms (hätte, wäre, könnte, müsste, wüsste); for all other verbs you use würde + infinitive at the end: ich würde lesen, wir würden essen.",
+          "Word order: the wenn clause has its verb at the end (wenn ich ein Auto hätte). If it comes first, the whole clause fills the first position, so the verb of the main clause comes straight after the comma: Wenn Luka hier wäre, könnte er uns helfen. English keeps the subject first (If Luka were here, he could help us); German puts the verb first. If the main clause comes first, the order is normal: Ich würde dich abholen, wenn ich ein Auto hätte. You can also drop wenn and put the verb first: Hätte ich Geld, würde ich eine Weltreise machen. This is common and natural, especially in writing, a bit like English \"Had I known …\".",
+          "Typical mistakes are the indicative in one half (Wenn ich Zeit habe, würde ich ...) and würde in both halves (Wenn ich Zeit haben würde ...). English speakers are tempted by the second one, but even English says \"if I had\", not \"if I would have\". You may hear it in casual speech, but standard German uses hätte and wäre in the wenn clause, not würde haben or würde sein. Also watch the difference between wurde (simple past of werden, \"became\") and würde: only würde with the umlaut means \"would\".",
+          "In the contrast example the condition is real: Wenn ich morgen Zeit habe, komme ich vorbei (If I have time tomorrow, I'll drop by). The situation is possible and open, so German uses the ordinary present, just like English \"if I have\". Compare Wenn ich Zeit hätte, würde ich vorbeikommen (if I had time – but I don't). English \"if I have … I'll\" matches the German indicative; \"if I had … I would\" matches Konjunktiv II."
+        ],
+        "examples": [
+          {
+            "id": "b1-irreal-condition-1",
+            "text": "Wenn ich mehr Zeit hätte, würde ich öfter lesen.",
+            "translation": "If I had more time, I would read more often.",
+            "focus": "hätte",
+            "distractors": [
+              "habe",
+              "hatte",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-2",
+            "text": "Wenn es nicht so kalt wäre, würden wir im Garten essen.",
+            "translation": "If it weren't so cold, we would eat in the garden.",
+            "focus": "würden",
+            "distractors": [
+              "werden",
+              "wurden",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-3",
+            "text": "Ich würde dich abholen, wenn ich ein Auto hätte.",
+            "translation": "I would pick you up if I had a car.",
+            "focus": "würde",
+            "distractors": [
+              "werde",
+              "wurde",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-4",
+            "text": "Wenn Luka hier wäre, könnte er uns helfen.",
+            "translation": "If Luka were here, he could help us.",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "hätte",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-irreal-condition-5",
+            "text": "Hätte ich Geld, würde ich eine Weltreise machen.",
+            "translation": "If I had money, I would go on a trip around the world.",
+            "focus": "Hätte",
+            "distractors": [
+              "Habe",
+              "Wäre",
+              "Würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-6",
+            "text": "Wenn ich morgen Zeit habe, komme ich vorbei.",
+            "translation": "If I have time tomorrow, I'll drop by.",
+            "focus": "habe",
+            "distractors": [
+              "hätte",
+              "hat",
+              "bin"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "wenn",
+          "haben",
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Verbs with fixed prepositions (warten auf, denken an, sich freuen auf/über)",
+      "lesson": {
+        "id": "b1-verbs-prepositions",
+        "level": "b1",
+        "title": "Verbs with fixed prepositions: warten auf, denken an, sich freuen auf/über",
+        "summary": "Many German verbs need one particular preposition and case. The preposition is often not the one English uses, so learn it together with the verb.",
+        "pattern": [
+          "warten auf + Akk., denken an + Akk., sich ärgern über + Akk.",
+          "sich freuen auf + Akk. (something to come) / über + Akk. (something already here)",
+          "träumen von + Dat., teilnehmen an + Dat."
+        ],
+        "body": [
+          "Some verbs go with a fixed preposition, and that preposition loses its basic meaning: in warten auf den Bus, auf doesn't mean \"on\" – it is simply part of \"wait for\". English has the same thing (wait for, think of, dream of), but the prepositions rarely match: wait for = warten auf, think of = denken an, dream of = träumen von, take part in = teilnehmen an, be interested in = sich interessieren für, be annoyed about = sich ärgern über. So always learn the verb with its preposition and case: warten auf + accusative, denken an + accusative, träumen von + dative, teilnehmen an + dative.",
+          "The case depends on the preposition and the verb. Von, mit, bei and zu always take the dative, für always the accusative. With the prepositions that can take either case (an, auf, über, in), you don't ask wo or wohin in these combinations; you learn the case with the verb. With verbs, auf and über almost always take the accusative (warten auf den Bus, sprechen über das Wetter); with an it depends on the verb: denken an + accusative, but teilnehmen an + dative. The prepositional phrase usually comes towards the end of the middle of the sentence, before a participle, an infinitive or the separated part of a verb: Wir nehmen morgen an einem Deutschkurs teil.",
+          "Common mistakes for English speakers are translating the English preposition word for word: Ich warte für den Bus (from \"wait for\") instead of auf, Ich denke über dich when you mean a person (correct: an dich; denken über means having an opinion about something) and Ich träume über ... instead of von. The best approach is a list of whole phrases: auf den Bus warten, an den Urlaub denken, von einem Haus träumen.",
+          "In the contrast example the same verb, sich freuen, takes a different preposition. Sich freuen auf means looking forward to something still to come: Die Kinder freuen sich schon auf Weihnachten. Sich freuen über means being pleased about something that has already happened or is already here: Ana hat sich sehr über dein Geschenk gefreut. English makes the same split with two different expressions (look forward to / be pleased about), so think of auf as \"looking forward\" and über as \"pleased about\"."
+        ],
+        "examples": [
+          {
+            "id": "b1-verbs-prepositions-1",
+            "text": "Ich warte seit einer Stunde auf den Bus.",
+            "translation": "I've been waiting for the bus for an hour.",
+            "focus": "auf",
+            "distractors": [
+              "für",
+              "an",
+              "nach"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-2",
+            "text": "Denkst du noch an unseren Urlaub?",
+            "translation": "Do you still think about our holiday?",
+            "focus": "an",
+            "distractors": [
+              "auf",
+              "über",
+              "von"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-3",
+            "text": "Die Kinder freuen sich schon auf Weihnachten.",
+            "translation": "The children are already looking forward to Christmas.",
+            "focus": "auf",
+            "distractors": [
+              "von",
+              "für",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-4",
+            "text": "Wir nehmen morgen an einem Deutschkurs teil.",
+            "translation": "We're taking part in a German course tomorrow.",
+            "focus": "an",
+            "distractors": [
+              "in",
+              "auf",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-5",
+            "text": "Ich träume von einem eigenen Haus.",
+            "translation": "I dream of a house of my own.",
+            "focus": "von",
+            "distractors": [
+              "über",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-6",
+            "text": "Ana hat sich sehr über dein Geschenk gefreut.",
+            "translation": "Ana was very pleased with your present.",
+            "focus": "über",
+            "distractors": [
+              "an",
+              "für",
+              "von"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "warten",
+          "denken",
+          "freuen",
+          "teilnehmen",
+          "träumen",
+          "auf",
+          "an",
+          "über",
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Pronominal adverbs: darauf, daran, worauf, woran",
+      "lesson": {
+        "id": "b1-da-wo-compounds",
+        "level": "b1",
+        "title": "Pronominal adverbs: darauf, daran, worauf, woran",
+        "summary": "When a verb with a fixed preposition refers to a thing, you use da(r) + preposition (darauf, daran) instead of preposition + pronoun, and wo(r) + preposition (worauf, woran) in questions.",
+        "pattern": [
+          "da + preposition: damit, dafür, davon; dar + vowel: darauf, daran, darüber",
+          "wo(r) + preposition in questions: womit, worauf, woran, worüber",
+          "person: an ihn, auf sie; An wen? Auf wen?"
+        ],
+        "body": [
+          "When a verb needs a fixed preposition (warten auf, denken an, sprechen über) and you don't want to repeat the thing, German doesn't say auf es or an es. It joins the preposition to da: darauf, daran, darüber, damit, dafür, davon. If the preposition starts with a vowel, an r is added: dar-auf, dar-an, dar-über. English uses \"it\" or \"that\" (I'm looking forward to it, I'm thinking of it, we talked about it); German uses one word: Ich freue mich darauf. Old-fashioned English has the same idea in words like thereby, therefore and wherein. It works with ordinary prepositions too: Kannst du damit das Brot schneiden? (with it).",
+          "Questions about a thing are built the same way with wo(r) + preposition: Worauf wartet ihr? Woran denkst du? Worüber sprecht ihr? Womit schreibst du? English puts the preposition at the end (What are you waiting for?), but German keeps it at the front, joined to wo-. The question word comes first and the verb straight after it. In casual speech you will also hear Auf was wartest du?, but in standard and written German use worauf. Make sure the preposition stays the same as with the verb: denken an gives daran and woran, warten auf gives darauf and worauf.",
+          "The pronominal adverb usually sits towards the end of the middle of the sentence, like the prepositional phrase it replaces: Wir haben lange darüber gesprochen. For emphasis it can also come first: Darauf freue ich mich. A common mistake is the wrong preposition (daran instead of darauf), so always check which preposition the verb needs.",
+          "The contrast example is about a person, and da- and wo- forms are not used for people. Then you keep the preposition with a pronoun: Mein Bruder wohnt in Kanada. Ich denke oft an ihn. The question is An wen denkst du? or Auf wen wartest du? Remember: a thing gives daran and woran, a person gives an ihn and an wen."
+        ],
+        "examples": [
+          {
+            "id": "b1-da-wo-compounds-1",
+            "text": "Der Urlaub? Ich freue mich schon sehr darauf.",
+            "translation": "The holiday? I'm already really looking forward to it.",
+            "focus": "darauf",
+            "distractors": [
+              "davon",
+              "dafür",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-2",
+            "text": "Woran denkst du gerade?",
+            "translation": "What are you thinking about right now?",
+            "focus": "Woran",
+            "distractors": [
+              "Worauf",
+              "Wovon",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-3",
+            "text": "Worauf wartet ihr noch?",
+            "translation": "What are you still waiting for?",
+            "focus": "Worauf",
+            "distractors": [
+              "Woran",
+              "Wofür",
+              "Worüber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-4",
+            "text": "Wir haben lange darüber gesprochen.",
+            "translation": "We talked about it for a long time.",
+            "focus": "darüber",
+            "distractors": [
+              "daran",
+              "darauf",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-5",
+            "text": "Hier ist ein Messer. Kannst du damit das Brot schneiden?",
+            "translation": "Here's a knife. Can you cut the bread with it?",
+            "focus": "damit",
+            "distractors": [
+              "darauf",
+              "daran",
+              "davon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-6",
+            "text": "Mein Bruder wohnt in Kanada. Ich denke oft an ihn.",
+            "translation": "My brother lives in Canada. I often think of him.",
+            "focus": "an ihn",
+            "distractors": [
+              "an ihm",
+              "an er",
+              "woran"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "darauf",
+          "daran",
+          "darüber",
+          "damit",
+          "worauf",
+          "woran"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "lassen (have something done, let, leave)",
+      "lesson": {
+        "id": "b1-lassen",
+        "level": "b1",
+        "title": "The verb lassen: have something done, let, leave",
+        "summary": "Lassen with an infinitive means someone else does something for you (Ich lasse mein Auto reparieren – I'm having my car repaired) or that you let someone do something. Without a second verb, lassen means leave.",
+        "pattern": [
+          "lassen + ... + Infinitiv (at the end): Ich lasse mein Auto reparieren.",
+          "jemanden etwas tun lassen: Sie lassen mich allein reisen.",
+          "lassen = leave: Ich lasse den Hund zu Hause."
+        ],
+        "body": [
+          "The verb lassen has three main meanings. First: having someone else do something. Ich lasse mein Auto reparieren means a mechanic repairs the car, not the speaker – English \"I'm having my car repaired\" or \"getting my car repaired\". Second: let, allow: Meine Eltern lassen mich nicht allein reisen (My parents don't let me travel alone). Third, without a second verb, lassen means leave: Heute lasse ich den Hund zu Hause.",
+          "Lassen is irregular: ich lasse, du lässt, er lässt, wir lassen, ihr lasst, sie lassen; the imperative is lass!, lasst! and lassen Sie!. In the first two meanings lassen behaves like a modal verb: the second verb is an infinitive without zu at the end of the sentence. The person who does or may do something is in the accusative (lassen mich), and with the body and clothes there is often a dative reflexive pronoun: Lässt du dir die Haare schneiden? Note the word order: English \"have + object + participle\" (have my hair cut) becomes lassen + object + infinitive at the end.",
+          "Learners often say Ich repariere mein Auto when the garage is doing it, or Ich schneide mir die Haare when they're going to the hairdresser. English allows \"I'm cutting my hair\" loosely, but a German will take it literally: that you repair the car or cut your hair yourself. If someone else does the job, use lassen. The phrases Lass mich in Ruhe! (Leave me alone!) and Lass das! (Stop that!) are very common in everyday speech.",
+          "The contrast example has no lassen because the speaker does the job: Ich repariere mein Fahrrad selbst. The word selbst (myself) underlines it. Compare Ich lasse mein Fahrrad reparieren (someone else repairs it) and Ich repariere mein Fahrrad selbst (the speaker repairs it personally)."
+        ],
+        "examples": [
+          {
+            "id": "b1-lassen-1",
+            "text": "Ich lasse mein Auto in der Werkstatt reparieren.",
+            "translation": "I'm having my car repaired at the garage.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "habe",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-2",
+            "text": "Lässt du dir die Haare schneiden?",
+            "translation": "Are you getting your hair cut?",
+            "focus": "Lässt",
+            "distractors": [
+              "Lasst",
+              "Lasse",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-3",
+            "text": "Meine Eltern lassen mich nicht allein reisen.",
+            "translation": "My parents don't let me travel alone.",
+            "focus": "lassen",
+            "distractors": [
+              "lässt",
+              "lasst",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-4",
+            "text": "Lass mich in Ruhe!",
+            "translation": "Leave me alone!",
+            "focus": "Lass",
+            "distractors": [
+              "Lässt",
+              "Lassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-5",
+            "text": "Heute lasse ich den Hund zu Hause.",
+            "translation": "Today I'm leaving the dog at home.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "bleibe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-6",
+            "text": "Ich repariere mein Fahrrad selbst.",
+            "translation": "I repair my bike myself.",
+            "focus": "repariere",
+            "distractors": [
+              "lasse",
+              "reparierst",
+              "reparieren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "lassen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "The n-declension (der Junge, den Jungen, dem Kunden)",
+      "lesson": {
+        "id": "b1-n-declension",
+        "level": "b1",
+        "title": "The n-declension: der Junge, den Jungen, dem Kunden",
+        "summary": "A small group of masculine nouns adds -n or -en in every case except the nominative singular: der Junge, den Jungen, dem Jungen, des Jungen.",
+        "pattern": [
+          "der Junge – den Jungen – dem Jungen – des Jungen",
+          "der Student – den Studenten – dem Studenten – des Studenten",
+          "der Herr – den Herrn – dem Herrn – des Herrn"
+        ],
+        "body": [
+          "With most masculine nouns in the singular, only the article changes in the accusative and dative, and the genitive adds -s or -es: der Mann, den Mann, dem Mann, des Mannes. But there is a group of masculine nouns that add -n or -en in the accusative, dative and genitive singular. This is the n-declension (n-Deklination). English nouns never change for case, so this ending is easy to forget; the good news is that it is the same in all three cases.",
+          "Which nouns belong here? First, masculine nouns ending in -e that refer to people and animals: der Junge, der Kunde, der Kollege, der Neffe, der Löwe, and nationalities: der Franzose, der Brite. Second, masculine nouns of foreign origin for people (and a few animals) ending in -ent, -ant, -ist, -at and -oge: der Student, der Präsident, der Polizist, der Soldat, der Biologe. Third, a few short nouns: der Mensch, der Herr, der Nachbar, der Bauer. Herr adds only -n in the singular (den Herrn, dem Herrn), but the plural is die Herren. The plural of all these nouns ends in -n or -en: die Jungen, die Kunden, die Studenten.",
+          "A few nouns also add -s in the genitive: der Name, den Namen, dem Namen, des Namens; der Gedanke and der Glaube work the same way. In letters and addresses watch out for Herrn: Sehr geehrter Herr Müller, but Ich habe mit Herrn Müller gesprochen. Typical mistakes are Ich kenne den neuen Kollege or mit dem Student; Germans will understand you, but it sounds wrong.",
+          "In the contrast example the noun is in the nominative singular, and there is no ending: Der Junge spielt im Garten. The -n only appears when the noun is in another case: Ich sehe den Jungen, Ich gebe dem Jungen den Ball. So work out the case first, then the ending."
+        ],
+        "examples": [
+          {
+            "id": "b1-n-declension-1",
+            "text": "Kennst du den neuen Kollegen?",
+            "translation": "Do you know the new colleague?",
+            "focus": "Kollegen",
+            "distractors": [
+              "Kollege",
+              "Kolleges",
+              "Kollegens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-2",
+            "text": "Die Verkäuferin hilft dem Kunden.",
+            "translation": "The shop assistant is helping the customer.",
+            "focus": "Kunden",
+            "distractors": [
+              "Kunde",
+              "Kundes",
+              "Kundem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-3",
+            "text": "Ich habe gestern einen Studenten aus Zagreb kennengelernt.",
+            "translation": "Yesterday I met a student from Zagreb.",
+            "focus": "Studenten",
+            "distractors": [
+              "Student",
+              "Studentes",
+              "Studentem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-4",
+            "text": "Das ist das Fahrrad des Jungen.",
+            "translation": "That's the boy's bike.",
+            "focus": "Jungen",
+            "distractors": [
+              "Junge",
+              "Junges",
+              "Jungens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-5",
+            "text": "Wir haben mit Herrn Müller gesprochen.",
+            "translation": "We spoke to Mr Müller.",
+            "focus": "Herrn",
+            "distractors": [
+              "Herr",
+              "Herren",
+              "Herrem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-6",
+            "text": "Der Junge spielt im Garten.",
+            "translation": "The boy is playing in the garden.",
+            "focus": "Junge",
+            "distractors": [
+              "Jungen",
+              "Junges",
+              "Jung"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Junge",
+          "Kunde",
+          "Kollege",
+          "Student",
+          "Herr",
+          "Mensch"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Adjectives used as nouns (der Deutsche, ein Deutscher, die Bekannte)",
+      "lesson": {
+        "id": "b1-adjective-nouns",
+        "level": "b1",
+        "title": "Adjectives as nouns: der Deutsche, ein Deutscher, die Bekannte",
+        "summary": "Some adjectives and participles are used as nouns (der Kranke, die Bekannte, die Erwachsenen). They are written with a capital letter but take adjective endings, depending on the article in front of them.",
+        "pattern": [
+          "der Deutsche / ein Deutscher; die Deutsche / eine Deutsche",
+          "die Deutschen / Deutsche (no article)",
+          "dem Bekannten, einem Bekannten, mit Bekannten"
+        ],
+        "body": [
+          "Adjectives and participles can become nouns for people: deutsch gives der Deutsche (the German man), krank gives der Kranke (the sick man), bekannt gives der Bekannte and die Bekannte (acquaintance), verwandt gives der Verwandte (relative), erwachsen gives der Erwachsene (adult). English does this a little (the sick, the rich), but mostly for groups; German uses it freely for one person too. Because the word is now a noun, it has a capital letter, but it keeps adjective endings. The masculine means a man, the feminine a woman, and the neuter something abstract: das Gute (the good), das Neue (what's new).",
+          "The endings are the same as for an adjective before a noun. With the definite article: der Deutsche, die Deutsche, den Deutschen, dem Deutschen, plural die Deutschen. With the indefinite article: ein Deutscher, eine Deutsche, einen Deutschen, einem Deutschen. Without an article: Deutscher, Deutsche, plural Deutsche. So the same word has different forms: Er ist Deutscher, but Er ist der Deutsche aus dem Kurs. After alle the ending is -en: alle Erwachsenen.",
+          "The most common mistake is using one ending whatever the article, e.g. ein Deutsche instead of ein Deutscher, or eine Bekannter instead of eine Bekannte. It helps to add a noun in your head: ein deutscher Mann, eine bekannte Frau, einem verwandten Menschen; the ending stays the same when you leave the noun out. Der Beamte (civil servant) works the same way: ein Beamter; the feminine die Beamtin is an exception with the ending -in.",
+          "In the contrast example krank is an ordinary adjective before the noun Mann, so it has a small letter: Der kranke Mann wartet beim Arzt. When the noun disappears, the adjective becomes a noun and gets a capital letter: Der Kranke wartet beim Arzt. The ending is the same in both cases; only the capital letter changes."
+        ],
+        "examples": [
+          {
+            "id": "b1-adjective-nouns-1",
+            "text": "Im Zug habe ich einen Deutschen kennengelernt.",
+            "translation": "On the train I met a German (man).",
+            "focus": "Deutschen",
+            "distractors": [
+              "Deutscher",
+              "Deutsche",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-2",
+            "text": "Der Kranke muss im Bett bleiben.",
+            "translation": "The patient has to stay in bed.",
+            "focus": "Kranke",
+            "distractors": [
+              "Kranker",
+              "Kranken",
+              "Krankes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-3",
+            "text": "Ivana ist eine Bekannte von mir.",
+            "translation": "Ivana is an acquaintance of mine.",
+            "focus": "Bekannte",
+            "distractors": [
+              "Bekannter",
+              "Bekannten",
+              "Bekanntes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-4",
+            "text": "Ich habe gestern mit einem Verwandten telefoniert.",
+            "translation": "Yesterday I spoke to a relative on the phone.",
+            "focus": "Verwandten",
+            "distractors": [
+              "Verwandter",
+              "Verwandte",
+              "Verwandtem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-5",
+            "text": "Alle Erwachsenen zahlen zehn Euro.",
+            "translation": "All adults pay ten euros.",
+            "focus": "Erwachsenen",
+            "distractors": [
+              "Erwachsene",
+              "Erwachsener",
+              "Erwachsenes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-6",
+            "text": "Der kranke Mann wartet beim Arzt.",
+            "translation": "The sick man is waiting at the doctor's.",
+            "focus": "kranke",
+            "distractors": [
+              "Kranke",
+              "kranken",
+              "kranker"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Deutsche",
+          "Kranke",
+          "Bekannte",
+          "Verwandte",
+          "Erwachsene"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "je ... desto/umso",
+      "lesson": {
+        "id": "b1-je-desto",
+        "level": "b1",
+        "title": "je ... desto/umso: the more ..., the better",
+        "summary": "Je ... desto (or umso) links two changes: as one thing grows, the other grows or shrinks too. It matches English \"the more ..., the better\", with a comparative in both halves.",
+        "pattern": [
+          "Je + Komparativ + ... + Verb (at the end),",
+          "desto/umso + Komparativ + Verb + Subjekt ...",
+          "Je mehr du übst, desto besser sprichst du."
+        ],
+        "body": [
+          "The construction je ... desto says that two things change together: Je mehr du übst, desto besser sprichst du (The more you practise, the better you speak). English \"the …, the …\" is almost the same, and it also uses a comparative in both halves. Instead of desto you can say umso; the meaning is the same.",
+          "Watch the word order, because this is where it differs from English. The first part with je is a subordinate clause: the comparative (with any words that belong to it) comes straight after je, and the verb goes to the end: je mehr du übst, je länger ich in Berlin lebe. The second part is a main clause: desto or umso with the comparative fills the first position, then the verb comes immediately, and only then the subject: desto besser sprichst du, umso ruhiger ist er. English keeps the subject before the verb in both halves (the better you speak), so learners often say desto besser du sprichst, or put the verb second in the first half (je mehr übst du). Both are wrong.",
+          "The comparative is formed as usual: mehr, weniger, besser, älter, früher, teurer (teuer drops an e), höher (hoch loses the c). The comparative can also go with a noun: desto weniger Verkehr. Make sure both halves have a comparative, not the basic form or the superlative.",
+          "In the contrast example there is no linked change, just an ordinary condition: Wenn ich viel übe, spreche ich besser (If I practise a lot, I speak better). The sentence doesn't say that each extra hour brings even more progress. Je goes only with a comparative and always needs desto or umso in the second half, while wenn introduces any kind of condition."
+        ],
+        "examples": [
+          {
+            "id": "b1-je-desto-1",
+            "text": "Je mehr du übst, desto besser sprichst du.",
+            "translation": "The more you practise, the better you speak.",
+            "focus": "desto",
+            "distractors": [
+              "dann",
+              "so",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-2",
+            "text": "Je älter er wird, umso ruhiger ist er.",
+            "translation": "The older he gets, the calmer he is.",
+            "focus": "umso",
+            "distractors": [
+              "als",
+              "dann",
+              "wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-3",
+            "text": "Je früher wir losfahren, desto weniger Verkehr gibt es.",
+            "translation": "The earlier we set off, the less traffic there is.",
+            "focus": "Je",
+            "distractors": [
+              "Wenn",
+              "Als",
+              "Wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-4",
+            "text": "Je länger ich in Berlin lebe, desto besser gefällt mir die Stadt.",
+            "translation": "The longer I live in Berlin, the more I like the city.",
+            "focus": "besser",
+            "distractors": [
+              "gut",
+              "am besten",
+              "gute"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-je-desto-5",
+            "text": "Je teurer das Hotel ist, desto höher sind die Erwartungen.",
+            "translation": "The more expensive the hotel, the higher the expectations.",
+            "focus": "teurer",
+            "distractors": [
+              "teuer",
+              "teuerste",
+              "am teuersten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-6",
+            "text": "Wenn ich viel übe, spreche ich besser.",
+            "translation": "If I practise a lot, I speak better.",
+            "focus": "Wenn",
+            "distractors": [
+              "Je",
+              "Als",
+              "Desto"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "je",
+          "desto",
+          "umso"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "nicht brauchen ... zu (no need to) and nur brauchen ... zu",
+      "lesson": {
+        "id": "b1-brauchen-zu",
+        "level": "b1",
+        "title": "nicht brauchen ... zu and nur brauchen ... zu",
+        "summary": "Nicht brauchen + zu + infinitive means something isn't necessary (you don't have to / you needn't), and nur brauchen + zu means that only this is necessary (you only need to). It can replace nicht müssen and nur müssen.",
+        "pattern": [
+          "nicht/kein ... brauchen + zu + Infinitiv = you don't have to",
+          "nur ... brauchen + zu + Infinitiv = you only need to",
+          "Du brauchst nicht zu kommen. = Du musst nicht kommen."
+        ],
+        "body": [
+          "When something isn't necessary, German can say nicht müssen or nicht brauchen zu: Du brauchst morgen nicht zu kommen means the same as Du musst morgen nicht kommen (You don't have to come tomorrow). This is very close to English \"you don't need to come\" or \"you needn't come\". With nur you get \"you only need to\": Du brauchst mich nur anzurufen (You only need to call me). Without nicht, kein, nur or a similar word (erst, bloß, kaum) this construction is not used in standard German; for an obligation, use müssen: Du musst kommen.",
+          "Brauchen is a regular verb (ich brauche, du brauchst, er braucht, wir brauchen, ihr braucht), and the second verb goes to the end as an infinitive with zu. With separable verbs, zu goes in the middle: anzurufen, mitzubringen, aufzuräumen. The negation can also be kein: Ihr braucht keine Angst zu haben. Careful: müssen is never followed by zu (Du musst nicht kommen), but brauchen in this meaning is.",
+          "In speech Germans often leave out the zu (Du brauchst nicht kommen), so brauchen sounds like a modal verb. In writing and standard German, keep the zu. A common mistake is mixing the two verbs: Du musst nicht zu kommen. Remember the pair: musst without zu, brauchst with zu. Also remember that müssen + nicht means \"don't have to\", not \"mustn't\"; for a ban, German uses nicht dürfen.",
+          "In the contrast example brauchen has its basic meaning \"need something\", followed by a noun in the accusative, without zu and without an infinitive: Ich brauche einen neuen Laptop. This meaning works in positive sentences too, without nicht or nur, whereas brauchen with zu needs a negation or nur."
+        ],
+        "examples": [
+          {
+            "id": "b1-brauchen-zu-1",
+            "text": "Du brauchst morgen nicht zu kommen.",
+            "translation": "You don't have to come tomorrow.",
+            "focus": "brauchst",
+            "distractors": [
+              "musst",
+              "brauchen",
+              "braucht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-2",
+            "text": "Ihr braucht keine Angst zu haben.",
+            "translation": "You don't need to be afraid.",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-brauchen-zu-3",
+            "text": "Sie brauchen hier nur zu unterschreiben.",
+            "translation": "You only need to sign here. (polite)",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "brauchst",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-4",
+            "text": "Du brauchst mich nur anzurufen.",
+            "translation": "You only need to call me.",
+            "focus": "anzurufen",
+            "distractors": [
+              "zu anrufen",
+              "angerufen",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-5",
+            "text": "Wir brauchen heute nicht zu arbeiten.",
+            "translation": "We don't have to work today.",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "braucht",
+              "brauche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-6",
+            "text": "Ich brauche einen neuen Laptop.",
+            "translation": "I need a new laptop.",
+            "focus": "brauche",
+            "distractors": [
+              "brauchst",
+              "muss",
+              "brauchen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "brauchen",
+          "zu",
+          "nicht",
+          "nur"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "sondern vs. aber after a negation",
+      "lesson": {
+        "id": "b1-sondern-aber",
+        "level": "b1",
+        "title": "sondern or aber after a negation",
+        "summary": "After nicht or kein, sondern corrects what was denied (not this, but that), while aber adds something that is true despite the negation (not this, but still that).",
+        "pattern": [
+          "nicht/kein ..., sondern ... = not ..., but (rather) ...",
+          "nicht/kein ..., aber ... = not ..., but (still) ...",
+          "sondern, aber: they don't change the word order after them"
+        ],
+        "body": [
+          "English has one word, \"but\", for two different jobs; German splits them. Sondern only comes after a negation (nicht, kein, nie) and replaces the denied part with something else: Das ist kein Tee, sondern Kaffee (That's not tea, it's coffee). Marko kommt nicht heute, sondern morgen (Marko isn't coming today but tomorrow). Whatever follows sondern takes the place of what was denied.",
+          "Aber doesn't correct; it adds a contrast: the first statement stays true, and the second one goes against it. A quick test: if you can say \"but rather\" or \"instead\" in English, German needs sondern; if only \"but\" (or \"however\") fits, use aber. Because English \"but\" covers both, English speakers often use aber for everything and say Das ist kein Tee, aber Kaffee, which is wrong.",
+          "As conjunctions, sondern and aber stand before the clause, like und and oder, so they don't change the word order after them: ..., aber ich bin glücklich. Aber can also sit inside the clause (Ich bin aber glücklich – I'm happy, though), but sondern can't. If the subject is the same, it can be left out: Wir fahren nicht mit dem Auto, sondern nehmen den Zug. Often everything that repeats is dropped: Sie wohnt nicht in Zagreb, sondern in Split. There is always a comma before sondern and aber. The phrase nicht nur ..., sondern auch has a lesson of its own.",
+          "In the contrast example nothing is being corrected, so it's aber: Ich habe nicht viel Geld, aber ich bin glücklich (I don't have much money, but I'm happy). Money and happiness don't replace each other – both statements are true – so sondern would be wrong here."
+        ],
+        "examples": [
+          {
+            "id": "b1-sondern-aber-1",
+            "text": "Das ist kein Tee, sondern Kaffee.",
+            "translation": "That's not tea, it's coffee.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-2",
+            "text": "Marko kommt nicht heute, sondern morgen.",
+            "translation": "Marko isn't coming today but tomorrow.",
+            "focus": "sondern",
+            "distractors": [
+              "denn",
+              "und",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-3",
+            "text": "Wir fahren nicht mit dem Auto, sondern nehmen den Zug.",
+            "translation": "We're not going by car; we're taking the train.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-4",
+            "text": "Ich trinke keinen Alkohol, sondern nur Wasser.",
+            "translation": "I don't drink alcohol, only water.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-5",
+            "text": "Sie wohnt nicht in Zagreb, sondern in Split.",
+            "translation": "She doesn't live in Zagreb but in Split.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-6",
+            "text": "Ich habe nicht viel Geld, aber ich bin glücklich.",
+            "translation": "I don't have much money, but I'm happy.",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "als",
+              "wie"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sondern",
+          "aber"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "indem (by doing) and sodass / so ..., dass (result)",
+      "lesson": {
+        "id": "b1-indem-sodass",
+        "level": "b1",
+        "title": "indem (by doing) and sodass / so ..., dass (result)",
+        "summary": "Indem says how something is achieved (by doing). Sodass and so ..., dass say what the result of something is (so that, so ... that). Both introduce subordinate clauses with the verb at the end.",
+        "pattern": [
+          "..., indem + Subjekt + ... + Verb (at the end)",
+          "..., sodass + Subjekt + ... + Verb (at the end)",
+          "so + Adjektiv ..., dass + ... + Verb (at the end)"
+        ],
+        "body": [
+          "Indem answers the question how, in what way: Man lernt eine Sprache am besten, indem man viel spricht (The best way to learn a language is by speaking a lot). English uses \"by\" + -ing here; German has no such shortcut and needs a full clause with its own subject and verb. The subject of both clauses is usually the same. Indem is a subordinating conjunction, so the verb goes to the end, and in the Perfekt the auxiliary goes to the very end: indem er jeden Tag Podcasts gehört hat.",
+          "Sodass (also written so dass) expresses a result: Es hat stark geregnet, sodass das Spiel abgesagt wurde (It rained heavily, so the match was called off). The sodass clause always comes after the main clause. If you want to stress how strong something was, so goes in the main clause before the adjective or adverb, and dass opens the subordinate clause: Der Kaffee war so heiß, dass ich ihn nicht trinken konnte. This is exactly English \"so hot that …\".",
+          "Typical mistakes are weil instead of indem when describing the method, and sehr instead of so: Der Kaffee war sehr heiß, dass ... is wrong; dass needs so, just as English needs \"so hot that\", not \"very hot that\". In both kinds of subordinate clause the verb comes at the end: dass ich sofort eingeschlafen bin.",
+          "The contrast example has damit, which expresses purpose, not result: Sprich bitte lauter, damit dich alle hören (Please speak louder so that everyone can hear you). English \"so that\" can mean both, which makes this a trap. Damit says what someone wants to achieve; sodass says what actually happened as a result. Compare Er sprach laut, damit ihn alle hörten (he wanted everyone to hear him) and Er sprach laut, sodass ihn alle hörten (everyone did hear him)."
+        ],
+        "examples": [
+          {
+            "id": "b1-indem-sodass-1",
+            "text": "Man lernt eine Sprache am besten, indem man viel spricht.",
+            "translation": "The best way to learn a language is by speaking a lot.",
+            "focus": "indem",
+            "distractors": [
+              "ohne",
+              "um",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-2",
+            "text": "Er hat sein Deutsch verbessert, indem er jeden Tag Podcasts gehört hat.",
+            "translation": "He improved his German by listening to podcasts every day.",
+            "focus": "indem",
+            "distractors": [
+              "um",
+              "ohne",
+              "statt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-3",
+            "text": "Es hat stark geregnet, sodass das Spiel abgesagt wurde.",
+            "translation": "It rained heavily, so the match was called off.",
+            "focus": "sodass",
+            "distractors": [
+              "indem",
+              "um",
+              "ohne"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-4",
+            "text": "Der Kaffee war so heiß, dass ich ihn nicht trinken konnte.",
+            "translation": "The coffee was so hot that I couldn't drink it.",
+            "focus": "so",
+            "distractors": [
+              "zu",
+              "sehr",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-5",
+            "text": "Ich war so müde, dass ich sofort eingeschlafen bin.",
+            "translation": "I was so tired that I fell asleep straight away.",
+            "focus": "dass",
+            "distractors": [
+              "damit",
+              "als",
+              "indem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-6",
+            "text": "Sprich bitte lauter, damit dich alle hören.",
+            "translation": "Please speak louder so that everyone can hear you.",
+            "focus": "damit",
+            "distractors": [
+              "indem",
+              "ohne",
+              "um"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "indem",
+          "sodass",
+          "so",
+          "dass"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Reciprocal sich and einander (Wir treffen uns. Sie helfen einander.)",
+      "lesson": {
+        "id": "b1-reciprocal",
+        "level": "b1",
+        "title": "Each other: sich and einander (Wir treffen uns. Sie helfen einander.)",
+        "summary": "When two or more people do something to each other, German uses the plural reflexive pronoun (uns, euch, sich) or the word einander, where English says \"each other\".",
+        "pattern": [
+          "wir ... uns / ihr ... euch / sie ... sich: Wir treffen uns.",
+          "einander = each other: Sie helfen einander.",
+          "preposition + einander: miteinander, voneinander, aufeinander"
+        ],
+        "body": [
+          "A reciprocal action means the people in the subject do something to each other: Ana und Marko kennen sich (Ana and Marko know each other). German uses the plural reflexive pronoun for this: uns with wir, euch with ihr, sich with sie and Sie. English often says \"each other\" or nothing at all (we meet every Friday), but German needs the pronoun: Wir treffen uns, not Wir treffen. The pronoun must match the subject: Wir treffen uns, Habt ihr euch gestritten?",
+          "Instead of the reflexive pronoun you can use einander (each other, one another). Einander never changes and is the same for every person: Die Geschwister helfen einander. It sounds a little formal, so in speech sich or uns is more common. But when the verb has a preposition, einander is used and joins the preposition to form one word: miteinander sprechen (talk to each other), voneinander lernen (learn from each other), sich aufeinander verlassen (rely on each other). English puts the preposition before \"each other\"; German glues it to the front of einander.",
+          "Careful: sich einander is wrong – use either sich or einander. Likewise, don't say mit uns when you mean \"with each other\"; say miteinander: Wir haben lange miteinander gesprochen. In the plural, sich can sometimes mean both \"themselves\" and \"each other\" (Sie waschen sich); if it must be clear that the action is mutual, use einander or add gegenseitig.",
+          "In the contrast example the subject is one person, so sich is not reciprocal but ordinary reflexive: Luka freut sich auf die Ferien. The verb sich freuen always has a reflexive pronoun, and einander isn't possible here. There can only be an \"each other\" meaning when the subject has at least two people."
+        ],
+        "examples": [
+          {
+            "id": "b1-reciprocal-1",
+            "text": "Wir treffen uns jeden Freitag im Café.",
+            "translation": "We meet at the café every Friday.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-2",
+            "text": "Ana und Marko kennen sich seit der Schule.",
+            "translation": "Ana and Marko have known each other since school.",
+            "focus": "sich",
+            "distractors": [
+              "uns",
+              "euch",
+              "ihnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-3",
+            "text": "Die Geschwister helfen einander bei den Hausaufgaben.",
+            "translation": "The brothers and sisters help each other with their homework.",
+            "focus": "einander",
+            "distractors": [
+              "sich einander",
+              "aufeinander",
+              "voneinander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-4",
+            "text": "Wir haben lange miteinander gesprochen.",
+            "translation": "We talked to each other for a long time.",
+            "focus": "miteinander",
+            "distractors": [
+              "mit sich",
+              "aufeinander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-5",
+            "text": "Habt ihr euch gestern gestritten?",
+            "translation": "Did you (all) have an argument yesterday?",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns",
+              "einander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reciprocal-6",
+            "text": "Luka freut sich auf die Ferien.",
+            "translation": "Luka is looking forward to the holidays.",
+            "focus": "sich",
+            "distractors": [
+              "einander",
+              "ihn",
+              "mich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "einander",
+          "miteinander"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "ohne ... zu and (an)statt ... zu",
+      "lesson": {
+        "id": "b1-statt-ohne-zu",
+        "level": "b1",
+        "title": "ohne ... zu and (an)statt ... zu",
+        "summary": "Ohne ... zu means without doing (Er ging, ohne sich zu verabschieden). (An)statt ... zu means instead of doing (Statt zu lernen, hat er gespielt). In both, the infinitive with zu comes at the end.",
+        "pattern": [
+          "..., ohne + ... + zu + Infinitiv = without ...-ing",
+          "(An)statt + ... + zu + Infinitiv, ... = instead of ...-ing",
+          "ohne dass / statt dass + clause (different subject)"
+        ],
+        "body": [
+          "Ohne ... zu says that something expected didn't happen: Er ist gegangen, ohne sich zu verabschieden (He left without saying goodbye). Anstatt ... zu, or the shorter statt ... zu, says someone did something else instead of what was expected: Statt zu lernen, hat Jonas den ganzen Abend gespielt (Instead of studying, Jonas played all evening). Anstatt and statt mean the same; statt is shorter and more common. English uses \"without\" or \"instead of\" + -ing; German uses an infinitive with zu.",
+          "The structure is like um ... zu: ohne or statt opens the group, the other words go in the middle, and the infinitive with zu comes at the end. With separable verbs, zu goes inside the verb: ohne den Fernseher auszuschalten. The group has no subject of its own: the subject of the main clause does the action. It can come after or before the main clause; when it comes first, it fills the first position and the verb comes straight after the comma: Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+          "Learners often forget the zu (ohne sich verabschieden is wrong) or put the object after the infinitive, as in English \"without making mistakes\". The correct order is ohne + object + zu + infinitive: ohne Fehler zu machen, not ohne zu machen Fehler. Also remember that ohne + a plain noun is just a preposition with the accusative: ohne Fehler, ohne meinen Bruder.",
+          "In the contrast example the two clauses have different subjects: Ivana left the room, and nobody noticed. Then an infinitive with zu isn't possible; instead you need a subordinate clause with ohne dass (or statt dass) and the verb at the end: Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat. English can say \"without anyone noticing\" with an -ing form either way, so always check the subject in German."
+        ],
+        "examples": [
+          {
+            "id": "b1-statt-ohne-zu-1",
+            "text": "Er ist gegangen, ohne sich zu verabschieden.",
+            "translation": "He left without saying goodbye.",
+            "focus": "ohne",
+            "distractors": [
+              "damit",
+              "dass",
+              "sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-2",
+            "text": "Statt zu lernen, hat Jonas den ganzen Abend gespielt.",
+            "translation": "Instead of studying, Jonas played all evening.",
+            "focus": "Statt",
+            "distractors": [
+              "Damit",
+              "Sondern",
+              "Dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-3",
+            "text": "Sie hat den Vertrag unterschrieben, ohne ihn zu lesen.",
+            "translation": "She signed the contract without reading it.",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "für",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-4",
+            "text": "Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+            "translation": "Instead of taking the bus, we're walking.",
+            "focus": "Anstatt",
+            "distractors": [
+              "Damit",
+              "Dass",
+              "Sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-5",
+            "text": "Man kann keine Sprache lernen, ohne Fehler zu machen.",
+            "translation": "You can't learn a language without making mistakes.",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-6",
+            "text": "Er ist eingeschlafen, ohne den Fernseher auszuschalten.",
+            "translation": "He fell asleep without switching off the TV.",
+            "focus": "auszuschalten",
+            "distractors": [
+              "zu ausschalten",
+              "ausschalten",
+              "ausgeschaltet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-7",
+            "text": "Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat.",
+            "translation": "Ivana left the room without anyone noticing.",
+            "focus": "dass",
+            "distractors": [
+              "zu",
+              "um",
+              "damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ohne",
+          "statt",
+          "anstatt",
+          "zu"
+        ]
+      }
+    }
+  ]
+}
