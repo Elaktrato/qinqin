@@ -131,7 +131,10 @@ func attrsWithin(data []byte, max int) bool {
 		case bytes.HasPrefix(rest, []byte("<?")):
 			i = skipPast(i+2, "?>")
 			continue
-		case bytes.HasPrefix(rest, []byte("<!")), bytes.HasPrefix(rest, []byte("</")):
+		case bytes.HasPrefix(rest, []byte("<!")):
+			i = skipDirective(data, i+3)
+			continue
+		case bytes.HasPrefix(rest, []byte("</")):
 			i = skipPast(i+2, ">")
 			continue
 		}
@@ -196,4 +199,42 @@ func attrsWithin(data []byte, max int) bool {
 // isBareValueByte: the bytes encoding/xml reads into an unquoted attribute value.
 func isBareValueByte(c byte) bool {
 	return 'a' <= c && c <= 'z' || 'A' <= c && c <= 'Z' || '0' <= c && c <= '9' || c == '_' || c == ':' || c == '-'
+}
+
+// skipDirective returns the index after the directive (<!DOCTYPE ...>) whose body continues at data[i], ended as
+// encoding/xml ends one: at a > outside quotes that closes every < opened in it, a <!-- --> inside it skipped whole.
+// i is past "<!" and the byte after it, which the decoder takes without looking at it.
+func skipDirective(data []byte, i int) int {
+	inquote, depth := byte(0), 0
+	for ; i < len(data); i++ {
+		b := data[i]
+		switch {
+		case inquote == 0 && b == '>' && depth == 0:
+			return i + 1
+		case b == inquote:
+			inquote = 0
+		case inquote != 0:
+		case b == '\'' || b == '"':
+			inquote = b
+		case b == '>':
+			depth--
+		case b == '<':
+			if bytes.HasPrefix(data[i+1:], []byte("!--")) {
+				j := bytes.Index(data[i+4:], []byte("-->"))
+				if j < 0 {
+					return len(data)
+				}
+				i += 4 + j + 2
+				continue
+			}
+			// The decoder reads as far as "!--" matches, then takes the byte that does not as the next one.
+			k := 0
+			for k < 2 && i+1+k < len(data) && data[i+1+k] == "!--"[k] {
+				k++
+			}
+			depth++
+			i += k
+		}
+	}
+	return len(data)
 }

@@ -63,6 +63,11 @@ var integrationPoints = map[string]map[string]bool{
 	"math": {"mi": true, "mo": true, "mn": true, "ms": true, "mtext": true, "annotation-xml": true},
 }
 
+// hiddenTag stands for a hidden inline formatting element in the cleaned
+// page: an element of no special meaning to the parser, which closes it with
+// the block it is in, that a page does not use.
+const hiddenTag = "qq-hidden"
+
 // unwrapped are the inline formatting elements: cleanPage keeps their text
 // but not the tags, which the parser would otherwise copy into every
 // following block while they stay open.
@@ -97,8 +102,10 @@ func cleanPage(r io.Reader) ([]byte, error) {
 	var out bytes.Buffer
 	out.WriteString("<!DOCTYPE html>")
 	read, tags, kept := 0, 0, 0
-	integration := 0 // integration points open in a skipped svg or math
-	hiddenOpen := map[string]int{}
+	var integration []string // integration points open in a skipped svg or math
+	// open holds, per inline formatting name, whether each one open is
+	// hidden (written as a hiddenTag element).
+	open := map[string][]bool{}
 	skip, skipDepth := "", 0
 	for {
 		tt := z.Next()
@@ -130,7 +137,7 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			}
 			raw, more := z.TagName()
 			name := string(raw)
-			fontBreakout, hidden := false, false
+			fontBreakout, hidden, htmlAnnotation := false, false, false
 			var attrs strings.Builder
 			for n := 0; more; n++ {
 				if n == PageMaxAttrs {
@@ -152,6 +159,10 @@ func cleanPage(r io.Reader) ([]byte, error) {
 				case "role":
 					hidden = hidden || droppedRoles[string(v)]
 				}
+				if name == "annotation-xml" && string(k) == "encoding" {
+					enc := strings.ToLower(string(v))
+					htmlAnnotation = enc == "text/html" || enc == "application/xhtml+xml"
+				}
 				if name == "font" && (string(k) == "color" || string(k) == "face" || string(k) == "size") {
 					fontBreakout = true
 				}
@@ -159,19 +170,19 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			// In foreign content outside an integration point the parser
 			// reads no raw text (a <style> or <title> there holds tags) and
 			// leaves at a breakout tag; inside one it reads HTML.
-			foreign := (skip == "svg" || skip == "math") && integration == 0
+			foreign := (skip == "svg" || skip == "math") && len(integration) == 0
 			if foreign {
 				z.NextIsNotRawText()
 			}
 			if skip == "svg" || skip == "math" {
-				if integrationPoints[skip][name] && tt == html.StartTagToken {
-					integration++
+				if integrationPoints[skip][name] && tt == html.StartTagToken && (name != "annotation-xml" || htmlAnnotation) {
+					integration = append(integration, name)
 				}
 			}
 			if skip != "" {
 				switch {
 				case foreign && (breakout[name] || fontBreakout):
-					skip, skipDepth, integration = "", 0, 0 // the parser leaves foreign content here
+					skip, skipDepth, integration = "", 0, nil // the parser leaves foreign content here
 				case name == skip && tt == html.StartTagToken:
 					skipDepth++
 					continue
@@ -181,19 +192,28 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			}
 			switch {
 			case skipped[name]:
-				// embed is void: its end tag never comes.
-				if (tt == html.StartTagToken && name != "embed") || rawText[name] {
+				// embed is void: its end tag never comes. The parser opens
+				// every other one also when written self-closing, but svg and
+				// math (foreign elements, which may close themselves).
+				if name != "embed" && (tt == html.StartTagToken || (name != "svg" && name != "math")) {
 					skip, skipDepth = name, 1
 				}
 			case unwrapped[name]:
 				if name == "a" || name == "nobr" {
-					hiddenOpen[name] = 0 // the parser closes an open one here
+					// The parser closes an open one here.
+					for _, h := range open[name] {
+						if h {
+							out.WriteString("</" + hiddenTag + ">")
+						}
+					}
+					open[name] = open[name][:0]
 				}
 				// prune drops a hidden one with its text: it is written as a
-				// hidden span, which the parser ends with its block.
-				if hidden && tt == html.StartTagToken {
-					hiddenOpen[name]++
-					out.WriteString(`<span hidden>`)
+				// hidden element of its own name, which the parser ends with
+				// its block. The slash of a self-closing one is ignored.
+				open[name] = append(open[name], hidden)
+				if hidden {
+					out.WriteString("<" + hiddenTag + " hidden>")
 				}
 			default:
 				// The parser ignores the slash of a self-closing tag that is
@@ -204,22 +224,26 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			raw, _ := z.TagName()
 			name := string(raw)
 			if skip != "" {
-				if (skip == "svg" || skip == "math") && integrationPoints[skip][name] && integration > 0 {
-					integration--
+				if n := len(integration); n > 0 && integration[n-1] == name {
+					integration = integration[:n-1]
 				}
 				if name == skip {
 					if skipDepth--; skipDepth == 0 {
-						skip, integration = "", 0
+						skip, integration = "", nil
 					}
 				}
 				continue
 			}
 			if unwrapped[name] {
-				if hiddenOpen[name] == 0 {
+				st := open[name]
+				if len(st) == 0 {
 					continue
 				}
-				hiddenOpen[name]--
-				name = "span"
+				open[name] = st[:len(st)-1]
+				if !st[len(st)-1] {
+					continue
+				}
+				name = hiddenTag
 			}
 			if tags++; tags > PageMaxElements {
 				return nil, ErrTooLarge

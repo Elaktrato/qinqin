@@ -130,7 +130,7 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   content other than those of inline formatting) or more than 200,000 kept attributes, or whose cleaned copy would
   grow past twice the page, is 413 `too_large` before it is parsed. The parser reads a cleaned copy: every other start
   and end tag as it came, with only the attributes the reader looks at (values cut at 2 KiB), inline formatting tags
-  left out (their text kept, unless the tag is hidden: then left out whole),
+  left out (their text kept, unless the tag is hidden: then its text up to its end tag or the end of its block is left out),
   comments, scripts, styles, `svg`, `math` and embedded content left out whole. The article: chrome (`nav`, `header`, `footer`, `aside`,
   forms, scripts, hidden elements and their roles) removed, the longest `<article>`, else `<main>`, else `<body>`;
   the title `og:title`, `<title>`, the first heading, the host.

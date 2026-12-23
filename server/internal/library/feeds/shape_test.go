@@ -58,6 +58,10 @@ func TestAttrsWithin(t *testing.T) {
 		{"many attributes over many tags", strings.Repeat(`<a`+attrs(maxAttrs, `aN="1"`)+`/>`, 10), true},
 		{"an unterminated tag", `<a b="`, true},
 		{"bare values running into names", `<title x=1` + strings.Repeat("é=1", maxAttrs+1) + `>`, false},
+		{"a quoted > in a DOCTYPE", `<rss><!DOCTYPE x "a> <!-- "><channel` + attrs(maxAttrs+1, `a`) + `> --></rss>`, false},
+		{"a nested < in a DOCTYPE", `<!DOCTYPE x [<!ENTITY e "v">]><rss><channel` + attrs(maxAttrs+1, `a`) + `></rss>`, false},
+		{"a comment in a DOCTYPE", `<!DOCTYPE x <!-- > --> ><rss><channel` + attrs(maxAttrs+1, `a`) + `></rss>`, false},
+		{"an RSS 0.91 DOCTYPE", `<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd"><rss><channel><title>x</title></channel></rss>`, true},
 		{"bare values running into dots", `<title x=1` + strings.Repeat(".=1", maxAttrs+1) + `>`, false},
 	}
 	for _, c := range cases {

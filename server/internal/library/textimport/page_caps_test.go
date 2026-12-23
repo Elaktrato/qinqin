@@ -291,6 +291,17 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 			t.Errorf("%.60q: markup in the text: %q", page, got)
 		}
 	}
+	for page, want := range map[string]string{
+		`<p>開始<b aria-hidden="true">秘密<b>太字</b>まだ秘密</b>終わり。</p>`:    "開始終わり。|",
+		`<p>開始<a hidden>飛ばす<a href="/x">リンク</a>見える言葉。</p>`:          "開始リンク見える言葉。|",
+		`<p>前</p><object data="x.swf" /><p>中身</p></object><p>後</p>`: "前|後|",
+		`<p>前</p><template id=t /><p>中身</p></template><p>後</p>`:     "前|後|",
+		`<p>前</p><math><annotation-xml><p>本文の続き。</p>`:               "前|本文の続き。|",
+	} {
+		if got := text(page); got != want {
+			t.Errorf("%.60q: %q, want %q", page, got, want)
+		}
+	}
 	for _, page := range []string{
 		`<p>本文。</p><svg><foreignObject><div>图里的标签</div></foreignObject><text>坐标轴</text></svg><p>结尾。</p>`,
 		`<p>本文。</p><math><mi><b>x</b></mi><mtext>数学注释</mtext></math><p>结尾。</p>`,
