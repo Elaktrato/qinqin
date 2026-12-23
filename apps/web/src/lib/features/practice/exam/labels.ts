@@ -14,6 +14,8 @@ const SECTION_KEYS: Readonly<Record<Section, MessageKey>> = {
 
 const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
 	'kanji-reading': 'practice.exam.type.kanjiReading',
+	orthography: 'practice.exam.type.orthography',
+	'word-formation': 'practice.exam.type.wordFormation',
 	context: 'practice.exam.type.context',
 	paraphrase: 'practice.exam.type.paraphrase',
 	usage: 'practice.exam.type.usage',
@@ -28,6 +30,7 @@ const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
 	'info-search': 'practice.exam.type.infoSearch',
 	'match-reply': 'practice.exam.type.matchReply',
 	'word-bank': 'practice.exam.type.wordBank',
+	'passage-sentences': 'practice.exam.type.passageSentences',
 	'write-character': 'practice.exam.type.writeCharacter'
 };
 

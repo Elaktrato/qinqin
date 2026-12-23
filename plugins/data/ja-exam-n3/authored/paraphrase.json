@@ -1,0 +1,922 @@
+[
+	{
+		"id": "n3-paraphrase-0001",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "一時間も待って、__ようやく__バスが来た。",
+		"choices": [
+			"すぐに",
+			"やっと",
+			"急に",
+			"また"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ようやく: at last, after a long wait, the same as やっと. すぐに (right away) and 急に (suddenly) leave out the long wait, and また (again) means it came once more.",
+			"ja": "「ようやく」は長く待ったり苦労したりした後で、という意味で、「やっと」と同じである。「すぐに」「急に」には長く待ったという意味がなく、「また」はもう一度という意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "ようやく",
+				"reading": "ようやく"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0002",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "隣の部屋から、夜に__たびたび__大きな音が聞こえてくる。",
+		"choices": [
+			"急に",
+			"一度だけ",
+			"一晩中",
+			"何回も"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "たびたび: many times, again and again, so 何回も. 一度だけ (only once) is the opposite, 急に (suddenly) says how it happens, not how often, and 一晩中 (all night long) says how long, not how many times.",
+			"ja": "「たびたび」は同じことが何度も起こる様子で、「何回も」と同じ意味である。「一度だけ」は反対の意味、「急に」は起こり方を表し、「一晩中」は時間の長さを表すだけで、回数は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "度々",
+				"reading": "たびたび"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0003",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "弟とゲームをしたとき、__わざと__負けてあげた。",
+		"choices": [
+			"負けるつもりで",
+			"思ったより早く",
+			"最後の一回だけ",
+			"運が悪くて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "わざと: on purpose, knowing what one does, so 負けるつもりで (meaning to lose). 運が悪くて (by bad luck) is the opposite, and 最後の一回だけ (only the last game) and 思ったより早く (sooner than expected) say nothing about intention.",
+			"ja": "「わざと」は分かっていて、自分の考えでそうする様子で、「負けるつもりで」と同じ意味になる。「運が悪くて」は自分の考えではないので反対であり、「最後の一回だけ」「思ったより早く」は回数や時を表すだけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "わざと",
+				"reading": "わざと"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0004",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "友達との約束を、__すっかり__忘れていた。",
+		"choices": [
+			"しばらく",
+			"少しだけ",
+			"前から",
+			"完全に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "すっかり: completely, so 完全に. 少しだけ (only a little) is the opposite, and しばらく (for a while) and 前から (since before) are about time, not about how much was forgotten.",
+			"ja": "「すっかり」は残るところがなく全部という様子で、「完全に」と同じ意味である。「少しだけ」は反対の意味、「しばらく」「前から」は時間を表すだけで、忘れた程度は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "すっかり",
+				"reading": "すっかり"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0005",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "昨日は疲れていたので、朝まで__ぐっすり__眠った。",
+		"choices": [
+			"少しだけ",
+			"深く",
+			"遅くまで",
+			"何度も起きながら"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ぐっすり: soundly, in a deep sleep, so 深く. 少しだけ (only a little) and 何度も起きながら (waking up many times) are the opposite, and 遅くまで (until late) is about time, not depth of sleep.",
+			"ja": "「ぐっすり」はよく眠っている様子で、「深く」と同じ意味である。「少しだけ」「何度も起きながら」はよく眠れていないので反対であり、「遅くまで」は時間を表すだけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぐっすり",
+				"reading": "ぐっすり"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0006",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "猫は窓のそばで、外の鳥を__じっと__見ていた。",
+		"choices": [
+			"動かないで",
+			"楽しそうに",
+			"ときどき",
+			"ちらっと"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "じっと: without moving, keeping one's eyes fixed, so 動かないで. ちらっと (with a quick glance) and ときどき (now and then) are the opposite, and 楽しそうに (happily) describes feelings, not stillness.",
+			"ja": "「じっと」は体を動かさずに、同じ所を見続ける様子で、「動かないで」と同じ意味である。「ちらっと」は少しだけ見ること、「ときどき」は時々見ることで反対であり、「楽しそうに」は気持ちを表している。"
+		},
+		"tests": {
+			"word": {
+				"form": "じっと",
+				"reading": "じっと"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0007",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "赤ちゃんが寝ているので、__そっと__ドアを閉めた。",
+		"choices": [
+			"しっかり",
+			"静かに",
+			"強く",
+			"急いで"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "そっと: quietly and gently, so as not to make noise, so 静かに. 強く (hard) is the opposite, 急いで (in a hurry) is about speed, and しっかり (firmly) is about closing it well, not about the noise.",
+			"ja": "「そっと」は音を立てないように静かにする様子で、「静かに」と同じ意味である。「強く」は反対の意味、「急いで」は速さを表し、「しっかり」はきちんと閉めることで、音のことではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "そっと",
+				"reading": "そっと"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0008",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "何年も練習を続けて、__ついに__大会で優勝した。",
+		"choices": [
+			"とうとう",
+			"毎年",
+			"もう一度",
+			"簡単に"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ついに: in the end, at last after a long time, the same as とうとう. 毎年 (every year) and もう一度 (once more) would mean they had already won before, and 簡単に (easily) contradicts the years of practice.",
+			"ja": "「ついに」は長い時間の後で、最後にそうなったという意味で、「とうとう」と同じである。「毎年」「もう一度」では前にも優勝したことになり、「簡単に」は何年も練習したことと合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "遂に",
+				"reading": "ついに"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0009",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "店長は__常に__笑顔でお客さんと話している。",
+		"choices": [
+			"ときどき",
+			"初めて",
+			"いつも",
+			"最近"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "常に: always, at all times, so いつも. ときどき (sometimes) is weaker, and 最近 (recently) and 初めて (for the first time) point to a particular time, not to always.",
+			"ja": "「常に」はどんな時でも変わらずにという意味で、「いつも」と同じである。「ときどき」は回数が少なく、「最近」「初めて」はある時だけを表すので、「常に」とは違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "常に",
+				"reading": "つねに"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0010",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "十年後、__再び__この町を訪れた。",
+		"choices": [
+			"もう一度",
+			"すぐに",
+			"初めて",
+			"一人で"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "再び: again, a second time, so もう一度. 初めて (for the first time) is the opposite, 一人で (alone) says who went, and すぐに (soon) does not fit 十年後.",
+			"ja": "「再び」は同じことをもう一回するという意味で、「もう一度」と同じである。「初めて」は反対の意味、「一人で」は人数を表し、「すぐに」は「十年後」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "再び",
+				"reading": "ふたたび"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0011",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この店に来るお客さんは、__主に__近くの大学の学生だ。",
+		"choices": [
+			"ときどき",
+			"全員が",
+			"大部分が",
+			"半分が"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "主に: mainly, for the most part, so 大部分が (most of them). 全員が (every one of them) is too strong, 半分が (half of them) is too weak, and ときどき (sometimes) is about how often, not about most of the customers.",
+			"ja": "「主に」は全部ではないが大部分がという意味で、「大部分が」と同じである。「全員が」は強すぎ、「半分が」は弱すぎ、「ときどき」は回数を表すので大部分という意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "主に",
+				"reading": "おもに"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0012",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "父は優しい人で、__めったに怒らない__。",
+		"choices": [
+			"ほとんど怒らない",
+			"よく怒る",
+			"静かに怒る",
+			"すぐに怒る"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "めったに〜ない: hardly ever, so ほとんど怒らない (almost never gets angry). すぐに怒る (gets angry quickly) and よく怒る (often gets angry) are the opposite, and 静かに怒る (gets angry quietly) still says he gets angry.",
+			"ja": "「めったに〜ない」は回数がとても少ないという意味で、「ほとんど怒らない」と同じである。「すぐに怒る」「よく怒る」は反対の意味で、「静かに怒る」も怒ることがあるという意味になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "滅多に",
+				"reading": "めったに"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0013",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "忙しくても、__せめて__週に一回は運動したい。",
+		"choices": [
+			"最高で",
+			"ちょうど",
+			"多くても",
+			"少なくとも"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "せめて: at least, as the smallest wish, so 少なくとも. 多くても and 最高で (at most) are the opposite, and ちょうど (exactly) leaves out the idea that more would be better.",
+			"ja": "「せめて」はそれ以上は無理でも、これだけはという気持ちを表し、「少なくとも」と同じ意味である。「多くても」「最高で」は反対の意味で、「ちょうど」には、もっとできればいいという気持ちがない。"
+		},
+		"tests": {
+			"word": {
+				"form": "せめて",
+				"reading": "せめて"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0014",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この荷物は、__なるべく__早く送ってください。",
+		"choices": [
+			"もう一度",
+			"今日中に",
+			"できるだけ",
+			"ついでに"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "なるべく: as much as one can, so できるだけ. 今日中に (by the end of today) sets a fixed time, ついでに (while you are at it) adds that it is done with something else, and もう一度 (once again) means sending it a second time.",
+			"ja": "「なるべく」はできる範囲で、という意味で、「できるだけ」と同じである。「今日中に」は時間を決めてしまい、「ついでに」はほかのことと一緒にすること、「もう一度」は二回目に送ることで、どれも意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "なるべく",
+				"reading": "なるべく"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0015",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "朝から何も食べていないので、おなかが__ぺこぺこ__だ。",
+		"choices": [
+			"少し痛い",
+			"少しすいている",
+			"いっぱいだ",
+			"とてもすいている"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "おなかがぺこぺこ: very hungry, so とてもすいている. いっぱいだ (full) is the opposite, 少し痛い (a little sore) is a different feeling, and 少しすいている (a little hungry) is too weak.",
+			"ja": "「おなかがぺこぺこ」はとてもおなかがすいている様子で、「とてもすいている」と同じ意味である。「いっぱいだ」は反対の意味、「少し痛い」は別の感じで、「少しすいている」は程度が弱すぎる。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぺこぺこ",
+				"reading": "ぺこぺこ"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0016",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "電車がなかなか来なくて、__いらいらした__。",
+		"choices": [
+			"安心した",
+			"腹が立った",
+			"悲しくなった",
+			"眠くなった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "いらいらする: to get irritated because things do not go as one wants, so 腹が立った. 眠くなった (got sleepy) and 悲しくなった (got sad) are different feelings, and 安心した (felt relieved) is almost the opposite.",
+			"ja": "「いらいらする」は思うようにならなくて怒りたい気持ちになることで、「腹が立った」と同じ意味である。「眠くなった」「悲しくなった」は別の気持ちで、「安心した」は反対に近い。"
+		},
+		"tests": {
+			"word": {
+				"form": "いらいら",
+				"reading": "いらいら"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0017",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "急に雨が降ってきて、服が__びっしょりになった__。",
+		"choices": [
+			"少し汚れた",
+			"すぐ乾いた",
+			"破れた",
+			"とてもぬれた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "びっしょり: soaking wet, so とてもぬれた. すぐ乾いた (dried quickly) is the opposite, and 少し汚れた (got a little dirty) and 破れた (got torn) are different things that can happen to clothes.",
+			"ja": "「びっしょり」は水や汗でひどくぬれている様子で、「とてもぬれた」と同じ意味である。「すぐ乾いた」は反対の意味で、「少し汚れた」「破れた」は服に起こる別のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "びっしょり",
+				"reading": "びっしょり"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0018",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "授業中、暖かくて__うとうとして__しまった。",
+		"choices": [
+			"友達と話して",
+			"外を見て",
+			"少し眠って",
+			"本を読んで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うとうとする: to doze, to sleep lightly for a short time, so 少し眠って. The other choices (reading, talking to a friend, looking outside) are things one might do in class, but none of them means sleeping.",
+			"ja": "「うとうとする」は浅く少しの間眠ることで、「少し眠って」と同じ意味である。「本を読んで」「友達と話して」「外を見て」も授業中にしそうなことだが、眠るという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "うとうと",
+				"reading": "うとうと"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0019",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "祖母はいつも__にこにこしている__。",
+		"choices": [
+			"怒っている",
+			"黙っている",
+			"笑っている",
+			"急いでいる"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "にこにこする: to smile happily, so 笑っている. 怒っている (is angry) is the opposite, and 黙っている (is silent) and 急いでいる (is in a hurry) do not describe a smiling face.",
+			"ja": "「にこにこする」はうれしそうに笑顔でいる様子で、「笑っている」と同じ意味である。「怒っている」は反対の意味で、「黙っている」「急いでいる」は笑顔を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "にこにこ",
+				"reading": "にこにこ"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0020",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "会議で、新しいお菓子の__アイデア__をみんなで出し合った。",
+		"choices": [
+			"考え",
+			"説明",
+			"名前",
+			"値段"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "アイデア: an idea, so 考え. 値段 (price), 名前 (name) and 説明 (explanation) are things one may also talk about at a meeting about a new sweet, but none means an idea.",
+			"ja": "「アイデア」は新しく思いついた考えのことで、「考え」と同じ意味である。「値段」「名前」「説明」も新しいお菓子の会議で話すことだが、思いついた考えという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "アイデア",
+				"reading": "アイデア"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0021",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この計算には、一つ__ミス__がある。",
+		"choices": [
+			"説明",
+			"間違い",
+			"答え",
+			"例"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ミス: a mistake, so 間違い. 説明 (explanation), 例 (example) and 答え (answer) can also be part of a calculation, but none means an error.",
+			"ja": "「ミス」は間違えること、またその間違いで、「間違い」と同じ意味である。「説明」「例」「答え」も計算の中にあるものだが、間違えたという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ミス",
+				"reading": "ミス"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0022",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "送る前に、メールの内容をもう一度__チェックした__。",
+		"choices": [
+			"書いた",
+			"確かめた",
+			"消した",
+			"印刷した"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "チェックする: to check, so 確かめた. 書いた (wrote), 消した (deleted) and 印刷した (printed) are other things one can do with an email, but none means looking to see if it is right.",
+			"ja": "「チェックする」は間違いがないかどうか調べることで、「確かめた」と同じ意味である。「書いた」「消した」「印刷した」もメールにすることだが、正しいかどうか調べるという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "チェック",
+				"reading": "チェック"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0023",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "来週の__スケジュール__を教えてください。",
+		"choices": [
+			"番号",
+			"住所",
+			"予定",
+			"理由"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "スケジュール: a schedule, a plan of what one will do and when, so 予定. 住所 (address), 番号 (number) and 理由 (reason) can follow 教えてください too, but they are not about plans in time.",
+			"ja": "「スケジュール」はいつ何をするかという計画のことで、「予定」と同じ意味である。「住所」「番号」「理由」も「教えてください」と言えるが、時間の計画という意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "スケジュール",
+				"reading": "スケジュール"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0024",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "旅行中に、ちょっとした__トラブル__があった。",
+		"choices": [
+			"珍しいこと",
+			"新しい出会い",
+			"楽しいこと",
+			"困ったこと"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "トラブル: trouble, a problem, so 困ったこと. 楽しいこと (something fun) is the opposite, and 珍しいこと (something unusual) and 新しい出会い (meeting someone new) are not necessarily problems.",
+			"ja": "「トラブル」は問題が起きて困ることで、「困ったこと」と同じ意味である。「楽しいこと」は反対の意味で、「珍しいこと」「新しい出会い」は困ることとは限らない。"
+		},
+		"tests": {
+			"word": {
+				"form": "トラブル",
+				"reading": "トラブル"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0025",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "仕事のことで悩んでいたら、先輩が__アドバイスしてくれた__。",
+		"choices": [
+			"どうすればいいか教えてくれた",
+			"仕事を手伝ってくれた",
+			"食事をごちそうしてくれた",
+			"話を聞いてくれた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "アドバイスする: to give advice, to tell someone what they should do, so どうすればいいか教えてくれた. 話を聞いてくれた (listened to me) is tempting but only listening is not advising, and helping with the work or buying a meal are kind acts, not advice.",
+			"ja": "「アドバイスする」はどうすればいいかを教えることで、「どうすればいいか教えてくれた」と同じ意味である。「話を聞いてくれた」は聞くだけで教えてはいない。「仕事を手伝ってくれた」「食事をごちそうしてくれた」も親切だが、教えることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "アドバイス",
+				"reading": "アドバイス"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0026",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "図書館の__ルール__を守ってください。",
+		"choices": [
+			"本",
+			"時間",
+			"決まり",
+			"場所"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ルール: a rule, so 決まり. 時間 (time), 場所 (place) and 本 (book) are all in a library, but only rules are something one 守る (keeps) in this sense.",
+			"ja": "「ルール」はみんなが守るように決められたことで、「決まり」と同じ意味である。「時間」「場所」「本」は図書館に関係があるが、守るべき決まりという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ルール",
+				"reading": "ルール"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0027",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "気に入った靴だったが、__サイズ__が合わなかった。",
+		"choices": [
+			"形",
+			"色",
+			"大きさ",
+			"値段"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "サイズ: size, so 大きさ. 色 (colour), 形 (shape) and 値段 (price) are also things to think about when buying shoes, but none means size.",
+			"ja": "「サイズ」は物の大きさのことで、「大きさ」と同じ意味である。「色」「形」「値段」も靴を選ぶときに考えることだが、大きさという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "サイズ",
+				"reading": "サイズ"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0028",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "今年の文化祭の__テーマ__は「未来」に決まった。",
+		"choices": [
+			"会場",
+			"題",
+			"費用",
+			"日にち"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "テーマ: a theme, the main subject, so 題. 日にち (the date), 会場 (the place) and 費用 (the cost) are also decided for a festival, but 「未来」 can only be a theme.",
+			"ja": "「テーマ」は中心になる考えや題のことで、「題」と同じ意味である。「日にち」「会場」「費用」も文化祭で決めることだが、「未来」は題としか考えられない。"
+		},
+		"tests": {
+			"word": {
+				"form": "テーマ",
+				"reading": "テーマ"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0029",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "試験の前の日は、__リラックスする__ことが大切だ。",
+		"choices": [
+			"体を動かす",
+			"よく勉強する",
+			"早く寝る",
+			"気持ちを楽にする"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "リラックスする: to relax, to let one's mind and body rest, so 気持ちを楽にする. 早く寝る (go to bed early), よく勉強する (study hard) and 体を動かす (exercise) are all advice for the day before a test, but none means relaxing.",
+			"ja": "「リラックスする」は体や心の力を抜いて楽にすることで、「気持ちを楽にする」と同じ意味である。「早く寝る」「よく勉強する」「体を動かす」も試験の前にすすめられることだが、楽にするという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "リラックス",
+				"reading": "リラックス"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0030",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "親友が遠くへ引っ越すと聞いて、__ショックを受けた__。",
+		"choices": [
+			"笑った",
+			"うれしかった",
+			"とても驚いた",
+			"安心した"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ショックを受ける: to be shocked, deeply surprised and upset, so とても驚いた. 安心した (felt relieved) and うれしかった (was glad) are the opposite feelings, and 笑った (laughed) does not fit sad news.",
+			"ja": "「ショックを受ける」は思いがけないことにとても驚き、心が痛むことで、「とても驚いた」と同じ意味である。「安心した」「うれしかった」は反対の気持ちで、「笑った」も悲しい知らせに合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ショック",
+				"reading": "ショック"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0031",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "新しいサービスは、四月に__スタートする__。",
+		"choices": [
+			"変わる",
+			"休みになる",
+			"終わる",
+			"始まる"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "スタートする: to start, so 始まる. 終わる (end) is the opposite, and 変わる (change) and 休みになる (stop for a while) describe a service that already exists.",
+			"ja": "「スタートする」は物事が始まることで、「始まる」と同じ意味である。「終わる」は反対の意味で、「変わる」「休みになる」はもうあるサービスについて言うことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "スタート",
+				"reading": "スタート"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0032",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "駅前に、新しいパン屋が__オープンした__。",
+		"choices": [
+			"引っ越した",
+			"閉店した",
+			"安くなった",
+			"開店した"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "オープンする (of a shop): to open for business, so 開店した. 閉店した (closed down) is the opposite, and 引っ越した (moved) and 安くなった (got cheaper) do not mean a shop starting business.",
+			"ja": "店が「オープンする」は新しく店を開けて商売を始めることで、「開店した」と同じ意味である。「閉店した」は反対の意味で、「引っ越した」「安くなった」は店が始まることを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "オープン",
+				"reading": "オープン"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0033",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "兄は__気が短くて__、待たされるのが大嫌いだ。",
+		"choices": [
+			"すぐに怒って",
+			"背が低くて",
+			"体が弱くて",
+			"よく忘れて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "気が短い: short-tempered, quick to get angry, so すぐに怒って. 背が低くて (short in height) plays on 短い but is about the body, and 体が弱くて (in poor health) and よく忘れて (forgetful) are about other things.",
+			"ja": "「気が短い」はすぐに怒ったり、待てなかったりする性格で、「すぐに怒って」と同じ意味である。「背が低くて」は「短い」に似ているが体のことで、「体が弱くて」「よく忘れて」も性格の短さとは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "気が短い",
+				"reading": "きがみじかい"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0034",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "田中さんは__顔が広い__ので、いろいろな人を紹介してくれる。",
+		"choices": [
+			"親切だ",
+			"話が上手だ",
+			"背が高い",
+			"知り合いが多い"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "顔が広い: to know many people, so 知り合いが多い. 話が上手だ (good at talking) and 親切だ (kind) are good points too but do not mean knowing many people, and 背が高い (tall) is about the body.",
+			"ja": "「顔が広い」は知っている人がたくさんいることで、「知り合いが多い」と同じ意味である。「話が上手だ」「親切だ」もよいところだが知り合いの多さは表さず、「背が高い」は体のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "顔が広い",
+				"reading": "かおがひろい"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0035",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あの人は__口が軽い__から、大事なことは話さないほうがいい。",
+		"choices": [
+			"秘密をすぐ人に話してしまう",
+			"声がとても小さい",
+			"言葉がいつも丁寧だ",
+			"食べるのが速い"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "口が軽い: unable to keep a secret, so 秘密をすぐ人に話してしまう. 声がとても小さい (speaks very quietly) and 言葉がいつも丁寧だ (always speaks politely) are about how one talks, and 食べるのが速い (eats fast) plays on 口 but is unrelated.",
+			"ja": "「口が軽い」は言ってはいけないことをすぐ人に話してしまう性格で、「秘密をすぐ人に話してしまう」と同じ意味である。「声がとても小さい」「言葉がいつも丁寧だ」は話し方のことで、「食べるのが速い」は「口」に関係があるように見えるが意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "口が軽い",
+				"reading": "くちがかるい"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0036",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "山田さんとは初めて会ったときから__気が合って__、今でもよく一緒に出かける。",
+		"choices": [
+			"年が同じで",
+			"考え方や好みが似ていて",
+			"同じ会社で働いていて",
+			"家が近くて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "気が合う: to get along well because one's ways of thinking and tastes are alike, so 考え方や好みが似ていて. Living nearby, working at the same company or being the same age can be reasons to meet, but they are facts, not getting along.",
+			"ja": "「気が合う」は考え方や好みが似ていて、一緒にいて楽しいことで、「考え方や好みが似ていて」と同じ意味である。「家が近くて」「同じ会社で働いていて」「年が同じで」は会う理由にはなるが、心が合うという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "気が合う",
+				"reading": "きがあう"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0037",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "外の大きな音で、夜中に__目が覚めた__。",
+		"choices": [
+			"眠れなくなった",
+			"驚いた",
+			"起きた",
+			"目が痛くなった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "目が覚める: to wake up, so 起きた. 驚いた (was surprised) fits a loud noise but does not say one woke up, 目が痛くなった plays on 目, and 眠れなくなった (could not sleep any more) is what may happen after waking, not the waking itself.",
+			"ja": "「目が覚める」は眠っていた人が起きることで、「起きた」と同じ意味である。「驚いた」は大きな音に合うが起きたという意味はなく、「目が痛くなった」は目の具合のこと、「眠れなくなった」は起きた後のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "目が覚める",
+				"reading": "めがさめる"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0038",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "今ちょっと__手が離せない__ので、後でこちらから電話します。",
+		"choices": [
+			"忙しい",
+			"手をけがしている",
+			"疲れている",
+			"外に出ている"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "手が離せない: to be busy and unable to stop what one is doing, so 忙しい. 手をけがしている (has hurt one's hand) takes 手 literally, 外に出ている (is out) is about where one is, and 疲れている (is tired) is about one's condition.",
+			"ja": "「手が離せない」は今していることがあって、ほかのことができないという意味で、「忙しい」と同じである。「手をけがしている」は「手」の意味をそのまま取ったもので、「外に出ている」は場所、「疲れている」は体の具合のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "手が離せない",
+				"reading": "てがはなせない"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0039",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "駅まで走ったので、最終電車に__間に合った__。",
+		"choices": [
+			"疲れた",
+			"遅れなかった",
+			"座れた",
+			"乗れなかった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "間に合う: to be in time, so 遅れなかった. 乗れなかった (could not get on) is the opposite, 座れた (got a seat) is what happens after boarding, and 疲れた (got tired) is about running, not about being on time.",
+			"ja": "「間に合う」は決まった時間に遅れないことで、「遅れなかった」と同じ意味である。「乗れなかった」は反対の意味、「座れた」は乗った後のこと、「疲れた」は走ったことについてで、時間には関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "間に合う",
+				"reading": "まにあう"
+			}
+		}
+	},
+	{
+		"id": "n3-paraphrase-0040",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この問題は、__どうしても__解けない。",
+		"choices": [
+			"すぐには",
+			"いくら考えても",
+			"一人では",
+			"簡単には"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "どうしても〜ない: no matter what one tries, so いくら考えても. すぐには (not right away) and 簡単には (not easily) leave room to solve it with time or effort, and 一人では (not alone) says one could solve it with help.",
+			"ja": "「どうしても〜ない」はどんな方法を使ってもできないという意味で、「いくら考えても」と同じである。「すぐには」「簡単には」は時間をかければ解けるかもしれないという意味で、「一人では」は人に手伝ってもらえば解けるという意味になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "どうしても",
+				"reading": "どうしても"
+			}
+		}
+	}
+]

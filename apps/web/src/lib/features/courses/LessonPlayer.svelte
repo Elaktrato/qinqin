@@ -15,7 +15,6 @@
 	import { EMPTY_KNOWN_INDEX } from '#lib/studycore/known.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { Button, IconButton, ProgressLine, Skeleton } from '#lib/ui/index.ts';
-	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import type { CourseLesson, CourseUnit } from '#lib/api/courses.ts';
 	import { readHanScript } from '#lib/languages/hanScript.ts';
@@ -37,6 +36,7 @@
 	import GrammarStep from './GrammarStep.svelte';
 	import ScriptsStep from './ScriptsStep.svelte';
 	import { courseGlosses, courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
+	import { fileUnderNamed, shownPoint, testGrammarPoints } from './lessonData';
 	import LessonStart from './LessonStart.svelte';
 	import { lessonParts, lessonWords } from './lessonStart';
 	import { courseEvent, recordCourseEvent } from './progress';
@@ -167,9 +167,7 @@
 			// A test whose words or grammar could not load (offline, a server error) is not one with nothing to ask
 			// (Ruling 9): it neither passes nor records anything; the learner can try again.
 			const report = { failed: false };
-			const points = (unit ? [unit] : section!.units).flatMap((u) =>
-				u.lessons.flatMap((l) => (l.kind === 'grammar' && l.available ? [l.point] : []))
-			);
+			const shownOf = testGrammarPoints(unit ? [unit] : section!.units, view.grammarLanguages(getLanguage()));
 			// The words and the grammar items load side by side.
 			[info, grammarItems] = await Promise.all([
 				loadWordInfo(
@@ -179,7 +177,7 @@
 					glosses,
 					order
 				),
-				loadGrammarItems(points, undefined, report)
+				loadGrammarItems([...shownOf.values()], undefined, report).then((m) => fileUnderNamed(shownOf, m))
 			]);
 			stored = info;
 			info = convertInfo(info, convert);
@@ -461,7 +459,7 @@
 		if (!showStart || !unit || !lesson || run === null) return null;
 		const unitTitle = titleText(unit.title, getLanguage());
 		const n = unit.lessons.findIndex((l) => l.id === lesson.id);
-		const point = lesson.kind === 'grammar' && lesson.available ? splitPoint(lesson.point) : null;
+		const point = shownPoint(lesson, view?.grammarLanguages(getLanguage()) ?? [getLanguage()]);
 		return {
 			kicker: n < 0 ? unitTitle : t('courses.start.where', { unit: unitTitle, n: n + 1 }),
 			words: lesson.kind === 'script' ? lessonWords(lesson.characters, characters) : lessonWords(words, info),

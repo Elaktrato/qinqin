@@ -1024,7 +1024,8 @@
             "kinds": [
               "similar",
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "b2-haben-zu-5",
@@ -1182,7 +1183,8 @@
             "contrast": false,
             "kinds": [
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "b2-je-nachdem-6",

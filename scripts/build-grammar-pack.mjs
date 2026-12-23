@@ -6,18 +6,19 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
 // plugins/data/ja-grammar; de: plugins/data/de-grammar-hr, German explained
-// in Croatian; ru: plugins/data/ru-grammar, Russian explained in English;
+// in Croatian; de-en: plugins/data/de-grammar-en, the same lessons explained
+// in English, built after de-grammar-hr; ru: plugins/data/ru-grammar, Russian explained in English;
 // ru-de: plugins/data/ru-grammar-de, Russian explained in German, the same
 // lessons as ru-grammar, built first; pt: plugins/data/pt-grammar, European
 // Portuguese explained in English; pt-de: plugins/data/pt-grammar-de, the same
 // lessons explained in German, built after pt-grammar; ko: plugins/data/ko-grammar, Korean explained in English;
 // ko-de: plugins/data/ko-grammar-de, the same lessons explained in German, built after ko-grammar; ms:
-// plugins/data/ms-grammar, Malay explained in English). Defaults: --authored <pack dir>/authored and
+// plugins/data/ms-grammar, Malay explained in English; lt: plugins/data/lt-grammar, Lithuanian explained in English). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -69,6 +70,14 @@ export const DE_LEVELS = [
 	{ id: 'a2', name: 'Razina A2 · Svakodnevni njemački', schemeLevel: 'A2', rows: 30 },
 	{ id: 'b1', name: 'Razina B1 · Povezani govor', schemeLevel: 'B1', rows: 26 },
 	{ id: 'b2', name: 'Razina B2 · Nijanse i stil', schemeLevel: 'B2', rows: 21 }
+];
+// The same levels for the German pack explained in English (de-grammar-en), which teaches the lessons of
+// de-grammar-hr under the same ids.
+export const DE_EN_LEVELS = [
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 32 },
+	{ id: 'a2', name: 'Level A2 · Everyday German', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 26 },
+	{ id: 'b2', name: 'Level B2 · Nuance and style', schemeLevel: 'B2', rows: 21 }
 ];
 
 // The Russian packs' levels (#714): the same ids in both explanation languages, as both packs teach the same
@@ -151,6 +160,13 @@ const DE_SOURCE =
 	'translations and exercises were written by an AI model (Claude, Anthropic) and checked by AI reviewers;\n' +
 	'no native speaker or teacher has reviewed them yet.';
 
+const DE_EN_SOURCE =
+	'German grammar explained in English, for English speakers: the lessons of de-grammar-hr under the same ids.\n' +
+	'The CEFR (Common European Framework of Reference) describes what a learner can do, not which grammar to\n' +
+	'teach: the selection and order of grammar points per level are qinqin\u2019s own, and the levels are\n' +
+	'estimates. Explanations, examples, translations and exercises were written by an AI model (Claude,\n' +
+	'Anthropic) and reviewed by agents acting as teachers of German; no person has reviewed them yet.';
+
 const RU_SOURCE_TAIL =
 	'The CEFR (Common European Framework of Reference) describes what a learner can do, not which grammar to\n' +
 	'teach, and no ТРКИ (TORFL) text is reproduced: the selection and order of grammar points per level are\n' +
@@ -168,6 +184,20 @@ export const MS_LEVELS = [
 	{ id: 'a2', name: 'Level A2 · Everyday Malay', schemeLevel: 'A2', rows: 26 },
 	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 22 }
 ];
+
+// The Lithuanian pack's levels (#206): estimates, without a badge (lt-levels names A1–B2 words, not grammar).
+export const LT_LEVELS = [
+	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 31 },
+	{ id: 'a2', name: 'Level A2 · Everyday Lithuanian', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 27 }
+];
+
+const LT_SOURCE =
+	'Lithuanian grammar explained in English. The language taught is Standard Lithuanian (bendrinė kalba). The CEFR\n' +
+	'describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level\n' +
+	'are qinqin\u2019s own, and the levels are estimates. Explanations, examples, translations and exercises were\n' +
+	'written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\n' +
+	'person (REVIEW.md).';
 
 const MS_SOURCE =
 	'Malay grammar explained in English. The variety taught is Standard Malay of Malaysia (bahasa Melayu) in Rumi\n' +
@@ -223,7 +253,9 @@ const KO_DE_SOURCE = 'Korean grammar explained in German, for German speakers. '
 // review decides each word-order exercise) and soundsLevel (#738: the level
 // of the pronunciation lessons; each is tagged pronunciation and every example
 // has its IPA, and no lesson of another level carries that tag). The Malay pack
-// takes the same members, with ipaCheck (its own IPA symbols, checkMsIpa). Any pack's
+// takes the same members, with ipaCheck (its own IPA symbols, checkMsIpa). The Lithuanian pack takes statedOrder and
+// adds accents (#206: no acute, grave or tilde in an example's text, a distractor, a key word or a pattern line,
+// since Lithuanian is written without them; it has no readings). Any pack's
 // lesson may carry topic tags (the contract's lowercase ids). The Korean packs add pron (a reading is optional and,
 // when given, is the sentence's standard pronunciation in Hangul where it differs from the spelling, checked by
 // checkPron) and use freeOrder (Korean word order before the verb is free). The twins do not name each other
@@ -265,6 +297,19 @@ export const PACKS = {
 		maxLessons: 200,
 		readings: false,
 		latin: true
+	},
+	'de-en': {
+		dir: 'de-grammar-en',
+		levels: DE_EN_LEVELS,
+		scheme: null,
+		heading: '# German grammar explained in English — coverage',
+		source: DE_EN_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 100,
+		maxLessons: 200,
+		readings: false,
+		latin: true,
+		twin: 'de-grammar-hr'
 	},
 	ru: {
 		dir: 'ru-grammar',
@@ -401,6 +446,20 @@ export const PACKS = {
 		latin: true,
 		statedOrder: true,
 		soundsLevel: 'sounds'
+	},
+	lt: {
+		dir: 'lt-grammar',
+		levels: LT_LEVELS,
+		scheme: null,
+		heading: '# Lithuanian grammar — coverage',
+		source: LT_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		latin: true,
+		accents: true,
+		statedOrder: true
 	}
 };
 
@@ -503,6 +562,12 @@ export function checkMsIpa(reading) {
 	return '';
 }
 
+// The accent marks of the Lithuanian pack (#206): acute, grave and tilde, written after the letter they mark (NFD).
+const LT_ACCENTS = /[\u0300\u0301\u0303]/u;
+
+// hasLtAccent reports whether s carries a Lithuanian accent mark (a gap is filled with plain text).
+const hasLtAccent = (s) => LT_ACCENTS.test(s.normalize('NFD'));
+
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // A topic tag (docs/contracts/grammar: the server's tagPattern and limits).
 const TAG = /^[a-z]+(-[a-z]+)*$/;
@@ -603,6 +668,7 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 			const problem = checkPron(ex.text, ex.reading);
 			if (problem) fail(`${ep}.reading: ${problem}`);
 		} else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
+		if (pack.accents && typeof ex.text === 'string' && hasLtAccent(ex.text)) fail(`${ep}.text: no accent marks (Lithuanian is written without them)`);
 		if (pack.stress && typeof ex.text === 'string') {
 			const problem = checkStress(ex.text, ex.reading);
 			if (problem) fail(`${ep}.reading: ${problem}`);
@@ -627,6 +693,7 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 			if (d === ex.focus) fail(`${dp}: ${JSON.stringify(d)} equals focus`);
 			if (seen.has(d)) fail(`${dp}: ${JSON.stringify(d)} is listed twice`);
 			if (pack.stress && d.includes(STRESS)) fail(`${dp}: no stress marks (the gap is filled with plain text)`);
+			if (pack.accents && typeof d === 'string' && hasLtAccent(d)) fail(`${dp}: no accent marks (the gap is filled with plain text)`);
 			seen.add(d);
 		});
 		if (typeof ex.contrast !== 'boolean') fail(`${ep}.contrast: must be a boolean`);
@@ -653,6 +720,14 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		}
 	}
 	if (lesson.words !== undefined) validateWords(`${path}.lesson.words`, lesson.words);
+	if (pack.accents) {
+		(Array.isArray(lesson.words) ? lesson.words : []).forEach((w, j) => {
+			if (typeof w === 'string' && hasLtAccent(w)) fail(`${path}.lesson.words[${j}]: no accent marks (a key word is written as the dictionary writes it)`);
+		});
+		(Array.isArray(lesson.pattern) ? lesson.pattern : []).forEach((line, j) => {
+			if (typeof line === 'string' && hasLtAccent(line)) fail(`${path}.lesson.pattern[${j}]: no accent marks`);
+		});
+	}
 	if (pack.stress && Array.isArray(lesson.words)) {
 		lesson.words.forEach((w, j) => {
 			if (w.includes(STRESS)) fail(`${path}.lesson.words[${j}]: no stress marks (a key word is written as the dictionary writes it)`);
@@ -932,7 +1007,7 @@ async function main(argv) {
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
 		fail(
-			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));

@@ -17,8 +17,18 @@ export const MATCH = {
 	shapeFloor: 0.18,
 	/** ...and long strokes and joins by at most this, so a long stroke is not judged loosely in absolute terms. */
 	shapeCap: 0.4,
-	/** Farthest point of either path from the other, over the stroke length (at least shapeFloor). */
+	/** Farthest point of either path from the other, over the stroke length (at least devFloor, or shapeFloor). */
 	maxDev: 0.22,
+	/**
+	 * maxDev normalises short strokes by at least this length. 0.24 (was shapeFloor, 2026-12-23): with 0.18 a finger on
+	 * a phone drew 着's short second stroke right only about 8 times in 10.
+	 */
+	devFloor: 0.24,
+	/**
+	 * Ink longer than addedLeg x the stroke (in the stroke's frame) has a leg added, not a wobble: maxDev then
+	 * normalises by shapeFloor, so two dots drawn in one motion (兴, 学) do not pass as one.
+	 */
+	addedLeg: 1.5,
 	maxOffset: 0.3,
 	/** Sizes (rms radius) below this count as this, so a dot drawn small is not "too small". */
 	sizeFloor: 0.02,

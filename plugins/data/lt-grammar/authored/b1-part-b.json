@@ -1,0 +1,2060 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Someone, something: kažkas, kas nors, bet kas",
+			"lesson": {
+				"id": "b1-indefinite",
+				"level": "b1",
+				"title": "Someone, something: kažkas, kas nors, bet kas",
+				"summary": "kažkas is a particular someone or something you cannot or will not name; kas nors is any one, in questions, requests and plans; bet kas is anyone at all, it does not matter who. kur, kada and koks make the same three sets.",
+				"pattern": [
+					"kažkas, kažkur, kažkada = a particular one I cannot name",
+					"kas nors, kur nors, kada nors = any one, in questions, requests, plans",
+					"bet kas, bet kur, bet kada = anyone at all, no matter which"
+				],
+				"body": [
+					"kažkas (someone, something) points at a real person or thing that exists, but that you cannot or do not want to name: Kažkas skambina į duris (someone is ringing at the door), Girdžiu kažką virtuvėje (I can hear something in the kitchen). The same prefix gives kažkur (somewhere), kažkada (once, at some time), kažkoks (some kind of) and kažkodėl (for some reason): Kažkur palikau raktus (I have left my keys somewhere). The speaker knows that something happened or is there; only who or what is unknown. So kažkas is at home in statements about the past and the present.",
+					"kas nors (anyone, anything, someone) adds nors to the question word and means any one, no one in particular, perhaps nobody at all. It belongs in questions, requests, wishes, conditions and plans: Ar kas nors skambino? (did anyone call?), Paklausk ko nors (ask somebody), Gal nori ko nors išgerti? (would you like something to drink?), Kada nors nuvažiuosiu į Japoniją (one day I will go to Japan). Compare Kažkas skambino (someone called: I saw the missed call) with Ar kas nors skambino? (did anyone call?). After ar (the yes-no question word) the plain question word often does the same job: Ar kas skambino? also means did anyone call? The partners are kur nors (anywhere, somewhere), kada nors (ever, some day) and koks nors (some, any).",
+					"bet kas (anyone at all, anything) means free choice: it does not matter who or what, any will do. Šitą darbą gali padaryti bet kas (anyone can do this job), Skambink bet kada (call any time), Galime sėsti bet kur (we can sit anywhere), Duok man bet kokią knygą (give me any book). It often goes with galėti (can) or with a command. It is not the word for asking: Ar kas nors žino? asks whether anybody knows, while Tai žino bet kas says that anybody at all knows it.",
+					"Only the question word changes for case; kažk-, nors and bet stay as they are: kažkas, kažko, kažkam, kažką; kas nors, ko nors, kam nors, ką nors; bet kas, bet ko, bet kam, bet ką. The case is the one the verb needs, so after norėti (to want) you say ko nors, in the genitive. kažkas, kažkur and kažkada are written as one word, while nors and bet are written apart. Nobody and nothing, with niekas, have a lesson of their own."
+				],
+				"examples": [
+					{
+						"id": "b1-indefinite-1",
+						"text": "Kažkas skambina į duris.",
+						"translation": "Someone is ringing at the door.",
+						"focus": "Kažkas",
+						"distractors": [
+							"Kas nors",
+							"Kažką",
+							"Niekas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-2",
+						"text": "Ar kas nors matė mano telefoną?",
+						"translation": "Has anyone seen my phone?",
+						"focus": "kas nors",
+						"distractors": [
+							"bet kas",
+							"ko nors",
+							"kam nors"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-3",
+						"text": "Gal nori ko nors išgerti?",
+						"translation": "Would you like something to drink?",
+						"focus": "ko nors",
+						"distractors": [
+							"kuo nors",
+							"kam nors",
+							"bet kas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-4",
+						"text": "Kada nors nuvažiuosiu į Japoniją.",
+						"translation": "One day I will go to Japan.",
+						"focus": "Kada nors",
+						"distractors": [
+							"Bet kas",
+							"Niekada",
+							"Kažkam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-5",
+						"text": "Kažkur palikau raktus.",
+						"translation": "I have left my keys somewhere.",
+						"focus": "Kažkur",
+						"distractors": [
+							"Kažkas",
+							"Kažką",
+							"Niekur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-6",
+						"text": "Šitą darbą gali padaryti bet kas.",
+						"translation": "Anyone can do this job.",
+						"focus": "bet kas",
+						"distractors": [
+							"bet ką",
+							"bet kieno",
+							"niekas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-7",
+						"text": "Skambink man bet kada.",
+						"translation": "Call me any time.",
+						"focus": "bet kada",
+						"distractors": [
+							"bet kam",
+							"niekada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-8",
+						"text": "Ar man šiandien kas skambino?",
+						"translation": "Did anyone call me today?",
+						"focus": "kas",
+						"distractors": [
+							"ką",
+							"kam",
+							"kažkam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kažkas",
+					"kažkur",
+					"kažkada",
+					"kažkoks"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Nobody, nothing: niekas + ne",
+			"lesson": {
+				"id": "b1-negative-pronouns",
+				"level": "b1",
+				"title": "Nobody, nothing: niekas, nieko, niekur, niekada + ne",
+				"summary": "niekas (nobody, nothing), niekur (nowhere), niekada (never) and joks (no, not any) always go with a negative verb: Niekas neatėjo, Nieko nemačiau. Two negatives do not cancel out in Lithuanian, and leaving out ne is a mistake.",
+				"pattern": [
+					"niekas / niekur / niekada / joks + ne- verb",
+					"Niekas neatėjo. Nieko nemačiau. Niekur nevažiuoju.",
+					"Niekada nebuvau Rygoje. Neturiu jokių problemų."
+				],
+				"body": [
+					"niekas means nobody and also nothing. Unlike English, Lithuanian also puts ne on the verb: Niekas neatėjo (nobody came), Niekas nežino (nobody knows). English has one negative, Lithuanian two, and both are required: Niekas atėjo is simply wrong. The same holds for niekur (nowhere), niekada or niekuomet (never) and nė vienas (not a single one): Niekur nevažiuoju (I am not going anywhere), Niekada nebuvau Rygoje (I have never been to Riga), Nė vienas neatsakė (not one of them answered).",
+					"niekas declines like kas: niekas, nieko, niekam, nieką, niekuo. Because the verb is negative, a direct object goes into the genitive, as after every negative verb, so the object form is nieko: Nieko nemačiau (I saw nothing, I saw nobody), Nieko nenoriu (I don't want anything). Other cases follow the verb or the preposition as usual: Niekam nesakyk (don't tell anyone), Niekuo nepasitikiu (I trust nobody, pasitikėti takes the instrumental), Apie nieką negalvoju (I am not thinking about anything, apie keeps its accusative). With nėra (there is not) the genitive comes too: Čia nieko nėra (there is nothing here).",
+					"joks, jokia (no, not any) is the adjective of the family and agrees with its noun: Neturiu jokių problemų (I have no problems at all), Nėra jokio skirtumo (there is no difference), Jokios žinios negavau (I got no news at all). Any number of negative words can stand together, still with one ne- verb: Niekas niekada niekam nieko nesakė (nobody ever told anybody anything). Each word adds to the negation; none of them cancels another.",
+					"In a short answer there is no verb to negate, so the negative word stands alone: Kas skambino? Niekas. (who called? nobody), Ką veiki? Nieko. (what are you doing? nothing), Kada? Niekada. In a question, by contrast, use kas nors: Ar kas nors atėjo? Ne, niekas neatėjo (did anyone come? no, nobody came). bet kas (anybody at all) is not negative and never takes the place of niekas."
+				],
+				"examples": [
+					{
+						"id": "b1-negative-pronouns-1",
+						"text": "Niekas neatėjo į susirinkimą.",
+						"translation": "Nobody came to the meeting.",
+						"focus": "neatėjo",
+						"distractors": [
+							"atėjo",
+							"ateis",
+							"ateina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-2",
+						"text": "Vakar nieko nemačiau.",
+						"translation": "I didn't see anything yesterday.",
+						"focus": "nieko",
+						"distractors": [
+							"niekas",
+							"nieką",
+							"niekam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-3",
+						"text": "Niekada nebuvau Rygoje.",
+						"translation": "I have never been to Riga.",
+						"focus": "nebuvau",
+						"distractors": [
+							"buvau",
+							"būsiu",
+							"nebūdamas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-4",
+						"text": "Niekam apie tai nesakyk.",
+						"translation": "Don't tell anyone about it.",
+						"focus": "Niekam",
+						"distractors": [
+							"Niekas",
+							"Nieką",
+							"Niekuo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-5",
+						"text": "Šiandien niekur neisiu.",
+						"translation": "I'm not going anywhere today.",
+						"focus": "niekur",
+						"distractors": [
+							"niekas",
+							"niekam",
+							"niekada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-6",
+						"text": "Neturiu jokių problemų.",
+						"translation": "I have no problems at all.",
+						"focus": "jokių",
+						"distractors": [
+							"jokias",
+							"jokie",
+							"joks"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-7",
+						"text": "Čia nieko nėra.",
+						"translation": "There is nothing here.",
+						"focus": "nėra",
+						"distractors": [
+							"yra",
+							"esu",
+							"nesu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-8",
+						"text": "Kas skambino? Niekas.",
+						"translation": "Who called? Nobody.",
+						"focus": "Niekas",
+						"distractors": [
+							"Nieką",
+							"Niekam",
+							"Niekuo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"niekas",
+					"niekur",
+					"niekada",
+					"joks"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Oneself: save, sau, savimi",
+			"lesson": {
+				"id": "b1-save",
+				"level": "b1",
+				"title": "Oneself: save, sau, savimi, savęs",
+				"summary": "save is the reflexive pronoun: myself, yourself, himself, themselves, always meaning the subject of its clause. It has no nominative and one set of forms for every person: savęs, sau, save, savimi, savyje.",
+				"pattern": [
+					"savęs, sau, save, savimi, savyje = myself, yourself, himself... (the subject)",
+					"Jis žiūri į save. Nusipirkau sau batus.",
+					"Many actions on oneself use a -si verb instead: Jis prausiasi."
+				],
+				"body": [
+					"save (oneself) refers back to the subject, whoever that is: Aš žiūriu į save veidrodyje (I look at myself in the mirror), Tu žiūri į save (you look at yourself), Jie žiūri į save (they look at themselves). English changes myself, yourself, themselves; Lithuanian has one word for all persons and both numbers. It is the partner of savo (one's own), which has a lesson of its own: just as savo replaces mano, tavo, jo when the owner is the subject, save replaces mane, tave, jį when the object is the same person as the subject. Jis žiūri į save means he looks at himself; Jis žiūri į jį means he looks at another man.",
+					"save has no nominative, since it can never be the subject. Its forms are genitive savęs, dative sau, accusative save, instrumental savimi and locative savyje, and you choose the case the verb or preposition asks for. Nusipirkau sau batus (I bought myself shoes) uses the dative for the person you do something for; Ji nepasitiki savimi (she has no confidence in herself) uses the instrumental after pasitikėti (to trust); Jis kalba tik apie save (he talks only about himself) uses the accusative after apie (about); Pasiimk skėtį su savimi (take an umbrella with you) uses the instrumental after su (with). The genitive savęs comes after verbs that take the genitive and, as usual, after a negative verb: Jis savęs negaili (he does not spare himself, gailėti takes the genitive), Ji savęs nemyli (she does not love herself).",
+					"In the first and second person standard Lithuanian also prefers save to the personal pronoun: Nusipirkau sau batus, not Nusipirkau man batus; Pažiūrėk į save (look at yourself), not į tave. With jis, ji, jie the difference changes the meaning, as above, so it matters even more. In set phrases sau is common: Gyvena sau ramiai (he lives quietly, minding his own business), Pasilik sau (keep it for yourself).",
+					"Many everyday actions done to oneself are said with a reflexive verb ending in -si, not with save: Jis prausiasi (he washes, from praustis), Ji rengiasi (she gets dressed), Aš šukuojuosi (I comb my hair). Jis prausia save is not how a Lithuanian says it. save is used when the self is stressed or contrasted, after a preposition, or with verbs that have no -si form: Pažink save (know yourself), Jis myli tik save (he loves only himself)."
+				],
+				"examples": [
+					{
+						"id": "b1-save-1",
+						"text": "Jis ilgai žiūrėjo į save veidrodyje.",
+						"translation": "He looked at himself in the mirror for a long time.",
+						"focus": "save",
+						"distractors": [
+							"savęs",
+							"sau",
+							"savo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-2",
+						"text": "Nusipirkau sau naujus batus.",
+						"translation": "I bought myself new shoes.",
+						"focus": "sau",
+						"distractors": [
+							"save",
+							"savęs",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-3",
+						"text": "Ji visai nepasitiki savimi.",
+						"translation": "She has no confidence in herself at all.",
+						"focus": "savimi",
+						"distractors": [
+							"save",
+							"sau",
+							"savyje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-4",
+						"text": "Jis kalba tik apie save.",
+						"translation": "He talks only about himself.",
+						"focus": "save",
+						"distractors": [
+							"savęs",
+							"sau",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-5",
+						"text": "Pasiimk skėtį su savimi.",
+						"translation": "Take an umbrella with you.",
+						"focus": "savimi",
+						"distractors": [
+							"save",
+							"sau",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-6",
+						"text": "Jis savęs visai negaili.",
+						"translation": "He doesn't spare himself at all.",
+						"focus": "savęs",
+						"distractors": [
+							"save",
+							"savyje",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-7",
+						"text": "Jonas prausiasi vonioje.",
+						"translation": "Jonas is washing in the bathroom.",
+						"focus": "prausiasi",
+						"distractors": [
+							"prausia",
+							"prausiuosi",
+							"praustis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"savęs"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Each other: vienas kitą",
+			"lesson": {
+				"id": "b1-each-other",
+				"level": "b1",
+				"title": "Each other: vienas kitą, viena kitai, vieni kitus",
+				"summary": "Each other is vienas kitą: vienas agrees with the people meant and stays in the nominative, kitas takes the case the verb or preposition needs: Jie myli vienas kitą; Jos padeda viena kitai; Kaimynai padeda vieni kitiems.",
+				"pattern": [
+					"vienas (nominative, agrees) + kitas (case the verb needs)",
+					"Jie myli vienas kitą. Seserys padeda viena kitai.",
+					"Preposition in the middle: vienas su kitu, vienas apie kitą"
+				],
+				"body": [
+					"Lithuanian says each other with two words, vienas (one) and kitas (other): Jie myli vienas kitą (they love each other), literally one loves the other. vienas stays in the nominative, because it belongs with the subject. kitas is the object, so it takes the case the verb wants: the accusative after mylėti (to love) and matyti (to see), the dative after padėti (to help) and skambinti (to phone): Jie padeda vienas kitam (they help each other), Mes skambiname vienas kitam kiekvieną vakarą (we phone each other every evening).",
+					"Both words agree in gender and number with the people meant. For men, or a mixed pair, say vienas kitą; for women, viena kitą, viena kitai: Seserys labai myli viena kitą (the sisters love each other very much). For a group the plural is common, vieni kitus for men or mixed groups and vienos kitas for women: Kaimynai padeda vieni kitiems (neighbours help one another), Mergaitės žiūrėjo vienos į kitas (the girls looked at one another). The forms of kitas are: masculine kitą, kitam, kito, kitu, kitame; feminine kitą, kitai, kitos, kita, kitoje; plural kitus, kitiems, kitų and kitas, kitoms, kitų.",
+					"A preposition goes between the two words, in front of kitas: Mes daug kalbėjome vienas su kitu (we talked to each other a lot), Jie galvoja vienas apie kitą (they think about each other), Jos gyvena viena šalia kitos (they live next to each other). After a negative verb kitas goes into the genitive, like any direct object: Jie seniai nematė vienas kito (they had not seen each other for a long time).",
+					"Many actions done to each other are said with a reflexive verb ending in -si instead: susitikti (to meet), sveikintis (to greet each other), bučiuotis (to kiss), bartis (to quarrel), kalbėtis (to talk together): Mes susitikome prie teatro (we met outside the theatre), Jie dažnai barasi (they often quarrel). These verbs already contain the meaning of each other, so they need no vienas kitą."
+				],
+				"examples": [
+					{
+						"id": "b1-each-other-1",
+						"text": "Jie labai myli vienas kitą.",
+						"translation": "They love each other very much.",
+						"focus": "kitą",
+						"distractors": [
+							"kitam",
+							"kitas",
+							"kito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-2",
+						"text": "Seserys dažnai padeda viena kitai.",
+						"translation": "The sisters often help each other.",
+						"focus": "kitai",
+						"distractors": [
+							"kitą",
+							"kitos",
+							"kitam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-3",
+						"text": "Mes skambiname vienas kitam kiekvieną vakarą.",
+						"translation": "We phone each other every evening.",
+						"focus": "kitam",
+						"distractors": [
+							"kitą",
+							"kitas",
+							"kitu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-4",
+						"text": "Jie seniai nematė vienas kito.",
+						"translation": "They hadn't seen each other for a long time.",
+						"focus": "kito",
+						"distractors": [
+							"kitam",
+							"kitas",
+							"kitu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-5",
+						"text": "Jos gyvena viena šalia kitos.",
+						"translation": "They live next to each other.",
+						"focus": "kitos",
+						"distractors": [
+							"kitą",
+							"kitai",
+							"kito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-6",
+						"text": "Kaimynai visada padeda vieni kitiems.",
+						"translation": "The neighbours always help one another.",
+						"focus": "kitiems",
+						"distractors": [
+							"kitus",
+							"kitų",
+							"kitam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-7",
+						"text": "Mes daug kalbėjome vienas su kitu.",
+						"translation": "We talked to each other a lot.",
+						"focus": "kitu",
+						"distractors": [
+							"kitą",
+							"kitam",
+							"kito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-8",
+						"text": "Mes susitikome prie teatro.",
+						"translation": "We met outside the theatre.",
+						"focus": "susitikome",
+						"distractors": [
+							"susitikau",
+							"susitiko",
+							"susitikti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vienas",
+					"kitas"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Collective numbers: dveji, treji",
+			"lesson": {
+				"id": "b1-collective",
+				"level": "b1",
+				"title": "Collective numbers: dveji metai, dvejos durys",
+				"summary": "Nouns used only in the plural, such as durys, metai and marškiniai, are counted with collective numbers: dveji, treji ... devyneri (feminine dvejos, trejos ...). Ten to nineteen and round tens take the genitive plural, but dvidešimt penkeri metai. dvejetas is a group of two.",
+				"pattern": [
+					"dveji, treji, ketveri, penkeri (m) / dvejos, trejos, ketverios (f) + plural-only noun",
+					"dveji marškiniai, trejos durys, penkeri metai",
+					"dešimt metų; penketas vaikų"
+				],
+				"body": [
+					"Some nouns exist only in the plural: durys (door), metai (year), marškiniai (shirt), akiniai (glasses), kelnės (trousers), žirklės (scissors). They are not counted with du, dvi, trys, keturi, but with collective numbers: masculine dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri; feminine dvejos, trejos, ketverios, penkerios and so on. The noun's gender decides: metai and marškiniai are masculine, so dveji metai (two years), treji marškiniai (three shirts); durys and kelnės are feminine, so dvejos durys (two doors), trejos kelnės (three pairs of trousers). For one you use the plural of vienas, vieni metai, vienos durys, or the collective vieneri, vienerios.",
+					"Collective numbers decline like plural adjectives and agree with the noun in case: Gyvenau Kaune trejus metus (I lived in Kaunas for three years, accusative of time), Po penkerių metų jis grįžo (after five years he came back, genitive after po), Mūsų name yra dvejos durys (our house has two doors). They stop at nine. With dešimt (ten), the numbers eleven to nineteen and the round tens, the ordinary number with the genitive plural is used for every noun: dešimt metų (ten years), vienuolika durų (eleven doors), dvidešimt metų (twenty years). In a compound number that ends in one to nine, the last word is again collective: dvidešimt penkeri metai (twenty-five years).",
+					"Age is counted in metai, so ages from two to nine take the collective form: Mano dukrai jau ketveri metai (my daughter is four now), Sūnui treji (my son is three). In everyday speech you will also hear du metai, trys metai, and with metai many speakers accept them, but the collective forms are always correct and are what you should learn: dveji metai. With a noun that has a singular, a collective number counts pairs or sets: dvejos pirštinės (two pairs of gloves), next to dvi pirštinės (two gloves).",
+					"The nouns dvejetas, trejetas, ketvertas, penketas (a group of two, three, four, five) behave like other nouns of quantity and take the genitive plural: Prie stalo sėdėjo penketas vaikų (five children were sitting at the table), Atėjo trejetas draugų (three friends came, a group of three). dvejetas also means a pair, and at school a two, a poor mark."
+				],
+				"examples": [
+					{
+						"id": "b1-collective-1",
+						"text": "Mūsų name yra dvejos durys.",
+						"translation": "Our house has two doors.",
+						"focus": "dvejos",
+						"distractors": [
+							"dvi",
+							"dveji",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-2",
+						"text": "Gyvenau Kaune trejus metus.",
+						"translation": "I lived in Kaunas for three years.",
+						"focus": "trejus",
+						"distractors": [
+							"trys",
+							"treji",
+							"trejų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-3",
+						"text": "Nusipirkau dvejus marškinius.",
+						"translation": "I bought two shirts.",
+						"focus": "dvejus",
+						"distractors": [
+							"du",
+							"dveji",
+							"dvejų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-4",
+						"text": "Mano dukrai jau ketveri metai.",
+						"translation": "My daughter is already four.",
+						"focus": "ketveri",
+						"distractors": [
+							"keturių",
+							"ketverius",
+							"ketverios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-5",
+						"text": "Po penkerių metų jis grįžo į Lietuvą.",
+						"translation": "After five years he came back to Lithuania.",
+						"focus": "penkerių",
+						"distractors": [
+							"penki",
+							"penkeri",
+							"penkerius"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-6",
+						"text": "Prie stalo sėdėjo penketas vaikų.",
+						"translation": "Five children were sitting at the table.",
+						"focus": "penketas",
+						"distractors": [
+							"penkeri",
+							"penkerios",
+							"penkis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-7",
+						"text": "Jis dirbo ten dešimt metų.",
+						"translation": "He worked there for ten years.",
+						"focus": "metų",
+						"distractors": [
+							"metai",
+							"metus",
+							"metais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dveji",
+					"treji",
+					"ketveri",
+					"penkeri",
+					"dvejetas",
+					"penketas"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Time clauses: kai, kol, kai tik, prieš tai, kai",
+			"lesson": {
+				"id": "b1-time-clauses",
+				"level": "b1",
+				"title": "Time clauses: kai, kol, kai tik, po to, kai",
+				"summary": "kai (when) takes the future when the action is still to come: Kai grįšiu, paskambinsiu. kol means while, and also until: Palauk, kol ateisiu. kai tik is as soon as; po to, kai is after; prieš tai, kai is before. A comma separates the clauses.",
+				"pattern": [
+					"Kai + future, future: Kai grįšiu, paskambinsiu.",
+					"kol = while / until: Kol tu ilsiesi, ... ; Palauk, kol ateisiu.",
+					"kai tik = as soon as; po to, kai = after; prieš tai, kai = before"
+				],
+				"body": [
+					"kai (when) joins a time clause to the main clause, with a comma between them: Kai buvau mažas, gyvenau kaime (when I was little, I lived in the country). When the action is still to come, Lithuanian puts the future in both clauses, where English uses the present after when: Kai grįšiu namo, tau paskambinsiu (when I get home, I will call you), Kai baigsi darbą, pasakyk (tell me when you finish work). Kai grįžtu, paskambinu with the present means something else: whenever I come home, I call, as a habit. The question word is kada (when?), and the usual joining word in a statement is kai: Kada grįši? Kai baigsiu darbą. You will also hear kada as the joining word, Kada grįšiu, paskambinsiu, which is correct too, but kai is the more common and neutral choice.",
+					"kol has two meanings. For something going on at the same time it means while, as long as: Kol tu ilsiesi, aš paruošiu vakarienę (while you rest, I will make dinner), Kol esu jaunas, noriu keliauti (while I am young, I want to travel). With an end point it means until: Palauk, kol ateisiu (wait until I come), Sėdėsime čia, kol baigsis lietus (we will sit here until the rain stops). In the until meaning you will also hear ne- on the verb, especially after a negative main clause: Neišeisiu, kol nebaigsiu (I won't leave until I have finished). This ne- does not turn the meaning round; both Palauk, kol ateisiu and Palauk, kol neateisiu are Lithuanian, and the form without ne- is the simpler one to use.",
+					"kai tik (as soon as) says that the second action follows at once: Kai tik sužinosiu, tau parašysiu (as soon as I find out, I will write to you). po to, kai (after) and prieš tai, kai (before) put the two events in order: Po to, kai baigė universitetą, jis išvažiavo į Londoną (after he finished university, he moved to London), Prieš tai, kai atvažiavau į Lietuvą, nemokėjau lietuviškai (before I came to Lithuania, I did not speak Lithuanian). The comma may also stand before the whole group, po to kai, prieš tai kai, when the two words are not stressed; both ways are correct.",
+					"For past events the time clause takes the past: Kai atėjau, jis jau miegojo (when I arrived, he was already asleep). The time clause may stand first or second, with the comma either way: Paskambinsiu, kai grįšiu. Remember the future after kai and kai tik, and after kol in its until meaning, whenever the event is still ahead: using the present there, as English does, is the most common mistake English speakers make here. Only kol in its while meaning often keeps the present, as in Kol tu ilsiesi."
+				],
+				"examples": [
+					{
+						"id": "b1-time-clauses-1",
+						"text": "Kai grįšiu namo, tau paskambinsiu.",
+						"translation": "When I get home, I'll call you.",
+						"focus": "grįšiu",
+						"distractors": [
+							"grįžtu",
+							"grįžau",
+							"grįžęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-2",
+						"text": "Palauk, kol ateisiu.",
+						"translation": "Wait until I come.",
+						"focus": "kol",
+						"distractors": [
+							"kai",
+							"kuris",
+							"kad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-3",
+						"text": "Kol tu ilsiesi, aš paruošiu vakarienę.",
+						"translation": "While you rest, I'll make dinner.",
+						"focus": "Kol",
+						"distractors": [
+							"Ar",
+							"Nes",
+							"Bei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-4",
+						"text": "Kai tik sužinosiu, tau parašysiu.",
+						"translation": "As soon as I find out, I'll write to you.",
+						"focus": "Kai tik",
+						"distractors": [
+							"Kol tik",
+							"Nors tik",
+							"Nes tik"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-5",
+						"text": "Po to, kai baigė universitetą, jis išvažiavo į Londoną.",
+						"translation": "After he finished university, he moved to London.",
+						"focus": "baigė",
+						"distractors": [
+							"baigs",
+							"baigia",
+							"baigti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-6",
+						"text": "Kai atėjau, jis jau miegojo.",
+						"translation": "When I arrived, he was already asleep.",
+						"focus": "atėjau",
+						"distractors": [
+							"ateisiu",
+							"ateinu",
+							"ateiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-7",
+						"text": "Sėdėsime čia, kol baigsis lietus.",
+						"translation": "We'll sit here until the rain stops.",
+						"focus": "baigsis",
+						"distractors": [
+							"baigėsi",
+							"baigtis",
+							"baigsiu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-8",
+						"text": "Kada grįši? Kai baigsiu darbą.",
+						"translation": "When will you be back? When I finish work.",
+						"focus": "Kada",
+						"distractors": [
+							"Kai",
+							"Kol",
+							"Kas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kai",
+					"kol"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Because and although: kadangi, nors",
+			"lesson": {
+				"id": "b1-cause-concession",
+				"level": "b1",
+				"title": "Because and although: kadangi, nes, nors, tačiau, vis dėlto",
+				"summary": "nes and kadangi both mean because: nes follows the main clause, kadangi can also come first (Kadangi lijo, likome namie). todėl, kad stresses the reason. nors means although; tačiau means but, however; vis dėlto means all the same, nevertheless.",
+				"pattern": [
+					"..., nes ... / Kadangi ..., ... / todėl, kad ...",
+					"Nors ..., ... (bet ...)",
+					"..., tačiau ... ; ..., bet vis dėlto ..."
+				],
+				"body": [
+					"nes (because) joins a reason after the main clause: Likau namie, nes sirgau (I stayed at home because I was ill). It never opens a sentence. kadangi (since, because) is a little more formal and can stand at the front as well: Kadangi lijo, likome namie (since it was raining, we stayed in), or Likome namie, kadangi lijo. todėl, kad and dėl to, kad (because, for the reason that) put weight on the reason, often in an answer to kodėl? (why?): Pavėlavau todėl, kad sugedo autobusas (I was late because the bus broke down). Do not confuse them with todėl alone (so, therefore), which gives the result: Sugedo autobusas, todėl pavėlavau (the bus broke down, so I was late).",
+					"nors (although, even though) brings in a fact that you would expect to stop the main action: Nors buvo šalta, vaikai žaidė lauke (although it was cold, the children played outside), Ėjau į darbą, nors sirgau (I went to work although I was ill). Unlike English, Lithuanian may also start the main clause with bet (but) after a nors clause: Nors buvo vėlu, bet niekas nėjo miegoti (although it was late, nobody went to bed). Both with and without bet are correct.",
+					"tačiau (but, however) is a more formal bet. It joins two clauses with a comma before it, or opens a new sentence: Norėjau ateiti, tačiau neturėjau laiko (I wanted to come, but I had no time). vis dėlto (all the same, nevertheless, after all) says that something holds in spite of everything: Buvo sunku, bet vis dėlto baigėme darbą laiku (it was hard, but we finished the work on time all the same), Vis dėlto tu teisus (you are right after all). It is written as two words and, unlike English however, it is not set off by commas. In speech vis tiek (anyway, still) is common in the same sense.",
+					"The comma rule is simple: a comma before nes, kadangi, nors, tačiau and kad, and a comma after a clause that comes first: Kadangi lijo, ... ; Nors buvo šalta, ... . To sort the words by meaning: the reason is nes, kadangi, todėl, kad; the result is todėl; a surprise in spite of something is nors and vis dėlto; a plain contrast is bet or tačiau."
+				],
+				"examples": [
+					{
+						"id": "b1-cause-concession-1",
+						"text": "Likau namie, nes sirgau.",
+						"translation": "I stayed at home because I was ill.",
+						"focus": "nes",
+						"distractors": [
+							"nors",
+							"todėl",
+							"tačiau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-2",
+						"text": "Kadangi lijo, likome namie.",
+						"translation": "Since it was raining, we stayed at home.",
+						"focus": "Kadangi",
+						"distractors": [
+							"Nes",
+							"Nors",
+							"Todėl"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-3",
+						"text": "Nors buvo šalta, vaikai žaidė lauke.",
+						"translation": "Although it was cold, the children played outside.",
+						"focus": "Nors",
+						"distractors": [
+							"Nes",
+							"Todėl",
+							"Tačiau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-4",
+						"text": "Norėjau ateiti, tačiau neturėjau laiko.",
+						"translation": "I wanted to come, but I had no time.",
+						"focus": "tačiau",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"todėl"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-5",
+						"text": "Buvo sunku, bet vis dėlto baigėme darbą laiku.",
+						"translation": "It was hard, but we finished the work on time all the same.",
+						"focus": "vis dėlto",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"kol"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-6",
+						"text": "Pavėlavau todėl, kad sugedo autobusas.",
+						"translation": "I was late because the bus broke down.",
+						"focus": "todėl",
+						"distractors": [
+							"nors",
+							"tačiau",
+							"vis dėlto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-7",
+						"text": "Ėjau į darbą, nors sirgau.",
+						"translation": "I went to work although I was ill.",
+						"focus": "nors",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"kad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-8",
+						"text": "Sugedo autobusas, todėl pavėlavau.",
+						"translation": "The bus broke down, so I was late.",
+						"focus": "todėl",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"nors"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kadangi",
+					"nes",
+					"nors",
+					"tačiau"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "The more…, the more: kuo… tuo…",
+			"lesson": {
+				"id": "b1-comparison-2",
+				"level": "b1",
+				"title": "The more…, the more: kuo… tuo…; vis geriau",
+				"summary": "kuo + comparative ..., tuo + comparative ... means the more ..., the more ...: Kuo daugiau skaitai, tuo daugiau žinai. vis + comparative means more and more: vis geriau. kuo + comparative on its own means as ... as possible: kuo greičiau.",
+				"pattern": [
+					"Kuo + comparative ..., tuo + comparative ...",
+					"vis + comparative = more and more: vis šalčiau",
+					"kuo + comparative = as ... as possible: kuo greičiau"
+				],
+				"body": [
+					"To say the more ..., the more ..., Lithuanian puts kuo before the first comparative and tuo before the second, with a comma between the two halves: Kuo daugiau skaitai, tuo daugiau žinai (the more you read, the more you know), Kuo anksčiau atsikelsi, tuo daugiau padarysi (the earlier you get up, the more you will get done). kuo and tuo are the instrumental forms of kas and tas, literally by what more, by that more, and they never change. The comparatives you need most are daugiau (more), mažiau (less), geriau (better), greičiau (faster) and anksčiau (earlier).",
+					"The comparative can be an adverb, as above, or an adjective that agrees with its noun: Kuo vyresnis, tuo protingesnis (the older, the wiser), Kuo didesnis miestas, tuo brangesni butai (the bigger the city, the dearer the flats). Short sayings drop the verb altogether: Kuo daugiau, tuo geriau (the more the better), Kuo toliau, tuo blogiau (it gets worse and worse). Only the comparative is used here: Kuo daugiau, tuo gerai is wrong.",
+					"vis with a comparative means more and more, ...-er and ...-er: Darosi vis šalčiau (it is getting colder and colder), Tu kalbi lietuviškai vis geriau (you speak Lithuanian better and better), Darbo vis daugiau (there is more and more work). darytis (to become) often goes with it: Darosi vis tamsiau (it is getting darker and darker).",
+					"kuo with a comparative but without tuo means as ... as possible: Ateik kuo greičiau (come as soon as possible), Parašyk kuo trumpiau (write as briefly as you can), Rinkis kuo pigesnį bilietą (choose the cheapest ticket you can). Keep it apart from the pair kuo ... tuo: one kuo alone is as ... as possible, kuo followed by tuo is the more ..., the more."
+				],
+				"examples": [
+					{
+						"id": "b1-comparison-2-1",
+						"text": "Kuo daugiau skaitai, tuo daugiau žinai.",
+						"translation": "The more you read, the more you know.",
+						"focus": "tuo",
+						"distractors": [
+							"kuo",
+							"to",
+							"tas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-2",
+						"text": "Kuo anksčiau atsikelsi, tuo daugiau padarysi.",
+						"translation": "The earlier you get up, the more you'll get done.",
+						"focus": "anksčiau",
+						"distractors": [
+							"anksti",
+							"ankstesnis",
+							"anksčiausiai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-3",
+						"text": "Kuo vyresnis, tuo protingesnis.",
+						"translation": "The older, the wiser.",
+						"focus": "protingesnis",
+						"distractors": [
+							"protingas",
+							"protingiausias",
+							"protingai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-4",
+						"text": "Kuo daugiau, tuo geriau.",
+						"translation": "The more, the better.",
+						"focus": "geriau",
+						"distractors": [
+							"gerai",
+							"geras",
+							"geriausias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-5",
+						"text": "Darosi vis šalčiau.",
+						"translation": "It's getting colder and colder.",
+						"focus": "šalčiau",
+						"distractors": [
+							"šalta",
+							"šaltai",
+							"šaltas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-6",
+						"text": "Tu kalbi lietuviškai vis geriau.",
+						"translation": "You speak Lithuanian better and better.",
+						"focus": "vis",
+						"distractors": [
+							"tas",
+							"kas",
+							"tą"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-7",
+						"text": "Ateik kuo greičiau.",
+						"translation": "Come as soon as possible.",
+						"focus": "kuo",
+						"distractors": [
+							"tuo",
+							"kas",
+							"tas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Impersonal sentences: lyja, sninga, man skauda",
+			"lesson": {
+				"id": "b1-impersonal",
+				"level": "b1",
+				"title": "Impersonal sentences: lyja, sninga, man skauda, man sekasi",
+				"summary": "Weather verbs have no subject at all: Lyja, Sninga, Temsta. Some states put the person in the dative: Man skauda galvą (my head hurts), Man sekasi (things are going well for me). The verb stays in the third person.",
+				"pattern": [
+					"Lyja. Sninga. Temsta. Šąla. (no subject, no word for it)",
+					"Man skauda galvą: dative person + skauda + accusative body part",
+					"Kaip tau sekasi? Man sekasi gerai. Man nesiseka."
+				],
+				"body": [
+					"Lithuanian weather verbs stand alone, with no word for it: Lyja (it is raining), Sninga (it is snowing), Šąla (it is freezing), Temsta (it is getting dark), Aušta (day is breaking), Griaudžia (it is thundering). They change for tense like any verb in the third person: Vakar lijo (it rained yesterday), Rytoj snigs (it will snow tomorrow), Jau sutemo (it has already got dark), and they take ne- as usual: Nelyja (it is not raining). Adding jis or tai in front is wrong; just say Lyja. The dictionary forms are lyti (lyja, lijo), snigti (sninga, snigo), temti (temsta, temo) and šalti (šąla, šalo).",
+					"Pain is said with skaudėti (to hurt, ache): the person who feels it in the dative, the verb skauda in the third person, and the part of the body in the accusative: Man skauda galvą (I have a headache), Jam skauda gerklę (his throat hurts), Vaikui skauda pilvą (the child has a stomach ache). Learn the body part in the accusative, galvą; in everyday speech you will also hear the nominative, Man galva skauda, but the accusative is the safe choice. Past: Vakar man skaudėjo dantį (I had toothache yesterday). A doctor asks Kur skauda? (where does it hurt?).",
+					"sektis (to go well, to succeed) works the same way, with the person in the dative: Kaip tau sekasi? (how are you getting on?), Man sekasi gerai (I am doing well), Jam nesiseka (things are not going well for him). With ne- the -si moves in front of the root: nesiseka, not nesekasi. What goes well can be an infinitive: Jai gerai sekasi mokytis (she is doing well at school). The noun sėkmė (luck, success) is from the same root: Sėkmės! (good luck!).",
+					"A few more common patterns without a subject: Atrodo, kad lis (it looks as if it will rain), Man norisi miegoti (I feel like sleeping), Užteks! (that is enough!). Man reikia, man patinka and Man šalta work in a similar way and have lessons of their own. In contrast, many nature words do have a subject: Šviečia saulė (the sun is shining), Pučia vėjas (the wind is blowing), with saulė and vėjas in the nominative."
+				],
+				"examples": [
+					{
+						"id": "b1-impersonal-1",
+						"text": "Lauke lyja jau trečią dieną.",
+						"translation": "It has been raining outside for three days now.",
+						"focus": "lyja",
+						"distractors": [
+							"lija",
+							"lyti",
+							"lyjame"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-2",
+						"text": "Vakar visą dieną snigo.",
+						"translation": "Yesterday it snowed all day.",
+						"focus": "snigo",
+						"distractors": [
+							"sninga",
+							"snigs",
+							"snigti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-3",
+						"text": "Žiemą anksti temsta.",
+						"translation": "In winter it gets dark early.",
+						"focus": "temsta",
+						"distractors": [
+							"temti",
+							"temstu",
+							"temsti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-4",
+						"text": "Man labai skauda galvą.",
+						"translation": "I have a bad headache.",
+						"focus": "galvą",
+						"distractors": [
+							"galvų",
+							"galvos",
+							"galvai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-5",
+						"text": "Vaikui skauda pilvą.",
+						"translation": "The child has a stomach ache.",
+						"focus": "Vaikui",
+						"distractors": [
+							"Vaikas",
+							"Vaiką",
+							"Vaiko"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-6",
+						"text": "Kaip tau sekasi naujame darbe?",
+						"translation": "How are you getting on in your new job?",
+						"focus": "tau",
+						"distractors": [
+							"tu",
+							"tave",
+							"tavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-7",
+						"text": "Šiandien man nesiseka.",
+						"translation": "Things aren't going my way today.",
+						"focus": "nesiseka",
+						"distractors": [
+							"nesekasi",
+							"seka",
+							"nesiseku"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-8",
+						"text": "Lijo, bet dabar šviečia saulė.",
+						"translation": "It was raining, but now the sun is shining.",
+						"focus": "saulė",
+						"distractors": [
+							"saulę",
+							"saulės",
+							"saulei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lyti",
+					"snigti",
+					"temti",
+					"skaudėti",
+					"sektis"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Little words: gi, juk, net, tik, dar, jau",
+			"lesson": {
+				"id": "b1-particles",
+				"level": "b1",
+				"title": "Little words: gi, juk, net, tik, dar, jau",
+				"summary": "Particles add attitude and focus. juk (after all, you know) appeals to shared knowledge; gi adds insistence; net (even) and tik (only) stand before the word they focus on; dar (still, yet, more) and jau (already) mark time.",
+				"pattern": [
+					"Juk sakiau! Ateik gi! Kur gi tu buvai?",
+					"net / tik before the word they focus: Net vaikai žino. Liko tik dvi minutės.",
+					"dar ne- = not yet; jau nebe- = no longer"
+				],
+				"body": [
+					"juk (after all, you know, but) reminds the listener of something they know or should know, and usually comes first: Juk sakiau! (I told you so!), Juk šiandien sekmadienis (but it is Sunday today, you know), Juk tu žinai, kad aš negaliu (you know I can't). gi adds insistence or impatience and follows the word it stresses: Ateik gi! (do come!), Kur gi tu buvai? (where on earth were you?). A few words with gi are written as one word: argi, negi, nejaugi (really? surely not?): Argi tu nežinojai? (didn't you really know?).",
+					"net (even) and tik (only) stand right before the word they focus on, so moving them changes the meaning: Net vaikai tai žino (even children know that), Jis net nepaskambino (he did not even call), Tik Jonas atėjo laiku (only Jonas came on time), Liko tik dvi minutės (there are only two minutes left). For just in the sense of a moment ago, say ką tik: Jonas ką tik atėjo (Jonas has just come).",
+					"dar means still, yet and more: Jis dar miega (he is still asleep), Dar kavos? (more coffee?), dar kartą (once more). With ne- it means not yet: Dar nebaigiau (I have not finished yet). jau means already: Jau baigiau (I have already finished). For no longer, not any more, Lithuanian uses the prefix nebe- on the verb, usually with jau: Aš ten jau nebedirbu (I no longer work there). So dar ne- and jau nebe- are opposites, which English speakers easily mix up.",
+					"Particles such as juk, gi, net, tik, dar and jau are not set off with commas: Juk sakiau, with no comma after Juk. The exception is na (well), which usually takes a comma: Na, gerai (well, all right). They are short and mostly unstressed, so they are easy to miss when listening, yet they carry the speaker's attitude. Others you will hear often are gal (maybe), vos (hardly, barely), lyg (as if) and na (well)."
+				],
+				"examples": [
+					{
+						"id": "b1-particles-1",
+						"text": "Juk sakiau, kad lis!",
+						"translation": "I told you it would rain!",
+						"focus": "Juk",
+						"distractors": [
+							"Bei",
+							"Nė",
+							"Nei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-2",
+						"text": "Ateik gi pas mus!",
+						"translation": "Do come and see us!",
+						"focus": "gi",
+						"distractors": [
+							"juk",
+							"net",
+							"nei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-3",
+						"text": "Net vaikai tai žino.",
+						"translation": "Even children know that.",
+						"focus": "Net",
+						"distractors": [
+							"Bei",
+							"Nė",
+							"Nei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-4",
+						"text": "Liko tik dvi minutės.",
+						"translation": "There are only two minutes left.",
+						"focus": "tik",
+						"distractors": [
+							"nė",
+							"nei",
+							"bei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-5",
+						"text": "Dar nebaigiau rašyti laiško.",
+						"translation": "I haven't finished writing the letter yet.",
+						"focus": "nebaigiau",
+						"distractors": [
+							"baigiau",
+							"baigsiu",
+							"nebaigdamas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-6",
+						"text": "Aš ten jau nebedirbu.",
+						"translation": "I no longer work there.",
+						"focus": "nebedirbu",
+						"distractors": [
+							"bedirbu",
+							"nebedirbti",
+							"nebedirba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-7",
+						"text": "Jis net nepaskambino.",
+						"translation": "He didn't even call.",
+						"focus": "nepaskambino",
+						"distractors": [
+							"nepaskambinti",
+							"nepaskambinau",
+							"paskambinti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-8",
+						"text": "Argi tu nežinojai?",
+						"translation": "Didn't you really know?",
+						"focus": "Argi",
+						"distractors": [
+							"Ar gi",
+							"Nors",
+							"Bei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gi",
+					"juk",
+					"net",
+					"tik",
+					"dar",
+					"jau"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "More on prefixes: per-, pra-, už-, ap-",
+			"lesson": {
+				"id": "b1-prefix-meanings",
+				"level": "b1",
+				"title": "More on prefixes: per-, pra-, už-, ap-",
+				"summary": "Prefixes add more than direction. per- is through, across, again or too much; pra- is past, by, and also missing or starting; už- is closing, covering, writing down, a short visit or the start of a state; ap- is around or all over.",
+				"pattern": [
+					"per-: pereiti (cross), perskaityti (read through), perdaryti (redo)",
+					"pra-: praeiti (pass by), pramiegoti (oversleep); už-: uždaryti (close), užeiti (drop in)",
+					"ap-: apeiti (go round), apsirengti (get dressed), aprašyti (describe)"
+				],
+				"body": [
+					"per- (through, across, over) starts with movement through or across something: pereiti gatvę (to cross the street), perplaukti upę (to swim across the river). From through comes doing something from beginning to end: perskaityti knygą (to read a book through), and doing it again or differently: perdaryti (to redo), perrašyti (to rewrite), persigalvoti (to change one's mind). It can also mean too much: pervargti (to get overtired), persivalgyti (to overeat).",
+					"pra- (past, by) is movement past a point: praeiti pro namą (to walk past the house), pravažiuoti stotelę (to miss one's stop by riding past it). Figuratively: Laikas greitai praeina (time passes quickly), Skausmas praėjo (the pain has gone). pra- often means missing or losing: pramiegoti (to oversleep), praleisti (to miss, and to spend time: praleisti atostogas prie jūros, to spend the holiday by the sea), prarasti (to lose). With a few verbs it marks a sudden start: pravirkti (to burst into tears), prabilti (to begin to speak). Keep praeiti pro (go past) apart from pereiti per (go across).",
+					"už- (behind, up, shut) covers closing and covering: uždaryti (to close), užrakinti (to lock), užkloti (to cover with a blanket), and writing something down: užrašyti telefono numerį (to write down the phone number). It means going up or behind: užlipti į kalną (to climb up the hill), and a short visit on the way: užeiti pas draugą (to drop in on a friend). With verbs of state it marks the beginning: užmigti (to fall asleep), užsidegti (to catch fire, to light up). užsakyti (to order, book) and užmiršti (to forget) belong here too.",
+					"ap- (around, all over) is movement round something: apeiti namą (to walk round the house), apvažiuoti ežerą (to drive round the lake), and covering a whole surface or person: apsirengti (to get dressed), apšviesti (to light up). Figuratively: aprašyti (to describe), apgalvoti (to think over), apgauti (to deceive). Before b and p it becomes api-: apibėgti (to run round), apibūdinti (to characterise). A prefixed verb also usually shows that the action is complete, as the lesson on finished actions explains."
+				],
+				"examples": [
+					{
+						"id": "b1-prefix-meanings-1",
+						"text": "Perskaičiau visą knygą per savaitgalį.",
+						"translation": "I read the whole book over the weekend.",
+						"focus": "Perskaičiau",
+						"distractors": [
+							"Praskaičiau",
+							"Užskaičiau",
+							"Apskaičiau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-2",
+						"text": "Užmigau ir pravažiavau savo stotelę.",
+						"translation": "I fell asleep and missed my stop.",
+						"focus": "pravažiavau",
+						"distractors": [
+							"pravažiuoti",
+							"užvažiavau",
+							"apvažiavau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-3",
+						"text": "Užrašyk mano telefono numerį.",
+						"translation": "Write down my phone number.",
+						"focus": "Užrašyk",
+						"distractors": [
+							"Aprašyk",
+							"Prarašyk",
+							"Užrašytas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-4",
+						"text": "Vakare užeisiu pas tave.",
+						"translation": "I'll drop in on you this evening.",
+						"focus": "užeisiu",
+						"distractors": [
+							"praeisiu",
+							"apeisiu",
+							"užeiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-5",
+						"text": "Laikas greitai praeina.",
+						"translation": "Time passes quickly.",
+						"focus": "praeina",
+						"distractors": [
+							"pereina",
+							"užeina",
+							"apeina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-6",
+						"text": "Durys buvo užrakintos, todėl apėjome namą.",
+						"translation": "The door was locked, so we walked round the house.",
+						"focus": "apėjome",
+						"distractors": [
+							"perėjome",
+							"užėjome",
+							"apeiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-7",
+						"text": "Šiandien pramiegojau ir pavėlavau į darbą.",
+						"translation": "Today I overslept and was late for work.",
+						"focus": "pramiegojau",
+						"distractors": [
+							"pramiegoti",
+							"užmiegojau",
+							"apmiegojau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-8",
+						"text": "Vaikas staiga pravirko.",
+						"translation": "The child suddenly burst into tears.",
+						"focus": "pravirko",
+						"distractors": [
+							"pervirko",
+							"užvirko",
+							"apvirko"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"perskaityti",
+					"praeiti",
+					"užrašyti",
+					"apeiti",
+					"užeiti",
+					"pramiegoti"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Relative words: tas, kas; tai, ką; kur",
+			"lesson": {
+				"id": "b1-ka-kas",
+				"level": "b1",
+				"title": "Relative words: tas, kas; tai, ką; kur",
+				"summary": "After tai and viskas the relative word is kas, in the case its own clause needs, and after tas it is usually kas too: Tas, kas dirba, valgo; Tai, ką sakei, tiesa; viskas, ko reikia. After a place kur works like kuriame. After an ordinary noun use kuris.",
+				"pattern": [
+					"Tas, kas ...: Tas, kas daug skaito, daug žino.",
+					"Tai, ką / ko / kas ...: Tai, ką sakei, tiesa.",
+					"Place + kur: Miestas, kur gyvenu = Miestas, kuriame gyvenu."
+				],
+				"body": [
+					"A relative clause after tai (that, it), viskas (everything) or niekas (nothing) begins with kas (who, what), not with kuris, and after tas (the one, he) kas is the usual word when you mean anyone at all, although tas, kuris is also correct: Tas, kas dirba, valgo (he who works, eats), Tai, ką sakei, tiesa (what you said is true), Viskas, ko reikia, yra čia (everything that is needed is here). The pair works like English the one who, the thing that, or what. In proverbs kas comes first and tas second: Kas nedirba, tas nevalgo (he who does not work does not eat).",
+					"kas takes the case its own clause needs, not the case of tas or tai: Tai, ką sakei (sakyti, to say, takes the accusative ką), Tai, ko nežinau (genitive ko after a negative verb), Tai, kas atsitiko (kas is the subject of atsitiko, happened), Tas, kam reikia pagalbos (the one who needs help, dative after reikia), Tai, apie ką kalbame (what we are talking about). tas and tai, in turn, take the case of the main clause: Padėk tam, kas prašo pagalbos (help whoever asks for help), Galvoju apie tai, ką vakar sakei (I am thinking about what you said yesterday). Commas go round the relative clause: one before kas, and one after the clause if the sentence goes on.",
+					"After an ordinary noun, the relative word is kuris, kuri, as an earlier lesson showed: Tai žmogus, kuris man padėjo (that is the person who helped me). kas after a noun for a person, as in žmogus, kas..., is not standard Lithuanian. After a noun of place, kur (where) can replace kuriame or kurioje: Tai miestas, kur gimiau (this is the town where I was born), the same as Tai miestas, kuriame gimiau. After a noun of time, kai (when) does the same: Prisimenu dieną, kai susipažinome (I remember the day we met).",
+					"When the meaning is clear, tas or tai is often left out: Daryk, ką nori (do what you like), Imk, ką nori (take whatever you like). Set phrases you will hear: Kas bus, tas bus (what will be, will be), viskas, ką turiu (everything I have). Remember that tas, kas speaks of anyone at all, in general; for a particular person already named, a noun and kuris is the usual choice."
+				],
+				"examples": [
+					{
+						"id": "b1-ka-kas-1",
+						"text": "Tai, ką sakei, tiesa.",
+						"translation": "What you said is true.",
+						"focus": "ką",
+						"distractors": [
+							"kas",
+							"ko",
+							"kuris"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-2",
+						"text": "Tas, kas daug skaito, daug žino.",
+						"translation": "Whoever reads a lot knows a lot.",
+						"focus": "kas",
+						"distractors": [
+							"ką",
+							"kam",
+							"ko"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-3",
+						"text": "Čia yra viskas, ko reikia kelionei.",
+						"translation": "Here is everything you need for the trip.",
+						"focus": "ko",
+						"distractors": [
+							"kurio",
+							"kam",
+							"kuo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-4",
+						"text": "Padėk tam, kas prašo pagalbos.",
+						"translation": "Help whoever asks for help.",
+						"focus": "tam",
+						"distractors": [
+							"tas",
+							"tą",
+							"to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-5",
+						"text": "Galvoju apie tai, ką vakar sakei.",
+						"translation": "I'm thinking about what you said yesterday.",
+						"focus": "tai",
+						"distractors": [
+							"to",
+							"tam",
+							"tas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-6",
+						"text": "Tai miestas, kur gimiau.",
+						"translation": "This is the town where I was born.",
+						"focus": "kur",
+						"distractors": [
+							"kas",
+							"kuris",
+							"ką"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-7",
+						"text": "Tai žmogus, kuris man padėjo.",
+						"translation": "That's the person who helped me.",
+						"focus": "kuris",
+						"distractors": [
+							"kas",
+							"kurį",
+							"ką"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Word order and emphasis",
+			"lesson": {
+				"id": "b1-word-order",
+				"level": "b1",
+				"title": "Word order and emphasis: Knygą perskaičiau vakar",
+				"summary": "Endings, not position, show who does what, so Lithuanian word order is free. The neutral order is subject, verb, object; what is already known comes first and the new, important part goes last. Short object pronouns usually stand before the verb: Aš jį mačiau.",
+				"pattern": [
+					"Known information first, new information last.",
+					"Vakar perskaičiau knygą (what I did) / Knygą perskaičiau vakar (when)",
+					"Object pronouns before the verb: Aš jį mačiau. Ji man padėjo."
+				],
+				"body": [
+					"Case endings show the role of each word, so Lithuanian can move words around without losing who did what to whom: Šuo kandė katę and Katę kandė šuo both mean that the dog bit the cat, because šuo (dog) is in the nominative and katę (cat) in the accusative. The neutral order is the same as in English, subject, verb, object: Jonas skaito knygą (Jonas is reading a book). But the order is not random: it shows what the sentence is about and what is new.",
+					"The rule of thumb is that what is already known, the topic, comes first and the new, important information goes at the end. Vakar perskaičiau knygą (yesterday I read a book) answers what did you do yesterday? Knygą perskaičiau vakar (I read the book yesterday) answers when did you read the book?, and the book is already known. In the same way Į Vilnių atvažiavo prezidentas (the president has come to Vilnius) tells us who has come, while Prezidentas atvažiavo į Vilnių tells us where the president went. English does this with stress or a different construction; Lithuanian simply moves the word to the end.",
+					"Unstressed object pronouns (mane, tave, jį, ją, man, tau, jam and so on) usually stand before the verb: Aš jį mačiau (I saw him), Ji man labai padėjo (she helped me a lot), Aš tave myliu (I love you). Putting the pronoun after the verb is also correct, but it stresses the pronoun: Aš mačiau jį, ne ją (I saw him, not her). Words of time and place often open the sentence and set the scene: Vakar, Šiandien, Lietuvoje.",
+					"Some orders are fixed. Adjectives, possessives and nouns in the genitive come before their noun: gražus senas miestas (a beautiful old town), mano brolis (my brother), brolio namas (my brother's house); after the noun they sound poetic or marked. Prepositions stand before their noun, ne stands right before the word it negates, and question words and ar normally come first: Kur tu gyveni? In casual speech a known topic often goes in front of the question word: Tu kur gyveni? In a clause with kad, kuris or nes, that word comes first and the rest is free."
+				],
+				"examples": [
+					{
+						"id": "b1-word-order-1",
+						"text": "Katę kandė šuo.",
+						"translation": "A dog bit the cat.",
+						"focus": "šuo",
+						"distractors": [
+							"šunį",
+							"šuns",
+							"šuniu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-2",
+						"text": "Knygą perskaičiau vakar.",
+						"translation": "I read the book yesterday.",
+						"focus": "Knygą",
+						"distractors": [
+							"Knyga",
+							"Knygos",
+							"Knygai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-3",
+						"text": "Vakar sutikau seną draugą.",
+						"translation": "Yesterday I ran into an old friend.",
+						"focus": "draugą",
+						"distractors": [
+							"draugas",
+							"draugo",
+							"draugui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-4",
+						"text": "Aš jį mačiau parduotuvėje.",
+						"translation": "I saw him in the shop.",
+						"focus": "jį",
+						"distractors": [
+							"jis",
+							"jo",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-5",
+						"text": "Ji man labai padėjo.",
+						"translation": "She helped me a lot.",
+						"focus": "man",
+						"distractors": [
+							"mane",
+							"aš",
+							"manęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-6",
+						"text": "Į Vilnių atvažiavo prezidentas.",
+						"translation": "The president has come to Vilnius.",
+						"focus": "prezidentas",
+						"distractors": [
+							"prezidentą",
+							"prezidento",
+							"prezidentui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-7",
+						"text": "Aš mačiau jį, ne ją.",
+						"translation": "I saw him, not her.",
+						"focus": "jį",
+						"distractors": [
+							"jis",
+							"jo",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-8",
+						"text": "Tai gražus senas miestas.",
+						"translation": "It's a beautiful old town.",
+						"focus": "gražus",
+						"distractors": [
+							"graži",
+							"gražų",
+							"gražiai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

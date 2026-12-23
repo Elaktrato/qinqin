@@ -21,6 +21,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Msg from '#lib/ui/Msg.svelte';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import { tenseLabel as tenseLabelOf } from './tenseLabels';
 	import { wordGrammarOf } from './wordGrammar';
 	import {
 		hasInflection,
@@ -97,24 +98,7 @@
 		'masculine-plural': () => t('entry.inflection.number.masculinePlural'),
 		'feminine-plural': () => t('entry.inflection.number.femininePlural')
 	};
-	const TENSE_LABEL: Record<Tense, () => string> = {
-		present: () => t('entry.inflection.tense.present'),
-		future: () => t('entry.inflection.tense.future'),
-		past: () => t('entry.inflection.tense.past'),
-		'past-frequentative': () => t('entry.inflection.tense.pastFrequentative'),
-		perfect: () => t('entry.inflection.tense.perfect'),
-		'subjunctive-ii': () => t('entry.inflection.tense.subjunctive'),
-		preterite: () => t('entry.inflection.tense.preterite'),
-		imperfect: () => t('entry.inflection.tense.imperfect'),
-		pluperfect: () => t('entry.inflection.tense.pluperfect'),
-		conditional: () => t('entry.inflection.tense.conditional'),
-		'present-subjunctive': () => t('entry.inflection.tense.presentSubjunctive'),
-		'imperfect-subjunctive': () => t('entry.inflection.tense.imperfectSubjunctive'),
-		'future-subjunctive': () => t('entry.inflection.tense.futureSubjunctive'),
-		'personal-infinitive': () => t('entry.inflection.tense.personalInfinitive')
-	};
 	const primary = $derived(language.toLowerCase().split('-')[0]);
-	const german = $derived(primary === 'de');
 	const russian = $derived(primary === 'ru');
 	// Portuguese labels name the tense as Portugal's grammar does (#736): its present, future and imperative have labels
 	// of their own, so German and Russian tables keep theirs.
@@ -122,25 +106,7 @@
 	// Spanish labels name the tense as Spain's grammar does (#207, Spanish plan S6: pretérito indefinido, not
 	// Portugal's pretérito perfeito); its imperative, gerund and participle have labels of their own too.
 	const spanish = $derived(primary === 'es');
-	const TENSE_LABEL_ES: Partial<Record<Tense, () => string>> = {
-		present: () => t('entry.inflection.tense.presentEs'),
-		preterite: () => t('entry.inflection.tense.preteriteEs'),
-		imperfect: () => t('entry.inflection.tense.imperfectEs'),
-		future: () => t('entry.inflection.tense.futureEs'),
-		conditional: () => t('entry.inflection.tense.conditionalEs'),
-		'present-subjunctive': () => t('entry.inflection.tense.presentSubjunctiveEs'),
-		'imperfect-subjunctive': () => t('entry.inflection.tense.imperfectSubjunctiveEs'),
-		'future-subjunctive': () => t('entry.inflection.tense.futureSubjunctiveEs')
-	};
-	// The German simple past keeps its German name (Präteritum); another language's past is just the past.
-	const tenseLabel = (tense: Tense): string => {
-		const es = spanish ? TENSE_LABEL_ES[tense] : undefined;
-		if (es !== undefined) return es();
-		if (tense === 'past' && !german) return t('entry.inflection.tense.pastPlain');
-		if (portuguese && tense === 'present') return t('entry.inflection.tense.presentPt');
-		if (portuguese && tense === 'future') return t('entry.inflection.tense.futurePt');
-		return TENSE_LABEL[tense]();
-	};
+	const tenseLabel = (tense: Tense): string => tenseLabelOf(language, tense);
 </script>
 
 {#snippet form(text: string)}{#if stressed}<StressedText

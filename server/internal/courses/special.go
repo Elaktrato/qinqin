@@ -188,7 +188,7 @@ func resolveListed(ctx context.Context, store lexicon.Store, c *Course, in *Inpu
 	for _, w := range words {
 		form, reading := SplitWord(w)
 		id, err := store.BestWordReadingID(ctx, c.Language, form, reading)
-		if errors.Is(err, lexicon.ErrNotFound) {
+		if errors.Is(err, lexicon.ErrNotFound) && c.Language == "ja" {
 			id, err = kanaWordID(ctx, store, c.Language, form)
 		}
 		if errors.Is(err, lexicon.ErrNotFound) {
@@ -265,7 +265,7 @@ func matchReading(e lexicon.Entry, language, v string) (string, bool) {
 	return "", false
 }
 
-// kanaWordID finds a word written in kana by its first kana reading when BestWord does not (いらっしゃる: JMdict
+// kanaWordID (Japanese) finds a word written in kana by its first kana reading when BestWord does not (いらっしゃる: JMdict
 // heads it with the rare 居らっしゃる and does not mark it usually-kana): the entry whose first reading is the
 // spelling, the highest priority first, then the lowest id.
 func kanaWordID(ctx context.Context, store lexicon.Store, language, form string) (int64, error) {

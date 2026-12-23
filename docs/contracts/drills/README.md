@@ -18,7 +18,7 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
 
   | Drill | Item | Example |
   | --- | --- | --- |
-  | conjugation (#178, `conjugation/`; modes `produce`, `recognise`) | word × form family: `<entryId>:<family>` | `1234:te-form` |
+  | conjugation (#178, `conjugation/`; modes `produce`, `recognise`) | word × form family: `<entryId>:<family>` (a table language's family is a tense, `conjugation/tables.json`) | `1234:te-form`, `5678:preterite` |
   | measure words and counters (#179, `counters/`; modes `produce`, `choose`): `measure-words`, `counters` | the noun: `<entryId>` | `5678` |
   | counter readings (#179, `counters/`): `counter-readings` | counter × number: `<counterId>:<number>` | `hon:3` |
   | tone pairs (#180) | the pair of citation tones: `<t1>-<t2>` (`5` neutral) | `3-4` |

@@ -1,0 +1,922 @@
+[
+	{
+		"id": "n2-orthography-0001",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "彼は周りに反対されても、自分の__しゅちょう__を最後まで変えなかった。",
+		"choices": [
+			"主張",
+			"首張",
+			"主帳",
+			"主長"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "主張 (しゅちょう): an opinion one insists on, a claim. 帳 (as in 手帳) and 長 (as in 社長) are also read ちょう, and 首 is also しゅ, but none of the other spellings is a word meaning a claim.",
+			"ja": "「主張」は自分の意見を強く言い表すこと、またその意見である。「帳」「長」も「ちょう」、「首」も「しゅ」と読むが、「主帳」「首張」「主長」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "主張",
+				"reading": "しゅちょう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0002",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "先月の電気代が高すぎるので、電力会社に__せいきゅう__書の内容を問い合わせた。",
+		"choices": [
+			"精求",
+			"情求",
+			"請求",
+			"請救"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "請求 (せいきゅう): a demand for payment; 請求書 is a bill. 精 and 情 look like 請 (same right-hand part 青) and 救 is also read きゅう, but 精求, 請救 and 情求 are not words.",
+			"ja": "「請求」は代金などを払うように求めることで、「請求書」はその書類である。「精」「情」は「請」と右側が同じで形が似ており、「救」も「きゅう」と読むが、「精求」「請救」「情求」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "請求",
+				"reading": "せいきゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0003",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "子どもが育つ__かんきょう__を整えることは、大人の責任だ。",
+		"choices": [
+			"環鏡",
+			"還境",
+			"還鏡",
+			"環境"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "環境 (かんきょう): environment, surroundings. 還 (as in 返還) looks like 環 and is also かん, and 鏡 (mirror) looks like 境 and is also きょう, but only 環境 is a word.",
+			"ja": "「環境」は人や生き物を取り巻くまわりの状態である。「還」は「環」と形が似ていて「かん」と読み、「鏡」も「境」と似ていて「きょう」と読むが、「還境」「環鏡」「還鏡」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "環境",
+				"reading": "かんきょう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0004",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "レポートは金曜日の五時までに__ていしゅつ__してください。",
+		"choices": [
+			"提出",
+			"低出",
+			"堤出",
+			"停出"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "提出 (ていしゅつ): to hand in, submit. 堤 (embankment) looks like 提, and 停 and 低 are also read てい, but 堤出, 停出 and 低出 are not words.",
+			"ja": "「提出」は書類などを差し出すことである。「堤」は「提」と形が似ており、「停」「低」も「てい」と読むが、「堤出」「停出」「低出」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "提出",
+				"reading": "ていしゅつ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0005",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "留学した一年間は、私にとって大切な__けいけん__になった。",
+		"choices": [
+			"軽験",
+			"径験",
+			"経験",
+			"経検"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "経験 (けいけん): experience. 径 and 軽 share a part with 経 and are read けい, and 検 looks like 験 and is read けん, but only 経験 means experience.",
+			"ja": "「経験」は実際に見たりしたりすること、またそれで得た知識である。「径」「軽」は「経」と右側が同じで「けい」と読み、「検」は「験」と形が似ていて「けん」と読むが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "経験",
+				"reading": "けいけん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0006",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "このパソコンには、三年間のメーカー__ほしょう__が付いている。",
+		"choices": [
+			"補証",
+			"歩証",
+			"保証",
+			"保正"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "保証 (ほしょう): a guarantee, a warranty. 補 and 歩 are also read ほ and 正 is also しょう, but 補証, 保正 and 歩証 are not words.",
+			"ja": "「保証」は品質などに間違いがないと請け合うことで、「メーカー保証」は製品の品質保証である。「補」「歩」も「ほ」、「正」も「しょう」と読むが、「補証」「保正」「歩証」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "保証",
+				"reading": "ほしょう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0007",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この薬は飲んでから三十分ほどで__こうか__が出始める。",
+		"choices": [
+			"効果",
+			"効課",
+			"郊果",
+			"功果"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "効果 (こうか): effect. 課 is also か and looks like 果 with a 言 beside it; 郊 looks like 効, and 功 is also こう, but none of these spellings is a word.",
+			"ja": "「効果」は働きかけによって表れるよい結果である。「課」も「か」と読み、「郊」は「効」と形が似ており、「功」も「こう」と読むが、「効課」「郊果」「功果」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "効果",
+				"reading": "こうか"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0008",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この機械は操作が__ふくざつ__で、説明書を読まないと使えない。",
+		"choices": [
+			"復雑",
+			"腹雑",
+			"複雑",
+			"複殺"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "複雑 (ふくざつ): complicated. 復 and 腹 have the same right-hand part as 複 and are also ふく, and 殺 (さつ) looks and sounds a little like 雑, but only 複雑 is a word.",
+			"ja": "「複雑」は物事がいくつも重なって入り組んでいるようすを表す。「復」「腹」は「複」と右側が同じで「ふく」と読み、「殺」も音が近いが、「復雑」「腹雑」「複殺」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "複雑",
+				"reading": "ふくざつ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0009",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "新しい店のサービスは、客からの__ひょうか__がとても高い。",
+		"choices": [
+			"評貨",
+			"評可",
+			"標価",
+			"評価"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "評価 (ひょうか): evaluation, how highly something is rated. 可 and 貨 are also read か and 標 is also ひょう, but 評可, 標価 and 評貨 are not words.",
+			"ja": "「評価」は物事のよしあしや価値を判断すること、またその判断である。「可」「貨」も「か」、「標」も「ひょう」と読むが、「評可」「標価」「評貨」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "評価",
+				"reading": "ひょうか"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0010",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "十年後の自分がどんな仕事をしているか、まったく__そうぞう__できない。",
+		"choices": [
+			"相像",
+			"装像",
+			"想増",
+			"想像"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "想像 (そうぞう): to imagine. 相 is the top part of 想 and is also そう, 増 is also ぞう, and 装 is also そう, but 相像, 想増 and 装像 are not words.",
+			"ja": "「想像」は実際に見ていないことを心に思い浮かべることである。「相」は「想」の上の部分で「そう」と読み、「増」も「ぞう」、「装」も「そう」と読むが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "想像",
+				"reading": "そうぞう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0011",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "運動会の日は、雲一つない__かいせい__だった。",
+		"choices": [
+			"改晴",
+			"快晴",
+			"快清",
+			"快青"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "快晴 (かいせい): clear, cloudless weather. 清 and 青 look like 晴 and are read せい, and 改 is also かい, but only 快晴 is a word; 晴 (with the sun radical 日) is the kanji of fine weather.",
+			"ja": "「快晴」は空に雲がほとんどない、よく晴れた天気である。「清」「青」は「晴」と形が似ていて「せい」と読み、「改」も「かい」と読むが、天気を表すのは「日」へんの「晴」である。"
+		},
+		"tests": {
+			"word": {
+				"form": "快晴",
+				"reading": "かいせい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0012",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "市は、駅前の放置自転車を減らすための__たいさく__を考えている。",
+		"choices": [
+			"対策",
+			"対作",
+			"退策",
+			"対索"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "対策 (たいさく): measures taken against a problem. 作 is also さく, 索 (as in 検索) is also さく, and 退 is also たい, but 対作, 対索 and 退策 are not words.",
+			"ja": "「対策」は問題に合わせてとる方法や手段である。「作」「索」も「さく」、「退」も「たい」と読むが、「対作」「対索」「退策」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "対策",
+				"reading": "たいさく"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0013",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "授業では、わからないことがあれば__せっきょくてき__に質問しよう。",
+		"choices": [
+			"積極的",
+			"責極的",
+			"積局的",
+			"績極的"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "積極的 (せっきょくてき): active, positive in doing things. 責 is the right-hand part of 積 and 績 looks like it (both せき), and 局 is also きょく, but none of the other spellings is a word.",
+			"ja": "「積極的」は自分から進んで物事を行うようすを表す。「責」は「積」の右側の部分で、「績」も形が似ており、どちらも「せき」と読む。「局」も「きょく」と読むが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "積極的",
+				"reading": "せっきょくてき"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0014",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "アンケートの結果を__ぶんせき__して、来月の会議で報告する。",
+		"choices": [
+			"分斥",
+			"文析",
+			"分析",
+			"分折"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "分析 (ぶんせき): analysis. 折 (to fold, せつ) differs from 析 by one stroke and is easy to confuse, 斥 is also せき and 文 is also ぶん, but only 分析 is a word.",
+			"ja": "「分析」は物事を細かく分けて調べ、その成り立ちを明らかにすることである。「折」は「析」と一画違いで間違えやすく、「斥」も「せき」、「文」も「ぶん」と読むが、「分折」「分斥」「文析」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "分析",
+				"reading": "ぶんせき"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0015",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "このビルの__かんり__は、専門の会社に任せている。",
+		"choices": [
+			"官理",
+			"管利",
+			"菅理",
+			"管理"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "管理 (かんり): management, upkeep. 官 is the lower part of 管 and is also かん, 菅 differs only in the top part, and 利 is also り, but 官理, 菅理 and 管利 are not words.",
+			"ja": "「管理」は建物や物事がよい状態であるように取りしまり、世話をすることである。「官」は「管」の下の部分で「かん」と読み、「菅」は上の部分だけが違う字、「利」も「り」と読むが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "管理",
+				"reading": "かんり"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0016",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "パスポートを作るには、市役所で__しんせい__の手続きをする必要がある。",
+		"choices": [
+			"伸請",
+			"申請",
+			"申晴",
+			"申清"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "申請 (しんせい): an application to an office for permission or a document. 清 and 晴 share the part 青 with 請 and are read せい, and 伸 looks like 申 and is read しん, but only 申請 is a word.",
+			"ja": "「申請」は役所などに許可や書類を願い出ることである。「清」「晴」は「請」と右側が同じで「せい」と読み、「伸」は「申」と形が似ていて「しん」と読むが、「申清」「申晴」「伸請」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "申請",
+				"reading": "しんせい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0017",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この町では、ここ数年で外国人の住民が__ぞうか__している。",
+		"choices": [
+			"増可",
+			"増加",
+			"憎加",
+			"贈加"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "増加 (ぞうか): increase. 憎 (to hate) and 贈 (to give) have the same right-hand part as 増 and are read ぞう, and 可 is also か, but none of the other spellings is a word.",
+			"ja": "「増加」は数や量が増えることである。「憎」「贈」は「増」と右側が同じで「ぞう」と読み、「可」も「か」と読むが、「憎加」「贈加」「増可」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "増加",
+				"reading": "ぞうか"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0018",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "出発の前に、車のブレーキやタイヤを__てんけん__しておこう。",
+		"choices": [
+			"点験",
+			"店検",
+			"点検",
+			"点険"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "点検 (てんけん): a check, an inspection. 険 and 験 have the same right-hand part as 検 and are read けん, and 店 is also てん, but 点険, 点験 and 店検 are not words.",
+			"ja": "「点検」は一つ一つ調べて悪いところがないか確かめることである。「険」「験」は「検」と右側が同じで「けん」と読み、「店」も「てん」と読むが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "点検",
+				"reading": "てんけん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0019",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この国は、果物の__ゆしゅつ__で外国からお金を得ている。",
+		"choices": [
+			"輸出",
+			"諭出",
+			"輪出",
+			"愉出"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "輸出 (ゆしゅつ): export. 輪 (ring, りん) looks very like 輸, and 愉 and 諭 share its right-hand part and are read ゆ, but only 輸出 is a word; 輸 has the 車 radical of transport.",
+			"ja": "「輸出」は国内の品物を外国へ売り出すことである。「輪」は「輸」とよく似た形で、「愉」「諭」は右側が同じで「ゆ」と読むが、運ぶ意味の「車」へんを持つ「輸」が正しい。"
+		},
+		"tests": {
+			"word": {
+				"form": "輸出",
+				"reading": "ゆしゅつ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0020",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "毎日こつこつ勉強した結果、数学の__せいせき__が上がった。",
+		"choices": [
+			"成績",
+			"正績",
+			"成責",
+			"成積"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "成績 (せいせき): marks, results. 積 and 責 share the part 責 with 績 and are read せき, and 正 is also せい, but 成積, 成責 and 正績 are not words; 績 (with the thread radical 糸) means results of work.",
+			"ja": "「成績」は試験や仕事などの結果である。「積」「責」は「績」と右側が同じで「せき」と読み、「正」も「せい」と読むが、結果を表すのは「糸」へんの「績」である。"
+		},
+		"tests": {
+			"word": {
+				"form": "成績",
+				"reading": "せいせき"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0021",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅前の新しいカフェで、アルバイトを__ぼしゅう__している。",
+		"choices": [
+			"慕集",
+			"募習",
+			"募集",
+			"墓集"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "募集 (ぼしゅう): recruiting, inviting applications. 慕 and 墓 share the top part 莫 with 募 and are also read ぼ, and 習 is also しゅう, but 慕集, 墓集 and 募習 are not words.",
+			"ja": "「募集」は人や作品などを広く集めることである。「慕」「墓」は「募」と上の部分が同じで「ぼ」と読み、「習」も「しゅう」と読むが、「慕集」「墓集」「募習」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "募集",
+				"reading": "ぼしゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0022",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "今年こそ、ずっとやりたかったフルマラソンに__ちょうせん__するつもりだ。",
+		"choices": [
+			"挑選",
+			"挑戦",
+			"眺戦",
+			"跳戦"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "挑戦 (ちょうせん): to take on a challenge. 跳 (to jump) and 眺 (to gaze) share the right-hand part of 挑 and are read ちょう, and 選 is also せん, but none of the other spellings is a word.",
+			"ja": "「挑戦」は難しいことに立ち向かうことである。「跳」「眺」は「挑」と右側が同じで「ちょう」と読み、「選」も「せん」と読むが、「跳戦」「眺戦」「挑選」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "挑戦",
+				"reading": "ちょうせん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0023",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "新しい社長は、来年度の会社の__ほうしん__を社員に説明した。",
+		"choices": [
+			"方真",
+			"方針",
+			"方釘",
+			"法針"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "方針 (ほうしん): a policy, the direction to follow. 釘 (nail) has the same metal radical as 針, 法 is also ほう and 真 is also しん, but 方釘, 法針 and 方真 are not words.",
+			"ja": "「方針」は物事を進めるときに目指す方向や考え方である。「釘」は「針」と同じ「金」へんの字で、「法」も「ほう」、「真」も「しん」と読むが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "方針",
+				"reading": "ほうしん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0024",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "大雪で電車が止まり、駅は帰宅する人で__こんらん__した。",
+		"choices": [
+			"困乱",
+			"婚乱",
+			"混卵",
+			"混乱"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "混乱 (こんらん): confusion, disorder. 困 and 婚 are also read こん and 卵 (egg) is also らん and looks a little like 乱, but 困乱, 混卵 and 婚乱 are not words.",
+			"ja": "「混乱」は物事が入り乱れて、まとまりがなくなることである。「困」「婚」も「こん」、「卵」も「らん」と読み、形も少し似ているが、「困乱」「混卵」「婚乱」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "混乱",
+				"reading": "こんらん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0025",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この道具は、料理だけでなく掃除にも使えて、__ようと__が広い。",
+		"choices": [
+			"要途",
+			"用途",
+			"用徒",
+			"用塗"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "用途 (ようと): a use, what something is used for. 徒 is also と, 塗 (to paint) contains 途 and is also と, and 要 is also よう, but only 用途 is a word.",
+			"ja": "「用途」は物の使いみちである。「徒」も「と」と読み、「塗」は「途」を含む字で「と」と読む。「要」も「よう」と読むが、「用徒」「要途」「用塗」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "用途",
+				"reading": "ようと"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0026",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "その案については、来週の会議でもう一度__けんとう__します。",
+		"choices": [
+			"験討",
+			"検討",
+			"険討",
+			"検当"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "検討 (けんとう): to examine, consider carefully. 険 and 験 look like 検 and are read けん; 当 is also とう, and 見当 (けんとう, a rough guess) is a word, but 検当 is not. Only 検討 means considering a plan.",
+			"ja": "「検討」は物事をよく調べて考えることである。「険」「験」は「検」と形が似ていて「けん」と読む。「見当」は別の語だが、「検当」という語はない。案をよく考える意味は「検討」である。"
+		},
+		"tests": {
+			"word": {
+				"form": "検討",
+				"reading": "けんとう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0027",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "人手が足りないため、本社から三人の社員が支店に__はけん__された。",
+		"choices": [
+			"派遣",
+			"波遣",
+			"派違",
+			"派遺"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "派遣 (はけん): to send someone (to work somewhere). 遺 (い, as in 遺跡) differs from 遣 by a stroke or two and is easy to confuse, 違 looks similar too, and 波 is also は, but none of the other spellings is a word.",
+			"ja": "「派遣」は仕事のために人をある場所へ行かせることである。「遺」は「遣」とよく似ていて間違えやすく、「違」も形が近く、「波」も「は」と読むが、「派遺」「波遣」「派違」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "派遣",
+				"reading": "はけん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0028",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "交通費は、会社が全額__ふたん__してくれる。",
+		"choices": [
+			"負単",
+			"負坦",
+			"付担",
+			"負担"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "負担 (ふたん): to bear (a cost or burden). 坦 differs from 担 only in the radical, 単 is also たん and 付 is also ふ, but 負坦, 負単 and 付担 are not words.",
+			"ja": "「負担」は費用や仕事などを引き受けることである。「坦」は「担」とへんだけが違い、「単」も「たん」、「付」も「ふ」と読むが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "負担",
+				"reading": "ふたん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0029",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "警察は、事故が起きた時刻を夜の十時ごろと__すいてい__している。",
+		"choices": [
+			"椎定",
+			"推底",
+			"推定",
+			"推停"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "推定 (すいてい): to estimate, presume. 底 and 停 are also read てい, and 椎 differs from 推 only in the radical, but 推底, 椎定 and 推停 are not words.",
+			"ja": "「推定」は確かでないことを、手がかりをもとにおしはかって決めることである。「底」「停」も「てい」と読み、「椎」は「推」とへんだけが違う字だが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "推定",
+				"reading": "すいてい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0030",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "昨夜の通信__しょうがい__で、ネットがしばらく使えなかった。",
+		"choices": [
+			"章害",
+			"障害",
+			"障割",
+			"障外"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "障害 (しょうがい): a failure or obstacle; 通信障害 is a network outage. 外 is also がい, 章 is the right-hand part of 障 and is also しょう, and 割 contains 害, but only 障害 is a word.",
+			"ja": "「障害」は物事の進行をさまたげるもので、「通信障害」は通信ができなくなることである。「外」も「がい」と読み、「章」は「障」の右側で「しょう」と読む。「割」は「害」を含む字だが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "障害",
+				"reading": "しょうがい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0031",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "手をよく洗うことは、かぜの感染を__ふせぐ__ために大切だ。",
+		"choices": [
+			"房ぐ",
+			"妨ぐ",
+			"坊ぐ",
+			"防ぐ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "防ぐ (ふせぐ): to prevent. 妨 (as in 妨げる, to hinder), 坊 and 房 all share the part 方 with 防 and are read ぼう, but only 防 is read ふせぐ; 妨ぐ, 坊ぐ and 房ぐ are not words.",
+			"ja": "「防ぐ」は悪いことが起こらないようにすることである。「妨」「坊」「房」は「防」と同じ「方」を持ち「ぼう」と読むが、「ふせぐ」と読むのは「防」だけである。「妨」は「妨げる（さまたげる）」と使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "防ぐ",
+				"reading": "ふせぐ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0032",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "熱が三日も下がらないので、病院で__しんさつ__を受けた。",
+		"choices": [
+			"診擦",
+			"審察",
+			"診察",
+			"真察"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "診察 (しんさつ): a medical examination by a doctor. 擦 has the same right-hand part as 察 and is also さつ, and 審 and 真 are also read しん, but 診擦, 審察 and 真察 are not words.",
+			"ja": "「診察」は医者が患者の体を調べることである。「擦」は「察」と右側が同じで「さつ」と読み、「審」「真」も「しん」と読むが、「診擦」「審察」「真察」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "診察",
+				"reading": "しんさつ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0033",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "十八歳になったら、すぐに車の__めんきょ__を取りたい。",
+		"choices": [
+			"免評",
+			"免許",
+			"面許",
+			"勉許"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "免許 (めんきょ): a licence. 勉 contains 免 and 面 is also めん, and 評 has the same 言 radical as 許, but 勉許, 免評 and 面許 are not words.",
+			"ja": "「免許」は役所などが資格を認めることで、「車の免許」は運転免許である。「勉」は「免」を含む字で、「面」も「めん」と読み、「評」は「許」と同じ「言」へんの字だが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "免許",
+				"reading": "めんきょ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0034",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この寮では、夜十一時以降は外出できないという__きそく__がある。",
+		"choices": [
+			"既則",
+			"規側",
+			"規則",
+			"規測"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "規則 (きそく): a rule. 側 and 測 contain 則 and are read そく, and 既 is also き, but 規側, 規測 and 既則 are not words.",
+			"ja": "「規則」は守るように決められた事柄である。「側」「測」は「則」を含む字で「そく」と読み、「既」も「き」と読むが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "規則",
+				"reading": "きそく"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0035",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "授業で、制服が必要かどうかについてクラスで__とうろん__した。",
+		"choices": [
+			"討輪",
+			"闘論",
+			"討倫",
+			"討論"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "討論 (とうろん): a debate, discussion. 輪 and 倫 share the right-hand part of 論 and are read りん, and 闘 (to fight) is also とう, but none of the other spellings is a word.",
+			"ja": "「討論」はある問題について意見を出し合うことである。「輪」「倫」は「論」と右側が同じで、「闘」も「とう」と読むが、「討輪」「闘論」「討倫」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "討論",
+				"reading": "とうろん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0036",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "店長は、売り上げを伸ばすために新しいやり方を__こころみた__。",
+		"choices": [
+			"誠みた",
+			"式みた",
+			"識みた",
+			"試みた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "試みる (こころみる): to try, attempt. 式 is the right-hand part of 試, and 誠 and 識 have the same 言 radical, but only 試 is read こころみる; the other spellings are not words.",
+			"ja": "「試みる」はうまくいくかどうか、実際にやってみることである。「式」は「試」の右側の部分で、「誠」「識」は同じ「言」へんの字だが、「こころみる」と読むのは「試」だけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "試みる",
+				"reading": "こころみる"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0037",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "料理が出てくるのが遅いと、客から__くじょう__が来た。",
+		"choices": [
+			"苦情",
+			"苦条",
+			"苦状",
+			"句情"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "苦情 (くじょう): a complaint. 状 and 条 are also read じょう and 句 is also く, but 苦状, 句情 and 苦条 are not words.",
+			"ja": "「苦情」は相手にされたことへの不満を伝えること、またその内容である。「状」「条」も「じょう」、「句」も「く」と読むが、「苦状」「句情」「苦条」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "苦情",
+				"reading": "くじょう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0038",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "車を運転しながら携帯電話を使うのは、交通ルール__いはん__だ。",
+		"choices": [
+			"偉反",
+			"違反",
+			"違坂",
+			"緯反"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "違反 (いはん): a violation of a rule or law. 偉 and 緯 share the right-hand part of 違 and are read い, and 坂 contains 反 and is read はん, but only 違反 is a word.",
+			"ja": "「違反」は決まりや法律を破ることである。「偉」「緯」は「違」と右側が同じで「い」と読み、「坂」は「反」を含み「はん」と読むが、ほかの書き方の語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "違反",
+				"reading": "いはん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0039",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "秋になると、この村では米の__しゅうかく__で忙しくなる。",
+		"choices": [
+			"修穫",
+			"収確",
+			"収護",
+			"収穫"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "収穫 (しゅうかく): a harvest. 護 has the same right-hand part as 穫, 確 is also かく, and 修 is also しゅう, but only 収穫 is a word; 穫 has the grain radical 禾.",
+			"ja": "「収穫」は田畑の作物を取り入れることである。「護」は「穫」と右側が同じで、「確」も「かく」、「修」も「しゅう」と読むが、作物を表すのは「禾」へんの「穫」である。"
+		},
+		"tests": {
+			"word": {
+				"form": "収穫",
+				"reading": "しゅうかく"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0040",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "電気代を__せつやく__するため、使わない部屋の明かりは消している。",
+		"choices": [
+			"節約",
+			"説約",
+			"節訳",
+			"節薬"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "節約 (せつやく): saving, cutting down on use. 説 is also せつ, and 訳 and 薬 are also やく, but 説約, 節訳 and 節薬 are not words.",
+			"ja": "「節約」はむだを省いて使う量を減らすことである。「説」も「せつ」と読み、「訳」「薬」も「やく」と読むが、「説約」「節訳」「節薬」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "節約",
+				"reading": "せつやく"
+			}
+		}
+	}
+]

@@ -1,0 +1,127 @@
+[
+	{
+		"id": "hsk4-passage-sentences-0001",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我的同事小王特别喜欢旅行。每年放假，[1]。他去过很多国家，[2]。他说，旅行不仅能让人放松，[3]。"}]},
+		"bank": ["每到一个地方都会拍很多照片", "他都会背上包出去走走", "还能让人了解不同的文化"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0001-1", "answer": 1, "explanation": {"en": "每年放假，他都会……: what he does every holiday."}},
+			{"id": "hsk4-passage-sentences-0001-2", "answer": 0, "explanation": {"en": "他去过很多国家，每到一个地方……: in each country."}},
+			{"id": "hsk4-passage-sentences-0001-3", "answer": 2, "explanation": {"en": "不仅……还……"}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0002",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "现在越来越多的人选择在网上学习。网上学习有很多好处。首先，[1]，在家里就能上课。其次，[2]，可以选择自己喜欢的老师。另外，如果有听不懂的地方，[3]。当然，网上学习也有缺点，[4]，学习效果就不好。"}]},
+		"bank": ["不用花时间去学校", "还可以把视频多看几遍", "如果自己管不住自己", "网上的课程非常多"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0002-1", "answer": 0, "explanation": {"en": "No trip to school, so classes at home."}},
+			{"id": "hsk4-passage-sentences-0002-2", "answer": 3, "explanation": {"en": "Many courses, so you can choose a teacher."}},
+			{"id": "hsk4-passage-sentences-0002-3", "answer": 1, "explanation": {"en": "If you don't understand, watch again."}},
+			{"id": "hsk4-passage-sentences-0002-4", "answer": 2, "explanation": {"en": "如果……就……: the drawback."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0003",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我小时候住在农村，[1]。每天放学以后，我和朋友们就去河里游泳、玩儿水。后来我们全家搬到了城市，[2]。虽然城市里生活很方便，[3]。"}]},
+		"bank": ["但是我还是常常想起那条小河", "家门口就有一条小河", "我再也没有在河里游过泳"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0003-1", "answer": 1, "explanation": {"en": "Introduces the river they swam in."}},
+			{"id": "hsk4-passage-sentences-0003-2", "answer": 2, "explanation": {"en": "After moving to the city: no more river swimming."}},
+			{"id": "hsk4-passage-sentences-0003-3", "answer": 0, "explanation": {"en": "虽然……但是……"}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0004",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "周末我去朋友家吃饭。一进门，[1]。原来他正在厨房做鱼。吃饭的时候，[2]，一边吃一边说好吃。朋友很高兴，说[3]。我说没问题，[4]。"}]},
+		"bank": ["不过下次该我请他了", "我就闻到了很香的味道", "欢迎我以后常来", "我吃了两大碗米饭"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0004-1", "answer": 1, "explanation": {"en": "一……就……: the smell explains 原来他正在做鱼."}},
+			{"id": "hsk4-passage-sentences-0004-2", "answer": 3, "explanation": {"en": "What he did while eating."}},
+			{"id": "hsk4-passage-sentences-0004-3", "answer": 2, "explanation": {"en": "What the friend said (说 + content)."}},
+			{"id": "hsk4-passage-sentences-0004-4", "answer": 0, "explanation": {"en": "我说没问题，不过……: his own reply."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0005",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "很多人认为，[1]。但是研究发现，每天睡得太多，对身体也不好。一般来说，[2]。当然，每个人的情况不同，[3]。"}]},
+		"bank": ["大人每天睡七到八个小时就够了", "睡得越多身体越好", "最重要的是醒来以后觉得很舒服"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0005-1", "answer": 1, "explanation": {"en": "The common belief that 但是 contradicts."}},
+			{"id": "hsk4-passage-sentences-0005-2", "answer": 0, "explanation": {"en": "一般来说: the general rule."}},
+			{"id": "hsk4-passage-sentences-0005-3", "answer": 2, "explanation": {"en": "当然……: the personal measure."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0006",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我和丈夫结婚已经十年了。[1]，可是我们一直过得很好。我喜欢安静，他喜欢热闹；我爱看书，[2]。周末的时候，[3]，有时候他陪我去书店，有时候我陪他去看比赛。我想，[4]，比两个人完全一样更重要。"}]},
+		"bank": ["虽然我们的性格很不一样", "他爱运动", "互相理解和尊重", "我们会互相陪着做自己喜欢的事"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0006-1", "answer": 0, "explanation": {"en": "虽然……可是……"}},
+			{"id": "hsk4-passage-sentences-0006-2", "answer": 1, "explanation": {"en": "我爱……，他爱……: the contrast pattern."}},
+			{"id": "hsk4-passage-sentences-0006-3", "answer": 3, "explanation": {"en": "Explained by the bookshop and match examples."}},
+			{"id": "hsk4-passage-sentences-0006-4", "answer": 2, "explanation": {"en": "What matters more than being alike."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0007",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "上个月，我们公司来了一位新经理。[1]，大家都有点儿怕他。可是时间长了，[2]。他虽然对工作要求很严格，[3]，谁有困难他都会帮忙。"}]},
+		"bank": ["但是对同事非常关心", "他刚来的时候很少笑", "我们发现他其实人很好"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0007-1", "answer": 1, "explanation": {"en": "Why everyone was afraid at first."}},
+			{"id": "hsk4-passage-sentences-0007-2", "answer": 2, "explanation": {"en": "可是时间长了: what changed."}},
+			{"id": "hsk4-passage-sentences-0007-3", "answer": 0, "explanation": {"en": "虽然……但是……"}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0008",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "学开车并不难，难的是[1]。我刚学会的时候，[2]，一上路就紧张。后来朋友告诉我，[3]，先在人少的地方多练习。慢慢地，[4]，现在我每天都开车上班。"}]},
+		"bank": ["学会以后真正上路", "一直不敢一个人开车", "我越开越有信心", "不要着急"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0008-1", "answer": 0, "explanation": {"en": "难的是 + what is hard."}},
+			{"id": "hsk4-passage-sentences-0008-2", "answer": 1, "explanation": {"en": "How he felt with a new licence."}},
+			{"id": "hsk4-passage-sentences-0008-3", "answer": 3, "explanation": {"en": "The friend's advice."}},
+			{"id": "hsk4-passage-sentences-0008-4", "answer": 2, "explanation": {"en": "慢慢地: growing confidence."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0009",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我奶奶今年七十岁了，去年才开始学用手机。刚开始的时候，[1]，每次都要问我们。可是她特别认真，[2]。现在，她不但会用手机看新闻，[3]。"}]},
+		"bank": ["还常常给我们发照片", "把不会的地方都写在本子上", "她连怎么打电话都记不住"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0009-1", "answer": 2, "explanation": {"en": "刚开始的时候: what was hard at first, hence 每次都要问我们."}},
+			{"id": "hsk4-passage-sentences-0009-2", "answer": 1, "explanation": {"en": "可是她特别认真: how she worked at it."}},
+			{"id": "hsk4-passage-sentences-0009-3", "answer": 0, "explanation": {"en": "不但……还……"}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0010",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "很多人都有过这样的经历：[1]，到了晚上才发现什么都没做。其实，想要做事更快，[2]。每天早上，先把要做的事情写下来，[3]。做完一件，就划掉一件。这样，[4]，心情也会更好。"}]},
+		"bank": ["最好的办法是做计划", "不但能完成更多的工作", "再看看哪件事最重要", "忙了一整天"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0010-1", "answer": 3, "explanation": {"en": "The experience: busy all day, nothing done."}},
+			{"id": "hsk4-passage-sentences-0010-2", "answer": 0, "explanation": {"en": "想要……，最好的办法是……"}},
+			{"id": "hsk4-passage-sentences-0010-3", "answer": 2, "explanation": {"en": "先……再……: list, then pick the most important."}},
+			{"id": "hsk4-passage-sentences-0010-4", "answer": 1, "explanation": {"en": "不但……也……"}}
+		]
+	}
+]

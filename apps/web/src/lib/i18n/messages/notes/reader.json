@@ -155,7 +155,7 @@
 	"reader.import.read": "Link after a text was imported: opens it in the reader.",
 	"reader.import.tab.paste": "Tab label: paste a text into a box.",
 	"reader.import.tabs": "Accessible name of the tab list Paste / File / Web address.",
-	"reader.import.textHint": "第一章 stays as it is: an example of a Chinese or Japanese chapter heading in the pasted text.",
+	"reader.import.textHint": "Examples of chapter headings in the pasted text: keep 第一章 and “Chapter 1” as they are, and give the heading word of a language the importer reads (Kapitel, Capítulo, Глава, Bab, Skyrius, Poglavlje, 제1장) with a number, as in “Kapitel 1”.",
 	"reader.import.video": "Section heading on the Import page (Read → Add text) over the row that opens the video page (#470).",
 	"reader.import.watchVideo": "Row on the Import page that opens the video page (#470): a video or audio file from this device (an audio file such as a podcast since the automatic subtitles) and its subtitles.",
 	"reader.import.watchVideoSub": "Muted second line of the row reader.import.watchVideo: the privacy promise, short.",

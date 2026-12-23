@@ -20,8 +20,8 @@ export interface ConjugationItemData {
 	mode: ConjugationMode;
 }
 
-/** A conjugation drill's item key: `<entryId>:<family>`. */
-export function itemKey(entryId: number, family: ConjugationFamily): string {
+/** A conjugation drill's item key: `<entryId>:<family>` (a table language's family is a tense). */
+export function itemKey(entryId: number, family: string): string {
 	return `${entryId}:${family}`;
 }
 
