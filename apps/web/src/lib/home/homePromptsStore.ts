@@ -25,6 +25,7 @@ export interface HomePromptsPlace {
 /** A read is reused for this long (ms); another device's dismissal shows after it. */
 const REFRESH_EVERY = 60_000;
 
+/** The localStorage key of the user's home-prompts mirror. */
 export function mirrorKey(user: number): string {
 	return `qinqin.homePrompts.${user}`;
 }
@@ -55,6 +56,7 @@ function local(place: HomePromptsPlace): Storage | null {
 	}
 }
 
+/** The user's home-prompts mirror on this device; never dismissed when missing or unreadable. */
 export function readMirror(storage: Storage | null, user: number): HomePrompts {
 	try {
 		const raw = storage?.getItem(mirrorKey(user));

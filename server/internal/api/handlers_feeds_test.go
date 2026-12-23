@@ -199,3 +199,46 @@ func TestSuggestedFeeds(t *testing.T) {
 		}
 	}
 }
+
+// A German feed that carries its articles whole (as tagesschau and Meduza do) is read from the feed: the page is
+// not fetched. A teaser of a sentence or two still reads the page.
+func TestImportFeedItemsWithWords(t *testing.T) {
+	pages := 0
+	long := strings.Repeat("Heute schneit es in Berlin, und die Kinder spielen draußen. ", 10)
+	var srv *httptest.Server
+	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/rss":
+			w.Header().Set("Content-Type", "application/rss+xml")
+			fmt.Fprintf(w, `<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Nachrichten</title><link>%[1]s/</link>
+<item><title>Schnee</title><link>%[1]s/a/1</link><guid>1</guid><description>Es schneit.</description><content:encoded><![CDATA[<p>%[2]s</p>]]></content:encoded></item>
+<item><title>Schule</title><link>%[1]s/a/2</link><guid>2</guid><description>Die Kinder gehen heute wieder in die Schule.</description></item>
+</channel></rss>`, srv.URL, long)
+		case "/a/1", "/a/2":
+			pages++
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			fmt.Fprint(w, `<html><body><article><p>Die Kinder gehen heute früh zusammen in die Schule.</p></article></body></html>`)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	t.Cleanup(srv.Close)
+	ts := newImportServer(t, netguard.GuardPolicy{AllowPrivate: true})
+	alice := registerUser(t, ts.URL, "alice", "")
+	de := newWorkspace(t, ts.URL, alice, "de", "")
+	r := doJSON(t, http.MethodPost, ts.URL, "/api/library/feeds/read", alice, map[string]any{"url": srv.URL + "/rss"})
+	var f feedBody
+	decodeJSON(t, r, &f)
+	if r.StatusCode != 200 || len(f.Items) != 2 || !f.Items[0].Full || f.Items[1].Full {
+		t.Fatalf("feed: %d %+v", r.StatusCode, f)
+	}
+	for i, title := range []string{"Schnee", "Schule"} {
+		r := doJSON(t, http.MethodPost, ts.URL, "/api/library/feeds/import", alice,
+			map[string]any{"workspaceId": de, "url": srv.URL + "/rss", "key": f.Items[i].Key})
+		var b libBook
+		decodeJSON(t, r, &b)
+		if r.StatusCode != 201 || b.Title != title || pages != i {
+			t.Fatalf("item %d: %d %+v, %d pages fetched", i, r.StatusCode, b, pages)
+		}
+	}
+}

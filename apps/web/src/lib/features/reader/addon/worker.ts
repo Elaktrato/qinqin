@@ -37,6 +37,10 @@ function fromFramePage(url: string | undefined): boolean {
 
 const tabOf = (sender: Sender): number | null => (typeof sender.tab?.id === 'number' ? sender.tab.id : null);
 
+/**
+ * The add-on's background (#58): registers and hands out one-time frame keys, and answers the content script's setup
+ * questions.
+ */
 export class AddonWorker {
 	#deps: WorkerDeps;
 

@@ -1,24 +1,27 @@
 # Group challenges
 
-Time-limited goals for a group (#334), such as "everyone does their reviews this week" or "Anna reaches unit 3 and
+Time-limited goals for a [group](Groups) (#334), such as "everyone does their reviews this week" or "Anna reaches unit 3 and
 Ben unit 6". Open them from **Community → Activity → Challenges** (`/challenges`): **Running** and **Finished**, and
-the challenge you are in that ends first shows on the Activity tab and on its group's page. Each person sets their own
+the challenge you are in that ends first shows on the Activity tab and on its [group's page](Groups) (tab **Now**). Each person sets their own
 target, in one of their own workspaces, so one challenge can mix Japanese, Chinese and other languages.
 
 ## Making a challenge
 
-- **Group admins** make challenges for their groups (**Start a challenge**). On the group's **Members and settings**
-  page a group admin can let the group's **members** start them too (**Members can: Start challenges**, off at first).
-- A challenge has a name, a length from today (a week, two weeks or a month), an optional **shared total** (for example
-  500 reviews together) and an optional **ranking** (off at first). A group can have up to 20 challenges that have not
+- **Group admins** make challenges for their groups (**Make a challenge**, on the challenges page or on the group's
+  page). On the group's **Members and settings** page a group admin can let the group's **members** make them too
+  (**Members can: Start challenges**, off at first).
+- A challenge has a name, a length from today (**1 week**, **2 weeks** or **1 month**), an optional **Shared total**
+  (for example 500 reviews together) and an optional ranking (**Show a ranking**, off at first). A group can have up to 20 challenges that have not
   ended.
-- The person who made a challenge and the group's group admins can delete it. A challenge cannot be edited: delete
+- The person who made a challenge and the group's group admins can delete it (**Delete challenge**). A challenge cannot be edited: delete
   it and make a new one.
 
 ## Taking part
 
-Joining is your choice. Open a challenge, pick the workspace it counts in, what counts and your target, and press
-**Join**. You can change your target until the end date and **Leave** at any time. What can count:
+Joining is your choice. Open a challenge, pick the workspace it counts in (**Counts in**), **What counts** and
+**Your target**, and press **Join**. You can change your target until the end date (**Save target**) and **Leave
+challenge** at any time. Until you join, you see the challenge and the shared total but not the other participants'
+progress. What can count:
 
 - **Reviews**, **Minutes read**, **Course lessons**, **Grammar points** and **Journal entries**: what you do between the
   start and the end date (your own study days), in that workspace. A grammar point or journal entry you work on twice

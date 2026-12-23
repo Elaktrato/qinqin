@@ -619,5 +619,9 @@
   {"i":47,"t":["greetings","time"],"n":"Taught first as informal 'bye'. Its other A1-B1 uses ('пока не знаю', 'пока ты спишь') are temporal: for now, while, until. 'time' fits better than a bare 'function' label."},
   {"i":52,"t":["relationships","feelings","hobbies"],"n":"Love belongs to relationships and feelings, and 'Я люблю читать / Что ты любишь делать?' is the core A1 free-time pattern, so the word is taught in hobbies too."},
   {"i":93,"t":["qualities"],"n":"The adverb or predicative describes places, things and actions ('Здесь красиво', 'красиво поёт'). Appearance traits belong to the adjective красивый, not this word."}
+ ],
+ "round2": [
+  {"i":71,"t":["food","money","sports"],"by":["ru-teacher-1","ru-teacher-2"],"n":"the bill at the café first: a1-cafe; the money unit's room goes to рубль, which the a1-numbers text needs (course follow-ups, 2026-12-22)"},
+  {"i":99,"t":["city","shopping"],"by":["ru-teacher-1","ru-teacher-2"],"n":"the a1-town text asks for a супермаркет: city first (course follow-ups, 2026-12-22)"}
  ]
 }

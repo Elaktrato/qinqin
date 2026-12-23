@@ -54,6 +54,7 @@ export interface WorkspacesDeps {
 	saved?: Pick<SavedCopies, 'read'> | null;
 }
 
+/** The person's workspaces and the one in use, remembered across reloads until sign-out (record 0009). */
 export class Workspaces {
 	readonly #deps: WorkspacesDeps;
 	#state = $state.raw<WorkspacesState>({ list: [], current: null });

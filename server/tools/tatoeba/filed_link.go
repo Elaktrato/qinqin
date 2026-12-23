@@ -40,6 +40,7 @@ import (
 type entryWord struct {
 	key, written, stressed, pos string
 	variety                     string // pt-words' attr variety: PT, BR, pre1990 or ""
+	spelling                    string // pt-words' attr spelling: today's spelling of a variety BR or pre1990 entry
 }
 
 // wordIndex is the words packs' entries by written form and part of speech.
@@ -77,8 +78,9 @@ func loadWords(dirs []string, l *filedLang) (*wordIndex, error) {
 					Value string `json:"value"`
 				} `json:"readings"`
 				Attrs struct {
-					Variety string `json:"variety"`
-					Grammar string `json:"grammar"`
+					Variety  string `json:"variety"`
+					Grammar  string `json:"grammar"`
+					Spelling string `json:"spelling"`
 				} `json:"attrs"`
 			} `json:"entries"`
 		}
@@ -89,7 +91,7 @@ func loadWords(dirs []string, l *filedLang) (*wordIndex, error) {
 			if e.Kind != "word" || e.Key == "" || e.Written == "" || len(e.POS) == 0 {
 				continue
 			}
-			rw := entryWord{key: e.Key, written: e.Written, pos: e.POS[0], variety: e.Attrs.Variety}
+			rw := entryWord{key: e.Key, written: e.Written, pos: e.POS[0], variety: e.Attrs.Variety, spelling: e.Attrs.Spelling}
 			if l.stress {
 				rw.stressed = e.Written
 				for _, r := range e.Readings {

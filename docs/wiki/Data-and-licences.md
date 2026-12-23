@@ -18,7 +18,7 @@ The short overview is [`LICENSING.md`](https://github.com/Elaktrato/qinqin/blob/
 ## Bundled packs
 
 The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`; the dictionaries, the frequency list, the
-pitch accents, the KanjiVG parts, the short meanings and the sentence packs are [remote packs](#remote-packs-release-assets),
+pitch accents, the KanjiVG parts, the short meanings, the historical character forms and the sentence packs are [remote packs](#remote-packs-release-assets),
 which the image downloads and checks when it is built):
 
 | Pack | Provides | Licence |
@@ -52,6 +52,10 @@ which the image downloads and checks when it is built):
 | European Portuguese grammar (≈ A1–B1) (`pt-grammar`) | Grammar lessons for the Portuguese of Portugal ≈ A1 to B1 explained in English, with IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
+| Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
+| Chinese course (≈ HSK 1–4) (`zh-course`), Japanese course (≈ JLPT N5–N3) (`ja-course`) | The [courses](Courses): units, themes and reading texts written for qinqin | CC BY 4.0 |
+| Historical character forms (`glyph-forms`) | Oracle bone, bronze, seal and clerical script drawings from Wikimedia Commons (see "Historical character forms" below) | Each drawing its own: public domain, CC0, CC BY or CC BY-SA 2.0–4.0, credited per drawing |
+| Atkinson Hyperlegible (`atkinson-hyperlegible`), OpenDyslexic (`opendyslexic`) | The reading fonts for Latin text ([Appearance and themes](Appearance-and-themes)) | SIL Open Font License 1.1 |
 
 UniDic's licence lets you use the accent data under the BSD 3-clause licence. NINJAL's download page also asks anyone who uses its dictionaries **for profit** to contact its Corpus Development Centre first; this is a request on their page, not a licence term. If you run a qinqin server commercially, read [UniDic's page](https://clrd.ninjal.ac.jp/unidic/) and contact them; if you only run it for yourself, a family, a class or a club, nothing more is needed.
 
@@ -81,7 +85,7 @@ The dictionary files are redistributed **unmodified** (except the gloss packs `j
 ## Remote packs (release assets)
 
 The large packs built from upstream data (the dictionaries, the example sentences, the Jiten frequency list, the
-pitch accents and the KanjiVG parts) are not in git (#421): each is a zip on a `data-*` release of qinqin, one zip a
+pitch accents, the short meanings, the KanjiVG parts and the historical character forms) are not in git (#421): each is a zip on a `data-*` release of qinqin, one zip a
 pack, so the repository does not grow with every data refresh or new language. Each zip holds the pack folder with
 its `manifest.json`, its `LICENSE` and its `ATTRIBUTION.md`, so the licence travels with the data.
 `plugins/data/remote-packs.tsv` pins every zip by its URL, size and SHA-256, and `make data` (that is,
@@ -109,8 +113,8 @@ the arguments (the published image) the image holds every pack, and the first ad
 Setup.
 
 **Without internet:** download the zips the list names on another machine and run
-`go run ./tools/datapacks fetch --from <folder>` from `server/`. A server can also install one zip as it is from
-**Settings → Data** (the upload takes a zip with one pack folder).
+`go run ./tools/datapacks fetch --from <folder>` from `server/`. A server can also install one zip as it is with
+**Upload a pack** in Server admin → Packs (the upload takes a zip with one pack folder inside).
 
 ### Refreshing a remote pack
 
@@ -163,16 +167,17 @@ go run ./tools/glosspacks handedict --src handedict.u8.gz --version YYYY-MM-DD -
 
 ## German for Croatian speakers
 
-German is a study language with Croatian meanings, built from open data plus AI-written meanings where the open data has none. `server/tools/germanpacks` writes four dictionary-side packs, the bundled level pack `de-levels` and the bundled rule table `de-lemma`:
+German is a study language with Croatian or English meanings, built from open data plus AI-written Croatian meanings where the open data has none. `server/tools/germanpacks` writes five dictionary-side packs, the bundled level pack `de-levels` and the bundled rule table `de-lemma`:
 
 - `dewiktionary-hr`: every German word German Wiktionary lists a Croatian translation for (kaikki.org's extract of the German edition, CC BY-SA 4.0), one sense per translated meaning (a slang or rude one with a Croatian note: žargon, nepristojno, vulgarno, pogrdno), with the article and plural of nouns as a reading (`das Haus, die Häuser`) and the IPA. Irregular forms (ging, gegangen, Häuser, besser) that the rule table does not lead back to their word get a short Croatian entry of their own ("preterit glagola „gehen“ – ići").
+- `enwiktionary-de-en`: German words with English meanings from English Wiktionary (kaikki.org's extract of German entries, CC BY-SA 4.0): Wiktionary's qualifiers kept in front ("(colloquial, mildly vulgar) great"), the article and plural of nouns and the IPA, as in `dewiktionary-hr`. A word's parts of speech are ordered by weight (articles first, then an entry with more meanings, or a form of a word with more; participles after the word's own meanings: bekannt "known" before "past participle of bekennen"); obsolete, archaic, dialectal, dated, rare and nonstandard meanings go last. A form's own line names its word and that word's meaning ("first/third-person singular preterite of gehen – to go, to walk"), except for pronouns, whose line says it already ("dative of ich: me, to me"). `server/tools/germanpacks/english-first.tsv` moves a reviewed meaning first for frequent words whose extract order misleads (ja "yes", bitte "please", wie "how"); the build fails if a listed word or meaning is gone, so a new extract shows what to review again.
 - `de-frequency`: Hermit Dave's FrequencyWords list for German (OpenSubtitles 2018, CC BY-SA 4.0), each form's count added to the words it is a form of, so starter decks and lookups have an order. The list writes every word in lower case, so a word that is also a capitalised noun (abendessen, klasse, ansage) shares its count with the noun by how Wiktionary's example sentences write it inside a sentence (Abendessen gets most, das Es nothing).
 - `de-sentences-tatoeba-hr`: Tatoeba's German sentences with a Croatian translation (CC BY 2.0 FR), at most five per word, shortest first, each with its owners.
 - `de-hr-ai`: Croatian meanings for the most frequent words that have no Croatian translation on Wiktionary, written by an AI model from Wiktionary's German definitions. Its notice says they are AI-written and unchecked; it carries Wiktionary's licence. The AI's answers are committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, and the workflow builds the pack from them.
 - `de-levels` (committed): estimated A1–B2 word levels ("not the official Goethe-Institut levels"), 5,017 words placed by agents acting as native-speaker teachers of German, each level in `de-frequency` order; CC BY-SA 4.0. A German workspace gets the level decks ≈ A1 to ≈ B2 under Ready-made decks. Rebuild it after changing `server/tools/germanpacks/levels-placements.tsv` (with the remote packs from `make data`; remove `../plugins/data/de-levels` first): `go run ./tools/germanpacks levels --frequency ../plugins/data/de-frequency --dict ../plugins/data/dewiktionary-hr --dict ../plugins/data/de-hr-ai --version YYYY-MM-DD --out ../plugins/data`.
 - `de-lemma` (committed): suffix rules for regular German inflection (Kindern, machte, sammelst), CC BY 4.0.
 
-**Building them** (maintainers): label a pull request `german-packs` (or run the `german-packs` workflow by hand once it is on the default branch). It downloads the extract named on `https://kaikki.org/dewiktionary/Deutsch/`, the FrequencyWords list and Tatoeba's per-language exports, records each file's URL, size and SHA-256 in its summary with the build report, builds `de-hr-ai` from the committed answers, uploads the packs as `german-packs`, `gaps.tsv` as `german-packs-gaps` and the zips as `german-packs-release`, and prints the `remote-packs.tsv` lines that pin them. To add AI meanings for new gaps (after a new extract), give the AI the lines of `gaps.tsv` that `ai-glosses.jsonl.gz` has no answer for, add its answers to that file (sorted by word), and check the result locally, from `server/`:
+**Building them** (maintainers): label a pull request `german-packs` (or run the `german-packs` workflow by hand once it is on the default branch). It downloads the extract named on `https://kaikki.org/dewiktionary/Deutsch/`, English Wiktionary's German extract (`https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz`), the FrequencyWords list and Tatoeba's per-language exports, records each file's URL, size and SHA-256 in its summary with the build report, builds `de-hr-ai` from the committed answers, uploads the packs as `german-packs`, `gaps.tsv` as `german-packs-gaps` and the zips as `german-packs-release`, and prints the `remote-packs.tsv` lines that pin them. To add AI meanings for new gaps (after a new extract), give the AI the lines of `gaps.tsv` that `ai-glosses.jsonl.gz` has no answer for, add its answers to that file (sorted by word), and check the result locally, from `server/`:
 
 ```sh
 go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses tools/germanpacks/ai-glosses.jsonl.gz --version YYYY-MM-DD --out /tmp/de-hr-ai
@@ -221,7 +226,7 @@ names, CC BY-SA 4.0):
   codes (`docs/sources.md`, "Russian", ruling R0.2). Without it Russian is not looked up at all.
 
 The meaning corrections of the teacher review (#778) are in `server/tools/russianpacks/gloss-overrides.tsv`: lines that
-remove, replace, add or label a gloss or a sense (a vulgar, slang or derogatory meaning is labelled and never first), or move a sense first, per pack and word. The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv` and its part-of-speech corrections in `pos-overrides.tsv` beside it, with the review in
+remove, replace, add or label a gloss or a sense (a vulgar, slang or derogatory meaning is labelled and never first), or move a sense first, per pack and word. The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv` its part-of-speech corrections in `pos-overrides.tsv` and its aspect partners in `aspect-overrides.tsv` beside it, with the review in
 `REVIEW.md` beside it; the export's text is never edited by hand.
 
 Given kaikki.org's extracts of English and German Wiktionary (CC BY-SA 4.0), the same build fills in what the export
@@ -336,7 +341,9 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   last with their label. Install `pt-words` first.
 - `pt-forms` (language-only, type `lemma-forms`, #741): the form index that leads a conjugated verb, a plural, a
   feminine, a diminutive to its word (*fui*: *ir* and *ser*; *minha*: *meu*) and a contraction to its parts (*do*: *de*,
-  *o*), from pt-words' tables and English Wiktionary's pages of inflected forms
+  *o*), from pt-words' tables and English Wiktionary's pages of inflected forms; a rare verb's forms that are a common
+  word of another part of speech (*aquela* of *aquelar*, judged by the FrequencyWords list pt-frequency is built from)
+  and the tables of obsolete forms of another word (*far*) are left out
   ([lemma contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/lemma/README.md), "Portuguese
   grammemes").
 
@@ -372,7 +379,8 @@ first. The meaning packs' `ATTRIBUTION.md` count them as "from the German word's
 hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
 and `https://kaikki.org/dewiktionary/Portugiesisch/`, and for the fill-in the extracts of German Wiktionary's German
 entries (`https://kaikki.org/dewiktionary/Deutsch/`) and English Wiktionary's English entries
-(`https://kaikki.org/dictionary/English/`, gigabytes), records each file's URL, size and SHA-256 and kaikki.org's text
+(`https://kaikki.org/dictionary/English/`, gigabytes) and the pinned FrequencyWords list (below; `pt-forms` reads it
+to leave out rare verbs' forms that are another word's), records each file's URL, size and SHA-256 and kaikki.org's text
 about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs (and,
 from them, `pt-frequency` and `pt-levels`, below), writes the
 build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words`, `enwiktionary-pt-en` and
@@ -386,7 +394,8 @@ Locally, from `server/`:
 
 ```sh
 go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.jsonl.gz --dewikt kaikki.org-dictionary-Portugiesisch.jsonl.gz --version kaikki-YYYY-MM-DD --out /tmp/pt-packs \
-  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl.gz --enwikt-en kaikki.org-dictionary-English.jsonl.gz
+  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl.gz --enwikt-en kaikki.org-dictionary-English.jsonl.gz \
+  --frequency-list /tmp/pt_full.txt   # the pinned FrequencyWords list (below); optional
 # after ptfrequency has written /tmp/pt-packs/pt-frequency:
 go run ./tools/portuguesepacks coverage --packs /tmp/pt-packs --filled /tmp/pt-packs/filled.tsv
 ```
@@ -456,11 +465,13 @@ pinning.
 The example sentences come from Tatoeba (#744), one pack per translation language, as the Russian ones:
 `pt-sentences-tatoeba-en` and `pt-sentences-tatoeba-de` (`"glossLanguage": "de"`). `server/tools/tatoeba portuguese`
 files each sentence under the `pt-words` entries its words are forms of (through `pt-forms`, a headword, or the clitic
-rules of `pt-lemma` for *chama-se*), at most five a word, shortest first. A verb form spelled like another word (*como*,
+rules of `pt-lemma` for *chama-se*), at most five a word: first those without a usage less common in Portugal (*você*,
+*em um*), then the shortest. A verb form spelled like another word (*como*,
 *gosto*, *casa*) is filed only when the word before it tells which it is (*a casa*, *ele casa*). Tatoeba has one code
 for both varieties and is mostly Brazilian, so a **variety filter** drops a sentence tagged Brazilian Portuguese or
-showing a marker: a Brazilian word or a spelling from before 1990, the progressive with a gerund (*estou falando*), an
-object pronoun before the verb at the start (*Me diga*, *Eu te amo*), or a phrase on the teachers' list. Words with a
+showing a marker: a Brazilian word, a spelling from before 1990 or a word without its accent (a name is none), the
+progressive with a gerund (*estou falando*), an object pronoun before the verb at the start (*Me diga*, *Eu te amo*,
+*As coisas se acalmaram*), or a phrase on the teachers' list. Words with a
 Brazilian meaning (*fato*, *propina*) get no example until the teachers have read their sentences. The rules are in
 `server/tools/tatoeba/rules.json` ("portuguese"), the teachers' review in `REVIEW-pt.md` beside it, and the sentences
 the review left out in `skip-pt.tsv`.

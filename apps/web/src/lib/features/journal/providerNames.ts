@@ -4,6 +4,10 @@
 import { getAiProviders } from '#lib/api/ai.ts';
 import type { ProviderNamesCache } from '../../context/caches';
 
+/**
+ * The providers' display names by id, fetched once per cache; a failed fetch answers an empty map and is retried
+ * next time.
+ */
 export function loadProviderNames(cache: ProviderNamesCache): Promise<Map<string, string>> {
 	if (cache.names !== null) return cache.names;
 	const mine: Promise<Map<string, string>> = getAiProviders().then(

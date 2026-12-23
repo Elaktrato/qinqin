@@ -28,12 +28,12 @@
   ]
  },
  "de": {
-  "attribution": "Topic labels for German words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 4.0: topics suggested by an agent and reviewed by agents acting as teachers of German to Croatian speakers, not yet by a person. The words are those of the de-levels list (≈ A1–B1), keyed by the German dictionary packs' headwords; the agents read the Croatian meanings of dewiktionary-hr (adapted from the German Wiktionary via kaikki.org, CC BY-SA 4.0) and de-hr-ai. Licence: https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Topic labels for German words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 4.0: topics suggested by an agent and reviewed by agents acting as teachers of German to Croatian speakers, not yet by a person. The words are those of the de-levels list (≈ A1–B2), keyed by the German dictionary packs' headwords; the agents read the Croatian meanings of dewiktionary-hr (adapted from the German Wiktionary via kaikki.org, CC BY-SA 4.0) and de-hr-ai, and for ≈ B2 also the English meanings of enwiktionary-de-en (adapted from the English Wiktionary via kaikki.org, CC BY-SA 4.0). Licence: https://creativecommons.org/licenses/by-sa/4.0/",
   "reviewers": [
-   { "id": "de-labeller", "kind": "agent", "stage": "suggest", "role": "An experienced lexicographer and teacher of German as a foreign language (DaF) who labels each word with topics from the list, using its Croatian dictionary meanings." },
-   { "id": "de-teacher-1", "kind": "agent", "stage": "review", "role": "A native Croatian speaker from Zagreb who has taught German as a foreign language to Croatian adults for fifteen years, A1 to B1, and builds theme-based course units." },
-   { "id": "de-teacher-2", "kind": "agent", "stage": "review", "role": "A native German speaker who grew up in Munich, lived in Vienna, teaches German to Croatian adults in Split (A1-B1) and writes graded readers; checks meanings and German-Croatian false friends." },
-   { "id": "de-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native Croatian speaker with near-native German who heads the German department of a Zagreb language school and designs its A1-B1 curriculum; decides where the two teachers disagree." }
+   { "id": "de-labeller", "kind": "agent", "stage": "suggest", "role": "An experienced lexicographer and teacher of German as a foreign language (DaF) who labels each word with topics from the list, using its Croatian (and, for ≈ B2, English) dictionary meanings." },
+   { "id": "de-teacher-1", "kind": "agent", "stage": "review", "role": "A native Croatian speaker from Zagreb who has taught German as a foreign language to Croatian adults for fifteen years, A1 to B2, and builds theme-based course units." },
+   { "id": "de-teacher-2", "kind": "agent", "stage": "review", "role": "A native German speaker who grew up in Munich, lived in Vienna, teaches German to Croatian adults in Split (A1-B2) and writes graded readers; checks meanings and German-Croatian false friends." },
+   { "id": "de-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native Croatian speaker with near-native German who heads the German department of a Zagreb language school and designs its A1-B2 curriculum; decides where the two teachers disagree." }
   ]
  },
  "pt": {

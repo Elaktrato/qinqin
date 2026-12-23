@@ -18,6 +18,7 @@ export interface OfflinePictureDeps {
 	reported: () => Promise<{ entryId: number; packId: string; concept: string }[]>;
 }
 
+/** An entry's picture from the kept images packages when the server cannot be reached (#274); one per session. */
 export class OfflinePictures {
 	readonly #deps: OfflinePictureDeps;
 	#indexes: Promise<ImagesIndex[]> | null = null;

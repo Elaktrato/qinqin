@@ -74,7 +74,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
 | `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
 | `invalid_inactivity_policy` | 422 | The inactive account policy (#341) breaks a rule; the body carries rule: warn_range, disable_range, delete_range, no_action, order or groups (docs/contracts/inactivity/policy.json). |
-| `reader_key_invalid` | 401 | The problem reports' reader routes got no reader key, or one the server does not hold (revoked, mistyped). Never a session's error: the web app does not call these routes (docs/contracts/problem-reports/). |
+| `reader_key_invalid` | 401 | The problem reports' reader routes got no reader key, or one the server does not hold (revoked, mistyped, or its maker is no longer an active administrator). Never a session's error: the web app does not call these routes (docs/contracts/problem-reports/). |
 | `problem_report_limit` | 409 | A person has 20 problem reports waiting as new, the server keeps 5,000 reports, or it holds 5 reader keys (docs/contracts/problem-reports/). |
 | `announcement_limit` | 409 | Announcements (#320): the server keeps 200 announcements and each group 50; delete old ones first. |
 | `last_group_admin` | 409 | The group's last group admin tried to leave (#313); the server admin names another group admin first. |
@@ -221,7 +221,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `speech_busy` | 503 | POST /api/speech: the speech queue is full or the request waited too long; Retry-After: 5. The client uses its next voice and skips the natural voice until then. |
 | `speech_failed` | 502 | POST /api/speech: the speech engine failed (a crash, a timeout, or silence or invalid output twice). The client uses its next voice. |
 | `speech_clip_gone` | 404 | GET /api/speech/clips/{key}.wav: the clip was evicted from the cache. Ask for it again with POST /api/speech (once). |
-| `import_busy` | 429 | A library import from a source, or a text import fetching a web page (POST /api/library/import kind url), is already running for this user; wait for it to finish. |
+| `import_busy` | 429 | Another library import of this user is already running (a source import, a text import of any kind (POST /api/library/import), a feed read or import, or an epub upload (POST /api/library/upload)); wait for it to finish. |
 | `theme_invalid` | 400 | Your themes (#311): the theme, or the imported theme file, breaks the theme-file rules (docs/contracts/themes/README.md, Validation) or its id does not start with own-; the body adds code and path of the first problem (a file that is not JSON text answers without them). |
 | `theme_contrast` | 422 | Your themes (#311): a text check of the theme is below 4.5:1, so it is not saved; the body adds checks (every review check) and blocking (the failing text checks). |
 | `theme_limit` | 409 | Your themes (#311): the account already keeps 32 themes; delete one first. |

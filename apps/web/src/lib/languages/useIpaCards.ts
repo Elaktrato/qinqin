@@ -11,6 +11,7 @@ export interface IpaCardsView {
 	on<T extends { type: string }>(readings: readonly T[], language: string, side: 'front' | 'back'): T[];
 }
 
+/** useIpaCards: the current workspace's Show IPA on cards mode and the readings a card side shows by it. */
 export function useIpaCards(): IpaCardsView {
 	const app = existingApp();
 	const mode = (): IpaCardsMode => readIpaCards(app?.session?.workspaces.current?.settings);

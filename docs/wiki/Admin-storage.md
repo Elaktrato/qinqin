@@ -8,19 +8,25 @@ no file names, no dates of an item. Items are named by their kind and their owne
 
 ## What the page shows
 
-- **By category**: database, packs (installed pack files, pack audio and fonts), imported dictionaries (a person's own
-  Yomitan file you installed), download packages, books and texts, journal photos, profile pictures, AI audio (clips
-  an AI voice made, kept per person), backups made before a restore, cache, temporary files and anything else in the
-  data directory.
-- **Inside the database**: the database file and its write-ahead log, and the space by group: people's data, pack
-  content, the search index, server settings and logs, and unused space in the file; the largest tables by name.
+- **The total and the categories**: the space in use, the free space on the disk, and a bar for each category:
+  database, packs (installed pack files, pack audio and fonts), imported dictionaries (a person's own Yomitan file you
+  installed), download packages, books and texts, journal photos, profile pictures, AI audio (clips an AI voice made,
+  kept per person), backups before a restore, cache, temporary files and other files in the data directory.
 - **By person**: the 20 largest accounts, then every account page by page (**Show all**). A person's share of the
   database is an **estimate** from their share of the rows; their files are measured exactly.
 - **By pack**: every installed pack, largest first, and pack folders left on disk after an uninstall (*Not
   installed*). Packs that `qinqin seed` installed from the image keep no files in the data directory, so their size is
-  their share of the database. **Manage packs** opens Server admin → Packs. Clearing a person's AI voice clips, removing orphaned files and removing the older safety copies ask for your own password again (#367).
+  their share of the database. **Manage packs** opens Server admin → Packs.
 - **Largest items**: the 20 largest books, journal photos, backups, profile pictures and AI audio caches.
-- **Files of deleted accounts**: folders of accounts that no longer exist; the server removes them when it starts.
+- **Inside the database**: the database file and its write-ahead log, and the space by group: people's data, pack
+  content, the search index, server settings and logs, and unused space in the file; **Largest tables** lists the
+  tables by name.
+- **Files**, **Clean up** and **Quotas**, described below.
+- **Group and personal dictionaries**: the Yomitan dictionaries added for one group or one person, with their owner
+  and size only. Only the people a dictionary was added for see its content.
+
+Clearing a person's AI voice clips, removing orphaned files and removing the older safety copies ask for your own
+password again (#367).
 
 ## When it measures
 
@@ -32,10 +38,10 @@ stays usable meanwhile.
 
 ## Actions
 
-- **Clear AI audio** (per person, after a confirmation): removes the person's stored AI voice clips. They are made
+- **Clear AI voice clips** (per person under **By person**, after a confirmation): removes the person's stored AI voice clips. They are made
   again when needed, with the person's own key, so their provider may charge them again. The action is in the audit
   log with the number of clips and bytes.
-- **Remove older copies**: before a restore, the server keeps a copy of the person's data (`backups/pre-restore/`).
+- **Remove older copies** (under **Clean up**): before a restore, the server keeps a copy of the person's data (`backups/pre-restore/`).
   This removes every copy except each person's newest one, which is the one they can download (Settings → Account →
   Your data). It is in the audit log with the number of files and bytes.
 
@@ -50,8 +56,8 @@ nothing can be opened or downloaded from here.
 
 ## Orphaned files
 
-**Look for orphaned files** measures now and lists files no entry points to: folders of deleted accounts, and books or
-journal photos whose entry is gone (left by an interrupted upload or delete; only files older than an hour count, so
+Under **Clean up**, **Orphaned files** measures now and lists files no entry points to: folders of deleted accounts
+(the server also removes these when it starts), and books or journal photos whose entry is gone (left by an interrupted upload or delete; only files older than an hour count, so
 an upload in progress is never one). **Remove orphaned files** removes exactly those after a confirmation, and is in
 the audit log with the number of files and bytes. `qinqin doctor` reports them too, and
 `qinqin doctor --remove-orphans` removes them.

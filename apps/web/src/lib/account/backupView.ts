@@ -79,10 +79,12 @@ export function countsLine(c: Counts): string {
 	return out.length ? formatList(out) : t('account.backup.nothing');
 }
 
+/** The restore's sentence on what it replaces. */
 export function replaceSentence(r: Report): string {
 	return t('account.backup.replaces', { counts: countsLine(r.replaces) });
 }
 
+/** The restore's sentence on what it brings back from which day's backup. */
 export function restoreSentence(r: Report): string {
 	return t('account.backup.restores', { day: r.backup.createdAt.slice(0, 10), counts: countsLine(r.restores) });
 }
@@ -104,6 +106,7 @@ export function unresolvedLines(r: Report): string[] {
 	return lines;
 }
 
+/** Whether the restore holds rows it cannot resolve, which the person must agree to drop. */
 export function needsDropAck(r: Report): boolean {
 	return r.unresolved.entryCount > 0 || r.unresolved.sentences > 0;
 }

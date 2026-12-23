@@ -55,6 +55,7 @@ type OverlapError struct {
 	ExistingID int64
 }
 
+// Error names the highlight already covering the range.
 func (e *OverlapError) Error() string {
 	return fmt.Sprintf("%v (highlight %d)", ErrOverlap, e.ExistingID)
 }

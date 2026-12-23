@@ -24,6 +24,7 @@ export const MONTH_LOOKBACK_DAYS = 365;
 // A known Monday, to count weekdays without the device's calendar.
 const A_MONDAY = '2000-01-03';
 
+/** The month (YYYY-MM) of a date. */
 export function monthOf(day: string): Month {
 	return day.slice(0, 7);
 }
@@ -36,16 +37,19 @@ function format(year: number, month: number): Month {
 	return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}`;
 }
 
+/** The month before. */
 export function prevMonth(month: Month): Month {
 	const [y, m] = parts(month);
 	return m === 1 ? format(y - 1, 12) : format(y, m - 1);
 }
 
+/** The month after. */
 export function nextMonth(month: Month): Month {
 	const [y, m] = parts(month);
 	return m === 12 ? format(y + 1, 1) : format(y, m + 1);
 }
 
+/** How many days the month has. */
 export function monthDays(month: Month): number {
 	return daysBetweenDates(`${month}-01`, `${nextMonth(month)}-01`);
 }

@@ -92,7 +92,8 @@ type searchGloss struct {
 }
 
 // searchHit is one element of GET /api/search: the entry's base fields,
-// why it matched ("written", "gloss", or a reading type), the rude mark of a
+// why it matched ("written", "gloss", a reading type, or "form": the query
+// is an inflected form of the entry's word, #835), the rude mark of a
 // meaning match, the first gloss of each dictionary and the lowest level per
 // scheme.
 type searchHit struct {

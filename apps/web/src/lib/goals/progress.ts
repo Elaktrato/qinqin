@@ -42,6 +42,7 @@ function measure(metric: GoalMetric, amounts: DayAmounts, unitOf: UnitOf): { raw
 	return { raw: amounts.activity[type] ?? 0, seconds: unit === 'seconds' };
 }
 
+/** The goal in effect on a learner day and its status (met, open, vacation, unavailable) from the day's amounts. */
 export function goalDay(
 	row: GoalsRow | null,
 	day: string,

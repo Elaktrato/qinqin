@@ -30,6 +30,7 @@ const defaultDeps: ShortcutStoreDeps = {
 	saveRow: async (value) => void (await keyedData(null).put(SHORTCUTS_KEY, value))
 };
 
+/** The tab's keyboard shortcuts (#306): the learner's keys, the mounted screen's scopes and the overlay. */
 export class ShortcutStore {
 	readonly #deps: ShortcutStoreDeps;
 	#row = $state.raw<unknown>(null);

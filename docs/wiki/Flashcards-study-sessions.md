@@ -4,28 +4,28 @@ Flashcards are part of the app (you can switch them off for yourself in [Setting
 
 ## Starting a session
 
-**Study all** on the home page and on the Study place (Study in the bottom bar), and **Study** above your decks on the Decks page, open the **study modal** (a bottom sheet on a phone; Escape, the close button or the Android back button closes it). It holds:
+**Study all** on the home page and on the Study place (Study in the bottom bar) opens the **study window** (a bottom sheet on a phone; Escape, the close button or the Android back button closes it). It holds:
 
-- one line with what is waiting: "12 due · 8 new · 4 decks", or for a level "HSK 2 · 12 due · 8 new";
-- **This session: 20 cards**, exactly the cards **Start studying** will plan under your limits, and the session's count starts there: before it counts, the server tells the app which of your words can make a Word Salad or Cloze card (an example sentence), a Writing card (a character with stroke order), a Tone card (a clean pinyin reading) or a Reverse card (a gloss), so no card is promised that the session would then drop; or why nothing can start, such as "Nothing is due and no new cards are left in the selected decks", with Start disabled; on a vacation day the vacation line and a link to change it instead;
-- the **card types** as chips: only the types your workspace language has (Spanish has no Writing or Tone), Reverse and Cloze only when one of your decks switches them on, and only the types that have something to study now in the chosen decks or level, due or new. A type without cards is left out, with one short line saying why ("Word Salad and Cloze: no example sentences for these words yet."; an administrator is also told that example sentences are installed with `qinqin seed`); your choice of it is kept and the chip comes back once it has cards. At least one visible chip stays selected. A change is saved at once (only what you changed, so a change made on another device meanwhile stays); right after signing in on a new device the chips wait until your saved setup has arrived;
-- **Grammar review** (while Grammar is switched on in Settings → Features), a chip with the number of grammar points to review now: on, a session runs the [grammar review](Grammar-lessons#review) after its cards, and Start is possible with only grammar points due. It is saved with the setup like the card types;
-- **Start studying** and **Study all**. **Study all** ignores the limits and every daily limit (your own and the default 20 new and 200 reviews per deck) for that one session, in deck and level sessions alike, so every due review and new card is included; it is enabled when that session would hold something;
-- **Advanced settings →**, the full setup.
+- **What**: the decks or the level a session draws from ("All my decks", "My decks · 3 of 4", or a level such as "HSK 3.0 · 3"). It opens **What to study**: **From** **My decks** (each deck with what it has due today; tick the ones to study) or **A level** (a scheme and a level, studied whether or not its words are in your decks). **Advanced: limits, order, card kinds per deck** opens [Advanced settings](#advanced-settings), and **Done** goes back. A line under What says why nothing can start, such as "Nothing is due and no new cards are left in the selected decks"; on a vacation day the vacation line and a link to change it take its place.
+- **Mix in**: the **card types** as switches, each with how many of its cards are waiting. Only the types your workspace language has show (Spanish has no Writing or Tone), Reverse and Cloze only when one of your decks switches them on, and only the types that have something to study now in the chosen decks or level, due or new. Before it counts, the server tells the app which of your words can make a Word Salad or Cloze card (an example sentence), a Writing card (a character with stroke order), a Tone card (a clean pinyin reading) or a Reverse card (a gloss), so no card is promised that the session would then drop. A type without cards is left out, with one short line saying why ("Word Salad and Cloze: no example sentences for these words yet."; an administrator is also told that example sentences are installed with `qinqin seed`); your choice of it is kept and the switch comes back once it has cards. At least one visible type stays on. A change is saved at once (only what you changed, so a change made on another device meanwhile stays); right after signing in on a new device the switches wait until your saved setup has arrived.
+- **Grammar review** (while Grammar is switched on in Settings → Features), a switch with the number of grammar points to review now: on, a session runs the [grammar review](Grammar-lessons#review) after its cards, and Start is possible with only grammar points due. It is saved with the setup like the card types.
+- **Length**: **Today's plan** (the cards a session holds under your limits) or **All due**, which ignores the limits and every daily limit (your own and the default 20 new and 200 reviews per deck) for that one session, in deck and level sessions alike, so every due review and new card is included. Each shows its count. The choice is not saved: the window opens on Today's plan.
+- **Start**, with the number of cards (and grammar points) the session will hold.
+- Under Start, **Review ahead or cram…** and **Focus session…** open [More ways to study](#more-ways-to-study).
 
 The setup is saved for the workspace on your account, so it is the same on every device and in the Android app, and it is used by every later session. Until you narrow it, every deck of the workspace is studied, new decks included. When something it names is gone (a deck deleted, a level pack removed, a card type the language does not have), the modal falls back for that part alone and says so in one line ("Your level is no longer installed; studying your decks instead"); nothing is changed until you change something. A change made offline is kept on the device ("Not saved yet") and saved when the server can be reached; one the server refuses is dropped and the line says why. Signing out removes such an unsaved change from the device.
 
-**Study** on a single deck, on a deck's page or on a level studies just that deck or level with your limits; it never changes the saved setup.
+**Study this deck** on a deck's page, and **Study this level** on a level deck, study just that deck or level with your limits; they never change the saved setup.
 
 ### Advanced settings
 
-**Advanced settings** (`/study/advanced`) has every control; each change is saved at once, and **Back to study** returns to the page you came from with the modal open. A direct visit to `/study` opens the modal over the home page.
+**Advanced settings** (`/study/advanced`, from **What** and then **Advanced: limits, order, card kinds per deck** in the study window) has every control; each change is saved at once, and **Back to study** returns to the page you came from with the modal open. A direct visit to `/study` opens the modal over the home page.
 
 - **This session**: what a session would hold ("Today: 18 reviews and 5 new") and the type warnings. The **card types** follow the modal's rule: a type with nothing to study is left out with the reason; Reverse and Cloze show when your decks would have such cards once switched on (the switches on a deck's settings stay available, so a deck can be prepared before it has cards).
 - **Limits**: new cards and reviews (a session stops after these counts, reviews first; saved when you leave the field), the **Order of new cards**, the **Order of card types**, and **Scheduling: …**, which opens the [scheduling page](Scheduling-and-FSRS).
 - **Session source**: **My decks** or **By level** (see below).
 - **Decks**: tick the decks to draw from; **All decks** keeps every deck, including the ones you create later. Creating, renaming and deleting decks is on the [Decks page](Flashcards-decks-limits-vacation).
-- **Manage cards**: every card of the workspace, filtered by deck, to **Move** or **Delete** several at once. Deleting a word removes it from every deck with its sentence, writing and tone cards; moving puts it and those cards in the chosen deck only. A ten-second **Undo** follows both.
+- **Browse cards**, under the decks, opens the [card browser](#the-card-browser), where you move, suspend, tag, reset or delete many cards at once.
 - **Card types**: pick at least one. A session queues only the types you selected, so a Tone-only session never shows a vocab card, and a type with nothing to study says so ("Tone: nothing to study in the selected decks right now"). Reverse and Cloze here switch the type on or off in every deck; the home widget counts the same types.
 - **Per-deck settings → Per-deck card types**: the Reverse and Cloze switches of a single deck.
 
@@ -190,7 +190,7 @@ A card you never want to see again for now, but do not want to delete, can be **
 
 - **In a session:** **Stop showing it** in the card menu, or the key S, suspends the card on screen (only that card; a card that does not exist yet, such as a new companion, cannot be suspended, and an offline session offers neither). The next card comes up. Back (Z) shows the suspended card with **Unsuspend** in place of the grades; it then comes again after the card you are on.
 - **On a word's page:** **Suspend** next to "In study deck" suspends all of the word's cards; a "Suspended" chip and **Unsuspend** show while any of them is.
-- **Card browser** (**Flashcards → Browse cards**): select cards and press **Suspend** or **Unsuspend**; the toast undoes it. The **State** filter has **Suspended**. A deck's page does the same for whole words.
+- **[Card browser](#the-card-browser)**: select cards and press **Suspend** or **Unsuspend**; the toast undoes it. The **State** filter has **Suspended**. A deck's page does the same for whole words.
 
 The decks list, a deck's page and Stats say how many cards are suspended. Due and new counts, retention ("Recall") and reminders leave suspended cards out; words, cards, word states and mastered words still count them, and on the mastery map a character whose reviewed cards are all suspended keeps its colour with a dashed outline. Suspending syncs with your other devices and is in backups.
 
@@ -208,7 +208,7 @@ A card that does not exist yet (a new companion) has no Not today or Stop showin
 
 ## The card browser
 
-**Flashcards → Browse cards** (or **Browse this deck's cards** on a deck's page, or **Browse cards** under **Study → Advanced**) lists every card of the workspace, one row per card: the word, its reading (hidden with your romanisation setting), the card type, deck, when it is due, the interval, how often you forgot it (lapses: Again after its first review), the last review, its level and its tags. It handles tens of thousands of cards: only the rows on screen are drawn.
+The search field at the top of the Decks page (**Search all N cards**; press Enter, with or without words typed) opens the card browser; so do **Browse this deck's cards** on a deck's page and **Browse cards** in [Advanced settings](#advanced-settings). It lists every card of the workspace, one row per card: the word, its reading (hidden with your romanisation setting), the card type, deck, when it is due, the interval, how often you forgot it (lapses: Again after its first review), the last review, its level and its tags. It handles tens of thousands of cards: only the rows on screen are drawn.
 
 - **Search** looks in the written form, the readings and the meanings. **Filters** (above the table on a wide screen, in a sheet behind **Filters** on a phone): decks, card types, state (new, learning, in review, due, suspended, buried until tomorrow), the due range in days from today (−7 to 0 is the last week's overdue cards), lapses at least N, levels and tags (a card must have every ticked tag). Sort by any column (click its header on a wide screen) or with **Sort by** in the filters.
 - The filters are part of the page address, so Back, a reload and a bookmark keep them. **Save filter** stores the current filters under a name for this workspace (on all your devices); pick it again from **Saved filters**. Up to 30.
@@ -251,13 +251,13 @@ One tap to practise what needs it most:
 - **Weakest characters:** the characters of the mastery map below the learned mark (80), weakest first. For each, the session takes the weakest card of every word that contains it, one card per word.
 - **Leeches:** the cards tagged `leech` (see Leeches above). Suspended leeches are left out; the choices say how many there are and link to them.
 - **Size:** 10, **20** (the default), 50 or 100 cards; for leeches also All. The card types chosen in the study window apply; every deck counts.
-- Your answers are **normal reviews**: your schedule and the mastery map follow them, and the leech rule, Back and burying work as in any session. Only cards you have reviewed before are taken (new cards stay with **Start studying**). Not offered on a vacation day. Works offline from your saved data.
+- Your answers are **normal reviews**: your schedule and the mastery map follow them, and the leech rule, Back and burying work as in any session. Only cards you have reviewed before are taken (new cards stay with **Start**). Not offered on a vacation day. Works offline from your saved data.
 
 ## Review ahead and cram
 
 Before an exam or a trip you can practise without the extra answers changing your schedule. In the study window, **Review ahead or cram…** opens the practice choices in **More ways to study**; they use the decks (or the level) and the card types chosen there.
 
-- **Review ahead:** the cards due in the next 1, 3 or 7 days (or a number you type, up to 365), soonest first. Cards already due are left out: **Start studying** has those.
+- **Review ahead:** the cards due in the next 1, 3 or 7 days (or a number you type, up to 365), soonest first. Cards already due are left out: **Start** has those.
 - **Cram:** any of your cards, as often as you like: every card of the chosen decks or level (new cards included), or the cards you answered **Again** in the last days. A selection from the card browser can be crammed too.
 - **Session size:** 10, 20, 50, 100 or all; no daily limits apply.
 

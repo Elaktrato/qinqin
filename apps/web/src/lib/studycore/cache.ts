@@ -115,6 +115,10 @@ interface Slot {
 
 type Kind = 'full' | 'delta';
 
+/**
+ * The session's study cache (#193): per workspace, the rows the server sent, of which the history, raw data and
+ * write snapshots are views.
+ */
 export class StudyCache {
 	readonly #deps: StudyCacheDeps;
 	readonly #slots = new Map<number, Slot>();

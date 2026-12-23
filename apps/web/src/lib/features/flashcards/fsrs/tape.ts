@@ -11,6 +11,7 @@ export type Var = number & { readonly [varBrand]: true };
 
 const INITIAL = 1 << 12;
 
+/** A scalar reverse-mode autodiff tape over flat typed arrays; reset() reuses them. */
 export class Tape {
 	private n = 0;
 	private cap = INITIAL;

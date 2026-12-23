@@ -4,6 +4,7 @@ import { t } from '#lib/i18n/index.ts';
 import type { StudySessionMode } from './session';
 import type { StudyCardKind } from '#lib/studycore/types.ts';
 
+/** The note that companion cards return once the connection is back. */
 export function companionNote(): string {
 	return t('study.offline.companion');
 }

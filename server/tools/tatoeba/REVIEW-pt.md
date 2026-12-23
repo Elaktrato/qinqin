@@ -40,7 +40,7 @@ they raised (the prompts and answers stayed in the builder's session; this secti
   clause's end, *o celular*, *suco de laranja* …), matched against each sentence of a text with Unicode word bounds.
 - **Tags.** The lists of European and Brazilian tags, compared without case, accents and brackets. A European tag
   saves a sentence from every marker except a spelling from before 1990; a sentence with both kinds goes through the
-  markers; the bare tags *Portugal*, *Brazil*, *Brasil* name a topic and are not used.
+  markers; the bare tag *Portugal* is not used (*Brazil* and *Brasil* joined `brazilTags` in rules round 4).
 - **Filing.** A verb form spelled like another word (*como*, *gosto*, *casa*, *jantar*) is the noun only after an
   article, determiner or preposition it agrees with (*esta casa*, *os gostos*; never an infinitive after *a*, *para*,
   *sem o* …), the verb only after a subject, *não* or an object pronoun it agrees with (*ele casa*); *o*, *a*, *os*,
@@ -139,7 +139,7 @@ admit it), *ao invés de* (correct European Portuguese; a regex cannot tell the 
 - The *precisar* phrase is applied without its last group `(?:[ .,;:!?…]|$)`: every phrase is already bounded by a
   non-letter, and with the group the phrase matched only at a clause's end (*Eu preciso estudar mais.* did not match).
 
-**Follow-ups** (#837; the build is run again before the packs are pinned):
+**Follow-ups** (#837; the build is run again before the packs are pinned; applied in rules round 4 below):
 
 - Names: one rule in `variety.go` so that capitalised names pt-words does not know (*Van Buren*, *Antonio*, *Oscar
   Wilde*, *Bahia*) are never dictionary or pre-1990 markers; then this round's name entries leave `neverMarkers`.
@@ -160,6 +160,112 @@ admit it), *ao invés de* (correct European Portuguese; a regex cannot tell the 
 - After these changes the build runs again: compare the per-marker counts (pre-1990: *Rio de Janeiro*, the months;
   the pronoun at the start: *se*, *isso*; how many sentences the held-word rule takes out of the packs) and check that
   the new *se* subject rule drops no sentence where *se* means "if".
+
+## Rules round 4 (#837): the follow-ups of round 3
+
+The builder applied the follow-ups of rules round 3; the teachers have not read this round yet (the sentence lists at
+the end are for them). What changed:
+
+- **Names are no markers** (`variety.go`, `nameWord` and `wordVariety`). pt-words' labels never make a name a marker:
+  a word with a capital next to another with no punctuation between them (*Van Buren*, *Oscar Wilde*, *Lingua Franca
+  Nova*, *Antonio Guzmán*; a particle between two, *Vincent van Gogh*), or a word with a capital whose entries are all
+  names from before 1990 (*Antonio*, *Magdalena*: today foreign names). The first word of a sentence counts only as
+  the first of a run (*O Havaí*, *Em Abril* stay markers). `brazilianWords` and `pre1990Words` still count (*Moscou*,
+  *Egipto*), and so does a lone *Oscar* (the award; Portugal: *Óscar*). The names left `neverMarkers` (*Bahia*,
+  *Antonio*, *Magdalena*, *Lingua Franca Nova*, *Van Buren*, *Van Gogh*). *Coréia*, a name pt-words labels before
+  1990, joins `brazilianWords` (Portugal has written *Coreia* since 1945; Brazil until 2009).
+- **The 1990 agreement's silent consonants** are a new list, `pre1990Words`, which counts as before 1990 whatever
+  pt-words says (as `brazilianWords` counts as Brazilian): the nine of round 3 (*recepção*, *aspecto*, *perspectiva*,
+  *excepcional*, *respectivamente*, *decepção*, *detectar*, *percepção*, *espectro*), their family (*decepcionar*,
+  *decepcionado*, *excepcionalmente*, *recepcionista*, *perceptível* …), the other pairs where Portugal dropped the
+  consonant and Brazil kept it (*concepção*, *infecção*, *interceptar*, *óptico* …) and *Egipto*. **Decided:**
+  *espectador*, *espectadora*, *telespectador* go with them (Portugal's vocabulary gives *espetador*): they leave
+  `neverMarkers` and are spellings from before 1990. A European tag no longer keeps such a sentence.
+- **A missing accent** is its own marker, "a word written without its accent": a pt-words entry labelled before 1990
+  whose spelling of today only adds an accent (*taxi*: *táxi*, *lingua*: *língua*). `report-pt.txt` no longer calls
+  *taxi* a spelling from before 1990; a European tag does not keep it either. *idéia* (the accent went) stays before
+  1990.
+- **The pronoun before the verb after a noun subject** (`nounSubjectProclisis`, `variety_clause.go`): an article first
+  in a sentence, a noun phrase of at most four words (nouns, adjectives, names, *de*/*do*/*da* … inside), *se* and a
+  verb form all of whose readings are a past tense of the indicative (preterite, imperfect, pluperfect) and none a
+  subjunctive (*As coisas se acalmaram*, *A saúde mental de Tom se deteriorou*). Never after an attractor (*não*,
+  *já*, *também*, *só*, *quase* …), before *calhar* (*se calhar*), across a comma, or before a subjunctive or a
+  present: *se* = "if" takes those (*A casa se fosse minha*, *O carro se chover*). Its marker is the existing "a
+  pronoun before the verb at the start of a sentence".
+- **Ranking** (`rankLower`): eight phrases drop nothing; under each word a sentence with fewer of them comes first,
+  before the length (`filed_build.go`): *você*/*vocês*, *em um*/*em uma*, *ao invés de*, *tão … quanto* (up to three
+  words between), the forms of *colocar*, *levar* + a time + *para* (*Quanto tempo leva para*, *leva anos para*), a
+  possessive without its article at a sentence's start (*Minha mão*, 6177155; not *Meu Deus*) or after a preposition
+  (*com minha mãe*). `report-pt.txt` counts each with three examples.
+- **The bare *brazil* tag.** The tags are not among the artifacts the sandbox can read (Tatoeba's downloads are
+  blocked there), so its 37 sentences could not be sampled here. `report-pt.txt` now lists every sentence with a bare
+  country tag (*brazil*, *brasil*, *portugal*) with what the filter found. **Decided for now:** it stays a topic tag,
+  used for nothing (never in `keepTags`); the teachers read that list in the next run and decide whether it joins
+  `brazilTags`. **Decided after the run on this branch (2026-12-22):** both teachers read the 40 sentences with a bare
+  country tag: owners use *brazil* and *brasil* for the variety (nearly every one is Brazilian Portuguese about
+  something else: *legal*, *grana*, *vem vagando*, *câmera*, proclisis), so both joined `brazilTags` and the seven
+  such sentences that passed the filter leave the packs. *portugal* marks European Portuguese too, but stays out of
+  `keepTags` (its two sentences pass anyway); the report lists only it now.
+- **Shared check tags (Russian):** left alone. The real tag names stay in `portuguese.dropTags`; the shared
+  `dropTags` keeps *@translation check*, which the Russian fixture uses. The Russian review decides.
+
+**Measured** on the data of the last runs, not a new export: the sandbox cannot download Tatoeba, so the corpus is
+every sentence of `variety-pt.tsv` and `review-pt.tsv` of run 51033609052 and of the packs of run 51056719839 (84,392
+sentences, no tags, so neither tag rule counts), checked with the pt-words and pt-forms of run 51056719839. "Round 2"
+is the filter of develop at b95a9a00e (what run 51033609052 built with), "round 3" develop before this change. Sentences
+that round 3 newly dropped and that neither run kept are missing from the corpus, so the round 2 → 3 columns are a
+lower bound.
+
+| Marker | Round 2 | Round 3 | Round 4 |
+| --- | --- | --- | --- |
+| a Brazilian word or spelling | 7,600 | 7,795 | 7,621 |
+| a spelling from before 1990 | 242 | 184 | 344 |
+| ↳ *Janeiro* of *Rio de Janeiro* | 29 | 0 | 0 |
+| ↳ a capitalised month (inside a sentence from round 3) | 42 | 30 | 30 |
+| a word written without its accent | – | – | 13 |
+| the progressive with a gerund | 14,224 | 14,124 | 14,124 |
+| a pronoun before the verb at the start of a sentence | 3,456 | 3,735 | 3,861 |
+| ↳ a subject pronoun + *se* (*Eles se apaixonaram*) | – | 264 | 264 |
+| ↳ *isso*, *isto*, *aquilo* + pronoun | – | 19 | 19 |
+| ↳ a noun subject + *se* | – | – | 126 |
+| a phrase on the teachers' list | 12,263 | 11,959 | 11,959 |
+| kept | 46,607 | 46,595 | 46,470 |
+
+- From round 3 to 4: 135 sentences are newly dropped (126 by the noun subject, 9 by *espectador*, *espectro*,
+  *telespectador*), 10 newly kept (names), and 193 change only their label (173 silent consonants from Brazilian to
+  before 1990, 13 to a missing accent, 7 *Coréia* from before 1990 to Brazilian).
+- **The noun-subject rule** matches 144 sentences (126 of them have no other marker). All 144 were read: every one is
+  the reflexive *se* (*O sol se pôs*, *Os olhos de Tom se arregalaram*, *O senhor se molhou?*); **none has *se* =
+  "if"**.
+- **Ranking:** 4,400 of the 46,470 kept sentences rank lower: *você* 2,554, *em um* 220, *ao invés de* 6, *tão …
+  quanto* 59, *colocar* 155, *levar … para* 6, a possessive without its article first 883 and after a preposition 624.
+- **Not measured here:** the held-word rule (how many sentences leave the packs) needs the whole build. Run
+  51033609052 held back 131 (English pack) and 13 (German) sentences under the old rule.
+
+**On the next `portuguese-packs` run**, compare `report-pt.txt` with run 51056719839's: each marker's count in both
+packs (above all "a spelling from before 1990", the new "a word written without its accent" and "a pronoun before the
+verb at the start of a sentence"), "a word held for the teacher review (heldWords)", the new "ranked lower" counts,
+and the list of sentences with a bare country tag (the *brazil* decision). Check in `variety-pt.tsv` that no sentence
+dropped with a detail "<article> … se <verb>" has *se* = "if".
+
+**For the teachers** (sentence review, not the rules), with the round 3 list (904095, 5812556, 1459696, 13365400,
+11061192, 12071183):
+
+- Newly kept (names): 1412404 and 8155939 (*Pizza Havaí*: the Brazilian spelling inside a name), 4652619 (*Borneo*),
+  7724557, 11852578, 11871971, 11889642, 12537460, 13996813, 13998934 (*India*, a missing accent in a name).
+- Newly dropped, *espectador* & co: 2616797, 8006331, 8006337, 9090255, 10775716, 11037500, 11510563, 11690377,
+  13463408.
+- Newly dropped, the noun subject: 381701, 382017, 405405, 406500, 749453, 756818, 874873, 880969, 897386, 999764,
+  1032618, 1210277, 1212831, 1299203, 1320555, 1336243, 1413130, 1501372, 1534383, 1544898, 1558954, 1649417,
+  1687574, 1701055, 1732339, 1825796, 2490552, 2593255, 2593256, 2633024, 2652935, 2660261, 2665436, 2668865,
+  2668885, 2680721, 2688053, 2720565, 2726611, 2812575, 2939086, 3029704, 3044436, 3086529, 3265779, 3672840,
+  3878551, 3902341, 4031495, 4042419, 4464606, 4537287, 4606058, 4760935, 4830131, 4879484, 4937727, 4964643,
+  4997751, 5175182, 5311161, 5410253, 5474482, 5541779, 5551996, 5560290, 5655599, 5699319, 5878290, 6016988,
+  6104162, 6197873, 6215248, 6216475, 6216476, 6216477, 6216478, 6367030, 6367034, 6534467, 6536409, 6558954,
+  6573503, 6604189, 6606513, 6970274, 6970275, 6993861, 7028791, 7033273, 7157313, 7189089, 7208105, 7254435,
+  7285625, 7308961, 7308965, 7441345, 7553309, 7584928, 7589441, 7683969, 7833732, 8076602, 8290421, 8463494,
+  8556885, 8642284, 10005621, 10021995, 10101033, 11008537, 11011421, 11255809, 11255811, 11387750, 11469333,
+  11469334, 11710364, 11733725, 12375669, 12548747, 13036752, 13916580, 13916581, 14105034.
 
 ## Before the first release (blocking)
 
@@ -295,3 +401,13 @@ later build's new sentences with them are no longer held.
    that run are the ones to pin (gloss `-` for the English pack, `de` for the German one).
 5. **Later builds** bring new and changed sentences: review the lines of the new `review-pt.tsv` whose id is not in the
    last round's sample, and add a round here.
+
+### Rules round 4: the teachers' round
+
+Two agents acting as native teachers of European Portuguese read the 135 sentences round 4 newly drops, the 10 it newly
+keeps and the notice's wording; an adjudicator decided the point only one raised. Applied: *India* (Portugal:
+*Índia*; both teachers, blocking), *Borneo* (*Bornéu*) and *Havaí* (*Havai*; Pizza Havaí twice) are markers again
+(on `pre1990Words` and `brazilianWords`, which count inside a name), so those four sentences stay out; *espectro* left
+`pre1990Words` (adjudicator: AO90 gives Portugal both *espectro* and *espetro*), so 2616797, 10775716 and 11690377 come
+back; 11510563 joined `skip-pt.tsv` (*transtorno do espectro autista* is Brazil's term, Portugal says *perturbação do espetro do autismo*). No sentence
+of the noun-subject rule was named, and the notice's wording stands.

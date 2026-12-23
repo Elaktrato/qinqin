@@ -24,6 +24,10 @@ function defaultWorker(): Worker {
 	return new Worker(new URL('./optimizer.worker.ts', import.meta.url), { type: 'module' });
 }
 
+/**
+ * Runs the optimizer in a worker; an abort resolves as stopped, and a worker that cannot start rejects with a
+ * UserError.
+ */
 export function runOptimizer(data: Dataset, opts: RunOptions = {}): Promise<OptimizeResult> {
 	return new Promise((resolve, reject) => {
 		let worker: Worker;

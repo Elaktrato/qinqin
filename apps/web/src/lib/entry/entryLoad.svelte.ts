@@ -17,6 +17,7 @@ export interface EntryLoadDeps {
 	onstate?: (state: EntryLoadState) => void;
 }
 
+/** The entry page's load: the entry, its state, and the sections that load after it. */
 export class EntryLoad {
 	entry = $state<Entry | null>(null);
 	/** The characters under a radical or a character (the extras). */

@@ -3,6 +3,7 @@
 
 export type MascotMood = 'sleepy' | 'happy' | 'proud' | 'cheering';
 
+/** The mascot's stage, mood and picture for the learner's level, streak and whether today's study is done. */
 export function mascotState(args: { level: number; streak: number; todayDone: boolean }): {
 	stage: 1 | 2 | 3 | 4;
 	mood: MascotMood;

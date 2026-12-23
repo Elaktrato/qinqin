@@ -85,6 +85,7 @@ func (w coachWire) reply(model string, usage Usage, calls []CallUsage) CoachRepl
 	return CoachReply{Text: w.Text, Model: model, Usage: usage, Calls: calls}
 }
 
+// Coach writes the weekly coach's note for next week through the Anthropic Messages API.
 func (c *Claude) Coach(ctx context.Context, cr Credentials, r CoachRequest) (CoachReply, error) {
 	text, model, usage, err := c.call(ctx, "coach", cr, coachSystemPrompt, coachSchema, 1500, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(coachUserMessage(r, newNonce()))})
@@ -98,6 +99,7 @@ func (c *Claude) Coach(ctx context.Context, cr Credentials, r CoachRequest) (Coa
 	return out.reply(model, usage, nil), nil
 }
 
+// Coach writes the weekly coach's note for next week through the OpenAI-compatible chat API.
 func (o *OpenAICompat) Coach(ctx context.Context, cr Credentials, r CoachRequest) (CoachReply, error) {
 	var out coachWire
 	msg := coachUserMessage(r, newNonce())
@@ -108,6 +110,7 @@ func (o *OpenAICompat) Coach(ctx context.Context, cr Credentials, r CoachRequest
 	return out.reply(model, usage, calls), nil
 }
 
+// Coach writes the weekly coach's note for next week through the Gemini API.
 func (g *Gemini) Coach(ctx context.Context, cr Credentials, r CoachRequest) (CoachReply, error) {
 	var out coachWire
 	msg := coachUserMessage(r, newNonce())

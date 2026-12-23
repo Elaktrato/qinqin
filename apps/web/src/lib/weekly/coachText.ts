@@ -18,6 +18,7 @@ export interface CoachLine {
 	link?: { href: string; label: string };
 }
 
+/** coachLine: the sentence of one coach point and the link to act on it. */
 export function coachLine(item: CoachItem): CoachLine {
 	switch (item.kind) {
 		case 'plan': {

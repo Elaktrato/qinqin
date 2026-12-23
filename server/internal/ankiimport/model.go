@@ -51,6 +51,7 @@ type Error struct {
 	Err     error
 }
 
+// Error names the code and the message, and the cause when there is one.
 func (e *Error) Error() string {
 	if e.Err != nil {
 		return fmt.Sprintf("anki import: %s: %s: %v", e.Code, e.Message, e.Err)
@@ -58,6 +59,7 @@ func (e *Error) Error() string {
 	return "anki import: " + e.Code + ": " + e.Message
 }
 
+// Unwrap returns the cause, if any.
 func (e *Error) Unwrap() error { return e.Err }
 
 func unreadable(msg string, err error) error {

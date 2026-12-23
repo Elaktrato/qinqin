@@ -1,6 +1,7 @@
 package textimport
 
 import (
+	"iter"
 	"regexp"
 	"strconv"
 	"strings"
@@ -63,17 +64,38 @@ func cleanLine(s string) string {
 	return strings.TrimFunc(s, unicode.IsSpace)
 }
 
-// lines normalises line ends and returns the cleaned, non-empty lines.
-func lines(text string) []string {
-	text = strings.ReplaceAll(text, "\r\n", "\n")
-	text = strings.ReplaceAll(text, "\r", "\n")
-	var out []string
-	for _, l := range strings.Split(text, "\n") {
-		if l = cleanLine(l); l != "" {
-			out = append(out, l)
+// lines yields the cleaned, non-empty lines of text (split at \n, \r\n
+// and \r) one at a time, so a caller can stop at a cap before the rest
+// is read.
+func lines(text string) iter.Seq[string] {
+	return func(yield func(string) bool) {
+		for l := range strings.FieldsFuncSeq(text, func(r rune) bool { return r == '\n' || r == '\r' }) {
+			if l = cleanLine(l); l != "" && !yield(l) {
+				return
+			}
 		}
 	}
-	return out
+}
+
+// tally counts chapters and paragraphs while a text is built, so a text
+// over maxChapters or maxParagraphs is refused as soon as it passes them
+// instead of after it has been built in full.
+type tally struct{ chapters, paras int }
+
+// chapter counts one chapter (before any cut); ErrTooLarge past the cap.
+func (t *tally) chapter() error {
+	if t.chapters++; t.chapters > maxChapters {
+		return ErrTooLarge
+	}
+	return nil
+}
+
+// para counts one paragraph; ErrTooLarge past the cap.
+func (t *tally) para() error {
+	if t.paras++; t.paras > maxParagraphs {
+		return ErrTooLarge
+	}
+	return nil
 }
 
 // textChapters splits plain text into chapters: every non-empty line is
@@ -83,21 +105,31 @@ func textChapters(text string) ([]library.Chapter, error) {
 	var (
 		chapters []library.Chapter
 		cur      library.Chapter
+		count    tally
 	)
-	push := func() {
-		if len(cur.Paragraphs) > 0 {
-			chapters = append(chapters, cur)
+	push := func() error {
+		if len(cur.Paragraphs) == 0 {
+			return nil
 		}
+		chapters = append(chapters, cur)
+		return count.chapter()
 	}
-	for _, l := range lines(text) {
+	for l := range lines(text) {
 		if title, ok := heading(l); ok {
-			push()
+			if err := push(); err != nil {
+				return nil, err
+			}
 			cur = library.Chapter{Title: title}
 			continue
 		}
+		if err := count.para(); err != nil {
+			return nil, err
+		}
 		cur.Paragraphs = append(cur.Paragraphs, library.Paragraph{{Text: l}})
 	}
-	push()
+	if err := push(); err != nil {
+		return nil, err
+	}
 	return finish(chapters)
 }
 

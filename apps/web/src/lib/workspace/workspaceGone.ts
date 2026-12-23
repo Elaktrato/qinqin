@@ -31,6 +31,10 @@ export interface WorkspaceRecoveryDeps {
 	dropReviews?(workspaceId: number): void;
 }
 
+/**
+ * Recovers from a workspace deleted elsewhere: reloads the list on the first 404 and moves to another workspace when
+ * the selected one is gone.
+ */
 export class WorkspaceRecovery {
 	readonly #deps: WorkspaceRecoveryDeps;
 	#inFlight: Promise<void> | null = null;

@@ -10,7 +10,7 @@ Before a personal restore the server keeps a copy of the person's data in `backu
 
 ### Server backup in the app
 
-Under **Include** choose the database, books, packs and audio, enter **Your password** (and an authenticator or recovery code if you use one), and **Create server backup**: a `qinqin-server-<date>.tar.gz` downloads. It holds `BACKUP-INFO.json` (checksums), `qinqin.db` (a consistent `VACUUM INTO` snapshot taken while the server runs, with the search index of the learners' own texts, #308) with `avatars/` (the profile pictures, which travel with the database), `books/`, `packs/` and `audio/`. It never holds `journal/`, `ai-speech/` (the AI voice clips, a cache made again on demand, #301), `packs/speech/` (the natural voice's Kokoro packs, fetched again), `speech-cache/` (the natural voice's clips, made again on demand), `cache/`, `tmp/`, `backups/`, `packages/` or `fonts/`.
+Under **Server backup**, **Include** chooses the **Database**, **Books**, **Packs** and **Audio**; enter **Your password** (and an authenticator or recovery code if you use one), and **Create server backup**: a `qinqin-server-<date>.tar.gz` downloads. It holds `BACKUP-INFO.json` (checksums), `qinqin.db` (a consistent `VACUUM INTO` snapshot taken while the server runs, with the search index of the learners' own texts, #308) with `avatars/` (the profile pictures, which travel with the database), `books/`, `packs/` and `audio/`. It never holds `journal/`, `ai-speech/` (the AI voice clips, a cache made again on demand, #301), `packs/speech/` (the natural voice's Kokoro packs, fetched again), `speech-cache/` (the natural voice's clips, made again on demand), `cache/`, `tmp/`, `backups/`, `packages/` or `fonts/`.
 
 - **Natural voice packs are fetched again, not backed up**: after a restore, the server marks each installed speech pack "Files missing: reinstall" at start and does not fetch it on its own. Reinstall it from Server admin → Packs → Available to install (or `qinqin packs fetch` and `qinqin seed --packs` without internet). The clip cache starts empty; its rows without files are dropped at start.
 
@@ -18,7 +18,7 @@ Under **Include** choose the database, books, packs and audio, enter **Your pass
 - **Font packs**: their slices live in `/data/fonts`, which the archive does not include. The bundled reading fonts (Atkinson Hyperlegible, OpenDyslexic, and the Cyrillic PT Sans, PT Serif and Marck Script, and qinqin IPA for pronunciations) are written back from the image at the first start after a restore. Every other font pack (uploaded, or installed with `qinqin seed --packs` from your own folder): copy that folder too, or install them again after a restore ([Data packs on the server](Admin-data-packs)).
 - The snapshot needs free space on the data volume of the database size plus 64 MiB. One backup at a time, at most one a minute.
 
-**The archive contains password hashes, hashed session tokens, and AI keys and the SMTP password sealed with `QINQIN_SECRET`; authenticator secrets are sealed with it too. Store it like the secret.**
+**The archive contains password hashes, hashed session tokens, and the secrets sealed with `QINQIN_SECRET` (AI keys, the server's AI key, the SMTP password, authenticator secrets, sign-in services' client secrets and the off-site credential; [Secrets at rest](Admin-secrets)). Store it like the secret.**
 
 ### Scheduled backups with the CLI
 
@@ -74,7 +74,7 @@ yourself. A `qinqin backup` of a database the server has not yet migrated to thi
 cannot mark it, so the page shows no notice and **Back up now** still deletes older backups on the target: on such a
 copy, point the off-site settings at another target before you back up by hand.
 
-A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Server admin → Accounts choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) in one step. People then sign in again and make new tokens.
+A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Server admin → Accounts choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last, then revoke the reader keys under Server admin → Problem reports; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) and every problem-report reader key in one step. People then sign in again and make new tokens.
 
 ## Off-site backups
 
@@ -84,7 +84,7 @@ books, packs without the speech packs, audio), encrypted on the server before it
 
 ### The passphrase
 
-Set a **backup passphrase** first (12 characters or more; a sentence of several words is good). It makes a backup key
+Set a **Backup passphrase** first (**New passphrase**, **Repeat the passphrase**, **Set passphrase**; 12 to 1,024 characters; a sentence of several words is good). It makes a backup key
 (an [age](https://age-encryption.org) key, hybrid post-quantum). The server keeps the public half and the private half
 **encrypted with your passphrase**; it never stores the passphrase itself. It can encrypt backups unattended but not
 decrypt them, and neither can anyone who steals the database and `QINQIN_SECRET`.
@@ -110,7 +110,7 @@ passphrase. Setting it asks for your own password (and code).
 
 ### Schedule, retention and status
 
-- **Daily** or **weekly** (a weekday) at a time in a time zone; **keep** the newest 7 by default (1 to 90). After each
+- **Run backups on this schedule**, **Daily** or **Weekly** (a weekday) at a time in a time zone; **Backups to keep** is the newest 7 by default (1 to 90). After each
   successful backup older ones beyond that number are deleted from the target. Only files named like
   `qinqin-backup-20261201T020000Z-<key>.tar.gz.age` are ever deleted; the key files (`qinqin-backup-key-<key>.age`) and
   anything else in the folder stay.
@@ -124,7 +124,7 @@ passphrase. Setting it asks for your own password (and code).
 
 ### Restore test
 
-Enter the passphrase under **Restore test**: the server downloads the newest backup **and its key file from the target**,
+Enter the passphrase under **Restore test** and press **Test restore**: the server downloads the newest backup **and its key file from the target**,
 decrypts it, checks every file against its checksum and opens the database it holds. Nothing on the server changes. Run
 it after setting things up and now and then: it is the proof that the backups and your passphrase work.
 
@@ -147,11 +147,11 @@ On any machine with the qinqin binary or image (or the `age` tool, version 1.3 o
 `qinqin secret rotate` re-seals every value in one transaction and changes nothing when a value opens with neither
 secret; `qinqin secret status` shows what is sealed with which secret ([Secrets at rest, rotation and
 backups](Admin-secrets#checking-and-rotating-qinqin_secret)). Or put the old value into `QINQIN_SECRET_PREVIOUS`, set
-the new one in `QINQIN_SECRET`, and restart once. At start the AI keys, the SMTP password, the off-site backup credential and the authenticator secrets sealed with the previous secret are re-encrypted with the new one (the log gives counts, for example `rotated 3 AI keys to the new QINQIN_SECRET`); then remove `QINQIN_SECRET_PREVIOUS`. A key sealed with a secret the server no longer knows shows as "enter it again" instead of failing. Keep the secret backed up separately from `/data`.
+the new one in `QINQIN_SECRET`, and restart once. At start the AI keys, the server's AI key, the SMTP password, the off-site backup credential, the sign-in services' client secrets and the authenticator secrets sealed with the previous secret are re-encrypted with the new one (the log gives counts, for example `rotated 3 AI keys to the new QINQIN_SECRET`); then remove `QINQIN_SECRET_PREVIOUS`. A key sealed with a secret the server no longer knows shows as "enter it again" instead of failing. Keep the secret backed up separately from `/data`.
 
 ## The command line
 
-Run these inside the container: `docker compose exec qinqin qinqin <command>`, or in the Portainer console (Containers, `qinqin`, Console, `/bin/sh`). Every command takes `--data <dir>` (default `$QINQIN_DATA`, which the image sets to `/data`).
+Run these inside the container: `docker compose exec qinqin qinqin <command>`, or in the Portainer console (Containers, `qinqin`, Console, `/bin/sh`). They run as the server's user (uid 10001, [The server's user](Admin-hardening#the-container-and-the-host)), so the files they write belong to it. Every command takes `--data <dir>` (default `$QINQIN_DATA`, which the image sets to `/data`).
 
 | Command | Use |
 |---|---|
@@ -162,7 +162,8 @@ Run these inside the container: `docker compose exec qinqin qinqin <command>`, o
 | `qinqin recover --username <name> [--enable] [--admin] [--reset-mfa]` | For a locked-out account: sets a new temporary password, which must be changed at the next sign-in, and ends every session of the account. The password comes from `QINQIN_PASSWORD` or one line of standard input; a terminal echoes what you type, so prefer the variable or a pipe. `--enable` re-enables a disabled account; `--admin` makes it an administrator (on a disabled account it needs `--enable`); `--reset-mfa` also removes the authenticator, the recovery codes and the email-code method. Pending reset links are cancelled |
 | `qinqin backup --out <file or -> [--only db,books,packs,audio]` | The server archive, as above |
 | `qinqin doctor [--json] [--quick] [--fix] [--remove-orphans] [--packs <dir>[,<dir>...]]` | The health checks: database, packs, download packages, search, settings, storage and bundled packs, with the fix for each finding; exit code 1 on a problem. `--fix` applies the safe repairs; never migrates. See [Health checks](Admin-health) |
+| `qinqin maintenance on [--message <text>] [--until <RFC 3339 time> \| --for <duration>]`, `qinqin maintenance off`, `qinqin maintenance status` | Switches [maintenance mode](Admin-maintenance) on or off, or shows it, when the web is not reachable; the same switch and audit entry as Server admin → Announcements. `off` refuses while `QINQIN_MAINTENANCE=on` forces it |
 | `qinqin secret status`, `qinqin secret rotate`, `qinqin secret forget-unreadable` | Counts the sealed values per secret; re-seals what `QINQIN_SECRET_PREVIOUS` sealed under `QINQIN_SECRET` in one transaction (nothing changes if anything opens with neither); clears values no secret opens. The secrets come from the two variables, never from arguments ([Secrets at rest](Admin-secrets)) |
 | `qinqin backup-decrypt --key <key file> --in <backup> --out <file or ->` | Decrypts an [off-site backup](#restoring-an-off-site-backup) into the server archive. The passphrase comes from `QINQIN_BACKUP_PASSPHRASE` or one line of standard input (a terminal echoes it). Needs no data directory and no `QINQIN_SECRET` |
 
-Example: `docker compose exec -e QINQIN_PASSWORD='a new temporary one' qinqin qinqin recover --username alice --reset-mfa`. An administrator without a prompt (a script or provisioning, with `QINQIN_BOOTSTRAP_ADMIN=off` so the server does not also create `admin`): `docker compose exec -e QINQIN_PASSWORD='at least ten characters' qinqin qinqin adduser --admin --username you`.
+Example: `docker compose exec -e QINQIN_PASSWORD='a new temporary one' qinqin qinqin recover --username alice --reset-mfa`. An administrator without a prompt (a script or provisioning, with `QINQIN_BOOTSTRAP_ADMIN=off` so the server does not also create `admin`): `docker compose exec -e QINQIN_PASSWORD='a password that meets the policy' qinqin qinqin adduser --admin --username you`.

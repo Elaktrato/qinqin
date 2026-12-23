@@ -32,14 +32,32 @@ Frequency order is optional: with no pack, ranking falls back to the kana fit (a
 
 ## Inflection rule tables
 
-Deinflection (食べちゃった → 食べる) is data, not code: one engine runs a rule table per language (`server/internal/lemma/tables/<lang>.json`, built into the server; Japanese is the first). A table lists suffix rules with word classes, the dictionary part-of-speech tags of each class, compound suffixes (勉強する found by 勉強) and the tags the ranking reads. A language with a table but no code of its own gets deinflection from the table alone. The format and the Japanese table are shared with other clients in `docs/contracts/lemma/`.
+Deinflection (食べちゃった → 食べる) is data, not code: one engine runs a rule table per language (`server/internal/lemma/tables/<lang>.json`, built into the server; Japanese is the first). A table lists suffix rules with word classes, the dictionary part-of-speech tags of each class, compound suffixes (勉強する found by 勉強) and the tags the ranking reads. A language with a table but no code of its own gets deinflection from the table alone. A `lemma-rules` pack adds a table for another language or replaces the built-in one at run time; the bundled `ja-lemma` is the Japanese table as a pack ([Lemmatizer rule tables](Admin-data-packs#lemmatizer-rule-tables)). The format and the Japanese table are shared with other clients in `docs/contracts/lemma/`.
 
 ## Character components
 
 The radical and part lookup's data lives in `components` (one row per pack and character: its parts as a JSON array) and `component_parts` (part stroke counts), grouped by pack in `component_packs` (migration 036). They are keyed by glyph, not entry id, so packs import in any order; they are shared lookup data, replaced per pack on import and not synced or exported in a personal backup.
 
+## Pitch accents, origins and historical forms
+
+These are keyed by text, not by entry id, like the components, so their packs import in any order and survive a
+dictionary rebuild:
+
+- **Pitch accents** (`pitch_packs`, `pitch_accents`, migration 105): one row per written form and reading of a Japanese
+  word with its accents, looked up by the reading in hiragana (`key`). With several packs, each reading takes the
+  accents of the first pack by id that has it (`unidic-pitch` before `wiktionary-pitch`;
+  [Data and licences](Data-and-licences#pitch-accents-from-wiktionary)). They travel to clients as `pitch.<pack>` data
+  packages.
+- **Character origins** (`origin_packs`, `origins`, migration 069): one record per character (contract
+  `docs/contracts/origins/`).
+- **Historical character forms** (`glyph_form_packs`, `glyph_forms`, `glyph_form_svgs`, migration 136, #312): per
+  character and script (oracle bone, bronze, seal, clerical) a drawing with its own author, licence and Commons page;
+  each drawing is stored once (contract `docs/contracts/glyph-forms/`).
+
+Origins and historical forms build no data package: the server answers their routes.
+
 ## Importers
 
-Importers live in `server/internal/dict/` (`jmdict`, `cedict`, `kanjidic2`, `unihan` and the `json` pack format) and write through one lexicon importer; frequency packs are in `server/internal/freq`. Imports are idempotent and write nothing when nothing changed. `entries`, `forms`, `readings`, `senses`, `entry_links` and `frequency_packs` soft-delete; `frequency` rows are replaced per pack on import. Since v0.4.0 none of these travel in the sync pull: a change to them builds a new revision of the language's data package.
+Importers live in `server/internal/dict/` (`jmdict`, `cedict`, `kanjidic2`, `unihan`, `yomitan` for Yomitan dictionaries and the `json` pack format; the short meanings of `ja-glosses-openjlpt` in `glosses.go`) and write through one lexicon importer; frequency packs are in `server/internal/freq`. Imports are idempotent and write nothing when nothing changed. `entries`, `forms`, `readings`, `senses`, `entry_links` and `frequency_packs` soft-delete; `frequency` rows are replaced per pack on import. Since v0.4.0 none of these travel in the sync pull: a change to them builds a new revision of the language's data package.
 
 The `kanjidic2` and `unihan` importers also store the grade, frequency, stroke, GB2312 and standard-list attributes the character map uses (a database seeded earlier needs a re-seed). KANJIDIC2's pre-2010 `<jlpt>` field is not imported.

@@ -113,7 +113,7 @@
   {"i":403,"key":"двена́дцать|other","form":"двенадцать","reading":"двена́дцать"},
   {"i":404,"key":"подру́га|noun","form":"подруга","reading":"подру́га"},
   {"i":405,"key":"брю́ки|noun","form":"брюки","reading":"брю́ки"},
-  {"i":406,"key":"спра́ва|noun","form":"справа","reading":"спра́ва"},
+  {"i":406,"key":"спра́ва|other","form":"справа","reading":"спра́ва"},
   {"i":407,"key":"до́чка|noun","form":"дочка","reading":"до́чка"},
   {"i":408,"key":"покупа́ть|verb","form":"покупать","reading":"покупа́ть"},
   {"i":409,"key":"пальто́|noun","form":"пальто","reading":"пальто́"},
@@ -618,5 +618,10 @@
  "c": [
   {"i":309,"t":["qualities","food","drink"],"n":"Hot weather is жаркий, so no weather; горячий is taught with hot dishes and hot tea or coffee, so both food and drink."},
   {"i":329,"t":["money","shopping","relationships"],"n":"'Expensive' belongs with prices and is taught in the shopping unit with дешёвый and сколько стоит; 'dear' (дорогой друг) is a common meaning."}
+ ],
+ "round2": [
+  {"i":418,"t":["city","position"],"by":["ru-teacher-1","ru-teacher-2"],"n":"directions in town: the four direction words land together in a1-town (course follow-ups, 2026-12-22)"},
+  {"i":406,"t":["city","position"],"by":["ru-teacher-1","ru-teacher-2"],"n":"directions in town, with сле́ва; an adverb, not a noun (course follow-ups, 2026-12-22)"},
+  {"i":383,"t":["city","law"],"by":["ru-teacher-1","ru-teacher-2"],"n":"a place in town: a2-city, not a2-clothes or a2-health (course follow-ups, 2026-12-22)"}
  ]
 }

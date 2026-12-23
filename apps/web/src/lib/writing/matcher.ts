@@ -331,6 +331,10 @@ function rivalFits(inkForms: Forms, medians: readonly Pt[][], next: number, than
 	return false;
 }
 
+/**
+ * Judges a drawn stroke against the character's strokes, expecting stroke `next`: a match (which strokes), a miss
+ * with a reason, or ignored (too short or invalid).
+ */
 export function matchStroke(ink: readonly Pt[], medians: readonly Pt[][], next: number): MatchResult {
 	if (ink.length < 2 || !ink.every(finite) || pathLength(ink) < MATCH.minInk || next < 0 || next >= medians.length) {
 		return { kind: 'ignored' };

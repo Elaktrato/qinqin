@@ -1,7 +1,9 @@
 // The reading lesson's text (#222, Ruling 23): the unit's text cut into plain runs and the words the segmenter found,
 // each word with its reading when the learner has not reached it (not met in a lesson, not marked known), and the
-// list of those words for their glosses. A function word (`function`, #348) never gets a reading. Offsets are code
-// points, as the segmenter counts them. Pure.
+// list of those words for their glosses. A function word (`function`, #348) never gets a reading. A set phrase the
+// learner has reached (a course word of several words, as Portuguese bom dia or faz favor) counts as reached where it
+// stands in the text whole, although the segmenter reads it a word at a time. Offsets are code points, as the
+// segmenter counts them. Pure.
 
 import type { Course } from '#lib/api/courses.ts';
 import type { SegmentMatch } from '#lib/api/types.ts';
@@ -14,12 +16,19 @@ export interface ReadingPart {
 	reading: { type: string; value: string } | null;
 }
 
-export function readingParts(
-	text: string,
-	matches: readonly SegmentMatch[],
-	reached: ReadonlySet<number>
-): ReadingPart[] {
+/** Reached: what the learner has reached: entry ids, and the set phrases (course words of several words, bom dia). */
+export interface Reached {
+	ids: ReadonlySet<number>;
+	phrases: readonly string[];
+}
+
+/**
+ * Cuts a reading lesson's text into plain runs and found words, each word with its reading until the learner reached
+ * it.
+ */
+export function readingParts(text: string, matches: readonly SegmentMatch[], reached: Reached): ReadingPart[] {
 	const chars = [...text];
+	const inPhrase = phraseSpans(chars, reached.phrases);
 	const out: ReadingPart[] = [];
 	let at = 0;
 	const plain = (to: number) => {
@@ -31,7 +40,7 @@ export function readingParts(
 		plain(match.start);
 		// A function word (a particle, the copula) is never unreached (docs/contracts/segment/).
 		const reading =
-			!match.function && !reached.has(entry.id) && match.reading
+			!match.function && !reached.ids.has(entry.id) && !inPhrase(match.start, match.end) && match.reading
 				? { type: match.reading.type, value: match.reading.value }
 				: null;
 		out.push({ text: chars.slice(match.start, match.end).join(''), entryId: entry.id, reading });
@@ -39,6 +48,25 @@ export function readingParts(
 	}
 	plain(chars.length);
 	return out;
+}
+
+/**
+ * phraseSpans: where the phrases stand in the text as whole words (case aside); the returned test says whether
+ * [start, end) lies inside one of them.
+ */
+function phraseSpans(chars: readonly string[], phrases: readonly string[]): (start: number, end: number) => boolean {
+	const lower = chars.map((c) => c.toLowerCase());
+	const letter = (i: number) => i >= 0 && i < lower.length && /\p{L}|\p{M}/u.test(lower[i] ?? '');
+	const spans: [number, number][] = [];
+	for (const phrase of phrases) {
+		const want = [...phrase].map((c) => c.toLowerCase());
+		if (want.length === 0) continue;
+		for (let i = 0; i + want.length <= lower.length; i++) {
+			if (letter(i - 1) || letter(i + want.length)) continue;
+			if (want.every((c, k) => lower[i + k] === c)) spans.push([i, i + want.length]);
+		}
+	}
+	return (start, end) => spans.some(([s, e]) => start >= s && end <= e);
 }
 
 /** unreachedEntries: the words shown with a reading, each entry once, in text order. */
@@ -55,18 +83,28 @@ export function unreachedEntries(
 	return out;
 }
 
-/** reachedEntries: the entries the learner has reached: the course words met in a lesson, and those marked known. */
-export function reachedEntries(
+/**
+ * reachedWords: what the learner has reached: the course words met in a lesson and the entries marked known, and
+ * among them the set phrases (forms of several words, bom dia).
+ */
+export function reachedWords(
 	course: Course | null | undefined,
 	met: Iterable<string> | undefined,
 	known: readonly number[] | undefined
-): Set<number> {
-	if (!course || !met) return new Set<number>();
+): Reached {
+	if (!course || !met) return { ids: new Set<number>(), phrases: [] };
 	const keys = new Set(met);
-	const ids = new Set(known ?? []);
+	const known_ = new Set(known ?? []);
+	const ids = new Set(known_);
+	const phrases = new Set<string>();
 	for (const s of course.sections)
-		for (const u of s.units) for (const w of u.words) if (keys.has(w.key)) ids.add(w.entryId);
-	return ids;
+		for (const u of s.units)
+			for (const w of u.words) {
+				if (!keys.has(w.key) && !known_.has(w.entryId)) continue;
+				ids.add(w.entryId);
+				if (/\s/u.test(w.form.trim())) phrases.add(w.form.trim());
+			}
+	return { ids, phrases: [...phrases] };
 }
 
 /**

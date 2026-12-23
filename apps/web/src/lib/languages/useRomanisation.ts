@@ -48,6 +48,7 @@ export function romanisationView(prefs: () => Readonly<Romanisation>): Romanisat
 /** Every romanisation hidden: the modes while a signed-in session's setting is not known yet. */
 export const ROMANISATION_UNKNOWN: Readonly<Romanisation> = { pinyin: 'never', bopomofo: 'never', romaji: 'never' };
 
+/** The romanisation a component may show, by the workspace's setting (#284); everything shows outside a session. */
 export function useRomanisation(): RomanisationView {
 	const app = existingApp();
 	return romanisationView(() => {

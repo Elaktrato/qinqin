@@ -113,8 +113,9 @@ export interface EntryBaseRow extends EntryBase {
 }
 
 // SearchHit is one result of GET /api/search: the entry plus the source
-// of the match — "written", "gloss", or the type of the matching reading
-// ("pinyin", "bopomofo", "kana", …).
+// of the match — "written", "gloss", the type of the matching reading
+// ("pinyin", "bopomofo", "kana", …), or "form" (the query is an inflected
+// form of the entry's word; #835, server only).
 export interface SearchGloss {
 	dictionaryId: number;
 	gloss: string;

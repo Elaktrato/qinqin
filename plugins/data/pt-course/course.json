@@ -842,10 +842,10 @@
      ],
      "text": {
       "title": "Prazer!",
-      "body": "— Olá! Eu chamo-me Rita. E o senhor, como se chama?\n— O meu nome é Paulo Costa. Prazer!\n— Prazer! Desculpe, Costa é o apelido?\n— É. Paulo é o nome e Costa é o apelido.\n— Obrigada, senhor Costa!",
+      "body": "— Bom dia! Eu chamo-me Rita. E o senhor, como se chama?\n— O meu nome é Paulo Costa. Prazer!\n— Prazer! Desculpe, Costa é o apelido?\n— É. Paulo é o nome e Costa é o apelido.\n— Obrigada, senhor Costa!",
       "translation": {
-       "en": "“Hello! My name is Rita. And you, what's your name?”\n“My name is Paulo Costa. Nice to meet you!”\n“Nice to meet you! Sorry, is Costa your surname?”\n“Yes. Paulo is my first name and Costa is my surname.”\n“Thank you, Mr Costa!”",
-       "de": "„Hallo! Ich heiße Rita. Und Sie, wie heißen Sie?“\n„Mein Name ist Paulo Costa. Freut mich!“\n„Freut mich auch! Entschuldigung, ist Costa Ihr Nachname?“\n„Ja. Paulo ist mein Vorname und Costa mein Nachname.“\n„Danke, Herr Costa!“"
+       "en": "“Good morning! My name is Rita. And you, what's your name?”\n“My name is Paulo Costa. Nice to meet you!”\n“Nice to meet you! Sorry, is Costa your surname?”\n“Yes. Paulo is my first name and Costa is my surname.”\n“Thank you, Mr Costa!”",
+       "de": "„Guten Morgen! Ich heiße Rita. Und Sie, wie heißen Sie?“\n„Mein Name ist Paulo Costa. Freut mich!“\n„Freut mich auch! Entschuldigung, ist Costa Ihr Nachname?“\n„Ja. Paulo ist mein Vorname und Costa mein Nachname.“\n„Danke, Herr Costa!“"
       }
      }
     },
@@ -966,10 +966,10 @@
      ],
      "text": {
       "title": "No café",
-      "body": "— Faz favor!\n— Olá! O que vai ser?\n— Queria um café e um pastel de nata.\n— E para a senhora?\n— Um galão e uma tosta de queijo.\n— Mais alguma coisa?\n— Não, obrigado. Posso pagar com cartão?\n— Pode, sim.",
+      "body": "— Faz favor!\n— Bom dia! O que vai ser?\n— Queria um café e um pastel de nata, por favor.\n— E para a senhora?\n— Um galão e uma tosta mista.\n— Mais alguma coisa?\n— Não, obrigado. Posso pagar com cartão?\n— Pode, sim.",
       "translation": {
-       "en": "“Excuse me!”\n“Hello! What will it be?”\n“I'd like an espresso and a custard tart.”\n“And for you, madam?”\n“A milky coffee and a cheese toastie.”\n“Anything else?”\n“No, thank you. Can I pay by card?”\n“Yes, you can.”",
-       "de": "„Entschuldigung!“\n„Hallo! Was darf es sein?“\n„Ich hätte gern einen Espresso und ein Pastel de Nata.“\n„Und für Sie?“\n„Einen Milchkaffee und einen Käsetoast.“\n„Sonst noch etwas?“\n„Nein, danke. Kann ich mit Karte zahlen?“\n„Ja, natürlich.“"
+       "en": "“Excuse me!”\n“Good morning! What will it be?”\n“I'd like an espresso and a custard tart, please.”\n“And for you, madam?”\n“A milky coffee and a ham and cheese toastie.”\n“Anything else?”\n“No, thank you. Can I pay by card?”\n“Yes, you can.”",
+       "de": "„Entschuldigung!“\n„Guten Morgen! Was darf es sein?“\n„Ich hätte gern einen Espresso und ein Pastel de Nata, bitte.“\n„Und für Sie?“\n„Einen Milchkaffee und einen Schinken-Käse-Toast.“\n„Sonst noch etwas?“\n„Nein, danke. Kann ich mit Karte zahlen?“\n„Ja, natürlich.“"
       }
      }
     },
@@ -1619,7 +1619,15 @@
      "grammar": [
       "pt-grammar:b1-conjuntivo-forms",
       "pt-grammar:b1-conjuntivo-wishes"
-     ]
+     ],
+     "text": {
+      "title": "Uma mensagem para a avó",
+      "body": "Querida avó,\nEste ano não vou poder passar o Natal contigo na aldeia, e tenho muita pena. O meu chefe pede que eu trabalhe até ao dia 26. Mas prometo que te visito em janeiro! Espero que estejas bem e que não te esqueças de tomar os comprimidos. A mãe diz que queres que eu leve o meu namorado. Ele também quer muito conhecer-te! Só te peço uma coisa: não faças muitos doces, que ele não come açúcar. Oxalá o novo ano te traga muita saúde.\nFeliz Natal e um beijo grande da tua neta",
+      "translation": {
+       "en": "Dear Grandma,\nThis year I won't be able to spend Christmas with you in the village, and I'm really sorry. My boss is asking me to work until the 26th. But I promise I'll visit you in January! I hope you're well and that you don't forget to take your tablets. Mum says you'd like me to bring my boyfriend. He really wants to meet you too! I'm only asking you one thing: don't make lots of sweet things, because he doesn't eat sugar. I hope the new year brings you good health.\nMerry Christmas and a big kiss from your granddaughter",
+       "de": "Liebe Oma,\ndieses Jahr kann ich Weihnachten nicht mit dir im Dorf verbringen, und das tut mir sehr leid. Mein Chef möchte, dass ich bis zum 26. arbeite. Aber ich verspreche dir, dass ich dich im Januar besuche! Ich hoffe, es geht dir gut und du vergisst nicht, deine Tabletten zu nehmen. Mama sagt, du möchtest, dass ich meinen Freund mitbringe. Er möchte dich auch sehr gern kennenlernen! Ich bitte dich nur um eins: Mach nicht so viel Süßes, er isst nämlich keinen Zucker. Hoffentlich bringt dir das neue Jahr viel Gesundheit.\nFrohe Weihnachten und einen dicken Kuss von deiner Enkelin"
+      }
+     }
     },
     {
      "id": "b1-feelings",
@@ -1634,7 +1642,15 @@
      "grammar": [
       "pt-grammar:b1-conjuntivo-doubt",
       "pt-grammar:b1-conjuntivo-impersonal"
-     ]
+     ],
+     "text": {
+      "title": "Antes da entrevista",
+      "body": "Amanhã tenho uma entrevista numa empresa grande e estou muito nervosa. A minha irmã diz que é normal que eu esteja ansiosa, mas que é importante que durma bem esta noite. Não acho que consiga: penso sempre nas perguntas difíceis que me podem fazer. O meu pai acredita que vou ficar com o lugar. Tenho pena que ele não possa vir comigo, porque trabalha até tarde. É possível que corra bem, mas talvez eu não seja a pessoa que eles procuram. Seja como for, é preciso que eu chegue cedo e que não me esqueça de nada!",
+      "translation": {
+       "en": "Tomorrow I have an interview at a big company and I'm very nervous. My sister says it's normal for me to be anxious, but that it's important to sleep well tonight. I don't think I'll manage: I keep thinking about the difficult questions they might ask me. My dad believes I'll get the job. I'm sorry he can't come with me, because he works until late. It may go well, but maybe I'm not the person they're looking for. Whatever happens, I need to get there early and not forget anything!",
+       "de": "Morgen habe ich ein Vorstellungsgespräch bei einer großen Firma und bin sehr nervös. Meine Schwester sagt, es sei normal, dass ich aufgeregt bin, aber es sei wichtig, dass ich heute Nacht gut schlafe. Ich glaube nicht, dass ich das schaffe: Ich denke ständig an die schwierigen Fragen, die man mir stellen könnte. Mein Vater glaubt, dass ich die Stelle bekomme. Schade, dass er nicht mitkommen kann, er arbeitet bis spät. Vielleicht läuft es gut, aber vielleicht bin ich auch nicht die Person, die sie suchen. Wie auch immer: Ich muss früh da sein und darf nichts vergessen!"
+      }
+     }
     },
     {
      "id": "b1-plans",
@@ -1649,7 +1665,15 @@
      "grammar": [
       "pt-grammar:b1-conjuntivo-conjunctions",
       "pt-grammar:b1-personal-infinitive"
-     ]
+     ],
+     "text": {
+      "title": "A festa surpresa",
+      "body": "O nosso colega Luís vai sair da empresa na sexta-feira, e queremos fazer-lhe uma festa surpresa antes de ele se ir embora. A ideia é ficarmos todos no escritório depois do trabalho, sem que ele saiba de nada. Embora a minha colega não goste muito de cozinhar, ofereceu-se para fazer um bolo. Eu vou comprar uma prenda e um cartão para todos escrevermos uma mensagem. É melhor falarmos baixo, para que ele não perceba. Caso ele desconfie, dizemos que temos uma reunião. E o chefe vai conversar com ele no gabinete até que esteja tudo pronto!",
+      "translation": {
+       "en": "Our colleague Luís is leaving the company on Friday, and we want to throw him a surprise party before he goes. The idea is that we all stay in the office after work without him knowing anything about it. Although my colleague doesn't much like cooking, she has offered to make a cake. I'm going to buy a present and a card so that we can all write a message. We'd better talk quietly so that he doesn't notice. If he gets suspicious, we'll say we have a meeting. And the boss will keep him talking in his office until everything is ready!",
+       "de": "Unser Kollege Luís verlässt am Freitag die Firma, und wir wollen ihm eine Überraschungsparty machen, bevor er geht. Die Idee ist, dass wir alle nach der Arbeit im Büro bleiben, ohne dass er etwas davon weiß. Obwohl meine Kollegin nicht besonders gern kocht, hat sie angeboten, einen Kuchen zu backen. Ich kaufe ein Geschenk und eine Karte, damit wir alle etwas hineinschreiben können. Wir sprechen lieber leise, damit er nichts merkt. Falls er Verdacht schöpft, sagen wir, dass wir eine Besprechung haben. Und der Chef unterhält sich so lange mit ihm in seinem Büro, bis alles fertig ist!"
+      }
+     }
     },
     {
      "id": "b1-looking",
@@ -1665,7 +1689,15 @@
      "grammar": [
       "pt-grammar:b1-conjuntivo-relative",
       "pt-grammar:b1-relatives-2"
-     ]
+     ],
+     "text": {
+      "title": "Procura-se casa",
+      "body": "Estou à procura de um apartamento que fique perto do trabalho e que não seja muito caro. Também quero uma casa que tenha varanda, porque gosto de tomar o pequeno-almoço lá fora. Ontem vi um apartamento cujo dono vive no estrangeiro. A sala era grande, mas a cozinha, na qual quase não havia espaço para uma mesa, era muito escura. E o dono pede 1200 euros por mês! Não conheço ninguém que pague tanto por uma casa assim! Hoje vou ver outro, num prédio antigo do bairro onde cresci. Se calhar, é desta vez que encontro a casa certa.",
+      "translation": {
+       "en": "I'm looking for a flat that's close to work and not too expensive. I also want a place with a balcony, because I like having breakfast outside. Yesterday I saw a flat whose owner lives abroad. The living room was big, but the kitchen, which barely had room for a table, was very dark. And the owner wants 1,200 euros a month! I don't know anyone who would pay that much for a place like that! Today I'm going to see another one, in an old building in the neighbourhood where I grew up. Maybe this time I'll find the right place.",
+       "de": "Ich suche eine Wohnung, die in der Nähe meiner Arbeit liegt und nicht zu teuer ist. Außerdem möchte ich eine Wohnung mit Balkon, weil ich gern draußen frühstücke. Gestern habe ich mir eine Wohnung angesehen, deren Besitzer im Ausland lebt. Das Wohnzimmer war groß, aber die Küche, in der kaum Platz für einen Tisch war, war sehr dunkel. Ich kenne niemanden, der so viel für so eine Wohnung zahlen würde! Heute sehe ich mir noch eine an, in einem alten Haus in dem Viertel, in dem ich aufgewachsen bin. Vielleicht finde ich diesmal die richtige."
+      }
+     }
     },
     {
      "id": "b1-when-if",
@@ -1680,7 +1712,15 @@
      "grammar": [
       "pt-grammar:b1-futuro-conjuntivo",
       "pt-grammar:b1-haver-de"
-     ]
+     ],
+     "text": {
+      "title": "O jantar de anos",
+      "body": "— Quando tiveres tempo, liga-me. Temos de marcar o jantar de anos da mãe.\n— Está bem. Se puder, ligo-te hoje à noite. Mas esta semana é complicada: estou cheia de trabalho.\n— E se fizermos o jantar no sábado?\n— Pode ser. Assim que souber o horário do meu turno, digo-te.\n— Quem chegar primeiro ao restaurante guarda a mesa.\n— Combinado! E desta vez hei de chegar a horas, prometo.\n— Hás de chegar atrasada como sempre, isso sim!",
+      "translation": {
+       "en": "“Ring me when you have time. We need to arrange Mum's birthday dinner.”\n“All right. If I can, I'll ring you tonight. But this week is tricky: I'm up to my eyes in work.”\n“What if we have the dinner on Saturday?”\n“That could work. As soon as I know my shift, I'll tell you.”\n“Whoever gets to the restaurant first holds the table.”\n“Deal! And this time I'll be on time, I promise.”\n“You'll be late as usual, more like!”",
+       "de": "„Ruf mich an, wenn du Zeit hast. Wir müssen das Geburtstagsessen für Mama planen.“\n„In Ordnung. Wenn ich kann, rufe ich dich heute Abend an. Aber diese Woche ist schwierig: Ich habe wahnsinnig viel zu tun.“\n„Und wenn wir das Essen am Samstag machen?“\n„Das geht. Sobald ich weiß, welche Schicht ich habe, sage ich dir Bescheid.“\n„Wer zuerst im Restaurant ist, hält den Tisch frei.“\n„Abgemacht! Und diesmal bin ich pünktlich, versprochen.“\n„Du kommst bestimmt wieder zu spät, wie immer!“"
+      }
+     }
     },
     {
      "id": "b1-if-only",
@@ -1695,7 +1735,15 @@
      "grammar": [
       "pt-grammar:b1-imperfeito-conjuntivo",
       "pt-grammar:b1-conditions"
-     ]
+     ],
+     "text": {
+      "title": "Se eu fosse rico…",
+      "body": "— Se ganhasses muito dinheiro, o que farias?\n— Se fosse rico, deixava de trabalhar e comprava uma casa perto do mar.\n— A sério? Eu não deixava o emprego. Mas, se tivesse mais tempo, dava a volta ao mundo.\n— E se a tua mulher não quisesse ir?\n— Ia na mesma! Estou a brincar… Se ela não fosse, eu também não ia.\n— Pois. E se chover no domingo, ficamos em casa a ver um filme?\n— Se chover, sim. Mas quem me dera que estivesse sol!",
+      "translation": {
+       "en": "“If you won a lot of money, what would you do?”\n“If I were rich, I'd stop working and buy a house by the sea.”\n“Really? I wouldn't give up my job. But if I had more time, I'd travel round the world.”\n“And what if your wife didn't want to go?”\n“I'd go anyway! Just kidding… If she didn't go, I wouldn't go either.”\n“Right. And if it rains on Sunday, shall we stay in and watch a film?”\n“If it rains, yes. But I wish it were sunny!”",
+       "de": "„Wenn du viel Geld gewinnen würdest, was würdest du machen?“\n„Wenn ich reich wäre, würde ich aufhören zu arbeiten und mir ein Haus am Meer kaufen.“\n„Echt? Ich würde meine Arbeit nicht aufgeben. Aber wenn ich mehr Zeit hätte, würde ich eine Weltreise machen.“\n„Und wenn deine Frau nicht mitwollte?“\n„Dann würde ich trotzdem fahren! War nur ein Scherz … Wenn sie nicht mitkäme, würde ich auch nicht fahren.“\n„Eben. Und wenn es am Sonntag regnet, bleiben wir dann zu Hause und sehen uns einen Film an?“\n„Wenn es regnet, ja. Aber wenn doch nur die Sonne scheinen würde!“"
+      }
+     }
     },
     {
      "id": "b1-stories",
@@ -1709,7 +1757,15 @@
      ],
      "grammar": [
       "pt-grammar:b1-mais-que-perfeito"
-     ]
+     ],
+     "text": {
+      "title": "Uma noite de fado",
+      "body": "No sábado, fomos a uma casa de fado em Lisboa. Quando chegámos, o espetáculo já tinha começado e já não havia mesas livres. Felizmente, o dono, que nos tinha visto no ano anterior, lembrou-se de nós e deu-nos um lugar ao lado do palco. A cantora era muito nova, mas cantava com muita alma. No fim, contou-nos que tinha aprendido a cantar com a avó, que também tinha sido fadista. Eu nunca tinha ouvido fado ao vivo. Saímos de lá à uma da manhã, cansados mas felizes.",
+      "translation": {
+       "en": "On Saturday we went to a fado house in Lisbon. When we arrived, the show had already started and there were no free tables left. Luckily the owner, who had seen us the year before, remembered us and gave us a seat next to the stage. The singer was very young, but she sang with real soul. At the end she told us she had learnt to sing from her grandmother, who had also been a fado singer. I had never heard fado live before. We left at one in the morning, tired but happy.",
+       "de": "Am Samstag sind wir in Lissabon in ein Fado-Lokal gegangen. Als wir ankamen, hatte die Vorstellung schon angefangen, und es gab keinen freien Tisch mehr. Zum Glück erinnerte sich der Besitzer, der uns im Jahr davor gesehen hatte, an uns und gab uns einen Platz neben der Bühne. Die Sängerin war noch sehr jung, aber sie sang mit ganzer Seele. Am Ende erzählte sie uns, dass sie das Singen von ihrer Großmutter gelernt hatte, die auch Fadosängerin gewesen war. Ich hatte noch nie Fado live gehört. Um ein Uhr nachts sind wir gegangen, müde, aber glücklich."
+      }
+     }
     },
     {
      "id": "b1-news",
@@ -1726,7 +1782,15 @@
       "pt-grammar:b1-reported-speech",
       "pt-grammar:b1-passive",
       "pt-grammar:b1-double-participles"
-     ]
+     ],
+     "text": {
+      "title": "Notícias da manhã",
+      "body": "Esta manhã, a rádio informou que a linha de comboio entre Lisboa e Cascais tinha sido cortada por causa de uma árvore que tinha caído durante a tempestade. O jornalista disse que os passageiros estavam a ser levados de autocarro e que a linha seria reaberta à tarde. A minha colega mandou-me uma mensagem a perguntar se eu ia chegar a horas. Respondi-lhe que não sabia e pedi-lhe que avisasse o chefe. Afinal, só cheguei às onze. O chefe disse que não fazia mal, e as minhas desculpas foram aceites, até porque a reunião tinha sido cancelada.",
+      "translation": {
+       "en": "This morning the radio reported that the railway line between Lisbon and Cascais had been closed because of a tree that had fallen during the storm. The journalist said that passengers were being taken by bus and that the line would reopen in the afternoon. My colleague sent me a message asking if I was going to be on time. I replied that I didn't know and asked her to let the boss know. In the end I only got in at eleven. The boss said it didn't matter, and my apology was accepted, not least because the meeting had been cancelled.",
+       "de": "Heute Morgen kam im Radio, dass die Bahnstrecke zwischen Lissabon und Cascais gesperrt worden war, weil während des Sturms ein Baum umgestürzt war. Der Reporter sagte, die Fahrgäste würden mit Bussen weiterbefördert und die Strecke werde am Nachmittag wieder freigegeben. Meine Kollegin schickte mir eine Nachricht und fragte, ob ich pünktlich kommen würde. Ich antwortete, ich wisse es nicht, und bat sie, dem Chef Bescheid zu sagen. Am Ende war ich erst um elf da. Der Chef sagte, das sei nicht schlimm, und meine Entschuldigung wurde angenommen, zumal die Besprechung ohnehin abgesagt worden war."
+      }
+     }
     },
     {
      "id": "b1-favours",
@@ -1741,7 +1805,15 @@
      "grammar": [
       "pt-grammar:b1-clitic-contractions",
       "pt-grammar:b1-mesoclisis"
-     ]
+     ],
+     "text": {
+      "title": "Prendas de casamento",
+      "body": "O meu primo vai casar em junho. No convite, os noivos escreveram: «Ficar-vos-emos muito gratos se confirmarem a vossa presença até ao fim de abril.» Ontem perguntei à minha mãe o que lhes devíamos oferecer.\n— Eles têm uma lista de prendas numa loja. A tua tia mandou-ma por e-mail.\n— Podes mostrar-ma?\n— Já ta mostro… Olha, ainda falta a máquina de café.\n— Ótimo! Compramo-la juntos e damos-lha no dia do casamento.",
+      "translation": {
+       "en": "My cousin is getting married in June. In the invitation the couple wrote: “We should be most grateful if you would confirm your attendance by the end of April.” Yesterday I asked my mother what we should give them.\n“They have a wedding list at a shop. Your aunt sent it to me by email.”\n“Can you show it to me?”\n“I'll show it to you right now… Look, the coffee machine is still on it.”\n“Great! Let's buy it together and give it to them on the wedding day.”",
+       "de": "Mein Cousin heiratet im Juni. In der Einladung schreibt das Brautpaar: „Wir wären Ihnen sehr verbunden, wenn Sie Ihre Teilnahme bis Ende April bestätigen könnten.“ Gestern habe ich meine Mutter gefragt, was wir ihnen schenken sollen.\n„Sie haben einen Hochzeitstisch in einem Geschäft. Deine Tante hat mir die Liste gemailt.“\n„Kannst du sie mir zeigen?“\n„Ich zeige sie dir gleich … Schau, die Kaffeemaschine fehlt noch.“\n„Super! Wir kaufen sie zusammen und schenken sie ihnen am Tag der Hochzeit.“"
+      }
+     }
     },
     {
      "id": "b1-everyday",
@@ -1756,7 +1828,15 @@
      ],
      "grammar": [
       "pt-grammar:b1-clitic-placement-2"
-     ]
+     ],
+     "text": {
+      "title": "Um dia daqueles",
+      "body": "Hoje foi um dia daqueles. De manhã, alguém me ligou às seis e desligou sem dizer nada. Depois não consegui encontrar as chaves: ninguém as tinha visto. Só as encontrei meia hora mais tarde, no bolso do casaco. Perdi o autocarro e tive de ir a pé. No trabalho, o computador avariou e ninguém o conseguia arranjar. Toda a gente me pedia ajuda ao mesmo tempo. À tarde, a minha mãe telefonou-me: «Estou a ligar-te para saber se vens jantar.» Já lhe disse que sim: depois de um dia assim, só me apetece a sopa dela!",
+      "translation": {
+       "en": "Today was one of those days. In the morning someone rang me at six and hung up without saying anything. Then I couldn't find my keys: nobody had seen them. I only found them half an hour later, in my coat pocket. I missed the bus and had to walk. At work my computer broke down and nobody could fix it. Everyone was asking me for help at the same time. In the afternoon my mother phoned me: “I'm ringing to ask if you're coming for dinner.” I've already told her yes: after a day like this, all I want is her soup!",
+       "de": "Heute war einer dieser Tage. Morgens hat mich um sechs jemand angerufen und ohne ein Wort wieder aufgelegt. Dann konnte ich meine Schlüssel nicht finden: Niemand hatte sie gesehen. Erst eine halbe Stunde später habe ich sie in der Jackentasche gefunden. Ich habe den Bus verpasst und musste zu Fuß gehen. Bei der Arbeit ist mein Computer kaputtgegangen, und niemand konnte ihn reparieren. Alle wollten gleichzeitig etwas von mir. Am Nachmittag hat meine Mutter angerufen: „Ich rufe an, um zu fragen, ob du zum Abendessen kommst.“ Ich habe schon Ja gesagt: Nach so einem Tag habe ich nur noch Lust auf ihre Suppe!"
+      }
+     }
     },
     {
      "id": "b1-habits",
@@ -1772,7 +1852,15 @@
      "grammar": [
       "pt-grammar:b1-andar-ficar",
       "pt-grammar:b1-verb-prepositions"
-     ]
+     ],
+     "text": {
+      "title": "Vida nova",
+      "body": "Há uns meses, o meu médico disse-me que eu tinha de mudar de vida. Eu fumava muito, dormia pouco e nunca fazia desporto. Agora deixei de fumar e ando a correr três vezes por semana. Ao princípio foi difícil: cheguei a pensar em desistir. Mas um amigo que também treina comigo convenceu-me a continuar. Ontem corremos dez quilómetros! No fim, ficámos a conversar no café durante uma hora. Ainda me lembro da primeira vez que fui correr: ao fim de cinco minutos, já não conseguia respirar, e o meu amigo pôs-se a rir! Quem sabe, talvez venha a fazer uma maratona.",
+      "translation": {
+       "en": "A few months ago my doctor told me I had to change my life. I smoked a lot, slept little and never did any sport. Now I've given up smoking and I've been running three times a week. At first it was hard: I even thought about giving up. But a friend who trains with me talked me into carrying on. Yesterday we ran ten kilometres! Afterwards we stayed chatting in the café for an hour. I still remember the first time I went running: after five minutes I couldn't breathe any more, and my friend burst out laughing! Who knows, maybe I'll end up running a marathon.",
+       "de": "Vor ein paar Monaten hat mein Arzt gesagt, dass ich mein Leben ändern muss. Ich habe viel geraucht, wenig geschlafen und nie Sport gemacht. Jetzt habe ich mit dem Rauchen aufgehört und gehe seit einiger Zeit dreimal pro Woche laufen. Am Anfang war es schwer: Ich habe sogar ans Aufgeben gedacht. Aber ein Freund, der mit mir trainiert, hat mich überredet weiterzumachen. Gestern sind wir zehn Kilometer gelaufen! Danach saßen wir noch eine Stunde im Café und haben geredet. Ich weiß noch, wie ich zum ersten Mal laufen gegangen bin: Nach fünf Minuten bekam ich keine Luft mehr, und mein Freund fing an zu lachen! Wer weiß, vielleicht laufe ich eines Tages sogar einen Marathon."
+      }
+     }
     },
     {
      "id": "b1-opinions",
@@ -1788,7 +1876,15 @@
      "grammar": [
       "pt-grammar:b1-cause-concession",
       "pt-grammar:b1-connectors"
-     ]
+     ],
+     "text": {
+      "title": "Câmaras na rua?",
+      "body": "No meu bairro, a Câmara quer pôr câmaras de vigilância nas ruas, já que tem havido muitos assaltos. Alguns vizinhos concordam, porque se sentem mais seguros. Eu, no entanto, tenho dúvidas. Apesar de compreender o medo das pessoas, não acho que as câmaras resolvam o problema. Aliás, os ladrões podem simplesmente ir roubar para outra rua. Além disso, embora a segurança seja importante, ninguém gosta de ser filmado a toda a hora. Como nem todos estão de acordo, vai haver uma reunião na junta de freguesia. Ou seja, a discussão ainda não acabou!",
+      "translation": {
+       "en": "In my neighbourhood the council wants to put security cameras in the streets, since there have been a lot of robberies. Some neighbours agree, because they feel safer. I, however, have my doubts. Although I understand people's fear, I don't think cameras will solve the problem. In fact, the thieves can simply go and steal in another street. Besides, although safety matters, nobody likes being filmed all the time. As not everyone agrees, there's going to be a meeting at the parish council. In other words, the debate isn't over yet!",
+       "de": "In meinem Viertel will die Stadt Überwachungskameras auf den Straßen aufstellen, weil es in letzter Zeit viele Überfälle gegeben hat. Manche Nachbarn sind dafür, weil sie sich dann sicherer fühlen. Ich dagegen habe meine Zweifel. Ich verstehe zwar, dass die Leute Angst haben, aber ich glaube nicht, dass Kameras das Problem lösen. Die Diebe können ja einfach in einer anderen Straße stehlen. Außerdem ist Sicherheit zwar wichtig, aber niemand wird gern ständig gefilmt. Da nicht alle einer Meinung sind, gibt es eine Versammlung bei der Junta de Freguesia, der Gemeindeverwaltung des Viertels. Die Diskussion ist also noch nicht vorbei!"
+      }
+     }
     },
     {
      "id": "b1-character",
@@ -1804,7 +1900,15 @@
      "grammar": [
       "pt-grammar:b1-comparison-2",
       "pt-grammar:b1-qualquer-cada"
-     ]
+     ],
+     "text": {
+      "title": "Os meus irmãos",
+      "body": "Tenho dois irmãos, o Pedro e o João, e não podiam ser mais diferentes. O Pedro é tão calmo que nada o preocupa; o João é curioso e não consegue estar quieto. O Pedro é tímido, mas é a pessoa mais honesta que conheço. O João é muito engraçado: quanto mais o conheces, mais gostas dele. Cada um tem o seu jeito, mas ambos têm um grande coração: qualquer pessoa que precise de ajuda pode contar com eles. E, com os anos, estão cada vez mais parecidos com o nosso pai!",
+      "translation": {
+       "en": "I have two brothers, Pedro and João, and they couldn't be more different. Pedro is so calm that nothing worries him; João is curious and can't keep still. Pedro is shy, but he's the most honest person I know. João is very funny: the more you get to know him, the more you like him. Each of them has his own way, but both have big hearts: anyone who needs help can count on them. And as the years go by, they look more and more like our father!",
+       "de": "Ich habe zwei Brüder, Pedro und João, und sie könnten nicht unterschiedlicher sein. Pedro ist so ruhig, dass ihm nichts Sorgen macht; João ist neugierig und kann nicht stillsitzen. Pedro ist schüchtern, aber er ist der ehrlichste Mensch, den ich kenne. João ist sehr lustig: Je besser man ihn kennt, desto lieber mag man ihn. Jeder hat seine eigene Art, aber beide haben ein großes Herz: Wer Hilfe braucht, kann auf sie zählen. Und mit den Jahren werden sie unserem Vater immer ähnlicher!"
+      }
+     }
     },
     {
      "id": "b1-work",
@@ -1820,7 +1924,15 @@
      "grammar": [
       "pt-grammar:b1-formal-address",
       "pt-grammar:b1-ser-estar-3"
-     ]
+     ],
+     "text": {
+      "title": "No escritório",
+      "body": "— Bom dia, senhora engenheira. O senhor diretor está para chegar. Quer esperar no gabinete dele?\n— Obrigada. Estou com um bocado de pressa, mas espero. Ele ficou de me ligar ontem e não ligou.\n— Peço desculpa. Ele está com muito trabalho esta semana: no projeto novo ainda há muita coisa por fazer.\n— Compreendo. Este relatório é para ele assinar. Pode entregar-lho?\n— Com certeza. Mais alguma coisa, senhora engenheira?\n— Não, obrigada. E, por favor, trate-me por tu!",
+      "translation": {
+       "en": "“Good morning, madam.” (senhora engenheira: Portugal addresses people politely by their professional title) “The director is about to arrive. Would you like to wait in his office?”\n“Thank you. I'm in a bit of a hurry, but I'll wait. He said he'd ring me yesterday and he didn't.”\n“I'm sorry. He's very busy this week: there's still a lot to do on the new project.”\n“I understand. This report is for him to sign. Could you give it to him?”\n“Certainly. Anything else, madam?”\n“No, thank you. And please, there's no need to be so formal with me!”",
+       "de": "„Guten Morgen, Frau Ingenieurin. Der Herr Direktor kommt gleich. Möchten Sie in seinem Büro warten?“\n„Danke. Ich habe es ein bisschen eilig, aber ich warte. Er hatte zugesagt, mich gestern anzurufen, und hat es nicht getan.“\n„Entschuldigen Sie. Er hat diese Woche sehr viel zu tun: Beim neuen Projekt ist noch vieles zu erledigen.“\n„Verstehe. Diesen Bericht soll er unterschreiben. Können Sie ihn ihm bitte geben?“\n„Selbstverständlich. Sonst noch etwas, Frau Ingenieurin?“\n„Nein, danke. Und bitte: Sagen Sie doch du zu mir!“"
+      }
+     }
     },
     {
      "id": "b1-travel",
@@ -1836,7 +1948,15 @@
      ],
      "grammar": [
       "pt-grammar:b1-gerund"
-     ]
+     ],
+     "text": {
+      "title": "Na Serra da Estrela",
+      "body": "Em janeiro, fomos à Serra da Estrela ver a neve. Ao chegarmos lá em cima, estava tudo coberto de branco e fazia um frio enorme. Fizemos um passeio a pé, seguindo um caminho entre as rochas. O tempo foi mudando ao longo do dia: de manhã havia sol, mas à tarde apareceu um nevoeiro tão cerrado que quase não se via nada. Voltámos devagar, passando por uma aldeia de pedra onde comemos queijo da serra. Pensando bem, foi o melhor fim de semana do inverno!",
+      "translation": {
+       "en": "In January we went to the Serra da Estrela to see the snow. When we got to the top, everything was white and it was bitterly cold. We went for a walk, following a path between the rocks. The weather changed little by little over the day: in the morning it was sunny, but in the afternoon a fog came down so thick that you could hardly see a thing. We came back slowly, through a stone village where we ate serra cheese. Come to think of it, it was the best weekend of the winter!",
+       "de": "Im Januar sind wir in die Serra da Estrela gefahren, um den Schnee zu sehen. Als wir oben ankamen, war alles weiß, und es war bitterkalt. Wir haben eine Wanderung gemacht und sind einem Pfad zwischen den Felsen gefolgt. Das Wetter veränderte sich im Lauf des Tages nach und nach: Morgens schien die Sonne, aber am Nachmittag kam so dichter Nebel auf, dass man kaum etwas sah. Wir sind langsam zurückgegangen, durch ein Dorf aus Steinhäusern, wo wir Serra-Käse gegessen haben. Wenn ich es mir recht überlege, war das das schönste Wochenende des Winters!"
+      }
+     }
     }
    ]
   }

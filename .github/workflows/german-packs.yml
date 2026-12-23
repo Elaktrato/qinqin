@@ -4,7 +4,8 @@ name: german-packs
 # dewiktionary-hr (German Wiktionary's Croatian translations, from the kaikki.org extract), de-frequency (Hermit Dave's
 # FrequencyWords, OpenSubtitles 2018) and de-sentences-tatoeba-hr (Tatoeba's German sentences with a Croatian
 # translation), plus gaps.tsv, the frequent words without a translation, and de-hr-ai, the AI's Croatian meanings for
-# them (from the committed server/tools/germanpacks/ai-glosses.jsonl.gz). It uploads
+# them (from the committed server/tools/germanpacks/ai-glosses.jsonl.gz), and enwiktionary-de-en, English Wiktionary's
+# English meanings of German words (`go run ./tools/germanpacks english`). It uploads
 # the pack folders, gaps.tsv and the release zips as workflow artifacts, with the report and the pin lines in the job
 # summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits the pins
 # (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `german-packs`.
@@ -43,7 +44,7 @@ jobs:
           up="$RUNNER_TEMP/upstream"
           mkdir -p "$up"
           base=https://kaikki.org/dewiktionary/Deutsch/
-          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/index.html" "$base"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/index.html" "$base"
           # The page links the JSONL of all German entries; its name has changed over time (.jsonl or .jsonl.gz).
           file="$(grep -oE 'href="[^"]*kaikki\.org-dictionary-Deutsch[^"]*\.jsonl(\.gz)?"' "$up/index.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
           if [ -z "$file" ]; then
@@ -56,19 +57,27 @@ jobs:
             /*) url="https://kaikki.org$file" ;;
             *) url="$base$file" ;;
           esac
-          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/wiktionary.download" "$url"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/wiktionary.download" "$url"
           {
             printf '## Inputs\n\n- German Wiktionary extract: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/wiktionary.download")" "$(sha256sum "$up/wiktionary.download" | cut -d' ' -f1)"
             printf -- '- kaikki.org page text about the data:\n\n```\n'
             sed -e 's/<[^>]*>/ /g' "$up/index.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' | head -c 4000
             printf '\n```\n'
           } >> "$GITHUB_STEP_SUMMARY"
+      # English Wiktionary's German entries (kaikki.org's extract, gzip), for enwiktionary-de-en.
+      - name: Download the English Wiktionary extract of German
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          url=https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz
+          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/enwiktionary-de.jsonl.gz" "$url"
+          printf -- '- English Wiktionary extract of German: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/enwiktionary-de.jsonl.gz")" "$(sha256sum "$up/enwiktionary-de.jsonl.gz" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
       - name: Download FrequencyWords and Tatoeba
         run: |
           set -euo pipefail
           up="$RUNNER_TEMP/upstream"
           fetch() {
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$2" "$1"
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1"
             printf -- '- %s (%s bytes, sha256 %s)\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
           }
           fetch https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_full.txt "$up/de_full.txt"
@@ -77,7 +86,7 @@ jobs:
           fetch "$tat/hrv/hrv_sentences_detailed.tsv.bz2" "$up/hrv.tsv.bz2"
           bunzip2 -f "$up/deu.tsv.bz2" "$up/hrv.tsv.bz2"
           # The links of the pair, else the full links file (both directions, every language).
-          if curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/links.tsv.bz2" "$tat/deu/deu-hrv_links.tsv.bz2"; then
+          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/links.tsv.bz2" "$tat/deu/deu-hrv_links.tsv.bz2"; then
             printf -- '- %s\n' "$tat/deu/deu-hrv_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
             bunzip2 -f "$up/links.tsv.bz2"
           else
@@ -95,6 +104,9 @@ jobs:
             --freq "$up/de_full.txt" --answered tools/germanpacks/ai-glosses.jsonl.gz \
             --tatoeba-de "$up/deu.tsv" --tatoeba-hr "$up/hrv.tsv" --tatoeba-links "$up/links.tsv" --tatoeba-version "$(date -u +%F)"
           cat "$RUNNER_TEMP/packs/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          # The English meanings.
+          go run ./tools/germanpacks english --extract "$up/enwiktionary-de.jsonl.gz" --version "$(date -u +%F)" \
+            --out "$RUNNER_TEMP/packs/enwiktionary-de-en" | tee -a "$GITHUB_STEP_SUMMARY"
           # The AI pack: the committed AI answers for the words of this build's gaps.tsv.
           go run ./tools/germanpacks aipack --gaps "$RUNNER_TEMP/packs/gaps.tsv" --glosses tools/germanpacks/ai-glosses.jsonl.gz \
             --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs/de-hr-ai" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -111,7 +123,7 @@ jobs:
           set -euo pipefail
           release="data-$(date -u +%F)"
           ids=""
-          for id in dewiktionary-hr de-frequency de-sentences-tatoeba-hr de-hr-ai; do
+          for id in dewiktionary-hr de-frequency de-sentences-tatoeba-hr de-hr-ai enwiktionary-de-en; do
             if [ -d "$RUNNER_TEMP/packs/$id" ]; then ids="$ids $id"; fi
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv

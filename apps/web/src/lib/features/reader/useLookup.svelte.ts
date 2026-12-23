@@ -127,6 +127,7 @@ function reducedMotion(): boolean {
 	return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** Hover, tap and selection lookups over the chapter text, shown as a stack of popups; one per reading view. */
 export class LookupController implements PopupHost {
 	readonly stack = new PopupStack();
 	info = $state<StackInfo | null>(null);

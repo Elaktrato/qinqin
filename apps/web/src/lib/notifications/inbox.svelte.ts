@@ -9,6 +9,10 @@ export interface InboxDeps {
 	document: VisibilitySource | null;
 }
 
+/**
+ * The bell's unread count (#365), refreshed on start, when the tab comes back and after navigations; a failure keeps
+ * the last count.
+ */
 export class InboxState {
 	readonly #deps: InboxDeps;
 	#unread = $state(0);

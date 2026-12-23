@@ -34,10 +34,12 @@ const LEVELS: Readonly<Record<Strictness, StrictThresholds>> = {
 	easy: { toneWrongMargin: 1.5, accentWrongFall: 4, accentWrongFlat: 1 }
 };
 
+/** The feedback thresholds of a strictness level. */
 export function strictThresholds(level: Strictness): StrictThresholds {
 	return LEVELS[level];
 }
 
+/** Whether a value is a strictness level. */
 export function isStrictness(value: unknown): value is Strictness {
 	return typeof value === 'string' && (STRICTNESS_LEVELS as readonly string[]).includes(value);
 }
@@ -58,6 +60,7 @@ export function readStrictness(storage: Storage | null, user: number | null): St
 	}
 }
 
+/** Stores the person's strictness on this device; a storage failure keeps it for this page only. */
 export function writeStrictness(storage: Storage | null, user: number, level: Strictness): void {
 	if (storage === null) return;
 	try {

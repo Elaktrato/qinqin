@@ -96,6 +96,7 @@ export function scopeText(scope: 'read' | 'write'): string {
 	return scope === 'write' ? t('settings.tokens.readWrite') : t('settings.tokens.readOnly');
 }
 
+/** The Access tokens table's rows, with workspace names. */
 export function tokenRows(
 	list: TokenDto[],
 	workspaces: { id: number; name: string }[],

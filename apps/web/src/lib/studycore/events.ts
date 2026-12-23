@@ -109,6 +109,10 @@ export interface OutboxDeps {
 	rememberSent(userId: number, events: readonly StudyEventBody[]): void;
 }
 
+/**
+ * Records reviews through a durable outbox: written to it before the POST and removed once the server has them; one
+ * flush at a time, with back-off after failures.
+ */
 export class ReviewOutbox {
 	readonly #deps: OutboxDeps;
 	// One flush at a time: boot, reconnect, and a session load can all ask

@@ -80,6 +80,10 @@ function locate(text: string, a: Annotation, original?: number): Candidate | nul
 	return null;
 }
 
+/**
+ * Places a review's annotations on the current text; `original` holds the offsets they had in the reviewed text. An
+ * annotation it cannot place unambiguously goes to `missing` or `listOnly`.
+ */
 export function anchorAnnotations(
 	text: string,
 	annotations: Annotation[],
@@ -145,6 +149,7 @@ export function segments(text: string, placed: Placed[]): Segment[] {
 	return out;
 }
 
+/** Whether the text changed since the review was made (its hash differs). */
 export function isOutdated(text: string, review: Review): boolean {
 	return textHash(text) !== review.textHash;
 }

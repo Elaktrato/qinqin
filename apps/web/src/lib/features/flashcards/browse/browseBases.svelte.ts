@@ -9,6 +9,7 @@ export const BASES_STEP = 2000;
 
 export type BasesLoader = (ids: number[]) => Promise<Map<number, EntryBaseRow>>;
 
+/** The card browser's entry bases (#305), filled in step by step; a newer load drops an older one's answers. */
 export class BrowseBases {
 	bases = $state.raw<Map<number, RowBase>>(new Map());
 	failed = $state(false);

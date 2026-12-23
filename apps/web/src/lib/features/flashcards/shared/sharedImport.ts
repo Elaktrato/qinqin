@@ -34,6 +34,7 @@ function entryList(v: unknown): number[] {
 	return Array.isArray(v) ? v.filter((e): e is number => typeof e === 'number' && Number.isInteger(e) && e > 0) : [];
 }
 
+/** The id of the deck a shared deck is imported into, from the shared deck's source id. */
 export function sharedDeckId(sourceId: string): string {
 	return SHARED_DECK_PREFIX + sourceId;
 }

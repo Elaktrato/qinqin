@@ -31,6 +31,8 @@ const (
 	quality         = 85
 )
 
+// Picture refusals: not JPEG, PNG or WebP; animated; or over the size
+// limits.
 var (
 	ErrUnsupported = errors.New("avatar: not a JPEG, PNG or WebP image")
 	ErrAnimated    = errors.New("avatar: an animated image")

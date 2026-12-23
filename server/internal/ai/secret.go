@@ -15,12 +15,14 @@ type (
 	Sealer      = secretbox.Sealer
 )
 
+// The secret states, as in secretbox.
 const (
 	SecretOK      = secretbox.SecretOK
 	SecretMissing = secretbox.SecretMissing
 	SecretInvalid = secretbox.SecretInvalid
 )
 
+// The secretbox sealing functions and their open error.
 var (
 	ErrOpen     = secretbox.ErrOpen
 	ParseSecret = secretbox.ParseSecret

@@ -32,6 +32,9 @@ export const KEEPALIVE_MS = 10 * 60 * 1000;
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 export const DOWNSCALE_EDGE = 3000;
 
+/**
+ * The photo import's next state for an event; an event that does not fit the current step leaves the state as it is.
+ */
 export function photoReducer(state: PhotoState, event: PhotoEvent): PhotoState {
 	switch (event.type) {
 		case 'picked':
@@ -108,6 +111,7 @@ export function noVisionText(ai: AiStatus | null): string | null {
 	return t('journal.photo.noVision', { model: ai.active.model });
 }
 
+/** The engine offered first: the AI when it is available, else the offline one. */
 export function defaultEngine(aiAvailable: boolean): Engine {
 	return aiAvailable ? 'ai' : 'offline';
 }

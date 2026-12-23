@@ -27,6 +27,7 @@ export function parseReadingItem(item: string): { counter: string; number: strin
 	return { counter: m[1], number: m[2] };
 }
 
+/** The readings drill's item key: `<counterId>:<number>`. */
 export function readingItem(counter: string, number: string): string {
 	return `${counter}:${number}`;
 }

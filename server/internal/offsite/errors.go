@@ -40,6 +40,7 @@ type Error struct {
 	Err  error
 }
 
+// Error is the code, followed by the wrapped error for the log.
 func (e *Error) Error() string {
 	if e.Err == nil {
 		return e.Code
@@ -47,6 +48,7 @@ func (e *Error) Error() string {
 	return e.Code + ": " + e.Err.Error()
 }
 
+// Unwrap returns the underlying error.
 func (e *Error) Unwrap() error { return e.Err }
 
 func fail(code string, err error) error { return &Error{Code: code, Err: err} }

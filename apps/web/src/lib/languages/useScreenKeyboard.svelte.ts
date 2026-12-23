@@ -37,6 +37,7 @@ export interface ScreenKeyboardView {
 	setOrder(order: KeyOrder): void;
 }
 
+/** useScreenKeyboard: the on-screen keyboard of an answer field in `language`, for the current workspace and device. */
 export function useScreenKeyboard(language: () => string | null | undefined): ScreenKeyboardView {
 	const app = existingApp();
 	// What was set on this page, for the workspace it was set in (storage may refuse to keep it).

@@ -8,6 +8,7 @@ export interface ReadingsStorage {
 	setItem(key: string, value: string): void;
 }
 
+/** The browser's localStorage, or null when there is none or reading it throws. */
 export function browserReadingsStorage(): ReadingsStorage | null {
 	try {
 		return typeof localStorage === 'undefined' ? null : localStorage;
@@ -25,6 +26,7 @@ export function loadReadings(storage: ReadingsStorage | null): boolean {
 	}
 }
 
+/** Remembers whether readings are shown; a storage failure is ignored. */
 export function saveReadings(storage: ReadingsStorage | null, shown: boolean): void {
 	try {
 		storage?.setItem(KEY, shown ? '1' : '0');

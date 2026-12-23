@@ -35,10 +35,12 @@ export interface Board {
 	people: BoardPerson[];
 }
 
+/** loadBoard: a group's weekly board for `week`. */
 export async function loadBoard(groupId: number, week: BoardWeek): Promise<Board> {
 	return api<Board, 'GET /api/groups/{id}/board'>(`/api/groups/${groupId}/board?week=${week}`);
 }
 
+/** setOnBoard: puts the signed-in person on the group's board or takes them off; the answer is the stored choice. */
 export async function setOnBoard(groupId: number, on: boolean): Promise<boolean> {
 	return (
 		await api<{ on: boolean }, 'PUT /api/groups/{id}/board/me'>(`/api/groups/${groupId}/board/me`, {

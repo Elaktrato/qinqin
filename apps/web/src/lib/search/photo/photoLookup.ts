@@ -16,6 +16,7 @@ import {
 /** The languages the page reads: the server's offline models (chi_sim+chi_tra, jpn) and the segmenter's. */
 export const PHOTO_LANGUAGES = ['zh', 'ja'] as const;
 
+/** Whether the photo lookup reads the language (#467). */
 export function photoLookupLanguage(lang: string | null): boolean {
 	return lang !== null && (PHOTO_LANGUAGES as readonly string[]).includes(lang);
 }

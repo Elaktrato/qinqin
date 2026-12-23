@@ -154,14 +154,17 @@ export function decodeChallenge(raw: unknown): ChallengeDetail | null {
 	};
 }
 
+/** GET /api/challenges: the person's challenges, decoded. */
 export async function loadChallenges(): Promise<ChallengesView> {
 	return decodeChallenges(await api<unknown>('/api/challenges'));
 }
 
+/** GET /api/challenges/{id}: one challenge with its standings; null when the answer holds none. */
 export async function loadChallenge(id: number): Promise<ChallengeDetail | null> {
 	return decodeChallenge(await api<unknown>(`/api/challenges/${id}`));
 }
 
+/** POST /api/groups/{id}/challenges: creates a challenge in a group. */
 export async function createChallenge(groupId: number, c: NewChallenge): Promise<Challenge> {
 	const out = await api<{ challenge: Challenge }, 'POST /api/groups/{id}/challenges'>(
 		`/api/groups/${groupId}/challenges`,
@@ -170,6 +173,10 @@ export async function createChallenge(groupId: number, c: NewChallenge): Promise
 	return decodeOne(out.challenge);
 }
 
+/**
+ * PUT /api/groups/{id}/challenge-settings: whether members (not only group admins) may create challenges; returns the
+ * stored value.
+ */
 export async function setMembersCreate(groupId: number, membersCreate: boolean): Promise<boolean> {
 	const out = await api<{ membersCreate: boolean }, 'PUT /api/groups/{id}/challenge-settings'>(
 		`/api/groups/${groupId}/challenge-settings`,
@@ -181,18 +188,22 @@ export async function setMembersCreate(groupId: number, membersCreate: boolean):
 	return out.membersCreate;
 }
 
+/** DELETE /api/challenges/{id}: deletes a challenge. */
 export function deleteChallenge(id: number): Promise<void> {
 	return api<void, 'DELETE /api/challenges/{id}'>(`/api/challenges/${id}`, { method: 'DELETE' });
 }
 
+/** PUT /api/challenges/{id}/me: joins a challenge (or changes the target) with the person's target. */
 export function joinChallenge(id: number, target: TargetInput): Promise<void> {
 	return api<void, 'PUT /api/challenges/{id}/me'>(`/api/challenges/${id}/me`, { method: 'PUT', body: target });
 }
 
+/** DELETE /api/challenges/{id}/me: leaves a challenge. */
 export function leaveChallenge(id: number): Promise<void> {
 	return api<void, 'DELETE /api/challenges/{id}/me'>(`/api/challenges/${id}/me`, { method: 'DELETE' });
 }
 
+/** POST /api/challenges/{id}/seen: marks a challenge notice as seen. */
 export function seeChallengeNotice(id: number, notice: ChallengeNotice): Promise<void> {
 	return api<void, 'POST /api/challenges/{id}/seen'>(`/api/challenges/${id}/seen`, {
 		method: 'POST',

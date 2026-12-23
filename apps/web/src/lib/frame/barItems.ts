@@ -27,6 +27,10 @@ export interface BarLayout {
 	current: string | null;
 }
 
+/**
+ * What the phone bottom bar shows: the pinned sections, then the others, at most BAR_MAX_ITEMS items with the rest
+ * under More.
+ */
 export function barItems(visible: readonly FrameSection[], bar: readonly string[], current: string | null): BarLayout {
 	const byId = new Map(visible.map((section) => [section.id, section]));
 	const pinned: FrameSection[] = [];

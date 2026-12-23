@@ -77,6 +77,7 @@ type filedRun struct {
 	sentences map[int64]*filedSentence
 	text      map[int64]string // the sentences' text (the variety report)
 	tagCounts map[string]int   // tags that may name a variety → sentences of the language with them
+	topicTags map[int64]string // sentences with a bare country tag (brazil, portugal): the tag (rules round 4)
 }
 
 // buildFiled reads the files, filters, files and writes the language's
@@ -105,7 +106,7 @@ func buildFiled(c filedConfig) error {
 	run := &filedRun{
 		cfg: c, links: map[linkKind]int{}, ambiguous: map[string]int{}, homograph: map[string]int{}, noWord: map[string]int{},
 		unknown: map[string]int{}, frequency: map[string]int{}, byKey: map[string]entryWord{}, skips: skips, skipUsed: map[int]bool{},
-		sentences: map[int64]*filedSentence{}, text: map[int64]string{}, tagCounts: map[string]int{},
+		sentences: map[int64]*filedSentence{}, text: map[int64]string{}, tagCounts: map[string]int{}, topicTags: map[int64]string{},
 	}
 	if run.words, err = loadWords(c.Words, c.lang); err != nil {
 		return err
@@ -154,6 +155,12 @@ func buildFiled(c filedConfig) error {
 			for _, t := range ex.tags[s.ID] {
 				if varietyTag(t) {
 					run.tagCounts[t]++
+				}
+				if topicTags[normTag(t)] {
+					run.topicTags[s.ID] = t
+					if run.text[s.ID] == "" {
+						run.text[s.ID] = s.Text
+					}
 				}
 			}
 		}
@@ -305,13 +312,22 @@ func (r *filedRun) file(p *filedPack, list []*candidate) {
 }
 
 // groups are the word groups of byKey: at most maxPerWord sentences a word,
-// shortest first (then a native owner, then the lower id).
+// those with fewer rankLower phrases first (Portuguese: você, em um; rules
+// round 4), then shortest first (then a native owner, then the lower id).
 func (r *filedRun) groups(byKey map[string][]*candidate) []filedGroup {
+	lower := func(c *candidate) int {
+		if s := r.sentences[c.s.ID]; s != nil {
+			return len(s.variety.lower)
+		}
+		return 0
+	}
 	var out []filedGroup
 	for _, key := range sortedKeys(byKey) {
 		cs := byKey[key]
 		slices.SortStableFunc(cs, func(a, b *candidate) int {
 			switch {
+			case lower(a) != lower(b):
+				return lower(a) - lower(b)
 			case a.runes != b.runes:
 				return a.runes - b.runes
 			case a.native != b.native:

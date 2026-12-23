@@ -65,7 +65,7 @@
 ве́чер	A2	part of day, with день/ночь
 ра́но	A2	basic time adverb
 по́здно	A2	basic time adverb
-ча́сто	A2	frequency set with всегда/иногда/обычно
+ча́сто	A1	needed before A2 (course review round 4)
 ре́дко	A2	frequency set, kept with часто
 оди́ннадцать	A2	numbers 11–19
 двена́дцать	A2	numbers 11–19
@@ -124,8 +124,8 @@
 немно́го	A2	basic adverb
 нельзя́	A2	pairs with можно/надо
 бли́зко	A2	pairs with далеко (A2)
-сле́ва	A2	directions, with налево
-спра́ва	A2	directions, with направо
+сле́ва	A1	directions in town, the four words together (course review round 4)
+спра́ва	A1	directions in town, the four words together (course review round 4)
 пешко́м	A2	"идти пешком"
 интере́сно	A2	basic evaluation
 интере́сный	A2	basic adjective
@@ -149,17 +149,17 @@
 а́дрес	A2	personal data
 па́спорт	A2	documents, travel
 англи́йский	A2	languages topic
-Петербу́рг	A2	main Russian city after Moscow
+Петербу́рг	A1	the a1-about-me text has из Петербу́рга; sits with Москва́ and Росси́я (course review round 4)
 шко́ла	A2	study topic
 университе́т	A2	study topic
 студе́нт	A2	study topic
 учи́тель	A2	study topic
 учи́тельница	A2	study topic
 уро́к	A2	classroom
-уче́бник	A2	classroom
-тетра́дь	A2	classroom
+уче́бник	A1	classroom objects with кни́га (course review round 4)
+тетра́дь	A1	classroom objects with кни́га (course review round 4)
 ру́чка	A2	classroom (pen)
-каранда́ш	A2	classroom
+каранда́ш	A1	classroom objects with кни́га, in the unit about what I do (course review round 4)
 изуча́ть	A2	"изучаю русский язык"
 учи́ться	A2	"я учусь"
 профе́ссия	A2	"Кто вы по профессии?"
@@ -376,3 +376,33 @@
 весь	A2	Basic determiner ("весь день", "всю ночь"); B1 is too late, and it must sit with все
 всё	A2	"Это всё", "Всё хорошо́"; completes the весь/все/всё set at A2
 кафе́	A1	Survival eating-out venue; ресторан and бар are A1, and кафе́ is the more basic of the three
+# Round 3 (2026-12-22): the course review's follow-ups (core words at B1, off-topic words in the A2 units), with
+# the course's units filled again; reviewed by two teachers and the adjudicator (REVIEW.md, "Course follow-ups and aspect partners").
+тот	A1	demonstrative pair of э́тот; a core word the levels put at B1 (course review)
+тут	A1	with здесь and там in the first lessons; B1 is too late (course review)
+до́лжен	A1	я до́лжен is taught with мочь and хоте́ть; replaces до́лжный, the bookish adjective (course review)
+до́лжный	-	the course and decks show до́лжен instead (course review)
+свой	A2	the свой vs его/её contrast is an A2 grammar point (adjudicator)
+сам	A2	core pronoun; B1 is too late (course review)
+дать	A2	core verb, pair of дава́ть; дайте at A1 is a fixed phrase (course review)
+взять	A2	core verb, pair of брать (course review)
+жизнь	A2	core noun; B1 is too late (course review)
+мо́ре	A2	nature unit word; B1 is too late (course review)
+напра́во	A1	directions in town, the four words together (course review round 4)
+нале́во	A1	directions in town, the four words together (course review round 4)
+сейча́с	A1	time word of the first lessons, with сего́дня (adjudicator)
+за́втра	A1	time word of the first lessons, with сего́дня (adjudicator)
+вчера́	A1	time word of the first lessons, with сего́дня (adjudicator)
+банкома́т	A2	landed in the days unit at A1; money words of A2 (course review round 4)
+эскала́тор	B1	rare; at A2 it filled the nature unit; travel at B1 (course review round 4)
+креди́тная ка́рта	B1	at A2 it filled the nature unit; shopping at B1 (course review round 4)
+лес	A2	nature unit word; the unit was mostly numbers (course review round 4)
+река́	A2	nature unit word (course review round 4)
+де́рево	A2	nature unit word (course review round 4)
+гора́	A2	nature unit word (course review round 4)
+не́бо	A2	nature unit word (course review round 4)
+пти́ца	A2	nature unit word (course review round 4)
+о́зеро	A2	nature unit word (course review round 4)
+приро́да	A2	nature unit word (course review round 4)
+живо́тное	A2	nature unit word, no level before (course review round 4)
+мем	-	internet slang, not a course word (course review round 4)

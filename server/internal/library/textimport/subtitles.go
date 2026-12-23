@@ -3,6 +3,7 @@ package textimport
 import (
 	"fmt"
 	"html"
+	"iter"
 	"regexp"
 	"sort"
 	"strconv"
@@ -49,14 +50,20 @@ func subtitleChapters(text string, f Format) ([]library.Chapter, error) {
 	text = strings.ReplaceAll(text, "\r\n", "\n")
 	text = strings.ReplaceAll(text, "\r", "\n")
 	text = strings.TrimPrefix(text, "\uFEFF")
-	var cues []cue
+	var (
+		cues []cue
+		err  error
+	)
 	switch f {
 	case FormatSRT, FormatVTT:
-		cues = parseBlocks(text, f == FormatVTT)
+		cues, err = parseBlocks(text, f == FormatVTT)
 	case FormatASS:
-		cues = parseASS(text)
+		cues, err = parseASS(text)
 	default:
 		return nil, ErrUnsupported
+	}
+	if err != nil {
+		return nil, err
 	}
 	sort.SliceStable(cues, func(i, j int) bool { return cues[i].start < cues[j].start })
 
@@ -128,11 +135,48 @@ func parseTime(s string) (int64, bool) {
 	return total*1000 + ms, true
 }
 
+// maxCues bounds the cues read from one file: a cue becomes at most one
+// paragraph, but repeated lines (layered or karaoke styles) are merged
+// later, so the file may hold several cues per paragraph. finish still
+// counts the paragraphs exactly.
+const maxCues = 4 * maxParagraphs
+
+// addCue appends c to cues when it has text; more than maxCues of them is
+// ErrTooLarge, found while the file is read rather than after.
+func addCue(cues []cue, c cue) ([]cue, error) {
+	if c.text == "" {
+		return cues, nil
+	}
+	if len(cues) >= maxCues {
+		return nil, ErrTooLarge
+	}
+	return append(cues, c), nil
+}
+
+// blocks yields the blocks of text between blank lines, one at a time.
+func blocks(text string) iter.Seq[string] {
+	return func(yield func(string) bool) {
+		for {
+			loc := blankLine.FindStringIndex(text)
+			if loc == nil {
+				yield(text)
+				return
+			}
+			if !yield(text[:loc[0]]) {
+				return
+			}
+			text = text[loc[1]:]
+		}
+	}
+}
+
 // parseBlocks reads SRT and VTT: blocks between blank lines whose timing
 // line holds "-->"; VTT's NOTE, STYLE and REGION blocks are skipped.
-func parseBlocks(text string, vtt bool) []cue {
+// Cues without text are left out (ErrTooLarge: more cues than paragraphs
+// a text may have).
+func parseBlocks(text string, vtt bool) ([]cue, error) {
 	var cues []cue
-	for _, block := range blankLine.Split(text, -1) {
+	for block := range blocks(text) {
 		ls := strings.Split(strings.Trim(block, "\n"), "\n")
 		if len(ls) == 0 {
 			continue
@@ -166,21 +210,25 @@ func parseBlocks(text string, vtt bool) []cue {
 		if f := strings.Fields(after); len(f) > 0 {
 			end = f[0]
 		}
-		cues = append(cues, newCue(start, end, cueText(ls[at+1:])))
+		var err error
+		if cues, err = addCue(cues, newCue(start, end, cueText(ls[at+1:]))); err != nil {
+			return nil, err
+		}
 	}
-	return cues
+	return cues, nil
 }
 
 // parseASS reads the [Events] section of ASS/SSA: Format names the
 // fields, Dialogue lines are cues (Text is the last field and may hold
-// commas), Comment lines are skipped.
-func parseASS(text string) []cue {
+// commas), Comment lines are skipped. Cues without text are left out
+// (ErrTooLarge: more cues than paragraphs a text may have).
+func parseASS(text string) ([]cue, error) {
 	var (
 		cues     []cue
 		inEvents bool
 		fields   []string
 	)
-	for _, l := range strings.Split(text, "\n") {
+	for l := range strings.SplitSeq(text, "\n") {
 		l = strings.TrimSpace(l)
 		if strings.HasPrefix(l, "[") && strings.HasSuffix(l, "]") {
 			inEvents = strings.EqualFold(l, "[Events]")
@@ -229,10 +277,13 @@ func parseASS(text string) []cue {
 			}
 			t := withoutOverrides(vals[len(vals)-1])
 			t = strings.NewReplacer(`\N`, "\n", `\n`, "\n", `\h`, " ").Replace(t)
-			cues = append(cues, newCue(start, end, cueText(strings.Split(t, "\n"))))
+			var err error
+			if cues, err = addCue(cues, newCue(start, end, cueText(strings.Split(t, "\n")))); err != nil {
+				return nil, err
+			}
 		}
 	}
-	return cues
+	return cues, nil
 }
 
 // drawingMode matches an ASS override's \p<scale>: from a scale above 0

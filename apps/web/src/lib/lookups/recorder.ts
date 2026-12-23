@@ -31,6 +31,10 @@ interface Buffered {
 	hit: LookupHit;
 }
 
+/**
+ * Buffers lookups in memory and flushes them after a pause, at most FLUSH_MAX_MS after the first, and when the page
+ * is hidden (#72).
+ */
 export class LookupRecorder {
 	#io: RecorderIO;
 	#buffer: Buffered[] = [];

@@ -42,6 +42,10 @@ const (
 	ScopeWrite = "write"
 )
 
+// Access token errors: ErrTokenLimit when the user already holds MaxTokens
+// live tokens, ErrTokenRequest for an invalid request (see
+// TokenRequestError), ErrTokenNotFound for a token that is not the user's,
+// ErrWorkspaceNotFound for a workspace that is not theirs.
 var (
 	ErrTokenLimit        = errors.New("access token limit reached")
 	ErrTokenRequest      = errors.New("invalid access token request")
@@ -53,7 +57,10 @@ var (
 // is wrong in a sentence the API passes on.
 type TokenRequestError struct{ Field, Message string }
 
+// Error names the field, not its value.
 func (e *TokenRequestError) Error() string { return "invalid access token request: " + e.Field }
+
+// Unwrap makes errors.Is(err, ErrTokenRequest) hold.
 func (e *TokenRequestError) Unwrap() error { return ErrTokenRequest }
 
 // TokenRequest is what a user asks for. WorkspaceID nil: all workspaces.

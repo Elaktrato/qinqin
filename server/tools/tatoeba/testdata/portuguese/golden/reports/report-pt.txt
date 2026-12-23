@@ -1,5 +1,5 @@
 Tatoeba European Portuguese sentences (#744), downloaded 2026-12-22, version tatoeba@2026-12-22+qinqin@fixture
-rules SHA-256 068ff3552aac6d494e8bafb055242680b55a60bfdaf30be672842c5b745f41e4, max 5 per word, 4 to 200 characters
+rules SHA-256 82904840d47d332728941be6da11dd8b98d18d9d84f08fbd89d405065e8d6da7, max 5 per word, 4 to 200 characters
 words: pt-words fixture; form index: pt-forms fixture (51 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 
@@ -17,16 +17,17 @@ pt-sentences-tatoeba-en (translations: eng)
     no usable translation: 0
     near duplicate: 0
     words the form index does not know: 1
-    tagged Brazilian Portuguese: 2
+    tagged Brazilian Portuguese: 3
     a Brazilian word or spelling: 6
     a spelling from before 1990: 4
+    a word written without its accent: 0
     the progressive with a gerund: 5
     a pronoun before the verb at the start of a sentence: 5
     a phrase on the teachers' list: 4
     no word that files: 0
     skip list (teacher review): 1
     a word held for the teacher review (heldWords): 3
-  bundled: 46 sentences under 66 words (135 sentence rows after import)
+  bundled: 45 sentences under 64 words (132 sentence rows after import)
 
 pt-sentences-tatoeba-de (translations: deu)
   sentences read (por): 78, past the text filters: 75
@@ -42,16 +43,17 @@ pt-sentences-tatoeba-de (translations: deu)
     no usable translation: 2
     near duplicate: 0
     words the form index does not know: 1
-    tagged Brazilian Portuguese: 2
+    tagged Brazilian Portuguese: 3
     a Brazilian word or spelling: 5
     a spelling from before 1990: 4
+    a word written without its accent: 0
     the progressive with a gerund: 5
     a pronoun before the verb at the start of a sentence: 5
     a phrase on the teachers' list: 4
     no word that files: 0
     skip list (teacher review): 1
     a word held for the teacher review (heldWords): 3
-  bundled: 45 sentences under 65 words (133 sentence rows after import)
+  bundled: 44 sentences under 63 words (130 sentence rows after import)
 
 filing (each word of the sentences past the text filters):
   filed under one word: 245 (85.1%)
@@ -96,15 +98,17 @@ held for the teacher review (heldWords; review-pt.tsv lists their sentences unde
 
 variety filter (sentences past the text filters and the coverage rule; variety-pt.tsv lists every one dropped):
   kept, tagged European Portuguese: 1
-  tagged Brazilian Portuguese: 2
+  tagged Brazilian Portuguese: 3
   a Brazilian word or spelling: 6
   a spelling from before 1990: 4
+  a word written without its accent: 0
   the progressive with a gerund: 5
   a pronoun before the verb at the start of a sentence: 5
   a phrase on the teachers' list: 4
 
 first sentences dropped for tagged Brazilian Portuguese:
   9500050 Eu vou para casa. [brazilian portuguese]
+  9500071 Vou ao Brasil. [brazil]
   9500092 Ela fala bem. [portuguese (brazil)]
 
 first sentences dropped for a Brazilian word or spelling:
@@ -140,6 +144,16 @@ first sentences dropped for a phrase on the teachers' list:
   9500086 Todo mundo gosta de café. [Todo mundo (Portugal: toda a gente, todo o mundo)]
   9500094 Ele chegou. Meu nome é Rita. [Meu nome é (Portugal: O meu nome é, Chamo-me)]
   9500095 Isto é para você. [para você. (Portugal: si after a preposition. Clause end only (para você ver is European))]
+
+ranked lower (rankLower: kept, shown after the other sentences of a word; sentences past the filter):
+  você in ordinary address; Portugal mostly leaves the subject out, or says tu, o senhor, a senhora: 1; 9500017 Você fala português?
+  Portugal: num, numa: 0
+  correct European Portuguese, but Portugal mostly says em vez de (round 3: ranking only): 0
+  accepted in Portugal, but tão … como is usual (round 3: ranking only): 0
+  colocar for pôr; Portugal mostly says pôr: 0
+  levar (time) para + infinitive; Portugal: demorar … a, levar … a: 0
+  no article before a possessive at a sentence's start (Minha mão; Portugal: A minha mão). Meu Deus is not matched: 0
+  no article before a possessive after a preposition (com minha mãe; Portugal: com a minha mãe): 0
 
 tags that may name a variety (sentences; check keepTags and brazilTags against them):
   european portuguese (2)

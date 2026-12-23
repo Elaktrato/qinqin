@@ -58,10 +58,12 @@ export interface InactivityPreview {
 /** The strong re-authentication switching the policy on needs (#316's, as the bulk actions). */
 export type InactivityProof = Reauth | Record<string, never>;
 
+/** GET /api/admin/inactivity: the inactive-account policy. */
 export function getInactivity(): Promise<InactivityView> {
 	return api<InactivityView, 'GET /api/admin/inactivity'>('/api/admin/inactivity');
 }
 
+/** PUT /api/admin/inactivity: saves the inactive-account policy; re-authenticated. */
 export function saveInactivity(draft: InactivityDraft, proof: InactivityProof): Promise<InactivityView> {
 	return api<InactivityView, 'PUT /api/admin/inactivity'>('/api/admin/inactivity', {
 		method: 'PUT',
@@ -69,6 +71,7 @@ export function saveInactivity(draft: InactivityDraft, proof: InactivityProof): 
 	});
 }
 
+/** POST /api/admin/inactivity/preview: the accounts a draft policy would act on. */
 export function previewInactivity(draft: InactivityDraft): Promise<InactivityPreview> {
 	return api<InactivityPreview, 'POST /api/admin/inactivity/preview'>('/api/admin/inactivity/preview', {
 		method: 'POST',
@@ -76,6 +79,9 @@ export function previewInactivity(draft: InactivityDraft): Promise<InactivityPre
 	});
 }
 
+/**
+ * PUT /api/admin/users/{id}/inactivity-exempt: exempts an account from the inactivity policy, or stops exempting it.
+ */
 export function setInactivityExempt(userId: number, exempt: boolean): Promise<{ userId: number; exempt: boolean }> {
 	return api<{ userId: number; exempt: boolean }, 'PUT /api/admin/users/{id}/inactivity-exempt'>(
 		`/api/admin/users/${userId}/inactivity-exempt`,

@@ -67,6 +67,7 @@ export function inWhen(day: string, when: HistoryWhen, today: string): boolean {
 	return weekOf(day) === weekOf(today);
 }
 
+/** The lookup history page's rows for the filter and time range, with words, books and states filled in. */
 export function historyRows(
 	h: LookupHistory,
 	bases: ReadonlyMap<number, EntryBaseRow>,
@@ -110,6 +111,7 @@ export function rowSub(row: Pick<HistoryRow, 'where' | 'count' | 'lastDay'>, tod
 	return parts.filter(Boolean).join(' · ');
 }
 
+/** The label of a looked-up word's state. */
 export function stateLabel(state: LookupState): string {
 	return state === 'new'
 		? t('lookups.state.new')
@@ -118,6 +120,7 @@ export function stateLabel(state: LookupState): string {
 			: t('lookups.state.known');
 }
 
+/** What adding words to a deck did, including words already in it and words not found. */
 export function addResultText(
 	r: { created: number; joined: number; skipped: number; missing: number },
 	deck: string

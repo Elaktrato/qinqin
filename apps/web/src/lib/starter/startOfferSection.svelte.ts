@@ -10,6 +10,7 @@ interface Actions {
 	restore(): void;
 }
 
+/** The start offer as a Home section the edit mode can take off (its "Not now") and bring back (#493). */
 export class StartOfferSection implements HomeSection {
 	readonly id = 'start-offer';
 	state = $state<HomeSection['state']>('none');

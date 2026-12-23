@@ -15,12 +15,15 @@ export interface OrderChoice {
 	label: string;
 }
 
+/** The note that the decks use different orders of new cards, so the order added applies. */
 export function mixedNote(): string {
 	return t('study.order.mixed');
 }
+/** The note that frequency order needs a connection, so the order added applies. */
 export function offlineNote(): string {
 	return t('study.order.offline');
 }
+/** The note that the level list of the order is not installed, so the order added applies. */
 export function missingLevelsNote(): string {
 	return t('study.order.missingLevels');
 }
@@ -46,6 +49,7 @@ export function rankingPack(packs: readonly FrequencyPack[], language: string): 
 	return packs.find((pack) => pack.language.toLowerCase() === code) ?? null;
 }
 
+/** The hint that no frequency pack of the language is installed. */
 export function noPackHint(language: string): string {
 	return t('study.order.noPack', { language: languageLabel(language) });
 }

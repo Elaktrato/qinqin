@@ -96,6 +96,7 @@ func (w mnemonicWire) reply(model string, usage Usage, calls []CallUsage) Mnemon
 	return MnemonicReply{Text: w.Text, Model: model, Usage: usage, Calls: calls}
 }
 
+// Mnemonic writes a memory hook for a word through the Anthropic Messages API.
 func (c *Claude) Mnemonic(ctx context.Context, cr Credentials, r MnemonicRequest) (MnemonicReply, error) {
 	text, model, usage, err := c.call(ctx, "mnemonic", cr, mnemonicSystemPrompt, mnemonicSchema, 1000, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(mnemonicUserMessage(r, newNonce()))})
@@ -109,6 +110,7 @@ func (c *Claude) Mnemonic(ctx context.Context, cr Credentials, r MnemonicRequest
 	return out.reply(model, usage, nil), nil
 }
 
+// Mnemonic writes a memory hook for a word through the OpenAI-compatible chat API.
 func (o *OpenAICompat) Mnemonic(ctx context.Context, cr Credentials, r MnemonicRequest) (MnemonicReply, error) {
 	var out mnemonicWire
 	msg := mnemonicUserMessage(r, newNonce())
@@ -119,6 +121,7 @@ func (o *OpenAICompat) Mnemonic(ctx context.Context, cr Credentials, r MnemonicR
 	return out.reply(model, usage, calls), nil
 }
 
+// Mnemonic writes a memory hook for a word through the Gemini API.
 func (g *Gemini) Mnemonic(ctx context.Context, cr Credentials, r MnemonicRequest) (MnemonicReply, error) {
 	var out mnemonicWire
 	msg := mnemonicUserMessage(r, newNonce())

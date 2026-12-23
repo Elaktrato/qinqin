@@ -1,0 +1,230 @@
+# Aspect partners decided by the teacher review (REVIEW.md, "Course follow-ups and aspect partners"; follow-up of round 5, #721). The export's
+# lists are never edited: a line replaces a verb's whole list in ru-words. The word page shows the first partner only
+# when the pairing is mutual (that partner lists the verb first in turn), so a main pair is written on both sides; a
+# delimitative (по-, про-) or ingressive (за-) verb points at its base verb, which does not point back, and so shows
+# none. Columns, tab-separated: the verb's stressed form as ru-words writes it, its partners (stressed, ";"-separated,
+# the main partner first) or - (no partner to show: biaspectual, no pair, a rare homograph), the reason. A line whose
+# verb or partner ru-words lacks changes nothing; the build report counts it.
+#
+# The 170 frequent verbs (rank ≤ 3000 of ru-frequency) without a mutual pair, then the partners their pairs need.
+быть	-	no aspect partner; побы́ть is only delimitative 'stay a while'
+есть	съесть;пое́сть	Textbook pair есть–съесть; поесть 'have a bite' (delimitative) may follow.
+ви́деть	уви́деть	Textbook pair видеть–увидеть; завидеть is rare/literary, drop it.
+идти́	пойти́	ruling: shown as a pair; learners need пойду́/пошёл as the future/past of going (strictly ingressive, but every textbook teaches идти́–пойти́)
+пойти́	идти́	ruling: pair with идти́ (see идти́)
+име́ть	-	No perfective.
+верну́ться	возвраща́ться	textbook pair; возвраща́ться should list верну́ться first (возврати́ться is bookish)
+сто́ить	-	no perfective
+жить	-	No aspect pair; прожить 'live (a period)/live through' and пожить are aspectual derivatives, not the pair.
+поговори́ть	говори́ть	delimitative of говори́ть; погова́ривать 'there is talk' is a different verb, dropped; говори́ть keeps сказа́ть as its pair
+уви́деть	ви́деть	pair with ви́деть
+вы́йти	выходи́ть	textbook pair; выходи́ть stressed on the ending (not вы́ходить 'nurse back to health')
+спать	-	no aspect partner; поспа́ть is delimitative, вы́спаться a different verb
+испо́льзовать	-	biaspectual
+верну́ть	возвраща́ть	textbook pair (возвраща́ть should list верну́ть first)
+попа́сть	попада́ть	pair; the everyday imperfective is попада́ть (not perfective попа́дать 'fall one after another')
+пусть	-	Particle, not a verb.
+волнова́ться	-	no true perfective (взволнова́ться/разволнова́ться are ingressive-type)
+написа́ть	писа́ть	pair with писа́ть 'write' (not пи́сать 'pee')
+полага́ть	-	'Suppose, think' has no perfective; положить pairs with класть, not полагать.
+заплати́ть	плати́ть	pair with плати́ть
+пойма́ть	лови́ть	textbook pair (suppletive stems)
+плати́ть	заплати́ть	Pair платить–заплатить; выплатить pairs with выплачивать, drop it.
+стреля́ть	вы́стрелить	Pair стрелять–выстрелить (one shot); стрельнуть is colloquial, drop.
+следи́ть	-	no aspect pair; проследи́ть/отследи́ть/вы́следить each have their own imperfective (просле́живать...)
+пона́добиться	-	perfective without a usable imperfective (на́добиться is obsolete)
+сбежа́ть	сбега́ть	pair; imperfective stressed сбега́ть (not сбе́гать 'run and fetch', perfective)
+носи́ть	-	multidirectional motion verb, no perfective; prefixed verbs (относи́ть...) are their own pairs
+повезти́	везти́	ruling: pair with везти́ (impersonal мне повезло́ – мне везёт)
+скуча́ть	-	No perfective; заскучать is ingressive.
+учи́ться	научи́ться	textbook pair 'learn (to do)'; вы́учиться 'qualify as' dropped
+ожида́ть	-	No perfective.
+сойти́	сходи́ть	pair (сходи́ть 'get off/go down', homograph of perfective сходи́ть 'go and come back')
+пропа́сть	пропада́ть	pair
+лежа́ть	-	state verb, no pair; лечь pairs with ложи́ться, полежа́ть is delimitative
+срабо́тать	сраба́тывать	pair 'work out / be triggered'; рабо́тать is not its imperfective
+жени́ться	-	biaspectual (colloquial пожени́ться is for a couple)
+съесть	есть	Pair есть–съесть.
+гото́вить	пригото́вить;подгото́вить	Pair готовить–приготовить (cook); подготовить for 'prepare (someone, a report)'.
+принадлежа́ть	-	no perfective
+сожале́ть	-	No perfective (пожалеть pairs with жалеть).
+поки́нуть	покида́ть	pair
+просну́ться	просыпа́ться	pair; stressed просыпа́ться (not просы́паться 'spill')
+пригото́вить	гото́вить	pair with гото́вить
+научи́ться	учи́ться	pair with учи́ться; науча́ться is not a real verb
+горди́ться	-	no perfective
+зли́ться	разозли́ться	usual pair 'get angry'
+ста́вить	поста́вить	textbook pair
+обожа́ть	-	no perfective
+напа́сть	напада́ть	pair
+учи́ть	вы́учить;научи́ть	'learn (words)': учи́ть–вы́учить (textbook main); 'teach someone': научи́ть kept second; обучи́ть has обуча́ть
+научи́ть	учи́ть	pair 'teach'
+расти́	вы́расти	textbook pair
+боле́ть	-	no pair (заболе́ть is ingressive 'fall ill'); also covers боли́т 'it hurts'
+пое́сть	есть	Delimitative 'have a bite'; base imperfective есть (main partner съесть).
+вы́расти	расти́	pair with расти́
+тону́ть	утону́ть	pair 'drown'
+помеша́ть	меша́ть	pair with меша́ть 'disturb'
+молча́ть	-	No perfective; замолчать is ingressive, промолчать/помолчать are derivatives.
+нужда́ться	-	no perfective
+поко́нчить	-	no usable imperfective (пока́нчивать is rare)
+меша́ть	помеша́ть;размеша́ть	'disturb': помеша́ть (main, the frequent sense); 'stir': размеша́ть
+меня́ть	поменя́ть	textbook pair
+обща́ться	-	no pair; пообща́ться is delimitative
+лить	-	No single partner; налить/пролить/вылить pair with наливать/проливать/выливать.
+тра́тить	потра́тить	textbook pair
+пресле́довать	-	no perfective
+управля́ть	-	no perfective; "управить" is not a standard verb
+цени́ть	-	no pair; оцени́ть belongs to оце́нивать
+зави́сеть	-	no perfective
+ви́деться	уви́деться	pair 'meet, see each other'
+па́хнуть	-	no pair (запа́хнуть ingressive)
+посади́ть	сажа́ть	Pair сажать–посадить.
+угрожа́ть	-	No perfective; угрозить does not exist.
+слома́ть	лома́ть	textbook pair
+бере́чь	сбере́чь	pair 'save, keep'
+потра́тить	тра́тить	pair with тра́тить
+вини́ть	-	no pair; обвини́ть belongs to обвиня́ть
+побы́ть	быть	delimitative of быть; быть itself shows no partner
+уважа́ть	-	no perfective
+пуга́ть	напуга́ть;испуга́ть	Pair пугать–напугать (also испугать).
+постро́ить	стро́ить	pair стро́ить–постро́ить; the verb "build" is стро́ить (стро́ю), not строи́ть "make threefold"
+не́рвничать	-	no pair (поне́рвничать delimitative)
+присе́сть	приса́живаться;приседа́ть	pair приса́живаться–присе́сть (приса́живайтесь); приседа́ть for "squat" second
+схвати́ть	хвата́ть;схва́тывать	pair 'grab'; схва́тывать 'grasp (an idea)' kept second
+интересова́ть	-	no pair (заинтересова́ть is ingressive)
+подозрева́ть	заподо́зрить	pair (different stem)
+проче́сть	чита́ть	прочесть = прочитать, perfective of читать.
+везти́	повезти́	ruling: pair, mutual; the page should show мне везёт – мне повезло́ (the frequent use, dictionary pair in this sense); for "carry" повезти́ is ingressive
+дости́чь	достига́ть	pair
+поблагодари́ть	благодари́ть	pair
+поигра́ть	игра́ть	delimitative 'play for a while'; base imperfective
+напуга́ть	пуга́ть	pair
+лови́ть	пойма́ть	textbook pair
+вы́вести	выводи́ть	pair (stress added)
+отвали́ть	отва́ливать	pair
+пожени́ться	жени́ться	'get married (a couple)'; its imperfective is жени́ться
+пожива́ть	-	no perfective (как пожива́ешь)
+твори́ть	сотвори́ть	pair 'create'
+вы́стрелить	стреля́ть	pair with стреля́ть
+води́ть	-	multidirectional motion verb, no perfective
+сжечь	сжига́ть;жечь	pair сжига́ть–сжечь; жечь (dictionaries give сжечь as its perfective) second
+зна́чить	-	no perfective
+охо́титься	-	no perfective
+очну́ться	-	no imperfective in modern usage
+переспа́ть	-	no usable imperfective
+шевели́ться	пошевели́ться	usual pair (не шевели́сь – пошевели́сь)
+боли́т	-	a form of боле́ть ('it hurts'), not a lemma; merge into боле́ть
+избежа́ть	избега́ть	pair; stressed избега́ть (not избе́гать 'run all over')
+поде́лать	де́лать	only in ничего́ не поде́лаешь; base imperfective де́лать, one-way (де́лать keeps сде́лать), so no partner is shown
+подели́ться	дели́ться	pair 'share'
+вы́нести	выноси́ть	pair; stressed выноси́ть (not вы́носить 'carry a child to term')
+сосредото́читься	сосредота́чиваться;сосредото́чиваться	pair; both imperfective variants are standard, сосредота́чиваться (the usual one) first
+пры́гать	пры́гнуть	pair (single jump)
+разбуди́ть	буди́ть	pair
+замолча́ть	молча́ть	ingressive "fall silent"; base молча́ть shows no partner, so one-way, nothing shown
+вали́ть	повали́ть;свали́ть	pair вали́ть–повали́ть "knock down, fell"; свали́ть (dictionary perfective, "pile up/dump") second
+пригото́виться	гото́виться	pair
+почини́ть	чини́ть	pair 'repair'
+поспа́ть	спать	delimitative; base imperfective (спать shows none)
+порва́ть	рвать;порыва́ть	pair 'tear'; порыва́ть for 'break with someone'
+благодари́ть	поблагодари́ть	textbook pair
+владе́ть	-	no pair (завладе́ть 'seize' has its own imperfective)
+поменя́ть	меня́ть	pair
+покида́ть	поки́нуть	pair; кида́ть is wrong
+дави́ть	-	no pair (раздави́ть/задави́ть have their own meanings)
+попроща́ться	проща́ться	pair
+говори́ться	-	passive/impersonal, no pair
+веле́ть	-	biaspectual
+отрица́ть	-	no perfective
+усну́ть	засыпа́ть	same imperfective as засну́ть
+состоя́ть	-	no perfective
+повесели́ться	весели́ться	delimitative; base imperfective
+засну́ть	засыпа́ть	pair; stressed засыпа́ть (not засы́пать 'fill in')
+натвори́ть	твори́ть	"get up to (mischief)"; base твори́ть keeps сотвори́ть, so one-way, nothing shown
+тащи́ть	-	unidirectional motion verb; потащи́ть/вы́тащить are not taught as its pair
+уви́деться	ви́деться	pair
+весели́ться	-	no pair (повесели́ться is delimitative)
+интересова́ться	-	no pair (заинтересова́ться is ingressive)
+наде́лать	де́лать	"make lots of (mistakes)"; base де́лать keeps сде́лать, so one-way, nothing shown
+би́ться	-	no pair (поби́ться is marginal; разби́ться belongs to разбива́ться)
+приве́тствовать	-	treat as no pair (imperfective, perfective use is rare)
+путеше́ствовать	-	no pair (попутеше́ствовать delimitative)
+приса́живаться	присе́сть	pair (приса́живайтесь)
+связа́ть	свя́зывать	pair
+наплева́ть	-	used as a predicate (мне наплева́ть); showing плева́ть as its pair would mislead
+избе́гать	-	Rare perfective 'run all over'; the everyday verb is избега'ть (pf избежать).
+пригоди́ться	-	пригожда́ться is rare colloquial; treated like пона́добиться, no partner shown
+поверну́ть	повора́чивать	pair
+попа́дать	-	Rare perfective 'fall one after another'; the everyday verb is попада'ть (pf попасть).
+де́ться	дева́ться	pair (куда́ ты де́лся / дева́ешься)
+ра́доваться	обра́доваться	textbook pair
+твори́ться	-	no pair (что тут твори́тся)
+ревнова́ть	-	no pair (приревнова́ть is marginal)
+поу́жинать	у́жинать	pair (stress added)
+тра́хаться	-	vulgar, and тра́хнуться is not a clean aspect partner; no partner shown
+похорони́ть	хорони́ть	pair
+пасть	па́дать	pair; па́дать keeps упа́сть first
+сдо́хнуть	до́хнуть	pair; до́хнуть 'die (animals)', not дохну́ть 'breathe once'
+дели́ться	подели́ться;раздели́ться	"share": подели́ться (main); "divide (into)": раздели́ться second
+отреза́ть	отре́зать	pair; the perfective is stressed отре́зать
+атакова́ть	-	biaspectual
+нали́ть	налива́ть	pair
+опи́сать	-	rare 'wet (with urine)'; the everyday verb is описа́ть 'describe', pair опи́сывать
+прису́тствовать	-	no perfective
+слома́ться	лома́ться	pair
+рассле́довать	-	biaspectual
+смотре́ться	-	no pair
+# The partners outside the worklist that the main pairs need.
+возвраща́ться	верну́ться;возврати́ться	pair with верну́ться; возврати́ться is bookish, second
+возвраща́ть	верну́ть;возврати́ть	pair with верну́ть "give back"; возврати́ть bookish, second
+выходи́ть	вы́йти	pair with вы́йти (stressed on the ending)
+попада́ть	попа́сть	pair with попа́сть
+писа́ть	написа́ть	pair with написа́ть
+сбега́ть	сбежа́ть	pair with сбежа́ть "run away"
+сходи́ть	сойти́	pair with сойти́ "get off"; the homograph perfective сходи́ть "go and come back" shares this line
+пропада́ть	пропа́сть	pair with пропа́сть
+сраба́тывать	срабо́тать	pair with срабо́тать
+просыпа́ться	просну́ться	pair with просну́ться (not просы́паться "spill")
+разозли́ться	зли́ться	pair with зли́ться
+поста́вить	ста́вить	pair with ста́вить; поставля́ть "supply" is a different verb
+напада́ть	напа́сть	pair with напа́сть
+вы́учить	учи́ть	pair with учи́ть "learn"
+утону́ть	тону́ть	pair with тону́ть
+сажа́ть	посади́ть	pair with посади́ть
+лома́ть	слома́ть	pair with слома́ть
+сбере́чь	бере́чь	pair with бере́чь
+стро́ить	постро́ить	pair with постро́ить "build"
+хвата́ть	схвати́ть;хвати́ть	pair with схвати́ть "grab"; хвати́ть "suffice" (homograph sense) second
+заподо́зрить	подозрева́ть	pair with подозрева́ть
+чита́ть	прочита́ть;проче́сть	pair with прочита́ть; проче́сть (synonym) second
+прочита́ть	чита́ть	pair with чита́ть
+достига́ть	дости́чь	pair with дости́чь
+игра́ть	сыгра́ть	pair with сыгра́ть; поигра́ть is delimitative and stays one-way
+сыгра́ть	игра́ть	pair with игра́ть
+выводи́ть	вы́вести	pair with вы́вести
+отва́ливать	отвали́ть	pair with отвали́ть
+сотвори́ть	твори́ть	pair with твори́ть
+сжига́ть	сжечь	pair with сжечь
+пошевели́ться	шевели́ться	pair with шевели́ться
+избега́ть	избежа́ть	pair with избежа́ть (избе́гнуть bookish)
+выноси́ть	вы́нести	pair with вы́нести
+сосредота́чиваться	сосредото́читься	pair with сосредото́читься
+пры́гнуть	пры́гать	pair with пры́гать
+буди́ть	разбуди́ть	pair with разбуди́ть
+повали́ть	вали́ть	pair with вали́ть
+гото́виться	пригото́виться	pair with пригото́виться
+чини́ть	почини́ть	pair with почини́ть
+рвать	порва́ть;разорва́ть	pair with порва́ть "tear"; разорва́ть second
+проща́ться	попроща́ться	pair with попроща́ться
+засыпа́ть	засну́ть;усну́ть	pair with засну́ть (not засы́пать "fill in"); усну́ть second
+свя́зывать	связа́ть	pair with связа́ть
+повора́чивать	поверну́ть	pair with поверну́ть
+дева́ться	де́ться	pair with де́ться
+обра́доваться	ра́доваться	pair with ра́доваться
+у́жинать	поу́жинать	pair with поу́жинать
+хорони́ть	похорони́ть	pair with похорони́ть
+до́хнуть	сдо́хнуть	pair with сдо́хнуть
+отре́зать	отреза́ть	pair with отреза́ть (impf отреза́ть, pf отре́зать)
+налива́ть	нали́ть	pair with нали́ть
+лома́ться	слома́ться	pair with слома́ться

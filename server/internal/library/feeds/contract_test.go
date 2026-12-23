@@ -20,6 +20,7 @@ type fixture struct {
 		MaxItems, MaxTitle, MaxSummary, MaxURL, MaxBytes int
 	} `json:"limits"`
 	FullTextMin         int      `json:"fullTextMin"`
+	FullTextWordsMin    int      `json:"fullTextWordsMin"`
 	CacheMinutes        int      `json:"cacheMinutes"`
 	RefreshAfterSeconds int      `json:"refreshAfterSeconds"`
 	Levels              []string `json:"levels"`
@@ -54,21 +55,25 @@ func loadFixture(t *testing.T) fixture {
 	return f
 }
 
-var hanPattern = regexp.MustCompile(`\$han:(\d+)`)
+var countPattern = regexp.MustCompile(`\$(han|words):(\d+)`)
 
-// expand writes "$han:n" as n Han characters.
+// expand writes "$han:n" as n Han characters and "$words:n" as n words сло́во (a stress mark inside each).
 func expand(s string) string {
-	return hanPattern.ReplaceAllStringFunc(s, func(m string) string {
-		n, _ := strconv.Atoi(m[5:])
-		return strings.Repeat("字", n)
+	return countPattern.ReplaceAllStringFunc(s, func(m string) string {
+		sub := countPattern.FindStringSubmatch(m)
+		n, _ := strconv.Atoi(sub[2])
+		if sub[1] == "han" {
+			return strings.Repeat("字", n)
+		}
+		return strings.TrimSpace(strings.Repeat("сло́во ", n))
 	})
 }
 
 func TestContractLimits(t *testing.T) {
 	f := loadFixture(t)
 	if f.Limits.MaxItems != MaxItems || f.Limits.MaxTitle != MaxTitle || f.Limits.MaxSummary != MaxSummary ||
-		f.Limits.MaxURL != MaxURL || f.Limits.MaxBytes != MaxBytes || f.FullTextMin != FullTextMin {
-		t.Fatalf("limits %+v, fullTextMin %d", f.Limits, f.FullTextMin)
+		f.Limits.MaxURL != MaxURL || f.Limits.MaxBytes != MaxBytes || f.FullTextMin != FullTextMin || f.FullTextWordsMin != FullTextWordsMin {
+		t.Fatalf("limits %+v, fullTextMin %d, fullTextWordsMin %d", f.Limits, f.FullTextMin, f.FullTextWordsMin)
 	}
 	if time.Duration(f.CacheMinutes)*time.Minute != TTL || time.Duration(f.RefreshAfterSeconds)*time.Second != RefreshAfter {
 		t.Fatalf("cache %d min, refresh %d s", f.CacheMinutes, f.RefreshAfterSeconds)

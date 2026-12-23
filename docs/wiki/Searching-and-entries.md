@@ -4,9 +4,15 @@
 
 Search looks across written forms, readings and meanings and is scoped to the language of the current workspace. Hits are ranked in tiers: exact written form, exact reading, reading prefix, bopomofo prefix, and then a substring of a meaning. Within a tier, words that are usually written in kana and have a priority mark come first, then by priority. The server returns at most 50 hits by default.
 
-In a language written with an alphabet (German, Spanish, Korean, Russian) capitals do not matter: `haus` finds Haus and `Weg` finds weg, the word as you typed it first. From two letters the search also finds the words your query begins (`hau` finds Haus, Haut and Hauptbahnhof, the shortest first), after the exact matches. In German you can type ae, oe, ue and ss for ä, ö, ü and ß: `Strasse` finds Straße and `schoen` finds schön. Typed answers on flashcards and in dictation accept the same spelling in German (see [Flashcards](Flashcards-study-sessions)).
+In a language written with an alphabet (German, Spanish, Korean, Russian) capitals do not matter: `haus` finds Haus and `Weg` finds weg, the word as you typed it first. From two letters the search also finds the words your query begins (`hau` finds Haus, Haut and Hauptbahnhof, the shortest first), after the exact matches. In German you can type ae, oe, ue and ss for ä, ö, ü and ß: `Strasse` finds Straße and `schoen` finds schön. Typed answers on flashcards and in dictation accept the same spelling in German (see [Flashcards](Flashcards-study-sessions)). In Russian, a word in the spelling from before 1918 finds today's word when it finds nothing as typed: `хлѣбъ` finds хлеб, `міръ` мир, `разсказъ` рассказ, `безполезный` бесполезный.
 
 Pinyin finds a word with or without tones: `women`, `wǒmen`, `wo3men5` and `wo3men0` all find 我们 (0 and 5 both mean the neutral tone). When your query gives tones, the search page shows the words with those tones: `shi4shi2` shows 事实 (shìshí), not 实施 (shíshī) or 时时 (shíshí); only when no word has them does it show every word the search found. A syllable without a tone matches any tone (`wo3men`). The tones also rank those words first in the results the search fetches, so a common spelling no longer crowds them out of the first 50. A single syllable (`yi4`, `gu3`) works differently: the page looks up every tone of it and groups the results by tone, starting on the tone you typed, so the tone picker can offer all of them. A query without tones ranks as before.
+
+**A form that is also another word's spelling** (Portuguese, Russian: languages with a form index): when what you type
+is a dictionary entry that only points at another word ("(Brazil) nonstandard form of acabado") and also an inflected
+form of a word, the word comes first, in the search and in the Reader's lookup: `acabo`
+finds acabar (I finish) before that entry. An entry with a meaning of its own keeps its place (`como` finds "how"
+before comer). A search on the device while offline has no form index and keeps the order it had.
 
 Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) for Japanese.
 
@@ -32,7 +38,7 @@ In a Chinese or Japanese workspace, **By parts** next to the search field opens 
 - **Total strokes**: narrows the result to one total stroke count (total, not residual strokes).
 - **Type a radical or part**: a typed 氵 picks radical 85; any other character is added as a part.
 
-Results are grouped by total stroke count, at most 300 at first (**Show all** shows the rest), and each links to its entry. The address keeps the selection (`/search/parts?r=85&p=口`), so a reload or a shared link shows the same list. A character entry links **All characters with this radical**, and a radical's own entry **Browse by stroke count**. The lookup needs no network beyond loading the character list once; it does not work offline.
+Results are grouped by total stroke count, at most 300 at first (**Show all N** shows the rest), and each links to its entry. The address keeps the selection (`/search/parts?r=85&p=口`), so a reload or a shared link shows the same list. A character entry links **All characters with this radical**, and a radical's own entry **Browse by stroke count**. The lookup needs no network beyond loading the character list once; it does not work offline.
 
 ## Find a character by drawing it
 
@@ -68,7 +74,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   vulgär)", JMdict's `vulg` and `derog` senses, and a short list of explicit words the dictionaries leave unmarked,
   such as 黄色 "pornographic"), are shown last, marked "vulgar", "derogatory" or "slur". On cards they are folded
   behind **Show n more meanings · vulgar** (the button names the strongest it hides), in the Reader's lookup they come
-  after **Show more senses**, and lists that show one meaning (Starter words, a word's characters) never pick them;
+  after **Show n more senses**, and lists that show one meaning (Starter words, a word's characters) never pick them;
   the word page shows them all. A word whose only meaning is vulgar shows it, marked. **Slang and colloquial meanings
   are normal meanings** (owner, 2026-12-21): they keep their place and their label ("(slang)", "umgangssprachlich",
   "salopp", "derb"; a JMdict slang sense is marked "slang") and are never folded, and a qualified label ("sometimes
@@ -77,7 +83,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   the others, each with a "vulgar", "derogatory" or "slur" tag before the meaning it was found by (#789).
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
   which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
-  The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show more
+  The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more
   senses**; once several dictionaries show, each one's first meaning starts with its name. Cards show every
   dictionary at once, in your order, each under its name (the back may scroll on a phone); only vulgar and
   derogatory meanings stay behind **Show n more meanings**. A dictionary you switched off or keep out of the reader
@@ -119,6 +125,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   it agrees with the subject (я сказа́л, я сказа́ла), and an imperfective verb's page says its future is бу́ду with the
   infinitive. For Portuguese (`pt-words`): every tense with its persons, the personal infinitive, both imperatives,
   the gerund and the participle; the *vós* rows are folded as archaic or regional until you press **Show vós**. With **Case colours** on ([visual aids](Settings-tour#reading-aids)) each case row has its own colour.
+- **Character origin** (on a character's page, where the server has the origins pack): how the character's shape came about, from Wiktionary's "Glyph origin" sections: its kind (pictogram, phono-semantic compound …), its parts with their roles (meaning, sound), linked to their own entries, and the explanation, with the Wiktionary credit. Under it the character's historical forms in **Oracle bone script**, **Bronze script**, **Seal script** and **Clerical script**, as far as Wikimedia Commons' Ancient Chinese characters project has drawn them, each with its period, author and licence, drawn in the theme's text colour (the `glyph-forms` pack, #312; Sources lists the credits). Nothing shows when there is no data or no connection.
 - **Related** lists the dictionaries' cross-references to other words, linked to search.
 - **Grammar** lists the grammar lessons that name the word among their key words, each a link to the lesson (while Grammar is switched on). Once you pass one, the word gets no new Build the sentence or Fill the gap card of its own ([Grammar lessons](Grammar-lessons#review)).
 - **Word map** (a [visual aid](Settings-tour#reading-aids), on by default, signed in): the word in the middle and a branch for each kind of word around it: **Words with the same character** (for each character of the word, the words that contain it, words of your installed level lists first, each with its reading and meaning), **Related** (the dictionaries' cross-references), **Opposites** (JMdict's antonyms and CC-CEDICT's "opposite:" notes) and **Looks like** (the look-alike characters of the [look-alike drill](Practice-and-drills)). Each branch has its own line (solid, dashed, dotted, double) beside its name; every word is a link. **Show as text** lists the map line by line. Readings follow your romanisation settings. JMdict's opposites appear after the dictionary is imported again (`qinqin seed`). There are no synonyms: no openly licensed synonym list is bundled.
@@ -166,7 +173,7 @@ Press **+** (Add to deck, its name on hover) next to an entry's title. The card 
 
 ## Lookup history
 
-**Search → Lookup history** (`/lookups`, also linked from **Settings → Account → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
+**Search → Lookup history** (`/lookups`, also linked as **Words you looked up** on the Decks page and from **Settings → Account → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
 
 What counts as a lookup:
 

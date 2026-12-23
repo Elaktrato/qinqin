@@ -88,6 +88,7 @@ export function ariaText(day: GoalDay, sources: readonly ActivitySource[]): stri
 	return day.status === 'met' ? t('goals.progress.reached', { progress: text }) : text;
 }
 
+/** The goal's status line: unavailable, reached or vacation; null otherwise. */
 export function statusLine(day: GoalDay): string | null {
 	if (day.unavailable) return t('goals.status.unavailable');
 	if (day.status === 'met') return t('goals.status.reached');
@@ -95,6 +96,7 @@ export function statusLine(day: GoalDay): string | null {
 	return null;
 }
 
+/** The goal streak in days; "at least" when it is capped. */
 export function streakText(s: { current: number; capped: boolean }): string {
 	// Capped: at least `current` (vacation days are skipped, so not always 365).
 	if (s.capped) return t('goals.streak.capped', { count: s.current });

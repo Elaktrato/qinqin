@@ -89,6 +89,7 @@ export function parseAdminSection(value: string | null): AdminSection {
 	return (ADMIN_SECTIONS as readonly string[]).includes(value) ? (value as AdminSection) : 'home';
 }
 
+/** The URL of the server admin home. */
 export function adminHomeHref(): string {
 	return '/settings?tab=admin';
 }

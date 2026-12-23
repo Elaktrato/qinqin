@@ -695,3 +695,37 @@ Words shown with no meaning: of the 196, one (блядоход) has no English m
 learner then sees the English meanings, labelled, where an English pack is installed. German meanings for them are not
 written here.
 
+
+## Course follow-ups and aspect partners (2026-12-22)
+
+What was reviewed: the `ru-levels` follow-ups of the course review (`plugins/data/ru-course/REVIEW.md`: core words at
+≈ B1, до́лжный for до́лжен, рубль and банкома́т in the wrong ≈ A1 units, off-topic words in a2-nature, a2-free-time and
+a2-health, ча́сто too late) and round 5's data follow-up (#721): the aspect partners of frequent verbs. The units were
+filled again from the final packs of the 2026-12-22 data (run 51115056380) and a draft of moves shown before and after;
+the verb worklist was the 170 verbs of rank ≤ 3000 whose first partner does not list them first. Same two teachers as
+the course review (`ru-teacher-1`, `ru-teacher-2`) and its adjudicator, as agents, not yet a person.
+
+- **Levels** (`levels-overrides.tsv`, round 3): тот, тут, до́лжен, сейча́с, за́втра, вчера́, ча́сто, каранда́ш, уче́бник,
+  тетра́дь, Петербу́рг (the a1-about-me text has из Петербу́рга), напра́во, нале́во, спра́ва, сле́ва to ≈ A1; свой (the свой
+  vs его́/её́ contrast is A2 grammar: adjudicator over teacher 1), сам, дать, взять, жизнь, мо́ре, банкома́т and the nature
+  words лес, река́, де́рево, гора́, не́бо, пти́ца, о́зеро, приро́да, живо́тное to ≈ A2 (both teachers, blocking: a2-nature was
+  13 numerals of 25 words; it now has 17 nature words); эскала́тор, креди́тная ка́рта to ≈ B1; до́лжный and мем out.
+- **Topics** (`server/internal/topics/labels/ru.json`): счёт food first, креди́тная ка́рта shopping, суперма́ркет city
+  first (the a1-town text asks for one), the four directions city first (they land together in a1-town), поли́ция city
+  first (a2-city, not a2-health); new labels for о́зеро, приро́да, живо́тное, до́лжен. The course's a1-what-i-do gained the
+  topic school and a1-town position.
+- **Part of speech:** спра́ва is an adverb (`pos-overrides.tsv`), not a noun.
+- **Aspect partners** (`aspect-overrides.tsv`, new; the build applies it to `ru-words` and counts lines that find no
+  verb): 220 lines, the 170 verbs and 50 partners their pairs need (verbs the export writes without stress, such as
+  выходи́ть, писа́ть, попада́ть, stressed; чита́ть–прочита́ть, игра́ть–сыгра́ть). Every main pair points both ways. Rulings:
+  идти́–пойти́ and везти́–повезти́ are shown as pairs (teacher 2 and the adjudicator: learners need пойду́, пошёл; teacher 1
+  called пойти́ ingressive); biaspectual verbs, verbs with no perfective and the rare homographs (избе́гать, попа́дать,
+  опи́сать, стро́ить "make threefold" is строи́ть's) get none; delimitative and ingressive verbs (поговори́ть, поспа́ть,
+  замолча́ть …) point at their base verb, which does not point back, so they show none; пусть and боли́т (not verbs) none.
+- **Not applied:** moving 11–19 to ≈ A1 (teacher 1): ≈ A1 has one numbers unit, so they scattered into other units; the
+  numerals ≈ A2's two number units cannot hold still end a2-free-time and a2-nature. проконтроли́ровать and
+  застре́ливать are only in `ru-words-wiktionary`, so контроли́ровать and застрели́ть keep the export's lists. One
+  spelling holds one list: хвата́ть shows схвати́ть, so хвати́ть "be enough" shows none; сходи́ть shows сойти́ only.
+- **Not done (follow-ups):** flags for impersonal and motion verbs, and dropping the gender of plural-only nouns from the
+  data (round 5).
+- **Blocking left: none.**

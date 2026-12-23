@@ -114,6 +114,10 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 	};
 }
 
+/**
+ * The workspace's goal and its status today, from the shared study history and one activity window; concurrent calls
+ * for the same day share one load, and `force` reads fresh.
+ */
 export function loadGoalStatus(
 	session: Session,
 	workspaceId: number,

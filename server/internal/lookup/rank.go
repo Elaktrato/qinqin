@@ -4,6 +4,8 @@ import (
 	"cmp"
 	"slices"
 	"strings"
+
+	"qinqin/internal/lexicon"
 )
 
 // candidate is one entry as the ranker sees it: the keys of the sort
@@ -21,6 +23,12 @@ type candidate struct {
 	// same-length inflection of a word with at least its priority (すれば
 	// of する); set by markYields from the rule table's hints.
 	yields bool
+	// variantYields: an exact match of an entry whose every meaning only
+	// points at another word (lexicon.VariantOnly: "(Brazil) nonstandard
+	// form of acabado") when the form index makes the same text an inflected
+	// form of a word with meanings of its own (acabo of acabar; #835); set
+	// by markVariants.
+	variantYields bool
 	// folded: matched with other capitals than written (word mode).
 	folded bool
 	// expressionSense: a sense of the entry is an expression (an
@@ -63,7 +71,11 @@ type candidate struct {
 //  2. expression yields: an unwritten expression that is the inflection
 //     of a same-length candidate of at least its priority goes after
 //     every inflected candidate (issue #165; before frequency, so the
-//     result does not depend on a frequency pack being installed);
+//     result does not depend on a frequency pack being installed), then
+//     variant yields: an exact match of an entry with no meaning of its
+//     own, flagged when the form index makes the text a form of a
+//     same-length word with a meaning (#835, markVariants), goes after
+//     every same-length candidate without the flag;
 //  3. frequency order: lower rank first, entries with data in the
 //     ranking pack before those without (with no frequency data at all
 //     every rank is 0 and the key is a no-op);
@@ -97,6 +109,9 @@ func compareCandidates(a, b candidate) int {
 		}
 	}
 	if c := cmpTrueFirst(b.yields, a.yields); c != 0 {
+		return c
+	}
+	if c := cmpTrueFirst(b.variantYields, a.variantYields); c != 0 {
 		return c
 	}
 	if c := cmpTrueFirst(b.folded, a.folded); c != 0 {
@@ -147,6 +162,33 @@ func markYields(cs []candidate, expression []bool) {
 		c.yields = slices.ContainsFunc(cs, func(d candidate) bool {
 			return d.matchedLen == c.matchedLen && d.chainLen > 0 && !d.expressionSense && d.pri > 0 && d.pri >= c.pri
 		})
+	}
+}
+
+// markVariants sets variantYields on every exact candidate (no inflection
+// chain, not a part) whose entry is variant-only (lexicon.VariantOnly) when
+// a same-length candidate came through the form index (probe.indexed) and
+// its entry is no part and has a meaning of its own: acabo, "(Brazil)
+// nonstandard form of acabado", yields to acabar, of which acabo is the
+// present 1st person singular (#835). An entry with a meaning of its own
+// never yields this way. A flagged candidate ranks after every same-length
+// candidate without the flag (compareCandidates). matches[i] is cs[i]'s
+// match.
+func markVariants(cs []candidate, matches []*match) {
+	lemma := map[int]bool{}
+	for _, c := range cs {
+		if m := matches[c.at]; m.probe.indexed && !c.part && !lexicon.VariantOnly(m.entry) {
+			lemma[c.matchedLen] = true
+		}
+	}
+	if len(lemma) == 0 {
+		return
+	}
+	for i := range cs {
+		c := &cs[i]
+		if m := matches[c.at]; lemma[c.matchedLen] && c.chainLen == 0 && !c.part && !m.probe.indexed && lexicon.VariantOnly(m.entry) {
+			c.variantYields = true
+		}
 	}
 }
 

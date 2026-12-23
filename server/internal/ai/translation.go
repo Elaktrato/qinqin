@@ -157,6 +157,8 @@ type translationPromptsWire struct {
 	Sentences []string `json:"sentences"`
 }
 
+// ReviewTranslation asks Claude to review the learner's translation (4000
+// tokens, low effort, #307); a reply that does not decode is ErrBadReply.
 func (c *Claude) ReviewTranslation(ctx context.Context, cr Credentials, r TranslationReviewRequest) (TranslationReviewReply, error) {
 	text, model, usage, err := c.call(ctx, "translation-review", cr, translationReviewSystemPrompt, translationReviewSchema, 4000, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(translationReviewUserMessage(r, newNonce()))})
@@ -170,6 +172,9 @@ func (c *Claude) ReviewTranslation(ctx context.Context, cr Credentials, r Transl
 	return out.reply(model, usage, nil), nil
 }
 
+// ReviewTranslation asks an OpenAI-compatible provider to review the
+// translation, with one repair call; on an error the reply still carries the
+// usage for the log.
 func (o *OpenAICompat) ReviewTranslation(ctx context.Context, cr Credentials, r TranslationReviewRequest) (TranslationReviewReply, error) {
 	var out translationReviewWire
 	msg := translationReviewUserMessage(r, newNonce())
@@ -180,6 +185,8 @@ func (o *OpenAICompat) ReviewTranslation(ctx context.Context, cr Credentials, r 
 	return out.reply(model, usage, calls), nil
 }
 
+// ReviewTranslation asks Gemini to review the translation, with one repair
+// call; on an error the reply still carries the usage for the log.
 func (g *Gemini) ReviewTranslation(ctx context.Context, cr Credentials, r TranslationReviewRequest) (TranslationReviewReply, error) {
 	var out translationReviewWire
 	msg := translationReviewUserMessage(r, newNonce())
@@ -190,6 +197,8 @@ func (g *Gemini) ReviewTranslation(ctx context.Context, cr Credentials, r Transl
 	return out.reply(model, usage, calls), nil
 }
 
+// TranslationPrompts asks Claude for sentences to translate (2000 tokens,
+// low effort, #307); a reply that does not decode is ErrBadReply.
 func (c *Claude) TranslationPrompts(ctx context.Context, cr Credentials, r TranslationPromptsRequest) (TranslationPromptsReply, error) {
 	text, model, usage, err := c.call(ctx, "translation-prompts", cr, translationPromptsSystemPrompt, translationPromptsSchema, 2000, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(translationPromptsUserMessage(r, newNonce()))})
@@ -203,6 +212,8 @@ func (c *Claude) TranslationPrompts(ctx context.Context, cr Credentials, r Trans
 	return TranslationPromptsReply{Sentences: out.Sentences, Model: model, Usage: usage}, nil
 }
 
+// TranslationPrompts asks an OpenAI-compatible provider for sentences to
+// translate, with one repair call.
 func (o *OpenAICompat) TranslationPrompts(ctx context.Context, cr Credentials, r TranslationPromptsRequest) (TranslationPromptsReply, error) {
 	var out translationPromptsWire
 	msg := translationPromptsUserMessage(r, newNonce())
@@ -210,6 +221,8 @@ func (o *OpenAICompat) TranslationPrompts(ctx context.Context, cr Credentials, r
 	return TranslationPromptsReply{Sentences: out.Sentences, Model: model, Usage: usage, Calls: calls}, err
 }
 
+// TranslationPrompts asks Gemini for sentences to translate, with one
+// repair call.
 func (g *Gemini) TranslationPrompts(ctx context.Context, cr Credentials, r TranslationPromptsRequest) (TranslationPromptsReply, error) {
 	var out translationPromptsWire
 	msg := translationPromptsUserMessage(r, newNonce())

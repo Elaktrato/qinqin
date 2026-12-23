@@ -34,6 +34,10 @@ export interface ReauthEnv {
 	inShell: boolean;
 }
 
+/**
+ * The ways the confirm sheet offers to confirm an action: what the route takes, crossed with what the person has and
+ * where they are.
+ */
 export function reauthOffer(person: ReauthPerson, route: ReauthRoute, env: ReauthEnv): ReauthOffer {
 	const totp = !!person.mfa?.totp;
 	const passkeys = person.mfa?.passkeys ?? 0;

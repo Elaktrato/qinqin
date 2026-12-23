@@ -37,6 +37,7 @@ export interface OwnProof {
 	passkeyConfirmation?: string;
 }
 
+/** POST /api/auth/passkey/begin (no auth): starts a passkey sign-in ceremony. */
 export function passkeyLoginBegin(): Promise<PasskeyBegin> {
 	return api<PasskeyBegin, 'POST /api/auth/passkey/begin'>('/api/auth/passkey/begin', {
 		method: 'POST',
@@ -45,6 +46,7 @@ export function passkeyLoginBegin(): Promise<PasskeyBegin> {
 	});
 }
 
+/** POST /api/auth/passkey/finish (no auth): finishes a passkey sign-in with the browser's credential. */
 export function passkeyLoginFinish(ceremony: string, credential: unknown): Promise<LoginBody> {
 	return api<LoginBody, 'POST /api/auth/passkey/finish'>('/api/auth/passkey/finish', {
 		method: 'POST',
@@ -53,6 +55,7 @@ export function passkeyLoginFinish(ceremony: string, credential: unknown): Promi
 	});
 }
 
+/** POST /api/auth/login/mfa/passkey/begin (no auth): starts a passkey as the second step of a sign-in. */
 export function passkeyMfaBegin(challenge: string): Promise<PasskeyBegin> {
 	return api<PasskeyBegin, 'POST /api/auth/login/mfa/passkey/begin'>('/api/auth/login/mfa/passkey/begin', {
 		method: 'POST',
@@ -61,6 +64,7 @@ export function passkeyMfaBegin(challenge: string): Promise<PasskeyBegin> {
 	});
 }
 
+/** POST /api/auth/login/mfa/passkey/finish (no auth): finishes the passkey second step. */
 export function passkeyMfaFinish(challenge: string, ceremony: string, credential: unknown): Promise<LoginBody> {
 	return api<LoginBody, 'POST /api/auth/login/mfa/passkey/finish'>('/api/auth/login/mfa/passkey/finish', {
 		method: 'POST',
@@ -69,10 +73,12 @@ export function passkeyMfaFinish(challenge: string, ceremony: string, credential
 	});
 }
 
+/** GET /api/account/passkeys: the person's passkeys. */
 export function listPasskeys(): Promise<PasskeyList> {
 	return api<PasskeyList, 'GET /api/account/passkeys'>('/api/account/passkeys');
 }
 
+/** POST /api/account/passkeys/register/begin: starts registering a named passkey; re-authenticated. */
 export function passkeyRegisterBegin(name: string, proof: OwnProof): Promise<PasskeyBegin> {
 	return api<PasskeyBegin, 'POST /api/account/passkeys/register/begin'>('/api/account/passkeys/register/begin', {
 		method: 'POST',
@@ -80,6 +86,10 @@ export function passkeyRegisterBegin(name: string, proof: OwnProof): Promise<Pas
 	});
 }
 
+/**
+ * POST /api/account/passkeys/register/finish: stores the new passkey; recovery codes come back only when new ones
+ * were made.
+ */
 export function passkeyRegisterFinish(
 	ceremony: string,
 	credential: unknown
@@ -90,6 +100,7 @@ export function passkeyRegisterFinish(
 	);
 }
 
+/** PATCH /api/account/passkeys/{id}: renames a passkey. */
 export function renamePasskey(id: number, name: string): Promise<void> {
 	return api<void, 'PATCH /api/account/passkeys/{id}'>(`/api/account/passkeys/${id}`, {
 		method: 'PATCH',
@@ -97,6 +108,7 @@ export function renamePasskey(id: number, name: string): Promise<void> {
 	});
 }
 
+/** DELETE /api/account/passkeys/{id}: removes a passkey; re-authenticated. */
 export function removePasskey(id: number, proof: OwnProof): Promise<void> {
 	return api<void, 'DELETE /api/account/passkeys/{id}'>(`/api/account/passkeys/${id}`, {
 		method: 'DELETE',
@@ -104,6 +116,7 @@ export function removePasskey(id: number, proof: OwnProof): Promise<void> {
 	});
 }
 
+/** POST /api/account/passkeys/confirm/begin: starts a passkey re-authentication. */
 export function passkeyConfirmBegin(): Promise<PasskeyBegin> {
 	return api<PasskeyBegin, 'POST /api/account/passkeys/confirm/begin'>('/api/account/passkeys/confirm/begin', {
 		method: 'POST',
@@ -111,6 +124,7 @@ export function passkeyConfirmBegin(): Promise<PasskeyBegin> {
 	});
 }
 
+/** POST /api/account/passkeys/confirm/finish: returns a short-lived confirmation that stands for password and code. */
 export function passkeyConfirmFinish(
 	ceremony: string,
 	credential: unknown

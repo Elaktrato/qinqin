@@ -76,10 +76,12 @@ export function fetchSpeech(req: SpeechRequest): Promise<Blob> {
 	return apiBlob('/api/ai/speech', { method: 'POST', body });
 }
 
+/** GET /api/ai/speech: the person's AI speech usage. */
 export function getSpeechUsage(): Promise<SpeechUsage> {
 	return api<SpeechUsage, 'GET /api/ai/speech'>('/api/ai/speech');
 }
 
+/** DELETE /api/ai/speech: deletes the person's stored AI speech. */
 export async function clearSpeech(): Promise<void> {
 	await api<void, 'DELETE /api/ai/speech'>('/api/ai/speech', { method: 'DELETE' });
 }
@@ -170,10 +172,12 @@ export interface CustomPatch {
 	maxOutputTokens?: number;
 }
 
+/** GET /api/ai/providers: the AI providers on offer, built-in and custom. */
 export function getAiProviders(): Promise<ProvidersResponse> {
 	return api<ProvidersResponse, 'GET /api/ai/providers'>('/api/ai/providers');
 }
 
+/** GET /api/ai/status: the person's stored keys, models and active provider. */
 export function getAiStatus(): Promise<AiStatus> {
 	return api<AiStatus, 'GET /api/ai/status'>('/api/ai/status');
 }
@@ -205,16 +209,19 @@ export function testAiKey(provider: string): Promise<AiStatus> {
 	});
 }
 
+/** DELETE /api/ai/keys/{provider}: removes the person's key for a provider. */
 export async function deleteAiKey(provider: string): Promise<void> {
 	await api<void, 'DELETE /api/ai/keys/{provider}'>(`/api/ai/keys/${encodeURIComponent(provider)}`, {
 		method: 'DELETE'
 	});
 }
 
+/** PUT /api/ai/active: picks the provider the AI features use; returns the fresh status. */
 export function setActiveProvider(provider: string): Promise<AiStatus> {
 	return api<AiStatus, 'PUT /api/ai/active'>('/api/ai/active', { method: 'PUT', body: { provider } });
 }
 
+/** POST /api/ai/custom-providers: adds a custom AI endpoint. */
 export function createCustomProvider(input: CustomInput): Promise<ProviderInfo> {
 	return api<ProviderInfo, 'POST /api/ai/custom-providers'>('/api/ai/custom-providers', {
 		method: 'POST',
@@ -222,6 +229,7 @@ export function createCustomProvider(input: CustomInput): Promise<ProviderInfo> 
 	});
 }
 
+/** PATCH /api/ai/custom-providers/{id}: changes a custom endpoint. */
 export function updateCustomProvider(id: string, patch: CustomPatch): Promise<ProviderInfo> {
 	return api<ProviderInfo, 'PATCH /api/ai/custom-providers/{id}'>(
 		`/api/ai/custom-providers/${encodeURIComponent(id)}`,

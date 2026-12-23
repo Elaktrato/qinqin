@@ -4,10 +4,12 @@
 import { dismissKey, setDismissed } from '#lib/placement/offer.ts';
 import { setStarterDismissed, starterDismissKey } from './offer';
 
+/** The localStorage key of the older course-start offer's "Not now" for a workspace. */
 export function courseStartDismissKey(workspaceId: number): string {
 	return `qinqin.courseStart.dismissed.${workspaceId}`;
 }
 
+/** Whether the course-start offer was dismissed in this workspace on this device; false when storage cannot be read. */
 export function isCourseStartDismissed(storage: Storage | null, workspaceId: number): boolean {
 	try {
 		return storage?.getItem(courseStartDismissKey(workspaceId)) === '1';
@@ -16,6 +18,7 @@ export function isCourseStartDismissed(storage: Storage | null, workspaceId: num
 	}
 }
 
+/** Remembers the course-start offer's "Not now" for the workspace; a storage failure is ignored. */
 export function setCourseStartDismissed(storage: Storage | null, workspaceId: number): void {
 	try {
 		storage?.setItem(courseStartDismissKey(workspaceId), '1');
