@@ -1,0 +1,2134 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Erzählen in der Vergangenheit: Perfecto, Indefinido, Imperfecto",
+      "lesson": {
+        "id": "b1-past-narration",
+        "level": "b1",
+        "title": "Erzählen in der Vergangenheit: Perfecto, Indefinido und Imperfecto zusammen",
+        "summary": "Im echten Gespräch mischen sich die drei Vergangenheitszeiten: das Perfecto für heute und diese Woche, das Indefinido für Ereignisse in einer abgeschlossenen Zeit und das Imperfecto für den Hintergrund und die Gewohnheiten drumherum.",
+        "pattern": [
+          "hoy, esta semana, este fin de semana → he ido / ayer, el año pasado, en 2019 → fui",
+          "Ereignis: fui, llegamos, empezó / Hintergrund: hacía calor, había mucha gente, estaba cerrado",
+          "estuve estudiando toda la tarde (abgeschlossener Zeitraum) / estaba estudiando cuando... (im Verlauf)"
+        ],
+        "body": [
+          "Du kennst die drei Vergangenheitszeiten einzeln; jetzt bringst du sie zusammen, denn ein echtes Gespräch braucht alle drei. Este fin de semana he ido a Toledo. — ¿Sí? Yo fui el año pasado con mis padres y hacía un calor horrible. Jedes Verb hat seine eigene Aufgabe. He ido: Este fin de semana ist ein Zeitraum, der für Sprecher in Spanien noch zum Jetzt gehört, also Perfecto, wie bei hoy und esta semana. Fui: El año pasado ist vorbei, also erzählt das Indefinido das Ereignis. Hacía: Die Hitze ist kein Ereignis, sondern die Situation drumherum, also beschreibt sie das Imperfecto. Stell dir bei jedem Verb dieselben zwei Fragen: Ist der Zeitraum noch offen (Perfecto) oder abgeschlossen (Indefinido)? Erzähle ich, was passiert ist (Indefinido oder Perfecto), oder beschreibe ich, wie es war (Imperfecto)?",
+          "Spanier beginnen oft mit einer Neuigkeit im Perfecto und erzählen im Indefinido und Imperfecto weiter, sobald sie das Ganze in eine abgeschlossene Zeit setzen: ¿Sabes qué? Me han ofrecido el trabajo. Me llamaron el viernes: yo estaba en el supermercado y casi no lo oí. Die Neuigkeit (me han ofrecido) zählt jetzt; die Geschichte (me llamaron, estaba, oí) gehört zum Freitag. Mach es genauso: Der erste Satz bringt die Neuigkeit, die Zeitangabe führt dich in die Geschichte.",
+          "Bei estar + Gerundium gilt dieselbe Aufteilung. Estuve haciendo stellt eine Tätigkeit über einen abgeschlossenen Zeitraum dar, oft mit Angabe der Dauer: Ayer estuve estudiando toda la tarde (Gestern habe ich den ganzen Nachmittag gelernt). Estaba haciendo zeigt eine Tätigkeit im Verlauf, als etwas anderes passierte: Estaba estudiando cuando me llamaste. Für heute verwendet man in Spanien das Perfecto: Esta mañana he estado limpiando la casa.",
+          "Der typische Fehler ist, für den ganzen Text eine einzige Zeit zu wählen. Als Deutschsprachiger erzählst du wahrscheinlich ganze Geschichten im Perfecto, so wie mit dem deutschen Perfekt (letztes Jahr bin ich nach Toledo gefahren): El año pasado he ido a Toledo ist in Spanien falsch; zu einer abgeschlossenen Zeit wie el año pasado gehört das Indefinido. Umgekehrt gehört zu hoy und esta semana in Spanien das Perfecto: Hoy fui al médico klingt lateinamerikanisch, kanarisch oder nach dem Nordwesten (Galicien, Asturien, León), nicht nach Madrid. Und nimm estaba + Gerundium nur für das, was gerade im Gang war, nicht für jede Tätigkeit; für einen abgeschlossenen Zeitraum steht estuve. Das Pluscuamperfecto, die Vorvergangenheit, kommt als Nächstes."
+        ],
+        "examples": [
+          {
+            "id": "b1-past-narration-1",
+            "text": "Este fin de semana he ido a Toledo con unos amigos.",
+            "translation": "Dieses Wochenende bin ich mit ein paar Freunden nach Toledo gefahren.",
+            "focus": "Este fin de semana",
+            "distractors": [
+              "El año pasado",
+              "Hace un mes",
+              "En 2019"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-narration-2",
+            "text": "El año pasado fui con mis padres y hacía un calor horrible.",
+            "translation": "Letztes Jahr bin ich mit meinen Eltern hingefahren, und es war furchtbar heiß.",
+            "focus": "fui",
+            "distractors": [
+              "he ido",
+              "voy",
+              "iré"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-narration-3",
+            "text": "Cuando llegamos al museo, estaba cerrado.",
+            "translation": "Als wir am Museum ankamen, war es geschlossen.",
+            "focus": "estaba",
+            "distractors": [
+              "estuvo",
+              "ha estado",
+              "esté"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-narration-4",
+            "text": "Ayer estuve estudiando toda la tarde.",
+            "translation": "Gestern habe ich den ganzen Nachmittag gelernt.",
+            "focus": "estuve estudiando",
+            "distractors": [
+              "he estado estudiando",
+              "estoy estudiando",
+              "estuve estudiar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-narration-5",
+            "text": "Estaba duchándome cuando sonó el móvil.",
+            "translation": "Ich war gerade unter der Dusche, als das Handy klingelte.",
+            "focus": "Estaba duchándome",
+            "distractors": [
+              "Estuve duchándome",
+              "He estado duchándome",
+              "Estoy duchándome"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-narration-6",
+            "text": "Esta mañana he estado limpiando la casa.",
+            "translation": "Heute Morgen habe ich die Wohnung geputzt.",
+            "focus": "Esta mañana",
+            "distractors": [
+              "Ayer por la mañana",
+              "El lunes pasado",
+              "Hace dos semanas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-narration-7",
+            "text": "¿Sabes qué? Me han ofrecido el trabajo.",
+            "translation": "Weißt du was? Sie haben mir die Stelle angeboten.",
+            "focus": "han ofrecido",
+            "distractors": [
+              "han ofrecer",
+              "han ofrecida",
+              "hemos ofrecido"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-narration-8",
+            "text": "Me llamaron el viernes, cuando estaba en el supermercado.",
+            "translation": "Sie haben mich am Freitag angerufen, als ich im Supermarkt war.",
+            "focus": "llamaron",
+            "distractors": [
+              "han llamado",
+              "llamarán",
+              "llamen"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Pluscuamperfecto: die Vorvergangenheit",
+      "lesson": {
+        "id": "b1-pluscuamperfecto",
+        "level": "b1",
+        "title": "Pluscuamperfecto: había hecho",
+        "summary": "Das Pluscuamperfecto, había + Partizip, führt dich von einem Zeitpunkt in der Vergangenheit zurück zu etwas, das schon vorher passiert war: Cuando llegué, la película ya había empezado.",
+        "pattern": [
+          "había, habías, había, habíamos, habíais, habían + Partizip",
+          "Cuando llegué al cine, la película ya había empezado.",
+          "No fui porque había quedado con Ana. / Nunca antes había visto el mar."
+        ],
+        "body": [
+          "Das Pluscuamperfecto besteht aus haber im Imperfecto und dem Partizip, das du schon vom Perfecto kennst: había, habías, había, habíamos, habíais, habían + hablado, comido, visto, hecho. Es entspricht dem deutschen Plusquamperfekt (ich hatte gemacht). Es führt dich von einem Zeitpunkt in der Vergangenheit zurück zu etwas, das zu diesem Zeitpunkt schon abgeschlossen war: Cuando llegué al cine, la película ya había empezado (Als ich ins Kino kam, hatte der Film schon angefangen). Zuerst fing der Film an, dann kam ich. Sagst du ya empezó, stellst du beide Ereignisse nebeneinander, und die Reihenfolge geht verloren.",
+          "Es passt gut zu ya (schon), todavía no (noch nicht), nunca und nunca antes (noch nie): Nunca antes habíamos visto el mar, Todavía no habían cenado. Es ist auch die Zeit der Erklärungen, wenn du den Grund für ein vergangenes Ereignis nennst: No fui a la cena porque había quedado con Ana (Ich bin nicht zum Abendessen gegangen, weil ich mich mit Ana verabredet hatte). Wenn du Ereignisse einfach in ihrer Reihenfolge erzählst, reicht das Indefinido: Llegué, cené y me acosté. Das Pluscuamperfecto brauchst du nur, wenn du in der Zeit zurückgehst.",
+          "Haber und das Partizip bleiben normalerweise zusammen. Objekt- und Reflexivpronomen stehen vor había, nie dazwischen: Me había prestado el libro, Se había ido. Ya, todavía, nunca und antes stehen normalerweise vor había oder nach dem Partizip: Ya habías estado en Sevilla oder Habías estado ya en Sevilla. Ya zwischen den beiden Teilen (habías ya estado) kommt im geschriebenen Spanisch vor, klingt im Gespräch aber gestelzt; nunca an dieser Stelle (había nunca visto) ist falsch. Das Partizip verändert sich nie: la película había empezado, nicht empezada.",
+          "Weil du das Plusquamperfekt aus dem Deutschen kennst (ich hatte gesehen), setzt du das Pluscuamperfecto meist richtig ein. Lass es auch nicht weg: Wo die Reihenfolge zählt, ist das Indefinido (cuando llegué, la película ya empezó) eindeutig falsch. Deine typische Falle ist die Wortstellung. Im Deutschen stehen Wörter zwischen Hilfsverb und Partizip (ich hatte das Meer noch nie gesehen), und so entstehen había nunca visto oder había todavía no cenado. Im Spanischen bleiben die beiden Teile zusammen: nunca había visto, todavía no había cenado. Das Pluscuamperfecto in der indirekten Rede kommt später in dieser Stufe."
+        ],
+        "examples": [
+          {
+            "id": "b1-pluscuamperfecto-1",
+            "text": "Cuando llegué al cine, la película ya había empezado.",
+            "translation": "Als ich ins Kino kam, hatte der Film schon angefangen.",
+            "focus": "había empezado",
+            "distractors": [
+              "ha empezado",
+              "había empezada",
+              "habió empezado"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-pluscuamperfecto-2",
+            "text": "No fui a la cena porque había quedado con Ana.",
+            "translation": "Ich bin nicht zum Abendessen gegangen, weil ich mich mit Ana verabredet hatte.",
+            "focus": "había quedado",
+            "distractors": [
+              "he quedado",
+              "había quedada",
+              "hube quedado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-pluscuamperfecto-3",
+            "text": "Nunca antes habíamos visto el mar.",
+            "translation": "Wir hatten noch nie das Meer gesehen.",
+            "focus": "habíamos",
+            "distractors": [
+              "habemos",
+              "habíanos",
+              "teníamos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-pluscuamperfecto-4",
+            "text": "Mis padres todavía no habían cenado cuando llegué.",
+            "translation": "Meine Eltern hatten noch nicht zu Abend gegessen, als ich ankam.",
+            "focus": "habían cenado",
+            "distractors": [
+              "han cenado",
+              "habían cenados",
+              "habéis cenado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-pluscuamperfecto-5",
+            "text": "¿Ya habías estado en Sevilla antes del viaje?",
+            "translation": "Warst du vor der Reise schon einmal in Sevilla gewesen?",
+            "focus": "Ya habías estado",
+            "distractors": [
+              "Ya habiste estado",
+              "Ya habías estada",
+              "Ya hubiste estado"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-pluscuamperfecto-6",
+            "text": "Le devolví el libro que me había prestado.",
+            "translation": "Ich habe ihm das Buch zurückgegeben, das er mir geliehen hatte.",
+            "focus": "me había prestado",
+            "distractors": [
+              "había me prestado",
+              "había prestádome",
+              "me había prestada"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-pluscuamperfecto-7",
+            "text": "Estaba cansadísima porque había dormido muy mal.",
+            "translation": "Ich war todmüde, weil ich sehr schlecht geschlafen hatte.",
+            "focus": "había dormido",
+            "distractors": [
+              "ha dormido",
+              "había dormida",
+              "había durmido"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Llevar, seguir und ir + Gerundium",
+      "lesson": {
+        "id": "b1-gerund-periphrases",
+        "level": "b1",
+        "title": "Llevar, seguir und ir + Gerundium",
+        "summary": "Llevar + Zeit + Gerundium sagt, wie lange etwas schon andauert (llevo tres años viviendo aquí), seguir + Gerundium, dass es noch andauert (sigo trabajando allí), und ir + Gerundium, dass es nach und nach vorangeht (voy entendiendo).",
+        "pattern": [
+          "llevar + Zeit + Gerundium: Llevo tres años viviendo en Madrid. / llevar + Zeit + sin + Infinitiv",
+          "seguir + Gerundium: Sigo trabajando allí. / seguir sin + Infinitiv: Sigo sin entenderlo.",
+          "ir + Gerundium: Poco a poco voy entendiendo."
+        ],
+        "body": [
+          "Um zu sagen, wie lange etwas bis jetzt schon andauert, verwendet das Spanische llevar im Präsens + Zeitangabe + Gerundium: Llevo tres años viviendo en Madrid (Ich wohne seit drei Jahren in Madrid), Llevamos una hora esperándote (Wir warten seit einer Stunde auf dich). Die Zeitangabe kann auch nach dem Gerundium stehen: Llevo viviendo tres años en Madrid. Pronomen hängen sich ans Gerundium (esperándote) oder stehen vor llevar (te llevamos esperando una hora). Für einen Zustand statt einer Tätigkeit geht llevar auch ohne Gerundium: Llevo tres años en Madrid. In einer Erzählung in der Vergangenheit nimmst du llevaba: Cuando la conocí, llevaba cinco años trabajando en Londres. Die anderen Möglichkeiten kennst du schon, und sie sind ebenfalls richtig: Vivo en Madrid desde hace tres años, Hace tres años que vivo en Madrid.",
+          "Für etwas, das seit einer bestimmten Zeit nicht mehr passiert, nimmst du llevar + Zeit + sin + Infinitiv: Mi hermano lleva dos semanas sin fumar (Mein Bruder raucht seit zwei Wochen nicht mehr). Seguir + Gerundium sagt, dass etwas noch andauert: Sigo trabajando en la misma empresa (Ich arbeite immer noch in derselben Firma). Seguir sin + Infinitiv sagt, dass etwas immer noch nicht passiert ist: ¿Seguís sin tener coche? Seguir hat einen Stammwechsel (e zu i): sigo, sigues, sigue, seguimos, seguís, siguen.",
+          "Ir + Gerundium beschreibt einen allmählichen Fortschritt, etwas, das nach und nach geschieht: Poco a poco voy entendiendo el subjuntivo, La ciudad va cambiando. Achtung, ohne a: voy entendiendo, nicht voy a entendiendo; das vermischt es mit ir a + Infinitiv für Pläne.",
+          "Im Deutschen sagst du einfach „ich wohne seit drei Jahren hier“, im Präsens. Die spanische Entsprechung vivo aquí desde hace tres años ist richtig, und viele Deutschsprachige bleiben dabei und verwenden llevar nie. Probier es aus: In Spanien ist llevo tres años viviendo aquí die natürlichste Art zu sagen, wie lange schon. Vermeide dagegen das Perfecto + Gerundium (he estado viviendo aquí tres años): Der Satz ist grammatisch, klingt aber übersetzt und kann andeuten, dass die drei Jahre vorbei sind. Und nach seguir steht das Gerundium, nicht a + Infinitiv: sigo trabajando, nicht sigo a trabajar."
+        ],
+        "examples": [
+          {
+            "id": "b1-gerund-periphrases-1",
+            "text": "Llevo tres años viviendo en Madrid.",
+            "translation": "Ich wohne seit drei Jahren in Madrid.",
+            "focus": "viviendo",
+            "distractors": [
+              "vivir",
+              "vivido",
+              "vivo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-periphrases-2",
+            "text": "Llevamos una hora esperándote.",
+            "translation": "Wir warten seit einer Stunde auf dich.",
+            "focus": "esperándote",
+            "distractors": [
+              "esperarte",
+              "esperadote",
+              "esperando a te"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-periphrases-3",
+            "text": "Mi hermano lleva dos semanas sin fumar.",
+            "translation": "Mein Bruder raucht seit zwei Wochen nicht mehr.",
+            "focus": "sin fumar",
+            "distractors": [
+              "no fumando",
+              "sin fumando",
+              "sin fumado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-periphrases-4",
+            "text": "Sigo trabajando en la misma empresa.",
+            "translation": "Ich arbeite immer noch in derselben Firma.",
+            "focus": "Sigo trabajando",
+            "distractors": [
+              "Sigo a trabajar",
+              "Sigo trabajar",
+              "Sigo de trabajar"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-periphrases-5",
+            "text": "¿Seguís sin tener coche?",
+            "translation": "Habt ihr immer noch kein Auto?",
+            "focus": "Seguís",
+            "distractors": [
+              "Siguéis",
+              "Seguéis",
+              "Siguís"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-periphrases-6",
+            "text": "Poco a poco voy entendiendo el subjuntivo.",
+            "translation": "Nach und nach verstehe ich den Subjuntivo immer besser.",
+            "focus": "voy entendiendo",
+            "distractors": [
+              "voy a entendiendo",
+              "voy entender",
+              "voy entendido"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-periphrases-7",
+            "text": "Cuando la conocí, llevaba cinco años trabajando en Londres.",
+            "translation": "Als ich sie kennenlernte, arbeitete ich schon seit fünf Jahren in London.",
+            "focus": "llevaba",
+            "distractors": [
+              "llevo",
+              "llevé",
+              "ha llevado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Futur und Futur II der Vermutung",
+      "lesson": {
+        "id": "b1-future-probability",
+        "level": "b1",
+        "title": "Estará en el atasco: das Futur für Vermutungen",
+        "summary": "Mit dem Futur vermutet das Spanische etwas über die Gegenwart (estará en un atasco, er steckt wohl im Stau), mit dem Futur II, habré + Partizip, etwas, das gerade passiert ist; das Futur II sagt auch, was bis zu einem Zeitpunkt in der Zukunft fertig sein wird.",
+        "pattern": [
+          "Vermutung über jetzt: Estará en un atasco. Tendrá unos cuarenta años.",
+          "habré, habrás, habrá, habremos, habréis, habrán + Partizip",
+          "Vermutung über heute: Habrá salido ya. / bis dahin fertig: Para junio habré terminado."
+        ],
+        "body": [
+          "Du kennst das Futur für das, was passieren wird. Es hat eine zweite, sehr häufige Aufgabe: Vermutungen über die Gegenwart. Juan no ha llegado todavía. Estará en un atasco heißt „er steckt wohl im Stau“; über die Zukunft sagt das nichts. Genauso: ¿Cuántos años tiene? — Tendrá unos cuarenta (Er dürfte um die vierzig sein). ¿Qué hora es? — Serán las cinco (Es wird so gegen fünf sein). In Fragen bedeutet es „ich frage mich“: ¿Dónde estará mi móvil? (Wo ist bloß mein Handy?). Wenn du dir sicher bist, nimm das Präsens: Está en un atasco.",
+          "Das Futur II besteht aus haber im Futur + Partizip: habré, habrás, habrá, habremos, habréis, habrán + salido, hecho, visto. Es vermutet etwas, das gerade passiert ist, und in Spanien ist es die natürliche Vermutung über heute, weil es zum Perfecto passt: Ha llegado ya (sicher) wird zu Habrá llegado ya (wahrscheinlich). No contesta al móvil. Se habrá quedado sin batería (Ihr Akku ist wohl leer). ¿Quién habrá llamado a estas horas? (Wer kann um diese Uhrzeit angerufen haben?)",
+          "Es hat auch seine wörtliche Bedeutung, wie das deutsche Futur II (ich werde gemacht haben): eine Handlung, die vor einem Zeitpunkt in der Zukunft abgeschlossen sein wird. Para junio habré terminado la tesis (Bis Juni werde ich meine Doktorarbeit abgeschlossen haben). Para + Zeitangabe (para junio, para el lunes) ist der typische Begleiter.",
+          "Das Deutsche hat dasselbe Mittel (er wird wohl zu Hause sein), aber du sagst meist einfach „er ist wohl zu Hause“ und meidest deshalb auch das spanische Futur. Probablemente + Präsens (probablemente está en casa) ist richtig, aber Spanier sagen estará en casa. Probier es immer dann aus, wenn du „wohl“ oder „wahrscheinlich“ sagen würdest, und lies estará hier nicht als echte Zukunft. Vermutungen über die Vergangenheit mit dem Konditional (serían las tres) kommen zwei Lektionen später."
+        ],
+        "examples": [
+          {
+            "id": "b1-future-probability-1",
+            "text": "Juan no ha llegado todavía. Estará en un atasco.",
+            "translation": "Juan ist noch nicht da. Er steckt wohl im Stau.",
+            "focus": "Estará",
+            "distractors": [
+              "Estaría",
+              "Estuvo",
+              "Esté"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-probability-2",
+            "text": "No sé cuántos años tiene; tendrá unos cuarenta.",
+            "translation": "Ich weiß nicht, wie alt er ist; er dürfte um die vierzig sein.",
+            "focus": "tendrá",
+            "distractors": [
+              "tenerá",
+              "tenía",
+              "tenga"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-probability-3",
+            "text": "Son las diez. Habrá salido ya del trabajo.",
+            "translation": "Es ist zehn Uhr. Sie wird schon von der Arbeit weg sein.",
+            "focus": "Habrá salido",
+            "distractors": [
+              "Haberá salido",
+              "Habrá salida",
+              "Habrá saliendo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-probability-4",
+            "text": "No contesta al móvil. Se habrá quedado sin batería.",
+            "translation": "Sie geht nicht ans Handy. Ihr Akku ist wohl leer.",
+            "focus": "habrá quedado",
+            "distractors": [
+              "habrá quedada",
+              "haya quedado",
+              "habrá quedando"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-probability-5",
+            "text": "Para junio habré terminado la tesis.",
+            "translation": "Bis Juni werde ich meine Doktorarbeit abgeschlossen haben.",
+            "focus": "habré terminado",
+            "distractors": [
+              "he terminado",
+              "habré terminando",
+              "haya terminado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-probability-6",
+            "text": "¿Quién habrá llamado a estas horas?",
+            "translation": "Wer kann um diese Uhrzeit angerufen haben?",
+            "focus": "habrá llamado",
+            "distractors": [
+              "habrá llamada",
+              "ha llamará",
+              "habrán llamado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-probability-7",
+            "text": "—¿Qué hora es? —No sé, serán las cinco.",
+            "translation": "„Wie spät ist es?“ – „Ich weiß nicht, es wird so gegen fünf sein.“",
+            "focus": "serán",
+            "distractors": [
+              "serían",
+              "estarán",
+              "será"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Ser und estar: Passiv, Ergebnisse und Veranstaltungen",
+      "lesson": {
+        "id": "b1-ser-estar-advanced",
+        "level": "b1",
+        "title": "Ser und estar: Passiv, Ergebnisse und Veranstaltungen",
+        "summary": "Ser + Partizip bildet das formelle Passiv (el puente fue construido en 1880), estar + Partizip den Zustand danach (está terminado); Veranstaltungen finden mit ser statt (el concierto es en el Teatro Real), und estar de beschreibt vorübergehende Jobs und Zustände.",
+        "pattern": [
+          "ser + Partizip = Passiv (Handlung): El puente fue construido en 1880.",
+          "estar + Partizip = Ergebnis (Zustand): El puente ya está terminado.",
+          "Veranstaltung + ser + Ort/Zeit: La fiesta es en mi casa. / estar de vacaciones, de camarero, de mal humor"
+        ],
+        "body": [
+          "Ser + Partizip bildet das Passiv, das eine Handlung aus der Sicht dessen erzählt, was sie betrifft: El puente fue construido en 1880 (Die Brücke wurde 1880 gebaut). Das Partizip richtet sich wie ein Adjektiv nach dem Substantiv (la catedral fue construida), und wer handelt, wird, falls genannt, mit por angeschlossen: fue diseñado por un ingeniero francés. Dieses Passiv gehört zum formellen und geschriebenen Spanisch: Nachrichten, Geschichtsbücher, Reiseführer. Im Gespräch sagen Spanier lieber einen aktiven Satz (construyeron el puente en 1880) oder verwenden se (el puente se construyó en 1880).",
+          "Estar + Partizip beschreibt den Zustand, der aus einer Handlung entsteht: El puente ya está terminado (Die Brücke ist jetzt fertig), La tienda está cerrada, Los deberes están hechos. Vergleiche: La puerta fue abierta por el portero (eine Handlung, formell) und La puerta está abierta (ein Zustand, alltäglich). Hier hilft dir das Deutsche: Das werden-Passiv entspricht ser + Partizip (die Brücke wurde gebaut, fue construido), das sein-Passiv entspricht estar + Partizip (die Brücke ist gebaut, está construido). Frag dich also, ob du die Handlung (wurde) oder das Ergebnis (ist) meinst.",
+          "Du weißt, dass estar den Ort von Personen und Dingen angibt. Bei Veranstaltungen ist es anders: Wo und wann eine Veranstaltung stattfindet, sagt das Spanische mit ser. El concierto es en el Teatro Real, La reunión es a las diez, ¿Dónde es la fiesta? Aber ¿Dónde está el Teatro Real?, denn das Theater ist ein Gebäude, keine Veranstaltung.",
+          "Estar de + Substantiv beschreibt einen vorübergehenden Job oder eine vorübergehende Situation: Este verano mi primo está de camarero en Ibiza (er jobbt als Kellner), Estamos de vacaciones, Hoy mi jefe está de mal humor. Vergleiche es camarero, seinen eigentlichen Beruf. Deine typische Falle: Du verwendest das ser-Passiv so oft wie im Deutschen das werden-Passiv (fue decidido, es hablado), wo das Spanische se decidió oder se habla oder einen aktiven Satz vorzieht. Das Passiv mit se kommt später in dieser Stufe noch einmal."
+        ],
+        "examples": [
+          {
+            "id": "b1-ser-estar-advanced-1",
+            "text": "El puente fue construido en 1880.",
+            "translation": "Die Brücke wurde 1880 gebaut.",
+            "focus": "fue construido",
+            "distractors": [
+              "estaba construyendo",
+              "fue construida",
+              "era construyendo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ser-estar-advanced-2",
+            "text": "Ahora el puente ya está terminado.",
+            "translation": "Jetzt ist die Brücke fertig.",
+            "focus": "está",
+            "distractors": [
+              "es",
+              "hay",
+              "estuvo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ser-estar-advanced-3",
+            "text": "El concierto es en el Teatro Real.",
+            "translation": "Das Konzert ist im Teatro Real.",
+            "focus": "es",
+            "distractors": [
+              "está",
+              "hay",
+              "estará"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ser-estar-advanced-4",
+            "text": "¿Dónde es la boda de Marta?",
+            "translation": "Wo ist Martas Hochzeit?",
+            "focus": "es",
+            "distractors": [
+              "está",
+              "hay",
+              "esté"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ser-estar-advanced-5",
+            "text": "Este verano mi primo está de camarero en Ibiza.",
+            "translation": "Diesen Sommer jobbt mein Cousin als Kellner auf Ibiza.",
+            "focus": "está de camarero",
+            "distractors": [
+              "es de camarero",
+              "está camarero",
+              "es en camarero"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ser-estar-advanced-6",
+            "text": "Estamos de vacaciones hasta el lunes.",
+            "translation": "Wir sind bis Montag im Urlaub.",
+            "focus": "Estamos de vacaciones",
+            "distractors": [
+              "Somos de vacaciones",
+              "Estamos en vacación",
+              "Estamos vacaciones"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ser-estar-advanced-7",
+            "text": "Hoy mi jefe está de mal humor.",
+            "translation": "Mein Chef hat heute schlechte Laune.",
+            "focus": "está",
+            "distractors": [
+              "es",
+              "tiene",
+              "hay"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Konditional: Hypothesen und Vermutungen",
+      "lesson": {
+        "id": "b1-conditional",
+        "level": "b1",
+        "title": "Konditional: Hypothesen, Vermutungen und die Zukunft in der Vergangenheit",
+        "summary": "Der Konditional sagt, was passieren würde (en tu lugar, no lo haría), vermutet etwas über die Vergangenheit (serían las tres) und drückt die Zukunft aus der Sicht der Vergangenheit aus (dijo que vendría). Habría hecho ist der Konditional II.",
+        "pattern": [
+          "-ía, -ías, -ía, -íamos, -íais, -ían an den Infinitiv (oder den Futurstamm): hablaría, haríais",
+          "Hypothese: En tu lugar, no lo haría. / Vermutung über die Vergangenheit: Serían las tres.",
+          "Zukunft in der Vergangenheit: Dijo que vendría. / habría + Partizip: Habría preferido quedarme."
+        ],
+        "body": [
+          "Den Konditional verwendest du schon für höfliche Bitten (¿Podrías...?) und Ratschläge (deberías). Seine Endungen -ía, -ías, -ía, -íamos, -íais, -ían hängen am ganzen Infinitiv (hablaría, comeríais), und die unregelmäßigen Verben nehmen die Stämme des Futurs: tendría, vendría, saldría, pondría, podría, sabría, querría, habría, haría, diría. Achte auf die vosotros-Form: haríais, tendríais, mit Akzent auf dem í.",
+          "Seine Hauptaufgabe sind Hypothesen, also was in einer nicht realen Situation passieren würde: Yo, en tu lugar, no lo haría (Ich an deiner Stelle würde es nicht tun); Con más dinero, viajaríamos por todo el mundo; ¿Qué haríais vosotros en mi situación? Wie das Futur für die Gegenwart drückt der Konditional Vermutungen über die Vergangenheit aus: Serían las tres cuando llegó (Es wird so gegen drei gewesen sein, als er kam), im Gegensatz zu Eran las tres (das weiß ich). Und er ist die Zukunft, von einem Zeitpunkt in der Vergangenheit aus gesehen: Me dijo que vendría a la fiesta (Er hat mir gesagt, dass er zur Party kommen würde).",
+          "Der Konditional II, habría + Partizip, sagt, was passiert wäre; vorerst reicht es, ihn zu erkennen: Habría preferido quedarme en casa (Ich wäre lieber zu Hause geblieben).",
+          "Im Deutschen bildest du den Konditional meist mit „würde“ + Infinitiv und suchst deshalb ein zusätzliches Verb; das Spanische hat ein einziges Wort: „würde machen“ ist haría. Für Gewohnheiten in der Vergangenheit steht dagegen nicht der Konditional, sondern das Imperfecto: „Als Kind bin ich jeden Sommer ins Dorf gefahren“ heißt iba, nicht iría. Si-Sätze (si tuviera dinero, viajaría) kommen nach dem Imperfekt des Subjuntivo."
+        ],
+        "examples": [
+          {
+            "id": "b1-conditional-1",
+            "text": "Yo, en tu lugar, no lo haría.",
+            "translation": "Ich an deiner Stelle würde es nicht tun.",
+            "focus": "haría",
+            "distractors": [
+              "hacería",
+              "haré",
+              "haga"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-2",
+            "text": "Con más dinero, viajaríamos por todo el mundo, pero no lo tenemos.",
+            "translation": "Mit mehr Geld würden wir um die ganze Welt reisen, aber wir haben es nicht.",
+            "focus": "viajaríamos",
+            "distractors": [
+              "viajaremos",
+              "viajaríamo",
+              "viajeríamos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-3",
+            "text": "Serían las tres cuando llegó a casa.",
+            "translation": "Es wird so gegen drei gewesen sein, als er nach Hause kam.",
+            "focus": "Serían",
+            "distractors": [
+              "Serán",
+              "Estarían",
+              "Sería"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-4",
+            "text": "Me dijo que vendría a la fiesta.",
+            "translation": "Er hat mir gesagt, dass er zur Party kommen würde.",
+            "focus": "vendría",
+            "distractors": [
+              "venería",
+              "vinería",
+              "vendriá"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-5",
+            "text": "¿Qué haríais vosotros en mi situación?",
+            "reading": "/ke aˈɾiajs βoˈsotɾos en mi sitwaˈθjon/",
+            "translation": "Was würdet ihr in meiner Lage tun?",
+            "focus": "haríais",
+            "distractors": [
+              "hacerías",
+              "harías",
+              "haríamos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-6",
+            "text": "De pequeño, todos los veranos iba al pueblo de mis abuelos.",
+            "translation": "Als Kind bin ich jeden Sommer ins Dorf meiner Großeltern gefahren.",
+            "focus": "iba",
+            "distractors": [
+              "iría",
+              "voy",
+              "iré"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-7",
+            "text": "Habría preferido quedarme en casa.",
+            "translation": "Ich wäre lieber zu Hause geblieben.",
+            "focus": "Habría preferido",
+            "distractors": [
+              "Haría preferido",
+              "Habría preferida",
+              "Habría preferir"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Relativsätze mit Präposition: en el que",
+      "lesson": {
+        "id": "b1-relatives-extended",
+        "level": "b1",
+        "title": "Relativsätze mit Präposition: en el que, con quien",
+        "summary": "Nach einer Präposition steht im Spanischen el que, la que, los que, las que (la empresa en la que trabajo) oder bei Personen quien (la persona con quien hablé). Die Präposition steht immer vorn, nie am Ende.",
+        "pattern": [
+          "Präposition + el/la/los/las + que: la empresa en la que trabajo, el chico con el que sale",
+          "Personen: con quien, de quienes / ohne Substantiv: los que vinieron, la que está allí",
+          "lo que oder lo cual für einen ganzen Gedanken: Llegó tarde, lo cual me molestó."
+        ],
+        "body": [
+          "Du kennst que, donde und lo que. Wenn der Relativsatz eine Präposition braucht, steht im Spanischen zuerst die Präposition, dann der Artikel, dann que: la empresa en la que trabajo (die Firma, in der ich arbeite), el chico con el que sale mi hermana (der Junge, mit dem meine Schwester zusammen ist), los amigos de los que te hablé (die Freunde, von denen ich dir erzählt habe). Der Artikel richtet sich nach dem Substantiv, auf das er sich bezieht: el chico → el que, la empresa → la que, los amigos → los que. Nach en kannst du den Artikel auch weglassen (la empresa en que trabajo) oder bei Orten donde verwenden (la empresa donde trabajo).",
+          "Bei Personen kann quien (Plural quienes) nach einer Präposition el que ersetzen, in etwas gepflegterem Stil: la persona con quien hablé, los vecinos de quienes te hablé. Quien hat nie einen Artikel und steht nie direkt nach einem Substantiv in einem Relativsatz ohne Kommas (im Spanischen hat ein einschränkender, notwendiger Relativsatz kein Komma): Sag el chico que vino, nicht el chico quien vino. Nach einem Komma, in gepflegtem Stil, geht es: Mi hermano, quien vive en Bilbao, viene mañana.",
+          "El que, la que, los que, las que funktionieren auch ohne Substantiv und bedeuten „derjenige, der“, „diejenige, die“, „diejenigen, die“: Los que vinieron ayer eran compañeros de Luis, La que está allí es mi jefa, Me gusta más el que compraste ayer. Lo que bezieht sich auf einen Gedanken, nicht auf ein Substantiv: No entiendo lo que dices. Nach einem Komma, um auf einen ganzen Satz zurückzuverweisen, sind lo que und lo cual beide richtig, lo cual ist formeller: Llegó tarde, lo cual me molestó mucho.",
+          "Mit der Präposition hast du kaum Probleme, denn auch im Deutschen steht sie vorn (die Firma, in der ich arbeite). Lass sie nur nie weg (la empresa que trabajo ist falsch), und ans Ende des Satzes gehört sie im Spanischen nie. Deine Falle ist der Artikel: Du wählst ihn nach dem deutschen Genus und sagst la carta en el que te lo explicaba, weil der Brief im Deutschen männlich ist. Richte dich nach dem spanischen Substantiv: la carta en la que. Der Subjuntivo in Relativsätzen (busco un piso que tenga terraza) kommt nach den Lektionen zum Subjuntivo."
+        ],
+        "examples": [
+          {
+            "id": "b1-relatives-extended-1",
+            "text": "La empresa en la que trabajo está en Alcobendas.",
+            "translation": "Die Firma, in der ich arbeite, ist in Alcobendas.",
+            "focus": "en la que",
+            "distractors": [
+              "que",
+              "la que",
+              "en el que"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relatives-extended-2",
+            "text": "El chico con el que sale mi hermana es médico.",
+            "translation": "Der Typ, mit dem meine Schwester zusammen ist, ist Arzt.",
+            "focus": "con el que",
+            "distractors": [
+              "con la que",
+              "que",
+              "con lo que"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relatives-extended-3",
+            "text": "Estos son los amigos de los que te hablé.",
+            "translation": "Das sind die Freunde, von denen ich dir erzählt habe.",
+            "focus": "de los que",
+            "distractors": [
+              "que",
+              "de las que",
+              "de lo que"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relatives-extended-4",
+            "text": "La persona con quien hablé no sabía nada.",
+            "translation": "Die Person, mit der ich gesprochen habe, wusste nichts.",
+            "focus": "quien",
+            "distractors": [
+              "el que",
+              "quienes",
+              "cual"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relatives-extended-5",
+            "text": "Los que vinieron ayer eran compañeros de Luis.",
+            "translation": "Die, die gestern gekommen sind, waren Kollegen von Luis.",
+            "focus": "Los que",
+            "distractors": [
+              "Los cuales",
+              "Lo que",
+              "Que"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relatives-extended-6",
+            "text": "Llegó tarde, lo cual me molestó mucho.",
+            "translation": "Er kam zu spät, was mich sehr geärgert hat.",
+            "focus": "lo cual",
+            "distractors": [
+              "el cual",
+              "que",
+              "cual"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relatives-extended-7",
+            "text": "La que está allí es mi jefa.",
+            "translation": "Die da drüben ist meine Chefin.",
+            "focus": "La que",
+            "distractors": [
+              "Lo que",
+              "La cual",
+              "Que"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Präsens des Subjuntivo: die Formen",
+      "lesson": {
+        "id": "b1-subjunctive-forms",
+        "level": "b1",
+        "title": "Präsens des Subjuntivo: die Formen",
+        "summary": "Im Präsens des Subjuntivo tauscht die Endung ihren Vokal (hable, coma, viva), unregelmäßige Verben bauen auf der yo-Form auf (tenga, haga, diga), und sechs Verben haben eigene Formen: sea, vaya, esté, dé, sepa, haya. Im Imperativ mit usted und im verneinten Imperativ kennst du ihn schon.",
+        "pattern": [
+          "-ar → -e: hable, hables, hable, hablemos, habléis, hablen / -er, -ir → -a: coma, viva, comáis",
+          "yo-Form: tengo → tenga, hago → haga, conozco → conozca / ser → sea, ir → vaya, saber → sepa",
+          "Stammwechsel: quiera, pueda; -ir: pidamos, durmáis, sintáis / Schreibung: busque, llegue, empiece"
+        ],
+        "body": [
+          "Das Spanische hat eine zweite Reihe von Präsensformen, den Subjuntivo, der nach bestimmten Verben und Ausdrücken steht; die Verwendungen beginnen in der nächsten Lektion. Lern zuerst die Formen. Du kennst mehr davon, als du denkst: Jeder Imperativ mit usted (hable, tenga, vaya) und jeder verneinte Imperativ (no hables, no comáis) ist ein Präsens des Subjuntivo. Die Regel ist der umgekehrte Vokal: -ar-Verben bekommen -e (hable, hables, hable, hablemos, habléis, hablen), -er- und -ir-Verben bekommen -a (coma, comas, coma, comamos, comáis, coman; viva, vivas, viva, vivamos, viváis, vivan).",
+          "Unregelmäßige Verben gehen von der yo-Form des Präsens aus, streichen das -o und hängen die Endungen an: tengo → tenga, hago → haga, digo → diga, salgo → salga, pongo → ponga, conozco → conozca, veo → vea. Sechs Verben halten sich nicht an diese Regel und müssen gelernt werden: ser → sea, ir → vaya, estar → esté, dar → dé, saber → sepa, haber → haya.",
+          "Verben mit Stammwechsel behalten den Wechsel des Präsens in denselben Formen, die im Schema einen Stiefel bilden (alle außer nosotros und vosotros): quiera, quieras, quiera, queramos, queráis, quieran; pueda, podamos. Die -ir-Verben ändern sich auch bei nosotros und vosotros, mit e → i und o → u: pedir → pida, pidamos, pidáis; dormir → duerma, durmamos, durmáis; sentir → sienta, sintamos, sintáis. Schreibänderungen erhalten den Klang des Konsonanten: buscar → busque, llegar → llegue, empezar → empiece, coger → coja.",
+          "Den Konjunktiv kennst du aus dem Deutschen vor allem aus der indirekten Rede (er sagt, er sei krank), und du erwartest vielleicht, dass der spanische Subjuntivo dasselbe tut. Das tut er nicht; seine Verwendungen sind völlig andere. Lass dich auch nicht dazu verleiten, die neuen Formen zu überspringen und überall den Indikativ zu nehmen. Üb die Formen mit den Imperativen, die du schon kennst; die nächsten Lektionen zeigen dann, wann du sie brauchst."
+        ],
+        "examples": [
+          {
+            "id": "b1-subjunctive-forms-1",
+            "text": "No habléis tan alto, que está durmiendo el niño.",
+            "translation": "Redet nicht so laut, das Kind schläft.",
+            "focus": "habléis",
+            "distractors": [
+              "hablad",
+              "hablíais",
+              "hablaseis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-forms-2",
+            "text": "No comas tanto chocolate.",
+            "translation": "Iss nicht so viel Schokolade.",
+            "focus": "comas",
+            "distractors": [
+              "comeas",
+              "comé",
+              "comis"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-forms-3",
+            "text": "Tenga cuidado con el escalón, señora.",
+            "translation": "Passen Sie auf die Stufe auf, meine Dame.",
+            "focus": "Tenga",
+            "distractors": [
+              "Tened",
+              "Tena",
+              "Tenge"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-forms-4",
+            "text": "No le des más vueltas.",
+            "translation": "Zerbrich dir nicht weiter den Kopf darüber.",
+            "focus": "des",
+            "distractors": [
+              "dés",
+              "dees",
+              "dad"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-forms-5",
+            "text": "No seáis tan pesados.",
+            "translation": "Seid nicht so nervig.",
+            "focus": "seáis",
+            "distractors": [
+              "sed",
+              "seas",
+              "seís"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-forms-6",
+            "text": "Vaya todo recto y gire a la izquierda.",
+            "translation": "Gehen Sie geradeaus und biegen Sie links ab.",
+            "focus": "Vaya",
+            "distractors": [
+              "Va",
+              "Vaye",
+              "Ida"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-forms-7",
+            "text": "No pidáis más vino, por favor.",
+            "translation": "Bestellt bitte keinen Wein mehr.",
+            "focus": "pidáis",
+            "distractors": [
+              "pedáis",
+              "pidéis",
+              "pedid"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-forms-8",
+            "text": "No busques excusas.",
+            "reading": "/no ˈβuskes eksˈkusas/",
+            "translation": "Such keine Ausreden.",
+            "focus": "busques",
+            "distractors": [
+              "buskes",
+              "busces",
+              "buscues"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Subjuntivo: Wünsche und ojalá",
+      "lesson": {
+        "id": "b1-subjunctive-wishes",
+        "level": "b1",
+        "title": "Subjuntivo für Wünsche: quiero que vengas, ojalá",
+        "summary": "Wenn du etwas für jemand anderen willst, hoffst oder vorziehst, nimm que + Subjuntivo (quiero que vengas); für dich selbst den Infinitiv (quiero venir). Ojalá und die festen Wunschformeln Spaniens (¡que aproveche!) stehen ebenfalls mit dem Subjuntivo.",
+        "pattern": [
+          "anderes Subjekt: Quiero que vengas. / gleiches Subjekt: Quiero venir.",
+          "querer, esperar, preferir, desear + que + Subjuntivo / Ojalá + Subjuntivo",
+          "¡Que aproveche! ¡Que te mejores! ¡Que lo paséis bien! ¡Que tengas buen viaje!"
+        ],
+        "body": [
+          "Die erste Verwendung des Subjuntivo sind Wünsche für andere. Nach querer, esperar (hoffen), preferir und desear steht que + Subjuntivo, wenn die Person, die wünscht, und die Person, die handeln soll, verschieden sind: Quiero que vengas a mi cumpleaños (Ich möchte, dass du zu meinem Geburtstag kommst), Mis padres prefieren que cenemos en casa, Esperamos que tengáis buen viaje. Ist es dieselbe Person, nimm den Infinitiv, ohne que: Quiero ir al concierto (Ich will ins Konzert gehen), Espero aprobar. Die Regel ist einfach: ein Subjekt, Infinitiv; zwei Subjekte, que + Subjuntivo.",
+          "Ojalá, aus einer arabischen Wendung mit der Bedeutung „so Gott will“, drückt eine Hoffnung aus, wie das deutsche „hoffentlich“, und steht immer mit dem Subjuntivo: Ojalá haga buen tiempo el sábado (Hoffentlich ist am Samstag schönes Wetter), Ojalá no llueva.",
+          "In Spanien gibt es viele feste Wunschformeln, die einfach aus que + Subjuntivo bestehen; das Verb des Wünschens fällt weg: ¡Que aproveche! (Guten Appetit!, zu Leuten, die gerade essen), ¡Que te mejores! (Gute Besserung!), ¡Que lo paséis bien! (Viel Spaß!), ¡Que tengas buen viaje! (Gute Reise!), ¡Que descanses! Lern sie als feste Wendungen; sie gehören zum Alltagsspanisch.",
+          "Mit „ich will, dass du kommst“ hast du schon das richtige Gerüst: quiero que. Aber nach que steht nicht der Indikativ wie im deutschen dass-Satz (quiero que tú vienes ist falsch), sondern der Subjuntivo: quiero que vengas. Manchmal rutscht dir auch der Infinitiv für eine andere Person heraus (quiero venir im Sinne von „ich will, dass du kommst“); bei zwei Personen ist que Pflicht. Ojalá mit dem Imperfekt des Subjuntivo (ojalá tuviera tiempo) wartet auf die Lektion dazu."
+        ],
+        "examples": [
+          {
+            "id": "b1-subjunctive-wishes-1",
+            "text": "Quiero que vengas a mi cumpleaños.",
+            "translation": "Ich möchte, dass du zu meinem Geburtstag kommst.",
+            "focus": "vengas",
+            "distractors": [
+              "vienes",
+              "venir",
+              "vendrás"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-wishes-2",
+            "text": "Quiero ir al concierto.",
+            "translation": "Ich will ins Konzert gehen.",
+            "focus": "ir",
+            "distractors": [
+              "vaya",
+              "voy",
+              "que voy"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-wishes-3",
+            "text": "Mis padres prefieren que cenemos en casa.",
+            "translation": "Meine Eltern wollen lieber, dass wir zu Hause zu Abend essen.",
+            "focus": "cenemos",
+            "distractors": [
+              "cenamos",
+              "cenar",
+              "cenaremos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-wishes-4",
+            "text": "Ojalá haga buen tiempo el sábado.",
+            "translation": "Hoffentlich ist am Samstag schönes Wetter.",
+            "focus": "haga",
+            "distractors": [
+              "hace",
+              "hará",
+              "hago"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-wishes-5",
+            "text": "¡Que aproveche!",
+            "translation": "Guten Appetit!",
+            "focus": "aproveche",
+            "distractors": [
+              "aprovecha",
+              "aprovechar",
+              "aprovechará"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-wishes-6",
+            "text": "¡Que te mejores pronto!",
+            "translation": "Werd schnell wieder gesund!",
+            "focus": "mejores",
+            "distractors": [
+              "mejoras",
+              "mejorar",
+              "mejorarás"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-wishes-7",
+            "text": "¡Que lo paséis muy bien en la boda!",
+            "translation": "Habt viel Spaß auf der Hochzeit!",
+            "focus": "paséis",
+            "distractors": [
+              "pasáis",
+              "pasad",
+              "pasaréis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-wishes-8",
+            "text": "Esperamos que tengáis buen viaje.",
+            "translation": "Wir hoffen, ihr habt eine gute Reise.",
+            "focus": "tengáis",
+            "distractors": [
+              "tenéis",
+              "tener",
+              "tenáis"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Subjuntivo: bitten, raten, erlauben",
+      "lesson": {
+        "id": "b1-subjunctive-influence",
+        "level": "b1",
+        "title": "Subjuntivo zum Bitten, Raten und Erlauben",
+        "summary": "Wenn du jemanden bittest, ihm rätst, ihm sagst, erlaubst oder verbietest, etwas zu tun, steht die Handlung in que + Subjuntivo: te pido que me ayudes, os recomiendo que probéis el cocido. Decir que + Indikativ berichtet, decir que + Subjuntivo fordert auf.",
+        "pattern": [
+          "pedir, decir, aconsejar, recomendar, necesitar + que + Subjuntivo: Te pido que me ayudes.",
+          "dejar, permitir, prohibir: + Infinitiv oder + que + Subjuntivo: Te prohíbo salir / que salgas.",
+          "Dice que está cansada (Bericht). / Me dice que vaya (Aufforderung)."
+        ],
+        "body": [
+          "Verben, mit denen man jemand anderen zum Handeln bringen will, stehen mit que + Subjuntivo: pedir (jemanden bitten, etwas zu tun), decir (jemandem sagen, er soll etwas tun), aconsejar (raten), recomendar, necesitar, rogar. Te pido que me ayudes con la mudanza (Ich bitte dich, mir beim Umzug zu helfen), Mi médico me ha aconsejado que haga más deporte, Os recomiendo que probéis el cocido, Necesito que me llames esta tarde. Die Person, an die sich die Bitte richtet, ist oft ein Dativpronomen (te, os, le) vor dem Hauptverb.",
+          "Dejar (lassen), permitir und prohibir können auch einfach mit Infinitiv stehen, weil die Person schon durch das Pronomen genannt ist: Mis padres no me dejan salir entre semana, Te prohíbo salir esta noche. Beides ist richtig: te prohíbo que salgas bedeutet dasselbe. Bei recomendar und aconsejar geht der Infinitiv auch (te recomiendo salir), aber que + Subjuntivo ist üblicher.",
+          "Decir hat zwei Bedeutungen, und der Modus zeigt, welche gemeint ist. Mit Indikativ gibt es eine Information wieder: Ana dice que está cansada (Ana sagt, dass sie müde ist). Mit Subjuntivo gibt es eine Aufforderung oder Bitte weiter: Mi madre siempre me dice que me ponga el abrigo (Meine Mutter sagt mir immer, ich soll den Mantel anziehen). Vergleiche Me dice que viene (er sagt, dass er kommt) und Me dice que venga (er sagt, ich soll kommen).",
+          "Im Deutschen steht nach „bitten“ und „raten“ ein Infinitiv mit zu (ich bitte ihn zu kommen), und so entstehen le pido venir oder le dije venir; das Spanische braucht le pido que venga. Im Deutschen machst du die Aufforderung mit „sollen“ deutlich (sie sagt, ich soll kommen); im Spanischen trägt allein der Subjuntivo diese Bedeutung. Mit dem Indikativ (me dice que vengo) wird daraus eine bloße Mitteilung. „Er sagt, ich soll kommen“ ist also einfach me dice que venga, ohne ein Verb für „sollen“. Vergangene Formen wie me pidió que viniera brauchen das Imperfekt des Subjuntivo, das später kommt."
+        ],
+        "examples": [
+          {
+            "id": "b1-subjunctive-influence-1",
+            "text": "Mi médico me ha aconsejado que haga más deporte.",
+            "translation": "Mein Arzt hat mir geraten, mehr Sport zu treiben.",
+            "focus": "haga",
+            "distractors": [
+              "hago",
+              "hacer",
+              "haré"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-influence-2",
+            "text": "Te pido que me ayudes con la mudanza.",
+            "translation": "Ich bitte dich, mir beim Umzug zu helfen.",
+            "focus": "ayudes",
+            "distractors": [
+              "ayudas",
+              "ayudar",
+              "ayudarás"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-influence-3",
+            "text": "Mi madre siempre me dice que me ponga el abrigo.",
+            "translation": "Meine Mutter sagt mir immer, ich soll den Mantel anziehen.",
+            "focus": "ponga",
+            "distractors": [
+              "poner",
+              "pona",
+              "pongue"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-influence-4",
+            "text": "Ana dice que está cansada.",
+            "translation": "Ana sagt, dass sie müde ist.",
+            "focus": "está",
+            "distractors": [
+              "esté",
+              "estar",
+              "estando"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-influence-5",
+            "text": "Mis padres no me dejan salir entre semana.",
+            "translation": "Meine Eltern lassen mich unter der Woche nicht ausgehen.",
+            "focus": "salir",
+            "distractors": [
+              "salgo",
+              "saliendo",
+              "que salgo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-influence-6",
+            "text": "Os recomiendo que probéis el cocido.",
+            "translation": "Ich empfehle euch, den Cocido zu probieren.",
+            "focus": "probéis",
+            "distractors": [
+              "probáis",
+              "pruebéis",
+              "probar"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-influence-7",
+            "text": "Necesito que me llames esta tarde.",
+            "translation": "Du musst mich heute Nachmittag anrufen.",
+            "focus": "llames",
+            "distractors": [
+              "llamas",
+              "llamar",
+              "llamarás"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-influence-8",
+            "text": "Le he pedido al camarero que nos traiga la cuenta.",
+            "translation": "Ich habe den Kellner gebeten, uns die Rechnung zu bringen.",
+            "focus": "traiga",
+            "distractors": [
+              "trae",
+              "traer",
+              "trayga"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Subjuntivo: Gefühle und Reaktionen",
+      "lesson": {
+        "id": "b1-subjunctive-emotion",
+        "level": "b1",
+        "title": "Subjuntivo für Gefühle: me alegro de que estés bien",
+        "summary": "Wenn du mit einem Gefühl (Freude, Ärger, Trauer, Überraschung) darauf reagierst, was jemand anderes tut, steht die Handlung in que + Subjuntivo: me molesta que la gente hable alto. Für deine eigene Handlung nimmst du den Infinitiv: me alegro de verte.",
+        "pattern": [
+          "me alegra, me encanta, me molesta, me preocupa, me extraña, me da pena + que + Subjuntivo",
+          "alegrarse de que, sentir que, es una pena que, ¡qué bien que! + Subjuntivo",
+          "gleiches Subjekt: Me alegro de verte. / anderes Subjekt: Me alegro de que estés mejor."
+        ],
+        "body": [
+          "Gefühle über das, was andere tun, stehen mit que + Subjuntivo, auch wenn die Tatsache sicher ist: Me molesta que la gente hable alto en el metro (Es nervt mich, wenn die Leute in der U-Bahn laut reden). Die Tatsache ist real, aber der Satz handelt von deiner Reaktion, nicht von der Tatsache. Dasselbe gilt für me encanta que, me preocupa que, me da pena que (es macht mich traurig, dass), me extraña que (es wundert mich, dass), siento que (es tut mir leid, dass; mit Indikativ bedeutet siento que „ich spüre, dass“: Siento que no me escuchas), es una pena que (es ist schade, dass) und den Ausruf ¡qué bien que...! (in diesem Ausruf hörst du auch den Indikativ: ¡Qué bien que has venido!): Es una pena que no podáis venir, Me extraña que Pablo no conteste al móvil.",
+          "Für „sich freuen“ gibt es zwei Verben. Me alegra que funktioniert wie gustar: Me alegra que estés mejor. Alegrarse ist reflexiv und braucht de: Me alegro de que estés mejor, Nos alegramos mucho de que os caséis. Ohne de (me alegro que) hört man es im Gespräch oft, aber die korrekte Form behält es.",
+          "Wenn die Person, die fühlt, und die Person, die handelt, dieselbe ist, nimm den Infinitiv ohne que: Me alegro de verte (Ich freue mich, dich zu sehen), Me encanta viajar, Siento llegar tarde. Vergleiche Me alegro de verte (ich sehe dich) mit Me alegro de que vengas (du kommst).",
+          "Im Deutschen steht nach Gefühlen der Indikativ (ich freue mich, dass du da bist), und den überträgst du leicht: me alegro que estás bien ist doppelt falsch, ohne de und ohne Subjuntivo. Sag me alegro de que estés bien. Die vergangenen Formen (me alegró que vinieras) folgen mit dem Imperfekt des Subjuntivo."
+        ],
+        "examples": [
+          {
+            "id": "b1-subjunctive-emotion-1",
+            "text": "Me molesta que la gente hable alto en el metro.",
+            "translation": "Es nervt mich, wenn die Leute in der U-Bahn laut reden.",
+            "focus": "hable",
+            "distractors": [
+              "habla",
+              "hablar",
+              "hablen"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-emotion-2",
+            "text": "Nos alegramos mucho de que os caséis.",
+            "translation": "Wir freuen uns sehr, dass ihr heiratet.",
+            "focus": "de que",
+            "distractors": [
+              "en que",
+              "a que",
+              "que de"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-emotion-3",
+            "text": "Me alegro de que estés mejor.",
+            "translation": "Ich freue mich, dass es dir besser geht.",
+            "focus": "estés",
+            "distractors": [
+              "estás",
+              "estar",
+              "eres"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-emotion-4",
+            "text": "Me alegro mucho de verte.",
+            "translation": "Ich freue mich sehr, dich zu sehen.",
+            "focus": "verte",
+            "distractors": [
+              "que te veo",
+              "veote",
+              "te ver"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-emotion-5",
+            "text": "Es una pena que no podáis venir.",
+            "translation": "Es ist schade, dass ihr nicht kommen könnt.",
+            "focus": "podáis",
+            "distractors": [
+              "podéis",
+              "poder",
+              "puedáis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-emotion-6",
+            "text": "Me da pena que se vaya Lucía.",
+            "translation": "Es macht mich traurig, dass Lucía geht.",
+            "focus": "se vaya",
+            "distractors": [
+              "se va",
+              "irse",
+              "se irá"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-emotion-7",
+            "text": "¡Qué bien que estéis aquí!",
+            "translation": "Wie schön, dass ihr da seid!",
+            "focus": "estéis",
+            "distractors": [
+              "sois",
+              "estar",
+              "seáis"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-emotion-8",
+            "text": "Me extraña que Pablo no conteste al móvil.",
+            "translation": "Es wundert mich, dass Pablo nicht ans Handy geht.",
+            "focus": "conteste",
+            "distractors": [
+              "contesta",
+              "contestar",
+              "contestará"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Subjuntivo: es importante que, es verdad que",
+      "lesson": {
+        "id": "b1-subjunctive-impersonal",
+        "level": "b1",
+        "title": "Es importante que oder es verdad que",
+        "summary": "Ausdrücke, die bewerten (es importante, mejor, normal, posible que), stehen mit dem Subjuntivo; Ausdrücke, die eine Tatsache feststellen (es verdad, es evidente, está claro que), mit dem Indikativ. Ist keine Person genannt, nimm den Infinitiv.",
+        "pattern": [
+          "es importante, necesario, mejor, normal, lógico, raro, posible, probable + que + Subjuntivo",
+          "es verdad, es cierto, es evidente, es obvio, está claro + que + Indikativ",
+          "keine Person: Es importante descansar. / eine Person: Es importante que descanses."
+        ],
+        "body": [
+          "Viele Sätze beginnen mit es + Adjektiv + que. Das Adjektiv entscheidet über den Modus. Wenn es die Handlung bewertet oder beurteilt (wichtig, nötig, besser, normal, logisch, seltsam, möglich, wahrscheinlich), steht das Verb im Subjuntivo: Es importante que durmáis bien antes del examen, Es mejor que cojáis un taxi, Es normal que estés nervioso, Es posible que llueva mañana. Ob die Handlung real ist oder nicht, spielt keine Rolle; du gibst deine Sicht darauf wieder.",
+          "Wenn der Ausdruck feststellt, dass etwas wahr ist (es verdad, es cierto, es evidente, es obvio, está claro), bleibt das Verb im Indikativ, weil der Satz eine Tatsache darstellt: Es verdad que el piso tiene poca luz, Está claro que no quiere venir, Es obvio que Carlos sabe la respuesta. Ein einfacher Test: Wenn du den Ausdruck weglassen und die Tatsache einfach feststellen könntest (El piso tiene poca luz), ohne etwas an deiner Aussage zu ändern, ist der Indikativ richtig.",
+          "Ist der Satz allgemein und niemand genannt, nimm den Infinitiv ohne que: Es importante descansar (Es ist wichtig, sich auszuruhen), Es mejor no decir nada. Sobald eine Person auftaucht, brauchst du que + Subjuntivo: Es importante que descanses.",
+          "Im Deutschen steht nach „es ist wichtig, dass“ der Indikativ (es ist wichtig, dass du schläfst), und den überträgst du leicht: es importante que dormís ist falsch. Verneinte Tatsachen (no es verdad que...) stehen mit dem Subjuntivo; sie kommen in der nächsten Lektion, über den Zweifel."
+        ],
+        "examples": [
+          {
+            "id": "b1-subjunctive-impersonal-1",
+            "text": "Es importante que durmáis bien antes del examen.",
+            "translation": "Es ist wichtig, dass ihr vor der Prüfung gut schlaft.",
+            "focus": "durmáis",
+            "distractors": [
+              "dormáis",
+              "dormís",
+              "duermáis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-impersonal-2",
+            "text": "Es verdad que el piso tiene poca luz.",
+            "translation": "Es stimmt, dass die Wohnung wenig Licht hat.",
+            "focus": "tiene",
+            "distractors": [
+              "tenga",
+              "tener",
+              "tiena"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-impersonal-3",
+            "text": "Es mejor que cojáis un taxi.",
+            "reading": "/es meˈxoɾ ke koˈxajs un ˈtaksi/",
+            "translation": "Ihr nehmt besser ein Taxi.",
+            "focus": "cojáis",
+            "distractors": [
+              "cogéis",
+              "cogáis",
+              "coger"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-impersonal-4",
+            "text": "Es normal que estés nervioso.",
+            "translation": "Es ist normal, dass du nervös bist.",
+            "focus": "estés",
+            "distractors": [
+              "estás",
+              "eres",
+              "estar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-impersonal-5",
+            "text": "Está claro que no quiere venir.",
+            "translation": "Es ist klar, dass sie nicht kommen will.",
+            "focus": "quiere",
+            "distractors": [
+              "quiera",
+              "querer",
+              "queriendo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-impersonal-6",
+            "text": "Es importante descansar.",
+            "translation": "Es ist wichtig, sich auszuruhen.",
+            "focus": "descansar",
+            "distractors": [
+              "descansa",
+              "descanse",
+              "descansando"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-impersonal-7",
+            "text": "Es posible que llueva mañana.",
+            "translation": "Es kann sein, dass es morgen regnet.",
+            "focus": "llueva",
+            "distractors": [
+              "llueve",
+              "lloverá",
+              "llover"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-impersonal-8",
+            "text": "Es obvio que Carlos sabe la respuesta.",
+            "translation": "Es ist offensichtlich, dass Carlos die Antwort weiß.",
+            "focus": "sabe",
+            "distractors": [
+              "sepa",
+              "saba",
+              "saber"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Subjuntivo: Zweifel, Meinung und quizás",
+      "lesson": {
+        "id": "b1-subjunctive-doubt",
+        "level": "b1",
+        "title": "Zweifel und Meinung: creo que oder no creo que",
+        "summary": "Meinungsverben stehen bejaht mit dem Indikativ (creo que viene) und verneint mit dem Subjuntivo (no creo que venga). Dudar que steht mit dem Subjuntivo; quizás und tal vez stehen mit beiden Modi; a lo mejor immer mit dem Indikativ.",
+        "pattern": [
+          "creo, pienso, me parece, estoy seguro de + que + Indikativ: Creo que viene.",
+          "no creo, no pienso, no me parece, dudo, no es verdad + que + Subjuntivo: No creo que venga.",
+          "quizás / tal vez + beide Modi / a lo mejor + Indikativ: A lo mejor vamos."
+        ],
+        "body": [
+          "Wenn du mit creer, pensar, parecer oder estar seguro de eine Meinung äußerst, steht das Verb nach que im Indikativ, weil du es als wahr darstellst: Creo que Marta viene esta noche, Me parece que tienes razón, Estoy seguro de que vais a aprobar. Wenn du die Meinung verneinst, stellst du es nicht mehr als wahr dar, und das Verb kommt in den Subjuntivo: No creo que Marta venga esta noche, No pienso que sea tan difícil, No me parece que esta película sea para niños.",
+          "Dudar (bezweifeln) steht immer mit dem Subjuntivo: Dudo que sea verdad. Ebenso die verneinten Tatsachenausdrücke aus der letzten Lektion: No es verdad que..., No es cierto que los españoles cenen a las once. In Fragen wie ¿Crees que vendrá? sind beide Modi möglich; der Indikativ ist der Normalfall.",
+          "Für „vielleicht“ hat das Spanische drei Wörter. Quizás (auch quizá) und tal vez stehen mit beiden Modi: Der Subjuntivo macht den Gedanken zweifelhafter, der Indikativ wahrscheinlicher (Quizás tengas razón, Quizás tienes razón). Nach dem Verb stehen quizás und tal vez mit dem Indikativ: Tienes razón, tal vez. A lo mejor, in Spanien sehr häufig, steht immer mit dem Indikativ: A lo mejor vamos al cine esta tarde, nie a lo mejor vayamos.",
+          "Im Deutschen steht nach „ich glaube nicht, dass“ der Indikativ (ich glaube nicht, dass er kommt), und so entsteht leicht no creo que viene; nach no creo steht der Subjuntivo. Umgekehrt übertreiben es manche, die den Subjuntivo gerade gelernt haben, und setzen ihn nach dem Vorbild von no creo que auch nach creo que (creo que venga); bejahte Meinungen stehen mit dem Indikativ."
+        ],
+        "examples": [
+          {
+            "id": "b1-subjunctive-doubt-1",
+            "text": "Creo que Marta viene esta noche.",
+            "translation": "Ich glaube, Marta kommt heute Abend.",
+            "focus": "viene",
+            "distractors": [
+              "venga",
+              "venir",
+              "vengo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-doubt-2",
+            "text": "No creo que Marta venga esta noche.",
+            "translation": "Ich glaube nicht, dass Marta heute Abend kommt.",
+            "focus": "venga",
+            "distractors": [
+              "viene",
+              "venir",
+              "vengo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-doubt-3",
+            "text": "Dudo que sea verdad.",
+            "translation": "Ich bezweifle, dass das stimmt.",
+            "focus": "sea",
+            "distractors": [
+              "es",
+              "está",
+              "ser"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-doubt-4",
+            "text": "No es cierto que los españoles cenen a las once.",
+            "translation": "Es stimmt nicht, dass die Spanier um elf zu Abend essen.",
+            "focus": "cenen",
+            "distractors": [
+              "cenien",
+              "cenar",
+              "cenando"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-doubt-5",
+            "text": "A lo mejor vamos al cine esta tarde.",
+            "translation": "Vielleicht gehen wir heute Nachmittag ins Kino.",
+            "focus": "vamos",
+            "distractors": [
+              "vayamos",
+              "vayáis",
+              "ir"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-doubt-6",
+            "text": "Tal vez tengas razón.",
+            "translation": "Vielleicht hast du recht.",
+            "focus": "tengas",
+            "distractors": [
+              "tener",
+              "tengues",
+              "teniendo"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-doubt-7",
+            "text": "Estoy seguro de que vais a aprobar.",
+            "translation": "Ich bin sicher, dass ihr bestehen werdet.",
+            "focus": "vais",
+            "distractors": [
+              "vayáis",
+              "vayas",
+              "ir"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-doubt-8",
+            "text": "No me parece que esta película sea para niños.",
+            "translation": "Ich finde nicht, dass dieser Film für Kinder ist.",
+            "focus": "sea",
+            "distractors": [
+              "es",
+              "está",
+              "ser"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Subjuntivo: cuando mit Zukunftsbedeutung",
+      "lesson": {
+        "id": "b1-subjunctive-time",
+        "level": "b1",
+        "title": "Cuando tenga tiempo: Zeitsätze über die Zukunft",
+        "summary": "Nach cuando und anderen Zeitwörtern steht ein zukünftiges Ereignis im Subjuntivo (cuando tenga tiempo, te llamaré), Gewohnheiten und Vergangenes im Indikativ (cuando tengo tiempo, leo). Nach cuando steht nie das Futur; antes de que steht immer mit dem Subjuntivo.",
+        "pattern": [
+          "Zukunft: Cuando tenga tiempo, te llamaré. / Cuando llegues, avísame.",
+          "Gewohnheit: Cuando tengo tiempo, leo. / Vergangenheit: Cuando llegué, no conocía a nadie.",
+          "hasta que, en cuanto, mientras, después de que: gleiche Regel / antes de que + immer Subjuntivo"
+        ],
+        "body": [
+          "Wenn cuando etwas einleitet, das noch nicht passiert ist, steht das Verb im Präsens des Subjuntivo, während der Hauptsatz ein Futur, einen Imperativ oder ein Präsens mit Zukunftsbedeutung hat: Cuando tenga tiempo, te llamaré (Wenn ich Zeit habe, rufe ich dich an); Cuando llegues a casa, avísame. Nach cuando steht nie das Futur: cuando tendré tiempo ist falsch. Das Fragewort cuándo ist ein anderes Wort und steht ganz normal mit dem Futur: ¿Cuándo vendrás?",
+          "Wenn es bei cuando um eine Gewohnheit oder um die Vergangenheit geht, ist das Ereignis bekannt, also steht das Verb im Indikativ: Normalmente, cuando tengo tiempo, leo en el parque (Gewohnheit, Gegenwart); Cuando llegué a Madrid, no conocía a nadie (Vergangenheit). Frag dich: Liegt das Ereignis noch in der Zukunft? Subjuntivo. Ist es eine Gewohnheit oder Vergangenheit? Indikativ.",
+          "Hasta que (bis), en cuanto (sobald) und mientras (während, solange) folgen derselben Regel. Después de que (nachdem) steht für die Zukunft mit dem Subjuntivo (después de que cenemos) und ist auch in der Vergangenheit oft mit dem Subjuntivo zu finden, was du später sehen wirst. Espera aquí hasta que vuelva tu padre, Te mandaré un mensaje en cuanto sepa algo, Mientras estéis en Madrid, podéis quedaros en mi piso. Antes de que (bevor) ist die Ausnahme: Es steht immer mit dem Subjuntivo, weil das, wovor etwas geschieht, noch keine Tatsache ist: Recoged la cocina antes de que lleguen los invitados.",
+          "Du übersetzt „wenn“ leicht Wort für Wort, entweder mit dem Futur (cuando tendré tiempo, wie „wenn ich Zeit haben werde“) oder mit dem Präsens im Indikativ (cuando tengo tiempo, te llamaré, weil man im Deutschen „wenn ich Zeit habe“ sagt). Beides ist für ein zukünftiges Ereignis falsch: Sag cuando tenga tiempo. Das Imperfekt des Subjuntivo in der Vergangenheit (dijo que me llamaría cuando llegara) kommt später."
+        ],
+        "examples": [
+          {
+            "id": "b1-subjunctive-time-1",
+            "text": "Cuando tenga tiempo, te llamaré.",
+            "translation": "Wenn ich Zeit habe, rufe ich dich an.",
+            "focus": "tenga",
+            "distractors": [
+              "tendré",
+              "tengo",
+              "tener"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-time-2",
+            "text": "Normalmente, cuando tengo tiempo, leo en el parque.",
+            "translation": "Normalerweise lese ich im Park, wenn ich Zeit habe.",
+            "focus": "tengo",
+            "distractors": [
+              "tenga",
+              "tendré",
+              "tuve"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-time-3",
+            "text": "Cuando llegues a casa, avísame.",
+            "translation": "Wenn du zu Hause ankommst, sag mir Bescheid.",
+            "focus": "llegues",
+            "distractors": [
+              "llegarás",
+              "llegaste",
+              "llegar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-time-4",
+            "text": "Cuando llegué a Madrid, no conocía a nadie.",
+            "translation": "Als ich nach Madrid kam, kannte ich niemanden.",
+            "focus": "llegué",
+            "distractors": [
+              "llegue",
+              "llegaré",
+              "llego"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-time-5",
+            "text": "Espera aquí hasta que vuelva tu padre.",
+            "translation": "Warte hier, bis dein Vater zurückkommt.",
+            "focus": "vuelva",
+            "distractors": [
+              "vuelve",
+              "volverá",
+              "volver"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-time-6",
+            "text": "Te mandaré un mensaje en cuanto sepa algo.",
+            "translation": "Ich schicke dir eine Nachricht, sobald ich etwas weiß.",
+            "focus": "sepa",
+            "distractors": [
+              "sé",
+              "sabré",
+              "saba"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-time-7",
+            "text": "Recoged la cocina antes de que lleguen los invitados.",
+            "translation": "Räumt die Küche auf, bevor die Gäste kommen.",
+            "focus": "lleguen",
+            "distractors": [
+              "llegan",
+              "lleguan",
+              "llegarán"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-subjunctive-time-8",
+            "text": "Mientras estéis en Madrid, podéis quedaros en mi piso.",
+            "translation": "Solange ihr in Madrid seid, könnt ihr in meiner Wohnung übernachten.",
+            "focus": "estéis",
+            "distractors": [
+              "estaréis",
+              "sois",
+              "estar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

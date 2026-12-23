@@ -26,6 +26,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   año is wrong). Spanish text is marked as the Spanish of Spain (`es-ES`), the variety the coming Spanish course
   teaches, so a voice from Spain reads it when the device has one; Settings → Audio says when only a Latin American
   voice is there. Project Gutenberg's Spanish books show up in the Reader's sources.
+- **Spanish grammar lessons (#207).** The Grammar page has 102 lessons for the Spanish of Spain, explained in English
+  (`es-grammar`) and in German (`es-grammar-de`): 11 on sounds and spelling with IPA, then 33 at ≈ A1, 30 at ≈ A2 and
+  28 at ≈ B1, each with example sentences, gap and word-order exercises. Latin American forms are named as such, never
+  taught as the norm; the levels are estimates. Written by an AI model and reviewed by AI agents acting as native
+  teachers; no person has reviewed them yet.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

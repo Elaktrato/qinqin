@@ -179,6 +179,20 @@ unverified facts marked unverified) must stay the same in both places.
   Every lesson was **reviewed by agents acting as native European Portuguese teachers** (and the German pack also by
   agents acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors
   are possible.
+- **Spanish grammar (Spain, ≈ A1–B1)** (`es-grammar`, type `grammar`; bundled) and **Spanische Grammatik auf Deutsch
+  (Spanien, ≈ A1–B1)** (`es-grammar-de`, type `grammar`; bundled; #207): 11 sounds-and-spelling lessons (tagged
+  `pronunciation`: the sounds of the Spanish of Spain, how they are written and the IPA symbols the app uses) and the
+  same 91 grammar points in three levels (≈ A1 33, A2 30, B1 28), explained in English and in German (one explanation
+  language per pack), each taught with 4–8 example sentences, translations and exercise answers, and a broad IPA
+  transcription of Madrid Spanish where the sound teaches something, **written for qinqin by an AI model (Claude,
+  Anthropic) and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/es-grammar` and `plugins/data/es-grammar-de`, each with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The Spanish is Spain's (Castilian: vosotros, the pretérito perfecto as
+  Spain uses it, distinción), in today's RAE spelling; Latin American forms appear only in the explanations, labelled.
+  The CEFR publishes no grammar list and the Instituto Cervantes *Plan curricular* is copyrighted and was not used:
+  the choice and order of points are qinqin's own and the levels are estimates. Every lesson was **reviewed by agents
+  acting as native Spanish teachers from Spain** (and the German pack also by agents acting as native German
+  speakers) in rounds until no blocking point was left; **not yet by a person**; errors are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
@@ -1316,6 +1330,8 @@ kept)
 | `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
 | `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
 | `es-demo` | the hand-written demo dictionary, retired once the packs above are pinned | CC0 1.0 | hand-written |
+| `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
+| `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
 
 ## Pitch accent (#182)
 
