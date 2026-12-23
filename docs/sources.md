@@ -342,7 +342,7 @@ of the installed meaning pack (`openrussian-en` or `openrussian-de`), not the li
 are pt-PT words of `pt-levels` (A1–A2 but one), never a Brazilian word, and the card shows the meaning of
 `enwiktionary-pt-en` or `dewiktionary-pt-de` and the article the noun's `pt-words` grammar gives. The Korean list (#209) names each word's `ko-words` entry by its
 key (`krdict:<id>`, so 사과 is the apple, not the apology), with an English and a German gloss; its 153 words are
-beginner words of the Basic Korean Dictionary but a few intermediate ones, and the card shows the meaning of `krdict-en`
+beginner words of the Basic Korean Dictionary but one intermediate word (포크), and the card shows the meaning of `krdict-en`
 and the word's standard pronunciation (`pron`) where it differs from the spelling. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
@@ -352,7 +352,8 @@ target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
 and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Korean the homograph each key names and both glosses, and two German
-reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+reviewer agents the German glosses; for Korean the first two rounds were played by the agent that built the set and
+the third by two independent agents, a Korean and a German teacher, without an adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so.
 Licence confirmed by the owner on 2026-11-26.
 
@@ -2593,7 +2594,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.
-- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 144 KB and 100 KB) is derived data: the Unicode CLDR
+- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 147 KB and 99 KB) is derived data: the Unicode CLDR
   emoji annotations of Chinese and Japanese (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
   the annotations' names and keywords), the English glosses of CC-CEDICT and JMdict, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the

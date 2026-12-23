@@ -6,8 +6,8 @@ and the car, 눈 the eye and the snow), with only its `homonym` and `level` attr
 grammar notes), and those entries' meanings in `krdict-en`. Built by `go run ./tools/koreanpacks build` from the National
 Institute of Korean Language's Basic Korean Dictionary (한국어기초사전, https://krdict.korean.go.kr; the XML export of
 2026-06-19 as mirrored at https://github.com/spellcheck-ko/korean-dict-nikl, commit 42c0d01), CC BY-SA 2.0 KR (credit
-"National Institute of Korean Language (국립국어원), Basic Korean Dictionary"; the legal code is in each pack's
-`LICENSE`, https://creativecommons.org/licenses/by-sa/2.0/kr/legalcode). `ko-words` is a remote pack, not repository
+"National Institute of Korean Language (국립국어원), Basic Korean Dictionary"; the legal code is in the `LICENSE` of
+each built pack, and at https://creativecommons.org/licenses/by-sa/2.0/kr/legalcode). `ko-words` is a remote pack, not repository
 content, so the tests keep this cut.
 
 Rewrite it after the set or the packs change: build the packs, then run
