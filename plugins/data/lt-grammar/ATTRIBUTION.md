@@ -31,10 +31,11 @@ levels are estimates ("≈ A1" to "≈ B1"), without a badge. (`lt-levels` place
 - **Norm.** Standard Lithuanian as the Lithuanian Language Commission and the standard dictionaries describe it.
   Spoken and regional forms (kad for jei or kada, present for future after kai) are named as spoken where a lesson
   mentions them, and never taught as the norm.
-- **No accent marks.** Lithuanian is written without its accent marks, and so are the lessons: the text, the gaps,
-  the patterns and the key words are plain spelling. The builder refuses an acute, grave or tilde anywhere but in an
-  optional `reading` (none yet). The Reader draws the accents of a word from the dictionaries (`lt-words`,
-  `lt-forms`).
+- **No accent marks.** Lithuanian is written without its accent marks, and so are the lessons: the example
+  sentences, the gaps and their wrong choices, the patterns and the key words are plain spelling, and the builder
+  refuses an acute, grave or tilde in any of them. Only the explanations of the stress lesson (a1-accents) show
+  accented words (vaĩkas, rankà). The examples have no readings; the Reader and the word pages draw a word's accents
+  from the dictionaries (`lt-words`, `lt-forms`).
 - **Exercises.** The learner always sees the English translation. Every gap has exactly one correct filler, also with
   a dropped subject, a dropped yra or another meaning of a wrong choice; near-miss forms that do not exist (kind
   "similar") are deliberate. `noOrder` is true wherever the sentence has a second correct word order, with the

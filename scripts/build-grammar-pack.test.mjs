@@ -19,7 +19,6 @@ import {
 	RU_LEVELS,
 	buildGrammarPack,
 	checkIpa,
-	checkLtAccents,
 	checkMsIpa,
 	checkStress,
 	wholeWords
@@ -710,9 +709,9 @@ test('the lt pack is lt-grammar with three levels and no badge', async () => {
 });
 
 for (const [name, mutate, message] of [
-	['an accent mark in the text', (e) => ({ ...e, text: e.text.replace('turiu', 'turiù') }), /text: no accent marks/],
+	['an accent mark in the text', (e) => ({ ...e, text: e.text.replace('turiu', 'turiù') }), /text: no accent marks \(Lithuanian is written without them\)/],
 	['an accent mark in a distractor', (e) => ({ ...e, distractors: ['brólis', 'broliui'] }), /no accent marks \(the gap is filled with plain text\)/],
-	['a reading that is not the text', (e) => ({ ...e, reading: 'Àš turiù sẽserį.' }), /reading/],
+	['a reading', (e) => ({ ...e, reading: 'Àš turiù brólį.' }), /reading: this pack has no readings/],
 	['an example without noOrder', ({ noOrder, ...e }) => e, /noOrder/]
 ]) {
 	test(`the lt pack rejects ${name}`, async () => {
@@ -721,10 +720,14 @@ for (const [name, mutate, message] of [
 	});
 }
 
-test('checkLtAccents takes the accent marks on vowels and on l, m, n, r, one a word', () => {
-	assert.equal(checkLtAccents('Aš turiu brolį.', 'Àš turiù brólį.'), '');
-	assert.equal(checkLtAccents('vilkas', 'vil̃kas'), '');
-	assert.match(checkLtAccents('turiu.', 'turiù'), /not the text/);
-	assert.match(checkLtAccents('turiu', 'tùriù'), /2 accent marks/);
-	assert.match(checkLtAccents('tus', 'tus̃'), /not on a vowel/);
-});
+for (const [name, mutate, message] of [
+	['an accent mark in a key word', (l) => ({ ...l, words: ['brólis'] }), /lesson\.words\[0\]: no accent marks/],
+	['an accent mark in a pattern line', (l) => ({ ...l, pattern: ['turė́ti + accusative'] }), /lesson\.pattern\[0\]: no accent marks/]
+]) {
+	test(`the lt pack rejects ${name}`, async () => {
+		const frag = ltFragment();
+		frag.rows[0].lesson = mutate(frag.rows[0].lesson);
+		const { error } = await ruBuild(frag, PACKS.lt);
+		assert.match(error, message);
+	});
+}

@@ -375,10 +375,10 @@ read on 2026-12-22, to be read again at every pin:
 
 Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
 APK.
-### Lithuanian data (#206): CC BY-SA 4.0 and Tatoeba's CC BY 2.0 FR
+### Lithuanian data (#206): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
 
 Lithuanian packs are recorded, with every source, in `docs/sources.md`, "Lithuanian (#206)". Their licences, as read on
-2026-12-23 and to be read again at every pin:
+2026-12-23 and, for the pinned packs, to be read again at every pin:
 
 | Packs | Licence | From |
 |---|---|---|

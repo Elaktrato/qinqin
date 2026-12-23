@@ -645,6 +645,7 @@ func TestBundledMalayGrammar(t *testing.T) {
 
 // The committed lt-grammar pack (#206): Lithuanian explained in English, three
 // levels without a badge, plain spelling (no accent marks) in every example,
+// distractor, pattern line and key word,
 // and it imports.
 func TestBundledLithuanianGrammar(t *testing.T) {
 	dir := filepath.Join("..", "..", "..", "plugins", "data", "lt-grammar")
@@ -662,10 +663,15 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 	if len(data.Levels) != 3 || data.Levels[0].ID != "a1" || len(data.Lessons) < 80 {
 		t.Fatalf("%d levels (first %q), %d lessons", len(data.Levels), data.Levels[0].ID, len(data.Lessons))
 	}
+	accented := func(s string) bool { return strings.ContainsAny(norm.NFD.String(s), "\u0300\u0301\u0303") }
 	for _, l := range data.Lessons {
+		plain := append(append([]string{}, l.Pattern...), l.Words...)
 		for _, ex := range l.Examples {
-			if strings.ContainsAny(norm.NFD.String(ex.Text), "\u0300\u0301\u0303") {
-				t.Errorf("%s: %s has an accent mark in %q", l.ID, ex.ID, ex.Text)
+			plain = append(append(plain, ex.Text), ex.Distractors...)
+		}
+		for _, s := range plain {
+			if accented(s) {
+				t.Errorf("%s: an accent mark in %q", l.ID, s)
 			}
 		}
 	}
