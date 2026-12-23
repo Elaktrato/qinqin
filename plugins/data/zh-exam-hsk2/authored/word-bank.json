@@ -1,0 +1,54 @@
+[
+	{
+		"id": "hsk2-word-bank-0001",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{离|lí}", "{告诉|gàosu}", "{已经|yǐjīng}", "{比|bǐ}", "{鸟|niǎo}", "{旁边|pángbiān}"],
+		"questions": [
+			{"id": "hsk2-word-bank-0001-1", "stem": "{我|wǒ}{家|jiā}（　　）{公司|gōngsī}{很|hěn}{近|jìn}。", "answer": 0, "explanation": {"en": "我家离公司很近。"}, "tests": {"word": {"form": "离", "reading": "lí"}}},
+			{"id": "hsk2-word-bank-0001-2", "stem": "{我|wǒ}{哥哥|gēge}（　　）{我|wǒ}{高|gāo}。", "answer": 3, "explanation": {"en": "我哥哥比我高。"}, "tests": {"word": {"form": "比", "reading": "bǐ"}}},
+			{"id": "hsk2-word-bank-0001-3", "stem": "{他|tā}（　　）{回|huí}{家|jiā}{了|le}，{你|nǐ}{明天|míngtiān}{再|zài}{来|lái}{吧|ba}。", "answer": 2, "explanation": {"en": "他已经回家了，你明天再来吧。"}, "tests": {"word": {"form": "已经", "reading": "yǐjīng"}}},
+			{"id": "hsk2-word-bank-0001-4", "stem": "{别|bié}（　　）{妈妈|māma}{这|zhè}{件|jiàn}{事|shì}。", "answer": 1, "explanation": {"en": "别告诉妈妈这件事。"}, "tests": {"word": {"form": "告诉", "reading": "gàosu"}}},
+			{"id": "hsk2-word-bank-0001-5", "stem": "{超市|chāoshì}{就|jiù}{在|zài}{学校|xuéxiào}（　　）。", "answer": 5, "explanation": {"en": "超市就在学校旁边。"}, "tests": {"word": {"form": "旁边", "reading": "pángbiān"}}}
+		]
+	},
+	{
+		"id": "hsk2-word-bank-0002",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{还是|háishi}", "{楼|lóu}", "{送|sòng}", "{得|de}", "{准备|zhǔnbèi}", "{着|zhe}"],
+		"questions": [
+			{"id": "hsk2-word-bank-0002-1", "stem": "{我们|wǒmen}{坐|zuò}{地铁|dìtiě}（　　）{打车|dǎchē}？", "answer": 0, "explanation": {"en": "我们坐地铁还是打车？"}, "tests": {"word": {"form": "还是", "reading": "háishi"}}},
+			{"id": "hsk2-word-bank-0002-2", "stem": "{门|mén}{开|kāi}（　　），{你|nǐ}{进来|jìnlái}{吧|ba}。", "answer": 5, "explanation": {"en": "门开着，你进来吧。"}, "tests": {"word": {"form": "着", "reading": "zhe"}}},
+			{"id": "hsk2-word-bank-0002-3", "stem": "{明天|míngtiān}{考试|kǎoshì}，{你|nǐ}（　　）{好|hǎo}{了|le}{吗|ma}？", "answer": 4, "explanation": {"en": "明天考试，你准备好了吗？"}, "tests": {"word": {"form": "准备", "reading": "zhǔnbèi"}}},
+			{"id": "hsk2-word-bank-0002-4", "stem": "{他|tā}{跑|pǎo}（　　）{很|hěn}{快|kuài}。", "answer": 3, "explanation": {"en": "他跑得很快。"}, "tests": {"word": {"form": "得", "reading": "de"}}},
+			{"id": "hsk2-word-bank-0002-5", "stem": "{这|zhè}{本|běn}{书|shū}{是|shì}{朋友|péngyou}（　　）{我|wǒ}{的|de}。", "answer": 2, "explanation": {"en": "这本书是朋友送我的。"}, "tests": {"word": {"form": "送", "reading": "sòng"}}}
+		]
+	},
+	{
+		"id": "hsk2-word-bank-0003",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{次|cì}", "{因为|yīnwèi}", "{眼睛|yǎnjing}", "{虽然|suīrán}", "{可能|kěnéng}", "{让|ràng}"],
+		"questions": [
+			{"id": "hsk2-word-bank-0003-1", "stem": "{我|wǒ}{去|qù}{过|guo}{上海|Shànghǎi}{两|liǎng}（　　）。", "answer": 0, "explanation": {"en": "我去过上海两次。"}, "tests": {"word": {"form": "次", "reading": "cì"}}},
+			{"id": "hsk2-word-bank-0003-2", "stem": "（　　）{下雨|xià yǔ}{了|le}，{所以|suǒyǐ}{我们|wǒmen}{没|méi}{出去|chūqù}。", "answer": 1, "explanation": {"en": "因为下雨了，所以我们没出去。"}, "tests": {"word": {"form": "因为", "reading": "yīnwèi"}}},
+			{"id": "hsk2-word-bank-0003-3", "stem": "{今天|jīntiān}{天|tiān}{阴|yīn}{了|le}，{下午|xiàwǔ}（　　）{会|huì}{下雨|xià yǔ}。", "answer": 4, "explanation": {"en": "今天天阴了，下午可能会下雨。"}, "tests": {"word": {"form": "可能", "reading": "kěnéng"}}},
+			{"id": "hsk2-word-bank-0003-4", "stem": "（　　）{这个|zhège}{菜|cài}{有点儿|yǒudiǎnr}{贵|guì}，{但是|dànshì}{很|hěn}{好吃|hǎochī}。", "answer": 3, "explanation": {"en": "虽然这个菜有点儿贵，但是很好吃。"}, "tests": {"word": {"form": "虽然", "reading": "suīrán"}}},
+			{"id": "hsk2-word-bank-0003-5", "stem": "{妈妈|māma}{不|bù}（　　）{我|wǒ}{晚上|wǎnshang}{出去|chūqù}{玩|wán}。", "answer": 5, "explanation": {"en": "妈妈不让我晚上出去玩。"}, "tests": {"word": {"form": "让", "reading": "ràng"}}}
+		]
+	},
+	{
+		"id": "hsk2-word-bank-0004",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["{往|wǎng}", "{介绍|jièshào}", "{手|shǒu}", "{忘|wàng}", "{懂|dǒng}", "{一起|yìqǐ}"],
+		"questions": [
+			{"id": "hsk2-word-bank-0004-1", "stem": "{我|wǒ}{来|lái}（　　）{一下|yíxià}，{这|zhè}{是|shì}{我|wǒ}{朋友|péngyou}{小|Xiǎo}{李|Lǐ}。", "answer": 1, "explanation": {"en": "我来介绍一下，这是我朋友小李。"}, "tests": {"word": {"form": "介绍", "reading": "jièshào"}}},
+			{"id": "hsk2-word-bank-0004-2", "stem": "{下课|xiàkè}{了|le}，{我们|wǒmen}（　　）{去|qù}{吃|chī}{饭|fàn}{吧|ba}。", "answer": 5, "explanation": {"en": "下课了，我们一起去吃饭吧。"}, "tests": {"word": {"form": "一起", "reading": "yìqǐ"}}},
+			{"id": "hsk2-word-bank-0004-3", "stem": "{你|nǐ}{说|shuō}{得|de}{太|tài}{快|kuài}{了|le}，{我|wǒ}{听|tīng}{不|bù}（　　）。", "answer": 4, "explanation": {"en": "你说得太快了，我听不懂。"}, "tests": {"word": {"form": "懂", "reading": "dǒng"}}},
+			{"id": "hsk2-word-bank-0004-4", "stem": "{对不起|duìbuqǐ}，{我|wǒ}（　　）{了|le}{你|nǐ}{的|de}{名字|míngzi}。", "answer": 3, "explanation": {"en": "对不起，我忘了你的名字。"}, "tests": {"word": {"form": "忘", "reading": "wàng"}}},
+			{"id": "hsk2-word-bank-0004-5", "stem": "{你|nǐ}（　　）{前|qián}{走|zǒu}，{就|jiù}{能|néng}{看见|kànjiàn}{车站|chēzhàn}。", "answer": 0, "explanation": {"en": "你往前走，就能看见车站。"}, "tests": {"word": {"form": "往", "reading": "wǎng"}}}
+		]
+	}
+]

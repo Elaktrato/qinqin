@@ -1,0 +1,182 @@
+[
+	{
+		"id": "hsk2-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我|wǒ}{家|jiā}{离|lí}{公司|gōngsī}{很|hěn}{远|yuǎn}，{坐|zuò}{地铁|dìtiě}{要|yào}{一|yí}{个|gè}{小时|xiǎoshí}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0001-1", "stem": "{他|tā}{怎么|zěnme}{去|qù}{公司|gōngsī}？", "choices": ["{走路|zǒulù}", "{坐|zuò}{地铁|dìtiě}", "{坐|zuò}{公交车|gōngjiāochē}"], "answer": 1, "explanation": {"en": "坐地铁要一个小时: by underground."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{今天|jīntiān}{是|shì}{我|wǒ}{的|de}{生日|shēngrì}，{朋友|péngyou}{们|men}{送|sòng}{了|le}{我|wǒ}{很|hěn}{多|duō}{花|huā}，{我|wǒ}{非常|fēicháng}{快乐|kuàilè}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0002-1", "stem": "{今天|jīntiān}{他|tā}：", "choices": ["{去|qù}{旅游|lǚyóu}", "{很|hěn}{累|lèi}", "{过|guò}{生日|shēngrì}"], "answer": 2, "explanation": {"en": "今天是我的生日."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{小|Xiǎo}{王|Wáng}{的|de}{个子|gèzi}{很|hěn}{高|gāo}，{他|tā}{从小|cóngxiǎo}{就|jiù}{喜欢|xǐhuan}{打|dǎ}{篮球|lánqiú}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0003-1", "stem": "{小|Xiǎo}{王|Wáng}{喜欢|xǐhuan}：", "choices": ["{游泳|yóuyǒng}", "{打|dǎ}{篮球|lánqiú}", "{踢|tī}{足球|zúqiú}"], "answer": 1, "explanation": {"en": "从小就喜欢打篮球."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{这|zhè}{家|jiā}{饭馆|fànguǎn}{的|de}{鱼|yú}{做|zuò}{得|de}{很|hěn}{好吃|hǎochī}，{就|jiù}{是|shì}{有点儿|yǒudiǎnr}{贵|guì}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0004-1", "stem": "{这|zhè}{家|jiā}{饭馆|fànguǎn}{的|de}{鱼|yú}：", "choices": ["{好吃|hǎochī}，{但是|dànshì}{贵|guì}", "{很|hěn}{便宜|piányi}", "{不|bù}{好吃|hǎochī}"], "answer": 0, "explanation": {"en": "很好吃，就是有点儿贵."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我|wǒ}{昨天|zuótiān}{考试|kǎoshì}{了|le}，{题|tí}{不|bù}{多|duō}，{我|wǒ}{觉得|juéde}{考|kǎo}{得|de}{不错|búcuò}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0005-1", "stem": "{他|tā}{觉得|juéde}{昨天|zuótiān}{的|de}{考试|kǎoshì}：", "choices": ["{考|kǎo}{得|de}{不错|búcuò}", "{考|kǎo}{得|de}{不|bù}{好|hǎo}", "{题|tí}{太|tài}{多|duō}{了|le}"], "answer": 0, "explanation": {"en": "我觉得考得不错."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{外面|wàimiàn}{下雨|xià yǔ}{了|le}，{你|nǐ}{别|bié}{走路|zǒulù}{回去|huíqù}{了|le}，{我|wǒ}{开车|kāichē}{送|sòng}{你|nǐ}{吧|ba}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0006-1", "stem": "{说话|shuōhuà}{人|rén}{想|xiǎng}：", "choices": ["{打车|dǎchē}{回|huí}{家|jiā}", "{走路|zǒulù}{回|huí}{家|jiā}", "{开车|kāichē}{送|sòng}{朋友|péngyou}"], "answer": 2, "explanation": {"en": "我开车送你吧."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我|wǒ}{的|de}{眼睛|yǎnjing}{有点儿|yǒudiǎnr}{疼|téng}，{医生|yīshēng}{让|ràng}{我|wǒ}{少|shǎo}{看|kàn}{手机|shǒujī}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0007-1", "stem": "{医生|yīshēng}{让|ràng}{他|tā}：", "choices": ["{多|duō}{运动|yùndòng}", "{多|duō}{看|kàn}{书|shū}", "{少|shǎo}{看|kàn}{手机|shǒujī}"], "answer": 2, "explanation": {"en": "医生让我少看手机."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{奶奶|nǎinai}{七十|qīshí}{岁|suì}{了|le}，{身体|shēntǐ}{很|hěn}{好|hǎo}，{每|měi}{天|tiān}{早上|zǎoshang}{都|dōu}{去|qù}{跑步|pǎobù}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0008-1", "stem": "{奶奶|nǎinai}：", "choices": ["{不|bù}{喜欢|xǐhuan}{运动|yùndòng}", "{身体|shēntǐ}{很|hěn}{好|hǎo}", "{六十|liùshí}{岁|suì}{了|le}"], "answer": 1, "explanation": {"en": "身体很好，每天早上都去跑步."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我们|wǒmen}{班|bān}{的|de}{同学|tóngxué}{都|dōu}{是|shì}{从|cóng}{外国|wàiguó}{来|lái}{的|de}，{大家|dàjiā}{都|dōu}{在|zài}{学|xué}{汉语|Hànyǔ}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0009-1", "stem": "{他们|tāmen}{班|bān}{的|de}{同学|tóngxué}：", "choices": ["{都|dōu}{是|shì}{外国|wàiguó}{人|rén}", "{不|bù}{学|xué}{汉语|Hànyǔ}", "{都|dōu}{是|shì}{中国|Zhōngguó}{人|rén}"], "answer": 0, "explanation": {"en": "都是从外国来的."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我|wǒ}{妻子|qīzi}{喜欢|xǐhuan}{喝|hē}{咖啡|kāfēi}，{我|wǒ}{喜欢|xǐhuan}{喝|hē}{红茶|hóngchá}，{我们|wǒmen}{的|de}{女儿|nǚ'ér}{喜欢|xǐhuan}{喝|hē}{奶茶|nǎichá}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0010-1", "stem": "{女儿|nǚ'ér}{喜欢|xǐhuan}{喝|hē}{什么|shénme}？", "choices": ["{红茶|hóngchá}", "{奶茶|nǎichá}", "{咖啡|kāfēi}"], "answer": 1, "explanation": {"en": "我们的女儿喜欢喝奶茶."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{这|zhè}{件|jiàn}{红色|hóngsè}{的|de}{衣服|yīfu}{太|tài}{小|xiǎo}{了|le}，{有|yǒu}{没有|méiyǒu}{大|dà}{一点儿|yìdiǎnr}{的|de}？"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0011-1", "stem": "{说话|shuōhuà}{人|rén}{觉得|juéde}{那|nà}{件|jiàn}{衣服|yīfu}：", "choices": ["{颜色|yánsè}{不|bù}{好|hǎo}", "{太|tài}{大|dà}{了|le}", "{太|tài}{小|xiǎo}{了|le}"], "answer": 2, "explanation": {"en": "太小了: too small."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{已经|yǐjīng}{十一|shíyī}{点|diǎn}{了|le}，{我们|wǒmen}{快要|kuàiyào}{到|dào}{机场|jīchǎng}{了|le}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0012-1", "stem": "{他们|tāmen}{快要|kuàiyào}{到|dào}{哪儿|nǎr}{了|le}？", "choices": ["{机场|jīchǎng}", "{车站|chēzhàn}", "{酒店|jiǔdiàn}"], "answer": 0, "explanation": {"en": "我们快要到机场了."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我|wǒ}{找|zhǎo}{了|le}{很|hěn}{长|cháng}{时间|shíjiān}，{手机|shǒujī}{在|zài}{书包|shūbāo}{里面|lǐmiàn}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0013-1", "stem": "{手机|shǒujī}{在|zài}{哪儿|nǎr}？", "choices": ["{书包|shūbāo}{里面|lǐmiàn}", "{床|chuáng}{旁边|pángbiān}", "{桌子|zhuōzi}{上面|shàngmiàn}"], "answer": 0, "explanation": {"en": "手机在书包里面."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{小|Xiǎo}{李|Lǐ}{昨天|zuótiān}{没|méi}{来|lái}{上课|shàngkè}，{因为|yīnwèi}{他|tā}{生病|shēngbìng}{了|le}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0014-1", "stem": "{小|Xiǎo}{李|Lǐ}{为什么|wèi shénme}{没|méi}{来|lái}{上课|shàngkè}？", "choices": ["{他|tā}{忘|wàng}{了|le}", "{他|tā}{去|qù}{旅游|lǚyóu}{了|le}", "{他|tā}{生病|shēngbìng}{了|le}"], "answer": 2, "explanation": {"en": "因为他生病了."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我们|wǒmen}{明天|míngtiān}{早上|zǎoshang}{八|bā}{点|diǎn}{在|zài}{学校|xuéxiào}{门口|ménkǒu}{见|jiàn}，{别|bié}{晚|wǎn}{了|le}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0015-1", "stem": "{他们|tāmen}{明天|míngtiān}{在|zài}{哪儿|nǎr}{见|jiàn}？", "choices": ["{学校|xuéxiào}{门口|ménkǒu}", "{饭馆|fànguǎn}", "{车站|chēzhàn}"], "answer": 0, "explanation": {"en": "在学校门口见."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我|wǒ}{觉得|juéde}{这个|zhège}{电影|diànyǐng}{没意思|méi yìsi}，{看|kàn}{了|le}{一半|yíbàn}{就|jiù}{出来|chūlái}{了|le}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0016-1", "stem": "{他|tā}{觉得|juéde}{那个|nàge}{电影|diànyǐng}{怎么样|zěnmeyàng}？", "choices": ["{没意思|méi yìsi}", "{很|hěn}{好看|hǎokàn}", "{很|hěn}{有意思|yǒu yìsi}"], "answer": 0, "explanation": {"en": "我觉得这个电影没意思."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我|wǒ}{丈夫|zhàngfu}{很|hěn}{会|huì}{做饭|zuò fàn}，{他|tā}{做|zuò}{的|de}{鸡蛋|jīdàn}{面条儿|miàntiáor}{很|hěn}{好吃|hǎochī}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0017-1", "stem": "{她|tā}{丈夫|zhàngfu}：", "choices": ["{很|hěn}{会|huì}{做饭|zuò fàn}", "{在|zài}{饭馆|fànguǎn}{工作|gōngzuò}", "{不|bú}{会|huì}{做饭|zuò fàn}"], "answer": 0, "explanation": {"en": "我丈夫很会做饭."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{这儿|zhèr}{离|lí}{车站|chēzhàn}{不|bù}{远|yuǎn}，{往|wǎng}{前|qián}{走|zǒu}{五|wǔ}{分钟|fēnzhōng}{就|jiù}{到|dào}{了|le}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0018-1", "stem": "{去|qù}{车站|chēzhàn}{要|yào}{走|zǒu}{多|duō}{长|cháng}{时间|shíjiān}？", "choices": ["{半|bàn}{个|gè}{小时|xiǎoshí}", "{五|wǔ}{分钟|fēnzhōng}", "{十|shí}{分钟|fēnzhōng}"], "answer": 1, "explanation": {"en": "往前走五分钟就到了."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{爷爷|yéye}{每|měi}{天|tiān}{晚上|wǎnshang}{九|jiǔ}{点|diǎn}{睡觉|shuìjiào}，{早上|zǎoshang}{五|wǔ}{点|diǎn}{就|jiù}{起床|qǐchuáng}{了|le}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0019-1", "stem": "{爷爷|yéye}{几|jǐ}{点|diǎn}{起床|qǐchuáng}？", "choices": ["{晚上|wǎnshang}{九|jiǔ}{点|diǎn}", "{早上|zǎoshang}{九|jiǔ}{点|diǎn}", "{早上|zǎoshang}{五|wǔ}{点|diǎn}"], "answer": 2, "explanation": {"en": "早上五点就起床了."}}
+		]
+	},
+	{
+		"id": "hsk2-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "{我|wǒ}{很|hěn}{喜欢|xǐhuan}{旅游|lǚyóu}，{去年|qùnián}{出国|chūguó}{了|le}{三|sān}{次|cì}。"}]},
+		"questions": [
+			{"id": "hsk2-short-text-0020-1", "stem": "{他|tā}{去年|qùnián}{出国|chūguó}{了|le}{几|jǐ}{次|cì}？", "choices": ["{两|liǎng}{次|cì}", "{四|sì}{次|cì}", "{三|sān}{次|cì}"], "answer": 2, "explanation": {"en": "去年出国了三次."}}
+		]
+	}
+]

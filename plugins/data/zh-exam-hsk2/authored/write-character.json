@@ -1,0 +1,162 @@
+[
+	{
+		"id": "hsk2-write-character-0001",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{妈妈|māma}{很|hěn}（ài）{看|kàn}{书|shū}。",
+		"accept": ["爱"],
+		"explanation": {"en": "爱 ài: to love (to do)."}
+	},
+	{
+		"id": "hsk2-write-character-0002",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{她|tā}{很|hěn}{喜欢|xǐhuan}（chàng）{中文|Zhōngwén}{歌|gē}。",
+		"accept": ["唱"],
+		"explanation": {"en": "唱歌 chàng gē: to sing."}
+	},
+	{
+		"id": "hsk2-write-character-0003",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{外面|wàimiàn}{下雨|xià yǔ}{了|le}，{多|duō}（chuān）{一|yí}{件|jiàn}{衣服|yīfu}{吧|ba}。",
+		"accept": ["穿"],
+		"explanation": {"en": "穿衣服 chuān yīfu: to put on clothes."}
+	},
+	{
+		"id": "hsk2-write-character-0004",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{本|běn}{书|shū}{我|wǒ}（dú）{了|le}{两|liǎng}{次|cì}。",
+		"accept": ["读"],
+		"explanation": {"en": "读 dú: to read."}
+	},
+	{
+		"id": "hsk2-write-character-0005",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{家|jiā}{有|yǒu}{一|yì}{只|zhī}{小|xiǎo}（gǒu）。",
+		"accept": ["狗"],
+		"explanation": {"en": "狗 gǒu: dog."}
+	},
+	{
+		"id": "hsk2-write-character-0006",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{大家|dàjiā}{都|dōu}（jiào）{他|tā}{小|Xiǎo}{王|Wáng}。",
+		"accept": ["叫"],
+		"explanation": {"en": "叫 jiào: to call."}
+	},
+	{
+		"id": "hsk2-write-character-0007",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{今天|jīntiān}{太|tài}（lěng）{了|le}，{我|wǒ}{不|bù}{想|xiǎng}{出门|chūmén}。",
+		"accept": ["冷"],
+		"explanation": {"en": "冷 lěng: cold."}
+	},
+	{
+		"id": "hsk2-write-character-0008",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{那个|nàge}{商店|shāngdiàn}（mài）{水果|shuǐguǒ}{吗|ma}？",
+		"accept": ["卖"],
+		"explanation": {"en": "卖 mài: to sell."}
+	},
+	{
+		"id": "hsk2-write-character-0009",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{这|zhè}{几|jǐ}{天|tiān}{很|hěn}（máng），{没|méi}{时间|shíjiān}。",
+		"accept": ["忙"],
+		"explanation": {"en": "忙 máng: busy."}
+	},
+	{
+		"id": "hsk2-write-character-0010",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{的|de}（māo）{喜欢|xǐhuan}{在|zài}{椅子|yǐzi}{上|shàng}{睡觉|shuìjiào}。",
+		"accept": ["猫"],
+		"explanation": {"en": "猫 māo: cat."}
+	},
+	{
+		"id": "hsk2-write-character-0011",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "（nín）{好|hǎo}，{请|qǐng}{坐|zuò}。",
+		"accept": ["您"],
+		"explanation": {"en": "您 nín: you (polite)."}
+	},
+	{
+		"id": "hsk2-write-character-0012",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{件|jiàn}{衣服|yīfu}{多少|duōshao}（qián）？",
+		"accept": ["钱"],
+		"explanation": {"en": "钱 qián: money."}
+	},
+	{
+		"id": "hsk2-write-character-0013",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{今天|jīntiān}{很|hěn}（rè），{我们|wǒmen}{去|qù}{游泳|yóuyǒng}{吧|ba}。",
+		"accept": ["热"],
+		"explanation": {"en": "热 rè: hot."}
+	},
+	{
+		"id": "hsk2-write-character-0014",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{那个|nàge}{男孩儿|nánháir}{是|shì}（shéi）？",
+		"accept": ["谁"],
+		"explanation": {"en": "谁 shéi: who."}
+	},
+	{
+		"id": "hsk2-write-character-0015",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{请|qǐng}{在|zài}{这儿|zhèr}（xiě）{你|nǐ}{的|de}{名字|míngzi}。",
+		"accept": ["写"],
+		"explanation": {"en": "写 xiě: to write."}
+	},
+	{
+		"id": "hsk2-write-character-0016",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{你|nǐ}{的|de}{手机|shǒujī}{是|shì}（xīn）{的|de}{吗|ma}？",
+		"accept": ["新"],
+		"explanation": {"en": "新 xīn: new."}
+	},
+	{
+		"id": "hsk2-write-character-0017",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{昨天|zuótiān}{下|xià}{了|le}{很|hěn}{大|dà}{的|de}（xuě）。",
+		"accept": ["雪"],
+		"explanation": {"en": "下雪 xià xuě: to snow."}
+	},
+	{
+		"id": "hsk2-write-character-0018",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{你|nǐ}（zhù）{在|zài}{哪儿|nǎr}？",
+		"accept": ["住"],
+		"explanation": {"en": "住 zhù: to live."}
+	},
+	{
+		"id": "hsk2-write-character-0019",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{只|zhī}{鸟|niǎo}（fēi）{得|de}{很|hěn}{高|gāo}。",
+		"accept": ["飞"],
+		"explanation": {"en": "飞 fēi: to fly."}
+	},
+	{
+		"id": "hsk2-write-character-0020",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{请|qǐng}{说|shuō}（màn）{一点儿|yìdiǎnr}。",
+		"accept": ["慢"],
+		"explanation": {"en": "慢 màn: slow."}
+	}
+]

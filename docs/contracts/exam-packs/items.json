@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "exam-packs/items",
- "note": "Items an exam pack may hold (valid: true) or that its checks refuse (valid: false), for a pack of the given level whose paper offers the given number of choices (absent: 4). Rules: README.md, Items and Question types. The Go importer (CheckItem after a strict decode) and the Node build (checkItem) must agree on every case.",
+ "note": "Items an exam pack may hold (valid: true) or that its checks refuse (valid: false), for a pack of the given level whose paper offers the given number of choices (absent: 4) and, with pinyin: true, writes pinyin over every word (README.md, Pinyin). Rules: README.md, Items and Question types. The Go importer (CheckItem and CheckPinyin after a strict decode) and the Node build (checkItem and checkPinyin) must agree on every case.",
  "cases": [
   {
    "name": "kanji-reading with a word",

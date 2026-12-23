@@ -39,7 +39,7 @@ test('the type list matches the Go one', () => {
 	);
 });
 
-for (const dir of [pack, join(root, 'plugins/data/zh-exam-hsk3'), join(root, 'plugins/data/zh-exam-hsk4')]) {
+for (const dir of [pack, ...['hsk1', 'hsk2', 'hsk3', 'hsk4'].map((l) => join(root, `plugins/data/zh-exam-${l}`))]) {
 	test(`the committed exam.json of ${dir.split('/').at(-1)} is what the build writes`, () => {
 		const { text, warnings } = buildExam(dir, grammarIndex(root));
 		assert.equal(readFileSync(join(dir, 'exam.json'), 'utf8'), text);
