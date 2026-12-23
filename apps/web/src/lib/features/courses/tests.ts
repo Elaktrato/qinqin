@@ -24,6 +24,8 @@ export interface GapItem {
 	translation: string | null;
 	/** The grammar lesson's title (the review list names it). */
 	title?: string;
+	/** The point of the lesson the item came from, when it is another explanation language's than the one filed under. */
+	from?: string;
 }
 
 export interface TestInput {
