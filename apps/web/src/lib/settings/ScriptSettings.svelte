@@ -12,6 +12,7 @@
 		readHanScript,
 		type HanScript
 	} from '#lib/languages/hanScript.ts';
+	import { browserStorage, saveVariant } from '#lib/features/reader/prefs.ts';
 	import Section from '#lib/ui/Section.svelte';
 
 	const session = useSession();
@@ -31,6 +32,8 @@
 		pending = script;
 		try {
 			await session.workspaces.setSettings(workspace.id, hanScriptPatch(script));
+			// The Reader on this device follows the choice too (it keeps its own switch afterwards).
+			saveVariant(browserStorage(), script);
 		} catch (err) {
 			error = errorText(err, t('settings.saveFailed'));
 		} finally {

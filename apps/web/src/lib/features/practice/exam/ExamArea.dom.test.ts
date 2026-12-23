@@ -1,0 +1,261 @@
+// The practice exam area in the DOM (#659): an exam kept on the device opens on the exam screen and takes answers
+// without reloading the area (its load effect depends on the workspace only), and a time-up exam left while away is
+// handed in once, as it stands, when the exams open.
+import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
+	loadStudyHistory: vi.fn()
+}));
+vi.mock('./running', async (importOriginal) => ({
+	...(await importOriginal<typeof import('./running')>()),
+	examStorage: vi.fn()
+}));
+vi.mock('./api', async (importOriginal) => ({
+	...(await importOriginal<typeof import('./api')>()),
+	listExamPacks: vi.fn(),
+	getExamPack: vi.fn()
+}));
+
+import type { StudyEventBody } from '#lib/api/types.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { goto } from '$app/navigation';
+import { getExamPack, listExamPacks } from './api';
+import ExamArea from './ExamArea.svelte';
+import type { ExamPackInfo } from './pack';
+import { examStorage, type RunningExam } from './running';
+
+const NOW = Date.parse('2026-12-23T09:00:00Z');
+let ctx: TestContext = testContext();
+let recorded: StudyEventBody[] = [];
+
+const exam = (startedAt: number): RunningExam => ({
+	pack: 'ja-exam-n1',
+	version: '1',
+	level: 'n1',
+	scoring: 'jlpt',
+	mode: 'part',
+	part: 'vocab',
+	minutes: 10,
+	startedAt,
+	items: [
+		{
+			id: 'n1-context-0001',
+			section: 'vocab',
+			type: 'context',
+			texts: [],
+			questions: [
+				{
+					id: 'n1-context-0001',
+					stem: 'まだ（　　）が残る。',
+					choices: ['課題', '主題', '議題', '宿題'],
+					answer: 0,
+					explanation: { en: 'A task.' }
+				}
+			]
+		}
+	],
+	answers: {},
+	flagged: [],
+	translated: false,
+	instructions: { context: { ja: '選んでください。' } }
+});
+
+const KEY = 'qinqin.exam.running.1';
+const workspace = { id: 1, language: 'ja', name: 'ja' } as never;
+
+beforeEach(() => {
+	vi.useFakeTimers({ toFake: ['Date'] });
+	vi.setSystemTime(NOW);
+	ctx = testContext();
+	recorded = [];
+	vi.mocked(loadStudyHistory).mockResolvedValue({ examEvents: [] } as never);
+	vi.mocked(listExamPacks).mockResolvedValue([]);
+	vi.mocked(getExamPack).mockResolvedValue(null);
+	vi.mocked(examStorage).mockReturnValue(localStorage);
+	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
+		recorded.push(event);
+		return { ...event, seq: 1 } as never;
+	});
+});
+
+afterEach(() => {
+	cleanup();
+	localStorage.removeItem(KEY);
+	vi.restoreAllMocks();
+	vi.useRealTimers();
+});
+
+describe('the practice exam area', () => {
+	it('opens a kept exam and takes an answer without reloading', async () => {
+		localStorage.setItem(KEY, JSON.stringify(exam(NOW - 60_000)));
+		render(ExamArea, { props: { workspace, route: { view: 'examRun' } }, context: ctx.context });
+		const choice = await screen.findByRole('radio', { name: /課題/ });
+		await fireEvent.click(choice);
+		await waitFor(() =>
+			expect(JSON.parse(localStorage.getItem(KEY) ?? '{}').answers).toEqual({ 'n1-context-0001': 0 })
+		);
+		expect(vi.mocked(loadStudyHistory)).toHaveBeenCalledTimes(1);
+		expect(vi.mocked(listExamPacks)).toHaveBeenCalledTimes(1);
+		expect(recorded).toEqual([]);
+	});
+
+	it('hands in a time-up exam once, as it stands, when the exams open', async () => {
+		localStorage.setItem(KEY, JSON.stringify({ ...exam(NOW - 11 * 60_000), answers: { 'n1-context-0001': 2 } }));
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		expect(recorded[0]).toMatchObject({
+			type: 'exam',
+			payload: { pack: 'ja-exam-n1', answers: { 'n1-context-0001': 2 }, seconds: 600 }
+		});
+		expect(localStorage.getItem(KEY)).toBeNull();
+		await Promise.resolve();
+		expect(recorded).toHaveLength(1);
+	});
+
+	it('stays busy until the report opens, so a second press hands nothing in', async () => {
+		localStorage.setItem(KEY, JSON.stringify({ ...exam(NOW - 60_000), answers: { 'n1-context-0001': 0 } }));
+		let release = (): void => {};
+		// A storage that cannot forget: the stored copy alone would not stop a second hand-in, only the busy state.
+		vi.mocked(examStorage).mockReturnValue({
+			getItem: (k) => localStorage.getItem(k),
+			setItem: (k, v) => localStorage.setItem(k, v),
+			removeItem: () => {}
+		});
+		render(ExamArea, { props: { workspace, route: { view: 'examRun' } }, context: ctx.context });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Check answers' }));
+		const button = await screen.findByRole('button', { name: 'Hand in' });
+		await waitFor(() => expect(vi.mocked(loadStudyHistory)).toHaveBeenCalledTimes(1));
+		vi.mocked(loadStudyHistory).mockImplementationOnce(
+			() => new Promise((done) => (release = () => done({ examEvents: [] } as never)))
+		);
+		await fireEvent.click(button);
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		await fireEvent.click(button);
+		release();
+		await waitFor(() => expect(vi.mocked(goto)).toHaveBeenCalled());
+		await Promise.resolve();
+		expect(recorded).toHaveLength(1);
+		expect(vi.mocked(goto)).toHaveBeenCalledTimes(1);
+	});
+
+	it('keeps a time-up exam once when its workspace reloads while it saves', async () => {
+		localStorage.setItem(KEY, JSON.stringify(exam(NOW - 11 * 60_000)));
+		let release = (): void => {};
+		vi.mocked(ctx.session.outbox.recordEvent).mockImplementation(
+			(event) =>
+				new Promise((done) => {
+					recorded.push(event);
+					release = () => done({ ...event, seq: 1 } as never);
+				})
+		);
+		const view = render(ExamArea, { props: { workspace, route: { view: 'examRun' } }, context: ctx.context });
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		// The same workspace as a new object (a reload of the list): the exam is still stored while it saves.
+		await view.rerender({ workspace: { ...(workspace as object) } as never, route: { view: 'examRun' } });
+		await waitFor(() => expect(vi.mocked(loadStudyHistory)).toHaveBeenCalledTimes(2));
+		expect(await screen.findByRole('radio', { name: /課題/ })).toBeTruthy();
+		release();
+		await waitFor(() => expect(localStorage.getItem(KEY)).toBeNull());
+		// And it is closed on screen too: the reloaded area had read it back from storage.
+		await waitFor(() => expect(screen.queryByRole('radio', { name: /課題/ })).toBeNull());
+		await Promise.resolve();
+		expect(recorded).toHaveLength(1);
+	});
+
+	it('sends a hand-in cut off by closing the app again with the same id', async () => {
+		localStorage.setItem(KEY, JSON.stringify(exam(NOW - 11 * 60_000)));
+		vi.mocked(ctx.session.outbox.recordEvent).mockImplementation((event) => {
+			recorded.push(event);
+			return new Promise(() => {});
+		});
+		const first = render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		first.unmount();
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(recorded).toHaveLength(2));
+		expect(recorded[1]).toEqual(recorded[0]);
+	});
+
+	it('finishes a cut-off hand-in with time left as it was handed in, once the exams open', async () => {
+		const handIn = {
+			id: '01KQEXAMEVENT0000000000000',
+			workspaceId: 1,
+			device: 'web',
+			ts: new Date(NOW - 30_000).toISOString(),
+			type: 'exam',
+			payload: { pack: 'ja-exam-n1' }
+		};
+		localStorage.setItem(KEY, JSON.stringify({ ...exam(NOW - 60_000), handIn }));
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		expect(recorded[0]).toEqual(handIn);
+		await waitFor(() => expect(localStorage.getItem(KEY)).toBeNull());
+	});
+
+	it('fetches every listed level once, so the device keeps it for starting offline', async () => {
+		const info = (packId: string, level: string): ExamPackInfo => ({
+			packId,
+			name: packId,
+			scoring: 'jlpt',
+			version: '1',
+			language: 'ja',
+			level,
+			license: 'CC-BY-4.0',
+			attribution: '',
+			notice: '',
+			minutes: 110,
+			shortMinutes: 30,
+			types: []
+		});
+		vi.mocked(listExamPacks).mockResolvedValue([info('ja-exam-n1', 'n1'), info('ja-exam-n2', 'n2')]);
+		const answer = new Map<string, () => void>();
+		vi.mocked(getExamPack).mockImplementation(
+			(id) =>
+				new Promise((done) =>
+					// A pack as the server answers it, minus what this test does not read.
+					answer.set(id, () => done({ ...info(id, 'n1'), hash: '', items: [] } as never))
+				)
+		);
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		// The home's pack: the screen and the keeping share one fetch.
+		await waitFor(() => expect(answer.has('ja-exam-n1')).toBe(true));
+		await Promise.resolve();
+		expect(vi.mocked(getExamPack)).toHaveBeenCalledTimes(1);
+		answer.get('ja-exam-n1')?.();
+		await waitFor(() => expect(answer.has('ja-exam-n2')).toBe(true));
+		answer.get('ja-exam-n2')?.();
+		await Promise.resolve();
+		await Promise.resolve();
+		expect(vi.mocked(getExamPack).mock.calls.map(([id]) => id)).toEqual(['ja-exam-n1', 'ja-exam-n2']);
+	});
+
+	it('keeps the other levels without fetching an unreadable home pack again', async () => {
+		const info = (packId: string): ExamPackInfo => ({
+			packId,
+			name: packId,
+			scoring: 'jlpt',
+			version: '1',
+			language: 'ja',
+			level: packId.slice(-2),
+			license: 'CC-BY-4.0',
+			attribution: '',
+			notice: '',
+			minutes: 110,
+			shortMinutes: 30,
+			types: []
+		});
+		vi.mocked(listExamPacks).mockResolvedValue([info('ja-exam-n1'), info('ja-exam-n2'), info('ja-exam-n3')]);
+		vi.mocked(getExamPack).mockImplementation(async (id) =>
+			id === 'ja-exam-n1' ? null : ({ ...info(id), hash: '', items: [] } as never)
+		);
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(vi.mocked(getExamPack)).toHaveBeenCalledWith('ja-exam-n3'));
+		expect(await screen.findByText(/could not be read/)).toBeTruthy();
+		await Promise.resolve();
+		expect(vi.mocked(getExamPack).mock.calls.filter(([id]) => id === 'ja-exam-n1')).toHaveLength(1);
+	});
+});

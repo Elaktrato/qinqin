@@ -5,6 +5,184 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Learner-test choices (contract 275)
+
+- **Goal amounts** (`goals/README.md`, `goal-amounts.json`): `flashcards:studyTime` adds the time of each finished
+  course lesson: from the latest `lesson-started` of the same lesson (course, unit, lesson) after its previous finish
+  to the `lesson-finished`, at most 30 minutes, on the learner day of the finish; a finish without a start counts
+  nothing. New fixture case. Friends' goal amounts, shared week minutes, the shared goal's days (`friends/`), the
+  group board's minutes (`group-board/`), the weekly summary's study time (`weekly/`) and Stats' "studied this month"
+  (`stats/`) follow it.
+- **`DELETE /api/workspaces/{id}?ifEmpty=1`**: deletes only a workspace with no name, no settings and no row in any
+  table of its delete rules but the derived ones (search index, reminder snapshot); otherwise 409 with the new error
+  `not_empty` (`auth/errors.json`), and nothing is deleted.
+- **Workspace settings** (`settings/`): new key `setupStart` (boolean): Setup acted on where the learner starts; Home's
+  start offer then leaves out "Find my level first" and "I know some already".
+
+## HSK practice exams (contract 274)
+
+- **Exam packs** (`exam-packs/README.md`): a paper may set `scoring` (`jlpt`, the default, or `hsk`) and `choices`
+  (3 or 4, the default; `sentence-order` keeps 4) and lists its types in its own order (each section's types
+  together, sections in their usual order; an `hsk` paper holds only reading and writing, a `jlpt` paper no writing).
+  exam.json is read to its exact shape: no null member, member names spelled exactly. New section `writing` and
+  question types `match-reply` and `word-bank` (bank items: a `bank` of 3 to 7 options, questions answering with a
+  bank index, each option at most once) and `write-character` (a pinyin gap `（yě）` and `accept`, no choices or
+  answer). `items.json` gains their valid and refused cases. `GET /api/exam-packs` adds `scoring`.
+- **`exam` event** (`events/README.md`): `scoring` after `level` when `hsk`; a bank item's copy keeps `bank` and its
+  questions drop `choices`; a typed question keeps `accept`, drops `choices` and `answer`, and its answer is a string.
+- **HSK scores** (`exam-packs/README.md`, Scores): each section taken out of 100, passing at 60% of their total.
+
+## Korean in the Reader, Korean Starter words (contract 273)
+
+- **`languages/profiles.json`, `ko`**: `wordCounts` and `translation` are true (#209, Korean plan K18): the Reader takes
+  Korean books and counts their words, each word led to its dictionary form by the `ko-lemma` rules (particles and
+  endings taken off), and the translation exercises' AI review is written for Korean.
+- **Starter stages for Korean** (`starter/stages.json`, #209, Korean plan K15): the profile `ko` with Russian's
+  thresholds `[0, 2, 4]` (the picture and the word, then the word with the picture as a hint, then the normal card).
+  The front's main text is the written word; its annotation is the entry's standard pronunciation (`pron`) in brackets
+  below the word where it differs from the spelling (`koFronts`: 학교 [학꾜]; a word that sounds as written or has no
+  pronunciation stands alone); no romanisation. `starterProfile` gives `ko` for a Korean workspace, so the Starter
+  offer, the Settings section and the Starter deck `d-starter-ko` appear there. Three Korean histories.
+- `GET /api/starter-sets` lists the new set `starter-ko` (153 words named by `ko-words` key, `krdict:<id>`); its
+  answers are unchanged.
+
+## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 272)
+
+- **The Reader and the add-on read Spanish** (#207, Spanish plan S8): `languages/profiles.json`, `es`: `wordCounts`
+  true (word counts, word states, the Words tab and the Reader's upload language, through `es-forms`) and `clitics`
+  the object pronouns Spanish joins to a verb (me, te, se, nos, os, lo, la, los, las, le, les: `pronoun`). A lookup of
+  a verb with pronouns joined (dámelo, levantarse, diciéndole) gives the verb with the chain `pronoun me`, `pronoun
+  lo` before the form's reason, then each pronoun as a part with the reason `attached pronoun`
+  (`lemma/README.md`, "Spanish enclitic pronouns"). The lookup answer's shape is unchanged.
+
+- **A bundled `es-course`** (#207, Spanish plan S7): the course list (`GET /api/courses`) can now hold a Spanish course,
+  with a start section whose units open `es-grammar`'s sounds lessons and level sections filled from `es-levels`. The
+  course format and the answers are unchanged; a client shows it as any other course.
+- **`languages/profiles.json`, `es`**: `genderAid` `grammar` (a noun's gender from es-words' `grammar` attr), `ipa`
+  true (its IPA readings follow Show IPA on cards, `settings/ipa-cards.json` gains Spanish cases) and `grammarDrills`
+  `["genders", "plurals", "verb-forms"]` (#207, Spanish plan S6).
+- **`drills/README.md`, "Grammar drills"**: Spanish's drill data (`grammarData/es.json`: el, los; la, las; the
+  present, preterite and imperfect with a frame for each of the six persons, vosotros included) read by the parser it
+  shares with Portuguese; `genders` asks el or la and never a feminine noun whose IPA begins with a stressed a (el
+  agua); `plurals` asks a noun ending in a consonant whose plural changes a letter or an accent, with the -es and -s
+  forms of the word with and without its accents (and -ces for -z) as the other choices; `verb-forms` asks six persons.
+  The drill ids and events are unchanged.
+- `GET /api/starter-sets` lists the new set `starter-es` (151 words of the Spanish of Spain named by `es-words` key,
+  #207); its answers are unchanged. Spanish has no Starter profile yet (`starter/README.md`), so no Starter deck or
+  Starter mode appears for it.
+- **`topics/`** (`README.md`): Spanish labels (`labels/es.json`) are keyed to `es-words` entries like the Portuguese
+  ones; review `disputed` (0.50) also marks a word no teacher has read yet, with `by` naming only the labeller.
+- **A bundled deck pack, `es-decks`** (#207): eight theme decks of the Spanish of Spain in the `decks-json` format of
+  `deck-packs/`, each word an `es-words` entry key with its `form` and no `reading`, as `pt-decks` has them; the Spain
+  and Latin America deck in pairs. No change to the routes or the format.
+
+## Lithuanian tables and forms (contract 271)
+
+- **`inflection/tables.json`** (version 4, #206): declension rows `locative` and `vocative` (after `prepositional`,
+  before `short`), columns `masculine-plural` and `feminine-plural` (a Lithuanian adjective, after `plural`) and the
+  tense `past-frequentative` (after `past`); three Lithuanian cases. The two cases that showed an unknown case with
+  `vocative` now use `ablative`.
+- **`lemma/forms.json`** labels: `freq` is "past frequentative"; `loc2` "locative" as before (a Lithuanian locative).
+- **Levels packs** (`levels.json`, #203): an entry `{"form", "reading", "key"}` may name its word by dictionary entry
+  key, tried first, as a deck pack's entry does (`deck-packs/README.md`); without a live word of that key the form and
+  reading resolve as before. `lt-levels` gives keys: Lithuanian words spelt alike fold to one plain reading.
+
+## Malay Starter words (contract 270)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `ms` (Malay, #210) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  written word. Two new histories cover it. The server's Starter sets gain `starter-ms` (158 words, each naming its
+  `enwiktionary-ms-en` or `ms-en-ai` entry by key).
+
+## Korean Hanja, the Hangul keyboard: the profile's `hanja`, search by a word's Hanja, clusters in initial queries (contract 269)
+
+- **`languages/profiles.json`**: every profile gains `hanja` (true for `ko` only, #209, Korean plan K9): the language
+  keeps the Han characters of its words of Chinese origin in the word entry's `origin` attr.
+- **`GET /api/search`**: in a language whose profile has `hanja`, a query of Han characters only also finds the words
+  whose `origin` holds it, with the new source `origin` (學 finds 학교 and 학생, 學校 finds 학교 and 대학교), after the
+  written forms: the origins that begin with the query first, then by rank, then the shortest. The answer's shape is
+  unchanged. The device's offline search does not search origins.
+- A Korean character page (a Hanja of the bundled `ko-hanja-chars`) lists the words found that way instead of the
+  words that start with the character.
+- **`languages/hangul.json` `initialQuery`**: a final cluster in an initial-consonant query stands for its two
+  consonants (ㅄ finds 버스, as a desktop input method joins two lone consonants), at most 32 initials once split. New
+  **`languages/hangul-input.json`**: the on-screen 2-set keyboard (web only).
+
+## Practice exams (contract 268)
+
+- **Exam routes** (`exam-packs/README.md`, Routes): `GET /api/exam-packs` (public) lists the installed exam packs with
+  their paper, `GET /api/exam-packs/{id}` serves a pack's items with their answers, `POST /api/exam-packs/words`
+  resolves a report's words against the dictionaries, and `POST /api/exams/tutor` writes the AI tutor's note.
+- **Two new study events** (`events/README.md`): `exam`, a handed-in practice exam with a copy of its questions and
+  the answers (`exam-packs/README.md`, Exams), which counts one point under `practice` in activity
+  (`events/activity.json`); and `exam.note`, the tutor's note on one exam, which counts nothing.
+
+## Lithuanian: profile and accent marks (contract 267)
+
+- **`languages/profiles.json`** gains the `lt` profile (#206): Latin script, `readings: ["stress"]` (the accented
+  spelling written in the word), `folding: ["accents", "diacritics"]`, gender from the `grammar` attr, word counts.
+- **New fixture `languages/accents.json`**: the Lithuanian acute, grave and tilde (and the dot an accented i keeps)
+  are stripped for search and typed answers (`accents` folding); an accented spelling's marks are written into the
+  word as `stress.json`'s apply does, now with the mark the spelling writes (acute, grave or tilde), not only U+0301.
+- **`languages/diacritics.json`**: `strip` also removes the ogonek, caron, dot above and macron (ą č ė ū), so a
+  Lithuanian form's search key folds them (zmogus finds žmogus); Portuguese keys are unchanged.
+
+## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 266)
+
+- **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
+  rule's `from`, `to` and stem `notSuffix` entries are read as conjoining jamo, each candidate is composed back into
+  syllables), the stem predicate `lastIn` (the stem's last code point is in a script) and the scripts `jamo-vowel` and
+  `jamo-final`. A format-2 table that uses any of them is refused; an engine of format 2 keeps its bundled copy of a
+  format-3 table (`parse.json` and `budget.json` gain cases).
+- **New `lemma/ko.json`**: decomposition and composition cases and Korean deinflections derived from the grammar
+  (particles, the polite, past and formal endings, honorific 시, the -아/-어 form of irregular verbs), with the work and
+  candidates of the table on hard words. The table is the bundled `ko-lemma` pack (`plugins/data/ko-lemma/rules.json`,
+  #209, Korean plan K3); Go and the web engine run it unit for unit.
+- **Korean interface** (`journal/entries.json` `interfaceLanguages`, `i18n/README.md`): `ko` is an interface
+  language (web catalogue, mails, Android widget and first-run screen).
+- **`languages/profiles.json`, `ko`**: `readings` `["pron"]` (the standard pronunciation in Hangul, not a
+  romanisation), `folding` `["hangul"]`, `compounds` false (#209, Korean plan K1).
+- **New `languages/hangul.json`**: syllable blocks and their jamo, initial consonants, batchim, NFC, the Revised
+  Romanization (only search reads it: owner answer Q3 b), a form's and a query's search key, initial-consonant queries.
+- **`GET /api/search` and the device search** (`offline/search.json`): in Korean the query is read in NFC; a query in
+  Latin letters finds the forms whose Revised Romanization it is or begins (`saram` and `sar` find 사람; the server
+  keeps the key in `forms.fold`, the device in its form index), and an initial-consonant query, also mixed with
+  syllables, finds the forms that begin with syllables of those initials (`ㅅㄹ` and `사ㄹ` find 사랑), after the
+  spellings. The answer's shape is unchanged. A Korean dictionary kept on a device needs installing again to be found
+  these ways (no Korean dictionary has shipped yet).
+- **`cards/typed-answers.json`**: Korean cases (conjoining jamo are the syllable, spaces are not judged, a
+  romanization is never an answer). The journal's and the AI's script check takes Hanja in Korean text as Korean.
+
+## Malay interface and explanation language (contract 265)
+
+- **`journal/entries.json`**: `explanationLanguages` gains `ms` (Malay, #210), so the journal's AI can explain in
+  Malay; `interfaceLanguages` gains `ms`, the new interface catalogue (`i18n/README.md`: the supported list is now
+  `["en", "de", "es", "hr", "ja", "ms", "zh-Hans"]`). A browser asking for `ms-MY` gets Malay; Indonesian (`id`) still
+  gets English.
+
+## Exam packs (contract 264)
+
+- **A new pack type `exam`** (format `exam-json`, registry `exam_packs`; `exam-packs/README.md`, fixture
+  `exam-packs/items.json`; `packages/pack-types.json` gains the row): practice-exam questions for one level of one
+  language (#659, bundled `ja-exam-n1`), single questions and texts with their questions, each tagged with its question
+  type and optionally the word or grammar lesson it tests, and the paper the level's exam follows. An administrator
+  may upload one; the pack lists and the licence pages show it like any other. No route reads it yet.
+
+## Spanish search ignores accents (contract 263)
+
+- **Spanish's profile** (`languages/profiles.json`, #207): `folding` is `["diacritics"]`, `translation` true and
+  `compounds` false. Search ignores accents, the diaeresis and the tilde of ñ (`languages/diacritics.json`: árbol is
+  `arbol`, niño `nino`), after the forms as typed (`offline/search.json`: `ano` lists *ano* before *año*); migration
+  147 gives the Spanish forms already stored their key. Typed answers take a slip of marks as right with a correction
+  unless the typed form is another word (`cards/typed-answers.json`: *nino* for *niño* is right, *ano* for *año*
+  wrong). The answers' shapes are unchanged.
+
+## A Malay language profile (contract 264)
+
+- **`languages/profiles.json` gains `ms`** (#210): Standard Malay of Malaysia in Latin script, read word by word
+  (`wordCounts`), with translation exercises and no compounds. `ms`, `ms-MY` and `ms_BN` resolve to it; Indonesian
+  (`id`) keeps the fallback profile. Clients that copy the table add the profile; nothing else changes.
+
 ## A word before an entry that only points at another (contract 261)
 
 - **`GET /api/search` and the lookup** (`lemma/README.md`, "Variant yields"; `lemma/pt-forms.json` gains *acabo*):

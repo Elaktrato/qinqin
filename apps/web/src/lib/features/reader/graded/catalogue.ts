@@ -1,9 +1,15 @@
 // The graded readers' catalogue as the Sources page shows it (#231, docs/contracts/graded/README.md): the level
 // choices of a language and the texts of a choice, in catalogue order (level by level).
-import type { GradedText } from '#lib/api/types.ts';
+import type { GradedText, SourceInfo } from '#lib/api/types.ts';
 
 /** GRADED_SOURCE is the library source of the graded readers: a graded book's `source`. */
 export const GRADED_SOURCE = 'graded';
+
+/** gradedServes: whether the graded readers have texts in `language` (the sources' list, GET /api/library/sources).
+ * German, Russian and Portuguese have none yet: no Graded tile, no "Just starting?" link for them. */
+export function gradedServes(sources: readonly SourceInfo[], language: string): boolean {
+	return sources.some((s) => s.id === GRADED_SOURCE && s.languages.includes(language));
+}
 
 /** A level choice: its index in the scheme and its name ("HSK 2", "≈ N4"). */
 export interface LevelChoice {

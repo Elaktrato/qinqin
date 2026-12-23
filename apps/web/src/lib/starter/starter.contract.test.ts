@@ -7,6 +7,7 @@ import {
 	finalStage,
 	replayStarter,
 	stageSpec,
+	starterFront,
 	type StarterProfile,
 	type StarterReview,
 	withArticle
@@ -31,11 +32,12 @@ describe('starter contract: the rule constants', () => {
 		expect(finalStage('ru', { usuallyKana: false })).toBe(fixture.finalStage.ru.normal);
 		expect(finalStage('ru', { usuallyKana: true })).toBe(fixture.finalStage.ru.normal);
 		expect(finalStage('pt', { usuallyKana: false })).toBe(fixture.finalStage.pt.normal);
+		expect(finalStage('ko', { usuallyKana: false })).toBe(fixture.finalStage.ko.normal);
 	});
 });
 
 describe('starter contract: what each stage shows', () => {
-	for (const profile of ['ja', 'zh', 'ru', 'pt'] as StarterProfile[]) {
+	for (const profile of ['ja', 'zh', 'ru', 'pt', 'ko'] as StarterProfile[]) {
 		for (const row of fixture.stages[profile]) {
 			it(`${profile} stage ${row.stage}`, () => {
 				const spec = stageSpec(profile, row.stage, { usuallyKana: false });
@@ -67,6 +69,25 @@ describe('starter contract: a Portuguese noun with its article (#748)', () => {
 		it(row.name, () => {
 			const attrs = 'grammar' in row && row.grammar !== undefined ? { grammar: row.grammar } : undefined;
 			expect(withArticle({ language: 'pt', written: row.written, readings: [], attrs })).toBe(row.reading);
+		});
+	}
+});
+
+describe('starter contract: a Korean word with its pronunciation (#209)', () => {
+	for (const row of fixture.koFronts) {
+		it(row.name, () => {
+			const readings = 'pron' in row && row.pron !== undefined ? [{ type: 'pron', value: row.pron }] : [];
+			const front = starterFront(
+				'ko',
+				1,
+				{ usuallyKana: false },
+				{ language: 'ko', written: row.written, readings }
+			);
+			expect({ main: front?.main, annotation: front?.annotation, placement: front?.placement }).toEqual({
+				main: row.main,
+				annotation: row.annotation,
+				placement: row.placement
+			});
 		});
 	}
 });

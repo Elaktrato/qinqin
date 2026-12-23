@@ -1,7 +1,7 @@
 // The flower stage of each heatmap day (design §9 "Home"): the daily goal's
 // day status (goals/progress.ts) turned into a stage (goals/stage.ts). Pure.
-// Stages exist only for one workspace with a goal row; until the drawings
-// exist (#107) the heatmap shows them as text.
+// Stages exist only for one workspace with a goal row; the month calendar and
+// today in the week draw them (#107), every layout names them in words.
 
 import type { ActivityCell } from '../api/stats';
 import { activityAmounts, amountsOf, flashcardAmounts, type DayAmounts } from '../goals/amounts';
@@ -25,9 +25,10 @@ export function stageAmounts(
 	cells: readonly ActivityCell[],
 	workspaceId: number,
 	reviews: readonly ReviewEvent[],
-	dayOf: (ms: number) => string
+	dayOf: (ms: number) => string,
+	courseEvents: Parameters<typeof flashcardAmounts>[2] = []
 ): (day: string) => DayAmounts {
-	return amountsOf(flashcardAmounts(reviews, dayOf), activityAmounts(cells, workspaceId));
+	return amountsOf(flashcardAmounts(reviews, dayOf, courseEvents), activityAmounts(cells, workspaceId));
 }
 
 /**

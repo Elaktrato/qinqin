@@ -32,13 +32,17 @@ Fixtures:
   the Portuguese grammemes, `forms-tsv` files of language `pt`, lookups through a Portuguese index with the clitic rule
   table `plugins/data/pt-lemma/rules.json` in effect, the forms that differ from a word only in their marks
   (`others`), and the work and candidates of that table on clitic words (`budget`, run by the Go and the web engine).
+- `ko.json` — Korean (#209, "Jamo tables" and "Korean table" below): decomposition into conjoining jamo and composition
+  back, deinflections of the bundled table `plugins/data/ko-lemma/rules.json` derived from the grammar (each `expect`
+  candidate with its reasons, `reject` forms), and the table's work and candidates on hard words (`budget`).
 
 Go: `server/internal/lemma/contract_test.go`, `server/internal/lemma/budget_test.go`, `server/internal/segment/contract_lemma_test.go`,
 `server/internal/lemmaforms/contract_test.go`, `server/internal/lookup/forms_contract_test.go`; Portuguese:
 `server/internal/lemmaforms/pt_contract_test.go`, `server/internal/lookup/pt_contract_test.go`,
-`server/internal/lemma/pt_budget_test.go`; web: `apps/web/src/lib/offline/lemma.test.ts` (the `budget` cases).
+`server/internal/lemma/pt_budget_test.go`; Korean: `server/internal/lemma/ko_contract_test.go`; web:
+`apps/web/src/lib/offline/lemma.test.ts` (the `budget` cases, the `parse.json` cases and `ko.json`).
 
-## Table format (`format: 2`)
+## Table format (`format: 3`)
 
 ```jsonc
 { "format": 2,                 // engine format; a new field, match mode or predicate bumps it
@@ -60,9 +64,11 @@ Go: `server/internal/lemma/contract_test.go`, `server/internal/lemma/budget_test
 
 A table file is exactly one JSON object (whitespace around it is fine; anything after it is refused) and no
 object in it may name a key twice. Unknown keys, an unknown class in `out`/`in`/`compounds`, an unknown `match` or script, an empty predicate,
-an empty `from` or `reason`, an empty `keepWhole` entry, `maxDepth` outside 1..8 or a `format` outside 1..2 reject
+an empty `from` or `reason`, an empty `keepWhole` entry, `maxDepth` outside 1..8 or a `format` outside 1..3 reject
 the whole table. An engine reads every format from 1 up to its own: format 2 added `hints.keepWhole` and the rule
-flag `chainOnly`; a format-1 table stays valid, and a format-1 table that uses either is rejected.
+flag `chainOnly`; format 3 added the table flag `jamo`, the stem predicate `lastIn` and the scripts `jamo-vowel` and
+`jamo-final` ("Jamo tables" below). A table of an older format stays valid, and one that uses a later format's
+feature is rejected ("jamo, lastIn and the jamo scripts need format 3").
 
 ## Rules and chaining
 
@@ -89,9 +95,10 @@ A rule `{from, to, reason, in?, out, match?, stem?, chainOnly?}` rewrites a form
     are free); each considered (form, rule) pair costs **1**, before the class and `chainOnly` gating;
   - a pair that passes the gating costs **ceil(runes(from) / 8)** more for its suffix comparison;
   - a predicate leaf costs **1 + ceil(scanned / 8)**: `minRunes n` scans min(stem runes, n), `notOnly` the stem's
-    runes up to and including the first one outside the script (all of them when there is none), a `notSuffix`
-    entry its own runes. A predicate is evaluated in this order and stops early: `minRunes`, `notOnly`, each
-    `notSuffix` entry, the `allOf` children until one is false, the `anyOf` children until one is true.
+    runes up to and including the first one outside the script (all of them when there is none), `lastIn` one rune
+    (none for an empty stem), a `notSuffix` entry its own runes. A predicate is evaluated in this order and stops
+    early: `minRunes`, `notOnly`, `lastIn`, each `notSuffix` entry, the `allOf` children until one is false, the
+    `anyOf` children until one is true.
   A cost that does not fit stops the call at once (nothing of it is spent); a predicate cut short produces no
   candidate. **Growth cap:** a candidate longer than the surface plus **64** code points (`MaxGrowth`) is dropped
   (free, not expanded). The Japanese table produces at most 15 candidates and spends at most 1,070 units on the
@@ -103,10 +110,29 @@ A rule `{from, to, reason, in?, out, match?, stem?, chainOnly?}` rewrites a form
 ### Stem predicates
 
 An object; every key present must hold. `minRunes n`: at least n code points. `notOnly <script>`: at
-least one code point outside the script (so false for an empty stem). `notSuffix [s...]`: ends in none.
+least one code point outside the script (so false for an empty stem). `lastIn <script>` (format 3): the stem's last
+code point is in the script (false for an empty stem). `notSuffix [s...]`: ends in none.
 `allOf [p...]`, `anyOf [p...]`: nested predicates. Scripts: `kana` (hiragana, katakana, `ー`), `hiragana`,
-`katakana` (with `ー`), `han`, `latin`. The script list is fixed by the engine (formats 1 and 2), not by a table:
-a language needing another script (Hangul, Cyrillic) needs an engine change in every client and a format bump.
+`katakana` (with `ー`), `han`, `latin`; format 3 adds `jamo-vowel` (medial vowels U+1161–U+1175) and `jamo-final`
+(final consonants U+11A8–U+11C2). The script list is fixed by the engine, not by a table: a language needing another
+script (Cyrillic) needs an engine change in every client and a format bump.
+
+### Jamo tables (format 3)
+
+Korean endings split syllables: 갔다 is 가 + ㅆ다, 먹어 is 먹 + 어, 가요 the stem 가 with the ending 아 merged in. A table
+with `"jamo": true` therefore works on **conjoining jamo**:
+
+- **Decompose**: every precomposed Hangul syllable (U+AC00–U+D7A3) becomes its leading consonant (U+1100–U+1112),
+  vowel (U+1161–U+1175) and, when it has one, final consonant (U+11A8–U+11C2); every other code point stays. The
+  surface is decomposed before the first rule; the table's rule `from`, `to` and stem `notSuffix` entries are
+  decomposed once when the table is read (after the limits are checked as written). `compounds` and
+  `hints.keepWhole` are not decomposed.
+- **Compose**: every candidate's form is composed back before it is returned: a leading consonant and a vowel, with
+  a following final consonant when there is one, become their syllable; anything else stays as it is.
+- The rule engine is unchanged and works on the decomposed text: the last code point of a form, the runes of `from`
+  and of a `notSuffix` entry, `MaxGrowth` and the check that a candidate differs from the surface all count jamo.
+
+`ko.json` pins decomposition and composition case by case.
 
 ## Limits
 
@@ -167,7 +193,8 @@ Japanese form match shows the matched written form as the headword.
 
 Text in an alphabet that writes spaces between inflected words — a letter of the Latin, Greek or Cyrillic script —
 is read **a whole word at a time** in every language but Chinese and Japanese (`server/internal/lookup/words.go`;
-German is the first, with the `de-lemma` table). Han, kana and Hangul keep the prefix rules above.
+German is the first, with the `de-lemma` table). Han, kana and Hangul keep the prefix rules above (a Korean
+word in a window of 12 code points, every prefix deinflected by the `ko-lemma` table).
 
 - **The word** around an offset: the run of letters and combining marks holding it, a hyphen (`-`, U+2011) between
   two of them included (`E-Mail-Adresse`); at most **48** code points (`MaxWordRunes`, the web's `LOOKUP_WORD`). A
@@ -290,6 +317,31 @@ Since #351 the table also reaches (contract 48):
   What stays a gap: the です forms of い-adjectives (高いです is 高い + です, the copula its own function word),
   ない as ある's negative and ありません as ない's (ない is its own word), いらした, ゆく's いった, できる as する, and
   持ってこられる.
+
+## Korean table (`plugins/data/ko-lemma/rules.json`, #209)
+
+Format 3, `jamo: true`, generated by `go run ./tools/koreanpacks lemma-rules` from `server/tools/koreanpacks/lemma.go`
+(a test keeps the committed file equal), shipped as the bundled pack `ko-lemma`; no built-in table in the binary.
+Classes: `v` (krdict's `verb`, `adjective`, `auxiliary verb`, `auxiliary adjective`: every 다 form), `n` (`noun`, `bound
+noun`, `pronoun`, `numeral`), and the intermediate `e` (the polite 요 taken off) and `inf` (an -아/-어 form). `maxDepth` 6.
+
+- **Particles** on nouns, by the last sound of the noun (`lastIn jamo-final` after a consonant, `jamo-vowel` after a
+  vowel; 으로 / 로 after ㄹ as after a vowel), stacking (학교에서는 → 학교, reasons `topic` and `at, from`); the copula 이다 and its
+  forms take the noun back; contracted pronouns (난, 내가, 제가, 그건, 이게) are matched whole.
+- **Endings** on the verb stem (formal, polite, informal, past, future 겠, honorific 시, connective and noun-forming
+  endings), with the stem variants of the regular and irregular classes after an ending starting 으 or a consonant:
+  ㄹ dropped (사세요 → 살다), ㄷ → ㄹ (들으면 → 듣다), ㅂ → 우 (도우면 → 돕다), ㅅ dropped (나으면 → 낫다), ㅎ dropped (그러면
+  → 그렇다).
+- **The -아/-어 form** (`inf`): the contexts after it (요, 았/었다, 서, 도, 야, 지다 ...) lead to an `inf` form, which rules
+  `in: ["inf"]` take back to the stem: regular 아/어, the contractions (와 → 오, 워 → 우, 여 → 이, 왜 → 외), 해 / 하여 →
+  하다, ㅡ dropped (써 → 쓰다), 르 (몰라 → 모르다), 러 (이르러), 퍼 → 푸다, ㄷ (들어 → 듣다), ㅂ (도와 → 돕다), ㅅ (나아 → 낫다),
+  ㅎ (그래 → 그렇다, 하얘 → 하얗다).
+
+Each rule's `reason` is an English grammar label (`polite`, `past`, `-아/-어 form`, `honorific`, `topic` ...), shown in
+application order; the labels are not yet reviewed by native-speaker teachers. A test (opt-in, krdict's sample forms
+of `ko-words`) holds the table to reaching the right entry for at least 99.5 % of forms within the bounds; it reached
+99.75 % of 39,362 forms. Not read: Hanja compounds, archaic endings (듣자오니), forms of letter names (ㄱ이), spellings
+as pronounced.
 
 ## Rule-table packs (`lemma-rules`, #176)
 
@@ -427,6 +479,16 @@ in the groups above (kind, tense, mood, …): "present subjunctive 1st person pl
 singular", "past participle feminine plural". A Portuguese form keeps its marks in the key (pôde and pode are two keys;
 the profile folds no stress and no ё).
 
+### Spanish grammemes (#207)
+
+`es-forms` (`server/tools/spanishpacks`, from es-words' tables and English Wiktionary's pages of inflected forms)
+writes the Portuguese grammemes above: tense `pres`, `pret`, `imperf`, `futr`, `cond`, mood `subj`, `impr`, `neg`, the
+persons and numbers (`2per,plur` is vosotros; voseo's forms, hablás, are indexed as `2per,sing`), `masc`, `femn`,
+`GER`, `PCP`, `dimin`, `augm`, `CNTR` (del: de + el; al: a + el); and `INFN` (infinitive) for an infinitive with
+pronouns joined (hablarle). A form with pronouns joined carries the grammemes of the form it is built on (dámelo:
+`VERB,impr,2per,sing` of dar; hablándole: `GER`); the lookup's reason names that form. A Spanish form keeps its marks in
+the key (está and esta are two keys).
+
 **Parts.** A lemma all of whose forms under a key carry `CNTR` is a *part* probe: it ranks after the word's own entries
 ("parts last"), and only with one of them (do: the contraction do, then de and o).
 
@@ -440,6 +502,21 @@ word's form without its marks (historia counted for história, not for historiar
 `api.OthersFrequencyPacks`: `pt-frequency` since #812; the teachers' verdict on a pair ranked 2,000 to 8,000,
 `server/internal/lemmaforms/reviewed-pt.tsv`, stands over the rank), and whether q itself is a form of the index (`known`: pedia, for pedi-a typed
 without its hyphen).
+
+### Lithuanian grammemes (#206)
+
+`lt-forms` (`server/tools/lithuanianpacks`, from lt-words' declension and conjugation tables and English and German
+Wiktionary's pages of inflected forms) writes no part of speech grammeme, then: tense `pres`, `past`, `freq` (the past
+frequentative: ėjo is `past`, eidavo `freq`), `futr`, `cond`; `impr`; person and number as Russian; case `nomn`,
+`gent`, `datv`, `accs`, `ablt` (instrumental), `loc2` (the locative, labelled "locative"), `voct`; `masc`, `femn` (an
+adjective's forms; a noun's carry none); `COMP`, `Supr`. Labels: `freq` past frequentative, the others as above
+("past frequentative 1st person singular", "locative plural"). Each row's fifth field is the form with its accent marks
+(acute, grave or tilde: `docs/contracts/languages/accents.json`), which the profile folds out of the key like Russian
+stress; an adjective's definite (pronominal) forms are rows of the adjective (geroji: geras), its comparative and
+superlative forms too, with `COMP` and `Supr` (geresnis: `COMP,nomn,masc,sing`). A page of several forms at once (lies:
+3rd person future singular and plural) is written without a number; English Wiktionary's "subjunctive" is the
+conditional (`cond`); a page's past frequentative is `freq` alone, as in the tables; a negated form adds `neg` (labelled
+"negative"); a page that names no grammeme (a diminutive, a noun's feminine) is a word of its own and makes no row.
 
 ### Portuguese clitics (#741)
 
@@ -481,6 +558,31 @@ lo, inside the verb)`.
   (inside the verb)`: chama-se, chamar-se-á) lists, within each dictionary, the senses labelled reflexive or pronominal
   first (a tag, or a first gloss starting with such a label in parentheses: "(pronominal, transitive) to be called";
   German Wiktionary's "reflexiv"), the others after them in their order. Another pronoun (chama-me) changes nothing.
+
+### Spanish enclitic pronouns (#207)
+
+Spanish writes the object pronouns of an infinitive, a gerund or an affirmative imperative joined to the verb, without
+a hyphen: dámelo (da + me + lo), levantarse, diciéndole, hazlo, comérselo, vámonos (vamos, its s dropped before nos),
+sentaos (sentad, its d dropped before os). No rule table reads them: `es-forms` already lists most such forms under
+their verb (dámelo: `VERB,impr,2per,sing` of dar), and `lang.EncliticReadings` (`server/internal/lang/enclitic.go`)
+splits a word into a verb form and one or two pronouns of the profile's `clitics` (me, te, se, nos, os, lo, la, los,
+las, le, les; a pair is me, te, se, nos or os before another), the most pronouns first. The stem is written without
+the accent the pronouns made the word take, or with one the form writes alone (oírlo: oír); a reading whose accent
+breaks the spelling rules is left out (each pronoun adds a syllable after the stressed one, and a word stressed on its
+third syllable from the end or earlier writes the accent: hablase is no habla + se, which is háblase).
+
+- **Through the index** (`lookup.encliticProbes`). The first reading whose stem the index lists as an infinitive
+  (`INFN`), a gerund (`GER`) or an affirmative imperative (`impr` without `neg`) of a verb gives that verb, held to
+  verbs, with the chain `pronoun me`, `pronoun lo` and then the form's reason (dámelo → dar [pronoun me, pronoun lo,
+  imperative 2nd person singular]); a verb the index already gives the word itself has the chain put before its
+  reasons. A word the index gives other verbs only is no clitic form (sale is salir's, not sa + le); a word with no
+  such reading stays as it is (pelo, hola, dimes).
+- **The pronouns** become **part** probes of the whole word, in the word's order, held to `pronoun`, with the reason
+  `attached pronoun`, each followed by the pronoun the index leads it to (os: vosotros; les: ustedes). As for
+  Portuguese, a pronoun alone is no result, and parts rank after the verb.
+- **Reflexive senses first**, as for Portuguese, for a reason `pronoun se` (levantarse lists "(reflexive) to get up"
+  first).
+- **Bound.** At most two pronouns; each index probe costs 16 units and counts against the 128 probes.
 
 ### Older Portuguese spellings (#752)
 

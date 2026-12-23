@@ -17,14 +17,15 @@ vi.mock('#lib/studycore/commands/keyed.ts', async (importOriginal) => ({
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(async () => ({ decks: [], cards: [] })),
-	hasCard: vi.fn(() => false)
+	hasCard: vi.fn(() => false),
+	onStudyChange: vi.fn(() => () => {})
 }));
 
 import { LookupRecorder } from '#lib/lookups/recorder.ts';
 import { addSentence, getEntry } from '#lib/api/entries.ts';
 import { addCard } from '#lib/features/flashcards/commands/cards.ts';
 import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
-import { getStudyData, hasCard } from '#lib/studycore/data.ts';
+import { getStudyData, hasCard, onStudyChange } from '#lib/studycore/data.ts';
 import AddToStudyButtons from './AddToStudyButtons.svelte';
 import { clipMakerContext } from './video/clipContext';
 
@@ -274,6 +275,30 @@ describe('the lighter popup actions (#102)', () => {
 		expect(opts.deckIds).toEqual(['general']);
 		expect(ws, "the book's workspace").toBe(3);
 		expect(await screen.findByRole('button', { name: '学 is in study' })).toBeTruthy();
+	});
+
+	it('decks that arrive after the first read turn Deck into the menu (a course deck synced a moment later)', async () => {
+		const listeners: ((ws: number) => void)[] = [];
+		vi.mocked(onStudyChange).mockImplementation((_study, listener) => {
+			listeners.push(listener);
+			return () => {};
+		});
+		mount();
+		await ready('Add to deck: 学');
+		expect(screen.queryByRole('button', { name: 'Add to deck: 学', expanded: false })).toBeNull();
+		vi.mocked(getStudyData).mockResolvedValue({
+			decks: [{ id: 'd1', name: 'Lu Xun', createdAt: '2026-11-01T00:00:00Z' }],
+			cards: []
+		} as never);
+		for (const l of listeners) l(3);
+		const choose = await screen.findByRole('button', { name: 'Add to deck: 学', expanded: false });
+		await fireEvent.click(choose);
+		expect(
+			within(await screen.findByRole('menu'))
+				.getAllByRole('menuitem')
+				.map((i) => i.textContent?.trim())
+		).toEqual(['General', 'Lu Xun']);
+		expect(addCard).not.toHaveBeenCalled();
 	});
 
 	it('with decks, Deck opens a Menu of decks (General first), Escape returns focus to it, choosing one adds there', async () => {

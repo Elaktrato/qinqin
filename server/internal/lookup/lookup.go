@@ -278,6 +278,11 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 		return nil, fmt.Errorf("lookup: %w", err)
 	}
 	probes = cliticProbes(l, window, probes, l.Budget)
+	if WordMode(l.Code, []rune(text), offset) {
+		if probes, err = s.encliticProbes(ctx, l, window, probes, l.Budget); err != nil {
+			return nil, fmt.Errorf("lookup: %w", err)
+		}
+	}
 	pack, hints := l.Pack, hintsOf(l.Rules)
 	forms, plains := probeKeys(pack, hints, probes)
 	byForm, err := s.byForm(ctx, l, forms)

@@ -16,7 +16,15 @@
 	import { parseHomeEdit, type HomeEditPart } from '#lib/widgets/edit/editRequest.svelte.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { goto } from '$app/navigation';
-	import { tabStorage, takeSetupNext } from '#lib/starter/setupNext.ts';
+	import {
+		deviceStorage,
+		looksNew,
+		markSetupOffered,
+		setupOffered,
+		tabStorage,
+		takeSetupNext
+	} from '#lib/starter/setupNext.ts';
+	import { loadStudyHistory } from '#lib/studycore/data.ts';
 
 	const app = useApp();
 	const session = useSession();
@@ -59,12 +67,50 @@
 		void goto(`${url.pathname}${url.search}${url.hash}`, { replace: true, shallow: true });
 	}
 
+	/** Whether Home should open Setup for an account that never saw it (setupNext.ts); quiet on any failure. */
+	async function opensSetup(): Promise<boolean> {
+		const user = session.user;
+		const ws = session.workspaces.current;
+		if (user === null || ws === null) return false;
+		if (setupOffered(deviceStorage(), user) || !looksNew(session.workspaces.list)) return false;
+		try {
+			// Every workspace, not only the current one: a learner who studied in another language is not new. Stops
+			// at the first one with anything in it; once per device, so the loads are paid at most once.
+			let fresh = true;
+			for (const w of session.workspaces.list) {
+				const h = await loadStudyHistory(session.study, w.id);
+				fresh =
+					h.cards.length === 0 &&
+					h.reviews.length === 0 &&
+					(h.known?.length ?? 0) === 0 &&
+					h.courseEvents.length === 0 &&
+					h.grammarRuns.length === 0 &&
+					(h.drillAnswers?.length ?? 0) === 0 &&
+					(h.practice?.length ?? 0) === 0;
+				if (!fresh) break;
+			}
+			// Asked once per device either way: a learner who already studies here is not checked again.
+			markSetupOffered(deviceStorage(), user);
+			return fresh;
+		} catch {
+			return false;
+		}
+	}
+
 	onMount(async () => {
 		// Whatever opened Home: the address or a request left by a link (taken now, so it cannot open edit mode later).
 		const asked = parseHomeEdit(location.search) ?? app.homeEdit.take();
 		app.homeEdit.take();
 		// A new account goes on to Setup once (#368).
 		if (takeSetupNext(tabStorage())) {
+			// Offered now: Back from Setup's first step lands on Home, which does not send it there again.
+			if (session.user !== null) markSetupOffered(deviceStorage(), session.user);
+			void goto('/setup', { replace: true });
+			return;
+		}
+		// An account made by an administrator, an invite or single sign-on: Setup once per device while it looks new.
+		// Still on Home once the check is done (the learner may have gone on meanwhile).
+		if ((await opensSetup()) && location.pathname === '/') {
 			void goto('/setup', { replace: true });
 			return;
 		}

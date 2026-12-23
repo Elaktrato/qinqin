@@ -26,8 +26,14 @@ type filedLang struct {
 	// clitics: words with a hyphen are led to their verb forms by the
 	// language's clitic rules (the pt-lemma pack, filedConfig.Lemma).
 	clitics bool
-	// variety: the sentences go through the variety filter (variety.go).
-	variety bool
+	// lemmaTable: the language has no form index; its words are led to
+	// the words packs' headwords by its lemma rules (ko-lemma,
+	// filedConfig.Lemma), and a word read several ways goes to the reading
+	// ranked first (korean_link.go).
+	lemmaTable bool
+	// variety: the sentences go through the variety filter (variety.go),
+	// with these names; nil: no filter.
+	variety *varietyNames
 	// The packs' licence, credit, notice, LICENSE and ATTRIBUTION.md.
 	licence, attribution string
 	notice               func(p FiledPack, date string, perWord int) string

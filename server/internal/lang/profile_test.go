@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"testing"
 
 	. "qinqin/internal/lang"
@@ -101,5 +102,48 @@ func TestPortugueseWordPageProfile(t *testing.T) {
 	}
 	if !pt.IPA || de.IPA || ProfileOf("ru").IPA {
 		t.Errorf("ipa: pt %v, de %v", pt.IPA, de.IPA)
+	}
+}
+
+// The Spanish word page, cards and drills (#207, Spanish plan S6): as
+// Portuguese, the gender from es-words' grammar attr, IPA readings that
+// follow the Show IPA on cards setting and the three grammar drills; the
+// Reader reads whole words through es-forms and the pronouns joined to a
+// verb (S8).
+func TestSpanishWordPageProfile(t *testing.T) {
+	es := ProfileOf("es-ES")
+	if es.GenderAid != GenderGrammar || !es.IPA || !es.WordCounts || !es.Translation || es.Clitics["lo"] != "pronoun" {
+		t.Errorf("es profile: %+v", es)
+	}
+	if !slices.Equal(es.GrammarDrills, []string{"genders", "plurals", "verb-forms"}) {
+		t.Errorf("es grammar drills = %v", es.GrammarDrills)
+	}
+}
+
+// The Malay profile (#210): Latin script read word by word, translation
+// exercises, no compounds (a glued word is an affix form, not two words), and
+// Indonesian stays a separate language with the fallback profile.
+func TestMalayProfile(t *testing.T) {
+	ms := ProfileOf("ms-MY")
+	if ms.Code != "ms" || ms.Script != ScriptLatin || !ms.WordCounts || !ms.Translation || ms.Compounds || ms.GenderAid != "" || ms.IPA {
+		t.Errorf("ms %+v", ms)
+	}
+	if ProfileOf("id").Code != "*" {
+		t.Errorf("Indonesian resolves to %s, want the fallback", ProfileOf("id").Code)
+	}
+	if !LatinLanguage("ms") || !FitsScript("ms", "Saya suka makan nasi lemak.") {
+		t.Error("Malay is a Latin-script language")
+	}
+}
+
+// Korean alone keeps the Hanja of its words in their origin attr (#209, K9).
+func TestHanjaProfile(t *testing.T) {
+	for _, code := range []string{"zh", "ja", "es", "de", "ru", "pt", "ms", "xx"} {
+		if ProfileOf(code).Hanja {
+			t.Errorf("%s: Hanja = true", code)
+		}
+	}
+	if !ProfileOf("ko").Hanja {
+		t.Error("ko: Hanja = false")
 	}
 }

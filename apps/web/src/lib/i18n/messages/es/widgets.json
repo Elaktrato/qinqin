@@ -14,7 +14,7 @@
 	"widgets.activity.title": "Actividad",
 	"widgets.activity.today": "hoy",
 	"widgets.activity.week.link": "Esta semana – abrir «Progreso → Tu semana»",
-	"widgets.activity.week.minutesToGo": "{count, plural, one {Falta # minuto de estudio con tarjetas hoy} many {Faltan # de minutos de estudio con tarjetas hoy} other {Faltan # minutos de estudio con tarjetas hoy}}",
+	"widgets.activity.week.minutesToGo": "{count, plural, one {Falta # minuto de estudio hoy} many {Faltan # de minutos de estudio hoy} other {Faltan # minutos de estudio hoy}}",
 	"widgets.activity.week.newCardsToGo": "{count, plural, one {Falta # tarjeta nueva hoy} many {Faltan # de tarjetas nuevas hoy} other {Faltan # tarjetas nuevas hoy}}",
 	"widgets.activity.week.points": "{count, plural, one {# punto esta semana} many {# de puntos esta semana} other {# puntos esta semana}}",
 	"widgets.activity.week.toGo": "Hoy faltan: {amount}",

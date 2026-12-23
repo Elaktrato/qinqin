@@ -686,6 +686,7 @@
 	"study.types.hidden.noWriting": "{types}: In diesen Wörtern gibt es keine Zeichen mit Strichfolge.",
 	"study.types.hidden.notInLevels": "{types}: in Stufen-Lernsitzungen nicht verfügbar.",
 	"study.types.hidden.nothingNow": "{types}: gerade nichts zu lernen.",
+	"study.types.hidden.onlyCharacters": "{types}: Diese gibt es zu Wörtern, und die Karten hier sind einzelne Schriftzeichen.",
 	"study.types.hidden.seed": "Beispielsätze werden auf dem Server mit qinqin seed installiert.",
 	"study.types.intro": "Wähle mindestens einen. Umkehr, Lückentext, Hören, Diktat und Sprechen gelten für alle Decks; unter Erweiterte Einstellungen lässt sich ein Deck einzeln anpassen. Satz-, Schreib- und Ton-Karten entstehen aus den Wörtern in deinen Decks, wenn du sie zum ersten Mal lernst.",
 	"study.types.saveFailed": "Der Kartentyp ließ sich nicht speichern. Versuch es noch einmal.",

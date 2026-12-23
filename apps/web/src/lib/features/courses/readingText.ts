@@ -7,6 +7,7 @@
 
 import type { Course } from '#lib/api/courses.ts';
 import type { SegmentMatch } from '#lib/api/types.ts';
+import { markIndex, shiftMarks, type MarkAt } from '#lib/languages/stress.ts';
 
 export interface ReadingPart {
 	text: string;
@@ -111,11 +112,14 @@ export function reachedWords(
  * partMarks: the stress marks of a text (code-point indices of the whole text, #725) cut to its parts: for each part,
  * the marks that fall in it, counted from the part's start.
  */
-export function partMarks(parts: readonly ReadingPart[], marks: readonly number[]): number[][] {
+export function partMarks(parts: readonly ReadingPart[], marks: readonly MarkAt[]): MarkAt[][] {
 	let at = 0;
 	return parts.map((p) => {
 		const len = [...p.text].length;
-		const own = marks.filter((m) => m >= at && m < at + len).map((m) => m - at);
+		const own = shiftMarks(
+			marks.filter((m) => markIndex(m) >= at && markIndex(m) < at + len),
+			-at
+		);
 		at += len;
 		return own;
 	});

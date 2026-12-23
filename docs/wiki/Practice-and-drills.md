@@ -6,7 +6,8 @@ and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
+[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, Spanish, with
+[noun gender, plurals and verb forms](#spanish-grammar-drills) and translation, Korean, Lithuanian and Malay with translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -258,6 +259,64 @@ own schedule; a right answer is Good, a wrong one Again, and missed items go int
 The articles, person cues and word lists are in `apps/web/src/lib/features/practice/grammarData/pt.json` (CC BY 4.0),
 reviewed by agents acting as native European Portuguese teachers, not yet by a person; the words, their forms and
 meanings come from your Portuguese dictionary (`pt-words`).
+
+## Spanish grammar drills
+
+The same three drills for a Spanish workspace (the Spanish of Spain), built from the words of your cards.
+
+- **Noun gender** shows a noun you study and two buttons, **el** and **la**; after the answer the noun is shown with
+  its article (la casa). A feminine noun that begins with a stressed a takes el in the singular (el agua, el hacha) and
+  is never asked, so the drill never teaches la agua; nouns used only in the plural (gafas), numerals, letters,
+  months (no article: en julio), person nouns that take both articles (el or la cliente) and words the dictionary also
+  lists as nouns (el comer) are not asked either.
+- **Plurals** shows a noun you study that ends in a consonant and whose plural changes a letter or an accent, with its
+  article (la luz), and asks its plural (las ___) among three or four forms: the right one and the ones made by adding
+  -es with and without the word's accents (luces, luzes; canciones, canciónes; exámenes, examenes; árboles, arboles);
+  the plain -s form (luzs, cancións) only when there would be fewer than three forms without it. A noun whose plural
+  is just -es (ciudades) or -s (casas) is not asked.
+- **Verb forms** shows a verb you study, a tense (present, preterite, imperfect, with its Spanish name: the preterite
+  is the pretérito indefinido) and a person (yo ___, tú ___, él ___, nosotros ___, vosotros ___, ellos ___), and you
+  choose the form among the tense's six forms. Vosotros is asked: it is the plural you of Spain; the él form is also
+  the form of ella and usted, the ellos form of ellas and ustedes. Verbs said of no person (llover), verbs like gustar
+  and verbs used only with a pronoun (quejarse) are left out.
+
+The meaning shown under a word is its first one that the dictionary does not label archaic, obsolete, dated or as
+Latin America's (tomar is not shown as "chiefly Latin America"). The articles, person cues and word lists are in
+`apps/web/src/lib/features/practice/grammarData/es.json` (CC BY 4.0), reviewed by AI agents acting as native teachers
+of the Spanish of Spain (`REVIEW-es.md`), not yet by a person; the words, their forms and meanings come from your
+Spanish dictionary (`es-words`).
+
+## Practice exams (Japanese and Chinese)
+
+**Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
+the workspace's language (bundled: JLPT N1, `ja-exam-n1`; HSK 3, `zh-exam-hsk3`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading, 110 minutes),
+a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
+
+- Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
+  reading text keeps all its questions on one screen with it.
+- The timer runs from **Start**. Answers are not shown during the exam; change any answer, flag a question to come
+  back to it, and see what is open in the question list and on the check page before you **hand in**. When the time
+  ends, the exam is handed in as it stands. If you leave, the exam waits, but the clock keeps going; if the time runs out while you are away, it is handed in the next time you open Practice exams.
+  **Show the instructions in my language** translates the exam's Japanese instructions where the pack has them.
+- The **report** shows language knowledge and reading on the JLPT's 0–60 scale, an estimate of passing (67 of 120,
+  at least 19 in each part; one part alone: 34 of 60), the results by question type, every missed question with its
+  explanation, the **words to add** as cards (to your general deck) and the **grammar to repeat** with links to its
+  lessons. With an AI key, **Ask the tutor** writes a short note on what to work on next. **Print or save as PDF**
+  opens a printable report. Earlier reports and a score trend are under **All reports**.
+
+Once you have opened Practice exams online, the app keeps every level on the device, so you can start an exam without
+a connection, and a handed-in exam is sent when you are back online.
+
+For Chinese, the exams follow the new HSK (in force from July 2026, the levels of the app's HSK word lists): a
+**full exam** has reading (matching replies, words for the gaps, short and mid-length texts, three choices each) and
+writing (the character for the pinyin in brackets, typed), 40 minutes at HSK 3. In the matching parts the options
+stand beside the questions and each is used once at most. There is no listening and no free writing. The pack is
+written in simplified characters; a workspace that reads traditional sees each exam converted, and a typed character
+counts in either script. The **report** scores each section taken out of 100 and estimates a pass at 60% of their
+total.
+
+A handed-in exam is a study event (`exam`) that keeps a copy of its questions, so its report stays the same when the
+pack changes; it counts one point on the heatmap. For developers: `docs/contracts/exam-packs/README.md`.
 
 ## What a drill answer counts for
 

@@ -232,6 +232,9 @@ describe('deviceVoiceFor', () => {
 		// Only Brazilian voices: one is used (silence would be worse), and the hint says so.
 		expect(deviceVoiceFor('pt', [v('pt-BR'), v('en-GB')])?.lang).toBe('pt-BR');
 		expect(deviceVoiceFor('pt', [v('pt')])?.lang).toBe('pt');
+		// Malay (#210) prefers Malaysia's voice; an Indonesian voice is another language.
+		expect(deviceVoiceFor('ms', [v('ms-SG'), v('ms-MY'), v('id-ID')])?.lang).toBe('ms-MY');
+		expect(deviceVoiceFor('ms', [v('id-ID')])).toBeNull();
 	});
 	it('otherVariantVoice: the voice that would speak is of another variety than the one taught (#735)', () => {
 		expect(otherVariantVoice('pt', [v('pt-BR'), v('en-GB')])).toBe(true);
@@ -240,6 +243,14 @@ describe('deviceVoiceFor', () => {
 		expect(otherVariantVoice('pt', [v('pt')])).toBe(false);
 		expect(otherVariantVoice('zh', [v('zh-TW')])).toBe(false);
 		expect(otherVariantVoice('de', [v('de-AT')])).toBe(false);
+	});
+	it('prefers a voice of Spain for Spanish, the variety taught (#207); a Latin American one is another variety', () => {
+		const usFirst = [v('es-US'), v('es-MX'), v('es-ES')];
+		expect(deviceVoiceFor('es', usFirst)?.lang).toBe('es-ES');
+		expect(deviceVoiceFor('es-MX', usFirst)?.lang).toBe('es-MX');
+		expect(deviceVoiceFor('es', [v('es-US')])?.lang).toBe('es-US');
+		expect(otherVariantVoice('es', [v('es-US'), v('en-GB')])).toBe(true);
+		expect(otherVariantVoice('es', usFirst)).toBe(false);
 	});
 	it('is null when no voice speaks the language', () => {
 		expect(deviceVoiceFor('zh', [v('en-US'), v('ja-JP')])).toBeNull();

@@ -59,6 +59,12 @@ func WrittenSpellings(language, query string) []string {
 			cased[i] = StripStress(s)
 		}
 	}
+	if p.Folds(FoldAccents) {
+		// Nor Lithuanian accents (vaĩkas is written vaikas).
+		for i, s := range cased {
+			cased[i] = StripAccents(s)
+		}
+	}
 	for _, s := range cased {
 		add(s)
 	}

@@ -26,7 +26,7 @@ embedded in the binary, with an Android app and a browser add-on.
   writing-system trainer for kana, Hangul and Cyrillic.
 - **Practice**: conjugation, measure words, counters, tone pairs, hearing tones and pitch, look-alikes, der/die/das,
   Russian gender, aspect and cases, Portuguese plurals and verbs, translation, dictation, a mistake notebook.
-- **Reader**: Chinese, Japanese, German, Russian and Portuguese books: epubs, PDFs, Aozora Bunko and Project Gutenberg,
+- **Reader**: Chinese, Japanese, Korean, German, Russian, Portuguese, Lithuanian and Malay books: epubs, PDFs, Aozora Bunko and Project Gutenberg,
   news by RSS (with graded feeds built in), and videos or audio with subtitles (made automatically if you like); a
   Yomitan-style lookup popup, pinyin or furigana, coverage of what you know, "read next" at your level, AI stories from
   your due words, highlights and notes.
@@ -42,7 +42,7 @@ embedded in the binary, with an Android app and a browser add-on.
   mnemonics, corrections, classes with assignments and an activity feed, all on your own server.
 - **Workspaces and themes**: one workspace per language, or split one language into several; a light and a dark theme of
   your choice, accent, corners, spacing and the hanzi font, usable with a keyboard alone.
-- **Interface language**: English, German, Spanish, Croatian, Japanese and Simplified Chinese, per person or workspace.
+- **Interface language**: English, German, Spanish, Croatian, Japanese, Malay and Simplified Chinese, per person or workspace.
 - **Accounts and administration**: registration modes and invites, approval of new accounts, two-step sign-in, passkeys
   (post-quantum ML-DSA first), sign-in with OpenID Connect, GitHub, Discord or X, password reset by mail, personal
   backup and restore, a server backup, your server's own name, logo and legal pages, health checks, updates from the app

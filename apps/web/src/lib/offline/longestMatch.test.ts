@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/offline/longest-match.json';
+import searchFixture from '../../../../../docs/contracts/offline/search.json';
 import jaRules from '../../../../../docs/contracts/lemma/ja.rules.json?raw';
 import type { OverlayItem } from '#lib/api/offline.ts';
 import { offlineDbWith } from '#lib/testing/offlineDb.ts';
@@ -91,6 +92,15 @@ describe('offlineLookup', () => {
 				(r) => r.entryId
 			)
 		).toEqual([13, 34]);
+	});
+
+	it('reads Korean text as written: the initials and romanization keys of the form index are search-only (#209)', async () => {
+		const db = await offlineDbWith(searchFixture.dictionaries);
+		const look = async (text: string) =>
+			(await offlineLookup(db, { lang: 'ko', text, offset: 0, rules: null, userId: null })).map((r) => r.entryId);
+		expect(await look('사람')).toHaveLength(1);
+		expect(await look('ㅅㄹ')).toEqual([]);
+		expect(await look('saram')).toEqual([]);
 	});
 
 	it("shows the signed-in person's corrections on the result, never another person's", async () => {

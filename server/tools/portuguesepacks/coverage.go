@@ -3,13 +3,14 @@ package main
 import (
 	"bufio"
 	"encoding/csv"
-	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"qinqin/tools/internal/packkit"
+	"qinqin/tools/internal/wiktfill"
 	"strconv"
 	"strings"
 )
@@ -52,21 +53,6 @@ func runCoverage(args []string, out io.Writer) error {
 		return err
 	}
 	return os.WriteFile(filepath.Join(c.out, "REPORT-coverage.md"), []byte(report), 0o644)
-}
-
-// readPackEntries reads a pack file of the shape {"entries": [...]}.
-func readPackEntries[T any](path string) ([]T, error) {
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-	var f struct {
-		Entries []T `json:"entries"`
-	}
-	if err := json.Unmarshal(b, &f); err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
-	}
-	return f.Entries, nil
 }
 
 // readFreqTerms reads pt-frequency's freq.csv: its terms in rank order, with their ranks.
@@ -114,7 +100,7 @@ func readFilled(path string) (map[string]map[string]bool, error) {
 	for i, line := range strings.Split(strings.TrimRight(string(b), "\n"), "\n") {
 		f := strings.Split(line, "\t")
 		if i == 0 {
-			if line != filledHeader {
+			if line != wiktfill.FilledHeader {
 				return nil, fmt.Errorf("%s: header %q", path, line)
 			}
 			continue
@@ -122,7 +108,7 @@ func readFilled(path string) (map[string]map[string]bool, error) {
 		if len(f) != 6 {
 			return nil, fmt.Errorf("%s: line %d has %d fields, want 6", path, i+1, len(f))
 		}
-		if f[0] != reasonFilled {
+		if f[0] != wiktfill.ReasonFilled {
 			continue
 		}
 		if out[f[1]] == nil {
@@ -134,7 +120,7 @@ func readFilled(path string) (map[string]map[string]bool, error) {
 }
 
 func coverage(c coverageConfig) (report, gaps string, err error) {
-	words, err := readPackEntries[dictLine](filepath.Join(c.packs, idWords, "dictionary.json"))
+	words, err := packkit.ReadEntries[dictLine](filepath.Join(c.packs, idWords, "dictionary.json"))
 	if err != nil {
 		return "", "", err
 	}
@@ -157,7 +143,7 @@ func coverage(c coverageConfig) (report, gaps string, err error) {
 	pairs := []string{idMeaningEN, idMeaningDE}
 	has := map[string]map[string]bool{}
 	for _, p := range pairs {
-		lines, err := readPackEntries[glossLine](filepath.Join(c.packs, p, "glosses.json"))
+		lines, err := packkit.ReadEntries[glossLine](filepath.Join(c.packs, p, "glosses.json"))
 		if err != nil {
 			return "", "", err
 		}

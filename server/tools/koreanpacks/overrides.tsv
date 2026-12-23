@@ -1,0 +1,10 @@
+# Meaning overrides for the krdict meaning packs (K2). The export's text is never edited; the teacher review's
+# corrections go here and build applies them. Columns, tab-separated:
+#   pack	key	sense	glosses
+# pack: krdict-en or krdict-es; key: the ko-words key (krdict:<id>); sense: the 1-based sense of that pack's line;
+# glosses: the replacement short meanings joined by " | ", or "-" to drop the sense.
+# The 300-word sample review of the English short meanings of beginner and intermediate words is still to come.
+# From the Korean Starter review (#209, server/internal/starter/sets/REVIEW.md): 개's insult sense labelled, so it is
+# marked rude and never shown as a plain meaning; 커피's first sense is the ground coffee, not "coffee fruit".
+krdict-en	krdict:64115	2	(derogatory) son of a bitch
+krdict-en	krdict:27372	1	ground coffee | coffee beans

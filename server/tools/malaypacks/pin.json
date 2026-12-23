@@ -1,0 +1,10 @@
+{
+  "note": "FrequencyWords' Malay list the ms-frequency pack is built from (#210, #203). OpenSubtitles 2018 Malay: mostly Malaysian Malay, with some Indonesian (bisa ranks 231 beside boleh 19); malaypacks counts only words the dictionaries give a Malaysian meaning. Downloaded from raw.githubusercontent.com at this commit; the malay-packs workflow checks its size and SHA-256 before it builds. Read on 2026-12-23 from github.com: README.md says \"MIT License for code. CC-by-sa-4.0 for content.\"; the list is content.",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/ms/ms_full.txt",
+  "bytes": 1169064,
+  "sha256": "35e1840ab6d69bc7e1674261cf4250d6e30bed720b77a4fe9b957b4fa27554d0",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-23"
+}

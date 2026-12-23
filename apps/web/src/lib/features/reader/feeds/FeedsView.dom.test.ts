@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('#lib/api/library.ts', () => ({
+	listSources: vi.fn(() => Promise.resolve([{ id: 'graded', name: 'Graded readers', languages: ['ja', 'zh'] }])),
 	suggestedFeeds: vi.fn(),
 	readFeed: vi.fn(),
 	importFeedItem: vi.fn(),

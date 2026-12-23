@@ -1129,6 +1129,18 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "GET /api/exam-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/exam-packs/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/export/cards/{ticket}",
 			"access": "public",
 			"token": null,
@@ -2751,6 +2763,18 @@
 				"workspace": "refused"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/exam-packs/words",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/exams/tutor",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/export/cards",

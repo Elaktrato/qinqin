@@ -1,0 +1,11 @@
+{
+  "id": "ko-frequency",
+  "name": "Korean word frequency (subtitles)",
+  "version": "frequencywords@525f9b5",
+  "type": "frequency",
+  "language": "ko",
+  "license": "CC BY-SA 4.0",
+  "attribution": "FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords, commit 525f9b5), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); word forms led to their dictionary words by qinqin's ko-lemma rules and the Basic Korean Dictionary's headwords",
+  "notice": "How often Korean words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](https://github.com/hermitdave/FrequencyWords) list for Korean (OpenSubtitles 2018, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The list counts words as written between spaces (내가, 갔어요, 학교에서는); qinqin added each one's count to the dictionary words its particles and endings lead back to (나, 가다, 학교) and to the particles themselves, using its own word-form rules (the ko-lemma pack) and the headwords of the Basic Korean Dictionary (ko-words). A form that can be read several ways counts for the most basic word by the dictionary's learner level. The ranks are not yet reviewed by a person.",
+  "format": "freq-csv"
+}

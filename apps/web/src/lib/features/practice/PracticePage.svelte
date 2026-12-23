@@ -17,6 +17,9 @@
 	import RoundView from './RoundView.svelte';
 	import TranslationArea from './translation/TranslationArea.svelte';
 	import { parsePracticeRoute, practiceHref } from './route';
+	import ExamArea from './exam/ExamArea.svelte';
+	import { listExamPacks } from './exam/api';
+	import { levelLabel } from './exam/labels';
 	import type { DrillAnswerInput, RoundEntry } from './types';
 
 	let { rest }: { rest: string } = $props();
@@ -54,15 +57,30 @@
 	let generation = $state(0);
 	let seq = 0;
 
-	// The translation pages (#307) load their own data.
+	// The translation pages (#307) and the practice exams (#659) load their own data.
 	const translationView = $derived(route.view === 'translate' || route.view === 'exercise');
+	const examView = $derived(route.view.startsWith('exam'));
+
+	// The list offers the language's practice exams when it has any (the public pack list; none when it fails).
+	let examLevels = $state.raw<string[]>([]);
+	$effect(() => {
+		const language = workspace?.language ?? '';
+		examLevels = [];
+		if (language === '' || route.view !== 'list') return;
+		listExamPacks(language).then(
+			(packs) => {
+				if (workspace?.language === language) examLevels = packs.map((p) => levelLabel(p.level));
+			},
+			() => {}
+		);
+	});
 
 	$effect(() => {
 		const ws = workspace;
 		const list = drills;
 		void rest;
 		void generation;
-		if (ws === null || translationView) return;
+		if (ws === null || translationView || examView) return;
 		const mine = ++seq;
 		data = null;
 		error = '';
@@ -142,7 +160,13 @@
 
 	// The part of the document title before "Practice": the translation exercises, else the round's title.
 	const viewTitle = $derived(
-		translationView ? t('practice.translation.pageTitle') : route.view === 'list' ? '' : roundTitle
+		translationView
+			? t('practice.translation.pageTitle')
+			: examView
+				? t('practice.exam.title')
+				: route.view === 'list'
+					? ''
+					: roundTitle
 	);
 </script>
 
@@ -156,6 +180,8 @@
 		<StateNote kind="no-workspace" text={t('practice.chooseWorkspace')} />
 	{:else if route.view === 'translate' || route.view === 'exercise'}
 		<TranslationArea {workspace} exerciseId={route.view === 'exercise' ? route.id : null} />
+	{:else if examView}
+		<ExamArea {workspace} {route} />
 	{:else if error}
 		<PageHead title={headTitle} back={headBack} />
 		<StateNote
@@ -174,6 +200,7 @@
 			weakestCount={weakest.length}
 			states={data.states}
 			{now}
+			exams={examLevels}
 		/>
 	{:else}
 		{#key `${rest}:${generation}`}

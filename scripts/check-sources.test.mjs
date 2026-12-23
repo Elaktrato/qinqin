@@ -12,7 +12,11 @@ import {
 	GENERATED_PACKS,
 	LOCAL_ONLY_PACKS,
 	PORTUGUESE_PACKS,
+	MALAY_PACKS,
+	KOREAN_PACKS,
+	LITHUANIAN_PACKS,
 	RUSSIAN_PACKS,
+	SPANISH_PACKS,
 	checkSources,
 	docPackIds,
 	noticeProblems
@@ -933,4 +937,134 @@ test('rule m: remote-packs.tsv pins Portuguese packs with language pt and gloss 
 	const out = checkSources(root).join('\n');
 	assert.match(out, /remote-packs\.tsv: pt-frequency: gloss must be "-", got "de"/);
 	assert.match(out, /remote-packs\.tsv: pt-oops: a Portuguese pack .* not in PORTUGUESE_PACKS/);
+});
+
+test('rule n: the planned Malay packs declare a kind, English meanings and a licence', () => {
+	for (const [id, p] of Object.entries(MALAY_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences', 'project'].includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.equal(p.gloss, 'en', `${id}: gloss ${p.gloss}`);
+	}
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(MALAY_PACKS)))), []);
+});
+
+const koManifest = (id, extra = {}) => ({
+	id,
+	language: 'ko',
+	license: 'CC BY-SA 2.0 KR',
+	attribution: 'National Institute of Korean Language',
+	...extra
+});
+
+test('rule o: the planned Korean packs declare a kind, one meaning language and a licence', () => {
+	for (const [id, p] of Object.entries(KOREAN_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.ok(['en', 'de', 'es'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+		if (p.kind === 'language') assert.equal(p.gloss, 'en', `${id}: a language-only pack has no meaning language`);
+	}
+	assert.equal(KOREAN_PACKS['krdict-en'].licence, 'CC BY-SA 2.0 KR');
+	assert.equal(KOREAN_PACKS['krdict-es'].gloss, 'es');
+	assert.equal(KOREAN_PACKS['ko-de-ai'].gloss, 'de');
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(KOREAN_PACKS)))), []);
+});
+
+test('rule o: the real docs/sources.md names every planned Korean pack in its Korean section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Korean/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Korean" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(KOREAN_PACKS)) {
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Korean section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
+});
+
+test('rule o: Korean packs follow their kind under plugins/data and in remote-packs.tsv', () => {
+	const p = okPacks();
+	p['plugins/data/ko-words'] = koManifest('ko-words');
+	p['plugins/data/krdict-es'] = koManifest('krdict-es', { glossLanguage: 'de' });
+	p['plugins/data/ko-levels'] = koManifest('ko-levels', { license: 'CC BY-SA 4.0' });
+	p['plugins/data/ko-other'] = koManifest('ko-other');
+	p['plugins/data/krdict-en'] = koManifest('krdict-en');
+	const root = repo(p, ruDoc(['ko-words', 'krdict-es', 'ko-levels', 'ko-other', 'krdict-en']));
+	const row = (id, lang, gloss) => [id, '1', '1', 'x', 'y', lang, gloss].join('\t');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\n' + [row('ko-words', 'ko', '-'), row('krdict-en', 'ko', 'es')].join('\n') + '\n'
+	);
+	const out = checkSources(root).join('\n');
+	assert.match(out, /krdict-es: one language pair per pack: "glossLanguage" must be "es"/);
+	assert.match(out, /ko-levels: the licence must keep CC BY-SA 2\.0 KR/);
+	assert.match(out, /ko-other: a Korean pack .* not in KOREAN_PACKS/);
+	assert.match(out, /remote-packs\.tsv: krdict-en: gloss must be "-", got "es"/);
+	assert.doesNotMatch(out, /ko-words/);
+});
+
+// ---- Rule p: the Spanish packs (#207) ----
+
+const esManifest = (id, extra = {}) => ({
+	id,
+	language: 'es',
+	license: 'CC BY-SA 4.0',
+	attribution: 'Wiktionary contributors',
+	...extra
+});
+
+test('rule p: the planned Spanish packs declare a kind, one meaning language and a licence', () => {
+	for (const [id, p] of Object.entries(SPANISH_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.ok(['en', 'de'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+	}
+	assert.equal(SPANISH_PACKS['dewiktionary-es-de'].gloss, 'de');
+	assert.equal(SPANISH_PACKS['es-words'].kind, 'language');
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(SPANISH_PACKS)))), []);
+});
+
+test('rule p: the real docs/sources.md names every planned Spanish pack in its Spanish section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Spanish \(#207\)/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Spanish (#207)" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(SPANISH_PACKS)) {
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Spanish section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
+});
+
+test('rule p: Spanish packs follow their kind under plugins/data and in remote-packs.tsv', () => {
+	const p = okPacks();
+	p['plugins/data/es-words'] = esManifest('es-words', { glossLanguage: 'en' });
+	p['plugins/data/dewiktionary-es-de'] = esManifest('dewiktionary-es-de', { glossLanguage: 'de' });
+	p['plugins/data/es-other'] = esManifest('es-other');
+	const root = repo(p, ruDoc(['es-words', 'dewiktionary-es-de', 'es-other']));
+	const row = (id, lang, gloss) => [id, '1', '1', 'x', 'y', lang, gloss].join('\t');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\n' + [row('es-words', 'es', '-'), row('dewiktionary-es-de', 'es', '-')].join('\n') + '\n'
+	);
+	const out = checkSources(root).join('\n');
+	assert.match(out, /es-words: a language-only Spanish pack has no meanings, so no "glossLanguage"/);
+	assert.match(out, /es-other: a Spanish pack .* not in SPANISH_PACKS/);
+	assert.match(out, /remote-packs\.tsv: dewiktionary-es-de: gloss must be "de", got "-"/);
+	assert.doesNotMatch(out, /remote-packs\.tsv: es-words/);
+	assert.doesNotMatch(out, /manifest\.json: dewiktionary-es-de/);
+});
+test('rule q: the real docs/sources.md names every Lithuanian pack in its Lithuanian section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Lithuanian \(#206\)/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Lithuanian (#206)" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(LITHUANIAN_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Lithuanian section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
 });

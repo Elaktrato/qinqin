@@ -177,7 +177,7 @@ func cliticTable() lemmarules.Table {
 		rules = append(rules, lemmarules.Rule{From: end + "-de", To: end, Reason: "haver de (older spelling)", Out: cliticClass})
 	}
 	return lemmarules.Table{
-		Format: lemmarules.Format, Language: "pt", Version: cliticVersion, MaxDepth: 2,
+		Format: 2, Language: "pt", Version: cliticVersion, MaxDepth: 2,
 		Classes: map[string]lemmarules.Class{cliticClass: {Tags: []string{"verb"}}, nasalClass: {Tags: []string{"verb"}}, mesoClass: {}},
 		Rules:   rules,
 	}

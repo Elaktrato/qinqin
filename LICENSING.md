@@ -77,7 +77,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-That covers the German course (`de-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the German course (`de-course`), the Spanish course (`es-course`), the Malay course (`ms-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`, `es-grammar`, `es-grammar-de`, `ko-grammar`, `ko-grammar-de`, `ms-grammar`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Spanish theme decks (`es-decks`: the same; the words are named by their `es-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.
@@ -95,13 +95,13 @@ and say if you changed it. The same credit line is used on the Sources page.
 
 The data of the writing-system trainer (kana, Hangul and Cyrillic charts, their example words and keyboard key hints:
 `apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`,
-`starter-ja.json`, `starter-ru.json` and `starter-pt.json`, #214, #724, #748) are written by the project and are under CC BY 4.0 like the rest of its written content.
+`starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json` and `starter-ko.json`, #214, #724, #748, #210, #207, #209) are written by the project and are under CC BY 4.0 like the rest of its written content.
 Issue #204 asked for CC0 for the charts and an earlier version of this file made them an exception; the owner decided on
 2026-11-26 that there is **no exception**: credit "qinqin contributors, CC BY 4.0". The files carry
 `"license": "CC-BY-4.0"`; a `NOTICE` next to each (the copies in the web build and in the server binary) names the
 licence and points at the legal code in `plugins/data/ja-lemma/LICENSE`, as the lemma table does.
 The Starter lists copy no third-party text; the dictionary entries and pictures they point at keep their own
-licences. They were reviewed by agents acting as native-speaker teachers (#275, #724, #748, `server/internal/starter/sets/REVIEW.md`),
+licences. They were reviewed by agents acting as native-speaker teachers (#275, #724, #748, #210, #209, `server/internal/starter/sets/REVIEW.md`),
 not yet by a person. `scripts/check-sources.mjs` (rule i) checks the licence field, the credit and the notices.
 
 ### The counters table and the measure-word corrections: CC BY 4.0
@@ -142,9 +142,17 @@ gender, plural or table of Wiktionary or any other dictionary: the drills read t
 packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as native European Portuguese teachers,
 not yet by a person (`REVIEW-pt.md` beside it).
 
+### The Spanish grammar drills' data: CC BY 4.0
+
+The data of the Spanish grammar drills (`apps/web/src/lib/features/practice/grammarData/es.json`, #207: the articles,
+the tenses and person cues of the verb drill and the words the drills leave out) is chosen and written by the project
+and is under CC BY 4.0, with the `NOTICE` beside it and the credit in the file (rule i). It copies no meaning, gender,
+plural or table of Wiktionary or any other dictionary: the drills read those at run time from the installed packs,
+which keep their own licence (CC BY-SA 4.0). Not yet reviewed by a person (`REVIEW-es.md` beside it).
+
 ### The topic labels: CC BY-SA 4.0
 
-The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json` and `pt.json` (#747)) are written for the project
+The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json`, `pt.json` (#747), `es.json` (#207) and `ms.json` (#210)) are written for the project
 (the topics were suggested by an agent and reviewed by agents acting as native-language teachers, or taken from the
 group of the word's OpenMoji picture through the project's own group → topic table) and are shared under
 **CC BY-SA 4.0**, not the project's CC BY 4.0 (orchestrator ruling, 2026-11-28, under the owner's "licensing first"
@@ -165,7 +173,8 @@ CC BY-SA, which asks for share-alike). They are listed, with links and pinned ve
 and an `ATTRIBUTION.md` in `plugins/data/<pack>/`.
 
 CC BY-SA 3.0 and 4.0 are both accepted for bundled data (owner, 2026-12-20); a 3.0 source needs no separate
-decision. A pack keeps its source's version and says which in `LICENSE`, `ATTRIBUTION.md` and its manifest notice.
+decision. CC BY-SA 2.0 KR is accepted for the Korean packs built from the Basic Korean Dictionary (owner, 2026-12-22;
+"Korean data" below). A pack keeps its source's version and says which in `LICENSE`, `ATTRIBUTION.md` and its manifest notice.
 
 The large packs built from upstream data (CC-CEDICT, Unihan, JMdict and its German and Spanish adaptations,
 KANJIDIC2, HanDeDict, the Jiten frequency list, the Tatoeba and OpenJLPT sentences, OpenJLPT's short meanings, the
@@ -332,6 +341,66 @@ from Tatoeba's files of the day, only when Tatoeba's downloads page, read then, 
 owner, Tatoeba id and licence (`credits.tsv`), the CC BY 2.0 FR URI and the CC0 1.0 legal code in `LICENSE`, and the
 filing under words credited to `pt-forms` (CC BY-SA 4.0). A variety filter keeps European and neutral Portuguese only;
 it chooses sentences and never edits them.
+
+### Malay data (#210): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
+
+The Malay packs teach the Malay of Malaysia and are recorded, with every source, in `docs/sources.md`, "Malay". The
+dictionary, form, frequency and level packs are built by `server/tools/malaypacks` in the `malay-packs` workflow and
+ship as remote packs; what qinqin writes is committed. Licences as read on 2026-12-23, to be read again at every pin:
+
+| Packs | Licence | From |
+|---|---|---|
+| `enwiktionary-ms-en`, `ms-forms` | CC BY-SA 4.0 | English Wiktionary, via kaikki.org (the forms with qinqin's affix analysis) |
+| `ms-en-ai` | CC BY-SA 4.0 | English meanings an AI model writes for qinqin, with Wiktionary's text as a hint, so under its licence |
+| `ms-frequency`, `ms-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018); the levels are a project estimate from the frequency list |
+| `ms-sentences-tatoeba-en` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+| `ms-grammar`, `ms-course`, `ms-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person) |
+
+Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
+APK.
+
+### Korean data (planned, #209): CC BY-SA 2.0 KR, accepted; CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
+
+Nothing Korean is bundled yet; the packs are planned in `docs/superpowers/plans/2026-12-22-korean-plan.md` and
+recorded, with every source, in `docs/sources.md`, "Korean". **CC BY-SA 2.0 KR is accepted** for the packs built from
+the Basic Korean Dictionary (krdict) of the National Institute of Korean Language (owner, 2026-12-22, plan answer Q1): the
+same share-alike, attribution-only family as the 3.0 and 4.0 licences accepted above. Section 4(b) of 2.0 KR allows
+adaptations under the same licence or another jurisdiction's BY-SA 2.0; whether that reaches 4.0 is not clear from its
+wording, so those packs stay **under CC BY-SA 2.0 KR itself**, ship its legal code as `LICENSE`, and are kept apart from
+CC BY-SA 4.0 packs (one source per pack). krdict's audio, pictures and video are not open and never ship. Licences as
+read on 2026-12-22, to be read again at every pin:
+
+| Packs | Licence | From |
+|---|---|---|
+| `ko-words`, `krdict-en`, `krdict-es`, `ko-levels` | CC BY-SA 2.0 KR | the Basic Korean Dictionary (한국어기초사전, NIKL), its text since 2019-03-11 |
+| `ko-de-ai` | CC BY-SA 2.0 KR | German meanings an AI model writes for qinqin from krdict's text, so under its licence |
+| `ko-words-wiktionary`, `enwiktionary-ko-en` | CC BY-SA 4.0 | English Wiktionary, via kaikki.org |
+| `ko-frequency` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018) |
+| `ko-hanja`, `ko-hanja-chars` | Unicode License v3 | Unihan (the pinned `unihan` pack) |
+| `ko-sentences-tatoeba-en`, `ko-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+| `ko-lemma`, `ko-grammar`, `ko-grammar-de`, `ko-course`, `ko-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers) |
+| `commons-audio-ko` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |
+
+Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
+APK.
+### Lithuanian data (#206): CC BY-SA 4.0 and Tatoeba's CC BY 2.0 FR
+
+Lithuanian packs are recorded, with every source, in `docs/sources.md`, "Lithuanian (#206)". Their licences, as read on
+2026-12-23 and to be read again at every pin:
+
+| Packs | Licence | From |
+|---|---|---|
+| `lt-words`, `enwiktionary-lt-en`, `dewiktionary-lt-de`, `lt-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
+| `lt-frequency` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018; README: "CC-by-sa-4.0 for content", read 2026-12-23), grouped by `lt-words` |
+| `lt-words-ai`, `lt-forms-ai`, `lt-en-ai`, `lt-de-ai` | CC BY-SA 4.0 | written for qinqin by an AI model (Claude), kept apart and labelled AI-written; `lt-de-ai`'s German for Wiktionary words is written from English Wiktionary's meanings |
+| `lt-sentences-tatoeba-en`, `lt-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+
+All are built by the `lithuanian-packs` workflow (`server/tools/lithuanianpacks`, `server/tools/tatoeba lithuanian`)
+and, like every BY-SA pack, served by the running server and never compiled into the binary, the web build or the APK.
+They become remote packs once their zips are pinned. The sentence packs are made as the Russian ones: only when
+Tatoeba's downloads page, read that day, states CC BY 2.0 FR, with each sentence's owner, Tatoeba id and licence
+(`credits.tsv`), the CC BY 2.0 FR URI and the CC0 1.0 legal code in `LICENSE`, and the filing under words credited to
+`lt-forms`, `lt-words` and their AI-written companions (CC BY-SA 4.0).
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 

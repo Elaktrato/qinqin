@@ -34,6 +34,7 @@
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { loadStudyHistory, getStudyData } from '#lib/studycore/data.ts';
 	import type { ReviewEvent } from '#lib/studycore/types.ts';
+	import type { StudyEvent } from '#lib/events/index.ts';
 	import { vacationRuns } from '#lib/studycore/vacation.ts';
 	import type { HeatmapLayout } from '#lib/widgets/options.ts';
 	import {
@@ -87,6 +88,8 @@
 			workspaceId: number;
 			row: GoalsRow | null;
 			reviews: readonly ReviewEvent[];
+			/** The workspace's course events: finished lessons add their time (goals/amounts.ts lessonTimes). */
+			courseEvents: readonly StudyEvent[];
 			vacations: readonly VacationPeriod[];
 		} | null;
 	}
@@ -194,7 +197,7 @@
 			from: range.from,
 			to: range.to,
 			today,
-			amountsOf: stageAmounts(response.cells, workspaceId, goals.reviews, studyDay.dayOf),
+			amountsOf: stageAmounts(response.cells, workspaceId, goals.reviews, studyDay.dayOf, goals.courseEvents),
 			vacation: vacationRuns(goals.vacations, workspaceId, today),
 			unitOf: (type) => units.find((s) => s.type === type)?.unit ?? null
 		});
@@ -358,7 +361,13 @@
 			// A slower load for the workspace switched away from never wins.
 			if (id !== workspaceId) return;
 			const row = history.goals === undefined || history.goals === 'newer' ? null : history.goals;
-			goals = { workspaceId: id, row, reviews: history.reviews, vacations: history.vacations ?? [] };
+			goals = {
+				workspaceId: id,
+				row,
+				reviews: history.reviews,
+				courseEvents: history.courseEvents,
+				vacations: history.vacations ?? []
+			};
 			untrack(() => holdDetail(id));
 		} catch {
 			// The stage is decoration until the drawings exist: tint only.
@@ -487,8 +496,9 @@
 				{t('stats.activity.pointsInWindow', { count: windowTotal, weeks })}
 			{/if}
 		</span>
-		<!-- The week's water marks need no scale: the rings say how much, the day list says it in words (#357). -->
-		{#if layout !== 'week'}
+		<!-- The week's water marks need no scale: the rings say how much, the day list says it in words (#357).
+		     A month whose days all show a lotus has no tint to explain (#107). -->
+		{#if layout === 'garden' || (layout === 'month' && cells.some((cell) => cell.stage === null))}
 			<span class="scale heatmap" aria-hidden="true">
 				{t('stats.activity.less')}
 				{#each [0, 1, 2, 3, 4] as level (level)}
@@ -594,8 +604,8 @@
 		opacity: 0.6;
 	}
 
-	/* The tiles of every layout (design §6 heatmap tint; tint only until the
-	   flower drawings exist, #107). Never colour alone: level, stage and today
+	/* The tiles of every layout (design §6 heatmap tint; a goal day in
+	   the month calendar shows its lotus instead, #107). Never colour alone: level, stage and today
 	   are in the tooltip and the list. Level 0 is an empty box: the page's
 	   --panel inside a --line ring (on --raised it matched level 1 in several
 	   themes and fell below 3:1 against level 4 in Solarized Dark, then built in; #100

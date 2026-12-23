@@ -1,0 +1,58 @@
+[
+	{
+		"id": "n1-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "失敗を恐れるなと言うのはたやすい。しかし、失敗した人を責める空気が残る職場で、その言葉は何の意味も持たない。挑戦を本当に促したいのであれば、まず必要なのは、失敗を個人の責任として片付けず、組織全体の学びとして共有する仕組みである。言葉だけの励ましは、かえって人を慎重にさせることさえある。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0001-1",
+				"stem": "筆者の考えに合うものはどれか。",
+				"choices": [
+					"失敗を恐れないよう、繰り返し励ますことが大切だ。",
+					"挑戦を促すには、失敗を共有し学びに変える仕組みが必要だ。",
+					"失敗した人の責任をはっきりさせることが、組織の学びになる。",
+					"慎重な人ほど、職場で新しいことに挑戦しやすい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer says encouragement alone does not help; what is needed is a way to share failures as something the whole organisation learns from."
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ある調査によると、読書量の多い子どもほど語彙が豊かだという。だが、これを根拠に「本を読ませれば語彙が増える」と言い切るのは早計だ。言葉に関心のある子どもが、もともと本を好んで読んでいるだけかもしれないからである。二つのことが同時に見られるからといって、一方が他方の原因だとは限らない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0002-1",
+				"stem": "筆者がこの文章で最も言いたいことは何か。",
+				"choices": [
+					"読書は子どもの語彙を確実に増やす。",
+					"言葉に関心のない子どもには本を読ませるべきではない。",
+					"二つの事柄が一緒に見られても、因果関係があるとは言えない。",
+					"語彙の豊かな子どもは、読書をする必要がない。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last sentence states the point: things seen together are not necessarily cause and effect."
+				}
+			}
+		]
+	}
+]

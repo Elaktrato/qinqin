@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {"word":"hablar","key":"hablar|verb","senses":[["sprechen"]]},
+    {"word":"casa","key":"casa|noun","senses":[["Haus"],["Heim, Zuhause"],["Haushalt (test)"]]},
+    {"word":"estudiante","key":"estudiante|noun","senses":[["Student"]]},
+    {"word":"capital","key":"capital|noun","senses":[["Hauptstadt"]]},
+    {"word":"coche","key":"coche|noun","senses":[["Auto (test)"]]},
+    {"word":"ordenador","key":"ordenador|noun","senses":[["(Spanien) Computer"]]},
+    {"word":"computadora","key":"computadora|noun","senses":[["(Lateinamerika) Computer"]]},
+    {"word":"carro","key":"carro|noun","senses":[["Karren"],["(Lateinamerika, umgangssprachlich) Auto"]]},
+    {"word":"cebra","key":"cebra|noun","senses":[["Zebra"]]},
+    {"word":"zebra","key":"zebra|noun","senses":[["veraltete Schreibung von cebra"]]},
+    {"word":"Iraq","key":"Iraq|name","senses":[["veraltete Schreibung von Irak"]]},
+    {"word":"tortilla","key":"tortilla|noun","senses":[["Kartoffelomelett"],["(Lateinamerika) Maisfladen"]]},
+    {"word":"mar","key":"mar|noun","senses":[["Meer (test)"]]}
+  ]
+}

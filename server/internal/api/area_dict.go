@@ -95,6 +95,10 @@ func (s *dictAPI) routes() []route {
 		// Deck packs (#726): the ready-made theme decks; the list is public (credits), the words signed in.
 		{"GET /api/deck-packs", s.handleListDeckPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/deck-packs/{id}", s.handleDeckPack, accUser, nil, noTok, ownServer},
+		// Exam packs (#659): the practice exams' questions; the list is public (credits), the items signed in.
+		{"GET /api/exam-packs", s.handleListExamPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/exam-packs/{id}", s.handleExamPack, accUser, nil, noTok, ownServer},
+		{"POST /api/exam-packs/words", s.handleExamWords, accUser, nil, noTok, ownServer},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accUser, nil, tokReadGlobal, ownServer},
 		{"GET /api/audio/entries/{id}", s.handleAudioEntry, accUser, nil, tokReadAny, ownServer},

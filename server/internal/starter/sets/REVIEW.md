@@ -1,7 +1,7 @@
-# Starter words: review notes (#275, #724, #748)
+# Starter words: review notes (#275, #724, #748, #207, #209)
 
-The Russian set (#724) and the European Portuguese set (#748) have their own sections, "Russian (#724)" and
-"European Portuguese (#748)", at the end.
+The Russian set (#724), the European Portuguese set (#748), the Spanish set (#207) and the Korean set (#209) have their
+own sections, "Russian (#724)", "European Portuguese (#748)", "Spanish (#207)" and "Korean (#209)", at the end.
 
 `starter-zh.json` (146 words) and `starter-ja.json` (145 words) were chosen for qinqin and **reviewed by agents
 acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`; the `attribution` says so). The owner
@@ -383,3 +383,167 @@ guarda-chuva.
 
 ler (a plain reading picture), paragem (a bus-pictogram stop sign), comer (a person eating), noite and manhã (pictures
 that do not read as sunset), prato (a flat plate).
+
+## Malay (#210, 2026-12-23)
+
+`starter-ms.json`: 158 everyday words of Standard Malay of Malaysia, each named by its `enwiktionary-ms-en` key (the
+word itself; four, matahari, sup, tiket and sofa, resolve to `ms-en-ai`), with an English review gloss and no German
+one (no Malay pack has German meanings). The pictures reuse the Portuguese set's concepts for the same meanings; the
+seasons, snow, the tram, the metro, cheese and church were left out as not everyday in Malaysia, and local words with
+OpenMoji pictures were added (masjid, kelapa, mangga, cili, gajah, monyet, harimau, nanas, tembikai, teksi, pulau).
+
+**Review.** One agent acting as a teacher of Malaysian Malay (DBP usage) read every word, gloss and picture. Applied:
+abang "older brother" and kakak "older sister" (not "brother", "sister"); ayam "chicken" (not "hen"); baju "top
+(clothing)"; bandar "town, city"; kaki "foot, leg"; oren with an orange-fruit picture (OpenMoji 1F34A, so it does not
+read as the colour); added nyamuk, cicak, ketam, udang, jagung, mi, penyu, kampung and orang utan. sifar, not kosong,
+for zero (kosong's first meaning is "empty"). Kept: bapa (ayah is the home word; bapa the standard one), datuk (also
+a title; atuk/tok at home), the bare roots dengar and tulis beside berenang (all common as written), anjing.
+
+**Meanings.** The card shows the meaning pack's first meaning: buku, bintang, teh, surat and others led with a rare
+meaning in Wiktionary's order; `server/tools/malaypacks/sense-first.tsv` (REVIEW-senses.md there) puts the everyday one
+first in the pack build. lelaki and perempuan lead with "male", "female" (fine for man, woman).
+
+## Spanish (#207)
+
+`starter-es.json` (151 words) was chosen for qinqin by an agent acting as a native-speaker teacher of the Spanish of
+Spain and **reviewed by agents acting as native-speaker teachers, not yet by a person** (two teachers, one of them
+German-speaking, and an adjudicator; "The review" below). `humanReviewed: false`; the `attribution` says so. Licence:
+CC BY 4.0 (`NOTICE`).
+
+### How it was made
+
+1. **Pool.** Common, picturable words of Spain from `es-words` (the release packs of 2026-12-23): Spain's vocabulary
+   only (coche, zumo, móvil, ordenador, patata, gafas, autobús, bolígrafo, nevera, tarta), never a word `es-words`
+   labels Latin American (`variety` LatAm) or old. Each word names its `es-words` entry by key, so a homograph whose
+   first entry is another word takes the right one: `café|noun` (not the Latin American adjective "brown"),
+   `helado|noun`, `chico|noun`, `vestido|noun`, `cerdo|noun`, `móvil|noun`, `naranja|noun`; the colours name the
+   adjective (`negro|adjective`, `rosa|adjective`).
+2. **Draft (the builder, 2026-12-23).** The Portuguese set's structure and order, word for word where Spain has the
+   same everyday word, with the same pictures (hand-made map rows keyed by the `es-words` key in
+   `scripts/images/<pack>/manual.tsv` and `map.tsv`, 103 OpenMoji and 48 Mulberry; no new picture). Every word has an
+   English and a German review gloss and a meaning in both `enwiktionary-es-en` and `dewiktionary-es-de`.
+3. **Changes against the Portuguese list.** Out for want of a German meaning in `dewiktionary-es-de`: plátano (banana),
+   metro (`metro|noun|2`), falda, tenedor, váter, frigorífico (nevera instead), pantalones (pantalón instead). Out
+   because the card's first meaning is another word: tienda (tent), billete (banknote); entrada (entrance) not taken
+   for the ticket picture. Out: conejo (a common vulgar slang meaning in Spain). In their places: tomate, oso,
+   elefante, limón, camión, sandía, galleta, león.
+4. **Checked by the tests**: every word resolves to its key in a cut of the release packs (`../testdata/es`), the
+   variety is not Latin American or old, every noun has a gender (for el/la on a future Starter front), the word has a
+   meaning in both meaning packs, it gets the picture the set names, and no English gloss, German gloss or picture is
+   used twice (`dictionaries_test.go`, `esfixture_test.go`, `starter_test.go`).
+
+### Open questions for the reviewers (answered in "The review" below)
+
+- **Meaning packs (the card shows them):** German avión opens with "Mehlschwalbe" (house martin), ratón with
+  "Computermaus", uva with "Wein", pelota and huevo list "Testikel", leche, perro and pez carry slang or insults
+  second; English carne opens with "flesh", profesor with "professor", coche with a regional label, zapatilla's first
+  meaning is Catalan. Which are release-blocking (as Portuguese listed them)?
+- **Words:** madre/padre or mamá/papá for a first list; escuela or colegio for the school picture; nevera or
+  frigorífico; tarta for the birthday-cake picture; pelota or balón for the football; camión's gloss "lorry".
+- **Order and look-alikes:** the Portuguese order was kept; check tomate/manzana/fresa, limón/naranja,
+  camión/autobús/coche, oso/elefante/león and the Mulberry family diagrams.
+- **No Starter mode for Spanish yet** (`starterProfile`, `docs/contracts/starter/stages.json`): the set ships but no
+  workspace offers it until a Spanish profile with its stages and its article rule (el, la, los, las; *el agua*) is
+  added. The Sources page text (`sources.core.starterWords`, `sources.core.topicLabels` in eight languages) should
+  name Spanish once the review has run.
+
+### The review (2026-12-23)
+
+The set and the Spanish theme decks (`plugins/data/es-decks/REVIEW.md`) went as one packet each to two agents working
+independently (no tools), then to an adjudicator who saw both reviews and decided every finding:
+
+- `es-teacher-1`: a native speaker of the Spanish of Spain from Salamanca, who teaches Spanish to adult beginners.
+- `es-teacher-2`: a native speaker of the Spanish of Spain from Madrid who also speaks German and teaches
+  German-speaking learners; read the German glosses and meanings with the Spanish.
+- `es-adjudicator`.
+
+On the set, `es-teacher-1` raised 28 findings (22 accepted as proposed, 4 with changes, 2 refused), `es-teacher-2` 39
+(35, 3, 1). Refused: escuela → colegio (S45: escuela is the general word and fits the picture; colegio is taught in both
+false-friend decks), dropping „rücken“ from correr (S125: *córrete un poco* is everyday Spain usage) and a plural note
+(S105).
+
+Applied to `starter-es.json`: pelota's picture is OpenMoji 1F3BE (a small ball; a football is a *balón*), barco is
+"boat, ship" / „Schiff, Boot“ with the ship 1F6A2 (a sailing boat is a *velero*), tarta „Torte, Kuchen“, televisión
+"television, TV" / „Fernsehen, Fernseher“, regalo "gift, present"; the map rows of pelota and barco changed with them
+(`scripts/images/openmoji/manual.tsv` and `map.tsv`; the images packs need a rebuild to serve them). Not applied:
+naranja's picture stays Mulberry `orange`, which the review took for the colour swatch: Mulberry's
+`symbol-info.csv` (the pinned 3.6.1) files it under Food Fruit, and `pt` uses it for laranja.
+
+62 of the 339 lines of `server/tools/spanishpacks/gloss-overrides.tsv` are the Starter words' meanings (vulgar and
+slang senses removed or labelled: perro, pelota, huevo, leche, cuchara, oso …; avión's „Mauersegler“ out and
+„Mehlschwalbe“ last; the word before its definition: hombre „Mann“, silla „Stuhl“, barco „Schiff“, profesor; carta's
+"map" now "playing card"; gato the car jack).
+
+Follow-up: escribir's conjugation offers the archaic participle *escripto* beside *escrito* (S101). `spanishpacks`
+has no override for table forms; it is noted in `server/tools/spanishpacks/REVIEW.md`.
+
+## Korean (#209)
+
+`starter-ko.json` (153 words) was chosen for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+
+**How the review was run, plainly:** the session that built the set had no tool to start separate reviewer agents, so
+rounds 1 and 2 below were done by the building agent itself, acting in turn as each reviewer named. Round 3 was run by
+two **independent** agents started for it, each with only the list (form, English and German gloss, picture) in front
+of it. **A review by a person is still owed** before `humanReviewed` changes.
+
+### How it was made
+
+1. **Pool.** Common, picturable words of the Basic Korean Dictionary (`ko-words`), its beginner level (`level` attr)
+   first and by frequency (`ko-frequency`), plus one intermediate word (포크) and none of the advanced level.
+   Homographs are common, so every word names its `ko-words` entry by key (`krdict:66371`, 사과 the apple, not
+   `krdict:15830` the apology; 차 the tea `krdict:61117`, not the car; 눈 the eye, 배 the ship, 말 the horse, 이 the
+   tooth, 다리 the leg, 달리다 to run, 쓰다 to write, 듣다 to hear, 기타 the guitar). A set may hold one word per written
+   form, so of 눈 (eye, snow) only the eye is in. The numbers are the native ones (하나 to 열) by their numeral entries,
+   the colours the -색 nouns (빨간색, 파란색). No reading is named: the key tells the homographs apart, and the front
+   takes the entry's standard pronunciation (`pron`) itself, in brackets where it differs from the spelling (학교 [학꾜]).
+2. **Draft (the builder, 2026-12-23).** 212 words, cut to 153 (the intermediate animals, the bathroom things, most
+   buildings, the less common clothes and foods out). Pictures from `images-openmoji` and `images-mulberry` only, each
+   concept one already in the committed maps (most of them the pictures the Russian and Portuguese reviews passed);
+   hand-made map rows keyed by the `ko-words` key (`scripts/images/<pack>/manual.tsv`, 105 OpenMoji and 48 Mulberry);
+   the matcher does not run for Korean.
+3. **Round 1:** `ko-teacher-1` (a Seoul teacher of Korean to adult beginners) and `de-reviewer-1` (a German editor of
+   picture dictionaries) on the 153 words.
+4. **Round 2:** `ko-teacher-2` (a maker of Korean picture materials for children, strict about how a Korean child reads
+   a picture) on the reordered list, then the same German reviewer.
+5. **Round 3 (independent agents, 2026-12-23):** `ko-teacher-3` (a Seoul teacher of Korean to English-speaking
+   beginners) and `de-teacher-3` (a German teacher who knows Korean), each started fresh on the list alone. Neither
+   found a blocking point.
+6. **Checked by the tests**: every word resolves to its key in a cut of the real packs (`../testdata/ko`), writes the
+   form the key gives, is not an advanced word, has a meaning in `krdict-en`, gets the picture the set names, and no
+   English gloss, German gloss or picture is used twice (`dictionaries_test.go`, `kofixture_test.go`, `starter_test.go`).
+
+### What the review changed
+
+- **Round 1:** 휴대폰 → 핸드폰 (`krdict:58170`; both beginner words, 핸드폰 the one people say, more frequent in the
+  frequency list). The Mulberry family diagrams (할머니, 할아버지, 아들, 딸, 남편, 아내, which differ only by the
+  highlighted face) were six in a row; now at least 15 places apart. The colour swatches in two groups (검은색, 흰색,
+  분홍색 after 밤). 자동차 moved away from 차 (the tea at 13: a learner who meets 차 as tea next to 자동차 as car is
+  confused, as 차 alone also means car).
+- **Round 2:** 경찰 en "police", de "Polizei" (the word is the police; the picture of an officer still fits).
+- **Round 3:** 경찰 en "police officer", de "Polizist" (both reviewers: the picture is one officer, and everyday
+  speech uses 경찰 for the person); 모자 en "hat" → "cap" (the picture is a cap; de "Mütze" was right); 할머니, 할아버지
+  de "Großmutter", "Großvater" → "Oma", "Opa" (the register of 엄마, 아빠 "Mama", "Papa"); 편의점 de "Minimarkt" →
+  "24-Stunden-Laden"; the seven -색 colours de as nouns ("Rot", "Weiß"), as the Korean words are nouns. Not taken:
+  Lehrer/Lehrerin-style pairs (the other sets use one form), 녹차 for 차 or 뛰다 for 달리다 (both reviewers called the
+  current choice acceptable). Words they found missing (사람, 친구, 옷, 신발, 방, 컵, 하늘, 김치, 동생, 보다) are for a
+  second set; most have no plain picture.
+- **Kept against a reviewer:** 먹다 with OpenMoji 1F37D (fork and knife with plate; Korean meals use spoon and
+  chopsticks, but no plain picture of a person eating exists, as the Portuguese review found) and 20 places from 포크;
+  하나 to 열 with Mulberry's digits (a Korean reads the digit 1 as 일, but the native numbers are the counting words a
+  beginner needs and no picture of a quantity exists); 대학생 with the graduation cap (reads as a graduate too; the
+  Russian set has the same picture); 이 for tooth (standard; 이빨 is the children's and slightly coarse word).
+
+### Follow-ups for the meaning packs
+
+The card shows `krdict-en`'s meaning, not the set's gloss. Its other meanings include a slur for 개 ("son of a
+bitch"), "pretty woman" for 꽃 and "sleep with, have sex" for 자다 (its fifth sense); 커피 starts with "coffee fruit,
+coffee powder"; 바지 is "pants" (US). 개's insult sense is now labelled "(derogatory)" (so it is marked rude and
+never a plain meaning) and 커피's first sense reads "ground coffee, coffee beans" (`server/tools/koreanpacks/overrides.tsv`,
+from the next Korean data build). The others are worth an override or a reordering in the pack build before Korean Starter mode is offered to children. There is no German
+meaning pack for Korean yet; the set's German glosses are review notes only.
+
+### Wanted
+
+A picture of a person eating (먹다), a snow picture for a second set (눈 the snow cannot share a form with the eye), a
+Korean-style pear (배 the fruit; OpenMoji's pear is the European shape), a picture of a quantity for the native numbers.

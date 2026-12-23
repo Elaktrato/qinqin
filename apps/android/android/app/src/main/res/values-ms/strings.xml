@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Malay. app_name comes from identity.json (app/build.gradle resValue). -->
+    <string name="title_activity_main">qinqin</string>
+    <string name="shortcut_change_server">Tukar pelayan</string>
+    <string name="lookup_in_qinqin">Cari dalam qinqin</string>
+    <!-- The home-screen widget and the app shortcuts (#468). -->
+    <string name="shortcut_study">Belajar</string>
+    <string name="shortcut_look_up">Cari</string>
+    <string name="shortcut_add_word">Tambah perkataan</string>
+    <string name="widget_label">Pembelajaran hari ini</string>
+    <string name="widget_description">Kad yang perlu diulang sekarang, kad baharu yang tinggal hari ini dan rentetan anda, dengan butang \"Cari\" dan \"Tambah perkataan\".</string>
+    <string name="widget_due">perlu diulang</string>
+    <string name="widget_new">baharu</string>
+    <string name="widget_streak_preview">hari berturut-turut</string>
+    <string name="widget_open_to_update">Buka untuk kemas kini</string>
+    <string name="widget_updated">Dikemas kini %1$s</string>
+    <string name="widget_look_up">Cari</string>
+    <string name="widget_add_word">Tambah perkataan</string>
+    <string name="widget_a11y_counts">%1$s: %2$s, %3$s, %4$s. %5$s. Membuka \"Belajar\".</string>
+    <string name="widget_a11y_stale">%1$s: buka untuk kemas kini. Membuka \"Belajar\".</string>
+    <plurals name="widget_streak">
+        <item quantity="other">hari berturut-turut</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="other">%d kad perlu diulang</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="other">%d kad baharu tinggal hari ini</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="other">Rentetan %d hari</item>
+    </plurals>
+</resources>

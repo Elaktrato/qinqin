@@ -3,7 +3,7 @@
 // picture matcher: it needs the `claude` command line and is never part of a
 // build or a test.
 //
-//   node scripts/topic-agents.mjs plan <zh|ja|ru|pt> [--list <levels.json>] [--ru <dir> --cache <dir>] [--pt <dir> --cache <dir>]
+//   node scripts/topic-agents.mjs plan <zh|ja|ru|pt|es|ms> [--list <levels.json>] [--ru <dir> --cache <dir>] [--pt <dir> --cache <dir>] [--es <dir>] [--ms <dir>]
 //       puts the words no batch has yet into new batches
 //       scripts/topics/<lang>/batch-NN.json (items only); existing batches
 //       are kept, so a changed list only adds work. Chinese: HSK 1-4 of plugins/data/hsk-words. Japanese:
@@ -17,16 +17,23 @@
 //       picture, each a written form keyed to the pt-words entry it resolves
 //       to, from --pt <dir> (a portuguesepacks build with pt-words,
 //       enwiktionary-pt-en and pt-levels; none is in git); --cache as for
-//       Russian, with CLDR's pt and pt-PT names.
-//   node scripts/topic-agents.mjs rekey pt --pt <dir>
+//       Russian, with CLDR's pt and pt-PT names. Spanish (#207): ≈ A1-≈ B1
+//       of es-levels, no pictures, each form keyed to the es-words entry it
+//       resolves to, from --es <dir> (a spanishpacks build with es-words,
+//       enwiktionary-es-en and es-levels, or the release packs unzipped
+//       there; none is in git); no --cache. Malay (#210): A1-B1 of the
+//       ms-levels placements, each keyed by its written form, the English
+//       meanings from --ms <dir> (a malaypacks build; run ms needs it too).
+//   node scripts/topic-agents.mjs rekey <pt|es> --pt <dir> | --es <dir>
 //       moves the Portuguese batch items to the keys of another pt-words
 //       build (the entry each form resolves to) and lists what changed: run
-//       it on each new build before plan pt, then label the changed items.
-//   node scripts/topic-agents.mjs prune pt --pt <dir> --cache <dir>
+//       it on each new build before plan pt, then label the changed items
+//       (Spanish the same, with an es-words build).
+//   node scripts/topic-agents.mjs prune <pt|es> --pt <dir> --cache <dir> | --es <dir>
 //       drops the Portuguese batch items (and every stage's answers about them)
 //       whose form the build's words no longer name (it left ≈ A1-≈ B1 and has
 //       no picture), and lists them: run it with rekey, before plan pt.
-//   node scripts/topic-agents.mjs run <zh|ja|ru|pt> <suggest|a|b|c|d> [--list <levels.json>] [--ru <dir> --cache <dir>] [--jobs N] [--batches 1,3] [--answers <dir>]
+//   node scripts/topic-agents.mjs run <zh|ja|ru|pt|es|ms> <suggest|a|b|c|d> [--list <levels.json>] [--ru <dir> --cache <dir>] [--jobs N] [--batches 1,3] [--answers <dir>]
 //       asks the stage's agent (scripts/topics/reviewers.json) about every
 //       batch and writes its answers into the batch file: `suggest` labels
 //       the words, `a` and `b` are two teachers reviewing the suggestion
@@ -42,9 +49,9 @@
 //       again once the answers exist.
 //
 // The prompts carry the dictionary senses (CC-CEDICT, JMdict; OpenRussian's
-// English and German meanings) of each word; Portuguese prompts carry the word
-// and its part of speech (the teachers know the words; run pt reads only the
-// batches);
+// English and German meanings) of each word; Portuguese and Spanish prompts carry
+// the word and its part of speech (the teachers know the words; run pt and run es
+// read only the batches);
 // the batch files keep only the words and the answers. The decision rule is
 // topics-lib.mjs `decide`; scripts/build-topic-labels.mjs makes the files.
 import { spawn } from 'node:child_process';
@@ -55,21 +62,25 @@ import { openmojiConcepts, parseJMdict, parseTsv, svgLooksPlain } from './images
 import { fetchPinned, zipExtract, zipList } from './images-io.mjs';
 import { matchEntries } from './picture-match.mjs';
 import { batchFiles, inputs, root } from './build-topic-labels.mjs';
-import { GROUP_TOPICS_HEADER, cedictSenses, decide, exchangeFiles, groupRows, groupTopics, jaTargets, overlayAnnotations, parseJsonLines, pictureTopics, ptPrune, ptRekey, ptTargets, ptWordInfo, readAnswers, ruTargets, senseRows, zhTargets } from './topics-lib.mjs';
+import { GROUP_TOPICS_HEADER, cedictSenses, decide, exchangeFiles, groupRows, groupTopics, jaTargets, msTargets, overlayAnnotations, parseJsonLines, pictureTopics, ptPrune, ptRekey, ptTargets, ptWordInfo, readAnswers, ruTargets, senseRows, zhTargets } from './topics-lib.mjs';
 
 const BATCH = 150;
 const JA_LEVELS = ['≈ N5', '≈ N4', '≈ N3'];
 const RU_LEVELS = ['A1', 'A2', 'B1'];
 const PT_LEVELS = ['≈ A1', '≈ A2', '≈ B1'];
+const ES_LEVELS = ['≈ A1', '≈ A2', '≈ B1'];
+const MS_LEVELS = ['A1', 'A2', 'B1'];
 // as scripts/build-picture-map.mjs: a concept names at most this many words of a language
 const MAX_PER_CONCEPT = 12;
 
 function opts(a) {
-	const o = { list: '', ru: '', pt: '', cache: '', answers: '', jobs: 4, batches: null };
+	const o = { list: '', ru: '', pt: '', es: '', ms: '', cache: '', answers: '', jobs: 4, batches: null };
 	for (let i = 0; i < a.length; i += 2) {
 		if (a[i] === '--list') o.list = a[i + 1];
 		else if (a[i] === '--ru') o.ru = a[i + 1];
 		else if (a[i] === '--pt') o.pt = a[i + 1];
+		else if (a[i] === '--es') o.es = a[i + 1];
+		else if (a[i] === '--ms') o.ms = a[i + 1];
 		else if (a[i] === '--cache') o.cache = a[i + 1];
 		else if (a[i] === '--answers') o.answers = resolve(a[i + 1]);
 		else if (a[i] === '--jobs') o.jobs = Number(a[i + 1]);
@@ -166,13 +177,50 @@ async function ptTargetList(o) {
 	return ptTargets(levels, info, picture, PT_LEVELS);
 }
 
-/** Portuguese words as the batches hold them: run pt needs no build (the prompts show the word and its part of speech). */
-const ptBatchWords = () =>
-	batchFiles('pt').flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).items.map((it) => ({ key: it.key, form: it.form, pos: it.key.split('|')[1] ?? '', senses: [], picture: it.picture ?? [] })));
+/** Spanish (#207): each levelled form's key, part of speech and English meanings, from a spanishpacks build (--es). */
+function esInfo(o) {
+	if (!o.es) throw new Error('Spanish needs --es <dir> (a spanishpacks build with es-words, enwiktionary-es-en and es-levels)');
+	const words = entriesOfPack(join(o.es, 'es-words'), 'dictionary.json');
+	const glosses = new Map(entriesOfPack(join(o.es, 'enwiktionary-es-en'), 'glosses.json').map((g) => [g.key, g.senses]));
+	return ptWordInfo(words, glosses);
+}
+
+/** The Spanish targets (#207): ≈ A1-≈ B1 of es-levels, no pictures (no Spanish picture matching yet). */
+const esTargetList = (o) => ptTargets(jsonOf(join(o.es, 'es-levels', 'levels.json')), esInfo(o), new Map(), ES_LEVELS);
+
+/** Portuguese (and Spanish) words as the batches hold them: run pt needs no build (the prompts show the word and its part of speech). */
+const ptBatchWords = (lang = 'pt') =>
+	batchFiles(lang).flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).items.map((it) => ({ key: it.key, form: it.form, pos: it.key.split('|')[1] ?? '', senses: [], picture: it.picture ?? [] })));
+
+/**
+ * The Malay targets (#210): the A1-B1 words of the ms-levels placements (server/tools/malaypacks/levels-placements.tsv,
+ * in level and file order), each keyed by its written form (the Malay dictionaries' key), with its English meanings
+ * from --ms <dir> (a malaypacks build with enwiktionary-ms-en and ms-en-ai; neither is in git). No picture hints.
+ */
+function msTargetList(o) {
+	if (!o.ms) throw new Error('Malay needs --ms <dir> (a malaypacks build with enwiktionary-ms-en and ms-en-ai)');
+	// a dictionary entry line is one sense; a word Wiktionary has takes no AI meanings
+	const senses = new Map();
+	for (const pack of ['enwiktionary-ms-en', 'ms-en-ai']) {
+		const file = join(o.ms, pack, 'dictionary.json');
+		if (!existsSync(file)) throw new Error(`${file}: missing`);
+		const own = new Map();
+		for (const e of jsonOf(file).entries) {
+			if (senses.has(e.written)) continue;
+			const gs = (e.glosses ?? []).map((g) => (pack === 'ms-en-ai' ? `(AI) ${g}` : g));
+			own.set(e.written, [...(own.get(e.written) ?? []), ...gs]);
+		}
+		for (const [w, gs] of own) senses.set(w, gs);
+	}
+	const placements = readFileSync(join(root, 'server/tools/malaypacks/levels-placements.tsv'), 'utf8');
+	return msTargets(placements, senses, MS_LEVELS);
+}
 
 async function targets(lang, o, cmd) {
 	if (lang === 'ru') return ruTargetList(o);
+	if (lang === 'ms') return msTargetList(o);
 	if (lang === 'pt') return cmd === 'plan' ? ptTargetList(o) : ptBatchWords();
+	if (lang === 'es') return cmd === 'plan' ? esTargetList(o) : ptBatchWords('es');
 	const list = o.list;
 	const picture = inputs().picture(lang);
 	if (lang === 'zh') {
@@ -186,7 +234,7 @@ async function targets(lang, o, cmd) {
 	return jaTargets(JSON.parse(readFileSync(file, 'utf8')), jmdict, picture, JA_LEVELS);
 }
 
-const LANGUAGE = { zh: 'Mandarin Chinese', ja: 'Japanese', ru: 'Russian', pt: 'European Portuguese (the Portuguese of Portugal)' };
+const LANGUAGE = { zh: 'Mandarin Chinese', ja: 'Japanese', ru: 'Russian', pt: 'European Portuguese (the Portuguese of Portugal)', es: 'Spanish (the Spanish of Spain)', ms: 'Malay (Standard Malay of Malaysia)' };
 
 function topicBlock() {
 	const list = JSON.parse(readFileSync(join(root, 'docs/contracts/topics/topics.json'), 'utf8')).topics;
@@ -201,9 +249,11 @@ const sensesText = (w) => {
 };
 const labelText = (v) => (v ? `${v.t.join(', ')}${v.s ? Object.entries(v.s).map(([n, t]) => `; sense ${n}: ${t.join(', ')}`).join('') : ''}` : '-');
 const wordLine = (w) =>
-	w.lang === 'pt'
+	w.lang === 'pt' || w.lang === 'es'
 		? `${w.i} | ${w.form} (${w.pos}) | picture: ${w.picture.join(', ') || '-'}`
-		: `${w.i} | ${w.form} | ${w.reading ?? ''}${w.pos ? ` (${w.pos})` : ''} | ${sensesText(w)} | picture: ${w.picture.join(', ') || '-'}`;
+		: w.lang === 'ms'
+			? `${w.i} | ${w.form} | ${sensesText(w)}`
+			: `${w.i} | ${w.form} | ${w.reading ?? ''}${w.pos ? ` (${w.pos})` : ''} | ${sensesText(w)} | picture: ${w.picture.join(', ') || '-'}`;
 
 const RULES_COMMON = `Rules for labels:
 - 1 to 3 topic ids per word, the best fit first: the theme a teacher would teach the word in.
@@ -223,15 +273,27 @@ const RULES_PT = RULES_COMMON.replace(
 	/- The word is labelled as a whole by "t"[^\n]*\n/,
 	'- The word is labelled as a whole by "t", as a course of European Portuguese (Portugal, the 1990 spelling as Portugal applies it) means it: the word with the part of speech given and the meanings a learner at A1-B1 (beginner to intermediate) meets in Portugal. There are no sense entries: when two common meanings belong to clearly different topics (banco: bank and bench), give both topics in "t", the more common first. Brazilian-only meanings, rare, figurative and vulgar meanings do not choose a topic; common slang counts as a normal meaning. A rude word still gets the topic of its plain meaning.\n'
 );
-const rules = (lang) => (lang === 'ru' ? RULES_RU : lang === 'pt' ? RULES_PT : RULES_COMMON);
+// Spanish (#207): whole words, for the Spanish of Spain; Latin American words and meanings are labelled, not taught
+const RULES_ES = RULES_COMMON.replace(
+	/- The word is labelled as a whole by "t"[^\n]*\n/,
+	'- The word is labelled as a whole by "t", as a course of the Spanish of Spain (vosotros, coche, ordenador, móvil) means it: the word with the part of speech given and the meanings a learner at A1-B1 (beginner to intermediate) meets in Spain. There are no sense entries: when two common meanings belong to clearly different topics (banco: bank and bench), give both topics in "t", the more common first. Latin American-only meanings, rare, figurative and vulgar meanings do not choose a topic; common slang counts as a normal meaning. A rude word still gets the topic of its plain meaning.\n'
+);
+// Malay labels are whole words too (topics-lib.mjs senseRows), for the Malay of Malaysia
+const RULES_MS = RULES_COMMON.replace(
+	/- The word is labelled as a whole by "t"[^\n]*\n/,
+	'- The word is labelled as a whole by "t", as a course of Standard Malay of Malaysia means it: the word and the meanings a learner at A1-B1 (beginner to intermediate) meets in Malaysia. There are no sense entries: when two common meanings belong to clearly different topics (buku: book and knuckle; bulan: moon and month), give both topics in "t", the more common first. Indonesian-only, rare, figurative and vulgar meanings do not choose a topic; common colloquial words count as normal. An affixed word (pekerjaan, berjalan) is labelled by its own meaning, not its root\'s.\n'
+).replace(/- "picture" is the topic of an emoji picture[^\n]*\n/, '');
+const rules = (lang) => (lang === 'ru' ? RULES_RU : lang === 'pt' ? RULES_PT : lang === 'es' ? RULES_ES : lang === 'ms' ? RULES_MS : RULES_COMMON);
 
 function prompt(lang, stage, role, words, batch) {
 	const head = `You are ${role[0].toLowerCase()}${role.slice(1)}\n\nA language-learning app for ${LANGUAGE[lang]} fills its course units by theme. Each word gets topics from this fixed list (id: what belongs to it):\n\n${topicBlock()}\n\n${rules(lang)}\n\n`;
 	const fmt = lang === 'ru'
 		? 'Each word line is: number | word | stress-marked word (part of speech) | its English and German dictionary meanings (numbered) | picture topic.'
-		: lang === 'pt'
+		: lang === 'pt' || lang === 'es'
 			? 'Each word line is: number | word (part of speech) | picture topic.'
-			: 'Each word line is: number | word | reading | dictionary senses (numbered) | picture topic.';
+			: lang === 'ms'
+				? 'Each word line is: number | word | its English dictionary meanings (numbered; meanings marked AI were written by an AI model).'
+				: 'Each word line is: number | word | reading | dictionary senses (numbered) | picture topic.';
 	// Russian labels have no sense entries (topics-lib.mjs senseRows)
 	const s = senseRows(lang) ? ', "s": {...} (only if needed)' : '';
 	if (stage === 'suggest') {
@@ -253,7 +315,7 @@ function prompt(lang, stage, role, words, batch) {
 
 /** Which listed word a batch item is: the form (Chinese, one item per form), the form and reading (Japanese), or the
  * ru-words entry (Russian, one item per entry). */
-const identity = (lang, w) => (lang === 'zh' || lang === 'pt' ? w.form : lang === 'ru' ? w.key : `${w.form}\t${w.reading ?? ''}`);
+const identity = (lang, w) => (lang === 'zh' || lang === 'pt' || lang === 'es' || lang === 'ms' ? w.form : lang === 'ru' ? w.key : `${w.form}\t${w.reading ?? ''}`);
 
 let idList;
 const ids = () => (idList ??= inputs().ids);
@@ -349,25 +411,25 @@ export function formatBatch(b) {
 
 async function main() {
 	const [cmd, lang, ...rest] = process.argv.slice(2);
-	if (!['zh', 'ja', 'ru', 'pt'].includes(lang)) throw new Error('usage: topic-agents.mjs plan|run|rekey|prune <zh|ja|ru|pt> ...');
+	if (!['zh', 'ja', 'ru', 'pt', 'es', 'ms'].includes(lang)) throw new Error('usage: topic-agents.mjs plan|run|rekey|prune <zh|ja|ru|pt|es|ms> ...');
 	if (cmd === 'rekey') {
 		const o = opts(rest);
-		if (lang !== 'pt' || !o.pt) throw new Error('usage: topic-agents.mjs rekey pt --pt <portuguesepacks build>');
-		const info = ptInfo(o);
-		for (const f of batchFiles('pt')) {
+		if (!(lang === 'pt' && o.pt) && !(lang === 'es' && o.es)) throw new Error('usage: topic-agents.mjs rekey pt --pt <portuguesepacks build> | rekey es --es <spanishpacks build>');
+		const info = lang === 'es' ? esInfo(o) : ptInfo(o);
+		for (const f of batchFiles(lang)) {
 			const b = JSON.parse(readFileSync(f, 'utf8'));
 			const r = ptRekey(b.items, info);
 			for (const c of r.changed) console.log(`${f.split('/').pop()}: ${c.form} ${c.from} -> ${c.to}`);
-			for (const m of r.missing) console.log(`${f.split('/').pop()}: ${m}: no pt-words entry`);
+			for (const m of r.missing) console.log(`${f.split('/').pop()}: ${m}: no ${lang}-words entry`);
 			if (r.changed.length) writeFileSync(f, formatBatch({ ...b, items: r.items }));
 		}
 		return;
 	}
 	if (cmd === 'prune') {
 		const o = opts(rest);
-		if (lang !== 'pt' || !o.pt || !o.cache) throw new Error('usage: topic-agents.mjs prune pt --pt <portuguesepacks build> --cache <dir>');
-		const keep = new Set((await ptTargetList(o)).map((w) => w.form));
-		for (const f of batchFiles('pt')) {
+		if (!(lang === 'pt' && o.pt && o.cache) && !(lang === 'es' && o.es)) throw new Error('usage: topic-agents.mjs prune pt --pt <portuguesepacks build> --cache <dir> | prune es --es <spanishpacks build>');
+		const keep = new Set((lang === 'es' ? esTargetList(o) : await ptTargetList(o)).map((w) => w.form));
+		for (const f of batchFiles(lang)) {
 			const r = ptPrune(JSON.parse(readFileSync(f, 'utf8')), keep);
 			if (!r.dropped.length) continue;
 			console.log(`${f.split('/').pop()}: ${r.dropped.length} dropped: ${r.dropped.join(' ')}`);

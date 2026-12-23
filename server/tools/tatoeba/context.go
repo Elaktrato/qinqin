@@ -128,6 +128,7 @@ type contextLinker struct {
 	neverFiled, subjects, prepos   map[string]bool
 	infNotAfter, articlesBeforeInf map[string]bool
 	onlyAfterSubject               map[string]bool
+	articleOrPronoun               map[string]bool
 	notAfter                       map[string]map[string]bool
 }
 
@@ -135,7 +136,7 @@ func newContextLinker(c *ContextRules, w *wordIndex) *contextLinker {
 	x := &contextLinker{
 		rules: c, words: w, neverFiled: lowerSet(c.NeverFiled), subjects: lowerSet(c.Subjects), prepos: lowerSet(c.Prepositions),
 		infNotAfter: lowerSet(c.InfinitiveNotAfter), articlesBeforeInf: lowerSet(c.ArticlesBeforeInfinitive),
-		onlyAfterSubject: lowerSet(c.OnlyAfterSubject), notAfter: map[string]map[string]bool{},
+		onlyAfterSubject: lowerSet(c.OnlyAfterSubject), articleOrPronoun: lowerSet(c.ArticleOrPronoun), notAfter: map[string]map[string]bool{},
 	}
 	for k, v := range c.NotAfter {
 		x.notAfter[strings.ToLower(k)] = lowerSet(v)

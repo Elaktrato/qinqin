@@ -143,9 +143,11 @@ describe('WordsPanel', () => {
 	});
 
 	it('another language: no counts', () => {
-		mount({ lang: 'ko' });
+		mount({ lang: 'fr' });
 		expect(
-			screen.getByText('Word counts are available for Chinese, Japanese, German, Russian and Portuguese books')
+			screen.getByText(
+				'Word counts are available for Chinese, Japanese, Korean, German, Russian, Portuguese, Spanish, Lithuanian and Malay books'
+			)
 		).toBeTruthy();
 		expect(screen.queryByRole('checkbox')).toBeNull();
 	});

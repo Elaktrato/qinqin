@@ -1,6 +1,7 @@
 package lang
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 )
@@ -15,7 +16,7 @@ func LatinLanguage(code string) bool { return latinLanguages[code] }
 // correction).
 var cyrillicLanguages = map[string]bool{"ru": true, "uk": true, "be": true, "bg": true, "mk": true}
 
-var latinLanguages = map[string]bool{"en": true, "de": true, "fr": true, "es": true, "it": true, "pt": true, "nl": true, "vi": true, "id": true, "tr": true, "pl": true}
+var latinLanguages = map[string]bool{"en": true, "de": true, "fr": true, "es": true, "it": true, "pt": true, "nl": true, "vi": true, "id": true, "ms": true, "tr": true, "pl": true}
 
 // The script checks of AI output (moved from the journal for #186, where the
 // AI examples use them too).
@@ -24,7 +25,7 @@ var latinLanguages = map[string]bool{"en": true, "de": true, "fr": true, "es": t
 // an example sentence) is written in the language's script. The language
 // profile decides for the languages that have one (ProfileOf, #199): a Han language needs a Han
 // rune (with kana also Hiragana or Katakana), a Latin one a Latin letter. Of
-// the others, ko needs Hangul, the Cyrillic-script languages (ru) a Cyrillic
+// the others, ko needs Hangul (or Hanja, #209), the Cyrillic-script languages (ru) a Cyrillic
 // letter and the Latin-script languages a Latin letter; the rest pass. This catches an AI that answers in the wrong language. A
 // correction with no letters at all (a deletion or a punctuation fix) fits
 // every language: only letters in the wrong script are rejected.
@@ -44,8 +45,9 @@ func FitsScript(language, correction string) bool {
 		return has(func(r rune) bool { return unicode.Is(unicode.Han, r) })
 	case p.Script == ScriptLatin:
 		return has(latin)
-	case language == "ko":
-		return has(func(r rune) bool { return unicode.Is(unicode.Hangul, r) })
+	case slices.Contains(p.WritingSystems, "hangul"):
+		// Hanja (Han characters) in Korean text are Korean too (#209).
+		return has(func(r rune) bool { return unicode.Is(unicode.Hangul, r) || unicode.Is(unicode.Han, r) })
 	case cyrillicLanguages[p.Code] || cyrillicLanguages[language]:
 		return has(func(r rune) bool { return unicode.Is(unicode.Cyrillic, r) })
 	case latinLanguages[language]:

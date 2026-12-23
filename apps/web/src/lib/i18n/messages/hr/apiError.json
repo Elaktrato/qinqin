@@ -127,6 +127,7 @@
 	"apiError.noSpeech": "Ovaj pružatelj usluge nema AI glasove. Odaberi OpenAI ili Google Gemini.",
 	"apiError.noSubscription": "Još nijedan uređaj nije pretplaćen na web push.",
 	"apiError.noVision": "Ovaj model ne može čitati fotografije. Umjesto toga upotrijebi izvanmrežno čitanje.",
+	"apiError.notEmpty": "Ovaj radni prostor već nešto sadrži, pa je zadržan.",
 	"apiError.notEnabled": "Prijava u dva koraka s aplikacijom za autentifikaciju nije uključena.",
 	"apiError.notFound": "Ovo nije pronađeno. Možda je izbrisano.",
 	"apiError.notImplemented": "Ovo ovdje nije dostupno.",

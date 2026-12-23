@@ -55,7 +55,7 @@ func levelList(t *testing.T, path string) (map[string][][2]string, []string) {
 
 // TestShippedFilesParse loads the embedded labels of every language that has them.
 func TestShippedFilesParse(t *testing.T) {
-	for _, language := range []string{"zh", "ja", "ru", "pt"} {
+	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms"} {
 		f, err := topics.Load(language)
 		if err != nil {
 			t.Fatalf("%s: %v", language, err)
@@ -64,8 +64,8 @@ func TestShippedFilesParse(t *testing.T) {
 			t.Fatalf("%s: %+v", language, f)
 		}
 	}
-	if f, err := topics.Load("es"); f != nil || err != nil {
-		t.Fatalf("es: %v %v", f, err)
+	if f, err := topics.Load("ko"); f != nil || err != nil {
+		t.Fatalf("ko: %v %v", f, err)
 	}
 }
 
@@ -151,5 +151,47 @@ func TestPortugueseLabels(t *testing.T) {
 	}
 	if got := f.TopicsFor("autocarro", ""); !slices.Contains(got, "transport") {
 		t.Errorf("autocarro by form: %v, want transport", got)
+	}
+}
+
+// TestSpanishLabels: the Spanish labels (#207) are keyed to es-words entries (`<headword>|<part of speech>`, with `|<n>`
+// for a numbered homograph: the key the course fill passes to TopicsForKey), carry no reading (es-levels names none) and
+// label whole words, for the Spanish of Spain (coche, not carro).
+func TestSpanishLabels(t *testing.T) {
+	f, err := topics.Load("es")
+	if err != nil || f == nil {
+		t.Fatalf("es: %v %v", f, err)
+	}
+	key := regexp.MustCompile(`^[^|]+\|(noun|verb|adjective|adverb|pronoun|preposition|conjunction|determiner|article|numeral|interjection|contraction|phrase|particle|name)(\|[0-9]+)?$`)
+	for _, l := range f.Labels {
+		if !key.MatchString(l.Key) || l.Reading != "" || l.Sense != 0 || !strings.HasPrefix(l.Key, l.Form+"|") {
+			t.Fatalf("label %+v: want an es-words key of its form, no reading and no sense", l)
+		}
+	}
+	if got := f.TopicsForKey("pan|noun"); !slices.Contains(got, "food") {
+		t.Errorf("pan: %v, want food among its topics", got)
+	}
+	if got := f.TopicsFor("coche", ""); !slices.Contains(got, "transport") {
+		t.Errorf("coche by form: %v, want transport", got)
+	}
+}
+
+// TestMalayLabels: the Malay labels (#210) are keyed by the written word (the Malay dictionaries' key, which the course
+// fill passes to TopicsForKey), carry no reading and label whole words.
+func TestMalayLabels(t *testing.T) {
+	f, err := topics.Load("ms")
+	if err != nil || f == nil {
+		t.Fatalf("ms: %v %v", f, err)
+	}
+	for _, l := range f.Labels {
+		if l.Key != l.Form || l.Reading != "" || l.Sense != 0 {
+			t.Fatalf("label %+v: want the written word as key, no reading and no sense", l)
+		}
+	}
+	if got := f.TopicsForKey("nasi"); !slices.Contains(got, "food") {
+		t.Errorf("nasi: %v, want food among its topics", got)
+	}
+	if got := f.TopicsFor("bas", ""); !slices.Contains(got, "transport") {
+		t.Errorf("bas by form: %v, want transport", got)
 	}
 }

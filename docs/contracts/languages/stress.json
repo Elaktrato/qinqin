@@ -60,6 +60,7 @@
   {"text": "руки", "stressed": "рука́", "out": null, "vowels": null},
   {"text": "кни́га", "stressed": "кни́га", "out": null, "vowels": null},
   {"text": "дом", "stressed": "дом", "out": "дом", "vowels": []},
+  {"text": "йс̈", "stressed": "йс̈́", "out": "йс̈́", "vowels": [2]},
   {"text": "", "stressed": "", "out": "", "vowels": []}
  ]
 }

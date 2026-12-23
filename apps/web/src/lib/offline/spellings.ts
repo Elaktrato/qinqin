@@ -6,6 +6,7 @@
 
 import { folds, profileOf } from '#lib/languages/profiles.ts';
 import { stripStress } from '#lib/languages/stress.ts';
+import { stripAccents } from '#lib/languages/accents.ts';
 import { goLower } from '#lib/languages/diacritics.ts';
 
 const MAX_SPELLINGS = 32;
@@ -96,6 +97,8 @@ export function writtenSpellings(language: string, query: string): string[] {
 	let cased = [query, lower, capitalise(lower)];
 	// The written forms carry no stress marks: each case form without them (Russian).
 	if (folds(language, 'stress')) cased = cased.map(stripStress);
+	// Nor Lithuanian accents (vaĩkas is written vaikas, #206).
+	if (folds(language, 'accents')) cased = cased.map(stripAccents);
 	cased.forEach(add);
 	if (folds(language, 'umlauts')) {
 		// Each case form fully spelled out first (fussgaengerue is Fußgängerü), then the mixes.

@@ -18,8 +18,9 @@ import {
 	type GlossView
 } from '#lib/workspace/dictionaryPrefs.ts';
 import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
-import { isInWordReading } from '#lib/languages/profiles.ts';
+import { isInWordReading, soundsAsWritten } from '#lib/languages/profiles.ts';
 import { wordStress } from '#lib/languages/stress.ts';
+import { storedWritten } from '#lib/languages/hanScript.ts';
 
 /**
  * The person's dictionaries as a card shows them (#503): their order and names, and the dictionaries left out — those
@@ -156,10 +157,13 @@ export interface VocabFaces {
  */
 function sentenceLines(entry: Entry, sentence: Sentence | null | undefined): string[] {
 	if (sentence === null || sentence === undefined) return [];
-	if (entry.written.length === 0 || ONE_KANA.test(entry.written) || !sentence.hanzi.includes(entry.written)) {
+	// The sentence is stored as the dictionary stores the word: a word shown in traditional characters is found by its
+	// stored form (lib/languages/hanScript.ts).
+	const word = storedWritten(entry);
+	if (word.length === 0 || ONE_KANA.test(word) || !sentence.hanzi.includes(word)) {
 		return [sentence.hanzi];
 	}
-	return [sentence.hanzi.split(entry.written).join(BLANK)];
+	return [sentence.hanzi.split(word).join(BLANK)];
 }
 
 /**
@@ -227,8 +231,9 @@ export function buildVocabFaces(
 ): VocabFaces {
 	void language;
 
+	// A Korean pronunciation that sounds as written (나무 [나무]) is shown on no card (plan ruling 8.4).
 	const readings = entry.readings
-		.filter(({ type }) => !isInWordReading(type))
+		.filter((r) => !isInWordReading(r.type) && !soundsAsWritten(r, entry.written))
 		.map(({ type, value }): VocabReading => ({ type, value }));
 	const stressed = wordStress(entry.written, entry.readings);
 	if (entry.kind === 'character') {

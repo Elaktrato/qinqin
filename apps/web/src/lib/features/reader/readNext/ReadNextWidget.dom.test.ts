@@ -66,7 +66,7 @@ describe('ReadNextWidget', () => {
 		const def = readerDef.widgets?.find((w) => w.id === 'read-next');
 		expect(def?.surfaces).toEqual(['home']);
 		expect(def?.appliesTo?.('ja')).toBe(true);
-		expect(def?.appliesTo?.('es')).toBe(false);
+		expect(def?.appliesTo?.('fr')).toBe(false);
 		expect(DEFAULT_LAYOUT).not.toContain('read-next');
 	});
 });

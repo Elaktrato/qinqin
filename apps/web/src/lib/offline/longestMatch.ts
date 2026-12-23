@@ -14,6 +14,7 @@ import type { DictionaryRecord, EntryRecord, OfflineDB, SenseRecord } from './db
 import { glossLanguageOf, keptDictionaries, layerOverlay } from './entry';
 import { inScript, MAX_WORK, Work, type Hints, type LemmaTable } from './lemma';
 import { normalizeReading } from './searchPlain';
+import { folds } from '#lib/languages/profiles.ts';
 
 /** The server's lookup bounds (lookup.MaxWindowRunes, MaxEntries, MaxWindowWork, MaxCompoundWork, MaxProbes). */
 export const MAX_WINDOW_RUNES = 12;
@@ -270,12 +271,19 @@ export async function offlineLookup(db: OfflineDB, q: OfflineLookupQuery): Promi
 	const probes = buildProbes(rules, window);
 	const dicts = await keptDictionaries(db);
 	const kinds = q.kinds ?? [];
+	const exactForms = folds(language, 'hangul');
 
 	const byForm = new Map<string, LoadedEntry[]>();
 	const byReading = new Map<string, LoadedEntry[]>();
 	const readingsWanted = kinds.length === 0 || kinds.includes('word');
 	for (const p of probes) {
-		if (!byForm.has(p.term)) byForm.set(p.term, await load(db, dicts, language, await db.entriesByForm(p.term)));
+		if (!byForm.has(p.term)) {
+			let hits = await db.entriesByForm(p.term);
+			// Korean forms are also indexed by their search keys (initials ㅅㄹ, romanization saram; chunks.ts): a
+			// lookup reads the text as written, as the server's does, so only a form spelled as the probe counts.
+			if (exactForms) hits = hits.filter((r) => r.forms.some((f) => f.text === p.term));
+			byForm.set(p.term, await load(db, dicts, language, hits));
+		}
 		const pl = readingPlain(language, hints, p.term);
 		// Reading hits are words only: a character entry is found by its character.
 		if (pl !== null && readingsWanted && !byReading.has(pl))

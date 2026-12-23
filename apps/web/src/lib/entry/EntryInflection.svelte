@@ -9,13 +9,15 @@
 	// word first). A Russian form's stress is drawn over its vowel (StressedText, plan ruling R7.1), so a copied form is
 	// plain; a past by gender gets a note that it agrees with the subject, an imperfective verb one on its compound
 	// future (бу́ду + infinitive, which the tables do not hold), both with the word's own forms (R2's teacher review). A
-	// Portuguese verb's vós rows are folded as archaic or regional until asked for (#745).
+	// Portuguese verb's vós rows are folded as archaic or regional until asked for (#745); a Spanish verb's tables (#207)
+	// keep vosotros, which Spain teaches, and name their tenses as Spain's grammar does.
+	import { colourOfCase } from '#lib/aids/cases.ts';
 	import { useVisualAids } from '#lib/aids/useAids.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { hasInWordReadings } from '#lib/languages/profiles.ts';
-	import { stripStress } from '#lib/languages/stress.ts';
+	import { stripReading } from '#lib/languages/stress.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Msg from '#lib/ui/Msg.svelte';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
@@ -71,7 +73,7 @@
 	const foldedPronoun = $derived(folded.map((p) => pronouns[p] ?? '').join(', '));
 	const view = useVisualAids();
 	const caseColor = (c: Case): string | undefined =>
-		view.aids.caseColors ? (view.caseColors?.[c] ?? undefined) : undefined;
+		view.aids.caseColors ? colourOfCase(view.caseColors, c) : undefined;
 
 	// Literal keys (the catalogue lint): one label per case, number and tense.
 	const CASE_LABEL: Record<Case, () => string> = {
@@ -82,6 +84,8 @@
 		accusative: () => t('entry.inflection.case.accusative'),
 		instrumental: () => t('entry.inflection.case.instrumental'),
 		prepositional: () => t('entry.inflection.case.prepositional'),
+		locative: () => t('entry.inflection.case.locative'),
+		vocative: () => t('entry.inflection.case.vocative'),
 		short: () => t('entry.inflection.case.short')
 	};
 	const NUMBER_LABEL: Record<GrammaticalNumber, () => string> = {
@@ -89,12 +93,15 @@
 		masculine: () => t('entry.inflection.gender.masculine'),
 		feminine: () => t('entry.inflection.gender.feminine'),
 		neuter: () => t('entry.inflection.gender.neuter'),
-		plural: () => t('entry.inflection.number.plural')
+		plural: () => t('entry.inflection.number.plural'),
+		'masculine-plural': () => t('entry.inflection.number.masculinePlural'),
+		'feminine-plural': () => t('entry.inflection.number.femininePlural')
 	};
 	const TENSE_LABEL: Record<Tense, () => string> = {
 		present: () => t('entry.inflection.tense.present'),
 		future: () => t('entry.inflection.tense.future'),
 		past: () => t('entry.inflection.tense.past'),
+		'past-frequentative': () => t('entry.inflection.tense.pastFrequentative'),
 		perfect: () => t('entry.inflection.tense.perfect'),
 		'subjunctive-ii': () => t('entry.inflection.tense.subjunctive'),
 		preterite: () => t('entry.inflection.tense.preterite'),
@@ -112,8 +119,23 @@
 	// Portuguese labels name the tense as Portugal's grammar does (#736): its present, future and imperative have labels
 	// of their own, so German and Russian tables keep theirs.
 	const portuguese = $derived(primary === 'pt');
+	// Spanish labels name the tense as Spain's grammar does (#207, Spanish plan S6: pretérito indefinido, not
+	// Portugal's pretérito perfeito); its imperative, gerund and participle have labels of their own too.
+	const spanish = $derived(primary === 'es');
+	const TENSE_LABEL_ES: Partial<Record<Tense, () => string>> = {
+		present: () => t('entry.inflection.tense.presentEs'),
+		preterite: () => t('entry.inflection.tense.preteriteEs'),
+		imperfect: () => t('entry.inflection.tense.imperfectEs'),
+		future: () => t('entry.inflection.tense.futureEs'),
+		conditional: () => t('entry.inflection.tense.conditionalEs'),
+		'present-subjunctive': () => t('entry.inflection.tense.presentSubjunctiveEs'),
+		'imperfect-subjunctive': () => t('entry.inflection.tense.imperfectSubjunctiveEs'),
+		'future-subjunctive': () => t('entry.inflection.tense.futureSubjunctiveEs')
+	};
 	// The German simple past keeps its German name (Präteritum); another language's past is just the past.
 	const tenseLabel = (tense: Tense): string => {
+		const es = spanish ? TENSE_LABEL_ES[tense] : undefined;
+		if (es !== undefined) return es();
 		if (tense === 'past' && !german) return t('entry.inflection.tense.pastPlain');
 		if (portuguese && tense === 'present') return t('entry.inflection.tense.presentPt');
 		if (portuguese && tense === 'future') return t('entry.inflection.tense.futurePt');
@@ -122,7 +144,7 @@
 </script>
 
 {#snippet form(text: string)}{#if stressed}<StressedText
-			text={stripStress(text)}
+			text={stripReading(language, text)}
 			stressed={text}
 		/>{:else}{text}{/if}{/snippet}
 
@@ -200,7 +222,10 @@
 												<tr>
 													<th scope="row" {lang}>
 														{#if stressed}<StressedText
-																text={stripStress(pronouns[row.person] ?? '')}
+																text={stripReading(
+																	language,
+																	pronouns[row.person] ?? ''
+																)}
 																stressed={pronouns[row.person] ?? ''}
 															/>{:else}{pronouns[row.person] ?? ''}{/if}
 													</th>
@@ -239,7 +264,11 @@
 						<dl class="facts">
 							{#if c.imperative.length > 0}
 								<dt>
-									{portuguese ? t('entry.inflection.imperativePt') : t('entry.inflection.imperative')}
+									{spanish
+										? t('entry.inflection.imperativeEs')
+										: portuguese
+											? t('entry.inflection.imperativePt')
+											: t('entry.inflection.imperative')}
 								</dt>
 								<dd>{@render imperative(c.imperative)}</dd>
 							{/if}
@@ -248,12 +277,16 @@
 								<dd>{@render imperative(c.negativeImperative)}</dd>
 							{/if}
 							{#if c.gerund.length > 0}
-								<dt>{t('entry.inflection.gerund')}</dt>
+								<dt>{spanish ? t('entry.inflection.gerundEs') : t('entry.inflection.gerund')}</dt>
 								<dd>{@render forms(c.gerund)}</dd>
 							{/if}
 							{#if c.participle.length > 0}
 								<dt>
-									{portuguese ? t('entry.inflection.participlePt') : t('entry.inflection.participle')}
+									{spanish
+										? t('entry.inflection.participleEs')
+										: portuguese
+											? t('entry.inflection.participlePt')
+											: t('entry.inflection.participle')}
 								</dt>
 								<dd>{@render forms(c.participle)}</dd>
 							{/if}

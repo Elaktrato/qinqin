@@ -33,6 +33,8 @@
 	"activity.source.drill.translation.label": "翻訳",
 	"activity.source.drill.verbForms.count": "{count, plural, other {動詞の活用形の解答{n}問}}",
 	"activity.source.drill.verbForms.label": "動詞の活用形",
+	"activity.source.exam.count": "{count, plural, other {模擬試験{n}回}}",
+	"activity.source.exam.label": "模擬試験",
 	"activity.source.grammar.count": "{count, plural, other {文法レッスン{n}件}}",
 	"activity.source.grammar.label": "文法レッスン",
 	"activity.source.journal.count": "{count, plural, other {日記{n}件}}",

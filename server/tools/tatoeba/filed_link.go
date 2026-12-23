@@ -13,6 +13,7 @@ import (
 	"unicode"
 
 	"qinqin/internal/lang"
+	"qinqin/internal/lemma"
 	"qinqin/internal/lemmaforms"
 )
 
@@ -41,6 +42,7 @@ type entryWord struct {
 	key, written, stressed, pos string
 	variety                     string // pt-words' attr variety: PT, BR, pre1990 or ""
 	spelling                    string // pt-words' attr spelling: today's spelling of a variety BR or pre1990 entry
+	level                       int    // ko-words' attr level as levelRank: 0 beginner … 3 none
 }
 
 // wordIndex is the words packs' entries by written form and part of speech.
@@ -81,6 +83,7 @@ func loadWords(dirs []string, l *filedLang) (*wordIndex, error) {
 					Variety  string `json:"variety"`
 					Grammar  string `json:"grammar"`
 					Spelling string `json:"spelling"`
+					Level    string `json:"level"`
 				} `json:"attrs"`
 			} `json:"entries"`
 		}
@@ -91,7 +94,7 @@ func loadWords(dirs []string, l *filedLang) (*wordIndex, error) {
 			if e.Kind != "word" || e.Key == "" || e.Written == "" || len(e.POS) == 0 {
 				continue
 			}
-			rw := entryWord{key: e.Key, written: e.Written, pos: e.POS[0], variety: e.Attrs.Variety, spelling: e.Attrs.Spelling}
+			rw := entryWord{key: e.Key, written: e.Written, pos: e.POS[0], variety: e.Attrs.Variety, spelling: e.Attrs.Spelling, level: levelRank(e.Attrs.Level)}
 			if l.stress {
 				rw.stressed = e.Written
 				for _, r := range e.Readings {
@@ -133,8 +136,12 @@ func readJSON(file string, v any) error {
 }
 
 // formRow is what the filing needs of a forms.tsv line: its form, lemma,
-// part of speech and grammemes (GER marks a Portuguese gerund).
-type formRow struct{ form, lemma, pos, tags string }
+// part of speech and grammemes (GER marks a Portuguese gerund); steps are
+// the lemma rules that lead the form to the lemma (lemmaTable languages).
+type formRow struct {
+	form, lemma, pos, tags string
+	steps                  int
+}
 
 // formIndex is the part of the form index the sentences need: the rows of
 // every folded form that occurs in them.
@@ -315,6 +322,8 @@ type wordLinker struct {
 	// (Portuguese; context.go); held are the rules' heldWords.
 	context *contextLinker
 	held    map[string]bool
+	// table ranks the readings of a lemmaTable language (korean_link.go).
+	table *lemma.Table
 }
 
 // linkRows are the form rows a word may be, after the name and exact-form
@@ -352,12 +361,24 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 	if len(rows) == 0 {
 		return nil, linkUnknown
 	}
-	written := strings.ToLower(lang.StripStress(t.text))
+	if l.table != nil {
+		return rows, linkFiled // ranked in link
+	}
+	written := strings.ToLower(l.plain(t.text))
 	if exact := slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return strings.ToLower(r.form) != written }); len(exact) > 0 {
 		rows = exact
 	}
 	return rows, linkFiled
 }
+
+// plain is a word as written without its stress or accent marks (Russian
+// stress; Lithuanian accents: Vaĩkas is vaikas).
+func (l *wordLinker) plain(s string) string {
+	return lang.StripReading(l.words.language, lang.StripStress(s))
+}
+
+// pair is a lemma and its part of speech, one reading of a word.
+type pair struct{ lemma, pos string }
 
 // link files toks[i]: the entry it is filed under (when linkFiled or
 // linkHeld) and what was found; for an ambiguous word, its lemmas.
@@ -367,8 +388,7 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 	if how != linkFiled {
 		return entryWord{}, how, nil
 	}
-	written := strings.ToLower(lang.StripStress(t.text))
-	type pair struct{ lemma, pos string }
+	written := strings.ToLower(l.plain(t.text))
 	pairsOf := func(rows []formRow) []pair {
 		var pairs []pair
 		for _, r := range rows {
@@ -386,25 +406,78 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		}
 		return entryWord{}, linkAmbiguous, lemmas
 	}
+	// preferred keeps the readings of the part of speech preferReadings
+	// names for the word, when it has some; ok false when it names none.
+	preferred := func(pairs []pair) ([]pair, bool) {
+		want, named := l.rules.PreferReadings[written]
+		if !named {
+			return pairs, false
+		}
+		kept := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return p.pos != want })
+		if len(kept) == 0 {
+			return pairs, false
+		}
+		return kept, true
+	}
 	verb := func(p pair) bool { return p.pos == "verb" }
-	if l.context != nil && slices.ContainsFunc(pairs, verb) && slices.ContainsFunc(pairs, func(p pair) bool { return !verb(p) }) {
+	pronoun := func(p pair) bool { return p.pos == "pronoun" }
+	switch {
+	case l.context != nil && l.context.articleOrPronoun[written] && slices.ContainsFunc(pairs, pronoun):
+		// lo, la, los, las: told by the word after them (context.go).
+		switch l.nextIsVerb(toks, i) {
+		case verbOnly:
+			pairs = slices.DeleteFunc(pairs, func(p pair) bool { return !pronoun(p) })
+		case verbNever:
+			kept := slices.DeleteFunc(slices.Clone(pairs), pronoun)
+			if len(kept) == 0 {
+				return ambiguous() // a pronoun alone before a word that is no verb
+			}
+			pairs = kept
+		default:
+			var ok bool
+			if pairs, ok = preferred(pairs); !ok {
+				return ambiguous()
+			}
+		}
+	case l.context != nil && slices.ContainsFunc(pairs, verb) && slices.ContainsFunc(pairs, func(p pair) bool { return !verb(p) }):
 		// A verb form spelled like another word is told by the word
-		// before it, or not filed (context.go).
+		// before it, or not filed (context.go), unless preferReadings
+		// names the reading to take among those left.
 		// Two readings that both fit (o seguro: the noun and the
 		// adjective) are not filed either.
-		if pairs = pairsOf(l.context.decide(toks, i, rows)); len(pairs) != 1 {
-			return ambiguous()
+		// preferReadings chooses among what the context left: never a
+		// reading it ruled out (un dicho: not decir).
+		told := pairsOf(l.context.decide(toks, i, rows))
+		if len(told) == 0 {
+			told = pairs
 		}
+		if len(told) > 1 {
+			var ok bool
+			if told, ok = preferred(told); !ok {
+				return ambiguous()
+			}
+		}
+		pairs = told
 	}
 	if pref, ok := l.rules.PreferLemmas[written]; ok && len(pairs) > 1 {
 		if chosen := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return p.lemma != pref }); len(chosen) > 0 {
 			pairs = chosen
 		}
 	}
-	if len(pairs) > 1 {
-		if same := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return strings.ToLower(p.lemma) != written }); len(same) > 0 {
-			pairs = same
+	if len(pairs) > 1 && l.table != nil {
+		pairs = l.rankFirst(rows, pairs)
+	} else {
+		if len(pairs) > 1 {
+			pairs, _ = preferred(pairs)
 		}
+		if len(pairs) > 1 {
+			if same := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return strings.ToLower(p.lemma) != written }); len(same) > 0 {
+				pairs = same
+			}
+		}
+	}
+	if len(pairs) > 1 && len(l.rules.PreferPOS) > 0 {
+		pairs = preferPOS(pairs, l.rules.PreferPOS, func(p pair) string { return p.pos })
 	}
 	if len(pairs) > 1 {
 		return ambiguous()
@@ -413,7 +486,11 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 	if l.skip[p.lemma] {
 		return entryWord{}, linkSkipWord, nil
 	}
-	switch ws := l.words.byLemma[p.lemma+"\t"+p.pos]; len(ws) {
+	ws := l.words.byLemma[p.lemma+"\t"+p.pos]
+	if len(ws) > 1 && l.table != nil {
+		ws = basicFirst(ws)
+	}
+	switch len(ws) {
 	case 0:
 		return entryWord{}, linkNoWord, []string{p.lemma + " (" + p.pos + ")"}
 	case 1:
@@ -422,10 +499,76 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		}
 		return ws[0], linkFiled, nil
 	default:
+		if l.rules.FirstHomograph {
+			if i := slices.IndexFunc(ws, func(w entryWord) bool { return w.key == p.lemma+"|"+p.pos }); i >= 0 {
+				if l.held[p.lemma] {
+					return ws[i], linkHeld, nil
+				}
+				return ws[i], linkFiled, nil
+			}
+		}
 		var keys []string
 		for _, w := range ws {
 			keys = append(keys, w.key)
 		}
 		return entryWord{}, linkHomograph, keys
 	}
+}
+
+// nextVerb is what the word after a word can be: only a verb, never a verb,
+// either, or unknown (none, past a punctuation mark, or not known).
+type nextVerb int
+
+const (
+	verbUnknown nextVerb = iota
+	verbOnly
+	verbNever
+	verbEither
+)
+
+// nextIsVerb tells whether toks[i+1] can be a verb, by its form rows.
+func (l *wordLinker) nextIsVerb(toks []wordToken, i int) nextVerb {
+	if i+1 >= len(toks) || toks[i+1].pause {
+		return verbUnknown
+	}
+	rows, how := l.linkRows(toks[i+1])
+	if how != linkFiled {
+		return verbUnknown
+	}
+	verbs := 0
+	for _, r := range rows {
+		if r.pos == "verb" {
+			verbs++
+		}
+	}
+	switch verbs {
+	case len(rows):
+		return verbOnly
+	case 0:
+		return verbNever
+	}
+	return verbEither
+}
+
+// preferPOS keeps, of several readings, the one whose part of speech comes
+// first in order, when no other reading has that part of speech; else it
+// returns them all.
+func preferPOS[T any](xs []T, order []string, pos func(T) string) []T {
+	for _, want := range order {
+		var hit []T
+		for _, x := range xs {
+			if pos(x) == want {
+				hit = append(hit, x)
+			}
+		}
+		switch len(hit) {
+		case 0:
+			continue
+		case 1:
+			return hit
+		default:
+			return xs
+		}
+	}
+	return xs
 }

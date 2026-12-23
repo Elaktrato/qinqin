@@ -1,0 +1,11 @@
+{
+  "id": "es-forms",
+  "name": "Spanish word forms",
+  "version": "kaikki-sample",
+  "type": "lemma-forms",
+  "language": "es",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "Spanish word forms with their dictionary form, part of speech and grammemes: the index that leads a conjugated verb, a verb with pronouns joined (dámelo), a plural or a feminine to its word (fui: ser and ir) and a contraction to its parts (del: de + el). The forms come from the conjugation tables of [English Wiktionary](https://en.wiktionary.org) via [kaikki.org](https://kaikki.org), as the es-words pack holds them, and from English Wiktionary's pages of inflected forms, shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). qinqin wrote the grammemes and the parts of each contraction automatically; it holds no meanings.",
+  "format": "forms-tsv"
+}

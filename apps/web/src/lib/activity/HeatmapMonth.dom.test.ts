@@ -216,6 +216,40 @@ describe('HeatmapMonth', () => {
 		expect(screen.queryByText(/Goal reached on/)).toBeNull();
 	});
 
+	it('a goal day shows its lotus on an untinted tile, a day without a goal its tint (#107)', async () => {
+		vi.mocked(fetchActivity).mockImplementation(async (from, to) =>
+			reply(from, to, [
+				{ day: '2026-11-13', workspace: 3, type: 'review', points: 9, raw: 9 },
+				{ day: '2026-11-15', workspace: 3, type: 'review', points: 5, raw: 5 },
+				{ day: '2026-11-16', workspace: 3, type: 'review', points: 2, raw: 2 }
+			])
+		);
+		vi.mocked(loadStudyHistory).mockResolvedValue({
+			decks: [],
+			cards: [],
+			reviews: [],
+			merged: 0,
+			grammarRuns: [],
+			courseEvents: [],
+			goals: {
+				version: 1,
+				showStreak: true,
+				history: [{ from: '2026-11-14', metric: 'activity:review', target: 5 }]
+			}
+		});
+		render(ActivityHeatmap, { props: { layout: 'month' }, context: ctx.context });
+		const tile = (day: string) => document.querySelector<HTMLElement>(`.month-grid [data-day="${day}"]`);
+		const stage = (day: string) => tile(day)?.querySelector<HTMLElement>('.lotus-mark')?.dataset.stage;
+		await waitFor(() => expect(stage('2026-11-15')).toBe('bloom'));
+		expect(stage('2026-11-14')).toBe('soil');
+		expect(stage('2026-11-16')).toBe('bud');
+		expect(tile('2026-11-15')?.classList).toContain('level-0');
+		expect(stage('2026-11-13')).toBeUndefined();
+		expect(tile('2026-11-13')?.classList).toContain('level-4');
+		// Some days are tinted, so the scale stays.
+		expect(document.querySelector('.legend .scale')).not.toBeNull();
+	});
+
 	it('a failed page keeps the month on screen and the paging in step with it (#100 review)', async () => {
 		render(ActivityHeatmap, { props: { layout: 'month' }, context: ctx.context });
 		await waitFor(() => expect(monthName()?.textContent).toBe('November 2026'));

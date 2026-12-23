@@ -1,0 +1,10 @@
+{
+	"id": "e2e-es-levels",
+	"name": "Spanish end-to-end test levels",
+	"version": "1",
+	"type": "levels",
+	"language": "es",
+	"license": "CC0-1.0",
+	"attribution": "Qinqin project — hand-written test data",
+	"format": "json"
+}

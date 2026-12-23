@@ -141,6 +141,21 @@
   },
   {
    "tags": [
+    "freq",
+    "1per",
+    "sing"
+   ],
+   "label": "past frequentative 1st person singular"
+  },
+  {
+   "tags": [
+    "loc2",
+    "plur"
+   ],
+   "label": "locative plural"
+  },
+  {
+   "tags": [
     "ADVB"
    ],
    "label": "inflected form"

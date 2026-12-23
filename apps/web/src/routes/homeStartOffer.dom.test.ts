@@ -7,7 +7,8 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
+const { goto } = vi.hoisted(() => ({ goto: vi.fn(() => Promise.resolve()) }));
+vi.mock('$app/navigation', () => ({ goto }));
 vi.mock('#lib/widgets/layout.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/widgets/layout.ts')>()),
 	loadLayout: vi.fn(async () => null),
@@ -166,5 +167,36 @@ describe('Home: the start offer in the edit mode (#493)', () => {
 		await new Promise((r) => setTimeout(r, 20));
 		expect(screen.queryByRole('button', { name: `Remove ${TITLE}` })).toBeNull();
 		expect(within(panel()).queryByRole('button', { name: `Add ${TITLE}` })).toBeNull();
+	});
+});
+
+// An account made by an administrator, an invite or single sign-on never went through the sign-up page's Setup mark.
+describe('Setup for an account that never saw it', () => {
+	const fresh = { id: 1, language: 'zh', name: '', settings: {} } as never;
+
+	it('Home opens Setup once on this device while every workspace is an untouched default', async () => {
+		ctx.session.workspaces.set({ list: [fresh], current: fresh });
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup', { replace: true }));
+		cleanup();
+		goto.mockClear();
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(offer()).toBeTruthy());
+		expect(goto).not.toHaveBeenCalledWith('/setup', { replace: true });
+	});
+
+	it('not for a workspace with cards, or one Setup already set up', async () => {
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ cards: [card()] }));
+		ctx.session.workspaces.set({ list: [fresh], current: fresh });
+		render(Page, { context: ctx.context });
+		await new Promise((r) => setTimeout(r, 20));
+		expect(goto).not.toHaveBeenCalledWith('/setup', { replace: true });
+		cleanup();
+		vi.mocked(loadStudyHistory).mockResolvedValue(history());
+		const asked = { id: 1, language: 'zh', name: '', settings: { setupStart: true } } as never;
+		ctx.session.workspaces.set({ list: [asked], current: asked });
+		render(Page, { context: ctx.context });
+		await waitFor(() => expect(offer()).toBeTruthy());
+		expect(goto).not.toHaveBeenCalledWith('/setup', { replace: true });
 	});
 });

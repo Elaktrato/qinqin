@@ -49,7 +49,7 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:plurals'
 	],
 	// Read real texts: the reader (and its news feeds), grammar, sentences with a gap, translating, conjugating (also
-	// Portuguese's verb forms) and putting nouns into their case.
+	// Portuguese's and Spanish's verb forms) and putting nouns into their case.
 	reading: [
 		'area:reader',
 		'area:grammar',

@@ -476,18 +476,32 @@ func TestBundledRussianGrammarPacks(t *testing.T) {
 }
 
 // TestBundledPortugueseGrammarPacks checks the committed European Portuguese packs (#740, #738): pt-grammar (explained
-// in English) and pt-grammar-de (explained in German) have the same levels without a badge (the first, sounds, holds
-// the sounds-and-spelling lessons, tagged pronunciation, every example with its IPA) and the same lessons in the same
-// order, neither naming the other as sameAs; a reading, where an example has one, is IPA between slashes; every focus
-// is a whole-word gap that occurs once; both import, and the Grammar list of Portuguese shows the two packs.
+// in English) and pt-grammar-de (explained in German), by the rules of checkBundledGrammarPair.
 func TestBundledPortugueseGrammarPacks(t *testing.T) {
+	checkBundledGrammarPair(t, "pt", "pt-grammar", "pt-grammar-de", "chqyç")
+}
+
+// TestBundledSpanishGrammarPacks checks the committed Spanish packs (#207): es-grammar (explained in English) and
+// es-grammar-de (explained in German), by the rules of checkBundledGrammarPair; the IPA is Madrid's, which writes no
+// c, h, q, v, y, z or ñ.
+func TestBundledSpanishGrammarPacks(t *testing.T) {
+	checkBundledGrammarPair(t, "es", "es-grammar", "es-grammar-de", "chqvyzñç")
+}
+
+// checkBundledGrammarPair checks a committed pair of grammar packs of language, enID explained in English and deID in
+// German: they have the same levels without a badge (the first, sounds, holds the sounds-and-spelling lessons, tagged
+// pronunciation, every example with its IPA) and the same lessons in the same order, neither naming the other as
+// sameAs; a reading, where an example has one, is IPA between slashes without any letter of notIPA; every focus is a
+// whole-word gap that occurs once; both import, and the Grammar list of the language shows the two packs.
+func checkBundledGrammarPair(t *testing.T, language, enID, deID, notIPA string) {
+	t.Helper()
 	read := func(id string) grammar.Data {
 		dir := filepath.Join("..", "..", "..", "plugins", "data", id)
 		pk, err := pack.LoadPack(dir)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if pk.Manifest.ID != id || pk.Manifest.Language != "pt" || pk.Manifest.License != "CC-BY-4.0" {
+		if pk.Manifest.ID != id || pk.Manifest.Language != language || pk.Manifest.License != "CC-BY-4.0" {
 			t.Fatalf("manifest: %+v", pk.Manifest)
 		}
 		data, err := grammar.ReadData(dir)
@@ -496,13 +510,13 @@ func TestBundledPortugueseGrammarPacks(t *testing.T) {
 		}
 		return data
 	}
-	en, de := read("pt-grammar"), read("pt-grammar-de")
+	en, de := read(enID), read(deID)
 	for _, data := range []grammar.Data{en, de} {
 		var levels []string
 		for _, l := range data.Levels {
 			levels = append(levels, l.ID)
 			if len(l.SchemeLevels) != 0 {
-				t.Errorf("level %s: scheme levels %+v, want none (no Portuguese levels pack)", l.ID, l.SchemeLevels)
+				t.Errorf("level %s: scheme levels %+v, want none (no levels pack)", l.ID, l.SchemeLevels)
 			}
 		}
 		if strings.Join(levels, ",") != "sounds,a1,a2,b1" {
@@ -526,18 +540,18 @@ func TestBundledPortugueseGrammarPacks(t *testing.T) {
 			}
 		}
 		if sounds < 10 {
-			t.Errorf("%d sounds lessons, want about 12", sounds)
+			t.Errorf("%d sounds lessons, want 10 or more", sounds)
 		}
 		if len(data.Lessons) < 80 || len(data.Lessons) > 130 {
 			t.Fatalf("lessons = %d, want 80..130", len(data.Lessons))
 		}
 	}
 	if len(en.Lessons) != len(de.Lessons) {
-		t.Fatalf("pt-grammar has %d lessons, pt-grammar-de %d", len(en.Lessons), len(de.Lessons))
+		t.Fatalf("%s has %d lessons, %s %d", enID, len(en.Lessons), deID, len(de.Lessons))
 	}
 	for i, l := range de.Lessons {
 		if l.ID != en.Lessons[i].ID || l.Level != en.Lessons[i].Level {
-			t.Errorf("lesson %d: pt-grammar-de %s (%s), pt-grammar %s (%s)", i, l.ID, l.Level, en.Lessons[i].ID, en.Lessons[i].Level)
+			t.Errorf("lesson %d: %s %s (%s), %s %s (%s)", i, deID, l.ID, l.Level, enID, en.Lessons[i].ID, en.Lessons[i].Level)
 		}
 		// No sameAs: the Grammar page would show the German lesson only inside its English row.
 		if len(l.SameAs) != 0 || len(en.Lessons[i].SameAs) != 0 {
@@ -551,7 +565,7 @@ func TestBundledPortugueseGrammarPacks(t *testing.T) {
 			for _, e := range l.Examples {
 				if e.Reading != "" {
 					readings++
-					if !strings.HasPrefix(e.Reading, "/") || !strings.HasSuffix(e.Reading, "/") || strings.ContainsAny(e.Reading, "chqyçABCDEFGHIJKLMNOPQRSTUVWXYZ,;!?") {
+					if !strings.HasPrefix(e.Reading, "/") || !strings.HasSuffix(e.Reading, "/") || strings.ContainsAny(e.Reading, notIPA+"ABCDEFGHIJKLMNOPQRSTUVWXYZ,;!?") {
 						t.Errorf("%s: reading %q is not IPA between slashes", e.ID, e.Reading)
 					}
 				}
@@ -573,7 +587,7 @@ func TestBundledPortugueseGrammarPacks(t *testing.T) {
 	}
 	sqlDB := dbtest.Open(t)
 	ctx := t.Context()
-	for _, id := range []string{"pt-grammar", "pt-grammar-de"} {
+	for _, id := range []string{enID, deID} {
 		pk, err := pack.LoadPack(filepath.Join("..", "..", "..", "plugins", "data", id))
 		if err != nil {
 			t.Fatal(err)
@@ -582,8 +596,139 @@ func TestBundledPortugueseGrammarPacks(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	packs, err := grammar.ListPacks(ctx, sqlDB, "pt")
+	packs, err := grammar.ListPacks(ctx, sqlDB, language)
 	if err != nil || len(packs) != 2 || len(packs[0].Lessons) != len(en.Lessons) || len(packs[1].Lessons) != len(de.Lessons) {
+		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
+	}
+}
+
+// TestBundledKoreanGrammarPacks checks the committed Korean packs (#209, K14): ko-grammar (explained in English) and
+// ko-grammar-de (explained in German) have the same four levels without a badge and the same lessons in the same order,
+// neither naming the other as sameAs; a reading, where an example has one, is the sentence's pronunciation in Hangul
+// and differs from the text; every focus is a whole-word gap that occurs once; both import, and the Grammar list of
+// Korean shows the two packs.
+func TestBundledKoreanGrammarPacks(t *testing.T) {
+	read := func(id string) grammar.Data {
+		dir := filepath.Join("..", "..", "..", "plugins", "data", id)
+		pk, err := pack.LoadPack(dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if pk.Manifest.ID != id || pk.Manifest.Language != "ko" || pk.Manifest.License != "CC-BY-4.0" {
+			t.Fatalf("manifest: %+v", pk.Manifest)
+		}
+		data, err := grammar.ReadData(dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return data
+	}
+	en, de := read("ko-grammar"), read("ko-grammar-de")
+	for _, data := range []grammar.Data{en, de} {
+		var levels []string
+		for _, l := range data.Levels {
+			levels = append(levels, l.ID)
+			if len(l.SchemeLevels) != 0 {
+				t.Errorf("level %s: scheme levels %+v, want none (no Korean levels pack)", l.ID, l.SchemeLevels)
+			}
+		}
+		if strings.Join(levels, ",") != "level-1,level-2,level-3,level-4" {
+			t.Fatalf("levels = %v, want level-1..level-4", levels)
+		}
+		if len(data.Lessons) < 90 || len(data.Lessons) > 130 {
+			t.Fatalf("lessons = %d, want 90..130", len(data.Lessons))
+		}
+	}
+	if len(en.Lessons) != len(de.Lessons) {
+		t.Fatalf("ko-grammar has %d lessons, ko-grammar-de %d", len(en.Lessons), len(de.Lessons))
+	}
+	for i, l := range de.Lessons {
+		if l.ID != en.Lessons[i].ID || l.Level != en.Lessons[i].Level {
+			t.Errorf("lesson %d: ko-grammar-de %s (%s), ko-grammar %s (%s)", i, l.ID, l.Level, en.Lessons[i].ID, en.Lessons[i].Level)
+		}
+		if len(l.SameAs) != 0 || len(en.Lessons[i].SameAs) != 0 {
+			t.Errorf("%s: sameAs %v / %v, want none", l.ID, l.SameAs, en.Lessons[i].SameAs)
+		}
+	}
+	wordChar := func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
+	readings := 0
+	for _, data := range []grammar.Data{en, de} {
+		for _, l := range data.Lessons {
+			for _, e := range l.Examples {
+				if e.Reading != "" {
+					readings++
+					if e.Reading == e.Text || strings.ContainsFunc(e.Reading, func(r rune) bool { return unicode.IsLetter(r) && !unicode.Is(unicode.Hangul, r) }) {
+						t.Errorf("%s: reading %q is not a Hangul pronunciation of %q", e.ID, e.Reading, e.Text)
+					}
+				}
+				if strings.Count(e.Text, e.Focus) != 1 {
+					t.Errorf("%s: focus %q occurs %d times", e.ID, e.Focus, strings.Count(e.Text, e.Focus))
+					continue
+				}
+				at := strings.Index(e.Text, e.Focus)
+				before, _ := utf8.DecodeLastRuneInString(e.Text[:at])
+				after, _ := utf8.DecodeRuneInString(e.Text[at+len(e.Focus):])
+				if wordChar(before) || wordChar(after) {
+					t.Errorf("%s: focus %q is part of a word", e.ID, e.Focus)
+				}
+			}
+		}
+	}
+	if readings == 0 {
+		t.Error("no example has a pronunciation")
+	}
+	sqlDB := dbtest.Open(t)
+	ctx := t.Context()
+	for _, id := range []string{"ko-grammar", "ko-grammar-de"} {
+		pk, err := pack.LoadPack(filepath.Join("..", "..", "..", "plugins", "data", id))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := grammar.Import(ctx, sqlDB, pk); err != nil {
+			t.Fatal(err)
+		}
+	}
+	packs, err := grammar.ListPacks(ctx, sqlDB, "ko")
+	if err != nil || len(packs) != 2 || len(packs[0].Lessons) != len(en.Lessons) || len(packs[1].Lessons) != len(de.Lessons) {
+		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
+	}
+}
+
+// The committed ms-grammar pack (#210): Malay explained in English, the
+// sounds-and-spelling level first, every sounds example with its IPA, and it
+// imports.
+func TestBundledMalayGrammar(t *testing.T) {
+	dir := filepath.Join("..", "..", "..", "plugins", "data", "ms-grammar")
+	pk, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pk.Manifest.ID != "ms-grammar" || pk.Manifest.Language != "ms" || pk.Manifest.License != "CC-BY-4.0" || pk.Manifest.Gloss() != "en" {
+		t.Fatalf("manifest: %+v", pk.Manifest)
+	}
+	data, err := grammar.ReadData(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(data.Levels) != 4 || data.Levels[0].ID != "sounds" || len(data.Lessons) < 70 {
+		t.Fatalf("%d levels (first %q), %d lessons", len(data.Levels), data.Levels[0].ID, len(data.Lessons))
+	}
+	for _, l := range data.Lessons {
+		if l.Level != "sounds" {
+			continue
+		}
+		for _, ex := range l.Examples {
+			if !strings.HasPrefix(ex.Reading, "/") {
+				t.Errorf("%s: %s has no IPA reading", l.ID, ex.ID)
+			}
+		}
+	}
+	sqlDB := dbtest.Open(t)
+	if _, err := grammar.Import(t.Context(), sqlDB, pk); err != nil {
+		t.Fatal(err)
+	}
+	packs, err := grammar.ListPacks(t.Context(), sqlDB, "ms")
+	if err != nil || len(packs) != 1 || len(packs[0].Lessons) != len(data.Lessons) {
 		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
 	}
 }

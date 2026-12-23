@@ -2,13 +2,18 @@
 // Generic.SearchPlain), ported for the device's search (#455). docs/contracts/offline/search.json "plain" holds the
 // cases the Go functions produce; search.test.ts checks this port against them.
 
+import { stripAccents } from '#lib/languages/accents.ts';
 import { folds } from '#lib/languages/profiles.ts';
 import { foldYo, stripStress } from '#lib/languages/stress.ts';
 
-/** foldPlain: the generic pack's folding by the profile (lang.FoldPlain, #709): Russian stress marks and ё as е. */
+/**
+ * foldPlain: the generic pack's folding by the profile (lang.FoldPlain, #709): Russian stress marks, Lithuanian accents
+ * (#206) and ё as е.
+ */
 export function foldPlain(lang: string, s: string): string {
 	let out = s;
 	if (folds(lang, 'stress')) out = stripStress(out);
+	if (folds(lang, 'accents')) out = stripAccents(out);
 	if (folds(lang, 'yo')) out = foldYo(out);
 	return out;
 }

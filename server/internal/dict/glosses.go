@@ -20,9 +20,11 @@ import (
 // glossesFile is the data file of a glosses-json dictionary (#373).
 const glossesFile = "glosses.json"
 
-// Limits of a glosses-json line.
+// Limits of a glosses-json line. maxGlossLines leaves room for the largest
+// Wiktionary meaning pack (enwiktionary-es-en: 128,087 lines, #207); the
+// 64 MiB cap still bounds the file.
 const (
-	maxGlossLines   = 100000
+	maxGlossLines   = 250000
 	maxGlossesLine  = 20
 	maxGlossRunes   = 300
 	maxGlossWordLen = 100

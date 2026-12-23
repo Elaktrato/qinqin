@@ -42,13 +42,14 @@ is set; reviewer ids are `[a-z0-9][a-z0-9-]{0,39}` and distinct; there are 1–5
 
 - `key` — the dictionary entry key (zh: the simplified form; ja: `j:<ent_seq>`; ru: the `ru-words` key `<stressed
   form>|<part of speech>`, #723; pt: the `pt-words` key `<headword>|<part of speech>`, with `|<n>` for a numbered
-  homograph, #747), and `form` — the word as a level list writes it, both 1–100 bytes; `reading` optional (the list's
+  homograph, #747; es: the `es-words` key, the same shape, #207), and `form` — the word as a level list writes it, both 1–100 bytes; `reading` optional (the list's
   reading, ≤ 100 bytes; Chinese labels carry none, a label is the whole simplified-form entry with all its readings;
-  Russian labels carry the stressed form; Portuguese labels carry none, as `pt-levels` names none);
+  Russian labels carry the stressed form; Portuguese and Spanish labels carry none, as `pt-levels` and `es-levels` name none);
 - `sense` — absent (0) for the whole word, else 1–99: the 1-based sense of the entry as the importer numbers it (one
   CC-CEDICT line per sense; JMdict senses with an English gloss). A sense row exists only where a common sense
-  belongs to a different topic than the word. Russian and Portuguese labels have none: their senses come from the
-  meaning pack (`openrussian-en` or `openrussian-de`; `enwiktionary-pt-en` or `dewiktionary-pt-de`), so a sense number
+  belongs to a different topic than the word. Russian, Portuguese and Spanish labels have none: their senses come from the
+  meaning pack (`openrussian-en` or `openrussian-de`; `enwiktionary-pt-en` or `dewiktionary-pt-de`; `enwiktionary-es-en`
+  or `dewiktionary-es-de`), so a sense number
   would name another meaning in each workspace;
 - `topics` — 1 to 3 distinct ids of the list, best first;
 - `confidence` — in (0, 1]: the outcome of the review (below), not a probability;
@@ -72,7 +73,7 @@ teacher agent decides, seeing both versions and reasons. `confidence`:
 | `confirmed` | both teachers confirmed the suggestion | 0.95 |
 | `changed` | both teachers made the same change | 0.90 |
 | `adjudicated` | they differed; the third chose one teacher's version (0.80) or wrote its own (0.70) | 0.80 / 0.70 |
-| `disputed` | they differed and no decision was recorded | 0.50 |
+| `disputed` | they differed and no decision was recorded, or no teacher has read the word yet (`by` then names only the labeller) | 0.50 |
 | `picture` | from the picture's group, no teacher review | 0.60 |
 | `owner` | set by the owner | any |
 

@@ -1,0 +1,46 @@
+[
+	{
+		"id": "n1-paraphrase-0001",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この計画には__いささか__無理があると思う。",
+		"choices": [
+			"かなり",
+			"少し",
+			"明らかに",
+			"最初から"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "いささか is a formal \"a little, somewhat\": 少し."
+		},
+		"tests": {
+			"word": {
+				"form": "いささか",
+				"reading": "いささか"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0002",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "彼の予想は__ことごとく__外れた。",
+		"choices": [
+			"ほとんど",
+			"意外にも",
+			"少しずつ",
+			"すべて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ことごとく: every one, without exception: すべて. ほとんど (\"almost all\") leaves exceptions."
+		},
+		"tests": {
+			"word": {
+				"form": "ことごとく",
+				"reading": "ことごとく"
+			}
+		}
+	}
+]

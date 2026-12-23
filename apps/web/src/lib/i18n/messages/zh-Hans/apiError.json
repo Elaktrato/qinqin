@@ -127,6 +127,7 @@
 	"apiError.noSpeech": "此服务商没有 AI 语音。请选择 OpenAI 或 Google Gemini。",
 	"apiError.noSubscription": "还没有设备订阅网页推送。",
 	"apiError.noVision": "此模型无法识别照片。请改用离线识别。",
+	"apiError.notEmpty": "此工作区已有内容，因此已保留。",
 	"apiError.notEnabled": "未开启使用身份验证器的两步验证。",
 	"apiError.notFound": "找不到该内容，可能已被删除。",
 	"apiError.notImplemented": "此处不可用。",

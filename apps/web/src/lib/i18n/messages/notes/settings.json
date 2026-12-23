@@ -101,6 +101,7 @@
 	"settings.audio.natural.title": "Heading and radio-group name in Settings → Workspaces → Audio: the voice the qinqin server makes itself (Kokoro models), shown only when the server offers it for the workspace's language. \"Natural voice\" is a working term; keep it the same as packs.type.speech and the apiError.speech* texts.",
 	"settings.audio.natural.unavailableNow": "Shown under the natural voice choice after the server's voice was busy, rate limited or failed: the app waits a moment before trying it again.",
 	"settings.audio.voiceBrazilianOnly": "Settings → Audio, a Portuguese workspace: the device has a Brazilian Portuguese voice but no voice of Portugal (European Portuguese, the variety qinqin teaches). The Brazilian voice is still used.",
+	"settings.audio.voiceLatinAmericanOnly": "Settings → Audio, a Spanish workspace: the device has a Latin American Spanish voice but no voice of Spain (the Spanish qinqin teaches, #207). The Latin American voice is still used.",
 	"settings.audio.voiceMissing": "{language} is a language name (Chinese, Japanese).",
 	"settings.deckLimits.workspace": "{value} is the workspace's own limit, a number or the word settings.limits.unlimited.",
 	"settings.dictation.freeReplays": "Label of the number of replays before the answer that do not count as a hint (0–10, default 3).",

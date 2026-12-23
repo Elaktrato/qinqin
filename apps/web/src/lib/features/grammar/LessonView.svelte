@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
-	import { exampleReadingLang } from '#lib/i18n/lang.ts';
+	import { exampleReadingLang, exampleReadingText } from '#lib/i18n/lang.ts';
 	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
 	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
 	import { recordLookup } from '#lib/lookups/sink.ts';
@@ -214,7 +214,7 @@
 								class="reading"
 								lang={exampleReadingLang(example.reading, language)}
 							>
-								{example.reading}
+								{exampleReadingText(example.reading, language)}
 							</p>{/if}
 						<p class="translation">{example.translation}</p>
 						<GrammarDiagram text={example.text} parts={example.diagram} lang={textLang} />

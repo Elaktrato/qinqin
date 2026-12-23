@@ -1,7 +1,7 @@
 <script lang="ts">
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import { genderOf } from '#lib/aids/genders.ts';
-	import { hasInWordReadings, isInWordReading, profileOf } from '#lib/languages/profiles.ts';
+	import { hasInWordReadings, isInWordReading, profileOf, soundsAsWritten } from '#lib/languages/profiles.ts';
 	import { stressedSpellings } from '#lib/languages/stress.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import Msg from '#lib/ui/Msg.svelte';
@@ -46,7 +46,7 @@
 	import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
 	import { entryRing, NOT_STUDIED, type RingValue } from './entryMastery';
 	import { partsTreeOf } from './partsTreeOf';
-	import { relatedWords, wordsStartingWith } from './related';
+	import { relatedWords, wordsStartingWith, wordsWithHanja } from './related';
 	import { confusionLanguage, loadConfusions, type Confusion } from '#lib/features/practice/lookAlikes/confused.ts';
 	import { entryDeckState } from './decks';
 	import { getEntryRanks } from '#lib/api/frequency.ts';
@@ -68,6 +68,8 @@
 	import EntryInflection from './EntryInflection.svelte';
 	import WordFacts from './WordFacts.svelte';
 	import EntryRelated from './EntryRelated.svelte';
+	import KoreanFacts from './KoreanFacts.svelte';
+	import KoreanSections from './KoreanSections.svelte';
 	import EntryGrammar from './EntryGrammar.svelte';
 	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
 	import EntryStrokes from './EntryStrokes.svelte';
@@ -114,7 +116,12 @@
 	const stressSpellings = $derived(
 		entry && hasInWordReadings(entry.language) ? stressedSpellings(entry.written, entry.readings) : []
 	);
-	const rowReadings = $derived(entry ? entry.readings.filter((r) => !isInWordReading(r.type)) : []);
+	// A Korean pronunciation is a row only where the sound differs from the spelling (학교 [학꾜], not 나무; K7).
+	// A Korean word's origin, level, forms and related words (plan K8; ko-words attrs).
+	const korean = $derived(entry !== null && profileOf(entry.language).code === 'ko');
+	const rowReadings = $derived(
+		entry ? entry.readings.filter((r) => !isInWordReading(r.type) && !soundsAsWritten(r, entry.written)) : []
+	);
 	// The other written forms (事 on the entry shown as こと); search-only ones never.
 	const alsoWritten = $derived(entry ? otherForms({ forms: entry.forms ?? [], term: entry.written }, Infinity) : []);
 	let rank = $state<number | null>(null);
@@ -301,7 +308,8 @@
 		void knownMark.toggle(ws, current.id);
 	}
 
-	// A character: the parts tree (two levels) and the words that start with it.
+	// A character: the parts tree (two levels) and the words that start with it; a Hanja of a language that keeps them
+	// in the word's origin (profile hanja, Korean): the words written with it.
 	$effect(() => {
 		const current = entry;
 		tree = [];
@@ -319,7 +327,10 @@
 		);
 		void search(current.language, current.written, { kind: 'word' }).then(
 			(hits) => {
-				if (live) wordsWith = wordsStartingWith(hits, current.written, WORDS_WITH_MAX);
+				if (!live) return;
+				wordsWith = profileOf(current.language).hanja
+					? wordsWithHanja(hits, WORDS_WITH_MAX)
+					: wordsStartingWith(hits, current.written, WORDS_WITH_MAX);
 			},
 			() => {}
 		);
@@ -420,6 +431,7 @@
 					attrs={entry.attrs}
 					word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
 				/>
+				{#if korean}<KoreanFacts language={entry.language} attrs={entry.attrs} />{/if}
 				<div class="reads">
 					<Readings
 						readings={rowReadings}
@@ -499,6 +511,11 @@
 						language={entry.language}
 						word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
 					/>
+					{#if korean}<KoreanSections
+							language={entry.language}
+							attrs={entry.attrs}
+							word={entry.written}
+						/>{/if}
 					<EntryExamples {entry} {sentenceActions} {providerNames} />
 					{#key entry.id}<EntryCorrections {entry} />{/key}
 					{#key entry.id}<CharacterOrigin
