@@ -1200,6 +1200,12 @@ nothing links to NIKL's media server. The export is read from the commit-pinned 
 `github.com/spellcheck-ko/korean-dict-nikl` (`krdict/001.xml`–`011.xml`, export dated 2026-06-19; the commit is pinned
 in the builder), cleaned of stray control characters but never edited (fixes go into a committed overrides file).
 
+`server/tools/koreanpacks` builds `ko-words`, `krdict-en` and `krdict-es` from the export (K2; every file checked
+against its SHA-256 in `server/tools/koreanpacks/pin.json`); the packs become remote packs once their release zips are
+uploaded. Teacher-review corrections of the short meanings go into `server/tools/koreanpacks/overrides.tsv`. The test
+data `server/tools/koreanpacks/testdata/krdict/` is an excerpt of 31 entries of the same export (CC BY-SA 2.0 KR), its
+examples, media links and unused languages removed.
+
 `node scripts/check-sources.mjs` holds the packs to this (rule n, `KOREAN_PACKS`): the docs may name them before they
 exist; once a pack with `"language": "ko"` is under `plugins/data` or pinned in `remote-packs.tsv`, it must be declared
 there with its kind, its manifest has no `glossLanguage` (language-only and English packs) or exactly `de` or `es`, its
@@ -1211,7 +1217,7 @@ pinned.
 | Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
 |---|---|---|---|---|---|
 | **Korean words** (`ko-words`) | language-only (`-`) | One entry per krdict entry, keyed `krdict:<id>` (homonyms apart): headword, part of speech, standard pronunciation (reading type `pron`), Hanja or loanword origin, learner level, semantic category, sample forms, related words, grammar expressions | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
-| **Basic Korean Dictionary, English** (`krdict-en`) | ko→en (`-`) | krdict's English equivalent and translated definition of every sense | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
+| **Basic Korean Dictionary, English** (`krdict-en`) | ko→en (`-`) | krdict's English equivalent of every sense, split into short meanings (the translated definitions wait for a long-definition field in `glosses-json`) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **Basic Korean Dictionary, Spanish** (`krdict-es`) | ko→es (`es`) | krdict's Spanish equivalents (owner answer Q4) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **AI Korean–German meanings** (`ko-de-ai`) | ko→de (`de`) | German meanings of the ≈ 11,300 beginner and intermediate words, written by an AI model from krdict's English and Korean definitions, labelled AI, a sample teacher-reviewed (owner answer Q2) | CC BY-SA 2.0 KR (made from krdict's text, so under its licence) | the AI's answers, committed with the builder | after K2 |
 | **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels, labelled "Basic Korean Dictionary level: beginner / intermediate / advanced (not TOPIK)" | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |

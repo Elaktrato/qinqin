@@ -509,6 +509,33 @@ fetch none of them, and an administrator who wants Portuguese builds them with t
 installs them (an upload in Server admin → Packs, or `qinqin seed --packs <folder>`). The course fills its units' words
 from `pt-levels`: before it is installed, its units have their grammar lessons and reading texts but no word lessons.
 
+## Korean
+
+Korean is a study language with English or Spanish meanings (#209; German follows as an AI-written pack). The backbone
+is the Basic Korean Dictionary (한국어기초사전, krdict) of the National Institute of Korean Language, whose text is under
+CC BY-SA 2.0 KR; its packs stay under that licence and ship its Korean legal code as `LICENSE`. krdict's audio, pictures
+and video are not open: the builder never reads them into a pack. `server/tools/koreanpacks` builds, from the full XML
+export as mirrored at `github.com/spellcheck-ko/korean-dict-nikl` (the commit and file hashes in
+`server/tools/koreanpacks/pin.json`):
+
+- `ko-words` (language-only, no meanings): one entry per krdict entry, keyed `krdict:<id>` so homonyms stay apart (배
+  belly, ship, pear, times, glass); idioms and proverbs, which the export lists under their head word's id, are keyed
+  `krdict:<id>/<headword>`. Each has its part of speech, its standard pronunciation as readings of type `pron` (vowel
+  length marks dropped), and attrs: `unit` (phrase, idiom, proverb or grammar), `homonym`, `level` (krdict's own
+  beginner, intermediate or advanced, not TOPIK), `category`, `topic`, `usage` (krdict's note on what the word follows),
+  `origin` and `originKind` (Hanja, Hanja with Hangul, or a loanword's source), `forms` (krdict's sample conjugated
+  forms with their pronunciation) and `related` (derivatives, synonyms, antonyms, honorific and short forms). Grammar
+  expressions such as -게 되다 are entries of part of speech `grammar`.
+- `krdict-en` and `krdict-es`: each sense's English or Spanish equivalent, split into short meanings at its commas and
+  semicolons, one pack per language pair (`glosses-json` with `senses`), keyed to the `ko-words` entries. Corrections
+  go into `server/tools/koreanpacks/overrides.tsv`.
+
+```sh
+git clone https://github.com/spellcheck-ko/korean-dict-nikl && git -C korean-dict-nikl checkout 42c0d01889f3
+go run ./tools/koreanpacks build --krdict korean-dict-nikl/krdict --version krdict@42c0d01 --out /tmp/ko-packs
+QINQIN_KRDICT=$PWD/korean-dict-nikl/krdict go test ./tools/koreanpacks -run TestRealExport   # builds and imports the whole export
+```
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".
