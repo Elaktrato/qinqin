@@ -6,7 +6,8 @@
 // other vowel (먹아요, 예빠요), the stem with -요 alone (되요, 마시요; 됬어요), a vowel left uncontracted where Korean always
 // contracts (가아요, 켜어요, 바쁘아요), and the other tense. None of them is a standard spelling (보아요, 배우어요,
 // 마시어요, 되어요 and 하여요 are, and the drill never offers them), and none a spelling common in speech: 바뻐요, 아퍼요
-// (a ㅡ stem after ㅏ or ㅗ with 어) are said all the time, so those stems get 바쁘아요 instead. Pure.
+// (a ㅡ stem after ㅏ or ㅗ with 어) are said all the time, so those stems get 바쁘아요 instead, and 가까와요 (the
+// spelling before 1988) is not offered either: 가깝다 gets 가깝어요. Pure.
 
 import { composeSyllable, decomposeSyllable, type SyllableParts } from '#lib/languages/hangul.ts';
 
@@ -104,6 +105,9 @@ export function infinitive(verb: string, cls: VerbClass, flip = false): string |
 			const open = join([...before, { ...last, final: '' }]);
 			// 돕다 and 곱다 (one syllable in ㅗ) take 와; every other ㅂ verb 워.
 			const wa = stem.length === 1 && last.medial === 'ㅗ';
+			// 가까와요, 고마와요 (a longer stem in ㅏ or ㅗ with 와) was the standard spelling before 1988 and is still
+			// seen on old signs, so it is no mistake to offer (mistakes() has 가깝어요 instead).
+			if (flip && stem.length > 1 && (last.medial === 'ㅏ' || last.medial === 'ㅗ')) return null;
 			return open === null ? null : open + (wa !== flip ? '와' : '워');
 		}
 		case 'ㄷ':
@@ -215,6 +219,10 @@ export function mistakes(verb: string, cls: VerbClass, tense: PoliteTense): stri
 		out.push(s === null ? null : inTense(`${s}아`, tense));
 	}
 	out.push(inTense(infinitive(verb, cls, true), tense));
+	if (cls === 'ㅂ') {
+		// The ㅂ kept with the other vowel: 가깝어요, 덥아요 (where 가까와요 is not offered).
+		out.push(inTense(plain(stem, true), tense));
+	}
 	const vowelFinal = last.final === '';
 	if (tense === 'present') {
 		// The stem with -요 alone: 먹요, 되요, 마시요, 쓰요 (not a stem in ㅏ, ㅓ, ㅕ, ㅐ or ㅔ, where it is right).

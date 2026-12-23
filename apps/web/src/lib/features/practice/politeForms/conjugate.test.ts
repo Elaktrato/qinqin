@@ -62,6 +62,11 @@ describe('politeForm', () => {
 		expect(infinitive('쓰다', '으', true)).toBeNull();
 		expect(infinitive('모르다', '르', true)).toBe('몰러');
 		expect(infinitive('덥다', 'ㅂ', true)).toBe('더와');
+		expect(infinitive('돕다', 'ㅂ', true)).toBe('도워');
+		expect(infinitive('어렵다', 'ㅂ', true)).toBe('어려와');
+		// 가까와, 고마와: the standard spelling before 1988.
+		expect(infinitive('가깝다', 'ㅂ', true)).toBeNull();
+		expect(infinitive('고맙다', 'ㅂ', true)).toBeNull();
 	});
 });
 
@@ -90,6 +95,14 @@ describe('mistakes', () => {
 		for (const verb of ['바쁘다', '아프다', '배고프다'])
 			for (const tense of ['present', 'past'] as const)
 				for (const m of mistakes(verb, '으', tense)) expect(m).not.toMatch(/[뻐퍼][요]|[뻤펐]어요/u);
+	});
+
+	it('offers 가깝어요, never 가까와요 (the spelling before 1988)', () => {
+		expect(mistakes('가깝다', 'ㅂ', 'present').slice(0, 2)).toEqual(['가깝아요', '가깝어요']);
+		expect(mistakes('가깝다', 'ㅂ', 'past').slice(0, 2)).toEqual(['가깝았어요', '가깝었어요']);
+		for (const verb of ['가깝다', '고맙다', '반갑다'])
+			for (const tense of ['present', 'past'] as const)
+				for (const m of mistakes(verb, 'ㅂ', tense)) expect(m).not.toMatch(/[와왔]/u);
 	});
 
 	it('never offers the right form or a standard spelling', () => {

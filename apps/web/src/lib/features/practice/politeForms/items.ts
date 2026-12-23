@@ -4,7 +4,7 @@
 // shows the dictionary form and the tense and asks the form among up to four: the right one, the two most telling
 // mistakes of its class (conjugate.ts: 덥어요 and 더와요 for 더워요) and the other tense's form, in an order fixed by the
 // item. A mistake that is a real form of another common verb (the data's `otherVerbs`: 나요 and 났어요 of 나다 for 낫다,
-// 져요 of 지다 for 짓다) is never offered. The item is `<dictionary form>:<tense>`.
+// 져요 of 지다 for 짓다, 달아요 of 달다 for 닫다) is never offered. The item is `<dictionary form>:<tense>`.
 
 import { stableOrder } from '../grammarData/drillData';
 import type { KoreanDrillData } from '../grammarData/korean';

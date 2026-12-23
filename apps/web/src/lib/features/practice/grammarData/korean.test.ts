@@ -65,7 +65,7 @@ describe('the Korean drill data', () => {
 
 	it("never offers another common verb's real form as a wrong polite form", () => {
 		const data = parseKoreanDrillData(raw)!;
-		expect(data.otherVerbForms).toEqual(['나요', '났어요', '져요', '졌어요']);
+		expect(data.otherVerbForms).toEqual(['나요', '났어요', '져요', '졌어요', '달아요', '달았어요']);
 		for (const item of politeFormItems(data))
 			for (const c of item.data!.choices)
 				if (c !== item.data!.answer) expect(data.otherVerbForms).not.toContain(c);

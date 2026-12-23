@@ -9,7 +9,7 @@ drills it reads no dictionary: every item is in the file. Licence: CC BY 4.0 (`N
 agent that wrote the file read it twice in the role of a Seoul teacher of Korean to adult beginners (rounds 1 and 2
 below); then an independent agent in the same role read all 332 items and an independent agent reviewed the code
 ("Independent round 1"), and their findings are applied; a second independent teacher agent read the new list
-("Independent round 2"), and its findings are applied too. The review prompt and the item lists (the current one is
+("Independent round 2"), and its findings are applied too, as are those of a third ("Independent round 3"). The review prompt and the item lists (the current one is
 `k19-items-final.md`, generated from the code) are kept outside the repository (project files, `korean/k19/`).
 
 ## How the file was made
@@ -36,11 +36,12 @@ Written by hand from the rules of Korean grammar; no dictionary, textbook or wor
   as a regular one (덥어요, 듣어요, 짓어요, 모라요, 그렇어요, 쓰어요, 공부하요), a regular verb in ㅂ/ㄷ/ㅅ as an
   irregular one (이워요, 달아요, 우어요), ㅎ dropped without the vowel change (빨가요), ㅅ dropped and contracted
   (져요), the other vowel (먹아요, 예빠요, 배와요, 몰러요; not 바뻐요 or 아퍼요, said all the time, so a ㅡ stem after
-  ㅏ or ㅗ gets the uncontracted 바쁘아요 instead), the stem with 요 (먹요, 되요, 마시요, 쓰요), 됬어요, an
+  ㅏ or ㅗ gets the uncontracted 바쁘아요 instead; not 가까와요, the spelling before 1988, so a longer ㅂ stem in ㅏ or ㅗ
+  gets the ㅂ kept with the other vowel, 가깝어요), the stem with 요 (먹요, 되요, 마시요, 쓰요), 됬어요, an
   uncontracted 가아요 or 켜어요 (Korean always contracts ㅏ, ㅓ, ㅕ stems), the past without 어 (먹었요). Never a
   standard spelling: the long forms Korean allows (보아요, 배우어요, 마시어요, 되어요, 하여요) are never offered (a test
-  checks it), and never a real form of another common verb: `otherVerbs` lists 나다 and 지다, so 나요, 났어요 (for
-  낫다) and 져요, 졌어요 (for 짓다) are not offered.
+  checks it), and never a real form of another common verb: `otherVerbs` lists 나다, 지다 and 달다, so 나요, 났어요
+  (for 낫다), 져요, 졌어요 (for 짓다) and 달아요, 달았어요 (for 닫다) are not offered.
 - **Numbers**: 14 counters (100 items), all numbers 1 to 99 so both readings exist. Native: 개 (with 사과), 명 (학생),
   살, 시, 마리 (고양이), 잔 (커피), 권 (책), 시간. Sino-Korean: 분 (지하철로 5분), 원, 층 (사무실은 3층), 월, 일,
   개월 (6, 10, 12, 18, 24: below 6 the native 세 개월 is heard in speech, so the code gives such a count no item). The choices are the right reading, the other system's, the native whole form where it differs (셋 개, 스물 살)
@@ -143,8 +144,31 @@ choices. Applied as rules of the generator, not per item:
 The counts stay 96, 136 and 100 items (332). Tests cover each rule (`notOffered` and its parser checks, the 으-class
 pattern, the `otherVerbs` exclusion, 개월 from 6 up). The item list is regenerated as `k19-items-final.md`.
 
+### Independent round 3 (2026-12-23): 0 blocking, 4 minor, ship
+
+A fresh independent agent acting as a Seoul teacher of Korean read all items of `k19-items-final.md` (the answer is
+`review-ind3-seoul.md` with the project's Korean plan files, `korean/k19/`): every answer right and among the
+choices, no unnatural or impolite frame, particles and numbers without a finding. Applied as rules, not per item:
+
+1. and 2. Minor (2 items): 닫다 offered 달아요 and 달았어요, real forms of 달다 ("sweet", "hang"). 달다 is now in
+   `otherVerbs`; 닫다 offers 닫어요, 닫요 / 닫었어요, 닫았요 and the other tense (four choices), as the reviewer proposed.
+3. Minor (2 items): 가까와요 and 가까왔어요 were the standard spelling before 1988 and still appear in older texts. A
+   ㅂ stem of more than one syllable in ㅏ or ㅗ (가깝다, 고맙다) no longer gets the 와 form; the ㅂ kept with the other
+   vowel takes its place (가깝어요, 가깝었어요), as proposed (`conjugate.ts`). One-syllable stems keep it (더와요, and
+   도워요 for 돕다), as does 어렵다 (어려와요 was never standard).
+4. Minor (6 items, kept): 알어요, 살어요, 놀어요 (알었어요 …) are common colloquial Seoul pronunciations, but not the
+   standard spelling, so they stay as wrong in a written drill. The reviewer asked for wrong-answer feedback ("Often
+   heard in casual speech, but the standard written form is 알아요"); the drill has no feedback text, so this is an open
+   point below.
+
+Tests cover both rules (닫다's choices with `otherVerbs`, no 와 form for 가깝다, 고맙다 and 반갑다, 가깝어요 offered).
+The counts stay 96, 136 and 100 items (332); the item list is regenerated as `k19-items-final.md` (four lines change).
+
 ## Open points for a person
 
 1. Should 은/는 frames include self-introductions (저는 … 이에요 with the blank on 저: always 는), or the 이름은 frame?
 2. Are the two-choice number items (다섯 개 / 오 개) enough, or should a third, weaker choice be added?
 3. The 해요체 is the only style asked; add 합니다체 (먹습니다, 먹었습니다) later?
+4. 알어요, 살어요, 놀어요 (알었어요, 살었어요, 놀었어요) are offered as wrong; they are common in casual Seoul speech. A
+   wrong-answer note ("often heard in casual speech, but the standard written form is 알아요") needs a feedback text
+   per choice, which the drills do not have yet (independent round 3, finding 4).
