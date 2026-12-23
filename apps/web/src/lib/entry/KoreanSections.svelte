@@ -76,7 +76,7 @@
 		margin: var(--space-2) 0 0;
 		padding: 0;
 		list-style: none;
-		font-size: 1.0625rem;
+		font-size: var(--font-size-m);
 	}
 	.pron {
 		color: var(--readable-muted);
@@ -101,7 +101,7 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		margin: 0;
-		font-size: 1.0625rem;
+		font-size: var(--font-size-m);
 	}
 	dd a {
 		color: var(--text);
