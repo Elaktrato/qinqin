@@ -44,7 +44,7 @@ describe('好 feel (owner-approved, must not get stricter)', () => {
 
 // The owner, on a phone (2026-12-23): 着's short second stroke was hard to get accepted. A finger draws a short
 // stroke with as much wobble as a long one, so a short stroke's farthest excursion (maxDev) is judged against at least
-// MATCH.shapeFloor; ink with a leg added (two strokes in one motion) keeps the stricter MATCH.addedLegFloor.
+// MATCH.devFloor; ink with a leg added (two strokes in one motion) keeps the stricter MATCH.shapeFloor.
 const zhe = parseStrokeData('着', JSON.parse(zheRaw))!.medians;
 
 describe('着 stroke 2 drawn with a finger', () => {

@@ -214,7 +214,7 @@ function compare(a: readonly Pt[], b: readonly Pt[], penalty: number, sections: 
 	if (shape > MATCH.maxShape) return { ok: false, reason: 'shape' };
 	// Farthest excursion either way (a leg added or left out), not just the mean. Ink much longer than the stroke
 	// has a leg added (two dots in one motion), not a hand's wobble: a short stroke then gets the stricter floor.
-	const devFloor = pathLength(am) > MATCH.addedLeg * lenB ? MATCH.addedLegFloor : MATCH.shapeFloor;
+	const devFloor = pathLength(am) > MATCH.addedLeg * lenB ? MATCH.shapeFloor : MATCH.devFloor;
 	if (Math.max(farthest(am, b), farthest(b, am)) / Math.max(lenB, devFloor) > MATCH.maxDev) {
 		return { ok: false, reason: 'shape' };
 	}
