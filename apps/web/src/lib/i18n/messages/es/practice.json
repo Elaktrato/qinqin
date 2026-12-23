@@ -191,7 +191,7 @@
 	"practice.exam.report.youWrote": "Escribiste {written}, la respuesta es {answer}",
 	"practice.exam.report.yourPick": "Tu elección",
 	"practice.exam.reports.all": "Todos los informes",
-	"practice.exam.reports.best": "Mejor de 120",
+	"practice.exam.reports.best": "Mejor de {max}",
 	"practice.exam.reports.change": "{change} desde el primero",
 	"practice.exam.reports.latest": "Último",
 	"practice.exam.reports.noneTitle": "Aún no hay informes",

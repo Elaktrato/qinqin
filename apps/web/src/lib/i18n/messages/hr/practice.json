@@ -191,7 +191,7 @@
 	"practice.exam.report.youWrote": "Tvoj odgovor: {written}, točno je {answer}",
 	"practice.exam.report.yourPick": "Tvoj odabir",
 	"practice.exam.reports.all": "Sva izvješća",
-	"practice.exam.reports.best": "Najbolje od 120",
+	"practice.exam.reports.best": "Najbolje od {max}",
 	"practice.exam.reports.change": "{change} od prvog",
 	"practice.exam.reports.latest": "Zadnji",
 	"practice.exam.reports.noneTitle": "Još nema izvješća",

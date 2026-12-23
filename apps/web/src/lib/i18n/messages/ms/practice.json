@@ -200,7 +200,7 @@
 	"practice.exam.report.youWrote": "Anda menulis {written}, jawapannya {answer}",
 	"practice.exam.report.yourPick": "Pilihan anda",
 	"practice.exam.reports.all": "Semua laporan",
-	"practice.exam.reports.best": "Terbaik daripada 120",
+	"practice.exam.reports.best": "Terbaik daripada {max}",
 	"practice.exam.reports.change": "{change} sejak yang pertama",
 	"practice.exam.reports.latest": "Terkini",
 	"practice.exam.reports.noneTitle": "Belum ada laporan",

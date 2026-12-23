@@ -200,7 +200,7 @@
 	"practice.exam.report.youWrote": "You wrote {written}, the answer is {answer}",
 	"practice.exam.report.yourPick": "Your pick",
 	"practice.exam.reports.all": "All reports",
-	"practice.exam.reports.best": "Best of 120",
+	"practice.exam.reports.best": "Best of {max}",
 	"practice.exam.reports.change": "{change} since the first",
 	"practice.exam.reports.latest": "Latest",
 	"practice.exam.reports.noneTitle": "No reports yet",

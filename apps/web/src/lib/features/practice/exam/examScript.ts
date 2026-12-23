@@ -10,7 +10,14 @@ import type { ExamItem, ExamQuestion } from './pack';
 
 function convertItem(item: ExamItem, to: (text: string) => string, all: boolean): ExamItem {
 	const question = (q: ExamQuestion): ExamQuestion => {
-		const accept = q.accept === undefined ? undefined : [...new Set([...q.accept, ...q.accept.map(to)])];
+		// The learner's own script first: a report shows the first accepted answer as the right one.
+		const forms =
+			q.accept === undefined
+				? undefined
+				: all
+					? [...q.accept.map(to), ...q.accept]
+					: [...q.accept, ...q.accept.map(to)];
+		const accept = forms === undefined ? undefined : [...new Set(forms)];
 		if (!all) return accept === undefined ? q : { ...q, accept };
 		return {
 			...q,

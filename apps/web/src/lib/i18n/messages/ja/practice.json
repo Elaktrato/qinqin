@@ -200,7 +200,7 @@
 	"practice.exam.report.youWrote": "あなたの答えは{written}、正解は{answer}です",
 	"practice.exam.report.yourPick": "あなたの答え",
 	"practice.exam.reports.all": "すべてのレポート",
-	"practice.exam.reports.best": "最高点（120点満点）",
+	"practice.exam.reports.best": "最高点（{max}点満点）",
 	"practice.exam.reports.change": "初回から{change}",
 	"practice.exam.reports.latest": "最新",
 	"practice.exam.reports.noneTitle": "レポートはまだありません",

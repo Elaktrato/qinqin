@@ -191,7 +191,7 @@
 	"practice.exam.report.youWrote": "你写的是 {written}，正确答案是 {answer}",
 	"practice.exam.report.yourPick": "你的选择",
 	"practice.exam.reports.all": "全部报告",
-	"practice.exam.reports.best": "最高分（满分 120）",
+	"practice.exam.reports.best": "最高分（满分 {max}）",
 	"practice.exam.reports.change": "比第一次 {change}",
 	"practice.exam.reports.latest": "最近一次",
 	"practice.exam.reports.noneTitle": "还没有报告",

@@ -24,8 +24,13 @@
 				value: s.total,
 				tip: t('practice.exam.reports.tip', { date: reportDate(r.ts), score: s.total, max: s.max })
 			}));
-	const best = $derived(scored.filter(({ r, s }) => wholeExam(r, s)).reduce((m, { s }) => Math.max(m, s.total), 0));
-	const both = $derived(scored.filter(({ r, s }) => wholeExam(r, s)));
+	// The stats compare whole exams of the latest one's level only: levels and scorings differ in their maximum.
+	const both = $derived.by(() => {
+		const whole = scored.filter(({ r, s }) => wholeExam(r, s));
+		return whole.length === 0 ? [] : wholeOf(whole[0].r.level);
+	});
+	const best = $derived(both.reduce((m, { s }) => Math.max(m, s.total), 0));
+	const bestMax = $derived(both[0]?.s.max ?? 0);
 	const latest = $derived(both[0]?.s.total ?? null);
 	const first = $derived(both[both.length - 1]?.s.total ?? null);
 </script>
@@ -49,7 +54,7 @@
 		<div class="stats">
 			<Stat value={String(scored.length)} label={t('practice.exam.reports.taken')} />
 			{#if latest !== null && first !== null}
-				<Stat value={String(best)} label={t('practice.exam.reports.best')} />
+				<Stat value={String(best)} label={t('practice.exam.reports.best', { max: bestMax })} />
 				<Stat
 					value={String(latest)}
 					label={t('practice.exam.reports.latest')}

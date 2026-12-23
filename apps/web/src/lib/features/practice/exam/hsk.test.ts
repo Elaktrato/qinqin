@@ -154,8 +154,10 @@ describe('HSK scores', () => {
 	it('takes one section alone out of 100, pass at 60', () => {
 		const s = scoreExam(rec([bankItem], { 'hsk3-word-bank-0001-1': 0 }, 'part'));
 		expect([s.total, s.max, s.passMark, s.passed]).toEqual([50, 100, 60, false]);
+		expect(s.partOnly).toBe(true);
 		expect(wholeExam(rec([bankItem], {}, 'part'), s)).toBe(false);
-		expect(wholeExam(rec([bankItem], {}, 'short'), s)).toBe(true);
+		const short = rec([bankItem], {}, 'short');
+		expect(wholeExam(short, scoreExam(short))).toBe(true);
 	});
 
 	it('tells the tutor the HSK sections and what was written', () => {
@@ -181,7 +183,7 @@ describe('the learner’s script', () => {
 		expect(bank.bank).toEqual(['健康', '突然', '習慣']);
 		expect(bank.questions[0].stem).toBe('身體很（　　）。');
 		expect(typed.questions[0].stem).toBe('請把門（guān）上。');
-		expect(typed.questions[0].accept).toEqual(['关', '關']);
+		expect(typed.questions[0].accept).toEqual(['關', '关']);
 	});
 
 	it('keeps a simplified learner’s exam as written, typed answers in either form', async () => {

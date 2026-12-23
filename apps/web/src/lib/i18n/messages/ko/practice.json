@@ -200,7 +200,7 @@
 	"practice.exam.report.youWrote": "내 답은 {written}, 정답은 {answer}예요",
 	"practice.exam.report.yourPick": "내 답",
 	"practice.exam.reports.all": "모든 리포트",
-	"practice.exam.reports.best": "최고 점수(120점 만점)",
+	"practice.exam.reports.best": "최고 점수({max}점 만점)",
 	"practice.exam.reports.change": "처음보다 {change}",
 	"practice.exam.reports.latest": "최근",
 	"practice.exam.reports.noneTitle": "아직 리포트가 없어요",

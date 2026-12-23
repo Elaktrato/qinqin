@@ -612,48 +612,48 @@
 			"id": "hsk3-write-character-0001",
 			"section": "writing",
 			"type": "write-character",
-			"stem": "她们已经出发了，咱们（yě）走吧。",
+			"stem": "我们下个月要（bān）家了，新家离公司很近。",
 			"accept": [
-				"也"
+				"搬"
 			],
 			"explanation": {
-				"en": "也 \"also\": they have left, let's go too."
+				"en": "搬 \"to move\": 搬家 \"to move house\"."
 			}
 		},
 		{
 			"id": "hsk3-write-character-0002",
 			"section": "writing",
 			"type": "write-character",
-			"stem": "我已经（xí）惯这里的生活了。",
+			"stem": "我从早上到现在什么都没吃，太（è）了。",
 			"accept": [
-				"习"
+				"饿"
 			],
 			"explanation": {
-				"en": "习 in 习惯 \"to be used to\"."
+				"en": "饿 \"hungry\": nothing eaten since morning."
 			}
 		},
 		{
 			"id": "hsk3-write-character-0003",
 			"section": "writing",
 			"type": "write-character",
-			"stem": "这个问题有点儿难，你能（bāng）我一下吗？",
+			"stem": "这双（xié）有点儿小，能换一双大的吗？",
 			"accept": [
-				"帮"
+				"鞋"
 			],
 			"explanation": {
-				"en": "帮 \"to help\": 帮我一下 \"give me a hand\"."
+				"en": "鞋 \"shoe\": 一双鞋 \"a pair of shoes\"."
 			}
 		},
 		{
 			"id": "hsk3-write-character-0004",
 			"section": "writing",
 			"type": "write-character",
-			"stem": "上课的时候，请把手机（guān）上。",
+			"stem": "听了他的话，大家都（xiào）了。",
 			"accept": [
-				"关"
+				"笑"
 			],
 			"explanation": {
-				"en": "关 \"to switch off\": 关上手机."
+				"en": "笑 \"to laugh\": everyone laughed at what he said."
 			}
 		},
 		{

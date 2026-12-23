@@ -49,9 +49,7 @@ func examPackBodyOf(p exampacks.Pack) examPackBody {
 		return b
 	}
 	b.Minutes, b.ShortMinutes = p.File.Paper.Minutes, p.File.Paper.ShortMinutes
-	if p.File.Paper.Scoring != "" {
-		b.Scoring = p.File.Paper.Scoring
-	}
+	b.Scoring = p.File.Paper.ScoringOf()
 	count := map[string]int{}
 	for _, it := range p.File.Items {
 		count[it.Type]++

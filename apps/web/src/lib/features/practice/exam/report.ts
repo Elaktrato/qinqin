@@ -95,7 +95,7 @@ export function scoreExam(r: ExamRecord): ExamScore {
 			max,
 			passMark,
 			passed: max > 0 && total >= passMark,
-			partOnly: false,
+			partOnly: r.mode === 'part',
 			right,
 			questions
 		};
@@ -121,8 +121,8 @@ export function scoreExam(r: ExamRecord): ExamScore {
 }
 
 /** wholeExam: the exam took every scored part (JLPT: both parts; HSK: a full or short exam), so totals compare. */
-export function wholeExam(r: ExamRecord, s: ExamScore): boolean {
-	return r.scoring === 'hsk' ? r.mode !== 'part' : !s.partOnly;
+export function wholeExam(_r: ExamRecord, s: ExamScore): boolean {
+	return !s.partOnly;
 }
 
 /** The results per question type, in the order the exam had them. */

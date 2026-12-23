@@ -48,6 +48,7 @@
 	"practice.exam.report.writingSub": "HSK practice exam: the writing score covers only the questions that ask for a character from its pinyin.",
 	"practice.exam.report.youChose": "{chosen} and {answer} are numbers of answer choices (1 to 4).",
 	"practice.exam.report.youWrote": "A missed question with a typed answer. {written} is what the learner wrote, {answer} the right character.",
+	"practice.exam.reports.best": "Label of the best total among the latest level's whole exams. {max} is the most points such an exam gives (120 for the JLPT, 100 per section for the HSK).",
 	"practice.exam.reports.change": "{change} is a signed number of points such as +12 or -3.",
 	"practice.exam.reports.trendLabel": "Label of the score chart. {max} is the highest score, such as 120 or 200.",
 	"practice.exam.run.blank": "Screen reader name of a blank in a question sentence.",

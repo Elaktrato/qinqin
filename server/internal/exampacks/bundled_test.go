@@ -59,8 +59,8 @@ func TestBundledChineseHSK3Import(t *testing.T) {
 	if err != nil || got.File == nil || got.Level != "hsk3" || got.Language != "zh" {
 		t.Fatalf("Get = %+v, %v", got, err)
 	}
-	if got.File.Paper.Scoring != exampacks.ScoringHSK || got.File.Paper.Choices != 3 {
-		t.Errorf("paper scoring %q, choices %d", got.File.Paper.Scoring, got.File.Paper.Choices)
+	if got.File.Paper.ScoringOf() != exampacks.ScoringHSK || got.File.Paper.ChoicesOf() != 3 {
+		t.Errorf("paper scoring %q, choices %d", got.File.Paper.ScoringOf(), got.File.Paper.ChoicesOf())
 	}
 	count := map[string]int{}
 	for _, it := range got.File.Items {

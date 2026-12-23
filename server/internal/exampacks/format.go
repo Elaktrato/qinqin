@@ -214,11 +214,11 @@ type PaperType struct {
 }
 
 // Paper is the exam a level follows: the full exam's and the short exam's minutes, its question types in order, how
-// it is scored ("jlpt", the default when empty, or "hsk") and how many choices its questions offer (4, the default
-// when 0, or 3; a sentence-order question always has 4).
+// it is scored ("jlpt", the default when absent, or "hsk") and how many choices its questions offer (4, the default
+// when absent, or 3; a sentence-order question always has 4). Absent and empty differ: an empty value is refused.
 type Paper struct {
-	Scoring      string      `json:"scoring,omitempty"`
-	Choices      int         `json:"choices,omitempty"`
+	Scoring      *string     `json:"scoring,omitempty"`
+	Choices      *int        `json:"choices,omitempty"`
 	Minutes      int         `json:"minutes"`
 	ShortMinutes int         `json:"shortMinutes"`
 	Types        []PaperType `json:"types"`
@@ -276,7 +276,7 @@ func (f *File) check() error {
 	seen := map[string]bool{}
 	for i := range f.Items {
 		it := &f.Items[i]
-		if err := CheckItem(*it, f.Level, f.Paper.Choices); err != nil {
+		if err := CheckItem(*it, f.Level, f.Paper.ChoicesOf()); err != nil {
 			return fmt.Errorf("item %d (%s): %w", i+1, it.ID, err)
 		}
 		for _, id := range append([]string{it.ID}, questionIDs(*it)...) {
@@ -300,15 +300,31 @@ func questionIDs(it Item) []string {
 	return ids
 }
 
+// ScoringOf is how the paper is scored: ScoringJLPT unless it says otherwise.
+func (p Paper) ScoringOf() string {
+	if p.Scoring == nil {
+		return ScoringJLPT
+	}
+	return *p.Scoring
+}
+
+// ChoicesOf is how many choices the paper's choice questions offer: 4 unless it says otherwise.
+func (p Paper) ChoicesOf() int {
+	if p.Choices == nil {
+		return 4
+	}
+	return *p.Choices
+}
+
 func (p Paper) check(language string) error {
 	if p.Minutes < 1 || p.Minutes > 300 || p.ShortMinutes < 1 || p.ShortMinutes > p.Minutes {
 		return fmt.Errorf("minutes %d and short %d: want 1 to 300, the short exam no longer", p.Minutes, p.ShortMinutes)
 	}
-	if p.Scoring != "" && p.Scoring != ScoringJLPT && p.Scoring != ScoringHSK {
-		return fmt.Errorf("scoring %q, want jlpt or hsk", p.Scoring)
+	if s := p.ScoringOf(); s != ScoringJLPT && s != ScoringHSK {
+		return fmt.Errorf("scoring %q, want jlpt or hsk", s)
 	}
-	if p.Choices != 0 && p.Choices != 3 && p.Choices != 4 {
-		return fmt.Errorf("choices %d, want 3 or 4", p.Choices)
+	if c := p.ChoicesOf(); c != 3 && c != 4 {
+		return fmt.Errorf("choices %d, want 3 or 4", c)
 	}
 	if len(p.Types) == 0 {
 		return errors.New("no question types")
