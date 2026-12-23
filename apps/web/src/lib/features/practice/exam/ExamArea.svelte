@@ -40,6 +40,8 @@
 	let packs = $state.raw<ExamPackInfo[] | null>(null);
 	let history = $state.raw<ExamHistory | null>(null);
 	let running = $state.raw<RunningExam | null>(null);
+	// The running exam is in storage: when it is gone from there, another tab handed it in or dropped it.
+	let persisted = false;
 	let full = $state.raw<ReadonlyMap<string, ExamPack>>(new Map());
 	let error = $state('');
 	let seq = 0;
@@ -51,6 +53,7 @@
 		history = null;
 		error = '';
 		running = loadRunning(storage, ws.id);
+		persisted = running !== null;
 		// Loaded apart: a report needs only the history, so a failed pack list (offline) still shows it.
 		const failed = (err: unknown) => {
 			if (mine === seq) error = errorText(err, t('practice.exam.loadFailed'));
@@ -108,7 +111,7 @@
 		const view = route.view;
 		const exam = running;
 		if (exam !== null && secondsLeft(exam, Date.now()) === 0) {
-			queueMicrotask(() => void handIn(exam, view === 'examRun', true));
+			queueMicrotask(() => void handIn(exam, view === 'examRun'));
 		}
 	});
 
@@ -116,7 +119,7 @@
 		// An open exam whose time is up is handed in, not replaced.
 		if (running !== null && secondsLeft(running, Date.now()) === 0) {
 			// False and still running: it could not be kept (the error shows); gone: another tab handed it in.
-			if (!(await handIn(running, false, true)) && running !== null) return;
+			if (!(await handIn(running, false)) && running !== null) return;
 		}
 		const items = drawExam(pack, plan, seenItems(history?.exams ?? [], pack.packId));
 		const exam: RunningExam = {
@@ -134,19 +137,19 @@
 			instructions: Object.fromEntries(pack.types.map((x) => [x.type, x.instruction]))
 		};
 		running = exam;
-		saveRunning(storage, workspace.id, exam);
+		persisted = saveRunning(storage, workspace.id, exam);
 		void goto(practiceHref({ view: 'examRun' }));
 	}
 
 	function change(exam: RunningExam) {
 		running = exam;
-		saveRunning(storage, workspace.id, exam);
+		persisted = saveRunning(storage, workspace.id, exam);
 	}
 
 	async function discard() {
 		// An exam whose time is up is handed in as it stands, never dropped.
 		if (running !== null && secondsLeft(running, Date.now()) === 0) {
-			if (!(await handIn(running, false, true)) && running !== null) return;
+			if (!(await handIn(running, false)) && running !== null) return;
 		} else {
 			running = null;
 			clearRunning(storage, workspace.id);
@@ -156,18 +159,14 @@
 
 	let handingIn = $state(false);
 	let handInError = $state('');
-	/**
-	 * handIn writes the exam's event and opens its report when `open`; false when it could not be kept. `auto`: a time-up
-	 * hand-in not asked for on this screen.
-	 */
-	async function handIn(exam: RunningExam, open = true, auto = false): Promise<boolean> {
+	/** handIn writes the exam's event and opens its report when `open`; false when it could not be kept or was gone. */
+	async function handIn(exam: RunningExam, open = true): Promise<boolean> {
 		if (handingIn) return false;
 		// Handed in or dropped meanwhile (another tab): only the exam still kept on the device is handed in.
-		// Without storage (blocked) there is no other tab to ask; a manual hand-in goes ahead even if a full storage
-		// never kept the exam.
+		// An exam storage never kept (none, full or blocked) is handed in from memory.
 		const stored = loadRunning(storage, workspace.id);
 		const other = stored !== null && (stored.startedAt !== exam.startedAt || stored.pack !== exam.pack);
-		if (storage !== null && (other || (auto && stored === null))) {
+		if (persisted && (other || stored === null)) {
 			running = stored;
 			return false;
 		}

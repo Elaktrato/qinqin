@@ -46,7 +46,7 @@ const exam: RunningExam = {
 describe('the running exam', () => {
 	it('survives in storage per workspace and is cleared', () => {
 		const storage = memoryStorage();
-		saveRunning(storage, 3, exam);
+		expect(saveRunning(storage, 3, exam)).toBe(true);
 		expect(loadRunning(storage, 3, start + 1000)).toEqual(exam);
 		expect(loadRunning(storage, 4, start + 1000)).toBeNull();
 		clearRunning(storage, 3);
@@ -72,9 +72,9 @@ describe('the running exam', () => {
 				throw new Error('blocked');
 			}
 		};
-		expect(() => saveRunning(broken, 1, exam)).not.toThrow();
+		expect(saveRunning(broken, 1, exam)).toBe(false);
 		expect(() => clearRunning(broken, 1)).not.toThrow();
-		expect(() => saveRunning(null, 1, exam)).not.toThrow();
+		expect(saveRunning(null, 1, exam)).toBe(false);
 	});
 
 	it('counts the seconds left down to 0 and writes them as a clock', () => {

@@ -99,11 +99,14 @@ export function loadRunning(
 	return parseRunning(storage?.getItem(key(workspaceId)) ?? null, now);
 }
 
-export function saveRunning(storage: Pick<Storage, 'setItem'> | null, workspaceId: number, exam: RunningExam): void {
+/** saveRunning keeps the exam; false when it could not (no, full or blocked storage: it runs, but not past a reload). */
+export function saveRunning(storage: Pick<Storage, 'setItem'> | null, workspaceId: number, exam: RunningExam): boolean {
+	if (storage === null) return false;
 	try {
-		storage?.setItem(key(workspaceId), JSON.stringify(exam));
+		storage.setItem(key(workspaceId), JSON.stringify(exam));
+		return true;
 	} catch {
-		// Full or blocked storage: the exam still runs, it only does not survive a reload.
+		return false;
 	}
 }
 
