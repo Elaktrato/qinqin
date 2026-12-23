@@ -235,6 +235,8 @@
 	"practice.exam.run.question": "第 {n} 题",
 	"practice.exam.run.starBlank": "星号空格",
 	"practice.exam.run.timeLeft": "剩余时间 {time}",
+	"practice.exam.run.underlined": "画线部分：",
+	"practice.exam.run.underlinedEnd": "（画线部分结束）",
 	"practice.exam.score.value": "{score} / {max}",
 	"practice.exam.score.valuePass": "{score} / {max} · 有望合格",
 	"practice.exam.section.grammar": "语法",

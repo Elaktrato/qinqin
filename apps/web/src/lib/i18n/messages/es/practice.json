@@ -235,6 +235,8 @@
 	"practice.exam.run.question": "Pregunta {n}",
 	"practice.exam.run.starBlank": "hueco con estrella",
 	"practice.exam.run.timeLeft": "Tiempo restante {time}",
+	"practice.exam.run.underlined": "subrayado:",
+	"practice.exam.run.underlinedEnd": "(fin del subrayado)",
 	"practice.exam.score.value": "{score} / {max}",
 	"practice.exam.score.valuePass": "{score} / {max} · probable aprobado",
 	"practice.exam.section.grammar": "Gramática",

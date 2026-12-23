@@ -235,6 +235,8 @@
 	"practice.exam.run.question": "Pitanje {n}",
 	"practice.exam.run.starBlank": "praznina sa zvjezdicom",
 	"practice.exam.run.timeLeft": "Preostalo vrijeme {time}",
+	"practice.exam.run.underlined": "podcrtano:",
+	"practice.exam.run.underlinedEnd": "(kraj podcrtanog)",
 	"practice.exam.score.value": "{score} / {max}",
 	"practice.exam.score.valuePass": "{score} / {max} · vjerojatno položeno",
 	"practice.exam.section.grammar": "Gramatika",

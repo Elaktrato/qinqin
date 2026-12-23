@@ -244,6 +244,8 @@
 	"practice.exam.run.question": "Frage {n}",
 	"practice.exam.run.starBlank": "Lücke mit Stern",
 	"practice.exam.run.timeLeft": "Restzeit {time}",
+	"practice.exam.run.underlined": "unterstrichen:",
+	"practice.exam.run.underlinedEnd": "(Ende der Unterstreichung)",
 	"practice.exam.score.value": "{score} / {max}",
 	"practice.exam.score.valuePass": "{score} / {max} · wohl bestanden",
 	"practice.exam.section.grammar": "Grammatik",

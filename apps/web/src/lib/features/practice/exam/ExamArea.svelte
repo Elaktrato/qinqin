@@ -56,17 +56,17 @@
 		if (kept !== null && secondsLeft(kept, Date.now()) === 0) {
 			queueMicrotask(() => void handIn(kept, route.view === 'examRun'));
 		}
-		Promise.all([listExamPacks(ws.language), loadStudyHistory(session.study, ws.id)]).then(
-			([list, h]) => {
-				if (mine !== seq) return;
-				packs = list;
-				// Merged with what a hand-in meanwhile added: the snapshot may be older than its event.
-				history = mergeHistory(examHistory(h.examEvents ?? []), history);
-			},
-			(err) => {
-				if (mine === seq) error = errorText(err, t('practice.exam.loadFailed'));
-			}
-		);
+		// Loaded apart: a report needs only the history, so a failed pack list (offline) still shows it.
+		const failed = (err: unknown) => {
+			if (mine === seq) error = errorText(err, t('practice.exam.loadFailed'));
+		};
+		listExamPacks(ws.language).then((list) => {
+			if (mine === seq) packs = list;
+		}, failed);
+		loadStudyHistory(session.study, ws.id).then((h) => {
+			// Merged with what a hand-in meanwhile added: the snapshot may be older than its event.
+			if (mine === seq) history = mergeHistory(examHistory(h.examEvents ?? []), history);
+		}, failed);
 	});
 
 	function mergeHistory(loaded: ExamHistory, current: ExamHistory | null): ExamHistory {
@@ -207,6 +207,10 @@
 			onleave={() => void goto(practiceHref({ view: 'exam' }))}
 		/>
 	{/if}
+{:else if record !== null && route.view === 'examPrint'}
+	<ExamPrint {record} lang={workspace.language} />
+{:else if record !== null}
+	<ExamReport {record} note={history?.notes.get(record.id) ?? null} lang={workspace.language} onnote={saveNote} />
 {:else if error}
 	<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'list' })} />
 	<StateNote kind="error" text={error} />
@@ -229,20 +233,14 @@
 {:else if route.view === 'examReports'}
 	<ExamReports {history} />
 {:else if route.view === 'examReport' || route.view === 'examPrint'}
-	{#if record === null}
-		<PageHead title={t('practice.exam.report.title')} back={practiceHref({ view: 'exam' })} />
-		<StateNote
-			kind="not-found"
-			layout="inline"
-			icon="test"
-			title={t('practice.exam.report.missingTitle')}
-			text={t('practice.exam.report.missing')}
-		/>
-	{:else if route.view === 'examPrint'}
-		<ExamPrint {record} lang={workspace.language} />
-	{:else}
-		<ExamReport {record} note={history.notes.get(record.id) ?? null} lang={workspace.language} onnote={saveNote} />
-	{/if}
+	<PageHead title={t('practice.exam.report.title')} back={practiceHref({ view: 'exam' })} />
+	<StateNote
+		kind="not-found"
+		layout="inline"
+		icon="test"
+		title={t('practice.exam.report.missingTitle')}
+		text={t('practice.exam.report.missing')}
+	/>
 {:else}
 	<ExamHome
 		{packs}

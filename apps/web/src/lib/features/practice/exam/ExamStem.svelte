@@ -10,7 +10,13 @@
 
 {#snippet body()}
 	{#each pieces as p, i (i)}
-		{#if p.kind === 'underline'}<u>{p.text}</u>{:else if p.kind === 'blank'}<span class="blank" class:star={p.star}>
+		{#if p.kind === 'underline'}<u>
+				<span class="visually-hidden" lang={getLanguage()}>
+					{t('practice.exam.run.underlined')}
+				</span>{p.text}<span class="visually-hidden" lang={getLanguage()}>
+					{t('practice.exam.run.underlinedEnd')}
+				</span>
+			</u>{:else if p.kind === 'blank'}<span class="blank" class:star={p.star}>
 				<span class="visually-hidden" lang={getLanguage()}>
 					{p.star ? t('practice.exam.run.starBlank') : t('practice.exam.run.blank')}
 				</span>{#if p.star}<span aria-hidden="true">★</span>{/if}

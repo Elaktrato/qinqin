@@ -244,6 +244,8 @@
 	"practice.exam.run.question": "問題{n}",
 	"practice.exam.run.starBlank": "★の空欄",
 	"practice.exam.run.timeLeft": "残り時間 {time}",
+	"practice.exam.run.underlined": "下線部：",
+	"practice.exam.run.underlinedEnd": "（下線ここまで）",
 	"practice.exam.score.value": "{score} / {max}",
 	"practice.exam.score.valuePass": "{score} / {max} · 合格見込み",
 	"practice.exam.section.grammar": "文法",

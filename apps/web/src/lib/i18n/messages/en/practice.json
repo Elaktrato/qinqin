@@ -244,6 +244,8 @@
 	"practice.exam.run.question": "Question {n}",
 	"practice.exam.run.starBlank": "starred blank",
 	"practice.exam.run.timeLeft": "Time left {time}",
+	"practice.exam.run.underlined": "underlined:",
+	"practice.exam.run.underlinedEnd": "(end of underline)",
 	"practice.exam.score.value": "{score} / {max}",
 	"practice.exam.score.valuePass": "{score} / {max} · likely pass",
 	"practice.exam.section.grammar": "Grammar",

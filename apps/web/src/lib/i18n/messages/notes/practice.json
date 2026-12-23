@@ -52,6 +52,8 @@
 	"practice.exam.run.count": "Position on a one-question screen: question {n} of {total}.",
 	"practice.exam.run.countRange": "Position on a screen with a text and several questions: questions {from} to {to} of {total}.",
 	"practice.exam.run.starBlank": "Screen reader name of the starred blank in a sentence-building question (the blank whose piece the answer names).",
+	"practice.exam.run.underlined": "Screen reader text read just before the underlined word of a question (the word the question asks about).",
+	"practice.exam.run.underlinedEnd": "Screen reader text read just after the underlined word of a question.",
 	"practice.exam.score.valuePass": "Score of an exam out of its maximum, with a note that it would likely pass.",
 	"practice.exam.start.oneBlock": "On the real JLPT, vocabulary, grammar and reading share one timed block.",
 	"practice.exam.start.translated": "Switch: show the exam's own Japanese instructions translated into the interface language.",
