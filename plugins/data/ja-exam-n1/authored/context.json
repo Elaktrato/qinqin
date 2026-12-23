@@ -1309,5 +1309,166 @@
 				"reading": "まちまち"
 			}
 		}
+	},
+	{
+		"id": "n1-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "祖父から届くはがきは（　　）畑の話で、体の具合については一言も触れていない。",
+		"choices": [
+			"ひとえに",
+			"もっぱら",
+			"ひときわ",
+			"めっきり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "もっぱら: exclusively or almost entirely, here about nothing but the fields, which matches 一言も触れていない. ひとえに stresses that something is due to one cause (ひとえに皆様のおかげです). めっきり is said of a marked change (めっきり寒くなる), and ひときわ means standing out from the rest (ひときわ目立つ).",
+			"ja": "「もっぱら」は、ほかのことはさしおいて、ほとんどそればかりである様子を表し、「一言も触れていない」という内容と合う。「ひとえに」は「ひとえに皆様のおかげです」のように原因や理由を強調する。「めっきり」は「めっきり寒くなる」のように目立つ変化を、「ひときわ」は「ひときわ目立つ」のようにほかより際立つ様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "専ら",
+				"reading": "もっぱら"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "客席を取り払い、観客が役者と一緒に歩き回るという（　　）な芝居は、当時の演劇界を驚かせた。",
+		"choices": [
+			"加速度的",
+			"飛躍的",
+			"画期的",
+			"抜本的"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "画期的: epoch-making, so new that it opens a new age; here a play without seats, unlike anything seen before. 飛躍的 describes growth or progress by leaps (飛躍的に伸びる), 抜本的 a remedy that goes to the root of a problem (抜本的な改革), and 加速度的 something that keeps getting faster (加速度的に進む); none of them says that a play is strikingly new.",
+			"ja": "「画期的」は、新しい時代を開くほど、それまでになく新しい様子を表す。客席のない芝居という、前例のない試みに合う。「飛躍的」は「飛躍的に伸びる」のように進歩や増加が急であること、「抜本的」は「抜本的な改革」のように問題を根本から改めること、「加速度的」は「加速度的に進む」のように変化がどんどん速くなることを表し、芝居の新しさを評価する言葉ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "画期的",
+				"reading": "かっきてき"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "使う人が一日に十人にも満たなかったため、自転車の貸し出しは半年で（　　）。",
+		"choices": [
+			"打ち消された",
+			"断ち切られた",
+			"締め切られた",
+			"打ち切られた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "打ち切る: to stop something before it has run its full course, here a service that hardly anyone used. 締め切る is to close applications when a deadline or limit is reached, which does not fit too few users. 断ち切る is to sever a tie, a bad habit or a chain of events, and 打ち消す is to deny (a rumour) or cancel out.",
+			"ja": "「打ち切る」は、続いていた物事を途中でやめることで、利用者の少ない事業を終わらせる場合に合う。「締め切る」は期限や定員に達して受け付けを終えることなので、利用が少ないという理由とは合わない。「断ち切る」は関係や悪い流れなどを絶つこと、「打ち消す」はうわさなどを否定することを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "打ち切る",
+				"reading": "うちきる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "停電の夜、ろうそくがあと一本しかないと気づき、急に（　　）なった。",
+		"choices": [
+			"歯がゆく",
+			"心細く",
+			"心苦しく",
+			"後ろめたく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "心細い: uneasy because there is little to rely on, here just one candle. 心苦しい is feeling bad towards someone for the trouble one causes, 歯がゆい is being impatient because things do not go as one wishes, and 後ろめたい is having a guilty conscience; running short of candles is no reason for any of these.",
+			"ja": "「心細い」は、頼るものがなくて不安な様子を表す。明かりがあと一本のろうそくしかないという状況に合う。「心苦しい」は相手に対して申し訳なく思うこと、「歯がゆい」は思うようにならずもどかしいこと、「後ろめたい」はやましいところがあって気がとがめることで、ろうそくが足りないという状況から生じる気持ちではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "心細い",
+				"reading": "こころぼそい"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "親戚の集まりで家を売る話を持ち出す前に、姉は一軒ずつ訪ねて（　　）を済ませていた。",
+		"choices": [
+			"根回し",
+			"前置き",
+			"後始末",
+			"前倒し"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "根回し: talking to the people concerned beforehand so that a matter goes through smoothly. 前置き is what one says before getting to the point, within the same talk. 後始末 is clearing up afterwards, which clashes with 前に. 前倒し is moving a schedule forward.",
+			"ja": "「根回し」は、物事がうまく運ぶように、関係者に前もって話をつけておくこと。「前置き」は本題に入る前に述べる言葉で、同じ話の中で言うものである。「後始末」は終わった後の片付けや処理なので、「持ち出す前に」と合わない。「前倒し」は予定を早めることである。"
+		},
+		"tests": {
+			"word": {
+				"form": "根回し",
+				"reading": "ねまわし"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "大人たちが束になっても外せなかった知恵の輪を、五歳の娘は（　　）簡単に外してしまった。",
+		"choices": [
+			"なまじ",
+			"さぞ",
+			"いとも",
+			"とかく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "いとも: very, extremely; it goes with 簡単に, たやすく and the like and shows surprise at how easily something is done. さぞ is used to imagine how something must be (さぞ痛かったでしょう), なまじ means half-heartedly or unwisely (なまじ手を出すと), and とかく means that things tend to be so (とかく忘れがちだ).",
+			"ja": "「いとも」は「非常に」という意味で、「いとも簡単に」「いともたやすく」のように、やすやすと行う様子を驚きを込めて述べるときに用いる。「さぞ」は「さぞ痛かったでしょう」のように推量を伴い、「なまじ」は「なまじ手を出すと」のように、しないほうがよいことを中途半端にする場合に用いる。「とかく」は「とかく忘れがちだ」のように、そうなりやすい傾向を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "いとも",
+				"reading": "いとも"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "創刊からちょうど百号という（　　）を迎え、この雑誌は表紙のデザインを一新した。",
+		"choices": [
+			"継ぎ目",
+			"節目",
+			"切れ目",
+			"境目"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "節目: a point that marks a stage in the course of something, here the hundredth issue; 節目を迎える is a common phrase. 境目 is the border between two things, 切れ目 is a break or gap in something continuous, and 継ぎ目 is a joint or seam where two things are put together; none of them is normally used with 迎える for a milestone such as a hundredth issue.",
+			"ja": "「節目」は、物事の区切りとなる大事な時点のことで、「節目を迎える」とよく言う。「境目」は二つのものが分かれる所、「切れ目」は続いているものが途切れる所、「継ぎ目」は物と物とをつなぎ合わせた所を表す。百号まで続いてきたことを大事な区切りとして述べる文には合わず、「〜を迎える」とも普通は言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "節目",
+				"reading": "ふしめ"
+			}
+		}
 	}
 ]

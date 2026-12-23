@@ -1102,5 +1102,143 @@
 				"reading": "しりぞく"
 			}
 		}
+	},
+	{
+		"id": "n1-usage-0075",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "人手",
+		"choices": [
+			"若者のいないこの集落では、屋根の雪を下ろそうにも人手が集まらない。",
+			"三連休の初日とあって、海沿いの遊歩道はたいへんな人手だった。",
+			"明日の昼食会に来る人手を、今日中に店に知らせなければならない。",
+			"彼女は出版業界に広い人手を持っていて、作家を何人も紹介してくれた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "人手: people to do work, hands. Crowds that have turned out somewhere are 人出, which is also read ひとで but is a different word. The number of people coming to a lunch is 人数, and a wide circle of contacts is 人脈.",
+			"ja": "「人手」は、働く人、働き手のこと。行楽地などに大勢の人が出ていることは、同じ「ひとで」でも「人出」と書く別の語である。昼食会に来る人の数は「人数」、仕事などでの人とのつながりは「人脈」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "人手",
+				"reading": "ひとで"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0076",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "生い立ち",
+		"choices": [
+			"根も葉もないうわさの生い立ちを調べると、ある学生の冗談だった。",
+			"めったに自分を語らない画家だが、晩年の手記には複雑な生い立ちが記されている。",
+			"前の会社を三か月で辞めた生い立ちを、面接で詳しく聞かれた。",
+			"手術後の父の生い立ちは順調で、来週には退院できるそうだ。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "生い立ち: how a person grew up, their childhood and background. The circumstances in which someone left a company are いきさつ or 経緯, how a patient is doing after an operation is 経過, and where a rumour came from is its 出どころ.",
+			"ja": "「生い立ち」は、人が生まれ育ってきた過程のこと。会社を辞めるまでの事情は「いきさつ」「経緯」、手術の後の容体の移り変わりは「経過」、うわさがどこから出たかは「出どころ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "生い立ち",
+				"reading": "おいたち"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0077",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "たどる",
+		"choices": [
+			"医者の指示をきちんとたどって薬を飲んだら、三日で熱が下がった。",
+			"窓から逃げた猫をたどって、娘は裸足のまま庭へ飛び出した。",
+			"古い日記の記述をもとに、曽祖父が歩いた峠道をたどってみた。",
+			"知らない言葉があったので、分厚い辞書をたどって意味を調べた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "たどる: to follow a road, traces or a course step by step. Running after a cat that is getting away is 追いかける, following a doctor's instructions is 守る or 従う, and looking a word up in a dictionary is 辞書を引く.",
+			"ja": "「たどる」は、道や跡、筋道に沿って進むこと。逃げていく猫の後を追うのは「追いかける」、医者の指示のとおりにするのは「指示を守る」「指示に従う」、辞書で言葉を調べるのは「辞書を引く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "辿る",
+				"reading": "たどる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0078",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "口出し",
+		"choices": [
+			"祖父は、人が将棋を指しているのを見ると、横から口出しせずにはいられない。",
+			"感謝の気持ちは、思っているだけでなく、きちんと口出しするべきだ。",
+			"内緒にしていた誕生会のことを、うっかり本人に口出ししてしまった。",
+			"兄と姉は遺産の分け方をめぐって口出しになり、それ以来、顔も合わせない。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "口出し: interfering in talk about a matter that is not one's own. A quarrel in words between two people is 口論 or 口げんか, letting a secret out is 口を滑らせる, and saying a feeling aloud instead of only thinking it is 口に出す.",
+			"ja": "「口出し」は、自分が当事者でない事柄に、横から意見を言うこと。互いに言い争うことは「口論」「口げんか」、言ってはいけないことをうっかり言うのは「口を滑らせる」、気持ちを言葉にするのは「口に出す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "口出し",
+				"reading": "くちだし"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0079",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "処置",
+		"choices": [
+			"今年の新入社員は、研修の後、三つの支店に処置された。",
+			"雨の日でも洗濯物を干せるように、軒下に物干しざおを処置した。",
+			"この店の従業員は、どんな客にも笑顔で処置するよう教えられる。",
+			"虫に食われた木像に、傷みがこれ以上進まないよう処置を施した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "処置: the steps taken to deal with a wound, damage or a problem; 処置を施す is a common phrase. Assigning employees to branches is 配置 or 配属, putting up a drying pole is 設置 or 取り付ける, and dealing with customers is 応対 or 接客.",
+			"ja": "「処置」は、傷や損傷、問題などに対して必要な手当てや対策をすること。「処置を施す」とよく言う。社員を支店に割り当てるのは「配置」「配属」、物干しざおを据え付けるのは「設置」「取り付ける」、客の相手をするのは「応対」「接客」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "処置",
+				"reading": "しょち"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0080",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "見込む",
+		"choices": [
+			"三割ほどは当日来られなくなると見込んで、定員より多めに招待状を出した。",
+			"十年ぶりに会ったいとこは、見込むほど背が伸びて、別人のようだった。",
+			"昨夜はひどく疲れていたので、楽しみにしていた番組を見込んでしまった。",
+			"電車の時刻を一行見込んで、寒いホームで三十分も待つ羽目になった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "見込む: to reckon with something, to take it into account beforehand. It can also mean to see promise in a person. Being so changed that one can hardly be recognised is 見違える, misreading a timetable is 見間違える, and missing a programme is 見逃す.",
+			"ja": "「見込む」は、そうなるだろうと予想し、前もって計算に入れること。人の将来性などを有望だと見て期待するという意味もある。別人かと思うほど変わっているのは「見違える」、時刻表の行を読み誤るのは「見間違える」、番組を見ないで終わるのは「見逃す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "見込む",
+				"reading": "みこむ"
+			}
+		}
 	}
 ]

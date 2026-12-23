@@ -1102,5 +1102,143 @@
 				"reading": "すえる"
 			}
 		}
+	},
+	{
+		"id": "n1-kanji-reading-0076",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この店では、現金の__出納__は必ず二人で行うことになっている。",
+		"choices": [
+			"しゅつどう",
+			"すいどう",
+			"すいとう",
+			"しゅっとう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "出納 is read すいとう: taking in and paying out money. 出 is すい and 納 is とう in this word, although しゅつ and のう are far more common readings of the two characters. しゅっとう is 出頭 (appearing before an authority), すいどう 水道 (water supply), and しゅつどう 出動 (being sent out, as of fire engines).",
+			"ja": "「出納」は「すいとう」と読み、金銭の出し入れを表す。「出」は「しゅつ」、「納」は「のう」と読むことが多いが、この語では「すい」「とう」と読む。「しゅっとう」は「出頭」で役所などに出向くこと、「すいどう」は「水道」、「しゅつどう」は「出動」で消防隊などが現場へ出ていくことを表し、いずれも別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "出納",
+				"reading": "すいとう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0077",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "三年に及ぶ裁判の__発端__は、塀の高さをめぐる隣人同士の口論だった。",
+		"choices": [
+			"ほっそく",
+			"ほっさ",
+			"ほつだん",
+			"ほったん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "発端 is read ほったん: how something began. 発 is ほっ in this word, not the more common はつ, and 端 is たん without voicing, so ほつだん is out. ほっそく is 発足 (the launch of an organisation) and ほっさ is 発作 (a fit or attack); both begin with ほっ as well, but they are other words.",
+			"ja": "「発端」は「ほったん」と読み、物事の始まりを表す。「発」はこの語では「ほっ」とつまり、「端」は「たん」と濁らずに読むので、「ほつだん」は誤りである。「ほっそく」は「発足」で組織などが活動を始めること、「ほっさ」は「発作」で症状が急に起こることを表す。同じ「ほっ」で始まるが別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "発端",
+				"reading": "ほったん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0078",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "クモは葉の陰に身を潜め、__獲物__が網にかかるのをじっと待っている。",
+		"choices": [
+			"えもの",
+			"けもの",
+			"くせもの",
+			"しろもの"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "獲物 is read えもの: something caught in hunting or fishing, prey. けもの is written 獣 (a beast), しろもの 代物 (a thing, often with a judgement about it), and くせもの 曲者 (a suspicious or crafty person). けもの is tempting because hunting is about beasts, but it is not a reading of 獲物.",
+			"ja": "「獲物」は「えもの」と読み、狩りや漁で捕らえるもの、捕らえたものを表す。「けもの」は「獣」で、狩りの対象になることはあるが、「獲物」の読み方ではない。「しろもの」は「代物」で評価の対象となる物や人、「くせもの」は「曲者」で怪しい者や油断できない者のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "獲物",
+				"reading": "えもの"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0079",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "祭りの__余韻__がまだ漂う早朝の広場で、屋台の片付けが始まった。",
+		"choices": [
+			"ようおん",
+			"よいん",
+			"よういん",
+			"よおん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "余韻 is read よいん: the feeling or resonance that lingers after something has ended. 韻 is いん; おん is the reading of 音, which is part of the character. 余 is a short よ, so よういん (要因, a factor) and ようおん (拗音, sounds such as きゃ) are out.",
+			"ja": "「余韻」は「よいん」と読み、物事が終わった後に残る味わいや響きを表す。「韻」は「いん」と読む。「おん」は、この字の一部である「音」の読み方である。「余」は短く「よ」と読むので、「よういん（要因）」や「ようおん（拗音）」とは違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "余韻",
+				"reading": "よいん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0080",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "土器の底の焦げ跡は、当時の人々が木の実を煮ていたことを__示唆__している。",
+		"choices": [
+			"しじ",
+			"じさん",
+			"しさん",
+			"しさ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "示唆 is read しさ: suggesting or hinting at something. 示 is し here and 唆 is a short さ. しじ is 指示 (instructions), which shares the character 示, しさん is 試算 (a trial calculation) or 資産 (assets), and じさん is 持参 (bringing something along).",
+			"ja": "「示唆」は「しさ」と読み、それとなく示すことを表す。この語の「示」は「し」、「唆」は短く「さ」と読み、「ん」は付かない。「しじ」は同じ「示」を使う「指示」で、人にするべきことを伝えることを表す。「しさん」は「試算」や「資産」、「じさん」は「持参」で、いずれも別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "示唆",
+				"reading": "しさ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0081",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この盆地は雪解け水が__潤沢__で、昔から酒造りが盛んに行われてきた。",
+		"choices": [
+			"じゅんたく",
+			"かんたく",
+			"じゅうたく",
+			"じゅんだく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "潤沢 is read じゅんたく: abundant, in ample supply. 潤 is じゅん, as in 利潤 (りじゅん), and 沢 is たく without voicing, so じゅんだく is out. じゅうたく is 住宅 (housing). かんたく is 干拓 (draining land from the sea); it is tempting because 間 (かん) looks like the right-hand part of 潤.",
+			"ja": "「潤沢」は「じゅんたく」と読み、物が豊富にあることを表す。「潤」は「利潤（りじゅん）」と同じく「じゅん」と読み、「沢」は濁らずに「たく」と読むので、「じゅんだく」は誤りである。「じゅうたく」は「住宅」、「かんたく」は「干拓」で別の語である。「潤」の右側の部分は「間（かん）」と形が似ているので注意したい。"
+		},
+		"tests": {
+			"word": {
+				"form": "潤沢",
+				"reading": "じゅんたく"
+			}
+		}
 	}
 ]

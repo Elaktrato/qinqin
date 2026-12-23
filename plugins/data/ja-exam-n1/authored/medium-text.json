@@ -1406,5 +1406,181 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-medium-text-0050",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "手話の教室に通い始めて半年ほどたった頃、習った単語を並べて、ろう者（注）の講師に「コーヒーは好きですか」と尋ねてみた。手の形にも順序にも、間違いはなかったはずだ。ところが、講師は首をかしげ、紙に「私がコーヒーを好きだと、あなたに言い切られたように見えます」と書いた。\n\n日本手話では、眉を上げ、あごを引くといった顔の動きによって、文が問いかけに変わるのだという。音声の日本語でいえば、私の問いには文末の「か」が抜けていたことになる。手ばかりを懸命に動かしていた私は、単語を並べはしても、尋ねてはいなかったのである。\n\n恥ずかしくなったのは、それまで、ろう者の会話を眺めては「__表情が豊かだ__」と感心していたからだ。もちろん、喜びや怒りが顔に出ることもあるだろう。だが、私が感情の表れだと決めてかかっていたものの中には、問いかけの印もあれば、文の切れ目を示す印もあった。言葉の仕組みを、人柄のように受け取っていたわけだ。褒めているつもりで、実はそこに文法があることを見落としていたのである。\n\nそれ以来、手話で話しかけられると、私はまず相手の顔を見るようにしている。やってみると、手の動きは視野の端でも案外つかめるものだ。手話を学んで最初に変わったのは、手の動かし方ではなく、目の向け先だった。\n\n（注）ろう者：耳が聞こえず、手話を主な言語として生活する人"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0050-1",
+				"stem": "講師が首をかしげたのはなぜか。",
+				"choices": [
+					"単語の順序が、日本手話の文法に合っていなかったから",
+					"手の形が不正確で、どの単語なのかわからなかったから",
+					"無表情だったので、関心がないのに尋ねていると感じたから",
+					"顔の動きが伴わず、問いかけの文になっていなかったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "In Japanese Sign Language, raising the eyebrows and drawing in the chin turns a sentence into a question; without them the teacher saw a statement. The hand shapes and the order were, as far as the writer knew, correct, and the teacher did not point to either. The missing facial movement is a matter of grammar here; the teacher did not take it for lack of interest.",
+					"ja": "日本手話では眉やあごの動きによって問いかけになるのに、それがなく、言い切った文に見えたのである。手の形や順序については「間違いはなかったはずだ」とあり、講師もそれを指摘していない。講師が書いたのは、言い切られたように見えるということであって、関心がないと感じたということではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0050-2",
+				"stem": "「__表情が豊かだ__」と感心していたことを、筆者は今どのように捉えているか。",
+				"choices": [
+					"表情に気を取られて、肝心の手の動きをよく見ていなかった。",
+					"ろう者は感情を顔に出さないようにしているのに、それに気づかずにいた。",
+					"言葉の決まりとして働く動きを、気持ちや人柄の表れだと誤解していた。",
+					"相手を褒めるつもりの言葉で、かえって相手を怒らせていた。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer took what were partly grammatical marks for feelings (言葉の仕組みを、人柄のように受け取っていた). The text says that joy and anger may well show in the face, so it does not deny feelings altogether. The trouble was too much attention to the hands, not too little. The writer is ashamed of the misunderstanding, but nobody is said to have been angered by it.",
+					"ja": "問いかけや文の切れ目を示す印を感情の表れだと思い、「言葉の仕組みを、人柄のように受け取っていた」と述べている。喜びや怒りが顔に出ることもあるだろうとしているので、感情を顔に出さないとは考えていない。筆者は手ばかりに気を取られていたのであって、逆である。恥ずかしくなったのは自分の誤解のためで、相手を怒らせたとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0051",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "引っ越して一週間になるが、どうにも落ち着かない。家具も食器も残らず運んできたし、壊れた物もなくした物もない。それなのに、よその家に泊まっているような気がするのだ。\n\n例えば、木の丸椅子がある。前の家では、台所の窓際に置いていた。買い物袋をちょっと載せ、煮物の番をしながら腰を下ろし、電話が長引けばそこで膝を抱えた。家中で最もよく使う家具だったと言っていい。ところが、今度の台所は狭く、置ける場所といえば玄関の隅しかない。そこに置いてみると、丸椅子は、ただの座りにくい椅子になってしまった。腰を下ろしてみても、目の前には壁があるだけだ。\n\n荷造りのとき、私は物を一つずつ紙に包み、箱に詰め、箱には番号を振った。漏れはないはずだった。だが、丸椅子の便利さは、椅子の中に入っていたのではない。窓から差す光や、流しまでの二歩の距離や、私の何気ない癖との間にあったのだ。私は、__番号の振りようのないもの__を、前の家に置いてきてしまったのである。\n\n友人は、部屋に合う物に買い替えればいいと言う。それも考えたが、しばらくは玄関に置いておくことにした。昨日、帰ってきて靴を脱ぐとき、気がつくと鞄を椅子に載せていた。悪くない高さだった。椅子のほうも、新しい居場所を探しているところらしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0051-1",
+				"stem": "__番号の振りようのないもの__とは、何を指しているか。",
+				"choices": [
+					"物と、部屋の様子や自分の習慣との間にあった結び付き",
+					"大きすぎて箱に詰められず、運ぶのを諦めた家具",
+					"前の家で過ごした年月の、忘れがたい思い出の数々",
+					"荷造りのときに、箱に入れるのを忘れてしまった品物"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The stool's usefulness lay between it and the light, the distance to the sink and the writer's habits; that link cannot be packed in a numbered box. Nothing was forgotten or lost, and everything was brought along, so neither a missing article nor an abandoned piece of furniture is meant. The writer speaks of how the stool was used, not of fond memories of the years there.",
+					"ja": "丸椅子の便利さは、窓の光や流しまでの距離、筆者の癖との「間にあった」とあり、箱に詰めて番号を振ることのできない結び付きを指している。家具も食器も残らず運び、なくした物もないとあるので、忘れた品物や諦めた家具のことではない。筆者が述べているのは椅子の使われ方であって、過ごした年月の思い出ではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0051-2",
+				"stem": "丸椅子の話を通して、筆者が述べていることは何か。",
+				"choices": [
+					"住み慣れた家の思い出は、古い家具の中にこそ残っている。",
+					"物の使いやすさは、置かれた場所や使う人との関係の中で生まれる。",
+					"長く使ってきた物は、使いにくくなっても捨てずに残しておくべきだ。",
+					"住まいが変わったら、間取りに合う物に買い替えたほうがよい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The same stool was handy by the window and awkward in the entrance, and then began to be useful again when a bag landed on it: the usefulness comes from place and habit. The writer keeps the stool to see how it goes, but does not lay down that old things must be kept. Buying something that fits is the friend's advice. The writer speaks of the stool's usefulness, which was not in the stool itself, and does not mention memories.",
+					"ja": "同じ椅子が、窓際では便利で、玄関ではただの座りにくい椅子になり、やがて鞄を載せる台として使われ始めている。使いやすさは場所や使う人の癖との関係から生まれるということである。筆者は椅子を残しているが、使いにくい物でも残すべきだと主張してはいない。買い替えは友人の意見である。便利さは「椅子の中に入っていたのではない」とあり、家具の中に思い出が残っているという話も出てこない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0052",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "十九世紀の前半まで、英国の町の時計は、町ごとに違う時刻を指していた。職人の腕が悪かったからではない。太陽が真南に来る時を正午とするなら、東の町ほど早く昼が来る。ロンドンより西にあるブリストルの時計は、首都の時計より十分ほど遅れていたが、その町の空に照らせば、それで正しかったのである。\n\n馬車で旅をしていた時代、十分の違いを気にする人はほとんどいなかった。事情を変えたのは鉄道である。駅ごとに別々の時刻に従っていては、わかりやすい時刻表が作れないばかりか、列車が衝突するおそれさえある。鉄道会社はロンドンの時刻を各地の駅で使い始め、やがて町の時計もそれに合わせるようになった。\n\n面白いのは、その途中の時期だ。ブリストルのある建物の時計には、分針が二本付けられた。一本は町の時刻を、もう一本はロンドンの時刻を示す。町の人々にとっては、どちらも切り捨てられないものだったのだろう。\n\n時刻の統一は、時計が正確になっていく歩みとして語られやすい。しかし、ブリストルから見れば、頭上の太陽と合っていた時計を、わざわざ十分進めたことになる。時計が告げるものは、その土地の空の様子から、遠くにいる他人との約束へと変わった。私たちが「正しい時刻」と呼んでいるのは、その約束のほうなのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0052-1",
+				"stem": "鉄道が普及する前、町ごとに時計の時刻が違っていたのはなぜか。",
+				"choices": [
+					"それぞれの町が、そこから見える太陽の位置を基準にしていたから",
+					"時計を作る技術が低く、正確な時計を作れる職人が少なかったから",
+					"ロンドンの正確な時刻を、ほかの町に伝える方法がなかったから",
+					"馬車での移動に合わせて、町ごとに都合のよい時刻を決めていたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Noon was when the sun stood due south, and that comes earlier the farther east a town lies. Poor workmanship is expressly denied. The text does not say that London time could not be passed on; the clocks of other towns were not trying to show it. The coach is mentioned because ten minutes did not matter to travellers then, not as what the time was set by.",
+					"ja": "太陽が真南に来る時を正午としていたので、東の町ほど早く昼になり、時刻が違っていたのである。「職人の腕が悪かったからではない」と明言している。ロンドンの時刻を伝える方法がなかったとは述べておらず、そもそも各地の時計はロンドンの時刻を示そうとしていたのではない。馬車は、十分の違いが問題にならなかった理由として挙げられているだけである。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0052-2",
+				"stem": "筆者は、時刻の統一をどのように捉えているか。",
+				"choices": [
+					"人々が鉄道の便利さを歓迎し、町の時刻をためらわずに手放した。",
+					"それまで不正確だった各地の時計が、太陽の動きを正しく示すようになった。",
+					"太陽の動きに最も忠実なロンドンの時刻が、各地に広まった。",
+					"時計の役割が、離れた所にいる人どうしの都合を合わせることに変わった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "What clocks tell changed from the local sky to 遠くにいる他人との約束. That clocks became more exact is the usual story the writer questions: in Bristol the clock was moved away from the sun. The two minute hands show that people did not simply let their own time go. London's time spread because of the railway, not because it was truer to the sun.",
+					"ja": "時計が告げるものが、その土地の空の様子から「遠くにいる他人との約束」へと変わったと述べている。正確になったという見方は、筆者が疑問を示しているもので、ブリストルの時計はむしろ太陽からずらされた。分針が二本あったことから、町の時刻をためらわずに手放したとは言えない。ロンドンの時刻が広まったのは鉄道のためで、太陽に忠実だったからではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0053",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "祖母の一周忌の席で、口癖の話になった。叔父が「とにかく『早くしなさい』だったなあ」と言うと、母が驚いた顔をした。「私は『慌てなくていい』しか覚えていないけど」。いとこは「『お母さんには内緒だよ』でしょう」と笑い、私の耳に残っているのは「どれどれ」である。とても同じ人の話とは思えなかった。\n\n誰かが覚え違いをしているのだろうか。だが、話を聞くうちに、そうではない気がしてきた。末っ子の叔父は、朝は起きず、宿題は夜中まで延ばす子だったらしい。長女の母は反対に、何でも急いで片づけようとしては失敗する子だった。いとこは両親が厳しく、祖母の家でだけ、こっそり菓子をもらっていた。そして私は、描いた絵や拾った石を、いちいち見せに行く子どもだった。言葉が違うのは、祖母の前にいた子どもが違ったからなのだ。\n\n口癖には、その人の性格がにじみ出るとよく言われる。しかし、祖母が一人でいるときに、あの言葉のどれかをつぶやいていたとは思えない。四つの口癖を並べてみて見えてくるのは、祖母の人柄よりも、むしろ、その前に立っていた四人の子どもの姿である。\n\n帰り道、自分が娘にいつも何と言っているのかを考えてみた。すぐには浮かばなかった。それは、いつか娘に聞くほかないのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0053-1",
+				"stem": "四人の覚えている口癖が違うのはなぜだと、筆者は考えているか。",
+				"choices": [
+					"長い年月の間に、それぞれの記憶が変わってしまったから",
+					"祖母の同じ言葉を、四人が別の意味に受け取っていたから",
+					"祖母が、相手の性格や事情に応じた言葉をかけていたから",
+					"祖母の性格が、年を取るにつれて穏やかになっていったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The slow uncle was told to hurry, the hasty mother not to rush, and so on: each child got the words that suited him or her. The writer considers faulty memory and drops the idea. The mother and the uncle were children of the same household, and no change in the grandmother over the years is mentioned. The words themselves were different, not just the way they were taken.",
+					"ja": "ぐずぐずしていた叔父には「早くしなさい」、急いで失敗する母には「慌てなくていい」というように、祖母はそれぞれの子どもに合う言葉をかけていたと考えられる。覚え違いという考えは「そうではない気がしてきた」と退けている。祖母の性格が年とともに変わったという話はない。四人が覚えているのは別々の言葉であって、同じ言葉の受け取り方が違ったのではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0053-2",
+				"stem": "口癖について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"聞く人によって受け取り方が違うので、本当の意味は伝わりにくい。",
+					"言う人のことよりも、言われる人のことをよく表している場合がある。",
+					"一人でいるときに出る言葉にこそ、その人の性格が表れる。",
+					"自分では気づきにくいものなので、家族に教えてもらって直すほうがよい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The four sayings show the four children more than the grandmother herself. Her being alone is mentioned only to say that she would hardly have uttered these words then. The writer would have to ask the daughter about his or her own habit, but does not call it something to be corrected. How well the meaning got across is not discussed.",
+					"ja": "四つの口癖から見えるのは、祖母の人柄よりも、その前に立っていた子どもの姿だと述べている。祖母が一人でいるときのことは、あの言葉をつぶやいてはいなかっただろうと言うために挙げただけである。自分の口癖は娘に聞くほかないとあるが、直すべきだとは述べていない。意味が伝わりにくいという話も出てこない。"
+				}
+			}
+		]
 	}
 ]

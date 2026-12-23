@@ -470,5 +470,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、製本を仕事とする人が書いた文章である。\n\n「ばらばらの紙を、一冊にまとめるお仕事ですね」。製本をしていると言うと、よくそう返される。間違いではない。だが、私はいつも心の中で、__それではまだ半分だ__とつぶやく。まとめるだけなら、ひもで縛ってもよいし、金具で挟んでもよい。紙の束が本になるのは、まとめたうえで、どのページも楽に開けるようになったときである。\n\n弟子入りして三年目に、初めて一冊を丸ごと任された。私は張り切って、背（注）に糊をたっぷりと塗り、厚い革で固めた。落としてもびくともせず、何十年たっても形の崩れない本にしたかったのだ。仕上がったものは、棚に立てると、われながらほれぼれするほど堂々としていた。師匠は手に取って表紙をなで、それから真ん中あたりを開こうとした。本はぎしぎしと音を立て、手を離すと、ひとりでに閉じた。師匠は「__立派な箱だ__」とだけ言って、私に返した。\n\n悔しかったが、どうすればよいのかわからなかった。丈夫に作ることと、開きやすく作ることは、両立しないと思い込んでいたからだ。柔らかく作れば、すぐに壊れてしまうではないか。\n\n答えを教えてくれたのは、修理に持ち込まれる本だった。傷んだ箇所を調べていくと、意外なことに、がちがちに固められた本ほど傷みがひどい。開くたびにかかる力を逃がすことができず、一か所に集めてしまうからだ。やがてそこから背が割れ、ページが抜け落ちる。反対に、長く読み継がれてきた本の背は、開けば弓なりにしなり、閉じれば元に戻る。力に逆らわないから、力に負けないのである。私が丈夫さだと信じていたものは、ただの固さだった。\n\n紙についても同じことが言える。紙には、繊維の並ぶ向きによって「目」があり、目に沿って曲げればしなやかに曲がるが、逆らって曲げれば突っ張る。だから、目が背と平行になるように紙を裁つ。出来上がった本を見て、それに気づく人はまずいない。めくりやすい本だと思うか、それさえ思わずに読みふけるかのどちらかだ。私は、後のほうであってほしいと思っている。\n\n今では、納める前の本を必ず机に置き、真ん中を開いて手を離してみる。ページがそのまま静かに横たわっていれば合格である。棚に並んだ姿をおろそかにするつもりはない。しかし、本が本として働くのは、誰かに開かれているときなのだ。\n\n（注）背：本の、ページをとじてある側の部分"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0014-1",
+				"stem": "__それではまだ半分だ__とあるが、なぜか。",
+				"choices": [
+					"新しい本を作るだけでなく、傷んだ本を直すことも製本の仕事だから",
+					"ひもや金具でまとめたものも、広い意味では本と呼ぶことができるから",
+					"紙をまとめる作業よりも、材料の質を見極める作業のほうが難しいから",
+					"紙をまとめても、開いて読めるようにしなければ本とは言えないから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A bundle of paper becomes a book when every page opens easily, so binding it together is only half the job. Repairs come up later as the place where the writer learned something, not as the other half. String and metal clips are examples of merely holding paper together, which is not enough to make a book. Judging materials is not compared with binding.",
+					"ja": "紙の束が本になるのは、まとめたうえでどのページも楽に開けるようになったときだと述べている。修理の話は、筆者が答えを学んだきっかけとして後に出てくるもので、残りの半分のことではない。ひもや金具は、まとめるだけでは本にならないことを示す例である。材料を見極める難しさについては述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0014-2",
+				"stem": "師匠が「__立派な箱だ__」と言ったのは、どういう意味だと考えられるか。",
+				"choices": [
+					"直すところはあるが、三年目の弟子が作ったものとしては上出来だ。",
+					"堂々とした見た目だが、開きにくくて本の役目を果たしていない。",
+					"丈夫に作られてはいるが、材料を無駄に使いすぎている。",
+					"表紙の革が目立ちすぎて、中身の文章の印象が薄くなっている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The master said it just after the book creaked and closed by itself: it looks splendid but does not open, so it is a box rather than a book. The writer did use plenty of glue and thick leather, but the master reacts to how the book opens, not to waste or to the look of the leather. The writer felt 悔しかった, so it was not taken as praise.",
+					"ja": "師匠がこう言ったのは、開こうとすると音を立て、手を離すと閉じてしまった直後である。見た目は立派でも、開いて読めなければ箱と変わらないという意味だと考えられる。糊や革をたっぷり使ったのは事実だが、師匠が問題にしたのは材料の無駄でも表紙の印象でもない。筆者は悔しく思っているので、褒め言葉とは受け取っていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0014-3",
+				"stem": "本の丈夫さについて、筆者はどのように考えるようになったか。",
+				"choices": [
+					"開くときの力を受け流せるしなやかさが、本を長持ちさせる。",
+					"丁寧に開いて読む人の手に渡れば、どのような作りの本でも長持ちする。",
+					"開きやすさを多少犠牲にしても、背を固めるほうが長持ちする。",
+					"丈夫さと開きやすさは両立しないので、使い道に応じて選ぶべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Old books that have lasted bend with the force and spring back; stiff ones gather it in one spot and crack. Hardening the spine is what the writer did as an apprentice and now calls mere stiffness. That the two aims cannot be combined was a mistaken assumption (思い込んでいた). How carefully readers open a book is not mentioned.",
+					"ja": "読み継がれてきた本の背はしなって元に戻り、「力に逆らわないから、力に負けない」と述べている。背を固めるのは弟子の頃の筆者のやり方で、今は「ただの固さ」だったと考えている。丈夫さと開きやすさが両立しないというのも、当時の思い込みである。読む人の扱い方については述べていない。"
+				}
+			}
+		]
 	}
 ]

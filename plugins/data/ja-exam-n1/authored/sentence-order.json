@@ -969,5 +969,123 @@
 			"en": "この程度の 寒さなど 故郷の冬を 思えば どうということ はない: for me, raised in snow country, cold like this is nothing when I think of the winters at home. この程度の describes 寒さ; it cannot describe 故郷の冬, which is the harsh winter used for comparison. 故郷の冬を is the object of 思えば, and どうということはない is a set phrase, it is nothing special. The third part is 思えば.",
 			"ja": "「寒さなど 故郷の冬を 思えば どうということ」の順になる。「この程度の」は「寒さ」を修飾する。「故郷の冬」に付けると、比べる基準である厳しい冬を大したことがないと言うことになり、文意が通らない。「故郷の冬を」は「思えば」の目的語になる。「どうということはない」は、大したことではないという意味の決まった言い方なので、「どうということ」が最後に来る。三番目は「思えば」。"
 		}
+	},
+	{
+		"id": "n1-sentence-order-0063",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "物置を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ のでは、片付けたとは言えない。",
+		"choices": [
+			"移しただけな",
+			"半日もひっかき回した",
+			"あげく",
+			"段ボールを隣の部屋へ"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "物置を 半日もひっかき回した あげく 段ボールを隣の部屋へ 移しただけな のでは: if, after turning the storeroom upside down for half a day, one has merely moved the cardboard boxes to the next room, that cannot be called tidying up. 物置を is the object of ひっかき回した, あげく follows the た form and leads to the disappointing outcome, and 移しただけな connects to のでは. The third part is 段ボールを隣の部屋へ.",
+			"ja": "「半日もひっかき回した あげく 段ボールを隣の部屋へ 移しただけな」の順になる。「物置を」は「ひっかき回した」にかかり、「あげく」は「た」の形に付いて、後に残念な結果が来る。「段ボールを隣の部屋へ」は「移した」にかかり、「だけな」が「のでは」につながる。三番目は「段ボールを隣の部屋へ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ageku"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0064",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "百メートルを速く ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 能力だ。",
+		"choices": [
+			"泳げることと",
+			"溺れた人を",
+			"まったく別の",
+			"無事に助けられることとは"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "百メートルを速く 泳げることと 溺れた人を 無事に助けられることとは まったく別の 能力だ: being able to swim a hundred metres fast and being able to rescue a drowning person are quite different abilities. AこととBこととは is one frame, 溺れた人を is the object of 助けられる, and まったく別の describes 能力. The second part is 溺れた人を.",
+			"ja": "「泳げることと 溺れた人を 無事に助けられることとは まったく別の」の順になる。「AこととBこととは別だ」という形で、「百メートルを速く」は「泳げる」に、「溺れた人を」は「助けられる」にかかり、「まったく別の」は「能力」を修飾する。二番目は「溺れた人を」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0065",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖母は、編んでは ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 、一冬で膝掛けを仕上げた。",
+		"choices": [
+			"ことを繰り返して",
+			"編むという",
+			"ほどいてはまた",
+			"ほどき"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "編んでは ほどき ほどいてはまた 編むという ことを繰り返して: knitting and undoing, undoing and knitting again. The pattern VてはV ます-stem, repeated the other way round, shows an action done over and over, and という links it to こと. The second part is ほどいてはまた.",
+			"ja": "「ほどき ほどいてはまた 編むという ことを繰り返して」の順になる。「編んではほどき、ほどいてはまた編む」と、「〜ては」を重ねて動作の繰り返しを表し、その内容を「という」が受けて「こと」につながる。二番目は「ほどいてはまた」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0066",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "庭の古い井戸は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 埋めずに残されている。",
+		"choices": [
+			"という曽祖父の",
+			"困らないように",
+			"いつ断水しても",
+			"考えで"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "いつ断水しても 困らないように という曽祖父の 考えで 埋めずに残されている: the well is kept because the great-grandfather wanted the family to manage whenever the water was cut off. いつ〜ても goes with 困らない, という takes up what he had in mind, and 曽祖父の describes 考え. The third part is という曽祖父の.",
+			"ja": "「いつ断水しても 困らないように という曽祖父の 考えで」の順になる。「いつ〜ても」は「困らない」にかかり、「という」は「困らないように」までの内容を受ける。「曽祖父の」は「考え」にかかる。三番目は「という曽祖父の」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0067",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "見習いの頃の私は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 、かえって手元が狂ってばかりいた。",
+		"choices": [
+			"また皿を",
+			"割りはしないかと",
+			"あまり",
+			"びくびくする"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "また皿を 割りはしないかと びくびくする あまり、かえって手元が狂ってばかりいた: as an apprentice I was so nervous about breaking another plate that my hands were all the less steady. 皿を is the object of 割り, はしないかと gives the content of the worry, and あまり (so much that) follows びくびくする and leads to the result. The third part is びくびくする.",
+			"ja": "「また皿を 割りはしないかと びくびくする あまり」の順になる。「皿を」は「割り」の目的語で、「はしないかと」は心配の内容を表す。「あまり」は「びくびくする」に付いて、その程度がひどいために、という理由を表し、「かえって手元が狂ってばかりいた」という結果につながる。三番目は「びくびくする」。"
+		}
 	}
 ]

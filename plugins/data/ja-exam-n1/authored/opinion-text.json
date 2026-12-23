@@ -470,5 +470,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-opinion-text-0014",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "高校で物理を教えていると、毎年のように同じ光景に出会う。振り子を使って重力の強さを求める実験をさせると、9.6だの10.1だのという値が出る。すると生徒は、教科書に載っている9.8という数字を見て、「失敗しました」と報告に来るのだ。中には、合わない測定値をこっそり消してくる者もいる。\n\n私は、消した値を元に戻させ、代わりにこう書かせることにしている。「9.6。ただし、上下に0.3ほどの幅がある」。生徒は不満そうな顔をする。幅があると書くのは、自信がないと白状するようなものだと感じるからだろう。しかし、__これは白状などではない__。自分の使った糸と時計でどこまでが言え、どこからが言えないのかを、きちんと調べた者だけが書ける一行なのだ。むしろ、幅の付いていない「9.6」のほうが頼りない。どの程度信じてよいのか、受け取る側には見当もつかないからである。\n\n教室の外でも事情は似ている。専門家が「可能性は高いが、断定はできない」と言えば歯切れが悪いと思われ、「絶対に大丈夫だ」と言い切る人のほうに耳が傾けられる。だが、言い切れるのは、よく知っているからとは限らない。よく調べていないからこそ言い切れるという場合もあるのだ。\n\nとはいえ、不確かだと言いさえすれば誠実だというわけでもない。厄介なのは、不確かさが逆の方向に使われるときである。「まだ完全に証明されたわけではない」という言葉は、しばしば、何もしないことの言い訳にされる。けれども、幅があるということは、何もわからないということではない。9.6に0.3の幅があるのなら、値が5や20でないことは、もう十分にわかっているのだ。堤防の高さを決めるにせよ、薬を使うかどうかを決めるにせよ、私たちが頼りにしてきたのは、多くの場合、そういう幅のある確かさだった。\n\nだから、科学の話を聞くときに、「それは確かなのですか」と問うだけでは足りない。確かか不確かか、二つに一つの答えを迫れば、返ってくるのは、無理な断言か、頼りない口ごもりかのどちらかになってしまう。尋ねるべきなのは、どのくらい確かなのか、そして、何が見つかればその考えを改めるのか、ということだ。この問いに答えられる人の「まだわからない」は、答えられない人の「間違いない」よりも、ずっと当てになるのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0014-1",
+				"stem": "__これは白状などではない__とあるが、どういうことか。",
+				"choices": [
+					"幅を書いた生徒も、実際には自分の測定値に強い自信を持っているということ",
+					"幅を書かせるのは、測定値を消した生徒に反省させるためではないということ",
+					"幅を書けるのは、自信がないからではなく、言える範囲を確かめたからだということ",
+					"教科書の値と違っていても、実験の手順そのものは少しも間違っていなかったということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "これ is the line with the range. The student feels that it admits a lack of confidence, but the writer says that it can be written only by someone who has checked what can and cannot be said. That differing from the textbook is not a failure fits the writer's attitude, but it is not what this sentence says about the range. Making students regret having erased values is not mentioned, and the students are unhappy about writing the range, not secretly confident.",
+					"ja": "「これ」は幅を付けた一行を指す。生徒は自信のなさを認めるようなものだと感じるが、筆者は、どこまでが言えるかをきちんと調べた者だけが書けるものだと述べている。教科書の値と違っても失敗ではないという考えは筆者の態度に合うが、ここで問題にしているのは手順の正しさではなく、幅を書くことの意味である。反省させるという目的には触れていない。生徒は幅を書くことに不満そうにしており、実は自信があるとも述べていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0014-2",
+				"stem": "不確かさが「逆の方向に使われる」とは、どういうことか。",
+				"choices": [
+					"専門家が断定を避けてばかりいるために、人々の信頼をかえって失ってしまうこと",
+					"完全にはわからないことを口実に、すでにわかっていることまで生かそうとしないこと",
+					"まだ証明されていないことを、確かめられた事実であるかのように言い切ってしまうこと",
+					"幅のある値しか得られていないのに、それを頼りに重大な決定を下してしまうこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "まだ完全に証明されたわけではない is used as an excuse for doing nothing, although much is already known (the value is certainly not 5 or 20). Stating the unproved as fact is the opposite fault, dealt with in the paragraph before. That cautious experts are thought evasive also belongs there. Relying on values with a range is something the writer accepts: we have always done so with embankments and medicines.",
+					"ja": "「まだ完全に証明されたわけではない」という言葉が、何もしないことの言い訳にされ、値が5や20でないというような、もうわかっていることまで無視されることを指す。証明されていないことを言い切るのは、前の段落で述べた反対側の問題である。断定を避ける専門家が歯切れが悪いと思われるというのも、前の段落の内容である。幅のある値を頼りに決めることは、堤防や薬の例のように、筆者が認めていることである。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0014-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"科学の話は、どの程度確かで、どうなれば改められるのかを問いながら聞くべきだ。",
+					"専門家は、聞く人が迷わないように、できるだけはっきりと言い切るべきだ。",
+					"科学の話には不確かさが付き物なので、完全に証明されるまでは判断に使うべきではない。",
+					"わからないことをわからないと認める人こそ、どんなときも信頼できる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last paragraph says what to ask: how certain it is, and what would make one change one's mind. Waiting for full proof is the excuse criticised in paragraph 4. Clear-cut statements are what a yes-or-no question forces out of people, and the writer calls them 無理な断言. Admitting ignorance is not enough in itself (不確かだと言いさえすれば誠実だというわけでもない); it counts when the person can answer those questions.",
+					"ja": "最後の段落で、どのくらい確かなのか、何が見つかれば考えを改めるのかを尋ねるべきだと述べている。完全に証明されるまで待つというのは、第四段落で言い訳として批判している態度である。はっきり言い切ることは「無理な断言」につながるとしている。また、「不確かだと言いさえすれば誠実だというわけでもない」とあり、わからないと認める人がいつでも信頼できるとは述べていない。"
+				}
+			}
+		]
 	}
 ]

@@ -1102,5 +1102,143 @@
 				"reading": "ささやか"
 			}
 		}
+	},
+	{
+		"id": "n1-paraphrase-0075",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "叔父は、__かねて__口にしていたとおり、六十歳で店を畳んだ。",
+		"choices": [
+			"それとなく",
+			"冗談半分に",
+			"何度も",
+			"以前から"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "かねて: for some time already, beforehand, so 以前から. 何度も (many times), 冗談半分に (half in jest) and それとなく (indirectly) all describe ways in which he might have said it, but かねて itself says only that he had been saying it from before.",
+			"ja": "「かねて」は「前々から」という意味で、「以前から」が最も近い。「何度も」は回数、「冗談半分に」は言うときの気持ち、「それとなく」は遠回しな言い方を表す。どれも叔父の話し方としてはありうるが、「かねて」が表すのは、前からそうしていたということである。"
+		},
+		"tests": {
+			"word": {
+				"form": "かねて",
+				"reading": "かねて"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0076",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "予約した店が臨時休業だったので、__やむを得ず__駅の売店で弁当を買った。",
+		"choices": [
+			"時間を惜しんで",
+			"気を取り直して",
+			"ほかに手がなく",
+			"人に勧められて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "やむを得ず: having no other choice, so ほかに手がなく. 気を取り直して (pulling oneself together after the disappointment), 時間を惜しんで (not wanting to lose time) and 人に勧められて (on someone's recommendation) also suit the situation, but none of them says that there was nothing else one could do.",
+			"ja": "「やむを得ず」は、そうするよりほかにどうしようもなくて、という意味で、「ほかに手がなく」が最も近い。「気を取り直して」は落ち込んだ気持ちを立て直すこと、「時間を惜しんで」は時間を無駄にしたくないこと、「人に勧められて」は人の助言がきっかけであることを表す。いずれも場面には合うが、ほかに選びようがなかったという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "やむを得ず",
+				"reading": "やむをえず"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0077",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "奥の壁が鏡なので、初めての客は、店がまだ先まで続いていると__錯覚する__。",
+		"choices": [
+			"思い違いをする",
+			"言いふらす",
+			"説明を受ける",
+			"期待を抱く"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "錯覚する: to perceive or believe something that is not so, so 思い違いをする. 説明を受ける (to be told), 期待を抱く (to hope) and 言いふらす (to spread the word) can all follow 〜と, but none of them means taking something for what it is not.",
+			"ja": "「錯覚する」は、実際とは違うものとして見たり、思い込んだりすることで、「思い違いをする」が最も近い。「説明を受ける」は人から教えられること、「期待を抱く」はそうあってほしいと待ち望むこと、「言いふらす」は多くの人に言って回ることである。文には入るが、事実を取り違えるという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "錯覚",
+				"reading": "さっかく"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0078",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "落とし物の持ち主がわかった場合は、__すみやかに__本人に連絡することになっている。",
+		"choices": [
+			"間違いのないように",
+			"人に知られないように",
+			"失礼のないように",
+			"時間を置かずに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "すみやかに: promptly, without delay, so 時間を置かずに. Being polite (失礼のないように), making no mistake (間違いのないように) and keeping the matter private (人に知られないように) could each be part of such a rule, but すみやかに is about speed, not about the care taken.",
+			"ja": "「すみやかに」は、手間取らずに早く行う様子を表すので、「時間を置かずに」が最も近い。「失礼のないように」は礼儀、「間違いのないように」は正確さ、「人に知られないように」は秘密を守ることへの配慮を表す。決まりの内容としてはありうるが、早さを表す「すみやかに」とは意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "速やか",
+				"reading": "すみやか"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0079",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "法事で会うたびに進学先を尋ねてくる叔母が、当時の私には__わずらわしく__思えた。",
+		"choices": [
+			"疑わしく",
+			"ねたましく",
+			"うっとうしく",
+			"恐ろしく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "わずらわしい: bothersome, something one would rather not have to deal with, so うっとうしく. 恐ろしい is frightening, ねたましい envious or jealous, and 疑わしい doubtful; one could feel any of these about an aunt, but none is the feeling of being bothered.",
+			"ja": "「わずらわしい」は、面倒で、できればかかわりたくないと感じる様子を表し、「うっとうしい」が最も近い。「恐ろしい」は怖いこと、「ねたましい」は人をうらやんで憎らしく思うこと、「疑わしい」は信じられないことで、面倒で嫌だという気持ちは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "煩わしい",
+				"reading": "わずらわしい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0080",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "長い夏休みが明けると、制服に着替えるのが__おっくうに__感じられる。",
+		"choices": [
+			"窮屈に",
+			"面倒に",
+			"新鮮に",
+			"照れくさく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "おっくう: finding something too much trouble and not feeling like doing it, so 面倒に. 窮屈 is feeling cramped or constrained, 新鮮 is fresh and new, and 照れくさい is embarrassed; each is a possible reaction to putting on a uniform again, but おっくう is about not feeling like making the effort.",
+			"ja": "「おっくう」は、面倒で気が進まない様子を表すので、「面倒に」が最も近い。「窮屈に」は自由がきかず息苦しい感じ、「新鮮に」は新しく生き生きとした感じ、「照れくさく」は恥ずかしい感じを表す。久しぶりの制服への感じ方としてはどれもありうるが、するのが面倒だという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "億劫",
+				"reading": "おっくう"
+			}
+		}
 	}
 ]

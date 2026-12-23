@@ -926,5 +926,121 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-short-text-0051",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "評判のパン屋の列に並んで三十分、前にはまだ二十人ほどいた。もう帰ろうかと何気なく振り返ると、いつの間にか、後ろに前よりも長い列ができていた。すると、不思議なことに帰る気が失せたのである。後ろに何人いようと、私の待ち時間が縮まるわけではないし、パンの味が変わるわけでもない。それでも心強く感じたのは、並ぶと決めた私の判断に、後から来た人たちが次々と賛成票を入れてくれたように思えたからだろう。列に並ぶ人は、前を向いてパンを待ちながら、背中では別のものを受け取っているのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0051-1",
+				"stem": "筆者が帰るのをやめたのはなぜか。",
+				"choices": [
+					"後ろの人たちに先を越されるのが、急に惜しく思えてきたから",
+					"後ろの人の多さによって、自分の選択が支持されたように感じたから",
+					"今帰ってしまえば、それまで待った三十分が無駄になると考えたから",
+					"後ろの列に比べれば、自分の待つ時間はもうわずかだと気づいたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The people joining behind felt like votes in favour of the writer's own decision (賛成票を入れてくれたように思えた). The writer says that the line behind does nothing for the waiting time. The thirty minutes already spent are mentioned, but at that point the writer was thinking of leaving in spite of them, and nothing is said about grudging others one's place.",
+					"ja": "後から来た人たちが、並ぶと決めた自分の判断に「賛成票を入れてくれたように思えた」と述べている。後ろに何人いても待ち時間は縮まらないとあるので、待ち時間が短いと気づいたのではない。三十分待ったことは述べているが、そのうえで帰ろうとしていたのだから、やめた理由ではない。先を越されるのが惜しいとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0052",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "社員各位\n\n定期健康診断のお知らせ\n\n5月18日（月）から22日（金）まで、3階の会議室で定期健康診断を行います。受診の日時は、別紙の割り当て表でご確認ください。都合の悪い方は、同じ部署の中で交代する相手を決めたうえで、5月11日（月）までに総務部へご連絡ください。\n前日の午後9時以降は、水以外の飲食をお控えください。問診票は、記入して当日お持ちください。\nなお、4月以降に人間ドックなどを受けた方は、受診の必要はありません。結果の写しを5月29日（金）までに総務部へご提出ください。\n\n総務部"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0052-1",
+				"stem": "割り当てられた日に出張の予定が入っている社員は、どうするように求められているか。",
+				"choices": [
+					"期限までに総務部に知らせて、都合のよい日時に割り当て直してもらう。",
+					"各自で人間ドックなどを受け、結果の写しを期限までに総務部に出す。",
+					"代わってくれる人を部署内で見つけてから、健康診断の当日に会場で申し出る。",
+					"代わってくれる人を部署内で見つけてから、期限までに総務部に知らせる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "People who cannot make their slot have to settle on someone in their own section to swap with first, and then tell General Affairs by 11 May. General Affairs is not asked to find a new slot. Telling them on the day would be after the deadline. The copy of the results is for those who have already had a full check-up since April, not a way out for those who are busy.",
+					"ja": "都合の悪い人は、まず同じ部署の中で交代する相手を決め、そのうえで5月11日までに総務部に連絡することになっている。総務部が日時を割り当て直すのではない。当日に会場で申し出るのでは期限に間に合わない。結果の写しを出すのは、4月以降にすでに人間ドックなどを受けた人であって、都合の悪い人への指示ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0053",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "高校生の兄は、毎晩同じロックのアルバムをかけていた。壁越しに響いてくるのは低い音ばかりで、小学生だった私は、うるさいと何度も壁をたたいたものだ。先日、そのアルバムを初めて通して聴いた。歌にも旋律にも覚えがないのに、低音だけは、次にどう動くかが先にわかる。そして気づいた。自分の意志で集めてきたはずの私のレコードは、どれも低音のよく動く曲ばかりなのである。好みとは自分で選び取るものだと思っていた。だが、選ぶための物差しは、選んだ覚えのないところで手渡されていたらしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0053-1",
+				"stem": "筆者は、自分の音楽の好みについて、どのように考えるようになったか。",
+				"choices": [
+					"自分で選んだつもりの曲にも、望まずに聞いていた音の影響が及んでいる。",
+					"兄と同じ音を聞いて育ったために、兄と同じアルバムを好んで聴くようになった。",
+					"子どもの頃は嫌いだった音楽でも、大人になればよさがわかるものだ。",
+					"人の影響を受けずに選んできたからこそ、集めた曲には共通点がある。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer's records all have lively bass lines, like the sound that came through the wall unasked, so the yardstick was handed over without being chosen. The brother's album is one the writer had never properly heard until now, not a favourite. That one comes to like in adulthood what one disliked as a child is not said. Having chosen free of influence is what the writer used to believe.",
+					"ja": "集めたレコードが低音のよく動く曲ばかりなのは、うるさいと思いながら壁越しに聞いていた音のためらしいと気づき、「選ぶための物差し」は選んだ覚えのないところで渡されていたと述べている。兄のアルバムは先日初めて通して聴いたもので、好んで聴いてきたのではない。嫌いだった音楽のよさがわかったという話でもない。影響を受けずに選んできたというのは、以前の思い込みである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0054",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "祖母の住む島では、留守にするときも玄関の鍵をかけない。人を信じているからだろうと、訪れた人は感心する。だが、祖母の話では少し違う。見慣れない顔が船から降りれば、昼までには島中がそれを知っている。戸に鍵がないのは、道に目があるからなのだ。その目は、よそから来た人だけに向くのではない。祖母がいつ医者に行ったかも、孫の私がどんな服で帰ってきたかも、残らず知れ渡る。都会の私は、鍵を持ち歩く代わりに、誰にも知られずに出かけられる。どちらの戸締まりが重いのか、私にはまだ決められない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0054-1",
+				"stem": "島の暮らしについて、筆者が述べていることは何か。",
+				"choices": [
+					"鍵をかけない代わりに、よそから来た人への警戒が年々強まっている。",
+					"鍵をかける必要がない分、都会の暮らしよりも自由で気楽である。",
+					"鍵をかけずに済むのは、互いの行動が知れ渡っているからこそである。",
+					"鍵をかけずに済むのは、島の人々が互いに信じ合っているからである。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "戸に鍵がないのは、道に目があるから: everybody's comings and goings are known, and that takes the place of a lock. Trust is the visitors' explanation, which the grandmother's account corrects. The writer cannot say which way of living weighs less, so island life is not called freer. Strangers are noticed at once, but nothing is said about growing suspicion.",
+					"ja": "「戸に鍵がないのは、道に目があるから」とあり、互いの行動が知れ渡っていることが鍵の代わりになっている。信じ合っているからだというのは訪れた人の解釈で、祖母の話によって改められている。どちらの戸締まりが重いか決められないとあるので、島のほうが自由だとは述べていない。よそから来た人はすぐに知られるが、警戒が強まっているという話はない。"
+				}
+			}
+		]
 	}
 ]

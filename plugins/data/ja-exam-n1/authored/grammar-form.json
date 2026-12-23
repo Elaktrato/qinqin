@@ -1487,5 +1487,190 @@
 			"en": "Vたと見るや: as soon as one sees that, one acts at once; it goes with すかさず (without missing a beat). とばかりに is as if to say, というより is rather than, and とはいえ is although. None of them presents the customer's stopping as the signal that the owner reacts to.",
 			"ja": "「Vたと見るや」は、そうなったと見て取ると、すぐに次の行動に移る様子を表し、「すかさず」と合う。「とばかりに」は、いかにもそう言いたそうな様子で、という意味で、足を止めたのは客なので合わない。「というより」は、前の言い方よりも後の言い方のほうが適切だという意味。「とはいえ」は、「〜けれども」という意味で、足を止めたことと、すぐに皿を差し出したこととが逆の関係になってしまう。"
 		}
+	},
+	{
+		"id": "n1-grammar-form-0124",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "明るさを抑えた照明が、柱に残る古い傷（　　）、この酒場に独特の落ち着きを与えている。",
+		"choices": [
+			"に即して",
+			"とあって",
+			"と相まって",
+			"をよそに"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nと相まって: together with N, each adding to the effect of the other, here the dim light and the old scars. をよそに is paying no attention to, に即して is in line with (facts, a rule), and とあって gives a special circumstance as the reason (連休とあって); none of them joins two things that produce one effect.",
+			"ja": "「Nと相まって」は、Nと互いに作用し合って、一つの効果を生むことを表す。ここでは照明と柱の傷とが合わさって、落ち着きが生まれている。「をよそに」は気にかけずに、「に即して」は事実や基準に合わせて、「とあって」は「連休とあって」のように特別な事情だからという意味で、二つのものが合わさって働くことは表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-to-aimatte"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0125",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この案内図には、車椅子で町を回ってみた人（　　）気づきが、細かく書き込まれている。",
+		"choices": [
+			"きっての",
+			"そっちのけの",
+			"ずくめの",
+			"ならではの"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Nならではの: possible just because it is N, here insights that come from having gone round the town in a wheelchair. きっての means the foremost in a place or group (業界きっての腕前). ずくめ is entirely made up of (黒ずくめ), and そっちのけ is neglecting (仕事そっちのけ).",
+			"ja": "「Nならではの」は、Nだからこそできる、Nに特有のという意味で、車椅子で回った人だから気づけたことを表す。「きっての」は「業界きっての腕前」のように、ある場所や集団の中で一番であることを表す。「ずくめの」は「黒ずくめの」のようにそればかりであること、「そっちのけの」は「仕事そっちのけで」のように、構わずにほうっておくことを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-naradewa"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0126",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "橋から落ちた帽子は、（　　）しながら、川下へと運ばれていった。",
+		"choices": [
+			"浮くにせよ沈むにせよ",
+			"浮きつ沈みつ",
+			"浮くなり沈むなり",
+			"浮こうが沈もうが"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "VつVつ: doing two opposite things in turn, here now floating, now sinking. 〜なり〜なり offers alternatives to choose from (電話するなりメールするなりしてください). 〜ようが〜ようが and 〜にせよ〜にせよ both mean whether one or the other, it makes no difference; they do not join on to しながら as a repeated movement.",
+			"ja": "「〜つ〜つ」は、反対の動作が代わる代わる繰り返される様子を表す。帽子が浮いたり沈んだりしながら流れていく様子に合う。「〜なり〜なり」は「電話するなりメールするなりしてください」のように、選べる例を挙げる言い方である。「〜ようが〜ようが」「〜にせよ〜にせよ」は、どちらの場合でも関係なくという意味で、繰り返される動きは表さず、「しながら」にもつながらない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-tsu-tsu"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0127",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（劇場の放送で）\n舞台装置の点検が（　　）、後半を始めさせていただきます。今しばらくお待ちください。",
+		"choices": [
+			"済むそばから",
+			"済み次第",
+			"済んだとたんに",
+			"済むにつれて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vます + 次第: as soon as V, followed by what the speaker intends to do or asks for. そばから is used when something is undone or repeated each time one does it (片付けるそばから散らかす). たとたんに leads to something unexpected that has happened, not to the speaker's plan. につれて needs a gradual change, and being finished happens at one point.",
+			"ja": "「Vます＋次第」は、それが済んだらすぐにという意味で、後には話し手の意志や依頼が来る。「そばから」は「片付けるそばから散らかす」のように、しても次々に同じことが繰り返される場合に用いる。「たとたんに」の後には予想外の出来事が来るのが普通で、これからの予定を述べる文には合わない。「につれて」は徐々に進む変化に伴うことを表すが、「済む」は徐々に進む変化ではない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-shidai-assoonas"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0128",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この古本屋は、かつて銀行の金庫室だった（　　）、壁が厚く、外の騒音がまったく聞こえない。",
+		"choices": [
+			"にしては",
+			"といっても",
+			"ばかりに",
+			"だけあって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "だけあって: as one would expect from the fact that; the thick walls are what a former vault leads one to expect. にしては is considering that, with a result that does not fit. ばかりに blames one cause for a bad outcome, but the quiet is not presented as bad here. といっても corrects what the first half suggests, which would call for walls that are not so thick.",
+			"ja": "「だけあって」は、それにふさわしくという意味で、金庫室だったことから期待されるとおり、壁が厚いことを表す。「にしては」は、予想と食い違う場合に用いる。「ばかりに」は、それだけが原因で悪い結果になったという意味だが、騒音が聞こえないことは悪い結果ではない。「といっても」は、前の内容から予想されるほどではないと補う言い方なので、壁が厚いという内容にはつながらない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-dakeatte-dakeni"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0129",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "隣の部屋の人とは八年も壁一枚を隔てて暮らしていたのに、引っ越していくまで名前すら（　　）。",
+		"choices": [
+			"聞かずじまいだった",
+			"聞かないではなかった",
+			"聞かずには済まなかった",
+			"聞かずにはおかなかった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vずじまいだ: ending up without having done V, often with regret. It fits のに and 名前すら. ずにはおかない is to be sure to do something, ずには済まない is to have no way round doing it, and ないではなかった is a guarded way of saying that one did do it; all three would mean that the name was asked.",
+			"ja": "「Vずじまいだ」は、しないまま終わってしまったという意味で、残念な気持ちを込めることが多い。「八年も〜のに」「名前すら」と合う。「ずにはおかない」は必ずそうする、「ずには済まない」はしないわけにはいかない、「ないではなかった」は少しはしたという意味で、どれも名前を聞いたことになってしまう。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0130",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "うちのうどんに勝てる店はこの町に一軒もないと（　　）店主は、同業者の集まりでもその自慢話をやめようとしない。",
+		"choices": [
+			"言うに忍びない",
+			"言うには及ばない",
+			"言ってはばからない",
+			"言うべくもない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vてはばからない: to do something openly, without holding back out of regard for others, here boasting that no shop in town can beat his noodles. に忍びない is cannot bear to, には及ばない is there is no need to, and べくもない is there is no possibility of; with any of these he would not be making the boast, but the second half shows that he makes it even in front of his competitors.",
+			"ja": "「Vてはばからない」は、周囲に遠慮せず、堂々とそうするという意味で、自分の店が一番だと言い切る店主の様子を表す。「に忍びない」はつらくてそうすることができない、「には及ばない」はその必要がない、「べくもない」はとてもそうすることはできないという意味である。いずれも店主がそう言っていないことになり、同業者の前でも自慢話をやめようとしないという後の内容と合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0131",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（画廊で、主人が客に）\n「ちょうどよいところへお越しくださいました。ぜひ（　　）作品が、昨日届いたばかりなんです。」",
+		"choices": [
+			"お目にかけたい",
+			"拝見したい",
+			"ご覧になりたい",
+			"お目にかかりたい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The gallery owner wants to show the customer a work: お目にかける is the humble form of 見せる. お目にかかる is the humble form of 会う, to meet someone. ご覧になる raises the person who looks, so ご覧になりたい would be the wish of the customer, and 拝見する is humble for one's own looking, so the owner would be the one who wants to see it.",
+			"ja": "主人が客に作品を見せたいと言っているので、「見せる」の謙譲語である「お目にかける」を使う。「お目にかかる」は「会う」の謙譲語で、人に会うことを表す。「ご覧になる」は「見る」の尊敬語なので、「ご覧になりたい」では客の希望を述べたことになる。「拝見する」は「見る」の謙譲語で、主人自身が見たいという意味になってしまう。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0132",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "出迎えた祖母への挨拶（　　）、息子は生まれたばかりの子牛を見に、牛小屋へ走っていった。",
+		"choices": [
+			"もさることながら",
+			"もそこそこに",
+			"はおろか",
+			"にかまけて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nもそこそこに: hurrying through N, or leaving it half done, in order to go on to the next thing. もさることながら is N matters, but something else does even more, and compares two points rather than telling what someone did in haste. にかまけて is so taken up with N that other things are neglected, the opposite of what happens here. はおろか is let alone N, and calls for something like 顔も見ずに after it.",
+			"ja": "「Nもそこそこに」は、Nを十分にしないで、急いで次のことをする様子を表す。「もさることながら」は、Nももちろんだが、それ以上に別のことがという意味で、二つの事柄を比べて評価する言い方であり、急いで行動する様子は表さない。「にかまけて」はNに気を取られてほかのことをおろそかにするという意味で、すぐに牛小屋へ走ったという内容と逆になる。「はおろか」はNは言うまでもなくという意味で、後に「顔も見ないで」のような内容が必要である。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0133",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "両家の長年の争いは、孫同士の結婚によって（　　）が、今度は新居の場所をめぐって再燃した。",
+		"choices": [
+			"収まるに越したことはなかった",
+			"収まりかねなかった",
+			"収まったかに見えた",
+			"収まるまでもなかった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vたかに見えた: it looked as if V had happened, but it had not really; が and 再燃した (flared up again) follow naturally. までもない is there is no need to. かねない is said of a bad outcome that might happen, and settling is a good one. に越したことはない is it would be best if, which says nothing about how things looked after the wedding.",
+			"ja": "「Vたかに見えた」は、そうなったように見えたが実際は違ったという意味で、「が、再燃した」に自然につながる。「までもない」はその必要がないという意味である。「かねない」は悪い結果になるおそれがあることを表すので、争いが収まるという望ましいことには合わない。「に越したことはない」はそれが一番よいという意味で、結婚の後にどうなったのかを述べたことにならない。"
+		}
 	}
 ]

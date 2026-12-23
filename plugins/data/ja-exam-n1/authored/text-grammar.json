@@ -590,5 +590,79 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある金物店の店主が書いた文章である。\n\nうちの商店街には屋根がない。雨が降れば、人通りはうそのように途絶え、売り上げは晴れた日の三分の一にも届かない。先月の会合で、いっそ雨の日は休みにしてはどうかという案が出たとき、私は真っ先に賛成した。電気代を考えれば、店を開けているほうが損になる日[1]。\n\nその翌週、朝からどしゃ降りになった。昼を過ぎても誰も来ない。もう閉めようと看板に手をかけたところへ、長靴を履いた年配の女性が入ってきた。台所の蛇口から水が漏れて止まらないので、中のパッキン（注）を[2]という。一個八十円の、親指の爪ほどのゴムの輪である。古いものを見せてもらい、同じ大きさのものを探して渡すと、女性はほっとした顔で、また雨の中へ出ていった。\n\n考えてみれば、晴れた日の客の多くは、商店街を歩くついでにうちをのぞいていく。何も買わずに出ていく人も珍しくない。[3]、こんな日に靴をぬらしてまで来る人は、今日それが手に入らなければ本当に困るのである。\n\n帳簿の上では、雨の日の客は「少ない客」でしかない。私も長い間、そう片づけてきた。だが、あの人たちは、[4]。次の会合では、賛成を取り消すつもりだ。もちろん、八十円の売り上げでは、電気代にもならないのだが。\n\n（注）パッキン：水などが漏れないように、つなぎ目に挟む部品"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0014-1",
+				"stem": "[1]",
+				"choices": [
+					"などあるものか",
+					"さえなかったからだ",
+					"とは限らないからだ",
+					"さえあるからだ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer explains why he agreed to close on rainy days: there are even days when opening costs more than it brings in. さえ gives the extreme case and からだ the reason. などあるものか (there are no such days) and とは限らないからだ (because it is not always such a day) would speak against closing, and さえなかったからだ (because there were not even such days) would take away the reason for it.",
+					"ja": "休みにする案に賛成した理由を述べる文なので、開けていると損になる日まであるという意味の「さえあるからだ」が入る。「などあるものか」はそんな日はないと強く否定し、「とは限らないからだ」は損になるとは決まっていないと述べるので、どちらも賛成の理由にならない。「さえなかったからだ」では、損になる日は一日もなかったことになり、休みにする理由がなくなる。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0014-2",
+				"stem": "[2]",
+				"choices": [
+					"売らせてほしい",
+					"売ってほしい",
+					"買ってほしい",
+					"買ってあげたい"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The customer is speaking and wants the shop to sell her the part: 売ってほしい. 買ってほしい would ask the shop to buy it, 売らせてほしい would ask to be allowed to sell it, and 買ってあげたい would mean buying it as a favour to somebody else, although it is her own tap that leaks.",
+					"ja": "話しているのは客で、店の人に部品を売ることを求めているので「売ってほしい」が正しい。「買ってほしい」では店の人が買うことに、「売らせてほしい」では客が売ることになってしまう。「買ってあげたい」は、誰かのために買うという意味になるが、水が漏れているのは自分の家の蛇口である。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0014-3",
+				"stem": "[3]",
+				"choices": [
+					"それにひきかえ",
+					"そればかりか",
+					"それもそのはず",
+					"それはそうと"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "People who just look in on fine days are set against those who come through the rain because they need something: それにひきかえ (in contrast). それはそうと changes the subject, そればかりか (not only that) adds a further point in the same direction, and それもそのはず (no wonder) gives the reason for what was just said.",
+					"ja": "ついでにのぞくだけの晴れた日の客と、必要があって雨の中を来る客とを対比しているので「それにひきかえ」が入る。「それはそうと」は話題を変えるとき、「そればかりか」は同じ方向の内容をさらに加えるとき、「それもそのはず」は前に述べたことの理由を示すときに用いる。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0014-4",
+				"stem": "[4]",
+				"choices": [
+					"商店街を歩くのが好きな客だったのかもしれない",
+					"晴れた日にも来てくれる客だったのかもしれない",
+					"店をいちばん必要としている客だったのかもしれない",
+					"売り上げをいちばん伸ばしてくれる客だったのかもしれない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Few as they are, those who come in the rain would really be in trouble without the shop; that is why the writer changes his mind. Whether they also come on fine days is not mentioned. They bring in very little money, as the 80 yen and the last sentence show, and walking about the shopping street is what the fine-day customers do.",
+					"ja": "雨の日の客は、数は少なくても、その日に品物が手に入らなければ本当に困る人たちである。だから筆者は賛成を取り消そうとしている。晴れた日にも来るかどうかは述べていない。八十円では電気代にもならないとあるので、売り上げを伸ばす客とは言えない。商店街を歩くついでに寄るのは、晴れた日の客である。"
+				}
+			}
+		]
 	}
 ]

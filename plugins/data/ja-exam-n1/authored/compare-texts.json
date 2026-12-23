@@ -390,5 +390,54 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-compare-texts-0014",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "小学校の五年生に英語を教えている。この年齢のよさは、間違いをあまり恥ずかしがらないことだ。知っている単語を二つ三つ並べ、足りない分は身ぶりで補って、外国から来た先生と平気で笑い合っている。中学生になってからでは、なかなかこうはいかない。通じたという喜びを早いうちに味わっておくことは、その後の長い学習を支えてくれるはずだ。ただ、成績をつけるようになってから、気がかりなこともある。手を挙げる前に「これで合っていますか」と小声で確かめる子が増えたのだ。正しさばかりを求めれば、せっかくの授業が、英語への苦手意識を植え付ける場になりかねない。"
+				},
+				{
+					"label": "B",
+					"text": "小学生の娘が、学校で英語を習っている。早く始めるほど身につくと言われるが、週に二時間ほどの授業で、それほどの差がつくだろうか。家で娘が口にするのは、テストに出る単語のことばかりで、誰かと英語で話して楽しかったという話は聞いたことがない。点数のために覚えた単語はすぐに忘れ、英語は嫌だという気持ちだけが残るのではないかと心配になる。それよりも、自分の考えを日本語で筋道を立てて話し、相手の話を最後まで聞く練習に時間を使ってほしい。伝えたいことがあり、伝え方を知っている子なら、中学校から始めても英語は十分に伸びると思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0014-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"小学生のうちは、間違いを恐れずに英語を話すことができる。",
+					"英語を学び始める前に、日本語で話す力を身につける必要がある。",
+					"正しさや点数にとらわれると、英語を嫌いになるおそれがある。",
+					"今の授業時間では、英語を身につけるのに十分とは言えない。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A fears that insisting on correctness will plant a dislike of English (苦手意識), and B fears that studying for marks will leave only the feeling that English is unpleasant. That children of this age do not mind mistakes is A's point alone. Practice in Japanese and doubts about two lessons a week are found only in B.",
+					"ja": "Aは正しさばかりを求めれば「苦手意識を植え付ける場になりかねない」と述べ、Bは点数のために覚えると「英語は嫌だという気持ちだけが残る」と心配している。間違いをあまり恥ずかしがらないという点を挙げているのはAだけである。日本語で話す力を重視し、週に二時間ほどの授業の効果を疑っているのはBだけである。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0014-2",
+				"stem": "小学校で英語を教えることについて、AとBはどのように述べているか。",
+				"choices": [
+					"Aは早くから正しい英語を身につけられると評価し、Bは中学生になると恥ずかしさが出ると述べている。",
+					"AもBも、早く始めることには賛成しながら、テストのやり方は改める必要があると述べている。",
+					"Aは成績をつけるのなら教えないほうがよいと述べ、Bは授業の時間をさらに増やしてほしいと述べている。",
+					"Aは早くから通じる喜びを味わえると評価し、Bはほかの力を育てるほうを優先してほしいと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A values the joy of being understood early on; B would rather have the time spent on speaking and listening in Japanese. A is wary of stressing correctness, and the remark that shyness grows by junior high school is A's, not B's. A has worries about marks but does not want to stop teaching, and B asks for no more lessons. B thinks that starting in junior high school is early enough, so B does not favour an early start.",
+					"ja": "Aは「通じたという喜び」を早く味わえることを評価し、Bは日本語で話したり聞いたりする練習に時間を使ってほしいと述べている。Aは正しさばかりを求めることを心配しており、中学生になると恥ずかしがるという趣旨のことを述べているのもAである。Aは成績について気がかりだとしているが、教えないほうがよいとは述べていない。Bは授業を増やすよう求めてはいない。Bは中学校からでも十分だと考えているので、早く始めることに賛成しているとは言えない。"
+				}
+			}
+		]
 	}
 ]
