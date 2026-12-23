@@ -130,15 +130,19 @@ func (s *Store) RevokeKey(ctx context.Context, adminID, id int64) error {
 	})
 }
 
-// Authenticate resolves a reader key to its id and records its use; ErrNotFound for a key of the wrong form or one
-// the server does not hold. There is one lookup, on the hash of the presented string.
+// Authenticate resolves a reader key to its id and records its use; ErrNotFound for a key of the wrong form, one
+// the server does not hold, or one whose maker is no longer an active administrator (demoted, disabled or
+// deleted). There is one lookup, on the hash of the presented string.
 func (s *Store) Authenticate(ctx context.Context, raw string) (int64, error) {
 	if !IsKeyShaped(raw) {
 		return 0, ErrNotFound
 	}
 	var id int64
 	err := s.DB.QueryRowContext(ctx, `
-		UPDATE problem_report_keys SET last_used_at = ? WHERE key_hash = ? RETURNING id`, s.stamp(), hashKey(raw)).Scan(&id)
+		UPDATE problem_report_keys SET last_used_at = ? WHERE key_hash = ?
+		  AND EXISTS (SELECT 1 FROM users u WHERE u.id = problem_report_keys.created_by
+		              AND u.admin = 1 AND u.disabled_at IS NULL)
+		RETURNING id`, s.stamp(), hashKey(raw)).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, ErrNotFound
 	}

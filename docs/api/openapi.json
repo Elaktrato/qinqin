@@ -23928,7 +23928,7 @@
 				"x-qinqin-owner": "admin"
 			},
 			"post": {
-				"description": "Serves POST /api/admin/problem-reports/keys {name}: 201 {key, info}; the key is in this answer only.",
+				"description": "Serves POST /api/admin/problem-reports/keys {name, ...proof}: 201 {key, info}; the key is in this answer only. A key outlives sessions, so the acting administrator re-authenticates (admin-reauth.json).",
 				"operationId": "post_api_admin_problem_reports_keys",
 				"requestBody": {
 					"content": {
@@ -23936,6 +23936,18 @@
 							"schema": {
 								"properties": {
 									"name": {
+										"type": "string"
+									},
+									"currentPassword": {
+										"type": "string"
+									},
+									"code": {
+										"type": "string"
+									},
+									"passkeyConfirmation": {
+										"type": "string"
+									},
+									"providerConfirmation": {
 										"type": "string"
 									}
 								},
@@ -41980,7 +41992,7 @@
 		},
 		"/api/library/upload": {
 			"post": {
-				"description": "Serves POST /api/library/upload: the multipart \"file\" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the \"workspace\" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the \"language\" form field only when the epub declares none; it must be the workspace's (422 otherwise).",
+				"description": "Serves POST /api/library/upload: the multipart \"file\" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the \"workspace\" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the \"language\" form field only when the epub declares none; it must be the workspace's (422 otherwise). The parse takes the user's one import slot (429 import_busy while another import runs).",
 				"operationId": "post_api_library_upload",
 				"responses": {
 					"201": {

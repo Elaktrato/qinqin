@@ -63,6 +63,7 @@ func main() {
 const usage = `usage (from server/):
   go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir> [--freq <list>] [--tatoeba-de <tsv> --tatoeba-hr <tsv> --tatoeba-links <tsv> --tatoeba-version YYYY-MM-DD] [--rules <rules.json>] [--gap-limit N] [--answered <ai-glosses>] [--per-word N]
   go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>
+  go run ./tools/germanpacks english --extract <kaikki.org German extract of English Wiktionary> --version YYYY-MM-DD --out <dir> [--rules <rules.json>]
   go run ./tools/germanpacks levels --frequency <de-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>`
 
 var dateRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
@@ -114,6 +115,16 @@ func run(args []string, out io.Writer) error {
 			return fmt.Errorf("aipack needs --gaps, --glosses, --out and --version YYYY-MM-DD\n%s", usage)
 		}
 		return buildAI(*gaps, *glosses, *version, *dir, out)
+	case "english":
+		extract := fs.String("extract", "", "kaikki.org's extract of English Wiktionary's German entries (JSONL, plain or .gz)")
+		rules := fs.String("rules", "../plugins/data/de-lemma/rules.json", "the German rule table")
+		if err := parseFlags(fs, rest); err != nil {
+			return err
+		}
+		if *extract == "" || *dir == "" || !dateRe.MatchString(*version) {
+			return fmt.Errorf("english needs --extract, --out and --version YYYY-MM-DD\n%s", usage)
+		}
+		return buildEnglish(*extract, *version, *rules, *dir, out)
 	}
 	return fmt.Errorf("unknown command %q\n%s", cmd, usage)
 }

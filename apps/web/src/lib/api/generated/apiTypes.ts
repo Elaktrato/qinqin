@@ -1621,6 +1621,10 @@ export interface ApiBodies {
 	};
 	'POST /api/admin/problem-reports/keys': {
 		name: string;
+		currentPassword: string;
+		code: string;
+		passkeyConfirmation: string;
+		providerConfirmation: string;
 	};
 	'PATCH /api/admin/problem-reports/{id}': ProblemreportsPatch;
 	'POST /api/admin/registrations/{id}/approve': {

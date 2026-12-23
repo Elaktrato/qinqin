@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Reader keys re-authenticate; import limits (contract 260)
+
+- **`POST /api/admin/problem-reports/keys` re-authenticates the administrator** (`auth/admin-reauth.json`): the body
+  carries the proof beside `{name}`, as every re-authenticated route. **Sign everyone else out now** deletes every reader
+  key, and a key is deleted once its maker is no longer an active administrator (`problem-reports/README.md`).
+- **Every import takes the per-user import slot**: `POST /api/library/upload` and `POST /api/library/import` of any
+  kind (not only `url`) answer 429 `import_busy` while another import of the user runs (`auth/errors.json`). A book, web page,
+  feed or text over the parser limits (`library/README.md`) is refused as too large or invalid; the answers' shapes are unchanged.
+
 ## Set phrases count as reached in a course text (contract 259)
 
 - **The reading lesson** (`courses/README.md`, `text`): a course word of several words (a set phrase, Portuguese *bom

@@ -36,6 +36,7 @@ type limits struct {
 	Runs       int   // total runs
 	Paragraphs int   // total paragraphs
 	Chapters   int   // chapters that contain text
+	Token      int   // bytes of one tag or text run while a chapter is tokenized
 }
 
 var lim = limits{
@@ -47,6 +48,7 @@ var lim = limits{
 	Runs:       2_000_000,
 	Paragraphs: 500_000,
 	Chapters:   2000,
+	Token:      4 << 20,
 }
 
 // Meta is the book metadata from the package document.
@@ -302,7 +304,7 @@ type budget struct{ text, runs, paras int }
 // and its paragraphs, spending from b and failing with ErrInvalid when
 // it runs out.
 func extract(content []byte, b *budget, wide bool) (string, []library.Paragraph, error) {
-	z := html.NewTokenizer(bytes.NewReader(content))
+	z := tokenizer(content)
 	var (
 		paras   []library.Paragraph
 		cur     library.Paragraph
@@ -384,6 +386,7 @@ func extract(content []byte, b *budget, wide bool) (string, []library.Paragraph,
 	for err == nil {
 		tt := z.Next()
 		if tt == html.ErrorToken {
+			err = tokenErr(z)
 			break
 		}
 		switch tt {
@@ -469,11 +472,30 @@ func extract(content []byte, b *budget, wide bool) (string, []library.Paragraph,
 	return title, paras, nil
 }
 
+// tokenizer reads content with its buffer capped at lim.Token: the
+// tokenizer holds a whole tag (and a span for each of its attributes) or a
+// whole text run in memory, so one huge tag would cost many times its size.
+func tokenizer(content []byte) *html.Tokenizer {
+	z := html.NewTokenizer(bytes.NewReader(content))
+	z.SetMaxBuf(lim.Token)
+	return z
+}
+
+// tokenErr is the error that ended z: nil at the end of the document,
+// ErrInvalid for a token over lim.Token.
+func tokenErr(z *html.Tokenizer) error {
+	if errors.Is(z.Err(), html.ErrBufferExceeded) {
+		return invalid("tag or text run too large")
+	}
+	return nil
+}
+
 // ExtractHTML reads one (X)HTML document, such as a web page's article,
 // into its first heading's text and its paragraphs, with the same ruby
 // handling and output caps as an epub chapter and a wider set of block
 // elements (lists, tables, quotes, sections). Scripts and styles are
-// skipped. ErrInvalid: the output caps are exceeded.
+// skipped. ErrInvalid: the output caps are exceeded, or a tag or text run
+// is over the tokenizer buffer (lim.Token, 4 MiB).
 func ExtractHTML(content []byte) (string, []library.Paragraph, error) {
 	return extract(content, &budget{text: lim.Text, runs: lim.Runs, paras: lim.Paragraphs}, true)
 }
