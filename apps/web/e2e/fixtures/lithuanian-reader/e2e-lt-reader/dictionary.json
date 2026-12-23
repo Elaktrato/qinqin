@@ -1,0 +1,53 @@
+{
+	"entries": [
+		{
+			"written": "vaikas",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "stress", "value": "vaĩkas" }],
+			"glosses": ["child"]
+		},
+		{
+			"written": "skaityti",
+			"kind": "word",
+			"pos": ["verb"],
+			"readings": [{ "type": "stress", "value": "skaitýti" }],
+			"glosses": ["to read"]
+		},
+		{
+			"written": "knyga",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "stress", "value": "knygà" }],
+			"glosses": ["book"]
+		},
+		{
+			"written": "namas",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "stress", "value": "nãmas" }],
+			"glosses": ["house"]
+		},
+		{
+			"written": "mama",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "stress", "value": "mamà" }],
+			"glosses": ["mum"]
+		},
+		{
+			"written": "eiti",
+			"kind": "word",
+			"pos": ["verb"],
+			"readings": [{ "type": "stress", "value": "eĩti" }],
+			"glosses": ["to go, to walk"]
+		},
+		{
+			"written": "namo",
+			"kind": "word",
+			"pos": ["adverb"],
+			"readings": [{ "type": "stress", "value": "namõ" }],
+			"glosses": ["home (to)"]
+		}
+	]
+}
