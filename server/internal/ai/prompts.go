@@ -16,8 +16,8 @@ import (
 // spellings differ (wang, not uang; boleh, not bisa).
 var languageNames = map[string]string{
 	"en": "English", "de": "German", "fr": "French", "es": "Spanish (Spain)", "hr": "Croatian", "it": "Italian",
-	"pt": "European Portuguese", "nl": "Dutch", "ru": "Russian", "ja": "Japanese", "ko": "Korean", "lt": "Lithuanian",
-	"ms": "Malay (Standard Malay of Malaysia, not Indonesian)",
+	"pt": "European Portuguese", "nl": "Dutch", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
+	"ms": "Malay (Standard Malay of Malaysia, not Indonesian)", "lt": "Lithuanian",
 	"zh": "Chinese", "zh-Hans": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)",
 }
 
