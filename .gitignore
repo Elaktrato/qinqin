@@ -70,6 +70,7 @@ test-results/
 /plugins/data/dewiktionary-ru-de/
 /plugins/data/enwiktionary-de-en/
 /plugins/data/enwiktionary-lt-en/
+/plugins/data/enwiktionary-ms-en/
 /plugins/data/enwiktionary-pt-en/
 /plugins/data/enwiktionary-ru-en/
 /plugins/data/glyph-forms/
@@ -92,6 +93,10 @@ test-results/
 /plugins/data/lt-sentences-tatoeba-en/
 /plugins/data/lt-words/
 /plugins/data/lt-words-ai/
+/plugins/data/ms-en-ai/
+/plugins/data/ms-forms/
+/plugins/data/ms-frequency/
+/plugins/data/ms-sentences-tatoeba-en/
 /plugins/data/openrussian-de/
 /plugins/data/openrussian-en/
 /plugins/data/pt-forms/
