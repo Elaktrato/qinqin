@@ -68,8 +68,9 @@ func ltNotice(p FiledPack, date string, perWord int) string {
 		"negatively reviewed, duplicate and unsuitable ones and those with words its form index does not know, and filed each " +
 		"under the dictionary words its words are forms of (lt-words, through the lt-forms index: Wiktionary, [CC BY-SA 4.0](" + bySAURI + "); " +
 		"lt-words-ai, through lt-forms-ai: written by an AI model), at most " + fmt.Sprint(perWord) + " a word, shortest first; a word that could be a form of " +
-		"several words is not filed. No person has reviewed the sentences, and no review by agents acting as teachers has been " +
-		"made yet. The selection and the filing were made automatically and may contain errors."
+		"several words is not filed. Agents acting as native-speaker teachers of Lithuanian reviewed the sentences shown for the " +
+		"most frequent words and left out the faulty ones (wrong Lithuanian, a wrong word or translation; REVIEW-lt.md); no person " +
+		"has reviewed the sentences. The selection and the filing were made automatically and may contain errors."
 }
 
 func ltLicenceText(tr string) string {
