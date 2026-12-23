@@ -730,6 +730,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   were wrong, writing rows the newer schema reads differently. The server and `qinqin seed` now refuse to start and
   log which migration they do not know; restore the backup made before the upgrade, or run the newer image again.
   v0.13.0 and older do not have this check.
+- **Word lists and sentences are built after Setup, without a restart.** On a fresh server that picked Russian (or
+  several big languages) in Setup, the frequency, level and sentence lists of some languages stayed "never built" in
+  Health until the next restart: the packages built while the large Russian import held the database failed and
+  were not tried again. Setup, Packs → Languages (install or remove) and Updates → "Run seed" now rebuild what is
+  missing once they finish.
 - **A restored server no longer takes over the old server's off-site backups (#579).** A server backup now turns
   scheduled off-site backups off in its copy of the database, so a restore on a second machine does not write to the
   same storage and delete the old server's backups. Server admin → Backups says so; turn the schedule on again there
