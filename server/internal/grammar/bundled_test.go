@@ -11,6 +11,8 @@ import (
 	"qinqin/internal/dbtest"
 	"qinqin/internal/grammar"
 	"qinqin/internal/pack"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 // TestBundledGrammarPack checks the committed zh-grammar pack: it passes the
@@ -636,6 +638,42 @@ func TestBundledMalayGrammar(t *testing.T) {
 		t.Fatal(err)
 	}
 	packs, err := grammar.ListPacks(t.Context(), sqlDB, "ms")
+	if err != nil || len(packs) != 1 || len(packs[0].Lessons) != len(data.Lessons) {
+		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
+	}
+}
+
+// The committed lt-grammar pack (#206): Lithuanian explained in English, three
+// levels without a badge, plain spelling (no accent marks) in every example,
+// and it imports.
+func TestBundledLithuanianGrammar(t *testing.T) {
+	dir := filepath.Join("..", "..", "..", "plugins", "data", "lt-grammar")
+	pk, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pk.Manifest.ID != "lt-grammar" || pk.Manifest.Language != "lt" || pk.Manifest.License != "CC-BY-4.0" || pk.Manifest.Gloss() != "en" {
+		t.Fatalf("manifest: %+v", pk.Manifest)
+	}
+	data, err := grammar.ReadData(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(data.Levels) != 3 || data.Levels[0].ID != "a1" || len(data.Lessons) < 80 {
+		t.Fatalf("%d levels (first %q), %d lessons", len(data.Levels), data.Levels[0].ID, len(data.Lessons))
+	}
+	for _, l := range data.Lessons {
+		for _, ex := range l.Examples {
+			if strings.ContainsAny(norm.NFD.String(ex.Text), "\u0300\u0301\u0303") {
+				t.Errorf("%s: %s has an accent mark in %q", l.ID, ex.ID, ex.Text)
+			}
+		}
+	}
+	sqlDB := dbtest.Open(t)
+	if _, err := grammar.Import(t.Context(), sqlDB, pk); err != nil {
+		t.Fatal(err)
+	}
+	packs, err := grammar.ListPacks(t.Context(), sqlDB, "lt")
 	if err != nil || len(packs) != 1 || len(packs[0].Lessons) != len(data.Lessons) {
 		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
 	}

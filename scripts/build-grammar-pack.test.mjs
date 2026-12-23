@@ -9,6 +9,7 @@ import {
 	DE_LEVELS,
 	JA_LEVELS,
 	LEVELS,
+	LT_LEVELS,
 	MS_LEVELS,
 	PACKS,
 	PackError,
@@ -18,6 +19,7 @@ import {
 	RU_LEVELS,
 	buildGrammarPack,
 	checkIpa,
+	checkLtAccents,
 	checkMsIpa,
 	checkStress,
 	wholeWords
@@ -668,4 +670,61 @@ test('the ms pack is ms-grammar with a sounds level and the Malay IPA', () => {
 	assert.match(checkMsIpa('/ˈcantik/'), /"c" is not a symbol/);
 	assert.match(checkMsIpa('saya'), /between slashes/);
 	assert.match(checkMsIpa('/ɐ̃/'), /not a symbol/);
+});
+
+// The Lithuanian pack (#206): Lithuanian explained in English, plain spelling everywhere, a stated word order.
+const ltExample = (id, contrast = false) => ({
+	id,
+	text: contrast ? 'Aš neturiu brolio.' : 'Aš turiu brolį.',
+	translation: 'translation',
+	focus: contrast ? 'brolio' : 'brolį',
+	distractors: contrast ? ['brolį', 'broliui'] : ['brolis', 'broliui'],
+	contrast,
+	noOrder: true,
+	kinds: ['clearly-wrong']
+});
+
+const ltFragment = (mutate = (e) => e) => ({
+	level: { id: 'x' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: {
+				...lesson('l1'),
+				examples: [ltExample('l1-1'), ltExample('l1-2'), ltExample('l1-3'), ltExample('l1-4', true)].map(mutate)
+			}
+		}
+	]
+});
+
+test('the lt pack is lt-grammar with three levels and no badge', async () => {
+	assert.equal(PACKS.lt.dir, 'lt-grammar');
+	assert.equal(PACKS.lt.scheme, null);
+	assert.deepEqual(
+		LT_LEVELS.map((l) => l.id),
+		['a1', 'a2', 'b1']
+	);
+	const { error } = await ruBuild(ltFragment(), PACKS.lt);
+	assert.equal(error, '');
+});
+
+for (const [name, mutate, message] of [
+	['an accent mark in the text', (e) => ({ ...e, text: e.text.replace('turiu', 'turiù') }), /text: no accent marks/],
+	['an accent mark in a distractor', (e) => ({ ...e, distractors: ['brólis', 'broliui'] }), /no accent marks \(the gap is filled with plain text\)/],
+	['a reading that is not the text', (e) => ({ ...e, reading: 'Àš turiù sẽserį.' }), /reading/],
+	['an example without noOrder', ({ noOrder, ...e }) => e, /noOrder/]
+]) {
+	test(`the lt pack rejects ${name}`, async () => {
+		const { error } = await ruBuild(ltFragment(mutate), PACKS.lt);
+		assert.match(error, message);
+	});
+}
+
+test('checkLtAccents takes the accent marks on vowels and on l, m, n, r, one a word', () => {
+	assert.equal(checkLtAccents('Aš turiu brolį.', 'Àš turiù brólį.'), '');
+	assert.equal(checkLtAccents('vilkas', 'vil̃kas'), '');
+	assert.match(checkLtAccents('turiu.', 'turiù'), /not the text/);
+	assert.match(checkLtAccents('turiu', 'tùriù'), /2 accent marks/);
+	assert.match(checkLtAccents('tus', 'tus̃'), /not on a vowel/);
 });

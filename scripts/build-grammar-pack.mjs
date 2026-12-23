@@ -165,7 +165,7 @@ const LT_SOURCE =
 	'describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level\n' +
 	'are qinqin\u2019s own, and the levels are estimates. Explanations, examples, translations and exercises were\n' +
 	'written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\n' +
-	'person (REVIEW.md). The accent marks of the readings come from the Lithuanian dictionaries (lt-words, lt-forms).';
+	'person (REVIEW.md).';
 
 const MS_SOURCE =
 	'Malay grammar explained in English. The variety taught is Standard Malay of Malaysia (bahasa Melayu) in Rumi\n' +
