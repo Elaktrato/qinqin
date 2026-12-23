@@ -45,3 +45,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the rest; not TOPIK levels), a word frequency list from film and TV subtitles that gives Korean workspaces their Top
   500, 1,000 and 2,000 decks, and about 11,600 words from English Wiktionary that the dictionary lacks, with their
   English meanings. They arrive as remote packs once uploaded; the frequency ranks are not yet reviewed by teachers.
+- **Korean example sentences** (#209): the Korean data builds now include Tatoeba's Korean sentences with English or
+  German translations, up to five under each dictionary word, shortest first. Each word of a sentence is led back to
+  its dictionary word by the Korean word-form rules (갔어요 under 가다), and a word that could be several dictionary
+  words goes to the most basic one or is not filed. They arrive as remote packs once uploaded; the sentences are not
+  yet reviewed by teachers.

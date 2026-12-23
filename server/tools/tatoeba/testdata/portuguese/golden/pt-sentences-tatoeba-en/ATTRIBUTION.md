@@ -25,7 +25,7 @@ written by its contributors.
 - Licence check: Tatoeba's downloads page as read on 2026-12-22:
   These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 - Changes: qinqin's tool server/tools/tatoeba selected the sentences with
-  rules.json (SHA-256 ae777e19e7ae3aa2774f7e38e8b062fa8629e6414d51e84dc0d4864380821f8b): only sentences with a English
+  rules.json (SHA-256 78971365355d92c5692eae7c83fa0ab5c2943b3fb39b6be4b09e655a202d5b07): only sentences with a English
   translation; orphaned, flagged, negatively reviewed, deny-listed,
   near-duplicate and too short or long (over 200 characters)
   sentences dropped, and those with a word the form index does not know.

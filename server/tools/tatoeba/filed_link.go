@@ -13,6 +13,7 @@ import (
 	"unicode"
 
 	"qinqin/internal/lang"
+	"qinqin/internal/lemma"
 	"qinqin/internal/lemmaforms"
 )
 
@@ -41,6 +42,7 @@ type entryWord struct {
 	key, written, stressed, pos string
 	variety                     string // pt-words' attr variety: PT, BR, pre1990 or ""
 	spelling                    string // pt-words' attr spelling: today's spelling of a variety BR or pre1990 entry
+	level                       int    // ko-words' attr level as levelRank: 0 beginner … 3 none
 }
 
 // wordIndex is the words packs' entries by written form and part of speech.
@@ -81,6 +83,7 @@ func loadWords(dirs []string, l *filedLang) (*wordIndex, error) {
 					Variety  string `json:"variety"`
 					Grammar  string `json:"grammar"`
 					Spelling string `json:"spelling"`
+					Level    string `json:"level"`
 				} `json:"attrs"`
 			} `json:"entries"`
 		}
@@ -91,7 +94,7 @@ func loadWords(dirs []string, l *filedLang) (*wordIndex, error) {
 			if e.Kind != "word" || e.Key == "" || e.Written == "" || len(e.POS) == 0 {
 				continue
 			}
-			rw := entryWord{key: e.Key, written: e.Written, pos: e.POS[0], variety: e.Attrs.Variety, spelling: e.Attrs.Spelling}
+			rw := entryWord{key: e.Key, written: e.Written, pos: e.POS[0], variety: e.Attrs.Variety, spelling: e.Attrs.Spelling, level: levelRank(e.Attrs.Level)}
 			if l.stress {
 				rw.stressed = e.Written
 				for _, r := range e.Readings {
@@ -133,8 +136,12 @@ func readJSON(file string, v any) error {
 }
 
 // formRow is what the filing needs of a forms.tsv line: its form, lemma,
-// part of speech and grammemes (GER marks a Portuguese gerund).
-type formRow struct{ form, lemma, pos, tags string }
+// part of speech and grammemes (GER marks a Portuguese gerund); steps are
+// the lemma rules that lead the form to the lemma (lemmaTable languages).
+type formRow struct {
+	form, lemma, pos, tags string
+	steps                  int
+}
 
 // formIndex is the part of the form index the sentences need: the rows of
 // every folded form that occurs in them.
@@ -315,6 +322,8 @@ type wordLinker struct {
 	// (Portuguese; context.go); held are the rules' heldWords.
 	context *contextLinker
 	held    map[string]bool
+	// table ranks the readings of a lemmaTable language (korean_link.go).
+	table *lemma.Table
 }
 
 // linkRows are the form rows a word may be, after the name and exact-form
@@ -352,12 +361,18 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 	if len(rows) == 0 {
 		return nil, linkUnknown
 	}
+	if l.table != nil {
+		return rows, linkFiled // ranked in link
+	}
 	written := strings.ToLower(lang.StripStress(t.text))
 	if exact := slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return strings.ToLower(r.form) != written }); len(exact) > 0 {
 		rows = exact
 	}
 	return rows, linkFiled
 }
+
+// pair is a lemma and its part of speech, one reading of a word.
+type pair struct{ lemma, pos string }
 
 // link files toks[i]: the entry it is filed under (when linkFiled or
 // linkHeld) and what was found; for an ambiguous word, its lemmas.
@@ -368,7 +383,6 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		return entryWord{}, how, nil
 	}
 	written := strings.ToLower(lang.StripStress(t.text))
-	type pair struct{ lemma, pos string }
 	pairsOf := func(rows []formRow) []pair {
 		var pairs []pair
 		for _, r := range rows {
@@ -401,7 +415,9 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 			pairs = chosen
 		}
 	}
-	if len(pairs) > 1 {
+	if len(pairs) > 1 && l.table != nil {
+		pairs = l.rankFirst(rows, pairs)
+	} else if len(pairs) > 1 {
 		if same := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return strings.ToLower(p.lemma) != written }); len(same) > 0 {
 			pairs = same
 		}
@@ -413,7 +429,11 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 	if l.skip[p.lemma] {
 		return entryWord{}, linkSkipWord, nil
 	}
-	switch ws := l.words.byLemma[p.lemma+"\t"+p.pos]; len(ws) {
+	ws := l.words.byLemma[p.lemma+"\t"+p.pos]
+	if len(ws) > 1 && l.table != nil {
+		ws = basicFirst(ws)
+	}
+	switch len(ws) {
 	case 0:
 		return entryWord{}, linkNoWord, []string{p.lemma + " (" + p.pos + ")"}
 	case 1:

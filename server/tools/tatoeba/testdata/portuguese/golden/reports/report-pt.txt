@@ -1,5 +1,5 @@
 Tatoeba European Portuguese sentences (#744), downloaded 2026-12-22, version tatoeba@2026-12-22+qinqin@fixture
-rules SHA-256 ae777e19e7ae3aa2774f7e38e8b062fa8629e6414d51e84dc0d4864380821f8b, max 5 per word, 4 to 200 characters
+rules SHA-256 78971365355d92c5692eae7c83fa0ab5c2943b3fb39b6be4b09e655a202d5b07, max 5 per word, 4 to 200 characters
 words: pt-words fixture; form index: pt-forms fixture (51 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 

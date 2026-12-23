@@ -1083,7 +1083,7 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
 | **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 (built, see below) |
 | **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`, `por-eng_links`), the export's tags, user languages and reviews | P6 #744 (built, see below) |
-| **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`, `por-deu_links`) | P6 #744 (built, see below) |
+| **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 2.0 KR (from `ko-words`) | same (`por`, `deu`, `por-deu_links`) | P6 #744 (built, see below) |
 | **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
 | **Portuguese grammar in German** (`pt-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
 | **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German editors, not yet by a person | P16 #749 (bundled) |
@@ -1271,6 +1271,20 @@ labelled as the dictionary's own, not TOPIK (plan ruling 8.6). The fixtures unde
 `server/tools/koreanpacks/testdata/frequency/` and `testdata/wiktionary/` are written for the tests (a list of 19 lines
 and 12 extract lines in the shape of the real files).
 
+The sentence packs `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de` (K6) are built by `go run ./tools/tatoeba
+korean` in the same `korean-packs` workflow: Tatoeba's Korean (`kor`), English and German per-language files, their
+links, tags, user languages and reviews, downloaded on the day (their URLs, sizes and SHA-256 in the run's summary) with
+Tatoeba's downloads page as read then, which must state CC BY 2.0 FR (the build stops otherwise; the statement goes into
+each pack's `ATTRIBUTION.md`). The shared Tatoeba rules apply (orphans, flagged and negatively reviewed sentences and
+deny-listed topics dropped; one pack per translation language). Korean has no form index: each space-separated word,
+punctuation stripped, is led to the `ko-words` headwords by the `ko-lemma` rules, and a sentence is filed under the
+entries of its words (so the filing derives from krdict, CC BY-SA 2.0 KR) only when every word leads to one; a word read
+several ways goes to the entry of the most basic krdict level, then the fewest rules, then a main word before an
+auxiliary, then a noun before a verb, and is not filed when that does not decide (`server/tools/tatoeba/korean_link.go`,
+the `korean` section of its `rules.json`). The teacher review's leave-outs go into `server/tools/tatoeba/skip-ko.tsv`
+(`REVIEW-ko.md`). The test files under `server/tools/tatoeba/testdata/korean/` are written for the tests (six Korean
+sentences, a 16-entry dictionary in the shape of `ko-words`).
+
 `node scripts/check-sources.mjs` holds the packs to this (rule n, `KOREAN_PACKS`): the docs may name them before they
 exist; once a pack with `"language": "ko"` is under `plugins/data` or pinned in `remote-packs.tsv`, it must be declared
 there with its kind, its manifest has no `glossLanguage` (language-only and English packs) or exactly `de` or `es`, its
@@ -1290,8 +1304,8 @@ pinned.
 | **Wiktionary, English meanings** (`enwiktionary-ko-en`) | ko→en (`-`) | The English meanings of `ko-words-wiktionary` | CC BY-SA 4.0 (Wiktionary contributors) | same | K4 |
 | **Korean word frequency (subtitles)** (`ko-frequency`) | language-only (`-`) | Frequency ranks of dictionary words, the space-separated words of the list summed onto their lemmas and particles (pinned in `frequency-pin.json`) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ko/ko_full.txt` | K5a |
 | **Education Hanja** (`ko-hanja`) | language-only (`-`) | The 1,800 Hanja of Korean education (middle school 900 / high school 900) as a levels pack, their Hangul readings | Unicode License v3 (Unihan `kKoreanEducationHanja`, `kHangul`); the split CC BY-SA 4.0 if it comes from Korean Wiktionary | the pinned `unihan` pack; Korean Wiktionary's "한문 교육용 기초 한자 1800" | K9 |
-| **Tatoeba sentences, English** (`ko-sentences-tatoeba-en`) | sentences, en (`-`) | Korean sentences with an English translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`kor`, `eng`) | K6 |
-| **Tatoeba sentences, German** (`ko-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`kor`, `deu`) | K6 |
+| **Tatoeba sentences, English** (`ko-sentences-tatoeba-en`) | sentences, en (`-`) | Korean sentences with an English translation, at most five under each `ko-words` entry, shortest first | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 2.0 KR (from `ko-words`) | `downloads.tatoeba.org/exports/per_language/` (`kor`, `eng`) | K6 |
+| **Tatoeba sentences, German** (`ko-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 2.0 KR (from `ko-words`) | same (`kor`, `deu`) | K6 |
 | **Korean word forms and particles** (`ko-lemma`) | project (`-`) | The rule table that takes particles and endings off a word (갔어요 → 가다); bundled, generated by `go run ./tools/koreanpacks lemma-rules` and checked against krdict's sample forms | CC BY 4.0 (qinqin contributors) | written for qinqin | K3 |
 | **Korean grammar** (`ko-grammar`) | project, English | Grammar lessons ≈ beginner to intermediate, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
 | **Korean grammar in German** (`ko-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
