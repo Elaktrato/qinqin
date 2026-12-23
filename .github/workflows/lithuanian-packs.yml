@@ -128,13 +128,6 @@ jobs:
           go run ./tools/lithuanianpacks frequency --packs "$RUNNER_TEMP/packs" --list "$up/lt_full.txt" --version "$version" --out "$RUNNER_TEMP/packs"
           mv "$RUNNER_TEMP/packs/REPORT-frequency.md" "$RUNNER_TEMP/packs/unmatched.tsv" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT-frequency.md" >> "$GITHUB_STEP_SUMMARY"
-      # The committed theme decks (plugins/data/lt-decks) name lt-words and lt-words-ai words with their accents: a build that drops one
-      # or changes its accents fails here.
-      - name: Check lt-decks against the dictionary packs
-        working-directory: server
-        run: |
-          set -euo pipefail
-          go run ./tools/lithuanianpacks decks --packs "$RUNNER_TEMP/packs" --check | tee -a "$GITHUB_STEP_SUMMARY"
       # Tatoeba publishes its exports at fixed addresses and refreshes them weekly: what this run read is recorded by URL,
       # size and SHA-256 in the summary, the downloads page (its licence statement) goes into the report and the packs'
       # ATTRIBUTION.md, and the release zips are what remote-packs.tsv pins. The per-language files where Tatoeba has
@@ -266,3 +259,11 @@ jobs:
           name: lithuanian-packs-release
           path: ${{ runner.temp }}/release/*.zip
           retention-days: 30
+      # The committed theme decks (plugins/data/lt-decks) name lt-words and lt-words-ai words with their accents: a build
+      # that drops one or changes its accents fails here. Last, after the uploads, so a failing run still leaves the packs
+      # to rerun the decks command with (the Wiktionary extracts are not pinned: an edited accent shows up here).
+      - name: Check lt-decks against the dictionary packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/lithuanianpacks decks --packs "$RUNNER_TEMP/packs" --check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"

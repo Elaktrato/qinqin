@@ -72,7 +72,8 @@ func runDecks(args []string, out io.Writer) error {
 			return err
 		}
 		if !bytes.Equal(got, data) {
-			return fmt.Errorf("%s is not what theme-decks.json and the dictionary packs give: rerun the decks command without --check", *path)
+			return fmt.Errorf("%s is not what theme-decks.json and the dictionary packs give (rerun the decks command without --check): %s",
+				*path, strings.Join(changedLines(got, data, 20), "; "))
 		}
 		fmt.Fprintf(out, "lt-decks: %d entries, every one a word of the dictionary packs with the same accents\n", words)
 		return nil
@@ -166,4 +167,24 @@ func marshalJSON(v any) ([]byte, error) {
 		return nil, err
 	}
 	return buf.Bytes(), nil
+}
+
+// changedLines lists at most limit lines where the committed file and the one the packs give differ, each as its line
+// number with both texts (one entry per line, so a line names the deck word that changed).
+func changedLines(committed, built []byte, limit int) []string {
+	a, b := strings.Split(string(committed), "\n"), strings.Split(string(built), "\n")
+	var out []string
+	for i := 0; i < max(len(a), len(b)) && len(out) < limit; i++ {
+		var x, y string
+		if i < len(a) {
+			x = a[i]
+		}
+		if i < len(b) {
+			y = b[i]
+		}
+		if x != y {
+			out = append(out, fmt.Sprintf("line %d: committed %s, packs give %s", i+1, strings.TrimSpace(x), strings.TrimSpace(y)))
+		}
+	}
+	return out
 }

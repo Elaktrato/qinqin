@@ -36,14 +36,14 @@ func TestThemeDecksFile(t *testing.T) {
 	if err != nil || f.Language != "lt" || len(f.Decks) != 1 {
 		t.Fatalf("Parse = %+v, %v", f, err)
 	}
-	for name, words := range map[string]string{
-		"missing":   `"šuo|noun"`,
-		"spellings": `"kaimas|noun"`,
-		"twice":     `"labas|adjective","labas|adjective"`,
+	for words, want := range map[string]string{
+		`"šuo|noun"`:                          "šuo|noun is no word of the dictionary packs",
+		`"kaimas|noun"`:                       "kaimas|noun has 2 spellings",
+		`"labas|adjective","labas|adjective"`: "labas|adjective twice",
 	} {
 		src := `{"decks":[{"id":"a","title":{"en":"A"},"words":[` + words + `]}]}`
-		if _, _, err := themeDecksFile([]byte(src), heads); err == nil {
-			t.Errorf("%s: %s was accepted", name, words)
+		if _, _, err := themeDecksFile([]byte(src), heads); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: err = %v, want %q", words, err, want)
 		}
 	}
 }
@@ -69,8 +69,8 @@ func TestDecksCheck(t *testing.T) {
 	if err := os.WriteFile(out, []byte("{}\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := run([]string{"decks", "--packs", packs, "--out", out, "--check"}, io.Discard); err == nil {
-		t.Fatal("--check passed on a changed file")
+	if err := run([]string{"decks", "--packs", packs, "--out", out, "--check"}, io.Discard); err == nil || !strings.Contains(err.Error(), "line 2: committed , packs give \"version\": 1,") {
+		t.Fatalf("--check on a changed file: %v", err)
 	}
 	// Without lt-words-ai its word does not resolve.
 	if err := os.RemoveAll(filepath.Join(packs, "lt-words-ai")); err != nil {
