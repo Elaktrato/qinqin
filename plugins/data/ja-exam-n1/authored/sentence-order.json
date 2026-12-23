@@ -727,5 +727,126 @@
 			"en": "返事が 来ないのを 断られたものと 受け取って ほかの人に声を かけてしまった: when no answer came, I took it as a refusal and asked someone else. AをBものと受け取る is to take A to mean B, and 声を goes with かける. The third part is 受け取って.",
 			"ja": "「来ないのを 断られたものと 受け取って ほかの人に声を」の順になる。「返事が」は「来ない」に続く。「AをBものと受け取る」は、AをBだと解釈するという意味で、「声を」は「かけてしまった」につながる。三番目は「受け取って」。"
 		}
+	},
+	{
+		"id": "n1-sentence-order-0033",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "父は、入院する近所の人に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ようになった。",
+		"choices": [
+			"頼まれたのを",
+			"犬の散歩を",
+			"毎朝公園まで歩く",
+			"きっかけに"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "近所の人に 犬の散歩を 頼まれたのを きっかけに 毎朝公園まで歩く ようになった: being asked by a neighbour to walk the dog led to a daily walk to the park. 頼まれた takes 犬の散歩を as its object, をきっかけに follows the nominalised 頼まれたの, and ようになった needs a verb in the dictionary form, 歩く. The third part is きっかけに.",
+			"ja": "「犬の散歩を 頼まれたのを きっかけに 毎朝公園まで歩く」の順になる。「犬の散歩を」は「頼まれた」の目的語で、「頼まれたの」に「をきっかけに」が付く。「ようになった」の前には、辞書形の「歩く」が来る。三番目は「きっかけに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-o-kikkake-ni"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0034",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この券売機の画面は、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ものだ。",
+		"choices": [
+			"基づいて手直しを",
+			"利用者から",
+			"寄せられた苦情に",
+			"重ねてきた"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "利用者から 寄せられた苦情に 基づいて手直しを 重ねてきた ものだ: the screen has been reworked again and again on the basis of complaints from users. 利用者から belongs to 寄せられた, に基づいて needs a noun before it (苦情), and 手直しを is the object of 重ねてきた, which describes もの. The second part is 寄せられた苦情に.",
+			"ja": "「利用者から 寄せられた苦情に 基づいて手直しを 重ねてきた」の順になる。「利用者から」は「寄せられた」にかかり、「苦情に」が「基づいて」につながる。「手直しを」は「重ねてきた」の目的語で、「重ねてきた」が「もの」を修飾する。二番目は「寄せられた苦情に」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-sotte"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0035",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "毎日とまでは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 親心というものだ。",
+		"choices": [
+			"聞かせてほしいと",
+			"願うのが",
+			"せめて月に一度は声を",
+			"言わないが"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "毎日とまでは 言わないが せめて月に一度は声を 聞かせてほしいと 願うのが 親心というものだ: a parent does not ask for every day, but hopes to hear the child's voice at least once a month. とまでは leads to the negative 言わないが, 声を is the object of 聞かせてほしい, and 願う takes the wish with と. The third part is 聞かせてほしいと.",
+			"ja": "「言わないが せめて月に一度は声を 聞かせてほしいと 願うのが」の順になる。「〜とまでは」は「言わないが」という否定につながり、「声を」は「聞かせてほしい」の目的語である。その願いを「と」で受けて「願うのが」が続き、「親心というものだ」で結ぶ。三番目は「聞かせてほしいと」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0036",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "彼があの場で黙っていたのは、余計な ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 考えたからだろう。",
+		"choices": [
+			"誤解されたままでいるほうがいいと",
+			"こじらせる",
+			"くらいなら",
+			"ことを言って話を"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "余計な ことを言って話を こじらせる くらいなら 誤解されたままでいるほうがいいと 考えた: he thought it better to stay misunderstood than to say something needless and make matters worse. 余計な needs the noun こと, 話を goes with こじらせる, Vるくらいなら…ほうがいい is a set pattern, and と leads to 考えた. The second part is こじらせる.",
+			"ja": "「ことを言って話を こじらせる くらいなら 誤解されたままでいるほうがいいと」の順になる。「余計な」は「こと」を修飾し、「話をこじらせる」とつながる。「〜くらいなら…ほうがいい」は、〜よりは…のほうがまだよいという意味で、その考えを「と」で受けて「考えた」に続く。二番目は「こじらせる」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0037",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "優勝こそ ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 成績だ。",
+		"choices": [
+			"部員が十人に満たない",
+			"逃したが",
+			"胸を張っていい",
+			"チームとしては"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "優勝こそ 逃したが 部員が十人に満たない チームとしては 胸を張っていい 成績だ: they missed the title, but for a team with fewer than ten members it is a result to be proud of. 〜こそ…が makes a concession, 部員が十人に満たない describes チーム, and 胸を張っていい describes 成績. The third part is チームとしては.",
+			"ja": "「逃したが 部員が十人に満たない チームとしては 胸を張っていい」の順になる。「優勝こそ逃したが」は、優勝できなかったことを認めたうえで、後の評価につなげる言い方である。「部員が十人に満たない」は「チーム」を、「胸を張っていい」は「成績」を修飾する。三番目は「チームとしては」。"
+		}
 	}
 ]

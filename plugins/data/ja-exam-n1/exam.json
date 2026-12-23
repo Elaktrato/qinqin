@@ -1033,6 +1033,144 @@
 			}
 		},
 		{
+			"id": "n1-kanji-reading-0040",
+			"section": "vocab",
+			"type": "kanji-reading",
+			"stem": "大きなくしゃみをした__拍子__に、眼鏡が外れて床に落ちた。",
+			"choices": [
+				"はくし",
+				"ひょうじ",
+				"はくしゅ",
+				"ひょうし"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "拍子 is read ひょうし. It means a beat in music, and in the form 〜た拍子に 'just as, at the moment of doing'. 拍 is はく in 拍手 (はくしゅ, applause), which is where はくし and はくしゅ come from, but it is ひょう in 拍子. ひょうじ is 表示 (display); 子 is not voiced in this word.",
+				"ja": "「拍子」は「ひょうし」と読む。音楽のリズムのほか、「〜た拍子に」の形で「〜したはずみに」という意味を表す。「拍」は「拍手（はくしゅ）」では「はく」と読むが、この語では「ひょう」となるので、「はくし」「はくしゅ」は合わない。「ひょうじ」は「表示」で、この語の「子」は濁らない。"
+			},
+			"tests": {
+				"word": {
+					"form": "拍子",
+					"reading": "ひょうし"
+				}
+			}
+		},
+		{
+			"id": "n1-kanji-reading-0041",
+			"section": "vocab",
+			"type": "kanji-reading",
+			"stem": "干したしいたけには、うま味が__凝縮__されている。",
+			"choices": [
+				"ぎしゅく",
+				"あっしゅく",
+				"ぎょうしゅく",
+				"きょうしゅく"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "凝縮 is read ぎょうしゅく: being condensed, concentrated into something small. きょうしゅく is 恐縮 (feeling obliged or embarrassed). ぎしゅく gives 凝 the reading of its right-hand part 疑 (ぎ). あっしゅく is 圧縮 (compression), close in meaning but written with 圧.",
+				"ja": "「凝縮」は「ぎょうしゅく」と読み、散らばっていたものや成分が一か所に縮まって濃くなることを表す。「きょうしゅく」は「恐縮」で、申し訳なく思うこと。「ぎしゅく」は、「凝」の右側の「疑」につられた読み方である。「あっしゅく」は「圧縮」で、意味は近いが、「凝」ではなく「圧」を使う別の語である。"
+			},
+			"tests": {
+				"word": {
+					"form": "凝縮",
+					"reading": "ぎょうしゅく"
+				}
+			}
+		},
+		{
+			"id": "n1-kanji-reading-0042",
+			"section": "vocab",
+			"type": "kanji-reading",
+			"stem": "展示室には、明治から現代に至る看板の__変遷__を示す写真が並んでいる。",
+			"choices": [
+				"へんてん",
+				"へんせん",
+				"へんかん",
+				"へんぜん"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "変遷 is read へんせん: the changes something goes through over the years. へんかん is 変換 (conversion) or 返還 (return); 遷 looks like 還, which is read かん. へんてん is 変転 (constant change), close in meaning but a different word. 遷 is せん, as in 遷都 (せんと), and is not voiced in this word, so へんぜん is wrong.",
+				"ja": "「変遷」は「へんせん」と読み、時とともに移り変わることを表す。「へんかん」は「変換」や「返還」の読み方で、「遷」と形の似た「還」と取り違えたもの。「へんてん」は「変転」で、意味は近いが別の語である。「遷」は「遷都（せんと）」と同じく「せん」で、この語では濁らないので、「へんぜん」も誤り。"
+			},
+			"tests": {
+				"word": {
+					"form": "変遷",
+					"reading": "へんせん"
+				}
+			}
+		},
+		{
+			"id": "n1-kanji-reading-0043",
+			"section": "vocab",
+			"type": "kanji-reading",
+			"stem": "縁側で茶を飲む夕方のひとときが、祖父にとって何よりの__憩い__だった。",
+			"choices": [
+				"いこい",
+				"つどい",
+				"さいわい",
+				"うれい"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "憩い is read いこい: rest and relaxation. つどい is 集い (a gathering); 憩いの場 and 集いの場 are both common, so the two are easily mixed up. さいわい is 幸い (good fortune) and うれい is 憂い (sorrow, anxiety), written with a character that looks rather like 憩.",
+				"ja": "「憩い」は「いこい」と読み、ゆったりとくつろいで休むことを表す。「つどい」は「集い」で、人々が集まること。「憩いの場」「集いの場」のように似た使い方をするので混同しやすいが、別の語である。「さいわい」は「幸い」で、幸せなこと、「うれい」は、字の形がやや似ている「憂い」で、悲しみや心配を表す。"
+			},
+			"tests": {
+				"word": {
+					"form": "憩い",
+					"reading": "いこい"
+				}
+			}
+		},
+		{
+			"id": "n1-kanji-reading-0044",
+			"section": "vocab",
+			"type": "kanji-reading",
+			"stem": "輸入に頼るこの工場の利益は、__為替__の変動に大きく左右される。",
+			"choices": [
+				"りょうがえ",
+				"かわせ",
+				"いたい",
+				"ためがえ"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "為替 is read かわせ, a special reading of the word as a whole: money exchange, here the exchange rate between currencies. りょうがえ is 両替 (changing money), related in meaning but another word. ためがえ and いたい read the characters one by one (為 ため or い as in 行為, 替 かえ or たい as in 代替), which does not work for this word.",
+				"ja": "「為替」は語全体で「かわせ」と読む特別な読み方で、ここでは異なる通貨を交換するときの相場を指す。「りょうがえ」は「両替」で、意味は関係するが別の語である。「ためがえ」は訓読み、「いたい」は「行為」の「い」と「代替」の「たい」を並べたものだが、この語は一字ずつの読み方では読まない。"
+			},
+			"tests": {
+				"word": {
+					"form": "為替",
+					"reading": "かわせ"
+				}
+			}
+		},
+		{
+			"id": "n1-kanji-reading-0045",
+			"section": "vocab",
+			"type": "kanji-reading",
+			"stem": "この資料室の古文書は、事前に申請すれば誰でも__閲覧__できる。",
+			"choices": [
+				"かんらん",
+				"かいらん",
+				"せつらん",
+				"えつらん"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "閲覧 is read えつらん: looking at books or documents, for example in a library. かんらん is 観覧 (watching a show or viewing exhibits), かいらん is 回覧 (passing a document round). せつらん takes 閲 for 説 (せつ), which shares a component with it.",
+				"ja": "「閲覧」は「えつらん」と読み、図書や書類などを調べたり読んだりすることを表す。「かんらん」は「観覧」で、催し物などを見ること、「かいらん」は「回覧」で、文書などを順に回して見ることを表す。「せつらん」は、「閲」を、同じ部分を持つ「説（せつ）」と取り違えた読み方である。"
+			},
+			"tests": {
+				"word": {
+					"form": "閲覧",
+					"reading": "えつらん"
+				}
+			}
+		},
+		{
 			"id": "n1-context-0001",
 			"section": "vocab",
 			"type": "context",
@@ -2022,6 +2160,167 @@
 			}
 		},
 		{
+			"id": "n1-context-0046",
+			"section": "vocab",
+			"type": "context",
+			"stem": "離れて暮らす三人の息子とそろって食卓を囲むことが、伯父の長年の（　　）だった。",
+			"choices": [
+				"念願",
+				"意欲",
+				"懇願",
+				"請願"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "長年の念願: something one has wished for with all one's heart for many years. 懇願 is begging someone earnestly and 請願 is a formal petition to the authorities; both are acts directed at someone, not a wish one carries for years. 意欲 is the will to do something actively (学習意欲), and does not name the thing wished for.",
+				"ja": "「念願」は、長い間心にかけて強く願ってきたことで、「長年の念願」のように使う。「懇願」は人に熱心に頼み込むこと、「請願」は役所や議会などに文書で願い出ることで、どちらも相手に対する行為であり、長年心に抱いてきた願いそのものは表さない。「意欲」は「学習意欲」のように、進んで何かをしようとする気持ちのことで、願っている内容を指すことはできない。"
+			},
+			"tests": {
+				"word": {
+					"form": "念願",
+					"reading": "ねんがん"
+				}
+			}
+		},
+		{
+			"id": "n1-context-0047",
+			"section": "vocab",
+			"type": "context",
+			"stem": "地元から反対の声も上がったが、会社は赤字の続く工場の閉鎖に（　　）。",
+			"choices": [
+				"打ち切った",
+				"押し切った",
+				"踏み切った",
+				"割り切った"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "〜に踏み切る: to take the plunge and go ahead with a difficult step. 押し切る is used as 反対を押し切る (to override opposition), so what one pushes through is the opposition, not the closure. 打ち切る is to break something off partway, and 割り切る is to take a practical view without letting feelings interfere.",
+				"ja": "「〜に踏み切る」は、迷った末に思い切って実行に移すこと。「押し切る」は「反対を押し切る」のように、反対などを退けて物事を進めることを表し、閉鎖という行動そのものを実行に移す意味にはならない。「打ち切る」は途中でやめること、「割り切る」は感情を交えず、そういうものだと考えることを表す。"
+			},
+			"tests": {
+				"word": {
+					"form": "踏み切る",
+					"reading": "ふみきる"
+				}
+			}
+		},
+		{
+			"id": "n1-context-0048",
+			"section": "vocab",
+			"type": "context",
+			"stem": "若者が新聞を読まなくなったのは携帯電話のせいだと決めつけるのは、いささか（　　）ではないか。",
+			"choices": [
+				"抽象的",
+				"短絡的",
+				"打算的",
+				"断片的"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "短絡的: jumping to a conclusion by linking cause and effect too simply, which is what blaming the phone alone does. 断片的 is fragmentary (of knowledge or memory), 抽象的 is abstract and lacking concreteness, although the phone is quite a concrete cause to name, and 打算的 is calculating, acting for one's own gain.",
+				"ja": "「短絡的」は、筋道をよく考えず、原因と結果を簡単に結び付けてしまう様子。携帯電話だけを原因と決めつけることに合う。「断片的」は知識や記憶が切れ切れな様子、「抽象的」は具体性を欠く様子で、原因として具体的な物を挙げているこの文には合わない。「打算的」は、自分の損得を考えて行動する様子である。"
+			},
+			"tests": {
+				"word": {
+					"form": "短絡的",
+					"reading": "たんらくてき"
+				}
+			}
+		},
+		{
+			"id": "n1-context-0049",
+			"section": "vocab",
+			"type": "context",
+			"stem": "その食堂は、「残しても構いません」を合言葉に（　　）、小食の客にも喜ばれている。",
+			"choices": [
+				"携えて",
+				"抱えて",
+				"掲げて",
+				"構えて"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "〜を合言葉に掲げる: to hold something up publicly as one's motto or principle. 抱える is to hold in one's arms or be burdened with (問題を抱える), 構える is to set up or take a stance (店を構える), and 携える is to carry along with one; none of them means putting a principle before the public.",
+				"ja": "「〜を合言葉に掲げる」は、方針や主張を人々の前にはっきり示すこと。「抱える」は「問題を抱える」のように負担となるものを持つこと、「構える」は「店を構える」のように整った形で設けることや、ある姿勢をとること、「携える」は手に持ったり身に付けたりして行くことで、方針を世間に示すという意味にはならない。"
+			},
+			"tests": {
+				"word": {
+					"form": "掲げる",
+					"reading": "かかげる"
+				}
+			}
+		},
+		{
+			"id": "n1-context-0050",
+			"section": "vocab",
+			"type": "context",
+			"stem": "長寿の表彰を受けるよう勧められた祖母は、ただ長生きしただけだからと、笑って（　　）した。",
+			"choices": [
+				"辞退",
+				"脱退",
+				"辞任",
+				"撤退"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "辞退する: to decline politely something that one has been offered, here an award. 辞任 is resigning from a post one holds, 脱退 is leaving an organisation, and 撤退 is pulling out of a place or a business; the grandmother has no post, group or position to leave.",
+				"ja": "「辞退」は、与えられるものや勧められたことを、遠慮して断ること。「辞任」は就いている役職を自分から辞めること、「脱退」は所属する団体を抜けること、「撤退」は軍隊や企業などが、いた場所や事業から引き揚げることで、いずれも勧められた表彰を断ることには使わない。"
+			},
+			"tests": {
+				"word": {
+					"form": "辞退",
+					"reading": "じたい"
+				}
+			}
+		},
+		{
+			"id": "n1-context-0051",
+			"section": "vocab",
+			"type": "context",
+			"stem": "引っ越し業者の二人は荷物を（　　）と運び出し、一時間もかからずに作業を終えた。",
+			"choices": [
+				"すらすら",
+				"こつこつ",
+				"はきはき",
+				"てきぱき"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "てきぱきと: briskly and efficiently, one task after another. すらすら describes speaking, reading or solving something without a hitch, はきはき a clear and lively way of speaking, and こつこつ steady effort over a long time, which does not fit a job done in under an hour.",
+				"ja": "「てきぱき」は、物事を手際よく次々に片づける様子。「すらすら」は、話す、読む、解くなどが滞りなく進む様子で、荷物を運ぶ様子には合わない。「はきはき」は話し方や態度がはっきりしている様子。「こつこつ」は地道に努力を続ける様子なので、一時間足らずで終えた作業には合わない。"
+			},
+			"tests": {
+				"word": {
+					"form": "てきぱき",
+					"reading": "てきぱき"
+				}
+			}
+		},
+		{
+			"id": "n1-context-0052",
+			"section": "vocab",
+			"type": "context",
+			"stem": "新しい校歌作りは、歌詞の一言一言に注文が付き、（　　）している。",
+			"choices": [
+				"難航",
+				"遭難",
+				"転落",
+				"逆行"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "難航する: (of work, talks and so on) to run into difficulties and make slow progress. 遭難 is meeting with disaster at sea or in the mountains, 逆行 is going against the current direction, and 転落 is falling, literally or in rank (首位から転落する); none describes work that makes little progress.",
+				"ja": "「難航」は、作業や交渉などが障害のために思うように進まないこと。「遭難」は山や海で災難に遭うこと、「逆行」は「時代に逆行する」のように、本来の流れとは反対の方向に進むこと、「転落」は高い所から落ちることや、「首位から転落する」のように地位や順位が急に下がることを表し、作業がなかなか進まないことは表せない。"
+			},
+			"tests": {
+				"word": {
+					"form": "難航",
+					"reading": "なんこう"
+				}
+			}
+		},
+		{
 			"id": "n1-paraphrase-0003",
 			"section": "vocab",
 			"type": "paraphrase",
@@ -2850,6 +3149,144 @@
 			}
 		},
 		{
+			"id": "n1-paraphrase-0039",
+			"section": "vocab",
+			"type": "paraphrase",
+			"stem": "友人が海の近くに建てたのは、__こぢんまりとした__家だった。",
+			"choices": [
+				"目立たず人に知られない",
+				"小さいがよくまとまった",
+				"質素で飾り気のない",
+				"古風で落ち着いた"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "こぢんまりとした: small but neat and pleasantly compact, so 小さいがよくまとまった. 質素で飾り気のない (plain and unadorned), 古風で落ち着いた (old-style and calm) and 目立たず人に知られない (inconspicuous and unknown) could all describe such a house, but none of them says that it is small and well arranged.",
+				"ja": "「こぢんまり」は、小さいながらも程よくまとまっている様子で、「小さいがよくまとまった」が最も近い。「質素で飾り気のない」「古風で落ち着いた」「目立たず人に知られない」も家の説明として文には入るが、規模が小さくてまとまりがよいという意味は含まない。"
+			},
+			"tests": {
+				"word": {
+					"form": "こぢんまり",
+					"reading": "こぢんまり"
+				}
+			}
+		},
+		{
+			"id": "n1-paraphrase-0040",
+			"section": "vocab",
+			"type": "paraphrase",
+			"stem": "向かいの家の犬が、朝から__しきりに__ほえている。",
+			"choices": [
+				"けたたましく",
+				"甘えるように",
+				"ひっきりなしに",
+				"おびえたように"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "しきりに: again and again, with hardly a break, so ひっきりなしに. けたたましく is loudly and shrilly, おびえたように is as if frightened, and 甘えるように is as if wanting affection. They all describe how a dog might bark, but none expresses repetition.",
+				"ja": "「しきりに」は、同じことが絶え間なく繰り返される様子で、「ひっきりなしに」が近い。「けたたましく」は声や音が鋭くやかましい様子、「おびえたように」は怖がっている様子、「甘えるように」はかまってほしそうな様子を表す。どれも犬のほえ方の説明にはなるが、繰り返しの意味はない。"
+			},
+			"tests": {
+				"word": {
+					"form": "頻りに",
+					"reading": "しきりに"
+				}
+			}
+		},
+		{
+			"id": "n1-paraphrase-0041",
+			"section": "vocab",
+			"type": "paraphrase",
+			"stem": "味に関する限り、向かい合う二軒のそばは__互角だ__と常連客は言う。",
+			"choices": [
+				"申し分がない",
+				"どこにも引けを取らない",
+				"まだ物足りない",
+				"ほとんど差がない"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "互角だ: evenly matched, so ほとんど差がない. 申し分がない is leaving nothing to be desired and まだ物足りない still not good enough; both judge the level, not the gap between the two. どこにも引けを取らない means being second to nobody, which compares the two with all other shops, not with each other.",
+				"ja": "「互角」は、互いの力に優劣の差がないこと。「申し分がない」は不満な点がないこと、「まだ物足りない」は十分ではないことで、どちらも水準の高低を言うだけで、二軒の差には触れていない。「どこにも引けを取らない」は、ほかのどの店にも劣らないという意味で、二軒の味が同じ程度であることは表さない。"
+			},
+			"tests": {
+				"word": {
+					"form": "互角",
+					"reading": "ごかく"
+				}
+			}
+		},
+		{
+			"id": "n1-paraphrase-0042",
+			"section": "vocab",
+			"type": "paraphrase",
+			"stem": "祖母の親切はありがたいが、会うたびに見合いを勧められるのには__閉口している__。",
+			"choices": [
+				"困り果てている",
+				"腹を立てている",
+				"返事をせずにいる",
+				"感心している"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "閉口する: to be at a loss, to be fed up with something one can do nothing about, so 困り果てている. 腹を立てている is being angry, a different feeling. 返事をせずにいる takes the characters literally (closing one's mouth), but here the word does not mean staying silent. 感心している is being impressed, which does not follow from ありがたいが.",
+				"ja": "「閉口する」は、どうにもならずに困ってしまうこと。「腹を立てている」は怒りを表し、困ることとは異なる。「返事をせずにいる」は「口を閉じる」という字面どおりの解釈だが、ここでは黙っていることを表すのではない。「感心している」は、立派だと心を動かされることで、「ありがたいが」の後に続く、困った気持ちとは合わない。"
+			},
+			"tests": {
+				"word": {
+					"form": "閉口",
+					"reading": "へいこう"
+				}
+			}
+		},
+		{
+			"id": "n1-paraphrase-0043",
+			"section": "vocab",
+			"type": "paraphrase",
+			"stem": "駅前の二軒の菓子店は、創業以来、何かにつけて__張り合って__きた。",
+			"choices": [
+				"商売を支え合って",
+				"相手の悪口を言って",
+				"町の話題になって",
+				"対抗意識を燃やして"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "張り合う: to compete with each other, each trying not to lose, so 対抗意識を燃やして (burning with rivalry). 相手の悪口を言って is speaking ill of each other, which rivals may or may not do, 商売を支え合って is supporting each other's business, the opposite attitude, and 町の話題になって is being talked about in town, which says nothing about how the two shops treat each other.",
+				"ja": "「張り合う」は、互いに負けまいとして競うことで、「対抗意識を燃やして」が最も近い。「相手の悪口を言って」は相手をけなすことで、競い合うこととは別である。「商売を支え合って」は助け合うことで、反対の態度になる。「町の話題になって」は人々のうわさや評判になることで、二つの店が互いにどう向き合ってきたかは表さない。"
+			},
+			"tests": {
+				"word": {
+					"form": "張り合う",
+					"reading": "はりあう"
+				}
+			}
+		},
+		{
+			"id": "n1-paraphrase-0044",
+			"section": "vocab",
+			"type": "paraphrase",
+			"stem": "担当者は、これまでの__画一的な__支援では高齢者の暮らしを支えきれないと語った。",
+			"choices": [
+				"お金だけに頼った",
+				"誰に対しても同じ",
+				"一時しのぎの",
+				"形ばかりの"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "画一的な: uniform, treating every case in the same way without regard to differences, so 誰に対しても同じ. 一時しのぎの is makeshift, お金だけに頼った is relying on money alone, and 形ばかりの is token, without substance. All are plausible faults of a support scheme, but none is about uniformity.",
+				"ja": "「画一的」は、それぞれの違いを考えず、すべてを同じように扱う様子で、「誰に対しても同じ」が近い。「一時しのぎの」はその場だけを何とか切り抜ける様子、「お金だけに頼った」は手段の偏り、「形ばかりの」は中身を伴わない様子を表す。どれも支援の欠点にはなるが、一律であるという意味はない。"
+			},
+			"tests": {
+				"word": {
+					"form": "画一的",
+					"reading": "かくいつてき"
+				}
+			}
+		},
+		{
 			"id": "n1-usage-0003",
 			"section": "vocab",
 			"type": "usage",
@@ -3674,6 +4111,144 @@
 				"word": {
 					"form": "実費",
 					"reading": "じっぴ"
+				}
+			}
+		},
+		{
+			"id": "n1-usage-0039",
+			"section": "vocab",
+			"type": "usage",
+			"stem": "手薄",
+			"choices": [
+				"今年は雨の降る日が手薄で、夏の水不足が心配されている。",
+				"今から申し込んでも、席が取れる見込みは手薄だろう。",
+				"社員の多くが展示会の準備に駆り出され、電話の応対が手薄になっていた。",
+				"このコートは手薄なので、真冬に着ると寒くてたまらない。"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "手薄: having too few people (or goods, or money) at hand to do something properly. A coat made of thin cloth is 薄手, a word with the same two characters in reverse. A poor chance is 見込みが薄い, and rainy days being few is simply 少ない.",
+				"ja": "「手薄」は、人手や手元の品物などが少なくて十分でないこと。生地が薄いコートは、漢字の順序が逆の「薄手」である。可能性が小さいことは「見込みが薄い」、雨の日があまりないことは、単に「少ない」と言う。"
+			},
+			"tests": {
+				"word": {
+					"form": "手薄",
+					"reading": "てうす"
+				}
+			}
+		},
+		{
+			"id": "n1-usage-0040",
+			"section": "vocab",
+			"type": "usage",
+			"stem": "節度",
+			"choices": [
+				"この古い橋を渡れる車の重さには、五トンまでという節度がある。",
+				"失敗したといっても、笑って済ませられる節度のものだった。",
+				"名前を出さずに書き込める場だからこそ、節度を守って発言したい。",
+				"定年という人生の節度に、夫婦で船の旅に出ることにした。"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "節度: moderation, keeping one's behaviour within proper bounds. How serious a failure is, is its 程度. The greatest weight a bridge may carry is a 限度 or 制限. A turning point in life such as retirement is a 節目.",
+				"ja": "「節度」は、行き過ぎにならない、ちょうどよい程度を守ること。人の言動について使う。失敗の重さの度合いは「程度」、車の重さについて定められた上限は「限度・制限」、定年のような人生の区切りは「節目」と言う。"
+			},
+			"tests": {
+				"word": {
+					"form": "節度",
+					"reading": "せつど"
+				}
+			}
+		},
+		{
+			"id": "n1-usage-0041",
+			"section": "vocab",
+			"type": "usage",
+			"stem": "色あせる",
+			"choices": [
+				"秋が深まり、山の木々が赤や黄色に色あせてきた。",
+				"事故の知らせを聞いて、母の顔はみるみる色あせた。",
+				"水を入れすぎて、せっかくのカレーの味が色あせてしまった。",
+				"店先の日よけは、長年日光にさらされて、すっかり色あせていた。"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "色あせる: (of a colour) to fade, and figuratively to lose its freshness or appeal. A face turning pale with shock is 青ざめる. Leaves turning red and yellow are gaining colour: 色づく. A taste getting weaker because of added water is 薄まる or 薄くなる.",
+				"ja": "「色あせる」は、時間がたって色が薄くなること。比喩的に、魅力や新鮮さが失われることも表す。ショックで顔の血の気が引くことは「青ざめる」、葉が赤や黄色になることは「色づく」、水を加えて味が弱くなることは「薄まる・薄くなる」と言う。"
+			},
+			"tests": {
+				"word": {
+					"form": "色褪せる",
+					"reading": "いろあせる"
+				}
+			}
+		},
+		{
+			"id": "n1-usage-0042",
+			"section": "vocab",
+			"type": "usage",
+			"stem": "一任",
+			"choices": [
+				"留守の間に届いた荷物は、隣の家に一任してもらっている。",
+				"当日の昼食については、店選びから注文まで田中さんに一任することになった。",
+				"彼は来月から、駅前にできる新しい支店の店長に一任される。",
+				"今回の事故の責任は、機械を作った会社が一任すべきだ。"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "一任する: to leave a decision or matter entirely to someone. Having a neighbour keep a parcel is 預かってもらう. A company bears responsibility: 責任を負う. Being appointed manager is 任命される.",
+				"ja": "「一任」は、物事の判断や処理をすべて人に任せること。荷物を保管してもらうことは「預かってもらう」、責任を引き受けることは「責任を負う」、役職に就くよう命じられることは「任命される」と言う。"
+			},
+			"tests": {
+				"word": {
+					"form": "一任",
+					"reading": "いちにん"
+				}
+			}
+		},
+		{
+			"id": "n1-usage-0043",
+			"section": "vocab",
+			"type": "usage",
+			"stem": "円滑",
+			"choices": [
+				"日頃の訓練の成果で、停電の際も乗客の誘導は円滑に行われた。",
+				"若い頃は怒りっぽかった部長も、年を取ってずいぶん円滑になった。",
+				"急な頼みだったのに、彼女は嫌な顔一つせず、円滑に引き受けてくれた。",
+				"あの夫婦は、結婚して三十年たった今も仲がよく、円滑だ。"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "円滑: (of work, talks or other proceedings) going smoothly without trouble. A couple who live in harmony are 円満. Agreeing to a request gladly is 快く引き受ける. A person who has mellowed with age has 丸くなった.",
+				"ja": "「円滑」は、物事が滞りなく順調に進む様子で、「円滑に進む」「円滑な運営」のように使う。夫婦の仲がよいことは「円満」、頼みを気持ちよく引き受ける様子は「快く」、年を取って性格が穏やかになることは「丸くなる」と言う。"
+			},
+			"tests": {
+				"word": {
+					"form": "円滑",
+					"reading": "えんかつ"
+				}
+			}
+		},
+		{
+			"id": "n1-usage-0044",
+			"section": "vocab",
+			"type": "usage",
+			"stem": "合致",
+			"choices": [
+				"二つの川は、この町の南で合致して海へ流れ込んでいる。",
+				"業績の悪化した二つの銀行は、来年の春に合致することになった。",
+				"楽器が弾けて駅にも近いという条件に合致する部屋は、一つしかなかった。",
+				"初対面の二人は釣りの話で合致し、その日のうちに旅行の約束までした。"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "合致する: to agree exactly with a condition, aim or fact. Two rivers joining is 合流する, two banks becoming one is 合併する, and two people hitting it off at once is 意気投合する.",
+				"ja": "「合致」は、内容や条件、目的などがぴったり一致すること。川が一つになることは「合流」、会社や銀行が一つになることは「合併」、人と人とがすぐに気が合って親しくなることは「意気投合」と言う。"
+			},
+			"tests": {
+				"word": {
+					"form": "合致",
+					"reading": "がっち"
 				}
 			}
 		},
@@ -4797,6 +5372,191 @@
 			}
 		},
 		{
+			"id": "n1-grammar-form-0064",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "居眠りをしていて危うく終点まで運ばれる（　　）、隣に座っていた見知らぬ人が起こしてくれた。",
+			"choices": [
+				"あまり",
+				"はずみに",
+				"どころか",
+				"ところを"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "Vるところを: just when something was about to happen, someone stepped in. With 危うく it says that the speaker was nearly carried to the terminus but was woken in time. どころか (far from) denies what comes before it, あまり gives an excess as the reason (心配するあまり), and はずみに means on the spur of a movement (転んだはずみに); none describes being rescued at the critical point.",
+				"ja": "「〜ところを」は、ある状況になりかけた、まさにその場面で、別の人の行為などが加わることを表す。「危うく」と合わせて、乗り過ごす寸前に起こしてもらったことを述べている。「どころか」は前の内容を強く否定する言い方、「あまり」は「心配するあまり」のように、程度が過ぎたことを理由とする言い方、「はずみに」は「転んだはずみに」のように、動作の勢いで別のことが起こる言い方で、寸前で助けられたことは表せない。"
+			},
+			"tests": {
+				"grammar": "ja-grammar:n1-tokoro-wo"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0065",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "その俳優は、出番こそ短い（　　）、見る者の記憶に長く残る演技を見せた。",
+			"choices": [
+				"ばかりに",
+				"ながらも",
+				"とあれば",
+				"だけあって"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "〜ながらも: although. The part is short, and yet the acting stays in the memory; こそ sets up the same contrast. ばかりに (just because) leads to a bad result, とあれば (if it is the case that) states a condition, and だけあって (as one would expect of) needs a cause that naturally leads to the result.",
+				"ja": "「〜ながらも」は「〜けれども」という逆接を表す。出番は短いのに記憶に残る、という関係で、「こそ」も後の内容との対比を強めている。「ばかりに」は、それだけが原因で悪い結果になったことを表す。「とあれば」は、そういう事情ならという条件、「だけあって」は、それにふさわしい結果になることを表し、短いことと記憶に残ることの対比にならない。"
+			},
+			"tests": {
+				"grammar": "ja-grammar:n1-nagaramo"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0066",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "事実を隠したまま会見を打ち切るとは、人の命を預かる企業に（　　）対応だ。",
+			"choices": [
+				"あるまじき",
+				"あるかなきかの",
+				"あってしかるべき",
+				"あらんかぎりの"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "NにあるまじきN: unbecoming, something that must not be done by one in that position. あってしかるべき is the reverse, something that ought to be there. あるかなきかの means barely perceptible (あるかなきかの風), and あらんかぎりの means with all one has (あらんかぎりの力); neither passes judgement on a company's conduct.",
+				"ja": "「〜にあるまじき」は、その立場の者として、あってはならないという強い非難を表す。「あってしかるべき」は、あるのが当然だという意味で、反対の評価になる。「あるかなきかの」は「あるかなきかの風」のように、あるかどうかわからないほどかすかな様子、「あらんかぎりの」は「あらんかぎりの力」のように、持っているすべてという意味で、企業の対応を非難する言い方にはならない。"
+			},
+			"tests": {
+				"grammar": "ja-grammar:n1-majiki"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0067",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "観客席の床に穴が開く（　　）、市はようやく体育館の改修に重い腰を上げた。",
+			"choices": [
+				"に至って",
+				"までもなく",
+				"に先立って",
+				"につけ"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "Vるに至って: only when things have come to the point of. It goes with ようやく: the city acted only once the floor had given way. に先立って means before, as a preparation, につけ means whenever one sees or hears something, and までもなく means without even needing to; none expresses that an extreme stage was reached first.",
+				"ja": "「〜に至って」は、ある重大な段階になって初めて、という意味で、「ようやく」とよく合う。「に先立って」は、あることを行う前にという意味なので、穴が開いてからやっと動いたという内容にならない。「につけ」は「見るにつけ」のように、そのたびにある気持ちになること、「までもなく」は、そうする必要もないことを表す。"
+			},
+			"tests": {
+				"grammar": "ja-grammar:n1-niitatte"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0068",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "普段は頼りない兄だが、魚をさばくこと（　　）、本職の料理人にも引けを取らない。",
+			"choices": [
+				"にしては",
+				"にかけては",
+				"に際しては",
+				"をもってしては"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "Nにかけては: when it comes to N, used to praise a particular skill. にしては judges something against an expectation (初めてにしては上手だ), に際しては means on the occasion of, and をもってしては means even with such means; none of them marks the field in which the brother excels.",
+				"ja": "「〜にかけては」は、ある分野や能力について、誰にも負けないほど優れていると述べる言い方。「にしては」は「初めてにしては上手だ」のように、予想される程度と違うことを表す。「に際しては」は、特別なことをする時にという意味、「をもってしては」は、それを手段として使ってもという意味で、兄が得意な分野を示すことはできない。"
+			},
+			"tests": {
+				"grammar": "ja-grammar:n2-ni-kakete-wa"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0069",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "（取引先との電話で）\n「弊社の社長の森が、一度ぜひお目にかかりたいと（　　）。」",
+			"choices": [
+				"伺っております",
+				"存じております",
+				"申しております",
+				"おっしゃっております"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "The president belongs to the speaker's own company, so towards a client his words are reported with the humble 申す: 申しております. おっしゃっております raises one's own president before an outsider. 伺っております (I have heard) would be humble about the speaker, who heard it from the president, and so would again raise him; 存じております means I know, and does not report what someone said.",
+				"ja": "森は話し手と同じ会社の人なので、社長であっても、社外の人に対しては謙譲語の「申す」を使う。「おっしゃっております」では、身内を取引先に対して高めることになる。「伺っております」は、自分が森から聞いたことをへりくだって言う形で、やはり身内の森を高めてしまう。「存じております」は「知っている」という意味で、人の発言を伝えることはできない。"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0070",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "どんなに慎重に下書きをしても、清書の途中で墨を（　　）。",
+			"choices": [
+				"こぼしてしまわんばかりだ",
+				"こぼしてしまうまでもない",
+				"こぼしてしまうに限る",
+				"こぼしてしまえばそれまでだ"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "〜ばそれまでだ: if that happens, it is all over and everything before it was for nothing. It matches どんなに〜ても. までもない is there is no need to, に限る is nothing is better than, and んばかりだ is almost as if about to; spilling ink is not something one would call unnecessary or best, and んばかり does not say that the draft was wasted.",
+				"ja": "「〜ばそれまでだ」は、もしそうなったら、それまでの努力がすべて無駄になるという意味で、「どんなに〜ても」と合う。「までもない」はその必要がないこと、「に限る」はそうするのが一番よいことを表し、墨をこぼすという失敗には合わない。「んばかりだ」は、今にもそうしそうな様子を表すだけで、下書きが無駄になるという意味にはならない。"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0071",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "今の待遇に満足しているわけではない。（　　）、思い切って会社を辞めるだけの覚悟もない。",
+			"choices": [
+				"それゆえ",
+				"さりとて",
+				"さもないと",
+				"すなわち"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "さりとて: and yet, even so. It accepts the first statement but denies the step one would expect from it: not satisfied, yet not ready to leave. すなわち (that is) restates the same thing, それゆえ (therefore) would make dissatisfaction the reason for having no resolve, and さもないと (otherwise) needs a warning about what will happen.",
+				"ja": "「さりとて」は「そうかといって」という意味で、前の内容を認めながら、そこから予想される行動も取れないと述べるときに使う。不満はあるが、辞める覚悟もないという流れに合う。「すなわち」は同じことを言い換える語、「それゆえ」は前の内容を理由とする語で、不満があることが、覚悟のない理由になってしまう。「さもないと」は、そうしなければ悪い結果になると述べるときに使う。"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0072",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "片づけを始めてはみたものの、物が多すぎて、どこから手を付け（　　）、さっぱり見当がつかない。",
+			"choices": [
+				"たものやら",
+				"ようものなら",
+				"たものだから",
+				"たものなら"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "Question word + 〜たものやら: I have no idea (where to start), said when one is at a loss; it leads into 見当がつかない. ものなら (できるものなら, if only one could) supposes something hard to achieve; it does not normally follow the た-form and does not express a question. ようものなら means if one so much as dares to, with a bad result to follow, and たものだから (because) gives a reason; neither can take up the doubt in どこから.",
+				"ja": "「疑問詞＋〜たものやら」は、どうしたらよいのかわからないという迷いを表し、「見当がつかない」につながる。「ものなら」は「できるものなら」のように、実現の難しいことを仮定する言い方で、ふつう「た」の形には付かず、疑問も表さない。「ようものなら」は、もしそんなことをしたら大変なことになるという意味、「たものだから」は理由の説明で、いずれも「どこから」という疑問を受けることができない。"
+			}
+		},
+		{
+			"id": "n1-grammar-form-0073",
+			"section": "grammar",
+			"type": "grammar-form",
+			"stem": "子どもが生まれてからは、好きな仕事でさえあれば給料は安くても構わない、などと（　　）。",
+			"choices": [
+				"言わずにはいられなくなった",
+				"言わざるを得なくなった",
+				"言ってはいられなくなった",
+				"言うまでもなくなった"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "〜てはいられない plus なる: could no longer afford to say such a thing. With a child to support, a low salary does matter. 言わずにはいられなくなった (could not help saying) and 言わざるを得なくなった (was forced to say) would mean that the parent came to say it, the opposite; 言うまでもなくなった would mean it no longer needed saying.",
+				"ja": "「〜てはいられない」は、状況のために、そうし続けることは許されないという意味。子どもを育てるようになり、給料は安くてもいいなどとのんきなことは言えなくなった、という内容になる。「言わずにはいられなくなった」は、言いたい気持ちを抑えられなくなったこと、「言わざるを得なくなった」は、仕方なく言うようになったことで、どちらも言うという逆の結果になる。「言うまでもなくなった」は、言う必要がなくなったという意味である。"
+			}
+		},
+		{
 			"id": "n1-sentence-order-0003",
 			"section": "grammar",
 			"type": "sentence-order",
@@ -5526,6 +6286,127 @@
 			}
 		},
 		{
+			"id": "n1-sentence-order-0033",
+			"section": "grammar",
+			"type": "sentence-order",
+			"stem": "父は、入院する近所の人に ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ようになった。",
+			"choices": [
+				"頼まれたのを",
+				"犬の散歩を",
+				"毎朝公園まで歩く",
+				"きっかけに"
+			],
+			"answer": 3,
+			"order": [
+				1,
+				0,
+				3,
+				2
+			],
+			"explanation": {
+				"en": "近所の人に 犬の散歩を 頼まれたのを きっかけに 毎朝公園まで歩く ようになった: being asked by a neighbour to walk the dog led to a daily walk to the park. 頼まれた takes 犬の散歩を as its object, をきっかけに follows the nominalised 頼まれたの, and ようになった needs a verb in the dictionary form, 歩く. The third part is きっかけに.",
+				"ja": "「犬の散歩を 頼まれたのを きっかけに 毎朝公園まで歩く」の順になる。「犬の散歩を」は「頼まれた」の目的語で、「頼まれたの」に「をきっかけに」が付く。「ようになった」の前には、辞書形の「歩く」が来る。三番目は「きっかけに」。"
+			},
+			"tests": {
+				"grammar": "ja-grammar:n2-o-kikkake-ni"
+			}
+		},
+		{
+			"id": "n1-sentence-order-0034",
+			"section": "grammar",
+			"type": "sentence-order",
+			"stem": "この券売機の画面は、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ものだ。",
+			"choices": [
+				"基づいて手直しを",
+				"利用者から",
+				"寄せられた苦情に",
+				"重ねてきた"
+			],
+			"answer": 2,
+			"order": [
+				1,
+				2,
+				0,
+				3
+			],
+			"explanation": {
+				"en": "利用者から 寄せられた苦情に 基づいて手直しを 重ねてきた ものだ: the screen has been reworked again and again on the basis of complaints from users. 利用者から belongs to 寄せられた, に基づいて needs a noun before it (苦情), and 手直しを is the object of 重ねてきた, which describes もの. The second part is 寄せられた苦情に.",
+				"ja": "「利用者から 寄せられた苦情に 基づいて手直しを 重ねてきた」の順になる。「利用者から」は「寄せられた」にかかり、「苦情に」が「基づいて」につながる。「手直しを」は「重ねてきた」の目的語で、「重ねてきた」が「もの」を修飾する。二番目は「寄せられた苦情に」。"
+			},
+			"tests": {
+				"grammar": "ja-grammar:n2-ni-sotte"
+			}
+		},
+		{
+			"id": "n1-sentence-order-0035",
+			"section": "grammar",
+			"type": "sentence-order",
+			"stem": "毎日とまでは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 親心というものだ。",
+			"choices": [
+				"聞かせてほしいと",
+				"願うのが",
+				"せめて月に一度は声を",
+				"言わないが"
+			],
+			"answer": 0,
+			"order": [
+				3,
+				2,
+				0,
+				1
+			],
+			"explanation": {
+				"en": "毎日とまでは 言わないが せめて月に一度は声を 聞かせてほしいと 願うのが 親心というものだ: a parent does not ask for every day, but hopes to hear the child's voice at least once a month. とまでは leads to the negative 言わないが, 声を is the object of 聞かせてほしい, and 願う takes the wish with と. The third part is 聞かせてほしいと.",
+				"ja": "「言わないが せめて月に一度は声を 聞かせてほしいと 願うのが」の順になる。「〜とまでは」は「言わないが」という否定につながり、「声を」は「聞かせてほしい」の目的語である。その願いを「と」で受けて「願うのが」が続き、「親心というものだ」で結ぶ。三番目は「聞かせてほしいと」。"
+			}
+		},
+		{
+			"id": "n1-sentence-order-0036",
+			"section": "grammar",
+			"type": "sentence-order",
+			"stem": "彼があの場で黙っていたのは、余計な ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 考えたからだろう。",
+			"choices": [
+				"誤解されたままでいるほうがいいと",
+				"こじらせる",
+				"くらいなら",
+				"ことを言って話を"
+			],
+			"answer": 1,
+			"order": [
+				3,
+				1,
+				2,
+				0
+			],
+			"explanation": {
+				"en": "余計な ことを言って話を こじらせる くらいなら 誤解されたままでいるほうがいいと 考えた: he thought it better to stay misunderstood than to say something needless and make matters worse. 余計な needs the noun こと, 話を goes with こじらせる, Vるくらいなら…ほうがいい is a set pattern, and と leads to 考えた. The second part is こじらせる.",
+				"ja": "「ことを言って話を こじらせる くらいなら 誤解されたままでいるほうがいいと」の順になる。「余計な」は「こと」を修飾し、「話をこじらせる」とつながる。「〜くらいなら…ほうがいい」は、〜よりは…のほうがまだよいという意味で、その考えを「と」で受けて「考えた」に続く。二番目は「こじらせる」。"
+			}
+		},
+		{
+			"id": "n1-sentence-order-0037",
+			"section": "grammar",
+			"type": "sentence-order",
+			"stem": "優勝こそ ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 成績だ。",
+			"choices": [
+				"部員が十人に満たない",
+				"逃したが",
+				"胸を張っていい",
+				"チームとしては"
+			],
+			"answer": 3,
+			"order": [
+				1,
+				0,
+				3,
+				2
+			],
+			"explanation": {
+				"en": "優勝こそ 逃したが 部員が十人に満たない チームとしては 胸を張っていい 成績だ: they missed the title, but for a team with fewer than ten members it is a result to be proud of. 〜こそ…が makes a concession, 部員が十人に満たない describes チーム, and 胸を張っていい describes 成績. The third part is チームとしては.",
+				"ja": "「逃したが 部員が十人に満たない チームとしては 胸を張っていい」の順になる。「優勝こそ逃したが」は、優勝できなかったことを認めたうえで、後の評価につなげる言い方である。「部員が十人に満たない」は「チーム」を、「胸を張っていい」は「成績」を修飾する。三番目は「チームとしては」。"
+			}
+		},
+		{
 			"id": "n1-text-grammar-0002",
 			"section": "grammar",
 			"type": "text-grammar",
@@ -5965,6 +6846,80 @@
 					"explanation": {
 						"en": "The grandfather had made straight ridges in his first year, seen the field flooded and learned from it, so the curve is what came out of that failure and not a sign of age. He did not foresee the writer's mistake. The curve was for draining water, not for sparing his body, and he gave up straight ridges because of the flood, not because he was tired of them.",
 						"ja": "祖父も最初の年にまっすぐなうねを作り、畑を水につからせた。その経験から曲がったうねが生まれたのであり、年のせいではなかったとまとめるのが、文章の流れに合う。「私」の失敗を予想していたという話はない。曲げたのは水を逃がすためで、体の負担を減らすためではない。まっすぐなうねをやめたのも、飽きたからではなく、失敗したからである。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-text-grammar-0008",
+			"section": "grammar",
+			"type": "text-grammar",
+			"passage": {
+				"texts": [
+					{
+						"text": "以下は、ある編集者が書いた文章である。\n\n電車の中でなら、本が読める。休みの日に家で開くと十ページも進まないうちに眠くなるくせに、片道二十五分の通勤電車では、面白いように読み進められるのである。[1]、去年の春に職場の近くへ引っ越したときは、少し困ったことになった。歩いて通えるようになった代わりに、本を読む場所を失ってしまったのだ。\n\n浮いた時間を読書に充てればよい。初めはそう考えた。ところが、机に向かって本を開いても、いっこうに身が入らない。いつまででも読んでいられると思うと、かえって、今読まなくてもいいような気がしてくる。そこで気がついた。電車の中の私は、暇だったから読んでいたのではない。次の駅までにこの章を終えたい。降りる前に犯人の見当だけでもつけておきたい。そうやって、終わりに[2]読んでいたのだ。\n\nとはいえ、本を読むためだけに毎日電車に[3]。考えた末に、朝、会社の手前の喫茶店に寄り、二十五分だけ読んで席を立つことにした。続きがどんなに気になっても、時間が来たら本を閉じる。すると、仕事の合間にも物語の先が気にかかり、翌朝が待ち遠しくなった。\n\n読書にはまとまった時間が必要だと言われる。だが、私に必要だったのは、[4]。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-text-grammar-0008-1",
+					"stem": "[1]",
+					"choices": [
+						"にもかかわらず",
+						"それだけに",
+						"さもなければ",
+						"それにしても"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "それだけに: for that very reason, all the more. Because the train was where the writer could read, losing the commute was a problem. それにしても (even so) sets the previous point aside, にもかかわらず (in spite of that) needs a result one would not expect, and さもなければ (otherwise) needs a condition; being troubled by the loss follows naturally from what was said.",
+						"ja": "「それだけに」は、前に述べた事情があるからこそ、いっそう、という意味。電車の中でなら本が読めたからこそ、電車に乗らなくなって困ったのである。「それにしても」は、前の事柄を一応認めて話を転じる語、「にもかかわらず」は予想に反する結果を導く語で、困ったことは予想どおりの結果なので合わない。「さもなければ」は「そうでなければ」という意味で、条件となる内容が前にない。"
+					}
+				},
+				{
+					"id": "n1-text-grammar-0008-2",
+					"stem": "[2]",
+					"choices": [
+						"追い立てられるように",
+						"追い立てるように",
+						"追い立ててやるように",
+						"追い立てさせるように"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The end of the ride presses on the writer, so the passive with に is needed: 終わりに追い立てられるように, as if driven on by the end. 追い立てるように and 追い立ててやるように make the writer the one who drives something on, and 追い立てさせるように would have the writer make someone else do the driving.",
+						"ja": "次の駅や降りる時刻という「終わり」が筆者をせかすので、受け身を使って「終わりに追い立てられるように」となる。「追い立てるように」「追い立ててやるように」では、筆者のほうが何かを追い立てることになる。「追い立てさせるように」では、筆者が誰かに命じて追い立てさせる意味になり、時間に迫られて読んでいたという内容に合わない。"
+					}
+				},
+				{
+					"id": "n1-text-grammar-0008-3",
+					"stem": "[3]",
+					"choices": [
+						"乗るよりほかはない",
+						"乗るに越したことはない",
+						"乗るに違いない",
+						"乗るわけにもいかない"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "とはいえ turns away from the idea that the train is needed: one cannot very well ride it daily just to read, so the writer found the café. 乗るよりほかはない (there is no choice but to ride) and 乗るに越したことはない (it is best to ride) would both lead to riding, not to another solution, and 乗るに違いない (must surely ride) is a guess about something the writer decides.",
+						"ja": "「とはいえ」の後なので、電車が読書に向いているとわかっても、そのためだけに乗ることはできない、という内容になる。だから喫茶店という別の方法を考えたのである。「乗るよりほかはない」「乗るに越したことはない」では、電車に乗るという結論になり、後の内容につながらない。「乗るに違いない」は推量で、自分で決める行動には合わない。"
+					}
+				},
+				{
+					"id": "n1-text-grammar-0008-4",
+					"stem": "[4]",
+					"choices": [
+						"誰にも邪魔されない静けさだったようだ",
+						"続きが気になるような本だったようだ",
+						"終わりの決まった短い時間だったようだ",
+						"早起きをする習慣だったようだ"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "At home, with no end in sight, the writer could not read; on the train and in the café, with twenty-five minutes, reading went well. So what was needed was a short time with a fixed end, in contrast to まとまった時間. Quiet is not mentioned as the difference, wanting to read on is a result of stopping on time, and the morning is simply when the café visit takes place.",
+						"ja": "いつまでも読める家では身が入らず、二十五分と決まった電車や喫茶店では読めた。だから、「まとまった時間」と対比されるのは「終わりの決まった短い時間」である。静けさの違いについては述べていない。続きが気になるのは、時間が来たら閉じるようにした結果であって、本の選び方の話ではない。朝は喫茶店に寄る時間帯にすぎず、早起きが読書に必要だとは述べていない。"
 					}
 				}
 			]
@@ -6661,6 +7616,122 @@
 					"explanation": {
 						"en": "In the old notes the scrawled parts were where the talk took a turn, so in notes for oneself the untidiness is part of the content. The neat notes were the ones that did not show what mattered. For papers given to others the writer recommends careful writing. Missing what is said because of attention to one's hand is not mentioned; the trouble appeared only on rereading.",
 						"ja": "以前の記録では、書き殴った箇所が、話の大きく動いたところだったので、自分のための覚え書きでは字の乱れも内容の一部だと述べている。整った字の記録は、読み返しても肝心なところが伝わらなかったので、理解しやすいというのは逆である。人に渡す書類は丁寧に書くのがよいとしている。問題は読み返したときのことで、話を聞き逃したとは述べていない。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-short-text-0027",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "ラジオの相談番組で、昆虫の研究者が、子どもの質問に「それはわかりません」と答えるのを聞いた。正直な人だと感心したが、話はそこで終わらなかった。ここまでは観察で確かめられている、この先はまだ誰も調べていない、と説明が続いたのである。わからないと言うだけなら、何も知らない私にもできる。しかし、どこから先がわからないのかを示せるのは、その手前までを知り尽くした人だけだ。あの一言は、降参の印ではなく、知識の地図に引かれた境界線だったのだと思う。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-short-text-0027-1",
+					"stem": "研究者の「わかりません」について、筆者はどのように考えているか。",
+					"choices": [
+						"質問した子どもに、自分で調べるよう促すための答えだ。",
+						"解明されている範囲を熟知しているからこそ言えることだ。",
+						"専門家も一般の人と同じだと感じさせる、親しみやすい言葉だ。",
+						"知識の不足を隠さずに認める、誠実な態度の表れだ。"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer says that only someone who knows everything up to the border can show where the unknown begins. Honesty was the first impression (正直な人だと感心したが), which the text then goes beyond. The writer can also say わからない, but this is contrasted with the expert, not called the same. That nobody has studied it yet is information, not a request to the child.",
+						"ja": "どこから先がわからないのかを示せるのは、その手前までを知り尽くした人だけだと述べている。正直だというのは最初に受けた印象で、「感心したが」の後で、それだけではないと論を進めている。何も知らない筆者も「わからない」とは言えるが、それは研究者との違いを示すための例である。「まだ誰も調べていない」は現状の説明で、子どもに調べるよう促してはいない。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-short-text-0028",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "山口 恵 様\n\n星見坂印刷の採用担当、森と申します。このたびはデザイナー職にご応募いただき、ありがとうございます。\nぜひ面接にお越しいただきたく、次の日程のうち、ご都合のつくものをすべて、6月12日（金）までにご返信ください。\n・6月17日（水）14時\n・6月18日（木）10時\n・6月19日（金）16時\nどの日程もご都合がつかない場合は、ご希望の日時を二つ以上お書きください。日時は15日（月）にこちらからお知らせします。\nなお、作品の見本は、面接の当日ではなく、ご返信の際に添付してお送りください。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-short-text-0028-1",
+					"stem": "山口さんは、三つの日程のうち二つに都合がつく。山口さんはどのように返信すればよいか。",
+					"choices": [
+						"その二つの日程に、ほかの希望の日時を二つ以上加えて知らせる。",
+						"その二つから希望する一つを選んで知らせ、作品の見本を添付する。",
+						"その二つの日程を両方とも知らせ、作品の見本は当日持参すると伝える。",
+						"その二つの日程を両方とも知らせ、作品の見本を添付する。"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The mail asks for all the dates that suit (ご都合のつくものをすべて) and for the samples to be attached to the reply. Picking one of the two ignores すべて, as the company sets the date. Bringing the samples on the day is expressly ruled out, and other dates are wanted only from someone who can make none of the three.",
+						"ja": "「ご都合のつくものをすべて」とあるので、二つとも知らせ、作品の見本を返信に添付する。日時は会社が決めるので、自分で一つに絞るのは指示に合わない。見本は「面接の当日ではなく」とあり、当日に持っていくのではない。ほかの希望日時を書くのは、三つの日程のどれも都合がつかない場合だけである。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-short-text-0029",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "自転車の長距離レースでは、集団から抜け出した数人が、違うチームに属しているのに、代わる代わる先頭を走ることがある。先頭は風をまともに受けて消耗するので、一人に任せきりにすれば、やがて全員が後ろの集団にのみ込まれてしまうからだ。もちろん、ゴールが近づけば、力を貸し合うのをやめて競り合う。彼らは、勝負を忘れて助け合っているわけではない。勝ちたいからこそ、勝負のできる場所まで互いを連れていくのである。競争と協力は正反対のものとされるが、協力があって初めて成り立つ競争もあるのだ。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-short-text-0029-1",
+					"stem": "筆者によると、違うチームの選手たちが力を貸し合うのはなぜか。",
+					"choices": [
+						"ゴールの前で競り合うと、全員が消耗してしまうから",
+						"勝ち負けよりも、互いに助け合うことを大切にしているから",
+						"優勝を争える位置に残るには、競争相手の力も必要だから",
+						"後ろの集団にいる同じチームの選手を、風から守りたいから"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "They take turns at the front so that none of them is caught before the finish: 勝ちたいからこそ. Valuing help above winning is exactly what the text denies (勝負を忘れて助け合っているわけではない). What wears them out is the wind at the front, not the final sprint, which they do ride against each other. Team-mates in the main group are not mentioned.",
+						"ja": "交代で先頭を走らなければ全員が後ろの集団に追いつかれるので、勝負のできる場所まで互いを連れていくのだと述べている。勝ち負けより助け合いを大切にしているという見方は、「勝負を忘れて助け合っているわけではない」と否定されている。消耗するのは先頭で風を受けるからで、ゴール前の競り合いは実際に行っている。後ろの集団にいる仲間を守るという話は出てこない。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-short-text-0030",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "会議の終わりに「反対の方はいませんか」と尋ねると、たいてい誰も口を開かない。進行役になりたての頃、私はそれを賛成の印だと受け取っていた。ある日、言い方を変えて「この案で困る人がいるとしたら、どんな人でしょう」と聞いてみた。すると、次々に手が挙がったのである。自分は反対だと名乗るには覚悟が要るが、誰かの困り事としてなら話しやすい。あの沈黙は、意見がないことを示していたのではない。意見を言いにくくする聞き方をしていると、私に教えていたのだ。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-short-text-0030-1",
+					"stem": "会議での沈黙について、筆者が気づいたことは何か。",
+					"choices": [
+						"沈黙の原因は、自分の問いかけ方のほうにあった。",
+						"沈黙が続くのは、意見をまとめる時間が足りないからだった。",
+						"黙っていた人は、全員がその案に反対していた。",
+						"黙っていた人は、ほかの人が困ることに無関心だった。"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "With a different question the hands went up, so the silence came from a way of asking that made it hard to speak. The text does not say that everyone was against the plan, only that people had something to say. They did speak about people who might have trouble, so they were not indifferent, and lack of time is not mentioned.",
+						"ja": "聞き方を変えると次々に手が挙がったことから、意見を言いにくくする聞き方をしていたことに気づいたのである。言いたいことのある人がいたとは言えるが、全員が反対だったとは述べていない。誰かの困り事として進んで話したのだから、無関心だったのでもない。考える時間が足りないという話は出てこない。"
 					}
 				}
 			]
@@ -7722,6 +8793,182 @@
 			]
 		},
 		{
+			"id": "n1-medium-text-0026",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "芝居の稽古が劇場に移ると、演出家は客席の中央、前から十列目あたりに机を据えて指示を出す。舞台全体を最もよく見渡せる場所だからだ。まだ駆け出しの演出助手だった私は、いつもその隣で台本をめくりながら、観客も同じものを見るのだと思い込んでいた。\n\nある公演の初日、二階の端に空いていた席に座ってみて驚いた。父と娘が再会する見せ場で、娘の顔が柱に隠れて見えないのである。見えるのは、娘を迎える父の背中だけだった。ところが、周りの客は静かに涙をぬぐっている。よく見ると、こわばっていた父の背中が、少しずつ緩んでいくところだった。中央の席では娘の表情に気を取られ、一度も目を留めたことのない動きだった。\n\n翌日、演出家にその話をすると、「僕は何も言っていない。あの人は若い頃、端の安い席に通い詰めて芝居を覚えたそうだから」と笑った。父を演じていた役者のことである。\n\n私たちは、__一つの席のために芝居を作っていた__のだと思った。客席の数だけ違う芝居がある、などと言うつもりはない。演じられている芝居は一つだ。だが、それがどこから見られるのかを、作る側が忘れてよいはずがない。それからの私は、稽古のたびに席を移り、まだ見たことのない場面を探すようになった。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-medium-text-0026-1",
+					"stem": "二階の端の席に座って、筆者はどのようなことを知ったか。",
+					"choices": [
+						"中央の席では見過ごしていた演技が、客の心を動かしていた。",
+						"見せ場がよく見えないせいで、客が芝居に入り込めずにいた。",
+						"役者の表情が見えないほうが、場面の意味は客によく伝わる。",
+						"父を演じる役者は、演出家に言われたとおりに背中で演じていた。"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The people around were in tears at the father's back slowly relaxing, a movement the writer had never noticed from the centre. They were moved although the daughter could not be seen, so they were not shut out of the play. The director says he gave no such instruction (何も言っていない). One scene that worked from behind does not mean that hidden faces are better in general.",
+						"ja": "周りの客は、父の背中が緩んでいく様子に涙をぬぐっていた。それは、筆者が中央の席では「一度も目を留めたことのない動き」だった。娘の顔は見えなくても客は感動していたので、芝居に入り込めずにいたというのは反対である。演出家は「何も言っていない」と話しており、指示による演技ではない。表情が見えないほうがよく伝わると、一般化して述べてもいない。"
+					}
+				},
+				{
+					"id": "n1-medium-text-0026-2",
+					"stem": "__一つの席のために芝居を作っていた__とは、どういうことか。",
+					"choices": [
+						"どの席からも同じように見えるように、演出を工夫していた。",
+						"値段の高い席の客を満足させることを、最も重んじていた。",
+						"中央から見た舞台だけを頭に置いて、演出を考えていた。",
+						"一人の役者の表情を引き立てるように、舞台を組み立てていた。"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The 'one seat' is the director's place in the centre, from which everything was judged, without thinking of how it looked from elsewhere. The cheap seats come up in the actor's past, but the text does not say that the makers favoured those who paid more. The daughter's face caught the writer's eye, but the seat is meant, not an actor. Making it look the same from everywhere is what they had failed even to consider.",
+						"ja": "「一つの席」とは、演出家が机を据える中央の席のことで、そこからの見え方だけを基準にしていたという反省である。安い席の話は役者の経歴として出てくるだけで、高い席の客を重んじたとは述べていない。娘の表情に気を取られていたのは筆者自身の見方で、一人の役者を引き立てる演出だったという話ではない。どの席からの見え方にも気を配っていたのなら、このような反省は生まれない。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-medium-text-0027",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "大阪のある橋のたもとに、江戸時代の終わりの大地震と津波を伝える石碑が立っている。川の舟に逃げ込んだ人々が津波で大勢亡くなったこと、その百年以上前にも同じことが起きていたのに、語り継ぐ人が少なかったことが刻まれている。\n\nだが、私が心を引かれたのは、終わりのほうに添えられた頼み事である。心ある人は、文字が読みやすいように毎年墨を入れてほしい、というのだ。石に刻んだのだから、もう忘れられる心配はないと考えてもよさそうなものである。ところが、これを建てた人々は、石に刻んでもなお、いずれ読まれなくなることを見越していた。\n\nこの碑が巧みなのは、「忘れるな」と命じるだけで終わらせず、仕事を一つ残したことだ。忘れるなと言われても、人は何をすればよいのかわからない。しかし、墨を入れるには、年に一度は碑の前に立ち、一字ずつ文字をたどらなければならない。子どもが手伝えば、これは何と読むのかと尋ねもするだろう。\n\n碑の文字には、今も地元の人々の手で墨が入れられているという。全国には、草に埋もれ、何のために建てられたのかもわからなくなった碑が少なくない。それらも石としては立派に残っている。__受け継がれてきたのは石ではない__。文字をなぞる手であり、そのたびに語り直されてきた出来事なのである。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-medium-text-0027-1",
+					"stem": "筆者は、なぜこの石碑を巧みだと考えているか。",
+					"choices": [
+						"災害の恐ろしさを強い言葉で訴え、忘れることを厳しく戒めたから",
+						"忘れないために何をすればよいかを、作業の形で示したから",
+						"子どもにも読めるように、易しい文字で出来事を書き記したから",
+						"長く残る石に刻むことで、手をかけなくても読めるようにしたから"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The builders did not just say 'do not forget' but left a task, inking the letters each year, which makes people stand there and read. A stern warning alone is what the writer finds insufficient. The builders foresaw that stone by itself would stop being read, so it does need care. Children would ask how the characters are read, so the text does not present them as easy.",
+						"ja": "「忘れるな」と命じるだけでなく、毎年墨を入れるという仕事を残したことを、巧みだと述べている。強い言葉で戒めるだけでは、人は何をすればよいのかわからないとしている。建てた人々は、石に刻んでも読まれなくなることを見越して手入れを頼んだので、手をかけなくてもよいというのは反対である。子どもは読み方を尋ねるだろうとあり、易しい文字で書かれているとは述べていない。"
+					}
+				},
+				{
+					"id": "n1-medium-text-0027-2",
+					"stem": "__受け継がれてきたのは石ではない__とは、どういうことか。",
+					"choices": [
+						"石碑は何度も壊れ、そのたびに地元の人が建て直してきた。",
+						"石碑を残すよりも、文書に書き写して伝えるほうが確実である。",
+						"石碑の手入れは続いたが、出来事の意味は忘れられてしまった。",
+						"石碑そのものより、出来事を伝える営みが続いてきた。"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Other monuments still stand as stones although nobody knows what they are for. Here it is the hands that trace the letters, and the story told again each time, that have been passed on. Rebuilding is not mentioned; it is the ink that is renewed. That the meaning was lost describes the forgotten monuments elsewhere, and copying the text on paper is not discussed.",
+						"ja": "草に埋もれた碑も石としては残っている。この碑で受け継がれてきたのは、文字をなぞる手と、そのたびに語り直される出来事だという意味である。新しくされてきたのは墨であって、碑を建て直したとは書かれていない。出来事の意味が忘れられたのは、草に埋もれたほかの碑の話である。文書に書き写すという方法には触れていない。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-medium-text-0028",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "新聞記者になって二年目、町のそば屋を紹介する記事で、定休日を間違えた。火曜と書くべきところを、水曜と書いたのである。翌日の紙面の隅に、二行の訂正が載った。上司には叱られたが、これで一件落着だと私は思っていた。\n\n次の火曜日、定休日なら落ち着いて話せるだろうと、おわびに店を訪ねると、閉まっているはずの戸が開いていた。「新聞をご覧になった方へ」という張り紙があり、主人が一人で、やって来た客に頭を下げ、お茶を出している。訂正は載せたのですが、と言いかけた私に、主人は言った。「訂正を読んだ人は、今日は来ないよ。来るのは、記事を信じてくれた人だ」\n\n__返す言葉がなかった__。訂正を出せば誤りは消えると、私はどこかで考えていた。しかし、記事を読んだ人が訂正にも目を通すとは限らない。むしろ、店の記事だけを切り抜いて財布に入れておくような人ほど、翌日の二行には気づかないものだ。訂正が載って片がつくのは、新聞社の側の手続きだけなのである。\n\nそれ以来、訂正を書くたびに、誤った記事を手に、今まさに動こうとしている人の姿を思い浮かべる。紙面のほかに知らせる方法があるなら、電話でも張り紙でも使う。訂正とは、誤りを認めて終わりにするための文章ではない。間違った場所へ行かせてしまった人を、迎えに行くための文章なのだと思う。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-medium-text-0028-1",
+					"stem": "__返す言葉がなかった__とあるが、なぜか。",
+					"choices": [
+						"訂正が小さすぎて誰も読んでいないと、主人に責められたから",
+						"訂正の内容にも誤りがあることを、主人に指摘されたから",
+						"記事を信じた人のことが、頭から抜けていたから",
+						"定休日に店を開けさせられたと、主人に腹を立てられたから"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The owner's words made the writer see that the people who come are those who trusted the article, and that a correction does not reach them. No mistake in the correction is mentioned. The owner opened the shop of his own accord and does not get angry, and he says that those who read the correction will not come, not that nobody read it.",
+						"ja": "主人の言葉で、訂正を出せば誤りは消えると考え、記事を信じて来る人のことが頭になかったと気づいたのである。訂正そのものに誤りがあったとは書かれていない。主人は自分の判断で店を開けており、怒っている様子はない。また、訂正を読んだ人は来ないと言っただけで、誰も読んでいないと責めたのではない。"
+					}
+				},
+				{
+					"id": "n1-medium-text-0028-2",
+					"stem": "訂正について、筆者の考えに合うのはどれか。",
+					"choices": [
+						"誤りを信じた人に届けることまで考えるべきだ。",
+						"言い訳をせず、誤りを認めて謝る気持ちを示せば十分だ。",
+						"読者が見落とさないように、目立つ大きさで載せるべきだ。",
+						"誤りに気づいたら、何よりも早さを優先して載せるべきだ。"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The writer imagines people acting on the wrong article and uses the phone or a notice to reach them: a correction is there to go and meet those who were sent to the wrong place. The size of the correction and its speed are not what the writer calls for; it did appear the very next day, and that was not enough. Admitting the error and leaving it there is the attitude the last paragraph rejects.",
+						"ja": "誤った記事を手に動こうとしている人を思い浮かべ、電話や張り紙も使って知らせるとしている。大きく載せることを求めてはいない。訂正は翌日に載ったが、それでは足りなかったのだから、早さを第一に考えているのでもない。誤りを認めるだけで終わりにするのは、最後の段落で否定されている態度である。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-medium-text-0029",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "義足の性能というと、速く走れることや、長い距離を歩けることがまず思い浮かぶ。ある開発チームも、健康な足の動きを細かく測定し、それにどこまで近づけるかを目標に改良を重ねてきた。試作品の出来は上々で、歩く速さでも歩幅の安定でも、それまでの製品を上回った。\n\nところが、試しに使ってもらった女性の感想は意外なものだった。「歩くのは本当に楽です。でも、台所に立つと疲れます」。前へ進むのを助けてくれる弾む足先が、彼女には、じっと立っていたいときにも体を前へ押し出そうとするように感じられるのだという。皿を洗う間、彼女は流しの縁に腰を押し当てて、体を支え続けていたのである。\n\n開発者たちが怠けていたわけではない。彼らは健康な足を手本とし、その足が最もよく働く場面、つまり歩く場面を熱心に調べていた。健康な人にとって、立っていることは動作のうちに入らない。だから、誰も測ろうとは言い出さなかった。__欠けていた__のは、技術というより、問いのほうだった。\n\nチームは今、使う人の一日を朝から晩まで記録させてもらうことから開発を始めるという。調べてみると、歩いている時間は思いのほか短かったそうだ。優れた手本に近づけようとする努力は、ともすると、それを使う人の暮らしから目をそらさせる。何に近づけるかを決める前に、何をして暮らしている人なのかを知らなければならない。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-medium-text-0029-1",
+					"stem": "__欠けていた__とあるが、何が欠けていたのか。",
+					"choices": [
+						"足先が弾みすぎるのを抑えるための技術",
+						"健康な足の動きに近づけるという目標",
+						"歩く速さや歩幅を正確に測るための方法",
+						"立っているときの様子を調べる発想"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "What was missing was 問い, the question: nobody proposed measuring how it is to stand, because standing does not count as a movement for healthy people. The text says it was not so much the technology. Coming close to a healthy foot was the team's goal all along, and walking speed and stride were measured with good results.",
+						"ja": "欠けていたのは「問い」だと述べている。健康な人には立っていることが動作のうちに入らないため、それを調べようという考えが出てこなかったのである。「技術というより」とあるので、弾みを抑える技術の不足を問題にしているのではない。健康な足に近づけることは、初めからチームの目標だった。歩く速さや歩幅は測定できており、よい結果が出ている。"
+					}
+				},
+				{
+					"id": "n1-medium-text-0029-2",
+					"stem": "この文章で筆者が最も言いたいことは何か。",
+					"choices": [
+						"健康な足が立っているときの動きも、手本に加えるべきだ。",
+						"使う人の暮らしを知ってから、目標を定めるべきだ。",
+						"数値による測定をやめて、使う人の感想に従うべきだ。",
+						"歩く性能よりも、長く立っていられることを優先するべきだ。"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The conclusion is that one must know how a person lives before deciding what to aim for. Adding standing to the model would still start from the healthy foot, which is what draws attention away from the user. Standing is one example of what was overlooked, not a new top priority, and the team does not give up recording: it now records the user's whole day.",
+						"ja": "最後に、何に近づけるかを決める前に、使う人の暮らしを知らなければならないと述べている。立つ動きを手本に加えても、健康な足を出発点とすることに変わりはなく、筆者の問題にしている点が残る。立っていることは見落とされていた例の一つで、歩く性能より優先せよとは言っていない。チームは使う人の一日を記録しており、調べることをやめたのでもない。"
+					}
+				}
+			]
+		},
+		{
 			"id": "n1-long-text-0002",
 			"section": "reading",
 			"type": "long-text",
@@ -8076,6 +9323,65 @@
 			]
 		},
 		{
+			"id": "n1-long-text-0008",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "以下は、郷土資料館に勤める人が書いた文章である。\n\n岬の灯台の倉庫から、古い日誌が四十冊余り見つかり、私の勤める資料館に運び込まれた。職員が家族とともに灯台に住み込んでいた時代のものである。荒れる海、孤独な暮らし、灯を守り抜く使命感。展示を任された私は、そんな言葉の並ぶページを探すつもりで、最初の一冊を開いた。\n\n期待は見事に裏切られた。並んでいるのは、日付、天候、風向き、点灯と消灯の時刻、霧の出ていた時間、それだけである。何週間分読み進めても、__人の気配がしなかった__。これでは展示にならない。それでも読むのをやめなかったのは、三月のある日の欄に「風弱し。二十三時十分、霧晴れる」とあり、その字だけがほかの日より乱れているのが、何となく気にかかったからだ。\n\n訳を知ったのは、それを書いた職員の娘さんに会ったときである。日付を告げると、彼女は「私の生まれた日です」と言った。霧で船が出せず、医者も呼べないまま、隣の部屋でお産が進んでいたのだという。父親は何度も外へ出て霧の具合を確かめ、戻っては湯を沸かしていたらしい。\n\n私は興奮した。ついに物語が見つかったのだ。この一行を大きく引き伸ばし、娘の誕生を待つ父の思い、とでも題を付ければ、見る人は胸を打たれるに違いない。そう話すと、娘さんは少し考えてから言った。「父は、書き忘れたわけではないと思います。あれは船のための帳面だと、いつも言っていましたから」\n\nその言葉を、私は何日も考え続けた。日誌を読むのは、霧の出方を調べ、海の安全に役立てようとする人々である。そこに自分の喜びや不安を書き込んでも、読む人の妨げにしかならない。彼に感情がなかったのでも、書く余裕がなかったのでもない。一生に一度の夜にさえ、彼はこの帳面が誰のためのものかを忘れなかったのだ。私が物足りなく思った四十冊は、__そうした慎み__によって書き続けられていたのである。\n\n展示では、そのページを大きくすることはしなかった。ほかの日のページと同じ大きさで並べ、娘さんの話は、少し離れた所に小さく添えた。気づかずに通り過ぎる人も多く、もったいないと同僚は言う。だが、書いた人が書かないと決めたことを、後から来た者が太い字で書き足してよいものだろうか。資料を読み解くとは、空白を物語で埋めることではなく、なぜそこが空白なのかを考えることだと、今の私は思っている。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-long-text-0008-1",
+					"stem": "__人の気配がしなかった__とは、どういうことか。",
+					"choices": [
+						"一緒に住んでいた家族のことが、ごく短くしか書かれていなかった。",
+						"事務的な事柄ばかりで、書いた人の思いが読み取れなかった。",
+						"灯台を訪れる人がなく、寂しい暮らしだったことがわかった。",
+						"どのページも字が乱れていて、誰が書いたのかわからなかった。"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Only dates, weather and times were listed, while the writer was looking for words about loneliness and duty. The writer is speaking of how the log reads, not of how many people visited. The handwriting stood out as untidy on one day in March. The family is not mentioned even briefly: それだけである closes the list of what was written.",
+						"ja": "日付や天候、時刻などが並ぶだけで、筆者が期待していた、孤独や使命感を語る言葉がなかったということである。日誌から受けた印象を述べたもので、灯台を訪れる人がいなかったという話ではない。字が乱れていたのは三月のある日だけである。書かれているのは「それだけである」とあり、家族のことには、一言も触れられていない。"
+					}
+				},
+				{
+					"id": "n1-long-text-0008-2",
+					"stem": "__そうした慎み__とは、どのようなことを指しているか。",
+					"choices": [
+						"つらい暮らしを嘆かず、家族の前で不安を見せずにいること",
+						"霧の観測に専念するため、日誌を書く時間を短くすること",
+						"日誌を使う人のことを考え、私的なことを書かないこと",
+						"後の時代に展示されることを考え、目立つ書き方を避けること"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The keeper left out even the night his daughter was born because the log was for the ships and for the people who would use it. Nothing says that he hid his worries from his family or refused to complain about a hard life. The exhibition is the writer's concern; nothing says that the keeper foresaw one. The text says it was not that he had no time to write (書く余裕がなかったのでもない).",
+						"ja": "この帳面は船のためのものだと考え、娘が生まれた夜のことさえ書かなかった態度を指す。暮らしのつらさを嘆かなかったとも、家族に不安を隠していたとも述べていない。展示のことを考えているのは筆者で、日誌を書いた人が展示を予想していたとは書かれていない。「書く余裕がなかったのでもない」とあり、観測のために書く時間を惜しんだのでもない。"
+					}
+				},
+				{
+					"id": "n1-long-text-0008-3",
+					"stem": "記録を扱うことについて、筆者の考えに合うのはどれか。",
+					"choices": [
+						"書かれていないことについては、その理由を考えるべきだ。",
+						"書き手の家族の話を集め、記録の不十分な点を正すべきだ。",
+						"事実だけを並べた記録は、展示には使わないほうがよい。",
+						"書き手の隠れた思いを補い、見る人の心に届くように示すべきだ。"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The last sentence says that reading a source means asking why there is a blank, not filling it with a story. Bringing out the father's feelings to move visitors was the writer's first plan, which was given up. The daughter's story is only added in small print at a distance, not used to correct the log. The writer did show the pages, so plain records are not kept out of the exhibition.",
+						"ja": "最後の文で、空白を物語で埋めるのではなく、なぜ空白なのかを考えることだと述べている。父の思いを補って見る人の胸を打とうとしたのは、筆者がやめた最初の計画である。娘さんの話は離れた所に小さく添えただけで、日誌の不十分な点を正すために使ってはいない。日誌のページは実際に展示しているので、事実だけの記録は使わないほうがよいとも考えていない。"
+					}
+				}
+			]
+		},
+		{
 			"id": "n1-compare-texts-0002",
 			"section": "reading",
 			"type": "compare-texts",
@@ -8365,6 +9671,55 @@
 					"explanation": {
 						"en": "A values the repairs and asks for conditions: a company that will stay and the old name kept on signs. B wants advertising inside or donations tried first. B admits that the sale helps the city's finances. B says nothing in favour of shorter contracts; names changing often is what troubles B. Keeping the old name on signs is A's condition only.",
 						"ja": "Aは屋根や照明が直ったことを評価し、長く続ける企業を選ぶことや元の名称を残すことを条件に認めている。Bは館内の広告や寄付など、名前に手をつけない方法を先に試みるべきだとしている。Bも財政の助けになることは認めているので、収入が増えないとは述べていない。Bは名前が何度も変わることを問題にしており、契約を短くすべきだとは述べていない。元の名称を残すという条件を挙げているのはAだけである。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-compare-texts-0008",
+			"section": "reading",
+			"type": "compare-texts",
+			"passage": {
+				"texts": [
+					{
+						"label": "A",
+						"text": "中学校の部活動を、地域のクラブに移す取り組みが進んでいる。私の住む町でも、昨年から、休日の練習を地元の団体が受け持つようになった。長男の学校は生徒が少なく、部は三つしかなかったが、今では隣の学校の生徒と一緒に、前からやりたがっていたバレーボールに打ち込んでいる。経験のない競技の指導を任された先生が、休みを返上することもなくなった。子どもの数が減っていく中で、一つの学校がすべてを用意するのは、もともと無理だったのだろう。ただし、会費や送り迎えを各家庭に任せきりにすれば、通えない子が必ず出てくる。移すからには、費用と移動の手段を自治体が支えるべきだ。"
+					},
+					{
+						"label": "B",
+						"text": "部活動を学校から切り離すことに、私は手放しでは賛成できない。先生方の働きすぎを放っておけないのはわかる。しかし、友達に誘われるまま何となく入部し、下手なりに三年間を過ごす。部活動のよさは、そうした敷居の低さにもあったはずだ。地域のクラブとなれば、自分で探して申し込み、会費を払い、練習場まで通わなければならない。やりたいことがはっきりしていて、親の後押しもある子には好都合だろう。だが、家庭に余裕のない子や、まだ何にも興味を持てずにいる子は、入り口にも立てないまま終わりかねない。目的のない子がふと何かに出会える場を、学校の中に残しておくべきだと思う。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-compare-texts-0008-1",
+					"stem": "AとBが共通して指摘していることは何か。",
+					"choices": [
+						"地域のクラブに移せば、生徒はより専門的な指導を受けられるようになる。",
+						"一つの学校だけで、多くの種類の部を用意し続けることは難しい。",
+						"目的を持たない生徒も、部活動を通して興味のあることを見つけられる。",
+						"家庭の事情で、地域のクラブに通えない子が出るおそれがある。"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "A says that leaving fees and lifts to the families will keep some children away, and B says that children from families with little to spare may never get to the entrance. The limits of a single school come up in A only, and chance encounters for children without a goal in B only. Neither says that the coaching becomes more specialised.",
+						"ja": "Aは会費や送り迎えを家庭に任せれば「通えない子が必ず出てくる」と述べ、Bは家庭に余裕のない子が「入り口にも立てないまま終わりかねない」と述べている。一つの学校ですべてを用意する難しさはAだけ、目的のない子が何かに出会えることはBだけの指摘である。専門的な指導を受けられるようになるとは、どちらも述べていない。"
+					}
+				},
+				{
+					"id": "n1-compare-texts-0008-2",
+					"stem": "部活動を地域に移すことについて、AとBはどのように述べているか。",
+					"choices": [
+						"AもBも、自治体が費用を負担するなら、すべてを地域に移すべきだと述べている。",
+						"Aは先生の負担が減れば十分だと評価し、Bは先生の働きすぎは問題ではないとしている。",
+						"Aは会費がかかるので見直すべきだと述べ、Bは意欲のある子のために進めるべきだと述べている。",
+						"Aは活動の選択肢が広がると評価し、Bは気軽に参加できる場が失われると心配している。"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "In A the son can now play volleyball, which his small school did not offer; B fears losing the low threshold of a school club. A also mentions the teachers' burden but asks for more, public support, and B admits that overwork cannot be ignored. A wants the costs covered, not the move undone, and B says it suits keen children but asks to keep a place at school, so B does not agree to moving everything.",
+						"ja": "Aは、学校になかったバレーボールができるようになった例を挙げて評価し、Bは、何となく入れる「敷居の低さ」が失われることを心配している。Aは先生の負担が減ったことにも触れるが、それで十分とはせず、自治体の支えを求めている。Bも先生の働きすぎは放っておけないと認めている。Aは移すことを前提に費用の支援を求めているので、見直しを求めているのではない。Bは意欲のある子には好都合だと認めながらも、学校の中に場を残すべきだと述べており、すべてを移すことには賛成していない。"
 					}
 				}
 			]
@@ -8724,6 +10079,65 @@
 			]
 		},
 		{
+			"id": "n1-opinion-text-0008",
+			"section": "reading",
+			"type": "opinion-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "同じ量を配るのが平等、必要に応じて配るのが公平。そう説明されることがある。足の不自由な人と丈夫な人に同じ階段を用意しても、二人が同じ場所へ行けるわけではない。だから形だけの平等よりも公平を、という話になる。私もその考えに異論はない。ただ、その先に、見落とされがちなことが一つあるように思う。\n\n以前、自治会の役員をしていたとき、年に四回の清掃が問題になった。どの家からも必ず一人は出る決まりだったが、体の弱い人や、小さな子を抱えた人には負担が重い。そこで、事情のある家は申し出れば免除することにした。これで公平になったと、誰もが満足した。\n\nところが、免除を申し出た家はほとんどなかった。それどころか、次の清掃では、無理をして出てきた人が途中で座り込んでしまった。申し出るには、役員に事情を説明しなければならない。そしてその役員とは、毎朝ごみ置き場で顔を合わせる私たちだったのである。病名や家の中の悩みを知られるくらいなら、ほうきを持って立っているほうがましだ。そう考える人がいても、何の不思議もない。\n\n公平に扱うには、一人一人の違いを知らなければならない。違いを知るには、誰かが尋ね、誰かが答えることになる。そして答えさせられるのは、いつも助けを必要としている側なのだ。それに比べると、平等は何も聞かない。あなたがどんな人であろうと同じように扱う、と言うだけである。冷たいようでいて、そこには、__立ち入らずにおくという気遣い__も含まれている。\n\nでは、元の決まりに戻せばよかったのか。そうは思わない。私たちは翌年、清掃のほかに、花壇の水やりや回覧物の印刷といった仕事を書き出した表を作った。各家庭が一つずつ選び、理由は書かない。清掃を選ばなかった人が、病気なのか、単に早起きが苦手なのかは、誰にもわからないし、わからなくてよい。怠ける人が得をするという声もあったが、ふたを開けてみれば、どの仕事にもほどよく名前が並んでいた。\n\n公平か平等かと問われると、どちらかを選ばなければならないような気になる。けれども、本当に知恵を絞るべきなのは、違いに応じながら、その違いを言わせずに済む仕組みを作ることだ。どんなに手厚い配慮も、受ける人に説明という代金を払わせているうちは、まだ公平とは呼べないのである。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-opinion-text-0008-1",
+					"stem": "免除を申し出る家がほとんどなかったのは、なぜだと筆者は考えているか。",
+					"choices": [
+						"清掃を負担に感じている家が、実際には少なかったから",
+						"身近な人に事情を知られることに、抵抗があったから",
+						"事情があれば免除されることが、よく知られていなかったから",
+						"免除を受けると、ほかの家に不公平だと責められたから"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "To be excused one had to explain oneself to board members one met every morning, and some would rather stand there with a broom than let their illness or worries be known. No one is said to have been blamed. A person who forced themselves to come had to sit down, so the burden was real, and nothing suggests that the rule was unknown.",
+						"ja": "免除を受けるには、毎朝顔を合わせる役員に事情を説明しなければならず、それを知られるくらいなら無理をして出るほうがましだと考えた人がいたのだろうと述べている。ほかの家から責められたという話はない。無理をして出てきた人が座り込んでいるので、負担に感じる家が少なかったのではない。免除の決まりが知られていなかったとも書かれていない。"
+					}
+				},
+				{
+					"id": "n1-opinion-text-0008-2",
+					"stem": "__立ち入らずにおくという気遣い__とは、どのようなことか。",
+					"choices": [
+						"相手の事情を尋ねずに、誰でも同じように扱うこと",
+						"相手に気づかれないように、そっと手助けをしておくこと",
+						"相手の事情を知っていても、知らないふりをしておくこと",
+						"相手が自分から話し始めるまで、何も言わずに待つこと"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Equality asks nothing and treats everyone alike whoever they are; in that lies a certain tact. Pretending not to know requires having learned the facts first, whereas equality never asks. Waiting for the person to speak still counts on an explanation in the end, and helping in secret is a kind of special treatment, not equal treatment.",
+						"ja": "平等は何も聞かず、「あなたがどんな人であろうと同じように扱う」。そこに気遣いがあるという意味である。知らないふりをするのは、すでに事情を知っている場合のことで、初めから聞かないのとは違う。相手が話すまで待つのでは、結局は説明を期待していることになる。そっと手助けをするのは、相手に応じた特別な扱いで、誰でも同じように扱うことではない。"
+					}
+				},
+				{
+					"id": "n1-opinion-text-0008-3",
+					"stem": "この文章で筆者が最も言いたいことは何か。",
+					"choices": [
+						"怠ける人が得をしないように、免除の理由をきちんと確かめるべきだ。",
+						"一人一人の事情を丁寧に聞き取り、それに合った支援を行うべきだ。",
+						"人によって違う必要に応じつつ、事情の説明を求めない仕組みを作るべきだ。",
+						"事情を聞き出すのは失礼なので、全員に同じ負担を求めるほうがよい。"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The table of jobs met different needs without anyone giving a reason, and the last paragraph calls for just such a system. Going back to the same duty for all is rejected (そうは思わない). Careful interviewing is what makes the person in need pay with an explanation. Worry about the lazy is another person's objection, which turned out to be unfounded.",
+						"ja": "理由を書かずに仕事を選べる表を例に、違いに応じながら、その違いを言わせずに済む仕組みが必要だと述べている。全員に同じ負担を求める元の決まりに戻すことは、「そうは思わない」と退けている。事情を丁寧に聞き取ることは、助けの要る人に「説明という代金」を払わせることになる。怠ける人が得をするというのは周囲から出た声で、実際にはそうならなかった。"
+					}
+				}
+			]
+		},
+		{
 			"id": "n1-info-search-0002",
 			"section": "reading",
 			"type": "info-search",
@@ -8983,6 +10397,50 @@
 					"explanation": {
 						"en": "5 November is 15 days before the booked night, so the first change is still free. But it is only 22 days before 27 November, less than the 30 that the plan asks for, so the normal rate applies. Keeping the discount would need a date at least 30 days ahead. The 20% is a cancellation charge for 13 to 7 days before, not a fee for changing the date, and the limit for changes is 7 days before, so it has not passed.",
 						"ja": "11月5日は予約した宿泊日の15日前なので、7日前までという期限に間に合い、1回目の変更は無料でできる。ただし、新しい宿泊日の11月27日までは22日しかなく、30日前までという条件を満たさないため、通常料金になる。割引がそのまま続くのは、新しい宿泊日が30日以上先の場合である。20％は13日前から7日前までに取り消したときの料金で、宿泊日を変更するための料金ではない。変更の期限は7日前なので、まだ過ぎていない。"
+					}
+				}
+			]
+		},
+		{
+			"id": "n1-info-search-0008",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "しらかば市　粗大ごみ回収のご案内\n\n一辺が50センチ以上の家具や寝具、自転車などを、粗大ごみとして回収します。\n\n【料金】\n| 品目 | 戸別回収 | 持ち込み |\n| 椅子（1脚） | 400円 | 200円 |\n| 机・テーブル（1台） | 1,000円 | 500円 |\n| たんす・本棚（高さ150センチ未満） | 1,000円 | 500円 |\n| たんす・本棚（高さ150センチ以上） | 1,600円 | 800円 |\n| 布団（2枚1組） | 400円 | 200円 |\n| 自転車（1台） | 600円 | 300円 |\n・布団は、1枚だけの場合も1組分の料金がかかります。\n\n【戸別回収】ご自宅の前まで回収に伺います。\n・収集日は、東地区が毎月第1・第3火曜日、西地区が毎月第2・第4木曜日です。祝日に当たる場合は、翌日に回収します。\n・実際に回収する日の7日前までに、電話またはインターネットでお申し込みください。1回に出せるのは5点までです（布団は1組を1点と数えます）。\n・コンビニエンスストアなどで料金分の「処理券」を買い、品物に貼ってください。回収の際に現金でお支払いいただくことはできません。\n・回収日の朝8時までに、玄関の前に出してください。\n・部屋からの運び出しを希望する場合は、1点につき300円が別にかかります。ただし、65歳以上の方だけの世帯は無料です。\n\n【持ち込み】市の環境センターへお持ちください。\n・受付は、土曜日と日曜日の9:00〜16:00です。前日までに電話で予約してください。\n・料金は、当日、窓口で現金でお支払いください。処理券は必要ありません。\n\n【回収できないもの】\n・テレビ、エアコン、冷蔵庫、洗濯機は回収できません。お買い求めになった店にご相談ください。\n\nしらかば市環境センター（電話受付　毎日 9:00〜17:00）"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "n1-info-search-0008-1",
+					"stem": "70歳で一人暮らしの田中さんは、椅子2脚、高さ180センチの本棚1台、布団3枚を、戸別回収に出したい。部屋からの運び出しも頼むつもりである。料金は全部でいくらになるか。",
+					"choices": [
+						"3,200円",
+						"2,600円",
+						"3,600円",
+						"4,700円"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Two chairs are 800 yen and the bookcase over 150 cm is 1,600 yen. Three futons count as two sets, 800 yen. Carrying out is free for a household made up only of people aged 65 or over, so the total is 3,200 yen. 4,700 yen adds 300 yen for each of the five items, 3,600 yen charges 400 yen for every single futon, and 2,600 yen uses the price of the low bookcase.",
+						"ja": "椅子2脚で800円、高さ150センチ以上の本棚は1,600円である。布団3枚は2組と数えて800円になる。65歳以上の人だけの世帯なので運び出しは無料で、合計3,200円である。4,700円は、5点分の運び出しの費用1,500円を加えた金額、3,600円は、布団を1枚400円として計算した金額、2,600円は、本棚を150センチ未満の料金で計算した金額である。"
+					}
+				},
+				{
+					"id": "n1-info-search-0008-2",
+					"stem": "東地区に住むワンさんは、11月7日（土）に引っ越すので、それまでに机を戸別回収に出したい。今日は10月26日（月）で、11月3日（火）は祝日である。ワンさんはどうすればよいか。",
+					"choices": [
+						"10月28日までに申し込み、11月4日の朝8時までに机を出して、係員に料金を払う。",
+						"11月3日までに申し込み、処理券を机に貼って、11月4日の朝8時までに出す。",
+						"10月28日までに申し込み、処理券を机に貼って、11月4日の朝8時までに出す。",
+						"10月27日までに申し込み、処理券を机に貼って、11月3日の朝8時までに出す。"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The first Tuesday, 3 November, is a holiday, so the collection is on Wednesday the 4th, and the application is due seven days before that, by 28 October. Putting the desk out on the 3rd overlooks the holiday rule. Applying by the day before is the rule for taking things to the centre. Paying the collectors is not possible: a ticket has to be bought and stuck on.",
+						"ja": "第1火曜日の11月3日は祝日なので、回収は翌日の4日（水）になる。申し込みは、実際に回収する日の7日前、つまり10月28日までである。3日に出すのは、祝日の場合の決まりを見落としている。前日までに連絡すればよいのは、環境センターに持ち込む場合の予約である。回収の際に現金で払うことはできないので、係員に料金を払うのではなく、処理券を買って貼らなければならない。"
 					}
 				}
 			]

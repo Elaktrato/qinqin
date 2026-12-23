@@ -1117,5 +1117,190 @@
 			"en": "〜かと思えば: just when you think one thing, the contrary comes; the easy stretches and the steep rocks alternate. からといって is just because, and leads to a denial, かのように is as if, and からこそ is precisely because, which would make the gentle slope the reason for the rocks.",
 			"ja": "「〜かと思えば」は、対照的な二つの様子が入れ替わるように現れることを表し、緩やかな下りと険しい岩場が続くという内容に合う。「からといって」は、それだけの理由でという意味で、後には「とは限らない」のような否定的な判断が来ることが多い。「かのように」は実際とは違うことにたとえる言い方、「からこそ」は理由を強調する言い方で、下りが緩やかなことが岩場に出る理由になってしまう。"
 		}
+	},
+	{
+		"id": "n1-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "居眠りをしていて危うく終点まで運ばれる（　　）、隣に座っていた見知らぬ人が起こしてくれた。",
+		"choices": [
+			"あまり",
+			"はずみに",
+			"どころか",
+			"ところを"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vるところを: just when something was about to happen, someone stepped in. With 危うく it says that the speaker was nearly carried to the terminus but was woken in time. どころか (far from) denies what comes before it, あまり gives an excess as the reason (心配するあまり), and はずみに means on the spur of a movement (転んだはずみに); none describes being rescued at the critical point.",
+			"ja": "「〜ところを」は、ある状況になりかけた、まさにその場面で、別の人の行為などが加わることを表す。「危うく」と合わせて、乗り過ごす寸前に起こしてもらったことを述べている。「どころか」は前の内容を強く否定する言い方、「あまり」は「心配するあまり」のように、程度が過ぎたことを理由とする言い方、「はずみに」は「転んだはずみに」のように、動作の勢いで別のことが起こる言い方で、寸前で助けられたことは表せない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-tokoro-wo"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "その俳優は、出番こそ短い（　　）、見る者の記憶に長く残る演技を見せた。",
+		"choices": [
+			"ばかりに",
+			"ながらも",
+			"とあれば",
+			"だけあって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜ながらも: although. The part is short, and yet the acting stays in the memory; こそ sets up the same contrast. ばかりに (just because) leads to a bad result, とあれば (if it is the case that) states a condition, and だけあって (as one would expect of) needs a cause that naturally leads to the result.",
+			"ja": "「〜ながらも」は「〜けれども」という逆接を表す。出番は短いのに記憶に残る、という関係で、「こそ」も後の内容との対比を強めている。「ばかりに」は、それだけが原因で悪い結果になったことを表す。「とあれば」は、そういう事情ならという条件、「だけあって」は、それにふさわしい結果になることを表し、短いことと記憶に残ることの対比にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-nagaramo"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "事実を隠したまま会見を打ち切るとは、人の命を預かる企業に（　　）対応だ。",
+		"choices": [
+			"あるまじき",
+			"あるかなきかの",
+			"あってしかるべき",
+			"あらんかぎりの"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "NにあるまじきN: unbecoming, something that must not be done by one in that position. あってしかるべき is the reverse, something that ought to be there. あるかなきかの means barely perceptible (あるかなきかの風), and あらんかぎりの means with all one has (あらんかぎりの力); neither passes judgement on a company's conduct.",
+			"ja": "「〜にあるまじき」は、その立場の者として、あってはならないという強い非難を表す。「あってしかるべき」は、あるのが当然だという意味で、反対の評価になる。「あるかなきかの」は「あるかなきかの風」のように、あるかどうかわからないほどかすかな様子、「あらんかぎりの」は「あらんかぎりの力」のように、持っているすべてという意味で、企業の対応を非難する言い方にはならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-majiki"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "観客席の床に穴が開く（　　）、市はようやく体育館の改修に重い腰を上げた。",
+		"choices": [
+			"に至って",
+			"までもなく",
+			"に先立って",
+			"につけ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vるに至って: only when things have come to the point of. It goes with ようやく: the city acted only once the floor had given way. に先立って means before, as a preparation, につけ means whenever one sees or hears something, and までもなく means without even needing to; none expresses that an extreme stage was reached first.",
+			"ja": "「〜に至って」は、ある重大な段階になって初めて、という意味で、「ようやく」とよく合う。「に先立って」は、あることを行う前にという意味なので、穴が開いてからやっと動いたという内容にならない。「につけ」は「見るにつけ」のように、そのたびにある気持ちになること、「までもなく」は、そうする必要もないことを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-niitatte"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "普段は頼りない兄だが、魚をさばくこと（　　）、本職の料理人にも引けを取らない。",
+		"choices": [
+			"にしては",
+			"にかけては",
+			"に際しては",
+			"をもってしては"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nにかけては: when it comes to N, used to praise a particular skill. にしては judges something against an expectation (初めてにしては上手だ), に際しては means on the occasion of, and をもってしては means even with such means; none of them marks the field in which the brother excels.",
+			"ja": "「〜にかけては」は、ある分野や能力について、誰にも負けないほど優れていると述べる言い方。「にしては」は「初めてにしては上手だ」のように、予想される程度と違うことを表す。「に際しては」は、特別なことをする時にという意味、「をもってしては」は、それを手段として使ってもという意味で、兄が得意な分野を示すことはできない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-kakete-wa"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（取引先との電話で）\n「弊社の社長の森が、一度ぜひお目にかかりたいと（　　）。」",
+		"choices": [
+			"伺っております",
+			"存じております",
+			"申しております",
+			"おっしゃっております"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The president belongs to the speaker's own company, so towards a client his words are reported with the humble 申す: 申しております. おっしゃっております raises one's own president before an outsider. 伺っております (I have heard) would be humble about the speaker, who heard it from the president, and so would again raise him; 存じております means I know, and does not report what someone said.",
+			"ja": "森は話し手と同じ会社の人なので、社長であっても、社外の人に対しては謙譲語の「申す」を使う。「おっしゃっております」では、身内を取引先に対して高めることになる。「伺っております」は、自分が森から聞いたことをへりくだって言う形で、やはり身内の森を高めてしまう。「存じております」は「知っている」という意味で、人の発言を伝えることはできない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "どんなに慎重に下書きをしても、清書の途中で墨を（　　）。",
+		"choices": [
+			"こぼしてしまわんばかりだ",
+			"こぼしてしまうまでもない",
+			"こぼしてしまうに限る",
+			"こぼしてしまえばそれまでだ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜ばそれまでだ: if that happens, it is all over and everything before it was for nothing. It matches どんなに〜ても. までもない is there is no need to, に限る is nothing is better than, and んばかりだ is almost as if about to; spilling ink is not something one would call unnecessary or best, and んばかり does not say that the draft was wasted.",
+			"ja": "「〜ばそれまでだ」は、もしそうなったら、それまでの努力がすべて無駄になるという意味で、「どんなに〜ても」と合う。「までもない」はその必要がないこと、「に限る」はそうするのが一番よいことを表し、墨をこぼすという失敗には合わない。「んばかりだ」は、今にもそうしそうな様子を表すだけで、下書きが無駄になるという意味にはならない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今の待遇に満足しているわけではない。（　　）、思い切って会社を辞めるだけの覚悟もない。",
+		"choices": [
+			"それゆえ",
+			"さりとて",
+			"さもないと",
+			"すなわち"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "さりとて: and yet, even so. It accepts the first statement but denies the step one would expect from it: not satisfied, yet not ready to leave. すなわち (that is) restates the same thing, それゆえ (therefore) would make dissatisfaction the reason for having no resolve, and さもないと (otherwise) needs a warning about what will happen.",
+			"ja": "「さりとて」は「そうかといって」という意味で、前の内容を認めながら、そこから予想される行動も取れないと述べるときに使う。不満はあるが、辞める覚悟もないという流れに合う。「すなわち」は同じことを言い換える語、「それゆえ」は前の内容を理由とする語で、不満があることが、覚悟のない理由になってしまう。「さもないと」は、そうしなければ悪い結果になると述べるときに使う。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "片づけを始めてはみたものの、物が多すぎて、どこから手を付け（　　）、さっぱり見当がつかない。",
+		"choices": [
+			"たものやら",
+			"ようものなら",
+			"たものだから",
+			"たものなら"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Question word + 〜たものやら: I have no idea (where to start), said when one is at a loss; it leads into 見当がつかない. ものなら (できるものなら, if only one could) supposes something hard to achieve; it does not normally follow the た-form and does not express a question. ようものなら means if one so much as dares to, with a bad result to follow, and たものだから (because) gives a reason; neither can take up the doubt in どこから.",
+			"ja": "「疑問詞＋〜たものやら」は、どうしたらよいのかわからないという迷いを表し、「見当がつかない」につながる。「ものなら」は「できるものなら」のように、実現の難しいことを仮定する言い方で、ふつう「た」の形には付かず、疑問も表さない。「ようものなら」は、もしそんなことをしたら大変なことになるという意味、「たものだから」は理由の説明で、いずれも「どこから」という疑問を受けることができない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "子どもが生まれてからは、好きな仕事でさえあれば給料は安くても構わない、などと（　　）。",
+		"choices": [
+			"言わずにはいられなくなった",
+			"言わざるを得なくなった",
+			"言ってはいられなくなった",
+			"言うまでもなくなった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜てはいられない plus なる: could no longer afford to say such a thing. With a child to support, a low salary does matter. 言わずにはいられなくなった (could not help saying) and 言わざるを得なくなった (was forced to say) would mean that the parent came to say it, the opposite; 言うまでもなくなった would mean it no longer needed saying.",
+			"ja": "「〜てはいられない」は、状況のために、そうし続けることは許されないという意味。子どもを育てるようになり、給料は安くてもいいなどとのんきなことは言えなくなった、という内容になる。「言わずにはいられなくなった」は、言いたい気持ちを抑えられなくなったこと、「言わざるを得なくなった」は、仕方なく言うようになったことで、どちらも言うという逆の結果になる。「言うまでもなくなった」は、言う必要がなくなったという意味である。"
+		}
 	}
 ]

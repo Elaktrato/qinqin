@@ -694,5 +694,121 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ラジオの相談番組で、昆虫の研究者が、子どもの質問に「それはわかりません」と答えるのを聞いた。正直な人だと感心したが、話はそこで終わらなかった。ここまでは観察で確かめられている、この先はまだ誰も調べていない、と説明が続いたのである。わからないと言うだけなら、何も知らない私にもできる。しかし、どこから先がわからないのかを示せるのは、その手前までを知り尽くした人だけだ。あの一言は、降参の印ではなく、知識の地図に引かれた境界線だったのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0027-1",
+				"stem": "研究者の「わかりません」について、筆者はどのように考えているか。",
+				"choices": [
+					"質問した子どもに、自分で調べるよう促すための答えだ。",
+					"解明されている範囲を熟知しているからこそ言えることだ。",
+					"専門家も一般の人と同じだと感じさせる、親しみやすい言葉だ。",
+					"知識の不足を隠さずに認める、誠実な態度の表れだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer says that only someone who knows everything up to the border can show where the unknown begins. Honesty was the first impression (正直な人だと感心したが), which the text then goes beyond. The writer can also say わからない, but this is contrasted with the expert, not called the same. That nobody has studied it yet is information, not a request to the child.",
+					"ja": "どこから先がわからないのかを示せるのは、その手前までを知り尽くした人だけだと述べている。正直だというのは最初に受けた印象で、「感心したが」の後で、それだけではないと論を進めている。何も知らない筆者も「わからない」とは言えるが、それは研究者との違いを示すための例である。「まだ誰も調べていない」は現状の説明で、子どもに調べるよう促してはいない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "山口 恵 様\n\n星見坂印刷の採用担当、森と申します。このたびはデザイナー職にご応募いただき、ありがとうございます。\nぜひ面接にお越しいただきたく、次の日程のうち、ご都合のつくものをすべて、6月12日（金）までにご返信ください。\n・6月17日（水）14時\n・6月18日（木）10時\n・6月19日（金）16時\nどの日程もご都合がつかない場合は、ご希望の日時を二つ以上お書きください。日時は15日（月）にこちらからお知らせします。\nなお、作品の見本は、面接の当日ではなく、ご返信の際に添付してお送りください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0028-1",
+				"stem": "山口さんは、三つの日程のうち二つに都合がつく。山口さんはどのように返信すればよいか。",
+				"choices": [
+					"その二つの日程に、ほかの希望の日時を二つ以上加えて知らせる。",
+					"その二つから希望する一つを選んで知らせ、作品の見本を添付する。",
+					"その二つの日程を両方とも知らせ、作品の見本は当日持参すると伝える。",
+					"その二つの日程を両方とも知らせ、作品の見本を添付する。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The mail asks for all the dates that suit (ご都合のつくものをすべて) and for the samples to be attached to the reply. Picking one of the two ignores すべて, as the company sets the date. Bringing the samples on the day is expressly ruled out, and other dates are wanted only from someone who can make none of the three.",
+					"ja": "「ご都合のつくものをすべて」とあるので、二つとも知らせ、作品の見本を返信に添付する。日時は会社が決めるので、自分で一つに絞るのは指示に合わない。見本は「面接の当日ではなく」とあり、当日に持っていくのではない。ほかの希望日時を書くのは、三つの日程のどれも都合がつかない場合だけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "自転車の長距離レースでは、集団から抜け出した数人が、違うチームに属しているのに、代わる代わる先頭を走ることがある。先頭は風をまともに受けて消耗するので、一人に任せきりにすれば、やがて全員が後ろの集団にのみ込まれてしまうからだ。もちろん、ゴールが近づけば、力を貸し合うのをやめて競り合う。彼らは、勝負を忘れて助け合っているわけではない。勝ちたいからこそ、勝負のできる場所まで互いを連れていくのである。競争と協力は正反対のものとされるが、協力があって初めて成り立つ競争もあるのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0029-1",
+				"stem": "筆者によると、違うチームの選手たちが力を貸し合うのはなぜか。",
+				"choices": [
+					"ゴールの前で競り合うと、全員が消耗してしまうから",
+					"勝ち負けよりも、互いに助け合うことを大切にしているから",
+					"優勝を争える位置に残るには、競争相手の力も必要だから",
+					"後ろの集団にいる同じチームの選手を、風から守りたいから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They take turns at the front so that none of them is caught before the finish: 勝ちたいからこそ. Valuing help above winning is exactly what the text denies (勝負を忘れて助け合っているわけではない). What wears them out is the wind at the front, not the final sprint, which they do ride against each other. Team-mates in the main group are not mentioned.",
+					"ja": "交代で先頭を走らなければ全員が後ろの集団に追いつかれるので、勝負のできる場所まで互いを連れていくのだと述べている。勝ち負けより助け合いを大切にしているという見方は、「勝負を忘れて助け合っているわけではない」と否定されている。消耗するのは先頭で風を受けるからで、ゴール前の競り合いは実際に行っている。後ろの集団にいる仲間を守るという話は出てこない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "会議の終わりに「反対の方はいませんか」と尋ねると、たいてい誰も口を開かない。進行役になりたての頃、私はそれを賛成の印だと受け取っていた。ある日、言い方を変えて「この案で困る人がいるとしたら、どんな人でしょう」と聞いてみた。すると、次々に手が挙がったのである。自分は反対だと名乗るには覚悟が要るが、誰かの困り事としてなら話しやすい。あの沈黙は、意見がないことを示していたのではない。意見を言いにくくする聞き方をしていると、私に教えていたのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0030-1",
+				"stem": "会議での沈黙について、筆者が気づいたことは何か。",
+				"choices": [
+					"沈黙の原因は、自分の問いかけ方のほうにあった。",
+					"沈黙が続くのは、意見をまとめる時間が足りないからだった。",
+					"黙っていた人は、全員がその案に反対していた。",
+					"黙っていた人は、ほかの人が困ることに無関心だった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With a different question the hands went up, so the silence came from a way of asking that made it hard to speak. The text does not say that everyone was against the plan, only that people had something to say. They did speak about people who might have trouble, so they were not indifferent, and lack of time is not mentioned.",
+					"ja": "聞き方を変えると次々に手が挙がったことから、意見を言いにくくする聞き方をしていたことに気づいたのである。言いたいことのある人がいたとは言えるが、全員が反対だったとは述べていない。誰かの困り事として進んで話したのだから、無関心だったのでもない。考える時間が足りないという話は出てこない。"
+				}
+			}
+		]
 	}
 ]

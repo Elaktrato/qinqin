@@ -352,5 +352,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-opinion-text-0008",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "同じ量を配るのが平等、必要に応じて配るのが公平。そう説明されることがある。足の不自由な人と丈夫な人に同じ階段を用意しても、二人が同じ場所へ行けるわけではない。だから形だけの平等よりも公平を、という話になる。私もその考えに異論はない。ただ、その先に、見落とされがちなことが一つあるように思う。\n\n以前、自治会の役員をしていたとき、年に四回の清掃が問題になった。どの家からも必ず一人は出る決まりだったが、体の弱い人や、小さな子を抱えた人には負担が重い。そこで、事情のある家は申し出れば免除することにした。これで公平になったと、誰もが満足した。\n\nところが、免除を申し出た家はほとんどなかった。それどころか、次の清掃では、無理をして出てきた人が途中で座り込んでしまった。申し出るには、役員に事情を説明しなければならない。そしてその役員とは、毎朝ごみ置き場で顔を合わせる私たちだったのである。病名や家の中の悩みを知られるくらいなら、ほうきを持って立っているほうがましだ。そう考える人がいても、何の不思議もない。\n\n公平に扱うには、一人一人の違いを知らなければならない。違いを知るには、誰かが尋ね、誰かが答えることになる。そして答えさせられるのは、いつも助けを必要としている側なのだ。それに比べると、平等は何も聞かない。あなたがどんな人であろうと同じように扱う、と言うだけである。冷たいようでいて、そこには、__立ち入らずにおくという気遣い__も含まれている。\n\nでは、元の決まりに戻せばよかったのか。そうは思わない。私たちは翌年、清掃のほかに、花壇の水やりや回覧物の印刷といった仕事を書き出した表を作った。各家庭が一つずつ選び、理由は書かない。清掃を選ばなかった人が、病気なのか、単に早起きが苦手なのかは、誰にもわからないし、わからなくてよい。怠ける人が得をするという声もあったが、ふたを開けてみれば、どの仕事にもほどよく名前が並んでいた。\n\n公平か平等かと問われると、どちらかを選ばなければならないような気になる。けれども、本当に知恵を絞るべきなのは、違いに応じながら、その違いを言わせずに済む仕組みを作ることだ。どんなに手厚い配慮も、受ける人に説明という代金を払わせているうちは、まだ公平とは呼べないのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0008-1",
+				"stem": "免除を申し出る家がほとんどなかったのは、なぜだと筆者は考えているか。",
+				"choices": [
+					"清掃を負担に感じている家が、実際には少なかったから",
+					"身近な人に事情を知られることに、抵抗があったから",
+					"事情があれば免除されることが、よく知られていなかったから",
+					"免除を受けると、ほかの家に不公平だと責められたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "To be excused one had to explain oneself to board members one met every morning, and some would rather stand there with a broom than let their illness or worries be known. No one is said to have been blamed. A person who forced themselves to come had to sit down, so the burden was real, and nothing suggests that the rule was unknown.",
+					"ja": "免除を受けるには、毎朝顔を合わせる役員に事情を説明しなければならず、それを知られるくらいなら無理をして出るほうがましだと考えた人がいたのだろうと述べている。ほかの家から責められたという話はない。無理をして出てきた人が座り込んでいるので、負担に感じる家が少なかったのではない。免除の決まりが知られていなかったとも書かれていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0008-2",
+				"stem": "__立ち入らずにおくという気遣い__とは、どのようなことか。",
+				"choices": [
+					"相手の事情を尋ねずに、誰でも同じように扱うこと",
+					"相手に気づかれないように、そっと手助けをしておくこと",
+					"相手の事情を知っていても、知らないふりをしておくこと",
+					"相手が自分から話し始めるまで、何も言わずに待つこと"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Equality asks nothing and treats everyone alike whoever they are; in that lies a certain tact. Pretending not to know requires having learned the facts first, whereas equality never asks. Waiting for the person to speak still counts on an explanation in the end, and helping in secret is a kind of special treatment, not equal treatment.",
+					"ja": "平等は何も聞かず、「あなたがどんな人であろうと同じように扱う」。そこに気遣いがあるという意味である。知らないふりをするのは、すでに事情を知っている場合のことで、初めから聞かないのとは違う。相手が話すまで待つのでは、結局は説明を期待していることになる。そっと手助けをするのは、相手に応じた特別な扱いで、誰でも同じように扱うことではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0008-3",
+				"stem": "この文章で筆者が最も言いたいことは何か。",
+				"choices": [
+					"怠ける人が得をしないように、免除の理由をきちんと確かめるべきだ。",
+					"一人一人の事情を丁寧に聞き取り、それに合った支援を行うべきだ。",
+					"人によって違う必要に応じつつ、事情の説明を求めない仕組みを作るべきだ。",
+					"事情を聞き出すのは失礼なので、全員に同じ負担を求めるほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The table of jobs met different needs without anyone giving a reason, and the last paragraph calls for just such a system. Going back to the same duty for all is rejected (そうは思わない). Careful interviewing is what makes the person in need pay with an explanation. Worry about the lazy is another person's objection, which turned out to be unfounded.",
+					"ja": "理由を書かずに仕事を選べる表を例に、違いに応じながら、その違いを言わせずに済む仕組みが必要だと述べている。全員に同じ負担を求める元の決まりに戻すことは、「そうは思わない」と退けている。事情を丁寧に聞き取ることは、助けの要る人に「説明という代金」を払わせることになる。怠ける人が得をするというのは周囲から出た声で、実際にはそうならなかった。"
+				}
+			}
+		]
 	}
 ]

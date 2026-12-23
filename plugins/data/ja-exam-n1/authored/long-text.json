@@ -352,5 +352,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、郷土資料館に勤める人が書いた文章である。\n\n岬の灯台の倉庫から、古い日誌が四十冊余り見つかり、私の勤める資料館に運び込まれた。職員が家族とともに灯台に住み込んでいた時代のものである。荒れる海、孤独な暮らし、灯を守り抜く使命感。展示を任された私は、そんな言葉の並ぶページを探すつもりで、最初の一冊を開いた。\n\n期待は見事に裏切られた。並んでいるのは、日付、天候、風向き、点灯と消灯の時刻、霧の出ていた時間、それだけである。何週間分読み進めても、__人の気配がしなかった__。これでは展示にならない。それでも読むのをやめなかったのは、三月のある日の欄に「風弱し。二十三時十分、霧晴れる」とあり、その字だけがほかの日より乱れているのが、何となく気にかかったからだ。\n\n訳を知ったのは、それを書いた職員の娘さんに会ったときである。日付を告げると、彼女は「私の生まれた日です」と言った。霧で船が出せず、医者も呼べないまま、隣の部屋でお産が進んでいたのだという。父親は何度も外へ出て霧の具合を確かめ、戻っては湯を沸かしていたらしい。\n\n私は興奮した。ついに物語が見つかったのだ。この一行を大きく引き伸ばし、娘の誕生を待つ父の思い、とでも題を付ければ、見る人は胸を打たれるに違いない。そう話すと、娘さんは少し考えてから言った。「父は、書き忘れたわけではないと思います。あれは船のための帳面だと、いつも言っていましたから」\n\nその言葉を、私は何日も考え続けた。日誌を読むのは、霧の出方を調べ、海の安全に役立てようとする人々である。そこに自分の喜びや不安を書き込んでも、読む人の妨げにしかならない。彼に感情がなかったのでも、書く余裕がなかったのでもない。一生に一度の夜にさえ、彼はこの帳面が誰のためのものかを忘れなかったのだ。私が物足りなく思った四十冊は、__そうした慎み__によって書き続けられていたのである。\n\n展示では、そのページを大きくすることはしなかった。ほかの日のページと同じ大きさで並べ、娘さんの話は、少し離れた所に小さく添えた。気づかずに通り過ぎる人も多く、もったいないと同僚は言う。だが、書いた人が書かないと決めたことを、後から来た者が太い字で書き足してよいものだろうか。資料を読み解くとは、空白を物語で埋めることではなく、なぜそこが空白なのかを考えることだと、今の私は思っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0008-1",
+				"stem": "__人の気配がしなかった__とは、どういうことか。",
+				"choices": [
+					"一緒に住んでいた家族のことが、ごく短くしか書かれていなかった。",
+					"事務的な事柄ばかりで、書いた人の思いが読み取れなかった。",
+					"灯台を訪れる人がなく、寂しい暮らしだったことがわかった。",
+					"どのページも字が乱れていて、誰が書いたのかわからなかった。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only dates, weather and times were listed, while the writer was looking for words about loneliness and duty. The writer is speaking of how the log reads, not of how many people visited. The handwriting stood out as untidy on one day in March. The family is not mentioned even briefly: それだけである closes the list of what was written.",
+					"ja": "日付や天候、時刻などが並ぶだけで、筆者が期待していた、孤独や使命感を語る言葉がなかったということである。日誌から受けた印象を述べたもので、灯台を訪れる人がいなかったという話ではない。字が乱れていたのは三月のある日だけである。書かれているのは「それだけである」とあり、家族のことには、一言も触れられていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0008-2",
+				"stem": "__そうした慎み__とは、どのようなことを指しているか。",
+				"choices": [
+					"つらい暮らしを嘆かず、家族の前で不安を見せずにいること",
+					"霧の観測に専念するため、日誌を書く時間を短くすること",
+					"日誌を使う人のことを考え、私的なことを書かないこと",
+					"後の時代に展示されることを考え、目立つ書き方を避けること"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The keeper left out even the night his daughter was born because the log was for the ships and for the people who would use it. Nothing says that he hid his worries from his family or refused to complain about a hard life. The exhibition is the writer's concern; nothing says that the keeper foresaw one. The text says it was not that he had no time to write (書く余裕がなかったのでもない).",
+					"ja": "この帳面は船のためのものだと考え、娘が生まれた夜のことさえ書かなかった態度を指す。暮らしのつらさを嘆かなかったとも、家族に不安を隠していたとも述べていない。展示のことを考えているのは筆者で、日誌を書いた人が展示を予想していたとは書かれていない。「書く余裕がなかったのでもない」とあり、観測のために書く時間を惜しんだのでもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0008-3",
+				"stem": "記録を扱うことについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"書かれていないことについては、その理由を考えるべきだ。",
+					"書き手の家族の話を集め、記録の不十分な点を正すべきだ。",
+					"事実だけを並べた記録は、展示には使わないほうがよい。",
+					"書き手の隠れた思いを補い、見る人の心に届くように示すべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last sentence says that reading a source means asking why there is a blank, not filling it with a story. Bringing out the father's feelings to move visitors was the writer's first plan, which was given up. The daughter's story is only added in small print at a distance, not used to correct the log. The writer did show the pages, so plain records are not kept out of the exhibition.",
+					"ja": "最後の文で、空白を物語で埋めるのではなく、なぜ空白なのかを考えることだと述べている。父の思いを補って見る人の胸を打とうとしたのは、筆者がやめた最初の計画である。娘さんの話は離れた所に小さく添えただけで、日誌の不十分な点を正すために使ってはいない。日誌のページは実際に展示しているので、事実だけの記録は使わないほうがよいとも考えていない。"
+				}
+			}
+		]
 	}
 ]

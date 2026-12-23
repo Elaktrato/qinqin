@@ -826,5 +826,143 @@
 				"reading": "じっぴ"
 			}
 		}
+	},
+	{
+		"id": "n1-usage-0039",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "手薄",
+		"choices": [
+			"今年は雨の降る日が手薄で、夏の水不足が心配されている。",
+			"今から申し込んでも、席が取れる見込みは手薄だろう。",
+			"社員の多くが展示会の準備に駆り出され、電話の応対が手薄になっていた。",
+			"このコートは手薄なので、真冬に着ると寒くてたまらない。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "手薄: having too few people (or goods, or money) at hand to do something properly. A coat made of thin cloth is 薄手, a word with the same two characters in reverse. A poor chance is 見込みが薄い, and rainy days being few is simply 少ない.",
+			"ja": "「手薄」は、人手や手元の品物などが少なくて十分でないこと。生地が薄いコートは、漢字の順序が逆の「薄手」である。可能性が小さいことは「見込みが薄い」、雨の日があまりないことは、単に「少ない」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "手薄",
+				"reading": "てうす"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0040",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "節度",
+		"choices": [
+			"この古い橋を渡れる車の重さには、五トンまでという節度がある。",
+			"失敗したといっても、笑って済ませられる節度のものだった。",
+			"名前を出さずに書き込める場だからこそ、節度を守って発言したい。",
+			"定年という人生の節度に、夫婦で船の旅に出ることにした。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "節度: moderation, keeping one's behaviour within proper bounds. How serious a failure is, is its 程度. The greatest weight a bridge may carry is a 限度 or 制限. A turning point in life such as retirement is a 節目.",
+			"ja": "「節度」は、行き過ぎにならない、ちょうどよい程度を守ること。人の言動について使う。失敗の重さの度合いは「程度」、車の重さについて定められた上限は「限度・制限」、定年のような人生の区切りは「節目」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "節度",
+				"reading": "せつど"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0041",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "色あせる",
+		"choices": [
+			"秋が深まり、山の木々が赤や黄色に色あせてきた。",
+			"事故の知らせを聞いて、母の顔はみるみる色あせた。",
+			"水を入れすぎて、せっかくのカレーの味が色あせてしまった。",
+			"店先の日よけは、長年日光にさらされて、すっかり色あせていた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "色あせる: (of a colour) to fade, and figuratively to lose its freshness or appeal. A face turning pale with shock is 青ざめる. Leaves turning red and yellow are gaining colour: 色づく. A taste getting weaker because of added water is 薄まる or 薄くなる.",
+			"ja": "「色あせる」は、時間がたって色が薄くなること。比喩的に、魅力や新鮮さが失われることも表す。ショックで顔の血の気が引くことは「青ざめる」、葉が赤や黄色になることは「色づく」、水を加えて味が弱くなることは「薄まる・薄くなる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "色褪せる",
+				"reading": "いろあせる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0042",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "一任",
+		"choices": [
+			"留守の間に届いた荷物は、隣の家に一任してもらっている。",
+			"当日の昼食については、店選びから注文まで田中さんに一任することになった。",
+			"彼は来月から、駅前にできる新しい支店の店長に一任される。",
+			"今回の事故の責任は、機械を作った会社が一任すべきだ。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "一任する: to leave a decision or matter entirely to someone. Having a neighbour keep a parcel is 預かってもらう. A company bears responsibility: 責任を負う. Being appointed manager is 任命される.",
+			"ja": "「一任」は、物事の判断や処理をすべて人に任せること。荷物を保管してもらうことは「預かってもらう」、責任を引き受けることは「責任を負う」、役職に就くよう命じられることは「任命される」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "一任",
+				"reading": "いちにん"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0043",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "円滑",
+		"choices": [
+			"日頃の訓練の成果で、停電の際も乗客の誘導は円滑に行われた。",
+			"若い頃は怒りっぽかった部長も、年を取ってずいぶん円滑になった。",
+			"急な頼みだったのに、彼女は嫌な顔一つせず、円滑に引き受けてくれた。",
+			"あの夫婦は、結婚して三十年たった今も仲がよく、円滑だ。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "円滑: (of work, talks or other proceedings) going smoothly without trouble. A couple who live in harmony are 円満. Agreeing to a request gladly is 快く引き受ける. A person who has mellowed with age has 丸くなった.",
+			"ja": "「円滑」は、物事が滞りなく順調に進む様子で、「円滑に進む」「円滑な運営」のように使う。夫婦の仲がよいことは「円満」、頼みを気持ちよく引き受ける様子は「快く」、年を取って性格が穏やかになることは「丸くなる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "円滑",
+				"reading": "えんかつ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0044",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "合致",
+		"choices": [
+			"二つの川は、この町の南で合致して海へ流れ込んでいる。",
+			"業績の悪化した二つの銀行は、来年の春に合致することになった。",
+			"楽器が弾けて駅にも近いという条件に合致する部屋は、一つしかなかった。",
+			"初対面の二人は釣りの話で合致し、その日のうちに旅行の約束までした。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "合致する: to agree exactly with a condition, aim or fact. Two rivers joining is 合流する, two banks becoming one is 合併する, and two people hitting it off at once is 意気投合する.",
+			"ja": "「合致」は、内容や条件、目的などがぴったり一致すること。川が一つになることは「合流」、会社や銀行が一つになることは「合併」、人と人とがすぐに気が合って親しくなることは「意気投合」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "合致",
+				"reading": "がっち"
+			}
+		}
 	}
 ]

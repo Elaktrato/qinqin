@@ -1054,5 +1054,181 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-medium-text-0026",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "芝居の稽古が劇場に移ると、演出家は客席の中央、前から十列目あたりに机を据えて指示を出す。舞台全体を最もよく見渡せる場所だからだ。まだ駆け出しの演出助手だった私は、いつもその隣で台本をめくりながら、観客も同じものを見るのだと思い込んでいた。\n\nある公演の初日、二階の端に空いていた席に座ってみて驚いた。父と娘が再会する見せ場で、娘の顔が柱に隠れて見えないのである。見えるのは、娘を迎える父の背中だけだった。ところが、周りの客は静かに涙をぬぐっている。よく見ると、こわばっていた父の背中が、少しずつ緩んでいくところだった。中央の席では娘の表情に気を取られ、一度も目を留めたことのない動きだった。\n\n翌日、演出家にその話をすると、「僕は何も言っていない。あの人は若い頃、端の安い席に通い詰めて芝居を覚えたそうだから」と笑った。父を演じていた役者のことである。\n\n私たちは、__一つの席のために芝居を作っていた__のだと思った。客席の数だけ違う芝居がある、などと言うつもりはない。演じられている芝居は一つだ。だが、それがどこから見られるのかを、作る側が忘れてよいはずがない。それからの私は、稽古のたびに席を移り、まだ見たことのない場面を探すようになった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0026-1",
+				"stem": "二階の端の席に座って、筆者はどのようなことを知ったか。",
+				"choices": [
+					"中央の席では見過ごしていた演技が、客の心を動かしていた。",
+					"見せ場がよく見えないせいで、客が芝居に入り込めずにいた。",
+					"役者の表情が見えないほうが、場面の意味は客によく伝わる。",
+					"父を演じる役者は、演出家に言われたとおりに背中で演じていた。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The people around were in tears at the father's back slowly relaxing, a movement the writer had never noticed from the centre. They were moved although the daughter could not be seen, so they were not shut out of the play. The director says he gave no such instruction (何も言っていない). One scene that worked from behind does not mean that hidden faces are better in general.",
+					"ja": "周りの客は、父の背中が緩んでいく様子に涙をぬぐっていた。それは、筆者が中央の席では「一度も目を留めたことのない動き」だった。娘の顔は見えなくても客は感動していたので、芝居に入り込めずにいたというのは反対である。演出家は「何も言っていない」と話しており、指示による演技ではない。表情が見えないほうがよく伝わると、一般化して述べてもいない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0026-2",
+				"stem": "__一つの席のために芝居を作っていた__とは、どういうことか。",
+				"choices": [
+					"どの席からも同じように見えるように、演出を工夫していた。",
+					"値段の高い席の客を満足させることを、最も重んじていた。",
+					"中央から見た舞台だけを頭に置いて、演出を考えていた。",
+					"一人の役者の表情を引き立てるように、舞台を組み立てていた。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The 'one seat' is the director's place in the centre, from which everything was judged, without thinking of how it looked from elsewhere. The cheap seats come up in the actor's past, but the text does not say that the makers favoured those who paid more. The daughter's face caught the writer's eye, but the seat is meant, not an actor. Making it look the same from everywhere is what they had failed even to consider.",
+					"ja": "「一つの席」とは、演出家が机を据える中央の席のことで、そこからの見え方だけを基準にしていたという反省である。安い席の話は役者の経歴として出てくるだけで、高い席の客を重んじたとは述べていない。娘の表情に気を取られていたのは筆者自身の見方で、一人の役者を引き立てる演出だったという話ではない。どの席からの見え方にも気を配っていたのなら、このような反省は生まれない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0027",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "大阪のある橋のたもとに、江戸時代の終わりの大地震と津波を伝える石碑が立っている。川の舟に逃げ込んだ人々が津波で大勢亡くなったこと、その百年以上前にも同じことが起きていたのに、語り継ぐ人が少なかったことが刻まれている。\n\nだが、私が心を引かれたのは、終わりのほうに添えられた頼み事である。心ある人は、文字が読みやすいように毎年墨を入れてほしい、というのだ。石に刻んだのだから、もう忘れられる心配はないと考えてもよさそうなものである。ところが、これを建てた人々は、石に刻んでもなお、いずれ読まれなくなることを見越していた。\n\nこの碑が巧みなのは、「忘れるな」と命じるだけで終わらせず、仕事を一つ残したことだ。忘れるなと言われても、人は何をすればよいのかわからない。しかし、墨を入れるには、年に一度は碑の前に立ち、一字ずつ文字をたどらなければならない。子どもが手伝えば、これは何と読むのかと尋ねもするだろう。\n\n碑の文字には、今も地元の人々の手で墨が入れられているという。全国には、草に埋もれ、何のために建てられたのかもわからなくなった碑が少なくない。それらも石としては立派に残っている。__受け継がれてきたのは石ではない__。文字をなぞる手であり、そのたびに語り直されてきた出来事なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0027-1",
+				"stem": "筆者は、なぜこの石碑を巧みだと考えているか。",
+				"choices": [
+					"災害の恐ろしさを強い言葉で訴え、忘れることを厳しく戒めたから",
+					"忘れないために何をすればよいかを、作業の形で示したから",
+					"子どもにも読めるように、易しい文字で出来事を書き記したから",
+					"長く残る石に刻むことで、手をかけなくても読めるようにしたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The builders did not just say 'do not forget' but left a task, inking the letters each year, which makes people stand there and read. A stern warning alone is what the writer finds insufficient. The builders foresaw that stone by itself would stop being read, so it does need care. Children would ask how the characters are read, so the text does not present them as easy.",
+					"ja": "「忘れるな」と命じるだけでなく、毎年墨を入れるという仕事を残したことを、巧みだと述べている。強い言葉で戒めるだけでは、人は何をすればよいのかわからないとしている。建てた人々は、石に刻んでも読まれなくなることを見越して手入れを頼んだので、手をかけなくてもよいというのは反対である。子どもは読み方を尋ねるだろうとあり、易しい文字で書かれているとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0027-2",
+				"stem": "__受け継がれてきたのは石ではない__とは、どういうことか。",
+				"choices": [
+					"石碑は何度も壊れ、そのたびに地元の人が建て直してきた。",
+					"石碑を残すよりも、文書に書き写して伝えるほうが確実である。",
+					"石碑の手入れは続いたが、出来事の意味は忘れられてしまった。",
+					"石碑そのものより、出来事を伝える営みが続いてきた。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Other monuments still stand as stones although nobody knows what they are for. Here it is the hands that trace the letters, and the story told again each time, that have been passed on. Rebuilding is not mentioned; it is the ink that is renewed. That the meaning was lost describes the forgotten monuments elsewhere, and copying the text on paper is not discussed.",
+					"ja": "草に埋もれた碑も石としては残っている。この碑で受け継がれてきたのは、文字をなぞる手と、そのたびに語り直される出来事だという意味である。新しくされてきたのは墨であって、碑を建て直したとは書かれていない。出来事の意味が忘れられたのは、草に埋もれたほかの碑の話である。文書に書き写すという方法には触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0028",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "新聞記者になって二年目、町のそば屋を紹介する記事で、定休日を間違えた。火曜と書くべきところを、水曜と書いたのである。翌日の紙面の隅に、二行の訂正が載った。上司には叱られたが、これで一件落着だと私は思っていた。\n\n次の火曜日、定休日なら落ち着いて話せるだろうと、おわびに店を訪ねると、閉まっているはずの戸が開いていた。「新聞をご覧になった方へ」という張り紙があり、主人が一人で、やって来た客に頭を下げ、お茶を出している。訂正は載せたのですが、と言いかけた私に、主人は言った。「訂正を読んだ人は、今日は来ないよ。来るのは、記事を信じてくれた人だ」\n\n__返す言葉がなかった__。訂正を出せば誤りは消えると、私はどこかで考えていた。しかし、記事を読んだ人が訂正にも目を通すとは限らない。むしろ、店の記事だけを切り抜いて財布に入れておくような人ほど、翌日の二行には気づかないものだ。訂正が載って片がつくのは、新聞社の側の手続きだけなのである。\n\nそれ以来、訂正を書くたびに、誤った記事を手に、今まさに動こうとしている人の姿を思い浮かべる。紙面のほかに知らせる方法があるなら、電話でも張り紙でも使う。訂正とは、誤りを認めて終わりにするための文章ではない。間違った場所へ行かせてしまった人を、迎えに行くための文章なのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0028-1",
+				"stem": "__返す言葉がなかった__とあるが、なぜか。",
+				"choices": [
+					"訂正が小さすぎて誰も読んでいないと、主人に責められたから",
+					"訂正の内容にも誤りがあることを、主人に指摘されたから",
+					"記事を信じた人のことが、頭から抜けていたから",
+					"定休日に店を開けさせられたと、主人に腹を立てられたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The owner's words made the writer see that the people who come are those who trusted the article, and that a correction does not reach them. No mistake in the correction is mentioned. The owner opened the shop of his own accord and does not get angry, and he says that those who read the correction will not come, not that nobody read it.",
+					"ja": "主人の言葉で、訂正を出せば誤りは消えると考え、記事を信じて来る人のことが頭になかったと気づいたのである。訂正そのものに誤りがあったとは書かれていない。主人は自分の判断で店を開けており、怒っている様子はない。また、訂正を読んだ人は来ないと言っただけで、誰も読んでいないと責めたのではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0028-2",
+				"stem": "訂正について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"誤りを信じた人に届けることまで考えるべきだ。",
+					"言い訳をせず、誤りを認めて謝る気持ちを示せば十分だ。",
+					"読者が見落とさないように、目立つ大きさで載せるべきだ。",
+					"誤りに気づいたら、何よりも早さを優先して載せるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer imagines people acting on the wrong article and uses the phone or a notice to reach them: a correction is there to go and meet those who were sent to the wrong place. The size of the correction and its speed are not what the writer calls for; it did appear the very next day, and that was not enough. Admitting the error and leaving it there is the attitude the last paragraph rejects.",
+					"ja": "誤った記事を手に動こうとしている人を思い浮かべ、電話や張り紙も使って知らせるとしている。大きく載せることを求めてはいない。訂正は翌日に載ったが、それでは足りなかったのだから、早さを第一に考えているのでもない。誤りを認めるだけで終わりにするのは、最後の段落で否定されている態度である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0029",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "義足の性能というと、速く走れることや、長い距離を歩けることがまず思い浮かぶ。ある開発チームも、健康な足の動きを細かく測定し、それにどこまで近づけるかを目標に改良を重ねてきた。試作品の出来は上々で、歩く速さでも歩幅の安定でも、それまでの製品を上回った。\n\nところが、試しに使ってもらった女性の感想は意外なものだった。「歩くのは本当に楽です。でも、台所に立つと疲れます」。前へ進むのを助けてくれる弾む足先が、彼女には、じっと立っていたいときにも体を前へ押し出そうとするように感じられるのだという。皿を洗う間、彼女は流しの縁に腰を押し当てて、体を支え続けていたのである。\n\n開発者たちが怠けていたわけではない。彼らは健康な足を手本とし、その足が最もよく働く場面、つまり歩く場面を熱心に調べていた。健康な人にとって、立っていることは動作のうちに入らない。だから、誰も測ろうとは言い出さなかった。__欠けていた__のは、技術というより、問いのほうだった。\n\nチームは今、使う人の一日を朝から晩まで記録させてもらうことから開発を始めるという。調べてみると、歩いている時間は思いのほか短かったそうだ。優れた手本に近づけようとする努力は、ともすると、それを使う人の暮らしから目をそらさせる。何に近づけるかを決める前に、何をして暮らしている人なのかを知らなければならない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0029-1",
+				"stem": "__欠けていた__とあるが、何が欠けていたのか。",
+				"choices": [
+					"足先が弾みすぎるのを抑えるための技術",
+					"健康な足の動きに近づけるという目標",
+					"歩く速さや歩幅を正確に測るための方法",
+					"立っているときの様子を調べる発想"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "What was missing was 問い, the question: nobody proposed measuring how it is to stand, because standing does not count as a movement for healthy people. The text says it was not so much the technology. Coming close to a healthy foot was the team's goal all along, and walking speed and stride were measured with good results.",
+					"ja": "欠けていたのは「問い」だと述べている。健康な人には立っていることが動作のうちに入らないため、それを調べようという考えが出てこなかったのである。「技術というより」とあるので、弾みを抑える技術の不足を問題にしているのではない。健康な足に近づけることは、初めからチームの目標だった。歩く速さや歩幅は測定できており、よい結果が出ている。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0029-2",
+				"stem": "この文章で筆者が最も言いたいことは何か。",
+				"choices": [
+					"健康な足が立っているときの動きも、手本に加えるべきだ。",
+					"使う人の暮らしを知ってから、目標を定めるべきだ。",
+					"数値による測定をやめて、使う人の感想に従うべきだ。",
+					"歩く性能よりも、長く立っていられることを優先するべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The conclusion is that one must know how a person lives before deciding what to aim for. Adding standing to the model would still start from the healthy foot, which is what draws attention away from the user. Standing is one example of what was overlooked, not a new top priority, and the team does not give up recording: it now records the user's whole day.",
+					"ja": "最後に、何に近づけるかを決める前に、使う人の暮らしを知らなければならないと述べている。立つ動きを手本に加えても、健康な足を出発点とすることに変わりはなく、筆者の問題にしている点が残る。立っていることは見落とされていた例の一つで、歩く性能より優先せよとは言っていない。チームは使う人の一日を記録しており、調べることをやめたのでもない。"
+				}
+			}
+		]
 	}
 ]

@@ -987,5 +987,166 @@
 				"reading": "したしらべ"
 			}
 		}
+	},
+	{
+		"id": "n1-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "離れて暮らす三人の息子とそろって食卓を囲むことが、伯父の長年の（　　）だった。",
+		"choices": [
+			"念願",
+			"意欲",
+			"懇願",
+			"請願"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "長年の念願: something one has wished for with all one's heart for many years. 懇願 is begging someone earnestly and 請願 is a formal petition to the authorities; both are acts directed at someone, not a wish one carries for years. 意欲 is the will to do something actively (学習意欲), and does not name the thing wished for.",
+			"ja": "「念願」は、長い間心にかけて強く願ってきたことで、「長年の念願」のように使う。「懇願」は人に熱心に頼み込むこと、「請願」は役所や議会などに文書で願い出ることで、どちらも相手に対する行為であり、長年心に抱いてきた願いそのものは表さない。「意欲」は「学習意欲」のように、進んで何かをしようとする気持ちのことで、願っている内容を指すことはできない。"
+		},
+		"tests": {
+			"word": {
+				"form": "念願",
+				"reading": "ねんがん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "地元から反対の声も上がったが、会社は赤字の続く工場の閉鎖に（　　）。",
+		"choices": [
+			"打ち切った",
+			"押し切った",
+			"踏み切った",
+			"割り切った"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜に踏み切る: to take the plunge and go ahead with a difficult step. 押し切る is used as 反対を押し切る (to override opposition), so what one pushes through is the opposition, not the closure. 打ち切る is to break something off partway, and 割り切る is to take a practical view without letting feelings interfere.",
+			"ja": "「〜に踏み切る」は、迷った末に思い切って実行に移すこと。「押し切る」は「反対を押し切る」のように、反対などを退けて物事を進めることを表し、閉鎖という行動そのものを実行に移す意味にはならない。「打ち切る」は途中でやめること、「割り切る」は感情を交えず、そういうものだと考えることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "踏み切る",
+				"reading": "ふみきる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "若者が新聞を読まなくなったのは携帯電話のせいだと決めつけるのは、いささか（　　）ではないか。",
+		"choices": [
+			"抽象的",
+			"短絡的",
+			"打算的",
+			"断片的"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "短絡的: jumping to a conclusion by linking cause and effect too simply, which is what blaming the phone alone does. 断片的 is fragmentary (of knowledge or memory), 抽象的 is abstract and lacking concreteness, although the phone is quite a concrete cause to name, and 打算的 is calculating, acting for one's own gain.",
+			"ja": "「短絡的」は、筋道をよく考えず、原因と結果を簡単に結び付けてしまう様子。携帯電話だけを原因と決めつけることに合う。「断片的」は知識や記憶が切れ切れな様子、「抽象的」は具体性を欠く様子で、原因として具体的な物を挙げているこの文には合わない。「打算的」は、自分の損得を考えて行動する様子である。"
+		},
+		"tests": {
+			"word": {
+				"form": "短絡的",
+				"reading": "たんらくてき"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "その食堂は、「残しても構いません」を合言葉に（　　）、小食の客にも喜ばれている。",
+		"choices": [
+			"携えて",
+			"抱えて",
+			"掲げて",
+			"構えて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜を合言葉に掲げる: to hold something up publicly as one's motto or principle. 抱える is to hold in one's arms or be burdened with (問題を抱える), 構える is to set up or take a stance (店を構える), and 携える is to carry along with one; none of them means putting a principle before the public.",
+			"ja": "「〜を合言葉に掲げる」は、方針や主張を人々の前にはっきり示すこと。「抱える」は「問題を抱える」のように負担となるものを持つこと、「構える」は「店を構える」のように整った形で設けることや、ある姿勢をとること、「携える」は手に持ったり身に付けたりして行くことで、方針を世間に示すという意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "掲げる",
+				"reading": "かかげる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "長寿の表彰を受けるよう勧められた祖母は、ただ長生きしただけだからと、笑って（　　）した。",
+		"choices": [
+			"辞退",
+			"脱退",
+			"辞任",
+			"撤退"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "辞退する: to decline politely something that one has been offered, here an award. 辞任 is resigning from a post one holds, 脱退 is leaving an organisation, and 撤退 is pulling out of a place or a business; the grandmother has no post, group or position to leave.",
+			"ja": "「辞退」は、与えられるものや勧められたことを、遠慮して断ること。「辞任」は就いている役職を自分から辞めること、「脱退」は所属する団体を抜けること、「撤退」は軍隊や企業などが、いた場所や事業から引き揚げることで、いずれも勧められた表彰を断ることには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "辞退",
+				"reading": "じたい"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "引っ越し業者の二人は荷物を（　　）と運び出し、一時間もかからずに作業を終えた。",
+		"choices": [
+			"すらすら",
+			"こつこつ",
+			"はきはき",
+			"てきぱき"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "てきぱきと: briskly and efficiently, one task after another. すらすら describes speaking, reading or solving something without a hitch, はきはき a clear and lively way of speaking, and こつこつ steady effort over a long time, which does not fit a job done in under an hour.",
+			"ja": "「てきぱき」は、物事を手際よく次々に片づける様子。「すらすら」は、話す、読む、解くなどが滞りなく進む様子で、荷物を運ぶ様子には合わない。「はきはき」は話し方や態度がはっきりしている様子。「こつこつ」は地道に努力を続ける様子なので、一時間足らずで終えた作業には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "てきぱき",
+				"reading": "てきぱき"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "新しい校歌作りは、歌詞の一言一言に注文が付き、（　　）している。",
+		"choices": [
+			"難航",
+			"遭難",
+			"転落",
+			"逆行"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "難航する: (of work, talks and so on) to run into difficulties and make slow progress. 遭難 is meeting with disaster at sea or in the mountains, 逆行 is going against the current direction, and 転落 is falling, literally or in rank (首位から転落する); none describes work that makes little progress.",
+			"ja": "「難航」は、作業や交渉などが障害のために思うように進まないこと。「遭難」は山や海で災難に遭うこと、「逆行」は「時代に逆行する」のように、本来の流れとは反対の方向に進むこと、「転落」は高い所から落ちることや、「首位から転落する」のように地位や順位が急に下がることを表し、作業がなかなか進まないことは表せない。"
+		},
+		"tests": {
+			"word": {
+				"form": "難航",
+				"reading": "なんこう"
+			}
+		}
 	}
 ]

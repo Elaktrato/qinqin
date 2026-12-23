@@ -826,5 +826,143 @@
 				"reading": "こうみょう"
 			}
 		}
+	},
+	{
+		"id": "n1-kanji-reading-0040",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "大きなくしゃみをした__拍子__に、眼鏡が外れて床に落ちた。",
+		"choices": [
+			"はくし",
+			"ひょうじ",
+			"はくしゅ",
+			"ひょうし"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "拍子 is read ひょうし. It means a beat in music, and in the form 〜た拍子に 'just as, at the moment of doing'. 拍 is はく in 拍手 (はくしゅ, applause), which is where はくし and はくしゅ come from, but it is ひょう in 拍子. ひょうじ is 表示 (display); 子 is not voiced in this word.",
+			"ja": "「拍子」は「ひょうし」と読む。音楽のリズムのほか、「〜た拍子に」の形で「〜したはずみに」という意味を表す。「拍」は「拍手（はくしゅ）」では「はく」と読むが、この語では「ひょう」となるので、「はくし」「はくしゅ」は合わない。「ひょうじ」は「表示」で、この語の「子」は濁らない。"
+		},
+		"tests": {
+			"word": {
+				"form": "拍子",
+				"reading": "ひょうし"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0041",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "干したしいたけには、うま味が__凝縮__されている。",
+		"choices": [
+			"ぎしゅく",
+			"あっしゅく",
+			"ぎょうしゅく",
+			"きょうしゅく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "凝縮 is read ぎょうしゅく: being condensed, concentrated into something small. きょうしゅく is 恐縮 (feeling obliged or embarrassed). ぎしゅく gives 凝 the reading of its right-hand part 疑 (ぎ). あっしゅく is 圧縮 (compression), close in meaning but written with 圧.",
+			"ja": "「凝縮」は「ぎょうしゅく」と読み、散らばっていたものや成分が一か所に縮まって濃くなることを表す。「きょうしゅく」は「恐縮」で、申し訳なく思うこと。「ぎしゅく」は、「凝」の右側の「疑」につられた読み方である。「あっしゅく」は「圧縮」で、意味は近いが、「凝」ではなく「圧」を使う別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "凝縮",
+				"reading": "ぎょうしゅく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0042",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "展示室には、明治から現代に至る看板の__変遷__を示す写真が並んでいる。",
+		"choices": [
+			"へんてん",
+			"へんせん",
+			"へんかん",
+			"へんぜん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "変遷 is read へんせん: the changes something goes through over the years. へんかん is 変換 (conversion) or 返還 (return); 遷 looks like 還, which is read かん. へんてん is 変転 (constant change), close in meaning but a different word. 遷 is せん, as in 遷都 (せんと), and is not voiced in this word, so へんぜん is wrong.",
+			"ja": "「変遷」は「へんせん」と読み、時とともに移り変わることを表す。「へんかん」は「変換」や「返還」の読み方で、「遷」と形の似た「還」と取り違えたもの。「へんてん」は「変転」で、意味は近いが別の語である。「遷」は「遷都（せんと）」と同じく「せん」で、この語では濁らないので、「へんぜん」も誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "変遷",
+				"reading": "へんせん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0043",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "縁側で茶を飲む夕方のひとときが、祖父にとって何よりの__憩い__だった。",
+		"choices": [
+			"いこい",
+			"つどい",
+			"さいわい",
+			"うれい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "憩い is read いこい: rest and relaxation. つどい is 集い (a gathering); 憩いの場 and 集いの場 are both common, so the two are easily mixed up. さいわい is 幸い (good fortune) and うれい is 憂い (sorrow, anxiety), written with a character that looks rather like 憩.",
+			"ja": "「憩い」は「いこい」と読み、ゆったりとくつろいで休むことを表す。「つどい」は「集い」で、人々が集まること。「憩いの場」「集いの場」のように似た使い方をするので混同しやすいが、別の語である。「さいわい」は「幸い」で、幸せなこと、「うれい」は、字の形がやや似ている「憂い」で、悲しみや心配を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "憩い",
+				"reading": "いこい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0044",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "輸入に頼るこの工場の利益は、__為替__の変動に大きく左右される。",
+		"choices": [
+			"りょうがえ",
+			"かわせ",
+			"いたい",
+			"ためがえ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "為替 is read かわせ, a special reading of the word as a whole: money exchange, here the exchange rate between currencies. りょうがえ is 両替 (changing money), related in meaning but another word. ためがえ and いたい read the characters one by one (為 ため or い as in 行為, 替 かえ or たい as in 代替), which does not work for this word.",
+			"ja": "「為替」は語全体で「かわせ」と読む特別な読み方で、ここでは異なる通貨を交換するときの相場を指す。「りょうがえ」は「両替」で、意味は関係するが別の語である。「ためがえ」は訓読み、「いたい」は「行為」の「い」と「代替」の「たい」を並べたものだが、この語は一字ずつの読み方では読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "為替",
+				"reading": "かわせ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0045",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この資料室の古文書は、事前に申請すれば誰でも__閲覧__できる。",
+		"choices": [
+			"かんらん",
+			"かいらん",
+			"せつらん",
+			"えつらん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "閲覧 is read えつらん: looking at books or documents, for example in a library. かんらん is 観覧 (watching a show or viewing exhibits), かいらん is 回覧 (passing a document round). せつらん takes 閲 for 説 (せつ), which shares a component with it.",
+			"ja": "「閲覧」は「えつらん」と読み、図書や書類などを調べたり読んだりすることを表す。「かんらん」は「観覧」で、催し物などを見ること、「かいらん」は「回覧」で、文書などを順に回して見ることを表す。「せつらん」は、「閲」を、同じ部分を持つ「説（せつ）」と取り違えた読み方である。"
+		},
+		"tests": {
+			"word": {
+				"form": "閲覧",
+				"reading": "えつらん"
+			}
+		}
 	}
 ]

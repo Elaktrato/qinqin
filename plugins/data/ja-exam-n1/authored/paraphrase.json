@@ -826,5 +826,143 @@
 				"reading": "じゃっかん"
 			}
 		}
+	},
+	{
+		"id": "n1-paraphrase-0039",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "友人が海の近くに建てたのは、__こぢんまりとした__家だった。",
+		"choices": [
+			"目立たず人に知られない",
+			"小さいがよくまとまった",
+			"質素で飾り気のない",
+			"古風で落ち着いた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "こぢんまりとした: small but neat and pleasantly compact, so 小さいがよくまとまった. 質素で飾り気のない (plain and unadorned), 古風で落ち着いた (old-style and calm) and 目立たず人に知られない (inconspicuous and unknown) could all describe such a house, but none of them says that it is small and well arranged.",
+			"ja": "「こぢんまり」は、小さいながらも程よくまとまっている様子で、「小さいがよくまとまった」が最も近い。「質素で飾り気のない」「古風で落ち着いた」「目立たず人に知られない」も家の説明として文には入るが、規模が小さくてまとまりがよいという意味は含まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "こぢんまり",
+				"reading": "こぢんまり"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0040",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "向かいの家の犬が、朝から__しきりに__ほえている。",
+		"choices": [
+			"けたたましく",
+			"甘えるように",
+			"ひっきりなしに",
+			"おびえたように"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "しきりに: again and again, with hardly a break, so ひっきりなしに. けたたましく is loudly and shrilly, おびえたように is as if frightened, and 甘えるように is as if wanting affection. They all describe how a dog might bark, but none expresses repetition.",
+			"ja": "「しきりに」は、同じことが絶え間なく繰り返される様子で、「ひっきりなしに」が近い。「けたたましく」は声や音が鋭くやかましい様子、「おびえたように」は怖がっている様子、「甘えるように」はかまってほしそうな様子を表す。どれも犬のほえ方の説明にはなるが、繰り返しの意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "頻りに",
+				"reading": "しきりに"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0041",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "味に関する限り、向かい合う二軒のそばは__互角だ__と常連客は言う。",
+		"choices": [
+			"申し分がない",
+			"どこにも引けを取らない",
+			"まだ物足りない",
+			"ほとんど差がない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "互角だ: evenly matched, so ほとんど差がない. 申し分がない is leaving nothing to be desired and まだ物足りない still not good enough; both judge the level, not the gap between the two. どこにも引けを取らない means being second to nobody, which compares the two with all other shops, not with each other.",
+			"ja": "「互角」は、互いの力に優劣の差がないこと。「申し分がない」は不満な点がないこと、「まだ物足りない」は十分ではないことで、どちらも水準の高低を言うだけで、二軒の差には触れていない。「どこにも引けを取らない」は、ほかのどの店にも劣らないという意味で、二軒の味が同じ程度であることは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "互角",
+				"reading": "ごかく"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0042",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "祖母の親切はありがたいが、会うたびに見合いを勧められるのには__閉口している__。",
+		"choices": [
+			"困り果てている",
+			"腹を立てている",
+			"返事をせずにいる",
+			"感心している"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "閉口する: to be at a loss, to be fed up with something one can do nothing about, so 困り果てている. 腹を立てている is being angry, a different feeling. 返事をせずにいる takes the characters literally (closing one's mouth), but here the word does not mean staying silent. 感心している is being impressed, which does not follow from ありがたいが.",
+			"ja": "「閉口する」は、どうにもならずに困ってしまうこと。「腹を立てている」は怒りを表し、困ることとは異なる。「返事をせずにいる」は「口を閉じる」という字面どおりの解釈だが、ここでは黙っていることを表すのではない。「感心している」は、立派だと心を動かされることで、「ありがたいが」の後に続く、困った気持ちとは合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "閉口",
+				"reading": "へいこう"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0043",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "駅前の二軒の菓子店は、創業以来、何かにつけて__張り合って__きた。",
+		"choices": [
+			"商売を支え合って",
+			"相手の悪口を言って",
+			"町の話題になって",
+			"対抗意識を燃やして"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "張り合う: to compete with each other, each trying not to lose, so 対抗意識を燃やして (burning with rivalry). 相手の悪口を言って is speaking ill of each other, which rivals may or may not do, 商売を支え合って is supporting each other's business, the opposite attitude, and 町の話題になって is being talked about in town, which says nothing about how the two shops treat each other.",
+			"ja": "「張り合う」は、互いに負けまいとして競うことで、「対抗意識を燃やして」が最も近い。「相手の悪口を言って」は相手をけなすことで、競い合うこととは別である。「商売を支え合って」は助け合うことで、反対の態度になる。「町の話題になって」は人々のうわさや評判になることで、二つの店が互いにどう向き合ってきたかは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "張り合う",
+				"reading": "はりあう"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0044",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "担当者は、これまでの__画一的な__支援では高齢者の暮らしを支えきれないと語った。",
+		"choices": [
+			"お金だけに頼った",
+			"誰に対しても同じ",
+			"一時しのぎの",
+			"形ばかりの"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "画一的な: uniform, treating every case in the same way without regard to differences, so 誰に対しても同じ. 一時しのぎの is makeshift, お金だけに頼った is relying on money alone, and 形ばかりの is token, without substance. All are plausible faults of a support scheme, but none is about uniformity.",
+			"ja": "「画一的」は、それぞれの違いを考えず、すべてを同じように扱う様子で、「誰に対しても同じ」が近い。「一時しのぎの」はその場だけを何とか切り抜ける様子、「お金だけに頼った」は手段の偏り、「形ばかりの」は中身を伴わない様子を表す。どれも支援の欠点にはなるが、一律であるという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "画一的",
+				"reading": "かくいつてき"
+			}
+		}
 	}
 ]

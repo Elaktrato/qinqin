@@ -292,5 +292,54 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-compare-texts-0008",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "中学校の部活動を、地域のクラブに移す取り組みが進んでいる。私の住む町でも、昨年から、休日の練習を地元の団体が受け持つようになった。長男の学校は生徒が少なく、部は三つしかなかったが、今では隣の学校の生徒と一緒に、前からやりたがっていたバレーボールに打ち込んでいる。経験のない競技の指導を任された先生が、休みを返上することもなくなった。子どもの数が減っていく中で、一つの学校がすべてを用意するのは、もともと無理だったのだろう。ただし、会費や送り迎えを各家庭に任せきりにすれば、通えない子が必ず出てくる。移すからには、費用と移動の手段を自治体が支えるべきだ。"
+				},
+				{
+					"label": "B",
+					"text": "部活動を学校から切り離すことに、私は手放しでは賛成できない。先生方の働きすぎを放っておけないのはわかる。しかし、友達に誘われるまま何となく入部し、下手なりに三年間を過ごす。部活動のよさは、そうした敷居の低さにもあったはずだ。地域のクラブとなれば、自分で探して申し込み、会費を払い、練習場まで通わなければならない。やりたいことがはっきりしていて、親の後押しもある子には好都合だろう。だが、家庭に余裕のない子や、まだ何にも興味を持てずにいる子は、入り口にも立てないまま終わりかねない。目的のない子がふと何かに出会える場を、学校の中に残しておくべきだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0008-1",
+				"stem": "AとBが共通して指摘していることは何か。",
+				"choices": [
+					"地域のクラブに移せば、生徒はより専門的な指導を受けられるようになる。",
+					"一つの学校だけで、多くの種類の部を用意し続けることは難しい。",
+					"目的を持たない生徒も、部活動を通して興味のあることを見つけられる。",
+					"家庭の事情で、地域のクラブに通えない子が出るおそれがある。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A says that leaving fees and lifts to the families will keep some children away, and B says that children from families with little to spare may never get to the entrance. The limits of a single school come up in A only, and chance encounters for children without a goal in B only. Neither says that the coaching becomes more specialised.",
+					"ja": "Aは会費や送り迎えを家庭に任せれば「通えない子が必ず出てくる」と述べ、Bは家庭に余裕のない子が「入り口にも立てないまま終わりかねない」と述べている。一つの学校ですべてを用意する難しさはAだけ、目的のない子が何かに出会えることはBだけの指摘である。専門的な指導を受けられるようになるとは、どちらも述べていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0008-2",
+				"stem": "部活動を地域に移すことについて、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、自治体が費用を負担するなら、すべてを地域に移すべきだと述べている。",
+					"Aは先生の負担が減れば十分だと評価し、Bは先生の働きすぎは問題ではないとしている。",
+					"Aは会費がかかるので見直すべきだと述べ、Bは意欲のある子のために進めるべきだと述べている。",
+					"Aは活動の選択肢が広がると評価し、Bは気軽に参加できる場が失われると心配している。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "In A the son can now play volleyball, which his small school did not offer; B fears losing the low threshold of a school club. A also mentions the teachers' burden but asks for more, public support, and B admits that overwork cannot be ignored. A wants the costs covered, not the move undone, and B says it suits keen children but asks to keep a place at school, so B does not agree to moving everything.",
+					"ja": "Aは、学校になかったバレーボールができるようになった例を挙げて評価し、Bは、何となく入れる「敷居の低さ」が失われることを心配している。Aは先生の負担が減ったことにも触れるが、それで十分とはせず、自治体の支えを求めている。Bも先生の働きすぎは放っておけないと認めている。Aは移すことを前提に費用の支援を求めているので、見直しを求めているのではない。Bは意欲のある子には好都合だと認めながらも、学校の中に場を残すべきだと述べており、すべてを移すことには賛成していない。"
+				}
+			}
+		]
 	}
 ]

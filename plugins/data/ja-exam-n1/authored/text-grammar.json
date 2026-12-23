@@ -442,5 +442,79 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある編集者が書いた文章である。\n\n電車の中でなら、本が読める。休みの日に家で開くと十ページも進まないうちに眠くなるくせに、片道二十五分の通勤電車では、面白いように読み進められるのである。[1]、去年の春に職場の近くへ引っ越したときは、少し困ったことになった。歩いて通えるようになった代わりに、本を読む場所を失ってしまったのだ。\n\n浮いた時間を読書に充てればよい。初めはそう考えた。ところが、机に向かって本を開いても、いっこうに身が入らない。いつまででも読んでいられると思うと、かえって、今読まなくてもいいような気がしてくる。そこで気がついた。電車の中の私は、暇だったから読んでいたのではない。次の駅までにこの章を終えたい。降りる前に犯人の見当だけでもつけておきたい。そうやって、終わりに[2]読んでいたのだ。\n\nとはいえ、本を読むためだけに毎日電車に[3]。考えた末に、朝、会社の手前の喫茶店に寄り、二十五分だけ読んで席を立つことにした。続きがどんなに気になっても、時間が来たら本を閉じる。すると、仕事の合間にも物語の先が気にかかり、翌朝が待ち遠しくなった。\n\n読書にはまとまった時間が必要だと言われる。だが、私に必要だったのは、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0008-1",
+				"stem": "[1]",
+				"choices": [
+					"にもかかわらず",
+					"それだけに",
+					"さもなければ",
+					"それにしても"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "それだけに: for that very reason, all the more. Because the train was where the writer could read, losing the commute was a problem. それにしても (even so) sets the previous point aside, にもかかわらず (in spite of that) needs a result one would not expect, and さもなければ (otherwise) needs a condition; being troubled by the loss follows naturally from what was said.",
+					"ja": "「それだけに」は、前に述べた事情があるからこそ、いっそう、という意味。電車の中でなら本が読めたからこそ、電車に乗らなくなって困ったのである。「それにしても」は、前の事柄を一応認めて話を転じる語、「にもかかわらず」は予想に反する結果を導く語で、困ったことは予想どおりの結果なので合わない。「さもなければ」は「そうでなければ」という意味で、条件となる内容が前にない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0008-2",
+				"stem": "[2]",
+				"choices": [
+					"追い立てられるように",
+					"追い立てるように",
+					"追い立ててやるように",
+					"追い立てさせるように"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The end of the ride presses on the writer, so the passive with に is needed: 終わりに追い立てられるように, as if driven on by the end. 追い立てるように and 追い立ててやるように make the writer the one who drives something on, and 追い立てさせるように would have the writer make someone else do the driving.",
+					"ja": "次の駅や降りる時刻という「終わり」が筆者をせかすので、受け身を使って「終わりに追い立てられるように」となる。「追い立てるように」「追い立ててやるように」では、筆者のほうが何かを追い立てることになる。「追い立てさせるように」では、筆者が誰かに命じて追い立てさせる意味になり、時間に迫られて読んでいたという内容に合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0008-3",
+				"stem": "[3]",
+				"choices": [
+					"乗るよりほかはない",
+					"乗るに越したことはない",
+					"乗るに違いない",
+					"乗るわけにもいかない"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "とはいえ turns away from the idea that the train is needed: one cannot very well ride it daily just to read, so the writer found the café. 乗るよりほかはない (there is no choice but to ride) and 乗るに越したことはない (it is best to ride) would both lead to riding, not to another solution, and 乗るに違いない (must surely ride) is a guess about something the writer decides.",
+					"ja": "「とはいえ」の後なので、電車が読書に向いているとわかっても、そのためだけに乗ることはできない、という内容になる。だから喫茶店という別の方法を考えたのである。「乗るよりほかはない」「乗るに越したことはない」では、電車に乗るという結論になり、後の内容につながらない。「乗るに違いない」は推量で、自分で決める行動には合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0008-4",
+				"stem": "[4]",
+				"choices": [
+					"誰にも邪魔されない静けさだったようだ",
+					"続きが気になるような本だったようだ",
+					"終わりの決まった短い時間だったようだ",
+					"早起きをする習慣だったようだ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At home, with no end in sight, the writer could not read; on the train and in the café, with twenty-five minutes, reading went well. So what was needed was a short time with a fixed end, in contrast to まとまった時間. Quiet is not mentioned as the difference, wanting to read on is a result of stopping on time, and the morning is simply when the café visit takes place.",
+					"ja": "いつまでも読める家では身が入らず、二十五分と決まった電車や喫茶店では読めた。だから、「まとまった時間」と対比されるのは「終わりの決まった短い時間」である。静けさの違いについては述べていない。続きが気になるのは、時間が来たら閉じるようにした結果であって、本の選び方の話ではない。朝は喫茶店に寄る時間帯にすぎず、早起きが読書に必要だとは述べていない。"
+				}
+			}
+		]
 	}
 ]
