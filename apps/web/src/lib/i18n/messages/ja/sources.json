@@ -15,7 +15,7 @@
 	"sources.core.aozoraLicense": "パブリックドメインの作品のみ。一覧はCC BY 4.0",
 	"sources.core.figtree": "インターフェースのフォントです。改変せずにアプリに同梱し、お使いのサーバーから配信します。第三者のサーバーからは読み込みません。ライセンスはSIL Open Font License, Version 1.1で、その全文をアプリに同梱しています。",
 	"sources.core.gradedReaders": "リーダーのレベル別読み物（およそHSK 1〜4級とN5〜N3向けの短い物語、会話、文章）です。qinqinのために書かれ、教師役のエージェントが確認しました。人による確認はまだです。",
-	"sources.core.gutenberg": "Project Gutenbergのデータは同梱していません。サーバーが作品の一覧を取得し、ユーザーがインポートしたときに、中国語または日本語のテキスト形式の電子書籍をgutenberg.orgから取得します。一覧には権利に関する列がないため、インポートした本にはすべて「Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.」という注記が付きます。",
+	"sources.core.gutenberg": "Project Gutenbergのデータは同梱していません。サーバーが作品の一覧を取得し、ユーザーがインポートしたときに、ワークスペースの言語で書かれたテキスト形式の電子書籍をgutenberg.orgから取得します。一覧には権利に関する列がないため、インポートした本にはすべて「Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.」という注記が付きます。",
 	"sources.core.gutenbergLicense": "米国でパブリックドメイン",
 	"sources.core.hanziWriter": "筆順アニメーションと手書きカードを描画します。",
 	"sources.core.lucide": "インターフェースの線画アイコンです。アプリで使う形だけを取り込み、線を少し細くして描画しています。第三者のサーバーからは何も読み込みません。ライセンスはISC Licenseで、Featherに由来するアイコンはMIT Licenseです。どちらの全文もアプリに同梱しています。",

@@ -26,7 +26,7 @@ embedded in the binary, with an Android app and a browser add-on.
   writing-system trainer for kana, Hangul and Cyrillic.
 - **Practice**: conjugation, measure words, counters, tone pairs, hearing tones and pitch, look-alikes, der/die/das,
   Russian gender, aspect and cases, Portuguese plurals and verbs, translation, dictation, a mistake notebook.
-- **Reader**: Chinese, Japanese, German, Russian, Portuguese and Malay books: epubs, PDFs, Aozora Bunko and Project Gutenberg,
+- **Reader**: Chinese, Japanese, German, Russian, Portuguese, Malay and Lithuanian books: epubs, PDFs, Aozora Bunko and Project Gutenberg,
   news by RSS (with graded feeds built in), and videos or audio with subtitles (made automatically if you like); a
   Yomitan-style lookup popup, pinyin or furigana, coverage of what you know, "read next" at your level, AI stories from
   your due words, highlights and notes.
