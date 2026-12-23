@@ -2,9 +2,23 @@
 
 **Courses** (`/courses`) is a guided path through a language: sections that follow the levels (≈ HSK 1–4 for
 Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, plus a start section), units with a theme, and small lessons of a few minutes
-each. The course of your workspace's language is the one the server has installed; a server with more than one
-course for a language lets you pick it at the top of the page (remembered on this device). A server without a course
-for your language says so.
+each. A server without a course for your language says so.
+
+## The overview
+
+**Courses** opens an overview of the courses for your workspace's language, one card each:
+
+- **Base course** first: the language's course along its levels (the courses below).
+- **Specialised courses** after it: shorter courses for one situation or use that mix words, grammar, notes and
+  dialogues, such as keigo and business Japanese. They have units and unit tests but no levelled sections, so no
+  section exams and no placement. Each says on its card what it is for and when to start it.
+
+A card shows the course's picture, its title, its one line and where you are (how many units are done, or **Start**).
+Until a course has a picture, its card shows a word for it in large type (敬語, or the language's own name) on a soft
+band. Pictures are files in the web app, `static/course-art/<course id>.webp` (16:9), listed in `COURSE_PICTURES`
+(`lib/features/courses/overview.ts`). Opening a card opens that course's roadmap and makes it your workspace's course on
+this device, so **Continue course** on Home follows the course you opened last. Each course keeps its own progress, and
+a word you already have a card for gets no second one.
 
 ## The bundled courses
 

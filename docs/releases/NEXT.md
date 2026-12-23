@@ -10,6 +10,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Specialised courses and a courses overview.** **Courses** now opens an overview with one card per course of your
+  workspace's language: the base course (the course you had) first, then specialised courses for one situation or
+  use, which mix words, grammar, notes and dialogues. Your progress in the base course stays as it was. Cards have room
+  for a picture; until a course has one, the card shows a word for it. The course you open last is the one **Continue
+  course** on Home follows. The roadmap's course picker is gone.
 - **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
   words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
   home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and

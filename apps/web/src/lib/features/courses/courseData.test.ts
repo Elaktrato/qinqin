@@ -29,7 +29,10 @@ const info = (id: string, language = 'zh'): CourseInfo => ({
 	license: 'CC-BY-4.0',
 	attribution: '',
 	notice: '',
-	title: { en: id }
+	title: { en: id },
+	kind: 'base' as const,
+	about: {},
+	mark: ''
 });
 
 let ctx: TestContext;

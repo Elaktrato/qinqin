@@ -26,7 +26,7 @@ Web: `apps/web/src/lib/api/courses.ts` (the routes and a strict decoder), `apps/
 
 Pack type `course`, format `course-json`, one language (`language`), one data file `course.json` (at most 2 MiB),
 licence CC BY 4.0 for the project's courses. The server stores the file as imported (`course_packs.course_json`).
-Unknown members are refused (so is a `words` list).
+Unknown members are refused, and so are `words` in a unit of a levelled section: the pack never lists level-list words.
 
 ```
 { "version": 1, "language": "zh", "title": {"en": "…"},
@@ -42,9 +42,11 @@ Unknown members are refused (so is a `words` list).
                 "pages": [{"body": {"en": "…"}, "examples": [{"text": "…", "reading": "…", "taiwan": "…", "translation": {"en": "…"}}],
                            "asWritten": true}],
                 "checks": [{"prompt": {"en": "…"}, "say": "…", "answer": {"en": "…"}, "wrong": [{"en": "…"}]}]}],
-     "build": [{"tiles": ["今天", "星期一"], "reading": "…", "taiwan": "…", "translation": {"en": "…"}}] } ] } ],
+     "build": [{"tiles": ["今天", "星期一"], "reading": "…", "taiwan": "…", "translation": {"en": "…"}}],
+     "words": ["伺う", "方|かた"] } ] } ],
   "taiwan": {"星期": "xīng qí"},
-  "skip": ["война"], "grammarLanguages": {"ru-grammar": {"de": "ru-grammar-de"}} }
+  "skip": ["война"], "grammarLanguages": {"ru-grammar": {"de": "ru-grammar-de"}},
+  "kind": "base" | "special", "about": {"en": "…"}, "mark": "敬語" }
 ```
 
 - **Ids** (sections and units): `^[a-z0-9]+(-[a-z0-9]+)*$`, at most 64 bytes, unique across the course's sections
@@ -100,6 +102,14 @@ Unknown members are refused (so is a `words` list).
   the same lessons explained in another language (`{"ru-grammar": {"de": "ru-grammar-de"}}`).
 - **`build`** (at most 12): sentences to build, each 2–12 `tiles` in the right order, an optional `reading` and a
   `translation`.
+- **`kind`** (#specialised courses): `base` (the default) is the language's course along its levels; `special` is a
+  **specialised course** for one scenario or use (keigo and business Japanese) beside it: it has no `levels` and no
+  levelled section, so no section exam and no placement. **`about`**: one line on what the course is for, a title (its
+  card shows it). **`mark`**: a short word in the course's language (at most 24 bytes) the course's card shows while it
+  has no picture.
+- **`words`** (a unit of a section without a level, at most 40): words the course chose itself, in teaching order, each
+  a written form or `form|reading` (`方|かた`), at most 100 bytes, each spelling once in the course. The server finds
+  each in its dictionary (the best entry with the form and the reading, as a level list's word).
 - **`checkpoints`**: questions 0–200; `passPercent` 50–100, default 80 (unit) and 75 (section); a lesson check has
   no pass mark.
 
@@ -118,14 +128,22 @@ Unknown members are refused (so is a `words` list).
 - `labels`: topic labels by key; a word's topics are every row of its key, the word row first, then the senses
   (`topics.File.TopicsForKey`).
 - `grammar`: the installed grammar points.
+- `listed`: the course's `words` resolved by the dictionary, by the spelling the course lists, each `{key, form,
+  reading, taiwan, entryId}` (`form` as the course writes it when the entry has that form); a spelling missing here is
+  in no dictionary of the server.
 
-**Source.** With the level pack: `levels`. Without it, with a frequency pack and an `estimate`: `frequency` (a row's
+**Source.** A specialised course: `listed`. With the level pack: `levels`. Without it, with a frequency pack and an `estimate`: `frequency` (a row's
 level is the first `i` with `rank <= estimate[i]`; beyond the last, out of scope; a key's best row counts). Else
 `none`, and no unit has words.
 
 **Candidates.** A section's candidates are the words of its level (out-of-scope levels are not reported), first
 occurrence of a key only, never a word whose `form` the course's `skip` names (it is not unplaced and not counted), in **teaching order**: frequency rank (lower first; no rank after every ranked word), then
 the source's order, then the key.
+
+**Listed words.** A unit of a section without a level gets the words it lists, in its order: a spelling in no
+dictionary is **unplaced** (`{key: "", form, reading, level: 0, reason: "not-in-dictionary"}`, after the level words'
+unplaced); a word whose entry an earlier listed word took is taught once, where it comes first; a listed word is no
+candidate of any level. Its rank and topics are a level word's. `counts.candidates` counts every listed spelling.
 
 **Characters first.** A word may go only to units at or after the last unit that introduces one of its Han
 characters (characters no unit introduces do not constrain). A word whose character comes in a later section is
@@ -167,7 +185,8 @@ listening lessons appear with a voice.
 ## Routes
 
 - `GET /api/courses[?language=<code>]` → `200 {"courses": [{id, name, version, language, license, attribution,
-  notice, title}]}`, by pack id.
+  notice, title, kind, about, mark}]}`, by pack id; `kind` `base` or `special`, `about` `{}` and `mark` `""` when
+  the course has none. A client shows a kind it does not know as a specialised course.
 - `GET /api/courses/{id}` → `200` the filled course: `{id, name, version, license, attribution, notice, fill,
   language, title, source, checkpoints, sections, unplaced, counts}` (`fill.json` `expect` plus the pack's credits
   and `fill`); `ETag: "<fill>"`, `Cache-Control: private, no-cache`; a matching `If-None-Match` → `304`. Unknown or
