@@ -1,0 +1,2211 @@
+{
+ "version": 1,
+ "language": "es",
+ "title": {
+  "en": "Spanish of Spain from the first sounds to ≈ B1",
+  "de": "Spanisch aus Spanien von den ersten Lauten bis ≈ B1"
+ },
+ "levels": {
+  "scheme": "es-levels"
+ },
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 30,
+   "passPercent": 75
+  }
+ },
+ "sections": [
+  {
+   "id": "es-start",
+   "level": null,
+   "title": {
+    "en": "Sounds and spelling",
+    "de": "Aussprache und Schreibung"
+   },
+   "units": [
+    {
+     "id": "es-start-welcome",
+     "title": {
+      "en": "Welcome to the Spanish of Spain",
+      "de": "Willkommen beim Spanisch aus Spanien"
+     },
+     "test": false,
+     "grammar": [
+      "es-grammar:sounds-vowels"
+     ],
+     "notes": [
+      {
+       "id": "spain",
+       "title": {
+        "en": "The Spanish of Spain",
+        "de": "Das Spanisch Spaniens"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "This course teaches the Spanish of Spain: Castilian as it is spoken in Madrid and in most of the country. More than twenty countries speak Spanish, and the Spanish of Mexico, Argentina or Colombia is the same language, with its own sounds and some other words. Where Spain and Latin America differ, the course teaches Spain's form and mentions the other: in Spain you say vosotros to several friends, coger el autobús, el ordenador and el móvil; in most of Latin America people say ustedes, tomar el autobús, la computadora and el celular. The dictionary labels Latin American words.\n\nSpanish is written in the Latin alphabet with ñ and the accents á, é, í, ó, ú (and ü in a few words). Questions and exclamations open with an upside-down mark: ¿Qué tal? ¡Hola!",
+          "de": "Dieser Kurs lehrt das Spanisch Spaniens: das Kastilische, wie man es in Madrid und im größten Teil des Landes spricht. Über zwanzig Länder sprechen Spanisch, und das Spanisch Mexikos, Argentiniens oder Kolumbiens ist dieselbe Sprache, mit eigenen Lauten und manchen anderen Wörtern. Wo sich Spanien und Lateinamerika unterscheiden, lehrt der Kurs die Form Spaniens und nennt die andere: In Spanien sagst du vosotros zu mehreren Freunden, coger el autobús (den Bus nehmen), el ordenador (der Computer) und el móvil (das Handy); in den meisten Ländern Lateinamerikas sagt man ustedes, tomar el autobús, la computadora und el celular. Lateinamerikanische Wörter sind im Wörterbuch gekennzeichnet.\n\nSpanisch wird mit dem lateinischen Alphabet geschrieben, dazu kommen ñ und die Akzente á, é, í, ó, ú (und in wenigen Wörtern ü). Fragen und Ausrufe beginnen mit einem umgedrehten Zeichen: ¿Qué tal? ¡Hola!"
+         },
+         "examples": [
+          {
+           "text": "¡Hola!",
+           "reading": "",
+           "translation": {
+            "en": "Hello!",
+            "de": "Hallo!"
+           }
+          },
+          {
+           "text": "¿Qué tal?",
+           "reading": "",
+           "translation": {
+            "en": "How are things?",
+            "de": "Wie geht's?"
+           }
+          },
+          {
+           "text": "España",
+           "reading": "",
+           "translation": {
+            "en": "Spain",
+            "de": "Spanien"
+           }
+          },
+          {
+           "text": "Madrid y Barcelona",
+           "reading": "",
+           "translation": {
+            "en": "Madrid and Barcelona",
+            "de": "Madrid und Barcelona"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Spanish is a friendly language for the ear and the eye: it has five clear vowels, and a word is almost always said as it is written. Once you know the rules of this section, you can read any word aloud, and the written accent tells you where the stress falls.\n\nA few letters sound different from English and German, and Spain has two sounds of its own: c before e and i, and z, are said /θ/, like English th in think (gracias, cerveza), and j is the rough /x/ of German ach (jamón). In Latin America and in parts of southern Spain, c and z sound like s. The lessons write sounds in the International Phonetic Alphabet (IPA), between slashes. Tap the speaker button to hear a word; for the clearest sounds, install a Spanish (Spain) voice on your device.",
+          "de": "Spanisch ist eine freundliche Sprache für Ohr und Auge: Es hat fünf klare Vokale, und ein Wort wird fast immer so ausgesprochen, wie es geschrieben wird. Wenn du die Regeln dieses Abschnitts kennst, kannst du jedes Wort laut lesen, und der Akzent zeigt dir, wo die Betonung liegt.\n\nEinige Buchstaben klingen anders als im Deutschen, und Spanien hat zwei eigene Laute: c vor e und i sowie z spricht man /θ/, wie das englische th in think (gracias, cerveza), und j ist das raue /x/ wie in „ach“ (jamón). In Lateinamerika und in Teilen Südspaniens klingen c und z wie s. Die Lektionen geben die Laute im Internationalen Phonetischen Alphabet (IPA) wieder, zwischen Schrägstrichen. Tippe auf das Lautsprechersymbol, um ein Wort zu hören; am deutlichsten klingt es, wenn du auf deinem Gerät eine Stimme für Spanisch (Spanien) installierst."
+         },
+         "examples": [
+          {
+           "text": "gracias",
+           "reading": "",
+           "translation": {
+            "en": "thank you",
+            "de": "danke"
+           }
+          },
+          {
+           "text": "cerveza",
+           "reading": "",
+           "translation": {
+            "en": "beer",
+            "de": "Bier"
+           }
+          },
+          {
+           "text": "jamón",
+           "reading": "",
+           "translation": {
+            "en": "ham",
+            "de": "Schinken"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which Spanish does this course teach?",
+          "de": "Welches Spanisch lehrt dieser Kurs?"
+         },
+         "answer": {
+          "en": "The Spanish of Spain",
+          "de": "Das Spanisch Spaniens"
+         },
+         "wrong": [
+          {
+           "en": "The Spanish of Mexico",
+           "de": "Das Spanisch Mexikos"
+          },
+          {
+           "en": "A mix of all countries",
+           "de": "Eine Mischung aus allen Ländern"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is the z of cerveza said in Madrid?",
+          "de": "Wie spricht man das z in cerveza in Madrid aus?"
+         },
+         "answer": {
+          "en": "Like th in think",
+          "de": "Wie das englische th in think"
+         },
+         "wrong": [
+          {
+           "en": "Like German z",
+           "de": "Wie das deutsche z"
+          },
+          {
+           "en": "Like s",
+           "de": "Wie s"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How does a question begin in writing?",
+          "de": "Womit beginnt eine geschriebene Frage?"
+         },
+         "answer": {
+          "en": "With ¿",
+          "de": "Mit ¿"
+         },
+         "wrong": [
+          {
+           "en": "With ?",
+           "de": "Mit ?"
+          },
+          {
+           "en": "With ¡",
+           "de": "Mit ¡"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "es-start-stress",
+     "title": {
+      "en": "Stress and the written accent",
+      "de": "Betonung und Akzent"
+     },
+     "test": false,
+     "grammar": [
+      "es-grammar:sounds-stress-accent"
+     ]
+    },
+    {
+     "id": "es-start-b-d-r",
+     "title": {
+      "en": "b, v, d and the two r sounds",
+      "de": "b, v, d und die zwei r-Laute"
+     },
+     "test": false,
+     "grammar": [
+      "es-grammar:sounds-b-v-d",
+      "es-grammar:sounds-r-rr"
+     ]
+    },
+    {
+     "id": "es-start-c-z-j",
+     "title": {
+      "en": "c, z, s and the jota",
+      "de": "c, z, s und die Jota"
+     },
+     "test": false,
+     "grammar": [
+      "es-grammar:sounds-c-z-s",
+      "es-grammar:sounds-g-j"
+     ]
+    },
+    {
+     "id": "es-start-letters",
+     "title": {
+      "en": "ll, y, ch, ñ, h and x",
+      "de": "ll, y, ch, ñ, h und x"
+     },
+     "test": false,
+     "grammar": [
+      "es-grammar:sounds-ll-y",
+      "es-grammar:sounds-ch-n-h"
+     ]
+    },
+    {
+     "id": "es-start-melody",
+     "title": {
+      "en": "Diphthongs, linking and melody",
+      "de": "Diphthonge, Bindung und Satzmelodie"
+     },
+     "test": false,
+     "grammar": [
+      "es-grammar:sounds-diphthongs",
+      "es-grammar:sounds-linking",
+      "es-grammar:sounds-intonation"
+     ]
+    },
+    {
+     "id": "es-start-greetings",
+     "title": {
+      "en": "First phrases",
+      "de": "Erste Wendungen"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "hello",
+       "title": {
+        "en": "Hello and goodbye",
+        "de": "Hallo und auf Wiedersehen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "¡Hola! is hello at any time of day, and in Spain it is fine with almost anyone. Buenos días is said in the morning, until lunch, which in Spain is at two or three; buenas tardes from lunch until it gets dark; buenas noches in the evening and at night, both to greet someone and to say goodbye. People often say both: ¡Hola, buenos días!\n\nTo say goodbye: adiós, hasta luego (see you later, also when you will not see the person again that day), hasta mañana (see you tomorrow) and hasta pronto (see you soon). Among friends you will hear chao or chau too.",
+          "de": "¡Hola! ist „Hallo“ und passt zu jeder Tageszeit; in Spanien kannst du es fast zu jedem sagen. Buenos días sagt man morgens bis zum Mittagessen, das in Spanien um zwei oder drei Uhr ist; buenas tardes vom Mittagessen bis zum Einbruch der Dunkelheit; buenas noches am Abend und in der Nacht, zur Begrüßung wie zum Abschied. Oft sagt man beides: ¡Hola, buenos días!\n\nZum Abschied: adiós, hasta luego (bis später, auch wenn man sich an dem Tag nicht mehr sieht), hasta mañana (bis morgen) und hasta pronto (bis bald). Unter Freunden hörst du auch chao oder chau."
+         },
+         "examples": [
+          {
+           "text": "¡Hola!",
+           "reading": "",
+           "translation": {
+            "en": "Hello!",
+            "de": "Hallo!"
+           }
+          },
+          {
+           "text": "¡Buenos días!",
+           "reading": "",
+           "translation": {
+            "en": "Good morning!",
+            "de": "Guten Morgen!"
+           }
+          },
+          {
+           "text": "¡Buenas tardes!",
+           "reading": "",
+           "translation": {
+            "en": "Good afternoon!",
+            "de": "Guten Tag!"
+           }
+          },
+          {
+           "text": "¡Buenas noches!",
+           "reading": "",
+           "translation": {
+            "en": "Good evening! / Good night!",
+            "de": "Guten Abend! / Gute Nacht!"
+           }
+          },
+          {
+           "text": "¡Adiós!",
+           "reading": "",
+           "translation": {
+            "en": "Goodbye!",
+            "de": "Auf Wiedersehen!"
+           }
+          },
+          {
+           "text": "¡Hasta luego!",
+           "reading": "",
+           "translation": {
+            "en": "See you later!",
+            "de": "Bis später!"
+           }
+          },
+          {
+           "text": "¡Hasta mañana!",
+           "reading": "",
+           "translation": {
+            "en": "See you tomorrow!",
+            "de": "Bis morgen!"
+           }
+          },
+          {
+           "text": "¡Hasta pronto!",
+           "reading": "",
+           "translation": {
+            "en": "See you soon!",
+            "de": "Bis bald!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You meet a neighbour at 10 in the morning. What do you say?",
+          "de": "Du triffst um 10 Uhr morgens einen Nachbarn. Was sagst du?"
+         },
+         "answer": {
+          "en": "¡Buenos días!",
+          "de": "¡Buenos días!"
+         },
+         "wrong": [
+          {
+           "en": "¡Buenas tardes!",
+           "de": "¡Buenas tardes!"
+          },
+          {
+           "en": "¡Buenas noches!",
+           "de": "¡Buenas noches!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "It is five in the afternoon in Madrid. What do you say?",
+          "de": "Es ist fünf Uhr nachmittags in Madrid. Was sagst du?"
+         },
+         "answer": {
+          "en": "¡Buenas tardes!",
+          "de": "¡Buenas tardes!"
+         },
+         "wrong": [
+          {
+           "en": "¡Buenos días!",
+           "de": "¡Buenos días!"
+          },
+          {
+           "en": "¡Buenas noches!",
+           "de": "¡Buenas noches!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does Hasta mañana mean?",
+          "de": "Was bedeutet Hasta mañana?"
+         },
+         "answer": {
+          "en": "See you tomorrow!",
+          "de": "Bis morgen!"
+         },
+         "wrong": [
+          {
+           "en": "See you later!",
+           "de": "Bis später!"
+          },
+          {
+           "en": "Good morning!",
+           "de": "Guten Morgen!"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "tu-usted",
+       "title": {
+        "en": "Tú, vosotros and usted",
+        "de": "Tú, vosotros und usted"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Spanish has four ways to say you. In Spain tú is the usual one: for family, friends, colleagues, young people and often shop staff too. For several people you know, say vosotros (vosotras if they are all women): ¿Qué tal estáis?\n\nUsted is the polite you, for an older person, a stranger in a formal setting or a customer; it takes the verb form of él and ella: ¿Cómo está usted? For several people, ustedes, with the verb form of ellos. In Spain people move to tú quickly; when you are not sure, start with usted and let the other person offer tú.\n\nIn Latin America, ustedes is the only plural, also among friends, and Argentina says vos for tú. The course teaches Spain's four forms.",
+          "de": "Im Spanischen gibt es vier Wörter für „du“ und „Sie“. In Spanien ist tú üblich: für Familie, Freunde, Kollegen, junge Leute und oft auch im Geschäft. Zu mehreren Personen, die du duzt, sagst du vosotros (vosotras, wenn es nur Frauen sind): ¿Qué tal estáis? (Wie geht's euch?)\n\nUsted ist das höfliche „Sie“, für ältere Menschen, Fremde in förmlichen Situationen oder Kunden; dazu gehört die Verbform von él und ella: ¿Cómo está usted? (Wie geht es Ihnen?) Zu mehreren Personen sagt man ustedes, mit der Verbform von ellos. In Spanien duzt man sich schnell; wenn du unsicher bist, beginne mit usted und lass dir das tú anbieten.\n\nIn Lateinamerika ist ustedes die einzige Mehrzahl, auch unter Freunden, und in Argentinien sagt man vos statt tú. Der Kurs lehrt die vier Formen Spaniens."
+         },
+         "examples": [
+          {
+           "text": "¿Qué tal estás?",
+           "reading": "",
+           "translation": {
+            "en": "How are you? (to a friend)",
+            "de": "Wie geht's dir?"
+           }
+          },
+          {
+           "text": "¿Qué tal estáis?",
+           "reading": "",
+           "translation": {
+            "en": "How are you? (to several friends)",
+            "de": "Wie geht's euch?"
+           }
+          },
+          {
+           "text": "¿Cómo está usted?",
+           "reading": "",
+           "translation": {
+            "en": "How are you? (polite)",
+            "de": "Wie geht es Ihnen?"
+           }
+          },
+          {
+           "text": "¿Cómo están ustedes?",
+           "reading": "",
+           "translation": {
+            "en": "How are you? (to several people, polite)",
+            "de": "Wie geht es Ihnen? (zu mehreren)"
+           }
+          },
+          {
+           "text": "Bien, gracias. ¿Y tú?",
+           "reading": "",
+           "translation": {
+            "en": "Fine, thanks. And you?",
+            "de": "Gut, danke. Und dir?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To give your name, say Me llamo … (literally \"I call myself …\"). To ask someone's name: ¿Cómo te llamas? to a friend, ¿Cómo se llama usted? politely. When you meet someone, say Encantado if you are a man and Encantada if you are a woman (pleased to meet you), or Mucho gusto.",
+          "de": "Um deinen Namen zu sagen, sagst du Me llamo … (wörtlich „Ich nenne mich …“). Nach dem Namen fragst du mit ¿Cómo te llamas? (Wie heißt du?) oder höflich ¿Cómo se llama usted? (Wie heißen Sie?). Beim Kennenlernen sagt ein Mann Encantado und eine Frau Encantada (freut mich), oder beide Mucho gusto."
+         },
+         "examples": [
+          {
+           "text": "Me llamo Ana.",
+           "reading": "",
+           "translation": {
+            "en": "My name is Ana.",
+            "de": "Ich heiße Ana."
+           }
+          },
+          {
+           "text": "¿Cómo te llamas?",
+           "reading": "",
+           "translation": {
+            "en": "What's your name?",
+            "de": "Wie heißt du?"
+           }
+          },
+          {
+           "text": "¿Cómo se llama usted?",
+           "reading": "",
+           "translation": {
+            "en": "What's your name? (polite)",
+            "de": "Wie heißen Sie?"
+           }
+          },
+          {
+           "text": "¡Encantado!",
+           "reading": "",
+           "translation": {
+            "en": "Pleased to meet you! (said by a man)",
+            "de": "Freut mich! (sagt ein Mann)"
+           }
+          },
+          {
+           "text": "¡Encantada!",
+           "reading": "",
+           "translation": {
+            "en": "Pleased to meet you! (said by a woman)",
+            "de": "Freut mich! (sagt eine Frau)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You greet two friends together. Which word for you?",
+          "de": "Du begrüßt zwei Freunde zusammen. Welches Wort für „ihr“?"
+         },
+         "answer": {
+          "en": "vosotros",
+          "de": "vosotros"
+         },
+         "wrong": [
+          {
+           "en": "usted",
+           "de": "usted"
+          },
+          {
+           "en": "tú",
+           "de": "tú"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask an older man you don't know how he is?",
+          "de": "Wie fragst du einen älteren Herrn, den du nicht kennst, wie es ihm geht?"
+         },
+         "answer": {
+          "en": "¿Cómo está usted?",
+          "de": "¿Cómo está usted?"
+         },
+         "wrong": [
+          {
+           "en": "¿Qué tal estás?",
+           "de": "¿Qué tal estás?"
+          },
+          {
+           "en": "¿Qué tal estáis?",
+           "de": "¿Qué tal estáis?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does Me llamo Rosa mean?",
+          "de": "Was bedeutet Me llamo Rosa?"
+         },
+         "answer": {
+          "en": "My name is Rosa.",
+          "de": "Ich heiße Rosa."
+         },
+         "wrong": [
+          {
+           "en": "I'm calling Rosa.",
+           "de": "Ich rufe Rosa an."
+          },
+          {
+           "en": "I like Rosa.",
+           "de": "Ich mag Rosa."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "please-thanks",
+       "title": {
+        "en": "Please, thank you, sorry",
+        "de": "Bitte, danke, Entschuldigung"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Por favor is please, and gracias is thank you; muchas gracias is thank you very much. The answer is de nada (you're welcome).\n\nTo get someone's attention, or to say sorry for something small, say perdón or perdone (polite). Lo siento is I'm sorry, for something that really matters. To get past someone on the bus: ¿Me deja pasar? or simply perdón. In Spain, por favor is used less than please in English: a friendly tone often does the job, and ¿Me pones un café? (literally \"Will you put me a coffee?\") is a perfectly polite order at the bar.\n\nSí is yes and no is no. Vale (OK) is everywhere in Spain: ¿Nos vemos a las ocho? —¡Vale!",
+          "de": "Por favor heißt „bitte“, gracias „danke“, muchas gracias „vielen Dank“. Die Antwort ist de nada (gern geschehen).\n\nUm jemanden anzusprechen oder sich für eine Kleinigkeit zu entschuldigen, sagst du perdón oder höflich perdone. Lo siento heißt „es tut mir leid“, für etwas, das wirklich zählt. Um im Bus an jemandem vorbeizukommen: ¿Me deja pasar? oder einfach perdón. In Spanien sagt man por favor seltener als „bitte“ im Deutschen: Oft genügt ein freundlicher Ton, und ¿Me pones un café? (wörtlich „Stellst du mir einen Kaffee hin?“) ist an der Bar eine ganz höfliche Bestellung.\n\nSí heißt „ja“, no „nein“. Vale (okay) hörst du in Spanien überall: ¿Nos vemos a las ocho? —¡Vale!"
+         },
+         "examples": [
+          {
+           "text": "Un café, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "A coffee, please.",
+            "de": "Einen Kaffee, bitte."
+           }
+          },
+          {
+           "text": "¡Muchas gracias!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you very much!",
+            "de": "Vielen Dank!"
+           }
+          },
+          {
+           "text": "De nada.",
+           "reading": "",
+           "translation": {
+            "en": "You're welcome.",
+            "de": "Gern geschehen."
+           }
+          },
+          {
+           "text": "¡Perdón!",
+           "reading": "",
+           "translation": {
+            "en": "Sorry! / Excuse me!",
+            "de": "Entschuldigung!"
+           }
+          },
+          {
+           "text": "Lo siento.",
+           "reading": "",
+           "translation": {
+            "en": "I'm sorry.",
+            "de": "Es tut mir leid."
+           }
+          },
+          {
+           "text": "¿Nos vemos a las ocho? —¡Vale!",
+           "reading": "",
+           "translation": {
+            "en": "Shall we meet at eight? —OK!",
+            "de": "Treffen wir uns um acht? —Okay!"
+           }
+          },
+          {
+           "text": "Sí. No.",
+           "reading": "",
+           "translation": {
+            "en": "Yes. No.",
+            "de": "Ja. Nein."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Someone thanks you. What do you answer?",
+          "de": "Jemand bedankt sich bei dir. Was antwortest du?"
+         },
+         "answer": {
+          "en": "De nada.",
+          "de": "De nada."
+         },
+         "wrong": [
+          {
+           "en": "Lo siento.",
+           "de": "Lo siento."
+          },
+          {
+           "en": "Por favor.",
+           "de": "Por favor."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does ¡Vale! mean?",
+          "de": "Was bedeutet ¡Vale!?"
+         },
+         "answer": {
+          "en": "OK!",
+          "de": "Okay!"
+         },
+         "wrong": [
+          {
+           "en": "Goodbye!",
+           "de": "Tschüss!"
+          },
+          {
+           "en": "Sorry!",
+           "de": "Entschuldigung!"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "es-start-numbers",
+     "title": {
+      "en": "Numbers from 0 to 20",
+      "de": "Zahlen von 0 bis 20"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "to-ten",
+       "title": {
+        "en": "From 0 to 10",
+        "de": "Von 0 bis 10"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Uno becomes un before a masculine noun and una before a feminine one: un café, una cerveza. The other numbers do not change: dos cafés, dos cervezas.\n\nListen to the Spain sounds: cero and cinco begin with /θ/, like th in think, and seis rhymes with English case.",
+          "de": "Uno wird vor einem männlichen Substantiv zu un und vor einem weiblichen zu una: un café, una cerveza. Die anderen Zahlen ändern sich nicht: dos cafés, dos cervezas.\n\nAchte auf die Laute Spaniens: cero und cinco beginnen mit /θ/, wie das englische th in think, und seis klingt wie „sejs“."
+         },
+         "examples": [
+          {
+           "text": "cero",
+           "reading": "",
+           "translation": {
+            "en": "zero",
+            "de": "null"
+           }
+          },
+          {
+           "text": "uno, un, una",
+           "reading": "",
+           "translation": {
+            "en": "one",
+            "de": "eins, ein, eine"
+           }
+          },
+          {
+           "text": "dos, tres, cuatro",
+           "reading": "",
+           "translation": {
+            "en": "two, three, four",
+            "de": "zwei, drei, vier"
+           }
+          },
+          {
+           "text": "cinco, seis, siete",
+           "reading": "",
+           "translation": {
+            "en": "five, six, seven",
+            "de": "fünf, sechs, sieben"
+           }
+          },
+          {
+           "text": "ocho, nueve, diez",
+           "reading": "",
+           "translation": {
+            "en": "eight, nine, ten",
+            "de": "acht, neun, zehn"
+           }
+          },
+          {
+           "text": "Un café y dos cervezas, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "One coffee and two beers, please.",
+            "de": "Einen Kaffee und zwei Bier, bitte."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say \"one beer\" (la cerveza)?",
+          "de": "Wie sagt man „ein Bier“ (la cerveza)?"
+         },
+         "answer": {
+          "en": "una cerveza",
+          "de": "una cerveza"
+         },
+         "wrong": [
+          {
+           "en": "uno cerveza",
+           "de": "uno cerveza"
+          },
+          {
+           "en": "un cerveza",
+           "de": "un cerveza"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is siete?",
+          "de": "Was ist siete?"
+         },
+         "answer": {
+          "en": "7",
+          "de": "7"
+         },
+         "wrong": [
+          {
+           "en": "6",
+           "de": "6"
+          },
+          {
+           "en": "10",
+           "de": "10"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "to-twenty",
+       "title": {
+        "en": "From 11 to 20",
+        "de": "Von 11 bis 20"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "From 11 to 15 the numbers have their own names. From 16 to 19 they are written as one word built from diez y …: dieciséis, diecisiete, dieciocho, diecinueve. Note the accent on dieciséis.",
+          "de": "Von 11 bis 15 haben die Zahlen eigene Namen. Von 16 bis 19 schreibt man sie als ein Wort, gebildet aus diez y … (zehn und …): dieciséis, diecisiete, dieciocho, diecinueve. Beachte den Akzent auf dieciséis."
+         },
+         "examples": [
+          {
+           "text": "once, doce, trece",
+           "reading": "",
+           "translation": {
+            "en": "eleven, twelve, thirteen",
+            "de": "elf, zwölf, dreizehn"
+           }
+          },
+          {
+           "text": "catorce, quince",
+           "reading": "",
+           "translation": {
+            "en": "fourteen, fifteen",
+            "de": "vierzehn, fünfzehn"
+           }
+          },
+          {
+           "text": "dieciséis, diecisiete",
+           "reading": "",
+           "translation": {
+            "en": "sixteen, seventeen",
+            "de": "sechzehn, siebzehn"
+           }
+          },
+          {
+           "text": "dieciocho, diecinueve",
+           "reading": "",
+           "translation": {
+            "en": "eighteen, nineteen",
+            "de": "achtzehn, neunzehn"
+           }
+          },
+          {
+           "text": "veinte",
+           "reading": "",
+           "translation": {
+            "en": "twenty",
+            "de": "zwanzig"
+           }
+          },
+          {
+           "text": "Tengo diecinueve años.",
+           "reading": "",
+           "translation": {
+            "en": "I'm nineteen.",
+            "de": "Ich bin neunzehn."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you write 16 in Spanish?",
+          "de": "Wie schreibt man 16 auf Spanisch?"
+         },
+         "answer": {
+          "en": "dieciséis",
+          "de": "dieciséis"
+         },
+         "wrong": [
+          {
+           "en": "diez y seis",
+           "de": "diez y seis"
+          },
+          {
+           "en": "dieciseis",
+           "de": "dieciseis"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is quince?",
+          "de": "Was ist quince?"
+         },
+         "answer": {
+          "en": "15",
+          "de": "15"
+         },
+         "wrong": [
+          {
+           "en": "50",
+           "de": "50"
+          },
+          {
+           "en": "14",
+           "de": "14"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "level": 1,
+   "title": {
+    "en": "≈ A1",
+    "de": "≈ A1"
+   },
+   "units": [
+    {
+     "id": "a1-hello",
+     "title": {
+      "en": "Hello!",
+      "de": "Hallo!"
+     },
+     "topics": [
+      "greetings",
+      "people"
+     ],
+     "grammar": [
+      "es-grammar:a1-subject-pronouns-address",
+      "es-grammar:a1-ser",
+      "es-grammar:a1-question-words"
+     ],
+     "text": {
+      "title": "¡Encantada!",
+      "body": "—¡Hola! ¿Qué tal? Me llamo Carmen. ¿Cómo te llamas?\n—Me llamo Lucía Ortega. ¡Encantada!\n—¡Encantada! Perdón, ¿Ortega es el apellido?\n—Sí, Ortega es el apellido y Lucía es el nombre.\n—¡Bienvenida, Lucía!\n—¡Gracias! ¡Hasta luego, Carmen!",
+      "translation": {
+       "en": "“Hi! How are things? My name is Carmen. What's your name?”\n“My name is Lucía Ortega. Nice to meet you!”\n“Nice to meet you! Sorry, is Ortega your surname?”\n“Yes, Ortega is my surname and Lucía is my first name.”\n“Welcome, Lucía!”\n“Thanks! See you later, Carmen!”",
+       "de": "„Hallo! Wie geht's? Ich heiße Carmen. Wie heißt du?“\n„Ich heiße Lucía Ortega. Freut mich!“\n„Freut mich auch! Entschuldigung, ist Ortega dein Nachname?“\n„Ja, Ortega ist mein Nachname und Lucía mein Vorname.“\n„Willkommen, Lucía!“\n„Danke! Bis später, Carmen!“"
+      }
+     }
+    },
+    {
+     "id": "a1-who",
+     "title": {
+      "en": "Who is it?",
+      "de": "Wer ist das?"
+     },
+     "topics": [
+      "people",
+      "geography",
+      "language"
+     ],
+     "grammar": [
+      "es-grammar:a1-gender-articles",
+      "es-grammar:a1-plural",
+      "es-grammar:a1-present-ar"
+     ],
+     "text": {
+      "title": "Anna y Marco",
+      "body": "—Esta chica es Anna. Es alemana.\n—¿Y habla español?\n—Sí, habla alemán, inglés y español.\n—¿Y este chico?\n—Es Marco. Es italiano y habla italiano y francés.\n—¿Y Marco y Anna hablan inglés?\n—Sí, pero con las otras personas hablan español.",
+      "translation": {
+       "en": "“This girl is Anna. She's German.”\n“And does she speak Spanish?”\n“Yes, she speaks German, English and Spanish.”\n“And this boy?”\n“That's Marco. He's Italian and speaks Italian and French.”\n“And do Marco and Anna speak English?”\n“Yes, but with the other people they speak Spanish.”",
+       "de": "„Dieses Mädchen ist Anna. Sie ist Deutsche.“\n„Und spricht sie Spanisch?“\n„Ja, sie spricht Deutsch, Englisch und Spanisch.“\n„Und dieser Junge?“\n„Das ist Marco. Er ist Italiener und spricht Italienisch und Französisch.“\n„Und sprechen Marco und Anna Englisch?“\n„Ja, aber mit den anderen Leuten sprechen sie Spanisch.“"
+      }
+     }
+    },
+    {
+     "id": "a1-home",
+     "title": {
+      "en": "Where is it?",
+      "de": "Wo ist das?"
+     },
+     "topics": [
+      "home",
+      "position"
+     ],
+     "grammar": [
+      "es-grammar:a1-estar",
+      "es-grammar:a1-hay",
+      "es-grammar:a1-prepositions-place",
+      "es-grammar:a1-demonstratives",
+      "es-grammar:a1-present-er-ir"
+     ],
+     "text": {
+      "title": "Mi piso",
+      "body": "Vivo en Madrid, en un piso con salón, cocina, baño y dormitorio. Este es el salón: aquí hay un sofá y una mesa con sillas. La mesa está delante de la ventana. La cocina está a la izquierda y el baño, a la derecha. Mi dormitorio está al lado del baño. ¿Y dónde está la llave? ¡Aquí está, encima de la nevera!",
+      "translation": {
+       "en": "I live in Madrid, in a flat with a living room, a kitchen, a bathroom and a bedroom. This is the living room: here there's a sofa and a table with chairs. The table is in front of the window. The kitchen is on the left and the bathroom on the right. My bedroom is next to the bathroom. And where's the key? Here it is, on top of the fridge!",
+       "de": "Ich wohne in Madrid, in einer Wohnung mit Wohnzimmer, Küche, Bad und Schlafzimmer. Das ist das Wohnzimmer: Hier gibt es ein Sofa und einen Tisch mit Stühlen. Der Tisch steht vor dem Fenster. Die Küche ist links und das Bad rechts. Mein Schlafzimmer ist neben dem Bad. Und wo ist der Schlüssel? Hier ist er, auf dem Kühlschrank!"
+      }
+     }
+    },
+    {
+     "id": "a1-how",
+     "title": {
+      "en": "How are you?",
+      "de": "Wie geht's?"
+     },
+     "topics": [
+      "feelings",
+      "health",
+      "qualities"
+     ],
+     "grammar": [
+      "es-grammar:a1-ser-estar-basics",
+      "es-grammar:a1-adjective-agreement",
+      "es-grammar:a1-muy-mucho"
+     ],
+     "text": {
+      "title": "¿Qué tal estás?",
+      "body": "—¡Hola, Marta! ¿Qué tal estás?\n—Bien, gracias. ¿Y tú?\n—Yo estoy mal. Estoy enfermo y estoy en casa.\n—¿Estás solo?\n—No, estoy con Elena, la chica nueva del piso.\n—¿Y cómo es Elena?\n—Es alta, es muy divertida y... ¡es médica!\n—¡Qué bien! Es bueno vivir con una médica.",
+      "translation": {
+       "en": "“Hi, Marta! How are you?”\n“Fine, thanks. And you?”\n“I'm not well. I'm ill and I'm at home.”\n“Are you on your own?”\n“No, I'm with Elena, the new girl in the flat.”\n“And what's Elena like?”\n“She's tall, she's very funny and… she's a doctor!”\n“How great! It's good to live with a doctor.”",
+       "de": "„Hallo, Marta! Wie geht's dir?“\n„Gut, danke. Und dir?“\n„Mir geht's schlecht. Ich bin krank und bin zu Hause.“\n„Bist du allein?“\n„Nein, ich bin bei Elena, der neuen Mitbewohnerin.“\n„Und wie ist Elena so?“\n„Sie ist groß, sehr lustig und … sie ist Ärztin!“\n„Wie schön! Es ist gut, mit einer Ärztin zusammenzuwohnen.“"
+      }
+     }
+    },
+    {
+     "id": "a1-numbers",
+     "title": {
+      "en": "Numbers and prices",
+      "de": "Zahlen und Preise"
+     },
+     "topics": [
+      "numbers",
+      "money",
+      "shopping"
+     ],
+     "grammar": [
+      "es-grammar:a1-numbers-0-100",
+      "es-grammar:a1-stem-e-ie"
+     ],
+     "text": {
+      "title": "En el Rastro",
+      "body": "—Buenos días. ¿Cuánto cuesta esta silla?\n—Quince euros.\n—¿Y esa mesa?\n—La mesa cuesta cuarenta euros. Las dos cosas, cincuenta.\n—Es un poco caro. ¿Cuarenta y cinco?\n—Bueno, vale, cuarenta y cinco.\n—Muy bien. Quiero las dos cosas.",
+      "translation": {
+       "en": "“Good morning. How much is this chair?”\n“Fifteen euros.”\n“And that table?”\n“The table is forty euros. The two things together, fifty.”\n“That's a bit expensive. Forty-five?”\n“Well, OK, forty-five.”\n“Very good. I'll take both.”",
+       "de": "„Guten Morgen. Was kostet dieser Stuhl?“\n„Fünfzehn Euro.“\n„Und der Tisch da?“\n„Der Tisch kostet vierzig Euro. Beides zusammen fünfzig.“\n„Das ist ein bisschen teuer. Fünfundvierzig?“\n„Na gut, fünfundvierzig.“\n„Sehr gut. Ich nehme beides.“"
+      }
+     }
+    },
+    {
+     "id": "a1-bar",
+     "title": {
+      "en": "At the bar",
+      "de": "In der Bar"
+     },
+     "topics": [
+      "drink",
+      "food"
+     ],
+     "grammar": [
+      "es-grammar:a1-stem-o-ue",
+      "es-grammar:a1-stem-e-i"
+     ],
+     "text": {
+      "title": "En el bar",
+      "body": "—¡Buenos días! Un café con leche y un bocadillo de jamón, por favor.\n—Muy bien. ¿Y para usted, señora?\n—Para mí, un té y un pincho de tortilla, por favor. ¿Puedo pedir también un zumo de naranja?\n—Sí, señora. ¿Algo más?\n—No, gracias. ¿Cuánto es?\n—Son nueve euros con cincuenta.",
+      "translation": {
+       "en": "“Good morning! A white coffee and a ham sandwich, please.”\n“Very good. And for you, madam?”\n“A tea for me and a slice of Spanish omelette, please. Can I order an orange juice too?”\n“Yes, madam. Anything else?”\n“No, thanks. How much is it?”\n“That's nine euros fifty.”",
+       "de": "„Guten Morgen! Einen Milchkaffee und ein Schinkenbrötchen, bitte.“\n„Sehr gern. Und für Sie?“\n„Für mich einen Tee und ein Stück Tortilla, bitte. Kann ich auch einen Orangensaft bestellen?“\n„Ja, natürlich. Noch etwas?“\n„Nein, danke. Was macht das?“\n„Neun Euro fünfzig.“"
+      }
+     }
+    },
+    {
+     "id": "a1-family",
+     "title": {
+      "en": "My family",
+      "de": "Meine Familie"
+     },
+     "topics": [
+      "family",
+      "relationships"
+     ],
+     "grammar": [
+      "es-grammar:a1-tener",
+      "es-grammar:a1-possessives"
+     ],
+     "text": {
+      "title": "Mi familia",
+      "body": "Me llamo Irene y mi familia no es muy grande. Mis padres viven en Valencia, en un piso pequeño. Tengo un hermano, Diego. Diego está casado y tiene dos hijas. Su mujer es italiana. Nuestra abuela vive con mis padres: es muy mayor, pero está muy bien. ¿Y vuestra familia? ¿Es grande?",
+      "translation": {
+       "en": "My name is Irene and my family isn't very big. My parents live in Valencia, in a small flat. I have a brother, Diego. Diego is married and has two daughters. His wife is Italian. Our grandmother lives with my parents: she's very old, but she's very well. And your family? Is it big?",
+       "de": "Ich heiße Irene, und meine Familie ist nicht sehr groß. Meine Eltern wohnen in Valencia, in einer kleinen Wohnung. Ich habe einen Bruder, Diego. Diego ist verheiratet und hat zwei Töchter. Seine Frau ist Italienerin. Unsere Oma wohnt bei meinen Eltern: Sie ist schon sehr alt, aber es geht ihr sehr gut. Und eure Familie? Ist sie groß?"
+      }
+     }
+    },
+    {
+     "id": "a1-town",
+     "title": {
+      "en": "In town",
+      "de": "In der Stadt"
+     },
+     "topics": [
+      "city",
+      "transport",
+      "travel"
+     ],
+     "grammar": [
+      "es-grammar:a1-ir-contractions",
+      "es-grammar:a1-tener-que-hay-que",
+      "es-grammar:a1-negative-words"
+     ],
+     "text": {
+      "title": "Mi ciudad",
+      "body": "Soy estudiante y vivo en Salamanca. No tengo coche y tampoco tengo bicicleta: voy a la universidad a pie. Para ir a la estación, tengo que ir en autobús. En Salamanca no hay metro, pero la ciudad es pequeña y bonita. Con mis amigos voy al parque o al río. Y en vacaciones vamos a la playa en tren.",
+      "translation": {
+       "en": "I'm a student and I live in Salamanca. I don't have a car and I don't have a bike either: I walk to the university. To get to the station, I have to take the bus. There's no underground in Salamanca, but the city is small and pretty. I go to the park or the river with my friends. And in the holidays we go to the beach by train.",
+       "de": "Ich bin Student und wohne in Salamanca. Ich habe kein Auto und auch kein Fahrrad: Ich gehe zu Fuß zur Universität. Zum Bahnhof muss ich mit dem Bus fahren. In Salamanca gibt es keine U-Bahn, aber die Stadt ist klein und schön. Mit meinen Freunden gehe ich in den Park oder an den Fluss. Und in den Ferien fahren wir mit dem Zug ans Meer."
+      }
+     }
+    },
+    {
+     "id": "a1-likes",
+     "title": {
+      "en": "What I like",
+      "de": "Was ich mag"
+     },
+     "topics": [
+      "hobbies",
+      "sports",
+      "feelings"
+     ],
+     "grammar": [
+      "es-grammar:a1-gustar",
+      "es-grammar:a1-ir-a-infinitive",
+      "es-grammar:a1-connectors-basic"
+     ],
+     "text": {
+      "title": "Me encanta el deporte",
+      "body": "Me encanta el deporte. Me gusta correr y nadar, pero no me gusta nada el fútbol. A mi hermano Diego le encanta: juega al fútbol con sus amigos. A los dos nos gusta mucho bailar, y en mayo vamos a ir a bailar al pueblo de nuestra abuela. ¿Y vosotras? ¿Qué preferís: bailar o cantar?",
+      "translation": {
+       "en": "I love sport. I like running and swimming, but I don't like football at all. My brother Diego loves it: he plays football with his friends. We both really like dancing, and in May we're going to go dancing in our grandmother's village. And you? What do you prefer: dancing or singing?",
+       "de": "Ich liebe Sport. Ich laufe und schwimme gern, aber Fußball mag ich gar nicht. Mein Bruder Diego liebt ihn: Er spielt mit seinen Freunden Fußball. Wir beide tanzen sehr gern, und im Mai fahren wir zum Tanzen in das Dorf unserer Oma. Und ihr? Was macht ihr lieber: tanzen oder singen?"
+      }
+     }
+    },
+    {
+     "id": "a1-time",
+     "title": {
+      "en": "Time and days",
+      "de": "Uhrzeit und Tage"
+     },
+     "topics": [
+      "time",
+      "calendar",
+      "weather"
+     ],
+     "grammar": [
+      "es-grammar:a1-telling-time",
+      "es-grammar:a1-days-dates",
+      "es-grammar:a1-frequency-adverbs"
+     ],
+     "text": {
+      "title": "¿Qué hora es?",
+      "body": "—¿Qué hora es?\n—Son las seis y media.\n—¡Es muy tarde! Los jueves tengo clase de inglés a las siete.\n—¿Y a qué hora terminas?\n—A las nueve menos cuarto. Después, siempre ceno con mis amigos.\n—¿Y el sábado? Es mi cumpleaños, el doce de marzo.\n—¡Es verdad! El sábado nunca tengo clase. ¿A qué hora?\n—A las ocho y media, en mi casa.",
+      "translation": {
+       "en": "“What time is it?”\n“Half past six.”\n“It's very late! On Thursdays I have an English class at seven.”\n“And what time do you finish?”\n“At a quarter to nine. Afterwards I always have dinner with my friends.”\n“And on Saturday? It's my birthday, the twelfth of March.”\n“That's right! I never have class on Saturdays. What time?”\n“At half past eight, at my place.”",
+       "de": "„Wie spät ist es?“\n„Halb sieben.“\n„Schon so spät! Donnerstags habe ich um sieben Englischunterricht.“\n„Und wann bist du fertig?“\n„Um Viertel vor neun. Danach esse ich immer mit meinen Freunden zu Abend.“\n„Und am Samstag? Da habe ich Geburtstag, am zwölften März.“\n„Stimmt! Samstags habe ich nie Unterricht. Um wie viel Uhr?“\n„Um halb neun, bei mir zu Hause.“"
+      }
+     }
+    },
+    {
+     "id": "a1-day",
+     "title": {
+      "en": "My day",
+      "de": "Mein Tag"
+     },
+     "topics": [
+      "routine",
+      "actions",
+      "work"
+     ],
+     "grammar": [
+      "es-grammar:a1-yo-irregulars",
+      "es-grammar:a1-reflexive-verbs",
+      "es-grammar:a1-estar-gerund",
+      "es-grammar:a1-preterito-perfecto"
+     ],
+     "text": {
+      "title": "Mi día",
+      "body": "Todos los días me levanto a las siete. Me ducho, desayuno un café con leche y salgo de casa a las ocho menos cuarto. Cojo el metro y trabajo en una oficina hasta las tres. Por la tarde hago deporte o leo. Me acuesto a las once. Pero hoy es sábado: me he levantado a las diez y ahora estoy desayunando en el salón. Mi novio todavía está durmiendo.",
+      "translation": {
+       "en": "Every day I get up at seven. I have a shower, have a white coffee for breakfast and leave home at a quarter to eight. I take the underground and work in an office until three. In the afternoon I do sport or read. I go to bed at eleven. But today is Saturday: I got up at ten and now I'm having breakfast in the living room. My boyfriend is still sleeping.",
+       "de": "Jeden Tag stehe ich um sieben auf. Ich dusche, trinke zum Frühstück einen Milchkaffee und gehe um Viertel vor acht aus dem Haus. Ich nehme die U-Bahn und arbeite bis drei in einem Büro. Am Nachmittag mache ich Sport oder lese. Um elf gehe ich ins Bett. Aber heute ist Samstag: Ich bin um zehn aufgestanden und frühstücke gerade im Wohnzimmer. Mein Freund schläft noch."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "level": 2,
+   "title": {
+    "en": "≈ A2",
+    "de": "≈ A2"
+   },
+   "units": [
+    {
+     "id": "a2-family",
+     "title": {
+      "en": "Family and friends",
+      "de": "Familie und Freunde"
+     },
+     "topics": [
+      "family",
+      "relationships",
+      "people"
+     ],
+     "grammar": [
+      "es-grammar:a2-direct-object-pronouns",
+      "es-grammar:a2-leismo-de-persona",
+      "es-grammar:a2-indirect-object-pronouns"
+     ],
+     "text": {
+      "title": "La boda de Laura",
+      "body": "Mi hermana Laura se casa en junio con Andrés. A Andrés le conozco bien: es compañero de trabajo de mi cuñado. A mis padres les encanta. Mi madre le llama por teléfono y le pregunta por su familia. La boda va a ser en el pueblo de nuestros abuelos. Echo mucho de menos a mi abuela: la veo poco porque vivo lejos. Pero en la boda la voy a ver y le voy a dar un abrazo muy grande.",
+      "translation": {
+       "en": "My sister Laura is getting married to Andrés in June. I know Andrés well: he's a colleague of my brother-in-law's. My parents love him. My mother phones him and asks him about his family. The wedding is going to be in our grandparents' village. I really miss my grandmother: I don't see her much because I live far away. But I'm going to see her at the wedding and give her a really big hug.",
+       "de": "Meine Schwester Laura heiratet im Juni Andrés. Andrés kenne ich gut: Er ist ein Arbeitskollege meines Schwagers. Meine Eltern mögen ihn sehr. Meine Mutter ruft ihn an und fragt ihn nach seiner Familie. Die Hochzeit wird im Dorf unserer Großeltern sein. Ich vermisse meine Oma sehr: Ich sehe sie selten, weil ich weit weg wohne. Aber auf der Hochzeit sehe ich sie und umarme sie ganz fest."
+      }
+     }
+    },
+    {
+     "id": "a2-home",
+     "title": {
+      "en": "At home",
+      "de": "Zu Hause"
+     },
+     "topics": [
+      "home"
+     ],
+     "grammar": [
+      "es-grammar:a2-possessive-pronouns",
+      "es-grammar:a2-double-pronouns"
+     ],
+     "text": {
+      "title": "El piso nuevo",
+      "body": "Me he mudado a un piso con dos compañeras, Clara y Rocío. El piso es antiguo, pero tiene mucha luz. Mi habitación es pequeña; la de Clara es más grande y tiene balcón. Cada semana una de nosotras limpia el baño y la cocina, y otra saca la basura.\n—Clara, ¿esta lámpara es tuya?\n—No, no es mía. Es de Rocío.\n—Rocío, ¿me la dejas para mi habitación?\n—Sí, te la dejo. ¡Pero solo esta semana!",
+      "translation": {
+       "en": "I've moved into a flat with two flatmates, Clara and Rocío. The flat is old, but it has a lot of light. My room is small; Clara's is bigger and has a balcony. Every week one of us cleans the bathroom and the kitchen, and another takes out the rubbish.\n“Clara, is this lamp yours?”\n“No, it isn't mine. It's Rocío's.”\n“Rocío, will you lend it to me for my room?”\n“Yes, I'll lend it to you. But only this week!”",
+       "de": "Ich bin in eine Wohnung mit zwei Mitbewohnerinnen gezogen, Clara und Rocío. Die Wohnung ist alt, hat aber viel Licht. Mein Zimmer ist klein; Claras ist größer und hat einen Balkon. Jede Woche putzt eine von uns Bad und Küche, und eine andere bringt den Müll hinunter.\n„Clara, ist das deine Lampe?“\n„Nein, das ist nicht meine. Sie gehört Rocío.“\n„Rocío, leihst du sie mir für mein Zimmer?“\n„Ja, ich leihe sie dir. Aber nur diese Woche!“"
+      }
+     }
+    },
+    {
+     "id": "a2-lately",
+     "title": {
+      "en": "Lately",
+      "de": "In letzter Zeit"
+     },
+     "topics": [
+      "work",
+      "routine",
+      "travel"
+     ],
+     "grammar": [
+      "es-grammar:a2-perfecto-experiences",
+      "es-grammar:a2-ya-todavia"
+     ],
+     "text": {
+      "title": "Una semana importante",
+      "body": "Esta semana ha sido muy larga. El lunes he tenido una entrevista de trabajo en una fábrica de Zaragoza, y hoy me ha llamado el director: ¡tengo el empleo! Ya he hablado con mi jefe de ahora y ya he buscado piso en Zaragoza, pero todavía no se lo he dicho a mis padres. ¿Y tú? ¿Has vivido alguna vez en otra ciudad? Yo nunca he vivido lejos de Madrid, y tengo un poco de miedo.",
+      "translation": {
+       "en": "This week has been very long. On Monday I had a job interview at a factory in Zaragoza, and today the director called me: I've got the job! I've already talked to my current boss and I've already looked for a flat in Zaragoza, but I haven't told my parents yet. And you? Have you ever lived in another city? I've never lived far from Madrid, and I'm a little scared.",
+       "de": "Diese Woche war sehr lang. Am Montag hatte ich ein Vorstellungsgespräch in einer Fabrik in Zaragoza, und heute hat mich der Direktor angerufen: Ich habe die Stelle! Mit meinem jetzigen Chef habe ich schon gesprochen, und eine Wohnung in Zaragoza habe ich auch schon gesucht, aber meinen Eltern habe ich es noch nicht gesagt. Und du? Hast du schon einmal in einer anderen Stadt gewohnt? Ich habe nie weit weg von Madrid gewohnt und habe ein bisschen Angst."
+      }
+     }
+    },
+    {
+     "id": "a2-weekend",
+     "title": {
+      "en": "Last weekend",
+      "de": "Letztes Wochenende"
+     },
+     "topics": [
+      "routine",
+      "time",
+      "hobbies"
+     ],
+     "grammar": [
+      "es-grammar:a2-indefinido-regular",
+      "es-grammar:a2-indefinido-irregular",
+      "es-grammar:a2-perfecto-vs-indefinido"
+     ],
+     "text": {
+      "title": "Un fin de semana en Toledo",
+      "body": "El fin de semana pasado fui a Toledo con mi novio. Salimos de Madrid el sábado temprano y llegamos en media hora en tren. Por la mañana vimos la catedral y comimos en un restaurante muy bonito. Por la tarde estuvimos un rato al lado del río. El domingo volvimos a casa a mediodía. ¿Y este fin de semana? Hoy no he hecho nada especial: me he levantado tarde y he leído en el sofá.",
+      "translation": {
+       "en": "Last weekend I went to Toledo with my boyfriend. We left Madrid early on Saturday and got there in half an hour by train. In the morning we saw the cathedral and had lunch in a very pretty restaurant. In the afternoon we spent a while by the river. On Sunday we came home at midday. And this weekend? Today I haven't done anything special: I got up late and read on the sofa.",
+       "de": "Letztes Wochenende war ich mit meinem Freund in Toledo. Wir sind am Samstag früh aus Madrid losgefahren und waren mit dem Zug in einer halben Stunde da. Am Vormittag haben wir die Kathedrale besichtigt und in einem sehr schönen Restaurant zu Mittag gegessen. Am Nachmittag waren wir eine Weile am Fluss. Am Sonntag sind wir mittags nach Hause gefahren. Und dieses Wochenende? Heute habe ich nichts Besonderes gemacht: Ich bin spät aufgestanden und habe auf dem Sofa gelesen."
+      }
+     }
+    },
+    {
+     "id": "a2-childhood",
+     "title": {
+      "en": "When I was little",
+      "de": "Als ich klein war"
+     },
+     "topics": [
+      "family",
+      "school",
+      "character"
+     ],
+     "grammar": [
+      "es-grammar:a2-imperfecto",
+      "es-grammar:a2-imperfecto-vs-indefinido"
+     ],
+     "text": {
+      "title": "Cuando era pequeña",
+      "body": "Cuando era pequeña, vivía con mis padres en un pueblo de Asturias. Iba al colegio a pie con mi hermano. Yo era muy tímida, pero me encantaba leer y siempre estaba en la biblioteca. Mi maestra era muy amable y nos enseñaba muchas cosas. Un día, cuando tenía nueve años, saqué una mala nota en matemáticas y lloré toda la tarde. Entonces mi abuelo me dijo: «Tranquila, el año que viene vas a ser la mejor de la clase». Y lo fui.",
+      "translation": {
+       "en": "When I was little, I lived with my parents in a village in Asturias. I walked to school with my brother. I was very shy, but I loved reading and I was always in the library. My teacher was very kind and taught us lots of things. One day, when I was nine, I got a bad mark in maths and cried all afternoon. Then my grandfather said to me: “Don't worry, next year you're going to be the best in the class.” And I was.",
+       "de": "Als ich klein war, wohnte ich mit meinen Eltern in einem Dorf in Asturien. Ich ging mit meinem Bruder zu Fuß zur Schule. Ich war sehr schüchtern, aber ich las sehr gern und war immer in der Bücherei. Meine Lehrerin war sehr nett und brachte uns viel bei. Eines Tages, als ich neun war, bekam ich eine schlechte Note in Mathe und weinte den ganzen Nachmittag. Da sagte mein Opa zu mir: „Keine Sorge, nächstes Jahr wirst du die Beste in der Klasse sein.“ Und das war ich auch."
+      }
+     }
+    },
+    {
+     "id": "a2-food",
+     "title": {
+      "en": "At the market",
+      "de": "Auf dem Markt"
+     },
+     "topics": [
+      "food",
+      "shopping",
+      "measures"
+     ],
+     "grammar": [
+      "es-grammar:a2-indefinites",
+      "es-grammar:a2-ser-estar-meaning"
+     ],
+     "text": {
+      "title": "En el mercado",
+      "body": "—Buenos días. ¿Quién es el último?\n—Yo, señora.\n—Gracias.\n—Hola, ¿qué le pongo?\n—Medio kilo de tomates y un kilo de naranjas. ¿Son de aquí?\n—Son de Valencia, y están muy dulces. Pruebe una.\n—¡Qué buena está! ¿Tiene algún melón?\n—Hoy no tengo ninguno, pero tengo sandías. Esta es pequeña, pero está muy rica.\n—Pues póngame esa. Nada más, gracias. ¿Cuánto es?\n—Son siete euros con veinte.",
+      "translation": {
+       "en": "“Good morning. Who's last?”\n“Me, madam.”\n“Thank you.”\n“Hello, what can I get you?”\n“Half a kilo of tomatoes and a kilo of oranges. Are they from here?”\n“They're from Valencia, and they're very sweet. Try one.”\n“It's delicious! Do you have any melons?”\n“I haven't got any today, but I have watermelons. This one is small, but it's really tasty.”\n“Then I'll have that one. Nothing else, thanks. How much is it?”\n“That's seven euros twenty.”",
+       "de": "„Guten Morgen. Wer ist der Letzte?“\n„Ich, gnädige Frau.“\n„Danke.“\n„Hallo, was darf es sein?“\n„Ein halbes Kilo Tomaten und ein Kilo Orangen. Sind die von hier?“\n„Die sind aus Valencia, und sie sind sehr süß. Probieren Sie eine.“\n„Die ist aber gut! Haben Sie eine Melone?“\n„Heute habe ich keine, aber ich habe Wassermelonen. Diese ist klein, aber sehr lecker.“\n„Dann geben Sie mir die. Sonst nichts, danke. Was macht das?“\n„Sieben Euro zwanzig.“"
+      }
+     }
+    },
+    {
+     "id": "a2-plans",
+     "title": {
+      "en": "Plans",
+      "de": "Pläne"
+     },
+     "topics": [
+      "calendar",
+      "time",
+      "thinking"
+     ],
+     "grammar": [
+      "es-grammar:a2-future"
+     ],
+     "text": {
+      "title": "El año que viene",
+      "body": "El año que viene será un año importante. En junio terminaré la universidad y en septiembre empezaré a trabajar en Barcelona. Todavía no sé dónde viviré, pero buscaré un piso pequeño cerca del mar. Mi novia dice que vendrá conmigo; yo no estoy seguro, porque a ella le encanta su trabajo aquí. Lo decidiremos juntos. ¿Y mis padres? Mi madre dice que me echará de menos, ¡pero sé que vendrán a verme cada mes!",
+      "translation": {
+       "en": "Next year will be an important year. In June I'll finish university and in September I'll start work in Barcelona. I don't know yet where I'll live, but I'll look for a small flat near the sea. My girlfriend says she'll come with me; I'm not sure, because she loves her job here. We'll decide together. And my parents? My mother says she'll miss me, but I know they'll come and see me every month!",
+       "de": "Nächstes Jahr wird ein wichtiges Jahr. Im Juni mache ich meinen Abschluss an der Universität, und im September fange ich in Barcelona an zu arbeiten. Ich weiß noch nicht, wo ich wohnen werde, aber ich werde mir eine kleine Wohnung in der Nähe des Meeres suchen. Meine Freundin sagt, sie kommt mit; ich bin mir nicht sicher, denn sie liebt ihre Arbeit hier. Wir werden es gemeinsam entscheiden. Und meine Eltern? Meine Mutter sagt, sie wird mich vermissen, aber ich weiß, dass sie mich jeden Monat besuchen werden!"
+      }
+     }
+    },
+    {
+     "id": "a2-restaurant",
+     "title": {
+      "en": "At a restaurant",
+      "de": "Im Restaurant"
+     },
+     "topics": [
+      "drink",
+      "food",
+      "money"
+     ],
+     "grammar": [
+      "es-grammar:a2-conditional-courtesy",
+      "es-grammar:a2-gustar-type-verbs"
+     ],
+     "text": {
+      "title": "¿Mesa para cuatro?",
+      "body": "—Buenas noches. ¿Tienen mesa para cuatro?\n—Sí, por aquí. ¿Qué les apetece beber?\n—Una botella de agua y una de vino, por favor.\n—¿Qué os parece si tomamos unas tapas para empezar?\n—¡Buena idea! A mí me encantan las croquetas.\n—Pues yo querría probar el pescado del día. ¿Me podría traer también una ensalada sin cebolla?\n—Muy bien.\n(Más tarde)\n—¿Nos podría traer la cuenta, por favor? ¿Puedo pagar con tarjeta?\n—Sí, sin problema.",
+      "translation": {
+       "en": "“Good evening. Do you have a table for four?”\n“Yes, this way. What would you like to drink?”\n“A bottle of water and one of wine, please.”\n“How about having some tapas to start?”\n“Good idea! I love croquettes.”\n“Well, I'd like to try the fish of the day. Could you bring me a salad without onion as well?”\n“Very good.”\n(Later)\n“Could you bring us the bill, please? Can I pay by card?”\n“Yes, no problem.”",
+       "de": "„Guten Abend. Haben Sie einen Tisch für vier?“\n„Ja, hier entlang. Was möchten Sie trinken?“\n„Eine Flasche Wasser und eine Flasche Wein, bitte.“\n„Wie wär's, wenn wir zum Anfang ein paar Tapas nehmen?“\n„Gute Idee! Ich liebe Croquetas.“\n„Ich würde gern den Fisch des Tages probieren. Könnten Sie mir auch einen Salat ohne Zwiebeln bringen?“\n„Sehr gern.“\n(Später)\n„Könnten Sie uns bitte die Rechnung bringen? Kann ich mit Karte zahlen?“\n„Ja, kein Problem.“"
+      }
+     }
+    },
+    {
+     "id": "a2-clothes",
+     "title": {
+      "en": "Clothes and colours",
+      "de": "Kleidung und Farben"
+     },
+     "topics": [
+      "clothing",
+      "colours",
+      "shopping"
+     ],
+     "grammar": [
+      "es-grammar:a2-comparatives",
+      "es-grammar:a2-superlatives"
+     ],
+     "text": {
+      "title": "De rebajas",
+      "body": "—¡Mira, Sara, rebajas! ¿Qué te parece esta chaqueta? ¿La azul o la negra?\n—La negra es más bonita que la azul, pero también es más cara.\n—Me la voy a probar.\n—¿Qué tal te queda?\n—Un poco estrecha. Necesito una talla más.\n—La cuarenta no la tienen. ¿Y estos vaqueros? Son tan bonitos como la chaqueta y cuestan menos.\n—Sí, pero la chaqueta es la cosa más bonita de la tienda. ¡Y hoy cuesta treinta euros menos!",
+      "translation": {
+       "en": "“Look, Sara, sales! What do you think of this jacket? The blue one or the black one?”\n“The black one is nicer than the blue one, but it's also more expensive.”\n“I'm going to try it on.”\n“How does it fit?”\n“A bit tight. I need a size bigger.”\n“They don't have the 40. What about these jeans? They're as nice as the jacket and cost less.”\n“Yes, but the jacket is the nicest thing in the shop. And today it's thirty euros cheaper!”",
+       "de": "„Schau mal, Sara, Schlussverkauf! Wie findest du diese Jacke? Die blaue oder die schwarze?“\n„Die schwarze ist schöner als die blaue, aber auch teurer.“\n„Ich probiere sie mal an.“\n„Und, wie sitzt sie?“\n„Ein bisschen eng. Ich brauche eine Nummer größer.“\n„Die 40 haben sie nicht. Und diese Jeans? Die sind genauso schön wie die Jacke und kosten weniger.“\n„Ja, aber die Jacke ist das Schönste im ganzen Laden. Und heute kostet sie dreißig Euro weniger!“"
+      }
+     }
+    },
+    {
+     "id": "a2-city",
+     "title": {
+      "en": "Around the city",
+      "de": "Unterwegs in der Stadt"
+     },
+     "topics": [
+      "city",
+      "position",
+      "movement"
+     ],
+     "grammar": [
+      "es-grammar:a2-imperative-tu-vosotros",
+      "es-grammar:a2-imperative-usted"
+     ],
+     "text": {
+      "title": "¿Para ir al museo?",
+      "body": "—Perdone, ¿para ir al Museo del Prado?\n—Mire, siga todo recto por esta calle hasta la plaza. Allí, gire a la derecha y cruce la avenida. El museo está enfrente, al lado de una iglesia.\n—¿Está lejos?\n—No, está a diez minutos andando.\n—Muchas gracias.\n(Más tarde, por teléfono)\n—Hola, chicos. Ya estoy en el museo. Venid vosotros también: coged el metro hasta Atocha y luego andad cinco minutos. ¡Y daos prisa, que cierra a las ocho!",
+      "translation": {
+       "en": "“Excuse me, how do I get to the Prado Museum?”\n“Look, go straight on down this street as far as the square. There, turn right and cross the avenue. The museum is opposite, next to a church.”\n“Is it far?”\n“No, it's ten minutes' walk.”\n“Thank you very much.”\n(Later, on the phone)\n“Hi, guys. I'm at the museum now. You come too: take the underground to Atocha and then walk for five minutes. And hurry up, it closes at eight!”",
+       "de": "„Entschuldigen Sie, wie komme ich zum Prado-Museum?“\n„Schauen Sie, gehen Sie diese Straße immer geradeaus bis zum Platz. Dort biegen Sie rechts ab und überqueren die Allee. Das Museum ist gegenüber, neben einer Kirche.“\n„Ist es weit?“\n„Nein, zu Fuß sind es zehn Minuten.“\n„Vielen Dank.“\n(Später, am Telefon)\n„Hallo, Leute. Ich bin schon im Museum. Kommt ihr auch: Nehmt die U-Bahn bis Atocha und lauft dann fünf Minuten. Und beeilt euch, es schließt um acht!“"
+      }
+     }
+    },
+    {
+     "id": "a2-transport",
+     "title": {
+      "en": "Trains and travel",
+      "de": "Züge und Reisen"
+     },
+     "topics": [
+      "transport",
+      "travel"
+     ],
+     "grammar": [
+      "es-grammar:a2-por-para",
+      "es-grammar:a2-past-time-markers",
+      "es-grammar:a2-indefinido-stem-spelling"
+     ],
+     "text": {
+      "title": "En tren por el norte",
+      "body": "Hace dos años viajé por el norte de España en tren. Compré el billete por internet y pagué solo cuarenta euros por el viaje de ida. El tren salió de Madrid a las ocho y llegó a Santander a la una. Durante el viaje, el señor del asiento de al lado durmió casi todo el tiempo, y yo leí un libro que compré para el viaje. Desde entonces viajo siempre en tren: es más cómodo que el coche y para leer es perfecto.",
+      "translation": {
+       "en": "Two years ago I travelled around the north of Spain by train. I bought the ticket online and paid only forty euros for the single journey. The train left Madrid at eight and arrived in Santander at one. During the journey the man in the seat next to me slept almost the whole time, and I read a book I bought for the trip. Since then I always travel by train: it's more comfortable than the car and perfect for reading.",
+       "de": "Vor zwei Jahren bin ich mit dem Zug durch den Norden Spaniens gereist. Ich habe die Fahrkarte im Internet gekauft und für die einfache Fahrt nur vierzig Euro bezahlt. Der Zug fuhr um acht in Madrid ab und kam um eins in Santander an. Während der Fahrt schlief der Herr auf dem Platz neben mir fast die ganze Zeit, und ich las ein Buch, das ich für die Reise gekauft hatte. Seitdem fahre ich immer mit dem Zug: Er ist bequemer als das Auto und zum Lesen perfekt."
+      }
+     }
+    },
+    {
+     "id": "a2-health",
+     "title": {
+      "en": "Body and health",
+      "de": "Körper und Gesundheit"
+     },
+     "topics": [
+      "body",
+      "health"
+     ],
+     "grammar": [
+      "es-grammar:a2-imperative-pronouns",
+      "es-grammar:a2-imperative-negative"
+     ],
+     "text": {
+      "title": "En el médico",
+      "body": "—Buenos días, doctora. Me duele mucho la garganta y tengo tos.\n—¿Tiene fiebre?\n—Sí, un poco: treinta y ocho.\n—A ver... Abra la boca. Sí, es un resfriado fuerte. Tómese estas pastillas tres veces al día, después de comer. Y no fume.\n—No fumo, doctora.\n—Muy bien. Beba mucha agua, descanse y no vaya a trabajar hasta el lunes. Si no está mejor en tres días, vuelva y llámeme.",
+      "translation": {
+       "en": "“Good morning, doctor. My throat really hurts and I've got a cough.”\n“Do you have a temperature?”\n“Yes, a bit: thirty-eight.”\n“Let's see… Open your mouth. Yes, it's a bad cold. Take these tablets three times a day, after meals. And don't smoke.”\n“I don't smoke, doctor.”\n“Very good. Drink lots of water, rest and don't go to work until Monday. If you're not better in three days, come back and call me.”",
+       "de": "„Guten Morgen, Frau Doktor. Mein Hals tut sehr weh, und ich habe Husten.“\n„Haben Sie Fieber?“\n„Ja, ein bisschen: achtunddreißig.“\n„Mal sehen … Machen Sie den Mund auf. Ja, das ist eine starke Erkältung. Nehmen Sie diese Tabletten dreimal täglich nach dem Essen. Und rauchen Sie nicht.“\n„Ich rauche nicht, Frau Doktor.“\n„Sehr gut. Trinken Sie viel Wasser, ruhen Sie sich aus und gehen Sie bis Montag nicht zur Arbeit. Wenn es Ihnen in drei Tagen nicht besser geht, kommen Sie wieder und rufen Sie mich an.“"
+      }
+     }
+    },
+    {
+     "id": "a2-study",
+     "title": {
+      "en": "Learning languages",
+      "de": "Sprachen lernen"
+     },
+     "topics": [
+      "school",
+      "language",
+      "communication"
+     ],
+     "grammar": [
+      "es-grammar:a2-se-impersonal"
+     ],
+     "notes": [
+      {
+       "id": "false-friends",
+       "title": {
+        "en": "Words that trick you",
+        "de": "Wörter, die täuschen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Some Spanish words look like English or German words but mean something else. Estar embarazada means to be pregnant, not embarrassed; embarrassed is tener vergüenza. Estar constipado means to have a cold, not to be constipated. Éxito is success; an exit is a salida. A librería is a bookshop; a library is a biblioteca. Largo means long, not large; large is grande. Actualmente means currently, not actually; actually is en realidad. Sensible means sensitive; sensible is sensato.\n\nGerman speakers have their own traps: a gimnasio is a gym, not a Gymnasium (that is an instituto); a firma is a signature, not a firm (that is an empresa); and una carta is a letter, or the menu in a restaurant, not a card (that is a tarjeta).",
+          "de": "Manche spanischen Wörter sehen aus wie englische oder deutsche, bedeuten aber etwas anderes. Estar embarazada heißt „schwanger sein“, nicht wie das englische embarrassed „verlegen sein“; „verlegen sein“ heißt tener vergüenza. Estar constipado heißt „erkältet sein“, nicht „Verstopfung haben“. Éxito ist der Erfolg, nicht wie das englische exit der Ausgang; der Ausgang heißt salida. Eine librería ist eine Buchhandlung; die Bibliothek heißt biblioteca. Largo heißt „lang“, nicht wie das englische large „groß“; „groß“ heißt grande. Actualmente heißt „zurzeit“, nicht wie das englische actually „eigentlich“; „eigentlich“ heißt en realidad. Sensible heißt „empfindlich“, nicht „vernünftig“ wie das englische sensible; „vernünftig“ heißt sensato.\n\nFür Deutschsprachige gibt es eigene Fallen: Ein gimnasio ist ein Fitnessstudio, kein Gymnasium (das ist ein instituto); eine firma ist eine Unterschrift, keine Firma (die heißt empresa); und una carta ist ein Brief oder im Restaurant die Speisekarte, aber keine Karte im Sinne von Fahrkarte oder Kreditkarte (das ist eine tarjeta)."
+         },
+         "examples": [
+          {
+           "text": "Mi hermana está embarazada.",
+           "reading": "",
+           "translation": {
+            "en": "My sister is pregnant.",
+            "de": "Meine Schwester ist schwanger."
+           }
+          },
+          {
+           "text": "Estoy constipado.",
+           "reading": "",
+           "translation": {
+            "en": "I've got a cold.",
+            "de": "Ich bin erkältet."
+           }
+          },
+          {
+           "text": "La película fue un éxito.",
+           "reading": "",
+           "translation": {
+            "en": "The film was a success.",
+            "de": "Der Film war ein Erfolg."
+           }
+          },
+          {
+           "text": "Compro libros en la librería y los leo en la biblioteca.",
+           "reading": "",
+           "translation": {
+            "en": "I buy books at the bookshop and read them in the library.",
+            "de": "Ich kaufe Bücher in der Buchhandlung und lese sie in der Bibliothek."
+           }
+          },
+          {
+           "text": "Voy al gimnasio los lunes.",
+           "reading": "",
+           "translation": {
+            "en": "I go to the gym on Mondays.",
+            "de": "Montags gehe ich ins Fitnessstudio."
+           }
+          },
+          {
+           "text": "¿Nos trae la carta, por favor?",
+           "reading": "",
+           "translation": {
+            "en": "Could you bring us the menu, please?",
+            "de": "Bringen Sie uns bitte die Speisekarte?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does Estoy embarazada mean?",
+          "de": "Was bedeutet Estoy embarazada?"
+         },
+         "answer": {
+          "en": "I'm pregnant.",
+          "de": "Ich bin schwanger."
+         },
+         "wrong": [
+          {
+           "en": "I'm embarrassed.",
+           "de": "Ich bin verlegen."
+          },
+          {
+           "en": "I've got a cold.",
+           "de": "Ich bin erkältet."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do you buy a book?",
+          "de": "Wo kaufst du ein Buch?"
+         },
+         "answer": {
+          "en": "en la librería",
+          "de": "en la librería"
+         },
+         "wrong": [
+          {
+           "en": "en la biblioteca",
+           "de": "en la biblioteca"
+          },
+          {
+           "en": "en el gimnasio",
+           "de": "en el gimnasio"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a gimnasio?",
+          "de": "Was ist ein gimnasio?"
+         },
+         "answer": {
+          "en": "A gym",
+          "de": "Ein Fitnessstudio"
+         },
+         "wrong": [
+          {
+           "en": "A secondary school",
+           "de": "Ein Gymnasium"
+          },
+          {
+           "en": "A sports shop",
+           "de": "Ein Sportgeschäft"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "text": {
+      "title": "Español en Granada",
+      "body": "Estudio español en una academia de Granada. En mi clase hay alumnos de muchos países: una chica japonesa, dos chicos alemanes y un señor chino. Entre nosotros solo se habla español. Los primeros días fueron difíciles, pero ahora entiendo casi todo. En Granada se cena muy tarde y se sale mucho por la noche. Mi profesora dice que el español se aprende en la calle, en el bar y en el mercado. Cuando no entiendo una palabra, pregunto: «¿Qué significa?» o «¿Cómo se dice en español?».",
+      "translation": {
+       "en": "I'm studying Spanish at a language school in Granada. In my class there are students from lots of countries: a Japanese girl, two German boys and a Chinese man. Among ourselves we only speak Spanish. The first few days were hard, but now I understand almost everything. In Granada people have dinner very late and go out a lot at night. My teacher says Spanish is learnt in the street, in the bar and at the market. When I don't understand a word, I ask: “What does it mean?” or “How do you say it in Spanish?”",
+       "de": "Ich lerne Spanisch an einer Sprachschule in Granada. In meiner Klasse sind Schüler aus vielen Ländern: eine Japanerin, zwei deutsche Jungs und ein Chinese. Untereinander sprechen wir nur Spanisch. Die ersten Tage waren schwer, aber jetzt verstehe ich fast alles. In Granada isst man sehr spät zu Abend und geht abends viel aus. Meine Lehrerin sagt, Spanisch lernt man auf der Straße, in der Bar und auf dem Markt. Wenn ich ein Wort nicht verstehe, frage ich: „Was bedeutet das?“ oder „Wie sagt man das auf Spanisch?“"
+      }
+     }
+    },
+    {
+     "id": "a2-work",
+     "title": {
+      "en": "Work",
+      "de": "Arbeit"
+     },
+     "topics": [
+      "work",
+      "business",
+      "people"
+     ],
+     "grammar": [
+      "es-grammar:a2-relatives-que-donde"
+     ],
+     "text": {
+      "title": "Mi trabajo",
+      "body": "Me llamo Nuria y soy ingeniera. Trabajo en una empresa de Bilbao que hace trenes. La oficina donde trabajo está cerca del río. Mis compañeros, que son de muchos países, son muy simpáticos. Lo que más me gusta de mi trabajo es que aprendo cosas nuevas cada día. Lo que menos me gusta es el horario: empiezo a las ocho y a veces termino a las siete. El sueldo no está mal, pero en Bilbao los pisos son caros. Mi hermano, que es cocinero, trabaja en un restaurante donde se come muy bien.",
+      "translation": {
+       "en": "My name is Nuria and I'm an engineer. I work for a company in Bilbao that makes trains. The office where I work is near the river. My colleagues, who are from lots of countries, are very nice. What I like most about my job is that I learn new things every day. What I like least is the hours: I start at eight and sometimes finish at seven. The pay isn't bad, but flats in Bilbao are expensive. My brother, who is a cook, works in a restaurant where the food is very good.",
+       "de": "Ich heiße Nuria und bin Ingenieurin. Ich arbeite bei einer Firma in Bilbao, die Züge baut. Das Büro, in dem ich arbeite, liegt in der Nähe des Flusses. Meine Kollegen, die aus vielen Ländern kommen, sind sehr nett. Was mir an meiner Arbeit am besten gefällt, ist, dass ich jeden Tag Neues lerne. Was mir am wenigsten gefällt, sind die Arbeitszeiten: Ich fange um acht an und höre manchmal erst um sieben auf. Das Gehalt ist nicht schlecht, aber in Bilbao sind die Wohnungen teuer. Mein Bruder, der Koch ist, arbeitet in einem Restaurant, in dem man sehr gut isst."
+      }
+     }
+    },
+    {
+     "id": "a2-free-time",
+     "title": {
+      "en": "Free time",
+      "de": "Freizeit"
+     },
+     "topics": [
+      "hobbies",
+      "sports",
+      "arts",
+      "media"
+     ],
+     "grammar": [
+      "es-grammar:a2-periphrases"
+     ],
+     "text": {
+      "title": "El fin de semana",
+      "body": "Los fines de semana suelo hacer muchas cosas. Los sábados por la mañana voy a la piscina y por la tarde toco la guitarra con un grupo de amigos. Los domingos suelo pasear por el Retiro o ir al teatro. Ayer volví a ver mi película favorita, y hoy acabo de comprar dos entradas para el concierto de mi cantante favorita. Es en julio. ¿Vienes conmigo?",
+      "translation": {
+       "en": "At weekends I usually do lots of things. On Saturday mornings I go to the swimming pool, and in the afternoon I play the guitar with a group of friends. On Sundays I usually go for a walk in the Retiro park or go to the theatre. Yesterday I watched my favourite film again, and today I've just bought two tickets for my favourite singer's concert. It's in July. Are you coming with me?",
+       "de": "Am Wochenende mache ich meistens viel. Samstagvormittags gehe ich ins Schwimmbad, und nachmittags spiele ich mit ein paar Freunden Gitarre. Sonntags gehe ich meistens im Retiro spazieren oder ins Theater. Gestern habe ich mir noch einmal meinen Lieblingsfilm angesehen, und heute habe ich gerade zwei Karten für das Konzert meiner Lieblingssängerin gekauft. Es ist im Juli. Kommst du mit?"
+      }
+     }
+    },
+    {
+     "id": "a2-nature",
+     "title": {
+      "en": "Weather and nature",
+      "de": "Wetter und Natur"
+     },
+     "topics": [
+      "weather",
+      "nature",
+      "animals",
+      "plants"
+     ],
+     "grammar": [
+      "es-grammar:a2-narrative-connectors"
+     ],
+     "text": {
+      "title": "Excursión a la montaña",
+      "body": "El verano pasado fuimos de excursión a los Picos de Europa. Primero fuimos en coche hasta un pueblo pequeño. Luego empezamos a caminar por el bosque. Hacía sol y vimos vacas, caballos y muchos pájaros. Después de dos horas llegamos a un lago precioso. Pero entonces el cielo se puso negro y empezó una tormenta. Al final volvimos al pueblo bajo la lluvia y sin paraguas, ¡pero muy contentos!",
+      "translation": {
+       "en": "Last summer we went on a trip to the Picos de Europa. First we drove to a small village. Then we started walking through the forest. It was sunny and we saw cows, horses and lots of birds. After two hours we reached a beautiful lake. But then the sky turned black and a storm started. In the end we went back to the village in the rain and without umbrellas, but very happy!",
+       "de": "Letzten Sommer haben wir einen Ausflug in die Picos de Europa gemacht. Zuerst sind wir mit dem Auto bis zu einem kleinen Dorf gefahren. Dann sind wir durch den Wald gewandert. Die Sonne schien, und wir haben Kühe, Pferde und viele Vögel gesehen. Nach zwei Stunden kamen wir an einen wunderschönen See. Aber dann wurde der Himmel schwarz, und ein Gewitter fing an. Am Ende sind wir im Regen und ohne Schirme ins Dorf zurückgegangen, aber sehr glücklich!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "level": 3,
+   "title": {
+    "en": "≈ B1",
+    "de": "≈ B1"
+   },
+   "units": [
+    {
+     "id": "b1-wishes",
+     "title": {
+      "en": "Wishes and requests",
+      "de": "Wünsche und Bitten"
+     },
+     "topics": [
+      "communication",
+      "festivals"
+     ],
+     "grammar": [
+      "es-grammar:b1-subjunctive-forms",
+      "es-grammar:b1-subjunctive-wishes"
+     ],
+     "text": {
+      "title": "Una carta para Reyes",
+      "body": "Queridos papá y mamá:\nEste año no voy a poder volver a Sevilla para Reyes, y lo siento mucho. En el hotel quieren que trabaje todas las fiestas. Pero os prometo que iré a veros en febrero. Espero que estéis bien y que papá no trabaje tanto. Mamá, la tía dice que quieres que te mande fotos de mi piso nuevo: mañana te las mando. Solo os pido una cosa: no me compréis regalos, que aquí no tengo sitio. Ojalá el año nuevo os traiga mucha salud y que nos veamos pronto.\nUn beso muy fuerte,\nPablo",
+      "translation": {
+       "en": "Dear Dad and Mum,\nThis year I won't be able to come back to Seville for Epiphany, and I'm really sorry. At the hotel they want me to work over all the holidays. But I promise I'll come and see you in February. I hope you're well and that Dad isn't working so hard. Mum, Auntie says you'd like me to send you photos of my new flat: I'll send them tomorrow. I'm only asking you one thing: don't buy me presents, because I've got no room for them here. I hope the new year brings you good health and that we see each other soon.\nLots of love,\nPablo",
+       "de": "Liebe Mama, lieber Papa,\ndieses Jahr kann ich zu Heilige Drei Könige nicht nach Sevilla kommen, und das tut mir sehr leid. Im Hotel wollen sie, dass ich über alle Feiertage arbeite. Aber ich verspreche euch, dass ich euch im Februar besuche. Ich hoffe, es geht euch gut und Papa arbeitet nicht so viel. Mama, die Tante sagt, du möchtest, dass ich dir Fotos von meiner neuen Wohnung schicke: Morgen schicke ich sie dir. Ich bitte euch nur um eins: Kauft mir keine Geschenke, ich habe hier nämlich keinen Platz. Hoffentlich bringt euch das neue Jahr viel Gesundheit, und hoffentlich sehen wir uns bald.\nGanz liebe Grüße\nPablo"
+      }
+     }
+    },
+    {
+     "id": "b1-feelings",
+     "title": {
+      "en": "Feelings and doubts",
+      "de": "Gefühle und Zweifel"
+     },
+     "topics": [
+      "feelings",
+      "thinking"
+     ],
+     "grammar": [
+      "es-grammar:b1-subjunctive-emotion",
+      "es-grammar:b1-subjunctive-impersonal",
+      "es-grammar:b1-subjunctive-doubt"
+     ],
+     "text": {
+      "title": "La entrevista",
+      "body": "Mañana tengo la entrevista para el puesto de enfermera en el hospital y estoy muy nerviosa. Mi madre dice que es normal que esté nerviosa, pero no creo que sea solo eso: me da miedo que me hagan preguntas difíciles. Me alegro de que mi amiga Inés me ayude a prepararla esta noche. Es importante que duerma bien, lo sé. Quizás no me den el puesto, pero estoy segura de que voy a aprender mucho. Lo que más me molesta es que la entrevista sea a las ocho de la mañana. ¡Qué pena que no sea por la tarde!",
+      "translation": {
+       "en": "Tomorrow I have the interview for the nursing job at the hospital and I'm very nervous. My mother says it's normal for me to be nervous, but I don't think that's all it is: I'm afraid they'll ask me difficult questions. I'm glad my friend Inés is helping me prepare for it tonight. It's important that I sleep well, I know. Maybe they won't give me the job, but I'm sure I'll learn a lot. What bothers me most is that the interview is at eight in the morning. What a shame it isn't in the afternoon!",
+       "de": "Morgen habe ich das Vorstellungsgespräch für die Stelle als Krankenschwester im Krankenhaus, und ich bin sehr nervös. Meine Mutter sagt, es sei normal, dass ich nervös bin, aber ich glaube nicht, dass es nur das ist: Ich habe Angst, dass sie mir schwierige Fragen stellen. Ich freue mich, dass meine Freundin Inés mir heute Abend hilft, mich vorzubereiten. Es ist wichtig, dass ich gut schlafe, das weiß ich. Vielleicht bekomme ich die Stelle nicht, aber ich bin sicher, dass ich viel lernen werde. Am meisten stört mich, dass das Gespräch um acht Uhr morgens ist. Wie schade, dass es nicht nachmittags ist!"
+      }
+     }
+    },
+    {
+     "id": "b1-plans",
+     "title": {
+      "en": "Plans and purposes",
+      "de": "Pläne und Zwecke"
+     },
+     "topics": [
+      "thinking",
+      "work"
+     ],
+     "grammar": [
+      "es-grammar:b1-subjunctive-influence",
+      "es-grammar:b1-subjunctive-purpose"
+     ],
+     "text": {
+      "title": "El bar de Álvaro",
+      "body": "Mi hermano Álvaro quiere dejar su trabajo en el banco para abrir un bar de tapas en Cádiz. Mis padres le piden que lo piense bien antes de decidir nada. Mi madre le aconseja que ahorre un año más para que no tenga problemas los primeros meses. Yo le he dicho que me deje ayudarle: le voy a hacer las fotos del menú para que la gente vea los platos. Mi padre no quiere que deje el banco, porque dice que es muy arriesgado, pero Álvaro ya lo ha decidido.",
+      "translation": {
+       "en": "My brother Álvaro wants to leave his job at the bank to open a tapas bar in Cádiz. My parents are asking him to think it over carefully before he decides anything. My mother advises him to save for one more year so that he doesn't have problems in the first few months. I've told him to let me help him: I'm going to take the photos for the menu so that people can see the dishes. My father doesn't want him to leave the bank, because he says it's very risky, but Álvaro has already made up his mind.",
+       "de": "Mein Bruder Álvaro will seine Stelle bei der Bank aufgeben, um in Cádiz eine Tapasbar zu eröffnen. Meine Eltern bitten ihn, es sich gut zu überlegen, bevor er etwas entscheidet. Meine Mutter rät ihm, noch ein Jahr zu sparen, damit er in den ersten Monaten keine Probleme hat. Ich habe ihm gesagt, er soll sich von mir helfen lassen: Ich mache die Fotos für die Speisekarte, damit die Leute die Gerichte sehen. Mein Vater will nicht, dass er die Bank verlässt, weil er es für sehr riskant hält, aber Álvaro hat sich schon entschieden."
+      }
+     }
+    },
+    {
+     "id": "b1-looking",
+     "title": {
+      "en": "Looking for something",
+      "de": "Auf der Suche"
+     },
+     "topics": [
+      "home",
+      "shopping",
+      "people"
+     ],
+     "grammar": [
+      "es-grammar:b1-relative-subjunctive",
+      "es-grammar:b1-relatives-extended"
+     ],
+     "text": {
+      "title": "Busco piso",
+      "body": "Busco piso en Madrid. Quiero un piso que tenga dos habitaciones, que esté cerca del metro y que no cueste más de 900 euros al mes. Ayer vi uno en el que había mucha luz, pero el barrio en el que estaba era muy ruidoso. La señora con quien hablé me dijo que tenía otro, en una calle donde no hay tráfico. Hoy lo he visto: es el piso con el que siempre he soñado, con una terraza desde la que se ve todo Madrid. Solo hay un problema: ¡el dueño pide 1.200 euros!",
+      "translation": {
+       "en": "I'm looking for a flat in Madrid. I want a flat that has two bedrooms, is near the underground and doesn't cost more than 900 euros a month. Yesterday I saw one that had lots of light, but the neighbourhood it was in was very noisy. The woman I spoke to told me she had another one, in a street with no traffic. Today I saw it: it's the flat I've always dreamt of, with a terrace from which you can see the whole of Madrid. There's just one problem: the owner wants 1,200 euros!",
+       "de": "Ich suche eine Wohnung in Madrid. Ich möchte eine Wohnung, die zwei Zimmer hat, in der Nähe der U-Bahn liegt und nicht mehr als 900 Euro im Monat kostet. Gestern habe ich eine gesehen, in der es viel Licht gab, aber das Viertel, in dem sie lag, war sehr laut. Die Frau, mit der ich gesprochen habe, sagte mir, sie habe noch eine andere, in einer Straße ohne Verkehr. Heute habe ich sie mir angesehen: Es ist die Wohnung, von der ich immer geträumt habe, mit einer Terrasse, von der aus man ganz Madrid sieht. Es gibt nur ein Problem: Der Besitzer will 1.200 Euro!"
+      }
+     }
+    },
+    {
+     "id": "b1-when",
+     "title": {
+      "en": "When the time comes",
+      "de": "Wenn es so weit ist"
+     },
+     "topics": [
+      "time",
+      "calendar"
+     ],
+     "grammar": [
+      "es-grammar:b1-subjunctive-time",
+      "es-grammar:b1-future-probability"
+     ],
+     "text": {
+      "title": "¿Dónde estará Marcos?",
+      "body": "—¿Dónde estará Marcos? Son las nueve y todavía no ha llegado.\n—Estará en un atasco. Cuando llegue, cenamos.\n—Le he llamado dos veces y no contesta.\n—Tendrá el móvil sin batería. Tranquila: en cuanto llegue, te aviso.\n—¿Y cuándo le damos el regalo?\n—Cuando terminemos de cenar. Y no le digas nada hasta que yo te lo diga, ¿eh?\n—Mira, ¡ahí está! ¿Ves? Ya te lo decía yo.",
+      "translation": {
+       "en": "“Where can Marcos be? It's nine o'clock and he still hasn't arrived.”\n“He'll be in a traffic jam. When he gets here, we'll have dinner.”\n“I've called him twice and he isn't answering.”\n“His phone's probably dead. Don't worry: as soon as he arrives, I'll let you know.”\n“And when shall we give him the present?”\n“When we've finished dinner. And don't say a word to him until I tell you, OK?”\n“Look, there he is! See? I told you so.”",
+       "de": "„Wo Marcos wohl bleibt? Es ist neun, und er ist immer noch nicht da.“\n„Er wird im Stau stehen. Wenn er kommt, essen wir.“\n„Ich habe ihn zweimal angerufen, und er geht nicht ran.“\n„Sein Handy wird keinen Akku mehr haben. Keine Sorge: Sobald er kommt, sage ich dir Bescheid.“\n„Und wann geben wir ihm das Geschenk?“\n„Wenn wir mit dem Essen fertig sind. Und sag ihm nichts, bis ich es dir sage, ja?“\n„Schau, da ist er! Siehst du? Hab ich's dir nicht gesagt?“"
+      }
+     }
+    },
+    {
+     "id": "b1-if-only",
+     "title": {
+      "en": "If only",
+      "de": "Wenn doch nur"
+     },
+     "topics": [
+      "thinking",
+      "qualities"
+     ],
+     "grammar": [
+      "es-grammar:b1-imperfect-subjunctive-forms",
+      "es-grammar:b1-si-clauses",
+      "es-grammar:b1-conditional"
+     ],
+     "text": {
+      "title": "Si me tocara la lotería",
+      "body": "Si me tocara la lotería, dejaría de trabajar y viajaría por todo el mundo. Primero iría a Japón, porque siempre he querido conocerlo. Después me compraría una casa en Menorca, cerca del mar. Si tuviera tiempo, aprendería a tocar el piano. Mi mujer dice que si ganáramos tanto dinero, no seríamos más felices. Puede que tenga razón, pero a mí me gustaría probarlo. ¡Ojalá fuera tan fácil! De momento, si mañana hace buen tiempo, iremos a la playa, que es gratis.",
+      "translation": {
+       "en": "If I won the lottery, I'd stop working and travel all over the world. First I'd go to Japan, because I've always wanted to see it. Then I'd buy a house in Menorca, near the sea. If I had time, I'd learn to play the piano. My wife says that if we won that much money, we wouldn't be any happier. She may be right, but I'd like to try it. If only it were that easy! For now, if the weather's good tomorrow, we'll go to the beach, which is free.",
+       "de": "Wenn ich im Lotto gewinnen würde, würde ich aufhören zu arbeiten und durch die ganze Welt reisen. Zuerst würde ich nach Japan fahren, weil ich es schon immer kennenlernen wollte. Dann würde ich mir ein Haus auf Menorca kaufen, in der Nähe des Meeres. Wenn ich Zeit hätte, würde ich Klavier spielen lernen. Meine Frau sagt, wenn wir so viel Geld gewinnen würden, wären wir nicht glücklicher. Vielleicht hat sie recht, aber ich würde es gern ausprobieren. Wenn es doch nur so einfach wäre! Vorerst gehen wir, wenn morgen schönes Wetter ist, an den Strand, und der kostet nichts."
+      }
+     }
+    },
+    {
+     "id": "b1-stories",
+     "title": {
+      "en": "Stories from the past",
+      "de": "Geschichten von früher"
+     },
+     "topics": [
+      "arts",
+      "culture"
+     ],
+     "grammar": [
+      "es-grammar:b1-past-narration",
+      "es-grammar:b1-pluscuamperfecto"
+     ],
+     "text": {
+      "title": "La historia de mi abuela",
+      "body": "El verano pasado, mi abuela me contó una historia que no me había contado nunca. Cuando tenía veinte años, se fue a Madrid para trabajar en una tienda de ropa. Un sábado fue a un baile y conoció a un chico que tocaba la guitarra. Ya le había visto antes en el metro, pero nunca habían hablado. Bailaron toda la noche y, cuando terminó la música, él le dijo que quería casarse con ella. ¡Era mi abuelo! Se casaron un año después y nunca volvieron al pueblo.",
+      "translation": {
+       "en": "Last summer my grandmother told me a story she had never told me before. When she was twenty, she went to Madrid to work in a clothes shop. One Saturday she went to a dance and met a boy who played the guitar. She had seen him on the underground before, but they had never spoken. They danced all night and, when the music finished, he told her he wanted to marry her. It was my grandfather! They got married a year later and never went back to the village.",
+       "de": "Letzten Sommer hat mir meine Oma eine Geschichte erzählt, die sie mir nie erzählt hatte. Mit zwanzig ging sie nach Madrid, um in einem Bekleidungsgeschäft zu arbeiten. An einem Samstag ging sie tanzen und lernte einen Jungen kennen, der Gitarre spielte. Sie hatte ihn schon in der U-Bahn gesehen, aber sie hatten nie miteinander gesprochen. Sie tanzten die ganze Nacht, und als die Musik aufhörte, sagte er ihr, er wolle sie heiraten. Das war mein Opa! Ein Jahr später heirateten sie und kehrten nie ins Dorf zurück."
+      }
+     }
+    },
+    {
+     "id": "b1-news",
+     "title": {
+      "en": "Who said what",
+      "de": "Wer was gesagt hat"
+     },
+     "topics": [
+      "media",
+      "communication",
+      "technology"
+     ],
+     "grammar": [
+      "es-grammar:b1-reported-speech-present",
+      "es-grammar:b1-reported-speech-past",
+      "es-grammar:b1-passive-se-extended"
+     ],
+     "text": {
+      "title": "Noticias del barrio",
+      "body": "Ayer el periódico publicó una noticia sobre nuestro barrio. El alcalde dijo que el año siguiente se construirían dos parques nuevos y que se cerraría la calle principal al tráfico. Los vecinos preguntaron si se abriría también una biblioteca, y el alcalde contestó que todavía no lo sabía. Una vecina explicó que llevaba diez años esperando un parque para los niños. El periodista añadió que el ayuntamiento busca una empresa para las obras. Mi padre dice que no se lo cree: «Eso lo dicen siempre antes de las elecciones».",
+      "translation": {
+       "en": "Yesterday the newspaper published a story about our neighbourhood. The mayor said that two new parks would be built the following year and that the main street would be closed to traffic. The residents asked whether a library would be opened too, and the mayor replied that he didn't know yet. One resident explained that she had been waiting ten years for a park for the children. The journalist added that the council is looking for a company to do the work. My father says he doesn't believe it: “They always say that before the elections.”",
+       "de": "Gestern hat die Zeitung einen Artikel über unser Viertel gebracht. Der Bürgermeister sagte, im folgenden Jahr würden zwei neue Parks gebaut und die Hauptstraße für den Verkehr gesperrt. Die Anwohner fragten, ob auch eine Bücherei eröffnet werde, und der Bürgermeister antwortete, das wisse er noch nicht. Eine Anwohnerin erklärte, sie warte schon seit zehn Jahren auf einen Park für die Kinder. Der Journalist fügte hinzu, dass die Stadt eine Firma für die Bauarbeiten suche. Mein Vater sagt, er glaube das nicht: „Das sagen sie immer vor den Wahlen.“"
+      }
+     }
+    },
+    {
+     "id": "b1-favours",
+     "title": {
+      "en": "Favours and presents",
+      "de": "Gefallen und Geschenke"
+     },
+     "topics": [
+      "relationships",
+      "festivals"
+     ],
+     "grammar": [
+      "es-grammar:b1-perfect-subjunctive",
+      "es-grammar:b1-imperfect-subjunctive-uses"
+     ],
+     "text": {
+      "title": "Gracias por venir",
+      "body": "Me alegra mucho que hayas venido a mi cumpleaños, Lola. Y gracias por el regalo: no hacía falta que me compraras nada. ¿Te acuerdas de cuando me pediste que te ayudara con la mudanza? Te dije que sí, y ese día llovió muchísimo. Ahora me toca a mí pedirte un favor: mi jefe me ha pedido que vaya a Londres una semana y necesito que alguien cuide de mi gato. No creo que te dé mucho trabajo: solo come y duerme. ¡Espero que te haya gustado la fiesta!",
+      "translation": {
+       "en": "I'm really glad you came to my birthday, Lola. And thanks for the present: you didn't need to buy me anything. Do you remember when you asked me to help you move house? I said yes, and it poured with rain that day. Now it's my turn to ask you a favour: my boss has asked me to go to London for a week and I need someone to look after my cat. I don't think he'll be much work: he only eats and sleeps. I hope you enjoyed the party!",
+       "de": "Ich freue mich sehr, dass du zu meinem Geburtstag gekommen bist, Lola. Und danke für das Geschenk: Du hättest mir nichts kaufen müssen. Weißt du noch, wie du mich gebeten hast, dir beim Umzug zu helfen? Ich habe Ja gesagt, und an dem Tag hat es fürchterlich geregnet. Jetzt bin ich dran, dich um einen Gefallen zu bitten: Mein Chef hat mich gebeten, für eine Woche nach London zu fahren, und ich brauche jemanden, der sich um meinen Kater kümmert. Ich glaube nicht, dass er dir viel Arbeit macht: Er frisst und schläft nur. Ich hoffe, die Party hat dir gefallen!"
+      }
+     }
+    },
+    {
+     "id": "b1-mishaps",
+     "title": {
+      "en": "Little mishaps",
+      "de": "Kleine Missgeschicke"
+     },
+     "topics": [
+      "routine",
+      "actions",
+      "movement"
+     ],
+     "grammar": [
+      "es-grammar:b1-accidental-se"
+     ],
+     "text": {
+      "title": "¡Qué día!",
+      "body": "¡Qué día! Esta mañana se me olvidó poner el despertador y me desperté a las nueve. Salí corriendo de casa y, en la escalera, se me cayó el café encima de la camisa. En el metro se me perdió la tarjeta del transporte, y luego me di cuenta de que se me habían quedado las llaves dentro de casa. Al llegar a la oficina, se me rompieron las gafas. Mi compañera me dijo: «Tranquilo, a todos se nos olvida algo alguna vez». Por la noche, mi vecino me abrió la puerta con la llave que yo le había dejado. ¡Menos mal!",
+      "translation": {
+       "en": "What a day! This morning I forgot to set the alarm and woke up at nine. I rushed out of the house and, on the stairs, I spilt my coffee all over my shirt. On the underground I lost my travel card, and then I realised I'd left my keys inside the flat. When I got to the office, my glasses broke. My colleague said to me: “Don't worry, everyone forgets something now and then.” In the evening my neighbour opened the door for me with the key I'd left with him. Thank goodness!",
+       "de": "Was für ein Tag! Heute Morgen habe ich vergessen, den Wecker zu stellen, und bin erst um neun aufgewacht. Ich bin aus dem Haus gerannt, und im Treppenhaus ist mir der Kaffee aufs Hemd gefallen. In der U-Bahn ist mir die Fahrkarte abhandengekommen, und dann habe ich gemerkt, dass ich die Schlüssel in der Wohnung gelassen hatte. Als ich ins Büro kam, ist mir die Brille kaputtgegangen. Meine Kollegin sagte zu mir: „Keine Sorge, jeder vergisst mal etwas.“ Am Abend hat mir mein Nachbar mit dem Schlüssel aufgemacht, den ich bei ihm gelassen hatte. Zum Glück!"
+      }
+     }
+    },
+    {
+     "id": "b1-habits",
+     "title": {
+      "en": "Habits and changes",
+      "de": "Gewohnheiten und Veränderungen"
+     },
+     "topics": [
+      "health",
+      "body",
+      "sports"
+     ],
+     "grammar": [
+      "es-grammar:b1-gerund-periphrases",
+      "es-grammar:b1-change-verbs"
+     ],
+     "text": {
+      "title": "Corriendo",
+      "body": "Llevo dos años corriendo todas las mañanas. Antes no hacía nada de deporte y me cansaba enseguida, pero un día mi médica me dijo que tenía que cambiar de vida. Empecé andando media hora al día y poco a poco fui corriendo más. Ahora sigo entrenando con un grupo del barrio, y el mes que viene voy a correr mi primera media maratón. Mi mujer dice que me he vuelto un poco pesado con el tema, y es verdad: me pongo nervioso si un día no puedo salir a correr. Pero me he hecho muy amigo de mis compañeros de grupo y duermo mejor que nunca.",
+      "translation": {
+       "en": "I've been running every morning for two years. Before, I didn't do any sport at all and I got tired straight away, but one day my doctor told me I had to change my lifestyle. I started by walking for half an hour a day and little by little I ran more and more. Now I keep training with a group from the neighbourhood, and next month I'm going to run my first half marathon. My wife says I've become a bit of a bore about it, and it's true: I get nervous if I can't go out running one day. But I've become good friends with the others in the group and I sleep better than ever.",
+       "de": "Ich laufe seit zwei Jahren jeden Morgen. Früher habe ich überhaupt keinen Sport gemacht und war sofort müde, aber eines Tages sagte meine Ärztin, ich müsse mein Leben ändern. Ich habe mit einer halben Stunde Gehen am Tag angefangen und bin nach und nach immer mehr gelaufen. Jetzt trainiere ich weiter mit einer Gruppe aus dem Viertel, und nächsten Monat laufe ich meinen ersten Halbmarathon. Meine Frau sagt, ich sei mit dem Thema ein bisschen anstrengend geworden, und das stimmt: Ich werde nervös, wenn ich mal einen Tag nicht laufen gehen kann. Aber ich habe mich mit den anderen aus der Gruppe angefreundet und schlafe besser als je zuvor."
+      }
+     }
+    },
+    {
+     "id": "b1-opinions",
+     "title": {
+      "en": "Opinions",
+      "de": "Meinungen"
+     },
+     "topics": [
+      "society",
+      "law",
+      "thinking"
+     ],
+     "grammar": [
+      "es-grammar:b1-connectors-argument"
+     ],
+     "text": {
+      "title": "Coches fuera del centro",
+      "body": "En mi ciudad se habla mucho de prohibir los coches en el centro. Yo creo que es una buena idea, aunque entiendo a los que no están de acuerdo. Como el centro tiene calles muy estrechas, el tráfico es un problema desde hace años. Sin embargo, muchos vecinos mayores dicen que necesitan el coche para ir al médico. En mi opinión, el problema no es el coche, sino que hay pocos autobuses. Por eso, primero hay que mejorar el transporte público y después cerrar el centro. Además, la ley debería proteger las pequeñas tiendas del barrio.",
+      "translation": {
+       "en": "In my town there's a lot of talk about banning cars from the centre. I think it's a good idea, although I understand the people who disagree. As the centre has very narrow streets, traffic has been a problem for years. However, many older residents say they need the car to go to the doctor's. In my opinion, the problem isn't the car, but that there are too few buses. That's why public transport has to be improved first, and then the centre can be closed. Besides, the law should protect the neighbourhood's small shops.",
+       "de": "In meiner Stadt wird viel darüber gesprochen, Autos aus der Innenstadt zu verbannen. Ich halte das für eine gute Idee, auch wenn ich die verstehe, die dagegen sind. Da die Innenstadt sehr enge Straßen hat, ist der Verkehr seit Jahren ein Problem. Allerdings sagen viele ältere Anwohner, dass sie das Auto brauchen, um zum Arzt zu fahren. Meiner Meinung nach ist nicht das Auto das Problem, sondern dass es zu wenige Busse gibt. Deshalb muss man zuerst den öffentlichen Nahverkehr verbessern und erst dann die Innenstadt sperren. Außerdem sollte das Gesetz die kleinen Läden im Viertel schützen."
+      }
+     }
+    },
+    {
+     "id": "b1-character",
+     "title": {
+      "en": "People and character",
+      "de": "Menschen und Charakter"
+     },
+     "topics": [
+      "character",
+      "people",
+      "qualities"
+     ],
+     "grammar": [
+      "es-grammar:b1-neuter-lo"
+     ],
+     "text": {
+      "title": "Mi hermana y yo",
+      "body": "Mi hermana Marta y yo somos muy diferentes. Ella es tranquila, paciente y muy generosa; yo, en cambio, soy bastante nervioso. Lo mejor de Marta es que siempre escucha a los demás. Lo peor, que le cuesta decir que no. Lo que más me sorprende de ella es lo bien que se lleva con todo el mundo. Lo de ayer es un buen ejemplo: un vecino bastante antipático le pidió ayuda con el ordenador y ella pasó toda la tarde en su casa. Yo no tengo tanta paciencia.",
+      "translation": {
+       "en": "My sister Marta and I are very different. She's calm, patient and very generous; I, on the other hand, am rather nervous. The best thing about Marta is that she always listens to others. The worst thing is that she finds it hard to say no. What surprises me most about her is how well she gets on with everyone. What happened yesterday is a good example: a rather unfriendly neighbour asked her for help with his computer and she spent the whole afternoon at his place. I don't have that much patience.",
+       "de": "Meine Schwester Marta und ich sind sehr verschieden. Sie ist ruhig, geduldig und sehr großzügig; ich dagegen bin ziemlich nervös. Das Beste an Marta ist, dass sie anderen immer zuhört. Das Schlimmste, dass es ihr schwerfällt, Nein zu sagen. Was mich an ihr am meisten überrascht, ist, wie gut sie mit allen auskommt. Die Sache von gestern ist ein gutes Beispiel: Ein ziemlich unfreundlicher Nachbar bat sie um Hilfe mit seinem Computer, und sie verbrachte den ganzen Nachmittag bei ihm. So viel Geduld habe ich nicht."
+      }
+     }
+    },
+    {
+     "id": "b1-work",
+     "title": {
+      "en": "Work and formal Spanish",
+      "de": "Arbeit und förmliches Spanisch"
+     },
+     "topics": [
+      "work",
+      "business",
+      "society"
+     ],
+     "grammar": [
+      "es-grammar:b1-por-para-extended"
+     ],
+     "text": {
+      "title": "Una carta de presentación",
+      "body": "Estimada señora:\nLe escribo para solicitar el puesto de recepcionista de su hotel. Por lo que dice su anuncio, buscan a una persona con experiencia que hable idiomas. Trabajé tres años para una empresa de turismo y hablo inglés, francés y alemán. Por eso creo que puedo ser una buena candidata para el puesto. Para mí sería una gran oportunidad. Estoy disponible a partir de junio y puedo trabajar por la mañana o por la tarde. Muchas gracias por su atención.\nAtentamente,\nLaura",
+      "translation": {
+       "en": "Dear Madam,\nI am writing to apply for the post of receptionist at your hotel. From what your advertisement says, you are looking for an experienced person who speaks languages. I worked for a tourism company for three years and I speak English, French and German. That is why I believe I could be a good candidate for the post. For me it would be a great opportunity. I am available from June and can work mornings or afternoons. Thank you very much for your attention.\nYours faithfully,\nLaura",
+       "de": "Sehr geehrte Damen und Herren,\nich bewerbe mich um die Stelle als Rezeptionistin in Ihrem Hotel. Wie Ihre Anzeige sagt, suchen Sie eine erfahrene Person mit Sprachkenntnissen. Ich habe drei Jahre für ein Tourismusunternehmen gearbeitet und spreche Englisch, Französisch und Deutsch. Deshalb glaube ich, dass ich eine gute Kandidatin für die Stelle sein könnte. Für mich wäre es eine große Chance. Ich stehe ab Juni zur Verfügung und kann vormittags oder nachmittags arbeiten. Vielen Dank für Ihre Aufmerksamkeit.\nMit freundlichen Grüßen\nLaura"
+      }
+     }
+    },
+    {
+     "id": "b1-travel",
+     "title": {
+      "en": "Travel and sights",
+      "de": "Reisen und Sehenswürdigkeiten"
+     },
+     "topics": [
+      "travel",
+      "nature",
+      "geography",
+      "culture"
+     ],
+     "grammar": [
+      "es-grammar:b1-ser-estar-advanced"
+     ],
+     "text": {
+      "title": "Un fin de semana en Granada",
+      "body": "Este verano estuvimos en Granada. La Alhambra fue construida hace más de seiscientos años y es uno de los lugares más bonitos de España. Las entradas se agotan pronto, así que las compramos dos meses antes. El día de la visita, una parte del palacio estaba cerrada, pero los jardines estaban abiertos. Por la noche fuimos a un concierto de flamenco: era en una plaza pequeña, que estaba llena de gente. Cuando volvimos al hotel estábamos muy cansados, pero felices.",
+      "translation": {
+       "en": "This summer we were in Granada. The Alhambra was built more than six hundred years ago and is one of the most beautiful places in Spain. Tickets sell out quickly, so we bought them two months in advance. On the day of our visit, part of the palace was closed, but the gardens were open. In the evening we went to a flamenco concert: it was in a small square, which was full of people. When we got back to the hotel we were very tired, but happy.",
+       "de": "Diesen Sommer waren wir in Granada. Die Alhambra wurde vor mehr als sechshundert Jahren erbaut und ist einer der schönsten Orte Spaniens. Die Eintrittskarten sind schnell ausverkauft, deshalb haben wir sie zwei Monate vorher gekauft. Am Tag unseres Besuchs war ein Teil des Palastes geschlossen, aber die Gärten waren geöffnet. Am Abend gingen wir zu einem Flamenco-Konzert: Es fand auf einem kleinen Platz statt, der voller Menschen war. Als wir ins Hotel zurückkamen, waren wir sehr müde, aber glücklich."
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "grammarLanguages": {
+  "es-grammar": {
+   "de": "es-grammar-de"
+  }
+ },
+ "skip": [
+  "acosar",
+  "americano",
+  "apestar",
+  "apuñalar",
+  "armada",
+  "arrestar",
+  "arresto",
+  "asaltar",
+  "asalto",
+  "asesinar",
+  "asesinato",
+  "asesino",
+  "asqueroso",
+  "bala",
+  "bastardo",
+  "batalla",
+  "bendecir",
+  "bestia",
+  "biblia",
+  "británico",
+  "bruja",
+  "cabo",
+  "cadáver",
+  "cagar",
+  "camarada",
+  "camioneta",
+  "capitán",
+  "capturar",
+  "cazador",
+  "celda",
+  "cheque",
+  "chupar",
+  "comandante",
+  "conde",
+  "conquistar",
+  "coronel",
+  "criatura",
+  "cristiano",
+  "custodia",
+  "cuán",
+  "demonio",
+  "derribar",
+  "desgraciado",
+  "diablo",
+  "disparo",
+  "dragón",
+  "drogar",
+  "duque",
+  "emperador",
+  "envenenar",
+  "esclavo",
+  "espada",
+  "espiar",
+  "espía",
+  "espíritu",
+  "estadounidense",
+  "estupidez",
+  "fantasma",
+  "flota",
+  "forense",
+  "fugar",
+  "gay",
+  "guerrero",
+  "homicidio",
+  "honrar",
+  "imperio",
+  "indio",
+  "infierno",
+  "interrogar",
+  "judío",
+  "magia",
+  "mago",
+  "maldición",
+  "maldito",
+  "milla",
+  "monje",
+  "monstruo",
+  "mágico",
+  "nave",
+  "orinar",
+  "paliza",
+  "papa",
+  "patrulla",
+  "pecado",
+  "pene",
+  "pistola",
+  "poli",
+  "princesa",
+  "prisionero",
+  "prostituta",
+  "príncipe",
+  "rastrear",
+  "rehén",
+  "reino",
+  "romano",
+  "ron",
+  "ruso",
+  "sacerdote",
+  "sacrificar",
+  "sacrificio",
+  "sargento",
+  "secuestrar",
+  "sexual",
+  "subtítulo",
+  "suicidar",
+  "suicidio",
+  "tanque",
+  "templo",
+  "teniente",
+  "terrorista",
+  "tesoro",
+  "teta",
+  "timar",
+  "tiro",
+  "torturar",
+  "traicionar",
+  "traidor",
+  "tribu",
+  "tripulación",
+  "tropa",
+  "una",
+  "unos",
+  "vampiro",
+  "veneno",
+  "venganza",
+  "vengar",
+  "violación",
+  "violar",
+  "virgen",
+  "whisky",
+  "ángel"
+ ]
+}

@@ -59,6 +59,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   or labelled (*perro*, *pelota*, *leche*), the meaning of Spain first (*carta* is a letter, a menu or a playing card,
   *hombre* „Mann“), dictionary definitions replaced by the word (*silla* „Stuhl“), and German meanings added where the
   dictionary had none (*carro*, *jugo*, *ustedes*). They take effect with the next build of the Spanish meaning packs.
+- **A Spanish course (#207).** The Course page of a Spanish workspace has a course in the Spanish of Spain, from the
+  first sounds to ≈ B1: a start section on sounds and spelling (the vowels, the stress and the written accent, the
+  /θ/ of *cerveza* and the jota of *jamón*, greetings, *tú*, *vosotros* and *usted*, numbers to 20), then 11 units at
+  ≈ A1, 16 at ≈ A2 and 15 at ≈ B1, each with a theme, the grammar lessons of its level, the words your server's
+  Spanish levels place there and a short reading text set in Spain (a bar in Madrid, the Rastro, Toledo, the Picos de
+  Europa, a letter home for Reyes) with English and German translations. Written by an AI model acting as a native
+  teacher of the Spanish of Spain; its review by AI teacher agents is still to come, and no person has reviewed it yet.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.
