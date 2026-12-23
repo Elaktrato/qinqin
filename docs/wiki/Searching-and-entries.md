@@ -113,6 +113,17 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   the word of Portugal as a link (*econômico*: "in Portugal: económico"; *acção*: "today: ação"). A meaning used only
   in Brazil has a **Brazil** label. The pronunciation of Portugal in IPA is under the headword and in the reader's
   popup; on cards it shows with the answer ([Settings › Reading aids](Settings-tour#reading-aids)).
+- **Korean word page** (`ko-words`, the Basic Korean Dictionary): the standard pronunciation is shown in brackets
+  only where the sound differs from the spelling (학교 [학꾜], 값 [갑]; nothing for 나무), on the word page, in search
+  results, in the Reader's popup and on cards; the Reader and the course texts never draw it over the text, since a
+  word there is often an inflected form whose sound is not the dictionary form's. Under the headword: a Sino-Korean
+  word's Hanja (學校), each character linked to its character page once the server has one, a loanword's source form
+  ("loanword from television"), and "grammar expression" for one of the dictionary's grammar expressions (-거든요),
+  whose grammar lesson is linked in the Grammar section when a grammar pack names it. A tag gives the dictionary's own
+  learner level ("Basic Korean Dictionary: beginner"; not TOPIK), unless the `ko-levels` pack already gives the word a
+  level. Below the meanings, the dictionary's sample forms with their pronunciation (가객이 [가개기]) are folded under
+  **Forms**, and its related words (synonyms, antonyms, short and full forms, sound variants, honorific and humble
+  words, derived words, see also) are search links. Hanja are never shown in the Reader.
 - **Forms** (German, Russian, Portuguese) shows a word's inflection tables under its meanings, folded until you press
   **Show forms**. For German, where the German dictionary has them: a
   noun's declension (nominative, genitive, dative and accusative, singular and plural, each with its article), a
