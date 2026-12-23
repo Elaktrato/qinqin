@@ -1,0 +1,5 @@
+# Sentences of es-sentences-tatoeba-en and es-sentences-tatoeba-de left out after the teacher review (#207,
+# REVIEW-es.md): <Tatoeba id>\t<the es-words entry key it is filed under, or * for every word>\t<en, de or * for both
+# packs>\t<why>. Written from the review of the sentences shown for the most frequent words (review-es.tsv of a
+# spanish-packs run); a line may also be added by hand, with its reason. The report lists the lines that matched no
+# sentence.

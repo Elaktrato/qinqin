@@ -448,6 +448,141 @@
       "neverMarkers": ["facto", "factos", "contacto", "contactos", "contactar", "pacto", "pactos", "impacto", "impactos", "secção", "secções", "ficção", "convicção", "convicções", "opção", "opções", "corrupção", "dicção", "intersecção", "sector", "sectores", "sectorial", "expectativa", "expectativas", "característica", "características", "característico", "característicos", "caracterizar", "subtil", "subtis", "húmido", "húmida", "humidade", "amnistia", "indemnizar", "indemnização", "connosco", "estômago", "estômagos", "fêmea", "fêmeas", "sêmola", "sêmolas", "sêmea", "sêmeas", "êmulo", "êmulos", "cômoro", "cômoros", "dêmos", "Jérôme", "trem de aterragem", "trens de aterragem", "trem de cozinha", "trens de cozinha", "abacaxi", "abacaxis", "caipirinha", "caipirinhas", "cachaça", "samba", "sambas", "favela", "favelas", "capoeira", "feijoada", "forró", "açaí", "guaraná", "maracujá", "caju", "mandioca", "tapioca", "piranha", "capivara", "carioca", "paulista", "gaúcho", "candomblé", "Rio de Janeiro", "Primeiro de Abril", "carácter", "bastantes", "periferia", "periferias", "ilha", "ilhas", "mina", "minas", "xixi", "jacaré", "jacarés", "mp", "hein", "experimento", "experimentos", "conectar", "curry", "suco gástrico", "sucos gástricos", "cachorro-quente", "cachorros-quentes"]
     }
   },
+  "spanish": {
+    "notes": [
+      "The Spanish packs (#207, Spanish plan S4): the Spanish of Spain is taught (owner, 2026-12-23), so the variety filter drops what shows Latin American Spanish. brazilTags here are the tags that name Latin American Spanish, brazilianWords the Latin American words es-words does not mark LatAm; es-words' variety LatAm and old are markers by the dictionary rule. The progressive, pronoun and context rules are Portuguese only.",
+      "First values by the builder (2026-12-23), before the teacher review of the rules (REVIEW-es.md); the first build's report lists the tags that may name a variety, to check these lists against."
+    ],
+    "tatoeba": "spa",
+    "minRunes": 4,
+    "maxRunes": 200,
+    "minCoverage": 1,
+    "nameShare": 0.5,
+    "nameMinCount": 3,
+    "denyWords": [],
+    "dropTags": [
+      "@check translation",
+      "@possible copyright infringement",
+      "@unlink",
+      "@change or unlink",
+      "@check link",
+      "@check links",
+      "@change or delete",
+      "@change homoglyphs",
+      "@change hidden characters"
+    ],
+    "skipWords": [],
+    "reviewWords": 1500,
+    "packs": [
+      {
+        "packId": "es-sentences-tatoeba-en",
+        "name": "Tatoeba Spanish sentences with English translations",
+        "translation": "eng"
+      },
+      {
+        "packId": "es-sentences-tatoeba-de",
+        "name": "Tatoeba Spanish sentences with German translations",
+        "translation": "deu",
+        "glossLanguage": "de"
+      }
+    ],
+    "variety": {
+      "notes": [
+        "keepTags: a sentence tagged Spanish of Spain is kept whatever the words say (except a spelling no longer used); brazilTags: tagged Latin American (a country of the Americas, voseo): dropped.",
+        "brazilianWords: vos (voseo) and the Latin American words a Spain teacher would never use that es-words does not mark Latin American; rankLower: ustedes among friends is Latin American, the Spanish of Spain says vosotros, but ustedes is also the polite plural of Spain, so it only ranks a sentence lower."
+      ],
+      "keepTags": [
+        "Spain Spanish",
+        "Spanish from Spain",
+        "European Spanish",
+        "Peninsular Spanish",
+        "Castilian Spanish",
+        "castellano de España",
+        "español de España",
+        "español peninsular",
+        "es-ES"
+      ],
+      "brazilTags": [
+        "Latin American Spanish",
+        "Latin-American Spanish",
+        "Mexican Spanish",
+        "Argentinian Spanish",
+        "Argentine Spanish",
+        "Rioplatense Spanish",
+        "rioplatense",
+        "Colombian Spanish",
+        "Chilean Spanish",
+        "Venezuelan Spanish",
+        "Peruvian Spanish",
+        "Cuban Spanish",
+        "Uruguayan Spanish",
+        "Puerto Rican Spanish",
+        "Central American Spanish",
+        "Caribbean Spanish",
+        "español de México",
+        "español mexicano",
+        "español latinoamericano",
+        "español rioplatense",
+        "español argentino",
+        "voseo",
+        "es-MX",
+        "es-AR",
+        "es-419"
+      ],
+      "proclisis": [],
+      "subjectProclisis": {
+        "subjects": [],
+        "objects": [],
+        "nos": false
+      },
+      "progressive": {
+        "window": 0,
+        "verbs": [],
+        "extraForms": {},
+        "notForms": [],
+        "afterOnly": {},
+        "exempt": [],
+        "stopWords": [],
+        "stopLemmas": [],
+        "gerundNotAfter": []
+      },
+      "phrases": [
+        {
+          "pattern": "qué onda",
+          "why": "Mexican and Central American greeting"
+        },
+        {
+          "pattern": "ahorita",
+          "why": "Latin American diminutive of ahora as 'right now'"
+        },
+        {
+          "pattern": "no más",
+          "why": "Latin American 'just' (pase no más); Spain says sin más or solo"
+        }
+      ],
+      "rankLower": [
+        {
+          "pattern": "ustedes",
+          "why": "Spain says vosotros among friends; ustedes is also Spain's polite plural, so the sentence only ranks lower"
+        }
+      ],
+      "brazilianWords": [
+        "vos",
+        "celular",
+        "computadora",
+        "platicar",
+        "chamaco",
+        "chamba",
+        "ahorita",
+        "carro",
+        "jugo",
+        "boleto",
+        "estacionar",
+        "apurarse"
+      ],
+      "neverMarkers": []
+    }
+  },
   "languages": {
     "ja": {
       "tatoeba": "jpn",

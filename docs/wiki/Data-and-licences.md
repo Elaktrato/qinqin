@@ -540,12 +540,17 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   own count, and a spelling no longer used counts for today's (*sólo* for *solo*). Latin American words keep a rank but
   never enter the Top decks or a level. A1 and A2 are the teachers' placements (`es/levels-placements.tsv`, reviewed
   by agents acting as native teachers of Spanish from Spain, not yet by a person); B1 and B2 are filled by frequency.
+- `es-sentences-tatoeba-en` and `es-sentences-tatoeba-de` (plan S4): Tatoeba's Spanish sentences (CC BY 2.0 FR, some
+  CC0) with English or German translations, filed under the `es-words` entries through `es-forms`
+  (`go run ./tools/tatoeba spanish`). Tatoeba does not tell Spain's Spanish from Latin America's, so a variety filter
+  drops the sentences tagged Latin American and those with a Latin American word or phrase (rules.json's `spanish`
+  section; `server/tools/tatoeba/REVIEW-es.md`); a sentence with *ustedes* comes after the others of its word.
 
 **Building them** (maintainers): label a pull request `spanish-packs` (or run the `spanish-packs` workflow by hand once
 it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/Spanish/` and
 `https://kaikki.org/dewiktionary/Spanisch/` and, for the fill-in, German Wiktionary's German entries and English
 Wiktionary's English entries, reads each Wiktionary's licence page (and stops when it names no CC BY-SA licence),
-records each file's URL, size and SHA-256 in its summary, downloads the pinned FrequencyWords list, builds the six packs, writes the build report and the
+records each file's URL, size and SHA-256 in its summary, downloads the pinned FrequencyWords list and Tatoeba's Spanish, English and German sentences, builds the eight packs, writes the build report and the
 `remote-packs.tsv` lines (language `es`; gloss `-` except `de` for `dewiktionary-es-de`) and uploads the pack folders as
 `spanish-packs`, the report with `review-sample.tsv` and `filled.tsv` as `spanish-packs-report` and the zips as
 `spanish-packs-release`. Locally, from `server/`:

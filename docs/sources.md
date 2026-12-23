@@ -1209,8 +1209,8 @@ kept)
 | `dewiktionary-es-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/spanishpacks` |
 | `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
 | `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
-| `es-sentences-tatoeba-en` | example sentences with English (plan S4) | CC BY 2.0 FR | planned |
-| `es-sentences-tatoeba-de` | example sentences with German (plan S4) | CC BY 2.0 FR | planned |
+| `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
+| `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
 | `es-demo` | the hand-written demo dictionary, retired once the packs above are pinned | CC0 1.0 | hand-written |
 
 ## Pitch accent (#182)

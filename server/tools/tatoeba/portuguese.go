@@ -31,7 +31,7 @@ var portugueseLang = &filedLang{
 	code: "pt", name: "European Portuguese", issue: "#744",
 	section:   func(r Rules) *FiledRules { return r.Portuguese },
 	letter:    func(c rune) bool { return unicode.Is(unicode.Latin, c) },
-	headwords: true, clitics: true, variety: true,
+	headwords: true, clitics: true, variety: portugueseVariety,
 	licence:     ptLicence,
 	attribution: ptAttribution(),
 	notice:      ptNotice, licenceText: ptLicenceText, attributionTemplate: ptAttributionTemplate,

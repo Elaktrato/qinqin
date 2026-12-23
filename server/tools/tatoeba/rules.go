@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -44,6 +45,10 @@ type Rules struct {
 	// Portuguese are the rules of the European Portuguese packs (#744),
 	// built by the portuguese command the same way, with a variety filter.
 	Portuguese *FiledRules `json:"portuguese,omitempty"`
+	// Spanish are the rules of the Spanish packs (#207), built by the
+	// spanish command the same way, with a variety filter that drops the
+	// Latin American sentences (the Spanish of Spain taught).
+	Spanish *FiledRules `json:"spanish,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -392,6 +397,36 @@ func (r *FiledRules) checkPortuguese() error {
 	return nil
 }
 
+// checkSpanish checks the spanish section: the filed packs' checks and a
+// variety filter of tags, words and phrases only (no context rules, no
+// progressive or pronoun markers: those are Portuguese).
+func (r *FiledRules) checkSpanish() error {
+	if err := r.check("spanish"); err != nil {
+		return err
+	}
+	v := r.Variety
+	switch {
+	case v == nil:
+		return fmt.Errorf("spanish: the variety filter is required (the Spanish of Spain taught)")
+	case r.Context != nil:
+		return fmt.Errorf("spanish: the context rules are Portuguese only")
+	case len(v.Progressive.Verbs) > 0 || len(v.Proclisis) > 0 || len(v.SubjectProclisis.Subjects) > 0 || v.NounSubjectProclisis != nil || len(v.Pre1990Words) > 0:
+		return fmt.Errorf("spanish: variety: the progressive, pronoun and pre1990Words markers are Portuguese only")
+	}
+	for i, ph := range append(slices.Clone(v.Phrases), v.RankLower...) {
+		switch {
+		case strings.TrimSpace(ph.Why) == "" || ph.Masked:
+			return fmt.Errorf("spanish: variety: phrase %d (%s) needs a reason and no masked", i, ph.Pattern)
+		case strings.Contains(ph.Pattern, `\b`):
+			return fmt.Errorf("spanish: variety: phrase %d (%s): no \\b; the build bounds every phrase by letters", i, ph.Pattern)
+		}
+		if _, err := compilePhrase(ph.Pattern); err != nil {
+			return fmt.Errorf("spanish: variety: phrase %d: %w", i, err)
+		}
+	}
+	return nil
+}
+
 var (
 	agreementRe = regexp.MustCompile(`^[mf]?[sp]?$`)
 	personRe    = regexp.MustCompile(`^([123][sp])?$`)
@@ -446,6 +481,11 @@ func (r Rules) check() error {
 	}
 	if r.Portuguese != nil {
 		if err := r.Portuguese.checkPortuguese(); err != nil {
+			return err
+		}
+	}
+	if r.Spanish != nil {
+		if err := r.Spanish.checkSpanish(); err != nil {
 			return err
 		}
 	}
