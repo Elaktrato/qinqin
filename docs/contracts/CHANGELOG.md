@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Lithuanian in the Reader (contract 272)
+## Lithuanian in the Reader (contract 276)
 
 - **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's
   browse and import serve Lithuanian works to a Lithuanian workspace.
