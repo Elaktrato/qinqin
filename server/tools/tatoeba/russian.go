@@ -45,6 +45,8 @@ type filedConfig struct {
 	licenceStatement string       // the licence lines of the page, set by checkLicencePage
 	lang             *filedLang   // set by buildRussian or buildPortuguese
 	clitics          *lemma.Table // Lemma's rules, set by buildPortuguese
+	table            *lemma.Table // Lemma's rules of a lemmaTable language, set by buildKorean
+	tablePack        string       // "<id> <version>" of the Lemma pack, set by buildKorean
 }
 
 // fileList is a flag that may be given several times.
@@ -98,8 +100,10 @@ func runFiled(args []string, log io.Writer, l *filedLang, usage, cmd string, ext
 		return fmt.Errorf("%s: unexpected %q\n%s", cmd, fs.Arg(0), usage)
 	case len(c.Sentences) == 0 || len(c.Links) == 0 || c.Tags == "" || c.UserLanguages == "" || c.Reviews == "":
 		return fmt.Errorf("%s needs --sentences, --links, --tags, --user-languages and --reviews\n%s", cmd, usage)
-	case len(c.Forms) == 0 || len(c.Words) == 0:
+	case len(c.Words) == 0 || len(c.Forms) == 0 && !l.lemmaTable:
 		return fmt.Errorf("%s needs --forms and --words\n%s", cmd, usage)
+	case len(c.Forms) > 0 && l.lemmaTable:
+		return fmt.Errorf("%s reads no form index (its words are led by the lemma rules, --lemma)\n%s", cmd, usage)
 	case c.LicencePage == "" || !validDate(c.ExportDate) || c.Version == "" || c.OutDir == "" || c.ReportDir == "":
 		return fmt.Errorf("%s needs --licence-page, --export-date YYYY-MM-DD, --version, --out and --reports\n%s", cmd, usage)
 	}

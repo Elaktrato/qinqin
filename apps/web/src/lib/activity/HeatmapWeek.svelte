@@ -3,13 +3,15 @@
 	import { formatWeekday } from '#lib/i18n/format.ts';
 	import { LotusMark, RippleMark } from '#lib/ui/index.ts';
 	import { rippleDelays } from '#lib/ui/water.ts';
+	import { strengthStage } from '#lib/goals/stage.ts';
 	import type { HeatCell } from './cells';
 	import HeatmapDayList from './HeatmapDayList.svelte';
 
 	// This week: Monday..Sunday of the learner's week as seven water marks
 	// with the amount under each (design §9 "Home"; the water, v0.11.0 design
 	// §7, #357): a studied day ripples (one to three rings by its tint level),
-	// a vacation day is a dashed ring, today is the lotus, a day to come a
+	// a vacation day is a dashed ring, today is the lotus at
+	// its goal stage (without a goal: by its tint level, #107), a day to come a
 	// faint outline. The whole block is one link to Stats → Week; the marks
 	// inside are decorative (the day list names each day).
 	interface Props {
@@ -42,7 +44,10 @@
 					title={cell.future ? undefined : cell.label}
 				>
 					{#if cell.today}
-						<LotusMark size={40} />
+						<LotusMark
+							size={40}
+							stage={cell.stage?.stage ?? strengthStage(cell.level / 4, cell.vacation)}
+						/>
 					{:else if !cell.future}
 						<RippleMark
 							strength={cell.level / 4}

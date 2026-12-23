@@ -264,7 +264,9 @@ async function initialTier(
 	if (!folds(language, 'hangul')) return;
 	const q = hangulInitialQuery(text);
 	if (q === null) return;
-	const key = [...text].map((ch) => hangulInitials(ch) || ch).join('');
+	// The form index keys each form by its initials: the initial each range begins with (a cluster typed as ㅄ is
+	// already two ranges, ㅂ and ㅅ).
+	const key = q.map((r) => hangulInitials(String.fromCodePoint(r.from))).join('');
 	const shortest = new Map<number, { entry: EntryRecord; length: number }>();
 	for (const entry of await db.entriesByFormPrefix(key, TIER_CAP)) {
 		if (!inScope(entry)) continue;

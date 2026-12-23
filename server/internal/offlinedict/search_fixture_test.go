@@ -177,6 +177,7 @@ var searchQueries = []searchCase{
 	{Name: "ko: a romanization prefix", Lang: "ko", Query: "sar"},
 	{Name: "ko: initial consonants", Lang: "ko", Query: "ㅅㄹ"},
 	{Name: "ko: a word being typed: a syllable and an initial", Lang: "ko", Query: "사ㄹ"},
+	{Name: "ko: a cluster as a desktop IME joins two initials", Lang: "ko", Query: "ㅄ"},
 	{Name: "ko: a Hangul prefix finds no romanization", Lang: "ko", Query: "한국"},
 	{Name: "ko: a gloss word", Lang: "ko", Query: "love"},
 }
@@ -276,7 +277,7 @@ func TestSearchFixture(t *testing.T) {
 			"marks, as typed and in lower case, through the Reader's lang.OlderSpellings, then their written spellings in turns: хлѣбъ finds хлеб). " +
 			"Korean (#209, languages/hangul.json): the query in NFC; after the spellings, the forms whose key (their Revised Romanization, " +
 			"lang.FormKey) is a Latin query's (lang.QueryFold: saram finds 사람), then the forms an initial-consonant query stands for " +
-			"(lang.HangulInitialQuery: ㅅㄹ finds 사랑, 사ㄹ 사랑; the forms as long as the query first, then by rank, then the shortest), and " +
+			"(lang.HangulInitialQuery: ㅅㄹ finds 사랑, 사ㄹ 사랑, the cluster ㅄ as ㅂㅅ 버스; the forms as long as the query first, then by rank, then the shortest), and " +
 			"with the prefixes the forms whose key a Latin query's begins. Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); " +
 			"web: apps/web/src/lib/offline/search.test.ts.",
 		"plain":     plains,
@@ -495,6 +496,7 @@ func addKoreanFixture(t *testing.T, w *world, lines map[string][]string) {
 		{"한국어", "Korean (language)", 5},
 		{"공부하다", "to study", 0},
 		{"꽃", "flower", 0},
+		{"버스", "bus", 0},
 	}
 	for _, wd := range words {
 		le := &lexicon.Entry{Language: "ko", Kind: "word", Key: "w:" + wd.form, Pri: wd.pri, Forms: []lexicon.Form{{Text: wd.form}},
