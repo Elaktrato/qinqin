@@ -992,7 +992,7 @@
 						"text": "Čia nerūkoma.",
 						"translation": "No smoking here.",
 						"focus": "nerūkoma",
-						"distractors": ["nerūkomas", "nerūkomi", "nerūkantis"],
+						"distractors": ["nerūkomą", "nerūkomo", "nerūkantis"],
 						"contrast": false,
 						"noOrder": false,
 						"kinds": ["similar", "clearly-wrong"]
@@ -1165,7 +1165,7 @@
 						"text": "Atvirai kalbant, man tai nepatinka.",
 						"translation": "Frankly speaking, I don't like it.",
 						"focus": "kalbant",
-						"distractors": ["kalbantis", "kalbanti", "kalbėti"],
+						"distractors": ["kalbantis", "kalbanti", "kalbantį"],
 						"contrast": true,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
