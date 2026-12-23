@@ -1,0 +1,3097 @@
+{
+ "version": 1,
+ "language": "ja",
+ "kind": "special",
+ "title": {
+  "en": "Keigo and business Japanese"
+ },
+ "about": {
+  "en": "Polite, respectful and humble Japanese, then the office: phone, email, meetings. Best after ≈ N4."
+ },
+ "mark": "敬語",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "kg-map",
+   "level": null,
+   "title": {
+    "en": "The map of keigo"
+   },
+   "units": [
+    {
+     "id": "kg-inside-outside",
+     "title": {
+      "en": "Inside and outside"
+     },
+     "text": {
+      "title": "新しい会社",
+      "body": "四月に新しい会社に入りました。最初の一週間は研修でした。研修で一番大切だったのは敬語です。先輩には丁寧に話します。お客様には、もっと丁寧に話します。でも、お客様と話すとき、自分の上司のことは高くしません。上司も同じ会社、つまりウチの人だからです。少し難しいですが、毎日練習しています。",
+      "translation": {
+       "en": "In April I joined a new company. The first week was training. The most important thing in the training was keigo. I speak politely to my seniors. To customers I speak even more politely. But when I talk with customers, I don't raise my own boss, because my boss is from the same company, in other words an inside person. It's a little difficult, but I practise every day."
+      }
+     },
+     "notes": [
+      {
+       "id": "why",
+       "title": {
+        "en": "Why Japanese has keigo"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Keigo (敬語) is the set of polite forms Japanese uses to show respect and distance. It is not only about politeness to one person: it marks where people stand to each other.\n\nTwo questions decide which form you use. First, is the other person above you (目上, me-ue): a boss, a teacher, an older person, a customer? Second, are they inside your group (ウチ, uchi) or outside it (ソト, soto)? Your group can be your family, your team or your whole company."
+         },
+         "examples": [
+          {
+           "text": "目上の人には敬語を使います。",
+           "reading": "meue no hito ni wa keigo o tsukaimasu.",
+           "translation": {
+            "en": "You use keigo with people above you."
+           }
+          },
+          {
+           "text": "お客様はソトの人です。",
+           "reading": "okyakusama wa soto no hito desu.",
+           "translation": {
+            "en": "Customers are outside people."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Inside your group you can be more relaxed; toward the outside you are more formal, even about your own boss. Talking to a client, you do not raise your own manager, because your manager is on your side. Unit 10 comes back to this.\n\nKeigo is learned, not inborn: Japanese teenagers study it too, and new employees get keigo training (新人研修) when they start work."
+         },
+         "examples": [
+          {
+           "text": "社内では上司に敬語を使います。",
+           "reading": "shanai de wa jōshi ni keigo o tsukaimasu.",
+           "translation": {
+            "en": "Inside the company you use keigo with your boss."
+           }
+          },
+          {
+           "text": "新入社員は敬語の研修を受けます。",
+           "reading": "shinnyū shain wa keigo no kenshū o ukemasu.",
+           "translation": {
+            "en": "New employees get keigo training."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Who is outside (ソト) when you work at a company?"
+         },
+         "answer": {
+          "en": "A client of the company"
+         },
+         "wrong": [
+          {
+           "en": "Your own manager"
+          },
+          {
+           "en": "A colleague on your team"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which person is 目上 (above you)?"
+         },
+         "answer": {
+          "en": "Your teacher"
+         },
+         "wrong": [
+          {
+           "en": "Your younger brother"
+          },
+          {
+           "en": "A friend from school"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "three-kinds",
+       "title": {
+        "en": "Three kinds of keigo"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Keigo has three main kinds.\n\n丁寧語 (teineigo), polite language: です and ます. It is polite toward the person you speak to, whoever the sentence is about. You know it already.\n\n尊敬語 (sonkeigo), respectful language: it raises the other person by changing the verb of what they do. 先生が来ます becomes 先生がいらっしゃいます.\n\n謙譲語 (kenjōgo), humble language: it lowers yourself (or your side) in what you do for or toward the other person. 私が行きます becomes 私が伺います."
+         },
+         "examples": [
+          {
+           "text": "先生がいらっしゃいます。",
+           "reading": "sensei ga irasshaimasu.",
+           "translation": {
+            "en": "The teacher is coming (respectful: raises the teacher)."
+           }
+          },
+          {
+           "text": "明日、私が伺います。",
+           "reading": "ashita, watashi ga ukagaimasu.",
+           "translation": {
+            "en": "I will come to you tomorrow (humble: lowers me)."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A simple rule: 尊敬語 for what THEY do, 謙譲語 for what I do. Never use 尊敬語 about yourself: 私がいらっしゃいます is a classic mistake.\n\nSome books add 美化語 (bikago), \"beautified\" words like お茶 and ご飯, which simply sound nicer and refer to no one. Unit 2 covers them."
+         },
+         "examples": [
+          {
+           "text": "社長が召し上がります。",
+           "reading": "shachō ga meshiagarimasu.",
+           "translation": {
+            "en": "The company president eats (respectful)."
+           }
+          },
+          {
+           "text": "私がいただきます。",
+           "reading": "watashi ga itadakimasu.",
+           "translation": {
+            "en": "I eat / receive (humble)."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which kind of keigo raises the person who does the action?"
+         },
+         "answer": {
+          "en": "尊敬語 (respectful)"
+         },
+         "wrong": [
+          {
+           "en": "謙譲語 (humble)"
+          },
+          {
+           "en": "丁寧語 (polite)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You are talking about your own action toward a client. Which kind fits?"
+         },
+         "answer": {
+          "en": "謙譲語 (humble)"
+         },
+         "wrong": [
+          {
+           "en": "尊敬語 (respectful)"
+          },
+          {
+           "en": "美化語 (beautified words)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is wrong with 私がいらっしゃいます?"
+         },
+         "answer": {
+          "en": "It raises yourself"
+         },
+         "wrong": [
+          {
+           "en": "It is too casual"
+          },
+          {
+           "en": "Nothing, it is correct"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "目上の人には",
+        "敬語を",
+        "使います。"
+       ],
+       "reading": "meue no hito ni wa keigo o tsukaimasu.",
+       "translation": {
+        "en": "You use keigo with people above you."
+       }
+      },
+      {
+       "tiles": [
+        "先生が",
+        "いらっしゃいます。"
+       ],
+       "reading": "sensei ga irasshaimasu.",
+       "translation": {
+        "en": "The teacher is coming."
+       }
+      },
+      {
+       "tiles": [
+        "明日、",
+        "私が",
+        "伺います。"
+       ],
+       "reading": "ashita, watashi ga ukagaimasu.",
+       "translation": {
+        "en": "I will come to you tomorrow."
+       }
+      }
+     ],
+     "words": [
+      "敬語",
+      "尊敬語",
+      "謙譲語",
+      "丁寧語",
+      "目上",
+      "目下",
+      "上司",
+      "部下",
+      "先輩",
+      "後輩",
+      "お客様",
+      "社内",
+      "社外"
+     ]
+    },
+    {
+     "id": "kg-polite-plus",
+     "title": {
+      "en": "Polite speech beyond です and ます"
+     },
+     "text": {
+      "title": "ホテルの受付で",
+      "body": "受付：いらっしゃいませ。ご予約のお名前をお願いします。\n客：山田です。\n受付：山田様ですね。少々お待ちください。…お待たせいたしました。本日から二泊でございますね。お部屋は八階にございます。朝ご飯は一階のレストランで、七時からでございます。何かご質問はございますか。\n客：いいえ、大丈夫です。ありがとうございます。",
+      "translation": {
+       "en": "Reception: Welcome. May I have the name on the booking?\nGuest: Yamada.\nReception: Mr Yamada. One moment, please. … Thank you for waiting. Two nights from today, is that right? Your room is on the eighth floor. Breakfast is in the restaurant on the first floor, from seven. Do you have any questions?\nGuest: No, that's fine. Thank you."
+      }
+     },
+     "notes": [
+      {
+       "id": "gozaimasu",
+       "title": {
+        "en": "ございます and でございます"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "ございます is the very polite form of あります, and でございます the very polite form of です. You hear them in shops, hotels, announcements and on the phone with clients.\n\nでございます is used about things and about yourself, not to raise another person: こちらが会議室でございます is fine; 田中様でございますか is not (say 田中様でいらっしゃいますか, Unit 4)."
+         },
+         "examples": [
+          {
+           "text": "トイレは二階にございます。",
+           "reading": "toire wa nikai ni gozaimasu.",
+           "translation": {
+            "en": "The toilets are on the second floor."
+           }
+          },
+          {
+           "text": "こちらが会議室でございます。",
+           "reading": "kochira ga kaigishitsu de gozaimasu.",
+           "translation": {
+            "en": "This is the meeting room."
+           }
+          },
+          {
+           "text": "何かご質問はございますか。",
+           "reading": "nanika go-shitsumon wa gozaimasu ka.",
+           "translation": {
+            "en": "Do you have any questions?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some everyday words have a more formal partner. In business they sound more careful:\n\nいい → よろしい, ちょっと → 少々, さっき → 先ほど, あとで → 後ほど, 今日 → 本日, 明日 (あした) → 明日 (あす or みょうにち), すみません → 申し訳ございません."
+         },
+         "examples": [
+          {
+           "text": "今、よろしいでしょうか。",
+           "reading": "ima, yoroshii deshō ka.",
+           "translation": {
+            "en": "Is now a good time?"
+           }
+          },
+          {
+           "text": "少々お待ちください。",
+           "reading": "shōshō omachi kudasai.",
+           "translation": {
+            "en": "Please wait a moment."
+           }
+          },
+          {
+           "text": "後ほどご連絡いたします。",
+           "reading": "nochihodo go-renraku itashimasu.",
+           "translation": {
+            "en": "I will contact you later."
+           }
+          },
+          {
+           "text": "本日は休業でございます。",
+           "reading": "honjitsu wa kyūgyō de gozaimasu.",
+           "translation": {
+            "en": "We are closed today."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which is the very polite form of あります?"
+         },
+         "answer": {
+          "en": "ございます"
+         },
+         "wrong": [
+          {
+           "en": "いらっしゃいます"
+          },
+          {
+           "en": "まいります"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is the formal partner of さっき (a moment ago)?"
+         },
+         "answer": {
+          "en": "先ほど"
+         },
+         "wrong": [
+          {
+           "en": "後ほど"
+          },
+          {
+           "en": "少々"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sentence is right for asking a client's name?"
+         },
+         "answer": {
+          "en": "田中様でいらっしゃいますか。"
+         },
+         "wrong": [
+          {
+           "en": "田中様でございますか。"
+          },
+          {
+           "en": "田中様でおりますか。"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "o-go",
+       "title": {
+        "en": "お and ご on nouns"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "お and ご in front of a noun make it polite. They do two jobs.\n\nRespect: the thing belongs to the other person. お名前 (your name), ご住所 (your address), お仕事 (your work).\n\n美化語: the word just sounds nicer, and belongs to no one. お茶, お水, ご飯, お金."
+         },
+         "examples": [
+          {
+           "text": "お名前をお願いします。",
+           "reading": "onamae o onegai shimasu.",
+           "translation": {
+            "en": "Your name, please."
+           }
+          },
+          {
+           "text": "ご住所はどちらですか。",
+           "reading": "go-jūsho wa dochira desu ka.",
+           "translation": {
+            "en": "What is your address?"
+           }
+          },
+          {
+           "text": "お茶をどうぞ。",
+           "reading": "ocha o dōzo.",
+           "translation": {
+            "en": "Please have some tea."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "As a rough rule, お goes with native Japanese words (お名前, お休み) and ご with words read in the Chinese way (ご連絡, ご案内, ご住所). There are exceptions: お電話, お時間, お食事 take お.\n\nKatakana words take neither (no おコーヒー in business), and you never put お or ご on your own things: 私のお名前 is wrong."
+         },
+         "examples": [
+          {
+           "text": "ご連絡ありがとうございます。",
+           "reading": "go-renraku arigatō gozaimasu.",
+           "translation": {
+            "en": "Thank you for contacting us."
+           }
+          },
+          {
+           "text": "お電話ありがとうございます。",
+           "reading": "odenwa arigatō gozaimasu.",
+           "translation": {
+            "en": "Thank you for calling."
+           }
+          },
+          {
+           "text": "お時間はありますか。",
+           "reading": "ojikan wa arimasu ka.",
+           "translation": {
+            "en": "Do you have time?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which takes ご?"
+         },
+         "answer": {
+          "en": "連絡"
+         },
+         "wrong": [
+          {
+           "en": "名前"
+          },
+          {
+           "en": "茶"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is wrong?"
+         },
+         "answer": {
+          "en": "私のお名前は山田です。"
+         },
+         "wrong": [
+          {
+           "en": "お名前をお願いします。"
+          },
+          {
+           "en": "お茶をどうぞ。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "こちらが",
+        "会議室で",
+        "ございます。"
+       ],
+       "reading": "kochira ga kaigishitsu de gozaimasu.",
+       "translation": {
+        "en": "This is the meeting room."
+       }
+      },
+      {
+       "tiles": [
+        "少々",
+        "お待ち",
+        "ください。"
+       ],
+       "reading": "shōshō omachi kudasai.",
+       "translation": {
+        "en": "Please wait a moment."
+       }
+      },
+      {
+       "tiles": [
+        "後ほど",
+        "ご連絡",
+        "いたします。"
+       ],
+       "reading": "nochihodo go-renraku itashimasu.",
+       "translation": {
+        "en": "I will contact you later."
+       }
+      },
+      {
+       "tiles": [
+        "今、",
+        "よろしい",
+        "でしょうか。"
+       ],
+       "reading": "ima, yoroshii deshō ka.",
+       "translation": {
+        "en": "Is now a good time?"
+       }
+      }
+     ],
+     "words": [
+      "ございます",
+      "よろしい",
+      "少々",
+      "先ほど",
+      "後ほど",
+      "本日",
+      "明日|あす",
+      "お名前",
+      "住所",
+      "ご連絡",
+      "お茶",
+      "ご飯",
+      "申し訳ない"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kg-sonkeigo",
+   "level": null,
+   "title": {
+    "en": "Respectful language (尊敬語)"
+   },
+   "units": [
+    {
+     "id": "kg-o-ninaru",
+     "title": {
+      "en": "お〜になる and 〜られる"
+     },
+     "grammar": [
+      "ja-grammar:n4-o-ninaru-o-suru"
+     ],
+     "text": {
+      "title": "課長の一日",
+      "body": "課長は毎朝八時半に会社に来られます。まずメールをお読みになって、九時から会議に出席されます。お昼は社員食堂で食べることが多いです。午後はお客様の会社に行かれることもあります。課長はいつも七時ごろにお帰りになります。",
+      "translation": {
+       "en": "The section manager comes to the office at half past eight every morning. First the manager reads the email, then attends a meeting from nine. The manager often eats lunch in the staff canteen. In the afternoon the manager sometimes goes to clients' offices. The manager always goes home at about seven."
+      }
+     },
+     "notes": [
+      {
+       "id": "regular",
+       "title": {
+        "en": "Raising someone with a regular verb"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most verbs have no special respectful form. You make one with お + the verb's ます-stem + になる: 待ちます → お待ちになる, 帰ります → お帰りになる, 読みます → お読みになる.\n\nFor a する-verb made from a Chinese-style noun, use ご + noun + になる: 利用する → ご利用になる."
+         },
+         "examples": [
+          {
+           "text": "部長はもうお帰りになりました。",
+           "reading": "buchō wa mō okaeri ni narimashita.",
+           "translation": {
+            "en": "The department manager has already gone home."
+           }
+          },
+          {
+           "text": "先生はこの本をお読みになりましたか。",
+           "reading": "sensei wa kono hon o oyomi ni narimashita ka.",
+           "translation": {
+            "en": "Have you read this book, professor?"
+           }
+          },
+          {
+           "text": "このサービスはどなたでもご利用になれます。",
+           "reading": "kono sābisu wa donata demo go-riyō ni naremasu.",
+           "translation": {
+            "en": "Anyone can use this service."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Verbs whose ます-stem is one short sound (見ます, います, 寝ます) do not take お〜になる; they have special forms instead (Unit 4).\n\nThe lighter respectful form is the passive shape: 書く → 書かれる, 来る → 来られる, する → される. It is common in news, in companies and in writing, a little less respectful than お〜になる."
+         },
+         "examples": [
+          {
+           "text": "社長は何時に来られますか。",
+           "reading": "shachō wa nanji ni koraremasu ka.",
+           "translation": {
+            "en": "What time will the president come?"
+           }
+          },
+          {
+           "text": "先生が論文を書かれました。",
+           "reading": "sensei ga ronbun o kakaremashita.",
+           "translation": {
+            "en": "The professor wrote a paper."
+           }
+          },
+          {
+           "text": "会議に出席されますか。",
+           "reading": "kaigi ni shusseki saremasu ka.",
+           "translation": {
+            "en": "Will you attend the meeting?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the お〜になる form of 待つ?"
+         },
+         "answer": {
+          "en": "お待ちになる"
+         },
+         "wrong": [
+          {
+           "en": "お待ちする"
+          },
+          {
+           "en": "お待ちになられる"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is the lighter respectful form of 書く?"
+         },
+         "answer": {
+          "en": "書かれる"
+         },
+         "wrong": [
+          {
+           "en": "お書きする"
+          },
+          {
+           "en": "書かせる"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who does the action in 部長がお帰りになりました?"
+         },
+         "answer": {
+          "en": "The manager"
+         },
+         "wrong": [
+          {
+           "en": "The speaker"
+          },
+          {
+           "en": "The listener's family"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "部長は",
+        "もう",
+        "お帰りに",
+        "なりました。"
+       ],
+       "reading": "buchō wa mō okaeri ni narimashita.",
+       "translation": {
+        "en": "The manager has already gone home."
+       }
+      },
+      {
+       "tiles": [
+        "社長は",
+        "何時に",
+        "来られますか。"
+       ],
+       "reading": "shachō wa nanji ni koraremasu ka.",
+       "translation": {
+        "en": "What time will the president come?"
+       }
+      },
+      {
+       "tiles": [
+        "どなたでも",
+        "ご利用に",
+        "なれます。"
+       ],
+       "reading": "donata demo go-riyō ni naremasu.",
+       "translation": {
+        "en": "Anyone can use it."
+       }
+      }
+     ],
+     "words": [
+      "利用",
+      "出席",
+      "部長",
+      "課長",
+      "社長",
+      "どなた",
+      "どちら様"
+     ]
+    },
+    {
+     "id": "kg-special-respect",
+     "title": {
+      "en": "Special respectful verbs"
+     },
+     "grammar": [
+      "ja-grammar:n3-sonkeigo"
+     ],
+     "text": {
+      "title": "先生をお迎えして",
+      "body": "先週、大学の先生が会社にいらっしゃいました。社長が駅までお迎えに行きました。先生は工場をご覧になって、たくさん質問をなさいました。昼には、日本料理を召し上がりました。帰るとき、先生は「とても勉強になりました」とおっしゃいました。",
+      "translation": {
+       "en": "Last week a university professor came to our company. The president went to the station to meet them. The professor looked around the factory and asked many questions. At lunch the professor ate Japanese food. When leaving, the professor said, \"I learned a lot.\""
+      }
+     },
+     "notes": [
+      {
+       "id": "verbs",
+       "title": {
+        "en": "Verbs that change completely"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The most common verbs have their own respectful form. These are worth learning by heart:\n\n行く・来る・いる → いらっしゃる (also おいでになる)\n言う → おっしゃる\n食べる・飲む → 召し上がる\n見る → ご覧になる\nする → なさる\nくれる → くださる\n知っている → ご存じだ"
+         },
+         "examples": [
+          {
+           "text": "田中様はいらっしゃいますか。",
+           "reading": "tanaka-sama wa irasshaimasu ka.",
+           "translation": {
+            "en": "Is Mr/Ms Tanaka in?"
+           }
+          },
+          {
+           "text": "部長がそうおっしゃいました。",
+           "reading": "buchō ga sō osshaimashita.",
+           "translation": {
+            "en": "The manager said so."
+           }
+          },
+          {
+           "text": "どうぞ召し上がってください。",
+           "reading": "dōzo meshiagatte kudasai.",
+           "translation": {
+            "en": "Please, go ahead and eat."
+           }
+          },
+          {
+           "text": "資料をご覧になりましたか。",
+           "reading": "shiryō o goran ni narimashita ka.",
+           "translation": {
+            "en": "Have you looked at the documents?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "いらっしゃる, おっしゃる, なさる and くださる have a ます-form ending in 〜います, not 〜ります: いらっしゃいます, おっしゃいます, なさいます, くださいます.\n\nAsking whether someone knows uses ご存じ: ご存じですか. Answering about yourself, you use the humble 存じております (Unit 7)."
+         },
+         "examples": [
+          {
+           "text": "この件をご存じですか。",
+           "reading": "kono ken o gozonji desu ka.",
+           "translation": {
+            "en": "Do you know about this matter?"
+           }
+          },
+          {
+           "text": "週末は何をなさいますか。",
+           "reading": "shūmatsu wa nani o nasaimasu ka.",
+           "translation": {
+            "en": "What will you do at the weekend?"
+           }
+          },
+          {
+           "text": "先生が本をくださいました。",
+           "reading": "sensei ga hon o kudasaimashita.",
+           "translation": {
+            "en": "The teacher gave me a book."
+           }
+          },
+          {
+           "text": "田中様でいらっしゃいますか。",
+           "reading": "tanaka-sama de irasshaimasu ka.",
+           "translation": {
+            "en": "Are you Mr/Ms Tanaka?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the respectful form of 言う?"
+         },
+         "answer": {
+          "en": "おっしゃる"
+         },
+         "wrong": [
+          {
+           "en": "申す"
+          },
+          {
+           "en": "いらっしゃる"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the respectful form of 見る?"
+         },
+         "answer": {
+          "en": "ご覧になる"
+         },
+         "wrong": [
+          {
+           "en": "拝見する"
+          },
+          {
+           "en": "お見になる"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the ます-form of いらっしゃる?"
+         },
+         "answer": {
+          "en": "いらっしゃいます"
+         },
+         "wrong": [
+          {
+           "en": "いらっしゃります"
+          },
+          {
+           "en": "いらっしゃれます"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which asks politely whether someone knows something?"
+         },
+         "answer": {
+          "en": "ご存じですか。"
+         },
+         "wrong": [
+          {
+           "en": "存じますか。"
+          },
+          {
+           "en": "お知りになりますか。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "田中様は",
+        "いらっしゃいますか。"
+       ],
+       "reading": "tanaka-sama wa irasshaimasu ka.",
+       "translation": {
+        "en": "Is Mr/Ms Tanaka in?"
+       }
+      },
+      {
+       "tiles": [
+        "どうぞ",
+        "召し上がって",
+        "ください。"
+       ],
+       "reading": "dōzo meshiagatte kudasai.",
+       "translation": {
+        "en": "Please go ahead and eat."
+       }
+      },
+      {
+       "tiles": [
+        "資料を",
+        "ご覧に",
+        "なりましたか。"
+       ],
+       "reading": "shiryō o goran ni narimashita ka.",
+       "translation": {
+        "en": "Have you looked at the documents?"
+       }
+      },
+      {
+       "tiles": [
+        "この件を",
+        "ご存じ",
+        "ですか。"
+       ],
+       "reading": "kono ken o gozonji desu ka.",
+       "translation": {
+        "en": "Do you know about this matter?"
+       }
+      }
+     ],
+     "words": [
+      "いらっしゃる",
+      "おっしゃる",
+      "召し上がる",
+      "ご覧になる",
+      "なさる",
+      "くださる",
+      "ご存じ",
+      "おいでになる",
+      "お見えになる"
+     ]
+    },
+    {
+     "id": "kg-requests",
+     "title": {
+      "en": "Polite requests"
+     },
+     "text": {
+      "title": "受付のお願い",
+      "body": "受付：いらっしゃいませ。こちらにお名前とご連絡先をお書きください。\n客：はい。…これでいいですか。\n受付：ありがとうございます。担当の者が参りますので、あちらにおかけになって、少々お待ちください。\n客：わかりました。あの、すみません、お手洗いを使わせていただけますか。\n受付：はい、どうぞ。あちらの右側でございます。足元にご注意ください。",
+      "translation": {
+       "en": "Reception: Welcome. Please write your name and contact details here.\nVisitor: Yes. … Is this all right?\nReception: Thank you. The person in charge will come, so please take a seat over there and wait a moment.\nVisitor: All right. Um, excuse me, may I use the toilet?\nReception: Of course. It's over there on the right. Please watch your step."
+      }
+     },
+     "notes": [
+      {
+       "id": "kudasai",
+       "title": {
+        "en": "お〜ください and its softer forms"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "お + ます-stem + ください (ご + noun + ください) is a respectful request, common on signs and from staff to customers: お待ちください, お入りください, ご注意ください.\n\nIt is still a command in form. When you ask someone above you for a favour, a question sounds softer."
+         },
+         "examples": [
+          {
+           "text": "こちらにお名前をお書きください。",
+           "reading": "kochira ni onamae o okaki kudasai.",
+           "translation": {
+            "en": "Please write your name here."
+           }
+          },
+          {
+           "text": "足元にご注意ください。",
+           "reading": "ashimoto ni go-chūi kudasai.",
+           "translation": {
+            "en": "Please watch your step."
+           }
+          },
+          {
+           "text": "どうぞおかけください。",
+           "reading": "dōzo okake kudasai.",
+           "translation": {
+            "en": "Please have a seat."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "From less to more polite:\n\n〜てください → 〜ていただけますか → 〜ていただけませんか → お〜いただけますでしょうか.\n\nいただく is the humble form of もらう: you humbly receive the other person's action. The negative question (〜ませんか) leaves them room to say no, so it sounds kinder."
+         },
+         "examples": [
+          {
+           "text": "もう一度説明していただけますか。",
+           "reading": "mō ichido setsumei shite itadakemasu ka.",
+           "translation": {
+            "en": "Could you explain once more?"
+           }
+          },
+          {
+           "text": "資料を送っていただけませんか。",
+           "reading": "shiryō o okutte itadakemasen ka.",
+           "translation": {
+            "en": "Would you mind sending the documents?"
+           }
+          },
+          {
+           "text": "ご確認いただけますでしょうか。",
+           "reading": "go-kakunin itadakemasu deshō ka.",
+           "translation": {
+            "en": "Would you be so kind as to check it?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which is the softest request?"
+         },
+         "answer": {
+          "en": "ご確認いただけますでしょうか。"
+         },
+         "wrong": [
+          {
+           "en": "確認してください。"
+          },
+          {
+           "en": "確認していただけますか。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "いただく is the humble form of which verb?"
+         },
+         "answer": {
+          "en": "もらう"
+         },
+         "wrong": [
+          {
+           "en": "あげる"
+          },
+          {
+           "en": "くれる"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "どうぞ",
+        "おかけ",
+        "ください。"
+       ],
+       "reading": "dōzo okake kudasai.",
+       "translation": {
+        "en": "Please have a seat."
+       }
+      },
+      {
+       "tiles": [
+        "もう一度",
+        "説明して",
+        "いただけますか。"
+       ],
+       "reading": "mō ichido setsumei shite itadakemasu ka.",
+       "translation": {
+        "en": "Could you explain once more?"
+       }
+      },
+      {
+       "tiles": [
+        "資料を",
+        "送って",
+        "いただけませんか。"
+       ],
+       "reading": "shiryō o okutte itadakemasen ka.",
+       "translation": {
+        "en": "Would you mind sending the documents?"
+       }
+      },
+      {
+       "tiles": [
+        "ご確認",
+        "いただけます",
+        "でしょうか。"
+       ],
+       "reading": "go-kakunin itadakemasu deshō ka.",
+       "translation": {
+        "en": "Would you be so kind as to check it?"
+       }
+      }
+     ],
+     "words": [
+      "ご注意",
+      "確認",
+      "いただく",
+      "説明",
+      "資料",
+      "足元",
+      "お手洗い"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kg-kenjogo",
+   "level": null,
+   "title": {
+    "en": "Humble language (謙譲語)"
+   },
+   "units": [
+    {
+     "id": "kg-o-suru",
+     "title": {
+      "en": "お〜する and いたす"
+     },
+     "text": {
+      "title": "お客様をご案内する",
+      "body": "午後二時に、取引先の方が三人いらっしゃいました。私は一階でお迎えして、エレベーターで七階の会議室までご案内しました。お茶をお出しして、「担当の鈴木が参りますので、少々お待ちください」と申し上げました。会議のあとで、資料をメールでお送りしました。",
+      "translation": {
+       "en": "At two in the afternoon three people from a client company came. I met them on the first floor and showed them to the meeting room on the seventh floor by lift. I served them tea and said, \"Suzuki, who is in charge, is on the way, so please wait a moment.\" After the meeting I sent them the documents by email."
+      }
+     },
+     "notes": [
+      {
+       "id": "o-suru",
+       "title": {
+        "en": "Lowering your own action"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "To speak humbly about something you do for or toward someone above you, use お + ます-stem + する: 持ちます → お持ちする, 待ちます → お待ちする, 送ります → お送りする. With a Chinese-style noun: ご + noun + する: 案内 → ご案内する, 連絡 → ご連絡する.\n\nThe action must touch the other person. お持ちします (I'll carry it for you) is right; お歩きします (I walk) is not, because walking does nothing for anyone."
+         },
+         "examples": [
+          {
+           "text": "お荷物をお持ちします。",
+           "reading": "onimotsu o omochi shimasu.",
+           "translation": {
+            "en": "I'll carry your bags."
+           }
+          },
+          {
+           "text": "会議室までご案内します。",
+           "reading": "kaigishitsu made go-annai shimasu.",
+           "translation": {
+            "en": "I'll show you to the meeting room."
+           }
+          },
+          {
+           "text": "明日、こちらからご連絡します。",
+           "reading": "ashita, kochira kara go-renraku shimasu.",
+           "translation": {
+            "en": "We will contact you tomorrow."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "いたす is the humble form of する. With お/ご it gives the most polite humble form: ご案内いたします, お送りいたします. On its own it replaces する: 私がいたします.\n\nDo not mix it with respect for the other person's action: ご案内いたしてください is wrong. Ask with ご案内いただけますか instead."
+         },
+         "examples": [
+          {
+           "text": "資料をお送りいたします。",
+           "reading": "shiryō o ookuri itashimasu.",
+           "translation": {
+            "en": "I will send you the documents."
+           }
+          },
+          {
+           "text": "私が担当いたします。",
+           "reading": "watashi ga tantō itashimasu.",
+           "translation": {
+            "en": "I will be in charge of it."
+           }
+          },
+          {
+           "text": "よろしくお願いいたします。",
+           "reading": "yoroshiku onegai itashimasu.",
+           "translation": {
+            "en": "Thank you in advance (very polite)."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the humble form of 待つ (I wait for you)?"
+         },
+         "answer": {
+          "en": "お待ちする"
+         },
+         "wrong": [
+          {
+           "en": "お待ちになる"
+          },
+          {
+           "en": "お待ちくださる"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is the humble form of する?"
+         },
+         "answer": {
+          "en": "いたす"
+         },
+         "wrong": [
+          {
+           "en": "なさる"
+          },
+          {
+           "en": "される"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sentence is wrong?"
+         },
+         "answer": {
+          "en": "お歩きします。"
+         },
+         "wrong": [
+          {
+           "en": "お持ちします。"
+          },
+          {
+           "en": "ご案内します。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "お荷物を",
+        "お持ち",
+        "します。"
+       ],
+       "reading": "onimotsu o omochi shimasu.",
+       "translation": {
+        "en": "I'll carry your bags."
+       }
+      },
+      {
+       "tiles": [
+        "会議室まで",
+        "ご案内",
+        "します。"
+       ],
+       "reading": "kaigishitsu made go-annai shimasu.",
+       "translation": {
+        "en": "I'll show you to the meeting room."
+       }
+      },
+      {
+       "tiles": [
+        "資料を",
+        "お送り",
+        "いたします。"
+       ],
+       "reading": "shiryō o ookuri itashimasu.",
+       "translation": {
+        "en": "I will send the documents."
+       }
+      }
+     ],
+     "words": [
+      "ご案内",
+      "いたす",
+      "担当",
+      "お荷物",
+      "お願いいたします",
+      "送る"
+     ]
+    },
+    {
+     "id": "kg-special-humble",
+     "title": {
+      "en": "Special humble verbs"
+     },
+     "grammar": [
+      "ja-grammar:n3-kenjougo"
+     ],
+     "text": {
+      "title": "初めての訪問",
+      "body": "来週、新しい取引先の会社に伺うことになりました。担当の方とはまだお目にかかったことがありません。昨日、先方からいただいた資料を拝見しました。とても詳しい資料でした。訪問の日には、まず「本日はお時間をいただき、ありがとうございます」と申し上げるつもりです。",
+      "translation": {
+       "en": "Next week I'm going to visit a new client company. I have never met the person in charge yet. Yesterday I read the documents they sent us. They were very detailed. On the day of the visit, I plan to say first, \"Thank you for your time today.\""
+      }
+     },
+     "notes": [
+      {
+       "id": "verbs",
+       "title": {
+        "en": "Humble verbs to know by heart"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Like the respectful verbs, the common humble verbs have their own forms:\n\n行く・来る → 参る (also 伺う when you visit someone)\nいる → おる\n言う → 申す, 申し上げる\n食べる・飲む・もらう → いただく\n見る → 拝見する\n聞く・訪ねる → 伺う\n知っている → 存じている, 存じ上げている\n会う → お目にかかる\n借りる → 拝借する"
+         },
+         "examples": [
+          {
+           "text": "山田と申します。",
+           "reading": "yamada to mōshimasu.",
+           "translation": {
+            "en": "My name is Yamada."
+           }
+          },
+          {
+           "text": "明日、御社に伺います。",
+           "reading": "ashita, onsha ni ukagaimasu.",
+           "translation": {
+            "en": "I will visit your company tomorrow."
+           }
+          },
+          {
+           "text": "資料を拝見しました。",
+           "reading": "shiryō o haiken shimashita.",
+           "translation": {
+            "en": "I have read the documents."
+           }
+          },
+          {
+           "text": "部長は今、会議に出ております。",
+           "reading": "buchō wa ima, kaigi ni dete orimasu.",
+           "translation": {
+            "en": "The manager is in a meeting now."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "申す and 参る are also used to sound formal and polite in general (丁重語), even when no one is lowered toward anyone: 電車が参ります on a platform.\n\n存じる has two uses: 存じております (I know a thing or a fact) and 存じ上げております (I know a person, someone above you): お名前は存じ上げております."
+         },
+         "examples": [
+          {
+           "text": "その件は存じております。",
+           "reading": "sono ken wa zonjite orimasu.",
+           "translation": {
+            "en": "I know about that matter."
+           }
+          },
+          {
+           "text": "一度お目にかかりたいです。",
+           "reading": "ichido ome ni kakaritai desu.",
+           "translation": {
+            "en": "I would like to meet you once."
+           }
+          },
+          {
+           "text": "ちょっとお伺いしたいことがあります。",
+           "reading": "chotto oukagai shitai koto ga arimasu.",
+           "translation": {
+            "en": "There is something I would like to ask."
+           }
+          },
+          {
+           "text": "まもなく電車が参ります。",
+           "reading": "mamonaku densha ga mairimasu.",
+           "translation": {
+            "en": "A train is arriving shortly."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the humble form of 見る?"
+         },
+         "answer": {
+          "en": "拝見する"
+         },
+         "wrong": [
+          {
+           "en": "ご覧になる"
+          },
+          {
+           "en": "お見えになる"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say 'My name is Sato' humbly?"
+         },
+         "answer": {
+          "en": "佐藤と申します。"
+         },
+         "wrong": [
+          {
+           "en": "佐藤とおっしゃいます。"
+          },
+          {
+           "en": "佐藤といたします。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the humble form of 会う?"
+         },
+         "answer": {
+          "en": "お目にかかる"
+         },
+         "wrong": [
+          {
+           "en": "お会いになる"
+          },
+          {
+           "en": "伺う"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is right about a person above you that you know?"
+         },
+         "answer": {
+          "en": "存じ上げております。"
+         },
+         "wrong": [
+          {
+           "en": "ご存じです。"
+          },
+          {
+           "en": "存じております。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "山田と",
+        "申します。"
+       ],
+       "reading": "yamada to mōshimasu.",
+       "translation": {
+        "en": "My name is Yamada."
+       }
+      },
+      {
+       "tiles": [
+        "明日、",
+        "御社に",
+        "伺います。"
+       ],
+       "reading": "ashita, onsha ni ukagaimasu.",
+       "translation": {
+        "en": "I will visit your company tomorrow."
+       }
+      },
+      {
+       "tiles": [
+        "資料を",
+        "拝見",
+        "しました。"
+       ],
+       "reading": "shiryō o haiken shimashita.",
+       "translation": {
+        "en": "I have read the documents."
+       }
+      },
+      {
+       "tiles": [
+        "一度",
+        "お目に",
+        "かかりたいです。"
+       ],
+       "reading": "ichido ome ni kakaritai desu.",
+       "translation": {
+        "en": "I would like to meet you once."
+       }
+      }
+     ],
+     "words": [
+      "参る",
+      "申す",
+      "申し上げる",
+      "伺う",
+      "拝見",
+      "おる",
+      "存じる",
+      "存じ上げる",
+      "お目にかかる",
+      "拝借",
+      "御社"
+     ]
+    },
+    {
+     "id": "kg-sasete",
+     "title": {
+      "en": "させていただく"
+     },
+     "grammar": [
+      "ja-grammar:n3-sasete-kudasai"
+     ],
+     "text": {
+      "title": "休みのお願い",
+      "body": "部下：課長、今、少しよろしいでしょうか。\n課長：はい、どうぞ。\n部下：実は来週の金曜日、家族の用事がありまして、休ませていただけないでしょうか。\n課長：金曜日ですね。大丈夫ですよ。仕事は誰かに頼んでおいてください。\n部下：はい、ありがとうございます。木曜日までに準備させていただきます。",
+      "translation": {
+       "en": "Staff member: Manager, do you have a moment?\nManager: Yes, go ahead.\nStaff member: Actually, I have a family matter next Friday. Could I possibly take the day off?\nManager: Friday. That's fine. Please ask someone to cover your work.\nStaff member: Yes, thank you. I will have everything ready by Thursday."
+      }
+     },
+     "notes": [
+      {
+       "id": "use",
+       "title": {
+        "en": "Asking leave, humbly"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "〜させていただく is the causative (させる) with いただく: literally \"humbly receive your letting me do it\". It is right when you really act with the other person's permission or for their benefit.\n\nAsking permission: 〜させていただけますか / 〜させていただけませんか. Announcing what you will do, with their permission: 〜させていただきます."
+         },
+         "examples": [
+          {
+           "text": "今日は早めに帰らせていただけませんか。",
+           "reading": "kyō wa hayame ni kaerasete itadakemasen ka.",
+           "translation": {
+            "en": "Would you let me go home a little early today?"
+           }
+          },
+          {
+           "text": "では、説明させていただきます。",
+           "reading": "de wa, setsumei sasete itadakimasu.",
+           "translation": {
+            "en": "Then, if I may, I will explain."
+           }
+          },
+          {
+           "text": "明日、休ませていただきたいのですが。",
+           "reading": "ashita, yasumasete itadakitai no desu ga.",
+           "translation": {
+            "en": "I would like to take tomorrow off, if I may."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "It is also overused. When no one gives permission, a plain humble form is better: 私は田中と申します, not 私は田中と申させていただきます.\n\nWatch the form: for a godan verb, use 〜させて only after the あ-stem (読む → 読ませていただく); 読まさせていただく, with an extra さ, is a common mistake (さ入れ言葉)."
+         },
+         "examples": [
+          {
+           "text": "資料を読ませていただきました。",
+           "reading": "shiryō o yomasete itadakimashita.",
+           "translation": {
+            "en": "I read the documents (thank you for letting me)."
+           }
+          },
+          {
+           "text": "会議に参加させていただきます。",
+           "reading": "kaigi ni sanka sasete itadakimasu.",
+           "translation": {
+            "en": "I will join the meeting, if you will have me."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which is the right form of 読む?"
+         },
+         "answer": {
+          "en": "読ませていただく"
+         },
+         "wrong": [
+          {
+           "en": "読まさせていただく"
+          },
+          {
+           "en": "読まれていただく"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sentence overuses させていただく?"
+         },
+         "answer": {
+          "en": "田中と申させていただきます。"
+         },
+         "wrong": [
+          {
+           "en": "説明させていただきます。"
+          },
+          {
+           "en": "早めに帰らせていただけませんか。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "では、",
+        "説明させて",
+        "いただきます。"
+       ],
+       "reading": "de wa, setsumei sasete itadakimasu.",
+       "translation": {
+        "en": "Then, if I may, I will explain."
+       }
+      },
+      {
+       "tiles": [
+        "今日は",
+        "早めに",
+        "帰らせて",
+        "いただけませんか。"
+       ],
+       "reading": "kyō wa hayame ni kaerasete itadakemasen ka.",
+       "translation": {
+        "en": "Would you let me go home early today?"
+       }
+      },
+      {
+       "tiles": [
+        "会議に",
+        "参加させて",
+        "いただきます。"
+       ],
+       "reading": "kaigi ni sanka sasete itadakimasu.",
+       "translation": {
+        "en": "I will join the meeting, if you will have me."
+       }
+      }
+     ],
+     "words": [
+      "参加",
+      "早め",
+      "休む",
+      "発表"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kg-work",
+   "level": null,
+   "title": {
+    "en": "At work (職場で)"
+   },
+   "units": [
+    {
+     "id": "kg-first-meeting",
+     "title": {
+      "en": "First meetings and business cards"
+     },
+     "text": {
+      "title": "名刺交換",
+      "body": "山田：初めまして。さくら商事の山田と申します。どうぞよろしくお願いいたします。\n林：初めまして。みどり電機の林と申します。名刺を頂戴します。…山田様ですね。\n山田：はい。本日はお忙しいところ、お時間をいただき、ありがとうございます。\n林：こちらこそ、わざわざお越しいただき、ありがとうございます。どうぞおかけください。",
+      "translation": {
+       "en": "Yamada: How do you do. I'm Yamada from Sakura Trading. I look forward to working with you.\nHayashi: How do you do. I'm Hayashi from Midori Electric. Thank you for your card. … Mr Yamada.\nYamada: Yes. Thank you for making time for us today when you are so busy.\nHayashi: Thank you for coming all this way. Please have a seat."
+      }
+     },
+     "notes": [
+      {
+       "id": "intro",
+       "title": {
+        "en": "Introducing yourself and your company"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At a first meeting you give your company, then your name, with the humble 申します: 〇〇社の山田と申します. You do not say さん after your own name.\n\nYour company and theirs have special words. Yours: 弊社 (in speech and writing) or 当社. Theirs: 御社 in speech, 貴社 in writing (letters, email, application forms)."
+         },
+         "examples": [
+          {
+           "text": "さくら商事の山田と申します。",
+           "reading": "sakura shōji no yamada to mōshimasu.",
+           "translation": {
+            "en": "I'm Yamada from Sakura Trading."
+           }
+          },
+          {
+           "text": "弊社の新しい製品をご紹介します。",
+           "reading": "heisha no atarashii seihin o go-shōkai shimasu.",
+           "translation": {
+            "en": "Let me introduce our company's new product."
+           }
+          },
+          {
+           "text": "御社のご意見をお聞かせください。",
+           "reading": "onsha no go-iken o okikase kudasai.",
+           "translation": {
+            "en": "Please let us hear your company's view."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Business cards (名刺) are exchanged standing, at the start. Hold yours with both hands, turned so they can read it, and say your name. Take theirs with both hands, read it, and keep it on the table in front of you during the meeting, not in your pocket.\n\nFixed phrases: 頂戴します (I humbly receive) when you take a card; 初めまして and よろしくお願いいたします to close the introduction."
+         },
+         "examples": [
+          {
+           "text": "名刺を頂戴します。",
+           "reading": "meishi o chōdai shimasu.",
+           "translation": {
+            "en": "Thank you for your card."
+           }
+          },
+          {
+           "text": "初めまして、よろしくお願いいたします。",
+           "reading": "hajimemashite, yoroshiku onegai itashimasu.",
+           "translation": {
+            "en": "Nice to meet you; I look forward to working with you."
+           }
+          },
+          {
+           "text": "あいにく名刺を切らしておりまして。",
+           "reading": "ainiku meishi o kirashite orimashite.",
+           "translation": {
+            "en": "I'm afraid I've run out of business cards."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you call the other person's company when you speak?"
+         },
+         "answer": {
+          "en": "御社"
+         },
+         "wrong": [
+          {
+           "en": "貴社"
+          },
+          {
+           "en": "弊社"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you call your own company?"
+         },
+         "answer": {
+          "en": "弊社"
+         },
+         "wrong": [
+          {
+           "en": "御社"
+          },
+          {
+           "en": "貴社"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you do with the other person's card during the meeting?"
+         },
+         "answer": {
+          "en": "Keep it on the table"
+         },
+         "wrong": [
+          {
+           "en": "Put it in your pocket"
+          },
+          {
+           "en": "Write notes on it"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "さくら商事の",
+        "山田と",
+        "申します。"
+       ],
+       "reading": "sakura shōji no yamada to mōshimasu.",
+       "translation": {
+        "en": "I'm Yamada from Sakura Trading."
+       }
+      },
+      {
+       "tiles": [
+        "名刺を",
+        "頂戴",
+        "します。"
+       ],
+       "reading": "meishi o chōdai shimasu.",
+       "translation": {
+        "en": "Thank you for your card."
+       }
+      },
+      {
+       "tiles": [
+        "弊社の",
+        "製品を",
+        "ご紹介",
+        "します。"
+       ],
+       "reading": "heisha no seihin o go-shōkai shimasu.",
+       "translation": {
+        "en": "Let me introduce our products."
+       }
+      }
+     ],
+     "words": [
+      "名刺",
+      "弊社",
+      "当社",
+      "貴社",
+      "頂戴",
+      "紹介",
+      "製品",
+      "初めまして",
+      "取引先",
+      "商事"
+     ]
+    },
+    {
+     "id": "kg-own-side",
+     "title": {
+      "en": "Talking about your own side"
+     },
+     "text": {
+      "title": "ウチとソト",
+      "body": "朝、同僚に「課長はもういらっしゃいましたか」と聞きました。同僚は「まだいらっしゃっていませんよ」と答えました。その後、お客様から電話がありました。「申し訳ございません。課長の佐藤はまだ参っておりません。十時ごろ戻る予定でございます」と申し上げました。同じ課長でも、話す相手で言い方が変わります。",
+      "translation": {
+       "en": "In the morning I asked a colleague, \"Has the manager arrived yet?\" (respectful). The colleague answered, \"Not yet.\" After that, a customer called. I said, \"I'm very sorry. Sato, our manager, has not come in yet. They are expected back around ten\" (humble). It's the same manager, but how you say it changes with who you are talking to."
+      }
+     },
+     "notes": [
+      {
+       "id": "uchi",
+       "title": {
+        "en": "Your boss, to an outsider"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Inside the company you raise your boss: 部長はいらっしゃいますか. Talking to someone from outside, your boss is on your side, so you lower them like yourself: no さん, no title after the name, and humble verbs.\n\nSo 田中部長は今いらっしゃいません (to a colleague) becomes 田中は今、席を外しております (to a client). To give the title, put it first: 部長の田中."
+         },
+         "examples": [
+          {
+           "text": "田中は今、席を外しております。",
+           "reading": "tanaka wa ima, seki o hazushite orimasu.",
+           "translation": {
+            "en": "Tanaka is away from their desk right now."
+           }
+          },
+          {
+           "text": "部長の田中が参ります。",
+           "reading": "buchō no tanaka ga mairimasu.",
+           "translation": {
+            "en": "Tanaka, our manager, is coming."
+           }
+          },
+          {
+           "text": "鈴木は本日、休みをいただいております。",
+           "reading": "suzuki wa honjitsu, yasumi o itadaite orimasu.",
+           "translation": {
+            "en": "Suzuki is off today."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "For the other side, use 様 after names (more polite than さん), and titles after the name: 田中部長, 佐藤様. In writing, 様 is the safe choice for any person.\n\nCommon titles, top down: 社長 (president), 部長 (department manager), 課長 (section manager), 係長 (chief). A title already shows respect, so 田中部長様 is not used."
+         },
+         "examples": [
+          {
+           "text": "佐藤様はいらっしゃいますか。",
+           "reading": "satō-sama wa irasshaimasu ka.",
+           "translation": {
+            "en": "Is Mr/Ms Sato there?"
+           }
+          },
+          {
+           "text": "課長、お客様がお見えです。",
+           "reading": "kachō, okyakusama ga omie desu.",
+           "translation": {
+            "en": "Manager, a customer has arrived."
+           }
+          },
+          {
+           "text": "担当の者に代わります。",
+           "reading": "tantō no mono ni kawarimasu.",
+           "translation": {
+            "en": "I'll put you through to the person in charge."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A client asks for your manager Tanaka. What do you say?"
+         },
+         "answer": {
+          "en": "田中は席を外しております。"
+         },
+         "wrong": [
+          {
+           "en": "田中部長は席を外していらっしゃいます。"
+          },
+          {
+           "en": "田中さんは席を外しております。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you add the title when lowering your boss?"
+         },
+         "answer": {
+          "en": "部長の田中"
+         },
+         "wrong": [
+          {
+           "en": "田中部長様"
+          },
+          {
+           "en": "田中様部長"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "田中は",
+        "今、",
+        "席を外して",
+        "おります。"
+       ],
+       "reading": "tanaka wa ima, seki o hazushite orimasu.",
+       "translation": {
+        "en": "Tanaka is away from their desk right now."
+       }
+      },
+      {
+       "tiles": [
+        "部長の",
+        "田中が",
+        "参ります。"
+       ],
+       "reading": "buchō no tanaka ga mairimasu.",
+       "translation": {
+        "en": "Tanaka, our manager, is coming."
+       }
+      },
+      {
+       "tiles": [
+        "担当の者に",
+        "代わります。"
+       ],
+       "reading": "tantō no mono ni kawarimasu.",
+       "translation": {
+        "en": "I'll put you through to the person in charge."
+       }
+      }
+     ],
+     "words": [
+      "席を外す",
+      "様|さま",
+      "係長",
+      "担当者",
+      "者",
+      "代わる",
+      "休み"
+     ]
+    },
+    {
+     "id": "kg-phone",
+     "title": {
+      "en": "On the phone"
+     },
+     "text": {
+      "title": "電話の伝言",
+      "body": "私：お電話ありがとうございます。さくら商事営業部でございます。\n客：みどり電機の林と申します。いつもお世話になっております。山本様はいらっしゃいますか。\n私：林様、いつもお世話になっております。申し訳ございません。あいにく山本は外出しております。三時には戻る予定ですが、戻りましたら折り返しお電話いたしましょうか。\n客：はい、お願いします。\n私：念のため、お電話番号を伺ってもよろしいでしょうか。\n客：〇三の一二三四の五六七八です。\n私：復唱いたします。〇三の一二三四の五六七八、みどり電機の林様ですね。確かに承りました。失礼いたします。",
+      "translation": {
+       "en": "Me: Thank you for calling Sakura Trading, sales department.\nCaller: This is Hayashi from Midori Electric. Thank you for your continued support. Is Mr/Ms Yamamoto there?\nMe: Mr/Ms Hayashi, thank you for your support. I'm very sorry, Yamamoto is out at the moment. They should be back by three; shall I have them call you back?\nCaller: Yes, please.\nMe: Just in case, may I have your phone number?\nCaller: It's 03-1234-5678.\nMe: Let me repeat: 03-1234-5678, Mr/Ms Hayashi of Midori Electric. I have that. Goodbye."
+      }
+     },
+     "notes": [
+      {
+       "id": "answer",
+       "title": {
+        "en": "Answering and passing on calls"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Answer with the company name, often with お電話ありがとうございます. If the caller says their name, greet them with いつもお世話になっております, even if you have never met: it thanks their company for the relationship.\n\nAsking who is calling: 失礼ですが、どちら様でしょうか. Putting someone on hold: 少々お待ちください. Coming back: お待たせいたしました."
+         },
+         "examples": [
+          {
+           "text": "お電話ありがとうございます。さくら商事でございます。",
+           "reading": "odenwa arigatō gozaimasu. sakura shōji de gozaimasu.",
+           "translation": {
+            "en": "Thank you for calling Sakura Trading."
+           }
+          },
+          {
+           "text": "いつもお世話になっております。",
+           "reading": "itsumo osewa ni natte orimasu.",
+           "translation": {
+            "en": "Thank you for your continued support."
+           }
+          },
+          {
+           "text": "失礼ですが、どちら様でしょうか。",
+           "reading": "shitsurei desu ga, dochira-sama deshō ka.",
+           "translation": {
+            "en": "Excuse me, may I ask who is calling?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "When the person is out: say why briefly, then offer a callback (折り返し) or to take a message (伝言). Check the caller's number and name back.\n\nCall back: 折り返しお電話いたしましょうか. Message: ご伝言を承りましょうか. 承る is the humble form of 受ける and 聞く (I humbly receive your message)."
+         },
+         "examples": [
+          {
+           "text": "あいにく山本は外出しております。",
+           "reading": "ainiku yamamoto wa gaishutsu shite orimasu.",
+           "translation": {
+            "en": "I'm afraid Yamamoto is out of the office."
+           }
+          },
+          {
+           "text": "戻りましたら、折り返しお電話いたします。",
+           "reading": "modorimashitara, orikaeshi odenwa itashimasu.",
+           "translation": {
+            "en": "When they are back, they will call you back."
+           }
+          },
+          {
+           "text": "ご伝言を承りましょうか。",
+           "reading": "go-dengon o uketamawarimashō ka.",
+           "translation": {
+            "en": "Shall I take a message?"
+           }
+          },
+          {
+           "text": "お電話が少々遠いようです。",
+           "reading": "odenwa ga shōshō tōi yō desu.",
+           "translation": {
+            "en": "I'm sorry, I can't hear you very well."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you politely ask who is calling?"
+         },
+         "answer": {
+          "en": "失礼ですが、どちら様でしょうか。"
+         },
+         "wrong": [
+          {
+           "en": "誰ですか。"
+          },
+          {
+           "en": "お名前は何ですか。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 折り返し mean on the phone?"
+         },
+         "answer": {
+          "en": "Calling back"
+         },
+         "wrong": [
+          {
+           "en": "Holding the line"
+          },
+          {
+           "en": "Taking a message"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you say when you come back to a caller on hold?"
+         },
+         "answer": {
+          "en": "お待たせいたしました。"
+         },
+         "wrong": [
+          {
+           "en": "少々お待ちください。"
+          },
+          {
+           "en": "失礼いたします。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "いつも",
+        "お世話に",
+        "なっております。"
+       ],
+       "reading": "itsumo osewa ni natte orimasu.",
+       "translation": {
+        "en": "Thank you for your continued support."
+       }
+      },
+      {
+       "tiles": [
+        "失礼ですが、",
+        "どちら様",
+        "でしょうか。"
+       ],
+       "reading": "shitsurei desu ga, dochira-sama deshō ka.",
+       "translation": {
+        "en": "May I ask who is calling?"
+       }
+      },
+      {
+       "tiles": [
+        "戻りましたら、",
+        "折り返し",
+        "お電話",
+        "いたします。"
+       ],
+       "reading": "modorimashitara, orikaeshi odenwa itashimasu.",
+       "translation": {
+        "en": "When they are back, they will call you back."
+       }
+      },
+      {
+       "tiles": [
+        "ご伝言を",
+        "承りましょうか。"
+       ],
+       "reading": "go-dengon o uketamawarimashō ka.",
+       "translation": {
+        "en": "Shall I take a message?"
+       }
+      }
+     ],
+     "words": [
+      "折り返し",
+      "伝言",
+      "承る",
+      "外出",
+      "お待たせしました",
+      "お世話になる",
+      "お世話になっております",
+      "失礼",
+      "戻る",
+      "あいにく"
+     ]
+    },
+    {
+     "id": "kg-meetings",
+     "title": {
+      "en": "Meetings and visits"
+     },
+     "text": {
+      "title": "受付で",
+      "body": "山田：失礼いたします。さくら商事の山田と申します。三時に営業部の林様とお約束をしております。\n受付：さくら商事の山田様でございますね。お待ちしておりました。ただいま林に連絡いたしますので、そちらでお待ちください。\n…\n林：山田様、お待たせいたしました。本日はわざわざお越しいただき、ありがとうございます。会議室へご案内します。",
+      "translation": {
+       "en": "Yamada: Excuse me. I'm Yamada from Sakura Trading. I have an appointment at three with Mr/Ms Hayashi of the sales department.\nReception: Mr Yamada of Sakura Trading. We have been expecting you. I'll contact Hayashi now, so please wait over there.\n…\nHayashi: Mr Yamada, sorry to keep you waiting. Thank you for coming all this way today. Let me show you to the meeting room."
+      }
+     },
+     "notes": [
+      {
+       "id": "visit",
+       "title": {
+        "en": "Asking for time and visiting"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "To ask for a meeting, ask about the other person's time and offer to come to them: お時間をいただけないでしょうか, 御社に伺ってもよろしいでしょうか. An appointment is アポ (from アポイントメント) in everyday business talk; a working meeting is 打ち合わせ, a formal one 会議.\n\nArriving at reception: give your company and name, who you are seeing and the time."
+         },
+         "examples": [
+          {
+           "text": "来週、お時間をいただけないでしょうか。",
+           "reading": "raishū, ojikan o itadakenai deshō ka.",
+           "translation": {
+            "en": "Could you spare some time next week?"
+           }
+          },
+          {
+           "text": "三時に林様とお約束をしております。",
+           "reading": "sanji ni hayashi-sama to oyakusoku o shite orimasu.",
+           "translation": {
+            "en": "I have an appointment with Mr/Ms Hayashi at three."
+           }
+          },
+          {
+           "text": "打ち合わせの日程を調整させてください。",
+           "reading": "uchiawase no nittei o chōsei sasete kudasai.",
+           "translation": {
+            "en": "Please let me arrange the date of the meeting."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Opening: 本日はお時間をいただき、ありがとうございます. Closing: 本日はありがとうございました. Leaving a room or an office: 失礼いたします (and 失礼します when you enter a room).\n\nWhen someone leaves before you, 先に失礼します is what they say; you answer お疲れ様でした (colleagues) or ありがとうございました (visitors)."
+         },
+         "examples": [
+          {
+           "text": "本日はお時間をいただき、ありがとうございます。",
+           "reading": "honjitsu wa ojikan o itadaki, arigatō gozaimasu.",
+           "translation": {
+            "en": "Thank you for your time today."
+           }
+          },
+          {
+           "text": "それでは、失礼いたします。",
+           "reading": "sore de wa, shitsurei itashimasu.",
+           "translation": {
+            "en": "Well then, I'll take my leave."
+           }
+          },
+          {
+           "text": "お先に失礼します。",
+           "reading": "osaki ni shitsurei shimasu.",
+           "translation": {
+            "en": "I'm leaving before you, excuse me."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word means a working meeting, a discussion between a few people?"
+         },
+         "answer": {
+          "en": "打ち合わせ"
+         },
+         "wrong": [
+          {
+           "en": "会議"
+          },
+          {
+           "en": "名刺"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you say when you leave a client's office?"
+         },
+         "answer": {
+          "en": "失礼いたします。"
+         },
+         "wrong": [
+          {
+           "en": "お疲れ様です。"
+          },
+          {
+           "en": "いらっしゃいませ。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "来週、",
+        "お時間を",
+        "いただけない",
+        "でしょうか。"
+       ],
+       "reading": "raishū, ojikan o itadakenai deshō ka.",
+       "translation": {
+        "en": "Could you spare some time next week?"
+       }
+      },
+      {
+       "tiles": [
+        "三時に",
+        "林様と",
+        "お約束を",
+        "しております。"
+       ],
+       "reading": "sanji ni hayashi-sama to oyakusoku o shite orimasu.",
+       "translation": {
+        "en": "I have an appointment with Mr/Ms Hayashi at three."
+       }
+      },
+      {
+       "tiles": [
+        "それでは、",
+        "失礼",
+        "いたします。"
+       ],
+       "reading": "sore de wa, shitsurei itashimasu.",
+       "translation": {
+        "en": "Well then, I'll take my leave."
+       }
+      }
+     ],
+     "words": [
+      "打ち合わせ",
+      "会議",
+      "約束",
+      "日程",
+      "調整",
+      "お時間",
+      "訪問",
+      "お先に失礼します",
+      "お疲れ様"
+     ]
+    },
+    {
+     "id": "kg-email",
+     "title": {
+      "en": "Business email"
+     },
+     "text": {
+      "title": "見積書の送付",
+      "body": "件名：【見積書送付】新製品の件\n\n株式会社みどり電機\n営業部 林様\n\nいつもお世話になっております。さくら商事の山田です。\n先日はお忙しいところ、お時間をいただき、誠にありがとうございました。\nお打ち合わせの際にお話しした新製品の見積書を添付いたしましたので、ご査収ください。\nご不明な点がございましたら、お気軽にお問い合わせください。\n引き続き、何卒よろしくお願いいたします。\n\nさくら商事 営業部 山田",
+      "translation": {
+       "en": "Subject: [Quotation attached] New product\n\nMr/Ms Hayashi, Sales Department, Midori Electric Co., Ltd.\n\nThank you for your continued support. This is Yamada from Sakura Trading.\nThank you very much for your time the other day when you were so busy.\nPlease find attached the quotation for the new product we discussed at the meeting.\nIf anything is unclear, please feel free to contact us.\nI look forward to continuing to work with you.\n\nYamada, Sales, Sakura Trading"
+      }
+     },
+     "notes": [
+      {
+       "id": "shape",
+       "title": {
+        "en": "The shape of a business email"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A Japanese business email follows a fixed order: the recipient (company, department, name + 様), a greeting (いつもお世話になっております。), who you are (〇〇社の△△です。), the business, a closing phrase (よろしくお願いいたします。) and your signature.\n\nThe subject line (件名) says the business plainly: 【ご確認のお願い】見積書の件."
+         },
+         "examples": [
+          {
+           "text": "株式会社みどり電機 営業部 林様",
+           "reading": "kabushiki-gaisha midori denki eigyōbu hayashi-sama",
+           "translation": {
+            "en": "Mr/Ms Hayashi, Sales Department, Midori Electric Co., Ltd."
+           }
+          },
+          {
+           "text": "いつもお世話になっております。さくら商事の山田です。",
+           "reading": "itsumo osewa ni natte orimasu. sakura shōji no yamada desu.",
+           "translation": {
+            "en": "Thank you for your continued support. This is Yamada from Sakura Trading."
+           }
+          },
+          {
+           "text": "引き続きよろしくお願いいたします。",
+           "reading": "hikitsuzuki yoroshiku onegai itashimasu.",
+           "translation": {
+            "en": "Thank you, and I look forward to continuing to work with you."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Useful set phrases:\n\nご確認のほど、よろしくお願いいたします (please check it). 何卒 (nanitozo) adds weight to a request. 取り急ぎ、ご連絡まで (just a quick note for now). ご査収ください (please find attached and check). ご返信いただけますと幸いです (I would be grateful for a reply).\n\nIn writing, the other company is 貴社, not 御社."
+         },
+         "examples": [
+          {
+           "text": "見積書を添付いたしましたので、ご査収ください。",
+           "reading": "mitsumorisho o tenpu itashimashita no de, go-sashū kudasai.",
+           "translation": {
+            "en": "Please find the quotation attached."
+           }
+          },
+          {
+           "text": "何卒よろしくお願い申し上げます。",
+           "reading": "nanitozo yoroshiku onegai mōshiagemasu.",
+           "translation": {
+            "en": "I sincerely ask for your kind consideration."
+           }
+          },
+          {
+           "text": "取り急ぎ、ご連絡まで。",
+           "reading": "toriisogi, go-renraku made.",
+           "translation": {
+            "en": "Just a quick note for now."
+           }
+          },
+          {
+           "text": "ご返信いただけますと幸いです。",
+           "reading": "go-henshin itadakemasu to saiwai desu.",
+           "translation": {
+            "en": "I would be grateful for a reply."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What comes right after the recipient in a business email?"
+         },
+         "answer": {
+          "en": "いつもお世話になっております。"
+         },
+         "wrong": [
+          {
+           "en": "よろしくお願いいたします。"
+          },
+          {
+           "en": "取り急ぎ、ご連絡まで。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In an email, the other company is…"
+         },
+         "answer": {
+          "en": "貴社"
+         },
+         "wrong": [
+          {
+           "en": "御社"
+          },
+          {
+           "en": "弊社"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does ご査収ください ask?"
+         },
+         "answer": {
+          "en": "Please receive and check (the attachment)"
+         },
+         "wrong": [
+          {
+           "en": "Please reply soon"
+          },
+          {
+           "en": "Please call back"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "見積書を",
+        "添付",
+        "いたしました。"
+       ],
+       "reading": "mitsumorisho o tenpu itashimashita.",
+       "translation": {
+        "en": "I have attached the quotation."
+       }
+      },
+      {
+       "tiles": [
+        "ご確認の",
+        "ほど、",
+        "よろしくお願い",
+        "いたします。"
+       ],
+       "reading": "go-kakunin no hodo, yoroshiku onegai itashimasu.",
+       "translation": {
+        "en": "Please check it."
+       }
+      },
+      {
+       "tiles": [
+        "ご返信",
+        "いただけますと",
+        "幸いです。"
+       ],
+       "reading": "go-henshin itadakemasu to saiwai desu.",
+       "translation": {
+        "en": "I would be grateful for a reply."
+       }
+      }
+     ],
+     "words": [
+      "件名",
+      "添付",
+      "見積書",
+      "査収",
+      "何卒",
+      "取り急ぎ",
+      "返信",
+      "幸い",
+      "引き続き",
+      "株式会社"
+     ]
+    },
+    {
+     "id": "kg-saying-no",
+     "title": {
+      "en": "Saying no politely"
+     },
+     "grammar": [
+      "ja-grammar:n2-kaneru"
+     ],
+     "text": {
+      "title": "急なお願い",
+      "body": "客：明日までに百個、送っていただけませんか。\n担当：大変申し訳ございません。あいにく在庫が五十個しかございませんので、明日までに百個はご用意いたしかねます。\n客：そうですか…。\n担当：五十個でしたら明日お送りできます。残りの五十個は金曜日になりますが、いかがでしょうか。\n客：それでお願いします。\n担当：かしこまりました。ご迷惑をおかけして申し訳ございません。",
+      "translation": {
+       "en": "Customer: Could you send us a hundred units by tomorrow?\nStaff: I'm terribly sorry. We only have fifty in stock, so we are unable to prepare a hundred by tomorrow.\nCustomer: I see…\nStaff: We can send fifty tomorrow. The other fifty would be Friday. How would that be?\nCustomer: Let's do that.\nStaff: Certainly. I'm sorry for the trouble."
+      }
+     },
+     "notes": [
+      {
+       "id": "cushion",
+       "title": {
+        "en": "Cushion words and soft refusals"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A direct できません sounds harsh in business. Japanese softens a refusal or a request with a cushion word (クッション言葉) in front: 恐れ入りますが, 申し訳ございませんが, あいにく, 大変恐縮ですが, せっかくですが.\n\nThen the refusal itself is often left half said, or given with 〜かねます (Grammar: かねる)."
+         },
+         "examples": [
+          {
+           "text": "恐れ入りますが、お名前を伺えますか。",
+           "reading": "osoreirimasu ga, onamae o ukagaemasu ka.",
+           "translation": {
+            "en": "Excuse me, may I have your name?"
+           }
+          },
+          {
+           "text": "あいにく、その日は都合が悪くて…。",
+           "reading": "ainiku, sono hi wa tsugō ga warukute...",
+           "translation": {
+            "en": "I'm afraid that day doesn't work for me…"
+           }
+          },
+          {
+           "text": "申し訳ございませんが、そのご依頼はお受けいたしかねます。",
+           "reading": "mōshiwake gozaimasen ga, sono go-irai wa ouke itashikanemasu.",
+           "translation": {
+            "en": "I'm very sorry, but we are unable to accept that request."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A good refusal often has three parts: a cushion, a short reason, and an alternative. せっかくですが、今回は見送らせていただきます (Thank you, but we will pass this time). 検討いたします (we will consider it) can itself be a soft no; listen to the tone.\n\nApologies grow in weight: すみません → 失礼しました → 申し訳ありません → 申し訳ございません → 大変申し訳ございません."
+         },
+         "examples": [
+          {
+           "text": "せっかくですが、今回は見送らせていただきます。",
+           "reading": "sekkaku desu ga, konkai wa miokurasete itadakimasu.",
+           "translation": {
+            "en": "It's kind of you, but we'll pass this time."
+           }
+          },
+          {
+           "text": "来週でしたら、ご対応できます。",
+           "reading": "raishū deshitara, go-taiō dekimasu.",
+           "translation": {
+            "en": "If it's next week, we can handle it."
+           }
+          },
+          {
+           "text": "大変申し訳ございませんでした。",
+           "reading": "taihen mōshiwake gozaimasen deshita.",
+           "translation": {
+            "en": "We are terribly sorry."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which is a cushion word before a request?"
+         },
+         "answer": {
+          "en": "恐れ入りますが"
+         },
+         "wrong": [
+          {
+           "en": "取り急ぎ"
+          },
+          {
+           "en": "引き続き"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does いたしかねます mean?"
+         },
+         "answer": {
+          "en": "We are unable to (politely)"
+         },
+         "wrong": [
+          {
+           "en": "We will gladly do it"
+          },
+          {
+           "en": "We have already done it"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which apology is the heaviest?"
+         },
+         "answer": {
+          "en": "大変申し訳ございません"
+         },
+         "wrong": [
+          {
+           "en": "すみません"
+          },
+          {
+           "en": "失礼しました"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "恐れ入りますが、",
+        "お名前を",
+        "伺えますか。"
+       ],
+       "reading": "osoreirimasu ga, onamae o ukagaemasu ka.",
+       "translation": {
+        "en": "Excuse me, may I have your name?"
+       }
+      },
+      {
+       "tiles": [
+        "そのご依頼は",
+        "お受け",
+        "いたしかねます。"
+       ],
+       "reading": "sono go-irai wa ouke itashikanemasu.",
+       "translation": {
+        "en": "We are unable to accept that request."
+       }
+      },
+      {
+       "tiles": [
+        "せっかくですが、",
+        "今回は",
+        "見送らせて",
+        "いただきます。"
+       ],
+       "reading": "sekkaku desu ga, konkai wa miokurasete itadakimasu.",
+       "translation": {
+        "en": "It's kind of you, but we'll pass this time."
+       }
+      }
+     ],
+     "words": [
+      "恐れ入る",
+      "恐縮",
+      "せっかく",
+      "見送る",
+      "依頼",
+      "検討",
+      "対応",
+      "都合",
+      "お手数",
+      "ご迷惑"
+     ]
+    },
+    {
+     "id": "kg-customers",
+     "title": {
+      "en": "Serving customers (接客)"
+     },
+     "text": {
+      "title": "喫茶店で",
+      "body": "店員：いらっしゃいませ。何名様でしょうか。\n客：二人です。\n店員：こちらのお席へどうぞ。…ご注文はお決まりでしょうか。\n客：コーヒーを二つお願いします。\n店員：かしこまりました。ホットとアイス、どちらになさいますか。\n客：ホットで。\n店員：承知いたしました。少々お待ちくださいませ。…お待たせいたしました。こちらがコーヒーでございます。",
+      "translation": {
+       "en": "Staff: Welcome. How many people?\nCustomer: Two.\nStaff: This way to your seats, please. … Are you ready to order?\nCustomer: Two coffees, please.\nStaff: Certainly. Would you like them hot or iced?\nCustomer: Hot.\nStaff: Of course. Please wait a moment. … Sorry to keep you waiting. Here is your coffee."
+      }
+     },
+     "notes": [
+      {
+       "id": "shop",
+       "title": {
+        "en": "Counter and shop keigo"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Shops, hotels and restaurants use a fixed set of keigo phrases, often more formal than in an office. いらっしゃいませ welcomes; かしこまりました (certainly) and 承知いたしました (understood) accept an order; 恐れ入ります thanks or apologises lightly.\n\nCustomers are お客様, and their actions take 尊敬語: ご注文はお決まりでしょうか."
+         },
+         "examples": [
+          {
+           "text": "いらっしゃいませ。何名様でしょうか。",
+           "reading": "irasshaimase. nanmei-sama deshō ka.",
+           "translation": {
+            "en": "Welcome. How many people?"
+           }
+          },
+          {
+           "text": "ご注文はお決まりでしょうか。",
+           "reading": "go-chūmon wa okimari deshō ka.",
+           "translation": {
+            "en": "Are you ready to order?"
+           }
+          },
+          {
+           "text": "かしこまりました。少々お待ちくださいませ。",
+           "reading": "kashikomarimashita. shōshō omachi kudasaimase.",
+           "translation": {
+            "en": "Certainly. Please wait a moment."
+           }
+          },
+          {
+           "text": "またのお越しをお待ちしております。",
+           "reading": "mata no okoshi o omachi shite orimasu.",
+           "translation": {
+            "en": "We look forward to seeing you again."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some shop phrases you will hear are disputed: こちらコーヒーになります (\"this becomes coffee\") instead of こちらがコーヒーでございます, and よろしかったでしょうか (past tense) for a present question. They are called バイト敬語 (part-timer keigo). Understand them, but use the standard forms yourself."
+         },
+         "examples": [
+          {
+           "text": "こちらがコーヒーでございます。",
+           "reading": "kochira ga kōhī de gozaimasu.",
+           "translation": {
+            "en": "Here is your coffee."
+           }
+          },
+          {
+           "text": "以上でよろしいでしょうか。",
+           "reading": "ijō de yoroshii deshō ka.",
+           "translation": {
+            "en": "Will that be all?"
+           }
+          },
+          {
+           "text": "千円お預かりします。",
+           "reading": "sen'en oazukari shimasu.",
+           "translation": {
+            "en": "Out of one thousand yen."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which is the standard way to serve a coffee?"
+         },
+         "answer": {
+          "en": "こちらがコーヒーでございます。"
+         },
+         "wrong": [
+          {
+           "en": "こちらコーヒーになります。"
+          },
+          {
+           "en": "コーヒーのほうになります。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does かしこまりました say?"
+         },
+         "answer": {
+          "en": "Certainly, I understand"
+         },
+         "wrong": [
+          {
+           "en": "Welcome"
+          },
+          {
+           "en": "Sorry to keep you"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "ご注文は",
+        "お決まり",
+        "でしょうか。"
+       ],
+       "reading": "go-chūmon wa okimari deshō ka.",
+       "translation": {
+        "en": "Are you ready to order?"
+       }
+      },
+      {
+       "tiles": [
+        "こちらが",
+        "コーヒーで",
+        "ございます。"
+       ],
+       "reading": "kochira ga kōhī de gozaimasu.",
+       "translation": {
+        "en": "Here is your coffee."
+       }
+      },
+      {
+       "tiles": [
+        "またのお越しを",
+        "お待ちして",
+        "おります。"
+       ],
+       "reading": "mata no okoshi o omachi shite orimasu.",
+       "translation": {
+        "en": "We look forward to seeing you again."
+       }
+      }
+     ],
+     "words": [
+      "いらっしゃいませ",
+      "かしこまりました",
+      "承知",
+      "注文",
+      "お越し",
+      "預かる",
+      "以上",
+      "何名"
+     ]
+    },
+    {
+     "id": "kg-mistakes",
+     "title": {
+      "en": "Common mistakes"
+     },
+     "text": {
+      "title": "新人のメモ",
+      "body": "研修で先輩に注意されたことをメモしておく。一、上司に「ご苦労様です」と言わない。「お疲れ様です」と言う。二、お客様に「了解しました」と言わない。「承知いたしました」と言う。三、「おっしゃられる」は二重敬語なので、「おっしゃる」でいい。四、自分のことに尊敬語を使わない。敬語は使えば使うほどいいわけではない。正しく、わかりやすく話すことが一番大切だ。",
+      "translation": {
+       "en": "Notes on what my senior pointed out in training. One: don't say ご苦労様です to your boss; say お疲れ様です. Two: don't say 了解しました to customers; say 承知いたしました. Three: おっしゃられる is double keigo, so おっしゃる is enough. Four: don't use respectful language about yourself. More keigo is not always better. Speaking correctly and clearly is what matters most."
+      }
+     },
+     "notes": [
+      {
+       "id": "double",
+       "title": {
+        "en": "Too much and the wrong kind"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "二重敬語 (double keigo) puts two respectful forms on one word: おっしゃられる (おっしゃる + られる), お越しになられる. It sounds clumsy; use one: おっしゃる, お越しになる.\n\nSome doubled forms are accepted by custom: お伺いする and お召し上がりください are widely used and fine."
+         },
+         "examples": [
+          {
+           "text": "部長がおっしゃいました。",
+           "reading": "buchō ga osshaimashita.",
+           "translation": {
+            "en": "The manager said (correct)."
+           }
+          },
+          {
+           "text": "社長がお越しになりました。",
+           "reading": "shachō ga okoshi ni narimashita.",
+           "translation": {
+            "en": "The president arrived (correct)."
+           }
+          },
+          {
+           "text": "どうぞお召し上がりください。",
+           "reading": "dōzo omeshiagari kudasai.",
+           "translation": {
+            "en": "Please enjoy (accepted)."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Words that go up but not down:\n\nご苦労様 is said by a superior to someone below; to a superior or a colleague, say お疲れ様です.\n\n了解しました is fine between colleagues, but to a boss or a client 承知しました or かしこまりました is safer.\n\nAnd 尊敬語 is never for yourself or your side: 私がご覧になります is wrong; 私が拝見します."
+         },
+         "examples": [
+          {
+           "text": "お疲れ様です。",
+           "reading": "otsukaresama desu.",
+           "translation": {
+            "en": "Thanks for your hard work (to anyone)."
+           }
+          },
+          {
+           "text": "承知しました。",
+           "reading": "shōchi shimashita.",
+           "translation": {
+            "en": "Understood (to a boss or client)."
+           }
+          },
+          {
+           "text": "資料を拝見します。",
+           "reading": "shiryō o haiken shimasu.",
+           "translation": {
+            "en": "I will look at the documents."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which is double keigo?"
+         },
+         "answer": {
+          "en": "おっしゃられる"
+         },
+         "wrong": [
+          {
+           "en": "おっしゃる"
+          },
+          {
+           "en": "申し上げる"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you say to your boss at the end of the day?"
+         },
+         "answer": {
+          "en": "お疲れ様です。"
+         },
+         "wrong": [
+          {
+           "en": "ご苦労様です。"
+          },
+          {
+           "en": "了解です。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is the safe reply to a client?"
+         },
+         "answer": {
+          "en": "承知しました。"
+         },
+         "wrong": [
+          {
+           "en": "了解しました。"
+          },
+          {
+           "en": "わかったよ。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "部長が",
+        "おっしゃいました。"
+       ],
+       "reading": "buchō ga osshaimashita.",
+       "translation": {
+        "en": "The manager said so."
+       }
+      },
+      {
+       "tiles": [
+        "資料を",
+        "拝見",
+        "します。"
+       ],
+       "reading": "shiryō o haiken shimasu.",
+       "translation": {
+        "en": "I will look at the documents."
+       }
+      },
+      {
+       "tiles": [
+        "承知",
+        "しました。"
+       ],
+       "reading": "shōchi shimashita.",
+       "translation": {
+        "en": "Understood."
+       }
+      }
+     ],
+     "words": [
+      "二重敬語",
+      "ご苦労様",
+      "了解",
+      "お越しになる"
+     ]
+    }
+   ]
+  }
+ ]
+}

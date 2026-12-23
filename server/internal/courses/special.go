@@ -8,6 +8,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 )
 
@@ -186,6 +187,9 @@ func resolveListed(ctx context.Context, store lexicon.Store, c *Course, in *Inpu
 		form, reading := SplitWord(w)
 		id, err := store.BestWordReadingID(ctx, c.Language, form, reading)
 		if errors.Is(err, lexicon.ErrNotFound) {
+			id, err = kanaWordID(ctx, store, c.Language, form)
+		}
+		if errors.Is(err, lexicon.ErrNotFound) {
 			continue
 		}
 		if err != nil {
@@ -204,12 +208,55 @@ func resolveListed(ctx context.Context, store lexicon.Store, c *Course, in *Inpu
 	}
 	for w, id := range idOf {
 		if e, ok := byID[id]; ok {
-			lw := wordOf(e)
-			if form, _ := SplitWord(w); form != lw.Form && slices.ContainsFunc(e.Forms, func(f lexicon.Form) bool { return f.Text == form }) {
-				lw.Form = form // shown as the course writes it (お茶 rather than 御茶)
-			}
-			in.Listed[w] = lw
+			in.Listed[w] = listedWord(e, w)
 		}
 	}
 	return es, nil
+}
+
+// listedWord is the course word of entry e for the listed spelling w: shown as the course writes it (お茶 rather than
+// 御茶, いらっしゃる rather than 居らっしゃる) when the entry has that form or that kana reading, with the reading
+// the course names when the entry has it (明日|あす, not its first reading あした).
+func listedWord(e lexicon.Entry, w string) ListWord {
+	lw := wordOf(e)
+	form, reading := SplitWord(w)
+	hasReading := func(v string) bool {
+		return slices.ContainsFunc(e.Readings, func(r lexicon.Reading) bool { return r.Value == v })
+	}
+	switch {
+	case form == lw.Form:
+	case slices.ContainsFunc(e.Forms, func(f lexicon.Form) bool { return f.Text == form }):
+		lw.Form = form
+	case hasReading(form):
+		lw.Form, lw.Reading = form, form
+	}
+	if reading != "" && hasReading(reading) {
+		lw.Reading = reading
+	}
+	return lw
+}
+
+// kanaWordID finds a word written in kana by its first kana reading when BestWord does not (いらっしゃる: JMdict
+// heads it with the rare 居らっしゃる and does not mark it usually-kana): the entry whose first reading is the
+// spelling, the highest priority first, then the lowest id.
+func kanaWordID(ctx context.Context, store lexicon.Store, language, form string) (int64, error) {
+	plain := lang.For(language).NormalizeReading("kana", form)
+	found, err := store.ByReadingKind(ctx, language, "word", []string{plain})
+	if err != nil {
+		return 0, err
+	}
+	var best *lexicon.Entry
+	for i, e := range found[plain] {
+		first := slices.IndexFunc(e.Readings, func(r lexicon.Reading) bool { return r.Ord == 0 })
+		if first < 0 || e.Readings[first].Value != form {
+			continue
+		}
+		if best == nil || e.Pri > best.Pri || (e.Pri == best.Pri && e.ID < best.ID) {
+			best = &found[plain][i]
+		}
+	}
+	if best == nil {
+		return 0, lexicon.ErrNotFound
+	}
+	return best.ID, nil
 }
