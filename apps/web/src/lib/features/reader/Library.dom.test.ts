@@ -8,6 +8,7 @@ vi.mock('#lib/api/libraryShare.ts', async (orig) => ({
 	loadSharedBooks: vi.fn(() => Promise.resolve({ withMe: [], mine: [] }))
 }));
 vi.mock('#lib/api/library.ts', () => ({
+	listSources: vi.fn(() => Promise.resolve([{ id: 'graded', name: 'Graded readers', languages: ['ja', 'zh'] }])),
 	listBooks: vi.fn(),
 	listAllBooks: vi.fn(),
 	previewImport: vi.fn(),
@@ -70,6 +71,17 @@ describe('the Read place (#362)', () => {
 		expect(href('News')).toBe('/reader/feeds');
 		expect(href('Journal')).toBe('/journal');
 		expect(href('Add text')).toBe('/reader/import');
+	});
+
+	it('leaves the Graded tile out in a language without graded readers', async () => {
+		ctx.session.workspaces.set({
+			list: [{ id: 1, language: 'de', name: 'German' } as never],
+			current: { id: 1, language: 'de', name: 'German' } as never
+		});
+		render(Library, { context: ctx.context });
+		const places = await screen.findByRole('navigation', { name: 'Places to read' });
+		await waitFor(() => expect(within(places).queryByRole('link', { name: 'Graded' })).toBeNull());
+		expect(within(places).getByRole('link', { name: 'Libraries' })).toBeTruthy();
 	});
 
 	it('leaves the Journal tile out while the journal is switched off', async () => {

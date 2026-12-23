@@ -121,6 +121,7 @@
 	"courses.roadmap.takeExam": "セクション試験を受ける",
 	"courses.roadmap.takeTest": "ユニットテストを受ける",
 	"courses.roadmap.uncarded": "{count, plural, other {学んだ単語のうち#語にはまだカードがありません。}}",
+	"courses.roadmap.unitLesson": "{unit}／{lesson}",
 	"courses.roadmap.wordCount": "{count, plural, other {#語}}",
 	"courses.roadmap.words": "{total}語中{met}語を学習済み",
 	"courses.start.begin": "レッスンを開始",

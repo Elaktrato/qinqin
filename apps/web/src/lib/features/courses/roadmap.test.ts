@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { StudyEvent } from '#lib/events/index.ts';
 import { courseState } from './progress';
-import { MILESTONE_WORDS, lessonLabel, roadmap, titleText } from './roadmap';
+import { MILESTONE_WORDS, lessonLabel, nextLabel, roadmap, titleText } from './roadmap';
 import { testCourse } from './testing/course';
 
 const course = testCourse();
@@ -42,7 +42,11 @@ describe('the roadmap model (#222)', () => {
 				href: '/courses/play/zh-test/sounds/listening'
 			}
 		]);
-		expect(r.next).toEqual({ href: '/courses/play/zh-test/sounds/listening', label: 'Listening', unit: 'sounds' });
+		expect(r.next).toEqual({
+			href: '/courses/play/zh-test/sounds/listening',
+			label: 'sounds · Listening',
+			unit: 'sounds'
+		});
 		expect(r.met).toBe(0);
 		expect(r.total).toBe(5);
 	});
@@ -180,5 +184,18 @@ describe('the roadmap model (#222)', () => {
 			map([ev({ kind: 'unit-test', unit: 'hello', score: 1, total: 1, passed: true, early: true })]).placement
 		).toBeNull();
 		expect(map([ev({ kind: 'placement', section: 'level-1' })]).placement).toBeNull();
+	});
+});
+
+describe('nextLabel', () => {
+	const unit = { en: 'Letters you know' };
+
+	it('names the unit beside a lesson known only by its kind', () => {
+		expect(nextLabel({ id: 'script', kind: 'script' }, unit, 'en')).toBe('Letters you know · Script');
+		expect(nextLabel({ id: 'grammar', kind: 'grammar' }, unit, 'en')).toBe('Letters you know · Grammar');
+	});
+
+	it('keeps the label of a note or a words lesson, which names itself', () => {
+		expect(nextLabel({ id: 'words-2', kind: 'words' }, unit, 'en')).toBe('New words 2');
 	});
 });

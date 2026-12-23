@@ -52,3 +52,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
   tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
   Administrators can upload exam packs like other packs.
+
+## Fixes
+
+- **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning
+  first (the course taught 上 as shǎng and 中 as "(bound form) China"; now shàng "up" and zhōng "middle"); the
+  character origins credit the Ancient Chinese characters project instead of a Wikimedia Commons placeholder sentence;
+  a course's Continue button names the unit of a "Script" or "Grammar" lesson; a grammar lesson's title keeps its
+  case (its IPA no longer turns into capitals); the Read place shows the **Graded** tile only in a language with graded
+  readers (Chinese and Japanese); level badges keep a long note in parentheses ("OpenRussian levels (not official ТРКИ
+  levels)"); Setup lists the server's languages by name and opens another device on the language picked; and the
+  skip link no longer leaves a grey smudge in the top-left corner.
