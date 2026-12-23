@@ -97,9 +97,7 @@ describe('the Malay grammar drills', () => {
 		expect(document.querySelector('.prompt')?.textContent?.trim()).toBe('baca');
 		const frame = screen.getByTestId('affix-frame');
 		expect(frame.getAttribute('lang')).toMatch(/^ms/);
-		expect(frame.textContent?.replace(/\s+/gu, ' ').trim()).toBe(
-			f.sentence.replace('___', '___').replace(/\s+/gu, ' ')
-		);
+		expect(frame.textContent?.replace(/\s+/gu, ' ').trim()).toBe(f.sentence.replace(/\s+/gu, ' '));
 		expect([...choices.querySelectorAll('button')].map((b) => b.textContent?.trim()).sort()).toEqual(
 			[f.answer, ...f.wrong].sort()
 		);

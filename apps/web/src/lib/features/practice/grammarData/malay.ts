@@ -93,9 +93,11 @@ function parseClassifiers(rawList: unknown, rawNouns: unknown): Pick<MalayDrillD
 	if (!Array.isArray(rawList) || !Array.isArray(rawNouns)) return null;
 	const classifiers: Classifier[] = [];
 	const words = new Set<string>();
+	const spelled = new Set<string>();
 	for (const c of rawList) {
 		if (!isObject(c) || !isText(c.word) || !isText(c.counts) || words.has(key(c.word))) return null;
 		words.add(key(c.word));
+		spelled.add(c.word);
 		classifiers.push({ word: c.word, counts: c.counts });
 	}
 	// A question needs three wrong counting words besides the noun's.
@@ -104,7 +106,8 @@ function parseClassifiers(rawList: unknown, rawNouns: unknown): Pick<MalayDrillD
 	for (const n of rawNouns) {
 		if (!isObject(n) || !isText(n.noun) || !isText(n.gloss) || !Array.isArray(n.classifiers)) return null;
 		const list = n.classifiers;
-		if (list.length === 0 || !list.every((w) => isText(w) && words.has(key(w)))) return null;
+		// Spelled as the list spells them: the builder and the check compare them as written.
+		if (list.length === 0 || !list.every((w) => isText(w) && spelled.has(w))) return null;
 		if (new Set(list.map((w) => key(w as string))).size !== list.length || counted.has(key(n.noun))) return null;
 		counted.set(key(n.noun), { noun: n.noun, gloss: n.gloss, classifiers: list as string[] });
 	}

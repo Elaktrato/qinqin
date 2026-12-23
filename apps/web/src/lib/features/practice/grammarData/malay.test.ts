@@ -24,7 +24,7 @@ describe('parseMalayDrills', () => {
 	it('reads the committed file', () => {
 		const data = parseMalayDrills(ms);
 		expect(data).not.toBeNull();
-		expect(data!.roots.size).toBeGreaterThan(90);
+		expect(new Set(data!.roots.values()).size).toBe(100);
 		expect(data!.counted.size).toBeGreaterThan(100);
 		expect(data!.counted.get('kucing')?.classifiers[0]).toBe('ekor');
 		expect(data!.roots.get('baca')?.root).toBe('baca');
@@ -34,7 +34,22 @@ describe('parseMalayDrills', () => {
 		const data = parseMalayDrills(file())!;
 		expect(data.roots.get('membaca')?.root).toBe('baca');
 		expect(data.roots.get('dibaca')?.root).toBe('baca');
-		expect(data.roots.get('Baca'.toLowerCase())?.root).toBe('baca');
+	});
+
+	it('keeps a form that is a root of its own on that root, and drops a form two roots share', () => {
+		const data = parseMalayDrills(
+			file({
+				affixes: [
+					{ root: 'jalan', gloss: 'to walk', frames: [frame('berjalan')] },
+					{ root: 'berjalan', gloss: 'walking', frames: [frame('xberjalan')] },
+					{ root: 'ajar', gloss: 'to teach', frames: [frame('mengajar')] },
+					{ root: 'kajar', gloss: 'k', frames: [frame('mengajar')] }
+				]
+			})
+		)!;
+		expect(data.roots.get('berjalan')?.root).toBe('berjalan');
+		expect(data.roots.get('mengajar')).toBeUndefined();
+		expect(data.roots.get('ajar')?.root).toBe('ajar');
 	});
 
 	it('refuses a file with a problem', () => {
@@ -45,7 +60,8 @@ describe('parseMalayDrills', () => {
 			file({ affixes: [{ root: 'baca', gloss: 'g', frames: [frame('membaca', ['dibaca', 'dibaca', 'x'])] }] }),
 			file({ affixes: [{ root: 'baca', gloss: 'g', frames: [frame('membaca', ['dibaca'])] }] }),
 			file({ counted: [{ noun: 'kucing', gloss: 'cat', classifiers: ['helai'] }] }),
-			file({ classifiers: [{ word: 'orang', counts: 'people' }] })
+			file({ classifiers: [{ word: 'orang', counts: 'people' }] }),
+			file({ counted: [{ noun: 'kucing', gloss: 'cat', classifiers: ['Ekor'] }] })
 		];
 		for (const b of bad) expect(parseMalayDrills(b)).toBeNull();
 	});

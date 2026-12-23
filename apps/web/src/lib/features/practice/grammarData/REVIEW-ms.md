@@ -10,8 +10,9 @@ the usual one first. Licence: CC BY 4.0 (`NOTICE`).
 
 ## How the file was made (2026-12-23)
 
-- **Words**: verbs and nouns placed A1 to B1 in `ms-levels` (`server/tools/malaypacks/levels-placements.tsv`) with
-  their first meaning in `enwiktionary-ms-en`.
+- **Words**: chosen from the verbs and nouns placed A1 to B1 in `ms-levels`
+  (`server/tools/malaypacks/levels-placements.tsv`); the dictionary only helped choose them. The short English
+  meanings, sentences and translations were written by the project.
 - **Writing**: one agent acting as a teacher of Malaysian Malay (DBP standard, not Indonesian) wrote 100 roots with
   their sentences: two for a meN- verb (active, then passive with di- and a third-person agent or oleh, never a frame
   where a bare-root passive with saya, kami or awak would also be right), one for a ber- verb. Wrong choices are other
