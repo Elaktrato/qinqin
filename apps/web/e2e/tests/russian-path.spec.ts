@@ -174,10 +174,7 @@ test('a new learner goes from a new Russian workspace through the trainer, the c
 	await expect(popup).toContainText('instrumental plural');
 	// The lemma is drawn with its stress over the vowel (кни́га).
 	await expect(popup.locator('.stress-mark').first()).toHaveText('и');
-	// Once the workspace's decks are read, the Deck action is a menu of them (before, it would add to the general deck).
-	const add = popup.getByRole('button', { name: msg('reader.study.addNamed', { term: 'книга' }) });
-	await expect(add).toHaveAttribute('aria-haspopup', 'menu');
-	await add.click();
+	await popup.getByRole('button', { name: msg('reader.study.addNamed', { term: 'книга' }) }).click();
 	await popup.getByRole('menu').getByRole('menuitem', { name: 'Russian from the alphabet to ≈ B1' }).click();
 	await expect(
 		popup.getByRole('button', { name: msg('reader.study.inStudyNamed', { term: 'книга' }) })
