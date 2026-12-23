@@ -1,9 +1,11 @@
 <script lang="ts">
-	// A character's board sections (#361): its parts tree (two levels) and the words that start with it.
+	// A character's board sections (#361): its parts tree (two levels) and the words that start with it (a Korean
+	// Hanja's: the words written with it, #209 K9).
 	import type { SearchHit } from '#lib/api/types.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { rowGloss } from '#lib/search/rowText.ts';
 	import PartsTree from '#lib/ui/PartsTree.svelte';
@@ -46,7 +48,12 @@
 {#if words.length > 0}
 	<section class="section" aria-labelledby="words-with-heading">
 		<SectionHeading id="words-with-heading" text={t('entry.wordsWith.title')} />
-		<ul class="words-with" aria-label={t('entry.wordsWith.label', { char: written })}>
+		<ul
+			class="words-with"
+			aria-label={t(profileOf(language).hanja ? 'entry.wordsWith.hanjaLabel' : 'entry.wordsWith.label', {
+				char: written
+			})}
+		>
 			{#each words as hit (hit.id)}
 				{@const reading = roman.shown(hit.readings)[0]}
 				{@const gloss = rowGloss(hit, hidden, glossOrder, session.dictionaries)}

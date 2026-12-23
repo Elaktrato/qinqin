@@ -59,6 +59,12 @@
 // levels (K5b) writes ko-levels: krdict's own learner levels (not TOPIK),
 // each most frequent first, the advanced level split into its 2,000 most
 // frequent words and the rest (levels.go).
+//
+//	go run ./tools/koreanpacks hanja --unihan ../plugins/data/unihan/Unihan.zip --version <Unihan version> --out ../plugins/data
+//
+// hanja (K9) writes ko-hanja-chars (a Korean character entry for every Hanja
+// Unihan gives a Hangul reading) and ko-hanja (the 1,800 education Hanja as
+// a levels pack) from the Unicode Unihan database (hanja.go).
 package main
 
 import (
@@ -94,6 +100,8 @@ func run(args []string, stdout, stderr io.Writer) error {
 			return runLevels(args[1:], stdout)
 		case "wiktionary":
 			return runWiktionary(args[1:], stdout)
+		case "hanja":
+			return runHanja(args[1:], stdout)
 		}
 	}
 	if len(args) == 0 || args[0] != "build" {

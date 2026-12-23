@@ -487,6 +487,7 @@ export const KOREAN_PACKS = {
 	'ko-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 2.0 KR' },
 	'ko-hanja': { kind: 'language', gloss: 'en', licence: 'Unicode' },
+	'ko-hanja-chars': { kind: 'language', gloss: 'en', licence: 'Unicode' },
 	'krdict-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 2.0 KR' },
 	'krdict-es': { kind: 'meanings', gloss: 'es', licence: 'CC BY-SA 2.0 KR' },
 	'ko-de-ai': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 2.0 KR' },

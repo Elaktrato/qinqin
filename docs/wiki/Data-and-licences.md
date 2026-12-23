@@ -587,6 +587,16 @@ From those and two more sources the same tool builds:
   of the most basic krdict level (사과 "apple" before 사과 "apology"), then the reading the fewest rules make, then a
   main word before an auxiliary and a noun before a verb; a tie is not filed. `rules.json`'s `korean` section holds
   the rules, `skip-ko.tsv` the teacher review's leave-outs (`REVIEW-ko.md`; not reviewed yet).
+Two bundled packs come from the Unicode Unihan database (Unicode License v3) instead, built from the pinned `unihan`
+pack by `go run ./tools/koreanpacks hanja --unihan ../plugins/data/unihan/Unihan.zip --version <Unihan version> --out
+../plugins/data` (K9):
+
+- `ko-hanja-chars`: a Korean character entry for every Hanja Unihan gives a Hangul reading (`kHangul`, ≈ 8,500): its
+  readings (음; the education list's reading first: 樂 락, then 낙 악 요), its English definition, stroke count and,
+  on the 1,800 education Hanja, the attr `education`. A Korean character page shows them and lists the words written
+  with the Hanja (the words whose `origin` attr holds it: 學 → 학교, 학생). No Korean meaning (훈): Unihan has none.
+- `ko-hanja`: the 1,800 basic Hanja for education (교육용 기초 한자, 2007) as a ready-made deck of one level, fewest
+  strokes first. Unihan does not say which 900 are taught in middle school and which in high school.
 
 **Building them** (maintainers): label a pull request `korean-packs` (or run the `korean-packs` workflow by hand). It
 clones the export at the pin, downloads the Wiktionary extract, the FrequencyWords list and Tatoeba's Korean, English

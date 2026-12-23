@@ -207,6 +207,7 @@
 	"entry.word.variety.brazilianSpelling": "Label of a Portuguese entry that is the Brazilian spelling of a word (#745: econômico for económico), first in the line under the headword; followed by entry.word.spelling.inPortugal.",
 	"entry.word.variety.otherSpelling": "Label of a Portuguese entry that is another accepted spelling of a word (#745), in the line under the headword; followed by entry.word.spelling.usual.",
 	"entry.word.variety.pre1990": "Label of a Portuguese entry that is a spelling from before the 1990 spelling agreement (#745: acção for ação), in the line under the headword (lower case, like the gender names there; \"agreement\", not the year: Portugal applied it from about 2009, the ja and de reviewers); followed by entry.word.spelling.today.",
+	"entry.wordsWith.hanjaLabel": "Accessible name of the list of Korean words whose Hanja (Chinese characters) include the character {char}, on a Hanja character page.",
 	"entry.wordsWith.label": "Accessible name of the list of words beginning with the character {char}.",
 	"entry.wordsWith.title": "Section heading on a character entry: words that start with the character."
 }

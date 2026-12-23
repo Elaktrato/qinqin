@@ -54,6 +54,8 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ja-lemma":           {"CC BY 4.0", "built into the server", "data package"},
 		"de-lemma":           {"CC BY 4.0", "Irregular forms"},
 		"ko-lemma":           {"CC BY 4.0", "Basic Korean Dictionary", "not yet reviewed"},
+		"ko-hanja":           {"[Unihan database](https://www.unicode.org/reports/tr38/)", "Unicode License v3", "kKoreanEducationHanja", "middle school"},
+		"ko-hanja-chars":     {"[Unihan database](https://www.unicode.org/reports/tr38/)", "Unicode License v3", "(훈)"},
 		"pt-lemma":           {"CC BY 4.0", "pt-forms", "agents acting as native-speaker teachers", "not yet by a person"},
 		"kanjivg-components": {"[KanjiVG](https://kanjivg.tagaini.net)", "CC BY-SA 3.0", "d95a976", "same licence"},
 		"unidic-pitch":       {"[UniDic](https://clrd.ninjal.ac.jp/unidic/)", "BSD 3-clause", "2.1.2", "Tokyo accent"},

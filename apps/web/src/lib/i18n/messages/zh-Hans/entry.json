@@ -323,6 +323,7 @@
 	"entry.translation.none": "暂无翻译。",
 	"entry.translation.saveFailed": "无法保存翻译。",
 	"entry.translation.tooLong": "翻译最多 {max} 个字符。",
+	"entry.wordsWith.hanjaLabel": "汉字写法中含{char}的词",
 	"entry.wordsWith.label": "以{char}开头的词",
 	"entry.wordsWith.title": "词语"
 }

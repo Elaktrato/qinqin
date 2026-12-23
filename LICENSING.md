@@ -351,7 +351,7 @@ read on 2026-12-22, to be read again at every pin:
 | `ko-de-ai` | CC BY-SA 2.0 KR | German meanings an AI model writes for qinqin from krdict's text, so under its licence |
 | `ko-words-wiktionary`, `enwiktionary-ko-en` | CC BY-SA 4.0 | English Wiktionary, via kaikki.org |
 | `ko-frequency` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018) |
-| `ko-hanja` | Unicode License v3 | Unihan (the pinned `unihan` pack) |
+| `ko-hanja`, `ko-hanja-chars` | Unicode License v3 | Unihan (the pinned `unihan` pack) |
 | `ko-sentences-tatoeba-en`, `ko-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
 | `ko-lemma`, `ko-grammar`, `ko-grammar-de`, `ko-course`, `ko-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers) |
 | `commons-audio-ko` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |

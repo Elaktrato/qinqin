@@ -60,3 +60,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   its dictionary word by the Korean word-form rules (갔어요 under 가다), and a word that could be several dictionary
   words goes to the most basic one or is not filed. They arrive as remote packs once uploaded; the sentences are not
   yet reviewed by teachers.
+- **Hanja in Korean** (#209): a Korean workspace has a page for each Hanja, with its Hangul reading (음), English
+  meaning and stroke count, and the words written with it (學 lists 학교 and 학생); searching 學 or 學校 finds those
+  words too. The 1,800 education Hanja (교육용 기초 한자) come as a ready-made deck, fewest strokes first. The data is
+  the Unicode Unihan database, bundled as `ko-hanja-chars` and `ko-hanja`. The Korean meaning (훈) and the middle
+  school / high school split are not shown yet: Unihan has neither.

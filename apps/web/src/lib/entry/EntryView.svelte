@@ -46,7 +46,7 @@
 	import { setKnownMark } from '#lib/studycore/commands/keyed.ts';
 	import { entryRing, NOT_STUDIED, type RingValue } from './entryMastery';
 	import { partsTreeOf } from './partsTreeOf';
-	import { relatedWords, wordsStartingWith } from './related';
+	import { relatedWords, wordsStartingWith, wordsWithHanja } from './related';
 	import { confusionLanguage, loadConfusions, type Confusion } from '#lib/features/practice/lookAlikes/confused.ts';
 	import { entryDeckState } from './decks';
 	import { getEntryRanks } from '#lib/api/frequency.ts';
@@ -308,7 +308,8 @@
 		void knownMark.toggle(ws, current.id);
 	}
 
-	// A character: the parts tree (two levels) and the words that start with it.
+	// A character: the parts tree (two levels) and the words that start with it; a Hanja of a language that keeps them
+	// in the word's origin (profile hanja, Korean): the words written with it.
 	$effect(() => {
 		const current = entry;
 		tree = [];
@@ -326,7 +327,10 @@
 		);
 		void search(current.language, current.written, { kind: 'word' }).then(
 			(hits) => {
-				if (live) wordsWith = wordsStartingWith(hits, current.written, WORDS_WITH_MAX);
+				if (!live) return;
+				wordsWith = profileOf(current.language).hanja
+					? wordsWithHanja(hits, WORDS_WITH_MAX)
+					: wordsStartingWith(hits, current.written, WORDS_WITH_MAX);
 			},
 			() => {}
 		);

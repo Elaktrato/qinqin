@@ -6,6 +6,18 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 (#168).
 
 ## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 266)
+## Korean Hanja: the profile's `hanja`, search by a word's Hanja (contract 266)
+
+- **`languages/profiles.json`**: every profile gains `hanja` (true for `ko` only, #209, Korean plan K9): the language
+  keeps the Han characters of its words of Chinese origin in the word entry's `origin` attr.
+- **`GET /api/search`**: in a language whose profile has `hanja`, a query of Han characters only also finds the words
+  whose `origin` holds it, with the new source `origin` (學 finds 학교 and 학생, 學校 finds 학교 and 대학교), after the
+  written forms: the origins that begin with the query first, then by rank, then the shortest. The answer's shape is
+  unchanged. The device's offline search does not search origins.
+- A Korean character page (a Hanja of the bundled `ko-hanja-chars`) lists the words found that way instead of the
+  words that start with the character.
+
+## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 265)
 
 - **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
   rule's `from`, `to` and stem `notSuffix` entries are read as conjoining jamo, each candidate is composed back into
