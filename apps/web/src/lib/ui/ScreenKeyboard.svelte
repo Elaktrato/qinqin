@@ -128,7 +128,11 @@
 			onchar?.();
 		} else if (key.kind === 'backspace') edit(null);
 		else if (key.kind === 'alternate') key.toggle.onchange(!key.toggle.pressed);
-		else key.action.run();
+		else {
+			// Enter finishes the block being written, as a Hangul input method does: a letter after it starts a new one.
+			writing = null;
+			key.action.run();
+		}
 	}
 
 	function onkeydown(event: KeyboardEvent, r: number, c: number): void {

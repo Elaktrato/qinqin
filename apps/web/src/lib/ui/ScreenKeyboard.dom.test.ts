@@ -144,4 +144,18 @@ describe('ScreenKeyboard', () => {
 		await fireEvent.click(key('Backspace'));
 		expect(value()).toBe('xxy');
 	});
+
+	it('Enter finishes the block being written (ㅎ ㅏ ㄴ, Enter, ㅏ is 한ㅏ, not 하나)', async () => {
+		const compose = {
+			add: (last: string | null, k: string) => (k !== 'x' ? null : last === 'x' ? 'X' : (last ?? '') + 'x'),
+			back: (last: string) => (last === 'X' ? 'x' : '')
+		};
+		const run = vi.fn();
+		render(ScreenKeyboardHarness, { rows: [['x']], compose, enter: { label: 'Search', run } });
+		await fireEvent.click(key('x'));
+		await fireEvent.click(key('Search'));
+		expect(run).toHaveBeenCalledOnce();
+		await fireEvent.click(key('x'));
+		expect(value()).toBe('xx');
+	});
 });

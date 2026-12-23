@@ -2,6 +2,8 @@
 // of its own (it inherits `<html lang>`); study text always carries the study language through these helpers, so a
 // screen reader reads it in the right voice and fonts pick the right glyph forms (zh-Hans/zh-Hant/ja).
 
+import { isBracketReading, profileOf } from '#lib/languages/profiles.ts';
+
 export type ScriptVariant = 'original' | 'simplified' | 'traditional';
 
 /**
@@ -52,10 +54,23 @@ const TRANSCRIPTION = /^(\/[^/]+\/|\[[^\]]+\])$/;
 
 /**
  * The `lang` of a grammar example's reading line, which has no type: an IPA transcription (between slashes or brackets)
- * is IPA in the language (#739); any other reading (pinyin, stressed Russian) carries no `lang` of its own.
+ * is IPA in the language (#739); in a language whose reading is a pronunciation in its own script (Korean `pron`,
+ * #209) it is that reading's `lang`; any other reading (pinyin, stressed Russian) carries no `lang` of its own.
  */
 export function exampleReadingLang(reading: string, language: string): string | undefined {
-	return TRANSCRIPTION.test(reading.trim()) ? readingLang('ipa', language) : undefined;
+	if (TRANSCRIPTION.test(reading.trim())) return readingLang('ipa', language);
+	const bracket = profileOf(language).readings.find(isBracketReading);
+	return bracket ? readingLang(bracket, language) : undefined;
+}
+
+/**
+ * A grammar example's reading line as shown: in a language whose reading is a pronunciation in its own script (Korean
+ * `pron`, #209) it stands in brackets, as everywhere else (plan ruling 8.4: 머거요 → [머거요]); otherwise as written.
+ */
+export function exampleReadingText(reading: string, language: string): string {
+	const text = reading.trim();
+	if (text === '' || TRANSCRIPTION.test(text) || !profileOf(language).readings.some(isBracketReading)) return reading;
+	return `[${text}]`;
 }
 
 /** The `lang` of dictionary glosses: the pack's gloss language, English by default. */
