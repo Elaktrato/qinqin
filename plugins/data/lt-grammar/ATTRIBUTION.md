@@ -2,7 +2,7 @@
 
 Grammar lessons for Standard Lithuanian (bendrinė kalba), with the explanations, the summaries and the translations
 of the example sentences in English, for English speakers who learn Lithuanian. 88 lessons in three levels (≈ A1,
-A2, B1), each with 4–8 example sentences that also make the fill-the-gap exercises and, where the word order is
+A2, B1), each with 6–8 example sentences that also make the fill-the-gap exercises and, where the word order is
 fixed, the word-order exercises. This file records what the pack is, how it was made and the conventions it follows.
 
 ## Authorship and licence
