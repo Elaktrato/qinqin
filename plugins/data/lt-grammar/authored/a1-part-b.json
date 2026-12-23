@@ -990,7 +990,7 @@
             "focus": "sekmadienį",
             "distractors": [
               "sekmadienis",
-              "sekmadienio"
+              "sekmadieniui"
             ],
             "noOrder": true,
             "contrast": false,
@@ -2238,8 +2238,8 @@
             "translation": "My brother lives in Kaunas, and my sister in Vilnius.",
             "focus": "o sesuo",
             "distractors": [
-              "nes sesuo",
-              "todėl sesuo"
+              "kodėl sesuo",
+              "nei sesuo"
             ],
             "noOrder": true,
             "contrast": false,
@@ -2271,7 +2271,6 @@
             "focus": "o mokytojas",
             "distractors": [
               "kodėl mokytojas",
-              "todėl mokytojas",
               "ir mokytojas"
             ],
             "noOrder": false,

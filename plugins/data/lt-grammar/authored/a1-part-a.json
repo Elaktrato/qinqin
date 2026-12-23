@@ -298,7 +298,7 @@
               "žmonės"
             ],
             "contrast": false,
-            "noOrder": false,
+            "noOrder": true,
             "kinds": [
               "similar",
               "clearly-wrong"

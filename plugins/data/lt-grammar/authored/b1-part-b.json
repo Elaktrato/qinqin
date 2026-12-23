@@ -97,7 +97,7 @@
 						"translation": "I have left my keys somewhere.",
 						"focus": "Kažkur",
 						"distractors": [
-							"Kur nors",
+							"Kažkas",
 							"Kažką",
 							"Niekur"
 						],
@@ -1083,7 +1083,7 @@
 						"distractors": [
 							"nes",
 							"kadangi",
-							"todėl"
+							"kad"
 						],
 						"noOrder": true,
 						"contrast": false,

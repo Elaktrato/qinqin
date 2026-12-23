@@ -254,7 +254,7 @@
 						"text": "Jei aš būčiau tavo vietoje, nesutikčiau.",
 						"translation": "If I were you, I wouldn't agree.",
 						"focus": "nesutikčiau",
-						"distractors": ["nesutinku", "nesutiktų", "nesutiksiu"],
+						"distractors": ["nesutinku", "nesutikti", "nesutiksiu"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -836,7 +836,7 @@
 						"text": "Pietums valgėme virtas bulves su grietine.",
 						"translation": "We had boiled potatoes with sour cream for lunch.",
 						"focus": "virtas",
-						"distractors": ["virtos", "virtus", "virusias"],
+						"distractors": ["virtos", "virtus", "virti"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -1165,7 +1165,7 @@
 						"text": "Atvirai kalbant, man tai nepatinka.",
 						"translation": "Frankly speaking, I don't like it.",
 						"focus": "kalbant",
-						"distractors": ["kalbėdamas", "kalba", "kalbėti"],
+						"distractors": ["kalbantis", "kalba", "kalbėti"],
 						"contrast": true,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
