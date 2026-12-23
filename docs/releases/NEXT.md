@@ -795,7 +795,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Import limits.** Every import (a file, a paste, a web page, an epub upload) now takes your one import slot: while
   another import of yours runs, a new one is refused with "another import is running". One tag or text run of an epub
   chapter is at most 4 MiB. A web page is not imported (nor read for its feed) when one
-  element has more than 64 attributes, the page more than 200,000 elements or one tag or text run over 4 MiB; a feed
+  element has more than 64 attributes, the page more than 200,000 tags or one tag or text run over 4 MiB; a feed
   is not read when an element has more than 64 attributes, an item more than 256 child elements or elements nest
   more than 128 deep, nor a feed in UTF-16 or ISO-2022-JP. A text or PDF over 500,000 paragraphs or 2,000 chapters, or a subtitle file over 2,000,000 cues, is refused as
   soon as it passes them. Real books, pages and feeds stay far below these.

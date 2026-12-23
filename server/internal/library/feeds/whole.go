@@ -197,11 +197,15 @@ func linkList(n *html.Node) bool {
 }
 
 // Caps of an item's HTML that dropRelatedLinks parses into nodes: the parser copies the inline formatting elements
-// still open into every block that follows, so many of them open at once over many blocks would cost far more than
-// the text. An item over them is kept as it came.
+// still open (with their attributes) into every block that follows, so many of them over many blocks would cost far
+// more than the text. An item over them is kept as it came.
 const (
-	fragmentMaxTags       = 2000
-	fragmentMaxFormatting = 32
+	// fragmentMaxTags caps the tags, counted as the item's "<" bytes: that count does not depend on how a tokenizer
+	// reads raw text or foreign content.
+	fragmentMaxTags = 2000
+	// fragmentMaxCopies caps the formatting elements and their attributes times the tags: a bound on the nodes and
+	// attributes the parser can copy, whatever closes them.
+	fragmentMaxCopies = 400_000
 )
 
 // fragmentFormatting are the elements the parser copies (its active formatting elements).
@@ -210,40 +214,75 @@ var fragmentFormatting = map[string]bool{
 	"s": true, "small": true, "strike": true, "strong": true, "tt": true, "u": true,
 }
 
-// fragmentCheap reads s as tokens, keeping none, and reports whether it has at most fragmentMaxTags tags, at most
-// fragmentMaxFormatting formatting elements open at once, no element of more than textimport.PageMaxAttrs attributes
-// and no token over textimport.PageMaxToken.
+// fragmentRawText are the elements whose content the tokenizer reads as text up to their end tag. The parser reads
+// some of them otherwise (as tags in svg or math), so in an item that names one a tokenizer cannot see every tag the
+// parser will build.
+var fragmentRawText = map[string]bool{
+	"iframe": true, "noembed": true, "noframes": true, "noscript": true, "plaintext": true, "script": true,
+	"style": true, "textarea": true, "title": true, "xmp": true,
+}
+
+// fragmentCheap reports whether s has at most fragmentMaxTags tags, formatting elements (each start or self-closing
+// tag with its attributes, never lowered by an end tag) whose weight times the tags stays within fragmentMaxCopies, no
+// element of more than textimport.PageMaxAttrs attributes and no token over textimport.PageMaxToken. In an item that
+// names a raw-text element, every formatting tag name in it weighs as if it had textimport.PageMaxAttrs attributes.
 func fragmentCheap(s string) bool {
+	tags := strings.Count(s, "<")
+	if tags > fragmentMaxTags {
+		return false
+	}
+	formatting, rawText := 0, false
+	for rest := s; ; {
+		i := strings.IndexByte(rest, '<')
+		if i < 0 {
+			break
+		}
+		rest = rest[i+1:]
+		n := 0
+		for n < len(rest) && isNameByte(rest[n]) {
+			n++
+		}
+		name := strings.ToLower(rest[:n])
+		formatting += b2i(fragmentFormatting[name])
+		rawText = rawText || fragmentRawText[name]
+	}
+	if rawText {
+		return formatting*(1+textimport.PageMaxAttrs)*tags <= fragmentMaxCopies
+	}
 	z := html.NewTokenizer(strings.NewReader(s))
 	z.SetMaxBuf(textimport.PageMaxToken)
-	tags, formatting := 0, 0
+	weight := 0
 	for {
 		tt := z.Next()
 		switch tt {
 		case html.ErrorToken:
 			return z.Err() == io.EOF
-		case html.StartTagToken, html.SelfClosingTagToken, html.EndTagToken:
-			if tags++; tags > fragmentMaxTags {
-				return false
-			}
+		case html.StartTagToken, html.SelfClosingTagToken:
 			name, more := z.TagName()
-			for n := 0; more; n++ {
+			n := 0
+			for ; more; n++ {
 				if n == textimport.PageMaxAttrs {
 					return false
 				}
 				_, _, more = z.TagAttr()
 			}
-			if !fragmentFormatting[string(name)] {
-				continue
-			}
-			switch tt {
-			case html.StartTagToken:
-				if formatting++; formatting > fragmentMaxFormatting {
+			if fragmentFormatting[string(name)] {
+				if weight += 1 + n; weight*tags > fragmentMaxCopies {
 					return false
 				}
-			case html.EndTagToken:
-				formatting = max(0, formatting-1)
 			}
 		}
 	}
+}
+
+// isNameByte reports whether c continues a tag name as fragmentCheap reads one.
+func isNameByte(c byte) bool {
+	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9'
+}
+
+func b2i(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
 }

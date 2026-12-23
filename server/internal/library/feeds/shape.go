@@ -90,6 +90,11 @@ func asciiMarkup(data []byte, ctype string) bool {
 		return true
 	}
 	_, name := charset.Lookup(label)
+	return asciiEncoding(name)
+}
+
+// asciiEncoding reports whether the WHATWG encoding name writes <, >, quotes and spaces as their ASCII bytes.
+func asciiEncoding(name string) bool {
 	switch name {
 	case "utf-16be", "utf-16le", "iso-2022-jp", "replacement":
 		return false

@@ -156,3 +156,26 @@ func TestCheckShapeEncodings(t *testing.T) {
 		}
 	}
 }
+
+// The decoder honours an XML declaration wherever it stands, after a comment or a byte order mark too: one that
+// names an encoding the shape scan cannot read is refused there, not only at the start of the document.
+func TestCheckShapeRefusesALateEncodingSwitch(t *testing.T) {
+	feed := `<rss><channel><item><title>x</title></item></channel></rss>`
+	for name, prefix := range map[string]string{
+		"after a comment":          `<!-- x -->`,
+		"after a byte order mark":  "\uFEFF",
+		"ISO-2022-JP after a note": `<!-- y -->`,
+	} {
+		enc := "utf-16le"
+		if strings.HasPrefix(name, "ISO") {
+			enc = "iso-2022-jp"
+		}
+		data := []byte(prefix + `<?xml version="1.0" encoding="` + enc + `"?>` + feed)
+		if err := checkShape(data, "application/rss+xml"); !errors.Is(err, ErrNotFeed) {
+			t.Errorf("%s: checkShape %v, want ErrNotFeed", name, err)
+		}
+	}
+	if err := checkShape([]byte(`<!-- x --><?xml version="1.0" encoding="Shift_JIS"?>`+feed), "application/rss+xml"); err != nil {
+		t.Errorf("a late Shift_JIS declaration: %v", err)
+	}
+}

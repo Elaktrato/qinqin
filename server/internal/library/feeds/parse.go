@@ -232,7 +232,7 @@ func newDecoder(data []byte, ctype string) (*xml.Decoder, error) {
 	var src io.Reader = bytes.NewReader(data)
 	if _, params, err := mime.ParseMediaType(ctype); err == nil && params["charset"] != "" &&
 		!prologEncoding.Match(data[:min(len(data), 256)]) {
-		r, err := charset.NewReaderLabel(params["charset"], src)
+		r, err := asciiCharsetReader(params["charset"], src)
 		if err != nil {
 			return nil, err
 		}
@@ -243,8 +243,21 @@ func newDecoder(data []byte, ctype string) (*xml.Decoder, error) {
 	// HTML written unescaped in a description: its void elements close themselves (not link, a feed field).
 	d.AutoClose = voidElements
 	d.Entity = xml.HTMLEntity
-	d.CharsetReader = charset.NewReaderLabel
+	d.CharsetReader = asciiCharsetReader
 	return d, nil
+}
+
+// errMarkupEncoding refuses an encoding that does not write markup as ASCII bytes.
+var errMarkupEncoding = errors.New("feeds: the feed's encoding is not read")
+
+// asciiCharsetReader is charset.NewReaderLabel for the encodings asciiMarkup accepts. The decoder calls it for an
+// XML declaration wherever it stands (after a comment or a byte order mark too), so the shape check, which reads the
+// markup as bytes, holds for what the decoder reads.
+func asciiCharsetReader(label string, input io.Reader) (io.Reader, error) {
+	if _, name := charset.Lookup(label); !asciiEncoding(name) {
+		return nil, errMarkupEncoding
+	}
+	return charset.NewReaderLabel(label, input)
 }
 
 // element reads the start element t if it is part of the feed (an item, an entry, the feed's title or link) and

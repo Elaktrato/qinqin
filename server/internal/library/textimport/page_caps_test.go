@@ -61,6 +61,7 @@ func TestCleanPageCaps(t *testing.T) {
 		{"attributes over the cap", attrs(PageMaxAttrs + 1), ErrTooLarge},
 		{"elements at the cap", strings.Repeat("<i>", PageMaxElements), nil},
 		{"elements over the cap", strings.Repeat("<br/>", PageMaxElements+1), ErrTooLarge},
+		{"kept attributes over the cap", strings.Repeat(`<p id=a class=b role=c lang=d>`, PageMaxElements/4+1), ErrTooLarge},
 		{"a large inline script", "<script>" + strings.Repeat("x", 2<<20) + "</script><p>你好</p>", nil},
 		{"a text run over the buffer", "<p>" + strings.Repeat("x", PageMaxToken+1) + "</p>", ErrTooLarge},
 		{"a tag over the buffer", `<p title="` + strings.Repeat("x", PageMaxToken+1) + `">`, ErrTooLarge},
@@ -272,6 +273,10 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 		`<p>前<script src=x /><p>中</p><script>1</script><p>後</p>`:                 {"前", "後"},
 		`<article><p>前文<svg><path d="x"><p>後文</p></article>`:                     {"前文", "後文"},
 		`<table>` + strings.Repeat("<tr><td>行<td>文", 450) + `</table><p>終わり</p>`: {"終わり"},
+		`<article><p>導入。</p><embed src="x.swf"><p>第二段落です。</p></article>`:         {"導入。", "第二段落です。"},
+		`<p>前置き</p><svg><title/><path/></svg><p>図の後の本文。</p>`:                     {"前置き", "図の後の本文。"},
+		`<p>前置き</p><svg><style><path/></svg><p>様式の後の本文。</p>`:                     {"前置き", "様式の後の本文。"},
+		`<p>前置き</p><svg><font color=red>赤い本文。</font></svg>`:                      {"前置き", "赤い本文。"},
 	} {
 		got := text(page)
 		for _, w := range want {

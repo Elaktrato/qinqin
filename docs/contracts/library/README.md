@@ -126,10 +126,10 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   addresses only with `QINQIN_IMPORT_ALLOW_PRIVATE`; link-local, metadata, unspecified and multicast never. A refused
   address 422 `url_blocked`; no answer, a timeout, too many redirects or a non-2xx status 502 `fetch_failed`. A fetch
   holds the user's one import slot (429 `import_busy`), as every import kind does (a paste, a file, a PDF too). A page with a tag or text run over 4 MiB, an element with
-  more than 64 attributes or more than 200,000 elements is 413 `too_large` before it is parsed. The parser reads a
-  cleaned copy: the elements an article can hold, with only the attributes the reader looks at, inline formatting
-  tags left out (their text kept), scripts, styles, `svg`, `math` and embedded content left out whole, an end tag only
-  for an element it opened (`</br>` and a stray `</p>` stay breaks). The article: chrome (`nav`, `header`, `footer`, `aside`,
+  more than 64 attributes, more than 200,000 tags (start and end tags) or more than 200,000 kept attributes is 413
+  `too_large` before it is parsed. The parser reads a cleaned copy: every other start and end tag as it came, with
+  only the attributes the reader looks at (values cut at 2 KiB), inline formatting tags left out (their text kept),
+  comments, scripts, styles, `svg`, `math` and embedded content left out whole. The article: chrome (`nav`, `header`, `footer`, `aside`,
   forms, scripts, hidden elements and their roles) removed, the longest `<article>`, else `<main>`, else `<body>`;
   the title `og:title`, `<title>`, the first heading, the host.
 - **Language** (`language`): no Han and no kana → 422 `import_empty`, unless the workspace's language is another than

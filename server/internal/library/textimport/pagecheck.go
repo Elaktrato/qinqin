@@ -21,7 +21,8 @@ const (
 	// PageMaxAttrs caps the attributes of one element.
 	PageMaxAttrs = 64
 	// PageMaxElements caps the tags of a page (start and end tags: the
-	// parser makes an element of a stray </p> or </br>).
+	// parser makes an element of a stray </p> or </br>), and also the
+	// attributes kept in all of them.
 	PageMaxElements = 200_000
 )
 
@@ -42,7 +43,8 @@ var rawText = map[string]bool{
 }
 
 // breakout are the start tags that end foreign content (svg, math) in the
-// parser while it is open: cleanPage stops skipping there too.
+// parser while it is open: cleanPage stops skipping there too (and at a
+// font with a color, face or size).
 var breakout = map[string]bool{
 	"b": true, "big": true, "blockquote": true, "body": true, "br": true, "center": true, "code": true,
 	"dd": true, "div": true, "dl": true, "dt": true, "em": true, "embed": true, "h1": true, "h2": true,
@@ -85,7 +87,7 @@ func cleanPage(r io.Reader) ([]byte, error) {
 	z.SetMaxBuf(PageMaxToken)
 	var out bytes.Buffer
 	out.WriteString("<!DOCTYPE html>")
-	read, tags := 0, 0
+	read, tags, kept := 0, 0, 0
 	skip, skipDepth := "", 0
 	for {
 		tt := z.Next()
@@ -101,6 +103,9 @@ func cleanPage(r io.Reader) ([]byte, error) {
 				}
 				return nil, err
 			}
+			if out.Len() > 2*read+4096 {
+				return nil, ErrTooLarge
+			}
 			return out.Bytes(), nil
 		case html.TextToken:
 			if skip == "" {
@@ -114,6 +119,7 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			}
 			raw, more := z.TagName()
 			name := string(raw)
+			fontBreakout := false
 			var attrs strings.Builder
 			for n := 0; more; n++ {
 				if n == PageMaxAttrs {
@@ -122,12 +128,24 @@ func cleanPage(r io.Reader) ([]byte, error) {
 				var k, v []byte
 				k, v, more = z.TagAttr()
 				if keptAttrs[string(k)] {
+					if kept++; kept > PageMaxElements {
+						return nil, ErrTooLarge
+					}
 					writeAttr(&attrs, string(k), v)
 				}
+				if name == "font" && (string(k) == "color" || string(k) == "face" || string(k) == "size") {
+					fontBreakout = true
+				}
+			}
+			foreign := skip == "svg" || skip == "math"
+			if foreign {
+				// The parser reads no raw text in foreign content (a <style>
+				// or <title> there holds tags), and neither does cleanPage.
+				z.NextIsNotRawText()
 			}
 			if skip != "" {
 				switch {
-				case (skip == "svg" || skip == "math") && breakout[name]:
+				case foreign && (breakout[name] || fontBreakout):
 					skip, skipDepth = "", 0 // the parser leaves foreign content here
 				case name == skip && tt == html.StartTagToken:
 					skipDepth++
@@ -138,7 +156,8 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			}
 			switch {
 			case skipped[name]:
-				if tt == html.StartTagToken || rawText[name] {
+				// embed is void: its end tag never comes.
+				if (tt == html.StartTagToken && name != "embed") || rawText[name] {
 					skip, skipDepth = name, 1
 				}
 			case unwrapped[name]:
