@@ -526,7 +526,7 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms.
 - `lt-frequency`: FrequencyWords' Lithuanian subtitle list (CC BY-SA 4.0), each form's count given to its word (a
   function word keeps its headword's count, *kas* not *kasti*; a form of several words is shared by how common each is
-  otherwise, a word's own headword spelling counting for it, each starting from a little; a negated verb form,
+  otherwise, a word's own headword spelling counting for it on its other forms, each starting from a little; a negated verb form,
   *nežinau*, counts for *žinoti*).
 - The AI-written packs, apart from Wiktionary's and labelled so: `lt-words-ai` and `lt-forms-ai` (frequent words and
   forms Wiktionary lacks: *na*, *pamiršti*; *pamiršau* → *pamiršti*), `lt-en-ai` (their English meanings) and `lt-de-ai`
