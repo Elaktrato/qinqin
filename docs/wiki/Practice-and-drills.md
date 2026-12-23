@@ -289,7 +289,7 @@ Spanish dictionary (`es-words`).
 ## Practice exams (Japanese and Chinese)
 
 **Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1, `ja-exam-n1`; HSK 3, `zh-exam-hsk3`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading, 110 minutes),
+the workspace's language (bundled: JLPT N1 and N2, `ja-exam-n1` and `ja-exam-n2`; HSK 3, `zh-exam-hsk3`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -298,8 +298,10 @@ a **short exam** (the same parts, fewer questions, 30 minutes) or **one part onl
   back to it, and see what is open in the question list and on the check page before you **hand in**. When the time
   ends, the exam is handed in as it stands. If you leave, the exam waits, but the clock keeps going; if the time runs out while you are away, it is handed in the next time you open Practice exams.
   **Show the instructions in my language** translates the exam's Japanese instructions where the pack has them.
-- The **report** shows language knowledge and reading on the JLPT's 0–60 scale, an estimate of passing (67 of 120,
-  at least 19 in each part; one part alone: 34 of 60), the results by question type, every missed question with its
+- The **report** shows language knowledge and reading on the JLPT's 0–60 scale and an estimate of passing: the
+  level's pass mark scaled to the 120 points of the two parts (N1 67, N2 60, N3 64), at least 19 in each part, and half
+  the pass mark for one part alone. At N4 and N5 the JLPT counts both parts as one section, so the report shows one
+  score out of 120 (pass N4 60, N5 54, at least 38). Then come the results by question type, every missed question with its
   explanation, the **words to add** as cards (to your general deck) and the **grammar to repeat** with links to its
   lessons. With an AI key, **Ask the tutor** writes a short note on what to work on next. **Print or save as PDF**
   opens a printable report. Earlier reports and a score trend are under **All reports**.
