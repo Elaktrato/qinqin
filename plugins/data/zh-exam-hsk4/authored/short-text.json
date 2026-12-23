@@ -1,0 +1,362 @@
+[
+	{
+		"id": "hsk4-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "很多人以为喝咖啡能让人放松，其实咖啡会让人更兴奋。如果晚上睡不好，最好下午以后就别喝咖啡了。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0001-1", "stem": "根据这段话，咖啡会让人：", "choices": ["更想睡觉", "更放松", "更兴奋", "更饿"], "answer": 2, "explanation": {"en": "其实咖啡会让人更兴奋: coffee excites rather than relaxes."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这家餐厅的菜味道一般，价格也不便宜，但是来的人特别多，因为它就在火车站对面，很多人下了车就进来吃饭。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0002-1", "stem": "这家餐厅人多的原因是：", "choices": ["离火车站近", "服务很好", "菜很好吃", "价格便宜"], "answer": 0, "explanation": {"en": "It is right opposite the station; the food is average and not cheap."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我妻子做事很有计划，每次出去旅游，她都会提前把要带的东西写在纸上，出发前一样一样检查，所以我们从来没忘过东西。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0003-1", "stem": "说话人的妻子：", "choices": ["经常忘东西", "写字很漂亮", "不喜欢旅游", "做事有计划"], "answer": 3, "explanation": {"en": "做事很有计划: she plans everything."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "小林毕业后去了一家银行工作，工资很高，可是他每天都要加班，没有时间运动，也很少见朋友。去年他换了一份工资低一些但轻松的工作，现在觉得很满意。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0004-1", "stem": "小林换工作是因为原来的工作：", "choices": ["同事不友好", "太忙太累", "离家太远", "工资太低"], "answer": 1, "explanation": {"en": "He worked overtime every day; the old pay was high."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "学外语，光看书是不够的。最好的办法是多听多说，找机会跟说这种语言的人聊天，这样才能学得快。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0005-1", "stem": "说话人认为学外语最好的办法是：", "choices": ["多做练习题", "多看书", "多记生词", "多听多说"], "answer": 3, "explanation": {"en": "最好的办法是多听多说."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "现在很多年轻人习惯在网上买东西，不但可以节约时间，而且东西常常比商店里便宜。不过，因为看不到真东西，有时候买到的跟想的不一样。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0006-1", "stem": "在网上买东西的缺点是：", "choices": ["送得太慢", "可能跟想的不一样", "浪费时间", "价格太贵"], "answer": 1, "explanation": {"en": "看不到真东西: what arrives can differ from what you expected."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我的邻居是一位七十多岁的老人，她每天早上都在楼下教大家跳舞。她说，运动让她身体好，心情也好。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0007-1", "stem": "关于这位老人，可以知道：", "choices": ["每天教人跳舞", "刚搬来", "还在上班", "身体不太好"], "answer": 0, "explanation": {"en": "每天早上都在楼下教大家跳舞."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "今天是我第一次一个人做饭。我按照网上的方法做了一个西红柿鸡蛋汤，虽然盐放得多了一点儿，但是爸爸妈妈都说好喝。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0008-1", "stem": "那个汤怎么样？", "choices": ["有点儿咸", "很难喝", "太甜了", "没放盐"], "answer": 0, "explanation": {"en": "盐放得多了一点儿: a bit too much salt."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这本小说我上个月就买了，可是一直没时间看。这个周末终于有空了，我两天就读完了，真后悔没早点儿看。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0009-1", "stem": "说话人觉得那本小说：", "choices": ["很没意思", "很好看", "太难了", "太长了"], "answer": 1, "explanation": {"en": "He read it in two days and regrets not reading it sooner."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们公司规定，每个人每年有十五天假，可以一次休完，也可以分几次休。但是，休假必须提前一个星期告诉经理。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0010-1", "stem": "根据公司规定，休假：", "choices": ["不能分开休", "一年只能休一次", "要提前告诉经理", "只有五天"], "answer": 2, "explanation": {"en": "必须提前一个星期告诉经理."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "春节快到了，火车票很难买。为了能回家过年，哥哥早上五点就起床在网上买票，最后终于买到了一张。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0011-1", "stem": "哥哥早起是为了：", "choices": ["看春节节目", "去火车站", "买火车票", "去上班"], "answer": 2, "explanation": {"en": "He got up at five to buy a ticket online."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这种花很好养，不需要每天给它水，一个星期一次就够了。不过它怕冷，冬天要放在暖和的房间里。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0012-1", "stem": "关于这种花，可以知道：", "choices": ["冬天怕冷", "夏天要放在房间里", "每天都需要水", "很难养"], "answer": 0, "explanation": {"en": "它怕冷: it can't stand the cold."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "虽然小张平时话不多，可是一到篮球场上，他就像换了一个人，又跑又叫，特别活泼。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0013-1", "stem": "小张打篮球的时候：", "choices": ["不爱跑", "很害羞", "很活泼", "话很少"], "answer": 2, "explanation": {"en": "像换了一个人……特别活泼."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我本来打算今年夏天去云南旅游，可是公司突然让我去上海出差两个星期，旅游的事只好等到秋天了。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0014-1", "stem": "说话人今年夏天会：", "choices": ["在家休息", "去上海出差", "去国外", "去云南旅游"], "answer": 1, "explanation": {"en": "The trip waits until autumn; the company sends him to Shanghai."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "有些人觉得把房间收拾得干干净净很浪费时间。可是我觉得，在干净的地方学习和工作，心情会更好，做事也更快。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0015-1", "stem": "说话人认为干净的房间能让人：", "choices": ["少花时间收拾", "更快找到东西", "更想待在家里", "心情更好"], "answer": 3, "explanation": {"en": "心情会更好，做事也更快."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这条街以前很安静，后来开了好几家饭馆和咖啡馆，每天晚上都很热闹，一直到很晚。住在这里的人晚上都睡不好觉。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0016-1", "stem": "现在这条街晚上：", "choices": ["没有人", "很安静", "很早关门", "很热闹"], "answer": 3, "explanation": {"en": "每天晚上都很热闹，一直到很晚."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "开车的时候千万不能打电话，就是只打一两分钟，也很容易出问题。如果有重要的电话，应该先把车停在路边。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0017-1", "stem": "这段话说，开车时打一两分钟电话：", "choices": ["没有关系", "也很容易出问题", "要开慢一点儿", "比发短信安全"], "answer": 1, "explanation": {"en": "就是只打一两分钟，也很容易出问题."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我和丈夫是在一次朋友的生日聚会上认识的。那天他坐在我旁边，我们聊了一个晚上，发现有很多共同的爱好。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0018-1", "stem": "说话人和丈夫是在哪儿认识的？", "choices": ["在生日聚会上", "在飞机上", "在公司", "在学校"], "answer": 0, "explanation": {"en": "在一次朋友的生日聚会上认识的."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "孩子做错了事，父母不要马上批评，应该先问问原因。很多时候，孩子并不是故意的。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0019-1", "stem": "说话人认为，孩子做错了事：", "choices": ["应该让老师知道", "父母应该马上批评", "都是故意的", "很多时候不是故意的"], "answer": 3, "explanation": {"en": "很多时候，孩子并不是故意的."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这次考试我只考了七十分，比上次低了十分。老师说主要是因为我写字太慢，最后的题没来得及做。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0020-1", "stem": "他这次成绩不好的主要原因是：", "choices": ["生病了", "写字太慢", "题太难", "没复习"], "answer": 1, "explanation": {"en": "主要是因为我写字太慢."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我家附近新开了一个图书馆，环境很好，书也很多，最重要的是周末也开门，所以我每个星期六都去那儿看书。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0021-1", "stem": "说话人喜欢那个图书馆，最重要的原因是：", "choices": ["离家近", "书是新的", "不要钱", "周末开门"], "answer": 3, "explanation": {"en": "最重要的是周末也开门."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "李老师教了三十年书，今年就要离开学校了。她说，以后要去很多以前没时间去的地方看看。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0022-1", "stem": "李老师离开学校以后打算：", "choices": ["学开车", "去旅游", "在家照顾孙子", "继续教书"], "answer": 1, "explanation": {"en": "去很多以前没时间去的地方看看: travel."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "王经理是个很幽默的人，开会的时候常常讲笑话，大家都很喜欢跟他一起工作。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0023-1", "stem": "大家喜欢跟王经理工作，是因为他：", "choices": ["很幽默", "很年轻", "给的工资高", "很严格"], "answer": 0, "explanation": {"en": "很幽默……常常讲笑话."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "西瓜虽然好吃，但是一次不要吃太多，尤其是刚从冰箱里拿出来的，吃多了容易肚子疼。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0024-1", "stem": "什么样的西瓜吃多了更容易肚子疼？", "choices": ["很便宜的", "很甜的", "放了很久的", "刚从冰箱里拿出来的"], "answer": 3, "explanation": {"en": "尤其是刚从冰箱里拿出来的."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我姐姐是一名护士，经常晚上也要工作。虽然很辛苦，但她说能帮助病人，她觉得很值得。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0025-1", "stem": "姐姐觉得自己的工作：", "choices": ["很值得", "没意思", "很轻松", "收入高"], "answer": 0, "explanation": {"en": "她觉得很值得."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这个手机我用了五年了，虽然有点儿旧，但是打电话、发短信都没问题，所以我一直没换。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0026-1", "stem": "说话人为什么没换手机？", "choices": ["新手机不好看", "没有钱", "旧手机还能用", "不会用新手机"], "answer": 2, "explanation": {"en": "打电话、发短信都没问题: it still works."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "很多人早上起床后第一件事就是看手机，其实这样对眼睛不好。医生建议，起床后先喝一杯温水，活动活动身体。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0027-1", "stem": "根据这段话，起床后马上看手机：", "choices": ["是一个好习惯", "对身体有好处", "能让人更快起床", "对眼睛不好"], "answer": 3, "explanation": {"en": "其实这样对眼睛不好."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "去年冬天特别冷，河上的冰很厚，很多人都去冰上玩儿。今年冬天比较暖和，河上的冰不够厚，不能上去。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0028-1", "stem": "今年冬天：", "choices": ["下了很多雪", "比去年冷", "河上的冰不够厚", "很多人去冰上玩儿"], "answer": 2, "explanation": {"en": "今年……河上的冰不够厚."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我不太会说拒绝的话，朋友请我帮忙，即使我很忙也会答应。结果常常是自己的事情做不完。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0029-1", "stem": "说话人的问题是：", "choices": ["工作太少", "不爱帮助别人", "不会拒绝别人", "朋友太少"], "answer": 2, "explanation": {"en": "不太会说拒绝的话."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这家商店今天所有的衣服都便宜一半，买两件还送一双袜子，所以店里的人特别多。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0030-1", "stem": "这家商店今天人多是因为：", "choices": ["衣服便宜", "天气好", "新开门", "有人表演"], "answer": 0, "explanation": {"en": "所有的衣服都便宜一半: everything is half price."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "小马的理想是当一名律师。为了这个理想，他大学四年几乎每天都在图书馆学习到很晚。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0031-1", "stem": "小马为什么经常在图书馆学习到很晚？", "choices": ["图书馆安静", "家里没有电脑", "想当律师", "要参加比赛"], "answer": 2, "explanation": {"en": "为了这个理想: to become a lawyer."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我原来以为北方人都喜欢吃饺子，来了北京才知道，我的同事里也有不爱吃饺子的北方人，他们更喜欢吃米饭。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0032-1", "stem": "说话人来北京后发现：", "choices": ["北京没有米饭", "有的北方人不爱吃饺子", "北方人都爱吃饺子", "同事都是南方人"], "answer": 1, "explanation": {"en": "同事里也有不爱吃饺子的."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们小区的停车位很少，晚上回来晚了常常找不到地方停车，所以我现在一般坐地铁上下班。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0033-1", "stem": "说话人为什么坐地铁上下班？", "choices": ["没有车", "地铁很便宜", "离地铁站近", "停车不方便"], "answer": 3, "explanation": {"en": "常常找不到地方停车."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "爷爷年轻的时候是一名厨师，现在虽然七十岁了，但是家里过节的时候，还是他做饭，大家都说他做的菜最香。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0034-1", "stem": "关于爷爷，可以知道：", "choices": ["不会做饭", "不爱过节", "以前是厨师", "还在饭馆工作"], "answer": 2, "explanation": {"en": "年轻的时候是一名厨师."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这次我们去的那个城市，很多地方都不能用信用卡，只能用现金。还好出发前我换了一些钱。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0035-1", "stem": "在那个城市，很多地方：", "choices": ["不让拍照", "只收现金", "只能用信用卡", "东西很贵"], "answer": 1, "explanation": {"en": "只能用现金."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "刚来公司的时候，我什么都不懂，是同事小周一步一步教我的。现在我能自己完成工作了，非常感谢他。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0036-1", "stem": "说话人感谢小周，是因为小周：", "choices": ["请他吃饭", "帮他找了工作", "教他做事", "借钱给他"], "answer": 2, "explanation": {"en": "是同事小周一步一步教我的."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我上周买的那台电视机，用了三天就坏了。我打电话给商店，他们说可以免费换一台新的。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0037-1", "stem": "商店的意思是：", "choices": ["可以把钱还给他", "不能换", "要花钱修", "可以免费换新的"], "answer": 3, "explanation": {"en": "可以免费换一台新的."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我儿子以前特别不爱吃绿色的菜，后来我让他自己在家里种菜，现在他每次都把自己种的菜吃得干干净净。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0038-1", "stem": "儿子现在爱吃绿色的菜，是因为：", "choices": ["医生让他吃", "菜是自己种的", "妈妈做得好吃", "菜很便宜"], "answer": 1, "explanation": {"en": "他把自己种的菜吃得干干净净."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我参加了一个网上的汉语学习小组，每天晚上八点大家一起用汉语聊天半个小时。三个月下来，我的口语提高了很多。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0039-1", "stem": "说话人的口语提高了，是因为：", "choices": ["请了老师", "去中国留学", "每天用汉语聊天", "看中文电影"], "answer": 2, "explanation": {"en": "每天晚上……一起用汉语聊天."}}
+		]
+	},
+	{
+		"id": "hsk4-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们的航班因为天气原因推迟了三个小时，机场给每个乘客都送了一份免费的晚饭。"}]},
+		"questions": [
+			{"id": "hsk4-short-text-0040-1", "stem": "航班推迟的原因是：", "choices": ["机场太忙", "天气不好", "乘客太多", "飞机坏了"], "answer": 1, "explanation": {"en": "因为天气原因推迟了."}}
+		]
+	}
+]

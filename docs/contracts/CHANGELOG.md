@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## HSK 4 sentences into a passage (contract 275)
+
+- **Exam packs** (`exam-packs/README.md`): new reading type `passage-sentences`, a bank item with a `passage` whose
+  texts number their blanks `[1]` … `[n]`, one question per blank in order, each answering with a different bank
+  option; its questions' stems may be empty. `items.json` gains its valid and refused cases. The `exam` event keeps
+  such an item's texts and bank as it keeps the others'.
+
 ## HSK practice exams (contract 274)
 
 - **Exam packs** (`exam-packs/README.md`): a paper may set `scoring` (`jlpt`, the default, or `hsk`) and `choices`

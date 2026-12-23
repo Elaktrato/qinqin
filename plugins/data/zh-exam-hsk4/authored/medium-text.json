@@ -1,0 +1,152 @@
+[
+	{
+		"id": "hsk4-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "现在很多城市都有公共自行车。用手机扫一下就能骑走，到了地方找个停车点放下就行，非常方便。对于住得离地铁站有点儿远的人来说，骑公共自行车到地铁站，既节约时间，又能锻炼身体。不过，也有一些人骑完以后随便乱放，影响了别人走路。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0001-1", "stem": "公共自行车对什么人特别有用？", "choices": ["住得离地铁站远的人", "不会骑车的人", "有汽车的人", "住在公司里的人"], "answer": 0, "explanation": {"en": "对于住得离地铁站有点儿远的人来说……既节约时间，又能锻炼身体."}},
+			{"id": "hsk4-medium-text-0001-2", "stem": "这段话提到的问题是：", "choices": ["有人乱放车", "车太少", "价格太贵", "手机不能用"], "answer": 0, "explanation": {"en": "有一些人骑完以后随便乱放."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我的爷爷今年八十岁了，身体还很健康。他每天晚上九点睡觉，早上五点半起床，几十年来一直是这样。起床以后，他会去公园散步，然后回家看报纸。爷爷说，健康的办法其实很简单：按时睡觉，多走路，少生气。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0002-1", "stem": "爷爷每天早上起床后先：", "choices": ["去游泳", "看报纸", "做早饭", "去公园散步"], "answer": 3, "explanation": {"en": "起床以后，他会去公园散步，然后回家看报纸."}},
+			{"id": "hsk4-medium-text-0002-2", "stem": "爷爷说的健康办法里，哪一个没有提到？", "choices": ["多走路", "少生气", "早上多睡一会儿", "按时睡觉"], "answer": 2, "explanation": {"en": "His three rules: sleep on time, walk a lot, get angry less; nothing about sleeping in."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "很多父母希望孩子从小就学很多东西，周末让孩子去上各种各样的课，英语、钢琴、画画儿……孩子一点儿玩儿的时间都没有。其实，玩儿对孩子来说也很重要。在玩儿的过程中，孩子可以学会怎么跟别人交流，也能发现自己真正感兴趣的东西。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0003-1", "stem": "根据这段话，很多孩子周末：", "choices": ["去上很多课", "跟父母旅游", "去公园玩儿", "在家休息"], "answer": 0, "explanation": {"en": "周末让孩子去上各种各样的课."}},
+			{"id": "hsk4-medium-text-0003-2", "stem": "说话人认为玩儿可以让孩子：", "choices": ["考试成绩更好", "长得更高", "更听父母的话", "学会跟人交流"], "answer": 3, "explanation": {"en": "孩子可以学会怎么跟别人交流."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "小陈去年大学毕业，在一家广告公司工作。刚开始的时候，他觉得工作很难，经常被经理批评。但他没有放弃，每天下班后都留下来学习别人的作品，周末还去上课。一年以后，他做的广告得了公司的大奖。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0004-1", "stem": "小陈刚开始工作的时候：", "choices": ["常被批评", "想换工作", "得了大奖", "很受经理喜欢"], "answer": 0, "explanation": {"en": "经常被经理批评."}},
+			{"id": "hsk4-medium-text-0004-2", "stem": "小陈后来成功的原因是：", "choices": ["换了公司", "自己努力学习", "经理帮他", "工作变简单了"], "answer": 1, "explanation": {"en": "He stayed after work to study and took classes at weekends."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "这个周末，我们学校要举办一场运动会，比赛有跑步、游泳、打篮球等。每个班至少要有十个同学参加。比赛从星期六上午八点开始，下午四点结束。如果下雨，运动会就推迟到下个周末。参加比赛的同学请在星期四以前把名字告诉班长。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0005-1", "stem": "如果星期六下雨，运动会会：", "choices": ["跟原来一样举行", "推迟一个星期", "取消", "改到星期天"], "answer": 1, "explanation": {"en": "如果下雨，运动会就推迟到下个周末."}},
+			{"id": "hsk4-medium-text-0005-2", "stem": "想参加比赛的同学应该：", "choices": ["给体育老师打电话", "星期六早上报名", "星期四以前告诉班长", "在网上报名"], "answer": 2, "explanation": {"en": "请在星期四以前把名字告诉班长."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我以前睡得很晚，每天晚上一两点才睡，早上起不来，上班常常迟到。后来我发现，晚上睡得晚，白天工作的时候总是想睡觉。于是我给自己定了一个计划：每天十一点以前关手机，上床睡觉。坚持了一个月，我不但不迟到了，工作也做得更好了。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0006-1", "stem": "说话人以前白天工作的时候：", "choices": ["喜欢玩儿手机", "经常加班", "总是很高兴", "总是想睡觉"], "answer": 3, "explanation": {"en": "白天工作的时候总是想睡觉."}},
+			{"id": "hsk4-medium-text-0006-2", "stem": "说话人的计划是：", "choices": ["每天运动", "不喝咖啡", "十一点以前关手机睡觉", "早上六点起床"], "answer": 2, "explanation": {"en": "每天十一点以前关手机，上床睡觉."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "去年我搬到了一个新城市。刚来的时候，我谁也不认识，周末常常一个人在家，觉得很无聊。后来，一个同事建议我参加一个爬山小组。每个星期天，小组的人一起去爬山，爬完山还一起吃饭、聊天。现在我已经交了很多朋友，周末再也不觉得无聊了。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0007-1", "stem": "说话人刚到新城市时，周末：", "choices": ["去爬山", "加班", "常常一个人在家", "跟同事吃饭"], "answer": 2, "explanation": {"en": "周末常常一个人在家."}},
+			{"id": "hsk4-medium-text-0007-2", "stem": "关于那个爬山小组，可以知道：", "choices": ["只有几个人", "是同事建议他参加的", "要交很多钱", "每个星期六活动"], "answer": 1, "explanation": {"en": "一个同事建议我参加; they meet on Sundays."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "买房子的时候，很多人最关心的是价格和大小。其实，房子周围的环境也很重要。比如，附近有没有超市和医院，离学校远不远，交通方不方便，晚上安不安静。如果这些方面不好，即使房子又大又便宜，住起来也不会舒服。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0008-1", "stem": "说话人认为买房子时还应该考虑：", "choices": ["房子的颜色", "周围的环境", "邻居的工作", "房间的家具"], "answer": 1, "explanation": {"en": "房子周围的环境也很重要."}},
+			{"id": "hsk4-medium-text-0008-2", "stem": "这段话的意思是：", "choices": ["环境不好，住着就不舒服", "离学校近最重要", "价格最重要", "大房子住着最舒服"], "answer": 0, "explanation": {"en": "即使房子又大又便宜，住起来也不会舒服."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "在中国，很多人喜欢喝茶。不同的地方，人们喜欢的茶也不一样：南方人喜欢喝绿茶，北方人比较喜欢花茶。喝茶不但能让人放松，也是欢迎客人的一种方式。客人来了，人们一般会先给客人倒一杯热茶。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0009-1", "stem": "根据这段话，北方人比较喜欢喝：", "choices": ["绿茶", "咖啡", "红茶", "花茶"], "answer": 3, "explanation": {"en": "北方人比较喜欢花茶."}},
+			{"id": "hsk4-medium-text-0009-2", "stem": "客人来了，人们一般会先：", "choices": ["给客人倒茶", "带客人参观", "送客人礼物", "请客人吃饭"], "answer": 0, "explanation": {"en": "人们一般会先给客人倒一杯热茶."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "小刘最近在找工作，已经面试了好几家公司。有一家公司工资很高，但是离家很远，每天坐车要两个小时。另一家公司工资低一点儿，可是离家只有十五分钟，而且周末不用加班。小刘想了很久，最后选择了第二家。他说，时间比钱更重要。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0010-1", "stem": "第一家公司的问题是：", "choices": ["同事不好", "离家太远", "工资低", "要加班"], "answer": 1, "explanation": {"en": "离家很远，每天坐车要两个小时."}},
+			{"id": "hsk4-medium-text-0010-2", "stem": "小刘选第二家公司是因为他觉得：", "choices": ["时间更重要", "工作更有意思", "经理很好", "钱最重要"], "answer": 0, "explanation": {"en": "时间比钱更重要."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "很多人喜欢一次买很多水果放在冰箱里，觉得这样又方便又省时间。但是医生提醒，水果放的时间长了，对身体有好处的东西会慢慢减少，还容易变坏。所以买水果最好每次少买一点儿，两三天吃完了再去买。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0011-1", "stem": "水果放久了会：", "choices": ["更好吃", "不能放冰箱", "容易变坏", "颜色更好看"], "answer": 2, "explanation": {"en": "放的时间长了……还容易变坏."}},
+			{"id": "hsk4-medium-text-0011-2", "stem": "医生建议：", "choices": ["一次买很多水果", "少吃水果", "把水果放在冰箱里一个月", "每次少买一点儿水果"], "answer": 3, "explanation": {"en": "最好每次少买一点儿，两三天吃完了再去买."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "上个星期，我在公共汽车上丢了钱包，里面有身份证、银行卡和五百块钱。我很着急，马上给公交公司打了电话。没想到第二天，一位司机给我打电话，说有个乘客发现了我的钱包，交给了他。我去拿钱包的时候，发现里面的东西一样也没少。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0012-1", "stem": "说话人的钱包里没有什么？", "choices": ["护照", "身份证", "五百块钱", "银行卡"], "answer": 0, "explanation": {"en": "The wallet held an ID card, a bank card and 500 yuan; no passport."}},
+			{"id": "hsk4-medium-text-0012-2", "stem": "钱包是怎么找到的？", "choices": ["警察送回来的", "在家里找到的", "说话人自己找到的", "一个乘客发现后交给了司机"], "answer": 3, "explanation": {"en": "有个乘客发现了我的钱包，交给了他 (the driver)."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我们公司每年都会安排一次旅游。今年大家讨论了很久，有人想去海边，有人想去爬山。最后经理决定，五月去海边，十月再去爬山，这样大家都能满意。旅游的费用全部由公司出，同事们的家人也可以一起去，但是要自己付钱。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0013-1", "stem": "经理最后的决定是：", "choices": ["只去海边", "两个地方都去", "今年不去旅游", "只去爬山"], "answer": 1, "explanation": {"en": "五月去海边，十月再去爬山."}},
+			{"id": "hsk4-medium-text-0013-2", "stem": "关于这次旅游，可以知道：", "choices": ["家人不能去", "同事们要自己付钱", "家人可以去，但要自己付钱", "十月去海边"], "answer": 2, "explanation": {"en": "同事们的家人也可以一起去，但是要自己付钱."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "很多人觉得只有考试成绩好的学生才能成功，其实不一定。我的一个中学同学，上学时成绩很一般，但是他特别喜欢做饭。毕业后，他去学了厨师，后来开了自己的饭馆。现在他的饭馆非常有名，每天都要排队。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0014-1", "stem": "那个同学上学的时候：", "choices": ["不喜欢做饭", "成绩一般", "成绩很好", "经常帮老师"], "answer": 1, "explanation": {"en": "上学时成绩很一般."}},
+			{"id": "hsk4-medium-text-0014-2", "stem": "这段话想说明：", "choices": ["开饭馆比当老师好", "学做饭比上学重要", "成绩好的人都能成功", "做自己喜欢的事也能成功"], "answer": 3, "explanation": {"en": "Average grades, but cooking, which he loved, made him successful."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "现在很多人在家里养小动物，最常见的是狗和猫。养狗的人每天要带狗出去散步，这样自己也能多运动。养猫就比较轻松，猫比较安静，不需要每天出门。不过，不管养什么，都要认真照顾它们，不能想养就养，不想养了就扔掉。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0015-1", "stem": "养狗对主人的好处是：", "choices": ["更省钱", "不用出门", "能多运动", "家里更安静"], "answer": 2, "explanation": {"en": "带狗出去散步，这样自己也能多运动."}},
+			{"id": "hsk4-medium-text-0015-2", "stem": "关于养猫，可以知道：", "choices": ["猫每天要出门", "猫比较安静", "猫喜欢散步", "养猫比养狗累"], "answer": 1, "explanation": {"en": "猫比较安静，不需要每天出门."}}
+		]
+	}
+]

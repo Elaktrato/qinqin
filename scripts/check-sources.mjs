@@ -94,6 +94,7 @@ export const PROJECT_PACKS = [
 	'ja-course',
 	'ja-exam-n1',
 	'zh-exam-hsk3',
+	'zh-exam-hsk4',
 	'ru-course',
 	'de-course',
 	'pt-course',
