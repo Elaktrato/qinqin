@@ -386,7 +386,7 @@
 	"reader.import.tab.paste": "Einfügen",
 	"reader.import.tab.url": "Webadresse",
 	"reader.import.tabs": "Woher der Text kommt",
-	"reader.import.textHint": "Eine Überschrift in einer eigenen Zeile, etwa „Kapitel 1“, „# Titel“ oder 第一章, beginnt ein neues Kapitel.",
+	"reader.import.textHint": "Eine Überschrift in einer eigenen Zeile, etwa „Kapitel 1“, „Chapter 1“ oder 第一章, beginnt ein neues Kapitel.",
 	"reader.import.textLabel": "Text",
 	"reader.import.titleLabel": "Titel",
 	"reader.import.urlHint": "Der Server ruft die Seite ab und behält nur den Text des Artikels.",

@@ -152,11 +152,7 @@ describe('planCompanions for character cards', () => {
 			now: Date.parse('2026-03-02T00:10:00Z'),
 			reviews: [rev('2026-03-01T23:30:00Z')]
 		});
-		expect(items.map((i) => i.cardId)).toEqual([
-			'companion:sentence:1',
-			'companion:writing:1',
-			'companion:tone:1'
-		]);
+		expect(items.map((i) => i.cardId)).toEqual(['companion:sentence:1', 'companion:writing:1', 'companion:tone:1']);
 	});
 
 	it('plans the cloze of a deck that has it on, never reverse, listening, dictation or speaking', () => {
@@ -164,7 +160,11 @@ describe('planCompanions for character cards', () => {
 			...base,
 			kinds: ['reverse', 'cloze', 'listening', 'dictation', 'speaking'] as StudyCardKind[],
 			deckSettings: {
-				general: { deckId: 'general', cardTypes: ['reverse', 'cloze', 'listening', 'dictation', 'speaking'], extra: {} }
+				general: {
+					deckId: 'general',
+					cardTypes: ['reverse', 'cloze', 'listening', 'dictation', 'speaking'],
+					extra: {}
+				}
 			} as never
 		});
 		expect(items.map((i) => i.cardId)).toEqual(['companion:cloze:1']);

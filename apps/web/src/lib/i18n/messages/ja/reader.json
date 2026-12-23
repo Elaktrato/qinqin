@@ -386,7 +386,7 @@
 	"reader.import.tab.paste": "貼り付け",
 	"reader.import.tab.url": "Webアドレス",
 	"reader.import.tabs": "テキストの追加方法",
-	"reader.import.textHint": "「Chapter 1」「# タイトル」「第一章」のような見出しだけを1行に書くと、そこから新しい章が始まります。",
+	"reader.import.textHint": "「第一章」「Chapter 1」のような見出しだけを1行に書くと、そこから新しい章が始まります。",
 	"reader.import.textLabel": "テキスト",
 	"reader.import.titleLabel": "タイトル",
 	"reader.import.urlHint": "サーバーがページを取得し、記事の本文だけをインポートします。",

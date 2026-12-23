@@ -237,10 +237,7 @@ describe('planSetup, the card types with something to study (#289)', () => {
 		expect(plan.hidden.map((h) => h.kind)).not.toContain('sentence');
 		expect(plan.hidden.map((h) => h.kind)).not.toContain('tone');
 		// Ruled out by the eligibility index (no sentence): the usual reason, not "come with words".
-		const none = planSetup(
-			input({ cards, language: 'zh', skip: new Set(['sentence:1', 'sentence:2']) }),
-			NOW
-		);
+		const none = planSetup(input({ cards, language: 'zh', skip: new Set(['sentence:1', 'sentence:2']) }), NOW);
 		expect(none.hidden).toContainEqual({ kind: 'sentence', reason: 'noSentences' });
 	});
 
